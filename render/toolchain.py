@@ -478,17 +478,50 @@ def _find_blender(cache: Path) -> Found | None:
     return Found(version, {"blender": path}) if version else None
 
 
+#: Blender's own address first, then the official mirrors the image's images/open/blender.sh tries, in the same order.
+#: download.blender.org sits behind a bot check that refuses scripts: since December 2026 it answers 403 to GitHub's
+#: runners and to a person's own machine alike. Each mirror serves the same files.
+BLENDER_MIRRORS = ("https://download.blender.org/release", "https://mirrors.ocf.berkeley.edu/blender/release",
+                   "https://ftp.nluug.nl/pub/graphics/blender/release", "https://mirror.clarkson.edu/blender/release")
+#: Each host's file and its sha256 as Blender's own blender-5.3.0.sha256 lists it (identical on the three mirrors; the
+#: image pins the same linux-x64 value). Pinned here rather than read from the source, so a mirror can only hand over
+#: the bytes Blender published. Blender 5.3 has no macOS x64 build.
+BLENDER_FILES = {
+    ("linux", "x64"): ("linux-x64.tar.xz", "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05"),
+    ("macos", "arm64"): ("macos-arm64.dmg", "2d802b54766741e612cead50b03ebbc8eb64dadc71eda932573d256b8a784720"),
+    ("windows", "x64"): ("windows-x64.zip", "3ac567a63d59d9934f7b9213bfb27ba05760e1fb366f8f55c381573ec3eabfa8"),
+    ("windows", "arm64"): ("windows-arm64.zip", "c2e2ec602356fe2a33325538dc58c5a0c0ae068dfd0b3874d65de933df918452"),
+}
+
+
+def _mirrored_archive(bases: tuple[str, ...], path: str, sha256: str, part: Path) -> None:
+    """``path`` from the first of ``bases`` that serves it with ``sha256``, unpacked into ``part``. A source that does
+    not answer, or answers with other bytes, is passed over for the next, as the image's blender.sh does; nothing is
+    unpacked unless its sha256 matched, and when no source matched the fetch fails, naming what each one did."""
+    archive = part.parent / f"{part.name}.{path.rsplit('/', 1)[-1]}"
+    said = []
+    try:
+        for base in bases:
+            try:
+                _download(f"{base}/{path}", archive, sha256)
+            except FetchFailed as failed:
+                said.append(str(failed))
+                continue
+            _unpack(archive, part)
+            return
+        raise FetchFailed(f"no source served {path} with sha256 {sha256}: " + "; ".join(said))
+    finally:
+        archive.unlink(missing_ok=True)
+
+
 def _fetch_blender() -> Fetch | None:
-    files = {("linux", "x64"): "linux-x64.tar.xz", ("macos", "arm64"): "macos-arm64.dmg",
-             ("macos", "x64"): "macos-x64.dmg", ("windows", "x64"): "windows-x64.zip",
-             ("windows", "arm64"): "windows-arm64.zip"}
-    tail = files.get((OS, ARCH))
-    if tail is None:
+    pinned = BLENDER_FILES.get((OS, ARCH))
+    if pinned is None:
         return None
-    base = f"https://download.blender.org/release/Blender{BLENDER_VERSION.rsplit('.', 1)[0]}/"
-    name = f"blender-{BLENDER_VERSION}-{tail}"
-    return Fetch("download.blender.org", 410, BLENDER_VERSION,
-                 lambda part: _archive(base + name, _listed_sha(base + f"blender-{BLENDER_VERSION}.sha256", name), part))
+    tail, sha256 = pinned
+    path = f"Blender{BLENDER_VERSION.rsplit('.', 1)[0]}/blender-{BLENDER_VERSION}-{tail}"
+    return Fetch("download.blender.org or its official mirrors", 410, BLENDER_VERSION,
+                 lambda part: _mirrored_archive(BLENDER_MIRRORS, path, sha256, part))
 
 
 CHROME_PLACES = {"macos": ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
