@@ -18,9 +18,9 @@ Inputs: `gn_seed.py`, `seeds.json` (for example `{"world": 7, "rocks": 1007}`), 
 entry. Node and socket names below are Blender 4.x and 5.x names; if Blender raises on one, print
 `[s.identifier for s in node.inputs]` once and use the identifier, never a position.
 
-The script is [`gn_seed.py`](gn_seed.py), beside this page. It runs inside Blender, so it is GPL-3.0-or-later
-and lives in the render-box-blender repository: `python3 render/blender_files.py examples`, run in a checkout,
-puts it here. Send it as an input of the call.
+The script is [`gn_seed.py`](https://github.com/enlightenanimation/render-box-blender/blob/main/skills/render-box-procedural/gn_seed.py).
+It runs inside Blender, so it is GPL-3.0-or-later and lives in the render-box-blender repository:
+`python3 render/blender_files.py examples`, run in a checkout, puts it beside this page. Send it as an input of the call.
 
 Checks on the output (`render-box-timefunc/checks/frames.py`):
 
