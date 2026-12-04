@@ -1,0 +1,39 @@
+{
+ "schema": "studio.script.v1",
+ "content_type": "short-drama",
+ "format": "fountain",
+ "script": "script/script.fountain",
+ "runtime_s": 90,
+ "fps": 24,
+ "words_per_second": 2.5,
+ "spoken_share_max": 0.30,
+ "hook_deadline_s": 8,
+ "max_line_words": 12,
+ "turn_window": [0.55, 0.75],
+ "characters": ["tess", "june", "odell"],
+ "props_used": ["doormat", "spare-key", "folder", "camping-mat", "string"],
+ "text_in_frame": [],
+ "hook": {"beat": "b1", "question": "Who took the spare key?", "answered_by": "b6"},
+ "ending": {"beat": "b6", "image": "The key swinging on a string at Odell's collar, seen by Tess only", "sound": "Room tone, then one stair creak with nobody on it"},
+ "beats": [
+  {"id": "b1", "t0": 0, "t1": 6, "kind": "story", "carrier": "prop", "seen": "Key-shaped print in the grit under the mat", "heard": "Car door in the street", "withheld": "Who has the key", "change": "Tess learns the key is gone", "value_before": 0.0, "value_after": -0.5},
+  {"id": "b2", "t0": 6, "t1": 20, "kind": "story", "carrier": "performance", "seen": "Tess blocks the doorway; June holds the folder", "heard": "June's heels on the steps", "change": "June asserts the sale", "value_before": -0.5, "value_after": -0.8},
+  {"id": "b3", "t0": 20, "t1": 40, "kind": "story", "carrier": "prop", "seen": "Camping mat and one mug by the fireplace", "heard": "Empty-room echo on every word", "change": "June learns Tess has been sleeping here", "value_before": -0.8, "value_after": -0.3},
+  {"id": "b4", "t0": 40, "t1": 58, "kind": "story", "carrier": "performance", "seen": "Odell walks straight to the sunny window", "heard": "Two-note doorbell, second note flat", "change": "June warms to the buyer; the sale looks certain", "value_before": -0.3, "value_after": -0.7},
+  {"id": "b5", "t0": 58, "t1": 74, "kind": "story", "turn": true, "carrier": "performance", "seen": "Odell steps over the third stair before the warning ends", "heard": "Tess's warning; no creak", "change": "Tess has proof he has been here before", "value_before": -0.7, "value_after": 0.4},
+  {"id": "b6", "t0": 74, "t1": 90, "kind": "story", "carrier": "prop", "seen": "The spare key on a string at his collar", "heard": "House ticks; one creak upstairs", "change": "The key's thief is in the house, and someone else may be", "value_before": 0.4, "value_after": -0.6}
+ ],
+ "lines": [
+  {"id": "l01", "beat": "b1", "speaker": "TESS", "kind": "dialogue", "text": "It's gone."},
+  {"id": "l02", "beat": "b2", "speaker": "JUNE", "kind": "dialogue", "text": "You said you'd be here at ten."},
+  {"id": "l03", "beat": "b2", "speaker": "TESS", "kind": "dialogue", "text": "I was here at six."},
+  {"id": "l04", "beat": "b2", "speaker": "JUNE", "kind": "dialogue", "text": "Then you've seen it. Empty, like we agreed."},
+  {"id": "l05", "beat": "b3", "speaker": "TESS", "kind": "dialogue", "text": "You agreed."},
+  {"id": "l06", "beat": "b3", "speaker": "JUNE", "kind": "dialogue", "text": "He's offering full price. Today only."},
+  {"id": "l07", "beat": "b3", "speaker": "TESS", "kind": "dialogue", "text": "Dad would hate him."},
+  {"id": "l08", "beat": "b3", "speaker": "JUNE", "kind": "dialogue", "text": "Dad never met him."},
+  {"id": "l09", "beat": "b4", "speaker": "ODELL", "kind": "dialogue", "text": "Lovely light in here. Always was."},
+  {"id": "l10", "beat": "b5", "speaker": "TESS", "kind": "dialogue", "text": "Mind the third stair."},
+  {"id": "l11", "beat": "b5", "speaker": "ODELL", "kind": "dialogue", "text": "I'll manage."}
+ ]
+}

@@ -1,0 +1,1368 @@
+{
+  "contract": 2,
+  "facts": {
+    "LIBRARY_REF_MAX": 460,
+    "MAX_ITEMS": 64,
+    "WAIT_MAX_S": 180,
+    "WORLD_MAX_FILES": 256
+  },
+  "verbs": [
+    {
+      "description": "Lists the ops this key may call: each op's name, version, params, limits and guidance, its output slot count, and whether a machine tier for it is available now. Read it before call_start, which names an op by the name and version listed here.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "ops_list",
+      "output": "render.ops.v1",
+      "path": "/render/ops",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Asks for upload slots for files a call will read. For each {name, sha256, bytes} the answer gives the url to name as that input, and, unless present is true (the engine already holds those bytes), an upload_url to PUT the bytes to with the header x-ms-blob-type: BlockBlob before expires_at. Uploads are kept under scope: a call, session or world write names them only with the same scope.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "files": {
+            "items": {
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "sha256",
+                "bytes"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "upload_slots",
+      "output": "render.uploads.v1",
+      "path": "/render/uploads",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Starts one op as a call and answers its record at once, queued or running; follow it with call_wait. op, op_version and params are as ops_list describes them. An input is named by link and hash, or by a library address of at most 460 characters as {name, ref}. world: {id, version?} loads that world version's files as inputs under their paths, read in scope; no version means the head. items holds up to 64 variants of params, answered in one record. The same idempotency_key with the same body answers the same call; with another body it is refused IDEMPOTENCY_CONFLICT. A refusal that carries retry_after_s started nothing: send the same body again after that many seconds.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "idempotency_key": {
+            "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record.",
+            "type": "string"
+          },
+          "image_id": {
+            "type": "string"
+          },
+          "inputs": {
+            "items": {
+              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file.",
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "limits": {
+            "properties": {
+              "hold_s": {
+                "type": "integer"
+              },
+              "wall_s": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "members": {
+            "type": "object"
+          },
+          "op": {
+            "type": "string"
+          },
+          "op_version": {
+            "type": "integer"
+          },
+          "outputs": {
+            "type": "array"
+          },
+          "params": {
+            "type": "object"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "normal",
+              "low"
+            ],
+            "type": "string"
+          },
+          "schema": {
+            "const": "render.call.v2"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "1-63 of [A-Za-z0-9_.-].",
+            "type": "string"
+          },
+          "world": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "schema",
+          "op",
+          "op_version",
+          "idempotency_key"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "call_start",
+      "output": "render.result.v2",
+      "path": "/render/calls",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Lists this key's calls in scope that carry tag, as {calls: [record]}. open: true lists only the calls that have not settled.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "open": {
+            "type": "boolean"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "1-63 of [A-Za-z0-9_.-].",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "call_list",
+      "output": "render.call_list.v1",
+      "path": "/render/calls",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "One call's record now, with fresh links to its outputs. It does not wait; call_wait does. Name the scope the call was started in: in any other the call is not found.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "call_id": {
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "call_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "call_get",
+      "output": "render.result.v2",
+      "path": "/render/calls/{call_id}",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Holds until the call settles or seconds pass, then answers its record. seconds is 0 to 180; absent means 180. An agent should name 45 and wait again while the state is queued or running. Name the scope the call was started in.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "call_id": {
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "call_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "call_wait",
+      "output": "render.result.v2",
+      "path": "/render/calls/{call_id}/wait",
+      "query": [
+        "seconds",
+        "scope"
+      ],
+      "world": false
+    },
+    {
+      "description": "Cancels an open call and answers its record. For a settled call that kept its worker (limits.hold_s), deletes the worker now and leaves the state as it was. Safe to repeat. Name the scope the call was started in.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "call_id": {
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "call_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "call_cancel",
+      "output": "render.result.v2",
+      "path": "/render/calls/{call_id}/cancel",
+      "query": [
+        "scope"
+      ],
+      "world": false
+    },
+    {
+      "description": "Cancels every open call of this key in scope that carries tag, closes its sessions there and deletes their workers; answers {calls_cancelled, workers_deleted, batch_jobs, sessions_closed}. Safe to repeat.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "1-63 of [A-Za-z0-9_.-].",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "tag_cancel",
+      "output": "render.tag_cancel.v1",
+      "path": "/render/cancel",
+      "query": [
+        "scope"
+      ],
+      "world": false
+    },
+    {
+      "description": "Opens a session: one machine that keeps a scene or its models loaded, for many quick calls. Answers the session's record; read it with session_get until its state is ready, then send session_call. A session holds machine time until session_close or its idle limit, so close it. world: {id, version?, scene?} loads a world version; opened on the head (no version) it is that world's one writing session, which saves the scene into the world after each call, and a second one is refused WORLD_HELD. limits.memory_gib (4 to the host's budget) reserves that much of a shared machine; a blender session that sends none reserves 6 GiB, so up to four of one scope share a machine, and any other family takes a machine alone.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "compute": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record.",
+            "type": "string"
+          },
+          "image_id": {
+            "type": "string"
+          },
+          "inputs": {
+            "items": {
+              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file.",
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "limits": {
+            "properties": {
+              "idle_s": {
+                "type": "integer"
+              },
+              "max_s": {
+                "type": "integer"
+              },
+              "memory_gib": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "op_family": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "normal",
+              "low"
+            ],
+            "type": "string"
+          },
+          "schema": {
+            "const": "render.session_open.v1"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "1-63 of [A-Za-z0-9_.-].",
+            "type": "string"
+          },
+          "world": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "scene": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "schema",
+          "op_family",
+          "compute",
+          "idempotency_key"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "session_open",
+      "output": "render.session.v1",
+      "path": "/render/sessions",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Lists this key's sessions opened in scope as {sessions: [record]}; with tag, only those that carry it.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "1-63 of [A-Za-z0-9_.-].",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "session_list",
+      "output": "render.session_list.v1",
+      "path": "/render/sessions",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "One session's record: its state, the time it has held its machine, when it expires and whether it is busy. Name the scope the session was opened in: in any other it is not found.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "session_get",
+      "output": "render.session.v1",
+      "path": "/render/sessions/{session_id}",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Starts one call in an open session and answers its record; ``wait_s`` holds the answer until the call settles or that many seconds pass, so one request answers a quick call; name 45 and follow a call still running with call_wait. op is the session's own op. A scene session's call reads the loaded scene, names no inputs, and its params are a patch to the scene; a model session's call names its own inputs. A session that is busy with another call refuses with retry_after_s. Name the scope the session was opened in.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record.",
+            "type": "string"
+          },
+          "inputs": {
+            "items": {
+              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file.",
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "limits": {
+            "properties": {
+              "wall_s": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "op": {
+            "type": "string"
+          },
+          "op_version": {
+            "type": "integer"
+          },
+          "outputs": {
+            "type": "array"
+          },
+          "params": {
+            "type": "object"
+          },
+          "schema": {
+            "const": "render.session_call.v1"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "wait_s": {
+            "description": "0 to 180 seconds to hold while the call runs; absent is 0, which answers at once.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "session_id",
+          "schema",
+          "op",
+          "op_version",
+          "idempotency_key"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "session_call",
+      "output": "render.result.v2",
+      "path": "/render/sessions/{session_id}/calls",
+      "query": [
+        "scope",
+        "wait_s"
+      ],
+      "world": false
+    },
+    {
+      "description": "Ends the session now, deletes its worker and answers its record. Safe to repeat. Name the scope the session was opened in.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "session_close",
+      "output": "render.session.v1",
+      "path": "/render/sessions/{session_id}/close",
+      "query": [
+        "scope"
+      ],
+      "world": false
+    },
+    {
+      "description": "Makes a new world and answers its version 0. Send exactly one of files (at most 256, each by link and hash or inline as content_base64) and fork ({world, version}), which copies no bytes and leaves its source alone. A world is read and changed only in the scope it was made in.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "files": {
+            "description": "Each {path, url, sha256, bytes} or {path, content_base64}.",
+            "items": {
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "content_base64": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fork": {
+            "properties": {
+              "version": {
+                "type": "integer"
+              },
+              "world": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "world",
+              "version"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_create",
+      "output": "render.world_version.v1",
+      "path": "/render/worlds",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "The world's head and the list of its versions, as {world, head, versions}; each version says who made it (actor, the label its maker sent) and how (by: file, session and call, fork or create).",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_history",
+      "output": "render.world_history.v1",
+      "path": "/render/worlds/{world_id}",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "One whole version of the world, each file with a read link that lasts an hour: the download of any version. version is a number or head.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "version": {
+            "description": "A version number, or head.",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_version",
+      "output": "render.world_version.v1",
+      "path": "/render/worlds/{world_id}/versions/{version}",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "Lists a version's files as {world, version, files: [{path, sha256, bytes}]}, all of them or those under prefix; or, with path, reads one file as {world, version, path, sha256, bytes, url}, a read link that lasts an hour. Send prefix or path, never both. version is a number or head, the default.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "version": {
+            "description": "A version number, or head.",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_files",
+      "output": "render.world_files.v1",
+      "path": "/render/worlds/{world_id}/files",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "Makes the world's next version from file operations and answers its record: write (files as in world_create), move ([{from, to}]) and delete ([path]). A version lists at most 256 files. With if_version the change is refused WORLD_MOVED when a path it names changed after that version, and otherwise lands on the head, keeping the other changes; without it the change lands on whatever the head is.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "delete": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "if_version": {
+            "type": "integer"
+          },
+          "move": {
+            "items": {
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          },
+          "write": {
+            "description": "Each {path, url, sha256, bytes} or {path, content_base64}.",
+            "items": {
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "content_base64": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_change",
+      "output": "render.world_version.v1",
+      "path": "/render/worlds/{world_id}/files",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "Sends a session call to the world's writing session, so several agents can take turns on one live scene by the world's id. Calls run one at a time in the order accepted; one sent while another runs waits its turn (at most 16 wait, then SESSION_BUSY), and each exec's save lands as its own version. Answers the call's record; follow it with call_wait. With no writing session open the answer is WORLD_NOT_OPEN: open one with session_open on the world, then send again. With if_version, the call runs nothing and ends WORLD_MOVED when the scene changed after that version.",
+      "destructive": false,
+      "grant": "compute",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record.",
+            "type": "string"
+          },
+          "if_version": {
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "limits": {
+            "properties": {
+              "wall_s": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "op": {
+            "type": "string"
+          },
+          "op_version": {
+            "type": "integer"
+          },
+          "outputs": {
+            "type": "array"
+          },
+          "params": {
+            "type": "object"
+          },
+          "schema": {
+            "const": "render.session_call.v1"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id",
+          "schema",
+          "op",
+          "op_version",
+          "idempotency_key"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_call",
+      "output": "render.result.v2",
+      "path": "/render/worlds/{world_id}/calls",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "The world's change feed and who is on it: {world, head, since, events: [{version, at, actor, by, changed: [{path, op: write or delete, sha256?, bytes?}]}], more, present: {writer, readers}, waited}, the versions after since (a number, or head, the default), oldest first, at most 50 (more: true when cut; read again from the last). With nothing new it waits up to wait_s, answering as soon as a version lands or the writer opens, closes or detaches, but only while a session is open on the world; with none it answers at once with waited: false, so poll at your own pace. present.writer names its running call (busy) and the calls waiting their turn (line), each with its actor.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "since": {
+            "description": "A version number, or head.",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "wait_s": {
+            "description": "0 to 180 seconds to hold when nothing is new.",
+            "type": "number"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_events",
+      "output": "render.world_events.v1",
+      "path": "/render/worlds/{world_id}/events",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "Deletes the world: from now on every verb answers WORLD_NOT_FOUND for it. Files another world of this scope still lists (a fork, its source) stay; the rest are removed within a day. Refused WORLD_HELD while a session is open on the world or a call that loaded it is still running. With if_version, only while the head is that version. Safe to repeat: a deleted world answers its deletion again, already: true.",
+      "destructive": true,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "if_version": {
+            "type": "integer"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_delete",
+      "output": "render.world_deleted.v1",
+      "path": "/render/worlds/{world_id}/delete",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "Packs versions of the world into one bundle file, a plain tar that another engine imports with world_import, and answers {world, bundle, content, versions, files, bytes, url, expires_at}: url reads the file for an hour. bundle names the file's exact bytes; content names its versions, parents and files, and is the same on every engine the world moves to. The same versions export to the same file.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "versions": {
+            "description": "all (the default), head, or {from, to}: the versions the bundle carries.",
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_export",
+      "output": "render.world_bundle_link.v1",
+      "path": "/render/worlds/{world_id}/export",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "Makes a new world from a bundle another engine exported (world_export) and answers its head version, with imported: {bundle, source_world, versions, already}. bundle is {url, bytes}: the export's url, or the url of an upload slot the file was put to. The new world has its own id and the same version numbers, each naming its origin, and every file is checked against its hash when a call loads it. The same bundle imported again in this scope answers the same world, already: true.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "bundle": {
+            "properties": {
+              "bytes": {
+                "type": "integer"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "bytes"
+            ],
+            "type": "object"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bundle"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_import",
+      "output": "render.world_version.v1",
+      "path": "/render/worlds/import",
+      "query": [],
+      "world": true
+    },
+    {
+      "description": "This list: every verb of the engine with its route, its arguments, the name of its answer and the grant a key needs, and the engine constants the descriptions quote. It is the same for every key and names no op; ops_list does that. input is what a client is told, and the engine's refusal is the rule.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "verb_list",
+      "output": "render.verbs.v1",
+      "path": "/render/verbs",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Searches the shared render library by the words in q and by filters; answers {catalogue_version, total, results, facets, next_cursor}, each result an entry with its address, its licence verdict and a preview link. Name a result in a call as an input {name, ref: address}. limit is 1 to 100, 20 when absent. Any key may search, and nothing is metered.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "collection": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "cursor": {
+            "description": "next_cursor of the answer before, for the page after it.",
+            "type": "string"
+          },
+          "exclude_flags": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "family": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "format": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "kind": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "max_bytes": {
+            "type": "integer"
+          },
+          "max_duration_s": {
+            "type": "number"
+          },
+          "media_type": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "min_duration_s": {
+            "type": "number"
+          },
+          "min_height": {
+            "type": "integer"
+          },
+          "min_width": {
+            "type": "integer"
+          },
+          "orientation": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "q": {
+            "type": "string"
+          },
+          "verdict": {
+            "description": "One value, or several (comma-joined in a query).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "string",
+              "array"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "library_search",
+      "output": "render.library_search.v1",
+      "path": "/render/library/search",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Lists the library's collections as {catalogue_version, collections}; with kind, only the collections that hold that kind of file.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "library_collections",
+      "output": "render.library_collections.v1",
+      "path": "/render/library/collections",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Lists one folder of the library as {dirs, entries, next_cursor}. address is a folder address ending in /; absent, or lib://, lists the collections. limit is 1 to 100, 20 when absent.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "address": {
+            "description": "lib://<collection>/<path>; a folder address ends in /.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "next_cursor of the answer before, for the page after it.",
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "library_ls",
+      "output": "render.library_ls.v1",
+      "path": "/render/library/ls",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "One library file by its address: {entry, url, preview_url, expires_at}, where url is a read link to the file's bytes. To use the file in a call, name its address as the input's ref instead of this link.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "address": {
+            "description": "lib://<collection>/<path>; a folder address ends in /.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "library_get",
+      "output": "render.library_get.v1",
+      "path": "/render/library/get",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Turns up to 100 library addresses into read links: {resolved: [{ref, sha256, bytes, media_type, url, expires_at, spdx, verdict, attribution}], refused: [{ref, code}]}. ttl_s is how long each link lasts, 60 to 3600 seconds, 900 when absent.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ttl_s": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "refs"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "library_resolve",
+      "output": "render.library_resolve.v1",
+      "path": "/render/library/resolve",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "Lists the engine's own skills, documents and worked examples as {start_here, index, guides: [{kind, path, title, description}]}; kind is doc, skill or example. start_here is the reading order for an agent that is new here. Read any listed path with docs_get. Any key may read, and nothing is metered.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "doc",
+              "skill",
+              "example"
+            ],
+            "type": "string"
+          },
+          "q": {
+            "description": "Words that must all appear in a guide's path, title or description.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "docs_list",
+      "output": "render.docs_list.v1",
+      "path": "/render/docs",
+      "query": [],
+      "world": false
+    },
+    {
+      "description": "One file of the engine's guides as {path, media_type, bytes, sha256, text, files}: a document, a skill's SKILL.md or another of its files, or a file of a worked example; files names the rest of a guide's files when the path is the guide's own page. Without a path it answers the short map of them all.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "path": {
+            "description": "A path docs_list names; docs/index/llms.txt, the short map, when absent.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "docs_get",
+      "output": "render.docs_get.v1",
+      "path": "/render/docs/get",
+      "query": [],
+      "world": false
+    }
+  ]
+}

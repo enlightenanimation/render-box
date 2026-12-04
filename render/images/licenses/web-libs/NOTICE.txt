@@ -1,0 +1,47 @@
+Wave two, group web_libs: browser libraries in /opt/tools/vendor and three Node tools
+
+None of these has an engine operation. They are available to scripts run by sandbox.run, and pages load the browser
+libraries from /opt/tools/vendor/<folder>/ with no network.
+
+How they are built. npm installs each library at its exact version into its own build folder, resolving as of
+2026-11-27T08:56:00Z; the installed tree must equal images/open/wave2/web_libs-trees.txt (name, version and declared
+licence of every package). Only the files images/open/wave2/web_libs-vendor.txt lists are copied out, each checked by
+its bytes and sha256 (those of the file in the npm tarball); the bundles the build makes are recorded by sha256 in the
+image's binaries list. Each vendor folder holds THIRD-PARTY-LICENSES.txt: the licence files of every runtime package of
+the npm tree its files were copied or built from (a superset of what the files contain).
+
+Browser libraries (folder under /opt/tools/vendor, npm package, licence):
+- rapier/: @dimforge/rapier3d-compat and rapier2d-compat 0.21.0, Apache-2.0 (WebAssembly inlined in each .mjs).
+- jolt-physics/: jolt-physics 1.1.2, the wasm-compat build, MIT.
+- anime/: animejs 4.5.0, MIT.
+- pixi/: pixi.js 8.23.0, MIT; its dependencies are MIT, ISC (earcut) and BSD-3-Clause (tiny-lru).
+- kaplay/: kaplay 3001.0.19, MIT.
+- phaser/: phaser 4.2.1, MIT (eventemitter3, MIT).
+- playcanvas/: playcanvas 2.24.3, MIT.
+- three-0.187.0/: three 0.187.0, MIT (three.module.js and the three.core.js it imports). The image's older three
+  0.147.0 stays at /opt/tools/vendor/three.min.js.
+- three-mesh-bvh/: three-mesh-bvh 0.10.0, MIT; imports "three".
+- r3f/: React Three Fiber 9.8.2 with react 19.3.1, bundled into one ES module by esbuild 0.28.2 (MIT, used at build
+  time only), three left external. MIT; ieee754 (BSD-3-Clause) is in the tree.
+- postprocessing/: postprocessing 6.39.6 (Zlib) as published, and a bundle of @react-three/postprocessing 3.2.2 (MIT)
+  with React Three Fiber, n8ao 2.1.0 (ISC) and maath 0.10.8 (MIT), three left external.
+- theatre/: @theatre/core and @theatre/dataverse 0.7.2 (Apache-2.0) with lodash-es (MIT), bundled by esbuild.
+  @theatre/studio, the editor, is AGPL-3.0-only: it is never installed, and the build stops if it is.
+- tone/: tone 15.1.22, MIT (standardized-audio-context and automation-events MIT, tslib 0BSD). No sample sets ship.
+- bone2d/: the Bone-2D 1.7.0 web player, MIT (LICENSE beside it), built from git commit
+  9e7ddb2f6e4fa4afae8427491c98197fea2e6312 of github.com/iamgatz/Bone-2D with the repository's own vite build of
+  src/runtime. The build toolchain comes from the repository's lockfile and stays in the build folder; it includes
+  @esotericsoftware/spine-core (Spine Runtimes License) as a development dependency, and the build stops if Spine code
+  or its licence reaches the player.
+
+Node tools (folder, licence):
+- /opt/tools/svgo, started as /opt/tools/bin/svgo: svgo 4.1.0, MIT; its dependencies are MIT, BSD-2-Clause, ISC,
+  BSD-3-Clause, BlueOak-1.0.0 (sax) and CC0-1.0 (mdn-data).
+- /opt/tools/vex, started as /opt/tools/bin/vex: Vex 0.1.0 at git commit 4f9d9c7ad01c8d617cb58786e1ee2de55b544178 of
+  github.com/uilianks/vex, MIT (LICENSE and NOTICE in the folder).
+- /opt/tools/chirp, started as /opt/tools/bin/chirp: Chirp 0.1.0 at git commit
+  cf19067075c345f2c400edb4ba30c10c3ba01791 of github.com/uilianks/chirp, MIT (LICENSE and NOTICE in the folder).
+- Vex and Chirp each carry @resvg/resvg-js 2.6.2, MPL-2.0 (see ../resvg-js/NOTICE.txt).
+
+Every package keeps its own licence file in its folder under node_modules. Each npm package's licence is the one its
+package.json declares (registry.npmjs.org, read 2026-11-27), and each GitHub project's the LICENSE at its pinned commit.

@@ -1,0 +1,12 @@
+{
+ "schema": "chain-reaction.expected.v2",
+ "sizes": {
+  "ci": {"width": 640, "height": 360, "samples": 4},
+  "film": {"width": 1920, "height": 1080, "samples": 80}
+ },
+ "v1": {
+  "edit": {"from": "\"board_yaw_deg\": 0", "to": "\"board_yaw_deg\": 12"},
+  "shots": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+  "ran": ["bake", "frames", "sound", "finish"]
+ }
+}

@@ -1,0 +1,51 @@
+# Superdirector Render Box's Python package. Paths are relative to the repository root.
+#
+#   pipx install git+<repository>    or    uv tool install git+<repository>
+#   render setup        finds the tools this host needs and fetches only what is missing
+#   render serve        starts the engine (the same as python -m render.serve)
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "render-box"
+version = "0.1.0.dev0"
+description = "Self-hosted media rendering with Blender, FFmpeg, web capture, and Typst over HTTP, MCP, and CLI."
+readme = "README.md"
+# 3.12 is the only version the engine has been run on (the Docker image's own). Widening it is a CI-matrix change.
+requires-python = ">=3.12"
+# Apache-2.0 (LICENSE). The Blender scripts are GPL-3.0-or-later, in render-box-blender, fetched by render setup.
+dependencies = [
+    "aiohttp>=3.14.5",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.scripts]
+render = "render.cli:entry"
+
+[project.urls]
+Repository = "https://github.com/enlightenanimation/render-box"
+
+[tool.setuptools]
+# Include the runtime packages explicitly. Documentation and image build files stay in the repository.
+packages = ["render", "render.tiers", "render.library", "render.worker", "render.worker.openvoice_lite",
+            "render.studio"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+# Every other file the package ships. The tools, IMAGE.json and the tenant keys are never in the package: render setup
+# writes them per person, in the data folder.
+render = ["VERBS.json"]
+# The vendored OpenVoice/VITS code ships with its MIT licence texts (THIRD_PARTY_NOTICES.md).
+"render.worker.openvoice_lite" = ["LICENSE", "LICENSE-VITS"]
+
+[tool.ruff.lint]
+# Pyflakes only: unused names, imports and undefined names. `ruff check` in the repository root runs exactly this.
+select = ["F"]

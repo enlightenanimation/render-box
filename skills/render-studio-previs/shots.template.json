@@ -1,0 +1,41 @@
+{
+  "schema": "previs.shots.v1",
+  "fps": 24,
+  "resolution": [960, 540],
+  "floor_z": 0.0,
+  "origin": "SET_room back-left floor corner",
+  "scenes": {
+    "SC3": {"floor_z": 0.0, "line_of_action": [[1.2, 2.0], [3.4, 2.6]]}
+  },
+  "objects": [
+    {"name": "SET_room_floor", "kind": "box", "location": [2.5, 2.0, -0.05], "size": [5.0, 4.0, 0.1], "closed": true},
+    {"name": "PRP_piano_body", "kind": "box", "location": [1.0, 3.2, 0.5], "size": [1.5, 0.6, 1.0], "closed": true},
+    {"name": "ACT_mara_body", "kind": "proxy", "height_m": 1.62, "grounded": true,
+     "keys": [{"frame": 1201, "location": [2.6, 1.4, 0.0], "facing_deg": 110},
+              {"frame": 1296, "location": [2.4, 1.9, 0.0], "facing_deg": 100}]},
+    {"name": "ACT_mara_head", "kind": "proxy_head", "parent": "ACT_mara_body"}
+  ],
+  "shots": [
+    {
+      "id": "S04",
+      "scene": "SC3",
+      "route": "A",
+      "frame_in": 1201,
+      "frame_out": 1296,
+      "handles_frames": 0,
+      "lens": 35,
+      "move": "push_in",
+      "move_detail": "push in 1.6 m over 4 s",
+      "axis_side": "B",
+      "size": "MS",
+      "subjects": [{"body": "ACT_mara_body", "head": "ACT_mara_head"}],
+      "contacts": [["ACT_mara_body", "SET_room_floor"], ["PRP_piano_body", "SET_room_floor"],
+                   ["ACT_mara_head", "ACT_mara_body"]],
+      "camera_keys": [
+        {"frame": 1201, "location": [4.6, 0.2, 1.40], "look_at": [2.6, 1.6, 1.10], "focus_m": 2.4},
+        {"frame": 1296, "location": [3.0, 1.4, 1.40], "look_at": [2.4, 2.0, 1.10], "focus_m": 0.78}
+      ],
+      "intent": "she notices the second light resting on the keys"
+    }
+  ]
+}

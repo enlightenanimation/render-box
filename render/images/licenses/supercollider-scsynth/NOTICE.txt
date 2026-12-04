@@ -1,0 +1,18 @@
+SuperCollider 3.13.0 synthesis server, scsynth (command line only)
+
+Source: Ubuntu 24.04's package supercollider-server 1:3.13.0+repack-1ubuntu3 (universe, release pocket), installed
+with --no-install-recommends as /usr/bin/scsynth. Its copyright file is /usr/share/doc/supercollider-server/copyright.
+The complete corresponding source is Ubuntu's source package supercollider 1:3.13.0+repack-1ubuntu3
+(https://launchpad.net/ubuntu/+source/supercollider/1:3.13.0+repack-1ubuntu3); upstream, tag Version-3.13.0 of
+https://github.com/supercollider/supercollider.
+
+Licence: FLAGGED: GPL-3.0-or-later. scsynth's own sources are GPL-2.0-or-later and it is shipped linked with GPL
+libraries (libfftw3-single3, GPL-2.0-or-later; libzita-alsa-pcmi0t64 and libzita-resampler1, GPL-3.0-or-later). Its
+package depends on JACK: FLAGGED, jackd2 (its jackd server is GPL-2.0-or-later, a separate program) is installed with
+it but never started, as scsynth runs non-real-time.
+The rule in this image: scsynth is used only as a separate program, started as its own process, that reads an OSC
+score and writes a sound file. Nothing in the image loads libscsynth into another process. sclang (it brings Qt
+WebEngine) and sc3-plugins are not installed; a SynthDef can be written as a binary file without sclang.
+
+No engine operation uses it. Scripts run by sandbox.run can start it, for example
+scsynth -o 2 -N score.osc _ out.wav 48000 WAV int16

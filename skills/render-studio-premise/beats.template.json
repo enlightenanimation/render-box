@@ -1,0 +1,33 @@
+{
+  "schema": "studio.beats.v1",
+  "runtime_s": 75,
+  "structure": "kishotenketsu",
+  "hook_question": "Why does she touch one key every evening and close the lid?",
+  "beats": [
+    {"id": "b1", "part": "ki", "at_s": 0, "end_s": 12, "shots": 4, "hook": true,
+     "sentence": "Each evening Mara lifts the lid, presses one sour key and closes it.",
+     "why": "Sets the habit and the question the film answers.",
+     "seen": "dust on the lid, one finger, her hand pulling back", "heard": "one flat note, room tone, the humidifier hiss",
+     "withheld": "why she stopped playing", "carrier": "performance"},
+    {"id": "b2", "part": "sho", "at_s": 12, "end_s": 30, "shots": 5,
+     "sentence": "Day after day the note sinks further while the humidifier breathes on the strings.",
+     "why": "Shows the problem growing and plants the vent.",
+     "seen": "days passing on the window, the vent mist drifting over the strings", "heard": "the same key, flatter each day",
+     "withheld": "that the drift is deliberate", "carrier": "cut"},
+    {"id": "b3", "part": "sho", "at_s": 30, "end_s": 45, "shots": 4,
+     "sentence": "She tunes it herself, plays a scale to test it, then a phrase.",
+     "why": "Her hands start playing again without her deciding to.",
+     "seen": "tuning wrench on a pin, both hands on the keys", "heard": "a scale, then four bars of a lullaby",
+     "withheld": "who keeps undoing her work", "carrier": "performance"},
+    {"id": "b4", "part": "ten", "at_s": 45, "end_s": 55, "shots": 5, "turn": true,
+     "sentence": "A power cut stops the humidifier and the note comes back true.",
+     "why": "The one reversal: the AI has been detuning the piano so she would play.",
+     "seen": "dark room, only the amber speaker light, the vent going still", "heard": "silence over room tone, then a true note",
+     "withheld": "nothing: the cause is now visible", "carrier": "light"},
+    {"id": "b5", "part": "ketsu", "at_s": 55, "end_s": 75, "shots": 4, "answers_hook": true,
+     "sentence": "She plays the whole lullaby as the light follows each note.",
+     "why": "The change: she plays for someone, and it answers.",
+     "seen": "her hands, the amber light shifting hue with pitch, two lights resting on the keys", "heard": "the lullaby, one line: Same time tomorrow?",
+     "withheld": "", "carrier": "sound"}
+  ]
+}

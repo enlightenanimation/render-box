@@ -1,0 +1,306 @@
+{
+ "schema": "render.media.v1",
+ "why": "The only non-text files in the repository. The leak check refuses any other, and any of these whose bytes are not the ones reviewed here or that carries metadata.",
+ "files": {
+  "chain-reaction.webp": {
+   "sha256": "22fa3b63c74a542ecdf9bb829d2dc91d32a5a16b9a7ec956c5a593cb5da2757a",
+   "film": "chain-reaction",
+   "cut": "11.75 to 14.75 s, picture only",
+   "render": "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964"
+  },
+  "courtyard-portal.webp": {
+   "sha256": "5ba0daa5c1d18887f1fee4f45d9f1d7c62d5f729b4240834ad33a1e1c1b1f03f",
+   "film": "courtyard-portal",
+   "cut": "9 to 12 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6"
+  },
+  "first-render-poster.webp": {
+   "sha256": "72850b4a2f7729ae41b9a4e4b1079bd6f6b7cbb6a6888870efcb2b922545edcf",
+   "film": "first-render",
+   "cut": "the poster.typ of docs/first-render.md through typst.compile to PNG at 144 ppi, a still",
+   "render": "hosted Render Box, 3 December 2026, renders/run_1ead2fffd58d465ec06d3cc8"
+  },
+  "hero.webp": {
+   "sha256": "3d20835c7116cd76cae142f9654d91e3c337d263670e3318436ab0e665f84fef",
+   "film": ["rain", "chain-reaction", "the-iris", "smoke-and-silk", "courtyard-portal"],
+   "cut": "rain 16.5 to 17.5 s; chain-reaction 10.5 to 11.75 s; the-iris 19.5 to 20.5 s; smoke-and-silk 16.33 to 17.67 s; courtyard-portal 7.25 to 8.75 s; cropped to 1920x804 and scaled to 960x402, picture only",
+   "render": ["hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a", "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964", "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f", "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99", "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6"]
+  },
+  "hover-rally.webp": {
+   "sha256": "23ce07ed8257f0daa00ddc81ce49c9a4af827c35bf4b4101699d7e8159a8a21f",
+   "film": "hover-rally",
+   "cut": "18.8 to 21.8 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_85dc474c6550aacf220b26c2 and renders/run_dadadcf2109ac19833b3a8ea"
+  },
+  "one-day-of-tides.webp": {
+   "sha256": "41f5a94f28a9b7c8550d3394ece2dcf2733a239fac2d202bd4b119b54c8c04e3",
+   "film": "one-day-of-tides",
+   "cut": "16.9 to 19.9 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_1a747af85a04c877c1c8a739, renders/run_f965645fbf3c042099739276 and renders/run_93fbba16d7164fe8307acda7"
+  },
+  "rain-boots.webp": {
+   "sha256": "a547e86e18d4fd8b5d88f8aa55abeddd9eb01e5bcf7671c30caa54b8c347c7d1",
+   "film": "rain",
+   "cut": "15.9 to 18.9 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a"
+  },
+  "rain-cut.webp": {
+   "sha256": "8b00483c01a505f07c65e584650f6d0bfd4c06e8f46df282578c63ec1af7ca6d",
+   "film": "rain",
+   "cut": "frame 187: the frame, video.segment of \"rubber duck\" over green, video.depth",
+   "render": ["hosted Render Box, 1 December 2026, renders/run_681ce26e7d408fe1bfe0eee2", "hosted Render Box, 1 December 2026, renders/run_e336e33ac2e45019a74d157c"]
+  },
+  "rain-fill.webp": {
+   "sha256": "2bb6e0471eadc0bd50aad46b6c970aa24f0c3caf8d6e6d2b58892cbbd84d745f",
+   "film": "rain",
+   "cut": "frame 163, and image.inpaint with video.segment's mask, the reflection added to it by hand",
+   "render": "hosted Render Box, 1 December 2026, renders/run_1e494de03561e3893e793063"
+  },
+  "rain-grade.webp": {
+   "sha256": "b4d9ed31a00ec259fc7852d674481d45357c07c121e951025a96dd4df510e41a",
+   "film": "rain",
+   "cut": "frame 163, its right half through video.grade_match at strength 1 to the film's last shot, before its fade",
+   "render": "hosted Render Box, 1 December 2026, renders/run_1fd48008fdc83aaef4b166f9"
+  },
+  "rain-light.webp": {
+   "sha256": "49e545289b88f1f1741047aacdf337c3e0a8b9c2c9cccd6d6a604e7371c4b14a",
+   "film": "rain",
+   "cut": "frame 187: the frame, the light of video.relight alone, the result",
+   "render": "hosted Render Box, 1 December 2026, renders/run_5ef6d3df400f56fffd5ac56d"
+  },
+  "reel.webp": {
+   "sha256": "86bf81dd8e49a0f2a67c993010385088458be7da9c9210792268f7e5e3ea2fb4",
+   "film": ["rain", "chain-reaction", "the-iris", "smoke-and-silk", "courtyard-portal"],
+   "cut": "rain 16.5 to 17.5 s; chain-reaction 10.5 to 11.75 s; the-iris 19.5 to 20.5 s; smoke-and-silk 16.33 to 17.67 s; courtyard-portal 7.25 to 8.75 s, picture only",
+   "render": ["hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a", "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964", "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f", "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99", "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6"]
+  },
+  "seed-world.webp": {
+   "sha256": "222257c9008618595e45194f11f63abe7cb9698950d44063b913dcb045bf102a",
+   "film": "seed-world",
+   "cut": "22.4 to 25.4 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00"
+  },
+  "smoke-and-silk.webp": {
+   "sha256": "672c774643c5089284c1a1a06ea7784d2b1b22900b23b7d7a751580bc9f3e231",
+   "film": "smoke-and-silk",
+   "cut": "15 to 18 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99"
+  },
+  "sound-sheet.webp": {
+   "sha256": "04034a441167093c890250dfdd05e221eaf98b764fca052d1739b717cb8221bf",
+   "film": "chain-reaction",
+   "cut": "its audio sheet, a still: effects, ambience and music stems of the 2 December 2026 film, drawn by studio/audio_sheet.py",
+   "render": "hosted Render Box, 2 December 2026, renders/run_71d245eacbf71d284dd0d3ca"
+  },
+  "still-chain-reaction.webp": {
+   "sha256": "2376b43cdf4ea406f31c1ba2e8405a9c729f8b23c5655c17a0f530dea1f41425",
+   "film": "chain-reaction",
+   "cut": "frame 590 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964"
+  },
+  "still-courtyard-portal.webp": {
+   "sha256": "79ca78e7f274d9f69c8999b89e975acc2c30c4793187cab274664d57cee4bd43",
+   "film": "courtyard-portal",
+   "cut": "frame 316 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6"
+  },
+  "still-rain.webp": {
+   "sha256": "190a38b2f8255fd909acaa0ea48f8dab39edefe97cbf81f4d7cc47e13a2c9848",
+   "film": "rain",
+   "cut": "frame 127 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a"
+  },
+  "still-smoke-and-silk.webp": {
+   "sha256": "aeb7c8be63ccbce5bcc6b993d83245711af6774df0a815fe33a1191fb82ce030",
+   "film": "smoke-and-silk",
+   "cut": "frame 415 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99"
+  },
+  "still-storm-front.webp": {
+   "sha256": "ef851c88b17e10dedbb64cd52f40cd97ec0a714c3a406ec3d76152a8a04bd152",
+   "film": "storm-front",
+   "cut": "frame 562 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"
+  },
+  "still-the-iris.webp": {
+   "sha256": "bfd3ea528f8c132f3ea9f01a44a83609a7929ef1495cfbe70f30451023d0f8cd",
+   "film": "the-iris",
+   "cut": "frame 575 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f"
+  },
+  "still-hover-rally.webp": {
+   "sha256": "a975fd535434001d15964004f7c816f6fbed320fc61ac5db2334565dab1911bd",
+   "film": "hover-rally",
+   "cut": "frame 465 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_85dc474c6550aacf220b26c2 and renders/run_dadadcf2109ac19833b3a8ea"
+  },
+  "still-one-day-of-tides.webp": {
+   "sha256": "6209d8d25a9aed7560e1cd7b07f35596cab62f1f31cfa1d4af5d9306993d105a",
+   "film": "one-day-of-tides",
+   "cut": "frame 436 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_1a747af85a04c877c1c8a739, renders/run_f965645fbf3c042099739276 and renders/run_93fbba16d7164fe8307acda7"
+  },
+  "still-seed-world.webp": {
+   "sha256": "fcfa73f7fcbaf12405d41de9228d7026763466cb701ad5e87764ac777280b760",
+   "film": "seed-world",
+   "cut": "frame 600 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00"
+  },
+  "still-the-last-train.webp": {
+   "sha256": "5f3a4953672c710ddba375f737233b61239dedd8118eb4742c1f335d50d4d4d9",
+   "film": "the-last-train",
+   "cut": "frame 330 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e"
+  },
+  "still-weather-in-a-jar.webp": {
+   "sha256": "2fce06220a8b208821419466bec008c328f4f487df34f8aeb20dd7d88291653c",
+   "film": "weather-in-a-jar",
+   "cut": "frame 553 of the delivered film, 1920x1080, a still",
+   "render": "hosted Render Box, 2 December 2026, renders/run_5884e9e062530336ff377ff6 and renders/run_e5bce162fc90607231bce432"
+  },
+  "storm-front.webp": {
+   "sha256": "1cd9981481a6934c6c3d5b022f66d38591579094f761c4893cc6c2a93f7f402b",
+   "film": "storm-front",
+   "cut": "11.8 to 14.8 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"
+  },
+  "the-iris.webp": {
+   "sha256": "d45df6ff273c9608e8257d28d7f132f03f9c760e5e7e0497006fa43cede5bb14",
+   "film": "the-iris",
+   "cut": "16.6 to 19.6 s, picture only",
+   "render": "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f"
+  },
+  "the-last-train.webp": {
+   "sha256": "40418fe507b3a7806a834450b5f66a819ce0cbe0a7be08ae4a9a3c6c29f43bd2",
+   "film": "the-last-train",
+   "cut": "12.6 to 15.6 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e"
+  },
+  "weather-in-a-jar.webp": {
+   "sha256": "d60f0c246d1a31dfa5a1c1581b1eabb3abd863a0bd63768840e44b7117687b90",
+   "film": "weather-in-a-jar",
+   "cut": "19 to 22 s, picture only",
+   "render": "hosted Render Box, 2 December 2026, renders/run_5884e9e062530336ff377ff6 and renders/run_e5bce162fc90607231bce432"
+  },
+  "first-render-engine-up.webp": {
+   "sha256": "45815bb833e79e84559bc0c39a98c7eee1699d49f522e5108d52c322e8a5f9c1",
+   "film": "first-render",
+   "cut": "the two terminals of Install and Connect, text as printed: render serve's start (its six lines that name local folders left out, and marked so), then the answers of /health and /render/ops, typst.compile available marked",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "first-render-receipt.webp": {
+   "sha256": "54256f4bfcc78d4451cba6df5818fd7f5827a9d3ea9e6fbed3a6a9d26af0e49e",
+   "film": "first-render",
+   "cut": "the poster call's receipt and the check's answer, text as printed, the PNG's size and SHA-256 marked",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "first-render-versions.webp": {
+   "sha256": "8f672dc2ca1a9ad90655f44035b4ea6ad6c76ece2e7cfb7af8009ef07daaa3e8",
+   "film": "first-render",
+   "cut": "poster.typ at world version 0 and at version 1 (headline Hello again), each through typst.compile to PNG at 144 ppi, side by side",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026"
+  },
+  "ml-detect.webp": {
+   "sha256": "e721b6dec0cb0a690438f3412697e0596fd63a4d85f3c19c096e3591bb2c9ca7",
+   "film": "rain",
+   "cut": "frame 408 (17 s) of the delivered film, and image.detect's annotated frame for \"a rubber duck\" and \"yellow rubber boots\", side by side; labels drawn in DejaVu Sans, the scores from its detections.json",
+   "render": [
+    "hosted Render Box, 4 December 2026, renders/run_65c452cfd2306fe64e57ba33",
+    "hosted Render Box, 4 December 2026, renders/run_b9d0c537b699446fdec6e081"
+   ]
+  },
+  "ml-track.webp": {
+   "sha256": "1d006e921213f5f22515a38a0d07661dfe2fcfe234234e8c733e701e842f8dc0",
+   "film": "rain",
+   "cut": "frames 9, 25 and 41 of a 2 s clip from 8.42 s (film frames 202 to 249), and each through video.segment's matte for \"a rubber duck\" over a checkerboard",
+   "render": [
+    "hosted Render Box, 4 December 2026, renders/run_b4a2e780f806edda567c3d1d",
+    "hosted Render Box, 4 December 2026, renders/run_1e44020f4da447eaa7589b5d"
+   ]
+  },
+  "ml-interpolate.webp": {
+   "sha256": "ff3ae7de62aa30fe771388937cc47d0abe0451ded99efdfa13de32cf2dc2349c",
+   "film": "rain",
+   "cut": "film frames 174 and 175 (7.25 and 7.29 s) and the frame video.interpolate made between them, cropped to the duck's head; the eye circled, guides at its place in frame 174",
+   "render": [
+    "hosted Render Box, 4 December 2026, renders/run_b4a2e780f806edda567c3d1d",
+    "hosted Render Box, 4 December 2026, renders/run_1223c0a7f2cffbfd5f87f85c"
+   ]
+  },
+  "ml-upscale.webp": {
+   "sha256": "bf66e067d6a43c4a90ee80e80206159fa86c85e00984f8dbee94b6d374803851",
+   "film": "rain",
+   "cut": "film frame 435 (18.13 s) from a 640x360 copy, enlarged 3x by bicubic scaling, beside the same frame through video.upscale to 1920x1080, both cropped to the duck",
+   "render": [
+    "hosted Render Box, 4 December 2026, renders/run_b4a2e780f806edda567c3d1d",
+    "hosted Render Box, 4 December 2026, renders/run_0e8a6e933430cbd535329c94"
+   ]
+  },
+  "ml-speech.webp": {
+   "sha256": "27506c3172ba08039d6042c748af8d7322c28e210afe4fe883f0086bd70145e6",
+   "film": "ml-models",
+   "cut": "audio.speak's take of one line (voice serena, seed 7, 6.96 s) as a waveform, and audio.transcribe's words placed at their start times",
+   "render": [
+    "hosted Render Box, 4 December 2026, renders/run_c027044570e0d626b3635a33",
+    "hosted Render Box, 4 December 2026, renders/run_ee79aecca4f6c6b8a2a9dcd0"
+   ]
+  },
+  "ml-clean.webp": {
+   "sha256": "b321fdbe087084dd1de9428d328a6e6caeeb0af2dd855911d6553018b3f70b0d",
+   "film": "rain",
+   "cut": "spectrograms, 0 to 12 kHz: audio.speak's take with the film's sound from 9 s mixed under it at 0.45 (mixed on a Mac with FFmpeg), and audio.clean's result; loudness from its report.json",
+   "render": [
+    "hosted Render Box, 4 December 2026, renders/run_c027044570e0d626b3635a33",
+    "hosted Render Box, 4 December 2026, renders/run_3988cb06603b9e7ad4d0310d"
+   ]
+  },
+  "agents-connect.webp": {
+   "sha256": "d9eae56aa01570f4aae89945e2c5dd70b32d924fc6b2d79794ce9da64a0f8421",
+   "film": "agents",
+   "cut": "the page's Claude Code and Codex commands and their list commands, text as printed (Claude Code redacts the header itself); run with scratch config folders, the key passed from the environment; one line naming the config file left out, and marked so",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, with Claude Code 2.1.280 and codex-cli 0.160.0, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "agents-tools.webp": {
+   "sha256": "1500a3199e6a35977eef214c5383bfd6d1e40e9068c7020addc58f46fc471c7a",
+   "film": "agents",
+   "cut": "the command (its prompt and allowed tools shortened, marked ...) and, from its first stream-json event, the MCP server's name and status and the 31 tools it gave",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, with Claude Code 2.1.280, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "agents-call.webp": {
+   "sha256": "2c1e504529a8134b0fcfd2a5e4dabcfb6abf1c6e916f8a4a05ae9ed3ce4277fc",
+   "film": "agents",
+   "cut": "call_start and call_wait as JSON-RPC tools/call to /render/mcp, and shasum of the downloaded PNG, text as printed; long arguments shortened with ..., state, size and SHA-256 marked",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "agents-versions.webp": {
+   "sha256": "cd2169778bd3fc370bebeb5d2aba3fa8a72c8b00211148b976c534f33ad1b970",
+   "film": "agents",
+   "cut": "world_change and world_history as JSON-RPC tools/call to /render/mcp, text as printed; the written file shortened to [...], the new version and the head marked",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "self-hosting-how.webp": {
+   "sha256": "df8b1a3dccb4e140d1c4cd5d6355723e65353f11a79eb080df652287d2e23060",
+   "film": "self-hosting",
+   "cut": "a diagram of one call: your agent, the engine's one door, its workers, the data folder, and the signed link back; drawn by hand in DejaVu Sans on a solid background, replacing the page's Mermaid chart",
+   "render": "drawn with Pillow on a Mac, 4 December 2026, from the page's own description of how a call moves"
+  },
+  "self-hosting-proxy.webp": {
+   "sha256": "7385b73c0db4f21e92b8dc8b3f649673b772e67810d120021088b5b4f3302cf6",
+   "film": "self-hosting",
+   "cut": "a diagram of a team setup: agents over HTTPS to a TLS proxy, the proxy to the engine on 127.0.0.1:8080, and the workers' own traffic back through RENDER_PUBLIC_URL; drawn by hand in DejaVu Sans on a solid background",
+   "render": "drawn with Pillow on a Mac, 4 December 2026, from the page's proxy section and the table of what the proxy must allow"
+  },
+  "self-hosting-health.webp": {
+   "sha256": "72fb83a6590ed3b86f696f5b9b8bc866812ce1c5ed2936dfb82f159fd3eb44ab",
+   "film": "self-hosting",
+   "cut": "the engine's /health host block, six fields, text as printed; the long note wrapped as a terminal wraps it; the isolation and one trusted team marked",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "self-hosting-ops.webp": {
+   "sha256": "ce3a6c8f37b6be0ec8c7d502a459d48434cd0e867e44daa3460f94d7a39b4f62",
+   "film": "self-hosting",
+   "cut": "render ops list counted, and each reason an op is unavailable with how many ops it holds back, text as printed; long lines wrapped as a terminal wraps them",
+   "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  }
+ }
+}

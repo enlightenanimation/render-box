@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# The ML set of the hosted image: what worker/ml_media.py runs on (audio.speak, video.lip_sync, video.grade_match,
+# video.relight, video.interpolate, video.upscale), and a GPU build of PyTorch for the ML interpreter of render_cpu.sh.
+#
+#   sudo bash render_ml.sh <folder with requirements.txt and models.txt>
+#
+# Runs once, as root, on a machine render_cpu.sh has finished on (Ubuntu 24.04, x86-64, network open), and needs no GPU.
+# Every package is installed by its locked hash and every weight is checked by bytes and sha256 before it is kept.
+# PyTorch's GPU wheels bring NVIDIA's CUDA runtime and cuDNN under NVIDIA's own licences, so this set is for the hosted
+# image only; the open image does not carry it. The NVIDIA driver is not part of it.
+set -euo pipefail
+
+SET="${1:?the folder with requirements.txt and models.txt}"
+MLG=/opt/tools/mlg
+MODELS=/opt/tools/models
+SEEDVR2_REVISION=f7362118d67db1045f4374428a0f5c814c7d0b7a   # numz/ComfyUI-SeedVR2_VideoUpscaler, Apache-2.0
+SEEDVR2_SHA256=4539bb100acdab465d628285b6dec59a7c432b5e364145176c03564029c39bdd
+TORCH=2.14.1+cu130
+
+ml_fail() { echo "FAIL $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || ml_fail "run as root"
+[ -x /opt/tools/ml/bin/python ] || ml_fail "render_cpu.sh has not run here"
+UV="$(command -v uv || true)"
+for c in /usr/local/bin/uv /root/.local/bin/uv; do [ -n "$UV" ] || { [ -x "$c" ] && UV="$c"; }; done
+[ -n "$UV" ] || ml_fail "uv is not here"
+export UV_CACHE_DIR=/var/tmp/uv-ml UV_LINK_MODE=hardlink UV_NO_PROGRESS=1
+INDEX=(--index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match)
+
+echo "== the ML set's interpreter"
+"$UV" venv --python /opt/tools/ml/bin/python "$MLG"
+"$UV" pip install --python "$MLG/bin/python" "${INDEX[@]}" --no-deps --require-hashes -r "$SET/requirements.txt"
+
+echo "== GPU PyTorch for the ML interpreter (image.segment, video.segment and the rest keep their code)"
+awk '/^[a-z0-9]/ { keep = ($0 ~ /^(torch|torchvision|triton|cuda-bindings|cuda-pathfinder|cuda-toolkit|nvidia-[a-z0-9-]+)==/) } keep' \
+  "$SET/requirements.txt" > /var/tmp/torch-gpu.txt
+"$UV" pip install --python /opt/tools/ml/bin/python "${INDEX[@]}" --no-deps --require-hashes -r /var/tmp/torch-gpu.txt
+for py in "$MLG/bin/python" /opt/tools/ml/bin/python; do
+  [ "$("$py" -c 'import torch; print(torch.__version__)')" = "$TORCH" ] || ml_fail "$py's torch is not $TORCH"
+  "$py" -c 'import torch, torchvision; assert torch.version.cuda and torch.backends.cudnn.version()'
+done
+
+echo "== the weights"
+while read -r folder file bytes sha licence url; do
+  case "$folder" in ''|'#'*) continue ;; esac
+  target="$MODELS/$folder/$file"
+  mkdir -p "$(dirname "$target")"
+  curl -fsSL --retry 5 --retry-all-errors -o "$target" "$url"
+  [ "$(stat -c %s "$target")" = "$bytes" ] || ml_fail "$folder/$file is not $bytes bytes"
+  echo "$sha  $target" | sha256sum -c --strict --quiet - || ml_fail "$folder/$file is not the pinned sha256"
+done < "$SET/models.txt"
+[ -s "$MODELS/face_landmarker.task" ] || ml_fail "render_cpu.sh left no face landmarker model"
+
+echo "== SeedVR2's code"
+curl -fsSL --retry 5 --retry-all-errors -o /var/tmp/seedvr2.tgz \
+  "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/archive/$SEEDVR2_REVISION.tar.gz"
+echo "$SEEDVR2_SHA256  /var/tmp/seedvr2.tgz" | sha256sum -c --strict --quiet - || ml_fail "SeedVR2's code is not the pinned archive"
+mkdir -p /opt/tools/seedvr2
+tar xzf /var/tmp/seedvr2.tgz --strip-components 1 -C /opt/tools/seedvr2
+[ -s /opt/tools/seedvr2/inference_cli.py ] && [ -s /opt/tools/seedvr2/LICENSE ] || ml_fail "SeedVR2's code is incomplete"
+
+echo "== the set's own check, on CPU"
+work="$(mktemp -d)"; mkdir -p "$work/out"; cd "$work"
+/usr/bin/ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=320x180:rate=24:duration=0.5 -c:v libx264 -pix_fmt yuv420p clip.mp4
+/usr/bin/ffmpeg -nostdin -v error -f lavfi -i smptebars=size=320x180 -frames:v 1 ref.png
+TOOLS='"tools":{"ffmpeg":"/usr/bin/ffmpeg","ffprobe":"/usr/bin/ffprobe","models":"/opt/tools/models","seedvr2":"/opt/tools/seedvr2"},"codec":"h264","room":8'
+echo '{"lines":[{"text":"The kettle is on."}]}' > script.json
+check() {
+  rm -rf out; mkdir out
+  "$MLG/bin/python" -I /opt/render/render/worker/ml_media.py "$1" "{\"params\":$2,$TOOLS}" || ml_fail "the ML set's $1 did not run"
+  [ -s out/report.json ] || ml_fail "the ML set's $1 wrote no report"
+}
+check grade_match '{"video":"clip.mp4","reference":"ref.png"}'
+check relight '{"video":"clip.mp4"}'
+check interpolate '{"video":"clip.mp4","max_frames":3}'
+check speak '{"script":"script.json"}'
+"$MLG/bin/python" -c 'from diffusers import AutoencoderKL, UNet2DConditionModel; from transformers import WhisperModel; import mediapipe, librosa, peft, omegaconf, rotary_embedding_torch'
+cd /; rm -rf "$work"
+
+python3 - "$SET" "$TORCH" "$SEEDVR2_REVISION" <<'PY'
+import json, subprocess, sys
+folder, torch, seedvr2 = sys.argv[1:4]
+rows = [line.split() for line in open(folder + "/models.txt") if line.strip() and not line.startswith("#")]
+packages = [line.split(" ")[0] for line in open(folder + "/requirements.txt") if line[:1].isalnum()]
+used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
+json.dump({"torch": torch, "packages": packages, "seedvr2": seedvr2, "disk_used_mib": used, "weights": [
+    {"name": f"{d}/{f}", "bytes": int(n), "sha256": s, "licence": l, "url": u} for d, f, n, s, l, u in rows]},
+    open("/opt/render/ML.json", "w"), indent=1)
+print(json.dumps({"ml_weights": len(rows), "ml_bytes": sum(int(r[2]) for r in rows), "disk_used_mib": used}))
+PY
+rm -rf /var/tmp/uv-ml /var/tmp/torch-gpu.txt /var/tmp/seedvr2.tgz

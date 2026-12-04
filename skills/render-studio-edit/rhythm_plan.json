@@ -1,0 +1,15 @@
+{
+  "schema": "edit.rhythm_plan (this skill's own format)",
+  "fps": 24,
+  "target_runtime_s": 75.0,
+  "story_frames": 1680,
+  "median_target_frames": 72,
+  "turn_shot": "S14",
+  "silences": [{"from_s": 41.0, "to_s": 43.5, "why": "power cut before the reveal; room tone stays"}],
+  "shots": [
+    {"shot": "S01", "beat": "b1", "emotion": "calm routine", "frames": [72, 96], "carrier": "light", "sync": "none"},
+    {"shot": "S02", "beat": "b1", "emotion": "calm routine", "frames": [48, 72], "carrier": "performance", "sync": "soft"},
+    {"shot": "S14", "beat": "b6", "emotion": "she hears it", "frames": [144, 192], "carrier": "sound", "sync": "hard", "hero_cut": true}
+  ],
+  "notes": "One row per storyboard shot, in script order. frames is the planned [min, max] length. hero_cut marks the one or two cuts allowed to land exactly on a beat. dropped: true removes a shot on purpose."
+}

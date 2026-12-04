@@ -1,0 +1,77 @@
+---
+name: render-box-3d-assets
+description: Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE with mvs-texturing for models built from photos). Load it when a person gives you an OBJ, glTF, GLB or USD file to convert, make smaller or check, or asks for a model made from photographs.
+---
+
+# 3D assets on Render Box
+
+Read `render-box` first for the call flow. These tools handle model files; they never draw a shot. A model becomes
+picture through `render-box-blender`: send the uncompressed `out/model.glb` (never `out/packed.glb`) and import it in the script with `bpy.ops.import_scene.gltf` (not run here). A `web.capture` page cannot load a GLB, because no GLTFLoader is vendored. And frames are film, not slides: no label, panel or
+caption goes on a frame. No op of its own: every tool here runs inside `sandbox.run` with a `bash` entry, on the **open
+image only**. They come from the image's second tool group, and `docs/ml-models.md` says both open images were built with that
+group (28 November 2026) and each tool's check passed; those checks ran one small task per tool, so the commands below were not run as written. Probe first: `ls /opt/tools/bin /usr/bin/assimp /opt/tools/gfx/bin/python`.
+
+## Where the tools are
+
+| Tool | Where and how | Does |
+| --- | --- | --- |
+| assimp | `assimp export in out -f<format>` (`glb2`, `obj`, `collada` were checked), `assimp info file` | read and write many formats; `info` prints face counts |
+| trimesh | `/opt/tools/gfx/bin/python`, `trimesh.load(path, force="mesh")`, `mesh.export(file_type="glb")` | read a mesh into numpy and measure or edit it |
+| glTF Transform | `gltf-transform inspect`, `validate`, `meshopt`, `draco` (all four checked by the image build) | inspect and compress glTF; validation uses gltf-validator, compression uses meshoptimizer and draco3dgltf, which sit inside its npm tree |
+| gltfpack | `gltfpack -i in.glb -o out.glb -cc` | meshopt-compress and re-pack a glTF (WASM build: no KTX2 texture compression) |
+| usd-core | `/opt/tools/gfx/bin/python`, `from pxr import Usd, UsdGeom, UsdUtils` | author and read `.usda`, `.usdc`, `.usdz` (no `usdcat`, no `usdview`) |
+| kiln | `kiln build file.kx.js --out out` | build GLB models and preview PNGs from a script, no Blender |
+| MVE, mvs-texturing | `makescene`, `sfmrecon`, `dmrecon`, `scene2pset`, `fssrecon`, `meshclean`, `texrecon` on PATH | photographs to a textured mesh (structure from motion, SIFT only) |
+
+MVE and `texrecon` link libtbb12, which the image carries.
+
+## Fast paths
+
+1. **Convert and check** (the recipe, [`recipe.sh`](recipe.sh)): `sandbox.run {runtime: "bash", entry: "recipe.sh",
+   argv: ["model.obj"]}` with inputs `recipe.sh` and `model.obj` (plus any `.mtl` and textures the OBJ names).
+   It writes `out/model.glb`, `out/packed.glb`, `out/validate.txt` and `out/faces.txt`.
+2. **Shrink for the web or a page**: `gltfpack -i model.glb -o out/packed.glb -cc`, then `gltf-transform validate
+   out/packed.glb`. The packed file uses `EXT_meshopt_compression`; a loader without that extension cannot read it, and quantisation may defeat an importer: it is not an input for Blender.
+   Use `gltf-transform draco` instead when the consumer lacks meshopt.
+3. **Make a model from a script**: copy `/opt/tools/kiln/examples/basics.kx.js`, edit it, run `kiln build
+   basics.kx.js --out out`. Models land in `out/models/*.glb`, previews in `out/_preview/*.png`. Its own `SKILL.md`
+   and `reference.md` are in `/opt/tools/kiln/`: read them for the script format before you write one.
+4. **From photographs** (about 12 or more views of one still subject, 640 by 480 or larger, overlapping, textured
+   surfaces): `makescene -i -c <focal>,0,0,0.5,0.5,1 images scene`, `sfmrecon --intrinsics-from-views scene`,
+   `dmrecon -s1 scene`, `scene2pset -F1 scene pset.ply`, `fssrecon pset.ply surface.ply`, `meshclean -t2 -c200
+   --delete-scale --delete-conf surface.ply clean.ply`, `texrecon scene::undistorted clean.ply textured`. `<focal>` is
+   the focal length in pixels over the longer image side. The image build ran this chain on 12 synthetic views and
+   needed 10 or more registered; the cost it measured was 8 CPU seconds per input view on amd64.
+
+## Mistakes people make
+
+- **Trusting a convert because the file exists.** Run `gltf-transform validate` on the output and read it; an empty
+  or broken GLB still has a size. Count faces before and after (`assimp info`, or `len(mesh.faces)` in trimesh): a
+  count that goes down lost geometry; one that goes up is explained only by triangulated quads or polygons, so say which.
+- **Losing the textures.** An OBJ names its `.mtl` and images by relative path: send all of them as inputs under the
+  same names, or the GLB comes out untextured.
+- **Packing twice.** `gltfpack` output is already compressed; do not run `gltf-transform meshopt` on it again.
+- **Feeding photographs of people or moving subjects to MVE.** It needs a still subject and overlapping views;
+  fewer than 10 registered views means stop and shoot again, not tune.
+
+## Prove it
+
+- `gltf-transform validate` prints no error for the final file, and `out/validate.txt` is in the result.
+- Face count in and out are both written down, with the reason when they differ.
+- For a USD file, reopen it with `Usd.Stage.Open` and count prims; reopen `.usdz` too.
+- For a photo model, report the registered view count (`meta.ini` files in `scene/views/*` with a focal length) and
+  the face count of `clean.ply`, and look at a render of it from `render-box-blender` before you call it done.
+- Numbers the repository states: assimp 0.103 CPU seconds a conversion, gltfpack 0.0677 a file, usd-core 0.789 per
+  1000 animated prims, kiln 0.437 a model (amd64).
+
+## Cannot do
+
+No mesh from one picture, no rigging or animation retargeting, no KTX2 textures (gltfpack's WASM build, and the
+KTX library was left out of the image), no video of the model (that is Blender or three.js). `assimp` has had parser
+bugs on hostile files: it runs only inside the sandbox, on files you were given, and never on a path outside the call.
+
+## Do not
+
+- Do not run a long chain in separate calls. Put it in one `bash` script and one call.
+- Do not claim a model is "clean" or "optimised" without the validate output and the two face counts.
+- Do not use `kiln render`: it needs Blender fetched at first use, so use `render-box-blender`.

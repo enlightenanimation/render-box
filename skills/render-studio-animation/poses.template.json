@@ -1,0 +1,26 @@
+{
+ "schema": "anim.poses.v1",
+ "shot": "s14",
+ "fps": 24,
+ "duration_frames": 72,
+ "seed": 1914,
+ "verb": "hopes, then asks",
+ "character": "ai",
+ "poses": [
+  {"frame": 1, "name": "idle_low", "hold": 7, "ease": "out"},
+  {"frame": 8, "name": "counter_tilt", "hold": 0, "ease": "in_out", "anticipates": 12, "note": "4 frames back, 4 degrees"},
+  {"frame": 12, "name": "look_up", "hold": 4, "ease": "in_out", "eyes_lead_frames": 3},
+  {"frame": 18, "name": "lean_in_speak", "hold": 40, "ease": "in_out", "moving_hold_mm": 3},
+  {"frame": 60, "name": "settle", "hold": 12, "ease": "in", "overshoot": 0.12, "settle_frames": 7}
+ ],
+ "holds": [[60, 72]],
+ "contacts": {},
+ "face": {
+  "preset": "hopeful",
+  "line": "L07",
+  "line_start_frame": 18,
+  "blinks": [[62, 66]],
+  "saccades_s": [0.5, 2.0]
+ },
+ "end_frame_check": "the last pose's frame + hold must equal duration_frames"
+}

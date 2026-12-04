@@ -1,0 +1,25 @@
+RF-DETR Small (detection) and RF-DETR Seg Small (segmentation) checkpoints
+
+Files, unmodified, in /opt/tools/models/rf-detr/, from Roboflow's bucket at the URLs that
+rfdetr/assets/model_weights.py names at rfdetr 1.12.1, saved under the asset names rfdetr checks:
+- rf-detr-small.pth, 386045550 bytes, md5 fb37061c1af7bace359c91b723a8d5c1, sha256
+  d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33, from
+  https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth
+- rf-detr-seg-small.pt, 135042342 bytes, md5 0a2a3006381d0c42853907e700eadd08, sha256
+  6de3da31b2572cac214a1c76cce4a92a13966d56390ac2b3a3de9a8dc2b2bca3, from
+  https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth
+Roboflow publishes the md5 (in rfdetr and in the bucket's headers); the sha256 was measured on the 2026-11-27 amd64
+and arm64 runs (the same on both) and is what the build checks.
+
+Licence: Apache-2.0. The licence table of the rf-detr README at 1.12.1 puts RF-DETR Nano, Small, Medium and Large
+detection and every RF-DETR-Seg size under Apache 2.0; the Atto, Femto, Pico, XL, 2XL and NAS models are under
+Roboflow's PML 1.0 and are not in the image (rfdetr[plus] is never installed, and the build checks that rfdetr_plus
+does not import). The rfdetr package itself is Apache-2.0. LICENSE-APACHE beside this file is the Apache License 2.0
+text.
+
+Open: no statement covers the training data's terms for the weights (the detection checkpoint's asset path names
+COCO).
+
+No engine operation uses them. They are available to scripts run by sandbox.run, with the ml venv's rfdetr 1.12.1:
+RFDETRSmall(pretrain_weights="/opt/tools/models/rf-detr/rf-detr-small.pth") and
+RFDETRSegSmall(pretrain_weights="/opt/tools/models/rf-detr/rf-detr-seg-small.pt").

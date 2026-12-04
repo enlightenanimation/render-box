@@ -1,0 +1,4888 @@
+"""The render dispatcher: one ``render.call.v2`` from accept to a settled ``render.result.v2``, and one session from
+open to close.
+
+The engine's HTTP face (``service.py``) hands a validated ``RenderCall`` and its ``Tenant`` to ``submit`` and reads the
+answer back through ``view``, ``wait`` and ``cancel``. Everything between is here: the idempotency index, admission,
+the warm-worker choice, minting the worker's call (input links and output slots, never before dispatch), the tier's
+submit and poll, reading ``result.json`` from staging, settling the record, the retention rule. The dispatcher decides
+nothing about the op: the op table is the routing and the worker's contract; the tier runs the worker; staging holds
+the bytes. Each call carries its own links. The caller decides where to file the outputs.
+
+Public API:
+
+- ``Dispatcher(tiers, staging, ledger, ops, *, tenants, images, max_workers=MACHINES, reserved=None, clock,
+  poll_interval_s, library=None, worlds=None, carries=image_carries_of)``: ``ops`` is the host's op table
+  (``ops.build_table`` of the packs it names); ``carries(image name)`` is what that image carries (the hosted images'
+  MANIFEST.json rows by default; a local engine's own ``IMAGE.json``), read wherever a call's command is built; ``reserved`` is the host's ``() -> {priority: units}``, how many units each priority keeps from lower ones
+  right now (none reserves nothing); ``submit(tenant, call) -> call_id`` (a new or reattached call;
+  ``IDEMPOTENCY_CONFLICT`` for a changed body under a known key; a call with no unit free waits in line, ``queued``; ``CapacityRefusal`` for a
+  GPU call with no free node or a tenant at its cap), ``can_start(tenant, priority,
+  op)``, ``free(priority)`` (the units a call of that priority could take now), ``prepare_worker(tenant, op, tag,
+  image_id)`` (a ``tree`` op's warm worker made ahead of the call, while
+  its caller mints the call's links), ``record(call_id)``, ``await view(call_id)`` (the record with fresh output links), ``await wait(call_id,
+  seconds)`` (capped at 180), ``await cancel(call_id)`` (returns the record at once; idempotent; a settled call's held
+  worker is deleted now),
+  ``owner(call_id)`` and ``session_owner(session_id)`` (the ``(tenant, scope)`` it belongs to: the scope it was made
+  in, ``upload_scope``, a session call's its session's, frozen on the call when it is accepted and kept on its ledger
+  row, so it outlives the session; a row whose scope cannot be read is not restored and found in no scope), ``await cancel_tag(tenant, scope, tag)``, ``list(tenant,
+  scope, tag, open_only)``, ``accepted(tenant, scope, key)`` and
+  ``accepted_session(tenant, scope, key)`` (the request a key already names in that scope, or None: idempotency keys
+  are kept per tenant and scope, so a key reused in another scope names nothing), ``open_session(tenant, request)``,
+  ``session_call(tenant, session_id, call)``, ``await close_session(session_id)``, ``session(session_id)``,
+  ``sessions(tenant, scope, tag)``, ``await drop_idle(tenant, tag)`` (delete the idle warm workers for the tag),
+  ``resume()`` (fold the ledger after a restart; on the loop), ``load()`` (``/health``'s capacity fields).
+- ``CapacityRefusal(code, message, *, retry_after_s, running, capacity)``: the 503 of ``RENDER_CAPACITY_FULL`` (a
+  GPU call or GPU session open, ``can_start``) and ``RENDER_TENANT_BUSY``; the route answers it with ``Retry-After``.
+- ``Ledger(directory, kinds, *, scrub, clock)``: the engine's append-only ``receipts.jsonl`` discipline (one JSON row
+  per line, ``at`` stamped, fsynced before anything acts on it) for the kinds it is given (``{kind: the field naming its
+  record}``); ``append(row)`` and ``append_many(rows)`` (one fsync); ``load()`` folds them by that field, last row's
+  fields winning; ``compact(keep)`` rewrites the file atomically with one folded row for each kept record of the kinds
+  ``keep`` names, dropping their other records, and every other row unchanged. The engine's kinds are
+  ``ENGINE_KINDS``: ``render_call``, ``worker``, ``batch_job``, ``render_session``.
+
+Retention. A terminal call (with its items), a closed session, and a deleted worker or job are kept ``RETAIN_S`` (two
+days: the day its staging outputs live, and a day's margin for a caller to read its answer or repeat its key) after
+they ended, and then forgotten: ``resume`` drops them and compacts the ledger, and a running engine drops them from
+memory hourly. A key repeated after that is a new call. Memory, the ledger and every scan of them are therefore bounded
+by the work of the last two days.
+
+Admission. ``max_workers`` caps the number of worker units the dispatcher can grant. A call can hold one or
+more units depending on its items and the operation's seats per worker. A session holds a unit for its lifetime.
+The tier may report fewer units than the configured cap. The GPU tier accounts for its allocated nodes separately.
+The host supplies a priority reserve through ``reserved()``. The dispatcher reads it before each admission and
+preserves unused higher-priority reserves. A tenant's ``max_running`` caps its units, sessions and queued calls.
+
+The line. An ACA call, plain or with items, that cannot have a unit now is accepted with none: it stays
+``queued`` and waits in the engine's line, and its record's ``waiting`` says so in plain words
+(``RENDER_MACHINES_BUSY``, how many jobs are ahead of it, ``ahead``). It starts the moment it is the first in line that
+a unit can be granted to. The line is ordered by priority, highest first; then the call whose tenant and scope
+(``_scope``) hold the fewest units now; then the call that itself holds the fewest units; then arrival. So a queued call
+of a workspace whose batch holds machines takes the next freed one before that batch takes another. A running call with
+items waiting for another unit stands in the same order, so a burst never takes every freed unit ahead of a call that
+has none. A plain shared call in line takes a seat that frees on its scope's busy machine at once (``_line_seat``, no
+unit of its own, as at its submit). Fair share: while a call of another tenant and scope that could take a unit (its
+tenant under its ``max_running``) waits in line, no tenant and scope takes a unit that would make it hold more than its
+priority's machines less one (``MACHINES`` - 1 when nothing is reserved), and a call with items that already holds more
+gives one back as an item ends (a shared call drains one machine, ``_share_machines``), so one workspace's burst or
+bench leaves a machine for another waiting call. When a call of the same tenant and scope waits without a unit
+at the same or higher priority, a batch holding more than one unit gives one back as an item ends (``_yields``).
+It keeps at least one and can take more in normal queue order once the newcomer runs. While a reserve is held a ``low`` batch may give a
+unit back to a queued call of its own workspace that the reserve then keeps from starting: the freed machine waits
+for the higher priority, which is what the reserve is for, and that call's ``waiting`` says its own batch gives it a
+machine.
+The express rule. A call whose finished items (succeeded or failed, worker start to finish) average more than ``EXPRESS_PIECE_S``
+(120 s) is long; with none finished it is not (each run on one clock, the worker's start and finish when it
+reported both; a failed item that never ran counts near zero; GPU calls are never long). A long call takes a unit through the line only when at least one
+machine of the pool its priority may use (``C`` less the higher priorities' unused reserves, less every unit held)
+stays free after it (``_express_holds``), except that a long call holding no unit may always take one, so every
+batch progresses. As a long call's piece ends while no machine of its pool is free, it gives that unit back
+(``_yields``) and keeps at least one. It never takes a machine from a running piece, and plain calls and calls not
+known to be long may take the last machine. A long batch may take its first machine when only one unit is
+available to its priority. The rule is off at ``EXPRESS_BELOW`` (6) machines or more. A held-back long batch
+reports the reason in ``waiting`` only while exactly one machine of its pool is free
+(``_express_waits``), and it still stands in the line, so others' ``ahead`` counts it. Every unit or seat the line gives wakes everyone waiting on room. A queued call is cancelled at once; its ledger row is written at accept, so a restart puts it back in line with
+its place (its arrival and ``line.since``) and never starts it twice; ``wait`` and ``view`` return it with its
+``waiting``; a repeat of its key is answered before admission and returns it. A call still in line ``LINE_MAX_S`` (one
+hour, in ``protocol``, so callers sign links that outlive it) after it was accepted settles failed
+``RENDER_CAPACITY_FULL``. A session's new host waits in the same line (Hosts and slots). Only these are still refused
+with a retry time and never queued: a GPU call or GPU session open (no free node), ``RENDER_TENANT_BUSY``, and
+``can_start`` (the check that a call could start now). ``refused_last_5m`` counts those refusals only. An idle worker (a warm worker, a warm state or an idle
+machine) holds no unit; idle ones are deleted when ACA units run short, idle machines first, then states, then warm
+workers, oldest first in each, and no tenant keeps more than four warm workers. Idle warm states are the first thing
+released for a job in line, when that takes a delete off a create's path: after the line was served, if a call waiting
+in line for its first unit is refused by the pool itself (``RENDER_CAPACITY_FULL``, not its tenant's cap or fair share)
+and the ACA units held plus the idle workers alive reach ``C``, idle states are deleted at once, oldest first, until they
+no longer reach ``C`` (``_release_idle_states``; a state that a call granted its unit or waiting in line, or the next
+item of such a call, will take is kept for it). A state holds one of Azure's machines and no unit, so an idle one never
+makes another caller wait for a unit; this only spares the next create the delete ``_trim_warm`` would otherwise make
+first. A call blocked by its own tenant's cap, a running batch standing in line for more units (whatever holds it:
+the pool, its tenant's cap, or the express rule keeping the unit that frees next for a short job), releases nothing.
+
+Warm workers. A ``tree`` op's worker is kept after its call with the set of files it holds (the call's inputs with
+its outputs applied, ``name -> sha256``). A new ``tree`` call of the same tenant, tag, image and class takes the idle
+warm worker that already holds the most of its input bytes, if that is at least half of them; otherwise it gets a new
+worker. The tag partitions warm workers within the tenant. The worker deletes stray files and
+hash-checks every input, so a wrong or missing match costs time and never changes a result. The sets live in memory
+only: after a restart ``resume`` adopts each open tree call's worker as busy (its settle then keeps or deletes it) and
+deletes every render worker no open call, session or hold names. Idle workers are trimmed for ``C`` only when a new box
+is about to be made; a call that takes an idle worker adds none.
+
+Warm states. An op row with ``warm`` (``blender.render``'s scene, the ML rows' models) keeps what it loaded between
+calls without the caller opening a session. A call of such a row (no session, no hold, on ACA, ``limits.keep_warm_s``
+over 0, and for a scene its ``blend`` the first ``.blend`` it lists and no script), plain or each of its items, runs on
+a state: a session worker
+(``worker/session_server.py``) the engine opens and holds itself, keyed (``_state_for``) by the tenant, the call's
+``scope`` (its ``tag`` when it names no scope), the session family, the image, the class and, for a scene, the sha256 of every input. An idle state
+of the same key is taken first, after one read that its server still answers ready; otherwise a new one is opened
+with the call's inputs (a scene) or none (models), loaded, and the call delivered to it. The call's params are the
+row's ``warm`` of its params (a scene patch, undone after the render; a model call's own params and inputs, in a
+scratch folder emptied before each call), so no call changes what the next one sees, and none runs code on a
+scene. A state is kept after its call settles until the latest moment any of its calls asked for: each call's
+``limits.keep_warm_s`` (``protocol.KEEP_WARM_S`` = 60 s unless the call sets 0 to ``KEEP_WARM_MAX_S`` = 900 s; 0 makes
+and keeps no state for that call, which runs on a one-use worker and says ``warm.keep_warm_s`` 0). A state kept past
+``STATE_HEARTBEAT_S`` is read that often while idle, which keeps its sandbox from its 300 s suspend, and its server
+exits ``STATE_SERVER_IDLE_S`` (past the longest keep) after its last call should the engine's delete not come; at most
+``STATE_IDLE_MAX`` idle states per tenant and scope, and, like any idle warm worker, it holds no unit, it is deleted
+when ``C`` runs short, and it is the first thing released for a job in line that the pool itself refuses (Admission).
+Items: a call with items on a warm row (``_keeps_states``: for a scene, its first ``.blend`` the one it renders and no
+script; for a shared ML row this replaces its seats on shared machines) runs each item
+through a state of its key, one state for each unit the call holds and the items dealt across them in order as units
+free, so a split frame range loads its scene, and an ML batch its models, once a machine rather than once an item.
+Between two items a state stays with its call (parked: ``busy`` is the call's id, so no other call can take it and it
+is never idle) while an item of the call still waits and has no parked state of its own yet; a state no waiting item
+will take goes idle at once, and the rest go idle for their keep when the call settles. A call never holds more parked
+states and running items than units: a unit it gives back to the line (fair share) takes a parked state with it, and an
+item that needs a box of its own (another scene, or a fallback worker), or that took an idle or new state, deletes one
+first (``_trim_parked``). The units such a call asks for are the ones it asked for before states: one an item on a one-use
+row (a split frame range), and on a shared ML row the machines its open items fit on at the row's seats
+(``_units_wanted``, ceil(items / seats)), one state on each. So it never asks for more machines than before; it keeps
+the same spread, loads once a machine instead of once an item, and on the shared ML rows runs one item at a time on a
+machine where two seats ran side by side, trading that second seat for the reload (about 10 to 12 s) each item paid.
+A state that will not open on Azure sends its item to a one-use worker, as a ``blender.render`` item always ran; the
+shared path's shrink to fewer machines after ``MACHINE_CREATE_TRIES`` refusals does not apply to these items. The
+call's own ``warm`` sums its items' (``loads``, ``reused``, ``load_s``, ``saved_s``, the latest ``expires_at``); with
+``keep_warm_s`` 0 it says ``key`` None and ``keep_warm_s`` 0, as each item does. A state whose call failed, was cancelled
+or lost its worker is deleted, never reused; a state
+that will not take a call is deleted and the call opens a fresh one; a state that will not open sends the call to a
+one-use worker as before. Either fallback is named in the result's ``warm.fallback``. The call's meters are its own
+work (on a reused state, from its delivery; the call that opened the state also pays the open and the load); the
+seconds a state sat idle are the engine's own number, on its ``worker`` ledger row (``state.idle_s``), billed to no
+call. The states live in memory: after a restart a call still running on one settles and deletes its worker.
+
+Attempts. A call (and each item) has up to ``MAX_ATTEMPTS`` (2) attempts, one when it brings its own slots (they can
+be written once; its caller sends the next under ``:a2``) or runs in a session. A GPU attempt that is preempted, and an
+attempt whose worker is lost (no poll answered and no ``result.json`` left; 21 Nov 2026: a deleted sandbox failed its
+call ``WORKER_LOST`` on attempt 1 and no attempt 2 ran), goes to the next attempt (``_leave_lost``): the lost box is
+cancelled and deleted, never reused, the next attempt's worker has its own name (``-a2``), and it writes only to the
+staging slots and result slot minted for that attempt, so nothing the lost attempt wrote is read and no caller's slot
+is written twice. A worker lost on the last attempt settles ``WORKER_LOST``; a call resumed after a restart polls its
+attempt to its end with no further one.
+
+Batching. A call with ``items`` (or a frame range longer than ``protocol.FRAME_CHUNK``) has one child call per item,
+each with its own slots and outputs; one item's failure never fails its siblings, and the call settles when every
+item has; cancel, the wall and the attempt rules are each item's own. A warm row's items run on warm states (Warm
+states, above). A shared op's items (``ops.shares``: one-use, ACA, more than one seat, no hold, not on states) run on
+the call's machines (Machines, below). Any other CPU op's child runs on its
+own worker, over the units the call holds. On GPU the children run as Batch jobs of the call's own, one task an item
+over the call's units in nodes, so a node that finishes an item takes the next without booting again: one boot a
+node, never one an item (``_run_gpu_items``). Session calls with items run one after another in the session. A CPU
+call that was granted fewer units than items (the rest of ``C`` was taken) takes one more unit each time one frees,
+until it holds one per item. While any item is not yet on a machine, the open call's record says why in ``waiting``
+``{code, message, items, running, waiting, starting, since}``: ``WORKER_STARTING`` while Azure is still starting
+machines for the call, ``RENDER_MACHINES_BUSY`` while no machine is coming (a shared op's items wait for a seat to
+free; any other op's for a unit).
+
+Machines. A shared op's call runs on machines it holds, never one machine an item. For a call with items, the
+machines it needs are decided from seats before any is asked for, ceil(open items / ``seats``) and never more than
+the units it holds, and all of them are asked for at the same instant in the background (``tier.prepare``), an idle
+machine of the same tenant, scope, image and class (below) taken first. An item takes a seat on the least loaded
+machine of its call that is up (then the oldest), up to the op's ``seats``, as soon as one is up: no machine beyond
+those is coming, so nothing waits for one (11-13: four machines were started for eight encodes that fit on two,
+and the items waited for them). When an item ends, its
+machine takes the call's next waiting item at once, so a machine is never deleted and made again while its call has
+items waiting. Once no item waits, creates Azure is still refusing are given up (``prepare``'s ``stop``), and a
+machine that arrives, or frees, with no item waiting leaves the call at once. A plain call of a shared op first takes an
+up, idle machine of its tenant, scope, image and class, whatever op it last ran, with a unit of its own, claimed at its
+submit (idle first, 17 Nov 2026: a burst's second wave of four encodes shared one busy machine's seats while the two
+machines its frame reads had left sat idle); when there is none, or its unit is refused, it takes a free
+seat on a machine already running, or still starting for, plain calls of the same op, tenant and scope (``_busy_seat``,
+up to the op's ``seats``; on a starting machine it waits for it to be up, ``_machine_up``; it then holds no unit, 14 Nov 2026: twelve separate calls of one workspace ran two at a time on two
+machines of four seats), else an idle machine of its tenant and scope, or makes its own. The calls on one such machine
+share its one unit: when the call holding it leaves while others still run, the hold and the unit pass to one of them
+(``_leave_machine``), and the machine goes idle only when its last call leaves. A machine is shared only by one call's
+items, or by plain calls of one op, while busy, and afterwards only by its tenant's next calls of the same ``scope``
+(the call's ``tag`` when it names no scope), so it never crosses tenants or scopes; each call has its own folder on it, its inputs
+come from the machine's store by sha256, hash-checked on every use (``render_worker.py``), and a cancel stops only the
+cancelled call's processes. When its call settles a machine stays idle ``MACHINE_IDLE_S`` for that tenant and scope's
+next shared call (with or without items), whether or not another call of that scope still runs, then is deleted (21 Nov
+2026: an agent's sequential calls of one scope, each sent seconds after the last settled, got a new machine and paid
+its create and the 3 s egress probe every time, since the machine had been deleted the moment its scope ran nothing
+else): it holds no unit and is billed to no call (its idle seconds
+and calls are on its ``worker`` ledger row, ``machine``), at most ``MACHINE_IDLE_MAX`` idle per tenant and scope, and
+it is the first thing deleted when Azure refuses any caller a create (one idle machine, else one idle state, at a time while refusals go on; never a tree op's warm worker; and a
+machine that frees within ``REFUSED_RECENT_S`` of a refusal is deleted, not kept) or when ``C`` runs short. The
+sandbox's own 300 s suspend and 300 s auto-delete are the backstop for an engine that restarted or scaled to zero.
+Provider capacity refusals. A create the tier refuses for capacity
+or rate (``tiers.base.CreateRefused``, given up by the tier at once) is never a job failure and counts no attempt. A
+plain call gives its unit back and stands in line again with its arrival, so the line's order keeps its place and
+``LINE_MAX_S`` still counts from its accept; an item gives its call's unit back and waits for one as its siblings do
+(``LINE_MAX_S`` from its first refusal); a shared call's machine counts no create failure. Each asks again only after
+``AZURE_FULL_RETRY_S`` (15, 30, then every 60 s while refusals go on; several refusals of one call at once count as one),
+and for ``AZURE_FULL_FRESH_S`` (60 s) after any such refusal the pool counts one machine fewer, so a freed unit does not
+ask Azure straight away for the machine it just refused; this backoff does not reduce ``high``-priority capacity. Its
+``waiting`` says the render machines are busy (``RENDER_MACHINES_BUSY``); only ``LINE_MAX_S`` ends it,
+``RENDER_CAPACITY_FULL``, naming Azure's last refusal so a quota that never clears is not hidden. An item's or a shared
+call's first refusal is on its ledger row (``full_since``), so a restart keeps its hour. A backing-off shared call
+still takes an idle machine of its own (no create). A session's open refused so is asked twice more, 15 s and 30 s
+later (``SESSION_FULL_TRIES``), then ends ``RENDER_CAPACITY_FULL``; on ACA that is the create of the session's host,
+which ends every session waiting on it.
+Machines are a third kind of idle worker beside ``tree`` warm workers and warm states because their key differs: a
+warm worker is matched by the input bytes it holds and the run's tag, a state by the exact thing it loaded; a machine
+holds nothing a call depends on, so any shared call of the tenant and scope may take it. They share one set
+(``_warm``), its trim, its sweep and its ledger rows. After a restart ``resume`` adopts every machine an open item or
+plain call names (by its handle, or by its recorded machine when it had not started), held by the plain call whose row
+holds its unit, and the sweep deletes the rest.
+
+Meters. The ledger records machine utilization and compute as a share of caller wait time. Every ACA machine's
+``worker`` ledger row, written when the engine deletes it, carries
+``usage {sandbox_id, cores, on_s, busy_core_s}``: its cores, the seconds from its create to its delete, and the CPU
+seconds its calls measured (their ``cpu_s``, from the worker's children rusage). For any window, utilization = the
+sum of ``busy_core_s`` over the sum of ``cores x on_s`` of the machines that ended in it; ``load()`` (``/health``)
+reports it for the last ``UTILIZATION_WINDOW_S``. Per job: a settled call's ``meters`` add ``op_s``, ``cores``
+(``cpu_s / op_s``), ``machine_share`` (``cores`` over its machine's), ``compute_s`` (the seconds at least one of its
+ops ran), ``wait_s`` (accept to settle in the engine) and ``compute_share_of_wall`` (``compute_s / wait_s``). They pull
+against each other when calls share cores, so both are shown side by side.
+
+Joining. A long page capture (``protocol.split_items``: ``web.capture`` over 900 frames) is a call whose items are its
+parts, each writing its frame range to staging. When every part has succeeded, one more child, ``<call_id>-join``,
+runs the op's ``join`` row (``web.capture.join``) over one of the units the call holds, with the page's inputs and
+each part's output as ``parts/000.mp4`` on, and writes the call's one output to the call's own slots or staging. The
+call settles as its join does, with the join's outputs as its own; its meters sum the parts' and the join's. A failed
+part fails the call ``ITEMS_FAILED`` and no join runs; a cancel before the join settles the call ``cancelled`` even when
+every part had finished (the parts are no output of their own), and a cancel during it cancels the join. After a
+restart the join is found by its ledger row (``joins``) and continued, never run twice.
+
+Sessions. A session is a lease on one worker that keeps a scene or an ML op's models loaded: it opens, loads its
+inputs (a scene) or its models once, takes one call at a time (``SESSION_BUSY`` while one runs; a model session's
+call stages its own inputs), and ends on ``close``, after ``idle_s`` with no call, or at ``max_s``. It bills per
+second held (``meters.held_s``). Nothing about a session is needed to reproduce a result.
+
+Hosts and slots (design note 24, slice 6b). On ACA every session is a slot on a host: a machine (``_Host``, named
+``host-<id of the session that asked for it>``) that runs only slots of one tenant and one session scope
+(``_session_scope``: the caller's scope, else its tag) on one image and class. The host, not the session, holds the
+unit, so a tenant's ``max_running`` and the reserves count hosts. Its budget is its class's memory less
+``HOST_RESERVE_GIB``; a slot reserves ``limits.memory_gib`` when sent, else ``BLENDER_SESSION_DEFAULT_MEMORY_GIB`` (6) for
+a ``blender`` session and the whole budget for any other, which is then alone on its host, and a host takes at most ``SLOTS_MAX`` whose reserves fit (no overcommit). A new
+session takes the fullest host of its key that is starting or up, not draining (older than ``STATE_MAX_S``, a slot's
+start or end failed, a slot was lost, a slot read no fence) and not quiet (a ready slot's last read unanswered), with a
+free index and the memory, ties to the oldest; else a new host through ``_grant``. When the pool has no unit for it
+(``RENDER_CAPACITY_FULL``), or calls or hosts already wait in line, the new host waits in the engine's line as a call
+does (21 Nov 2026: a session open was refused 503 while calls waited in line): in the line's order, under the same
+fair share, up to ``LINE_MAX_S``, its session ``starting`` meanwhile; sessions of its key opened while it waits share
+it. Its unit starts its create, and its sessions' lives (``max_s``, the load deadline, ``held_s``, ``expires_at``)
+start then; a session closed in line held nothing, and one still in line after ``LINE_MAX_S`` ends failed
+``RENDER_CAPACITY_FULL`` with nothing made. A GPU session with no free node and a tenant at its ``max_running`` are
+still refused. A restart closes a session waiting in line like any open session. The host's one
+create (``_make_host``: ``prepare``, refused creates asked again as above) is awaited by every session placed on it;
+the first slot to open reads the host's fence, and a host whose slot cannot be held to its memory keeps that one slot
+(the others are placed again). A slot ends as its session ends; its index and reserve are released only once the tier
+proved the slot gone (else the host drains and keeps them). A slot killed at its limit ends only its session
+(``SLOT_OUT_OF_MEMORY``). The first slot read ``lost`` loses the host: every session on it ends ``SESSION_LOST`` then,
+and the machine is deleted. A host with no open session is deleted at once and its unit freed. A restart deletes every
+open session's machine by its sandbox id, holding one unit per machine until the delete answers. A warm state is a slot
+too: alone on the state's own machine (index 1, the whole budget), which its end deletes as before. A session's
+``worker`` names its ``host`` and ``slot {index, memory_gib}``, and its ``meters`` add ``memory_gib``,
+``memory_share`` (its reserve over the host's budget) and ``memory_peak_gib`` (measured, when the tier read it).
+
+Worlds in sessions (slice 3, 18 Nov 2026). A scene session opened with ``world: {id}`` and no ``version`` is the
+world's writing session for its tenant, scope and world; one opened with a pinned ``version`` is a reader, as many as
+anyone likes, and never saves. A second writing session opened while one is open is refused ``WORLD_HELD`` (409),
+naming the holder; the hold is read from the open session records themselves (``_world_writer``), so it ends however
+the session ends (closed, idle, ``max_s``, lost, a restart) and nothing can hold a world after its session. After each
+``exec`` of an attached writer that the worker answered (exit 0, even when the caller's Python raised: the scene may
+have changed), the engine runs the session's ``save`` itself as an internal call (``<exec call id>-save``, ``internal:
+world_save`` on its ledger row and in the record a caller fetches by that id: its own record and meters, never in a
+listing or the session's ``calls``, no caller slots), then writes
+the saved ``out/scene.blend`` into the world at the scene's own path as the next version, create-only, with the version
+the session last knew as ``if_version`` (``world.Worlds.change``; the bytes go from the staging output to the world by
+a read link the engine signs, never a caller's). The exec settles only after that, its result's ``world`` saying
+``{id, version}``, the version that now holds the scene; a caller's own ``save`` on a writer commits the same way, from
+its own output. The save is a change to one path, the scene's own, so a file operation on another path is merged and
+the writer keeps saving: its commit lands on the new head. A commit that only lost its version to other changes (a
+``WORLD_MOVED`` naming no paths) is made again from the same staged bytes, up to ``WORLD_SAVE_TRIES`` times, and the
+scene is saved once. When a change took the scene file itself (``WORLD_MOVED`` naming it), those tries run out, or
+the save or the storage fails, the head stays the truth and nothing is overwritten: the session's ``world.detached``
+names the code, the result says ``{id, version: <last committed>, detached}``, later execs run and save nothing, and
+the hold is released, so a new writing session can open on the new head.
+A world delete is refused ``WORLD_HELD`` while ``world_users`` finds anyone on the world: any open session on it
+(writer or reader) or an unsettled call that loaded one of its versions. Both that check and the writer's hold read
+this process's records; if a second engine process ever serves one store, both move into the store together.
+
+Turns (several agents on one world, 20 Nov 2026). A call sent to the world (``world_call``, ``POST
+/render/worlds/{id}/calls``: ``{scope?, if_version?, ...a session call}``) runs on its writer, found as the hold is
+(``_world_writer``); with none, or a detached one, it is refused ``WORLD_NOT_OPEN`` (409), and an accepted key is
+answered with its call id first, whatever became of the writer (``world_session``). Calls sent to the world run one at
+a time in the order the engine accepted them: one that arrives while another runs waits in the session's ``line``
+(memory only, at most ``WORLD_LINE_MAX`` = 16 waiting, then ``SESSION_BUSY``), and the next takes its turn only after
+the one before it settled, its save and commit included, so each exec's version holds exactly that exec's change. A
+waiting call's wall has not started. At its turn a call runs nothing and settles failed ``WORLD_NOT_OPEN`` when the
+writer detached or ended meanwhile, and ``WORLD_MOVED`` naming the scene when it sent ``if_version: N`` and the scene's
+path was touched between N and the head. A cancelled waiting call leaves the line and settles cancelled; when the
+session ends, the waiting calls settle failed ``SESSION_CLOSED``. The session-id route never queues: a call sent there
+while the session is busy is ``SESSION_BUSY`` as before. ``if_version`` is part of the request hash only when sent.
+``world_presence`` reads who is on a world from the open session records (the writer, its running call and line with
+each call's ``actor``, the pinned readers), and ``world_open`` says whether any session is open on it, which is when
+the change feed (``world.Worlds.events``, ``service.Engine.world_events``) may hold a wait; a writer opening, ending or
+detaching wakes the feed's waiters.
+
+Determinism. A call's terminal record is a function of its ledger rows, ``result.json`` and the tier's meters (its
+finish time is the worker's), so two replicas settling one call during a rolling restart write the same row and delete
+the same worker.
+
+Concurrency. The dispatcher lives on the gateway's asyncio loop: each call and each session is one asyncio task, and
+every wait is an asyncio primitive. The tiers and staging do their blocking I/O off the loop. ``clock`` and
+``poll_interval_s`` are the dispatcher's only notion of time, so the contract tests drive it with a fake clock.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import os
+import threading
+import time
+from dataclasses import dataclass, field, replace as dc_replace
+from pathlib import Path
+from typing import Any, Callable, Mapping, Sequence
+
+from .ops import OPS, OpSpec, image_carries_of, shares
+from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
+                       SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
+                       UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
+                       request_sha256, unix_of, upload_scope)
+from .tiers.base import CreateRefused, Slot, TierHandle, batch_job_record
+from .world import scope_of, touched
+
+#: A call's polls start at most this often. On ACA each poll is the worker's heartbeat, a 25 s long-poll exec that
+#: returns within 0.2 s of the exit (``tiers/aca.py``), so the next one starts at once and an exit is seen as it lands
+#: (it was up to about 20 s late with a 5 s exec and this pause); a poll that returns sooner (a Batch REST read, a
+#: failed exec) waits out the rest of the interval.
+POLL_INTERVAL_S = 15
+#: Default worker-unit cap when an adapter supplies none.
+MACHINES = 3
+#: Maximum session slots per host and the memory reserved for the host itself.
+SLOTS_MAX = 4
+HOST_RESERVE_GIB = 5
+#: The most calls those machines run at once (each takes at most its op's ``seats``, or ``SLOTS_MAX`` session calls):
+#: it sizes the gateway's pools.
+CALLS_AT_ONCE = MACHINES * max(SLOTS_MAX, *(spec.seats for spec in OPS.values()))
+#: A batch whose completed pieces average more than this many seconds is long for the express rule.
+EXPRESS_PIECE_S = 120
+#: The rule is off from this many machines up: with six, fair share alone keeps a machine near for short work.
+EXPRESS_BELOW = 6
+#: Suggested wait before the caller retries a capacity refusal.
+RETRY_AFTER_S = 10
+#: A call in line reads its own deadline and the reserves (a reserve the host drops frees room with no unit freed) at
+#: least this often, in real seconds, besides every time a unit frees.
+LINE_CHECK_S = 5.0
+GPU_RETRY_AFTER_S = 60
+SESSION_BUSY_RETRY_S = 5
+#: The calls sent to a world that may wait for their turn behind the one its writer runs (module docstring, Turns).
+WORLD_LINE_MAX = 16
+REFUSAL_WINDOW_S = 300
+#: The worker kills its op at the wall and still uploads the log and ``result.json``; the dispatcher cancels a worker
+#: that has shown no exit this long after the wall.
+WALL_GRACE_S = 120
+#: ``UNKNOWN_OUTCOME``: started, no readable result by ``wall_s + 300``.
+RESULT_GRACE_S = 300
+#: Links and slots outlive the tier's lead and the op's wall by this margin.
+LINK_MARGIN_S = 300
+WAIT_MAX_S = 180
+MAX_ATTEMPTS = 2
+WARM_IDLE_MAX = 4
+#: An idle warm worker is offered to a new call only this long after its last call: the sandbox suspends after 300 s
+#: idle and deletes itself 1800 s after that (``tiers/aca.py``), and a stored sandbox id that is gone is refused by
+#: the tier, never replaced, so a worker near the end of its life is left to go.
+WARM_TTL_S = 1500
+#: A warm state (module docstring, Warm states) is offered to a new call this long after its last call settled, then
+#: deleted, unless a call set its own ``limits.keep_warm_s`` (0 to ``protocol.KEEP_WARM_MAX_S``): the default keep,
+#: 60 s (360 s until 1 Dec 2026), so a default state is deleted before it is ever read while idle.
+STATE_TTL_S = KEEP_WARM_S
+#: An idle state kept longer than this is read (one ``session_state`` exec, which also resets the sandbox's 300 s
+#: suspend clock) this often while it waits, so a kept state is never resumed from a suspend, and one that stopped
+#: answering ``ready`` is deleted then rather than handed to a call.
+STATE_HEARTBEAT_S = 240
+#: The state's session server exits this long after its last call, a backstop past the longest keep for an engine
+#: that restarted or scaled to zero (the sandbox then suspends 300 s after its last exec and deletes itself 300 s
+#: later, whatever the server does).
+STATE_SERVER_IDLE_S = KEEP_WARM_MAX_S + 60
+#: A state's hard life: a call is offered one only while the call's whole wall still fits before it.
+STATE_MAX_S = 2 * 3600
+#: Idle states one tenant may keep under one scope.
+STATE_IDLE_MAX = 2
+#: How often a state that is loading is read.
+STATE_LOAD_POLL_S = 1.0
+#: How long a machine its call has left is kept for the same tenant and scope's next shared call (``_release_machine``).
+#: 15 s since 17 Nov (45 since 11-14, 120 before): the next call of a busy scope comes within the Runtime's 10 s line
+#: poll (``LINE_FRONT_POLL_SECONDS``) or a refused call's 10 s retry (``RETRY_AFTER_S``), and an agent's next call
+#: seconds after its last one settled. A machine held 45 s for no one was the largest loss: eight cold encodes used
+#: 42.4% of the core time paid with every machine held 45 s (5 runs, 14 Nov) and 80.2% when the machines were deleted
+#: as they freed (1 run, 17 Nov) (measured in our own render experiments, Nov 2026). From 17 to 21 Nov a machine was
+#: held only while its scope ran another call, and every sequential call paid a create and the 3 s egress probe (21 Nov,
+#: 10 of 10 calls 2 s apart on new machines); the hold is now kept short instead, at most 15 s of one idle machine a
+#: call. An idle machine holds no unit and is the first thing deleted when a create needs its room (``_trim_warm``).
+MACHINE_IDLE_S = 15
+#: Idle machines one tenant can keep under one scope.
+MACHINE_IDLE_MAX = 3
+#: A machine that frees this soon after Azure refused a create is deleted rather than kept idle: the refusal means an
+#: idle box of ours stands in the way of someone's work.
+REFUSED_RECENT_S = 10
+#: A shared call stops asking for machines after this many creates failed outright (a refusal Azure kept up past
+#: ``sandbox.CREATE_PATIENCE_S``, a missing image, an egress that would not verify; never Azure having no room,
+#: ``AZURE_FULL_RETRY_S``); items with no machine then fail with the last create's error.
+MACHINE_CREATE_TRIES = 2
+#: Backoff after a tier refuses a create for capacity or rate. These refusals count no attempt.
+AZURE_FULL_RETRY_S = (15, 30, 60)
+#: For this long after such a refusal the engine counts one machine fewer (``_pool_free``), so the next freed unit does
+#: not ask Azure at once for the machine it just refused.
+AZURE_FULL_FRESH_S = 60
+#: A session host's create that Azure refuses for room or rate (after its unit was granted) is asked again only this
+#: many times, after the first waits of ``AZURE_FULL_RETRY_S`` (15 s, then 30 s), before its sessions end
+#: ``RENDER_CAPACITY_FULL``.
+SESSION_FULL_TRIES = 2
+#: The window ``load()`` reports utilization over (module docstring, Meters).
+UTILIZATION_WINDOW_S = 3600
+#: A worker made ahead of a call (``prepare_worker``) that no call took this long after it was asked for is deleted:
+#: its caller's submit was refused or never came, and nothing is left idle for it.
+PREPARED_TTL_S = 120
+#: A staging output link is signed again on a view when it has less than this left.
+RESIGN_BEFORE_S = 3600
+OUTPUT_LINK_S = 24 * 3600
+#: A session that has not loaded in this long after its worker may start (the tier's ``lead_s`` is added: a GPU node
+#: takes minutes to allocate and boot before the scene starts to load) fails ``SESSION_LOAD_FAILED``.
+SESSION_LOAD_S = 900
+#: ``resume`` deletes a render worker no open call names only once it is this old, so a worker another replica made
+#: after this one read the ledger is never taken from under its call.
+RESUME_SWEEP_GRACE_S = 60
+#: A split capture's part output, the file its join reads as ``parts/<index>.mp4``.
+JOIN_PART = "out/capture.mp4"
+#: The file a scene session's ``save`` writes (``worker/session_blender.py``), which a world's writing session commits
+#: at its scene's own path (module docstring, Worlds in sessions); and how long the engine's read link to it, which
+#: the world store copies from, lasts.
+SAVED_SCENE = "out/scene.blend"
+WORLD_COPY_LINK_S = 3600
+#: How many times a writing session's commit is made when it only lost its version to changes on other paths (each
+#: is ``world.CHANGE_TRIES`` create-only tries); the saved bytes stay in staging, so the scene is saved once.
+WORLD_SAVE_TRIES = 3
+#: The measured quantities a call with items sums over its items (``Meters``' numeric fields).
+ITEM_METERS = ("wall_s", "running_s", "vcpu_s", "gib_s", "gpu_s", "node_s", "transfer_in_bytes", "transfer_out_bytes",
+               "cpu_s")
+#: The engine's ledger kinds and the field that names each row's record.
+ENGINE_KINDS = {"render_call": "call_id", "worker": "name", "batch_job": "job_id", "render_session": "session_id"}
+#: How long an ended call, session, worker or job is kept, in memory and in the ledger (module docstring, Retention).
+RETAIN_S = 2 * 24 * 3600
+#: How often a running engine forgets what passed ``RETAIN_S``.
+EVICT_EVERY_S = 3600
+
+
+class CapacityRefusal(RenderRefusal):
+    """A call or session the engine cannot accept now (HTTP 503): ``RENDER_CAPACITY_FULL`` (a GPU call or session
+    with no free node, ``can_start``) or ``RENDER_TENANT_BUSY``, with the seconds to wait before submitting again under
+    the same key and the count that refused it."""
+
+    def __init__(self, code: str, message: str, *, retry_after_s: int, running: int, capacity: int) -> None:
+        super().__init__(code, message, 503)
+        self.retry_after_s, self.running, self.capacity = retry_after_s, running, capacity
+
+    def answer(self) -> dict[str, Any]:
+        return {"error": self.doc(), "retry_after_s": self.retry_after_s, "running": self.running,
+                "capacity": self.capacity}
+
+
+class BusyRefusal(RenderRefusal):
+    """A session that cannot take a call now (HTTP 409), with the seconds to wait."""
+
+    def __init__(self, code: str, message: str, *, retry_after_s: int) -> None:
+        super().__init__(code, message, 409)
+        self.retry_after_s = retry_after_s
+
+    def answer(self) -> dict[str, Any]:
+        return {"error": self.doc(), "retry_after_s": self.retry_after_s}
+
+
+# -- the ledger --------------------------------------------------------------------------------------------
+
+class Ledger:
+    """``<directory>/receipts.jsonl``, the gateway's ledger file and discipline: a row is on disk and fsynced before
+    the act it records; a torn last row is tolerated and the row before it still holds what was known."""
+
+    def __init__(self, directory: str | Path, kinds: Mapping[str, str] = ENGINE_KINDS, *,
+                 scrub: Callable[[bytes], bytes] | None = None, clock: Callable[[], float] = time.time) -> None:
+        self.directory = Path(directory)
+        self.path = self.directory / "receipts.jsonl"
+        self.kinds = dict(kinds)
+        self.scrub, self.clock = scrub or (lambda raw: raw), clock
+        #: An append and the last step of a compaction (the tail it copies, then the rename) never interleave.
+        self._lock = threading.Lock()
+
+    def append(self, row: Mapping[str, Any]) -> dict[str, Any]:
+        return self.append_many([row])[0]
+
+    def append_many(self, rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+        """Rows written together, with one fsync (a settle's worker, job and call rows)."""
+        docs, data = [], b""
+        for row in rows:
+            if row.get("kind") not in self.kinds:
+                raise ValueError(f"this ledger writes {sorted(self.kinds)}")
+            doc = {**row, "at": self.clock()}
+            docs.append(doc)
+            data += self.scrub((json.dumps(doc, separators=(",", ":"), default=str) + "\n").encode())
+        self.directory.mkdir(parents=True, exist_ok=True)
+        with self._lock, open(self.path, "ab") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        return docs
+
+    def compact(self, keep: Mapping[str, set[str]]) -> int:
+        """Rewrite the file with one folded row for each record of a ``keep`` kind whose id is kept, dropping that
+        kind's other records, and every row of another kind as it was, in order. Atomic (a temporary file renamed
+        over the ledger); rows appended meanwhile are copied over under the lock first. Returns the rows dropped."""
+        if not self.path.exists():
+            return 0
+        raw = self.path.read_bytes()
+        others, folded, dropped = [], {}, 0
+        for line in raw.splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            kind = row.get("kind") if isinstance(row, dict) else None
+            if kind not in keep or kind not in self.kinds:
+                others.append(line)
+                continue
+            key = row.get(self.kinds[kind])
+            if key in keep[kind]:
+                folded[(kind, key)] = {**folded.get((kind, key), {}), **row}
+            else:
+                dropped += 1
+        if dropped == 0:
+            return 0
+        body = b"".join(line + b"\n" for line in others) + b"".join(
+            json.dumps(doc, separators=(",", ":"), default=str).encode() + b"\n" for doc in folded.values())
+        tmp = self.path.with_name(self.path.name + ".compact")
+        with self._lock:
+            with open(self.path, "rb") as f:
+                f.seek(len(raw))
+                tail = f.read()
+            with open(tmp, "wb") as f:
+                f.write(body + tail)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+        return dropped
+
+    def load(self) -> dict[str, dict[str, dict[str, Any]]]:
+        """Its kinds folded by id, a later row's fields winning over an earlier one's (a row may carry only what
+        changed); other kinds are left alone."""
+        folded: dict[str, dict[str, dict[str, Any]]] = {kind: {} for kind in self.kinds}
+        if not self.path.exists():
+            return folded
+        raw = self.path.read_bytes()
+        if raw and not raw.endswith(b"\n"):
+            with open(self.path, "ab") as f:
+                f.write(b"\n")
+        for line in raw.splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            kind = row.get("kind") if isinstance(row, dict) else None
+            if kind in folded and isinstance(row.get(self.kinds[kind]), str):
+                key = row[self.kinds[kind]]
+                folded[kind][key] = {**folded[kind].get(key, {}), **row}
+        return folded
+
+
+# -- the records -------------------------------------------------------------------------------------------
+
+@dataclass
+class _Call:
+    call: RenderCall
+    tenant: str
+    result: RenderResult
+    #: The scope the call belongs to (``upload_scope``), frozen when it is accepted and kept on its ledger row: a session
+    #: call's session's, else the call's own (``_caller_scope``). Every read or act by its id or tag, its idempotency
+    #: entry and the staging its outputs are kept under name this, never a live lookup, so a call outlives its session.
+    scope: str
+    parent: str | None = None
+    index: int | None = None
+    units: int = 0
+    gpu: bool = False
+    children: list[str] = field(default_factory=list)
+    #: A split capture's join child (its ``<call_id>-join``), and on that child, that it is one.
+    joiner: str | None = None
+    joins: bool = False
+    #: A call the engine makes itself, never a caller's: ``world_save``, the ``save`` that follows an ``exec`` of a
+    #: world's writing session (module docstring, Worlds in sessions). Its ``parent`` is that exec, so no listing
+    #: shows it, and it is never one of the exec's ``children``.
+    internal: str | None = None
+    #: A call sent to a world (``world_call``) with ``if_version``: at its turn it runs only while the scene is unchanged
+    #: since that version (module docstring, Turns).
+    if_version: int | None = None
+    attempt: int = 1
+    handle: TierHandle | None = None
+    grants: dict[str, Any] | None = None
+    worker_call: dict[str, Any] | None = None
+    dispatched_at: float | None = None
+    #: A batched call's items now past their unit wait (``_item_room``), whether on a machine or still starting one.
+    on_units: int = 0
+    #: A shared op's call (module docstring, Machines): the machine it runs on (its name in ``_warm``) and that machine's
+    #: sandbox id as its ledger row last recorded it; on a call with items, the machines it has asked for and the
+    #: last create that failed outright, and how many did.
+    machine: str | None = None
+    machine_ref: str | None = None
+    machines_made: int = 0
+    create_error: dict[str, Any] | None = None
+    create_failures: int = 0
+    #: Azure full (module docstring, Machines): this call's creates refused for room or rate in a row, when it may ask
+    #: again (an item's are kept on its parent, which stands in line for it), and since when an item or a shared call
+    #: has been refused, which ``LINE_MAX_S`` counts from (a plain call's own ``line_since`` is its accept).
+    full_tries: int = 0
+    retry_at: float | None = None
+    full_since: float | None = None
+    cancel_requested: bool = False
+    #: The line (module docstring, Admission): whether the call waits there for its first unit, since when, and its
+    #: place in arrival order (every accepted call has one, so a running call wanting another unit is ordered too);
+    #: and how many of a batch's items wait for a unit now (``_run_items``).
+    lined: bool = False
+    line_since: float | None = None
+    seq: int = 0
+    unit_waiters: int = 0
+    links: dict[str, tuple[str, str]] = field(default_factory=dict)
+    done: asyncio.Event = field(default_factory=asyncio.Event)
+    wake: asyncio.Event = field(default_factory=asyncio.Event)
+    task: asyncio.Task | None = None
+
+    @property
+    def call_id(self) -> str:
+        return self.result.call_id
+
+    @property
+    def holder(self) -> bool:
+        return self.units > 0
+
+    @property
+    def wall_deadline(self) -> float | None:
+        if self.dispatched_at is None:
+            return None
+        return self.dispatched_at + self.call.wall_s + (self.grants or {}).get("lead_s", 0)
+
+
+@dataclass
+class _Warm:
+    name: str
+    tenant: str
+    image_id: str | None
+    cls: str
+    sandbox_id: str | None
+    handle: dict[str, Any]
+    tier: str = "aca"
+    held: dict[str, tuple[str, int]] = field(default_factory=dict)
+    busy: str | None = None
+    idle_since: float | None = None
+    tag: str | None = None
+    #: Made ahead of its first call (``prepare_worker``) and not taken yet; ``creating`` is the create in flight.
+    prepared: bool = False
+    creating: asyncio.Task | None = None
+    #: A warm state's (module docstring, Warm states): its key, its session id, the seconds its load took, when it
+    #: must end, the calls it ran and the seconds it sat idle, which its ledger row keeps.
+    state_key: str | None = None
+    state_id: str | None = None
+    load_s: float | None = None
+    deadline: float | None = None
+    calls: int = 0
+    idle_s: float = 0.0
+    #: A state's keep: it is offered to calls until then, the latest moment any of its calls asked for (``now +
+    #: keep_warm_s`` at each settle), and deleted after. While a call with items holds it between its items it is
+    #: ``busy`` with that call's id (parked, module docstring Warm states), never idle.
+    expires: float | None = None
+    #: A shared machine (module docstring, Machines): its seats, the items on it now, when it was asked for, and whether
+    #: its call gave it up while Azure was still refusing its create. ``busy`` names the call that holds it.
+    shared: bool = False
+    seats: int = 1
+    riders: set[str] = field(default_factory=set)
+    asked_at: float | None = None
+    abandoned: bool = False
+    #: Its call gives it back once its items on it end, and seats no new one there (fair share, module docstring,
+    #: Admission): its tenant and scope hold more than their share while another waits in line.
+    draining: bool = False
+    #: The CPU seconds its calls measured (their ``cpu_s``), which its ledger row keeps as ``usage.busy_core_s``.
+    busy_core_s: float = 0.0
+
+    @property
+    def ttl(self) -> float:
+        return MACHINE_IDLE_S if self.shared else STATE_TTL_S if self.state_key else WARM_TTL_S
+
+    @property
+    def kind(self) -> str:
+        """``machine``, ``state`` or ``tree``: which idle cap and which place in the trim order it has."""
+        return "machine" if self.shared else "state" if self.state_key else "tree"
+
+    def ends_at(self) -> float | None:
+        """When an idle worker stops being offered: a state's ``expires``, any other's ``ttl`` after it went idle."""
+        if self.state_key and self.expires is not None:
+            return self.expires
+        return None if self.idle_since is None else self.idle_since + self.ttl
+
+    def stale(self, now: float) -> bool:
+        end = self.ends_at()
+        return end is not None and now > end
+
+    def end_idle(self, now: float) -> None:
+        """The idle stretch since ``idle_since`` is added to ``idle_s``."""
+        if self.idle_since is not None:
+            self.idle_s += max(0.0, now - self.idle_since)
+        self.idle_since = None
+
+
+@dataclass
+class _Session:
+    request: SessionOpen
+    tenant: str
+    rec: SessionRecord
+    gpu: bool = False
+    handle: TierHandle | None = None
+    last_activity: float | None = None
+    done: asyncio.Event = field(default_factory=asyncio.Event)
+    wake: asyncio.Event = field(default_factory=asyncio.Event)
+    ready: asyncio.Event = field(default_factory=asyncio.Event)
+    task: asyncio.Task | None = None
+    #: Its host, its slot's index there and its reserve in GiB (module docstring, Hosts and slots); ``opening`` while
+    #: its slot is being started, so a close meanwhile leaves the index to the opener.
+    host: "_Host | None" = None
+    slot: int | None = None
+    memory_gib: int | None = None
+    opening: bool = False
+    #: The world calls waiting for their turn, in accepted order (module docstring, Turns); memory only, like the session.
+    line: list[_Call] = field(default_factory=list)
+    #: A world writer's files the live scene holds, path to sha256, once an exec brought it the world's changes
+    #: (S5); None while it holds what it loaded. Memory only, like the session.
+    held: dict[str, str] | None = None
+    #: When its life began, if not at its open: the moment its host, which waited in line, took its unit. Its
+    #: ``max_s``, its load deadline and its ``held_s`` count from then. Memory only, like the session.
+    started: float | None = None
+    #: Whether its host was made in line when the session opened (``open_session``): its life then starts when the host
+    #: takes its unit, even if that happens before its open task first looks (``_wait_for_host``).
+    lined: bool = False
+
+    @property
+    def session_id(self) -> str:
+        return self.rec.session_id
+
+
+@dataclass
+class _Host:
+    """A machine that runs only session slots of one key (tenant, session scope, image id, class); it holds the unit.
+    ``slots`` maps each taken index to its session, ``reserves`` to its GiB; ``fenced`` is None until its first slot
+    opened."""
+    name: str
+    key: tuple[str, str | None, str | None, str]
+    tier: str
+    budget_gib: int
+    asked_at: float
+    #: The op its slots run and the priority of the session that asked for it: what its unit is granted for.
+    op: str
+    priority: str
+    handle: TierHandle | None = None
+    #: Since when it waits in the engine's line for its unit (module docstring, Hosts and slots), and its place in
+    #: arrival order there; None once it holds its unit.
+    lined_since: float | None = None
+    seq: int = 0
+    task: asyncio.Task | None = None
+    fenced: bool | None = None
+    first: asyncio.Lock = field(default_factory=asyncio.Lock)
+    slots: dict[int, str] = field(default_factory=dict)
+    reserves: dict[int, int] = field(default_factory=dict)
+    draining: bool = False
+    quiet: set[str] = field(default_factory=set)
+    #: ``creating`` once its create was asked (before that, a host every session left is dropped with nothing made);
+    #: ``gone`` once its delete began.
+    creating: bool = False
+    gone: bool = False
+
+    def takes(self, memory_gib: int, now: float) -> bool:
+        """Whether a new slot of this reserve may go here now."""
+        most = 1 if self.fenced is False else SLOTS_MAX
+        return (not self.gone and not self.draining and not self.quiet and now - self.asked_at <= STATE_MAX_S
+                and len(self.slots) < most and sum(self.reserves.values()) + memory_gib <= self.budget_gib)
+
+
+def _new_id(prefix: str, tenant: str, key: str, request_sha: str) -> str:
+    """The same request under the same key gets the same id on every replica."""
+    return prefix + hashlib.sha256(f"{tenant}:{key}:{request_sha}".encode()).hexdigest()[:16]
+
+
+def _replace(result: RenderResult, **changes: Any) -> RenderResult:
+    doc = result.to_json()
+    doc.update(changes)
+    return RenderResult.from_json(doc)
+
+
+
+#: The most lines and characters of an op's own output a failed call's message quotes.
+TAIL_LINES, TAIL_CHARS = 12, 1200
+
+
+def worker_phases(parsed: WorkerResult) -> dict[str, Any]:
+    """The worker's own four moments from its ``result.json`` (its clock): the driver started, the op started and
+    ended, the result written. Kept on the record's ``worker`` so a call's time on its machine splits into start and
+    fetch, the op, and filing, beside the handle's create and exit times (11-13: an item held its machine 4.4 s
+    beyond its op, and nothing recorded where)."""
+    moments = {"started_at": parsed.started_at, "op_started_at": parsed.op_started_at,
+               "op_finished_at": parsed.op_finished_at, "finished_at": parsed.finished_at}
+    return {key: value for key, value in moments.items() if value is not None}
+
+
+def output_tail(text: str | None) -> str:
+    """The last non-empty lines of what a failed op printed (``WorkerResult.stderr_tail``), at most ``TAIL_LINES`` and
+    ``TAIL_CHARS``, joined by `` | `` so the reason stays one line; empty when it printed nothing."""
+    lines = [line.strip() for line in str(text or "").splitlines() if line.strip()][-TAIL_LINES:]
+    return " | ".join(lines)[-TAIL_CHARS:]
+
+
+def failure_with_reason(op: str, error: Mapping[str, Any] | None) -> dict[str, Any]:
+    """A failed call's ``error`` as it is filed: never without a reason. A failure that names no code is
+    ``UNKNOWN_OUTCOME``; one with an empty message says which op stopped with which code, so no caller reads a
+    failure with a null or blank message (11-13: two calls ended ``RENDER_FAILED`` with none)."""
+    error = dict(error or {})
+    code = str(error.get("code") or "UNKNOWN_OUTCOME")
+    message = str(error.get("message") or "").strip()
+    return {**error, "code": code, "message": message or f"{op} stopped {code} and its worker named no reason"}
+
+class Dispatcher:
+    def __init__(self, tiers: Mapping[str, Any], staging: Any, ledger: Ledger, ops: Mapping[str, OpSpec], *,
+                 tenants: Mapping[str, Tenant], images: Mapping[str, str], max_workers: int = MACHINES,
+                 reserved: Callable[[], Mapping[str, int]] | None = None,
+                 clock: Callable[[], float] = time.time,
+                 poll_interval_s: float = POLL_INTERVAL_S, library: Any = None, worlds: Any = None,
+                 carries: Callable[[str], Mapping[str, Any]] = image_carries_of) -> None:
+        self.tiers, self.staging, self.ledger, self.ops = dict(tiers), staging, ledger, dict(ops)
+        self.carries = carries
+        #: The render library (``library.store.Library``): ``sign_file(sha256, ttl_s, ref=)`` gives each attempt's library
+        #: inputs fresh links, by the hashes frozen at acceptance.
+        self.library = library
+        #: The world store (``world.Worlds``): ``link(tenant, scope, sha256, ttl_s)`` signs the files of a world a call
+        #: or a session loads, by the hashes its accepted request holds, each time they are staged.
+        self.worlds = worlds
+        self.tenants = {t.name: t for t in tenants.values()}
+        self.images, self.clock, self.poll_interval_s = dict(images), clock, poll_interval_s
+        self.max_workers = max_workers
+        #: The host's ``() -> {priority: units}``: how many units each priority above the lowest keeps from lower ones
+        #: now, read at every decision (module docstring, Admission). None reserves nothing.
+        self.reserved = reserved
+        self._calls: dict[str, _Call] = {}
+        #: The top-level calls not settled yet, the only ones the line reads (``_settle`` drops a call from it).
+        self._open: dict[str, _Call] = {}
+        #: Idempotency keys by (tenant, scope, key): a key reused in another scope names nothing there (``_call_key``).
+        self._keys: dict[tuple[str, str, str], str] = {}
+        self._sessions: dict[str, _Session] = {}
+        #: The worlds a delete is removing now, (tenant, scope, world): a session or call that names one meanwhile is
+        #: refused (``mark_deleting``), so none starts between the delete's check of ``world_users`` and its write.
+        self._deleting: set[tuple[str, str, str]] = set()
+        self._session_keys: dict[tuple[str, str, str], str] = {}
+        self._warm: dict[str, _Warm] = {}
+        #: The session hosts by name (module docstring, Hosts and slots).
+        self._session_hosts: dict[str, _Host] = {}
+        #: holder id -> (priority, tenant, units, gpu)
+        self._held: dict[str, tuple[str, str, int, bool]] = {}
+        #: The next accepted call's place in arrival order (module docstring, Admission).
+        self._seq = 0
+        self._refusals: list[float] = []
+        #: Notified whenever units free or an item leaves its machine, so a call's waiting items can take them.
+        self._room = asyncio.Condition()
+        self._tasks: set[asyncio.Task] = set()
+        #: The trims started because a new box is about to be made (``_trim_for_create``), which that box's create
+        #: waits for (``_trimmed``).
+        self._trims: set[asyncio.Task] = set()
+        self._evicted_at = clock()
+        #: The loop the dispatcher runs on (known from its first task), so a tier thread can reach it.
+        self._loop: asyncio.AbstractEventLoop | None = None
+        #: When Azure last refused one of our creates, and the delete of an idle worker that refusal started.
+        self._refused_at: float | None = None
+        self._refusal_drop: asyncio.Task | None = None
+        #: When Azure last refused a create for room or rate (``CreateRefused``): the pool is one smaller while fresh.
+        self._full_at: float | None = None
+        self._full_why: str | None = None
+        #: Each machine deleted inside ``UTILIZATION_WINDOW_S``: (deleted_at, its ``usage`` row), for ``load()``.
+        self._usage: list[tuple[float, dict[str, Any]]] = []
+        if "aca" in self.tiers:
+            self.tiers["aca"].on_refused = self._refused_from_tier
+
+    # -- what the service reads ---------------------------------------------------------------------------------
+
+    def load(self) -> dict[str, Any]:
+        by_priority = {p: {"running": self._held_by(p), "reserve": self._reserve(p)} for p in PRIORITIES}
+        return {"running": self._aca_running(), "capacity": self.max_workers, "by_priority": by_priority,
+                "in_line": sum(1 for c in self._calls.values() if c.lined) + len(self._lined_hosts()),
+                "gpu_busy": self._gpu_busy(), "refused_last_5m": self._recent_refusals(),
+                "sessions_open": sum(1 for s in self._sessions.values() if s.rec.open),
+                "hosts": len(self._session_hosts),
+                "slots_open": sum(len(h.slots) for h in self._session_hosts.values()),
+                "warm_idle": sum(1 for w in self._warm.values() if w.busy is None),
+                "states_idle": sum(1 for w in self._warm.values() if w.busy is None and w.state_key),
+                "machines_idle": sum(1 for w in self._warm.values() if w.busy is None and w.shared and w.sandbox_id),
+                "utilization": self.utilization(self.clock() - UTILIZATION_WINDOW_S, self.clock())}
+
+    def utilization(self, since: float, until: float) -> dict[str, Any]:
+        """The machines this engine deleted between ``since`` and ``until`` (module docstring, Meters): their count, the
+        seconds they were on, the core-seconds their calls measured, and utilization = busy core-seconds / (cores x
+        seconds on); None when no machine ended then. The ``worker`` ledger rows carry the same ``usage`` for any
+        window across restarts."""
+        self._usage = [(at, row) for at, row in self._usage if at >= self.clock() - UTILIZATION_WINDOW_S]
+        rows = [row for at, row in self._usage if since <= at <= until]
+        on = sum(row["on_s"] * row["cores"] for row in rows)
+        busy = sum(row["busy_core_s"] for row in rows)
+        return {"machines": len(rows), "on_s": round(sum(row["on_s"] for row in rows), 3),
+                "busy_core_s": round(busy, 3), "utilization": round(busy / on, 4) if on > 0 else None}
+
+    def _usage_row(self, handle: TierHandle, busy_core_s: float | None, spec_cls: str) -> dict[str, Any] | None:
+        """A deleted ACA machine's ``usage`` (module docstring, Meters): its cores, the seconds from create to delete,
+        and the CPU seconds its calls measured; noted for ``utilization``. None while it is not deleted."""
+        tier = self._tier_of(handle)
+        cores = tier.size(spec_cls).get("vcpu") if tier is not None else None
+        if handle.tier == "batch" or handle.deleted_at is None or handle.created_at is None or not cores:
+            return None
+        if any(noted.get("sandbox_id") == handle.ref for _, noted in self._usage):
+            return None   # this machine's end is counted once
+        row = {"sandbox_id": handle.ref, "cores": cores, "on_s": round(max(0.0, handle.deleted_at - handle.created_at), 3),
+               "busy_core_s": round(busy_core_s or 0.0, 3)}
+        self._usage.append((handle.deleted_at, row))
+        return row
+
+    def record(self, call_id: str) -> RenderResult:
+        """The call's record; an open one with its ``waiting`` (a call accepted into the line says so at once)."""
+        rec = self._get(call_id)
+        return rec.result if rec.result.terminal else _replace(rec.result, waiting=self._waiting(rec))
+
+    def holds(self, call_id: str) -> bool:
+        """Whether the engine still holds this call (it forgets one ``RETAIN_S`` after it ended)."""
+        return call_id in self._calls
+
+    def owner(self, call_id: str) -> tuple[str, str]:
+        """The tenant and the scope a call belongs to (``_Call.scope``): a read or a cancel by its id is answered only
+        to that tenant in that scope."""
+        rec = self._get(call_id)
+        return rec.tenant, rec.scope
+
+    def list(self, tenant: str, scope: str, tag: str | None, open_only: bool = False) -> list[RenderResult]:
+        """The tenant's calls in ``scope`` (``upload_scope``) with ``tag``; open ones only with ``open_only``."""
+        return [c.result for c in self._calls.values()
+                if c.tenant == tenant and c.parent is None and (tag is None or c.call.tag == tag)
+                and (not open_only or not c.result.terminal) and c.scope == scope]
+
+    async def view(self, call_id: str) -> RenderResult:
+        """The record with its staging links fresh. Every staging output keeps one read link that expires a day after
+        the call finished (at least an hour from now), signed on read and kept until it has under an hour left; the
+        record itself holds no link, so every replica writes the same one. A day after the call finished the
+        lifecycle rule removes the bytes, so from then on the output says ``expired`` (no read is made to learn it).
+        Every link one view needs is signed in one hop."""
+        rec = self._get(call_id)
+        result = rec.result
+        if not result.terminal:
+            return _replace(result, waiting=self._waiting(rec))
+        if not (rec.grants or rec.children):   # a CPU batch's parent holds no grants itself
+            return result
+        children = [self._calls.get(item.get("call_id")) for item in result.items]
+        holder = (self._calls.get(rec.joiner) if rec.joiner else None) or rec   # a split capture's are its join's
+        owners = [(holder, result.outputs)] + [(c, item.get("outputs") or []) for c, item in zip(children, result.items)
+                                               if c is not None and c.grants]
+        now, wanted = self.clock(), {}
+        for owner, outputs in owners:
+            finished = unix_of(owner.result.finished_at) or now
+            for out in outputs:
+                blob = ((owner.grants or {}).get("output_blobs") or {}).get(out.get("path"))
+                link = owner.links.get(out.get("path"))
+                if (blob is not None and now - finished < OUTPUT_LINK_S
+                        and (link is None or (unix_of(link[1]) or 0) - now < RESIGN_BEFORE_S)):
+                    wanted[blob] = int(max(finished + OUTPUT_LINK_S - now, RESIGN_BEFORE_S))
+        signed = await self.staging.read_links(wanted)
+        rows = [self._fresh(holder, out, signed, now) for out in result.outputs]
+        items = []
+        for child, item in zip(children, result.items):
+            if child is not None and child.grants:
+                item = {**item, "outputs": [self._fresh(child, out, signed, now) for out in item.get("outputs") or []]}
+            items.append(item)
+        return _replace(result, outputs=tuple(rows), items=tuple(items))
+
+    @staticmethod
+    def _fresh(rec: _Call, out: Mapping[str, Any], signed: Mapping[str, tuple[str, str]], now: float) -> dict[str, Any]:
+        """One output with its link (kept, or just signed), or ``expired`` a day after the call finished."""
+        out = dict(out)
+        blob = ((rec.grants or {}).get("output_blobs") or {}).get(out.get("path"))
+        if blob is None:
+            return out
+        if now - (unix_of(rec.result.finished_at) or now) >= OUTPUT_LINK_S:
+            return {**out, "expired": True}
+        if blob in signed:
+            rec.links[out["path"]] = signed[blob]
+        link = rec.links[out["path"]]
+        return {**out, "url": link[0], "expires_at": link[1]}
+
+    async def wait(self, call_id: str, seconds: float) -> RenderResult:
+        rec = self._get(call_id)
+        seconds = min(max(float(seconds), 0.0), WAIT_MAX_S)
+        if not rec.done.is_set() and seconds > 0:
+            try:
+                await asyncio.wait_for(rec.done.wait(), seconds)
+            except asyncio.TimeoutError:
+                pass
+        return await self.view(call_id)
+
+    # -- admission ----------------------------------------------------------------------------------------------
+
+    def _aca_running(self) -> int:
+        return sum(h[2] for h in self._held.values() if not h[3])
+
+    def _gpu_busy(self) -> int:
+        return sum(h[2] for h in self._held.values() if h[3])
+
+    def _gpu_pending(self) -> int:
+        """GPU units granted to calls and sessions whose job is not submitted yet: the tier counts a pool only once it
+        exists, so these are the only GPU units it cannot see."""
+        pending = 0
+        for holder, (_, _, units, gpu) in self._held.items():
+            owner = self._calls.get(holder) or self._sessions.get(holder)
+            if gpu and owner is not None and owner.handle is None:
+                pending += units
+        return pending
+
+    def _held_by(self, priority: str) -> int:
+        return sum(h[2] for h in self._held.values() if h[0] == priority and not h[3])
+
+    def _reserve(self, priority: str) -> int:
+        """The units this priority keeps from lower ones now, as the host's ``reserved()`` names them; the lowest
+        priority keeps none, since nothing is below it."""
+        if self.reserved is None or priority == PRIORITIES[-1]:
+            return 0
+        return max(0, int(self.reserved().get(priority, 0)))
+
+    def _grant(self, tenant: Tenant, spec: OpSpec, priority: str, want: int, *, record: bool = True) -> int:
+        """How many units (or GPU slots) this call may hold now, at least one, or the refusal."""
+        refuse = self._refuse if record else self._refusal
+        grant = want
+        if tenant.max_running is not None:
+            running = sum(h[2] for h in self._held.values() if h[1] == tenant.name)
+            if running >= tenant.max_running:
+                refuse("RENDER_TENANT_BUSY", f"tenant {tenant.name} holds {running} render workers, its cap",
+                       RETRY_AFTER_S, running, tenant.max_running)
+            grant = min(grant, tenant.max_running - running)
+        if spec.tier == "batch":
+            # the nodes the Batch quotas still hold (the tier counts its live pools), less those granted to calls and
+            # sessions that have not made their pool yet
+            free = self.tiers["batch"].capacity(spec.cls) - self._gpu_pending()
+            if free < 1:
+                refuse("RENDER_CAPACITY_FULL", f"every GPU node the quotas hold is busy ({self._gpu_busy()} held)",
+                       GPU_RETRY_AFTER_S, self._gpu_busy(), self._gpu_busy() + max(0, free))
+            return min(grant, free)
+        free = self._pool_free(priority)
+        if free < 1:
+            refuse("RENDER_CAPACITY_FULL", f"{self._aca_running()} of {self.max_workers} render workers are taken or "
+                   f"reserved for priorities above {priority}", RETRY_AFTER_S, self._aca_running(), self.max_workers)
+        return min(grant, free)
+
+    def _pool_free(self, priority: str) -> int:
+        """The ACA units this priority may still take: ``C`` less every unit held and the higher priorities' unused
+        reserves."""
+        higher = PRIORITIES[:PRIORITIES.index(priority)]
+        unused = sum(max(0, self._reserve(p) - self._held_by(p)) for p in higher)
+        short = self._azure_short() if priority != PRIORITIES[0] else 0   # high-priority admission is exempt
+        return self.max_workers - short - self._aca_running() - unused
+
+    def _azure_short(self) -> int:
+        """One machine fewer while a create Azure refused for room or rate is fresh (``AZURE_FULL_FRESH_S``), for
+        ``normal`` and ``low`` (``_pool_free``). High-priority admission is exempt."""
+        return int(self._full_at is not None and self.clock() - self._full_at < AZURE_FULL_FRESH_S)
+
+    def _backing_off(self, rec: _Call) -> bool:
+        """Whether the call waits out its wait after Azure refused its create for room or rate (``retry_at``)."""
+        return rec.retry_at is not None and self.clock() < rec.retry_at
+
+    def _azure_full(self, rec: _Call, refusal: BaseException | None = None) -> None:
+        """Azure refused a create of this call (or of its item) for room or rate: the pool counts one machine fewer
+        for a while and the call asks again only after its next wait (``AZURE_FULL_RETRY_S``)."""
+        now = self.clock()
+        self._full_at = now
+        if refusal is not None:
+            self._full_why = str(getattr(refusal, "message", None) or refusal)
+        if self._backing_off(rec):   # several of its creates refused at once are one refusal: the wait does not jump
+            return
+        rec.full_tries += 1
+        rec.retry_at = now + AZURE_FULL_RETRY_S[min(rec.full_tries, len(AZURE_FULL_RETRY_S)) - 1]
+        rec.full_since = rec.full_since or now
+
+    def free(self, priority: str) -> int:
+        """The ACA units a call of this priority could take now (``C`` less every unit held, the higher priorities'
+        unused reserves and a fresh Azure refusal), never below zero: the fact ``reserve_machines`` answers."""
+        return max(0, self._pool_free(priority))
+
+    def can_start(self, tenant: Tenant, priority: str, op: str) -> None:
+        """Raise ``CapacityRefusal`` when no unit of this priority can start immediately. This check reserves nothing."""
+        spec = self.ops.get(op)
+        if spec is None or spec.tier not in self.tiers:
+            raise RenderRefusal("OP_NOT_ALLOWED", f"{op} has no tier on this gateway", 503)
+        self._grant(tenant, spec, priority, 1)
+
+    def _refusal(self, code: str, message: str, retry_after_s: int, running: int, capacity: int) -> None:
+        raise CapacityRefusal(code, message, retry_after_s=retry_after_s, running=running, capacity=capacity)
+
+    def _refuse(self, code: str, message: str, retry_after_s: int, running: int, capacity: int) -> None:
+        self._count_refusal()
+        self._refusal(code, message, retry_after_s, running, capacity)
+
+    def _recent_refusals(self) -> int:
+        now = self.clock()
+        return sum(1 for t in self._refusals if now - t < REFUSAL_WINDOW_S)
+
+    def _hold(self, holder: str, priority: str, tenant: str, units: int, gpu: bool) -> None:
+        self._held[holder] = (priority, tenant, units, gpu)
+
+    def _free(self, holder: str) -> None:
+        if self._held.pop(holder, None) is not None:
+            self._room_changed()
+
+    def _room_changed(self) -> None:
+        self._spawn_free(self._notify_room())
+
+    async def _notify_room(self) -> None:
+        async with self._room:
+            self._serve_line(notify=False)   # a freed unit goes to the first in line that may take it, before anyone wakes
+            self._room.notify_all()
+
+    # -- the line (module docstring, Admission) -----------------------------------------------------------------
+
+    def _lineable(self, spec: OpSpec, call: RenderCall) -> bool:
+        """A call that waits in line when no unit is free: an ACA call, plain or with items, outside a session."""
+        return spec.tier == "aca" and not call.session_id
+
+    def _scope_key(self, rec: _Call) -> tuple[str, str | None]:
+        return rec.tenant, self._scope(rec.call)
+
+    def _units_by_scope(self) -> dict[tuple[str, str | None], int]:
+        """The ACA units each tenant and scope hold now (its calls', and its sessions' hosts under their session
+        scope)."""
+        held: dict[tuple[str, str | None], int] = {}
+        for holder, (_, _, units, gpu) in self._held.items():
+            if gpu:
+                continue
+            owner = self._calls.get(holder)
+            if owner is not None:
+                key = self._scope_key(owner)
+            elif holder in self._session_hosts:
+                key = self._session_hosts[holder].key[:2]
+            else:
+                continue
+            held[key] = held.get(key, 0) + units
+        return held
+
+    def _scope_units(self, key: tuple[str, str | None]) -> int:
+        return self._units_by_scope().get(key, 0)
+
+    def _share_cap(self, priority: str) -> int:
+        """Fair share: the most units one tenant and scope may hold while another waits in line, its priority's
+        machines (``C`` less the higher priorities' reserves) less one, and never under one."""
+        higher = PRIORITIES[:PRIORITIES.index(priority)]
+        return max(1, self.max_workers - sum(self._reserve(p) for p in higher) - 1)
+
+    def _open_calls(self) -> list[_Call]:
+        return [c for c in self._open.values() if not c.result.terminal]
+
+    def _tenant_full(self, name: str) -> bool:
+        """Whether the tenant can take no unit now: it is gone, or its units reach its ``max_running``."""
+        tenant = self.tenants.get(name)
+        if tenant is None:
+            return True
+        if tenant.max_running is None:
+            return False
+        return sum(h[2] for h in self._held.values() if h[1] == name) >= tenant.max_running
+
+    def _lined_scopes(self, calls: Sequence[_Call] | None = None) -> dict[tuple[str, str | None], int]:
+        """The calls waiting in line for their first unit, and the session hosts waiting for theirs, that could take
+        one (their tenant is under its cap), by tenant and scope: only these hold others to their fair share."""
+        lined: dict[tuple[str, str | None], int] = {}
+        for c in self._open_calls() if calls is None else calls:
+            if c.lined and not c.result.terminal and not c.cancel_requested and not self._tenant_full(c.tenant):
+                key = self._scope_key(c)
+                lined[key] = lined.get(key, 0) + 1
+        for host in self._lined_hosts():   # a session's host waiting for its unit holds others to their share too
+            if not self._tenant_full(host.key[0]):
+                lined[host.key[:2]] = lined.get(host.key[:2], 0) + 1
+        return lined
+
+    @staticmethod
+    def _others_in(lined: Mapping[tuple[str, str | None], int], key: tuple[str, str | None]) -> bool:
+        return sum(lined.values()) - lined.get(key, 0) > 0
+
+    def _others_lined(self, key: tuple[str, str | None]) -> bool:
+        """Whether a call of another tenant and scope that could take a unit waits in line."""
+        return self._others_in(self._lined_scopes(), key)
+
+    def _over_share(self, rec: _Call) -> bool:
+        """Whether the call's tenant and scope hold more than their fair share while another waits in line."""
+        key = self._scope_key(rec)
+        return self._others_lined(key) and self._scope_units(key) > self._share_cap(rec.call.priority)
+
+    def _kin_lined(self, rec: _Call) -> bool:
+        """Whether another call of this call's tenant and scope, at its priority or higher, waits in line holding no
+        unit, or a session host of theirs does (17 Nov 2026: a workspace's short voice call never started behind its
+        own batch of shot renders)."""
+        key, rank = self._scope_key(rec), PRIORITIES.index(rec.call.priority)
+        return (any(c is not rec and c.lined and not c.cancel_requested and self._scope_key(c) == key
+                    and PRIORITIES.index(c.call.priority) <= rank for c in self._open_calls())
+                or any(h.key[:2] == key and PRIORITIES.index(h.priority) <= rank for h in self._lined_hosts()))
+
+    def _long(self, rec: _Call) -> bool:
+        """The express rule (module docstring, Admission): whether the call's finished items average more than
+        ``EXPRESS_PIECE_S`` of run time, worker start to finish. No finished item is unknown, never long; the rule is
+        off from ``EXPRESS_BELOW`` machines and never applies to GPU calls, whose units are not the ACA pool's.
+        Each run is timed on one clock: the worker's own start and finish when it reported both, else the gateway's."""
+        if self.max_workers >= EXPRESS_BELOW or not rec.children or rec.gpu:
+            return False
+        runs = []
+        for child in (self._calls.get(i) for i in rec.children):
+            if child is None or child.result.state not in ("succeeded", "failed"):
+                continue
+            phases = (child.result.worker or {}).get("phases") or {}
+            began, ended = unix_of(phases.get("started_at")), unix_of(phases.get("finished_at"))
+            if began is None or ended is None:
+                began, ended = unix_of(child.result.started_at), unix_of(child.result.finished_at)
+            if began is not None and ended is not None:
+                runs.append(ended - began)
+        return bool(runs) and sum(runs) / len(runs) > EXPRESS_PIECE_S
+
+    def _express_holds(self, rec: _Call) -> bool:
+        """Whether the express rule keeps this call from one more unit now: it is long, holds at least one, and taking
+        another would leave no machine of its pool free."""
+        return rec.units > 0 and self._pool_free(rec.call.priority) < 2 and self._long(rec)
+
+    def _express_waits(self, rec: _Call) -> bool:
+        """Whether the express rule is the reason this call takes no unit now (its ``waiting`` says so): it is long,
+        holds at least one, and exactly one machine of its pool is free. With none free the generic busy text holds."""
+        return rec.units > 0 and self._pool_free(rec.call.priority) == 1 and self._long(rec)
+
+    def _kin_batch(self, rec: _Call) -> _Call | None:
+        """The batch of this queued call's own tenant and scope that gives it a unit as its next item ends
+        (``_kin_lined``), if one runs."""
+        key, rank = self._scope_key(rec), PRIORITIES.index(rec.call.priority)
+        return next((c for c in self._open_calls() if c is not rec and c.children and c.units > 1 and not c.gpu
+                     and self._scope_key(c) == key and PRIORITIES.index(c.call.priority) >= rank), None)
+
+    def _yields(self, rec: _Call) -> bool:
+        """Whether a call with items gives a unit back as an item ends: it is over its fair share while another scope
+        waits, or it holds more than one unit while a call of its own scope waits in line holding none, or it is long
+        and no machine of its pool is free (the express rule). It keeps at least one each way."""
+        return self._over_share(rec) or (rec.units > 1 and (
+            self._kin_lined(rec) or (self._pool_free(rec.call.priority) < 1 and self._long(rec))))
+
+    def _wants_unit(self, rec: _Call) -> bool:
+        """Whether the call stands in line for a unit now: it waits for its first one, or it runs with items waiting
+        and every unit it holds busy (a shared call: as many machines as units, fewer than its open items need)."""
+        if (rec.parent is not None or rec.result.terminal or rec.cancel_requested or rec.gpu or rec.call.session_id):
+            return False
+        if rec.lined:
+            return True
+        if not rec.children or rec.joiner is not None:
+            return False
+        if self._shares(rec):
+            if rec.create_failures >= MACHINE_CREATE_TRIES or not self._waiting_items(rec):
+                return False
+            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+            needed = self._machines_needed(self.ops[rec.call.op], open_items)
+            return len(self._call_machines(rec)) >= rec.units and rec.units < needed
+        return rec.unit_waiters > rec.units - rec.on_units and rec.units < self._units_wanted(rec)
+
+    def _units_wanted(self, rec: _Call) -> int:
+        """The most units a call with items asks for: one an item, or for a shared row's items on states the machines
+        its open items fit on at the row's seats (``_machines_needed``), so a state replaces seats without asking for
+        more machines than the shared call did."""
+        spec = self.ops[rec.call.op]
+        if shares(spec, rec.call.hold_s) and self._on_states(rec):
+            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+            return self._machines_needed(spec, open_items)
+        return len(rec.children)
+
+    def _line(self) -> tuple[list[_Call | _Host], dict[tuple[str, str | None], int],
+                             dict[tuple[str, str | None], int]]:
+        """Every call standing in line for a unit now, and every session host waiting for its unit, in the line's order
+        (priority, highest first; then the fewest units its tenant and scope hold now; then the fewest units the call
+        itself holds, none for a host; then arrival), with the units by scope and the lined scopes it was read from.
+        One pass over the open calls, the hosts and the held units."""
+        calls = self._open_calls()
+        units = self._units_by_scope()
+
+        def order(entry: _Call | _Host) -> tuple:
+            if isinstance(entry, _Host):
+                return (PRIORITIES.index(entry.priority), units.get(entry.key[:2], 0), 0, entry.lined_since, entry.seq)
+            return (PRIORITIES.index(entry.call.priority), units.get(self._scope_key(entry), 0), entry.units,
+                    unix_of(entry.result.created_at) or 0.0, entry.seq)
+        line = sorted([*(c for c in calls if self._wants_unit(c)), *self._lined_hosts()], key=order)
+        return line, units, self._lined_scopes(calls)
+
+    def _in_line(self) -> list[_Call | _Host]:
+        return self._line()[0]
+
+    def _ahead(self, rec: _Call) -> int:
+        """How many jobs stand ahead of this one in line."""
+        line = self._in_line()
+        return line.index(rec) if rec in line else len(line)
+
+    def _line_grant(self, rec: _Call | _Host, units: Mapping[tuple[str, str | None], int],
+                    lined: Mapping[tuple[str, str | None], int]) -> bool:
+        """One unit for this call now if the pool and its fair share allow it, with its ledger row (a call leaving the
+        line says so on the row, so a restart never puts it back). A call waiting out Azure's refusal of its create
+        (``_backing_off``) takes none yet and keeps its place. A session host in line takes its unit by
+        ``_host_grant``."""
+        if isinstance(rec, _Host):
+            return self._host_grant(rec, units, lined)
+        if self._backing_off(rec):
+            return False
+        try:
+            free = self._grant(self._tenant(rec.tenant), self.ops[rec.call.op], rec.call.priority, 1, record=False)
+        except RenderRefusal:
+            return False
+        key = self._scope_key(rec)
+        if free < 1 or (self._others_in(lined, key) and units.get(key, 0) + 1 > self._share_cap(rec.call.priority)):
+            return False
+        if self._express_holds(rec):
+            return False
+        rec.units += 1
+        rec.lined = False
+        self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+        self.ledger.append({**self._call_row(rec), "units": rec.units})
+        return True
+
+    def _line_seat(self, rec: _Call | _Host) -> bool:
+        """A plain shared call in line takes a free seat on its scope's busy machine, as at its submit (``_busy_seat``:
+        a seat holds no unit of its own), so it never waits for a whole machine beside a free seat."""
+        if isinstance(rec, _Host):
+            return False
+        spec = self.ops[rec.call.op]
+        if not rec.lined or rec.children or rec.machine is not None or not shares(spec, rec.call.hold_s):
+            return False
+        seat = self._busy_seat(rec.tenant, rec.call, spec)
+        if seat is None:
+            return False
+        seat.riders.add(rec.call_id)
+        rec.machine = seat.name
+        rec.lined = False
+        rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+        self.ledger.append(self._call_row(rec))
+        return True
+
+    def _serve_line(self, *, notify: bool = True) -> bool:
+        """Every free seat on a busy machine goes to a plain call of its scope waiting in line, then every unit that
+        may be granted now goes, one at a time, to the first in line that may take it; the order is read again after
+        each, since a grant changes its scope's count. True when any was given; then everyone waiting on room is woken
+        (``notify``: a batch's item waiting for the unit its call was just granted), unless the caller does that."""
+        given = False
+        line, units, lined = self._line()
+        for rec in line:
+            given = self._line_seat(rec) or given
+        while True:
+            if given:
+                line, units, lined = self._line()
+            if not any(self._line_grant(rec, units, lined) for rec in line):
+                break
+            given = True
+        self._release_idle_states(line)
+        if given and notify:
+            self._room_changed()
+        return given
+
+    def _pool_refuses(self, rec: _Call | _Host) -> bool:
+        """Whether the pool itself refuses this call in line a unit now (``RENDER_CAPACITY_FULL`` from ``_grant``): not
+        its tenant's ``max_running`` (``RENDER_TENANT_BUSY``), not fair share, which ``_grant`` does not weigh, and not
+        a long batch the express rule holds back (``_express_holds``): the unit that frees next stays free for a short
+        job rather than going to it, so releasing a state would start it no sooner."""
+        if isinstance(rec, _Host):
+            tenant, spec, priority = self._tenant(rec.key[0]), self.ops[rec.op], rec.priority
+        elif self._express_holds(rec):
+            return False
+        else:
+            tenant, spec, priority = self._tenant(rec.tenant), self.ops[rec.call.op], rec.call.priority
+        try:
+            self._grant(tenant, spec, priority, 1, record=False)
+        except CapacityRefusal as refusal:
+            return refusal.code == "RENDER_CAPACITY_FULL"
+        except RenderRefusal:
+            return False
+        return False
+
+    def _state_wanted(self, rec: _Call) -> str | None:
+        """The state key a call that holds a unit, or waits in line for its first, and has not started will take: a
+        plain call's own, or for a call with items on states the key of its first item still queued with no worker. A
+        call in line keeps its scene's idle state too: deleting it would cost that very call a create and a load when
+        its unit frees, where it would otherwise start on the state at once."""
+        if not (rec.units or rec.lined) or rec.result.terminal:
+            return None
+        if not rec.children:
+            if rec.handle is not None:
+                return None
+            placed = self._state_place(rec, self.ops[rec.call.op])
+            return placed[0] if placed is not None else None
+        if not self._on_states(rec):
+            return None
+        child = next((c for c in (self._calls.get(i) for i in rec.children)
+                      if c is not None and c.result.state == "queued" and c.handle is None), None)
+        placed = self._state_place(child, self.ops[child.call.op]) if child is not None else None
+        return placed[0] if placed is not None else None
+
+    def _release_idle_states(self, line: Sequence[_Call | _Host]) -> None:
+        """Idle warm states are the first thing released for a job in line, but only when that release takes a delete
+        off a create's path (module docstring, Admission): a call waiting in line for its first unit is refused by the
+        pool itself (``_pool_refuses``), and the ACA units held plus the idle workers alive reach ``C``, so the create
+        its freed unit makes would have to delete an idle worker first (``_trim_warm``). Then idle states go, oldest
+        first, until they no longer reach ``C``; a state a call holding its unit, or waiting in line, is about to take
+        (``_state_wanted``) is kept. A call blocked only by its own tenant's cap or by fair share releases nothing, and
+        neither does a running batch standing in line for more units (its items may run on states it already has):
+        a state holds no unit, so deleting it would start nobody sooner and only cost the next call of its scene a
+        load."""
+        if not line or not any((isinstance(rec, _Host) or rec.lined) and self._pool_refuses(rec) for rec in line):
+            return
+        idle = [w for w in self._warm.values() if w.busy is None and w.sandbox_id is not None]
+        alive = self._aca_running() + len(idle)
+        if alive < self.max_workers:
+            return
+        wanted = {key for key in (self._state_wanted(rec) for rec in self._open_calls()) if key}
+        for warm in sorted((w for w in idle if w.state_key and w.handle and w.state_key not in wanted),
+                           key=lambda w: w.idle_since or 0):
+            if alive < self.max_workers:
+                break
+            if self._claim_drop(warm):
+                alive -= 1
+                self._spawn_free(self._delete_warm(warm))
+
+    async def _wait_in_line(self, rec: _Call) -> bool:
+        """A queued call's wait for its first unit: True once it holds one; False once it settled, cancelled, or
+        failed ``RENDER_CAPACITY_FULL`` after ``LINE_MAX_S`` in line."""
+        while True:
+            async with self._room:
+                self._serve_line()
+                if not rec.lined:
+                    return not rec.result.terminal
+                expired = self.clock() - (rec.line_since or self.clock()) >= LINE_MAX_S
+                if not (rec.cancel_requested or expired):
+                    try:
+                        await asyncio.wait_for(self._room.wait(), LINE_CHECK_S)
+                    except asyncio.TimeoutError:
+                        pass
+                    continue
+            rec.lined = False
+            if rec.cancel_requested:
+                await self._settle_open_items(rec, "cancelled", None)
+                await self._settle(rec, "cancelled", None)
+            else:
+                error = self._line_expired()
+                await self._settle_open_items(rec, "failed", error)
+                await self._settle(rec, "failed", error)
+            self._room_changed()
+            return False
+
+    def _line_expired(self) -> dict[str, str]:
+        """The line's capacity failure; when Azure refused a create inside the line's hour, its last refusal is
+        named, so a quota that never clears is not hidden behind "busy"."""
+        message = (f"this call waited {LINE_MAX_S // 60} minutes in line and no render machine freed "
+                   "for it; nothing ran and nothing is charged, so send it again later")
+        if self._full_why and self._full_at is not None and self.clock() - self._full_at < LINE_MAX_S:
+            message += f" (the last refusal of a machine: {self._full_why[:300]})"
+        return {"code": "RENDER_CAPACITY_FULL", "message": message}
+
+    async def _back_in_line(self, rec: _Call, refusal: CreateRefused | None = None) -> bool:
+        """Azure refused the call's create for room or rate (``CreateRefused``; module docstring, Machines): nothing
+        was made and no attempt is counted. A plain call gives its unit back and stands in line again in its place
+        (its arrival; ``LINE_MAX_S`` still counts from its accept); an item gives its call's unit back and waits for
+        one as its call's other items do. Either asks again only after its wait (``AZURE_FULL_RETRY_S``), while the
+        pool counts one machine fewer. True once it holds a unit again; False once it settled (cancelled, or failed
+        ``RENDER_CAPACITY_FULL`` after ``LINE_MAX_S``)."""
+        parent = self._calls.get(rec.parent) if rec.parent is not None else None
+        self._azure_full(parent or rec, refusal)
+        rec.handle, rec.dispatched_at = None, None
+        rec.result = _replace(rec.result, state="queued", started_at=None)
+        if parent is None:
+            rec.lined = True
+            rec.line_since = rec.line_since or unix_of(rec.result.created_at) or self.clock()
+            if rec.units:
+                rec.units = 0
+                self._free(rec.call_id)
+            self.ledger.append({**self._call_row(rec), "units": 0})
+            return await self._wait_in_line(rec)
+        rec.full_since = rec.full_since or self.clock()
+        self._record(rec)
+        expired = False
+        async with self._room:
+            parent.on_units -= 1   # ``_run_items`` counts it again when this returns, however it ends
+            if parent.units > parent.on_units:
+                parent.units -= 1
+                if parent.units:
+                    self._hold(parent.call_id, parent.call.priority, parent.tenant, parent.units, parent.gpu)
+                else:
+                    self._held.pop(parent.call_id, None)
+                self.ledger.append({**self._call_row(parent), "units": parent.units})
+            self._room_changed()
+            parent.unit_waiters += 1
+            try:
+                while not parent.cancel_requested:
+                    self._serve_line()
+                    if self._item_room(parent):
+                        break
+                    if self.clock() - rec.full_since >= LINE_MAX_S:
+                        expired = True
+                        break
+                    try:
+                        await asyncio.wait_for(self._room.wait(), LINE_CHECK_S)
+                    except asyncio.TimeoutError:
+                        pass
+            finally:
+                parent.unit_waiters -= 1
+                parent.on_units += 1
+        if parent.cancel_requested:
+            await self._settle(rec, "cancelled", None)
+            return False
+        if expired:
+            await self._settle(rec, "failed", self._line_expired())
+            return False
+        return True
+
+    def _give_back(self, rec: _Call) -> None:
+        """Fair share: a call with items whose tenant and scope hold more than their share while another waits in line,
+        or that holds more than one unit while a call of its own scope waits holding none, or that is long while no
+        machine of its pool is free (``_yields``), gives back a unit its items no longer use (an item just ended), so
+        the first in line, or a short job yet to come, can take it."""
+        if rec.units > rec.on_units and self._yields(rec):
+            rec.units -= 1
+            self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+            self.ledger.append({**self._call_row(rec), "units": rec.units})
+
+    # -- the call lifecycle -------------------------------------------------------------------------------------
+
+    def prepare_worker(self, tenant: Tenant, op: str, *, tag: str | None, image_id: str | None = None) -> str | None:
+        """Start making the warm worker the tenant's next ``op`` call under ``tag`` will run on, while its caller mints
+        that call's links and slots. Only a ``tree`` op on ACA has a worker a call can take; nothing is made when an idle warm
+        worker of this tenant, tag, image and class is already there, or when the workers alive fill ``C``. The call
+        that takes it waits for the create to finish (``_start``); one that never comes leaves it deleted after
+        ``PREPARED_TTL_S``. Returns the worker's name, or None."""
+        spec = self.ops.get(op)
+        if spec is None or spec.output_rule != "tree" or spec.tier != "aca" or spec.tier not in self.tiers:
+            return None
+        image = image_id or self.images.get(spec.image)
+        now = self.clock()
+        for warm in self._warm.values():
+            if (warm.busy is None and warm.state_key is None and warm.tenant == tenant.name and warm.tag == tag
+                    and warm.image_id == image and warm.cls == spec.cls and (warm.idle_since is None or now - warm.idle_since <= WARM_TTL_S)):
+                return None
+        idle = sum(1 for w in self._warm.values() if w.busy is None)
+        if self._aca_running() + idle >= self.max_workers:
+            return None
+        name = spec.worker_name(_new_id("rp_", tenant.name, str(tag), f"{now}:{len(self._warm)}"))
+        warm = _Warm(name=name, tenant=tenant.name, image_id=image, cls=spec.cls, sandbox_id=None, handle={},
+                     tier=spec.tier, idle_since=now, tag=tag, prepared=True)
+        self._warm[name] = warm
+        warm.creating = asyncio.get_running_loop().create_task(self._prepare(warm, spec, tenant))
+        self._tasks.add(warm.creating)
+        warm.creating.add_done_callback(self._tasks.discard)
+        return name
+
+    async def _prepare(self, warm: _Warm, spec: OpSpec, tenant: Tenant) -> None:
+        """The prepared worker's create; a failed one leaves the warm set (its call then makes its own worker)."""
+        try:
+            handle = await self.tiers[spec.tier].prepare(spec, warm.name, tenant=tenant.name, tag=warm.tag,
+                                                         image_id=warm.image_id, hosts=self._hosts(tenant))
+        except Exception:  # noqa: BLE001 - the call that would have taken it makes its own worker
+            if self._warm.get(warm.name) is warm and warm.prepared:
+                self._warm.pop(warm.name, None)
+            return
+        warm.sandbox_id, warm.handle = handle.ref, handle.to_json()
+        self.ledger.append({"kind": "worker", **handle.worker_record()})
+        self._spawn_free(self._expire_prepared(warm))
+
+    async def _expire_prepared(self, warm: _Warm) -> None:
+        await asyncio.sleep(max(0.0, (warm.idle_since or self.clock()) + PREPARED_TTL_S - self.clock()))
+        if warm.prepared and warm.busy is None and self._warm.get(warm.name) is warm:
+            await self._drop_warm(warm)
+
+    def _ended_before(self, cutoff: float) -> tuple[set[str], set[str]]:
+        """The top-level calls (with their items) and the sessions that ended before ``cutoff``."""
+        calls, sessions = set(), set()
+        for rec in self._calls.values():
+            if rec.parent is None and rec.result.terminal and (unix_of(rec.result.finished_at) or cutoff) < cutoff \
+                    and (rec.handle is None or rec.handle.held_until is None or rec.handle.deleted_at is not None):
+                calls |= {rec.call_id, *rec.children, *([rec.joiner] if rec.joiner else [])}
+        calls |= {rec.call_id for rec in self._calls.values() if rec.internal and rec.parent in calls}
+        for sess in self._sessions.values():
+            if not sess.rec.open and (unix_of(sess.rec.closed_at) or cutoff) < cutoff:
+                sessions.add(sess.session_id)
+        return calls, sessions
+
+    def evict(self) -> dict[str, int]:
+        """Forget every call and session that ended more than ``RETAIN_S`` ago (module docstring, Retention)."""
+        self._evicted_at = self.clock()
+        calls, sessions = self._ended_before(self._evicted_at - RETAIN_S)
+        for call_id in calls:
+            self._calls.pop(call_id)
+        for session_id in sessions:
+            self._sessions.pop(session_id)
+        # by what each key names: a session call's scope is its session's, which may be forgotten first
+        for key in [k for k, v in self._keys.items() if v in calls]:
+            del self._keys[key]
+        for key in [k for k, v in self._session_keys.items() if v in sessions]:
+            del self._session_keys[key]
+        return {"calls": len(calls), "sessions": len(sessions)}
+
+    def _call_key(self, rec: _Call) -> tuple[str, str, str]:
+        """An accepted call's idempotency entry: its tenant, the scope it belongs to (``_Call.scope``) and its key, so
+        a key reused in another scope names nothing there and tells nothing of this call."""
+        return rec.tenant, rec.scope, rec.call.idempotency_key
+
+    @staticmethod
+    def _session_key(tenant: str, request: SessionOpen) -> tuple[str, str, str]:
+        """A session's idempotency entry: its tenant, the scope it was opened in (``upload_scope``) and its key."""
+        return tenant, upload_scope(request.scope), request.idempotency_key
+
+    def accepted(self, tenant: str, scope: Any, idempotency_key: Any) -> RenderCall | None:
+        """The accepted call this key already names in this tenant's ``scope``, or None."""
+        known = (self._keys.get((tenant, upload_scope(scope), idempotency_key))
+                 if isinstance(idempotency_key, str) else None)
+        return None if known is None else self._calls[known].call
+
+    def accepted_session(self, tenant: str, scope: Any, idempotency_key: Any) -> SessionOpen | None:
+        """The accepted session open this key already names in this tenant's ``scope``, or None."""
+        known = (self._session_keys.get((tenant, upload_scope(scope), idempotency_key))
+                 if isinstance(idempotency_key, str) else None)
+        return None if known is None else self._sessions[known].request
+
+    def known(self, tenant: str, scope: Any, idempotency_key: str, rsha: str) -> str | None:
+        """The call this key already names in this tenant's ``scope``, or None; ``IDEMPOTENCY_CONFLICT`` when it names
+        another request there."""
+        known = self._keys.get((tenant, upload_scope(scope), idempotency_key))
+        if known is not None and self._calls[known].result.request_sha256 != rsha:
+            raise RenderRefusal("IDEMPOTENCY_CONFLICT", f"{idempotency_key} already names another request", 409)
+        return known
+
+    def submit(self, tenant: Tenant, call: RenderCall, *, rsha: str | None = None,
+               library: Sequence[Mapping[str, Any]] = ()) -> str:
+        """A new call, or the one this key already names. A new call is accepted with the units it can have now; an ACA
+        call with none free (or with others already in line) is accepted with none and waits in line (module
+        docstring, Admission); a GPU call with no free node, or a tenant at its cap, is a ``CapacityRefusal``. Nothing
+        is minted here: the task that dispatches it mints links and slots. ``rsha`` is the request hash when the call
+        as sent differs from ``call`` (library refs the engine resolved), and ``library`` the call's library rows,
+        frozen on its record."""
+        if self.clock() - self._evicted_at >= EVICT_EVERY_S:
+            self.evict()
+        spec = self.ops.get(call.op)
+        if spec is None or spec.tier not in self.tiers:
+            raise RenderRefusal("OP_NOT_ALLOWED", f"{call.op} has no tier on this gateway", 503)
+        self._refuse_deleting(tenant.name, call.scope, call.world)
+        rsha = rsha or request_sha256(call.to_json())
+        known = self.known(tenant.name, call.scope, call.idempotency_key, rsha)
+        if known is not None:
+            return known
+        if spec.join and any("part" in item for item in call.items) \
+                and "libx264" not in self.carries(spec.image).get("encoders", ()):
+            # a split page capture joins H.264 parts: refused once, before any part starts a machine
+            raise RenderRefusal("NOT_IN_IMAGE", f"{call.op} splits into parts joined as H.264, and its image carries "
+                                "no H.264 encoder: leave params.seconds out to capture the page whole", 403)
+        want = call.item_count if spec.one_use else 1
+        if call.items and shares(spec, call.hold_s) and not call.session_id:
+            # a unit is a machine of the call, seats items each; items on states ask the same machines, one state each
+            want = self._machines_needed(spec, call.item_count)
+        plain = not call.items and shares(spec, call.hold_s) and not call.session_id
+        lineable = self._lineable(spec, call)
+        # others already in line go first: a new call joins the line behind them (it may still be served at once)
+        line_busy = lineable and bool(self._in_line())
+        # idle first: a plain shared call takes an up, idle machine of its tenant, scope, image and class, any op, with a
+        # unit of its own; a refused grant falls back to today's busy seat, so this never adds a refusal (Machines)
+        idle = self._idle_machine(tenant.name, call, spec) if plain and not line_busy else None
+        units = 0
+        if idle is not None:
+            try:
+                units = self._grant(tenant, spec, call.priority, want, record=False)
+            except CapacityRefusal:
+                idle = None
+        # a busy seat holds no unit of its own, so it is taken even while others wait in line
+        seat = self._busy_seat(tenant.name, call, spec) if plain and idle is None else None
+        lined = False
+        if idle is None and seat is None:
+            try:
+                self._tenant_room(tenant)
+                if line_busy:
+                    lined = True
+                else:
+                    units = self._grant(tenant, spec, call.priority, want, record=False)
+            except CapacityRefusal as refusal:
+                if not lineable or refusal.code != "RENDER_CAPACITY_FULL":
+                    self._count_refusal()
+                    raise
+                lined = True
+        call_id = _new_id("rc_", tenant.name, call.idempotency_key, rsha)
+        rec = self._new_call(call, tenant.name, call_id, rsha, units=units, gpu=spec.tier == "batch",
+                             library=tuple(dict(row) for row in library))
+        self._seq += 1
+        rec.seq = self._seq
+        if lined:
+            rec.lined, rec.line_since = True, self.clock()
+        if idle is not None:   # claimed now, so a sibling submitted next cannot take it before this call's worker pick
+            idle.end_idle(self.clock())
+            idle.busy, idle.seats = call_id, spec.seats
+            seat = idle
+        if seat is not None:   # a free seat on its scope's busy machine, or the idle machine it claimed (Machines)
+            seat.riders.add(call_id)
+            rec.machine = seat.name
+            rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+        self._record(rec, first=True)
+        self._register(rec)
+        if units:
+            self._hold(call_id, call.priority, tenant.name, units, rec.gpu)
+        for child_id in rec.children:
+            self._record(self._calls[child_id], first=True)
+        if lined:
+            self._serve_line()   # it may be first in line already (a higher priority than every call waiting)
+        self._spawn(rec, self._run(rec))
+        return call_id
+
+    def _tenant_room(self, tenant: Tenant) -> None:
+        """``RENDER_TENANT_BUSY`` when the tenant's units and its calls and session hosts in line already reach its
+        ``max_running``."""
+        if tenant.max_running is None:
+            return
+        running = sum(h[2] for h in self._held.values() if h[1] == tenant.name)
+        lined = (sum(1 for c in self._open_calls() if c.lined and c.tenant == tenant.name)
+                 + sum(1 for h in self._lined_hosts() if h.key[0] == tenant.name))
+        if running + lined >= tenant.max_running:
+            self._refusal("RENDER_TENANT_BUSY", f"tenant {tenant.name} holds {running} render workers and has {lined} "
+                          f"calls or session hosts in line, its cap", RETRY_AFTER_S, running + lined, tenant.max_running)
+
+    def _count_refusal(self) -> None:
+        now = self.clock()
+        self._refusals = [t for t in self._refusals if now - t < REFUSAL_WINDOW_S] + [now]
+
+    def _new_call(self, call: RenderCall, tenant: str, call_id: str, rsha: str, *, units: int, gpu: bool,
+                  library: tuple[Mapping[str, Any], ...] = ()) -> _Call:
+        spec = self.ops[call.op]
+        now = iso(self.clock())
+        world = None if call.world is None else call.world.record()
+        scope = upload_scope(self._caller_scope(call))   # frozen now: the session may be forgotten before the call
+        rec = _Call(call=call, tenant=tenant, scope=scope, units=units, gpu=gpu,
+                    result=RenderResult(call_id=call_id, op=call.op, op_version=call.op_version,
+                                        idempotency_key=call.idempotency_key, state="queued", request_sha256=rsha,
+                                        inputs_sha256=inputs_sha256(call), priority=call.priority, tag=call.tag,
+                                        session_id=call.session_id, created_at=now, library=library, world=world))
+        parts = joined(spec, call.items)   # a split capture's parts write to staging; its join, to the call's slots
+        for index in range(len(call.items)):
+            child_id = f"{call_id}-i{index}"
+            slots = (None if call.slots is None or parts
+                     else call.slots[index * spec.slot_count:(index + 1) * spec.slot_count])
+            child_call = dc_replace(call, params=call.item_params(index), items=(), slots=slots,
+                                    idempotency_key=f"{call.idempotency_key}#i{index}")
+            child = _Call(call=child_call, tenant=tenant, scope=scope, parent=call_id, index=index,
+                          result=RenderResult(call_id=child_id, op=call.op, op_version=call.op_version,
+                                              idempotency_key=child_call.idempotency_key, state="queued",
+                                              request_sha256=rsha, inputs_sha256=inputs_sha256(call),
+                                              priority=call.priority, tag=call.tag, session_id=call.session_id,
+                                              created_at=now, library=library, world=world))
+            rec.children.append(child_id)
+            self._calls[child_id] = child
+        if rec.children:
+            rec.result = _replace(rec.result, items=self._item_rows(rec))
+        return rec
+
+    def _register(self, rec: _Call) -> None:
+        self._calls[rec.call_id] = rec
+        if rec.parent is None and not rec.result.terminal:
+            self._open[rec.call_id] = rec
+        self._keys[self._call_key(rec)] = rec.call_id
+
+    @staticmethod
+    def _item_row(child: _Call, overlay: Mapping[str, Any]) -> dict[str, Any]:
+        r = child.result
+        return {"index": child.index, "call_id": r.call_id, "params": dict(overlay), "state": r.state, "error": r.error,
+                "outputs": [dict(o) for o in r.outputs], "exit_code": r.exit_code, "meters": dict(r.meters)}
+
+    def _item_rows(self, parent: _Call) -> tuple[dict[str, Any], ...]:
+        return tuple(self._item_row(self._calls[c], parent.call.items[self._calls[c].index]) for c in parent.children)
+
+    async def cancel(self, call_id: str) -> RenderResult:
+        """Asks an open call to stop and returns its record at once (K11): the call's own task sees the request in
+        its start, poll and collect loops, deletes the worker and settles ``cancelled``; ``wait`` reads the end. A
+        settled call's held worker is deleted now and its state does not change. Idempotent."""
+        rec = self._get(call_id)
+        if rec.result.terminal:
+            if rec.handle is not None and rec.handle.held_until is not None and rec.handle.deleted_at is None:
+                await self._tier(rec).delete(rec.handle)
+                rec.result = _replace(rec.result, worker={**rec.result.worker, "deleted_at": iso(rec.handle.deleted_at),
+                                                          "held_until": None})
+                self._record_worker(rec)
+                self._record(rec)
+            return rec.result
+        rec.cancel_requested = True
+        for child_id in [*rec.children, *([rec.joiner] if rec.joiner else [])]:
+            self._calls[child_id].cancel_requested = True
+            self._calls[child_id].wake.set()
+        rec.wake.set()
+        if self._leave_world_line(rec):   # a world call waiting for its turn never runs: it settles cancelled now
+            await self._settle_open_items(rec, "cancelled", None)
+            await self._settle(rec, "cancelled", None)
+            rec.done.set()
+        if rec.lined:   # a call in line has nothing running: it settles cancelled now, and leaves the line
+            rec.lined = False
+            await self._settle_open_items(rec, "cancelled", None)
+            await self._settle(rec, "cancelled", None)
+        self._room_changed()   # items waiting for a unit or a seat, and the line, see the cancel at once
+        return rec.result
+
+    async def cancel_tag(self, tenant: str, scope: str, tag: str) -> dict[str, Any]:
+        """The tenant's open calls in ``scope`` (``upload_scope``) with this tag cancelled, its sessions of that scope
+        with the tag closed, and its warm and held workers whose last call carried the tag deleted, with any render
+        worker the tier still lists under the tenant, tag and scope that no open call, session or hold names. A warm worker's
+        isolation line is its call's scope, else its tag (``_scope``), so one under this tag belongs to the default
+        scope or to a scope named as the tag: only a caller in one of those deletes it. The sweep of boxes nothing
+        names deletes and reports only those labelled with this scope (``_scoped``); an unlabelled box is left to the
+        engine's own sweep at restart, never to a caller's cancel."""
+        def mine(rec: _Call) -> bool:
+            return rec.tenant == tenant and rec.call.tag == tag and rec.scope == scope
+        open_calls = [c for c in self._calls.values() if mine(c) and c.parent is None and not c.result.terminal]
+        batch_jobs = sorted(c.handle.worker for c in self._calls.values()
+                            if mine(c) and not c.result.terminal and c.handle is not None and c.handle.tier == "batch")
+        cancelled, deleted, closed = [], [], []
+        for rec in open_calls:
+            await self.cancel(rec.call_id)
+            cancelled.append(rec.call_id)
+        for sess in list(self._sessions.values()):
+            if (sess.tenant == tenant and sess.rec.tag == tag and sess.rec.open
+                    and upload_scope(sess.request.scope) == scope):
+                await self.close_session(sess.session_id, reason="cancelled")
+                closed.append(sess.session_id)
+        for rec in list(self._calls.values()):
+            if (mine(rec) and rec.handle is not None and rec.handle.held_until is not None
+                    and rec.handle.deleted_at is None):
+                await self.cancel(rec.call_id)
+                deleted.append(rec.handle.worker)
+        for warm in list(self._warm.values()):
+            if warm.tenant == tenant and warm.tag == tag and warm.busy is None and scope in (UPLOAD_DEFAULT_SCOPE, tag):
+                await self._drop_warm(warm)
+                deleted.append(warm.name)
+        deleted += await self._sweep({"purpose": "render", "tenant": tenant, "tag": tag, "scope": scope},
+                                     skip=set(deleted))
+        return {"calls_cancelled": cancelled, "workers_deleted": sorted(set(deleted)), "batch_jobs": batch_jobs,
+                "sessions_closed": closed}
+
+    @staticmethod
+    def _scoped(worker: Any, scope: str) -> Any:
+        """A box made for one call or session labelled with the scope that call or session belongs to, so a tag
+        cancel's sweep in that scope finds it and no other scope's does (``cancel_tag``). A box made ahead of any
+        call (a prepared warm worker, a shared machine, a warm state) carries no scope: only the engine's own sweep
+        at restart deletes one that nothing names. A box reattached by sandbox id keeps the labels it was made with."""
+        return dc_replace(worker, labels={**worker.labels, "scope": scope})
+
+    def _named_workers(self) -> set[str]:
+        """Workers an open call, an open session or an unexpired hold names: never deleted by hygiene."""
+        now = self.clock()
+        names = {c.handle.worker for c in self._calls.values()
+                 if c.handle is not None and (not c.result.terminal
+                                              or (c.handle.held_until or 0) > now and c.handle.deleted_at is None)}
+        names |= {s.handle.worker for s in self._sessions.values() if s.handle is not None and s.rec.open}
+        names |= {w.name for w in self._warm.values()} | set(self._session_hosts)
+        return names
+
+    # -- the task behind one call -------------------------------------------------------------------------------
+
+    def _spawn(self, rec: Any, coro: Any) -> None:
+        self._loop = asyncio.get_running_loop()
+        task = self._loop.create_task(coro)
+        rec.task = task
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+
+    def _spawn_free(self, coro: Any) -> asyncio.Task | None:
+        try:
+            self._loop = asyncio.get_running_loop()
+            task = self._loop.create_task(coro)
+        except RuntimeError:
+            coro.close()
+            return None
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+        return task
+
+    # -- Azure's refusals (module docstring, Machines) ----------------------------------------------------------
+
+    def _refused_from_tier(self) -> None:
+        """The tier's ``on_refused``, called from its control thread on each refused create: handed to the loop."""
+        loop = self._loop
+        if loop is not None and not loop.is_closed():
+            loop.call_soon_threadsafe(self._create_refused)
+
+    def _create_refused(self) -> None:
+        """Azure refused one of our creates: Azure, not ``C``, is the limit now, so one idle machine (else one idle
+        warm state) is deleted to make room, one at a time while refusals go on. A ``tree`` warm worker is never
+        deleted for it: it holds its caller's tree."""
+        self._refused_at = self.clock()
+        if self._refusal_drop is not None and not self._refusal_drop.done():
+            return
+        idle = [w for w in self._warm.values()
+                if w.busy is None and w.sandbox_id is not None and w.kind in ("machine", "state")]
+        for warm in sorted(idle, key=lambda w: (w.kind != "machine", w.idle_since or 0)):
+            if self._claim_drop(warm):
+                self._refusal_drop = self._spawn_free(self._delete_warm(warm))
+                return
+
+    def _get(self, call_id: str) -> _Call:
+        rec = self._calls.get(call_id)
+        if rec is None:
+            raise RenderRefusal("CALL_NOT_FOUND", f"no render call {call_id}", 404)
+        return rec
+
+    def _tier(self, rec: _Call) -> Any:
+        return self.tiers[self.ops[rec.call.op].tier]
+
+    def _tier_of(self, handle: TierHandle) -> Any:
+        """The tier a handle's worker is on, found through its op's row: a handle carries its tier's name, which is
+        not the key the tiers are held under. None when the table no longer has the op or the engine has no such tier."""
+        spec = self.ops.get(handle.op)
+        return self.tiers.get(spec.tier) if spec is not None else None
+
+    def _tenant(self, name: str) -> Tenant:
+        tenant = self.tenants.get(name)
+        if tenant is None:
+            raise RenderRefusal("WORKER_CREATE_FAILED", f"tenant {name} holds no key on this gateway any more", 503)
+        return tenant
+
+    async def _run(self, rec: _Call, *, resumed: bool = False, past_wall: bool = False) -> None:
+        """Every end settles the call by name. A call with items runs its children over the units it holds."""
+        tier = self._tier(rec)
+        try:
+            if rec.lined and not await self._wait_in_line(rec):
+                return
+            if rec.result.terminal:   # cancelled in line before its task ran
+                return
+            if rec.children:
+                await (self._run_gpu_items(rec) if self._fans_out(rec)
+                       else self._run_shared_items(rec) if self._shares(rec) else self._run_items(rec))
+            elif past_wall:
+                await self._after_wall(rec, tier)
+            elif resumed:
+                await self._continue(rec, tier)
+            else:
+                await self._attempts(rec, tier)
+        except RenderRefusal as refusal:
+            if rec.cancel_requested and rec.handle is None:
+                await self._settle_open_items(rec, "cancelled", None)
+                await self._settle(rec, "cancelled", None)
+            else:
+                await self._settle_open_items(rec, "failed", self._failure(refusal))
+                await self._settle(rec, "failed", self._failure(refusal))
+        except Exception as error:  # noqa: BLE001 - a bug settles the call so nobody waits on it forever
+            code = "UNKNOWN_OUTCOME" if rec.handle is not None else "WORKER_CREATE_FAILED"
+            doc = {"code": code, "message": f"{type(error).__name__}: {str(error)[:200]}"}
+            await self._settle_open_items(rec, "failed", doc)
+            await self._settle(rec, "failed", doc)
+        finally:
+            rec.done.set()
+
+    @staticmethod
+    def _failure(refusal: RenderRefusal) -> dict[str, str]:
+        doc = refusal.doc()
+        if not is_error_code(doc["code"]):
+            doc = {"code": "BAD_REQUEST", "message": f"{doc['code']}: {doc['message']}"}
+        return doc
+
+    async def _run_items(self, rec: _Call) -> None:
+        """The children over the units the call holds, then the call settles from theirs. A session call holds none
+        (the session holds the worker), so its items run one at a time."""
+        if rec.result.state == "queued":
+            rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
+            self._record(rec)
+
+        async def one(child_id: str) -> None:
+            child = self._calls[child_id]
+            if child.result.terminal:
+                return
+            async with self._room:
+                rec.unit_waiters += 1
+                try:
+                    self._serve_line()   # this item may stand in line for one more unit (module docstring, Admission)
+                    await self._room.wait_for(lambda: self._item_room(rec))
+                finally:
+                    rec.unit_waiters -= 1
+                rec.on_units += 1
+            try:
+                if rec.cancel_requested and not child.result.terminal:
+                    await self._settle(child, "cancelled", None)
+                    return
+                # a running item resumes through _continue whether or not its handle was recorded: _continue
+                # re-sends the recorded worker call (the start marker answers it) and never mints again, which
+                # would empty the result slot of a worker that finished unwatched (K7)
+                resumed = child.result.state == "running"
+                await self._run(child, resumed=resumed,
+                                past_wall=resumed and child.wall_deadline is not None
+                                and self.clock() >= child.wall_deadline + WALL_GRACE_S)
+            finally:
+                rec.on_units -= 1
+                self._give_back(rec)
+                self._trim_parked(rec)   # a unit given back takes the state parked on it with it
+                self._room_changed()
+        await asyncio.gather(*(one(c) for c in rec.children))
+        if joined(self.ops[rec.call.op], rec.call.items):
+            states = [self._calls[c].result.state for c in rec.children]
+            if rec.cancel_requested:
+                # a split capture's parts are no output of their own: cancelled before its join, even with every
+                # part done (or a part the cancel killed answering failed), the call is cancelled
+                await self._settle(rec, "cancelled", None)
+                return
+            if all(state == "succeeded" for state in states):
+                await self._join(rec)
+                return
+        await self._finish_items(rec)
+
+    def _item_room(self, rec: _Call) -> bool:
+        """Whether one more of the call's items may run now: a unit the call holds is free. More units come only from
+        the line (``_serve_line``: the call stands there while its items wait), so an item never runs without one,
+        even on a call whose first unit was never granted. A session call's items run one at a time in the session; a
+        cancelled call's items pass at once and settle cancelled."""
+        if rec.cancel_requested:
+            return True
+        if rec.call.session_id:
+            return rec.on_units < 1
+        return rec.on_units < rec.units and not self._backing_off(rec)
+
+    def _waiting(self, rec: _Call) -> dict[str, Any] | None:
+        """Why an open call's items are not all on a machine yet (module docstring, Batching), or None. An item is on
+        its machine once its handle exists; before that it waits for a unit, or it has one and Azure is still
+        placing its machine (its worker call was minted, ``dispatched_at``)."""
+        items = [self._calls[c] for c in rec.children if c in self._calls] if rec.children else [rec]
+        if rec.lined:
+            return self._waiting_in_line(rec, len(items))
+        if rec.call.session_id or rec.gpu:
+            return None
+        if rec.children and self._shares(rec):
+            return self._waiting_for_seats(rec, items)
+        open_items = [c for c in items if not c.result.terminal]
+        starting = [c for c in open_items if c.handle is None and c.dispatched_at is not None]
+        queued = [c for c in open_items if c.handle is None and c.dispatched_at is None]
+        if not starting and not queued:
+            return None
+        now = self.clock()
+        since = min((c.dispatched_at for c in starting), default=None)
+        running = sum(1 for c in open_items if c.handle is not None)
+        if queued and rec.children:
+            code = "RENDER_MACHINES_BUSY"
+            if (shares(self.ops[rec.call.op], rec.call.hold_s) and self._on_states(rec)
+                    and rec.units >= self._units_wanted(rec)):
+                # a shared ML row's items on states: one item at a time on each machine the call asks for, not a
+                # machine short (module docstring, Warm states)
+                message = (f"{len(queued)} of {len(items)} items wait their turn: this call runs one item at a time on "
+                           f"each of its {rec.units} machines, which keep its models loaded; each waiting item starts "
+                           "as one ends")
+            elif self._express_waits(rec):
+                message = (f"{len(queued)} of {len(items)} items wait: one machine is kept free for short jobs; this "
+                           "batch's next piece starts when another of its pieces ends")
+            else:
+                message = (f"{len(queued)} of {len(items)} items wait for a render machine: this call holds "
+                           f"{rec.units} and the other {self.max_workers - rec.units} of the engine's "
+                           f"{self.max_workers} are in use or kept for higher priorities; each waiting item starts "
+                           "as one frees")
+        elif queued:
+            return None   # a lone call between accept and mint: it starts at once
+        else:
+            code = "WORKER_STARTING"
+            message = (f"{len(starting)} of this call's {len(items)} machines are starting; the longest has "
+                       f"waited {int(now - since)} s")
+        return {"code": code, "message": message, "items": len(items), "running": running,
+                "waiting": len(queued), "starting": len(starting), "since": iso(since) if since is not None else None}
+
+    def _waiting_in_line(self, rec: _Call, items: int) -> dict[str, Any]:
+        """``waiting`` for a call in line (module docstring, Admission): how many jobs are ahead of it, in plain words."""
+        ahead = self._ahead(rec)
+        key = self._scope_key(rec)
+        jobs = "1 job is" if ahead == 1 else f"{ahead} jobs are"
+        if self._backing_off(rec):
+            why = (f"{jobs} ahead of this one; the render machines are busy: there was no room for another one a moment "
+                   f"ago, so this job asks again in {-int(self.clock() - rec.retry_at)} s and keeps its place in line")
+        elif ahead == 0 and self._others_lined(key) and self._scope_units(key) >= self._share_cap(rec.call.priority):
+            why = (f"this workspace already runs {self._scope_units(key)} of the {self.max_workers} render machines and "
+                   "others are waiting, so it starts when one of its own jobs ends")
+        elif (batch := self._kin_batch(rec)) is not None:
+            why = (f"{jobs} ahead of this one; this workspace's own batch runs {batch.units} of the {self.max_workers} "
+                   "render machines and gives one back as its next piece ends")
+        else:
+            why = (f"{jobs} ahead of this one; every one of the {self.max_workers} render machines is in use or kept "
+                   "for higher priorities, and it starts as a machine frees")
+        since = rec.line_since
+        return {"code": "RENDER_MACHINES_BUSY", "message": why, "items": items, "running": 0, "waiting": items,
+                "starting": 0, "ahead": ahead, "since": iso(since) if since is not None else None}
+
+    # -- shared machines (module docstring, Machines) -----------------------------------------------------------
+
+    def _shares(self, rec: _Call) -> bool:
+        """Whether the call runs on shared machines: a shared row's, unless its items run on warm states."""
+        return shares(self.ops[rec.call.op], rec.call.hold_s) and not rec.call.session_id and not self._on_states(rec)
+
+    @staticmethod
+    def _keeps_states(spec: OpSpec, call: RenderCall) -> bool:
+        """Whether a call with items runs them on warm states (module docstring, Warm states): a warm row on ACA, no
+        session, no hold, ``keep_warm_s`` over 0, not a split capture, and a session family that hosts the op."""
+        if not (spec.warm is not None and spec.tier == "aca" and bool(call.items) and not call.session_id
+                and not call.hold_s and call.keep_warm_s > 0 and not joined(spec, call.items)):
+            return False
+        family = next((row for row in SESSION_FAMILIES.values() if row["ops"].get("cpu") == spec.name), None)
+        if family is None:
+            return False
+        if family["kind"] == "scene":   # as ``_state_place``: the first .blend listed is the one rendered, and no script
+            blends = [i.name for i in call.inputs if i.name.endswith(".blend")]
+            return bool(blends) and blends[0] == call.params.get("blend") and "script" not in call.params
+        return True
+
+    def _on_states(self, rec: _Call) -> bool:
+        """Whether this call, or the call this item belongs to, runs its items on warm states."""
+        top = self._calls.get(rec.parent) if rec.parent is not None else rec
+        return top is not None and self._keeps_states(self.ops[top.call.op], top.call)
+
+    def _caller_scope(self, call: RenderCall) -> str | None:
+        """The scope whose staging a call may name and under which its outputs are kept (``protocol.own_staging``,
+        ``output_blob``): a session call's session's ``scope`` (a session call names none of its own), else the
+        call's."""
+        sess = self._sessions.get(call.session_id) if call.session_id else None
+        return sess.request.scope if sess is not None else call.scope
+
+    @staticmethod
+    def _scope(call: RenderCall) -> str | None:
+        """The isolation line of warm states and idle machines: the call's ``scope``, its ``tag`` when it names none."""
+        return call.scope or call.tag
+
+    def _call_machines(self, rec: _Call) -> list[_Warm]:
+        """The machines the call holds: up, or asked for and not given up."""
+        return [w for w in self._warm.values() if w.shared and w.busy == rec.call_id]
+
+    def _waiting_items(self, rec: _Call) -> list[_Call]:
+        """The call's open items on no machine yet."""
+        return [c for c in (self._calls[i] for i in rec.children)
+                if not c.result.terminal and c.machine is None and c.handle is None]
+
+    def _waiting_for_seats(self, rec: _Call, items: list[_Call]) -> dict[str, Any] | None:
+        """``waiting`` for a shared call: its items not yet on a machine, its machines up and starting."""
+        open_items = [c for c in items if not c.result.terminal]
+        waiting = [c for c in open_items if c.machine is None and c.handle is None]
+        if not waiting:
+            return None
+        machines = self._call_machines(rec)
+        up = [w for w in machines if w.sandbox_id is not None]
+        starting = [w for w in machines if w.sandbox_id is None]
+        seats = self.ops[rec.call.op].seats
+        running = len(open_items) - len(waiting)
+        now, since = self.clock(), min((w.asked_at for w in starting if w.asked_at is not None), default=None)
+        if starting:
+            code = "WORKER_STARTING"
+            message = (f"{len(waiting)} of {len(items)} items wait for a machine: {len(up)} of this call's machines run "
+                       f"{running} items (up to {seats} each) and {len(starting)} more are still starting; the longest "
+                       f"has waited {int(now - since) if since is not None else 0} s")
+        else:
+            code = "RENDER_MACHINES_BUSY"
+            message = (f"{len(waiting)} of {len(items)} items wait for a seat: every seat of this call's {len(up)} "
+                       f"machines is taken (up to {seats} items each); each waiting item starts as one ends")
+            if self._express_waits(rec):
+                message += "; one machine is kept free for short jobs, so this batch takes no other"
+        return {"code": code, "message": message, "items": len(items), "running": running, "waiting": len(waiting),
+                "starting": len(starting), "since": iso(since) if since is not None else None}
+
+    async def _run_shared_items(self, rec: _Call) -> None:
+        """A shared op's items on the call's machines (module docstring, Machines), then the call settles from them.
+        Every machine the call needs is asked for here, at once, before any item waits; however the items end, every
+        machine the call still holds leaves it."""
+        if rec.result.state == "queued":
+            rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
+            self._record(rec)
+        spec = self.ops[rec.call.op]
+        if not rec.cancel_requested:
+            self._ask_machines(rec, spec)
+        try:
+            await asyncio.gather(*(self._shared_item(rec, child_id, spec) for child_id in rec.children))
+        finally:
+            for warm in self._call_machines(rec):
+                self._release_machine(warm)
+        await self._finish_items(rec)
+
+    async def _shared_item(self, rec: _Call, child_id: str, spec: OpSpec) -> None:
+        """One item: a seat on a machine of its call, then its run. An item a restart found already placed (its handle,
+        or the machine its ledger row names) runs on there, so its start is never sent to a second machine."""
+        child = self._calls[child_id]
+        if child.result.terminal:
+            return
+        placed = child.handle is not None or child.machine is not None
+        if not placed:
+            placed = await self._seat(rec, child, spec) is not None
+        try:
+            if rec.cancel_requested and not child.result.terminal:
+                await self._settle(child, "cancelled", None)
+                return
+            if not placed:
+                await self._settle(child, "failed", dict(rec.create_error or {
+                    "code": "WORKER_CREATE_FAILED", "message": "no machine could be made for this call"}))
+                return
+            resumed = child.result.state == "running"
+            await self._run(child, resumed=resumed, past_wall=resumed and child.wall_deadline is not None
+                            and self.clock() >= child.wall_deadline + WALL_GRACE_S)
+        finally:
+            held = self._warm.get(child.machine) if child.machine else None
+            if held is not None:
+                held.riders.discard(child_id)
+            self._share_machines(rec)
+            self._tidy_machines(rec)
+            self._room_changed()
+
+    def _share_machines(self, rec: _Call) -> None:
+        """Fair share for a shared call (module docstring, Admission): while it yields (``_yields``: its tenant and scope
+        hold more than their share and another waits in line, or a call of its own scope waits holding no unit), one of
+        its machines takes no new item and leaves the call once its items on it end, giving its unit back
+        (``_units_to_machines``); once it no longer yields, nothing drains."""
+        machines = [w for w in self._call_machines(rec) if w.sandbox_id is not None]
+        if not self._yields(rec):
+            for warm in machines:
+                warm.draining = False
+            return
+        draining = [w for w in machines if w.draining]
+        if not draining and len(machines) > 1:
+            draining = [min(machines, key=lambda w: (len(w.riders), -(w.asked_at or 0.0)))]
+            draining[0].draining = True
+        for warm in draining:
+            if not warm.riders:
+                warm.abandoned = True   # deleted, not kept idle: its unit is for the call waiting in line
+                self._release_machine(warm)
+
+    async def _seat(self, rec: _Call, child: _Call, spec: OpSpec) -> _Warm | None:
+        """A seat for the item: the least loaded machine of its call that is up and has a free seat, waiting for one
+        (a machine coming up or an item ending) while machines are asked for. None when the call is cancelled or no
+        machine can come (its creates failed)."""
+        async with self._room:
+            while True:
+                if rec.cancel_requested:
+                    return None
+                self._share_machines(rec)   # over its share, a machine drains before this item could take its seat
+                machine = self._free_seat(rec)
+                if machine is not None:
+                    machine.riders.add(child.call_id)
+                    child.machine = machine.name
+                    rec.full_since = None   # seated: a later loss of every machine counts its line time afresh
+                    self._tidy_machines(rec)   # the last waiting item seated: creates still refused are given up
+                    return machine
+                if (rec.full_since is not None and not self._call_machines(rec)
+                        and self.clock() - rec.full_since >= LINE_MAX_S):
+                    rec.create_error = self._line_expired()
+                    return None
+                if not self._ask_machines(rec, spec):
+                    return None
+                if self._backing_off(rec):   # Azure refused its machine: asked again once its wait is out
+                    try:
+                        await asyncio.wait_for(self._room.wait(), LINE_CHECK_S)
+                    except asyncio.TimeoutError:
+                        pass
+                    continue
+                await self._room.wait()
+
+    def _free_seat(self, rec: _Call) -> _Warm | None:
+        up = [w for w in self._call_machines(rec)
+              if w.sandbox_id is not None and len(w.riders) < w.seats and not w.draining]
+        return min(up, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if up else None
+
+    @staticmethod
+    def _machines_needed(spec: OpSpec, items: int) -> int:
+        """The machines a shared call's ``items`` fit on at the op's ``seats``: ceil(items / seats)."""
+        return -(-items // max(1, spec.seats))
+
+    def _ask_machines(self, rec: _Call, spec: OpSpec) -> bool:
+        """Machines for the call's waiting items, all asked for at once: ceil(open items / seats), never more than its
+        units (each further unit from the line as one frees, ``_serve_line``: the call stands there while it holds as
+        many machines as units), an idle machine of its tenant and scope first, else a new one asked for in the
+        background. True while a machine of the call is up or starting, or one may still come (its creates have not
+        all failed): its items then wait for a seat."""
+        machines = self._call_machines(rec)
+        while self._waiting_items(rec):
+            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+            needed = self._machines_needed(spec, open_items)
+            while len(machines) < min(rec.units, needed) and rec.create_failures < MACHINE_CREATE_TRIES:
+                machine = self._take_idle_machine(rec, spec, owner=rec.call_id)
+                if machine is None:
+                    if self._backing_off(rec):   # an idle machine needs no create; a new one waits out Azure's refusal
+                        break
+                    machine = self._ask_machine(rec, spec)
+                machines.append(machine)
+            held = rec.units
+            self._serve_line()
+            if rec.units == held:
+                break
+        return bool(machines) or rec.create_failures < MACHINE_CREATE_TRIES
+
+    def _idle_machine(self, tenant: str, call: RenderCall, spec: OpSpec) -> _Warm | None:
+        """An up, idle machine of the call's tenant, scope, image and class inside its idle hold, any op, or None.
+        Claiming nothing: ``_take_idle_machine`` and ``submit``'s idle-first both match through this one rule."""
+        now, scope, image = self.clock(), self._scope(call), self._image(call, spec)
+        for warm in self._warm.values():
+            if (warm.shared and warm.busy is None and warm.sandbox_id is not None and not warm.abandoned
+                    and warm.tenant == tenant and warm.tag == scope and warm.image_id == image
+                    and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= MACHINE_IDLE_S):
+                return warm
+        return None
+
+    def _take_idle_machine(self, rec: _Call, spec: OpSpec, *, owner: str) -> _Warm | None:
+        """An idle machine of the call's tenant, scope, image and class inside its idle hold, now held by ``owner``."""
+        warm = self._idle_machine(rec.tenant, rec.call, spec)
+        if warm is not None:
+            warm.end_idle(self.clock())
+            warm.busy, warm.seats = owner, spec.seats   # it now serves this op: its seats, not the last op's
+        return warm
+
+    def _busy_seat(self, tenant: str, call: RenderCall, spec: OpSpec) -> _Warm | None:
+        """A free seat for a plain call on a machine already running plain calls of the same op, tenant, scope, image and
+        class, up to the op's ``seats`` (the least loaded, then the oldest), or None. The machine may still be starting:
+        the call waits for it (``_machine_up``) rather than being refused. A batch's machines are its own, and a machine
+        running another op is left to it: seats are counted per op. ``submit`` asks this only after idle first found no
+        idle machine, or its unit was refused."""
+        scope, image, found = self._scope(call), self._image(call, spec), []
+        for warm in self._warm.values():
+            owner = self._calls.get(warm.busy) if warm.busy else None
+            if (warm.shared and owner is not None and owner.parent is None and not owner.children
+                    and not owner.result.terminal and not warm.abandoned
+                    and warm.tenant == tenant and warm.tag == scope and warm.image_id == image and warm.cls == spec.cls
+                    and warm.seats == spec.seats and len(warm.riders) < spec.seats
+                    and all(r in self._calls and self._calls[r].call.op == call.op for r in warm.riders)):
+                found.append(warm)
+        return min(found, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if found else None
+
+    def _take_unit(self, rec: _Call, spec: OpSpec) -> None:
+        """A plain call that holds no unit (it was seated on another call's machine, ``_busy_seat``) takes one, or is
+        refused ``RENDER_CAPACITY_FULL``."""
+        rec.units = self._grant(self._tenant(rec.tenant), spec, rec.call.priority, 1, record=False)
+        self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+        self.ledger.append({**self._call_row(rec), "units": rec.units})
+
+    def _leave_machine(self, rec: _Call, warm: _Warm) -> None:
+        """A plain call leaves its shared machine. The last call to leave releases it (``_release_machine``); while
+        other plain calls still run on it, the leaving call's hold passes to one of them, which takes the machine's unit
+        when it holds none, so the machine is counted once in ``C`` and never goes idle under a running call."""
+        warm.riders.discard(rec.call_id)
+        if warm.busy != rec.call_id:
+            return
+        if not warm.riders:
+            self._release_machine(warm)
+            return
+        if warm.sandbox_id is None:
+            # it never came up (its maker's start failed or was cancelled): nothing is inherited, and each call seated
+            # on it takes a unit and a machine of its own (``_pick_worker``)
+            for rider in warm.riders:
+                self._calls[rider].machine = None
+            warm.busy, warm.riders = None, set()
+            del self._warm[warm.name]
+            self._room_changed()
+            return
+        heir = self._calls[min(warm.riders)]
+        warm.busy = heir.call_id
+        if rec.units and not heir.units:
+            heir.units = rec.units   # the leaving call frees its own at its settle, in the same synchronous step
+            self._hold(heir.call_id, heir.call.priority, heir.tenant, heir.units, heir.gpu)
+            self.ledger.append({**self._call_row(heir), "units": heir.units})
+
+    def _machine(self, rec: _Call, spec: OpSpec, name: str, *, owner: str) -> _Warm:
+        warm = _Warm(name=name, tenant=rec.tenant, image_id=self._image(rec.call, spec), cls=spec.cls, sandbox_id=None,
+                     handle={}, tier=spec.tier, busy=owner, tag=self._scope(rec.call), shared=True, seats=spec.seats,
+                     asked_at=self.clock())
+        self._warm[name] = warm
+        self._trim_for_create()
+        return warm
+
+    def _ask_machine(self, rec: _Call, spec: OpSpec) -> _Warm:
+        """A new machine for the call, its create in the background (``_make_machine``)."""
+        rec.machines_made += 1
+        warm = self._machine(rec, spec, f"{spec.worker_name(rec.call_id)}-m{rec.machines_made}", owner=rec.call_id)
+        warm.creating = asyncio.get_running_loop().create_task(self._make_machine(rec, warm, spec))
+        self._tasks.add(warm.creating)
+        warm.creating.add_done_callback(self._tasks.discard)
+        return warm
+
+    async def _make_machine(self, rec: _Call, warm: _Warm, spec: OpSpec) -> None:
+        """The machine's create, given up at Azure's next refusal once its call no longer wants it. A machine that
+        arrives with no item of its call waiting leaves the call at once (``_release_machine``)."""
+        try:
+            tenant = self._tenant(rec.tenant)
+            await self._trimmed()
+            handle = await self.tiers[spec.tier].prepare(spec, warm.name, tenant=tenant.name, tag=warm.tag,
+                                                         image_id=warm.image_id, hosts=self._hosts(tenant),
+                                                         stop=lambda: warm.abandoned)
+        except Exception as error:  # noqa: BLE001 - the call's waiting items ask again or fail with this error
+            if self._warm.get(warm.name) is warm:
+                del self._warm[warm.name]
+            if isinstance(error, CreateRefused):
+                if not warm.abandoned:   # no failure of the call's: it asks again after its wait (``_seat``)
+                    self._azure_full(rec, error)
+            elif not warm.abandoned:
+                rec.create_failures += 1
+                rec.create_error = (self._failure(error) if isinstance(error, RenderRefusal) else
+                                    {"code": "WORKER_CREATE_FAILED", "message": f"{type(error).__name__}: {str(error)[:200]}"})
+            self._room_changed()
+            return
+        warm.sandbox_id, warm.handle = handle.ref, handle.to_json()
+        rec.full_tries, rec.full_since = 0, None
+        self.ledger.append({"kind": "worker", **handle.worker_record()})
+        if warm.busy != rec.call_id or not self._waiting_items(rec):
+            self._release_machine(warm)
+        self._room_changed()
+
+    def _tidy_machines(self, rec: _Call) -> None:
+        """With no item of the call waiting, creates still in flight are given up and machines running nothing leave
+        the call (``_release_machine``)."""
+        if self._waiting_items(rec):
+            return
+        for warm in self._call_machines(rec):
+            if warm.sandbox_id is None or not warm.riders:
+                self._release_machine(warm)
+
+    def _release_machine(self, warm: _Warm) -> None:
+        """The machine leaves its call: kept idle ``MACHINE_IDLE_S`` for its tenant and scope's next shared call, or
+        deleted at once when Azure refused a create within ``REFUSED_RECENT_S`` (an idle box of ours then stands in
+        someone's way) or its call gave it up (``abandoned``). A create still in flight is given up; if it lands anyway,
+        this runs again for it."""
+        if self._warm.get(warm.name) is not warm:
+            return
+        owner = self._calls.get(warm.busy) if warm.busy else None
+        warm.busy, warm.riders, warm.draining = None, set(), False
+        if owner is not None and owner.children and not owner.result.terminal:
+            self._units_to_machines(owner)
+        if warm.sandbox_id is None:
+            warm.abandoned = True
+            if warm.creating is None or warm.creating.done():
+                del self._warm[warm.name]
+            return
+        now = self.clock()
+        warm.idle_since = now
+        if warm.abandoned or (self._refused_at is not None and now - self._refused_at < REFUSED_RECENT_S):
+            self._spawn_free(self._drop_warm(warm))
+            return
+        self._spawn_free(self._expire_idle(warm, now))
+        self._spawn_free(self._trim_warm())   # the tenant and scope's idle cap, and C
+
+    def _units_to_machines(self, rec: _Call) -> None:
+        """A shared call's unit is one machine of it, so a machine that leaves the call gives its unit back at once:
+        an idle machine holds none, and ``C`` must never count it twice."""
+        held = len(self._call_machines(rec))
+        if held < rec.units:
+            rec.units = held
+            self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+            self.ledger.append({**self._call_row(rec), "units": rec.units})
+            self._room_changed()
+
+    def _retire_machine(self, warm: _Warm) -> None:
+        """A machine that lost its worker or would not start a call leaves the warm set and is deleted: no item is
+        seated on it again."""
+        owner = self._calls.get(warm.busy) if warm.busy else None
+        if self._warm.get(warm.name) is warm:
+            del self._warm[warm.name]
+        warm.busy, warm.riders = None, set()
+        if owner is not None and owner.children and not owner.result.terminal:
+            self._units_to_machines(owner)
+        if warm.handle and not TierHandle.from_json(warm.handle).deleted_at:
+            self._spawn_free(self._delete_warm(warm))
+
+    async def drop_idle(self, tenant: str, tag: str) -> list[str]:
+        """Delete the idle warm workers for this tenant and tag immediately. Leave busy workers to their calls."""
+        dropped = []
+        for warm in list(self._warm.values()):
+            if warm.tenant == tenant and warm.tag == tag and warm.busy is None:
+                await self._drop_warm(warm)
+                dropped.append(warm.name)
+        return dropped
+
+    async def _join(self, rec: _Call) -> None:
+        """A split capture's parts joined into its one output (module docstring, Joining): the join child made once
+        (or found after a restart) and run like an item, then the call settles as it did, with its outputs."""
+        join = self._calls.get(rec.joiner) if rec.joiner else None
+        if join is None:
+            join = self._new_join(rec)
+            self._record(join, first=True)
+        if not join.result.terminal:
+            resumed = join.result.state == "running"
+            await self._run(join, resumed=resumed, past_wall=resumed and join.wall_deadline is not None
+                            and self.clock() >= join.wall_deadline + WALL_GRACE_S)
+        result = join.result
+        rec.result = _replace(rec.result, outputs=result.outputs, exit_code=result.exit_code, log_path=result.log_path)
+        if result.state == "succeeded":
+            await self._settle(rec, "succeeded", None)
+        elif result.state == "cancelled":
+            await self._settle(rec, "cancelled", None)
+        else:
+            await self._settle(rec, "failed", result.error or {"code": "OP_FAILED", "message": "the join failed"})
+
+    def _new_join(self, rec: _Call) -> _Call:
+        """The join child: the op's ``join`` row over the call's own inputs and each part's staging output as
+        ``parts/<index>.mp4`` (a part past the page's end wrote none), with the call's slots and wall."""
+        spec = self.ops[self.ops[rec.call.op].join]
+        parts = []
+        for child_id in rec.children:
+            child = self._calls[child_id]
+            out = next((o for o in child.result.outputs if o.get("path") == JOIN_PART), None)
+            blob = ((child.grants or {}).get("output_blobs") or {}).get(JOIN_PART)
+            if out is not None and blob is not None:
+                parts.append(Input(name=f"parts/{child.index:03d}.mp4", url=self.staging.url(blob),
+                                   sha256=out["sha256"], bytes=int(out["bytes"])))
+        params = {key: rec.call.params[key] for key in ("fps",) if key in rec.call.params}
+        call = dc_replace(rec.call, op=spec.name, op_version=spec.version, inputs=(*rec.call.inputs, *parts),
+                          params={**params, "parts": len(rec.call.items)}, items=(),
+                          idempotency_key=f"{rec.call.idempotency_key}#join",
+                          wall_s=min(rec.call.wall_s, spec.wall_s_max))
+        join = _Call(call=call, tenant=rec.tenant, scope=rec.scope, parent=rec.call_id, joins=True,
+                     cancel_requested=rec.cancel_requested,
+                     result=RenderResult(call_id=f"{rec.call_id}-join", op=spec.name, op_version=spec.version,
+                                         idempotency_key=call.idempotency_key, state="queued",
+                                         request_sha256=rec.result.request_sha256, inputs_sha256=inputs_sha256(call),
+                                         priority=call.priority, tag=call.tag, created_at=iso(self.clock()),
+                                         library=rec.result.library, world=rec.result.world))
+        self._calls[join.call_id] = join
+        rec.joiner = join.call_id
+        return join
+
+    async def _finish_items(self, rec: _Call) -> None:
+        """The call settles from its items': cancelled when the call's cancel came before it settled (whatever its
+        items report after it: a worker the cancel killed may answer failed, and the items that finished keep their
+        outputs) or when every item was cancelled, failed ``ITEMS_FAILED`` when any did not succeed, else succeeded."""
+        children = [self._calls[c] for c in rec.children]
+        states = [c.result.state for c in children]
+        failed = sum(1 for s in states if s == "failed")
+        if rec.cancel_requested or all(s == "cancelled" for s in states):
+            await self._settle(rec, "cancelled", None)
+        elif failed or "cancelled" in states:
+            await self._settle(rec, "failed", {"code": "ITEMS_FAILED",
+                                               "message": f"{len(states) - states.count('succeeded')} of {len(states)} "
+                                                          "items did not succeed; each item's own record says why"})
+        else:
+            await self._settle(rec, "succeeded", None)
+
+    async def _settle_open_items(self, rec: _Call, state: str, error: dict | None) -> None:
+        for child_id in [*rec.children, *([rec.joiner] if rec.joiner else [])]:
+            child = self._calls.get(child_id)
+            if child is not None and not child.result.terminal:
+                await self._settle(child, state, error)
+
+    def _fans_out(self, rec: _Call) -> bool:
+        """A GPU call's items run as Batch jobs of its own; a CPU call's, and a session call's, as one child each."""
+        return self.ops[rec.call.op].tier == "batch" and not rec.call.session_id
+
+    async def _run_gpu_items(self, rec: _Call) -> None:
+        """A GPU call's items as Batch jobs of the call's own, one task an item, on as many nodes as the call holds
+        GPU units: a node that finishes an item takes the next without booting again, so the call pays one boot a
+        node, not one an item (design-v6 section 9, measure 2). A job holds as many items as one node could run back
+        to back inside the tier's ``max_span_s``, and each item's links and deadline cover that whole queue; the rest
+        go in the next job. An item that was preempted goes in the next job, at most ``MAX_ATTEMPTS`` times (once when
+        the call brings its own slots). The jobs are numbered as the call's attempts (``render-<call>-a<n>``), so the
+        last one's handle settles, meters and frees every job before it."""
+        tier, spec = self._tier(rec), self.ops[rec.call.op]
+        if rec.result.state == "queued":
+            rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
+            self._record(rec)
+        allowed = 1 if rec.call.slots is not None else MAX_ATTEMPTS
+        per_job = max(1, (int(tier.max_span_s) - int(tier.lead_s)) // (rec.call.wall_s + LINK_MARGIN_S))
+        while True:
+            if rec.handle is not None and (rec.grants or {}).get("job_open"):
+                await self._gpu_job(rec, tier, spec)
+            if rec.cancel_requested:
+                await self._settle_open_items(rec, "cancelled", None)
+                break
+            tries = dict((rec.grants or {}).get("tries") or {})
+            pending = [self._calls[c] for c in rec.children if not self._calls[c].result.terminal]
+            for child in pending:
+                if tries.get(child.call_id, 0) >= allowed:
+                    await self._settle(child, "failed", {"code": "GPU_PREEMPTED", "message": f"{allowed} attempt(s) "
+                                                         "were preempted" + ("; a call with its own slots has one"
+                                                                             if rec.call.slots is not None else "")})
+            pending = [c for c in pending if not c.result.terminal]
+            if not pending:
+                break
+            await self._gpu_job_submit(rec, tier, spec, pending[:per_job], tries)
+        await self._finish_items(rec)
+
+    async def _gpu_job_submit(self, rec: _Call, tier: Any, spec: OpSpec, items: list[_Call],
+                              tries: Mapping[str, int]) -> None:
+        """Mint the items' calls (an item whose command the op refuses settles failed and costs nothing) and submit
+        them as the call's next job."""
+        job = rec.attempt + 1 if rec.handle is not None else rec.attempt
+        queue_s = (len(items) - 1) * (rec.call.wall_s + LINK_MARGIN_S)
+        minted = []
+        for child in items:
+            child.attempt = job
+            try:
+                await self._mint(child, spec, tier, queue_s=queue_s)
+            except RenderRefusal as refusal:
+                await self._settle(child, "failed", self._failure(refusal))
+                continue
+            minted.append(child)
+        if not minted:
+            return
+        earlier = dict((rec.grants or {}).get("earlier") or {})
+        if rec.handle is not None:
+            # the job before this one is over: its time joins the call's meters (node time is the tier's, in total)
+            done = (await tier.meters(rec.handle)).to_json()
+            for key in ("wall_s", "running_s", "gpu_s"):
+                if done.get(key) is not None:
+                    earlier[key] = round(earlier.get(key, 0.0) + float(done[key]), 3)
+        tenant = self._tenant(rec.tenant)
+        worker = tier.worker_spec(rec.call, spec, rec.call_id, tenant=tenant.name, name=spec.worker_name(rec.call_id),
+                                  image_id=self._image(rec.call, spec), hosts=self._hosts(tenant), hold_s=0)
+        handle = await tier.submit_items(rec.call, worker, [dict(c.worker_call or {}) for c in minted],
+                                         nodes=max(1, rec.units))
+        rec.handle, rec.attempt, rec.dispatched_at = handle, job, self.clock()
+        rec.grants = {"lead_s": int(tier.lead_s) + queue_s, "items": [c.call_id for c in minted], "job_open": True,
+                      "tries": {**tries, **{c.call_id: tries.get(c.call_id, 0) + 1 for c in minted}},
+                      "earlier": earlier}
+        for k, child in enumerate(minted):
+            child.result = _replace(child.result, worker={"kind": handle.tier, "name": handle.worker, "attempt": job,
+                                                          "item": k})
+            self._record(child)
+        self._record(rec, with_grants=True)
+        self._record_batch_job(rec)
+
+    async def _gpu_job(self, rec: _Call, tier: Any, spec: OpSpec) -> None:
+        """Poll the call's open job until each of its items is final: an item that exited is collected, a preempted
+        one waits for the next job, the other ends settle it. A cancel, or the job's wall, ends the job."""
+        handle, ids = rec.handle, list(rec.grants["items"])
+        while True:
+            if rec.cancel_requested:
+                await tier.cancel(handle)
+                break
+            await tier.poll(handle)
+            states = tier.item_states(handle)
+            for child_id, item in zip(ids, states):
+                child = self._calls[child_id]
+                if child.result.terminal or item.kind in ("queued", "running", "preempted"):
+                    continue
+                if item.kind == "exited" or (item.kind == "lost" and child.grants
+                                             and await self._result_doc(child) is not None):
+                    await self._collect(child, spec, tier)
+                elif item.kind == "lost":
+                    await self._settle(child, "failed", {"code": "WORKER_LOST", "message": "the worker answered no poll"})
+                else:
+                    await self._settle(child, "failed", {"code": item.error or "WORKER_CREATE_FAILED",
+                                                         "message": f"the {tier.name} tier failed the job"})
+            if all(s.kind not in ("queued", "running") for s in states):
+                break
+            deadline = rec.wall_deadline
+            if deadline is not None and self.clock() >= deadline + WALL_GRACE_S:
+                await tier.cancel(handle)
+                for child_id, item in zip(ids, states):
+                    if item.kind in ("queued", "running") and not self._calls[child_id].result.terminal:
+                        await self._settle(self._calls[child_id], "failed", {
+                            "code": "WALL_EXCEEDED", "message": f"no exit {WALL_GRACE_S} s after the job's wall"})
+                break
+            await self._pause(rec, self.poll_interval_s)
+        rec.grants = {**rec.grants, "job_open": False}
+        self._record(rec, with_grants=True)
+        self._record_batch_job(rec)
+
+    async def _attempts(self, rec: _Call, tier: Any) -> None:
+        if rec.cancel_requested or rec.result.terminal:
+            if not rec.result.terminal:
+                await self._settle(rec, "cancelled", None)
+            return
+        spec = self.ops[rec.call.op]
+        # A caller's own slots can be written once, so a call that brings them has one attempt; its caller sends
+        # the next one under ``:a2`` with fresh slots.
+        attempts = 1 if rec.call.slots is not None or rec.call.session_id else MAX_ATTEMPTS
+        outcome = "settled"
+        for attempt in range(1, attempts + 1):
+            rec.attempt = attempt
+            while True:   # a create Azure refuses for room or rate is no attempt: back to the line, then again
+                await self._mint(rec, spec, tier)
+                if rec.cancel_requested:
+                    await self._settle(rec, "cancelled", None)
+                    return
+                try:
+                    await self._start(rec, spec, tier)
+                    break
+                except CreateRefused as refusal:
+                    if not await self._back_in_line(rec, refusal):
+                        return
+            outcome = await self._poll_loop(rec, tier, retry_lost=attempt < attempts)
+            if outcome == "lost":
+                if not await self._leave_lost(rec, spec):
+                    return
+                continue
+            if outcome != "preempted":
+                break
+            self._record_batch_job(rec)
+        else:
+            await self._settle(rec, "failed", {"code": "GPU_PREEMPTED",
+                                               "message": f"{attempts} attempt(s) were preempted"})
+            return
+        if outcome == "exited":
+            await self._collect(rec, spec, tier)
+
+    async def _leave_lost(self, rec: _Call, spec: OpSpec) -> bool:
+        """A worker lost under an attempt that has another (module docstring, Attempts; 21 Nov 2026: a deleted
+        sandbox failed its call ``WORKER_LOST`` on attempt 1 and no attempt 2 ran). The lost box leaves the warm set
+        and is deleted, never reused: a warm state is forgotten, a shared machine retired (an item's call gives its
+        unit back), a ``tree`` op's warm worker dropped. The next attempt then mints fresh slots under its own attempt
+        number, so nothing the lost attempt wrote is ever read. An item of a shared call takes a seat on another machine
+        of its call as its siblings do; a plain call that rode another call's machine with no unit of its own stands
+        in line again in its place. False once the call settled meanwhile (cancelled, no machine, its line's hour)."""
+        handle = rec.handle
+        self._record_worker(rec)
+        warm = self._warm.get(handle.worker)
+        if handle.data.get("state"):
+            if warm is not None and warm.busy == rec.call_id:
+                self._forget_state(warm)
+        elif handle.data.get("shared"):
+            if warm is not None and warm.shared:
+                self._retire_machine(warm)
+            rec.machine = None
+        elif warm is not None and warm.busy == rec.call_id:   # a ``tree`` op's warm worker: its tree is not trusted
+            del self._warm[warm.name]
+            warm.busy, warm.handle = None, handle.to_json()
+            if handle.deleted_at is None:
+                self._spawn_free(self._delete_warm(warm))
+        rec.handle, rec.dispatched_at = None, None
+        parent = self._calls.get(rec.parent) if rec.parent is not None else None
+        if parent is not None and self._shares(parent):
+            if await self._seat(parent, rec, spec) is not None:
+                return True
+            if parent.cancel_requested:
+                await self._settle(rec, "cancelled", None)
+            else:
+                await self._settle(rec, "failed", dict(parent.create_error or {
+                    "code": "WORKER_LOST", "message": "the worker was lost and no machine of its call took the item again"}))
+            return False
+        if parent is None and handle.data.get("shared") and not rec.units:
+            rec.lined = True
+            rec.line_since = rec.line_since or unix_of(rec.result.created_at) or self.clock()
+            rec.result = _replace(rec.result, state="queued", started_at=None)
+            self.ledger.append({**self._call_row(rec), "units": 0})
+            return await self._wait_in_line(rec)
+        return True
+
+    @staticmethod
+    def _attempt_worker(rec: _Call, spec: OpSpec) -> str:
+        """The name of the worker a call's attempt makes: the op's name for the call (``OpSpec.worker_name``), with
+        ``-a<n>`` after it from the second attempt, so a lost worker's retry never reattaches by name to the box it lost
+        (the ACA tier reattaches a box that carries the name before it creates one)."""
+        name = spec.worker_name(rec.call_id)
+        return name if rec.attempt == 1 else f"{name}-a{rec.attempt}"
+
+    async def _continue(self, rec: _Call, tier: Any) -> None:
+        """A running call after a restart: regain the handle when none was recorded, then poll on."""
+        spec = self.ops[rec.call.op]
+        if rec.handle is None:
+            if rec.worker_call is None:
+                await self._attempts(rec, tier)
+                return
+            try:
+                await self._start(rec, spec, tier)
+            except CreateRefused as refusal:   # nothing was made: back to the line, then a fresh start
+                if await self._back_in_line(rec, refusal):
+                    await self._attempts(rec, tier)
+                return
+        outcome = await self._poll_loop(rec, tier)
+        if outcome == "preempted":
+            self._record_batch_job(rec)
+            await self._settle(rec, "failed", {"code": "GPU_PREEMPTED", "message": "preempted after a restart"})
+        elif outcome == "exited":
+            await self._collect(rec, spec, tier)
+
+    async def _after_wall(self, rec: _Call, tier: Any) -> None:
+        """A resumed call whose wall has passed: the result is read once, and a result the worker left is collected;
+        with none, the worker is removed and the call settles ``WALL_EXCEEDED``."""
+        spec = self.ops[rec.call.op]
+        if rec.handle is not None and rec.grants and await self._result_doc(rec) is not None:
+            await self._collect(rec, spec, tier)
+            return
+        error = None
+        if rec.handle is not None:
+            try:
+                await tier.cancel(rec.handle)
+            except Exception as cancel_error:  # noqa: BLE001 - the call settles; the next hygiene pass removes it
+                error = f"{type(cancel_error).__name__}: {str(cancel_error)[:200]}"
+        await self._settle(rec, "failed", {"code": "WALL_EXCEEDED",
+                                           "message": "the wall passed before the gateway resumed the call"},
+                           cancel_error=error)
+
+    async def _result_doc(self, rec: _Call) -> Any:
+        try:
+            raw = await self.staging.read(rec.grants["result_blob"])
+            return json.loads(raw) if raw and raw.strip() else None
+        except (ValueError, KeyError, TypeError):
+            return None
+
+    async def _mint(self, rec: _Call, spec: OpSpec, tier: Any, *, queue_s: int = 0) -> None:
+        """Input links and output slots, minted when the worker is about to start: the tenant's own staging inputs
+        signed again, inputs on its registered hosts passed through, any other input copied into staging; the
+        caller's slots or ``slot_count`` staging slots; the result slot. Then the op's own command builder sees the
+        call, so a refusal it makes costs no worker. ``queue_s`` is how long the item may wait behind others on its
+        node (a GPU job's), added to the tier's lead."""
+        call, tenant = rec.call, self._tenant(rec.tenant)
+        lead_s = int(tier.lead_s) + int(queue_s)
+        ttl = lead_s + call.wall_s + LINK_MARGIN_S
+        # a scene session's call names no inputs (it reads the loaded scene); a model session's call brings its own
+        signed, minted = await self._signed_inputs(tenant.name, call.inputs, rec.result.library, call.scope,
+                                                   call.world, ttl)
+        pushed, removed, held = await self._world_push(rec, ttl) if call.session_id else ((), (), None)
+        signed, minted = (*signed, *pushed), minted | {i.name for i in pushed}
+        caller = rec.scope
+        inputs = await self._stage(tenant, signed, minted, ttl, scope=rec.call_id, deadline_s=call.wall_s,
+                                   caller_scope=caller)
+        if call.slots is not None:
+            slots = [{"url": s.url, "kind": s.kind, "max_bytes": OUTPUT_MAX_BYTES, "id": s.id} for s in call.slots]
+        else:
+            slots = await self.staging.output_slots(tenant.name, rec.call_id, rec.attempt, spec.slot_count, ttl,
+                                                    scope=caller)
+        result_slot = await self.staging.result_slot(rec.call_id, rec.attempt, ttl)
+        now = self.clock()
+        hosts = self._hosts(tenant)
+        session_id = call.session_id
+        worker_call = WorkerCall.build(call_id=rec.call_id, attempt=rec.attempt, op=call.op, op_version=call.op_version,
+                                       spec=spec, params=call.params, members=call.members, wall_s=call.wall_s,
+                                       inputs=inputs, slots=slots, result_slot=result_slot,
+                                       egress=egress_triple(hosts) if self.tiers[spec.tier].egress_wall else None,
+                                       now=now,
+                                       lead_s=lead_s, session_id=session_id, removed=removed)
+        if not session_id or call.inputs:   # the op's own builder refuses what it will not run, before any worker
+            try:   # as the image the row names carries it (its MANIFEST.json row); the worker builds from its own
+                spec.command(CarriedCall(worker_call, self.carries(spec.image)))
+            except ValueError as error:
+                raise RenderRefusal("BAD_REQUEST", f"{call.op}: {error}", 400) from None
+        staged = {i["name"]: self.staging.blob_of(i["url"], tenant.name, caller) for i in inputs}
+        rec.grants = {"slots": [{"id": s.get("id"), "blob": s.get("blob"), "kind": s["kind"]} for s in slots],
+                      "result_blob": result_slot["blob"], "lead_s": lead_s,
+                      "staged": {name: blob for name, blob in staged.items() if blob and blob.startswith("in/")}}
+        if held is not None:   # what the live scene holds once this exec has run (_world_saved takes it)
+            rec.grants["held"] = held
+        rec.worker_call = worker_call.to_json()
+        rec.dispatched_at = now
+        rec.handle = None
+        rec.result = _replace(rec.result, state="running", started_at=rec.result.started_at or iso(now),
+                              code_sha256=(worker_call.code or {}).get("sha256"))
+        self._record(rec, with_grants=True)
+
+    async def _world_push(self, rec: _Call, ttl: int) -> tuple[tuple[Input, ...], tuple[str, ...],
+                                                                dict[str, str] | None]:
+        """A world writer's ``exec`` brings the live scene the world's files it does not hold (R5, S5): the head now
+        beside what the session holds, the scene's own path left out. Each changed and added file is an input signed
+        by its hash, each removed path is named for the worker to delete, and the third value is what the session
+        then holds. Nothing for any other session call, a detached writer, or a session that holds the head."""
+        sess = self._sessions.get(rec.call.session_id)
+        world = sess.rec.world if sess is not None else None
+        if (world is None or not world.get("writer") or world.get("detached") or self.worlds is None
+                or set(rec.call.params) != {"exec"}):
+            return (), (), None
+        scope, loop = sess.request.scope, asyncio.get_running_loop()
+        head = await loop.run_in_executor(None, lambda: self.worlds.record(rec.tenant, scope, world["id"], None))
+        stale = self._stale(sess, head["files"])
+        if not stale:
+            return (), (), None
+        rows = {f["path"]: f for f in head["files"]}
+        bring = [rows[p] for p in (*stale.get("changed", ()), *stale.get("added", ()))]
+        pushed = await loop.run_in_executor(None, lambda: tuple(
+            Input(name=f["path"], url=self.worlds.link(rec.tenant, scope, f["sha256"], ttl), sha256=f["sha256"],
+                  bytes=int(f["bytes"])) for f in bring))
+        removed = tuple(stale.get("removed", ()))
+        held = {**self._scene_holds(sess), **{f["path"]: f["sha256"] for f in bring}}
+        for path in removed:
+            held.pop(path, None)
+        return pushed, removed, held
+
+    async def _signed_inputs(self, tenant: str, inputs: tuple[Input, ...], library: Sequence[Mapping[str, Any]],
+                             scope: str | None, world: WorldLoad | None,
+                             ttl: int) -> tuple[tuple[Input, ...], frozenset[str]]:
+        """The inputs with a fresh link for each one named by library address and each file of the world loaded,
+        signed by the hash frozen at acceptance (a link lives the attempt's wall, not the call's), and the names of
+        those the engine signed; ``LIBRARY_TAKEN_DOWN`` for a library file taken down since. The library's and the
+        worlds' links are on the staging host, so the worker reads them directly (``_stage``)."""
+        refs = ({row["name"]: row["ref"] for row in library if row.get("via") == "ref"}
+                if self.library is not None else {})
+        paths = set(world.paths) if world is not None else set()
+        if not refs and not paths:
+            return inputs, frozenset()
+
+        def sign(i: Input) -> Input:
+            if i.name in refs:
+                return dc_replace(i, url=self.library.sign_file(i.sha256, ttl, ref=refs[i.name]))
+            if i.name in paths:
+                return dc_replace(i, url=self.worlds.link(tenant, scope, i.sha256, ttl))
+            return i
+        signed = await asyncio.get_running_loop().run_in_executor(None, lambda: tuple(sign(i) for i in inputs))
+        return signed, frozenset(i.name for i in inputs if i.name in refs or i.name in paths)
+
+    async def _stage(self, tenant: Tenant, inputs: Sequence[Input], minted: frozenset[str] | set[str], ttl: int, *,
+                     scope: str, deadline_s: float, caller_scope: Any) -> list[dict[str, Any]]:
+        """Every input as the worker reads it, in order: the library and world links the engine signed itself
+        (``minted``) as they are, and the caller's own through ``staging.stage_inputs``, which refuses any of them
+        into the engine's storage that is not the caller's own staging (``foreign``): one rule, no pass-through."""
+        staged = iter(await self.staging.stage_inputs(tenant.name, [i for i in inputs if i.name not in minted],
+                                                      set(tenant.blob_hosts), ttl, scope=scope, deadline_s=deadline_s,
+                                                      caller_scope=caller_scope))
+        return [i.to_json() if i.name in minted else next(staged) for i in inputs]
+
+    def _hosts(self, tenant: Tenant) -> tuple[str, ...]:
+        return tuple(sorted({self.staging.host, *tenant.blob_hosts}))
+
+    def _image(self, call: RenderCall, spec: OpSpec) -> str | None:
+        return call.image_id or self.images.get(spec.image)
+
+    async def _start(self, rec: _Call, spec: OpSpec, tier: Any) -> None:
+        if rec.call.session_id:
+            sess = self._sessions.get(rec.call.session_id)
+            if sess is None or sess.handle is None or not sess.rec.open:
+                raise RenderRefusal("SESSION_CLOSED", f"session {rec.call.session_id} is not open", 409)
+            rec.handle = await tier.submit_session_call(sess.handle, dict(rec.worker_call or {}))
+        elif not await self._start_on_state(rec, spec, tier):
+            tenant = self._tenant(rec.tenant)
+            reuse = True
+            while True:
+                await self._machine_up(rec)
+                name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
+                taken = self._warm.get(name)
+                if taken is not None and taken.creating is not None and not taken.creating.done():
+                    await asyncio.shield(taken.creating)
+                    sandbox_id = taken.sandbox_id
+                    if self._warm.get(name) is not taken:   # its create failed: this call makes the worker itself
+                        self._warm[name] = taken
+                if sandbox_id is None:
+                    await self._trimmed()   # a create: the idle boxes leaving for it go first
+                try:
+                    worker = self._scoped(tier.worker_spec(rec.call, spec, rec.call_id, tenant=tenant.name, name=name,
+                                                           image_id=self._image(rec.call, spec),
+                                                           hosts=self._hosts(tenant), hold_s=rec.call.hold_s,
+                                                           sandbox_id=sandbox_id), rec.scope)
+                    rec.handle = await tier.submit(rec.call, worker, dict(rec.worker_call or {}))
+                    break
+                except ValueError as error:
+                    self._drop_failed_start(name, rec, worker_gone=False)
+                    raise RenderRefusal("WORKER_CREATE_FAILED", str(error), 503) from None
+                except RenderRefusal as refusal:
+                    dropped = self._drop_failed_start(name, rec, worker_gone=True)
+                    if isinstance(refusal, CreateRefused):
+                        raise   # Azure has no room now: ``_attempts`` puts the call back in line
+                    if sandbox_id is not None and refusal.code == "WORKER_CREATE_FAILED":
+                        # the warm worker or machine this call was to reuse is gone, or alive but would not start the
+                        # call (the tier reattaches by id and never makes another, nor deletes a box it did not make):
+                        # it is deleted, so no box runs outside ``C``, and a worker of its own costs time, never a
+                        # result
+                        if dropped is not None and dropped.handle:
+                            self._spawn_free(self._delete_warm(dropped))
+                        reuse = False
+                        rec.result = _replace(rec.result, worker={k: v for k, v in rec.result.worker.items()
+                                                                  if k != "reused"})
+                        continue
+                    rec.result = _replace(rec.result, egress={"refused": refusal.code, "message": refusal.message})
+                    raise
+                except BaseException:
+                    self._drop_failed_start(name, rec, worker_gone=False)
+                    raise
+            warm = self._warm.get(name)
+            if warm is not None and (not spec.one_use or (warm.shared and not warm.handle)):
+                warm.sandbox_id, warm.handle = rec.handle.ref, rec.handle.to_json()
+                if warm.shared:
+                    self._room_changed()   # plain calls seated while it started go to it now (``_machine_up``)
+        rec.full_tries, rec.full_since = 0, None   # a start ends a run of Azure's refusals, for its call too
+        if rec.parent is not None and rec.parent in self._calls:
+            self._calls[rec.parent].full_tries, self._calls[rec.parent].full_since = 0, None
+        self._record_worker(rec)
+        self._record(rec)
+
+    async def _machine_up(self, rec: _Call) -> None:
+        """A plain call seated on a machine another call is still starting (``_busy_seat``) waits here until the
+        machine is up, is gone, or is its own to make. 14 Nov 2026: of twelve separate calls sent at once, those that
+        arrived while the first machines started were refused and came back 30 s later."""
+        if rec.parent is not None or rec.machine is None:
+            return
+        async with self._room:
+            while not rec.cancel_requested:
+                seated = self._warm.get(rec.machine) if rec.machine else None
+                if seated is None or seated.sandbox_id is not None or seated.busy == rec.call_id:
+                    return
+                await self._room.wait()
+
+    def _drop_failed_start(self, name: str, rec: _Call, *, worker_gone: bool) -> _Warm | None:
+        """The worker a start failed on. A warm or one-use worker leaves the warm set and is returned. A shared machine
+        leaves it only when the failure was the machine's (``worker_gone``: a refusal of the tier's); otherwise only
+        this call leaves it, and a plain call's machine goes back to the idle hold."""
+        warm = self._warm.get(name)
+        if warm is None or not warm.shared:
+            return self._warm.pop(name, None)
+        warm.riders.discard(rec.call_id)
+        rec.machine = None
+        if worker_gone:
+            del self._warm[name]
+            warm.busy, warm.riders = None, set()
+            self._room_changed()   # calls seated on it while it started make or find another (``_machine_up``)
+            return warm
+        if rec.parent is None:
+            self._leave_machine(rec, warm)
+        return None
+
+    # -- warm states (module docstring, Warm states) -------------------------------------------------------------
+
+    def _state_for(self, rec: _Call, spec: OpSpec) -> tuple[str, str, str, dict[str, Any]] | None:
+        """``(key, family, kind, params)`` for a minted call that runs on a warm state, or None."""
+        return None if rec.worker_call is None else self._state_place(rec, spec)
+
+    def _state_place(self, rec: _Call, spec: OpSpec) -> tuple[str, str, str, dict[str, Any]] | None:
+        """``(key, family, kind, params)`` for a call that would run on a warm state, or None: a plain call, or an item
+        of a call whose items run on states (``_keeps_states``), with ``keep_warm_s`` over 0. The key is the tenant,
+        the scope (the call's ``tag`` when it names none), the session family, the image, the class and, for a scene,
+        every input's name and sha256: never a link, so a re-signed input still finds its state."""
+        call = rec.call
+        if (spec.warm is None or spec.tier != "aca" or call.session_id or rec.children or call.hold_s
+                or call.keep_warm_s <= 0 or (rec.parent is not None and not self._on_states(rec))):
+            return None
+        family = next(((name, row["kind"]) for name, row in SESSION_FAMILIES.items()
+                       if row["ops"].get("cpu") == spec.name), None)
+        params = spec.warm(call.params) if family is not None else None
+        if params is None:
+            return None
+        name, kind = family
+        if kind == "scene":   # the session loads the first .blend it lists: it must be the one the call renders
+            blends = [i.name for i in call.inputs if i.name.endswith(".blend")]
+            if not blends or blends[0] != call.params.get("blend"):
+                return None
+        key = "st_" + canonical_sha256({
+            "tenant": rec.tenant, "scope": call.scope or call.tag, "family": name, "image": self._image(call, spec),
+            "class": spec.cls, "inputs": sorted([i.name, i.sha256] for i in call.inputs) if kind == "scene" else []})[:32]
+        return key, name, kind, params
+
+    def _take_state(self, rec: _Call, key: str) -> _Warm | None:
+        """A state of this key with the call's whole wall left before its end, now busy with the call: for an item, one
+        its own call parked between items first; else an idle one inside its keep."""
+        now = self.clock()
+        fits = [w for w in self._warm.values() if w.state_key == key and w.tenant == rec.tenant and w.handle
+                and (w.deadline or 0) - now >= rec.call.wall_s + LINK_MARGIN_S]
+        for warm in fits:
+            if rec.parent is not None and warm.busy == rec.parent:
+                warm.busy = rec.call_id
+                return warm
+        for warm in fits:
+            if warm.busy is None and warm.idle_since is not None and not warm.stale(now):
+                warm.end_idle(now)
+                warm.busy = rec.call_id
+                return warm
+        return None
+
+    def _parked(self, rec: _Call) -> list[_Warm]:
+        """The states a call with items holds between its items (module docstring, Warm states), oldest first."""
+        return [w for w in self._warm.values() if w.state_key and w.busy == rec.call_id and rec.children]
+
+    def _items_to_place(self, rec: _Call) -> int:
+        """How many of a call's items still wait to start and have taken no state: those a parked state is for."""
+        taking = {w.busy for w in self._warm.values() if w.state_key and w.busy}
+        return sum(1 for c in (self._calls.get(i) for i in rec.children)
+                   if c is not None and c.result.state == "queued" and c.handle is None and c.call_id not in taking)
+
+    def _parks(self, rec: _Call) -> bool:
+        """Whether a state its item just left stays with this call: the call is open and more of its items wait than
+        it parks states already, so no parked state is left with no item to take it."""
+        return (not rec.result.terminal and not rec.cancel_requested
+                and len(self._parked(rec)) < self._items_to_place(rec))
+
+    def _rest_spare_parked(self, rec: _Call) -> None:
+        """The parked states no waiting item of the call will take go idle for their keep, oldest first, so none stays
+        held from every other caller of its scene until the whole call settles."""
+        parked = self._parked(rec)
+        for warm in parked[:max(0, len(parked) - self._items_to_place(rec))]:
+            self._rest_state(warm)
+
+    def _trim_parked(self, rec: _Call) -> None:
+        """A call's parked states and its items running now never outnumber the units it holds: one more is deleted
+        each time a unit goes back to the line, or an item needs the box (a state of another key, or a worker of
+        its own)."""
+        parked = self._parked(rec)
+        while parked and len(parked) + rec.on_units > rec.units:
+            self._forget_state(parked.pop(0))
+
+    def _unpark(self, rec: _Call) -> None:
+        """A call with items settled: the states it held between items go idle for their keep."""
+        for warm in self._parked(rec):
+            self._rest_state(warm)
+
+    def _rest_state(self, warm: _Warm) -> None:
+        now = self.clock()
+        warm.busy, warm.idle_since = None, now
+        self._spawn_free(self._expire_idle(warm, now))
+
+    async def _start_on_state(self, rec: _Call, spec: OpSpec, tier: Any) -> bool:
+        """The call delivered to a warm state: True once it is; False for a call that runs on a worker of its own
+        (its op keeps no state, or no state would open, which ``warm.fallback`` names)."""
+        placed = self._state_for(rec, spec)
+        parent = self._calls.get(rec.parent) if rec.parent is not None else None
+        if placed is None:
+            if parent is not None:
+                self._trim_parked(parent)   # this item's own worker needs the box a parked state holds
+            if self._keeps_off(rec):
+                rec.result = _replace(rec.result, warm=self._off_warm())
+            return False
+        key, family, kind, params = placed
+        doc: dict[str, Any] = {"key": key, "reused": False, "load_s": None, "saved_s": None, "expires_at": None,
+                               "keep_warm_s": rec.call.keep_warm_s}
+        reuse = True
+        while True:
+            warm = self._take_state(rec, key) if reuse else None
+            if warm is None and parent is not None:
+                self._trim_parked(parent)   # a new state needs the box a parked state of another key holds
+            if warm is not None:
+                ready = await tier.session_state(TierHandle.from_json(warm.handle))
+                if (ready or {}).get("state") != "ready":   # lost, ended or silent: deleted, never reused
+                    self._forget_state(warm)
+                    doc["fallback"], reuse = "STATE_LOST", False
+                    continue
+                doc.update(reused=True, saved_s=warm.load_s)
+            else:
+                try:
+                    warm = await self._open_state(rec, spec, tier, key, family, kind)
+                except RenderRefusal as refusal:
+                    if rec.cancel_requested or isinstance(refusal, CreateRefused):
+                        raise   # Azure has no room: a worker of its own would be refused too; back to the line
+                    rec.result = _replace(rec.result, warm={**doc, "fallback": refusal.code})
+                    return False
+                doc["load_s"] = warm.load_s
+            session = TierHandle.from_json(warm.handle)
+            worker_call = {**dict(rec.worker_call or {}), "session_id": warm.state_id, "params": params}
+            if kind == "scene":   # the scene is loaded: the call names no inputs, as a scene session's call
+                worker_call["inputs"] = []
+            try:
+                handle = await tier.submit_session_call(session, worker_call)
+            except RenderRefusal as refusal:
+                self._forget_state(warm)
+                if not doc["reused"]:
+                    rec.result = _replace(rec.result, warm={**doc, "fallback": refusal.code})
+                    return False
+                doc.update(reused=False, saved_s=None, fallback=refusal.code)
+                reuse = False
+                continue
+            break
+        handle.data["state"] = key
+        if not doc["reused"]:   # the call that opened the state paid its open and load: they are its work
+            handle.dispatched_at, handle.started_at = session.dispatched_at, session.started_at
+        warm.calls += 1
+        rec.handle = handle
+        rec.result = _replace(rec.result, warm=doc)
+        if parent is not None:   # whichever state it took, the call's parked states and running items fit its units
+            self._rest_spare_parked(parent)
+            self._trim_parked(parent)
+        return True
+
+    async def _open_state(self, rec: _Call, spec: OpSpec, tier: Any, key: str, family: str, kind: str) -> _Warm:
+        """A new state, taken by the call: a session worker the engine holds, opened on the call's inputs (a scene) or
+        none (models), and loaded. A state that fails to open or load is deleted, and the refusal names why."""
+        tenant, now = self._tenant(rec.tenant), self.clock()
+        state_id = _new_id("st_", tenant.name, key, f"{now}:{rec.call_id}")
+        image_id, hosts, scope = self._image(rec.call, spec), self._hosts(tenant), rec.call.scope or rec.call.tag
+        worker = dc_replace(tier.session_spec(spec, state_id, tenant=tenant.name, tag=scope, image_id=image_id, hosts=hosts),
+                            slot=Slot(id=state_id, index=1, memory_gib=self._host_budget(tier, spec.cls)))
+        inputs = tuple((rec.worker_call or {}).get("inputs") or ()) if kind == "scene" else ()
+        doc = WorkerSession(session_id=state_id, op_family=family, op=spec.name, compute="cpu", inputs=inputs,
+                            idle_s=STATE_SERVER_IDLE_S, max_s=STATE_MAX_S, deadline_unix=int(now + STATE_MAX_S),
+                            created_at=now, egress_expected=egress_triple(hosts) if tier.egress_wall else None)
+        warm = _Warm(name=worker.name, tenant=tenant.name, image_id=image_id, cls=spec.cls, sandbox_id=None, handle={},
+                     tier=spec.tier, busy=rec.call_id, tag=scope, state_key=key, state_id=state_id,
+                     deadline=now + STATE_MAX_S)
+        self._warm[warm.name] = warm
+        self._trim_for_create()
+        try:
+            await self._trimmed()
+            session = await tier.open_session(worker, doc.to_json(), state_id)
+            warm.sandbox_id, warm.handle = session.ref, session.to_json()
+            while True:
+                state = await tier.session_state(session) or {}
+                if state.get("state") == "ready":
+                    load = state.get("load_s")
+                    warm.load_s = round(float(load), 3) if isinstance(load, (int, float)) and not isinstance(load, bool) else None
+                    return warm
+                if state.get("state") in ("failed", "ended", "lost"):
+                    error = state.get("error") or {}
+                    raise RenderRefusal(str(error.get("code") or "SESSION_LOAD_FAILED"),
+                                        str(error.get("message") or f"the state's worker {state['state']} before it loaded"), 502)
+                if rec.cancel_requested:
+                    raise RenderRefusal("SESSION_CLOSED", "the call was cancelled while its state loaded", 409)
+                if self.clock() - now >= SESSION_LOAD_S + int(tier.lead_s):
+                    raise RenderRefusal("SESSION_LOAD_FAILED", f"no load in {SESSION_LOAD_S} s", 502)
+                await self._pause(rec, min(self.poll_interval_s, STATE_LOAD_POLL_S))
+        except BaseException:
+            self._forget_state(warm)
+            raise
+
+    def _forget_state(self, warm: _Warm) -> None:
+        """The state leaves the warm set now and its worker is deleted (with its ledger row)."""
+        if self._warm.get(warm.name) is warm:
+            del self._warm[warm.name]
+        warm.end_idle(self.clock())
+        warm.busy = None
+        if warm.handle:
+            self._spawn_free(self._delete_warm(warm))
+        else:
+            self._record_state(warm)
+
+    def _settle_state(self, rec: _Call, handle: TierHandle) -> None:
+        """The state's call settled: the state is kept until the latest of its keep and this call's ``keep_warm_s``
+        from now, parked with the item's call while that call has items waiting, else idle; or deleted when the call
+        did not succeed or its worker is gone (a state that failed or may have changed is never reused). A state the
+        engine no longer tracks (a restart) has its worker deleted."""
+        warm, doc = self._warm.get(handle.worker), dict(rec.result.warm or {})
+        if warm is None or warm.busy != rec.call_id:
+            tier = self._tier_of(handle)
+            if warm is None and handle.deleted_at is None and tier is not None:
+                self._spawn_free(tier.delete(handle))
+            rec.result = _replace(rec.result, warm={**doc, "expires_at": None})
+            return
+        if handle.deleted_at is not None or rec.result.state != "succeeded":
+            self._forget_state(warm)
+            rec.result = _replace(rec.result, warm={**doc, "expires_at": None})
+            return
+        now = self.clock()
+        warm.expires = max(warm.expires or 0.0, now + rec.call.keep_warm_s)
+        rec.result = _replace(rec.result, warm={**doc, "expires_at": iso(warm.expires)})
+        parent = self._calls.get(rec.parent) if rec.parent is not None else None
+        if parent is not None and self._parks(parent):
+            warm.busy = parent.call_id   # parked: the call's next item takes it, and no other call can
+            return
+        self._rest_state(warm)
+
+    async def _expire_idle(self, warm: _Warm, since: float) -> None:
+        """A state is deleted at its ``expires`` and an idle machine its ``MACHINE_IDLE_S`` after it went idle, unless
+        a call took it since. A state kept past ``STATE_HEARTBEAT_S`` is read that often meanwhile, which keeps its
+        sandbox from suspending; one that answers failed, ended or lost is deleted then. A read that goes unanswered
+        (``session_state`` None) or raises is tried again at the next beat: one missed exec never throws a keep away,
+        and the state still ends at its ``expires``."""
+        beat = since
+        while True:
+            end = warm.ends_at()
+            if end is None:
+                return
+            wake = min(end, beat + STATE_HEARTBEAT_S) if warm.state_key else end
+            await asyncio.sleep(max(0.0, wake - self.clock()))
+            if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
+                return
+            if wake >= end:
+                await self._drop_warm(warm)
+                return
+            try:
+                ready = await self.tiers[warm.tier].session_state(TierHandle.from_json(warm.handle))
+            except Exception:   # noqa: BLE001 - an unread beat is a missed beat, never the end of this loop
+                ready = None
+            if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
+                return   # a call took it during the read; that call's own read decides
+            if ready is not None and ready.get("state") in ("failed", "ended", "lost"):
+                if self._claim_drop(warm):
+                    await self._delete_warm(warm)
+                return
+            beat = self.clock()
+
+    def _pick_worker(self, rec: _Call, spec: OpSpec, *, reuse: bool = True) -> tuple[str, str | None]:
+        """A one-use op's own worker; a ``tree`` op's idle warm worker of the same tenant and tag (the run: a box that
+        held one run's files is never handed to another) holding at least half its input bytes, or a new warm worker
+        (always, with ``reuse`` false). The chosen warm worker is busy until the call settles. A shared op's call runs on
+        the machine it was seated on (a plain one at its submit: an idle machine it claimed, else ``_busy_seat``); a plain one not seated takes an idle
+        machine of its tenant and scope or makes its own, and so does an item whose machine would not start it (module
+        docstring, Machines)."""
+        if self._shares(rec):
+            seated = self._warm.get(rec.machine) if rec.machine else None
+            if seated is not None and seated.sandbox_id is not None:
+                return seated.name, seated.sandbox_id
+            if rec.parent is None and not rec.units:
+                self._take_unit(rec, spec)   # it rode a busy machine that is gone: any other machine needs a unit
+            idle = self._take_idle_machine(rec, spec, owner=rec.call_id) if reuse and rec.parent is None else None
+            if idle is not None:
+                idle.riders.add(rec.call_id)
+                rec.machine = idle.name
+                rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+                self._record(rec)   # a restart re-sends the call to this machine, never to another
+                return idle.name, idle.sandbox_id
+            warm = self._machine(rec, spec, self._attempt_worker(rec, spec), owner=rec.parent or rec.call_id)
+            warm.riders.add(rec.call_id)
+            rec.machine = warm.name
+            return warm.name, None
+        if spec.one_use:
+            self._trim_for_create()
+            return self._attempt_worker(rec, spec), None
+        image_id = self._image(rec.call, spec)
+        for warm in self._warm.values():
+            if (reuse and warm.prepared and warm.busy is None and warm.state_key is None and warm.tenant == rec.tenant
+                    and warm.tag == rec.call.tag
+                    and warm.image_id == image_id and warm.cls == spec.cls):
+                # made for this call while its caller minted the links: taken even while its create is in flight
+                warm.prepared, warm.busy, warm.idle_since = False, rec.call_id, None
+                rec.result = _replace(rec.result, worker={**rec.result.worker, "prepared": True})
+                return warm.name, warm.sandbox_id
+        wanted = {i.name: (i.sha256, i.bytes) for i in rec.call.inputs}
+        total = sum(max(1, b) for _, b in wanted.values())
+        image_id, best, best_bytes, now = self._image(rec.call, spec), None, 0, self.clock()
+        for warm in self._warm.values():
+            if (not reuse or warm.busy is not None or warm.state_key is not None or warm.tenant != rec.tenant
+                    or warm.tag != rec.call.tag
+                    or warm.image_id != image_id or warm.cls != spec.cls or warm.sandbox_id is None
+                    or (warm.idle_since is not None and now - warm.idle_since > WARM_TTL_S)):
+                continue
+            overlap = sum(max(1, b) for name, (sha, b) in wanted.items() if (warm.held.get(name) or ("",))[0] == sha)
+            if overlap > best_bytes:
+                best, best_bytes = warm, overlap
+        if best is not None and 2 * best_bytes >= total:
+            best.busy, best.idle_since = rec.call_id, None
+            rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+            return best.name, best.sandbox_id
+        name = self._attempt_worker(rec, spec)
+        self._warm[name] = _Warm(name=name, tenant=rec.tenant, image_id=image_id, cls=spec.cls, sandbox_id=None,
+                                 handle={}, busy=rec.call_id, tag=rec.call.tag, tier=spec.tier)
+        # only a new box can pass ``C``: the trim runs now, never for a call that takes an idle worker (it adds none)
+        self._trim_for_create()
+        return name, None
+
+    async def _poll_loop(self, rec: _Call, tier: Any, *, retry_lost: bool = False) -> str:
+        """``exited`` when the tier reports the attempt done; ``preempted`` for the next attempt, and ``lost`` for it
+        too when ``retry_lost`` (a lost worker that left no result, its worker cancelled); the other ends (lost on the
+        last attempt, failed, the wall, a cancel) settle here."""
+        handle = rec.handle
+        while True:
+            if rec.cancel_requested:
+                await tier.cancel(handle)
+                await self._settle(rec, "cancelled", None)
+                return "settled"
+            started = self.clock()
+            state = await self._poll_once(rec, tier, handle)
+            if state is None:   # a cancel arrived during a long poll: the loop's top deletes the worker now
+                continue
+            if state.kind == "exited":
+                return "exited"
+            if state.kind == "lost":
+                if rec.grants and await self._result_doc(rec) is not None:
+                    return "exited"   # the worker left its result before it went silent: that is its outcome
+                await tier.cancel(handle)
+                if retry_lost and not rec.cancel_requested:
+                    return "lost"
+                await self._settle(rec, "failed", {"code": "WORKER_LOST", "message": "the worker answered no poll"})
+                return "settled"
+            if state.kind == "failed":
+                await tier.cancel(handle)
+                await self._settle(rec, "failed", {"code": state.error,
+                                                   "message": f"the {tier.name} tier failed the attempt"})
+                return "settled"
+            if state.kind == "preempted":
+                await tier.cancel(handle)
+                if rec.call.slots is not None:
+                    await self._settle(rec, "failed", {"code": "GPU_PREEMPTED", "message": "the attempt was "
+                                                       "preempted; a call with its own slots has one attempt"})
+                    return "settled"
+                return "preempted"
+            deadline = rec.wall_deadline
+            if deadline is not None and self.clock() >= deadline + WALL_GRACE_S:
+                await tier.cancel(handle)
+                await self._settle(rec, "failed", {"code": "WALL_EXCEEDED", "message": f"no exit {WALL_GRACE_S} s after the wall"})
+                return "settled"
+            await self._pause(rec, self.poll_interval_s - (self.clock() - started))
+
+    @staticmethod
+    async def _poll_once(rec: _Call, tier: Any, handle: TierHandle) -> Any:
+        """One poll of the tier, or ``None`` when a cancel arrived before it answered: a long poll holds its exec up to
+        25 s, and a cancel is acted on at once (K11). The abandoned poll ends on its own and changes nothing on the
+        handle once the worker is deleted (``tiers/aca.py``)."""
+        poll = asyncio.ensure_future(tier.poll(handle))
+        while not poll.done():
+            woken = asyncio.ensure_future(rec.wake.wait())
+            await asyncio.wait({poll, woken}, return_when=asyncio.FIRST_COMPLETED)
+            woken.cancel()
+            if poll.done():
+                break
+            rec.wake.clear()
+            if rec.cancel_requested:
+                poll.add_done_callback(lambda done: done.cancelled() or done.exception())
+                return None
+        return poll.result()
+
+    async def _collect(self, rec: _Call, spec: OpSpec, tier: Any) -> None:
+        """Read ``result.json`` from staging, list the outputs (a staging output with its read link, a caller's slot
+        by its id, an output equal to an input by ``ref``), then settle."""
+        worker_call = WorkerCall.from_json(rec.worker_call)
+        deadline = (rec.wall_deadline or self.clock()) + RESULT_GRACE_S
+        doc = None
+        while doc is None:
+            doc = await self._result_doc(rec)
+            if doc is None:
+                if rec.cancel_requested:
+                    if rec.handle is not None:
+                        await tier.cancel(rec.handle)
+                    await self._settle(rec, "cancelled", None)
+                    return
+                if self.clock() >= deadline:
+                    if rec.handle is not None:   # an item of a GPU job holds none: its job is the call's
+                        await tier.cancel(rec.handle)
+                    await self._settle(rec, "failed", {"code": "UNKNOWN_OUTCOME", "message": "the worker exited and left no readable result"})
+                    return
+                await self._pause(rec, self.poll_interval_s)
+        try:
+            parsed = WorkerResult.parse(doc, worker_call)
+        except RenderRefusal as refusal:
+            if refusal.code == "UNKNOWN_OUTCOME" and rec.handle is not None:
+                await tier.cancel(rec.handle)
+            await self._settle(rec, "failed", refusal.doc())
+            return
+        outputs, blobs = [], {}
+        for out in parsed.outputs:
+            row = {"path": out["path"], "sha256": out["sha256"], "bytes": int(out["size_bytes"]),
+                   "media_type": out["media_type"]}
+            if "ref" in out:
+                row["ref"] = out["ref"]
+            else:
+                grant = rec.grants["slots"][out["slot"]]
+                if grant["id"] is not None:
+                    row["slot"] = grant["id"]
+                else:
+                    blobs[out["path"]] = grant["blob"]   # its read link is signed on view
+            outputs.append(row)
+        rec.grants["output_blobs"] = blobs
+        error: dict | None = None
+        tail = output_tail(parsed.stderr_tail)
+        if parsed.error is not None:
+            said = str(parsed.error.get("message") or "").strip()[:400] or f"{rec.call.op} stopped {parsed.error['code']}"
+            error = {"code": parsed.error["code"], "message": f"{said}; its output ended: {tail}" if tail else said}
+            if isinstance(parsed.error.get("input"), str):
+                error["input"] = parsed.error["input"]
+            if error["code"] == "INPUT_HASH_MISMATCH" and error.get("input") in rec.grants.get("staged", {}):
+                await self.staging.drop(rec.grants["staged"][error["input"]])   # a bad upload never poisons the name
+        elif parsed.exit_code != 0:
+            said = f"{rec.call.op} exited {parsed.exit_code}"
+            error = {"code": "OP_FAILED", "message": f"{said}; its output ended: {tail}" if tail else
+                     f"{said} and printed nothing"}
+        rec.result = _replace(rec.result, outputs=tuple(outputs), ignored=tuple(parsed.ignored),
+                              exit_code=parsed.exit_code, log_path=worker_call.log_path,
+                              nonce_echoed=parsed.nonce_echoed(worker_call),
+                              code_sha256=parsed.code_sha256 or rec.result.code_sha256,
+                              **({"exec_error": parsed.exec_error} if parsed.exec_error else {}))
+        self.ledger.append({**self._call_row(rec), "grants": rec.grants})   # the worker call is on its mint row
+        if error is None and rec.call.session_id and rec.parent is None and SCENE_ACTIONS & set(rec.call.params):
+            world = await self._world_saved(rec)   # a writing session's exec or save commits before it settles
+            if world is not None:
+                rec.result = _replace(rec.result, world=world)
+        await self._settle(rec, "failed" if error else "succeeded", error, parsed=parsed)
+
+    async def _settle(self, rec: _Call, state: str, error: dict | None, *, parsed: WorkerResult | None = None,
+                      cancel_error: str | None = None) -> None:
+        """The one place a call becomes terminal: the tier's retention rule, meters, the warm set, the ledger row, and
+        its units freed (a GPU slot frees when the attempt's pool is gone)."""
+        if rec.result.terminal:
+            return
+        rec.lined = False   # however it ends, a settled call is out of the line
+        self._open.pop(rec.call_id, None)
+        if state == "failed":
+            error = failure_with_reason(rec.call.op, error)
+        tier, handle = self._tier(rec), rec.handle
+        finished = unix_of(parsed.finished_at) if parsed is not None else None
+        finished = finished if finished is not None else self.clock()
+        meters: dict[str, Any] = dict(rec.result.meters)
+        worker: dict[str, Any] = dict(rec.result.worker)
+        egress: dict[str, Any] = dict(rec.result.egress)
+        if cancel_error is not None:
+            worker["cancel_error"] = cancel_error
+        if handle is not None:
+            if parsed is not None:
+                handle.finished_at = finished
+            was_deleted = handle.deleted_at is not None
+            try:
+                await tier.settle(handle)
+            except Exception as settle_error:  # noqa: BLE001 - retention is recorded, never a second failure
+                worker["settle_error"] = f"{type(settle_error).__name__}: {str(settle_error)[:200]}"
+            if handle.deleted_at is not None and not was_deleted and parsed is not None:
+                handle.deleted_at = finished
+            if handle.held_until is not None and parsed is not None:
+                handle.held_until = finished + handle.hold_s
+            try:
+                meters = (await tier.meters(handle)).to_json()
+            except Exception:  # noqa: BLE001
+                meters = {"tier": handle.tier, "sku": handle.cls, "wall_s": None, "running_s": None}
+            if parsed is not None:
+                meters.update(transfer_in_bytes=parsed.transfer_in_bytes, transfer_out_bytes=parsed.transfer_out_bytes,
+                              cpu_s=parsed.cpu_s)
+            for key, value in ((rec.grants or {}).get("earlier") or {}).items() if rec.children else ():
+                if meters.get(key) is not None:   # a GPU call's earlier jobs (``_gpu_job_submit``)
+                    meters[key] = round(float(meters[key]) + float(value), 3)
+            worker.update({"kind": handle.tier, "name": handle.worker, "sandbox_id": handle.ref,
+                           "image_id": handle.image_id, "class": handle.cls, "attempt": handle.attempt,
+                           "created_at": iso(handle.created_at), "deleted_at": iso(handle.deleted_at),
+                           "held_until": iso(handle.held_until)})
+            if parsed is not None:
+                worker.update(lscpu=parsed.lscpu, image=parsed.image, phases=worker_phases(parsed))
+                if parsed.notes:   # how the op ran, as it said (the timeline, the video encoder); never an output
+                    worker["notes"] = dict(parsed.notes)
+            egress = dict(handle.egress) if handle.egress else egress
+        elif rec.children:
+            meters = self._items_meters(rec)
+        warm_doc = (self._items_warm(rec) if rec.children and self._on_states(rec) else
+                    self._off_warm() if rec.children and self._keeps_off(rec) else rec.result.warm)
+        rec.result = _replace(rec.result, state=state, error=error, worker=worker, egress=egress, meters=meters,
+                              finished_at=iso(finished), warm=warm_doc)
+        rec.result = _replace(rec.result, meters=self._job_meters(rec, finished))
+        # The terminal state is set: whatever the ledger does next, the parent's rows, the session's busy flag and the
+        # call's units follow it (a failed write must never leave capacity held by a call that is over, K3).
+        try:
+            self._settle_warm(rec, parsed)
+            self.ledger.append_many([row for row in (self._worker_row(rec), self._job_row(rec), self._call_row(rec))
+                                     if row is not None])   # one fsync for the settle
+        finally:
+            if rec.parent is not None:
+                parent = self._calls.get(rec.parent)
+                if parent is not None and not parent.result.terminal:
+                    parent.result = _replace(parent.result, items=self._item_rows(parent))
+            try:
+                if rec.call.session_id:
+                    await self._session_call_settled(rec)
+            finally:
+                if rec.holder:
+                    if rec.gpu and handle is not None:
+                        self._spawn_free(self._release_gpu(rec, tier))
+                    else:
+                        self._free(rec.call_id)
+                        self._spawn_free(self._trim_warm())
+                rec.done.set()
+
+    def _keeps_off(self, rec: _Call) -> bool:
+        """A call of a warm row on ACA, outside a session, whose caller set ``keep_warm_s`` 0."""
+        spec = self.ops[rec.call.op]
+        return spec.warm is not None and spec.tier == "aca" and not rec.call.session_id and rec.call.keep_warm_s == 0
+
+    @staticmethod
+    def _off_warm() -> dict[str, Any]:
+        """``warm`` of a call whose caller set ``keep_warm_s`` 0: no state was made or used."""
+        return {"key": None, "reused": False, "load_s": None, "saved_s": None, "expires_at": None, "keep_warm_s": 0}
+
+    def _items_warm(self, rec: _Call) -> dict[str, Any]:
+        """A call with items on warm states (module docstring, Warm states): its ``warm`` summed over its items, whose
+        own records keep each one's."""
+        docs = [d for d in (self._calls[c].result.warm for c in rec.children if c in self._calls) if d]
+        on = [d for d in docs if d.get("key")]
+        opened = [d for d in on if not d.get("reused") and d.get("load_s") is not None]   # each opened a state and loaded
+        ends = [d["expires_at"] for d in on if d.get("expires_at")]
+        fallbacks = [d["fallback"] for d in docs if d.get("fallback")]
+        return {"key": on[0]["key"] if on else None, "keep_warm_s": rec.call.keep_warm_s, "items": len(rec.children),
+                "loads": len(opened), "reused": sum(1 for d in on if d.get("reused")),
+                "load_s": round(sum(float(d["load_s"]) for d in opened), 3),
+                "saved_s": round(sum(float(d.get("saved_s") or 0) for d in on if d.get("reused")), 3),
+                "expires_at": max(ends) if ends else None, **({"fallback": fallbacks[0]} if fallbacks else {})}
+
+    def _job_meters(self, rec: _Call, finished: float) -> dict[str, Any]:
+        """The settled call's meters with how its compute filled the wait (module docstring, Meters): ``op_s`` (the
+        seconds its ops ran, summed over items, from the workers' own moments), ``cores`` (``cpu_s / op_s``, the cores
+        it used while computing), ``machine_share`` (those cores over its machine's), ``compute_s`` (the seconds at
+        least one of its ops was running), ``wait_s`` (accept to settle) and ``compute_share_of_wall`` (``compute_s /
+        wait_s``). Added only when a worker reported its op's moments."""
+        meters = dict(rec.result.meters)
+        runs = [self._calls[c] for c in [*rec.children, *([rec.joiner] if rec.joiner else [])] if c in self._calls] \
+            if rec.children else [rec]
+        spans = []
+        for run in runs:
+            phases = run.result.worker.get("phases") or {}
+            began, ended = unix_of(phases.get("op_started_at")), unix_of(phases.get("op_finished_at"))
+            if began is not None and ended is not None and ended >= began:
+                spans.append((began, ended))
+        if not spans:
+            return meters
+        op_s = sum(ended - began for began, ended in spans)
+        compute_s, reach = 0.0, None
+        for began, ended in sorted(spans):   # the union of the op spans: items side by side count once
+            if reach is None or began > reach:
+                compute_s, reach = compute_s + ended - began, ended
+            elif ended > reach:
+                compute_s, reach = compute_s + ended - reach, ended
+        cpu = meters.get("cpu_s")
+        cores = round(float(cpu) / op_s, 3) if cpu is not None and op_s > 0 else None
+        machine = self._tier(rec).size(self.ops[rec.call.op].cls).get("vcpu")
+        accepted = unix_of(rec.result.created_at)
+        wait_s = round(max(0.0, finished - accepted), 3) if accepted is not None else None
+        meters.update(op_s=round(op_s, 3), cores=cores,
+                      machine_share=round(cores / machine, 4) if cores is not None and machine else None,
+                      compute_s=round(compute_s, 3), wait_s=wait_s,
+                      compute_share_of_wall=round(min(1.0, compute_s / wait_s), 4) if wait_s else None)
+        return meters
+
+    def _items_meters(self, rec: _Call) -> dict[str, Any]:
+        """A call whose items ran on workers of their own (it holds no handle): each measured quantity is the sum of
+        its items', and unknown (None) when any item that reached a worker left it unknown; an item that never
+        reached one adds nothing (S4)."""
+        ran = [self._calls[c].result.meters for c in [*rec.children, *([rec.joiner] if rec.joiner else [])]
+               if c in self._calls and self._calls[c].result.worker.get("name")]
+        if not ran:
+            return {}
+        first = ran[0]
+        meters: dict[str, Any] = {"tier": first.get("tier"), "sku": first.get("sku")}
+        if len({m.get("sku") for m in ran}) > 1:   # each machine is priced by its own seconds
+            seconds: dict[str, Any] = {}
+            for m in ran:
+                had, more = seconds.get(str(m.get("sku")), 0.0), m.get("running_s")
+                seconds[str(m.get("sku"))] = None if had is None or more is None else round(had + float(more), 3)
+            meters["sku_s"] = seconds
+        for key in ITEM_METERS:
+            values = [m.get(key) for m in ran]
+            if key not in first and all(v is None for v in values):
+                continue
+            meters[key] = None if any(v is None for v in values) else round(sum(float(v) for v in values), 3)
+        return meters
+
+    async def _release_gpu(self, rec: _Call, tier: Any) -> None:
+        """The GPU slot is held until the tier reports the attempt's pool gone."""
+        try:
+            while rec.handle is not None and not await tier.pool_gone(rec.handle):
+                await self._pause(None, self.poll_interval_s)
+        finally:
+            self._free(rec.call_id)
+
+    def _settle_warm(self, rec: _Call, parsed: WorkerResult | None) -> None:
+        """A ``tree`` call's worker becomes idle holding the call's inputs with its outputs applied; a worker that is
+        gone leaves the warm set."""
+        handle = rec.handle
+        if rec.children:
+            self._unpark(rec)   # the states its items left between them go idle for their keep
+        seated = self._warm.get(rec.machine) if rec.machine and rec.parent is None else None
+        if handle is None and seated is not None and seated.shared and rec.call_id in seated.riders:
+            self._leave_machine(rec, seated)   # a plain call seated on a machine that settled before it started
+        kept = self._warm.get(handle.worker) if handle is not None else None
+        if kept is not None and rec.result.meters.get("cpu_s"):
+            kept.busy_core_s += float(rec.result.meters["cpu_s"])   # the kept machine's measured work (Meters)
+        if handle is not None and handle.data.get("state"):
+            self._settle_state(rec, handle)
+            return
+        if handle is not None and handle.data.get("shared"):
+            self._settle_machine(rec, handle)
+            return
+        if handle is None or self.ops[rec.call.op].one_use or rec.call.session_id:
+            return
+        warm = self._warm.get(handle.worker)
+        if warm is None:
+            return
+        if handle.deleted_at is not None or rec.result.state != "succeeded":
+            # a worker whose call did not succeed holds a tree nobody should build on: it leaves the warm set now,
+            # before any await, so no call can take it while its delete runs (K4)
+            warm.busy, warm.sandbox_id, warm.handle = None, handle.ref, handle.to_json()
+            self._warm.pop(warm.name, None)
+            if handle.deleted_at is None:
+                self._spawn_free(self._delete_warm(warm))
+            return
+        held = {i.name: (i.sha256, i.bytes) for i in rec.call.inputs}
+        for out in rec.result.outputs:
+            if out["path"] != rec.result.log_path:
+                held[out["path"]] = (out["sha256"], int(out["bytes"]))
+        warm.held, warm.busy, warm.idle_since, warm.tag = held, None, self.clock(), rec.call.tag
+        warm.sandbox_id, warm.handle = handle.ref, handle.to_json()
+
+    def _settle_machine(self, rec: _Call, handle: TierHandle) -> None:
+        """A call on a shared machine settled: it leaves the machine. A machine whose worker was lost or deleted is
+        retired; a plain call leaves its machine (``_leave_machine``); an item's stays with its call, whose
+        next waiting item takes it. A failed op leaves nothing a later call reads: each call has its own folder and every
+        stored input is hash-checked on use, so the machine is kept."""
+        warm = self._warm.get(handle.worker)
+        if warm is None or not warm.shared:
+            return   # retired already
+        warm.riders.discard(rec.call_id)
+        warm.calls += 1
+        if handle.deleted_at is not None or (rec.result.error or {}).get("code") == "WORKER_LOST":
+            self._retire_machine(warm)
+        elif rec.parent is None:
+            self._leave_machine(rec, warm)
+            self._room_changed()   # a seat freed: a plain call of its scope waiting in line takes it (``_line_seat``)
+
+    def _trim_for_create(self) -> None:
+        """A new box is about to be made: idle workers past ``C`` are deleted now (``_trim_warm``), and the box's create
+        waits for those deletes (``_trimmed``), so Azure never sees the new box beside the idle one leaving for it and
+        refuses the create for room (21 Nov 2026: an idle machine is now kept ``MACHINE_IDLE_S`` after every call)."""
+        task = self._spawn_free(self._trim_warm())
+        if task is not None:
+            self._trims.add(task)
+            task.add_done_callback(self._trims.discard)
+
+    async def _trimmed(self) -> None:
+        """Returns once every trim started for a create so far has deleted what it chose (at once when none deletes)."""
+        if self._trims:
+            await asyncio.gather(*(asyncio.shield(t) for t in list(self._trims)), return_exceptions=True)
+
+    async def _trim_warm(self) -> None:
+        """No tenant keeps more than four idle warm workers, nor more than two idle states or three idle machines under
+        one scope, and idle ones are deleted while the ACA workers alive would pass ``C``: idle machines first, then
+        states, then warm workers, oldest first in each."""
+        idle = sorted((w for w in self._warm.values() if w.busy is None and w.sandbox_id is not None),
+                      key=lambda w: w.idle_since or 0)
+        now = self.clock()
+        expired = [w for w in idle if w.stale(now)]
+        idle = [w for w in idle if w not in expired]   # the rest is what could still be reused
+        drop: list[_Warm] = []
+        # a tenant's tree workers, each of its scopes' states, and each of its scopes' machines are capped apart
+        caps = {"tree": WARM_IDLE_MAX, "state": STATE_IDLE_MAX, "machine": MACHINE_IDLE_MAX}
+        per_group: dict[tuple, list[_Warm]] = {}
+        for warm in idle:
+            per_group.setdefault((warm.kind, warm.tenant) if warm.kind == "tree" else (warm.kind, warm.tenant, warm.tag),
+                                 []).append(warm)
+        for group, warms in per_group.items():
+            drop += warms[:max(0, len(warms) - caps[group[0]])]
+        alive = self._aca_running() + len(idle) - len(drop)
+        order = {"machine": 0, "state": 1, "tree": 2}
+        for warm in sorted(idle, key=lambda w: (order[w.kind], w.idle_since or 0)):
+            if alive <= self.max_workers:
+                break
+            if warm not in drop:
+                drop.append(warm)
+                alive -= 1
+        # every chosen worker leaves the warm set in this one synchronous step, before the first delete is awaited,
+        # so a call picking a worker meanwhile can never take one that is being deleted (K4)
+        claimed = [warm for warm in [*expired, *drop] if self._claim_drop(warm)]
+        for warm in claimed:
+            await self._delete_warm(warm)
+
+    def _claim_drop(self, warm: _Warm) -> bool:
+        """``idle -> dropping``: the worker leaves the warm set now, only while it is idle and still the one there."""
+        if warm.busy is not None or self._warm.get(warm.name) is not warm:
+            return False
+        del self._warm[warm.name]
+        warm.end_idle(self.clock())   # a state's last idle seconds are counted
+        return True
+
+    async def _drop_warm(self, warm: _Warm) -> None:
+        if self._claim_drop(warm):
+            await self._delete_warm(warm)
+
+    async def _delete_warm(self, warm: _Warm) -> None:
+        """Delete a worker already out of the warm set (``_claim_drop``)."""
+        if not warm.handle:
+            return
+        handle = TierHandle.from_json(warm.handle)
+        try:
+            await self.tiers[warm.tier].delete(handle)
+        except Exception:  # noqa: BLE001 - its own auto-delete ends it
+            self._record_state(warm)
+            return
+        usage = self._usage_row(handle, warm.busy_core_s, warm.cls)
+        self.ledger.append({"kind": "worker", **handle.worker_record(), **self._state_row(warm),
+                            **({"usage": usage} if usage is not None else {})})
+
+    @staticmethod
+    def _state_row(warm: _Warm) -> dict[str, Any]:
+        """A state's or a shared machine's own numbers on its ``worker`` ledger row: the seconds it sat idle (billed to
+        no call), the calls it ran and a state's load."""
+        if warm.shared:
+            return {"machine": {"calls": warm.calls, "idle_s": round(warm.idle_s, 3)}}
+        if not warm.state_key:
+            return {}
+        return {"state": {"key": warm.state_key, "calls": warm.calls, "idle_s": round(warm.idle_s, 3),
+                          "load_s": warm.load_s}}
+
+    def _record_state(self, warm: _Warm) -> None:
+        if warm.state_key or warm.shared:
+            self.ledger.append({"kind": "worker", "name": warm.name, **self._state_row(warm)})
+
+    async def _pause(self, rec: Any, seconds: float) -> None:
+        """The poll interval, cut short when the call is woken (a cancel)."""
+        if seconds <= 0:
+            await asyncio.sleep(0)
+            return
+        if rec is None:
+            await asyncio.sleep(seconds)
+            return
+        try:
+            await asyncio.wait_for(rec.wake.wait(), seconds)
+        except asyncio.TimeoutError:
+            pass
+        rec.wake.clear()
+
+    # -- sessions -----------------------------------------------------------------------------------------------
+
+    def open_session(self, tenant: Tenant, request: SessionOpen) -> str:
+        """A new session, or the one this key already names. A new ACA host with no unit free waits in line, its session
+        ``starting`` (module docstring, Hosts and slots); refused like a call only for a GPU session with no free node
+        or a tenant at its cap."""
+        spec = self.ops.get(request.op)
+        if spec is None or spec.tier not in self.tiers:
+            raise RenderRefusal("OP_NOT_ALLOWED", f"{request.op} has no tier on this gateway", 503)
+        self._refuse_deleting(tenant.name, request.scope, request.world)
+        rsha = request_sha256(request.request_json())
+        known = self._session_keys.get(self._session_key(tenant.name, request))
+        if known is not None:
+            if self._sessions[known].rec.request_sha256 != rsha:
+                raise RenderRefusal("IDEMPOTENCY_CONFLICT", f"{request.idempotency_key} already names another session", 409)
+            return known
+        writer = (request.world is not None and request.world.scene is not None   # only a scene can be saved
+                  and request.world.sent.get("version") is None)
+        if writer:
+            holder = self._world_writer(tenant.name, request.scope, request.world.id)
+            if holder is not None:
+                raise RenderRefusal("WORLD_HELD", f"world {request.world.id} is held by session {holder.session_id}, "
+                                    "its writing session: send calls to the world (POST /render/worlds/{id}/calls), close it, or "
+                                    "open a reader with world.version", 409)
+        gpu = spec.tier == "batch"
+        host: _Host | None = None
+        if not gpu:
+            budget = self._host_budget(self.tiers[spec.tier], spec.cls)
+            default = min(BLENDER_SESSION_DEFAULT_MEMORY_GIB, budget) if request.op_family == "blender" else budget
+            memory = request.memory_gib or default
+            if memory > budget:
+                raise RenderRefusal("BAD_REQUEST", f"limits.memory_gib is at most {budget} GiB on a {spec.cls} host", 400)
+            key = (tenant.name, self._session_scope(request), request.image_id or self.images.get(spec.image), spec.cls)
+            host = self._host_for(key, memory)
+        lined = False
+        if host is None:
+            lined = self._host_unit(tenant, spec, request.priority)
+        session_id = _new_id("rs_", tenant.name, request.idempotency_key, rsha)
+        now = self.clock()
+        world = None if request.world is None else {**request.world.record(), "writer": writer,
+                                                    **({"actor": request.actor} if request.actor else {})}
+        rec = SessionRecord(session_id=session_id, op_family=request.op_family, compute=request.compute, op=request.op,
+                            idempotency_key=request.idempotency_key, request_sha256=rsha, priority=request.priority,
+                            state="starting", idle_s=request.idle_s, max_s=request.max_s, tag=request.tag,
+                            image_id=request.image_id, created_at=iso(now), expires_at=iso(now + request.max_s),
+                            world=world)
+        sess = _Session(request=request, tenant=tenant.name, rec=rec, gpu=gpu, last_activity=now, lined=lined)
+        self._record_session(sess, first=True)
+        self._sessions[session_id] = sess
+        self._session_keys[self._session_key(tenant.name, request)] = session_id
+        if gpu:
+            self._hold(session_id, request.priority, tenant.name, 1, True)
+        else:
+            self._take_slot(sess, host or self._new_host(sess, spec, key, budget, lined=lined), memory)
+        if lined:
+            self._serve_line()   # its host may be first in line already
+        self._spawn(sess, self._run_session(sess))
+        self._world_woken(sess)
+        return session_id
+
+    # -- hosts and slots (module docstring, Hosts and slots) ----------------------------------------------------
+
+    @staticmethod
+    def _session_scope(request: SessionOpen) -> str | None:
+        """A session's scope: the caller's scope, else its tag. It keys the session's host and its units."""
+        return request.scope or request.tag
+
+    @staticmethod
+    def _host_budget(tier: Any, cls: str) -> int:
+        """The GiB a host's slots may reserve: its class's memory less ``HOST_RESERVE_GIB``, at least 1."""
+        return max(1, int(tier.size(cls).get("gib", 0)) - HOST_RESERVE_GIB)
+
+    def _host_for(self, key: tuple[str, str | None, str | None, str], memory_gib: int) -> _Host | None:
+        """The fullest host of this key that takes a slot of this reserve now, ties to the oldest; None for none. A
+        session that names neither scope nor tag has nothing that says whose it is, so its key matches no host: it gets
+        a host of its own, and that host takes no other slot."""
+        if key[1] is None:
+            return None
+        now = self.clock()
+        fits = [h for h in self._session_hosts.values() if h.key == key and h.takes(memory_gib, now)]
+        return min(fits, key=lambda h: (-len(h.slots), h.asked_at), default=None)
+
+    def _host_unit(self, tenant: Tenant, spec: OpSpec, priority: str) -> bool:
+        """Whether a new host for a session of this tenant, op and priority waits in line for its unit (True) or may
+        take one now (False), or the refusal: a GPU session with no free node, or ``RENDER_TENANT_BUSY``. An ACA host
+        waits in line, as a call does, when the pool has no unit for it or others already wait there (module
+        docstring, Hosts and slots)."""
+        try:
+            if spec.tier == "batch":
+                self._grant(tenant, spec, priority, 1, record=False)
+                return False
+            self._tenant_room(tenant)
+            if self._in_line():
+                return True
+            self._grant(tenant, spec, priority, 1, record=False)
+            return False
+        except CapacityRefusal as refusal:
+            if spec.tier == "batch" or refusal.code != "RENDER_CAPACITY_FULL":
+                self._count_refusal()
+                raise
+            return True
+
+    def _new_host(self, sess: _Session, spec: OpSpec, key: tuple[str, str | None, str | None, str],
+                  budget: int, *, lined: bool) -> _Host:
+        """A new host for this session: holding the unit ``_grant`` allowed, its create started now, or (``lined``)
+        waiting in the engine's line for its unit, which starts its create (``_start_host``)."""
+        name = f"host-{sess.session_id}"
+        while name in self._session_hosts:   # the session asked for a host before (its first was unfenced)
+            name += "x"
+        host = _Host(name=name, key=key, tier=spec.tier, budget_gib=budget, asked_at=self.clock(), op=spec.name,
+                     priority=sess.rec.priority)
+        self._session_hosts[name] = host
+        if lined:
+            self._seq += 1
+            host.lined_since, host.seq = self.clock(), self._seq
+        else:
+            self._start_host(host)
+        return host
+
+    def _start_host(self, host: _Host) -> None:
+        """The host takes its unit and its create starts."""
+        host.lined_since = None
+        self._hold(host.name, host.priority, host.key[0], 1, False)
+        self._trim_for_create()
+        host.task = self._spawn_free(self._make_host(host, self.ops[host.op]))
+
+    def _lined_hosts(self) -> list[_Host]:
+        """The session hosts waiting in line for their unit, each with a session still open on it."""
+        return [h for h in self._session_hosts.values() if h.lined_since is not None and not h.gone and h.slots]
+
+    def _host_grant(self, host: _Host, units: Mapping[tuple[str, str | None], int],
+                    lined: Mapping[tuple[str, str | None], int]) -> bool:
+        """The unit for a host in line now, if the pool and its tenant and scope's fair share allow it, as
+        ``_line_grant`` for a call."""
+        try:
+            free = self._grant(self._tenant(host.key[0]), self.ops[host.op], host.priority, 1, record=False)
+        except RenderRefusal:
+            return False
+        key = host.key[:2]
+        if free < 1 or (self._others_in(lined, key) and units.get(key, 0) + 1 > self._share_cap(host.priority)):
+            return False
+        self._start_host(host)
+        return True
+
+    async def _wait_for_host(self, sess: _Session) -> bool:
+        """A session whose host waits in line waits with it (module docstring, Hosts and slots): True at once for a
+        host that holds its unit, else once it takes one, and the session's life starts then (``started``; its
+        ``expires_at`` moves to that moment plus ``max_s``). False once the session closed meanwhile, or ended
+        ``RENDER_CAPACITY_FULL`` after ``LINE_MAX_S`` in line with nothing made."""
+        waited = sess.lined   # its host was made in line: its life starts when the host takes its unit
+        while True:
+            async with self._room:
+                self._serve_line()
+                host = sess.host
+                if not sess.rec.open:
+                    return False
+                if host.lined_since is None:
+                    break
+                waited = True
+                if self.clock() - host.lined_since < LINE_MAX_S:
+                    try:
+                        await asyncio.wait_for(self._room.wait(), LINE_CHECK_S)
+                    except asyncio.TimeoutError:
+                        pass
+                    continue
+            await self._end_session(sess, "failed", "open", self._line_expired())
+            self._room_changed()
+            return False
+        if waited:
+            now = self.clock()
+            if sess.started is None:   # the first unit it takes: a later slot's host waits for nothing it counts
+                sess.started = now
+            sess.last_activity = now
+            sess.rec = dc_replace(sess.rec, expires_at=iso(now + sess.rec.max_s))
+            self._record_session(sess)
+        return True
+
+    def _take_slot(self, sess: _Session, host: _Host, memory_gib: int) -> None:
+        index = min(set(range(1, SLOTS_MAX + 1)) - set(host.slots))
+        host.slots[index], host.reserves[index] = sess.session_id, memory_gib
+        sess.host, sess.slot, sess.memory_gib = host, index, memory_gib
+
+    async def _make_host(self, host: _Host, spec: OpSpec) -> None:
+        """The host's one create; a create Azure refuses is asked again as a session's open (``SESSION_FULL_TRIES``)
+        while a session waits on it."""
+        tier, tenant = self.tiers[host.tier], self._tenant(host.key[0])
+        if host.gone or not host.slots:
+            return
+        host.creating = True
+        await self._trimmed()
+        for wait in (*AZURE_FULL_RETRY_S[:SESSION_FULL_TRIES], None):
+            try:
+                host.handle = await tier.prepare(spec, host.name, tenant=tenant.name, tag=host.key[1],
+                                                 image_id=host.key[2], hosts=self._hosts(tenant),
+                                                 stop=lambda: host.gone or not host.slots)
+                return
+            except CreateRefused as refusal:   # Azure has no room now: ask again shortly, then end
+                self._full_at, self._full_why = self.clock(), refusal.message
+                if wait is None or host.gone or not host.slots:
+                    raise
+                await self._pause(None, wait)
+
+    async def _open_slot(self, sess: _Session, worker: Any, doc: WorkerSession) -> TierHandle | None:
+        """The session's slot started on its host once the host is made; None when the session closed meanwhile. The
+        first slot to open reads the host's fence; on a host without one the others are placed again."""
+        spec, tier = self.ops[sess.rec.op], self.tiers[self.ops[sess.rec.op].tier]
+        while True:
+            if not await self._wait_for_host(sess):
+                return None
+            host = sess.host
+            try:
+                await asyncio.shield(host.task)
+            except asyncio.CancelledError:
+                if sess.rec.open:
+                    raise
+                return None   # every session left before its create was asked: it was dropped
+            first, handle = False, None
+            async with host.first:
+                if not sess.rec.open:
+                    return None
+                if host.fenced is None:
+                    first, handle = True, await self._start_slot(sess, host, worker, doc, tier)
+                    host.fenced = bool(handle.data.get("fenced"))
+            if first:
+                return handle
+            if host.fenced:
+                return await self._start_slot(sess, host, worker, doc, tier)
+            # an unfenced host keeps its first slot only: this one goes to the fullest other host, or a new one
+            host.slots.pop(sess.slot, None)
+            host.reserves.pop(sess.slot, None)
+            await self._drop_if_empty(host)
+            other = self._host_for(host.key, sess.memory_gib)
+            if other is None:
+                lined = self._host_unit(self._tenant(sess.tenant), spec, sess.rec.priority)
+                other = self._new_host(sess, spec, host.key, host.budget_gib, lined=lined)
+            self._take_slot(sess, other, sess.memory_gib)
+
+    async def _start_slot(self, sess: _Session, host: _Host, worker: Any, doc: WorkerSession, tier: Any) -> TierHandle:
+        slot = Slot(id=sess.session_id, index=sess.slot, memory_gib=sess.memory_gib, host=True)
+        sess.opening = True
+        try:
+            handle = await tier.open_session(dc_replace(worker, name=host.name, sandbox_id=host.handle.ref, slot=slot),
+                                             doc.to_json(), sess.session_id)
+        except BaseException:
+            host.draining = True   # a slot start that failed: the host takes no new slot
+            sess.opening = False
+            if not sess.rec.open:   # closed while it started: its end left the index to this opener
+                await self._leave_host(sess)
+            raise
+        sess.opening = False
+        if host.fenced is not None and not handle.data.get("fenced"):
+            host.draining = True
+        return handle
+
+    async def _leave_host(self, sess: _Session) -> None:
+        """The ended session's slot leaves its host: its index and reserve are released when the slot is proved gone
+        (or never started), else kept and the host drains. A host with no open session left is deleted: now when its
+        create has ended (or was never asked, which is then dropped), else once it ends."""
+        host = sess.host
+        if host is None or sess.opening:
+            return
+        host.quiet.discard(sess.session_id)
+        if sess.handle is None or sess.handle.deleted_at is not None:
+            host.slots.pop(sess.slot, None)
+            host.reserves.pop(sess.slot, None)
+        else:
+            host.draining = True
+        await self._drop_if_empty(host)
+
+    async def _drop_if_empty(self, host: _Host) -> None:
+        if host.gone or any(self._sessions[sid].rec.open for sid in host.slots.values() if sid in self._sessions):
+            return
+        if host.task is not None and not host.task.done():
+            if host.creating:
+                self._spawn_free(self._delete_host(host))
+                return
+            host.task.cancel()   # nothing was asked of the tier yet
+            host.task = None
+        await self._delete_host(host)
+
+    async def _delete_host(self, host: _Host) -> None:
+        """The host's machine deleted once its create has ended, then its unit freed."""
+        if host.gone:
+            return
+        host.gone = True
+        try:
+            if host.task is not None:
+                await asyncio.gather(asyncio.shield(host.task), return_exceptions=True)
+            if host.handle is not None and host.handle.deleted_at is None:
+                await self.tiers[host.tier].delete(host.handle)
+        except Exception:  # noqa: BLE001 - its own auto-delete, or the next sweep, removes it
+            pass
+        finally:
+            if self._session_hosts.get(host.name) is host:
+                del self._session_hosts[host.name]
+            self._free(host.name)
+
+    async def _lose_host(self, host: _Host) -> None:
+        """A slot read ``lost``: the machine is gone for every slot on it, which all end now."""
+        host.draining = True
+        now = self.clock()
+        for sid in list(host.slots.values()):
+            other = self._sessions.get(sid)
+            if other is None or not other.rec.open:
+                continue
+            if other.handle is not None and other.handle.deleted_at is None:
+                other.handle.deleted_at = now   # the machine goes with it: no slot end is asked of it
+            await self._end_session(other, "closed", "SESSION_LOST",
+                                    {"code": "SESSION_LOST", "message": f"{host.name}, the session's machine, was lost"})
+
+    def session(self, session_id: str) -> SessionRecord:
+        sess = self._sessions.get(session_id)
+        if sess is None:
+            raise RenderRefusal("SESSION_NOT_FOUND", f"no render session {session_id}", 404)
+        return sess.rec
+
+    def session_owner(self, session_id: str) -> tuple[str, str]:
+        """The tenant and the scope (``upload_scope`` of the scope it was opened in) a session belongs to."""
+        self.session(session_id)
+        sess = self._sessions[session_id]
+        return sess.tenant, upload_scope(sess.request.scope)
+
+    def sessions(self, tenant: str, scope: str, tag: str | None = None) -> list[SessionRecord]:
+        """The tenant's sessions opened in ``scope`` (``upload_scope``), with ``tag`` when one is named."""
+        return [s.rec for s in self._sessions.values() if s.tenant == tenant and (tag is None or s.rec.tag == tag)
+                and upload_scope(s.request.scope) == scope]
+
+    def session_call(self, tenant: Tenant, session_id: str, call: RenderCall) -> str:
+        """A call against the session's loaded scene: refused while it loads (``SESSION_STARTING``), while another
+        call runs (``SESSION_BUSY``) or once it ended (``SESSION_CLOSED``); a repeat key reattaches."""
+        sess = self._sessions.get(session_id)
+        if sess is None or sess.tenant != tenant.name:
+            raise RenderRefusal("SESSION_NOT_FOUND", f"no render session {session_id}", 404)
+        body = call.to_json()
+        rsha = request_sha256(body)
+        known = self._keys.get((tenant.name, upload_scope(sess.request.scope), call.idempotency_key))
+        if known is not None:
+            if self._calls[known].result.request_sha256 != rsha:
+                raise RenderRefusal("IDEMPOTENCY_CONFLICT", f"{call.idempotency_key} already names another request", 409)
+            return known
+        if not sess.rec.open:
+            raise RenderRefusal("SESSION_CLOSED", f"session {session_id} is {sess.rec.state}", 409)
+        if sess.rec.state == "starting":
+            raise BusyRefusal("SESSION_STARTING", f"session {session_id} is still loading its scene",
+                              retry_after_s=SESSION_BUSY_RETRY_S * 2)
+        if sess.rec.busy is not None:
+            raise BusyRefusal("SESSION_BUSY", f"session {session_id} is running {sess.rec.busy}",
+                              retry_after_s=SESSION_BUSY_RETRY_S)
+        call_id = _new_id("rc_", tenant.name, call.idempotency_key, rsha)
+        rec = self._new_call(call, tenant.name, call_id, rsha, units=0, gpu=False)
+        self._record(rec, first=True)
+        self._register(rec)
+        for child_id in rec.children:
+            self._record(self._calls[child_id], first=True)
+        sess.rec = dc_replace(sess.rec, busy=call_id, calls=(*sess.rec.calls, call_id), last_call_at=iso(self.clock()))
+        sess.last_activity = self.clock()
+        self._record_session(sess)
+        self._spawn(rec, self._run(rec))   # its items, if any, run one after another in the session (it holds no unit)
+        return call_id
+
+    # -- turns on a world (module docstring, Turns) ---------------------------------------------------------------
+
+    def world_session(self, tenant: str, scope: Any, world_id: str, idempotency_key: Any) -> SessionRecord:
+        """The session a call sent to the world goes to: the one an accepted key's call went to, whatever became of it,
+        else the world's writing session; ``WORLD_NOT_OPEN`` with none."""
+        scope = upload_scope(scope)   # an invalid scope is refused before any key or world is looked up
+        known = self._keys.get((tenant, scope, idempotency_key)) if isinstance(idempotency_key, str) else None
+        if known is not None and self._calls[known].call.session_id in self._sessions:
+            return self._sessions[self._calls[known].call.session_id].rec
+        sess = self._world_writer(tenant, scope, world_id)
+        if sess is None:
+            raise RenderRefusal("WORLD_NOT_OPEN", f"world {str(world_id)[:64]} has no writing session open: open a "
+                                "session on the world (world: {id}, no version), then send again", 409)
+        return sess.rec
+
+    def world_call(self, tenant: Tenant, scope: Any, world_id: str, call: RenderCall, if_version: int | None) -> str:
+        """A call sent to the world, run on its writer in the order accepted: now when the writer is free, else after
+        the calls already waiting (at most ``WORLD_LINE_MAX``, then ``SESSION_BUSY``). A repeat key answers its call
+        id first; ``if_version`` is part of the request hash only when sent."""
+        body = call.to_json()
+        if if_version is not None:
+            body["if_version"] = if_version
+        rsha = request_sha256(body)
+        known = self._keys.get((tenant.name, upload_scope(scope), call.idempotency_key))
+        if known is not None:
+            if self._calls[known].result.request_sha256 != rsha:
+                raise RenderRefusal("IDEMPOTENCY_CONFLICT", f"{call.idempotency_key} already names another request", 409)
+            return known
+        sess = self._world_writer(tenant.name, scope, world_id)
+        if sess is None or sess.session_id != call.session_id:
+            raise RenderRefusal("WORLD_NOT_OPEN", f"world {world_id} has no writing session open", 409)
+        if sess.rec.state == "starting":
+            raise BusyRefusal("SESSION_STARTING", f"session {sess.session_id} is still loading its scene",
+                              retry_after_s=SESSION_BUSY_RETRY_S * 2)
+        if len(sess.line) >= WORLD_LINE_MAX:
+            raise BusyRefusal("SESSION_BUSY", f"world {world_id} has {WORLD_LINE_MAX} calls waiting for their turn",
+                              retry_after_s=SESSION_BUSY_RETRY_S)
+        call_id = _new_id("rc_", tenant.name, call.idempotency_key, rsha)
+        rec = self._new_call(call, tenant.name, call_id, rsha, units=0, gpu=False)
+        rec.if_version = if_version
+        self._record(rec, first=True)
+        self._register(rec)
+        for child_id in rec.children:
+            self._record(self._calls[child_id], first=True)
+        sess.rec = dc_replace(sess.rec, calls=(*sess.rec.calls, call_id), last_call_at=iso(self.clock()))
+        sess.last_activity = self.clock()
+        if sess.rec.busy is None and not sess.line:
+            self._take_turn(sess, rec)
+        else:
+            sess.line.append(rec)
+            sess.rec = dc_replace(sess.rec, line=tuple(r.call_id for r in sess.line))
+            self._record_session(sess)
+        return call_id
+
+    def _take_turn(self, sess: _Session, rec: _Call) -> None:
+        """``rec`` becomes the call the session runs; its task checks the turn first (``_world_turn``)."""
+        sess.rec = dc_replace(sess.rec, busy=rec.call_id, line=tuple(r.call_id for r in sess.line))
+        self._record_session(sess)
+        self._spawn(rec, self._world_turn(sess, rec))
+
+    def _next_turn(self, sess: _Session) -> None:
+        """The first waiting world call takes the turn the call before it left (it settled, save and commit included)."""
+        if sess.rec.open and sess.rec.busy is None and sess.line:
+            self._take_turn(sess, sess.line.pop(0))
+
+    def _leave_world_line(self, rec: _Call) -> bool:
+        """A waiting world call taken out of its session's line; False for a call that waits in none."""
+        sess = self._sessions.get(rec.call.session_id or "")
+        if sess is None or rec not in sess.line:
+            return False
+        sess.line.remove(rec)
+        sess.rec = dc_replace(sess.rec, line=tuple(r.call_id for r in sess.line))
+        self._record_session(sess)
+        return True
+
+    async def _world_turn(self, sess: _Session, rec: _Call) -> None:
+        """A world call at its turn: nothing runs when its writer detached or ended meanwhile (``WORLD_NOT_OPEN``) or
+        when its ``if_version`` finds the scene changed since (``WORLD_MOVED`` naming the scene); else it runs as a
+        session call."""
+        try:
+            if not self._writes(sess):
+                raise RenderRefusal("WORLD_NOT_OPEN", f"world {sess.rec.world['id']} has no writing session open "
+                                    f"since {sess.session_id} {'detached' if sess.rec.open else 'ended'}", 409)
+            if rec.if_version is not None:
+                await self._scene_unchanged(sess, rec.if_version)
+        except RenderRefusal as refusal:
+            try:
+                await self._settle_open_items(rec, "failed", self._failure(refusal))
+                await self._settle(rec, "failed", self._failure(refusal))
+            finally:
+                rec.done.set()
+            return
+        await self._run(rec)
+
+    async def _scene_unchanged(self, sess: _Session, since: int) -> None:
+        """``WORLD_MOVED`` when the session's scene path was touched between version ``since`` and the head, or when
+        ``since`` is above the head (a lost race: nothing can have been read there)."""
+        world, scope = sess.rec.world, sess.request.scope
+        if self.worlds is None:
+            raise RenderRefusal("RENDER_NOT_CONFIGURED", "this engine keeps no worlds", 503)
+
+        def check() -> None:
+            head = self.worlds.record(sess.tenant, scope, world["id"], None)
+            try:
+                base = self.worlds.record(sess.tenant, scope, world["id"], since)
+            except RenderRefusal as refusal:
+                if refusal.code != "WORLD_NOT_FOUND":
+                    raise
+                raise RenderRefusal("WORLD_MOVED", f"world {world['id']} is at version {head['version']}, not {since}",
+                                    409, details={"head": head["version"], "paths": []}) from None
+            if world["scene"] in touched(base["files"], head["files"]):
+                raise RenderRefusal("WORLD_MOVED", f"world {world['id']} is at version {head['version']}: these paths "
+                                    f"changed since version {since}: {world['scene']}", 409,
+                                    details={"head": head["version"], "paths": [world["scene"]]})
+        try:
+            await asyncio.get_running_loop().run_in_executor(None, check)
+        except RenderRefusal:
+            raise
+        except Exception as error:  # noqa: BLE001 - a store that failed the read runs nothing, and says so
+            raise RenderRefusal("STAGING_UNAVAILABLE", f"the world store did not answer: {type(error).__name__}",
+                                503) from None
+
+    # -- presence on a world (module docstring, Turns) ------------------------------------------------------------
+
+    def _on_world(self, tenant: str, scope: Any, world_id: str) -> list[_Session]:
+        scope = scope_of(scope)
+        return [s for s in self._sessions.values() if s.tenant == tenant and s.rec.open and s.rec.world is not None
+                and s.rec.world["id"] == world_id and scope_of(s.request.scope) == scope]
+
+    def world_open(self, tenant: str, scope: Any, world_id: str) -> bool:
+        """Whether a session of this tenant and scope is open on the world in this process: the change feed holds a
+        wait only then, so a watcher never keeps the engine up by itself."""
+        return bool(self._on_world(tenant, scope, world_id))
+
+    def world_presence(self, tenant: str, scope: Any, world_id: str) -> dict[str, Any]:
+        """``{writer: {session_id, state, version, detached?, actor, busy?: {call_id, actor}, line: [{call_id,
+        actor}]} or null, readers: [{session_id, version, actor}]}``, read from the open session records now."""
+        def who(call_id: str) -> dict[str, Any]:
+            rec = self._calls.get(call_id)
+            return {"call_id": call_id, "actor": rec.call.actor if rec is not None else None}
+        writer, readers = None, []
+        for sess in self._on_world(tenant, scope, world_id):
+            world = sess.rec.world
+            if not world.get("writer"):
+                readers.append({"session_id": sess.session_id, "version": world["version"],
+                                "actor": world.get("actor")})
+                continue
+            writer = {"session_id": sess.session_id, "state": sess.rec.state, "version": world["version"],
+                      **({"detached": world["detached"]} if world.get("detached") else {}),
+                      "actor": world.get("actor"), **({"busy": who(sess.rec.busy)} if sess.rec.busy else {}),
+                      "line": [who(r.call_id) for r in sess.line]}
+        return {"writer": writer, "readers": readers}
+
+    def mark_deleting(self, tenant: str, scope: Any, world_id: str) -> tuple[str, str, str]:
+        """Mark the world as being deleted until ``unmark_deleting``; a second delete of it meanwhile is refused."""
+        key = (tenant, scope_of(scope), world_id)
+        if key in self._deleting:
+            raise RenderRefusal("WORLD_HELD", f"world {world_id} is being deleted", 409)
+        self._deleting.add(key)
+        return key
+
+    def unmark_deleting(self, key: tuple[str, str, str]) -> None:
+        self._deleting.discard(key)
+
+    def _refuse_deleting(self, tenant: str, scope: Any, world: Any) -> None:
+        if world is not None and (tenant, scope_of(scope), world.id) in self._deleting:
+            raise RenderRefusal("WORLD_HELD", f"world {world.id} is being deleted", 409)
+
+    def world_users(self, tenant: str, scope: Any, world_id: str) -> dict[str, list[dict[str, Any]]]:
+        """``{sessions: [{session_id, writer, actor}], calls: [{call_id, actor}]}``: who holds the world in this
+        process now, read from the open records: every open session on it, writer or reader, and every unsettled call
+        that loaded one of its versions. A delete is refused while any is there, since each signs the world's files
+        again from the store on every attempt. Process-local, like the writer's hold."""
+        scope = scope_of(scope)
+        sessions = [{"session_id": s.session_id, "writer": bool(s.rec.world.get("writer")),
+                     "actor": s.rec.world.get("actor")} for s in self._on_world(tenant, scope, world_id)]
+        calls = [{"call_id": rec.call_id, "actor": rec.call.actor} for rec in self._open_calls()
+                 if rec.parent is None and rec.tenant == tenant and rec.call.world is not None
+                 and rec.call.world.id == world_id and scope_of(rec.call.scope) == scope]
+        return {"sessions": sessions, "calls": calls}
+
+    def _world_woken(self, sess: _Session) -> None:
+        """The world's change-feed waiters answer: its writer opened, ended or detached."""
+        world = sess.rec.world
+        if self.worlds is not None and world is not None and world.get("writer"):
+            self.worlds.wake(sess.tenant, sess.request.scope, world["id"])
+
+    # -- worlds in sessions (module docstring, Worlds in sessions) ------------------------------------------------
+
+    @staticmethod
+    def _writes(sess: _Session) -> bool:
+        """An open session that is its world's writer and has not detached: the hold, read from the record itself."""
+        world = sess.rec.world
+        return sess.rec.open and world is not None and bool(world.get("writer")) and not world.get("detached")
+
+    def _world_writer(self, tenant: str, scope: str | None, world_id: str) -> _Session | None:
+        """The session that holds this tenant's world in this scope, or None."""
+        scope = scope_of(scope)
+        return next((s for s in self._sessions.values() if s.tenant == tenant and self._writes(s)
+                     and s.rec.world["id"] == world_id and scope_of(s.request.scope) == scope), None)
+
+    def _saved_scene(self, rec: _Call) -> tuple[str, Mapping[str, Any]] | None:
+        """The staging blob and output row of the ``out/scene.blend`` a save call wrote, or None (none written, or
+        written to a caller's own slot, which the engine does not read)."""
+        blob = ((rec.grants or {}).get("output_blobs") or {}).get(SAVED_SCENE)
+        row = next((o for o in rec.result.outputs if o["path"] == SAVED_SCENE), None)
+        return None if blob is None or row is None else (blob, row)
+
+    async def _world_save_call(self, rec: _Call) -> _Call:
+        """The session's ``save`` after an exec, run now as the engine's own call: its own record and meters, its
+        outputs in staging, no caller slots, and never a caller's call (no key, no listing, not in the session's
+        ``calls``)."""
+        call = dc_replace(rec.call, params={"save": True}, items=(), slots=None,
+                          idempotency_key=f"{rec.call.idempotency_key}#save")
+        save = self._new_call(call, rec.tenant, f"{rec.call_id}-save", request_sha256(call.to_json()), units=0,
+                              gpu=False)
+        save.parent, save.internal = rec.call_id, "world_save"
+        save.result = _replace(save.result, internal=save.internal)   # the record a caller fetches says so too
+        self._calls[save.call_id] = save
+        self._record(save, first=True)
+        await self._run(save)
+        return save
+
+    async def _world_saved(self, rec: _Call) -> dict[str, Any] | None:
+        """For an ``exec`` or ``save`` the worker answered in a world's writing session: the scene saved and written
+        into the world as its next version, and the result's ``world`` (``{id, version}``, or with ``detached`` once
+        the session no longer saves). None for every other session call, whose result names no world."""
+        sess = self._sessions.get(rec.call.session_id)
+        world = sess.rec.world if sess is not None else None
+        if world is None or not world.get("writer"):
+            return None
+        if (rec.grants or {}).get("held") is not None:   # the exec brought the world's files into the live scene
+            sess.held = dict(rec.grants["held"])
+        stale: dict[str, list[str]] = {}
+        if not world.get("detached"):
+            try:
+                saved = self._saved_scene(rec) if rec.call.params == {"save": True} else None
+                if saved is None:
+                    save = await self._world_save_call(rec)
+                    if save.result.state != "succeeded":
+                        raise RenderRefusal((save.result.error or {}).get("code") or "UNKNOWN_OUTCOME",
+                                            f"the save of {rec.call_id} ended {save.result.state}")
+                    saved = self._saved_scene(save)
+                    if saved is None:
+                        raise RenderRefusal("UNKNOWN_OUTCOME", f"the save of {rec.call_id} wrote no {SAVED_SCENE}")
+                if self.worlds is None:
+                    raise RenderRefusal("RENDER_NOT_CONFIGURED", "this engine keeps no worlds", 503)
+                blob, row = saved
+                link = (await self.staging.read_links({blob: WORLD_COPY_LINK_S}))[blob][0]
+                scene = {"path": world["scene"], "url": link, "sha256": row["sha256"], "bytes": int(row["bytes"])}
+                actor = rec.call.actor or sess.request.actor   # the exec's label, else the opener's
+                by = {"session": sess.session_id, "call": rec.call_id}
+                for last in (n == WORLD_SAVE_TRIES - 1 for n in range(WORLD_SAVE_TRIES)):
+                    try:
+                        head = await self.worlds.change(rec.tenant, sess.request.scope, world["id"], write=[scene],
+                                                        if_version=world["version"], images=self.images, actor=actor,
+                                                        by=by)
+                        break
+                    except RenderRefusal as refusal:   # a lost race names no paths: the same bytes are committed again
+                        if last or refusal.code != "WORLD_MOVED" or refusal.details.get("paths"):
+                            raise
+                world = {**world, "version": head["version"]}
+                stale = self._stale(sess, head["files"])
+            except RenderRefusal as refusal:   # the head stays the truth: the session detaches and saves no more
+                world = {**world, "detached": refusal.code}
+            except Exception:  # noqa: BLE001 - a storage fault detaches too, and never loses the exec's own result
+                world = {**world, "detached": "STAGING_UNAVAILABLE"}
+            sess.rec = dc_replace(sess.rec, world=world)
+            self._record_session(sess)
+            if world.get("detached"):
+                self._world_woken(sess)
+        return {"id": world["id"], "version": world["version"],
+                **({"detached": world["detached"]} if world.get("detached") else {}),
+                **({"stale": stale} if stale else {})}
+
+    @staticmethod
+    def _scene_holds(sess: _Session) -> dict[str, str]:
+        """The world files the live scene holds, path to sha256, the scene's own path left out: what it loaded, until
+        an exec brought it the world's changes (``_world_push``)."""
+        scene = sess.rec.world["scene"]
+        if sess.held is not None:
+            return {p: h for p, h in sess.held.items() if p != scene}
+        paths = set(sess.request.world.paths)
+        return {i.name: i.sha256 for i in sess.request.inputs if i.name in paths and i.name != scene}
+
+    @staticmethod
+    def _stale(sess: _Session, head_files: Sequence[Mapping[str, Any]]) -> dict[str, list[str]]:
+        """What the hot scene does not hold: the head's files beside the copies the session holds, the scene's own
+        path left out. ``changed`` a different hash, ``added`` a path only the head has, ``removed`` a path only the
+        session has; each list left out when empty."""
+        scene, loaded = sess.rec.world["scene"], Dispatcher._scene_holds(sess)
+        head = {f["path"]: f["sha256"] for f in head_files if f["path"] != scene}
+        kinds = {"changed": sorted(p for p in loaded.keys() & head.keys() if loaded[p] != head[p]),
+                 "added": sorted(head.keys() - loaded.keys()), "removed": sorted(loaded.keys() - head.keys())}
+        return {kind: listed for kind, listed in kinds.items() if listed}
+
+    async def _session_call_settled(self, rec: _Call) -> None:
+        sess = self._sessions.get(rec.call.session_id)
+        if sess is None or rec.parent is not None or sess.rec.busy not in (None, rec.call_id):
+            return   # (the last: a world call that left the line before its turn; the running call is another)
+        sess.rec = dc_replace(sess.rec, busy=None, last_call_at=iso(self.clock()))
+        sess.last_activity = self.clock()
+        if rec.handle is not None and rec.handle.deleted_at is not None and sess.rec.open:
+            # the call's worker is the session's: a call that had to be stopped ended the session
+            await self._end_session(sess, "closed", "SESSION_LOST", {"code": "SESSION_LOST",
+                                                                    "message": f"{rec.call_id} ended its worker"})
+        else:
+            self._record_session(sess)
+        sess.wake.set()
+        self._next_turn(sess)
+
+    async def close_session(self, session_id: str, *, reason: str = "closed") -> SessionRecord:
+        """Ends the session now: a call still running in it is cancelled, the worker deleted. Idempotent."""
+        sess = self._sessions.get(session_id)
+        if sess is None:
+            raise RenderRefusal("SESSION_NOT_FOUND", f"no render session {session_id}", 404)
+        if not sess.rec.open:
+            return sess.rec
+        if sess.rec.busy is not None:
+            await self.cancel(sess.rec.busy)
+        await self._end_session(sess, "closed", reason, None)
+        return sess.rec
+
+    async def _end_session(self, sess: _Session, state: str, why: str, error: dict | None) -> None:
+        if not sess.rec.open:
+            return
+        tier = self.tiers[self.ops[sess.rec.op].tier]
+        ran_on = {"tier": tier.name, "sku": sess.handle.cls if sess.handle else None}
+        if sess.handle is not None:
+            try:
+                read = (await tier.meters(sess.handle)).to_json()
+                ran_on = {key: read[key] for key in ran_on}
+            except Exception:  # noqa: BLE001 - named by its class
+                pass
+        if sess.handle is not None and sess.handle.deleted_at is None:
+            try:
+                await tier.close_session(sess.handle)
+            except Exception as close_error:  # noqa: BLE001 - its own auto-delete ends it
+                error = error or {"code": "SESSION_LOST", "message": f"close: {type(close_error).__name__}"}
+        now = self.clock()
+        in_line = sess.host is not None and sess.host.lined_since is not None   # it never had a machine: held none
+        start = now if in_line else sess.started or unix_of(sess.rec.created_at) or now
+        meters = {**ran_on, "held_s": round(now - start, 3)}
+        if sess.host is not None:
+            meters.update(memory_gib=sess.memory_gib, memory_share=round(sess.memory_gib / sess.host.budget_gib, 3),
+                          memory_peak_gib=(sess.handle.data.get("memory_peak_gib") if sess.handle else None))
+        waiting, sess.line = sess.line, []   # the calls waiting for their turn end with the session, unrun
+        sess.rec = dc_replace(sess.rec, state=state, closed_for=why, error=error, closed_at=iso(now), busy=None,
+                             meters=meters, line=(),
+                             worker={**sess.rec.worker, "deleted_at": iso(sess.handle.deleted_at) if sess.handle else None})
+        self._record_session(sess)
+        if sess.host is not None:
+            await self._leave_host(sess)
+        elif sess.gpu and sess.handle is not None:
+            async def free_slot() -> None:
+                try:
+                    while not await tier.pool_gone(sess.handle):
+                        await self._pause(None, self.poll_interval_s)
+                finally:
+                    self._free(sess.session_id)
+            self._spawn_free(free_slot())
+        else:
+            self._free(sess.session_id)
+        sess.ready.set()
+        sess.done.set()
+        sess.wake.set()
+        self._world_woken(sess)
+        for rec in waiting:
+            doc = {"code": "SESSION_CLOSED", "message": f"session {sess.session_id} ended ({why}) before this call's turn"}
+            try:
+                await self._settle_open_items(rec, "failed", doc)
+                await self._settle(rec, "failed", doc)
+            finally:
+                rec.done.set()
+
+    async def _run_session(self, sess: _Session) -> None:
+        """Open the worker, wait for the scene to load, then hold it until close, idle or the hard maximum."""
+        spec = self.ops[sess.rec.op]
+        tier = self.tiers[spec.tier]
+        try:
+            tenant = self._tenant(sess.tenant)
+            if sess.handle is None and sess.host is not None and not await self._wait_for_host(sess):
+                return   # closed in line, or its line's hour ran out (which ended it)
+            opened = sess.started or unix_of(sess.rec.created_at) or self.clock()
+            if sess.handle is None:
+                request = sess.request
+                signed, minted = await self._signed_inputs(tenant.name, request.inputs, (), request.scope,
+                                                           request.world, sess.rec.max_s + LINK_MARGIN_S)
+                inputs = await self._stage(tenant, signed, minted, sess.rec.max_s + LINK_MARGIN_S,
+                                           scope=sess.session_id, deadline_s=SESSION_LOAD_S,
+                                           caller_scope=request.scope)
+                if not sess.rec.open:   # closed while its inputs were staged: no worker is made for it
+                    return
+                hosts = self._hosts(tenant)
+                worker = self._scoped(tier.session_spec(spec, sess.session_id, tenant=tenant.name, tag=sess.rec.tag,
+                                                        image_id=sess.rec.image_id or self.images.get(spec.image),
+                                                        hosts=hosts), upload_scope(request.scope))
+                doc = WorkerSession(session_id=sess.session_id, op_family=sess.rec.op_family, op=sess.rec.op,
+                                    compute=sess.rec.compute, inputs=tuple(inputs), idle_s=sess.rec.idle_s,
+                                    max_s=sess.rec.max_s, deadline_unix=int(opened + sess.rec.max_s),
+                                    created_at=opened,
+                                    egress_expected=egress_triple(hosts) if tier.egress_wall else None)
+                if sess.host is None:   # a GPU session: its own node
+                    sess.handle = await tier.open_session(worker, doc.to_json(), sess.session_id)
+                else:
+                    sess.handle = await self._open_slot(sess, worker, doc)
+                    if sess.handle is None:   # closed while its host was made: no slot is started for it
+                        return
+                if not sess.rec.open:   # closed while its worker was made: that worker is ended, never left to idle
+                    try:
+                        await tier.close_session(sess.handle)
+                    except Exception:  # noqa: BLE001 - its own idle timer and auto-delete end it
+                        pass
+                    await self._leave_host(sess)
+                    return
+                placed = {} if sess.host is None else {
+                    "host": sess.host.name, "slot": {"index": sess.slot, "memory_gib": sess.memory_gib}}
+                sess.rec = dc_replace(sess.rec, worker={"kind": sess.handle.tier, "name": sess.handle.worker,
+                                                       "sandbox_id": sess.handle.ref, "image_id": sess.handle.image_id,
+                                                       "class": sess.handle.cls,
+                                                       "created_at": iso(sess.handle.created_at), **placed},
+                                     egress=dict(sess.handle.egress))
+                self._record_session(sess)
+            while sess.rec.state == "starting":
+                state = await tier.session_state(sess.handle)
+                kind = (state or {}).get("state")
+                if kind == "ready":
+                    sess.rec = dc_replace(sess.rec, state="ready", ready_at=iso(self.clock()),
+                                         load={k: v for k, v in state.items() if k != "state"})
+                    sess.last_activity = self.clock()
+                    self._record_session(sess)
+                    sess.ready.set()
+                    break
+                if kind in ("failed", "ended", "lost"):
+                    error = (state or {}).get("error") or {"code": "SESSION_LOAD_FAILED",
+                                                          "message": f"the session worker {kind} before it loaded"}
+                    await self._end_session(sess, "failed", "load", dict(error))
+                    return
+                load_s = SESSION_LOAD_S + int(tier.lead_s)
+                if self.clock() - opened >= load_s:
+                    await self._end_session(sess, "failed", "load", {"code": "SESSION_LOAD_FAILED",
+                                                                     "message": f"no scene loaded in {load_s} s"})
+                    return
+                await self._pause(sess, self.poll_interval_s)
+            while sess.rec.open:
+                now = self.clock()
+                if now >= opened + sess.rec.max_s:
+                    if sess.rec.busy is not None:
+                        await self.cancel(sess.rec.busy)
+                    await self._end_session(sess, "closed", "max_s", None)
+                    return
+                if sess.rec.busy is None and now - (sess.last_activity or now) >= sess.rec.idle_s:
+                    await self._end_session(sess, "closed", "idle", None)
+                    return
+                if sess.rec.busy is None:
+                    state = await tier.session_state(sess.handle)
+                    if sess.host is not None:   # an unanswered read of a ready slot keeps new slots off its host
+                        (sess.host.quiet.add if state is None else sess.host.quiet.discard)(sess.session_id)
+                        if (state or {}).get("state") == "lost":
+                            await self._lose_host(sess.host)
+                            return
+                    if (state or {}).get("state") in ("ended", "lost", "failed"):
+                        await self._end_session(sess, "closed", "SESSION_LOST", (state or {}).get("error") or
+                                                {"code": "SESSION_LOST", "message": "the session worker ended"})
+                        return
+                await self._pause(sess, self.poll_interval_s)
+        except RenderRefusal as refusal:
+            await self._end_session(sess, "failed", "open", refusal.doc() if refusal.code in (
+                "WORKER_CREATE_FAILED", "EGRESS_POLICY_UNVERIFIED", "INPUT_UNREADABLE", "INPUT_COPY_FAILED",
+                "RENDER_CAPACITY_FULL")   # Azure had no room for its machine (``CreateRefused``): open it again later
+                else {"code": "SESSION_LOAD_FAILED", "message": f"{refusal.code}: {refusal.message}"})
+        except Exception as error:  # noqa: BLE001 - a bug ends the session so nothing holds a worker forever
+            await self._end_session(sess, "failed", "open", {"code": "SESSION_LOST",
+                                                             "message": f"{type(error).__name__}: {str(error)[:200]}"})
+        finally:
+            sess.done.set()
+
+    # -- restart ------------------------------------------------------------------------------------------------
+
+    def resume(self) -> dict[str, int]:
+        """Fold the ledger after a restart: terminal calls keep their keys; every open call and session holds its
+        capacity again; queued calls are dispatched, and a call that was waiting in line goes back in line in its
+        place (its arrival and the time it joined, so ``LINE_MAX_S`` counts from its accept); running calls inside their wall are polled again (re-submitted
+        first when no handle was recorded, which the tier's replay-safe start answers without a second worker);
+        running calls past their wall have their result read once; open sessions are closed (the scene they held is
+        a cache, and their worker is deleted). Then every render worker that no open call, session or hold names,
+        and that is older than this restart, is deleted."""
+        folded = self.ledger.load()
+        counts = {"terminal": 0, "queued": 0, "running": 0, "settled": 0, "sessions_closed": 0}
+        rows = folded["render_call"]
+        recs: dict[str, _Call] = {}
+        for call_id, row in rows.items():
+            try:
+                recs[call_id] = self._from_row(row)
+            except (KeyError, TypeError, ValueError, RenderRefusal):
+                continue
+        for rec in recs.values():
+            if rec.internal and not rec.result.terminal:
+                # a world save the restart cut short is never run again: its session is closed below, and its exec,
+                # resumed, makes its save again or detaches (module docstring, Worlds in sessions)
+                rec.result = _replace(rec.result, state="failed", error={
+                    "code": "UNKNOWN_OUTCOME", "message": "the engine restarted during this world save"})
+                self.ledger.append(self._call_row(rec))
+            if rec.parent is not None and rec.parent in recs and not rec.internal:
+                parent = recs[rec.parent]
+                if rec.joins:
+                    parent.joiner = rec.call_id
+                elif rec.call_id not in parent.children:
+                    parent.children.append(rec.call_id)
+        self._seq = max([self._seq, *(rec.seq for rec in recs.values())])
+        for rec in recs.values():
+            rec.children.sort(key=lambda c: recs[c].index if c in recs else 0)
+            self._calls.setdefault(rec.call_id, rec)
+            if rec.parent is None and not rec.result.terminal:
+                self._open[rec.call_id] = rec
+        on_box: dict[str, list[_Session]] = {}
+        for row in folded["render_session"].values():
+            try:
+                sess = self._session_from_row(row)
+            except (KeyError, TypeError, ValueError, RenderRefusal):
+                continue
+            self._sessions[sess.session_id] = sess
+            self._session_keys[self._session_key(sess.tenant, sess.request)] = sess.session_id
+            if sess.rec.open:
+                counts["sessions_closed"] += 1
+                if sess.gpu:
+                    self._hold(sess.session_id, sess.rec.priority, sess.tenant, 1, True)
+                if sess.gpu or sess.handle is None:
+                    self._spawn(sess, self._end_session(sess, "closed", "restart", None))
+                else:
+                    on_box.setdefault(sess.handle.ref, []).append(sess)
+            else:
+                sess.done.set()
+        for rec in recs.values():
+            if rec.parent is None:
+                self._keys[self._call_key(rec)] = rec.call_id
+        for group in on_box.values():   # one unit per machine until its delete answers (never a slot end)
+            first = group[0]
+            self._hold(first.handle.worker, first.rec.priority, first.tenant, 1, False)
+            self._spawn_free(self._restart_delete(group))
+        for rec in recs.values():
+            spec = self.ops.get(rec.call.op)
+            if (not rec.result.terminal and rec.handle is not None and spec is not None and not spec.one_use
+                    and not rec.call.session_id):
+                # the warm set is memory only: the open tree call's worker is adopted as busy, so its settle keeps it
+                # warm or deletes it, and nothing leaves it running untracked
+                h = rec.handle
+                self._warm[h.worker] = _Warm(name=h.worker, tenant=rec.tenant, image_id=h.image_id, cls=h.cls,
+                                             sandbox_id=h.ref, handle=h.to_json(), tier=spec.tier, busy=rec.call_id,
+                                             tag=rec.call.tag)
+        for rec in recs.values():
+            self._adopt_machine(rec, folded["worker"])
+        for rec in recs.values():
+            if rec.parent is not None:
+                if rec.result.terminal:
+                    rec.done.set()
+                continue
+            if rec.result.terminal:
+                rec.done.set()
+                counts["terminal"] += 1
+                continue
+            if rec.units:
+                self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+            if rec.lined:
+                counts["queued"] += 1   # back in line, in its place
+                self._spawn(rec, self._run(rec))
+            elif rec.children:
+                counts["running"] += 1
+                self._spawn(rec, self._run(rec))
+            elif rec.result.state == "queued" or rec.worker_call is None:
+                counts["queued"] += 1
+                self._spawn(rec, self._run(rec))
+            elif rec.wall_deadline is not None and self.clock() >= rec.wall_deadline + WALL_GRACE_S:
+                counts["settled"] += 1
+                self._spawn(rec, self._run(rec, past_wall=True))
+            else:
+                counts["running"] += 1
+                self._spawn(rec, self._run(rec, resumed=True))
+        evicted = self.evict()
+        counts["forgotten"] = evicted["calls"] + evicted["sessions"]
+        counts["ledger_rows_dropped"] = self.ledger.compact(self._retained(folded))
+        self._spawn_free(self._sweep({"purpose": "render"}, older_than=self.clock() - RESUME_SWEEP_GRACE_S))
+        return counts
+
+    async def _restart_delete(self, group: Sequence[_Session]) -> None:
+        """The open sessions of one machine after a restart: the machine deleted by its sandbox id, then each session
+        closed and the machine's unit freed."""
+        first = group[0]
+        try:
+            await self.tiers[self.ops[first.rec.op].tier].delete(first.handle)
+        except Exception:  # noqa: BLE001 - the sweep, or its own auto-delete, removes it
+            pass
+        try:
+            for sess in group:
+                if first.handle.deleted_at is not None:
+                    sess.handle.deleted_at = sess.handle.deleted_at or first.handle.deleted_at
+                await self._end_session(sess, "closed", "restart", None)
+        finally:
+            self._free(first.handle.worker)
+
+    def _adopt_machine(self, rec: _Call, workers: Mapping[str, Mapping[str, Any]]) -> None:
+        """After a restart, an open shared call's machine (by its handle, else by the machine its row names) is held
+        again by its call, with the call on it, so its settle releases it and nothing runs untracked; an open call
+        with items counts the machines it had asked for, so a new one gets a new name. A machine the row names with no
+        sandbox id was still being made: the call's start finds it by name (``sandbox.open_sandbox``)."""
+        spec = self.ops.get(rec.call.op)
+        if rec.result.terminal or spec is None or not self._shares(rec):
+            return
+        if rec.children:
+            prefix = f"{spec.worker_name(rec.call_id)}-m"
+            made = [int(name[len(prefix):]) for name in workers if name.startswith(prefix) and name[len(prefix):].isdigit()]
+            rec.machines_made = max([rec.machines_made, *made])
+            return
+        name = rec.handle.worker if rec.handle is not None else rec.machine
+        ref = rec.handle.ref if rec.handle is not None else rec.machine_ref
+        if name is None:
+            return
+        rec.machine = name
+        if ref is None:
+            return
+        warm = self._warm.get(name)
+        if warm is None:
+            handle = (rec.handle.to_json() if rec.handle is not None else TierHandle(
+                tier=spec.tier, call_id=name, attempt=1, tenant=rec.tenant, tag=self._scope(rec.call), op=spec.name,
+                worker=name, cls=spec.cls, image_id=self._image(rec.call, spec), one_use=False, ref=ref,
+                data={"shared": True}).to_json())
+            warm = self._warm[name] = _Warm(name=name, tenant=rec.tenant, image_id=handle.get("image_id"), cls=spec.cls,
+                                            sandbox_id=ref, handle=handle, tier=spec.tier, busy=rec.parent or rec.call_id,
+                                            tag=self._scope(rec.call), shared=True, seats=spec.seats)
+        warm.riders.add(rec.call_id)
+        if rec.units:
+            warm.busy = rec.call_id   # of the plain calls on one machine, the one holding its unit holds the machine
+
+    def _retained(self, folded: Mapping[str, Mapping[str, Mapping[str, Any]]]) -> dict[str, set[str]]:
+        """What the ledger keeps after a restart: every call and session the engine still holds, and every worker or
+        job not deleted, or deleted inside ``RETAIN_S``."""
+        cutoff = self.clock() - RETAIN_S
+        keep = {"render_call": set(self._calls), "render_session": set(self._sessions)}
+        for kind in ("worker", "batch_job"):
+            keep[kind] = {key for key, row in folded.get(kind, {}).items()
+                          if (row.get("deleted_at") is None and row.get("ended_at") is None)
+                          or (row.get("at") or 0) >= cutoff}
+        return keep
+
+    async def _sweep(self, labels: Mapping[str, str], *, older_than: float | None = None,
+                     skip: set[str] = frozenset()) -> list[str]:
+        """The engine's one hygiene sweep: delete every ACA render box with these labels that no open call, session or
+        hold names (and, with ``older_than``, made before then), and return the names deleted. Only the ACA tier lists
+        boxes; a Batch job ends with its call. An unread listing deletes nothing."""
+        tier = self.tiers.get("aca")
+        if tier is None:
+            return []
+        try:
+            found = await tier.list_workers(dict(labels))
+        except Exception:  # noqa: BLE001
+            return []
+        named, deleted = self._named_workers() | set(skip), []
+        for box in found:
+            made = box.get("created_at")
+            if box["name"] in named or (older_than is not None and (made is None or made > older_than)):
+                continue
+            try:
+                await tier.delete_sandbox(box["sandbox_id"])
+            except Exception:  # noqa: BLE001 - the next sweep, or its own auto-delete, removes it
+                continue
+            deleted.append(box["name"])
+        return deleted
+
+    # -- the ledger rows ----------------------------------------------------------------------------------------
+
+    def _record(self, rec: _Call, *, first: bool = False, with_grants: bool = False) -> None:
+        self.ledger.append(self._call_row(rec, first=first, with_grants=with_grants))
+
+    def _call_row(self, rec: _Call, *, first: bool = False, with_grants: bool = False) -> dict[str, Any]:
+        row: dict[str, Any] = {"kind": "render_call", "call_id": rec.call_id, "result": rec.result.to_json(),
+                               "attempt": rec.attempt, "handle": None if rec.handle is None else rec.handle.to_json(),
+                               "dispatched_at": rec.dispatched_at}
+        if rec.parent is None:   # the line (module docstring, Admission): a restart puts a queued call back in its place
+            row["line"] = {"since": rec.line_since} if rec.lined else None
+        # Azure full: since when an item or a shared call has been refused, so a restart keeps its ``LINE_MAX_S``
+        row["full_since"] = rec.full_since
+        if rec.machine is not None:   # a shared op's machine, so a restart sends the call nowhere else
+            machine = self._warm.get(rec.machine)
+            rec.machine_ref = machine.sandbox_id if machine is not None and machine.sandbox_id else rec.machine_ref
+            row["machine"] = {"name": rec.machine, "sandbox_id": rec.machine_ref}
+        if first:
+            row.update(tenant=rec.tenant, scope=rec.scope, request=rec.call.to_json(), parent=rec.parent,
+                       index=rec.index, units=rec.units, gpu=rec.gpu, seq=rec.seq)
+            if rec.joins:
+                row["joins"] = True
+            if rec.internal:
+                row["internal"] = rec.internal
+        if with_grants:
+            row.update(grants=rec.grants, worker_call=rec.worker_call)
+        return row
+
+    def _record_worker(self, rec: _Call) -> None:
+        row = self._worker_row(rec)
+        if row is not None:
+            self.ledger.append(row)
+
+    def _record_batch_job(self, rec: _Call) -> None:
+        row = self._job_row(rec)
+        if row is not None:
+            self.ledger.append(row)
+
+    def _worker_row(self, rec: _Call) -> dict[str, Any] | None:
+        """The call's worker as the ledger keeps it, with its ``usage`` once a one-use worker is deleted (a kept one's
+        usage is written when the engine deletes it, ``_delete_warm``)."""
+        if rec.handle is None or rec.handle.tier == "batch":
+            return None
+        row: dict[str, Any] = {"kind": "worker", **rec.handle.worker_record()}
+        if rec.handle.one_use:
+            usage = self._usage_row(rec.handle, rec.result.meters.get("cpu_s"), rec.handle.cls)
+            if usage is not None:
+                row["usage"] = usage
+        return row
+
+    @staticmethod
+    def _job_row(rec: _Call) -> dict[str, Any] | None:
+        if rec.handle is None or rec.handle.tier != "batch":
+            return None
+        return {"kind": "batch_job", **batch_job_record(rec.handle)}
+
+    def _record_session(self, sess: _Session, *, first: bool = False) -> None:
+        row: dict[str, Any] = {"kind": "render_session", "session_id": sess.session_id, "record": sess.rec.to_json(),
+                               "handle": None if sess.handle is None else sess.handle.to_json()}
+        if first:
+            row.update(tenant=sess.tenant, request=sess.request.to_json(), gpu=sess.gpu)
+        self.ledger.append(row)
+
+    def _from_row(self, row: Mapping[str, Any]) -> _Call:
+        # a row whose scope cannot be read raises, so the restart skips it: its call is found in no scope, never default
+        rec = _Call(call=RenderCall.from_json(row["request"]), tenant=row["tenant"], scope=upload_scope(row["scope"]),
+                    result=RenderResult.from_json(row["result"]), parent=row.get("parent"),
+                    index=row.get("index"), units=int(row.get("units") or 0), gpu=bool(row.get("gpu")),
+                    joins=bool(row.get("joins")), internal=row.get("internal"),
+                    attempt=int(row.get("attempt") or 1), grants=row.get("grants"), worker_call=row.get("worker_call"),
+                    dispatched_at=row.get("dispatched_at"))
+        if rec.internal and rec.result.internal is None:   # a row written before the record carried the mark
+            rec.result = _replace(rec.result, internal=rec.internal)
+        if row.get("handle"):
+            rec.handle = TierHandle.from_json(row["handle"])
+        machine = row.get("machine") or {}
+        rec.machine, rec.machine_ref = machine.get("name"), machine.get("sandbox_id")
+        line = row.get("line")
+        rec.seq = int(row.get("seq") or 0)
+        if isinstance(line, Mapping) and not rec.result.terminal and rec.parent is None:
+            rec.lined, rec.line_since = True, float(line.get("since") or self.clock())
+        if row.get("full_since") is not None and not rec.result.terminal:
+            rec.full_since = float(row["full_since"])
+        return rec
+
+    def _session_from_row(self, row: Mapping[str, Any]) -> _Session:
+        record = SessionRecord.from_json(row["record"])
+        sess = _Session(request=SessionOpen.from_json(row["request"], record.op), tenant=row["tenant"], rec=record,
+                        gpu=bool(row.get("gpu")))
+        if row.get("handle"):
+            sess.handle = TierHandle.from_json(row["handle"])
+        return sess

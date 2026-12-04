@@ -1,0 +1,314 @@
+# What's inside
+
+Every operation Render Box can run, what it is for, and the tools and models behind it.
+
+This page is about the open engine you run yourself. Its pictures were made on the hosted Superdirector Cloud Render
+Box, a separate service with its own tools, limits and price, which also carries the ML set below.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="media/rain-cut.webp" width="100%" alt="A frame of Rain, the duck cut out, and its depth"><br>Type “rubber duck”: <code>video.segment</code> mattes it on every frame and <code>video.depth</code> gives the depth. CPU.</td>
+<td width="50%" valign="top"><img src="media/rain-fill.webp" width="100%" alt="A frame of Rain with the duck removed"><br><code>image.inpaint</code> takes the duck out with that matte (its reflection added to the mask by hand). CPU.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="media/rain-grade.webp" width="100%" alt="A frame of Rain, half graded to the last shot's look"><br><code>video.grade_match</code> gives the right half the look of the film's last shot. Hosted ML set.</td>
+<td width="50%" valign="top"><img src="media/rain-light.webp" width="100%" alt="A frame of Rain lit by a new warm lamp"><br><code>video.relight</code> adds one warm lamp, its light as a clip of its own to mix. Hosted ML set.</td>
+</tr>
+</table>
+
+Four frames of [Rain](films.md#rain), each through one model on the hosted Render Box, 1 December 2026.
+
+Your own engine has the last word: `render ops list` shows every operation, including the ones this host cannot run
+and why, and on a native install `render setup --json` reports the tools it found. Every licence and source is in the
+[third-party notices](../THIRD_PARTY_NOTICES.md).
+
+## Operations by area
+
+43 operations in thirteen areas, from FFmpeg and page capture to vision, 3D and scripts.
+
+<details>
+<summary>Every operation by area, and what runs it in the open image and on a native install</summary>
+
+| Area | Operations | In the open Docker image | On a native install |
+| --- | --- | --- | --- |
+| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.frames`, `audio.process` | An LGPL FFmpeg; VP9 in WebM by default | Your FFmpeg; its build decides the encoders |
+| Media evidence | `media.evidence` | Not yet: needs FFmpeg's `blackframe` | With an FFmpeg that has it |
+| Transcription | `audio.transcribe` | whisper.cpp with `ggml-small` | Install whisper.cpp; setup fetches the model |
+| Pages and coded video | `web.capture`, `web.snapshot`, `web.pdf`, `glsl.render`, `lottie.render` | Chromium headless shell, HyperFrames, Three.js, lottie-web and more | Setup finds or fetches them |
+| Diagrams and documents | `mermaid.render`, `graphviz.render`, `typst.compile` | Mermaid, Graphviz, Typst and fonts | Setup fetches all but Graphviz |
+| Math animation | `manim.render` | Manim Community with TeX Live | Setup installs Manim |
+| Image and vector | `image.convert`, `image.cutout`, `svg.trace`, `svg.render` | libvips, Pillow, VTracer, resvg, librsvg | Some from your package manager |
+| Vision | `image.remove_background`, `image.detect`, `image.segment`, `video.segment` | rembg, U²-Net, BiRefNet, Grounding DINO, SAM 2.1, on CPU | Docker is the packaged route |
+| Faces and voices | `video.face_replace`, `audio.voice_convert`, `audio.clean` | Yes, see [below](#faces-and-voices) | Setup fetches most parts |
+| Matching and depth | `video.face_match`, `audio.speaker_match`, `video.depth`, `image.inpaint` | YuNet, SFace, ECAPA-TDNN, Video Depth Anything Small, LaMa | Refused `NOT_IN_IMAGE` without the models |
+| The ML set | `audio.speak`, `video.lip_sync`, `video.grade_match`, `video.relight`, `video.interpolate`, `video.upscale` | Not carried | Not available; see [the ML set](#the-ml-set) |
+| 3D | `blender.preview`, `blender.render` and Blender sessions | Installed on first use | Setup offers the upstream build |
+| Scripts | `sandbox.run` with Python, Node.js or Bash | Plus the [supporting tools](#supporting-tools-for-your-scripts) | Python 3.12+; Git Bash on Windows |
+
+</details>
+
+Browser operations need `--shm-size=2g` in Docker. H.264 is an opt-in OpenH264 download, and there is no HEVC. A
+self-hosted engine offers no GPU operation, even when Blender, Chromium or a model package is present.
+
+## Find it, follow it, cut it out
+
+Name a thing in words. `image.detect` boxes it on a frame; `video.segment` follows it through a clip and gives its
+matte. Both run on CPU, in the open image too.
+
+<img src="media/ml-detect.webp" width="880" alt="A frame of Rain, and the same frame with a box round the duck and one round the boots">
+
+Two phrases in, two boxes out, each with its score.
+
+<img src="media/ml-track.webp" width="880" alt="Three frames of the duck drifting across the water, and below each the duck alone, cut out by its matte">
+
+“a rubber duck”, found on the first frame of a 2 s clip and followed through all 48. Below, each frame through its
+matte. 104 s on 16 vCPU.
+
+<details>
+<summary>Getting a clean matte</summary>
+
+A label alone can bring back only the head of someone half hidden. A box round the whole person, or a point on each
+visible part, brought back head and coat.
+
+</details>
+
+## The ML set
+
+Six operations need learned models and a GPU build of PyTorch. The hosted Render Box carries them. The open image does
+not, so there `ops_list` shows each one unavailable, with the reason.
+
+| You want | Operation | Model | Measured, 1 December 2026 |
+| --- | --- | --- | --- |
+| A written line performed to a direction | `audio.speak` | Qwen3-TTS 1.7B | 9.5 s of speech in 92 s on an L4, 152 s on 16 vCPU, mostly first load |
+| A filmed mouth that says a new line | `video.lip_sync` | MuseTalk 1.5 | 81 frames of 720p in 66 s on an L4; about 32 s per second of shot on CPU |
+| A shot graded to a reference, as a LUT | `video.grade_match` | ModFlows | 4 s of 720p in 20 s on CPU |
+| One light added to a shot | `video.relight` | Depth Anything V2 Small | 48 frames of 720p in 43 s on CPU |
+| A higher frame rate | `video.interpolate` | FILM | 47 new 720p frames in 38 s on an L4 |
+| More pixels | `video.upscale` | SeedVR2 3B, L4 only | 30 frames of 360p to 1080p in 208 s on an L4 |
+
+<img src="media/ml-interpolate.webp" width="880" alt="The duck's head in two frames of Rain and in the frame made between them, its eye circled in each">
+
+Two frames 1/24 s apart, and the one `video.interpolate` made between them: the eye lands halfway. 21 new frames for
+a 22-frame clip, 277 s on 16 vCPU.
+
+<img src="media/ml-upscale.webp" width="880" alt="The duck from a small copy of Rain, enlarged plainly and enlarged by the model">
+
+The same duck from a 640 x 360 copy of Rain: plain scaling, then `video.upscale` (24 frames in 170 s on the L4
+machine). It invents detail. Never use it as evidence of what a camera saw.
+
+<img src="media/ml-speech.webp" width="880" alt="The waveform of a spoken line, and under it each word of the transcript at its time">
+
+A line spoken by `audio.speak` in a preset voice (65 s on the L4 machine), read back by `audio.transcribe` word for
+word, each word at its time (6 s on 16 vCPU).
+
+`audio.speak` makes synthetic voices only, from nine presets or a voice you describe. It copies no one. Send
+`takes: 3` to hear each line three ways, pick by ear, and read the pick back with `audio.transcribe`.
+
+<details>
+<summary>A line to send, how clips are read, and how to check each result</summary>
+
+```json
+{"lines": [
+  {"text": "I waited on that platform until the last train left, and you never came.",
+   "direction": "Furious, barely holding it together.", "voice": "ryan"},
+  {"text": "You look cold. Come in, the kettle is on.",
+   "design": "An old sea captain, low gravelly voice, slow, tired but kind."}
+]}
+```
+
+Clips are read upright, at one steady frame rate, and sound is cut or padded to the picture. `video.upscale` takes at
+most 600 frames at 1080 and 150 at 2160. On a GPU, `video.segment` tracks there too: 96 frames of 720p with two
+objects took 83 s on an L4.
+
+- `video.lip_sync`: `out/report.json` says how the mouth's opening follows the line's loudness, and at what lag. A
+  spoken line gave 0.62 (from -0.03); whispered lines scored about 0.3, where the number means little, so watch those
+  with sound.
+- `video.grade_match`: the result's mean Lab should lie between the shot's and the reference's. Images built after 1
+  December 2026 hold each channel to what `strength` asks; on an older one, send 0.3, 0.5 and 1 as items and keep the
+  one in between. Check skin either way.
+- `video.relight` makes no cast shadows. `out/light.mp4` and `out/depth.mp4` let you composite it yourself.
+
+The set installs with `render/images/render_ml.sh render/images/ml`: about 21 GB of weights at pinned hashes, and a GPU
+build of PyTorch whose CUDA runtime and cuDNN come under NVIDIA's own licences. That is why the open image does not
+carry it, and the script does not work on the open image yet.
+
+</details>
+
+## Faces and voices
+
+`video.face_replace`, `audio.voice_convert` and `video.lip_sync` change who a person looks or sounds like. Use them only
+with the documented consent of everyone whose face or voice is used or replaced, and read the
+[identity skill](../skills/render-box-identity/SKILL.md) first. `audio.clean` cleans a dialogue take without changing
+its length. All three run on CPU.
+
+<img src="media/ml-clean.webp" width="880" alt="Two spectrograms of the same spoken line: with rain under it, and after cleaning">
+
+That spoken line with Rain's rain mixed under it, before and after `audio.clean`: the rain is gone and the length is
+the same to the sample. 3 s of work on 16 vCPU.
+
+<details>
+<summary>What each one keeps, what it costs, and what it cannot do yet</summary>
+
+| Operation | What it keeps | Measured once, 16 vCPU |
+| --- | --- | --- |
+| `video.face_replace` (MediaPipe Face Landmarker) | Every pixel outside the matte is the source's: a difference of 0 in every run. Both faces of a two-shot kept one track id over 192 frames. | 4.92 s per input second on a 1920x1080 two-shot, at most 4,363 MiB |
+| `audio.voice_convert` (OpenVoice V2) | Exactly the source's sample count; all 15 stretches of speech stayed within a frame. | 0.19 s per input second with model load, 0.13 s warm; 1.5 GiB |
+| `audio.clean` (DeepFilterNet, or FFmpeg `afftdn`) | Sample rate, channels and length. On a noisy 40 s take `deepfilternet3` raised the SNR from 11.9 to 17.5 dB; `ffmpeg_afftdn` lowered it to 7.7 dB. | 0.185 s per input second, or 0.027 s for `ffmpeg_afftdn` |
+
+- A still donor plate cannot move its mouth or eyes, so a close-up reads as a mask. Past a head turn of about 45
+  degrees only a cheek patch is replaced. Track ids do not survive a cut, so run one shot per call.
+- The voice model works at 22,050 Hz, so a converted take carries nothing above about 11 kHz. No watermark is added,
+  and no one has listened to the measured take.
+- One `audio.clean` call takes up to ten minutes of stereo at 48 kHz. Outside Linux x64 there is no `deep-filter`
+  unless you install it; `ffmpeg_afftdn` still runs.
+
+The `identity` CI job runs all three on pinned public-domain fixtures and checks these guarantees
+([`render/ci/identity_check.py`](../render/ci/identity_check.py)). Public domain is not consent, so the job keeps only
+pass or fail and the numbers, never a face or voice it made.
+
+</details>
+
+## Supporting tools for your scripts
+
+The open image also carries tools with no operation of their own, for scripts you run in `sandbox.run`: the light set
+and wave two. Each has a build check that runs one small real task. The hosted image carries the light set and wave
+two's Python group. On a native host, install them yourself.
+
+<details>
+<summary>Notes for using them in a script</summary>
+
+Both images (amd64 and arm64) were last built with every check passing on 28 November 2026. A build check tells you a
+tool runs, not that its output suits your footage. `render setup` does not offer them.
+
+- Browser libraries load offline from `/opt/tools/vendor/<lib>/`. Map `three` to
+  `/opt/tools/vendor/three-0.187.0/three.module.js`; the other Three.js, 0.147.0, is HyperFrames'.
+- Weights load offline from `/opt/tools/models/<name>/`. Nothing downloads at run time.
+- FluidSynth (its library links GPL readline), `scsynth` and `melt` run as programs of their own, never inside yours:
+  `fluidsynth -ni -q -r 44100 -T wav -F out.wav /usr/share/sounds/sf3/MuseScore_General_Full.sf3 song.mid`.
+- Call beat_this with `dbn=False`; `checkpoint_path="final0"` works offline.
+- Godot's Movie Maker needs a display: `xvfb-run -a -s "-screen 0 1280x720x24" godot --path <project>
+  --rendering-driver opengl3 --write-movie out.png --fixed-fps 30 --quit-after <frames>`.
+- ImageMagick refuses PostScript, PDF, URLs and every delegate, and caps memory and time.
+- supervision has no PyAV, so its video readers do not work. Rhubarb is amd64 only.
+
+</details>
+
+Every tool, where it lives and what it was measured doing is in the [reference](#reference) at the end.
+
+## Held, left out, and not built yet
+
+<details>
+<summary>What is held back, left out or not built yet, and why</summary>
+
+| Candidate | Where it stands |
+| --- | --- |
+| FFmpeg 9.1, whisper.cpp 1.9.6, HyperFrames 0.9.102 | Held: each measured fine, but replaces a version the tutorials depend on. |
+| MPFB 2, sand3d | Held: they need Blender at build time, and MPFB 2 is GPL-3.0. |
+| auto-editor, KTX-Software, faustwasm, dragonbones-pixijs | Left out over licences: built-in x264 and x265, an OpenGL-only file, AGPL functions, no licence text. |
+| Real-ESRGAN, SwinIR, Crucible | Left out: too slow on CPU. |
+| Practical-RIFE, Kokoro, pyannote.audio, skia-canvas | Licence check first. |
+| More MediaPipe models, basic-pitch, OpenEXR, Open3D, TripoSR, COLMAP, GPAC, Rive and others | Measure again: the install or its task failed. |
+| `media.evidence` in the open image; Blender on CPU and on arm64 | Being evaluated. |
+| The timeline, audio, glTF, colour, game-engine and CPU vision tools in the image | Measured on synthetic fixtures or with nobody in frame; each needs a labelled real fixture. |
+| faster-whisper, WhisperX, Canary, RNNoise, Piper; Motion Canvas, Revideo, MoviePy, OpenToonz | Proposed. |
+| GPU render and media adapters; COLMAP, Nerfstudio, gsplat; TRELLIS, Wan, FLUX, ComfyUI | Deferred until there is a GPU runner and pinned images. |
+
+Nothing is planned for GSAP, Remotion, Unity, Unreal Engine, Havok, commercial renderers, or plug-ins without a clear
+distribution path.
+
+</details>
+
+To move a row, open an issue with the `software-support` label and bring a small redistributable input, the exact
+command, the expected output, and the hosts you ran it on.
+
+## Reference
+
+### Reference: the light set
+
+<details>
+<summary>Every tool in the light set, with sizes and timings</summary>
+
+Installed into the candidate image and measured once on 27 November 2026, on GitHub's 2 vCPU runners. Paths are under
+`/opt/tools/` unless they start with `/`. MB installed and timings are amd64 / arm64, on synthetic fixtures unless
+named. The set adds about 835 MB on amd64 and 680 MB on arm64.
+[Licences](../THIRD_PARTY_NOTICES.md#components-added-as-the-light-set).
+
+| Tool | Where | MB | Measured |
+| --- | --- | --- | --- |
+| thorvg-python 1.1.3 (ThorVG 1.0.4) | `gfx` | 2.94 / 2.72 | Build check only |
+| trimesh 5.2.2 | `gfx` | 2.08 / 2.08 | A 32,512-face sphere to GLB and back: 143 / 102 ms |
+| OpenImageIO 3.2.2.0, OpenColorIO 2.6.0, colour-science 0.4.7 | `gfx` | 130.88 / 130.57 | OCIO ACEScg to display on a 1080p EXR: 6.93 / 0.89 s |
+| PySceneDetect 0.7.3 | `venv` | 1.91 / 1.91 | A 20 s clip with 4 cuts: all 4 found, 0.030 / 0.023 s per input second |
+| mido 1.3.3 with FluidSynth | `venv` | 0.15 / 0.15 | 30 s of MIDI: 0.18 / 0.12 s per output second |
+| pysubs2 1.9.1 | `venv` | 0.15 / 0.15 | 500 cues loaded, shifted, saved: 13 / 15 ms |
+| OpenTimelineIO 0.18.1 | `venv` | 2.30 / 2.22 | Two cuts read, written, reread equal: 6.6 / 6.4 ms |
+| MediaPipe pose (lite, full) and hand | `models` | 23.0 / 23.0 | 10.3, 11.2, 8.9 / 16.5, 17.5, 19.9 ms per empty 640x480 frame |
+| YuNet 2023mar, SFace 2021dec | `models/opencv-zoo` | 38.93 / 38.93 | YuNet 14.7 / 13.2 ms a frame |
+| librosa 1.0.1 | `ml` | 42.41 / 51.18 | Beats, onsets and chroma: 0.0038 / 0.0036 s per input second after a first call |
+| beat_this 1.1.0, torchaudio 2.11.1 | `ml` | 96.56 / 96.67 | 0.089 / 0.101 s per input second, no DBN |
+| Depth Anything V2 Small | `models/depth-anything-v2-small` | 99.18 / 99.18 | 1.42 / 2.21 s a 518 px frame |
+| Roboflow trackers 2.7.1, supervision 0.32.3 | `venv` | 65.47 / 68.37 | Build check only |
+| glTF Transform 4.5.1 (meshoptimizer, Draco) | `gltf` | 55.50 / 55.24 | Five commands on a 790 KB sphere: 2.39 / 2.37 s |
+| Rhubarb Lip Sync 1.14.0 | `rhubarb`, amd64 only | 166.61 / – | 15 s of a LibriVox reading: 1.13 s per input second |
+| `vmaf` (libvmaf 3.2.1) | `bin/vmaf` | 1.97 / 1.67 | A 2 s 720p pair: 18.6 / 20.3 ms a frame |
+| FluidSynth 2.3.4 (Ubuntu) | `/usr/bin/fluidsynth` | 18.96 / 19.93 | Version only |
+| MuseScore General SoundFont 0.2.1 | `/usr/share/sounds/sf3/` | 85.98 / 85.98 | Size only |
+
+</details>
+
+### Reference: wave two
+
+<details>
+<summary>Every tool in wave two, with sizes and CPU cost</summary>
+
+Each installed on its own into a copy of the open image and measured on 27 November 2026, on GitHub's 4 vCPU runners.
+MB is what each tool added, so a shared dependency counts in every row that uses it; counted once, wave two adds about
+2.7 GB on amd64 and 2.6 GB on arm64. CPU seconds per unit, amd64 / arm64. `RENDER_WAVE2=1` in `carries/open.env`
+switches it on, one file per group in [`images/open/wave2/`](../render/images/open/wave2/).
+[Licences](../THIRD_PARTY_NOTICES.md#components-added-in-wave-two); Parakeet's weights are CC-BY-4.0.
+
+| Tool | Where | MB | CPU s |
+| --- | --- | --- | --- |
+| pyloudnorm 0.2.0 | `venv` | 0.03 / 0.03 | 0.000535 / 0.000495 per input s |
+| uharfbuzz 0.57.0 | `gfx` | 5.14 / 5.01 | 5.6e-06 per string |
+| pretty_midi 0.2.11.post0 | `ml` | 0.43 / 0.43 | 8.1e-05 / 6.1e-05 per note |
+| Silero VAD 6.3 | `ml` | 8.24 / 8.24 | 0.0034 / 0.0070 per input s |
+| OpenCV Zoo VitTrack 2023sep | `models/opencv-zoo` | 0.73 / 0.73 | 0.0082 / 0.0097 per frame |
+| LaMa big-lama ONNX | `models/lama` | 208.04 / 208.04 | 4.21 / 12.7 per 512x512 inpaint |
+| RapidOCR 3.10.0, PP-OCRv5 mobile | `ml`, `models/pp-ocrv5` | 233.61 / 164.9 | 1.49 / 1.48 per 1080p frame |
+| docTR 1.2.0 | `ml`, `models/doctr` | 367.84 / 298.65 | 4.06 / 6.17 per 1080p page |
+| RF-DETR 1.12.1 Small and Seg Small | `ml`, `models/rf-detr` | 686.78 / 617.63 | 0.885 / 1.45 per 640x480 frame |
+| Video Depth Anything Small (v1.3.1) | `models/video-depth-anything-small` | 276.04 / 206.88 | 1.21 / 1.47 per frame |
+| SpeechBrain 1.1.2 ECAPA | `ml`, `models/spkrec-ecapa-voxceleb` | 101.61 / 99.79 | 0.058 / 0.093 per input s |
+| Parakeet TDT 0.6B v3 (int8), onnx-asr 0.12.0 | `ml`, `models/parakeet-tdt-0.6b-v3` | 677.63 / 677.63 | 0.132 / 0.104 per input s |
+| Rapier 0.21.0 | `vendor/rapier` | 34.89 / 34.89 | 0.0035 / 0.0026 per step, 1000 balls |
+| Jolt Physics 1.1.2 (WASM) | `vendor/jolt-physics` | 50.0 / 50.0 | 0.0078 / 0.0066 per step, 1000 spheres |
+| Anime.js 4.5.0 | `vendor/anime` | 2.36 / 2.36 | 0.022 / 0.014 per frame |
+| PixiJS 8.23.0 | `vendor/pixi` | 90.03 / 90.03 | 0.212 / 0.082 per frame |
+| KAPLAY 3001.0.19 | `vendor/kaplay` | 4.38 / 4.38 | 0.031 / 0.019 per frame |
+| Phaser 4.2.1 | `vendor/phaser` | 115.36 / 115.36 | 0.32 / 0.156 per frame |
+| PlayCanvas 2.24.3 | `vendor/playcanvas` | 72.43 / 72.43 | 0.473 / 0.166 per frame |
+| three-mesh-bvh 0.10.0, three 0.187.0 | `vendor/three-mesh-bvh`, `vendor/three-0.187.0` | 23.97 / 23.97 | 6.5e-06 / 5e-06 per raycast |
+| React Three Fiber 9.8.2, React 19.3.1 | `vendor/r3f` | 34.44 / 34.44 | 0.278 / 0.121 per frame |
+| react-postprocessing 3.2.2 | `vendor/postprocessing` | 50.57 / 50.57 | 1.96 / 0.769 per frame |
+| Theatre.js core 0.7.2 | `vendor/theatre` | 1.89 / 1.89 | 0.015 / 0.012 per frame |
+| Tone.js 15.1.22 | `vendor/tone` | 9.24 / 9.24 | 0.085 / 0.097 per s of audio |
+| Bone-2D player 1.7.0 | `vendor/bone2d` | 0.2 / 0.2 | 0.107 / 0.069 per frame |
+| SVGO 4.1.0 | `svgo` | 7.99 / 7.99 | 0.011 / 0.0076 per file |
+| Vex 0.1.0 | `vex` | 4.87 / 4.35 | 0.116 / 0.091 per PNG |
+| Chirp 0.1.0 | `chirp` | 4.63 / 4.11 | 0.123 / 0.093 per output s |
+| Godot 4.7.2-stable | `godot` | 146.41 / 137.95 | 0.613 / 0.563 per headless run |
+| Xvfb, for Godot Movie Maker | `/usr/bin/Xvfb` | 3.43 / 4.06 | 0.264 / 0.312 per 720p frame |
+| Assimp 5.3.1 | `/usr/bin/assimp` | 10.91 / 10.46 | 0.103 / 0.101 per conversion |
+| Shaka Packager 3.9.3 | `bin/packager` | 10.29 / 9.74 | 0.011 / 0.0073 per media s |
+| MediaInfo 26.10 | `/usr/bin/mediainfo` | 9.89 / 9.33 | 0.012 / 0.012 per file |
+| Csound 6.18.1 | `/usr/bin/csound` | 10.7 / 11.68 | 0.041 / 0.033 per output s |
+| SuperCollider scsynth 3.13.0 | `/usr/bin/scsynth` | 9.45 / 11.8 | 0.0065 / 0.0060 per output s |
+| MLT 7.42.0 (`melt`) | `mlt` | 2.33 / 2.53 | 0.016 / 0.012 per frame |
+| ImageMagick 7.1.2-36 | `imagemagick` | 26.03 / 31.73 | 0.462 / 0.433 per megapixel |
+| gltfpack 1.3.0 (WASM) | `gltfpack` | 0.35 / 0.35 | 0.068 / 0.075 per file |
+| OpenUSD usd-core 26.11 | `gfx` | 216.74 / 219.98 | 0.789 / 1.22 per 1000 prims |
+| MVE and texrecon | `mve/bin` | 91.27 / 89.23 | 8 / 6.97 per input view |
+| Kiln, resvg-js 2.6.2 | `kiln` | 4.68 / 4.16 | 0.437 / 0.489 per model |
+
+</details>

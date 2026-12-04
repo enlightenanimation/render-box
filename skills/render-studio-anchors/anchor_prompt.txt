@@ -1,0 +1,17 @@
+Anchor restyle prompt skeleton. This paragraph is for you: send only the lines after the blank line.
+Fill every <...>; delete lines that do not apply. Never add quotation marks:
+the not-slide prompt lint fails any quoted string, and the words slide, card, title, label, caption, panel,
+layout, UI, infographic, poster and grid. One still image per call.
+
+Picture 1 is the shot to repaint: a lit grey clay render made with the real camera, lens and staging.
+Keep exactly as in Picture 1: every silhouette, each object's position and size, the horizon height, the camera
+height and angle, the light direction and the shapes of the shadows.
+Picture 2 and Picture 3 are the identity references for <character>: <the card's wardrobe phrase for this character, word for
+word the same in every shot>.
+Picture 4 is the location plate for <location>.
+Repaint Picture 1 in the look of Pictures 2 to 4: <style token from look development, with its palette words>.
+Lens: <35 mm>, <eye-level>, <medium shot>, <focus on the subject, background soft>.
+Light: <one warm 2700 K porch lamp from the left as key, cool dusk sky as fill, strong contrast, deep soft shadows>.
+Depth: foreground <wet stone step>, middle ground <the character at the gate>, background <arcade and tower>.
+Written words: none anywhere, no letters, no signs, no symbols<, except the listed prop: ...>.
+Do not copy from Picture 1: its grey colour, its smooth untextured surfaces.

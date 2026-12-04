@@ -1,0 +1,19 @@
+{
+ "schema": "voice.spec.v1",
+ "character": "ai",
+ "description": "a designed voice, not any real person: mid pitch, soft onset, slightly breathy, unhurried, warm",
+ "engine": "gemini-flash-tts",
+ "model": "confirm the live model id before the first call",
+ "voice_id": "the prebuilt or designed voice name the engine returned",
+ "base_style": "close to the listener, never theatrical",
+ "seed": 4127,
+ "sample_rate_hz": 24000,
+ "test_lines": {
+  "neutral": "voice/spec/ai_neutral.wav",
+  "high_arousal": "voice/spec/ai_high.wav",
+  "whisper": "voice/spec/ai_whisper.wav"
+ },
+ "reference_clip": {"path": "voice/spec/ai_reference.wav", "sha256": "fill in", "f0_median_hz": 208.0},
+ "frozen_at": "fill in when the casting vote passes",
+ "receipts": []
+}

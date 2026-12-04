@@ -1,0 +1,34 @@
+{
+ "schema": "studio.script.v1",
+ "content_type": "science-explainer",
+ "format": "av",
+ "script": "script/script.av.md",
+ "runtime_s": 60,
+ "fps": 24,
+ "words_per_second": 2.3,
+ "spoken_share_max": 0.70,
+ "hook_deadline_s": 5,
+ "max_line_words": 20,
+ "characters": [],
+ "props_used": ["wax-pan", "water-pan", "cloudy-ice", "clear-ice", "marble-tray", "frozen-bottle"],
+ "text_in_frame": [],
+ "hook": {"beat": "b1", "question": "Why does ice float when solid wax sinks in its own melt?", "answered_by": "b4"},
+ "ending": {"beat": "b6", "image": "Ice ceiling over a pond, a carp turning beneath it", "sound": "Underwater hush after the last line"},
+ "beats": [
+  {"id": "b1", "t0": 0, "t1": 5, "kind": "story", "part": "question", "carrier": "composition", "seen": "Wax sinks in wax; ice floats on water", "heard": "A dull plop and a bright splash", "change": "Ice behaves backwards", "value_before": 0.0, "value_after": -0.4},
+  {"id": "b2", "t0": 5, "t1": 15, "kind": "story", "part": "wrong_model", "carrier": "prop", "seen": "Bubbles frozen in a cloudy cube", "heard": "Narration over kitchen hum", "change": "A believable answer appears", "value_before": -0.4, "value_after": 0.3},
+  {"id": "b3", "t0": 15, "t1": 27, "kind": "story", "part": "test", "carrier": "composition", "seen": "Clear and cloudy cubes float at the same height", "heard": "Two clinks against glass", "change": "The air answer fails", "value_before": 0.3, "value_after": -0.5},
+  {"id": "b4", "t0": 27, "t1": 42, "kind": "story", "part": "right_model", "carrier": "prop", "seen": "The same marbles take more room when pegged into a lattice", "heard": "Rattle, then wooden taps", "change": "The real cause is shown", "value_before": -0.5, "value_after": 0.6},
+  {"id": "b5", "t0": 42, "t1": 50, "kind": "story", "part": "example", "carrier": "prop", "seen": "Ice pushing a bottle cap up", "heard": "Crackle of settling ice", "change": "The model explains a kitchen accident", "value_before": 0.6, "value_after": 0.9},
+  {"id": "b6", "t0": 50, "t1": 60, "kind": "story", "part": "consequence", "carrier": "light", "seen": "A carp alive under the ice", "heard": "Underwater hush", "change": "The fact matters for life", "value_before": 0.2, "value_after": 0.8}
+ ],
+ "lines": [
+  {"id": "l01", "beat": "b2", "speaker": "NARRATOR", "kind": "narration", "text": "The usual answer: ice is full of trapped air."},
+  {"id": "l02", "beat": "b3", "speaker": "NARRATOR", "kind": "narration", "text": "But clear ice, frozen slowly with no bubbles at all, floats just as high."},
+  {"id": "l03", "beat": "b4", "speaker": "NARRATOR", "kind": "narration", "text": "Freezing locks each molecule to four neighbours at fixed angles."},
+  {"id": "l04", "beat": "b4", "speaker": "NARRATOR", "kind": "narration", "text": "The lattice is open, so the same water takes about a tenth more room."},
+  {"id": "l05", "beat": "b5", "speaker": "NARRATOR", "kind": "narration", "text": "That extra tenth is strong enough to lift a cap, or split a pipe."},
+  {"id": "l06", "beat": "b6", "speaker": "NARRATOR", "kind": "narration", "text": "If ice sank, ponds would freeze from the bottom up."},
+  {"id": "l07", "beat": "b6", "speaker": "NARRATOR", "kind": "narration", "text": "The ice is a lid; the fish keep their winter."}
+ ]
+}

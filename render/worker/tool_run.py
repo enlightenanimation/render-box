@@ -1,0 +1,2378 @@
+"""The in-image runner of the CPU tool ops: ``tool_run.py <verb> <spec>``, one verb per op, outputs under ``out/``.
+
+The builders in ``ops_tools.py`` and ``ops_media.py`` start it as ``<python> -I tool_run.py <verb> <spec>`` with ``cwd``
+= ``/work/scratch``, where the call's inputs sit at their names and ``out/`` exists. ``spec`` is one JSON object,
+``{params, inputs, room}``; ``room`` is how many output files the call may write. The interpreter is the one whose
+packages the verb needs (``ops_tools`` names them); this file imports only the standard library at the top and each
+verb imports its own packages, so the contract test can load it anywhere. Nothing here reaches a network: the worker's
+egress is closed and the ML verbs run with the Hugging Face libraries offline.
+
+Verbs: ``capture`` (a HyperFrames page, or one part of a split one), ``capture_join`` (a split capture's parts
+joined), ``snapshot`` (a HyperFrames page), ``pdf`` (a page printed by Chrome), ``glsl``, ``lottie`` (a page
+this file writes around a shader or a Lottie file), ``manim``, ``probe`` (ffprobe), ``join`` (FFmpeg),
+``transcribe`` (whisper.cpp), ``convert`` (libvips), ``trace`` (vtracer), ``cutout`` (Pillow),
+``frames`` (FFmpeg), ``evidence`` (FFmpeg and ``media_measure.py``), ``verify`` (ffprobe, FFmpeg and ``media_verify.py``), ``concat`` (FFmpeg), ``rembg``, ``detect`` (Grounding DINO), ``segment`` (SAM 2.1 on an image), ``video_segment``
+(SAM 2.1 through a video), ``face_replace`` (MediaPipe and ``face_replace.py``), ``voice_convert`` (OpenVoice V2's
+converter and ``voice_convert.py``) and ``clean`` (DeepFilterNet or FFmpeg and ``dialogue_clean.py``). A verb that cannot finish prints ``TOOL_FAILED <reason>`` on stderr and exits 1, so the call
+fails ``OP_FAILED`` with the reason in its log; a tool's own non-zero exit is passed on.
+
+What the image carries (``carries``: GSAP and its FFmpeg's encoders, read from ``IMAGE.json`` under ``RENDER_ROOT``,
+``protocol.image_carries`` copied here) decides two things, and only on an image that lacks them: the timeline of the
+pages this file writes (``glsl``, ``lottie``: a paused GSAP timeline where the image carries GSAP, else the plain
+timeline ``PLAIN_TIMELINE_JS``, which only seeks, pauses and steps by frame), and the default video (H.264 in MP4
+with libx264, else VP9 with Opus in WebM; ``default_video``). A call's page that calls gsap.* on an image without
+GSAP (it loads the image's ``gsap.min.js``, or reads ``window.gsap`` that nothing defined: ``GSAP_TRAP_JS``, read
+back from HyperFrames' output), or an explicit H.264 on an image with neither libx264 nor the host operator's OpenH264,
+is refused ``NOT_IN_IMAGE``
+(``ToolRefusal``): never drawn on another clock or swapped for another codec. Which timeline and which video ran go in
+``NOTES``, which a one-shot run writes to ``op/notes.json`` (``RENDER_OP_RUN``) for the worker's result.
+
+``tool_run.py serve <verb>`` is a model session's resident process (``session_server.py``, design v4 addendum
+section 3): it loads the verb's models once (``PRELOAD``), answers ``{"hello": true, "verb", "load_s", "models"}``,
+then runs one request per stdin line, ``{seq, verb, spec, cwd}``, in ``cwd`` on the models it holds, answering
+``{seq, exit_code, error}`` (and ``notes``, how the verb ran, when it says) on its stdout; whatever a verb prints goes to stderr, the call's log. ``{"quit": true}`` or
+the end of stdin ends it. A one-shot call and a session call run the same verb code: ``loaded`` keeps each model for
+the life of the process, which is one call in a one-shot worker and every call of a session. ``serve transcribe``
+(``audio.transcribe``'s session and warm state) holds one ``whisper-server`` on the loopback instead of loading a model
+in Python; each call's answer is written as whisper-cli's own files, or whisper-cli runs (``verb_transcribe``).
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import math
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+from typing import Any, Callable, Mapping, Sequence
+
+OUT = Path("out")
+#: ``protocol.IMAGE_TOOLS``, copied (this file runs isolated): where the recipe lays each tool out.
+IMAGE_TOOLS = {
+    "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
+    "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
+    "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
+    "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
+    "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
+    "dot": "/usr/bin/dot", "typst": "/opt/tools/bin/typst", "resvg": "/opt/tools/bin/resvg",
+    "rsvg-convert": "/usr/bin/rsvg-convert", "fonts": "/opt/tools/fonts",
+    "vips": "/usr/bin/vips", "vipsthumbnail": "/usr/bin/vipsthumbnail", "glslang": "/usr/bin/glslangValidator",
+    "whisper": "/opt/tools/bin/whisper-cli", "whisper-server": "/opt/tools/bin/whisper-server",
+    "hyperframes": "/opt/tools/hf/node_modules/hyperframes", "vendor": "/opt/tools/vendor", "models": "/opt/tools/models",
+    "caption-font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "python.vision": "/opt/tools/venv/bin/python", "face-landmarker": "/opt/tools/models/face_landmarker.task",
+    "deep-filter": "/opt/tools/bin/deep-filter", "openvoice": "/opt/tools/models/openvoice-v2-converter",
+}
+
+
+#: ``protocol.ML_TOOLS``, copied: what the hosted image's ML set adds.
+HOSTED_IMAGE = "render-cpu-film"
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2"}
+
+
+def record_tools(report: Any) -> dict[str, str]:
+    """``protocol.record_tools``, copied: a native record's ``tools`` paths, else ``IMAGE_TOOLS`` (with ``ML_TOOLS`` for
+    the hosted image's record)."""
+    tools = report.get("tools") if isinstance(report, Mapping) else None
+    if not isinstance(tools, Mapping):
+        hosted = isinstance(report, Mapping) and report.get("name") == HOSTED_IMAGE
+        return {**IMAGE_TOOLS, **(ML_TOOLS if hosted else {})}
+    return {str(key): str(path) for entry in tools.values() if isinstance(entry, Mapping)
+            for key, path in (entry.get("paths") or {}).items() if path}
+
+
+def _record() -> Any:
+    """``<RENDER_ROOT>/opt/render/IMAGE.json``, or None (a verb called directly runs as the hosted image)."""
+    try:
+        return json.loads((Path(os.environ.get("RENDER_ROOT") or "/") / "opt" / "render" / "IMAGE.json").read_text())
+    except (OSError, ValueError):
+        return None
+
+
+#: Each tool's path where this op runs, by its record name; a tool the host lacks is None (its ops are unavailable).
+TOOLS = record_tools(_record())
+
+
+def _folder(name: str) -> Path | None:
+    return Path(TOOLS[name]) if TOOLS.get(name) else None
+
+
+VENDOR = _folder("vendor")
+#: The vendored browser libraries a page may load from ``vendor/`` (no worker reaches a CDN).
+VENDOR_LIBS = ("gsap.min.js", "three.min.js", "babylon.js", "p5.min.js", "d3.min.js", "lottie.min.js")
+#: The ML weights; None on a host without the ML tools, whose ML ops are unavailable (``toolchain.unavailable``).
+MODELS = _folder("models")
+REMBG_HOME = None if MODELS is None else MODELS / "rembg"
+SAM_DIR = None if MODELS is None else MODELS / "sam2.1-hiera-small"
+DINO_DIR = None if MODELS is None else MODELS / "grounding-dino-tiny"
+FFMPEG = TOOLS.get("ffmpeg")
+FFPROBE = TOOLS.get("ffprobe")
+VIPS = TOOLS.get("vips")
+VIPSTHUMBNAIL = TOOLS.get("vipsthumbnail")
+GLSLANG = TOOLS.get("glslang")
+WHISPER = TOOLS.get("whisper")
+#: ``call_inputs.PROTOCOL_WHITELIST``, copied because this file runs isolated (``-I``): local files and pipes only.
+PROTOCOL_WHITELIST = ("-protocol_whitelist", "file,pipe")
+#: The working size of a segmented video's frames: the long side, in pixels (SAM 2.1 itself reads 1024).
+VIDEO_SEGMENT_SIDE = 1280
+
+
+class ToolFailure(Exception):
+    pass
+
+
+class ToolRefusal(ToolFailure):
+    """A call the image cannot make, refused by name (``NOT_IN_IMAGE``): the worker answers it with that code."""
+
+    def __init__(self, code: str, reason: str) -> None:
+        super().__init__(reason)
+        self.code = code
+
+
+def fail(reason: str) -> None:
+    raise ToolFailure(reason)
+
+
+def refuse_in_image(reason: str) -> None:
+    raise ToolRefusal("NOT_IN_IMAGE", reason)
+
+
+# -- what the image carries (``protocol.image_carries``, copied: this file runs isolated) ------------------------
+
+#: ``protocol.RENDER_CPU_ENCODERS``, ``OPENH264_LIBRARY``, ``OPENH264_MD5S``, ``VIDEO_ENCODERS``, ``HOSTED_CARRIES``
+#: and ``GSAP_MISSING``, copied; ``test_render_open_flavour`` checks each copy against protocol's.
+RENDER_CPU_ENCODERS = ("aac", "gif", "libmp3lame", "libopus", "libsvtav1", "libvorbis", "libvpx-vp9", "libx264",
+                       "libx265", "prores_ks")
+OPENH264_LIBRARY = "data/.engine/codecs/libopenh264.so.8"
+OPENH264_IN_DATA = OPENH264_LIBRARY.removeprefix("data/")
+OPENH264_MD5S = ("1859c0aaf825429cbf36f1f496c5e08c", "9394e36085a540e34fc6e5d16929f151")
+VIDEO_ENCODERS = {"h264": "libx264", "hevc": "libx265", "vp9": "libvpx-vp9", "av1": "libsvtav1",
+                  "prores": "prores_ks", "gif": "gif"}
+HOSTED_CARRIES = {"gsap": True, "encoders": sorted(RENDER_CPU_ENCODERS), "openh264": False, "tools": {**IMAGE_TOOLS, **ML_TOOLS}}
+GSAP_MISSING = ("this scene uses GSAP, which this image does not carry; add it yourself or use the plain timeline")
+#: ``protocol.missing_encoder_message("h264", ...)``, copied.
+H264_MISSING = ("this image carries no H.264 encoder (no libx264, and OpenH264 is not turned on): ask for video vp9 "
+                "or av1 (webm), or turn on Cisco's OpenH264 by running enable-openh264 where the engine runs")
+
+
+def image_carries(report: Any, root: Any = None, data: Any = None) -> dict[str, Any]:
+    """``protocol.image_carries``, copied: ``{gsap, encoders, openh264, tools}`` from an image's own record."""
+    report = report if isinstance(report, Mapping) else {}
+    binaries = {b.get("name") for b in report.get("binaries") or () if isinstance(b, Mapping)}
+    explicit = report.get("carries")
+    listed = (report.get("versions") or {}).get("ffmpeg_encoders") if isinstance(report.get("versions"), Mapping) else None
+    if isinstance(explicit, Mapping):
+        gsap, encoders = explicit.get("gsap") is True, explicit.get("encoders") or ()
+    elif isinstance(listed, list):
+        gsap, encoders = "gsap" in binaries, listed
+    elif "ffmpeg-apt" in binaries:
+        gsap, encoders = "gsap" in binaries, RENDER_CPU_ENCODERS
+    else:
+        gsap, encoders = False, ()
+    return {"gsap": gsap, "encoders": sorted({str(e) for e in encoders}), "openh264": openh264_enabled(root, data),
+            "tools": record_tools(report)}
+
+
+def openh264_enabled(root: Any, data: Any = None) -> bool:
+    """``protocol.openh264_enabled``, copied: Cisco's library with Cisco's checksum, in the data folder ``data`` when
+    given, else under ``root``."""
+    if data is not None:
+        library = Path(data) / OPENH264_IN_DATA
+    elif root is not None:
+        library = Path(root) / OPENH264_LIBRARY
+    else:
+        return False
+    try:
+        bytes_ = library.read_bytes()
+    except OSError:
+        return False
+    return hashlib.md5(bytes_, usedforsecurity=False).hexdigest() in OPENH264_MD5S
+
+
+def carries() -> dict[str, Any]:
+    """What this image carries, from ``<RENDER_ROOT>/opt/render/IMAGE.json``. A runner with no readable record (a verb
+    called directly, as the contract tests call them) runs as the hosted image, ``render-cpu-film``: the worker never
+    starts an op on an image without one (``render_worker.op_environment``)."""
+    root = Path(os.environ.get("RENDER_ROOT") or "/")
+    try:
+        report = json.loads((root / "opt" / "render" / "IMAGE.json").read_text())
+    except (OSError, ValueError):
+        return dict(HOSTED_CARRIES)
+    return image_carries(report, root, os.environ.get("RENDER_DATA"))
+
+
+def has_x264(c: Mapping[str, Any]) -> bool:
+    return "libx264" in c.get("encoders", ())
+
+
+def default_video(c: Mapping[str, Any]) -> str:
+    """``protocol.default_video_codec``: H.264 with libx264, else VP9."""
+    return "h264" if has_x264(c) else "vp9"
+
+
+def video_ext(c: Mapping[str, Any]) -> str:
+    """The extension of a video this file encodes at the image's default: ``mp4`` for H.264, ``webm`` for VP9."""
+    return "mp4" if has_x264(c) else "webm"
+
+
+def encoder_for(codec: str, c: Mapping[str, Any]) -> str:
+    """``protocol.video_encoder``, refused by name (``NOT_IN_IMAGE``) when the image carries none."""
+    if codec == "h264" and not has_x264(c):
+        if c.get("openh264"):
+            return "libopenh264"
+        refuse_in_image(H264_MISSING)
+    wanted = VIDEO_ENCODERS.get(codec)
+    if wanted not in c.get("encoders", ()):
+        refuse_in_image(f"this image carries no {wanted} encoder for video {codec}")
+    return wanted
+
+
+def timeline() -> str:
+    """The timeline the pages this file writes run on: ``gsap`` where the image carries GSAP, else ``plain``."""
+    chosen = "gsap" if carries().get("gsap") else "plain"
+    NOTES["timeline"] = chosen
+    return chosen
+
+
+def guard(argv: list[str]) -> list[str]:
+    """An FFmpeg or ffprobe argv with ``PROTOCOL_WHITELIST`` before every input; any other argv unchanged."""
+    if not argv or argv[0] not in (FFMPEG, FFPROBE):
+        return argv
+    guarded = [argv[0], *PROTOCOL_WHITELIST] if argv[0] == FFPROBE else [argv[0]]
+    for token in argv[1:]:
+        if token == "-i":
+            guarded += PROTOCOL_WHITELIST
+        guarded.append(token)
+    return guarded
+
+
+# -- writing in the call's folder, never into an input ------------------------------------------------------------
+#
+# A one-use call's inputs sit in its folder as hard links to the worker's store, which stay root's and read-only under
+# isolation (``render_worker.link_input``): an input's file is the store's file. So nothing here opens an existing
+# name for writing. A file this runner makes (a rewritten page, a vendored library, a generated config, a JSON answer)
+# is written under a temporary name in the same folder and renamed over the name (``write_new``, ``copy_new``), and a
+# name a tool will write is cleared first (``fresh``, and ``run`` for FFmpeg's ``-y`` outputs): either way only the
+# folder's entry changes, never the inode the store holds under a sha256, whatever the call named its inputs.
+
+def write_new(path: Path | str, data: str | bytes) -> None:
+    """``path`` holding ``data`` (text as UTF-8) as a new file: written to a temporary name beside it, then renamed
+    over ``path`` (``os.replace``, atomic in one folder). An input at ``path`` keeps its bytes: only the name moves."""
+    path = Path(path)
+    body = data.encode("utf-8") if isinstance(data, str) else bytes(data)
+    part = path.with_name(f".{path.name}.{os.getpid()}.part")
+    fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0),
+                 0o644)
+    try:
+        with os.fdopen(fd, "wb") as out:
+            out.write(body)
+        os.replace(part, path)
+    except BaseException:
+        try:
+            os.unlink(part)
+        except OSError:
+            pass
+        raise
+
+
+def copy_new(source: Path | str, target: Path | str) -> None:
+    """``source``'s bytes at ``target`` as a new file, as ``write_new`` writes one: never through an input there."""
+    target = Path(target)
+    part = target.with_name(f".{target.name}.{os.getpid()}.part")
+    fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0),
+                 0o644)
+    try:
+        with os.fdopen(fd, "wb") as out, open(source, "rb") as given:
+            shutil.copyfileobj(given, out, 1024 * 1024)
+        os.replace(part, target)
+    except BaseException:
+        try:
+            os.unlink(part)
+        except OSError:
+            pass
+        raise
+
+
+def fresh(*paths: Path | str) -> None:
+    """Each name cleared before a tool writes it (FFmpeg, whisper.cpp, ``tarfile``): a file or link there is
+    unlinked, so the tool makes a new file and never truncates an input's (the store's) inode. A folder is left."""
+    for path in paths:
+        try:
+            if not os.path.isdir(path) or os.path.islink(path):
+                os.unlink(path)
+        except FileNotFoundError:
+            pass
+
+
+#: FFmpeg's options that take no value, as this file passes them; every other option takes one.
+FFMPEG_FLAGS = frozenset({"-nostdin", "-hide_banner", "-y", "-n", "-noaccurate_seek", "-accurate_seek", "-copyts",
+                          "-start_at_zero", "-vn", "-an", "-sn", "-dn", "-shortest"})
+
+
+def ffmpeg_outputs(argv: Sequence[str]) -> list[str]:
+    """The files an FFmpeg argv writes: its positional words (each option's value skipped), never one it reads."""
+    reads, written, k = set(), [], 1
+    while k < len(argv):
+        token = argv[k]
+        if token in FFMPEG_FLAGS:
+            k += 1
+        elif token.startswith("-") and token != "-":
+            if token == "-i" and k + 1 < len(argv):
+                reads.add(argv[k + 1])
+            k += 2
+        else:
+            written.append(token)
+            k += 1
+    return [path for path in written if path not in reads and path != "-"]
+
+
+def run(argv: list[str], **kwargs: Any) -> None:
+    """A tool's process, its output in the call's log; a non-zero exit fails the verb with that code. FFmpeg's ``-y``
+    outputs are cleared first (``fresh``): ``-y`` truncates a file in place, and a call may name an input there."""
+    if argv and argv[0] == FFMPEG and "-y" in argv:
+        cwd = Path(kwargs.get("cwd") or ".")
+        fresh(*(cwd / path for path in ffmpeg_outputs(argv)))
+    argv = guard(argv)
+    print("$ " + " ".join(argv)[:2000], flush=True)
+    done = subprocess.run(argv, stdin=subprocess.DEVNULL, **kwargs)
+    if done.returncode != 0:
+        raise SystemExit(done.returncode)
+
+
+def capture_output(argv: list[str]) -> str:
+    argv = guard(argv)
+    done = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if done.returncode != 0:
+        fail(f"{Path(argv[0]).name} exited {done.returncode}: {done.stderr.strip()[-400:]}")
+    return done.stdout
+
+
+def outputs() -> list[Path]:
+    return sorted(p for p in OUT.rglob("*") if p.is_file())
+
+
+def hash_file(path: Path) -> tuple[str, int]:
+    """The file's sha256 and size, read once in chunks: the digest a caller can compare without downloading again."""
+    import hashlib  # noqa: PLC0415 - this file imports no module outside the standard library
+    digest, size = hashlib.sha256(), 0
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+            size += len(chunk)
+    return digest.hexdigest(), size
+
+
+def check_room(room: int) -> None:
+    written = outputs()
+    if len(written) > room:
+        fail(f"the op wrote {len(written)} files under out/; the call has {room} output slots")
+    if not written:
+        fail("the op wrote nothing under out/")
+
+
+def jsfloat(value: float) -> str:
+    return repr(float(value))
+
+
+def script_json(value: Any) -> str:
+    """A JSON value safe inside an inline ``<script>``."""
+    return json.dumps(value, ensure_ascii=True, allow_nan=False).replace("</", "<\\/")
+
+
+# -- HyperFrames pages -----------------------------------------------------------------------------------------
+
+def copy_vendor(root: Path) -> None:
+    """The image's libraries into ``<root>/vendor/``; a file the caller sent at that name wins. The page's timeline
+    is decided first (``page_timeline``), and on an image without GSAP ``gsap.min.js`` is not copied: there is none."""
+    page_timeline(root)
+    gsap = carries().get("gsap")
+    (root / "vendor").mkdir(parents=True, exist_ok=True)
+    for name in VENDOR_LIBS:
+        target = root / "vendor" / name
+        if not target.exists() and (gsap or name != "gsap.min.js"):
+            copy_new(VENDOR / name, target)
+
+
+#: A page's load of the image's GSAP: its file (``vendor/gsap.min.js``, any ``gsap*.js``) or an import of the package,
+#: none of which an image without GSAP can answer. A call (``gsap.to``) with no load is caught by ``GSAP_TRAP_JS``, so a
+#: page that bundles its own GSAP runs.
+GSAP_USE = re.compile(r"gsap(?:\.min)?\.js|from\s*['\"]gsap['\"/]|import\s*\(\s*['\"]gsap|require\(\s*['\"]gsap")
+#: What the trap prints and throws when a page reads ``window.gsap`` that nothing defined (``GSAP_TRAP_JS``).
+GSAP_TRAP_MARK = "RENDER_NOT_IN_IMAGE_GSAP"
+#: On an image without GSAP, first in a call's page: ``window.gsap`` read before anything assigned it logs and throws
+#: ``GSAP_TRAP_MARK``, and the runner refuses the call ``NOT_IN_IMAGE`` when HyperFrames' output shows it
+#: (``trapped``); a page that assigns its own GSAP (a bundle) gets it back on every read.
+GSAP_TRAP_JS = ("<script>(()=>{let own;const m=" + json.dumps(GSAP_TRAP_MARK + ": " + GSAP_MISSING)
+                + ";Object.defineProperty(window,'gsap',{configurable:true,get(){if(own!==undefined)return own;"
+                "console.error(m);throw new Error(m);},set(v){own=v;}});})();</script>")
+#: The page files read for it, and the largest one read.
+PAGE_SUFFIXES = (".html", ".htm", ".js", ".mjs")
+PAGE_FILE_MAX_BYTES = 8 * 1024 * 1024
+
+
+#: Any mention of the ``gsap`` global in a page's own files: only such a page gets ``GSAP_TRAP_JS``. HyperFrames' own
+#: runtime reads ``window.gsap`` to find a timeline, so a trap on a page that never names GSAP fired on that read and
+#: refused a plain page ``NOT_IN_IMAGE`` (the open image's walk, 11-20).
+GSAP_NAMED = re.compile(r"\bgsap\b")
+
+
+def _page_matches(root: Path, pattern: re.Pattern[str]) -> bool:
+    """Whether any of a page's own files (not ``vendor/``, ``out/`` or ``node_modules/``) matches ``pattern``."""
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root).parts
+        if (rel and rel[0] in ("vendor", "out", "node_modules")) or path.suffix.lower() not in PAGE_SUFFIXES:
+            continue
+        if path.is_file() and not path.is_symlink() and path.stat().st_size <= PAGE_FILE_MAX_BYTES:
+            if pattern.search(path.read_text(errors="replace")):
+                return True
+    return False
+
+
+def page_uses_gsap(root: Path) -> bool:
+    """Whether a page's own files (not ``vendor/``) load GSAP (``GSAP_USE``)."""
+    return _page_matches(root, GSAP_USE)
+
+
+def set_trap(root: Path) -> None:
+    """``GSAP_TRAP_JS`` first in the page's ``index.html`` (after ``<head>`` when it has one): the call's own copy in
+    its scratch folder, never an output."""
+    index = root / "index.html"
+    if not index.is_file() or index.is_symlink():
+        return
+    text = index.read_text(errors="replace")
+    head = re.search(r"<head[^>]*>", text, re.IGNORECASE)
+    at = head.end() if head else 0
+    write_new(index, text[:at] + GSAP_TRAP_JS + text[at:])
+
+
+def trapped(output: str) -> None:
+    """A page that read GSAP on an image without it, from what HyperFrames printed: refused ``NOT_IN_IMAGE``."""
+    if GSAP_TRAP_MARK in output:
+        refuse_in_image(GSAP_MISSING)
+
+
+def run_teed(argv: list[str], **kwargs: Any) -> str:
+    """``run``, with what the program printed also returned (the last 1 MB) so ``trapped`` can read it."""
+    argv = guard(argv)
+    print("$ " + " ".join(argv)[:2000], flush=True)
+    process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               text=True, errors="replace", **kwargs)
+    kept: list[str] = []
+    for line in process.stdout:
+        sys.stdout.write(line)
+        kept.append(line)
+        if len(kept) > 20000:
+            del kept[:10000]
+    code = process.wait()
+    sys.stdout.flush()
+    text = "".join(kept)[-1_000_000:]
+    trapped(text)
+    if code != 0:
+        raise SystemExit(code)
+    return text
+
+
+def page_timeline(root: Path) -> str:
+    """The timeline a call's page runs on, noted (``NOTES``): ``gsap`` where the image carries GSAP (``gsap_from``
+    image) or the call sent its own ``vendor/gsap.min.js`` (``gsap_from`` call), else ``plain``: the page's own
+    clock, seeked by HyperFrames. A page that calls GSAP on an image without it, and sent none, is refused
+    ``NOT_IN_IMAGE`` (``GSAP_MISSING``). Only an image without GSAP reads the page's files."""
+    if carries().get("gsap"):
+        chosen, source = "gsap", "image"
+    elif (root / "vendor" / "gsap.min.js").is_file():
+        chosen, source = "gsap", "call"
+    elif page_uses_gsap(root):
+        refuse_in_image(GSAP_MISSING)
+    else:
+        chosen, source = "plain", None
+        if _page_matches(root, GSAP_NAMED):
+            set_trap(root)
+    NOTES["timeline"] = chosen
+    if source:
+        NOTES["gsap_from"] = source
+    return chosen
+
+
+def hyperframes() -> str:
+    return os.environ.get("HF") or "hyperframes"
+
+
+def capture_workers() -> int:
+    """HyperFrames capture workers: half the machine's vCPUs (8 on the 3XL class). Bench 11-12, a 20 s 1080x1920 page
+    on one 3XL: 2 workers 46.6 s, 4 31.0 s, 8 23.7 s, 12 21.6 s, 16 25.2 s; HyperFrames' own auto chose 4. The frames
+    are seeked, never timed, so the count changes the seconds and never a byte."""
+    cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 2)
+    return max(1, cores // 2)
+
+
+#: HyperFrames writes every format but MP4 through its alpha path, which clears the background of ``html`` and ``body``
+#: (``html,body{background:transparent !important}``) and captures on a clear backdrop, so on an image without libx264
+#: a page that paints its colour on the body came out black. This script, last in the page's body, runs while the page
+#: is parsed, before HyperFrames clears anything: it puts the page's own backdrop (the root element's background, else
+#: the body's, else the white a browser draws) on a fixed layer behind everything, so the WebM shows what the MP4 does.
+BACKDROP_JS = ("<script>(function(){try{var d=document,h=getComputedStyle(d.documentElement),b=getComputedStyle(d.body),"
+               "clear=function(s){return (s.backgroundColor==='rgba(0, 0, 0, 0)'||s.backgroundColor==='transparent')"
+               "&&s.backgroundImage==='none'},s=clear(h)?b:h,e=d.createElement('div');"
+               "e.setAttribute('data-render-backdrop','');"
+               "e.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:-2147483647;"
+               "pointer-events:none;background-color:#fff';"
+               "if(!clear(s)){['backgroundColor','backgroundImage','backgroundSize','backgroundPosition',"
+               "'backgroundRepeat','backgroundOrigin','backgroundClip'].forEach(function(k){e.style[k]=s[k]});"
+               "if(s.backgroundColor==='rgba(0, 0, 0, 0)')e.style.backgroundColor='#fff'}"
+               "d.body.insertBefore(e,d.body.firstChild)}catch(_){}})();</script>")
+
+
+def set_backdrop(root: Path) -> None:
+    """``BACKDROP_JS`` last in the body of the page's ``index.html`` (at its end when it closes no body): the call's
+    own copy in its scratch folder, never an output."""
+    index = root / "index.html"
+    if not index.is_file() or index.is_symlink():
+        return
+    text = index.read_text(errors="replace")
+    ends = [m.start() for m in re.finditer(r"</body\s*>", text, re.IGNORECASE)]
+    at = ends[-1] if ends else len(text)
+    write_new(index, text[:at] + BACKDROP_JS + text[at:])
+
+
+def hf_render(root: Path, output: Path, fps: int) -> None:
+    """A whole page to ``output``: HyperFrames' default MP4 (x264) where the image has libx264, else its WebM (VP9),
+    which the caller names ``.webm`` (``video_ext``) and which carries the page's own backdrop (``set_backdrop``).
+    Always SwiftShader (``--no-browser-gpu``): HyperFrames' default probes for a GPU with an extra Chrome launch and
+    renders with it where one answers, so a host with a GPU would draw other bytes than the CPU fleet."""
+    x264 = has_x264(carries())
+    NOTES["video"] = default_video(carries())
+    fresh(output)
+    argv = [hyperframes(), "render", ".", "-o", str(output.resolve()), "--fps", str(int(fps)),
+            "--workers", str(capture_workers()), *([] if x264 else ["--format", "webm"]), "--no-browser-gpu", "--quiet"]
+    if x264:
+        run(argv, cwd=root)
+    else:   # an image without GSAP may hold a trapped page: what HyperFrames prints is read for the trap
+        set_backdrop(root)
+        run_teed(argv, cwd=root)
+
+
+#: HyperFrames' own distributed renderer, the path its Lambda and Cloud Run renderers take: ``plan`` compiles the page
+#: and draws its frame ranges, ``renderChunk`` renders one range to an mp4 that starts on a keyframe, ``assemble`` joins
+#: the ranges with the page's mixed audio. The functions are not in the package's public exports, so the bundle file
+#: that holds them is named here by the version the image pins; an image on another version names its file here, or a
+#: split capture fails by name.
+HF_PACKAGE = _folder("hyperframes")
+HF_DISTRIBUTED = {"0.8.206": "chunk-L5MFWGGU.js"}
+#: The CRF of the CLI's default quality ``looks`` (x264 medium at CRF 16), which a whole ``hf_render`` encodes at.
+HF_LOOKS_CRF = 16
+#: ``node --input-type=module -e HF_DISTRIBUTED_JS <bundle> plan <page> <plan dir> <config json>``, ``... chunk <plan
+#: dir> <index> <out> <capture workers>`` or ``... assemble <plan dir> <out> <audio or ""> <part>...``; the last line
+#: on stdout is ``@@RESULT <json>``.
+HF_DISTRIBUTED_JS = (
+    "const [bundle, verb, ...a] = process.argv.slice(1);"
+    "const hf = await import(bundle);"
+    "const r = verb === 'plan' ? await hf.plan(a[0], JSON.parse(a[2]), a[1])"
+    " : verb === 'chunk' ? await hf.renderChunk(a[0], Number(a[1]), a[2], {maxCaptureWorkers: Number(a[3])})"
+    " : await hf.assemble(a[0], a.slice(3), a[2] || null, a[1]);"
+    "process.stdout.write('\\n@@RESULT ' + JSON.stringify(r ?? null) + '\\n');"
+    "process.exit(0);")
+
+
+def hf_distributed(verb: str, *args: str) -> dict[str, Any]:
+    """One call of HyperFrames' distributed renderer; its log goes to the call's log, its answer is returned."""
+    version = json.loads((HF_PACKAGE / "package.json").read_text())["version"]
+    bundle = HF_DISTRIBUTED.get(version)
+    if bundle is None or not (HF_PACKAGE / "dist" / bundle).is_file():
+        fail(f"hyperframes {version}'s distributed renderer is not named in tool_run.HF_DISTRIBUTED")
+    argv = ["node", "--input-type=module", "-e", HF_DISTRIBUTED_JS, (HF_PACKAGE / "dist" / bundle).as_uri(), verb,
+            *args]
+    print(f"$ hyperframes distributed {verb} " + " ".join(args)[:1500], flush=True)
+    done = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    lines = done.stdout.splitlines()
+    sys.stdout.write("\n".join(line for line in lines if not line.startswith("@@RESULT "))[-20000:] + "\n")
+    sys.stdout.write(done.stderr[-20000:])
+    sys.stdout.flush()
+    answers = [line[len("@@RESULT "):] for line in lines if line.startswith("@@RESULT ")]
+    if done.returncode != 0 or not answers:
+        fail(f"hyperframes distributed {verb} exited {done.returncode}: {done.stderr.strip()[-400:]}")
+    return json.loads(answers[-1]) or {}
+
+
+def page_size(root: Path) -> tuple[int, int]:
+    """The root composition's ``data-width`` and ``data-height``, the first in ``index.html``: the planner checks the
+    numbers and renders the page at its own size."""
+    text = (root / "index.html").read_text(errors="replace")
+    width, height = (re.search(rf"data-{side}=[\"']?(\d+)", text) for side in ("width", "height"))
+    if width is None or height is None:
+        fail("index.html names no data-width and data-height on its root composition")
+    return int(width.group(1)), int(height.group(1))
+
+
+def hf_plan(root: Path, fps: int, parts: int) -> tuple[Path, dict[str, Any]]:
+    """The page planned into at most ``parts`` frame ranges, in a folder outside the page. Every worker of one split
+    capture plans the same page and vendor files, so they draw the same ranges (the planner's hash agreed on every
+    worker, bench 11-12). The encoder is the whole render's: ``hyperframes render`` with no ``--quality`` takes its
+    default ``looks``, x264 medium (``standard``) at CRF 16, where the planner's ``standard`` alone is CRF 18, so the
+    plan names ``crf`` 16 (split check 11-12: the join 18.4 MB without it, 22.5 MB with it, the whole render 22.8 MB)."""
+    width, height = page_size(root)
+    plan_dir = Path(os.environ.get("TMPDIR", "/tmp")) / "hf-plan"
+    shutil.rmtree(plan_dir, ignore_errors=True)
+    config = {"fps": int(fps), "width": width, "height": height, "format": "mp4", "quality": "standard",
+              "crf": HF_LOOKS_CRF, "maxParallelChunks": int(parts), "runtimeCap": "none",
+              "rejectOnSystemFonts": False}
+    plan = hf_distributed("plan", str(root.resolve()), str(plan_dir), json.dumps(config, sort_keys=True))
+    if not isinstance(plan.get("chunkCount"), int) or plan["chunkCount"] < 1:
+        fail(f"the plan drew no frame ranges: {json.dumps(plan)[:300]}")
+    return plan_dir, plan
+
+
+def capture_part(root: Path, fps: int, part: int, parts: int) -> None:
+    """Part ``part`` of a split capture: the page planned into ``parts`` ranges, and this part's range rendered to
+    ``out/capture.mp4``. A page shorter than the call said may draw fewer ranges; a part past its end renders nothing."""
+    if not has_x264(carries()):
+        refuse_in_image("a split capture joins H.264 parts, and this image carries no H.264 encoder: leave "
+                        "params.seconds out to capture the page whole")
+    plan_dir, plan = hf_plan(root, fps, parts)
+    if part >= plan["chunkCount"]:
+        print(f"the page has {plan['chunkCount']} frame ranges; part {part} renders nothing", flush=True)
+        return
+    fresh(OUT / "capture.mp4")
+    hf_distributed("chunk", str(plan_dir), str(part), str((OUT / "capture.mp4").resolve()), str(capture_workers()))
+
+
+def hf_snapshot(root: Path, at: float, output: Path) -> None:
+    """One frame at ``at`` seconds, copied to ``output``; HyperFrames' own JSON says which file and which time."""
+    done = subprocess.run([hyperframes(), "snapshot", ".", "--at", jsfloat(at), "--no-end", "--output", ".snapshots",
+                           "--json"], cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    sys.stdout.write(done.stderr[-4000:])
+    if not carries().get("gsap"):
+        trapped((done.stdout or "") + (done.stderr or ""))
+    if done.returncode != 0:
+        fail(f"hyperframes snapshot exited {done.returncode}: {done.stdout.strip()[-400:]}")
+    doc = json.loads(done.stdout)
+    if doc.get("ok") is not True or not doc.get("frames"):
+        fail("the snapshot did not finish")
+    frame = doc["frames"][0]
+    if abs(float(frame["time"]) - at) > 0.001:
+        fail(f"the snapshot is at {frame['time']} s, not {at} s")
+    source = (root / frame["path"]).resolve()
+    if not source.is_relative_to((root / ".snapshots").resolve()):
+        fail("the snapshot escaped its folder")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    copy_new(source, output)
+
+
+#: The plain timeline (an image without GSAP): only what the engine drives. ``seek(t)`` sets the time (clamped to the
+#: timeline's length) and calls ``onUpdate(t)``; ``pause`` and ``play`` leave it paused; ``time``, ``progress`` and
+#: ``duration`` read it. It reads no clock and keeps no animation frame, so a frame is a function of the seeked time.
+PLAIN_TIMELINE_JS = (
+    "window.__hfPlain=window.__hfPlain||function(seconds,onUpdate){let t=0;const tl={"
+    "seek(v){t=Math.min(Math.max(Number(v)||0,0),seconds);if(onUpdate)onUpdate(t);return tl;},"
+    "time(v){return v===undefined?t:tl.seek(v);},totalTime(v){return tl.time(v);},"
+    "progress(v){return v===undefined?(seconds?t/seconds:0):tl.seek(v*seconds);},"
+    "totalProgress(v){return tl.progress(v);},duration(){return seconds;},totalDuration(){return seconds;},"
+    "pause(){return tl;},play(){return tl;},paused(){return true;},isActive(){return false;},kill(){return tl;},"
+    "getChildren(){return [];}};return tl;};")
+
+
+def index_html(width: int, height: int, seconds: float, scripts: tuple[str, ...], timeline: str = "gsap") -> str:
+    """The root of a page this file writes: one scene composition, the house shape ``scene.frame`` uses. Its main
+    timeline is an empty paused one, GSAP's or the plain one (``PLAIN_TIMELINE_JS``)."""
+    tags = "".join(f'<script src="{s}"></script>' for s in scripts)
+    main = ('window.__timelines.main=gsap.timeline({paused:true});' if timeline == "gsap" else
+            PLAIN_TIMELINE_JS + 'window.__timelines.main=window.__hfPlain(0);')
+    return (f'<!doctype html><html><head><meta charset="UTF-8">{tags}'
+            f'<style>html,body{{margin:0;width:{width}px;height:{height}px;overflow:hidden;background:#000}}</style>'
+            f'</head><body><div id="root" data-composition-id="main" data-width="{width}" data-height="{height}" '
+            f'data-duration="{jsfloat(seconds)}"><div id="scene0" data-composition-id="scene0" '
+            f'data-composition-src="compositions/scene0.html" data-start="0" data-duration="{jsfloat(seconds)}" '
+            f'data-width="{width}" data-height="{height}" data-track-index="1"></div></div>'
+            '<script>window.__timelines=window.__timelines||{};'
+            f'{main}</script></body></html>')
+
+
+def clock_script(seconds: float, draw: str, timeline: str = "gsap") -> str:
+    """A paused clock that calls ``draw(seconds)`` on every seek, registered last: a GSAP timeline, or the plain one
+    (``PLAIN_TIMELINE_JS``), which sets the same seconds on a seek."""
+    if timeline != "gsap":
+        return (f"const clock={{seconds:0}};"
+                f"const tl=window.__hfPlain({jsfloat(seconds)},(t)=>{{clock.seconds=t;{draw}(t);}});"
+                f"window.addEventListener('hf-seek',()=>{draw}(clock.seconds));{draw}(0);"
+                "window.__timelines['scene0']=tl;")
+    return (f"const clock={{seconds:0}};"
+            f"const tl=gsap.timeline({{paused:true,onUpdate:()=>{draw}(clock.seconds)}});"
+            f"tl.fromTo(clock,{{seconds:0}},{{seconds:{jsfloat(seconds)},duration:{jsfloat(seconds)},ease:'none',"
+            f"immediateRender:true}},0);"
+            f"window.addEventListener('hf-seek',()=>{draw}(clock.seconds));{draw}(0);"
+            "window.__timelines['scene0']=tl;")
+
+
+def write_page(root: Path, width: int, height: int, seconds: float, body: str, script: str,
+               scripts: tuple[str, ...], timeline: str = "gsap") -> None:
+    (root / "compositions").mkdir(parents=True, exist_ok=True)
+    write_new(root / "index.html", index_html(width, height, seconds, scripts, timeline))
+    write_new(root / "compositions" / "scene0.html",
+              f'<template><style>#root{{position:absolute;inset:0;overflow:hidden}}</style>'
+              f'<div id="root" data-composition-id="scene0" data-width="{width}" data-height="{height}" '
+              f'data-duration="{jsfloat(seconds)}">{body}</div><script>(()=>{{{script}}})();</script></template>')
+
+
+def verb_capture(spec: Mapping[str, Any]) -> None:
+    params = spec["params"]
+    copy_vendor(Path("."))
+    if "part" in params:
+        capture_part(Path("."), int(params.get("fps", 30)), int(params["part"]), int(params["parts"]))
+    else:
+        hf_render(Path("."), OUT / f"capture.{video_ext(carries())}", params.get("fps", 30))
+
+
+def verb_capture_join(spec: Mapping[str, Any]) -> None:
+    """A split capture's parts (``parts/000.mp4`` on, in order) joined into ``out/capture.mp4`` by HyperFrames'
+    assemble with the page's mixed audio. The parts move out of the page first, so this worker plans the very page they
+    were rendered from and draws the same ranges; one part a range, or the join fails."""
+    params = spec["params"]
+    if not has_x264(carries()):
+        refuse_in_image("a split capture joins H.264 parts, and this image carries no H.264 encoder")
+    held = Path(os.environ.get("TMPDIR", "/tmp")) / "hf-parts"
+    shutil.rmtree(held, ignore_errors=True)
+    shutil.move("parts", held)
+    copy_vendor(Path("."))
+    plan_dir, plan = hf_plan(Path("."), int(params.get("fps", 30)), int(params["parts"]))
+    parts = sorted(held.glob("*.mp4"))
+    if len(parts) != plan["chunkCount"]:
+        fail(f"the page draws {plan['chunkCount']} frame ranges and {len(parts)} parts arrived")
+    audio = next((p for p in (plan_dir / "audio.m4a", plan_dir / "audio.aac") if p.is_file()), None)
+    fresh(OUT / "capture.mp4")
+    hf_distributed("assemble", str(plan_dir), str((OUT / "capture.mp4").resolve()), str(audio or ""),
+                   *(str(part) for part in parts))
+
+
+def verb_snapshot(spec: Mapping[str, Any]) -> None:
+    copy_vendor(Path("."))
+    hf_snapshot(Path("."), float(spec["params"].get("at", 0)), OUT / "frame.png")
+
+
+SHADERTOY_PRELUDE = """#version 300 es
+precision highp float;
+uniform vec3 iResolution;
+uniform float iTime;
+uniform float iTimeDelta;
+uniform int iFrame;
+uniform vec4 iMouse;
+out vec4 hf_FragColor;
+"""
+SHADERTOY_MAIN = """
+void main() {
+  vec4 color = vec4(0.0);
+  mainImage(color, gl_FragCoord.xy);
+  hf_FragColor = vec4(color.rgb, 1.0);
+}
+"""
+VERTEX_SHADER = "#version 300 es\nin vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n"
+
+
+def glsl_source(text: str) -> str:
+    """The fragment shader to compile: a Shadertoy ``mainImage`` gets its prelude and ``main``; anything else must
+    already be GLSL ES 3.00."""
+    if re.search(r"\bmainImage\s*\(", text) and not re.search(r"\bvoid\s+main\s*\(", text):
+        return SHADERTOY_PRELUDE + text + SHADERTOY_MAIN
+    if not text.lstrip().startswith("#version 300 es"):
+        fail("the shader is neither a Shadertoy mainImage nor GLSL ES 3.00 (it must start with #version 300 es)")
+    return text
+
+
+def glsl_script(fragment: str, width: int, height: int, fps: int, seconds: float, timeline: str = "gsap") -> str:
+    return (
+        f"const canvas=document.getElementById('glsl-canvas');"
+        f"const gl=canvas.getContext('webgl2',{{preserveDrawingBuffer:true,antialias:false}});"
+        "if(!gl)throw new Error('GLSL_WEBGL2_UNAVAILABLE');"
+        "function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);"
+        "if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error('GLSL_COMPILE_FAILED '+gl.getShaderInfoLog(s));"
+        "return s;}"
+        "const prog=gl.createProgram();"
+        f"gl.attachShader(prog,shader(gl.VERTEX_SHADER,{script_json(VERTEX_SHADER)}));"
+        f"gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,{script_json(fragment)}));"
+        "gl.linkProgram(prog);"
+        "if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('GLSL_LINK_FAILED '+gl.getProgramInfoLog(prog));"
+        "const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);"
+        "gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);"
+        "const loc=gl.getAttribLocation(prog,'a_pos');"
+        "const u=n=>gl.getUniformLocation(prog,n);"
+        f"function draw(t){{gl.viewport(0,0,{width},{height});gl.useProgram(prog);"
+        "gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);"
+        f"const f=Math.round(t*{fps});"
+        f"if(u('iResolution'))gl.uniform3f(u('iResolution'),{width},{height},1);"
+        "if(u('iTime'))gl.uniform1f(u('iTime'),t);"
+        f"if(u('iTimeDelta'))gl.uniform1f(u('iTimeDelta'),{jsfloat(1 / fps)});"
+        "if(u('iFrame'))gl.uniform1i(u('iFrame'),f);"
+        "if(u('iMouse'))gl.uniform4f(u('iMouse'),0,0,0,0);"
+        f"if(u('u_resolution'))gl.uniform2f(u('u_resolution'),{width},{height});"
+        "if(u('u_time'))gl.uniform1f(u('u_time'),t);"
+        "gl.drawArrays(gl.TRIANGLES,0,3);}"
+        + clock_script(seconds, "draw", timeline))
+
+
+def verb_glsl(spec: Mapping[str, Any]) -> None:
+    p = spec["params"]
+    width, height, fps = int(p.get("width", 1080)), int(p.get("height", 1920)), int(p.get("fps", 30))
+    seconds = float(p.get("seconds", 4))
+    fragment = glsl_source(Path(p["shader"]).read_text())
+    root = Path(".glsl")
+    (root / "assets").mkdir(parents=True, exist_ok=True)
+    write_new(root / "shader.frag", fragment)
+    checked = subprocess.run([GLSLANG, "-S", "frag", str(root / "shader.frag")], capture_output=True, text=True)
+    if checked.returncode != 0:
+        fail("the shader does not compile: " + (checked.stdout + checked.stderr).strip()[-1200:])
+    clock = timeline()
+    if clock == "gsap":
+        copy_new(VENDOR / "gsap.min.js", root / "assets" / "gsap.min.js")
+    write_page(root, width, height, seconds,
+               f'<canvas id="glsl-canvas" width="{width}" height="{height}" '
+               f'style="width:{width}px;height:{height}px;display:block"></canvas>',
+               glsl_script(fragment, width, height, fps, seconds, clock),
+               ("assets/gsap.min.js",) if clock == "gsap" else (), clock)
+    if p.get("still"):
+        hf_snapshot(root, 0.0, OUT / "frame.png")
+    else:
+        hf_render(root, OUT / f"shader.{video_ext(carries())}", fps)
+
+
+def lottie_facts(doc: Mapping[str, Any]) -> tuple[int, int, float, float, float]:
+    """Width, height, frame rate, first and last frame of a Lottie (Bodymovin) document."""
+    try:
+        width, height, rate, first, last = int(doc["w"]), int(doc["h"]), float(doc["fr"]), float(doc["ip"]), float(doc["op"])
+    except (KeyError, TypeError, ValueError):
+        fail("the animation is not a Lottie document (it needs w, h, fr, ip and op)")
+    if width < 1 or height < 1 or rate <= 0 or last <= first:
+        fail("the animation's size, frame rate or frame range is empty")
+    return width, height, rate, first, last
+
+
+def verb_lottie(spec: Mapping[str, Any]) -> None:
+    p = spec["params"]
+    doc = json.loads(Path(p["animation"]).read_text())
+    width0, height0, rate, first, last = lottie_facts(doc)
+    width, height = int(p.get("width", width0)), int(p.get("height", height0))
+    seconds = (last - first) / rate
+    fps = int(p.get("fps", min(60, max(1, round(rate)))))
+    root = Path(".lottie")
+    (root / "assets").mkdir(parents=True, exist_ok=True)
+    clock = timeline()
+    libraries = ("gsap.min.js", "lottie.min.js") if clock == "gsap" else ("lottie.min.js",)
+    for name in libraries:
+        copy_new(VENDOR / name, root / "assets" / name)
+    frames = last - first
+    script = (f"const anim=lottie.loadAnimation({{container:document.getElementById('lottie-box'),renderer:'svg',"
+              f"loop:false,autoplay:false,animationData:{script_json(doc)}}});"
+              f"function draw(s){{anim.goToAndStop(Math.min({jsfloat(frames - 1)},Math.max(0,s*{jsfloat(rate)})),true);}}"
+              + clock_script(seconds, "draw", clock))
+    write_page(root, width, height, seconds,
+               f'<div id="lottie-box" style="width:{width}px;height:{height}px"></div>', script,
+               tuple(f"assets/{name}" for name in libraries), clock)
+    if p.get("still_frame") is not None:
+        frame = int(p["still_frame"])
+        if frame >= frames:
+            fail(f"still_frame {frame} is past the animation's {int(frames)} frames")
+        hf_snapshot(root, frame / rate, OUT / "frame.png")
+    else:
+        hf_render(root, OUT / f"lottie.{video_ext(carries())}", fps)
+
+
+# -- programs ---------------------------------------------------------------------------------------------------
+
+def manim_format(p: Mapping[str, Any], c: Mapping[str, Any]) -> str:
+    """The format a Manim call writes: its own, else MP4 on an image with libx264 and WebM (VP9) on one without."""
+    return p.get("format") or ("mp4" if has_x264(c) else "webm")
+
+
+def manim_argv(p: Mapping[str, Any], c: Mapping[str, Any] | None = None) -> list[str]:
+    """Manim's argv. Its MP4 and GIF are x264 by its own choice; on an image without libx264 they are SVT-AV1
+    (``--video-codec``), an AV1 MP4 (GIF segments are MP4 before the palette pass). WebM is VP9 and transparent
+    MOV qtrle either way."""
+    c = HOSTED_CARRIES if c is None else c
+    fmt = manim_format(p, c)
+    if fmt == "mov" and not p.get("transparent") and not has_x264(c):
+        refuse_in_image("an opaque Manim mov is H.264, and " + H264_MISSING + "; or render webm or mp4 (AV1)")
+    codec = (["--video-codec", encoder_for("av1", c)]
+             if fmt in ("mp4", "gif") and not p.get("transparent") and not has_x264(c) else [])
+    return [sys.executable, "-m", "manim", "render", f"-q{p.get('quality', 'h')}", "--format", fmt, *codec,
+            "--media_dir", ".manim", "--disable_caching", "--progress_bar", "none",
+            *(["--fps", str(p["fps"])] if p.get("fps") else []), *(["-t"] if p.get("transparent") else []),
+            p["script"], p["scene"]]
+
+
+def verb_manim(spec: Mapping[str, Any]) -> None:
+    p = spec["params"]
+    c = carries()
+    run(manim_argv(p, c), env={**os.environ, "MPLBACKEND": "Agg"})
+    fmt = manim_format(p, c)
+    if fmt != "png":
+        NOTES["video"] = ("vp9" if fmt == "webm" else "gif" if fmt == "gif" else
+                          "qtrle" if p.get("transparent") else "h264" if has_x264(c) else "av1")
+    tree = Path(".manim") / ("images" if fmt == "png" else "videos")
+    found = sorted(f for f in tree.rglob(f"*.{fmt}") if "partial_movie_files" not in f.parts)
+    if not found:
+        fail(f"manim wrote no .{fmt} for scene {p['scene']}")
+    if len(found) > spec["room"]:
+        fail(f"manim wrote {len(found)} .{fmt} files; the call has {spec['room']} slots (render an animation as video)")
+    for k, source in enumerate(found):
+        name = f"{p['scene']}.{fmt}" if len(found) == 1 else f"{p['scene']}_{k:04d}.{fmt}"
+        copy_new(source, OUT / name)
+
+
+# -- media.probe, media.join, audio.transcribe, web.pdf (design v8 section 1.2) ----------------------------------
+
+def verb_probe(spec: Mapping[str, Any]) -> None:
+    """ffprobe's own JSON of every input named, with its format, streams and chapters, to ``out/probe.json``."""
+    found = {}
+    for name in spec["params"]["files"]:
+        found[name] = json.loads(capture_output([FFPROBE, "-v", "error", "-show_format", "-show_streams",
+                                                 "-show_chapters", "-of", "json", name]))
+    write_new(OUT / "probe.json", json.dumps(found, indent=1, sort_keys=True))
+
+
+def verb_verify(spec: Mapping[str, Any]) -> None:
+    """One produced file checked as a viewer would: ffprobe, a full decode of every stream, one decoded picture at the
+    start, middle and end, the file's sha256 and size, against the caller's optional expectations. Writes
+    ``out/verify.json``; a file that misses a promise is the report's verdict, never the call's own failure, so a
+    caller always learns why. ``media_verify.py`` decides the verdict; this verb only measures."""
+    module = media_verify()
+    params = spec["params"]
+    name = params["file"]
+    if name not in spec["inputs"]:  # ops_tools._spec carries the input names as plain strings
+        fail("params.file is one of the call's inputs")
+    try:
+        probe = json.loads(capture_output([FFPROBE, "-v", "error", "-show_format", "-show_streams",
+                                           "-of", "json", name]))
+    except ToolFailure as failure:
+        report = module.unreadable(name, str(failure)[:400])
+        write_new(OUT / "verify.json", json.dumps(report, indent=1, sort_keys=True))
+        return
+    summary = module.summarize(probe)
+    digest, size = hash_file(Path(name))
+
+    decode: dict[str, Any] = {"video_frames": None, "audio_seconds": None, "error": None}
+    # Each stream is decoded alone. FFmpeg's out_time is the progress of the whole output, so a decode with video and
+    # audio both mapped reports the longer stream's length for both; audio seconds come only from an audio-only decode.
+    for kind, key in (("v", "video"), ("a", "audio")):
+        if not summary[key]:
+            continue
+        # Sound is decoded to 16-bit PCM at its own rate and channel count into the null device and its length is the
+        # bytes written: out_time is the start of the last packet, a packet short of the stream's true end.
+        sink = (["-f", "null", "-"] if kind == "v" else
+                ["-c:a", "pcm_s16le", "-f", "s16le", "-y", os.devnull])
+        try:
+            progress = capture_output([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-xerror", "-i", name,
+                                       "-map", f"0:{kind}:0", "-progress", "pipe:1", "-nostats", *sink])
+        except ToolFailure as failure:
+            decode["error"] = str(failure)[:400]
+            break
+        if kind == "v":
+            frames = [int(m.group(1)) for m in re.finditer(r"^frame=(\d+)$", progress, re.MULTILINE)]
+            if frames:
+                decode["video_frames"] = frames[-1]
+        else:
+            sizes = [int(m.group(1)) for m in re.finditer(r"^total_size=(\d+)$", progress, re.MULTILINE)]
+            rate, channels = summary["audio"].get("sample_rate"), summary["audio"].get("channels")
+            if sizes and rate and channels:
+                decode["audio_seconds"] = round(sizes[-1] / (2 * int(channels)) / int(rate), 3)
+
+    seeks = []
+    if summary["video"]:
+        duration = float(summary["duration_s"] or 0.0)
+        for label, at in (("start", 0.0), ("middle", round(duration / 2, 3)),
+                          ("end", round(max(0.0, duration - 0.1), 3))):
+            try:
+                capture_output([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-xerror",
+                                "-ss", f"{at:.6f}", "-i", name, "-map", "0:v:0?", "-frames:v", "1", "-f", "null", "-"])
+                seeks.append({"id": f"seek:{label}", "at_s": at, "ok": True, "error": None})
+            except ToolFailure as failure:
+                seeks.append({"id": f"seek:{label}", "at_s": at, "ok": False, "error": str(failure)[:400]})
+
+    report = module.evaluate(module.expectations(params), summary, file=name, sha256=digest,
+                             decode=decode, seeks=seeks)
+    report["bytes"] = size
+    write_new(OUT / "verify.json", json.dumps(report, indent=1, sort_keys=True))
+
+
+#: Per container of ``media.join``: the re-encode's video and audio codecs on an image with libx264.
+JOIN_CODECS = {"mp4": ("libx264", "aac"), "mov": ("libx264", "aac"), "mkv": ("libx264", "aac"),
+                 "webm": ("libvpx-vp9", "libopus")}
+#: On an image without libx264 (``ops_media.container_default_video``): an MP4 holds AV1 and an MKV the default VP9;
+#: a MOV has no default video there, so its re-encode is refused by name.
+JOIN_VIDEO_WITHOUT_X264 = {"mp4": "av1", "mkv": "vp9", "webm": "vp9"}
+
+
+def join_codecs(container: str, c: Mapping[str, Any]) -> tuple[str, str]:
+    """The re-encode's video and audio encoders for ``container`` on this image."""
+    if has_x264(c):
+        return JOIN_CODECS[container]
+    if container not in JOIN_VIDEO_WITHOUT_X264:
+        refuse_in_image(f"a {container} join re-encodes to H.264, and " + H264_MISSING)
+    return encoder_for(JOIN_VIDEO_WITHOUT_X264[container], c), JOIN_CODECS[container][1]
+
+
+def join_list(parts: list[str]) -> str:
+    """The concat demuxer's list: each part a relative file, quoted as the demuxer reads it."""
+    return "".join("file '" + part.replace("'", "'\\''") + "'\n" for part in parts)
+
+
+def verb_join(spec: Mapping[str, Any]) -> None:
+    """The parts in order into ``out/join.<container>``: a stream copy when they share codecs and shapes
+    (``reencode`` false, the default), else one concat filter with every part fitted into ``width`` x ``height``
+    (default 1080x1920, letterboxed) at ``fps`` (default 30) and 48 kHz stereo; re-encoded parts each need audio."""
+    p = spec["params"]
+    c = carries()
+    default = "mp4" if not p.get("reencode") or has_x264(c) else "webm"
+    parts, container = list(p["parts"]), p.get("container", default)
+    target = str(OUT / f"join.{container}")
+    if not p.get("reencode"):
+        write_new(".join.txt", join_list(parts))
+        run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-i", ".join.txt",
+             "-map", "0", "-c", "copy", *(["-movflags", "+faststart"] if container in ("mp4", "mov") else []), target])
+        return
+    video, audio = join_codecs(container, c)
+    NOTES["video_encoder"] = video
+    width, height, fps = int(p.get("width", 1080)), int(p.get("height", 1920)), p.get("fps", 30)
+    inputs = [token for part in parts for token in ("-i", part)]
+    shaped = "".join(
+        f"[{k}:v:0]scale={width}:{height}:force_original_aspect_ratio=decrease,"
+        f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={jsfloat(fps)}[v{k}];"
+        f"[{k}:a:0]aresample=48000,aformat=channel_layouts=stereo[a{k}];" for k in range(len(parts)))
+    graph = shaped + "".join(f"[v{k}][a{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]"
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
+         "-map", "[v]", "-map", "[a]", "-c:v", video, "-pix_fmt", "yuv420p", "-c:a", audio,
+         *(["-movflags", "+faststart"] if container in ("mp4", "mov") else []), target])
+
+
+def whisper_words(doc: Mapping[str, Any]) -> list[dict]:
+    """whisper.cpp's full JSON (``-ojf``) to ``[{word, start, end, p}]``: its text tokens, timed in seconds, with the
+    special tokens (``[_BEG_]``, ``[_TT_…]``) left out and sub-word pieces joined to the word they start."""
+    words: list[dict] = []
+    for segment in doc.get("transcription") or []:
+        for token in segment.get("tokens") or []:
+            text = str(token.get("text", ""))
+            if not text.strip() or text.startswith("[_"):
+                continue
+            offsets = token.get("offsets") or {}
+            start, end = offsets.get("from", 0) / 1000, offsets.get("to", 0) / 1000
+            p = round(float(token.get("p", 0)), 3)
+            if words and not text.startswith(" "):
+                words[-1].update(word=words[-1]["word"] + text, end=end, p=min(words[-1]["p"], p))
+            else:
+                words.append({"word": text.strip(), "start": start, "end": end, "p": p})
+    return words
+
+
+def _whisper_model() -> str:
+    return os.environ.get("VK_WHISPER_MODEL") or str(MODELS / "ggml-small.bin")
+
+
+def _whisper_threads() -> str:
+    return str(os.cpu_count() or 4)
+
+
+def verb_transcribe(spec: Mapping[str, Any]) -> None:
+    """whisper.cpp (the image's ggml model) on the input's first audio stream: ``out/transcript.json`` (text and
+    words with their times), ``out/transcript.srt``, ``.vtt`` and ``.ass``. In a session that holds a whisper-server
+    (``PRELOAD``), the server hears the audio and ``WhisperServer.transcribe`` writes whisper-cli's own three files from
+    its answer; whatever it cannot reproduce exactly runs whisper-cli here instead, so the outputs are the same bytes
+    either way. ``NOTES["heard_by"]`` (and ``NOTES["fallback"]``, the reason, when a held server did not answer)
+    names the program that heard the call."""
+    p = spec["params"]
+    language = p.get("language", "auto")
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", p["audio"], "-vn", "-map", "0:a:0",
+         "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", ".transcribe.wav"])
+    base = OUT / "transcript"
+    served = LOADED.get(WHISPER_SERVED)
+    why = served.transcribe(".transcribe.wav", language, base) if served is not None else None
+    heard_by = "whisper-server" if served is not None and why is None else "whisper-cli"
+    # Which program heard this call, in the call's log and (in a session) its answer's notes: a warm state that falls
+    # back on every call still gives the right bytes, so only this line shows it, and the bake requires the server.
+    NOTES["heard_by"] = heard_by
+    if why is not None:
+        NOTES["fallback"] = why
+    print(f"transcribe heard by {heard_by}" + (f" (fallback: {why})" if why is not None else ""), flush=True)
+    if heard_by == "whisper-cli":
+        fresh(*(base.with_suffix(suffix) for suffix in (".json", ".srt", ".vtt")))
+        run([WHISPER, "-m", _whisper_model(), "-f", ".transcribe.wav", "-l", language, "-t", _whisper_threads(),
+             "-ojf", "-osrt", "-ovtt", "-of", str(base)])
+    doc = json.loads(base.with_suffix(".json").read_text())
+    words = whisper_words(doc)
+    text = " ".join(str(seg.get("text", "")).strip() for seg in doc.get("transcription") or []).strip()
+    language = (doc.get("result") or {}).get("language")
+    write_new(base.with_suffix(".json"), json.dumps({"language": language, "text": text, "words": words}, indent=1))
+    srt = base.with_suffix(".srt")
+    if srt.exists() and not srt.read_text().strip():
+        # Audio with no speech: whisper writes an empty .srt, which ffmpeg refuses to read. The answer is a transcript
+        # with no words, not a failed call, so the .ass is the same header ffmpeg writes with no line under it.
+        write_new(base.with_suffix(".ass"), EMPTY_ASS)
+        return
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(base.with_suffix(".srt")),
+         str(base.with_suffix(".ass"))])
+
+
+#: What ffmpeg's srt-to-ass conversion writes above its first line: ``audio.transcribe``'s .ass for silent audio.
+EMPTY_ASS = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 384
+PlayResY: 288
+ScaledBorderAndShadow: yes
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, \
+StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,16,&Hffffff,&Hffffff,&H0,&H0,0,0,0,0,100,100,0,0,1,1,0,2,10,10,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+
+# -- the warm whisper (a session's whisper-server) -------------------------------------------------------------------
+
+WHISPER_SERVER = TOOLS.get("whisper-server")
+#: The name the loaded server goes by in ``LOADED`` (and so in a session's ``versions.models``).
+WHISPER_SERVED = "whisper-server:ggml-small"
+#: whisper.cpp's language table at the pinned tag (``g_lang`` in src/whisper.cpp, v1.9.5): code to the full name the
+#: server answers. whisper-cli writes the code; the server's verbose_json names the language in full.
+WHISPER_LANGUAGES = {
+    "en": "english", "zh": "chinese", "de": "german", "es": "spanish", "ru": "russian", "ko": "korean",
+    "fr": "french", "ja": "japanese", "pt": "portuguese", "tr": "turkish", "pl": "polish", "ca": "catalan",
+    "nl": "dutch", "ar": "arabic", "sv": "swedish", "it": "italian", "id": "indonesian", "hi": "hindi",
+    "fi": "finnish", "vi": "vietnamese", "he": "hebrew", "uk": "ukrainian", "el": "greek", "ms": "malay",
+    "cs": "czech", "ro": "romanian", "da": "danish", "hu": "hungarian", "ta": "tamil", "no": "norwegian",
+    "th": "thai", "ur": "urdu", "hr": "croatian", "bg": "bulgarian", "lt": "lithuanian", "la": "latin",
+    "mi": "maori", "ml": "malayalam", "cy": "welsh", "sk": "slovak", "te": "telugu", "fa": "persian",
+    "lv": "latvian", "bn": "bengali", "sr": "serbian", "az": "azerbaijani", "sl": "slovenian", "kn": "kannada",
+    "et": "estonian", "mk": "macedonian", "br": "breton", "eu": "basque", "is": "icelandic", "hy": "armenian",
+    "ne": "nepali", "mn": "mongolian", "bs": "bosnian", "kk": "kazakh", "sq": "albanian", "sw": "swahili",
+    "gl": "galician", "mr": "marathi", "pa": "punjabi", "si": "sinhala", "km": "khmer", "sn": "shona",
+    "yo": "yoruba", "so": "somali", "af": "afrikaans", "oc": "occitan", "ka": "georgian", "be": "belarusian",
+    "tg": "tajik", "sd": "sindhi", "gu": "gujarati", "am": "amharic", "yi": "yiddish", "lo": "lao",
+    "uz": "uzbek", "fo": "faroese", "ht": "haitian creole", "ps": "pashto", "tk": "turkmen", "nn": "nynorsk",
+    "mt": "maltese", "sa": "sanskrit", "lb": "luxembourgish", "my": "myanmar", "bo": "tibetan", "tl": "tagalog",
+    "mg": "malagasy", "as": "assamese", "tt": "tatar", "haw": "hawaiian", "ln": "lingala", "ha": "hausa",
+    "ba": "bashkir", "jw": "javanese", "su": "sundanese", "yue": "cantonese",
+}
+_WHISPER_CODES = {name: code for code, name in WHISPER_LANGUAGES.items()}
+#: What each request sends beside the audio and the language, so the decode is whisper-cli's for verb_transcribe's
+#: argv (``-m -f -l -t -ojf -osrt -ovtt -of``) at the pinned tag, field for field (examples/cli/cli.cpp against
+#: examples/server/server.cpp, v1.9.5). The server's own defaults differ in three: greedy best-of-2 where the CLI runs a
+#: 5-beam search with best-of 5, a 60-character segment wrap when max_len is 0 (the CLI wraps nothing; -1 turns the
+#: wrap off, since whisper_full wraps only when max_len > 0), and an extra language-detection pass it adds to
+#: verbose_json. Token timestamps are on, as -ojf turns them on. Every other field is the same in both programs:
+#: temperature 0 with 0.2 fallback steps, entropy 2.4, logprob -1, no-speech 0.6, word threshold 0.01, no context
+#: carried between windows (whisper_full_default_params, which the server also forces on), no prompt, no VAD.
+WHISPER_FIELDS = {"response_format": "verbose_json", "token_timestamps": "true", "max_len": "-1", "beam_size": "5",
+                  "best_of": "5", "temperature": "0.0", "temperature_inc": "0.2", "no_language_probabilities": "true"}
+
+
+def _parent_death_signal() -> Callable[[], None] | None:
+    """What the server's child runs before exec, made here before the fork: on Linux the child then gets SIGTERM when
+    this process dies, a killed session's included. None where there is no prctl."""
+    try:
+        import ctypes  # noqa: PLC0415
+        import signal  # noqa: PLC0415
+
+        prctl = ctypes.CDLL("libc.so.6", use_errno=True).prctl
+    except (OSError, AttributeError):
+        return None
+    return lambda: prctl(1, signal.SIGTERM)   # PR_SET_PDEATHSIG
+
+
+def _free_port() -> int:
+    import socket  # noqa: PLC0415
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
+def _float32_g6(value: Any) -> float | None:
+    """A probability as whisper-cli prints it into ``-ojf``: the token's float, written by ``std::ostream`` at its
+    default six significant digits, read back. The server sends the same float in full; None for one it cannot be."""
+    import struct  # noqa: PLC0415
+
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    try:
+        single = struct.unpack("<f", struct.pack("<f", float(value)))[0]
+    except (OverflowError, struct.error):
+        return None
+    return float("%.6g" % single)
+
+
+def _centiseconds(seconds: Any) -> int | None:
+    """whisper.cpp's integer time (10 ms units) back from the server's ``t * 0.01`` seconds."""
+    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not math.isfinite(seconds):
+        return None
+    return round(seconds * 100)
+
+
+def _cli_text(value: Any) -> bool:
+    """A string whisper-cli would also have written as readable JSON: no control character (it escapes only quotes
+    and backslashes, so one makes its file unreadable) and no replacement character (the server's stand-in for bytes
+    that are not UTF-8, which make the CLI's file unreadable)."""
+    return isinstance(value, str) and "\ufffd" not in value and not any(ord(c) < 0x20 for c in value)
+
+
+def _cli_timestamp(t: int, comma: bool = False) -> str:
+    """whisper.cpp's ``to_timestamp`` (examples/common-whisper.cpp): HH:MM:SS.mmm, with a comma for SRT."""
+    msec = t * 10
+    hr, msec = divmod(msec, 3_600_000)
+    minute, msec = divmod(msec, 60_000)
+    sec, msec = divmod(msec, 1000)
+    return "%02d:%02d:%02d%s%03d" % (hr, minute, sec, "," if comma else ".", msec)
+
+
+def served_files(answer: Any) -> tuple[dict, str, str] | None:
+    """whisper-server's verbose_json made into what whisper-cli writes for the same decode: the ``-ojf`` document as
+    ``verb_transcribe`` reads it (``result.language``, each segment's ``text`` and its tokens' ``text``, ``offsets`` and
+    ``p``) and the exact SRT and VTT text. None when any part of the answer is not something the CLI would have
+    written the same way; the caller then runs whisper-cli.
+
+    The two programs print one decode differently, and each difference is undone here: the server leaves out the
+    special tokens (``[_BEG_]``, ``[_TT_n]``: ids from end-of-text up, every one named ``[_…]``), which
+    ``whisper_words`` drops from the CLI's list by that name; it gives times as ``t * 0.01`` seconds where the CLI
+    writes ``offsets`` as ``t * 10`` ms, and only when both ends are known; probabilities in full where the CLI prints
+    six significant digits; and the language's full name where the CLI writes its code. Both merge a character split
+    across tokens into the first token, with that token's probability and start and the last end."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("segments"), list):
+        return None
+    code = _WHISPER_CODES.get(answer.get("language")) if isinstance(answer.get("language"), str) else None
+    if code is None:
+        return None
+    segments, srt, vtt = [], [], ["WEBVTT\n\n"]
+    for i, segment in enumerate(answer["segments"]):
+        if not isinstance(segment, dict) or not _cli_text(segment.get("text")):
+            return None
+        t0, t1 = _centiseconds(segment.get("start")), _centiseconds(segment.get("end"))
+        if t0 is None or t1 is None or t0 < 0 or t1 < 0:
+            return None
+        tokens = []
+        for word in segment.get("words") or []:
+            if not isinstance(word, dict) or not _cli_text(word.get("word")):
+                return None
+            p, w0, w1 = _float32_g6(word.get("probability")), _centiseconds(word.get("start")), _centiseconds(word.get("end"))
+            if p is None or w0 is None or w1 is None:
+                return None
+            token: dict[str, Any] = {"text": word["word"], "p": p}
+            if w0 > -1 and w1 > -1:
+                token["offsets"] = {"from": w0 * 10, "to": w1 * 10}
+            tokens.append(token)
+        segments.append({"offsets": {"from": t0 * 10, "to": t1 * 10}, "text": segment["text"], "tokens": tokens})
+        srt.append(f"{i + 1}\n{_cli_timestamp(t0, True)} --> {_cli_timestamp(t1, True)}\n{segment['text']}\n\n")
+        vtt.append(f"{_cli_timestamp(t0)} --> {_cli_timestamp(t1)}\n{segment['text']}\n\n")
+    return {"result": {"language": code}, "transcription": segments}, "".join(srt), "".join(vtt)
+
+
+class WhisperServer:
+    """One whisper-server on the loopback with the model loaded, started once by a session's ``PRELOAD`` and asked
+    once per call. It runs the same whisper.cpp build as whisper-cli (both targets of one build, render_cpu.sh) with
+    the same model and thread count, and each request names ``WHISPER_FIELDS``."""
+
+    START_S = 300
+
+    def __init__(self, proc: subprocess.Popen, port: int) -> None:
+        self.proc, self.port = proc, port
+        import urllib.request  # noqa: PLC0415
+
+        self._urllib = urllib.request
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # the loopback, never a proxy
+
+    @classmethod
+    def start(cls) -> "WhisperServer":
+        import urllib.error  # noqa: PLC0415
+
+        last = "it did not start"
+        for _ in range(3):   # a port taken between the probe and the bind: another port
+            port = _free_port()
+            argv = [WHISPER_SERVER, "-m", _whisper_model(), "-t", _whisper_threads(), "-bs", "5", "-bo", "5", "-nlp",
+                    "--host", "127.0.0.1", "--port", str(port)]
+            print("$ " + " ".join(argv), flush=True)
+            proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, preexec_fn=_parent_death_signal())
+            server = cls(proc, port)
+            deadline = time.monotonic() + cls.START_S
+            while time.monotonic() < deadline and proc.poll() is None:
+                try:
+                    with server.opener.open(f"http://127.0.0.1:{port}/health", timeout=5) as answer:
+                        if answer.status == 200:
+                            return server
+                except urllib.error.HTTPError as error:   # 503 while the model loads
+                    last = f"health {error.code}"
+                except (urllib.error.URLError, OSError) as error:
+                    last = str(error)
+                time.sleep(0.1)
+            code = proc.poll()
+            last = f"exit {code}" if code is not None else f"not ready in {cls.START_S} s ({last})"
+            server.stop()
+        fail(f"whisper-server did not start: {last}")
+
+    def alive(self) -> bool:
+        return self.proc.poll() is None
+
+    def stop(self) -> None:
+        if self.alive():
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait()
+
+    def transcribe(self, wav: str, language: str, base: Path) -> str | None:
+        """Write ``base``.json, .srt and .vtt as whisper-cli writes them for ``wav`` and ``language`` and answer None;
+        or write no files and answer why whisper-cli must hear the call instead: the server did not answer, or
+        answered something the CLI would not have written the same way."""
+        if not self.alive():
+            return "whisper-server is not running"
+        if language != "auto" and language not in WHISPER_LANGUAGES and language not in _WHISPER_CODES:
+            return f"unknown language {language[:40]}"   # whisper-cli's own refusal, by running it
+        fields = {**WHISPER_FIELDS, "language": language}
+        audio = Path(wav).read_bytes()
+        boundary = "render-" + os.urandom(16).hex()
+        while boundary.encode() in audio:
+            boundary = "render-" + os.urandom(16).hex()
+        body = b"".join(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+                        for k, v in fields.items())
+        body += (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="audio.wav"\r\n'
+                 "Content-Type: audio/wav\r\n\r\n").encode() + audio + f"\r\n--{boundary}--\r\n".encode()
+        request = self._urllib.Request(f"http://127.0.0.1:{self.port}/inference", data=body, method="POST",
+                                       headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        print(f"$ POST whisper-server /inference ({len(audio)} bytes, language {language})", flush=True)
+        try:
+            with self.opener.open(request, timeout=3700) as answer:   # past the op's 3600 s wall: the call's wall rules
+                made = served_files(json.loads(answer.read()))
+        except (OSError, ValueError) as error:   # an HTTP error status, a lost connection or an unreadable answer
+            return f"whisper-server did not answer ({str(error)[:300]})"
+        if made is None:
+            return "whisper-server's answer holds what whisper-cli would write otherwise"
+        doc, srt, vtt = made
+        write_new(base.with_suffix(".json"), json.dumps(doc))
+        write_new(base.with_suffix(".srt"), srt.encode("utf-8"))
+        write_new(base.with_suffix(".vtt"), vtt.encode("utf-8"))
+        return None
+
+
+def whisper_server() -> WhisperServer | None:
+    """A transcribe session's warm state: one whisper-server, kept for the life of the process. An image baked before
+    whisper-server was built has none: the session then keeps only the machine, and each call runs whisper-cli."""
+    if not os.access(WHISPER_SERVER, os.X_OK):
+        print(f"no {WHISPER_SERVER} in this image: each call runs whisper-cli", file=sys.stderr, flush=True)
+        return None
+    server = loaded(WHISPER_SERVED, WhisperServer.start)
+    import atexit  # noqa: PLC0415
+
+    atexit.register(server.stop)
+    return server
+
+
+#: The Runtime's report print flags: headless, no GPU, no header or footer, 15 s of virtual time, and every request
+#: but the page's own (``serve_page``, on the loopback address, which Chrome never sends to a proxy) sent to a proxy
+#: that does not exist, so the page loads only the worker's own files: every image, font and stylesheet it loads is an
+#: input beside it, read over the page's own http address, and its scripts read no ``file:`` address.
+PDF_FLAGS = ("--headless", "--disable-gpu", "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",
+             "--virtual-time-budget=15000", "--proxy-server=http://127.0.0.1:9")
+#: Chrome's own sandbox needs kernel features a container does not give its processes, so in a render image (and only
+#: there: ``in_image``) Chrome runs without it; on a native host it keeps its sandbox.
+IMAGE_CHROME_FLAGS = ("--no-sandbox",)
+
+
+def in_image() -> bool:
+    """Whether this op runs in a render image: its ``IMAGE.json`` is there and names no native ``tools`` (a native
+    host's record always does, ``toolchain``)."""
+    record = _record()
+    return isinstance(record, Mapping) and not isinstance(record.get("tools"), Mapping)
+
+
+def pdf_flags() -> tuple[str, ...]:
+    """``PDF_FLAGS``, and ``IMAGE_CHROME_FLAGS`` in a render image or where the driver already contained the op (it
+    names that in ``RENDER_OP_CONTAINED``: a container or a dropped user leaves Chrome no sandbox of its own)."""
+    return (*PDF_FLAGS, *(IMAGE_CHROME_FLAGS if in_image() or os.environ.get("RENDER_OP_CONTAINED") == "1" else ()))
+
+
+def serve_page(root: Path) -> Any:
+    """``root`` served read-only on ``http://127.0.0.1:<free port>/`` from a thread for one print (the server's
+    ``shutdown`` ends it): the page's own folder as one http origin, so its fonts, modules and fetches of files beside
+    it load without any ``file:`` access. A path that leaves ``root`` (through a link) is not found."""
+    import functools  # noqa: PLC0415
+    import http.server  # noqa: PLC0415
+    import threading  # noqa: PLC0415
+
+    real = root.resolve()
+
+    class Page(http.server.SimpleHTTPRequestHandler):
+        def send_head(self) -> Any:
+            try:
+                Path(self.translate_path(self.path)).resolve().relative_to(real)
+            except (OSError, ValueError):
+                self.send_error(404)
+                return None
+            return super().send_head()
+
+        def log_message(self, *_args: Any) -> None:
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Page, directory=str(real)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def verb_pdf(spec: Mapping[str, Any]) -> None:
+    """The page printed to ``out/page.pdf`` by the image's Chrome, headless, from the worker's own files only: the
+    working folder served on the loopback address (``serve_page``) and the page opened there."""
+    import urllib.parse  # noqa: PLC0415
+
+    page = Path(spec["params"]["page"]).resolve()
+    copy_vendor(page.parent)
+    chrome = os.environ.get("CHROME") or "chrome-headless-shell"
+    out = (OUT / "page.pdf").resolve()
+    root = Path.cwd().resolve()
+    if not page.is_relative_to(root):
+        root = page.parent
+    server = serve_page(root)
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/{urllib.parse.quote(page.relative_to(root).as_posix())}"
+        run([chrome, *pdf_flags(), f"--user-data-dir={Path('.chrome').resolve()}", f"--print-to-pdf={out}", url])
+    finally:
+        server.shutdown()
+        server.server_close()
+    if not out.is_file() or out.read_bytes()[:5] != b"%PDF-":
+        fail("Chrome printed no PDF: out/page.pdf is missing or not a PDF")
+
+
+# -- image and vector -------------------------------------------------------------------------------------------
+
+#: The libvips save options a quality sets, per format.
+VIPS_QUALITY = {"jpeg": "Q", "webp": "Q", "avif": "Q"}
+VIPS_SUFFIX = {"png": "png", "jpeg": "jpg", "webp": "webp", "avif": "avif", "tiff": "tif", "gif": "gif"}
+
+
+def vips_argv(p: Mapping[str, Any], target: str | None = None) -> list[str]:
+    """``vips copy`` for a plain conversion, ``vipsthumbnail`` when a size is asked for (absolute output, which
+    vipsthumbnail otherwise writes beside its input). ``target`` replaces the call's output (a blur's staged copy)."""
+    if target is None:
+        target = vips_target(p)
+    width, height = p.get("width"), p.get("height")
+    if width is None and height is None:
+        return [VIPS, "copy", p["image"], target]
+    size = f"{width or ''}x{height or ''}"
+    fit = p.get("fit", "contain")
+    argv = [VIPSTHUMBNAIL, p["image"], "--size", size + ("!" if fit == "fill" else "")]
+    if fit == "cover":
+        argv += ["--smartcrop", "attention"]
+    return argv + ["-o", target]
+
+
+def vips_target(p: Mapping[str, Any]) -> str:
+    """The call's one output, absolute, with the save options its quality sets."""
+    fmt = p["format"]
+    options = f"[{VIPS_QUALITY[fmt]}={p['quality']}]" if p.get("quality") is not None and fmt in VIPS_QUALITY else ""
+    return str((OUT / f"image.{VIPS_SUFFIX[fmt]}").resolve()) + options
+
+
+def verb_convert(spec: Mapping[str, Any]) -> None:
+    """Convert and resample; with ``blur_sigma`` the resampled picture is staged in libvips' own format and
+    ``vips gaussblur`` (a Gaussian of that sigma, in output pixels) writes the one output."""
+    p = spec["params"]
+    if p.get("quality") is not None and p["format"] not in VIPS_QUALITY:
+        fail(f"quality applies to jpeg, webp and avif, not {p['format']}")
+    if p.get("blur_sigma") is None:
+        run(vips_argv(p))
+        return
+    staged = Path(".convert")
+    staged.mkdir(exist_ok=True)
+    copy = str((staged / "image.v").resolve())
+    run(vips_argv(p, copy))
+    run([VIPS, "gaussblur", copy, vips_target(p), jsfloat(p["blur_sigma"])])
+
+
+def verb_trace(spec: Mapping[str, Any]) -> None:
+    import vtracer  # noqa: PLC0415 - the gfx interpreter's
+
+    p = spec["params"]
+    keys = ("colormode", "mode", "filter_speckle", "color_precision", "layer_difference", "corner_threshold",
+            "length_threshold", "splice_threshold", "path_precision")
+    vtracer.convert_image_to_svg_py(p["image"], str(OUT / "trace.svg"), hierarchical="stacked",
+                                    **{k: p[k] for k in keys if p.get(k) is not None})
+
+
+def verb_cutout(spec: Mapping[str, Any]) -> None:
+    from PIL import Image, ImageChops, ImageFilter, ImageOps  # noqa: PLC0415 - the gfx interpreter's
+
+    p = spec["params"]
+    image = Image.open(p["image"]).convert("RGBA")
+    mask = Image.open(p["mask"]).convert("L")
+    if mask.size != image.size:
+        mask = mask.resize(image.size, Image.Resampling.LANCZOS)
+    if p.get("invert"):
+        mask = ImageOps.invert(mask)
+    if p.get("feather"):
+        mask = mask.filter(ImageFilter.GaussianBlur(float(p["feather"])))
+    image.putalpha(ImageChops.multiply(image.getchannel("A"), mask))
+    image.save(OUT / "cutout.png")
+
+
+# -- frames -----------------------------------------------------------------------------------------------------
+
+def duration_s(path: str) -> float:
+    text = capture_output([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "json", path])
+    try:
+        value = float(json.loads(text)["format"]["duration"])
+    except (KeyError, TypeError, ValueError):
+        fail(f"{path} has no readable duration")
+    if not math.isfinite(value) or value <= 0:
+        fail(f"{path} has no duration")
+    return value
+
+
+def frame_times(duration: float, count: int, start: float = 0.0, span: float | None = None) -> list[float]:
+    """``count`` times spread evenly over ``[start, start + span)``, each in the middle of its share."""
+    end = duration if span is None else min(duration, start + span)
+    if end <= start:
+        fail(f"the window starting at {start} s is past the video's {duration} s")
+    step = (end - start) / count
+    return [round(start + (k + 0.5) * step, 3) for k in range(count)]
+
+
+def frame_shown_at(source: str, at: float, scale: list[str], quality: list[str], target: Path) -> None:
+    """The picture on screen at ``at`` when no frame starts at or after it: the last frame, which began before ``at``
+    and lasts past it. An exact seek drops every frame that starts before its time, so a time inside the last frame's
+    span (0.5 s of a one-frame 1 fps capture, whose file lasts 1 s) read nothing (doors run 2, 11-21). Decoding from
+    the keyframe at or before ``at`` to the end and keeping the last picture (``-update 1``) writes that frame."""
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-noaccurate_seek", "-ss", jsfloat(at),
+         "-i", source, "-map", "0:v:0", *(["-vf", scale[0]] if scale else []), *quality, "-update", "1", str(target)])
+
+
+def verb_frames(spec: Mapping[str, Any]) -> None:
+    p = spec["params"]
+    source, ext = spec["source"], "jpg" if p.get("format") == "jpeg" else "png"
+    room = spec["room"] - (1 if p.get("sheet") else 0)
+    scale = [f"scale={p['width']}:-2"] if p.get("width") else []
+    quality = ["-q:v", "2"] if ext == "jpg" else []
+    if p.get("count") is not None or p.get("times") is not None:
+        wanted = int(p["count"]) if p.get("count") is not None else len(p["times"])
+        if wanted > room:
+            fail(f"{wanted} frames do not fit the call's {room} output slots")
+        duration = duration_s(source)
+        if p.get("times") is not None:
+            times = [float(at) for at in p["times"]]
+            if late := [at for at in times if at >= duration]:
+                fail(f"the time {jsfloat(late[0])} s is past the video's {duration} s")
+        else:
+            times = frame_times(duration, wanted, float(p.get("start", 0)), p.get("duration"))
+        for k, at in enumerate(times, start=1):
+            target = OUT / f"frame_{k:04d}.{ext}"
+            run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-ss", jsfloat(at), "-i", source,
+                 "-frames:v", "1", *(["-vf", scale[0]] if scale else []), *quality, str(target)])
+            if not target.is_file():
+                frame_shown_at(source, at, scale, quality, target)
+    else:
+        window = [*(["-ss", jsfloat(p["start"])] if p.get("start") is not None else [])]
+        limit = [*(["-t", jsfloat(p["duration"])] if p.get("duration") is not None else [])]
+        run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", *window, "-i", source, *limit,
+             "-vf", ",".join([f"fps=1/{jsfloat(p['every_s'])}", *scale]), "-frames:v", str(room), *quality,
+             str(OUT / f"frame_%04d.{ext}")])
+    frames = sorted(OUT.glob(f"frame_*.{ext}"))
+    if not frames:
+        fail("no frame was read from the video")
+    if p.get("sheet"):
+        columns = int(p.get("columns", min(6, len(frames))))
+        rows = -(-len(frames) // columns)
+        run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-framerate", "1", "-i",
+             str(OUT / f"frame_%04d.{ext}"), "-vf", f"tile={columns}x{rows}:padding=4:margin=4", "-frames:v", "1",
+             *quality, str(OUT / f"sheet.{ext}")])
+
+
+# -- media.evidence ---------------------------------------------------------------------------------------------
+
+def media_measure():
+    """``media_measure.py`` beside this file, loaded by path: ``-I`` keeps this file's folder off ``sys.path``."""
+    import importlib.util  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location("media_measure", Path(__file__).with_name("media_measure.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def media_verify():
+    """``media_verify.py`` beside this file, loaded by path: it decides the verdict and reads no file itself."""
+    import importlib.util  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location("media_verify", Path(__file__).with_name("media_verify.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def evidence_probe(source: str) -> tuple[dict, float, list[str]]:
+    """ffprobe's format and streams, the duration, and the stream types in order."""
+    doc = json.loads(capture_output([FFPROBE, "-v", "error", "-show_format", "-show_streams", "-of", "json", source]))
+    try:
+        duration = float(doc["format"]["duration"])
+    except (KeyError, TypeError, ValueError):
+        fail("MEDIA_SOURCE_DURATION_REQUIRED: the source has no readable duration")
+    if not math.isfinite(duration) or duration <= 0:
+        fail("MEDIA_SOURCE_DURATION_REQUIRED: the source has no duration")
+    return doc, duration, [str(s.get("codec_type")) for s in doc.get("streams") or []]
+
+
+def evidence_window(p: Mapping[str, Any], duration: float) -> tuple[float, float]:
+    """The window the call reads, checked against the source: the Runtime's MEDIA_TIME_INVALID rules."""
+    start = float(p.get("start", 0))
+    if p.get("end") is not None and float(p["end"]) > duration + 0.05:
+        fail(f"MEDIA_TIME_INVALID: the window ends at {p['end']} s, past the source's {duration} s")
+    end = min(float(p["end"]), duration) if p.get("end") is not None else duration
+    if start >= end:
+        fail(f"MEDIA_TIME_INVALID: the window starts at {start} s, at or past its end {end} s")
+    if p.get("max_seconds") is not None and end - start > float(p["max_seconds"]):
+        fail(f"WINDOW_TOO_LONG: the window is {round(end - start, 3)} s, past params.max_seconds {p['max_seconds']}")
+    for left, right in p.get("dense") or ():
+        if right > end - start:
+            fail(f"MEDIA_TIME_INVALID: the dense window [{left}, {right}] ends past the window's {round(end - start, 6)} s")
+    return start, end
+
+
+def evidence_frames(mm, p: Mapping[str, Any], source: str, start: float, end: float) -> tuple[dict, dict]:
+    """One decode of the window's pictures; returns the cuts and measure documents and writes ``out/frames.tar``."""
+    import tarfile  # noqa: PLC0415
+
+    dense = [list(w) for w in p.get("dense") or ()]
+    mode = p.get("mode", "video")
+    if mode == "video" and mm.frame_budget(start, end, dense) > mm.MAX_FRAMES:
+        fail(f"MEDIA_FRAME_CAPACITY_EXCEEDED: the window holds more than {mm.MAX_FRAMES} frames")
+    graph, outputs, kinds = mm.video_recipe(start, end, dense) if mode == "video" else mm.dense_recipe(start, dense)
+    Path(mm.PRINT_DIR).mkdir(exist_ok=True)
+    for kind in kinds:
+        Path("frames", kind).mkdir(parents=True, exist_ok=True)
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-copyts", "-start_at_zero", "-i", source,
+         "-filter_complex", graph, *outputs])
+    prints = {name: Path(mm.PRINT_DIR, f"{name}.txt").read_text()
+              for name in (["video"] if mode == "video" else []) + kinds}
+    try:
+        groups = [(kind, mm.read_times(prints[kind]), sorted(Path("frames", kind).glob("*.png"))) for kind in kinds]
+        if mode == "video":
+            mm.read_times(prints["video"])
+    except ValueError as error:
+        fail(f"{error}: FFmpeg printed frame times the evidence cannot read")
+    fresh(OUT / "frames.tar")
+    with tarfile.open(OUT / "frames.tar", "w", format=tarfile.PAX_FORMAT) as tar:
+        def add(name: str, data: bytes) -> None:
+            info = tarfile.TarInfo(name)
+            info.size, info.mtime, info.mode, info.uid, info.gid = len(data), 0, 0o644, 0, 0
+            tar.addfile(info, io.BytesIO(data))
+
+        try:
+            measured = mm.measure_frames(groups, add)
+        except ValueError as error:
+            fail(str(error))
+    times = {kind: group[1] for kind, group in zip(kinds, groups)}
+    cuts = {"schema": "render.media_evidence.cuts.v1", "mode": mode,
+            "window": {"start_seconds": start, "end_seconds": end}, "dense": dense,
+            "scene_threshold": mm.SCENE_THRESHOLD, "regular_rate": mm.REGULAR_RATE, "dense_rate": mm.DENSE_RATE,
+            "prints": {name: text for name, text in prints.items() if name != "measure"},
+            **({"scene_seconds": times["scene"], "regular_seconds": times["regular"]} if mode == "video" else {})}
+    measure = {"schema": "render.media_evidence.measure.v1", "jpeg_quality": mm.JPEG_QUALITY,
+               "frame_max_side": mm.FRAME_MAX_SIDE, "thumb_width": mm.GRAY_THUMB_WIDTH, **measured}
+    if mode == "video":
+        measure["pairs_print"] = Path(mm.PRINT_DIR, "measure.txt").read_text()
+    return cuts, measure
+
+
+def evidence_audio(mm, p: Mapping[str, Any], source: str, start: float, end: float, streams: list[str],
+                   room: int) -> dict:
+    """The window's first audio stream as canonical WAV windows in ``out/audio/``, or why there is none."""
+    folder = OUT / "audio"
+    folder.mkdir(exist_ok=True)
+    if "audio" not in streams:
+        return {"schema": "render.media_evidence.audio.v1", "status": "absent",
+                "reason": "the source has no audio stream", "streams": streams}
+    Path(mm.PRINT_DIR).mkdir(exist_ok=True)
+    Path(".evidence").mkdir(exist_ok=True)
+    whole = Path(".evidence/audio.wav")
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-copyts", "-start_at_zero", "-i", source,
+         "-filter_complex", mm.audio_recipe(start, end), "-map", "[window0]", "-map_metadata", "-1",
+         "-c:a", "pcm_s16le", "-f", "wav", str(whole)])
+    samples = int(p.get("audio_window_samples", mm.AUDIO_WINDOW_SAMPLES))
+    try:
+        windows = mm.split_audio(whole, folder, samples)
+    except ValueError as error:
+        fail(str(error))
+    if len(windows) > min(mm.MAX_AUDIO_WINDOWS, room):
+        fail(f"MEDIA_FILE_TOO_LARGE: {len(windows)} audio windows do not fit the call's {room} audio slots")
+    whole.unlink()
+    return {"schema": "render.media_evidence.audio.v1", "status": "measured", "sample_rate": mm.AUDIO_RATE,
+            "channels": 1, "sample_width": 2, "total_samples": sum(w["end_sample"] - w["start_sample"] for w in windows),
+            "print": Path(mm.PRINT_DIR, "audio.txt").read_text(), "windows": windows}
+
+
+def verb_evidence(spec: Mapping[str, Any]) -> None:
+    """``media.evidence``: probe, then the pictures (modes video and dense) and the sound (modes video and audio)."""
+    mm = media_measure()
+    p, source = spec["params"], spec["source"]
+    mode = p.get("mode", "video")
+    doc, duration, streams = evidence_probe(source)
+    start, end = evidence_window(p, duration)
+    write = lambda name, value: write_new(OUT / name, mm.dumps(value))  # noqa: E731
+    write("probe.json", {"schema": "render.media_evidence.probe.v1", "ffprobe": doc, "duration_seconds": duration,
+                         "video": "video" in streams, "audio": "audio" in streams})
+    if mode != "audio":
+        if "video" not in streams:
+            fail("SOURCE_VIDEO_REQUIRED: the source has no video stream")
+        cuts, measure = evidence_frames(mm, p, source, start, end)
+        write("cuts.json", cuts)
+        write("measure.json", measure)
+    if mode != "dense":
+        audio = evidence_audio(mm, p, source, start, end, streams, spec["room"] - len(outputs()) - 1)
+        write("audio/audio.json", audio)
+    check_room(spec["room"])
+
+
+# -- media.concat -----------------------------------------------------------------------------------------------
+
+#: The face every caption is drawn in (fonts-dejavu-core), and each text's size and place on the picture: the caption
+#: low, above the platform's own furniture, and the call to action below it, last and largest.
+CAPTION_FONT = TOOLS.get("caption-font")
+CAPTION_TEXT = (("caption", 54, "h-text_h-260"), ("cta", 64, "h-text_h-140"))
+CONCAT_AUDIO = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
+#: An image without libx264 writes the cut as VP9 and Opus in WebM; Opus runs at 48 kHz, so the audio is made 48 kHz.
+CONCAT_AUDIO_OPUS = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
+#: VP9's CRF when the call names none (``ops_media.DEFAULT_CRF``); a named crf is the encoder's own scale.
+CONCAT_VP9_CRF = 32
+
+
+def stream_facts(source: str) -> tuple[float, list[str]]:
+    doc = json.loads(capture_output([FFPROBE, "-v", "error", "-show_format", "-show_streams", "-of", "json", source]))
+    try:
+        duration = float(doc["format"]["duration"])
+    except (KeyError, TypeError, ValueError):
+        duration = math.nan
+    return duration, [str(s.get("codec_type")) for s in doc.get("streams") or []]
+
+
+def drawtext(index: int, key: str, text: str, size: int, y: str) -> str:
+    """One text drawn from a file the runner writes, so no character of it reaches FFmpeg's three parsers;
+    ``expansion=none`` keeps a percent sign data and a line feed starts a new line."""
+    folder = Path(".concat")
+    folder.mkdir(exist_ok=True)
+    path = folder / f"{index:02d}-{key}.txt"
+    write_new(path, text)
+    return (f"drawtext=fontfile={CAPTION_FONT}:expansion=none:textfile={path.as_posix()}:fontcolor=white:"
+            f"fontsize={size}:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y={y}")
+
+
+def verb_concat(spec: Mapping[str, Any]) -> None:
+    """``media.concat``: each clip trimmed inside the graph, scaled only down and padded to the frame, its texts drawn,
+    its audio made one layout (silence for a clip with none), then joined and encoded with x264 at ``crf``: on an image
+    without libx264, VP9 at ``crf`` (default 32) and Opus at 48 kHz into ``out/output.webm``."""
+    p = spec["params"]
+    c = carries()
+    x264 = has_x264(c)
+    layout, rate = (CONCAT_AUDIO, 44100) if x264 else (CONCAT_AUDIO_OPUS, 48000)
+    width, height = int(p.get("width", 1080)), int(p.get("height", 1920))
+    facts = {clip["input"]: stream_facts(clip["input"]) for clip in p["clips"]}
+    video, audio = [], []
+    for index, clip in enumerate(p["clips"]):
+        begin = max(0.0, float(clip.get("in_s") or 0.0))
+        length = float(clip["out_s"]) - begin if clip.get("out_s") is not None else 0.0
+        duration, streams = facts[clip["input"]]
+        if "video" not in streams:
+            fail(f"clip {index} ({clip['input']}) has no video stream")
+        cut = f"trim=start={begin:.3f}" + (f":duration={length:.3f}" if length > 0 else "")
+        keep = f"atrim=start={begin:.3f}" + (f":duration={length:.3f}" if length > 0 else "")
+        texts = [drawtext(index, key, str(clip[key]).strip(), size, y) for key, size, y in CAPTION_TEXT
+                 if str(clip.get(key) or "").strip()]
+        video.append(f"[{index}:v]{cut},setpts=PTS-STARTPTS,"
+                     f"scale=w='min({width},iw)':h='min({height},ih)':force_original_aspect_ratio=decrease,"
+                     f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
+                     + (f",fps={jsfloat(p['fps']).removesuffix('.0')}" if p.get("fps") is not None else "")
+                     + "".join("," + t for t in texts) + f"[v{index}]")
+        if "audio" in streams:
+            audio.append(f"[{index}:a]{keep},asetpts=PTS-STARTPTS,{layout}[a{index}]")
+        else:
+            silent = length if length > 0 else duration - begin
+            if not math.isfinite(silent) or silent <= 0:
+                fail(f"clip {index} ({clip['input']}) has no audio and no readable length to fill with silence")
+            audio.append(f"anullsrc=r={rate}:cl=stereo,atrim=duration={silent:.3f},{layout}[a{index}]")
+    count = len(p["clips"])
+    labels = "".join(f"[v{i}][a{i}]" for i in range(count))
+    graph = ";".join(video) + ";" + ";".join(audio) + ";" + labels + f"concat=n={count}:v=1:a=1[outv][outa]"
+    inputs = [arg for clip in p["clips"] for arg in ("-i", clip["input"])]
+    if x264:
+        NOTES["video_encoder"] = "libx264"
+        run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
+             "-map", "[outv]", "-map", "[outa]", "-c:v", "libx264", "-preset", "medium", "-crf", str(int(p.get("crf", 18))),
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", "-ar", "44100",
+             "out/output.mp4"])
+        return
+    NOTES["video_encoder"] = encoder_for("vp9", c)
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph,
+         "-map", "[outv]", "-map", "[outa]", "-c:v", "libvpx-vp9", "-deadline", "good", "-cpu-used", "2", "-row-mt", "1",
+         "-crf", str(int(p.get("crf", CONCAT_VP9_CRF))), "-b:v", "0", "-pix_fmt", "yuv420p", "-c:a", "libopus",
+         "-b:a", "96k", "-ar", "48000", "out/output.webm"])
+
+
+# -- ML ---------------------------------------------------------------------------------------------------------
+
+def offline_torch():
+    """PyTorch on every core, the Hugging Face libraries offline, their caches in the worker's temp folder."""
+    cache = Path(os.environ.get("TMPDIR", "/tmp")) / "hf"
+    os.environ.update({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HOME": str(cache),
+                       "TOKENIZERS_PARALLELISM": "false"})
+    import torch  # noqa: PLC0415 - the ml interpreter's
+
+    torch.set_num_threads(os.cpu_count() or 4)
+    return torch
+
+
+#: The models this process has loaded, by name: kept for the life of the process (``serve``'s whole session).
+LOADED: dict[str, Any] = {}
+#: What the current call's verb says about how it ran (``verb_transcribe``: which program heard it), emptied before
+#: each session request and sent back as its answer's ``notes``; it never changes an output.
+NOTES: dict[str, Any] = {}
+
+
+def loaded(name: str, load: Callable[[], Any]) -> Any:
+    """The model ``name``, loaded once per process."""
+    if name not in LOADED:
+        LOADED[name] = load()
+    return LOADED[name]
+
+
+def rembg_session(model: str) -> Any:
+    os.environ["U2NET_HOME"] = str(REMBG_HOME)
+    os.environ["OMP_NUM_THREADS"] = str(os.cpu_count() or 4)
+
+    def load() -> Any:
+        import onnxruntime as ort  # noqa: PLC0415 - the ml interpreter's
+        from rembg import new_session  # noqa: PLC0415 - the ml interpreter's
+
+        # Without the arena and memory patterns ONNX Runtime frees between nodes: full BiRefNet at 1024 px peaked
+        # at 7.8 GiB with them and was killed on the XL worker (bake 11-12).
+        opts = ort.SessionOptions()
+        opts.enable_cpu_mem_arena = False
+        opts.enable_mem_pattern = False
+        return new_session(model, sess_opts=opts, providers=["CPUExecutionProvider"])
+
+    return loaded(f"rembg:{model}", load)
+
+
+def torch_device() -> str:
+    """The GPU when this machine has one and this interpreter's PyTorch can use it, else the CPU."""
+    return "cuda" if offline_torch().cuda.is_available() else "cpu"
+
+
+def dino() -> tuple[Any, Any]:
+    """Grounding DINO tiny: ``(processor, model)``."""
+    offline_torch()
+
+    def load() -> tuple[Any, Any]:
+        from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor  # noqa: PLC0415
+
+        model = AutoModelForZeroShotObjectDetection.from_pretrained(DINO_DIR).eval()
+        return AutoProcessor.from_pretrained(DINO_DIR), model
+
+    return loaded("grounding-dino-tiny", load)
+
+
+def sam_image() -> tuple[Any, Any]:
+    """SAM 2.1 small for images: ``(processor, model)``."""
+    offline_torch()
+
+    def load() -> tuple[Any, Any]:
+        from transformers import Sam2Model, Sam2Processor  # noqa: PLC0415
+
+        return Sam2Processor.from_pretrained(SAM_DIR), Sam2Model.from_pretrained(SAM_DIR).eval()
+
+    return loaded("sam2.1-small", load)
+
+
+def sam_video() -> tuple[Any, Any]:
+    """SAM 2.1 small for video: ``(processor, model)``."""
+    offline_torch()
+
+    def load() -> tuple[Any, Any]:
+        from transformers import Sam2VideoModel, Sam2VideoProcessor  # noqa: PLC0415
+
+        return Sam2VideoProcessor.from_pretrained(SAM_DIR), Sam2VideoModel.from_pretrained(SAM_DIR).to(torch_device()).eval()
+
+    return loaded("sam2.1-small-video", load)
+
+
+def verb_rembg(spec: Mapping[str, Any]) -> None:
+    from PIL import Image  # noqa: PLC0415
+    from rembg import remove  # noqa: PLC0415 - the ml interpreter's
+
+    p = spec["params"]
+    session = rembg_session(p.get("model", "birefnet-general"))
+    cutout = remove(Image.open(p["image"]).convert("RGB"), session=session, alpha_matting=bool(p.get("alpha_matting")),
+                    post_process_mask=True)
+    cutout.save(OUT / "cutout.png")
+    cutout.getchannel("A").save(OUT / "mask.png")
+
+
+def detect_boxes(image, labels: list[str], box_threshold: float, text_threshold: float) -> list[dict]:
+    """Grounding DINO tiny: ``[{label, score, box}]``, best first, boxes in pixels ``[x1, y1, x2, y2]``."""
+    torch = offline_torch()
+    processor, model = dino()
+    inputs = processor(images=image, text=[[label.strip() for label in labels]], return_tensors="pt")
+    with torch.inference_mode():
+        result = model(**inputs)
+    found = processor.post_process_grounded_object_detection(
+        result, inputs.input_ids, threshold=box_threshold, text_threshold=text_threshold,
+        target_sizes=[image.size[::-1]])[0]
+    rows = [{"label": str(label), "score": round(float(score), 4), "box": [round(float(v), 1) for v in box]}
+            for box, score, label in zip(found["boxes"], found["scores"], found["text_labels"])]
+    return sorted(rows, key=lambda row: -row["score"])
+
+
+def thresholds(p: Mapping[str, Any]) -> tuple[float, float]:
+    return float(p.get("box_threshold", 0.35)), float(p.get("text_threshold", 0.25))
+
+
+def verb_detect(spec: Mapping[str, Any]) -> None:
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+
+    p = spec["params"]
+    image = Image.open(p["image"]).convert("RGB")
+    rows = detect_boxes(image, p["labels"], *thresholds(p))
+    write_new(OUT / "detections.json", json.dumps({"image": p["image"], "size": list(image.size),
+                                                     "detections": rows}, indent=1))
+    draw = ImageDraw.Draw(image)
+    for row in rows:
+        draw.rectangle(row["box"], outline=(255, 64, 32), width=max(2, image.width // 400))
+        draw.text((row["box"][0] + 4, row["box"][1] + 4), f"{row['label']} {row['score']:.2f}", fill=(255, 64, 32))
+    image.save(OUT / "annotated.png")
+
+
+def prompt_objects(p: Mapping[str, Any], image, limit: int, scale: float = 1.0) -> list[dict]:
+    """The objects to segment: from ``labels`` through Grounding DINO, or from the prompts file, at most ``limit``.
+    Each is ``{label}`` with a ``box``, with ``points`` and ``point_labels``, or with both. The file's numbers are the
+    source's pixels; ``scale`` is ``image``'s size over the source's."""
+    if p.get("labels"):
+        found = detect_boxes(image, p["labels"], *thresholds(p))[:limit]
+        if not found:
+            fail("Grounding DINO found none of the labels: lower box_threshold or name the objects differently")
+        return [{"label": row["label"], "score": row["score"], "box": row["box"]} for row in found]
+    try:
+        objects = json.loads(Path(p["prompts"]).read_text())["objects"]
+    except (OSError, ValueError, KeyError, TypeError):
+        fail('the prompts file is {"objects": [{"box": [x1, y1, x2, y2]} or {"points": [[x, y]], "point_labels": [1]}]}')
+    def numbers(values: Any, count: int) -> bool:
+        return (isinstance(values, list) and len(values) == count
+                and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in values))
+
+    chosen = []
+    for k, obj in enumerate(objects[:limit]):
+        obj = obj if isinstance(obj, dict) else {}
+        box, points = obj.get("box"), obj.get("points")
+        if box is None and points is None:
+            fail(f"object {k + 1} has neither a box [x1, y1, x2, y2] nor points [[x, y], ...]")
+        one: dict = {"label": str(obj.get("label", f"object {k + 1}"))}
+        if box is not None:
+            if not numbers(box, 4):
+                fail(f"object {k + 1}: box is [x1, y1, x2, y2]")
+            one["box"] = [float(v) * scale for v in box]
+        if points is not None:
+            if not (isinstance(points, list) and points and all(numbers(pt, 2) for pt in points)):
+                fail(f"object {k + 1}: points is [[x, y], ...]")
+            marks = obj.get("point_labels", [1] * len(points))
+            if not (isinstance(marks, list) and len(marks) == len(points) and all(m in (0, 1) for m in marks)):
+                fail(f"object {k + 1}: point_labels lists 1 (keep) or 0 (exclude) for each point")
+            one.update(points=[[float(x) * scale, float(y) * scale] for x, y in points], point_labels=marks)
+        chosen.append(one)
+    if not chosen:
+        fail("the prompts file lists no object")
+    return chosen
+
+
+def sam_inputs(obj: Mapping[str, Any]) -> dict:
+    """One object's prompt in the SAM 2 processor's nesting: (image, object, point, xy) and (image, box, xyxy)."""
+    told: dict = {"input_boxes": [[obj["box"]]]} if "box" in obj else {}
+    if "points" in obj:
+        told.update(input_points=[[obj["points"]]], input_labels=[[obj["point_labels"]]])
+    return told
+
+
+def verb_segment(spec: Mapping[str, Any]) -> None:
+    from PIL import Image  # noqa: PLC0415
+
+    p = spec["params"]
+    image = Image.open(p["image"]).convert("RGB")
+    objects = prompt_objects(p, image, int(p.get("max_objects", 8)))
+    torch = offline_torch()
+    processor, model = sam_image()
+    rgba = image.convert("RGBA")
+    rows = []
+    for k, obj in enumerate(objects, start=1):
+        inputs = processor(images=image, **sam_inputs(obj), return_tensors="pt")
+        with torch.inference_mode():
+            result = model(**inputs, multimask_output=False)
+        mask = processor.post_process_masks(result.pred_masks.cpu(), inputs["original_sizes"])[0][0, 0]
+        mask_image = Image.fromarray(mask.numpy().astype("uint8") * 255)   # a 2-D uint8 array is mode L
+        mask_image.save(OUT / f"mask_{k:02d}.png")
+        cut = rgba.copy()
+        cut.putalpha(mask_image)
+        cut.save(OUT / f"object_{k:02d}.png")
+        rows.append({"index": k, **obj, "iou_score": round(float(result.iou_scores.flatten()[0]), 4),
+                     "area_px": int(mask.sum()), "bbox": list(mask_image.getbbox() or ()),
+                     "mask": f"out/mask_{k:02d}.png", "object": f"out/object_{k:02d}.png"})
+    write_new(OUT / "objects.json", json.dumps({"image": p["image"], "size": list(image.size), "objects": rows},
+                                                 indent=1))
+
+
+def video_rate(path: str) -> str:
+    text = capture_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate",
+                           "-of", "json", path])
+    rate = (json.loads(text).get("streams") or [{}])[0].get("avg_frame_rate", "0/0")
+    num, _, den = rate.partition("/")
+    if not (num.isdigit() and den.isdigit() and int(num) > 0 and int(den) > 0):
+        fail(f"{path} has no readable frame rate")
+    return rate
+
+
+def verb_video_segment(spec: Mapping[str, Any]) -> None:
+    from PIL import Image  # noqa: PLC0415
+
+    p = spec["params"]
+    c = carries()
+    source, work = p["video"], Path(".vseg")
+    (work / "frames").mkdir(parents=True, exist_ok=True)
+    rate, limit = video_rate(source), int(p.get("max_frames", 120))
+    side = VIDEO_SEGMENT_SIDE
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", source, "-map", "0:v:0", "-fps_mode",
+         "passthrough", "-frames:v", str(limit),
+         "-vf", f"scale=w='min({side},iw)':h='min({side},ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+         str(work / "frames" / "%05d.png")])
+    paths = sorted((work / "frames").glob("*.png"))
+    if not paths:
+        fail("no frame was read from the video")
+    first = int(p.get("frame", 0))
+    if first >= len(paths):
+        fail(f"params.frame {first} is past the {len(paths)} frames read")
+    frames = [Image.open(path).convert("RGB") for path in paths]
+    shown = json.loads(capture_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                       "stream=width,height", "-of", "json", source]))["streams"][0]
+    # the long side, because a turned phone clip is read upright; a box or a point is in the clip's own pixels
+    scale = min(1.0, side / max(int(shown["width"]), int(shown["height"])))
+    objects = prompt_objects(p, frames[first], int(p.get("max_objects", 4)), scale)
+    torch = offline_torch()
+    processor, model = sam_video()
+    session = processor.init_video_session(video=frames, inference_device=torch_device(), dtype=torch.float32)
+    height, width = frames[0].height, frames[0].width
+    masks: dict[int, Any] = {}
+    passes = [False, True] if first > 0 else [False]
+    with torch.inference_mode():
+        for k, obj in enumerate(objects, start=1):
+            processor.add_inputs_to_inference_session(inference_session=session, frame_idx=first, obj_ids=k,
+                                                      **sam_inputs(obj))
+            # Each add sets the session's newly prompted objects to its own ids only (transformers 5.22,
+            # obj_with_new_inputs = obj_ids), so the object is run on its frame now, before the next one is added: an
+            # object left waiting is taken for a tracked one with no memory ("maskmem_features ... cannot be empty").
+            model(inference_session=session, frame_idx=first)
+        for reverse in passes:   # forward from the prompted frame, then back to frame 0 when it is not the first
+            # The prompted frame is named: transformers finds it only from a frame already inferred, and none is
+            # before the first pass ("Cannot determine the starting frame index").
+            steps = model.propagate_in_video_iterator(session, start_frame_idx=first, reverse=reverse)
+            for result in steps:
+                found = processor.post_process_masks([result.pred_masks], original_sizes=[[height, width]],
+                                                     binarize=False)[0]
+                masks[int(result.frame_idx)] = (found[:, 0] > 0).cpu().numpy()
+    rows = []
+    for k, obj in enumerate(objects, start=1):
+        folder = work / f"mask_{k:02d}"
+        folder.mkdir(exist_ok=True)
+        area = 0
+        for index in range(len(paths)):
+            plane = masks.get(index)
+            data = (plane[k - 1].astype("uint8") * 255) if plane is not None else None
+            image = Image.fromarray(data) if data is not None else Image.new("L", (width, height), 0)
+            area += int((data > 0).sum()) if data is not None else 0
+            image.save(folder / f"{index + 1:05d}.png")
+        mask = f"mask_{k:02d}.{video_ext(c)}"
+        run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-framerate", rate, "-i",
+             str(folder / "%05d.png"), *(["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18"] if has_x264(c) else
+                                         ["-c:v", encoder_for("vp9", c), "-pix_fmt", "yuv420p", "-crf", "18", "-b:v", "0"]),
+             str(OUT / mask)])
+        run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-framerate", rate, "-i",
+             str(work / "frames" / "%05d.png"), "-framerate", rate, "-i", str(folder / "%05d.png"), "-filter_complex",
+             "[1:v]format=gray[m];[0:v][m]alphamerge,format=yuva420p", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p",
+             "-b:v", "0", "-crf", "30", "-auto-alt-ref", "0", str(OUT / f"cutout_{k:02d}.webm")])
+        rows.append({"index": k, **obj, "frames": len(paths), "mean_area_px": round(area / len(paths), 1),
+                     "mask": f"out/{mask}", "cutout": f"out/cutout_{k:02d}.webm"})
+    write_new(OUT / "objects.json", json.dumps({"video": source, "frame": first, "frames": len(paths),
+                                                 "size": [width, height], "frame_rate": rate, "objects": rows}, indent=1))
+
+
+# -- identity: video.face_replace, audio.voice_convert, audio.clean ------------------------------------------------
+# Each verb runs one module beside this file (``face_replace.py``, ``voice_convert.py``, ``dialogue_clean.py``), which
+# holds the op's whole method and its own contract test; the verb only names the image's tools and models, strips the
+# ``media`` choice every call may carry, and turns the module's refusal into the verb's ``TOOL_FAILED`` line.
+
+#: The modules loaded beside this file, by file name: once a process.
+BESIDE: dict[str, Any] = {}
+
+
+def _beside(path: Path) -> Any:
+    """The module at ``path``, loaded by path once a process: ``-I`` keeps this file's folder off ``sys.path``."""
+    import importlib.util  # noqa: PLC0415
+
+    if path.name not in BESIDE:
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        BESIDE[path.name] = module
+    return BESIDE[path.name]
+
+
+def face_replace_module():
+    return _beside(Path(__file__).with_name("face_replace.py"))
+
+
+def voice_convert_module():
+    """``voice_convert.py``, with this file's folder on ``sys.path`` for the model code it vendors (``openvoice_lite/``
+    beside it), since ``-I`` puts no folder there."""
+    folder = str(Path(__file__).resolve().parent)
+    if folder not in sys.path:
+        sys.path.append(folder)
+    return _beside(Path(__file__).with_name("voice_convert.py"))
+
+
+def dialogue_clean_module():
+    return _beside(Path(__file__).with_name("dialogue_clean.py"))
+
+
+def media_match_module():
+    return _beside(Path(__file__).with_name("media_match.py"))
+
+
+def own_params(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """The call's params as the op's module reads them: ``media`` (the gemini or minimax choice every call may carry)
+    means nothing to these ops, and each module refuses a key it does not know."""
+    return {k: v for k, v in (spec.get("params") or {}).items() if k != "media"}
+
+
+def verb_face_replace(spec: Mapping[str, Any]) -> None:
+    """``video.face_replace``: track, matte, warp and composite one shot, or only its composite from a corrected matte.
+    The matte and the composite are written in the image's default video (H.264 with libx264, else VP9 in WebM)."""
+    fr = face_replace_module()
+    c = carries()
+    codec = default_video(c)
+    if codec == "vp9" and "libvpx-vp9" not in c.get("encoders", ()):
+        refuse_in_image("this image carries neither libx264 nor libvpx-vp9 for the matte and the composite")
+    model = TOOLS.get("face-landmarker")
+    if not model or not Path(model).is_file():
+        refuse_in_image("this engine has no MediaPipe Face Landmarker model: run \"render setup --only python.vision\"")
+    NOTES["video"] = codec
+    try:
+        report = fr.run({**spec, "params": own_params(spec), "tools": {"ffmpeg": FFMPEG, "ffprobe": FFPROBE},
+                         "model": model, "codec": codec}, Path.cwd())
+    except fr.FaceReplaceRefusal as refusal:   # the image's FFmpeg lacks an encoder or decoder, found before running
+        refuse_in_image(str(refusal))
+    except fr.FaceReplaceError as failure:
+        fail(str(failure))
+    except (subprocess.SubprocessError, OSError) as failure:   # a tool or the disk failed in a way the module did not name
+        fail(f"face replacement stopped: {type(failure).__name__}: {str(failure)[:300]}")
+    note_volatile(report, getattr(fr, "VOLATILE", ()))
+
+
+def verb_voice_convert(spec: Mapping[str, Any]) -> None:
+    """``audio.voice_convert``: one take converted to the reference voice, with the image's pinned converter weights."""
+    vc = voice_convert_module()
+    model_dir = TOOLS.get("openvoice") or (str(MODELS / "openvoice-v2-converter") if MODELS else None)
+    if not model_dir or not Path(model_dir).is_dir():
+        refuse_in_image("this engine has no OpenVoice V2 converter weights: run \"render setup --only openvoice\"")
+    try:
+        report = vc.run({**spec, "params": own_params(spec), "model_dir": model_dir}, Path.cwd())
+    except vc.VoiceRefusal as refusal:
+        fail(f"{refusal.code} {refusal}")
+    except (struct.error, ValueError, ZeroDivisionError, OSError) as failure:   # a malformed WAV the reader did not name
+        fail(f"BAD_INPUT the audio could not be read: {type(failure).__name__}: {str(failure)[:300]}")
+    note_volatile(report, getattr(vc, "VOLATILE", ()))
+
+
+def verb_match(verb: str) -> Callable[[Mapping[str, Any]], None]:
+    """``media_match.py``'s ``verb``: a face or a voice compared, a clip's depth, a hole filled."""
+    def go(spec: Mapping[str, Any]) -> None:
+        mm = media_match_module()
+        if MODELS is None:
+            refuse_in_image("this image names no models folder")
+        try:
+            mm.run(verb, {"params": own_params(spec), "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "models": str(MODELS),
+                          "codec": default_video(carries())})
+        except mm.MatchAbsent as absent:
+            refuse_in_image(str(absent))
+        except mm.MatchFailure as failure:
+            fail(str(failure))
+    return go
+
+
+def verb_clean(spec: Mapping[str, Any]) -> None:
+    """``audio.clean``: one take denoised, the same rate, channels and samples back, with the image's FFmpeg and
+    deep-filter."""
+    dc = dialogue_clean_module()
+    params = own_params(spec)
+    binary = TOOLS.get("deep-filter")
+    present = bool(binary) and os.path.isfile(binary) and os.access(binary, os.X_OK)
+    if params.get("method", dc.DEFAULT_METHOD) == "deepfilternet3" and not present:
+        refuse_in_image("this engine has no DeepFilterNet deep-filter for method deepfilternet3 (an arm64 image carries "
+                        "none yet): use method ffmpeg_afftdn, or add it with render setup")
+    if FFMPEG:
+        params["ffmpeg"] = FFMPEG
+    if present:
+        params["deepfilter_bin"] = binary
+    try:
+        report = dc.run({"params": params}, Path.cwd())
+    except dc.DialogueCleanRefusal as refusal:   # the image's FFmpeg lacks a filter or encoder, found before running
+        refuse_in_image(str(refusal))
+    except dc.DialogueCleanError as failure:
+        fail(str(failure))
+    except (struct.error, ValueError, ZeroDivisionError, OSError) as failure:   # a malformed WAV the reader did not name
+        fail(f"the audio could not be cleaned: {type(failure).__name__}: {str(failure)[:300]}")
+    note_volatile(report, getattr(dc, "VOLATILE", ()))
+
+
+def note_volatile(report: Mapping[str, Any], keys: Sequence[str]) -> None:
+    """An identity op's run-to-run figures (wall time an input second, peak memory) in the call's notes as
+    ``run_<key>`` numbers, at most ``VOLATILE_NOTES`` of them: they are kept out of ``out/report.json`` so the op's
+    declared outputs stay a function of its inputs and params (``OpSpec.cacheable``)."""
+    leaves: list[tuple[str, float]] = []
+
+    def flat(prefix: str, value: Any) -> None:
+        if isinstance(value, Mapping):
+            for key, inner in value.items():
+                flat(f"{prefix}_{key}", inner)
+        elif isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+            leaves.append((re.sub(r"[^A-Za-z0-9_-]", "_", prefix)[:64], value))
+    for key in keys:
+        if isinstance(report, Mapping) and key in report:
+            flat(f"run_{key}", report[key])
+    for name, value in leaves[:VOLATILE_NOTES]:
+        NOTES[name] = value
+
+
+#: How many run figures an identity op leaves in its notes (``protocol.NOTES_MAX_KEYS`` is 16 in all).
+VOLATILE_NOTES = 6
+
+
+VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
+         "manim": verb_manim, "probe": verb_probe, "join": verb_join, "transcribe": verb_transcribe,
+         "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout,
+         "frames": verb_frames, "evidence": verb_evidence, "concat": verb_concat, "rembg": verb_rembg, "detect": verb_detect, "segment": verb_segment,
+         "video_segment": verb_video_segment, "verify": verb_verify, "face_replace": verb_face_replace,
+         "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"),
+         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint")}
+
+
+#: What a model session loads before its first call, per verb: the default BiRefNet for ``rembg``, Grounding DINO
+#: for ``detect``, Grounding DINO with SAM 2.1 for the segment verbs (labels go through DINO first), and one
+#: whisper-server holding the whisper model for ``transcribe``.
+PRELOAD: dict[str, Callable[[], Any]] = {
+    "rembg": lambda: rembg_session("birefnet-general"),
+    "detect": dino,
+    "segment": lambda: (dino(), sam_image()),
+    "video_segment": lambda: (dino(), sam_video()),
+    "transcribe": lambda: whisper_server(),
+}
+
+
+def answer_request(verb: str, request: Any) -> dict[str, Any]:
+    """One session request run in its folder on the loaded models: ``{seq, exit_code, error}``, with ``notes`` when
+    the verb left any (``NOTES``)."""
+    seq = request.get("seq") if isinstance(request, dict) else None
+    if not isinstance(request, dict) or request.get("verb") != verb or not isinstance(request.get("spec"), dict) \
+            or not isinstance(request.get("cwd"), str):
+        return {"seq": seq, "exit_code": 2, "error": f"this session runs {verb}: a request is {{seq, verb, spec, cwd}}"}
+    code, error = 0, None
+    NOTES.clear()
+    try:
+        os.chdir(request["cwd"])
+        OUT.mkdir(exist_ok=True)
+        VERBS[verb](request["spec"])
+    except ToolFailure as failure:
+        print(f"TOOL_FAILED {failure}", file=sys.stderr, flush=True)
+        code, error = 1, str(failure)[:500]
+        refused(failure)
+    except SystemExit as stop:
+        code = stop.code if isinstance(stop.code, int) and stop.code else 1
+        error = f"a tool exited {code}"
+    except Exception as failure:  # noqa: BLE001 - one call's failure; the models stay loaded for the next
+        traceback.print_exc(file=sys.stderr)
+        code, error = 1, f"{type(failure).__name__}: {failure}"[:500]
+    finally:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    answer: dict[str, Any] = {"seq": seq, "exit_code": code, "error": error}
+    if NOTES:
+        answer["notes"] = dict(NOTES)
+    return answer
+
+
+def serve(verb: str) -> int:
+    """A model session's resident process (see the module docstring)."""
+    if verb not in VERBS:
+        print(f"usage: tool_run.py serve <{'|'.join(VERBS)}>", file=sys.stderr)
+        return 2
+    answers = os.fdopen(os.dup(1), "w", buffering=1)
+    os.dup2(2, 1)   # a verb's prints go to the log stream, never into the answers
+    started = time.monotonic()
+    try:
+        if verb in PRELOAD:
+            PRELOAD[verb]()
+    except Exception as failure:  # noqa: BLE001 - the session fails to load, by name
+        traceback.print_exc(file=sys.stderr)
+        answers.write(json.dumps({"hello": False, "error": f"{type(failure).__name__}: {failure}"[:500]}) + "\n")
+        return 1
+    answers.write(json.dumps({"hello": True, "verb": verb, "load_s": round(time.monotonic() - started, 3),
+                              "models": sorted(LOADED)}) + "\n")
+    for line in sys.stdin:
+        try:
+            request = json.loads(line)
+        except ValueError:
+            request = None
+        if isinstance(request, dict) and request.get("quit"):
+            break
+        answers.write(json.dumps(answer_request(verb, request)) + "\n")
+    return 0
+
+
+def refused(failure: ToolFailure) -> None:
+    """A refusal by name goes in the notes as ``refused`` and ``message``, which the worker answers with."""
+    if isinstance(failure, ToolRefusal):
+        NOTES["refused"] = failure.code
+        NOTES["message"] = str(failure)[:300]
+
+
+def write_notes() -> None:
+    """A one-shot run's ``NOTES`` to ``<RENDER_OP_RUN>/notes.json``, the op's own folder the worker reads after it."""
+    folder = os.environ.get("RENDER_OP_RUN")
+    if NOTES and folder and Path(folder).is_dir():
+        (Path(folder) / "notes.json").write_text(json.dumps(NOTES, sort_keys=True))
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) == 2 and argv[0] == "serve":
+        return serve(argv[1])
+    if len(argv) != 2 or argv[0] not in VERBS:
+        print(f"usage: tool_run.py <{'|'.join(VERBS)}> <spec json>", file=sys.stderr)
+        return 2
+    spec = json.loads(argv[1])
+    OUT.mkdir(exist_ok=True)
+    try:
+        VERBS[argv[0]](spec)
+    except ToolFailure as failure:
+        print(f"TOOL_FAILED {failure}", file=sys.stderr, flush=True)
+        refused(failure)
+        return 1
+    finally:
+        write_notes()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

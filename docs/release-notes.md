@@ -1,0 +1,345 @@
+# Release notes
+
+What changed in each release, newest first; where nothing has checked a claim, it says "not yet verified".
+
+<img src="media/the-last-train.webp" width="640" alt="The train doors open, the rat jumps the gap, and inside it sits on the carriage floor">
+
+The Last Train as it is now, remade after release candidate 4; notes about its earlier version say so.
+
+## The Blender files move to their own repository, 4 December 2026
+
+Render Box's files that run inside Blender use Blender's Python API, so they are GPL-3.0-or-later. They now live in
+[render-box-blender](https://github.com/enlightenanimation/render-box-blender) and this repository holds none of them; it is under the [Apache License 2.0](../LICENSE).
+`render setup --only blender` fetches Blender and the engine's scripts together, the image build fetches the scripts,
+and `python3 render/blender_files.py examples` puts the films' scene scripts in place, each at the pinned commit and
+checked by SHA-256. Without them the engine still starts: the two Blender ops are listed unavailable with that command,
+and every other op runs. `blender.preview` now runs the same scene rule as `blender.render`.
+
+## Engine fix, 4 December 2026
+
+A relative `RENDER_DATA` works from rc-37: the engine makes it absolute once, where it reads it. On rc-36 and earlier
+the step runner, which starts in each machine's own folder, could not find it, and every call failed `WORKER_LOST`.
+Checked on a Mac: the same relative folder failed before the fix and rendered the poster after it.
+
+## Documentation, 4 December 2026
+
+The guide pages now show each main step as a picture of a real run, with about 1,000 words in view and the rest
+folded. The engine did not change.
+
+- [Get Render Box running](first-render.md): every block was run as written on a Mac, with four pictures of what it
+  printed and made.
+- [Connect an AI agent](agents.md): the Claude Code and Codex commands as run, the 31 tools an agent receives, and one
+  finished call with its checksum.
+- [Run it for yourself or a team](self-hosting.md): the diagram is now a picture, with a second one for a TLS proxy;
+  protection and isolation fold away.
+- [What's inside](ml-models.md): one before-and-after per model family, made on the hosted Render Box.
+- Each page says once that it describes the open engine, and that the hosted Superdirector Cloud Render Box is a
+  separate service.
+
+## Documentation, 3 December 2026
+
+The twelve doc pages are now six, each opening with a picture. The engine did not change.
+
+- [Get Render Box running](first-render.md) now also holds the usual snags and what it runs on.
+- [Connect an AI agent](agents.md) now also holds the studio kit.
+- [Run it for yourself or a team](self-hosting.md) now also holds security and the architecture reference (Under the
+  hood), with one simple diagram.
+- [What's inside](ml-models.md) now also holds software support.
+- [The films](films.md) covers all eleven films, without repeating the front page.
+
+Long tables and measurements fold into collapsed blocks or a Reference heading at the end of a page. The pages went
+from 31,934 words to 14,891.
+
+## Release candidate 4, 26 November 2026
+
+This candidate was not public, and its licence was still a draft. Where
+something below has been checked, the receipt is named: an install workflow run, a recorded render, or the measured
+numbers in [what's inside](ml-models.md). Where nothing has checked it, it says "not yet
+verified". What passed on each install route is in [what it runs on](first-render.md#what-it-runs-on).
+
+## What is new
+
+### Wave two of the supporting tools
+
+<details>
+<summary>41 more tools for <code>sandbox.run</code> scripts</summary>
+
+The open image gains 41 more tools for scripts run by `sandbox.run`, with no operation of their own
+(`RENDER_WAVE2=1`; the hosted image carries their Python group since December 2026): Python audio, speech, vision and OCR tools with their
+weights, browser libraries served offline from `/opt/tools/vendor`, Node tools, and command-line programs including
+Godot, MLT, ImageMagick, OpenUSD and MVE with texrecon. Every pin is what the 27 November measurement installed on
+amd64 and arm64, and each tool has a build check. FFmpeg 9.1, whisper.cpp 1.9.6 and HyperFrames 0.9.102 measured fine
+but are held, because the tutorials depend on the versions they would replace. The list, sizes, CPU costs and what was
+left out are in [what's inside](ml-models.md#reference-wave-two). An image built with them passed every tool's build check on amd64 and arm64 on 27 November (41 checks each).
+
+</details>
+
+### Mixing filters in `ffmpeg.run`
+
+`ffmpeg.run` and `ffmpeg.nvenc` accept `highpass`, `lowpass`, `equalizer`, `acompressor`, `sidechaincompress`,
+`alimiter`, `afir`, `aecho`, `adeclick`, `afftdn` and `agate`. `highpass=f=80` is no longer refused as a file name.
+A filter's second input, such as `afir`'s impulse response, must be one of the call's inputs.
+
+### Compressed world downloads
+
+<details>
+<summary><code>render world pack</code> and <code>render world fetch</code></summary>
+
+`render world pack` compresses a `world_export` bundle (`.rwb`) into a `.rwb.gz` and writes a manifest with the size
+and SHA-256 of both the compressed and the plain file. `render world fetch` takes the `.rwb.gz`, as a path or a link,
+checks it against the manifest while it decompresses, never inflating past the expected size, and only then imports it
+with `world_import`. Each failure has its own refusal code, such as `DOWNLOAD_HASH_MISMATCH` or `DOWNLOAD_TRUNCATED`.
+The same `.rwb` always packs to the same bytes. The engine still imports only the plain `.rwb`.
+
+Observed: a two-version export of The Iris on a hosted engine, 147,456 bytes, packed to 38,945 bytes. A fetch into a
+second engine: not yet verified. The [worlds skill](../skills/render-box-worlds/SKILL.md#download-a-world-as-a-file)
+describes the format.
+
+</details>
+
+### Three identity operations
+
+`video.face_replace`, `audio.voice_convert` and `audio.clean`, each measured once on a hosted CPU machine.
+
+<details>
+<summary>What was measured, and what changed after</summary>
+
+- `video.face_replace` replaces a face in one shot with a donor face. Measured once on a hosted 16 vCPU CPU machine:
+  4.92 s per input second on 8.0 s of a 1920x1080 two-shot (192 frames), 5.02 s with an occluder, 3.25 s for a
+  composite-only rerun, peak memory at most 4,363 MiB (about 4.3 GiB). Every pixel outside the matte was unchanged
+  (largest difference 0, and 0 again after a lossless FFV1 encode), and there were 0 identity switches over 192 frames.
+  After those runs the delivered composite changed in source, not yet verified on an engine: it is converted to YUV
+  with the source's own colour matrix and range and carries the source's colour tags (it was untagged BT.601, which
+  shifted the whole frame's colour against a BT.709 source); its audio is the source's over exactly the frames written,
+  padded with silence when the source's audio ends early (before, the composite was cut at the audio's end, or was
+  empty when the window started past it); a window with no audio gives a composite without an audio track, which
+  `report.json` says under `audio`; and the composite is read back before the report is written, so a short encode
+  fails the call instead of succeeding.
+- `audio.voice_convert` converts a performance to another voice. Measured once: 0.19 s per input second for a 45 s
+  48 kHz source with the model load, 0.13 s warm, peak 1.5 GiB. The output had the source's exact sample count, an
+  overall lag of 57 samples, and every one of 15 stretches of speech within one frame.
+- `audio.clean` removes steady noise and hum from a dialogue take and keeps its sample rate, channel count and number
+  of samples. Measured once on one 40 s take with synthetic noise: `deepfilternet3` took 0.185 s per input second,
+  peaked at 418 MB, raised the waveform signal-to-noise ratio from 11.9 to 17.5 dB and lowered the hum by about
+  23 dB. `ffmpeg_afftdn` took 0.027 s per input second and lowered the waveform signal-to-noise ratio.
+
+Use the first two only with the documented consent of everyone whose face or voice is used or replaced. The
+[identity skill](../skills/render-box-identity/SKILL.md) sets out that boundary. The numbers and limits are in
+[what's inside](ml-models.md#faces-and-voices), and the versions and licences in the
+[third-party notices](../THIRD_PARTY_NOTICES.md). These measurements were made
+by running each operation's worker module on a hosted machine. In the self-hosted image the install workflow's
+identity check failed on this candidate, and its cause is not recorded here: not yet verified.
+
+</details>
+
+### Eleven tutorials
+
+The repository holds eleven tutorials in `examples/` (see [examples/README.md](../examples/README.md)), each a world
+with a `build.py` that renders it, checks every output against its `expected.json` and exports the world. This
+candidate had ten, and all ten passed; the runs are under [Tutorials](#tutorials) below.
+
+### Contributor guide and architecture reference
+
+[CONTRIBUTING.md](../CONTRIBUTING.md) covers adding an operation, a tool or model, a skill or an example, and what a
+contributor can run locally. [Under the hood](self-hosting.md#under-the-hood), on the self-hosting page, follows one
+call through the engine and says which file guarantees what.
+
+### Multi-object `video.segment` fix
+
+A `video.segment` call that prompted two or more objects failed with `maskmem_features in conditioning outputs cannot
+be empty`; one object worked. Each object is now run on its prompted frame before the next is added. Observed on a
+hosted worker running the patched operation: both objects of a two-object case were tracked over all 48 frames, and
+the one-object output stayed byte-identical. The image build now includes a two-object case.
+
+### Self-hosting security hardening
+
+An independent read-only review of the self-hosted engine found one high, five medium and five low issues. The high
+issue, four of the medium ones and most of the low ones are fixed in source in this candidate.
+
+<details>
+<summary>What an operator can see</summary>
+
+- **Stored inputs are read-only to an operation under isolation.** When the host block says `pidns` or `user`, an
+  operation gets its inputs as links to the engine's checked copies, which it cannot change, and outputs and inputs
+  are walked without following links. The engine's own operations never write an input in place: a page operation
+  that adds a script to `index.html`, or a tool that writes beside its inputs, writes a new file under that name.
+  Operations that run your own code (`sandbox.run`, `blender.preview`, `blender.render`, `manim.render`, and Blender
+  sessions) get each input as a private writable copy instead, so a script that edits an input in place keeps
+  working and the engine's copy is untouched. That copy costs one copy of each input per call (or per item); where
+  the file system supports reflinks it is a clone and costs no extra space until written. In the first rc-4 runs the
+  rule broke `web.capture` in the Docker image; that is fixed in source and not yet verified in CI.
+- **A worker that keeps a project between calls no longer trusts a file's size and modification time.** An
+  operation that owns its project tree could rewrite an input and set both back. Each input of such a call is now
+  hashed again after the operation, every changed file is copied into the worker's own folder before upload (extra
+  free disk equal to the changed outputs), and a call that fails, runs past its time limit or is cancelled leaves its
+  inputs to be hashed again on local disk by the next call, which downloads only the ones whose bytes changed. This
+  costs one local read of the project per call. It reaches the hosted service only once its worker image is rebuilt.
+  Measured on a real project: not yet verified.
+- **A full disk met by the worker itself ends the call `OP_DISK_FULL`**, with its result and log, when it happens
+  while the worker places inputs (downloads and private copies) or copies outputs. Before, the worker stopped with no
+  result and the call was retried as a lost worker.
+- **Playlist and concat inputs are refused** for every operation whose inputs can reach FFmpeg: files that start
+  like an HLS playlist or an FFmpeg concat script, or are named `.m3u8`, `.m3u`, `.mpd`, `.ffconcat`, `.avs` or
+  `.vpy`. The exceptions are listed in [security](self-hosting.md#operations-that-run-your-code).
+- **HLS and DASH packaging through raw FFmpeg arguments is gone.** `ffmpeg.run` refuses the `hls`, `dash`, `segment`
+  and `tee` formats and playlist output names.
+- An operation's whole process group is ended after every exit on Linux and macOS, not only at the time limit.
+- A world copy stops at its declared size.
+- [Security](self-hosting.md#what-it-protects-and-what-it-does-not) and [self-hosting](self-hosting.md) now state what each isolation level guarantees and
+  list every operation that runs the caller's code.
+
+The fifth medium issue stays: tenants on one engine share one operation user. That is documented as a convenience
+for one team, not a security boundary.
+A real FFmpeg run of the playlist refusal, a reverse-proxy setup walked end to end, and the root-only paths on Linux
+outside the maintainers' build machine: not yet verified.
+
+</details>
+
+### One FFmpeg denoise method withdrawn
+
+`audio.clean` no longer offers `ffmpeg_anlmdn`. The image's FFmpeg 9.0.2 crashed on it during the image build, which
+is why both Docker routes failed on the previous candidate. `deepfilternet3` (the default, amd64 only) and
+`ffmpeg_afftdn` remain.
+
+### Setup retries tool downloads
+
+`render setup` now tries a download up to four times when the source times out, drops the connection, or answers
+HTTP 403, 408, 425, 429, 500, 502, 503 or 504. A 404, any other HTTP answer or a wrong checksum is not retried. On the previous
+candidate one install job failed on a 403 from the Blender download and one on a tool download that timed out; on
+this candidate the native and package jobs on Ubuntu and Windows passed. Whether a retry fired in
+those jobs: not yet verified.
+
+### `media.verify` measures audio length from the decoded samples
+
+`decode.audio_seconds` is now the length of the audio stream decoded to 16-bit PCM (bytes over rate and channels),
+not FFmpeg's progress time, which stops at the start of the last packet: for a 1.0 s Opus file (FFmpeg 8.0.1) the
+old value was 1.007 s and the new one 1.0 s. A file with no audio stream reports no `audio_seconds` (it used to report the video's
+length). The receipts of earlier candidates were made with the old measure. Not yet verified in CI.
+
+### Supporting tools in the open Docker image
+
+The light set of tools for `sandbox.run` scripts, each with a build check.
+
+<details>
+<summary>What is in it, and how its licences are handled</summary>
+
+The open image now carries a set of supporting tools with no operation of their own, for scripts run by `sandbox.run`:
+the ThorVG bindings, trimesh, OpenImageIO, OpenColorIO and colour-science; PySceneDetect, mido, pysubs2 and
+OpenTimelineIO; librosa, beat_this with its `final0` and `small0` weights, and Roboflow trackers with supervision;
+glTF Transform with meshoptimizer, Draco and sharp; the `vmaf` tool; FluidSynth as a separate program with the
+MuseScore General SoundFont; Rhubarb Lip Sync on amd64 only; and the MediaPipe pose (lite, full) and hand landmarker,
+Depth Anything V2 Small, YuNet and SFace weights. Every Python and npm package and every downloaded file is pinned
+(FluidSynth and its SoundFont come from the distribution, at the version of the build day), and the build runs one small task with each tool and fails if it does not work. Measured on GitHub's 2 vCPU runners by installing each
+tool into the candidate image: about 835 MB more on amd64 and 680 MB on arm64. An image with the set passed
+each tool's build check on amd64 and arm64 on 27 November. These are tools, not verified operations; the numbers and
+rules (FluidSynth only as its own program, no TimGM6mb, no Rhubarb on arm64) are in
+[what's inside](ml-models.md#reference-the-light-set), and the licences in the
+[third-party notices](../THIRD_PARTY_NOTICES.md). The hosted image carries
+them since December 2026. Licence handling: FluidSynth is recorded as LGPL-2.1-or-later AND GPL-3.0-or-later, since the program is
+linked with GNU readline; npm's WebAssembly build of sharp, which holds libvips statically, is deleted at build time;
+the build fails if OpenImageIO's wheel has FFmpeg, libheif or LibRaw in it, or if any packaged library carries x264,
+x265 or a GPL-configured FFmpeg. The licence texts of the permissive libraries linked statically into the OpenImageIO
+wheel are not shipped yet.
+
+</details>
+
+## Tutorials
+
+All ten have built from start to finish and passed every check their driver makes, in this repository's CI
+on its Linux amd64 image of release candidate 16, a later build than the candidate 4 this page is written from, at
+the CI size:
+
+| Film | Passed |
+| --- | --- |
+| Weather in a Jar, Smoke and Silk | 29 November 2026 |
+| One Day of Tides | 29 November 2026 |
+| The Last Train, Hover Rally, A World from a Seed | 29 November 2026 |
+| The Iris, The Chain Reaction | 29 November 2026 |
+| Storm Front | 29 November 2026 |
+| A Door Opens in the Courtyard | 29 November 2026 |
+
+Six films were remade after that run, and each remake's tutorial passed in CI on a later candidate: Weather in a Jar,
+Hover Rally, One Day of Tides, A World from a Seed, Storm Front and The Last Train. Rain joined later; its tutorial run is
+not recorded here. No film has run at its review size or on arm64 in CI: not yet verified.
+
+Before the films were rebuilt, four were run by hand, call by call, on a hosted engine, with every output downloaded
+and checked against its SHA-256. One Day of Tides, Weather in a Jar and The Last Train have since been remade as
+different films, so those three runs are of the earlier versions.
+
+<details>
+<summary>The four hand runs, and fixes to the tutorial jobs</summary>
+
+- **The Iris.** Both versions rendered at 1280x720 after the visual polish: each master decoded to 384 frames, every
+  sound cue landed on its sample, the close click moved by exactly 24,000 samples in version 1, and both VP9/Opus
+  deliveries passed `media.verify`, while a deliberately wrong expectation failed it. Version 1 reused three of the
+  four shots. The world export was not completed in that run; an earlier run exported and packed the world (above).
+  The final review still found four small visual faults in callouts and the aperture readout. A change after it
+  addresses some of them; that change has not been rendered: not yet verified.
+- **One Day of Tides.** Both versions on a hosted engine: chart pages at desktop and phone sizes, explainer
+  snapshots, both PDFs, and the VP9 explainer delivery (1280x720, 24 fps, 336 frames, passed `media.verify`). The
+  explainer frames before the edited reading were byte-identical between versions, and the edit reached the chart,
+  the explainer and the PDF table. The world, its export and the second-engine import were not run there: not yet
+  verified.
+- **Weather in a Jar.** Three cuts at 540x960: Cut A, Cut B, and Cut B in version 1. Each delivery had 360 frames and
+  720,000 samples, all six boundary frames matched their references, the J- and L-cuts landed at 24,000 and 36,000
+  samples (12,000 for Cut B's J-cut in version 1), the ducking error was 0.0 dB, and each passed `media.verify`. The
+  1080x1920 review size and the world export: not yet verified.
+- **The Last Train** (the earlier version, built from identity stages). Each identity stage was run on a hosted engine through its worker module: the cleaned and
+  converted takes kept their sample counts, all four transcripts read the same line, the face was replaced in 179 of
+  179 frames with no change outside the matte, and version 2's matte edit removed the 89,855 occluder pixels version 1
+  had painted while only the composite was rendered again. All four deliveries passed `media.verify` (480 frames,
+  20.0 s). Its occluder masks came from a recipe because `video.segment` hit the defect fixed above. The 1280x720
+  review cut and the world export: not yet verified.
+
+The install workflow's tutorial jobs, which build each tutorial end to end on two local engines, failed on the
+previous candidate at the image build. On this candidate's first run, One Day of Tides, The Last Train and
+The Iris failed at their first browser capture (above), and Weather in a Jar's driver sent a clip too large for one
+world request; both are fixed in source, and the runs above passed.
+
+The shared driver now asks the engine to cancel a call it stops waiting for (past its deadline or `--timeout`), and
+The Last Train no longer sends a stage whose call failed again in each later version. The Iris and One Day of Tides
+READMEs now start the second engine with `-e RENDER_PORT=8081 -p 127.0.0.1:8081:8081`: with the old `8081:8080`
+mapping the second engine signed its links for port 8080 and the second import failed with HTTP 403.
+
+</details>
+
+## Known limits
+
+- **Face replacement on an image without x264.** In the first rc-4 identity run, `video.face_replace` wrote its
+  matte and composite as WebM and was then failed `OUTPUT_MISSING` for the MP4 names it had also declared. A call now
+  declares only the files its parameters make, with the matte and composite in the image's default video. Not yet
+  verified in CI.
+- **No listening test.** No one has listened to a converted, cleaned or delivered take. The audio checks are
+  measurements only.
+- **Face replacement.** A still donor plate cannot move its mouth or eyes, so in a close-up the result reads as a
+  mask. Past a head turn of about 45 degrees only a cheek patch is replaced. Identities do not survive a shot cut:
+  run one shot per call.
+- **No GPU or L4 evidence on a self-hosted install.** Everything there was measured on CPU, and no GPU operation is
+  offered. What ran on the hosted Render Box's L4 machines is in [the ML set](ml-models.md#the-ml-set) and, for
+  Blender, [Rain](films.md#rain).
+- **A photo-to-3D tutorial is not included.** A planned photo-to-3D reconstruction tutorial needs a GPU for its dense
+  reconstruction stage, and no runner or evidence exists for it.
+- **World transfer from a hosted engine to a self-hosted one:** not yet verified.
+- **Licence.** The engine's licence is a draft. Several third-party distribution questions are still open; see the
+  [third-party notices](../THIRD_PARTY_NOTICES.md).
+- **Generated tutorial media** (corrected 3 December 2026). On this candidate, Weather in a Jar carried a generated
+  clip and The Last Train generated faces, images and voices, awaiting the generating service's output terms. Both
+  films have since been remade, and their `CREDITS.md` files now say nothing in them was generated by a paid model.
+- **Timeline interchange** (corrected 3 December 2026). The OpenTimelineIO 0.18.1 package read two cuts and wrote
+  them back equivalent on the measurement runs; Weather in a Jar, which wrote those cuts, has since been remade
+  without them. A round trip through an editing application: not yet verified.
+
+## Upgrade notes
+
+- Stop the engine and start the new version on the same data folder. Calls that were queued or running are picked up
+  again, and open sessions are closed. See [self-hosting](self-hosting.md#capacity-disk-and-upgrades).
+- For Docker, build the image again from this candidate and run the same `docker run` line with the same volume.
+  Blender and OpenH264, if you enabled them, live on the data volume and stay.
+- A call that names `method: ffmpeg_anlmdn` for `audio.clean` is now refused. Use `deepfilternet3` or
+  `ffmpeg_afftdn`.
+- A call that passes a playlist, concat script or similar list file to an operation whose inputs reach FFmpeg is
+  now refused before FFmpeg runs. Send the media files themselves.
+- `ffmpeg.run` arguments that write HLS, DASH, segment or tee output are refused. Package streams on your own machine.
+- An operation that does not run your own code can no longer write into one of its stored inputs: write a new output
+  file instead. A call whose fixed output name (for example `out/output.mp4` or `out/graph.svg`) is also one of its
+  inputs is refused by name. Scripts in `sandbox.run`, Blender and Manim may still edit their inputs in place.

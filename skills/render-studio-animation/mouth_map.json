@@ -1,0 +1,25 @@
+{
+ "schema": "anim.mouth_map.v1",
+ "about": "Rhubarb cue letter to shape-key weights (3D, ARKit names) and to a mouth sprite (2D). Starting values: tune them on the character's pose sheet.",
+ "cues": {
+  "X": {"sounds": "rest, silence",           "jawOpen": 0.0,  "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.5, "sprite": "m_X.png"},
+  "A": {"sounds": "P, B, M (lips closed)",   "jawOpen": 0.0,  "mouthClose": 1.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.6, "sprite": "m_A.png", "min_frames": 2},
+  "B": {"sounds": "most consonants, EE",     "jawOpen": 0.15, "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.8, "sprite": "m_B.png"},
+  "C": {"sounds": "EH, AE",                  "jawOpen": 0.5,  "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.7, "sprite": "m_C.png"},
+  "D": {"sounds": "AA (widest)",             "jawOpen": 1.0,  "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.6, "sprite": "m_D.png", "overshoot": 1.1},
+  "E": {"sounds": "AO, ER (slightly round)", "jawOpen": 0.4,  "mouthClose": 0.0, "mouthFunnel": 0.6, "mouthPucker": 0.0, "width": 0.4, "sprite": "m_E.png"},
+  "F": {"sounds": "UW, OW, W (pucker)",      "jawOpen": 0.2,  "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 1.0, "width": 0.2, "sprite": "m_F.png"},
+  "G": {"sounds": "F, V (teeth on lip)",     "jawOpen": 0.1,  "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.7, "sprite": "m_G.png"},
+  "H": {"sounds": "long L",                  "jawOpen": 0.3,  "mouthClose": 0.0, "mouthFunnel": 0.0, "mouthPucker": 0.0, "width": 0.6, "sprite": "m_H.png"}
+ },
+ "rules": {
+  "frame_of_cue": "round(start_s * fps), never floor",
+  "attack_frames": [2, 3],
+  "merge_under_frames": 2,
+  "merge_into": ["B", "C"],
+  "never_skip": ["A", "F", "G"],
+  "smooth": [0.25, 0.5, 0.25],
+  "after_smoothing": "re-key A frames to mouthClose 1.0, jawOpen 0.0",
+  "interpolation": "BEZIER, auto-clamped handles"
+ }
+}

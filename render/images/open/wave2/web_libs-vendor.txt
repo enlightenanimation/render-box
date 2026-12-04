@@ -1,0 +1,43 @@
+# What group web_libs (images/open/wave2/web_libs.sh) puts under /opt/tools/vendor, one file per line:
+#   <path under /opt/tools/vendor> <bytes> <sha256> <file in /tmp/wave2-web/build/<first part of the path>>
+# A copied file must have the bytes and sha256 given: they are those of the file in the npm tarball, as jsDelivr's
+# package listing reports them (data.jsdelivr.com, read 2026-11-27), and Bone-2D's LICENSE at the pinned commit. "- built"
+# marks a file the build makes from a pinned tree (web_libs-trees.txt, or Bone-2D's lockfile at its commit): an esbuild
+# or vite bundle, or THIRD-PARTY-LICENSES.txt, the licence texts of every runtime package in that build folder. Its
+# sha256 goes into the image's binaries record. Each folder named here must hold exactly these files.
+rapier/rapier3d.mjs 4340292 02dc6a4e2fffc013bab08fbb44fa68f501d8303615e9afe4c7d89ad4eedda0d0 node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs
+rapier/rapier2d.mjs 3409863 ee54305ce57d5e5131b9dd4672c42ce50fea2baf245ad6efe731703c5cc05c14 node_modules/@dimforge/rapier2d-compat/dist/rapier.mjs
+rapier/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+jolt-physics/jolt-physics.js 3235858 c2555fa7fdc09ab079f8cdbe6faf8f2a2fea0c7fa8d078fc486101aea6e06b7e node_modules/jolt-physics/dist/jolt-physics.wasm-compat.js
+jolt-physics/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+anime/anime.esm.min.js 118678 a19015a1a92d52025a2fb6703b6d67eadd1cc2aeaf880770e96e04cf6aa07be1 node_modules/animejs/dist/bundles/anime.esm.min.js
+anime/anime.umd.min.js 118043 8d5b3a58a1f64023a04a4cedeef135a2263b18da04b35177ac13438a0bad033b node_modules/animejs/dist/bundles/anime.umd.min.js
+anime/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+pixi/pixi.min.mjs 913218 80c1bfa29b207c611b66551f92de5b368b7c0e457b835682907dec274af21bd9 node_modules/pixi.js/dist/pixi.min.mjs
+pixi/pixi.min.js 912519 a2c8ff6d25df3c712e87c7e4a2ddd9e2e2387e2fba01ee9f26d935ed183c0a3b node_modules/pixi.js/dist/pixi.min.js
+pixi/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+kaplay/kaplay.mjs 188534 fb4a4ef2392e9bf95601f01ddfcf2b0bc27b46636201747dfa1c560e0ec2dac5 node_modules/kaplay/dist/kaplay.mjs
+kaplay/kaplay.js 189085 88a946eafc4161f83505449d830b87c7bc15822bb0dae8ce03b2437506ef4a4b node_modules/kaplay/dist/kaplay.js
+kaplay/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+phaser/phaser.esm.min.js 1377611 f4c5fd140d118c10fa9090641a03c17303bab9bfdc28e0626296777db1bb1bde node_modules/phaser/dist/phaser.esm.min.js
+phaser/phaser.min.js 1375976 66348b1b5141e49b7d5ebbe688cddcb502eab1cb00f21c538686a5b2c5abe4de node_modules/phaser/dist/phaser.min.js
+phaser/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+playcanvas/playcanvas.min.mjs 2895086 00138d62a7c7be1b02e1788bfe97000c56374c27a258d6a546f2d1ba195b1015 node_modules/playcanvas/build/playcanvas.min.mjs
+playcanvas/playcanvas.min.js 2898446 f6c71ffe57867fe16bd19654c66d3ed1ce15586bc2b680b047dc6c8865ded30c node_modules/playcanvas/build/playcanvas.min.js
+playcanvas/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+three-0.187.0/three.module.js 658900 104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341 node_modules/three/build/three.module.js
+three-0.187.0/three.core.js 1474799 613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578 node_modules/three/build/three.core.js
+three-0.187.0/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+three-mesh-bvh/index.module.js 295959 94a43ecdff9273da14b855a7f985d2ec03de9eb12c770946512e765b2a049bbf node_modules/three-mesh-bvh/build/index.module.js
+three-mesh-bvh/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+r3f/r3f.bundle.mjs - built out/r3f.bundle.mjs
+r3f/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+postprocessing/r3f-postprocessing.bundle.mjs - built out/r3f-postprocessing.bundle.mjs
+postprocessing/postprocessing.js 634678 2f9eb56edeae8da295c776d5e7884e0cabac60a8c47453042453ab95442b3687 node_modules/postprocessing/build/index.js
+postprocessing/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+theatre/theatre-core.bundle.mjs - built out/theatre-core.bundle.mjs
+theatre/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+tone/Tone.js 345500 e290952fa43d9a7a780182a83c6fccf44d79cb7ae2cba102ef1f2b9d98124e22 node_modules/tone/build/Tone.js
+tone/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+bone2d/bone2d.js - built out/bone2d.js
+bone2d/LICENSE 1077 8f854b22fc5be73b1ff8769577c9146c8d4ae0e77ceedfece374559545390599 LICENSE

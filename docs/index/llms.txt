@@ -1,0 +1,254 @@
+# Render Box
+
+> A render service an agent drives over MCP or a command line: it runs Blender, FFmpeg, web pages and
+> other media tools on files kept in versioned worlds, and a studio kit with stage skills that make a
+> short film from brief to delivery, every stage passed by measured checks before any vote.
+
+This is the short map. The full one, with every field, is `docs/index/index.json` (schema `render.index.v1`). Paths are relative to the engine folder. In the public repository docs/, skills/, examples/ and the top-level guides sit at its top and every other path is under render/.
+
+## Start here
+
+- `README.md`: What the engine does, shown in pictures, and where to begin.
+- `docs/agents.md`: Connecting an agent over MCP, the skills, worlds and sessions, and the studio kit.
+- `skills/render-box/SKILL.md`: The call flow every render uses: ops, inputs, calls, outputs, errors.
+- `docs/first-render.md`: Installing the engine, one verified render, the usual snags and what it runs on.
+- `skills/render-studio/SKILL.md`: The router for a staged film: picks the next stage, its route and skill.
+- `skills/render-studio-frames-are-film/SKILL.md`: The owner rule every picture stage follows.
+- `skills/render-studio-gates/SKILL.md`: How a gate decides: numbers first, then a batch of votes.
+
+## Machine learning, by what you want
+
+`has run` means the work has completed and passed a check, in the open image or, where the row says so, on the hosted service; `not run yet` means nothing here is claimed to work. A row that says GPU ran on the hosted service's NVIDIA L4. A service may carry fewer operations: one that `ops_list` does not show is not there.
+
+Has run:
+
+- put a consented face on a shot: `video.face_replace`; `skills/render-box-identity/SKILL.md`; CPU. From an approved face plate. A still plate cannot move its mouth or eyes, and past 45 degrees of head turn only part of the face is replaced. In one dark shot the result did not match its donor by video.face_match (-0.11).
+- give a take a consented voice: `audio.voice_convert`; `skills/render-box-identity/SKILL.md`; CPU. Same words, timing and number of samples. The model works below 11 kHz.
+- clean a noisy line, same length: `audio.clean`; `skills/render-box-identity/SKILL.md`; CPU. Steady noise, hum and room tone.
+- time the mouth shapes of a drawn or 3D character: a script in `sandbox.run`; `skills/render-box-speech/SKILL.md`; CPU, amd64 only. Rhubarb's mouth cues. No finished film uses them yet.
+- make a filmed face say a new line (lip sync): `video.lip_sync`; `skills/render-box-identity/SKILL.md`; GPU. Hosted service, 1 Dec 2026: 81 frames of 720p in 65 s; before the encode nothing outside the lower face changed, and the mouth followed the line at 0.62 (-0.03 before), one frame early, on an invented face that was lit and front on. On a dark face in three-quarter view a spoken line gave 0.73 at no lag, where its own mouth already scored 0.79 three frames early, and its teeth were soft. A whispered line gave 0.26 on the lit face and 0.32 on the dark one: the whisper measured low, not the face. Not judged by a person yet.
+- perform a line to a direction (voice acting): `audio.speak`; `skills/render-studio-voice/SKILL.md`; CPU, GPU. Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in 92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from run to run. Not listened to by a person yet.
+- relight filmed footage: `video.relight`; `skills/render-studio-lighting/SKILL.md`; CPU. Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own can be rendered again under other lamps.
+- grade from a reference picture with a learned model: `video.grade_match`; `skills/render-studio-grade-deliver/SKILL.md`; CPU. Hosted service, 1 Dec 2026: 4 s of 720p in 19 s. Colour only. The result's mean is held to the share of the way that strength asks for: a dark shot of lightness 27.4 came out at 22.2 for a reference of 22.9 at strength 1, where the first image's model alone went to 17.8, darker than both. Check skin.
+- speech to text with word times: `audio.transcribe`; `skills/render-box-speech/SKILL.md`; CPU. Captions come too.
+- find things by words and cut them out: `image.detect`, `image.segment`; `skills/render-box-detect-track-depth/SKILL.md`; CPU. One picture.
+- follow things through a clip: `video.segment`; `skills/render-box-detect-track-depth/SKILL.md`; CPU. A matte and a cut-out for each thing. A person half hidden in the dark came back from a label as the head and a strip of coat, and from a box round all of him, or a point on each part that shows, as the head and the coat.
+- remove a background: `image.remove_background`; `skills/render-box-cutout-inpaint/SKILL.md`; CPU. Four models.
+- remove a thing and fill the hole: `image.inpaint`; `skills/render-box-cutout-inpaint/SKILL.md`; CPU. One picture. Hosted service, 1 Dec 2026: a seated figure removed from a 720p frame in 15 s, every pixel outside the mask, grown by four, unchanged. The fill is invented.
+- depth of a clip: `video.depth`; `skills/render-box-detect-track-depth/SKILL.md`; CPU. Hosted service, 1 Dec 2026: two shots, 24 frames of 720p each, in 25 s and 28 s. Relative depth, never metres.
+- pose and hands: a script in `sandbox.run`; `skills/render-box-detect-track-depth/SKILL.md`; CPU. Checked on synthetic frames.
+- read the text in a picture: a script in `sandbox.run`; `skills/render-box-read-text/SKILL.md`; CPU. A frame, a sign or a whole page.
+- check two faces are the same person: `video.face_match`; `skills/render-box-vision-measure/SKILL.md`; CPU. Hosted service, 1 Dec 2026: a clip against its own invented person 0.96, against two other invented people -0.13 and -0.01 (the same person is 0.363 and above). A measure, never proof of who someone is; no two real consented faces have been compared.
+- check two takes are the same speaker: `audio.speaker_match`; `skills/render-box-speech-recognition-detail/SKILL.md`; CPU. Hosted service, 1 Dec 2026: one invented voice in two moods 0.52, different voices 0.11 and 0.06 (the same speaker is 0.25 and above); in the image's own test a converted voice against its target 0.47. No two real consented voices have been compared.
+- upscale a clip: `video.upscale`; `skills/render-studio-grade-deliver/SKILL.md`; GPU. Hosted service, 1 Dec 2026: two shots, 25 frames of 720p to 1080p each, in 174 s and 171 s. Detail is invented: never evidence of what a camera saw.
+- make a clip's motion smoother: `video.interpolate`; `skills/render-studio-grade-deliver/SKILL.md`; GPU. Hosted service, 1 Dec 2026: two shots, 48 frames at 24 a second to 95 at 48, in 38 s and 40 s. Cut at shot changes first.
+
+Not run yet:
+
+- replace the light of filmed footage: no operation; no skill; GPU. No model and no operation: video.relight adds a light and cannot take the old one away.
+- put a consented face on a speaking close-up: no operation; `skills/render-box-identity/SKILL.md`; GPU. No model and no operation: video.face_replace's plate cannot move its mouth or eyes.
+
+## The pipeline, stage by stage
+
+Load `skills/render-studio/SKILL.md` first; it names the next stage. Each line is the stage number, its id, its skill and its gate.
+
+- 0 `brief`: `skills/render-studio-brief/SKILL.md` (gate: checks)
+- 1 `premise`: `skills/render-studio-premise/SKILL.md` (gate: lock (mode pairwise))
+- 2 `bible`: `skills/render-studio-story-bible/SKILL.md` (gate: vote)
+- 3 `script`: `skills/render-studio-script/SKILL.md` (gate: lock)
+- 4 `theme-tempo`: `skills/render-studio-score-sound/SKILL.md` (gate: checks)
+- 5 `shot-cards`: `skills/render-studio-shot-cards/SKILL.md` (gate: vote)
+- 6 `look-dev`: `skills/render-studio-look-dev/SKILL.md` (gate: vote)
+- 7 `boards-<shot>`: `skills/render-studio-storyboard/SKILL.md` (gate: vote (3 candidates))
+- 8 `animatic`: `skills/render-studio-animatic/SKILL.md` (gate: lock (O))
+- 9 `previs-<shot>`: `skills/render-studio-previs/SKILL.md` (gate: vote)
+- 10 `assets-matte`: `skills/render-studio-assets-matte/SKILL.md` (gate: vote)
+- 11 `lighting-<shot>`: `skills/render-studio-lighting/SKILL.md` (gate: vote)
+- 12 `anchors-<shot>`: `skills/render-studio-anchors/SKILL.md` (gate: vote, before any video spend)
+- 13 `voice`: `skills/render-studio-voice/SKILL.md` (gate: vote)
+- 14 `animation-<shot>`: `skills/render-studio-animation/SKILL.md` (gate: vote)
+- 15 `shots-<shot>`: `skills/render-studio-shots/SKILL.md` (gate: vote (2 candidates, 3 for acting))
+- 16 `edit-r<n>`: `skills/render-studio-edit/SKILL.md` (gate: vote (mode pairwise); R3 is the picture lock, lock (mode pairwise))
+- 17 `score-sfx`: `skills/render-studio-score-sound/SKILL.md` (gate: B15 to B18, vote)
+- 18 `mix`: `skills/render-studio-mix/SKILL.md` (gate: lock (O), B01 to B24)
+- 19 `grade-deliver`: `skills/render-studio-grade-deliver/SKILL.md` (gate: lock (O), every check rerun on delivered bytes)
+
+Routes for the shots stage:
+
+- A: Cycles on CPU, blender.render (clay at 16 samples or fewer with blender.preview). For macro, props, the camera move that must match previs.
+- B: MiniMax H3 with reference images, a reference video and, for lip-synced takes, reference audio (outside the image). For lip-synced takes, time-lapse.
+- C: Gemini Omni from a first and a last frame (outside the image). For wides, hands, back views of people.
+- E: An in-engine element over a generated plate, with a depth matte. For an in-engine character or light in a generated room.
+- 2D: HyperFrames, or ThorVG cut-out. For the 2D variant.
+
+Skills that hold for every stage:
+
+- `skills/render-studio/SKILL.md`: Run a staged animation-studio film on Render Box, from brief to delivery, and pick the next stage, its route and its skill.
+- `skills/render-studio-frames-are-film/SKILL.md`: The owner rule that every frame of a studio film is a photographed or painted scene, never a slide, card or web page, and the not-slide check (prompt, DOM and FFmpeg lints, OCR, flat rectangles,...
+- `skills/render-studio-gates/SKILL.md`: Run the gate that ends every studio stage: build and hash the evidence pack, run the numeric checks, plan and send a batched vote of three model reviewers from different families, reduce it, sign...
+
+## The studio kit
+
+Guide: `docs/agents.md`. Commands run in `sandbox.run`:
+
+- `audio-sheet` (`studio/audio_sheet.py`): The audio sheet: a film's sound drawn as pictures and written as numbers, so a model that cannot hear can judge it.
+- `lipsync` (`studio/lipsync.py`): Lip sync measured from timings alone: does the mouth open as each word starts, and close on P, B and M?
+- `mix-gate` (`studio/mix_gate.py`): The mix gate: a film's mix measured against fixed numbers, so a model that cannot hear can approve or bounce it.
+- `not-slide` (`studio/not_slide.py`): The not-slide check: a film frame must read as a lit scene with depth, never as a slide, web page or UI.
+- `picture` (`studio/picture.py`): Picture checks a gate can count on before any model votes: colour per shot, light following the score, matte seams and generated acting.
+- `sheets` (`studio/sheets.py`): Evidence sheets: a film's frames laid out as pictures a model can judge, each with a JSON sidecar it can cite.
+
+Check ids, by what reports them (the index lists the skills that name each):
+
+- mix-gate: B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, W01, W02, W03, W04, W05, W06, W07, W08
+- not-slide: lint.card, lint.budget, lint.prompt, lint.dom, lint.ffmpeg, pixel.ocr, pixel.rectangle, pixel.depth, pixel.static
+- picture: colour, colour_hue, colour_luma_p2, colour_luma_p98, hue_follow, pose_hands, pose_jitter, pose_limbs, seam
+- lipsync: bilabials_close, mouth_opens
+- render-studio-animation: A01, A02, A03, A04, A05, A06
+- render-studio-grade-deliver: D01, D02, D03, D04, D05, D06, D07, D08, D09, G01, G02, G03, G04, G05
+- render-studio-edit: E01, E02, E03, E04, E05, E06, E07, E08
+- render-studio-score-sound: M01, M02, M03, M04, M05, M06, M07, M08, MW01, MW02, MW03
+- render-studio-shots: S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12
+- render-studio-voice: V01, V02, V03, V04, V05, V06, V07, V08, V09
+
+## Tools by task
+
+Each package skill teaches one kind of work; load it before you use the tools it names.
+
+- `skills/render-box/SKILL.md`: Render video, images, 3D, documents and diagrams with Render Box (MCP at /render/mcp, REST under /render) with ops_list, call_start, call_wait and call_get. Tools: blender, ffmpeg, graphviz, hyperframes, manim, mermaid-cli, typst.
+- `skills/render-box-3d-assets/SKILL.md`: Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE... Tools: assimp, blender, draco3dgltf, gltf-transform, gltf-validator, gltfpack, kiln, libtbb12, meshoptimizer, mve, mvs-texturing, numpy, three, trimesh, usd-core.
+- `skills/render-box-audio/SKILL.md`: Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with... Tools: beat-this, beat_this-final0, beat_this-small0, ffmpeg, fluidsynth, librosa, mido, musescore-general-soundfont, numpy, opentimelineio, pyloudnorm, tone.
+- `skills/render-box-blender/SKILL.md`: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Tools: blender.
+- `skills/render-box-cutout-inpaint/SKILL.md`: Cut a subject out of a picture with image.cutout from a mask (made by image.remove_background or image.segment), and fill a masked hole with the lama-fp32 inpainting model in sandbox.run on Render... Tools: birefnet-general, birefnet-general-lite, lama-fp32, numpy, onnxruntime, pillow, rembg-isnet-general-use, rembg-u2net, sam2.1-hiera-small.
+- `skills/render-box-detect-track-depth/SKILL.md`: Find objects, follow one through a clip and measure relative depth on Render Box with sandbox.run (RF-DETR Small and Seg Small, the VitTrack tracker in OpenCV, Video Depth Anything Small,... Tools: av, depth-anything-v2-small, ffmpeg, grounding-dino-tiny, opencv-contrib-python, opencv-python-headless, rf-detr-seg-small, rf-detr-small, rfdetr, supervision, torch, torchvision, video-depth-anything-code, video-depth-anything-small, vittrack-2023sep.
+- `skills/render-box-documents-diagrams/SKILL.md`: Make documents and diagrams on Render Box with typst.compile (PDF or page images), mermaid.render and graphviz.render (SVG, PNG, PDF), and prove the result. Tools: chrome-headless-shell, graphviz, mermaid-cli, pypdfium2, typst.
+- `skills/render-box-game-engines-physics/SKILL.md`: Capture a Godot scene, a 2D game engine scene (Phaser, PixiJS, KAPLAY, PlayCanvas) or a physics toy (Rapier, Jolt) as film frames on Render Box through sandbox.run and web.capture. Tools: d3, ffmpeg, godot, jolt-physics, kaplay, node, phaser, pixi.js, playcanvas, rapier2d-compat, rapier3d-compat, xvfb.
+- `skills/render-box-generators/SKILL.md`: Call outside generation models (MiniMax H3 video in first/last-frame or reference mode, Gemini Omni video, Gemini and MiniMax speech, image models with reference images) through their documented... Tools: hyperframes, opencolorio, thorvg-python, tone.
+- `skills/render-box-glsl/SKILL.md`: Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, fire, haze, light and procedural surface layers), with seekable time, exact loops and checks for NaNs, determinism... Tools: blender, glslang, lottie-web.
+- `skills/render-box-identity/SKILL.md`: Replace a face in a shot (video.face_replace), convert a performance to another voice (audio.voice_convert) or clean a dialogue take (audio.clean) on Render Box, with consent and with every part... Tools: deep-filter, tone.
+- `skills/render-box-image-convert-vector/SKILL.md`: Convert, resize and blur images with image.convert (libvips), rasterise or convert SVG with svg.render (resvg, librsvg), and trace a raster to vectors with svg.trace (vtracer) on Render Box. Tools: ffmpeg, librsvg, libvips, numpy, pillow, resvg, vtracer.
+- `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: mediainfo, whisper.cpp.
+- `skills/render-box-lottie-thorvg/SKILL.md`: Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it... Tools: blender, chrome-headless-shell, lottie-web, thorvg-python.
+- `skills/render-box-manim/SKILL.md`: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and... Tools: blender, manim, manimpango, pycairo.
+- `skills/render-box-pages/SKILL.md`: Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Tools: babylonjs, chrome-headless-shell, d3, hyperframes, lottie-web, p5, three.
+- `skills/render-box-procedural/SKILL.md`: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader,... Tools: blender, numpy, pillow, python, three.
+- `skills/render-box-read-text/SKILL.md`: Read text out of images and PDFs on Render Box with rapidocr, python-doctr and pypdfium2 in sandbox.run (tesseract on both images), and prove the reading against a known sentence. Tools: numpy, pillow, pypdfium2, python, python-doctr, rapidocr, typst.
+- `skills/render-box-sound-synthesis/SKILL.md`: Synthesise effects, drones and chiptune cues from code on Render Box with sandbox.run (Csound, SuperCollider's scsynth in non-real-time mode, Chirp, and pretty-midi for note files), with no... Tools: chirp, csound, ffmpeg, librosa, musescore-general-soundfont, numpy, pretty-midi, supercollider-scsynth, tone.
+- `skills/render-box-speech/SKILL.md`: Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp transcripts with word times, words per second and pauses, pitch contours, Rhubarb mouth cues, audio.clean and... Tools: deep-filter, librosa, numpy, pillow, python, rhubarb, speechbrain, spkrec-ecapa-voxceleb, tone, whisper.cpp.
+- `skills/render-box-speech-recognition-detail/SKILL.md`: Go deeper than render-box-speech on Render Box with sandbox.run - find where speech starts and stops (Silero VAD), get a second transcript from Parakeet through onnx-asr, and compare how close two... Tools: ggml-small.bin, numpy, onnx-asr, parakeet-tdt-0.6b-v3-int8, silero-vad, soundfile, speechbrain, spkrec-ecapa-voxceleb, torchaudio, whisper.cpp, whisper.cpp-server.
+- `skills/render-box-studio/SKILL.md`: Make an animated film on Render Box as studio stages (script, boards, animatic, shots, edit, score, mix, grade), each made by a model and approved by a gate of numbers then model votes, with the... Tools: tone.
+- `skills/render-box-threejs/SKILL.md`: Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page... Tools: blender, three.
+- `skills/render-box-timefunc/SKILL.md`: Animate a shot as a pure, seeded render-at-time function in a HyperFrames page and capture it frame by frame on Render Box; load it before writing any canvas, WebGL or page animation, and before... Tools: hyperframes, lottie-web, opencolorio, three.
+- `skills/render-box-vision-measure/SKILL.md`: Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf,... Tools: av, depth-anything-v2-small, face_landmarker.task, ffmpeg, hand_landmarker.task, librosa, mediapipe, numpy, opencv-contrib-python, opentimelineio, pillow, pose_landmarker_full.task, pose_landmarker_lite.task, scenedetect, sface-2021dec, tesseract-ocr, trackers, transformers, vmaf, yunet-2023mar.
+- `skills/render-box-web-motion-libraries/SKILL.md`: Drive Anime.js, Theatre.js, React Three Fiber, postprocessing effects and three-mesh-bvh from a frame number so a HyperFrames page seeks to any frame on Render Box. Tools: animejs, chrome-headless-shell, d3, ffmpeg, hyperframes, postprocessing, react-postprocessing, react-three-fiber, theatre-core, three, three-0.187.0, three-mesh-bvh.
+- `skills/render-box-worlds/SKILL.md`: Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Tools: blender.
+
+## Operations, by family
+
+Call `ops_list` for the live list and every parameter; this is the offered open set.
+
+- audio.clean: `audio.clean` (render-box, render-box-identity, render-box-speech)
+- audio.process: `audio.process` (render-box-audio, render-box-sound-synthesis, render-box-speech)
+- audio.speak: `audio.speak` (render-box-speech, render-studio-animatic, render-studio-script)
+- audio.speaker_match: `audio.speaker_match` (render-box-identity, render-box-speech, render-studio-voice)
+- audio.transcribe: `audio.transcribe` (render-box-audio, render-box-join-subtitles-package, render-box-speech)
+- audio.voice_convert: `audio.voice_convert` (render-box, render-box-identity, render-box-speech)
+- blender: `blender.preview` (render-box-blender, render-box-manim, render-box-procedural)
+- blender.render: `blender.render` (render-box-blender, render-box-manim, render-box-procedural)
+- ffmpeg: `ffmpeg.run` (render-box, render-box-audio, render-box-blender)
+- glsl.render: `glsl.render` (render-box-glsl, render-box-procedural)
+- graphviz.render: `graphviz.render` (render-box-documents-diagrams)
+- image.convert: `image.convert` (render-box-image-convert-vector)
+- image.cutout: `image.cutout` (render-box-cutout-inpaint)
+- image.detect: `image.detect` (render-box-detect-track-depth, render-box-vision-measure, render-studio-look-dev)
+- image.inpaint: `image.inpaint` (render-box-cutout-inpaint)
+- image.remove_background: `image.remove_background` (render-box-cutout-inpaint, render-studio-assets-matte, render-studio-look-dev)
+- image.segment: `image.segment` (render-box-cutout-inpaint, render-box-detect-track-depth, render-studio-assets-matte)
+- lottie.render: `lottie.render` (render-box-lottie-thorvg)
+- manim.render: `manim.render` (render-box-manim)
+- media.concat: `media.concat` (render-studio-animatic, render-studio-frames-are-film)
+- media.evidence: `media.evidence` (render-box-audio)
+- media.join: `media.join` (render-box-join-subtitles-package)
+- media.probe: `media.probe` (render-box-audio, render-box-cutout-inpaint, render-box-documents-diagrams)
+- media.transcode: `media.transcode` (render-box, render-box-blender, render-box-generators)
+- media.verify: `media.verify` (render-box-join-subtitles-package, render-studio-grade-deliver, render-studio-shots)
+- mermaid.render: `mermaid.render` (render-box-documents-diagrams)
+- sandbox.run: `sandbox.run` (render-box-3d-assets, render-box-audio, render-box-cutout-inpaint)
+- svg.render: `svg.render` (render-box-documents-diagrams, render-box-image-convert-vector)
+- svg.trace: `svg.trace` (render-box-image-convert-vector)
+- typst.compile: `typst.compile` (render-box-documents-diagrams, render-box-read-text)
+- video.depth: `video.depth` (render-box-detect-track-depth)
+- video.face_match: `video.face_match` (render-box-identity, render-studio-shots)
+- video.face_replace: `video.face_replace` (render-box, render-box-identity)
+- video.frames: `video.frames` (render-box-manim, render-box-read-text, render-box-timefunc)
+- video.grade_match: `video.grade_match` (render-studio-grade-deliver)
+- video.interpolate: `video.interpolate` (render-studio-grade-deliver)
+- video.lip_sync: `video.lip_sync` (render-box-identity)
+- video.relight: `video.relight` (render-studio-lighting)
+- video.segment: `video.segment` (render-box-detect-track-depth, render-box-identity, render-box-vision-measure)
+- video.upscale: `video.upscale` (render-studio-grade-deliver)
+- web.capture: `web.capture` (render-box-3d-assets, render-box-game-engines-physics, render-box-lottie-thorvg)
+- web.pdf: `web.pdf` (render-box-pages)
+- web.snapshot: `web.snapshot` (render-box-game-engines-physics, render-box-pages, render-box-threejs)
+
+## Examples
+
+Tutorials in build order (each assumes the ones before it), then the helpers their drivers share.
+
+- `examples/the-iris/README.md`, The Iris: A 26.7 s photoreal film: an old camera on a market stall wants somebody to look at it, and a lost balloon finally does; it teaches one mechanism driven by one number, the frame the iris closes.
+- `examples/one-day-of-tides/README.md`, One Day of Tides: A 26 s photoreal film: a rowing boat left on a San Francisco mud bank at dawn, and a day's real tide that stops ten centimetres short of floating it until a passing ship's wake does; it teaches real data that decides, where one number takes the ship away and leaves the boat on the mud. Stages: none, it is not a staged film.
+- `examples/weather-in-a-jar/README.md`, Weather in a Jar: A 25 s photoreal film: a mouse on a hot windowsill wants a drink, and the only water is a storm shut in a jar; it teaches one angle that decides where the rain falls, the way the glass cracks.
+- `examples/the-last-train/README.md`, The Last Train: A 26 s photoreal film: a street rat on a rainy night platform wants the last train, and it brakes in on the wet rails to stop with a door in front of it; it teaches a stop worked out once, where one number for the rail's grip slides the door past the rat. Stages: none, it is not a staged film.
+- `examples/courtyard-portal/README.md`, A Door Opens in the Courtyard: A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.
+- `examples/hover-rally/README.md`, Hover Rally: A 26 s photoreal film: two toy hovercraft race up a dune at sundown, and the old one's fan dies halfway; it teaches a game that decides and a film that draws, where one word of the input log moves the craft, the cameras and the sound.
+- `examples/smoke-and-silk/README.md`, Smoke and Silk: A 26.7 s photoreal film: a moth wants a candle flame and a silk curtain reaches it first; it teaches one clock for picture and sound, a forty-times slow motion whose wing sound slows on the same curve.
+- `examples/chain-reaction/README.md`, The Chain Reaction: A 26.8 s photoreal film: a mouse sends a lime into a run of dominoes to spring a cheese trap, and a second mouse finishes the job; it teaches one physics bake as the source of every movement and every knock.
+- `examples/rain/README.md`, Rain: A 25 s photoreal film: a rubber duck wants rain, the storm carries it to a drain, and two yellow boots land first; it teaches one frame number that decides the ending, with the water and the splash made by code.
+- `examples/seed-world/README.md`, A World from a Seed: A 26 s photoreal film: a dandelion seed blown towards a puddle after rain, a gust that puts it down in a crack of soil instead, and the plant that grows there; it teaches a flight worked out once, where one number leaves the seed stuck in the water and nothing grows.
+- `examples/storm-front/README.md`, Storm Front: A 26 s photoreal film: an old weathercock on a barn has been rusted fast to east for years, and the gust behind a storm front breaks it free; it teaches stick and slip worked out once, where one number for the rust's hold leaves the cock pointing the wrong way. Stages: none, it is not a staged film.
+- `examples/common/README.md`, Shared helpers for the example drivers: The helpers every example driver shares, standard library only: the engine client, the scheduler, the report, and readers for PNG, WAV and PDF.
+
+## Other documents
+
+- `docs/films.md`, The films: Eleven films, each made by code and each changed by one edit.
+- `docs/ml-models.md`, What's inside: Every operation Render Box can run, what it is for, and the tools and models behind it.
+- `docs/release-notes.md`, Release notes: What changed in each release, newest first; where nothing has checked a claim, it says "not yet verified".
+- `docs/self-hosting.md`, Run it for yourself or a team: Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.
+
+## Gaps
+
+Tools in the open image that no skill teaches yet:
+
+- aiohttp 3.14.5 (Apache-2.0 AND MIT)
+- openvoice-lite 74a1d147b17a8c3092dd5430504bd83ef6c7eb23 (MIT)
+- matplotlib 3.11.2 (LicenseRef-Matplotlib)
+- rembg 2.0.87 (MIT)
+- texlive apt snapshot 20261110T230000Z (LPPL-1.3c)
+- util-linux-setpriv apt snapshot 20261110T230000Z (GPL-2.0-or-later)
+- uv 0.9.5 (MIT OR Apache-2.0)
+- openimageio 3.2.2.0 (Apache-2.0)
+- colour-science 0.4.7 (BSD-3-Clause)
+- pysubs2 1.9.1 (MIT)
+- scikit-learn 1.9.1 (BSD-3-Clause)
+- soxr 1.1.0 (LGPL-2.1-or-later)
+- sharp 0.35.5 (Apache-2.0)
+- sharp-libvips 1.3.4 (LGPL-3.0-or-later)
+- uharfbuzz 0.57.0 (Apache-2.0 AND MIT-Modern-Variant)
+- sentencepiece 0.2.3 (Apache-2.0)
+- svgo 4.1.0 (MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause)
+- vex 0.1.0 @ 4f9d9c7ad01c8d617cb58786e1ee2de55b544178 (MIT AND MPL-2.0)
+- resvg-js 2.6.2 (MPL-2.0)
+- shaka-packager 3.9.3 (BSD-3-Clause)
+- mlt 7.42.0 (LGPL-2.1-or-later AND GPL-2.0-or-later)
+- imagemagick 7.1.2-36 (ImageMagick)
+- openvoice-v2-converter fd981100305a0e4291f93a9ad169c6d9f7bed54a (MIT)
+- ch_PP-OCRv5_det_mobile rapidocr-v3.10.0 (Apache-2.0)
+- ch_PP-OCRv5_rec_mobile rapidocr-v3.10.0 (Apache-2.0)
+- en_PP-OCRv5_rec_mobile rapidocr-v3.10.0 (Apache-2.0)
+- doctr-fast_base v0.8.1 (Apache-2.0)
+- doctr-db_mobilenet_v3_large v0.8.1 (Apache-2.0)
+- doctr-crnn_vgg16_bn v0.12.0 (Apache-2.0)
+- doctr-crnn_mobilenet_v3_small_pt v0.3.1 (Apache-2.0)
+
+Operations no skill names yet:
+

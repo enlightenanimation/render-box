@@ -1,0 +1,30 @@
+{
+  "schema": "studio.report.v1",
+  "kind": "measure",
+  "inputs": {"shots/S07_c2.mp4": "<sha256>", "previs/S07.mp4": "<sha256>", "pose.py": "<sha256>"},
+  "code_digest": "<sha256 of the sorted (script name, sha256) pairs>",
+  "thresholds": {"pose.limb_cv": {"max_cv": 0.10, "calibrated_on": "5 approved, 5 rejected shots", "frozen": true}},
+  "thresholds_sha256": "<sha256 of the canonical thresholds object>",
+  "checks": [
+    {
+      "id": "pose.limb_cv",
+      "kind": "blocker",
+      "status": "fail",
+      "value": 0.14,
+      "limit": 0.10,
+      "where": [{"t0": 3.667, "t1": 4.042}],
+      "tool": "MediaPipe Pose Landmarker full (/opt/tools/models/pose_landmarker_full.task, mediapipe 1.2.0)",
+      "bone": "l_forearm",
+      "frames_measured": 141,
+      "of_frames": 144,
+      "worst": {"frame": 92, "t": "00:00:03:20", "crop": "qc/S07/pose.limb_cv_worst.png", "seen": "forearm stretches through the table edge"},
+      "series": "qc/S07/pose_per_frame.json",
+      "self_test": {"good": "previs/S07.mp4", "planted": "qc/selftest/stretched_arm.mp4", "separated": true}
+    }
+  ],
+  "blockers_failed": ["pose.limb_cv"],
+  "warnings_raised": [],
+  "verdict": "fail",
+  "shot": "S07",
+  "candidate": "S07_c2"
+}

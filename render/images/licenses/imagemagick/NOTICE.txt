@@ -1,0 +1,24 @@
+ImageMagick 7.1.2-36, built from source
+
+Source: https://github.com/ImageMagick/ImageMagick at tag 7.1.2-36, which must point at commit
+dcec873ede2912a1b045a50fd54cd138ee5f3fa4 (ImageMagick publishes no source checksum; the build fails on any other
+commit). Built in the image, shared, with modules, into /opt/tools/imagemagick; /opt/tools/bin/magick starts it. The
+configuration is in images/open/wave2/cli_tools.sh.
+
+Licence: the ImageMagick License (SPDX ImageMagick), a permissive Apache-2.0 style licence. LICENSE and NOTICE beside
+this file are the files of that commit.
+
+Delegate libraries, all the image's Ubuntu 24.04 packages, linked dynamically: libheif (LGPL-3.0; HEIC/AVIF, with the
+image's AV1 plugins only: no x265 plugin is installed and the build fails if any HEVC or H.264 encoder package is),
+libjpeg-turbo, libpng, libtiff, libwebp, Little CMS, FreeType, Fontconfig, libxml2, libltdl, zlib, bzip2, xz and zstd
+(permissive, or LGPL for libltdl). Left out on purpose: Ghostscript (AGPL), LibRaw, X11, DjVu, OpenEXR, JPEG XL and
+the JBIG coder (JBIG-KIT is GPL-2.0-or-later; ImageMagick is configured --without-jbig and the build fails if a library
+or coder module names libjbig directly). FLAGGED: there is no direct link, but Ubuntu's libtiff6 depends on libjbig0, so
+the TIFF coder loads libjbig indirectly through libtiff, as the base image's libvips already does. The build-only -dev
+packages are purged after the build.
+
+policy.xml (/opt/tools/imagemagick/etc/ImageMagick-7/policy.xml) is locked: no delegate programs; no PostScript, PDF,
+XPS, MVG, MSL, URL, HTTP(S), FTP, TEXT, SHOW, WIN or PLT coders; no @file indirection; memory 1 GiB, map 2 GiB, disk
+4 GiB, 120 s and 16K pixels a side. The build checks that PostScript is refused.
+
+No engine operation uses it. It is available to scripts run by sandbox.run.

@@ -1,0 +1,14 @@
+{
+ "shot": "s14",
+ "pass": "spline",
+ "fps": 24,
+ "units": "m",
+ "tracks": "tracks.json",
+ "holds": [[60, 72]],
+ "contacts": {"foot.L": [[1, 40]], "foot.R": [[1, 72]]},
+ "mechanical_ok": ["lantern_hinge"],
+ "blinks": [[62, 66]],
+ "mouth_cues_note": "from face/<id>/mouth.json (Rhubarb, take time) in shot seconds: Rhubarb time - pick.json lead_s + line_start_frame / fps",
+ "mouth_cues": [{"start": 0.75, "end": 0.83, "value": "A"}, {"start": 0.83, "end": 0.96, "value": "C"}],
+ "thresholds": {}
+}

@@ -1,0 +1,31 @@
+{
+ "schema": "studio.script.v1",
+ "content_type": "documentary",
+ "format": "av",
+ "script": "script/script.av.md",
+ "runtime_s": 60,
+ "fps": 24,
+ "words_per_second": 2.3,
+ "spoken_share_max": 0.60,
+ "hook_deadline_s": 6,
+ "max_line_words": 25,
+ "characters": ["nell", "boater"],
+ "props_used": ["torch", "windlass", "lock-gate", "narrowboat"],
+ "text_in_frame": [{"beat": "b4", "prop": "beam-sign", "text": "LOCK 14"}],
+ "hook": {"beat": "b1", "question": "Who works this gate in the dark?", "answered_by": "b2"},
+ "ending": {"beat": "b5", "image": "The opening frame in daylight, torch hung on its hook", "sound": "The same seal hiss, now with birdsong; the cello resolves"},
+ "beats": [
+  {"id": "b1", "t0": 0, "t1": 6, "kind": "story", "carrier": "light", "seen": "A torch beam finds a leaking lock gate", "heard": "Seal hiss, moorhen", "change": "Someone is out here before dawn", "value_before": 0.0, "value_after": 0.3},
+  {"id": "b2", "t0": 6, "t1": 22, "kind": "story", "carrier": "performance", "seen": "Hands on the windlass; water boiling through the paddles", "heard": "Ratchet clicks; Nell's first words", "change": "The water obeys her", "value_before": 0.3, "value_after": 0.7},
+  {"id": "b3", "t0": 22, "t1": 32, "kind": "story", "carrier": "performance", "seen": "A steerer greets her without looking up", "heard": "Diesel thrum; a greeting", "change": "She is part of the canal's routine, known to all", "value_before": 0.7, "value_after": 0.3},
+  {"id": "b4", "t0": 32, "t1": 44, "kind": "story", "carrier": "performance", "seen": "Her back against the beam, walking it round", "heard": "Beam creak, gate thud", "change": "The cost is in her body", "value_before": 0.3, "value_after": -0.2},
+  {"id": "b5", "t0": 44, "t1": 60, "kind": "story", "carrier": "composition", "seen": "The boat sinks from sight; the gate in daylight", "heard": "Cello enters and resolves", "change": "The night's work is done and will be done again", "value_before": -0.2, "value_after": 0.6}
+ ],
+ "lines": [
+  {"id": "l01", "beat": "b2", "speaker": "NARRATOR", "kind": "narration", "text": "Lock fourteen has been worked by hand since seventeen ninety-four."},
+  {"id": "l02", "beat": "b2", "speaker": "NELL", "kind": "sot", "text": "People think the water does the work. The water only wants to go downhill. I decide when.", "source": {"take": "N03", "in": "00:14:10", "out": "00:14:17"}},
+  {"id": "l03", "beat": "b3", "speaker": "BOATER", "kind": "sot", "text": "Morning, Nell.", "source": {"take": "B01", "in": "00:02:40", "out": "00:02:42"}},
+  {"id": "l04", "beat": "b3", "speaker": "NARRATOR", "kind": "narration", "text": "She has opened these gates for thirty-one years."},
+  {"id": "l05", "beat": "b4", "speaker": "NELL", "kind": "sot", "text": "My knees know every one of these. Forty thousand boats, they tell me. I stopped counting at the first.", "source": {"take": "N05", "in": "00:31:02", "out": "00:31:11"}}
+ ]
+}

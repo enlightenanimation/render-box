@@ -1,0 +1,16 @@
+{
+  "schema": "studio.cues.v1",
+  "fps": 24,
+  "music_from_score": true,
+  "cues": [
+    {"id": "a01", "stem": "ambience", "type": "ambience", "in": 0, "out": 576, "level_lufs": -32, "scene": "s1", "sync": "none"},
+    {"id": "m03", "stem": "music", "type": "music", "in": 48, "out": 576, "level_lufs": -24, "scene": "s1", "sync": "soft"},
+    {"id": "d03", "stem": "dialogue", "type": "dialogue", "in": 264, "out": 341, "level_lufs": -20, "scene": "s1", "sync": "soft",
+     "line": "Same time tomorrow?", "speaker": "mara"},
+    {"id": "e07", "stem": "effects", "type": "effect", "in": 382, "out": 400, "level_lufs": -18, "scene": "s1", "sync": "hard",
+     "picture_frame": 384},
+    {"id": "q01", "stem": "ambience", "type": "silence", "in": 400, "out": 448, "scene": "s1", "floor_dbfs": [-70, -55]},
+    {"id": "m04", "stem": "music", "type": "music", "in": 448, "out": 576, "level_lufs": -26, "scene": "s1", "sync": "soft",
+     "exempt": [{"check": "W01", "reason": "solo quiet piano: steep third-octave falloff by design"}]}
+  ]
+}

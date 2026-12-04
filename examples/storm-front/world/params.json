@@ -1,0 +1,6 @@
+{"frames": 624, "rust": 3,
+ "wind": {"before": 3.0, "before_from": 160, "after": 10.0, "after_from": 230, "front_frame": 268, "gust": 7.0, "gust_after": 34, "gust_width": 20},
+ "vane": {"heading": 100, "cd": 1.1, "area": 0.09, "arm": 0.32, "inertia": 0.25, "damp": 0.3, "turn": 0.05},
+ "lightning": [[380, 2.0, 295], [470, 0.9, 150], [560, 0.3, 330]],
+ "rain_from": 380,
+ "look": {"sky_turn": -120, "sky_turn2": 0, "sun": 1.0, "storm": 0.6, "exposure": 0.0}}

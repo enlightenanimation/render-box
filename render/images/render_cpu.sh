@@ -1,0 +1,1791 @@
+#!/usr/bin/env bash
+# Install the CPU tools and run their fixtures in an Ubuntu build environment.
+# carries.env supplies the image's tool sources and feature settings.
+# The standalone image builds FFmpeg from source, builds PyAV against it and uses Chromium headless shell.
+# A builder may supply extra operation packs in the source archive. Each pack can provide an image.sh
+# for its own dependencies. The standalone image loads only the operation packs present in its build context.
+# The fixture checks run as an unprivileged user. The WebGPU probe records capability without gating the build.
+set -Eeuo pipefail
+trap 'echo "SETUP FAILED at line $LINENO" >&2' ERR
+. /root/common.sh
+[ -f /root/carries.env ] || { echo "/root/carries.env missing: bake.py or the Dockerfile puts the flavour there" >&2; exit 1; }
+. /root/carries.env
+
+UV_VERSION=0.9.5
+NODE_VERSION=22.23.2
+HF_VERSION=0.8.206
+GSAP_VERSION=3.14.2
+THREE_VERSION=0.147.0
+WHISPER_TAG=v1.9.5
+MODEL_REVISION=5359861c739e955e79d9a303bcbc70fb988958b1  # HyperFrames' own pin of the model file
+MODEL_BYTES=487601967
+MODEL_SHA256=1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b
+MEDIAPIPE_VERSION=1.2.0
+NUMPY_VERSION=2.5.4
+PILLOW_VERSION=13.0.0
+LANDMARKER_URL=https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+LANDMARKER_BYTES=3758596
+LANDMARKER_SHA256=64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+# MediaPipe's own dependency, named so the vision venv video.face_replace runs in is the measured one (11-26).
+OPENCV_CONTRIB_VERSION=5.0.0.93
+# audio.clean's default method: DeepFilterNet's release executable, the DeepFilterNet 3 model inside it. The release
+# lists no checksum; this is the sha256 of the x86_64 musl build, measured once (11-26). Its aarch64 build is not pinned,
+# so an arm64 image carries none: audio.clean stays listed there, and only its default method is refused
+# (NOT_IN_IMAGE, naming the FFmpeg methods).
+DEEPFILTER_VERSION=0.5.6
+DEEPFILTER_URL=https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl
+DEEPFILTER_BYTES=36417296
+DEEPFILTER_SHA256=70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da
+# audio.voice_convert's weights: OpenVoice V2's tone colour converter (MIT) at a fixed revision, file:bytes:sha256, the
+# same pins worker/voice_convert.py checks before torch reads either file.
+OPENVOICE_REPO=myshell-ai/OpenVoiceV2
+OPENVOICE_REVISION=fd981100305a0e4291f93a9ad169c6d9f7bed54a
+OPENVOICE_FILES="checkpoint.pth:131320490:9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e config.json:838:9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+# The light set (RENDER_LIGHT_SET=1, the open flavour): supporting tools for sandbox.run and later operations, with no
+# engine operation of their own. Every pin is what a real install of the set into this image resolved and measured on
+# GitHub's amd64 and arm64 runners (2026-11-27): versions, and the bytes and sha256 of every downloaded file. Several
+# were published after RENDER_PIN_TIME, so the set resolves at its own instant, LIGHT_PIN_TIME (the measurement's). Each
+# venv's new dists are all named below at their versions and installed with --no-deps, so nothing a venv already holds
+# (numpy, torch, OpenCV) can move; uv pip check must then report only the requirements left out on purpose.
+LIGHT_PIN_TIME=2026-11-27T08:56:00Z
+THORVG_PYTHON_VERSION=1.1.3
+TRIMESH_VERSION=5.2.2
+OPENIMAGEIO_VERSION=3.2.2.0
+OPENCOLORIO_VERSION=2.6.0
+COLOUR_SCIENCE_VERSION=0.4.7
+SCENEDETECT_VERSION=0.7.3
+MIDO_VERSION=1.3.3
+PYSUBS2_VERSION=1.9.1
+OPENTIMELINEIO_VERSION=0.18.1
+LIBROSA_VERSION=1.0.1
+BEAT_THIS_VERSION=1.1.0
+TRACKERS_VERSION=2.7.1
+SUPERVISION_VERSION=0.32.3
+# torchaudio for beat_this, the CPU wheel by its download.pytorch.org sha256 (arm64: open.env's TORCHAUDIO_*_ARM64).
+TORCHAUDIO_VERSION=2.11.1
+TORCHAUDIO_WHEEL=torchaudio-2.11.1+cpu-py3-none-manylinux_2_28_x86_64.whl
+TORCHAUDIO_BYTES=348141
+TORCHAUDIO_SHA256=fc050a1aeb556f8a7f5ee01531e6ae9f130aed81452da6d9052d3429e3a68d9e
+GLTF_TRANSFORM_VERSION=4.5.1
+# Rhubarb Lip Sync: the release has no Linux arm64 asset, so an arm64 image carries none (as deep-filter).
+RHUBARB_VERSION=1.14.0
+RHUBARB_URL=https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+RHUBARB_BYTES=87225003
+RHUBARB_SHA256=a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667
+# libvmaf's static vmaf executable (arm64: open.env's VMAF_*_ARM64).
+VMAF_VERSION=3.2.1
+VMAF_URL=https://github.com/Netflix/vmaf/releases/download/v3.2.1/vmaf-linux-x86_64-clang.zip
+VMAF_BYTES=550079
+VMAF_SHA256=7469083046f30fc97ebca01b06f4e4df572142e62f56fd65833c010653c5240f
+# MediaPipe task bundles, path:bytes:sha256 under https://storage.googleapis.com/mediapipe-models/.
+MEDIAPIPE_TASKS="pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task:5777746:59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task:9398198:5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1 hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task:7819105:fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+# Depth Anything V2 Small only (Apache-2.0; Base, Large and Giant are CC-BY-NC-4.0), file:bytes:sha256 at the revision.
+DEPTH_REPO=depth-anything/Depth-Anything-V2-Small-hf
+DEPTH_REVISION=5426e4f0f36572d16453bbda7a8389317b1bef99
+DEPTH_FILES="config.json:950:c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75 preprocessor_config.json:775:d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84 model.safetensors:99173660:3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+# OpenCV Zoo's YuNet (MIT) and SFace (Apache-2.0), each with its folder's LICENSE at the same revision.
+YUNET_REPO=opencv/face_detection_yunet
+YUNET_REVISION=3cc26e7f1014a5ee5d74a42acee58bafc9d0a310
+YUNET_FILES="face_detection_yunet_2023mar.onnx:232589:8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4 LICENSE:1085:c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958"
+SFACE_REPO=opencv/face_recognition_sface
+SFACE_REVISION=3d7082438a6e4551e840c9b2bb60b71e8da4b524
+SFACE_FILES="face_recognition_sface_2021dec.onnx:38696353:0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79 LICENSE:11358:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+# beat_this's checkpoints, from the address beat_this 1.1.0 itself names (inference.CHECKPOINT_URL), file:bytes:sha256.
+BEAT_THIS_WEIGHTS_URL=https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp
+BEAT_THIS_WEIGHTS="final0.ckpt:81058141:8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331 small0.ckpt:8451101:6074be2c4d490c5f6101fcc374a1ec72ae93456e23bb6019783b849f5dc7d47b"
+# FluidSynth renders with MuseScore General (MIT), never TimGM6mb (GPL-2.0).
+LIGHT_SOUNDFONT=/usr/share/sounds/sf3/MuseScore_General_Full.sf3
+TOOLS=/opt/render
+BLENDER_VERSION=5.3.0
+# The catalogue's tools (licences in MANIFEST.json, at the surface).
+MATPLOTLIB_VERSION=3.11.2
+VTRACER_VERSION=0.6.15
+MANIM_VERSION=0.22.1
+MANIMPANGO_VERSION=0.7.1
+PYCAIRO_VERSION=1.29.2
+TRANSFORMERS_VERSION=5.22.2
+REMBG_VERSION=2.0.87
+ONNXRUNTIME_VERSION=1.31.1
+TORCH_VERSION=2.14.1
+TORCH_WHEEL=torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl
+TORCH_SHA256=5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f
+TORCHVISION_VERSION=0.29.1
+TORCHVISION_WHEEL=torchvision-0.29.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl
+TORCHVISION_SHA256=ef220d4b21878c58947851beb7337382897159105f012f0c9c07bf7e84174d7e
+MERMAID_CLI_VERSION=12.2.0
+LOTTIE_VERSION=5.13.0
+P5_VERSION=2.3.4
+D3_VERSION=7.9.2
+BABYLON_VERSION=9.35.0
+RESVG_VERSION=0.49.0
+RESVG_SHA256=216637e75e909e53e3098b0875cd5f7da2fdc8b4359771b4a29b539afff9d3f5
+TYPST_VERSION=0.15.1
+TYPST_SHA256=a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
+REMBG_RELEASE=https://github.com/danielgatis/rembg/releases/download/v0.0.0
+# name bytes (rembg's own md5 check runs on first load; render_record_weight records each sha256).
+REMBG_WEIGHTS="u2net.onnx:175997641 isnet-general-use.onnx:178648008 BiRefNet-general-epoch_244.onnx:972666916 BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx:224005088"
+SAM_REPO=facebook/sam2.1-hiera-small
+SAM_REVISION=ee5bba1d82bb8749febdf90f45e84b687142ba03
+# file:bytes:sha256, the transformers files of each model at its revision.
+SAM_FILES="config.json:5698:97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183df289aaecde9 preprocessor_config.json:683:6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d processor_config.json:95:f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d video_preprocessor_config.json:705:9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95 model.safetensors:184305280:0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60"
+DINO_REPO=IDEA-Research/grounding-dino-tiny
+DINO_REVISION=a2bb814dd30d776dcf7e30523b00659f4f141c71
+DINO_FILES="config.json:1644:eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a preprocessor_config.json:457:8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60 special_tokens_map.json:125:b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3 tokenizer.json:711396:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66 tokenizer_config.json:1237:d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56 vocab.txt:231508:07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3 added_tokens.json:82:909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2 model.safetensors:689359096:1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+# --enable-unsafe-webgpu on SwiftShader, the probe's whole configuration.
+WEBGPU_FLAGS='["--no-sandbox","--enable-unsafe-webgpu","--enable-unsafe-swiftshader","--use-webgpu-adapter=swiftshader","--use-angle=swiftshader","--enable-features=Vulkan"]'
+
+render_begin "$0"
+for f in MANIFEST.json worker_launch.sh render_worker.py session_server.py $RENDER_UPLOADS; do
+  [ -e "/root/$f" ] || { echo "/root/$f missing: bake.py uploads it (the Dockerfile copies it for the open image)" >&2; exit 1; }
+done
+
+# The pins above are linux/amd64's. On arm64 the flavour's own file carries the arm64 set (open.env, KEY_ARM64) and replaces them.
+if [ "$RENDER_ARCH" = arm64 ]; then
+  for key in TORCH_WHEEL TORCH_SHA256 TORCHVISION_WHEEL TORCHVISION_SHA256 RESVG_SHA256 TYPST_SHA256; do
+    arm="${key}_ARM64"
+    [ -n "${!arm:-}" ] || render_fail "carries.env has no ${arm}: this flavour has no arm64 pin for ${key}"
+    printf -v "$key" '%s' "${!arm}"
+  done
+fi
+
+echo "== apt"
+apt-get update -y
+# apt_install PKG...: apt's own per-file retries (common.sh) are not enough when snapshot.ubuntu.com answers 503 and 502
+# for minutes (the 22:4xZ bake on 11-11 lost 13 archives after 8 retries each; the same URLs answered 206 ten minutes
+# later). A failed install is run again, on the other mirror when there is one (render_apt_swap_mirror: archive.ubuntu.com
+# stalled on the same archives for 53 minutes on 11-29), else after a pause; apt keeps every archive it fetched, so a
+# pass fetches only the ones still missing. Four passes, then the bake fails. A mirror can also hang without failing
+# (two bakes on 11-20 sat in the download for 25 and 75 minutes), so each pass downloads first under a 7 minute limit, then installs offline.
+apt_install() {
+  local pass
+  for pass in 1 2 3 4; do
+    timeout -k 10 420 apt-get install -y --no-install-recommends --download-only "$@" \
+      && apt-get install -y --no-install-recommends "$@" && return 0
+    [ "$pass" = 4 ] && break
+    echo "apt install pass $pass failed" >&2
+    render_apt_swap_mirror || { echo "again in $(( pass * 120 )) s" >&2; sleep $(( pass * 120 )); }
+  done
+  render_fail "apt could not fetch every archive in 4 passes"
+}
+CORE="ca-certificates curl xz-utils git procps psmisc jq time util-linux fontconfig fonts-liberation fonts-dejavu-core fonts-noto-core fonts-noto-cjk tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-jpn tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-por tesseract-ocr-kor tesseract-ocr-ita tesseract-ocr-rus tesseract-ocr-ara tesseract-ocr-hin tesseract-ocr-ind tesseract-ocr-vie tesseract-ocr-tha tesseract-ocr-tur tesseract-ocr-nld tesseract-ocr-pol"
+# The catalogue's distribution tools: Graphviz, librsvg, libvips, glslang, and TeX Live for Manim's Tex and MathTex.
+TOOLS_APT="graphviz librsvg2-bin libvips-tools glslang-tools texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm"
+# pycairo and ManimPango ship no cp312 wheel at the pin, so uv builds them against cairo and pango.
+BUILD="cmake g++ make pkg-config libcairo2-dev libpango1.0-dev"
+# The kernel's and the media ops' FFmpeg: the distribution's (hosted), or what the LGPL source build links (open).
+case "$RENDER_FFMPEG" in
+  apt) FFMPEG_APT="ffmpeg" ;;
+  source) FFMPEG_APT="nasm zlib1g-dev libbz2-dev liblzma-dev libvpx-dev libsvtav1enc-dev libdav1d-dev libopus-dev libvorbis-dev
+                      libmp3lame-dev libwebp-dev libzimg-dev libsoxr-dev libass-dev libfreetype-dev libfontconfig-dev
+                      libfribidi-dev libharfbuzz-dev" ;;
+  *) render_fail "RENDER_FFMPEG is '$RENDER_FFMPEG', not apt or source" ;;
+esac
+apt_install $CORE $FFMPEG_APT $TOOLS_APT $BUILD
+# Chrome's and Blender's runtime libraries (Blender's are gpu_start.sh's list plus libvulkan1). Ubuntu 24.04+ renamed some
+# with t64, so pick what the repo holds; the Blender gate below names any library still missing.
+OPTIONAL=()
+MISSING=()
+for p in libnss3 libnspr4 libatk1.0-0t64 libatk1.0-0 libatk-bridge2.0-0t64 libatk-bridge2.0-0 libcups2t64 libcups2 \
+         libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 \
+         libasound2t64 libasound2 libegl1 libgl1 libgles2 libgl1-mesa-dri fonts-noto-color-emoji fonts-inter \
+         libx11-6 libxi6 libxxf86vm1 libxrender1 libsm6 libvulkan1 libheif-plugin-aomenc libheif-plugin-dav1d; do
+  # A virtual package answers apt-cache show but has no candidate, so ask policy.
+  cand="$(apt-cache policy "$p" 2>/dev/null | awk '/Candidate:/{print $2}')"
+  if [ -n "$cand" ] && [ "$cand" != "(none)" ]; then OPTIONAL+=("$p"); else MISSING+=("$p"); fi
+done
+apt_install "${OPTIONAL[@]}"
+echo "apt names not in this repo (expected for the older spelling of each t64 pair): ${MISSING[*]:-none}"
+
+if [ "$RENDER_FFMPEG" = source ]; then
+  echo "== ffmpeg from ffmpeg.org source: LGPL, shared, no H.264 or HEVC encoder (open)"
+  # Ported from the open package's ffmpeg.sh: no --enable-gpl, no --enable-nonfree, no libx264, libx265, OpenH264 or
+  # hardware encoder wrapper (--disable-autodetect). Decoders stay, so H.264/HEVC inputs still read. Also the native
+  # encoders of other patent-pool formats: E-AC-3, MPEG-4 Part 2, MS-MPEG4 and H.263. Installed shared into
+  # /opt/ffmpeg (bin, lib, include, lib/pkgconfig, which Manim's PyAV builds against), and the one FFmpeg at every
+  # path the worker names: /usr/bin for the kernel, the media ops and HyperFrames, /opt/render/bin for the tool ops.
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/ffmpeg.tar.xz "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz"
+  echo "$FFMPEG_SHA256  /tmp/ffmpeg.tar.xz" | sha256sum -c --strict --quiet - || render_fail "ffmpeg-${FFMPEG_VERSION} is not the pinned tarball"
+  tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
+  # The configure flags both builds share: the default build below and the opt-in OpenH264 build after it.
+  FF_FLAGS=(--disable-debug --disable-doc --disable-ffplay --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib
+      --enable-lzma --enable-iconv --enable-libfreetype --enable-libfontconfig --enable-libfribidi --enable-libharfbuzz
+      --enable-libass --enable-libvpx --enable-libsvtav1 --enable-libdav1d --enable-libopus --enable-libvorbis
+      --enable-libmp3lame --enable-libwebp --enable-libzimg --enable-libsoxr)
+  ( cd "/tmp/ffmpeg-${FFMPEG_VERSION}" && ./configure --prefix=/opt/ffmpeg --enable-shared --disable-static "${FF_FLAGS[@]}" \
+      '--disable-encoder=h264*,hevc*,libx264*,libx265*,libkvazaar,libopenh264,eac3,mpeg4,msmpeg4*,h263*' \
+      --extra-ldflags="-Wl,--disable-new-dtags -Wl,-rpath,/opt/ffmpeg/lib" \
+    && make -j"$(nproc)" && make install )
+  [ -f /opt/ffmpeg/lib/pkgconfig/libavcodec.pc ] || render_fail "make install left no pkg-config file in /opt/ffmpeg"
+  mkdir -p /opt/ffmpeg/share/licenses/ffmpeg /opt/render/bin
+  cp "/tmp/ffmpeg-${FFMPEG_VERSION}"/{LICENSE.md,COPYING.LGPLv2.1,COPYING.LGPLv3} /opt/ffmpeg/share/licenses/ffmpeg/
+  # The opt-in OpenH264 build (codecs.sh enable-openh264). Only Cisco's headers and a link-time library are used, and
+  # neither is copied into the image. It is a second, static-libav FFmpeg of the same configuration plus
+  # --enable-libopenh264, installed as ffmpeg-openh264 beside ffmpeg. It names libopenh264.so.8 by rpath in the data
+  # volume, so it starts only after the person has put Cisco's own binary there; ffmpeg-select picks it then.
+  [ -n "${OPENH264_SHA256:-}" ] || render_fail "carries.env pins no OPENH264_SHA256 for the openh264-${OPENH264_VERSION} tarball"
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/openh264.tar.gz \
+    "https://github.com/cisco/openh264/archive/refs/tags/v${OPENH264_VERSION}.tar.gz"
+  echo "$OPENH264_SHA256  /tmp/openh264.tar.gz" | sha256sum -c --strict --quiet - || render_fail "openh264-${OPENH264_VERSION} is not the pinned tarball"
+  tar -xzf /tmp/openh264.tar.gz -C /tmp
+  make -C "/tmp/openh264-${OPENH264_VERSION}" -j"$(nproc)" OS=linux ARCH="$(uname -m | sed 's/aarch64/arm64/')" PREFIX=/tmp/oh264 install-shared >/dev/null
+  tar -xJf /tmp/ffmpeg.tar.xz -C /tmp --transform "s#^ffmpeg-${FFMPEG_VERSION}#ffmpeg-oh264#"
+  ( cd /tmp/ffmpeg-oh264 && PKG_CONFIG_PATH=/tmp/oh264/lib/pkgconfig ./configure --prefix=/tmp/ff-oh264 --disable-shared --enable-static \
+      "${FF_FLAGS[@]}" --enable-libopenh264 '--disable-encoder=hevc*,libx264*,libx265*,libkvazaar,h264_*,eac3,mpeg4,msmpeg4*,h263*' \
+      --extra-cflags="-I/tmp/oh264/include" \
+      --extra-ldflags="-L/tmp/oh264/lib -Wl,--disable-new-dtags -Wl,-rpath,/data/.engine/codecs:/opt/ffmpeg/lib" \
+    && make -j"$(nproc)" ffmpeg )
+  install -m 755 /tmp/ffmpeg-oh264/ffmpeg /opt/ffmpeg/bin/ffmpeg-openh264
+  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8' || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
+  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8 => not found' || render_fail "an OpenH264 library is already in the image"
+  mkdir -p /opt/ffmpeg/share/licenses/openh264-headers
+  cp "/tmp/openh264-${OPENH264_VERSION}/LICENSE" /opt/ffmpeg/share/licenses/openh264-headers/
+  rm -rf /tmp/ffmpeg.tar.xz "/tmp/ffmpeg-${FFMPEG_VERSION}" /tmp/ffmpeg-oh264 /tmp/ff-oh264 /tmp/openh264.tar.gz "/tmp/openh264-${OPENH264_VERSION}" /tmp/oh264
+  # ffmpeg-select, the switch; codecs.sh, the person's command (docker exec <container> enable-openh264).
+  install -m 755 /root/ffmpeg-select /opt/ffmpeg/bin/ffmpeg-select
+  mkdir -p /opt/render
+  install -m 755 /root/codecs.sh /opt/render/codecs.sh
+  printf '#!/bin/sh\nexec /opt/render/codecs.sh enable-openh264 "$@"\n' > /usr/local/bin/enable-openh264
+  printf '#!/bin/sh\nexec /opt/render/codecs.sh disable-openh264 "$@"\n' > /usr/local/bin/disable-openh264
+  chmod 755 /usr/local/bin/enable-openh264 /usr/local/bin/disable-openh264
+  ln -sf /opt/ffmpeg/bin/ffmpeg-select /usr/bin/ffmpeg
+  ln -sf /opt/ffmpeg/bin/ffprobe /usr/bin/ffprobe
+  ln -sfn /opt/ffmpeg/bin/ffmpeg-select /opt/render/bin/ffmpeg
+  ln -sfn /opt/ffmpeg/bin/ffprobe /opt/render/bin/ffprobe
+fi
+
+echo "== user and layout"
+render_agent_user
+render_slot_users
+# /work/scratch is where a one-use op runs.
+mkdir -p /opt/render /opt/tools/vendor /opt/tools/bin /opt/tools/ffcheck /opt/tools/models /opt/tools/fonts \
+         /work/project /work/scratch /work/run /work/tmp /work/home/.cache/hyperframes/whisper/models
+
+echo "== uv, python and the plain venv"
+# render_uv (common.sh, shared with the agent image's recipe) installs CPython under /opt/harness/python and makes its plain
+# venv /opt/harness/venv, with no SDK; the worker runs on the same CPython 3.12 as `python3`.
+render_uv "$UV_VERSION"
+ln -sf "$(uv python find 3.12)" /usr/local/bin/python3
+[ "$(python3 -c 'import sys; print(sys.version_info[:2] == (3, 12))')" = True ] || render_fail "python3 is not 3.12"
+
+echo "== the tool venv: numpy, Pillow, MediaPipe (also video.face_replace's interpreter, python.vision)"
+uv venv --python "$RENDER_PYTHON" /opt/tools/venv
+uv pip install --python /opt/tools/venv/bin/python "numpy==${NUMPY_VERSION}" "pillow==${PILLOW_VERSION}" "mediapipe==${MEDIAPIPE_VERSION}" "opencv-contrib-python==${OPENCV_CONTRIB_VERSION}"
+render_record_pip /opt/tools/venv/bin/python numpy BSD-3-Clause
+render_record_pip /opt/tools/venv/bin/python pillow HPND
+render_record_pip /opt/tools/venv/bin/python mediapipe Apache-2.0
+render_record_pip /opt/tools/venv/bin/python opencv-contrib-python Apache-2.0
+curl -fsSL -o /opt/tools/models/face_landmarker.task "$LANDMARKER_URL"
+GOT="$(stat -c %s /opt/tools/models/face_landmarker.task)"
+[ "$GOT" = "$LANDMARKER_BYTES" ] || { echo "face_landmarker.task is $GOT bytes, wanted $LANDMARKER_BYTES" >&2; exit 1; }
+echo "$LANDMARKER_SHA256  /opt/tools/models/face_landmarker.task" | sha256sum -c -
+render_record_weight face_landmarker.task float16/1 Apache-2.0 "$LANDMARKER_URL" /opt/tools/models/face_landmarker.task
+
+echo "== node"
+render_node "$NODE_VERSION"
+
+echo "== hyperframes and its pinned Chrome"
+HOME_BEFORE="${HOME:-/root}"
+export HOME=/opt/tools/hfhome HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1
+mkdir -p "$HOME"
+if [ "$RENDER_GSAP" = 1 ]; then
+  npm install --prefix /opt/tools/hf "hyperframes@${HF_VERSION}" "gsap@${GSAP_VERSION}" "three@${THREE_VERSION}" --omit=dev --no-audit --no-fund
+else   # open: no GSAP, whose licence excludes no-code animation tools
+  npm install --prefix /opt/tools/hf "hyperframes@${HF_VERSION}" "three@${THREE_VERSION}" --omit=dev --no-audit --no-fund
+fi
+HF=/opt/tools/hf/node_modules/.bin/hyperframes
+[ -x "$HF" ] || { echo "hyperframes bin missing" >&2; exit 1; }
+case "$RENDER_CHROME" in
+  hyperframes)
+    "$HF" browser ensure
+    CHROME="$("$HF" browser path | tail -n 1)" ;;
+  staged)   # open: Chrome for Testing has OpenH264's encoder compiled in; the Dockerfile's chromium stage put Debian's here
+    CHROME=/opt/tools/chromium/chrome-headless-shell ;;
+  *) render_fail "RENDER_CHROME is '$RENDER_CHROME', not hyperframes or staged" ;;
+esac
+[ -x "$CHROME" ] || { echo "Chrome path not executable: $CHROME" >&2; exit 1; }
+cp /opt/tools/hf/node_modules/three/build/three.min.js /opt/tools/vendor/three.min.js
+export HOME="$HOME_BEFORE"
+render_record_binary hyperframes "$HF_VERSION" Apache-2.0 "npm:hyperframes@${HF_VERSION}" /opt/tools/hf/node_modules/hyperframes/package.json
+if [ "$RENDER_CHROME" = hyperframes ]; then
+  render_record_binary chrome-headless-shell "$("$CHROME" --version 2>/dev/null | tail -n 1)" LicenseRef-Chrome-for-Testing "hyperframes browser ensure" "$CHROME"
+else
+  render_record_binary chrome-headless-shell "$("$CHROME" --version 2>/dev/null | tail -n 1)" BSD-3-Clause \
+    "debian:trixie chromium-headless-shell" /opt/tools/chromium/app/chromium-headless-shell
+fi
+if [ "$RENDER_GSAP" = 1 ]; then
+  cp /opt/tools/hf/node_modules/gsap/dist/gsap.min.js /opt/tools/vendor/gsap.min.js
+  render_record_binary gsap "$GSAP_VERSION" LicenseRef-GSAP-Standard "npm:gsap@${GSAP_VERSION}" /opt/tools/vendor/gsap.min.js
+else
+  [ ! -e /opt/tools/hf/node_modules/gsap ] || render_fail "an npm package pulled GSAP into an image that carries none"
+fi
+render_record_binary three "$THREE_VERSION" MIT "npm:three@${THREE_VERSION}" /opt/tools/vendor/three.min.js
+
+echo "== the page libraries in vendor/ and mermaid-cli"
+# A page reads them from vendor/ (tool_run.py copies them beside it); no worker reaches a CDN.
+npm install --prefix /opt/tools/weblibs "lottie-web@${LOTTIE_VERSION}" "p5@${P5_VERSION}" "d3@${D3_VERSION}" "babylonjs@${BABYLON_VERSION}" --omit=dev --no-audit --no-fund
+WEB=/opt/tools/weblibs/node_modules
+for pair in lottie-web/build/player/lottie.min.js:lottie.min.js p5/lib/p5.min.js:p5.min.js d3/dist/d3.min.js:d3.min.js babylonjs/babylon.js:babylon.js; do
+  [ -s "$WEB/${pair%%:*}" ] || render_fail "the npm package lacks ${pair%%:*}"
+  cp "$WEB/${pair%%:*}" "/opt/tools/vendor/${pair##*:}"
+done
+render_record_binary lottie-web "$LOTTIE_VERSION" MIT "npm:lottie-web@${LOTTIE_VERSION}" /opt/tools/vendor/lottie.min.js
+render_record_binary p5 "$P5_VERSION" LGPL-2.1-only "npm:p5@${P5_VERSION}" /opt/tools/vendor/p5.min.js
+render_record_binary d3 "$D3_VERSION" ISC "npm:d3@${D3_VERSION}" /opt/tools/vendor/d3.min.js
+render_record_binary babylonjs "$BABYLON_VERSION" Apache-2.0 "npm:babylonjs@${BABYLON_VERSION}" /opt/tools/vendor/babylon.js
+rm -rf /opt/tools/weblibs
+# mermaid-cli drives the image's own Chrome through puppeteer; it never downloads a browser.
+PUPPETEER_SKIP_DOWNLOAD=1 npm install --prefix /opt/tools/mermaid "@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}" --omit=dev --no-audit --no-fund
+[ -x /opt/tools/mermaid/node_modules/.bin/mmdc ] || render_fail "mermaid-cli installed no mmdc"
+jq -n --arg chrome "$CHROME" '{executablePath: $chrome, headless: "shell", args: ["--no-sandbox", "--disable-gpu"]}' > /opt/tools/mermaid/puppeteer.json
+render_record_binary mermaid-cli "$MERMAID_CLI_VERSION" MIT "npm:@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}" /opt/tools/mermaid/node_modules/@mermaid-js/mermaid-cli/package.json
+
+echo "== whisper.cpp"
+# Built here and pinned: on Linux with no binary HyperFrames tries `git clone`, which a closed worker refuses.
+# GGML_NATIVE off, so the binary still runs if the worker lands on another CPU model: on amd64 with the vector sets named,
+# on arm64 with the compiler's NEON default (the AVX options do not exist there).
+git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp.git /tmp/whisper.cpp
+# whisper-server is built in the same tree, so both link the same static libwhisper and ggml: audio.transcribe's warm
+# state holds one server with the model loaded, and its answers must be whisper-cli's (tool_run.verb_transcribe).
+if [ "$RENDER_ARCH" = amd64 ]; then GGML_VECTORS=(-DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON); else GGML_VECTORS=(); fi
+cmake -S /tmp/whisper.cpp -B /tmp/whisper.cpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+      -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON -DWHISPER_BUILD_SERVER=ON \
+      -DGGML_NATIVE=OFF "${GGML_VECTORS[@]}"
+cmake --build /tmp/whisper.cpp/build -j"$(nproc)" --target whisper-cli whisper-server
+install -m 755 /tmp/whisper.cpp/build/bin/whisper-cli /opt/tools/bin/whisper-cli
+install -m 755 /tmp/whisper.cpp/build/bin/whisper-server /opt/tools/bin/whisper-server
+# The tag's own speech sample (samples/jfk.wav, 11 s of a 1961 public address, a US government work) is the served
+# check's speech fixture below: segments of words, split tokens and probabilities, which a tone never gives.
+[ -s /tmp/whisper.cpp/samples/jfk.wav ] || render_fail "whisper.cpp $WHISPER_TAG has no samples/jfk.wav for the served check"
+install -m 644 /tmp/whisper.cpp/samples/jfk.wav /tmp/whisper-speech.wav
+rm -rf /tmp/whisper.cpp
+curl -fsSL -o /opt/tools/models/ggml-small.bin \
+  "https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_REVISION}/ggml-small.bin"
+GOT="$(stat -c %s /opt/tools/models/ggml-small.bin)"
+[ "$GOT" = "$MODEL_BYTES" ] || { echo "ggml-small.bin is $GOT bytes, wanted $MODEL_BYTES" >&2; exit 1; }
+echo "$MODEL_SHA256  /opt/tools/models/ggml-small.bin" | sha256sum -c -
+render_record_binary whisper.cpp "$WHISPER_TAG" MIT "git+https://github.com/ggml-org/whisper.cpp@${WHISPER_TAG}" /opt/tools/bin/whisper-cli
+render_record_binary whisper.cpp-server "$WHISPER_TAG" MIT "git+https://github.com/ggml-org/whisper.cpp@${WHISPER_TAG}" /opt/tools/bin/whisper-server
+render_record_weight ggml-small.bin "$MODEL_REVISION" MIT "https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_REVISION}/ggml-small.bin" /opt/tools/models/ggml-small.bin
+# HyperFrames looks under $HOME, and the worker's HOME is /work/home.
+ln -sf /opt/tools/models/ggml-small.bin /work/home/.cache/hyperframes/whisper/models/ggml-small.bin
+WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | head -n 1 | cut -c1-60 || true)"
+
+cat > /opt/tools/env.sh <<EOF
+# Sourced by anything that renders. Absolute paths only, so nothing reaches npm or a HOME cache.
+export PATH=/opt/tools/bin:/opt/tools/node/bin:/opt/tools/hf/node_modules/.bin:\$PATH
+export HF=$HF
+export CHROME=$CHROME
+export HYPERFRAMES_BROWSER_PATH=$CHROME
+export PRODUCER_HEADLESS_SHELL_PATH=$CHROME
+export PUPPETEER_EXECUTABLE_PATH=$CHROME
+export PUPPETEER_SKIP_DOWNLOAD=1
+export HYPERFRAMES_NO_TELEMETRY=1
+export HYPERFRAMES_NO_UPDATE_CHECK=1
+export HYPERFRAMES_FFMPEG_PATH=$(command -v ffmpeg)
+export HYPERFRAMES_FFPROBE_PATH=$(command -v ffprobe)
+export HYPERFRAMES_WHISPER_PATH=/opt/tools/bin/whisper-cli
+export VK_WHISPER_MODEL=/opt/tools/models/ggml-small.bin
+export TZ=UTC
+EOF
+
+# The skills say `npx hyperframes`. Under closed egress that must never reach the registry.
+cat > /opt/tools/bin/npx <<'EOF'
+#!/bin/bash
+case "$1" in -y|--yes) shift ;; esac
+case "$1" in
+  hyperframes|hyperframes@*) shift; exec /opt/tools/hf/node_modules/.bin/hyperframes "$@" ;;
+esac
+exec /opt/tools/node/bin/npx --offline "$@"
+EOF
+chmod 755 /opt/tools/bin/npx
+
+echo "== ffmpeg, the distribution's GPL build (hosted) or the LGPL source build (open)"
+FFMPEG="$(command -v ffmpeg)"
+if [ "$RENDER_FFMPEG" = source ]; then FFMPEG_DEFAULT=/opt/ffmpeg/bin/ffmpeg; else FFMPEG_DEFAULT="$FFMPEG"; fi
+ffmpeg -hide_banner -filters > /tmp/filters.txt 2>/dev/null
+grep -Eq ' drawtext ' /tmp/filters.txt || { echo "ffmpeg lacks drawtext" >&2; exit 1; }
+grep -Eq ' (ass|subtitles) ' /tmp/filters.txt || { echo "ffmpeg lacks libass filters" >&2; exit 1; }
+grep -Eq ' minterpolate ' /tmp/filters.txt || { echo "ffmpeg lacks minterpolate, the judder fix" >&2; exit 1; }
+grep -Eq ' loudnorm ' /tmp/filters.txt || { echo "ffmpeg lacks loudnorm" >&2; exit 1; }
+# audio.clean's FFmpeg methods: native LGPL filters, built by default (no --disable-everything above).
+for filter in highpass afftdn ebur128; do
+  grep -Eq " $filter " /tmp/filters.txt || { echo "ffmpeg lacks $filter (audio.clean)" >&2; exit 1; }
+done
+# Into files, then grep: under pipefail, `ffmpeg ... | grep -q` fails when grep stops reading early and ffmpeg takes SIGPIPE.
+ffmpeg -hide_banner -version > /tmp/ffversion.txt 2>&1
+# The default build by its own path: ffmpeg-select would run the OpenH264 build if a person's library were present.
+"$FFMPEG_DEFAULT" -hide_banner -encoders > /tmp/encoders.txt 2>/dev/null
+grep -q -- '--enable-libass' /tmp/ffversion.txt || { echo "ffmpeg not built with libass" >&2; exit 1; }
+if [ "$RENDER_FFMPEG" = apt ]; then
+  grep -Eq ' libx264 ' /tmp/encoders.txt || { echo "this image requires FFmpeg with libx264" >&2; exit 1; }
+  render_record_binary ffmpeg-apt "$(dpkg-query -W -f='${Version}' ffmpeg)" "$(render_ffmpeg_spdx "$FFMPEG")" "apt:ffmpeg" "$FFMPEG"
+  MEDIA_ENCODERS="libx265 libvpx-vp9 libsvtav1 libmp3lame libvorbis libopus prores_ks gif"
+else
+  ! grep -Ei ' (h264|hevc|libx26|libopenh264|libkvazaar)' /tmp/encoders.txt || render_fail "an H.264/HEVC encoder is in the open ffmpeg"
+  ! grep -Ei ' (eac3|mpeg4|msmpeg4v2|msmpeg4|h263|h263p) ' /tmp/encoders.txt || render_fail "a pooled native encoder is in the open ffmpeg"
+  FF_SPDX="$(render_ffmpeg_spdx "$FFMPEG")"
+  case "$FF_SPDX" in LGPL-*) ;; *) render_fail "the open ffmpeg is $FF_SPDX, not the LGPL" ;; esac
+  render_record_binary ffmpeg "$FFMPEG_VERSION" "$FF_SPDX" "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" /opt/ffmpeg/bin/ffmpeg
+  MEDIA_ENCODERS="libvpx-vp9 libsvtav1 libmp3lame libvorbis libopus libwebp aac prores_ks png gif mjpeg"
+  # No Ubuntu package that is or carries an H.264/HEVC encoder.
+  BAD_PKGS="$(dpkg-query -W -f='${Package}\n' | grep -Ei '^(libx264|libx265|x264|x265|libopenh264|openh264|libavcodec|ffmpeg|libheif-plugin-x265|libkvazaar|gstreamer1.0-plugins-ugly)' || true)"
+  [ -z "$BAD_PKGS" ] || render_fail "packages that carry an H.264/HEVC encoder: $BAD_PKGS"
+fi
+render_record_binary tesseract-ocr "$(dpkg-query -W -f='${Version}' tesseract-ocr)" Apache-2.0 "apt:tesseract-ocr" "$(command -v tesseract)"
+# The image's FFmpeg encoders, by name: the open image's report lists them (protocol.image_carries reads it).
+FF_ENCODERS="$(awk '$1 ~ /^[VAS]/ && $2 != "=" {print $2}' /tmp/encoders.txt | jq -Rsc 'split("\n") | map(select(length > 0))')"
+
+# The structured media ops' encoders (ops_media.py), in the same build.
+for encoder in $MEDIA_ENCODERS; do
+  grep -Eq " $encoder " /tmp/encoders.txt || render_fail "the image's ffmpeg lacks the $encoder encoder media.transcode names"
+done
+# The identity ops' own: audio.clean's float WAV and video.face_replace's FFV1 proof copy (native encoders).
+for encoder in pcm_f32le ffv1; do
+  grep -Eq " $encoder " /tmp/encoders.txt || render_fail "the image's ffmpeg lacks the $encoder encoder (identity ops)"
+done
+grep -q -- '--enable-libsoxr' /tmp/ffversion.txt || render_fail "the distribution ffmpeg has no SoX resampler (audio.process)"
+[ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || render_fail "fonts-dejavu-core lacks DejaVuSans-Bold.ttf, the face media.concat draws captions in"
+
+echo "== the catalogue's distribution tools"
+render_record_binary graphviz "$(dpkg-query -W -f='${Version}' graphviz)" EPL-1.0 "apt:graphviz" /usr/bin/dot
+render_record_binary librsvg "$(dpkg-query -W -f='${Version}' librsvg2-bin)" LGPL-2.1-or-later "apt:librsvg2-bin" /usr/bin/rsvg-convert
+render_record_binary libvips "$(dpkg-query -W -f='${Version}' libvips-tools)" LGPL-2.1-or-later "apt:libvips-tools" /usr/bin/vips
+render_record_binary glslang "$(dpkg-query -W -f='${Version}' glslang-tools)" BSD-3-Clause "apt:glslang-tools" /usr/bin/glslangValidator
+render_record_binary texlive "$(dpkg-query -W -f='${Version}' texlive-latex-base)" LPPL-1.3c "apt:texlive-latex-base" "$(command -v latex)"
+
+echo "== resvg and typst, pinned release binaries"
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/resvg.tgz "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-${RENDER_UNAME}.tar.gz"
+echo "$RESVG_SHA256  /tmp/resvg.tgz" | sha256sum -c --strict --quiet - || render_fail "resvg ${RESVG_VERSION} is not the pinned tarball"
+tar -xzf /tmp/resvg.tgz -C /opt/tools/bin --no-same-owner resvg
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/typst.txz "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${RENDER_UNAME}-unknown-linux-musl.tar.xz"
+echo "$TYPST_SHA256  /tmp/typst.txz" | sha256sum -c --strict --quiet - || render_fail "typst ${TYPST_VERSION} is not the pinned tarball"
+tar -xJf /tmp/typst.txz -C /tmp --no-same-owner
+install -m 755 /tmp/typst-${RENDER_UNAME}-unknown-linux-musl/typst /opt/tools/bin/typst
+rm -rf /tmp/resvg.tgz /tmp/typst.txz /tmp/typst-${RENDER_UNAME}-unknown-linux-musl
+/opt/tools/bin/resvg --version | grep -q "$RESVG_VERSION" || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
+/opt/tools/bin/typst --version | grep -q "$TYPST_VERSION" || render_fail "typst reports $(/opt/tools/bin/typst --version)"
+render_record_binary resvg "$RESVG_VERSION" "Apache-2.0 OR MIT" "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-${RENDER_UNAME}.tar.gz" /opt/tools/bin/resvg
+render_record_binary typst "$TYPST_VERSION" Apache-2.0 "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${RENDER_UNAME}-unknown-linux-musl.tar.xz" /opt/tools/bin/typst
+
+echo "== the gfx venv: matplotlib and vtracer"
+uv venv --python "$RENDER_PYTHON" /opt/tools/gfx
+uv pip install --python /opt/tools/gfx/bin/python "numpy==${NUMPY_VERSION}" "pillow==${PILLOW_VERSION}" "matplotlib==${MATPLOTLIB_VERSION}" "vtracer==${VTRACER_VERSION}"
+render_record_pip /opt/tools/gfx/bin/python matplotlib LicenseRef-Matplotlib
+render_record_pip /opt/tools/gfx/bin/python vtracer MIT
+
+echo "== the manim venv"
+uv venv --python "$RENDER_PYTHON" /opt/tools/manim
+if [ "$RENDER_FFMPEG" = apt ]; then
+  uv pip install --python /opt/tools/manim/bin/python "manim==${MANIM_VERSION}" "manimpango==${MANIMPANGO_VERSION}" "pycairo==${PYCAIRO_VERSION}"
+else
+  # open (ported from the open package's python-tools.sh): PyAV from its sdist against /opt/ffmpeg, loading it by
+  # DT_RPATH, since PyPI's av wheel bundles its own FFmpeg with x264 and x265.
+  PKG_CONFIG_PATH=/opt/ffmpeg/lib/pkgconfig LDFLAGS="-Wl,--disable-new-dtags -Wl,-rpath,/opt/ffmpeg/lib" \
+    uv pip install --python /opt/tools/manim/bin/python --no-binary=av "av==${AV_VERSION}" "manim==${MANIM_VERSION}" "manimpango==${MANIMPANGO_VERSION}" "pycairo==${PYCAIRO_VERSION}"
+  /opt/tools/manim/bin/python -I - <<'PY' || render_fail "Manim's PyAV is not the one built against /opt/ffmpeg"
+import os, sys, sysconfig
+import av
+site = sysconfig.get_paths()["purelib"]
+bad = sorted({"libx264", "libx265", "h264_nvenc", "hevc_nvenc"} & set(av.codecs_available))
+bundled = [d for d in os.listdir(site) if d == "av.libs" or (d.startswith("av") and d.endswith(".libs"))]
+if bad: sys.exit(f"av offers {bad}")
+if bundled: sys.exit(f"bundled library folder {bundled} in {site}")
+for need in ("libsvtav1", "libvpx-vp9", "qtrle"):
+    if need not in av.codecs_available: sys.exit(f"av lacks {need}, which Manim needs")
+print("av", av.__version__, "on", {k: ".".join(map(str, v)) for k, v in av.library_versions.items()})
+PY
+  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | head -n 1)"
+  [ -n "$AV_EXT" ] || render_fail "no av extension module links libavcodec"
+  case "$(ldd "$AV_EXT" | awk '/libavcodec/ {print $3}')" in /opt/ffmpeg/lib/libavcodec.so.*) ;;
+    *) render_fail "av's libavcodec is not /opt/ffmpeg/lib's" ;; esac
+  render_record_pip /opt/tools/manim/bin/python av BSD-3-Clause
+fi
+render_record_pip /opt/tools/manim/bin/python manim MIT
+render_record_pip /opt/tools/manim/bin/python manimpango MIT
+render_record_pip /opt/tools/manim/bin/python pycairo "LGPL-2.1-only OR MPL-1.1"
+
+echo "== the ml venv: PyTorch on CPU, transformers, rembg, ONNX Runtime"
+uv venv --python "$RENDER_PYTHON" /opt/tools/ml
+mkdir -p /tmp/wheels
+curl -fsSL --retry 5 --retry-all-errors -o "/tmp/wheels/$TORCH_WHEEL" "https://download.pytorch.org/whl/cpu/${TORCH_WHEEL/+/%2B}"
+curl -fsSL --retry 5 --retry-all-errors -o "/tmp/wheels/$TORCHVISION_WHEEL" "https://download.pytorch.org/whl/cpu/${TORCHVISION_WHEEL/+/%2B}"
+printf '%s  %s\n%s  %s\n' "$TORCH_SHA256" "/tmp/wheels/$TORCH_WHEEL" "$TORCHVISION_SHA256" "/tmp/wheels/$TORCHVISION_WHEEL" | sha256sum -c --strict --quiet - \
+  || render_fail "a PyTorch CPU wheel is not the pinned file"
+# The two local wheels (checked above) and the PyPI packages, resolved together at the pin time.
+uv pip install --python /opt/tools/ml/bin/python "/tmp/wheels/$TORCH_WHEEL" "/tmp/wheels/$TORCHVISION_WHEEL" "transformers==${TRANSFORMERS_VERSION}" "rembg==${REMBG_VERSION}" "onnxruntime==${ONNXRUNTIME_VERSION}"
+rm -rf /tmp/wheels
+[ "$(/opt/tools/ml/bin/python -c 'import torch; print(torch.__version__)')" = "${TORCH_VERSION}+cpu" ] || render_fail "the ml venv's torch is not ${TORCH_VERSION}+cpu"
+render_record_pip /opt/tools/ml/bin/python torch BSD-3-Clause
+render_record_pip /opt/tools/ml/bin/python torchvision BSD-3-Clause
+render_record_pip /opt/tools/ml/bin/python transformers Apache-2.0
+render_record_pip /opt/tools/ml/bin/python rembg MIT
+render_record_pip /opt/tools/ml/bin/python onnxruntime MIT
+
+echo "== the ML weights, pinned"
+mkdir -p /opt/tools/models/rembg /opt/tools/models/sam2.1-hiera-small /opt/tools/models/grounding-dino-tiny
+for pair in $REMBG_WEIGHTS; do
+  name="${pair%%:*}" bytes="${pair##*:}"
+  curl -fsSL --retry 5 --retry-all-errors -o "/opt/tools/models/rembg/$name" "$REMBG_RELEASE/$name"
+  [ "$(stat -c %s "/opt/tools/models/rembg/$name")" = "$bytes" ] || render_fail "$name is not $bytes bytes"
+done
+render_record_weight rembg-u2net v0.0.0 Apache-2.0 "$REMBG_RELEASE/u2net.onnx" /opt/tools/models/rembg/u2net.onnx
+render_record_weight rembg-isnet-general-use v0.0.0 Apache-2.0 "$REMBG_RELEASE/isnet-general-use.onnx" /opt/tools/models/rembg/isnet-general-use.onnx
+render_record_weight birefnet-general epoch_244 MIT "$REMBG_RELEASE/BiRefNet-general-epoch_244.onnx" /opt/tools/models/rembg/BiRefNet-general-epoch_244.onnx
+render_record_weight birefnet-general-lite epoch_232 MIT "$REMBG_RELEASE/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx" /opt/tools/models/rembg/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx
+# rembg finds a model by its session name (birefnet-general.onnx) in U2NET_HOME's flat layout, never by the upstream
+# file name; without these links it tries a download as uid 1000 and the op fails (bake 11-12, rembg 2.0.87).
+ln -f /opt/tools/models/rembg/BiRefNet-general-epoch_244.onnx /opt/tools/models/rembg/birefnet-general.onnx
+ln -f /opt/tools/models/rembg/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx /opt/tools/models/rembg/birefnet-general-lite.onnx
+# hf_model REPO REVISION DIR FILES: every file at the revision, size and sha256 checked.
+hf_model() {
+  local repo="$1" revision="$2" dir="$3" entry file bytes sha
+  for entry in $4; do
+    file="${entry%%:*}"; sha="${entry##*:}"; bytes="${entry#*:}"; bytes="${bytes%%:*}"
+    curl -fsSL --retry 5 --retry-all-errors -o "$dir/$file" "https://huggingface.co/$repo/resolve/$revision/$file"
+    [ "$(stat -c %s "$dir/$file")" = "$bytes" ] || render_fail "$repo $file is not $bytes bytes"
+    echo "$sha  $dir/$file" | sha256sum -c --strict --quiet - || render_fail "$repo $file is not the pinned sha256"
+  done
+}
+hf_model "$SAM_REPO" "$SAM_REVISION" /opt/tools/models/sam2.1-hiera-small "$SAM_FILES"
+hf_model "$DINO_REPO" "$DINO_REVISION" /opt/tools/models/grounding-dino-tiny "$DINO_FILES"
+render_record_weight sam2.1-hiera-small "$SAM_REVISION" Apache-2.0 "https://huggingface.co/$SAM_REPO" /opt/tools/models/sam2.1-hiera-small/model.safetensors
+render_record_weight grounding-dino-tiny "$DINO_REVISION" Apache-2.0 "https://huggingface.co/$DINO_REPO" /opt/tools/models/grounding-dino-tiny/model.safetensors
+
+echo "== OpenVoice V2's converter weights, pinned (audio.voice_convert)"
+mkdir -p /opt/tools/models/openvoice-v2-converter
+for entry in $OPENVOICE_FILES; do
+  file="${entry%%:*}"; sha="${entry##*:}"; bytes="${entry#*:}"; bytes="${bytes%%:*}"
+  curl -fsSL --retry 5 --retry-all-errors -o "/opt/tools/models/openvoice-v2-converter/$file" \
+    "https://huggingface.co/$OPENVOICE_REPO/resolve/$OPENVOICE_REVISION/converter/$file"
+  [ "$(stat -c %s "/opt/tools/models/openvoice-v2-converter/$file")" = "$bytes" ] || render_fail "OpenVoice $file is not $bytes bytes"
+  echo "$sha  /opt/tools/models/openvoice-v2-converter/$file" | sha256sum -c --strict --quiet - || render_fail "OpenVoice $file is not the pinned sha256"
+done
+render_record_weight openvoice-v2-converter "$OPENVOICE_REVISION" MIT \
+  "https://huggingface.co/$OPENVOICE_REPO/resolve/$OPENVOICE_REVISION/converter/checkpoint.pth" /opt/tools/models/openvoice-v2-converter/checkpoint.pth
+
+echo "== DeepFilterNet's deep-filter, the pinned release executable (audio.clean)"
+if [ "$RENDER_ARCH" = amd64 ]; then
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/deep-filter "$DEEPFILTER_URL"
+  [ "$(stat -c %s /tmp/deep-filter)" = "$DEEPFILTER_BYTES" ] || render_fail "deep-filter ${DEEPFILTER_VERSION} is not $DEEPFILTER_BYTES bytes"
+  echo "$DEEPFILTER_SHA256  /tmp/deep-filter" | sha256sum -c --strict --quiet - || render_fail "deep-filter ${DEEPFILTER_VERSION} is not the pinned executable"
+  install -m 755 /tmp/deep-filter /opt/tools/bin/deep-filter
+  rm -f /tmp/deep-filter
+  /opt/tools/bin/deep-filter --version 2>&1 | grep -q "$DEEPFILTER_VERSION" || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | head -n 1)"
+  render_record_binary deep-filter "$DEEPFILTER_VERSION" "MIT OR Apache-2.0" "$DEEPFILTER_URL" /opt/tools/bin/deep-filter
+else
+  echo "no deep-filter on $RENDER_ARCH: the release's aarch64 build is not pinned, so audio.clean runs only its FFmpeg methods here"
+fi
+
+case "$RENDER_TOOLS" in gpu-tools|first-use) ;; *) render_fail "RENDER_TOOLS is '$RENDER_TOOLS', not gpu-tools or first-use" ;; esac
+if [ "$RENDER_TOOLS" = gpu-tools ]; then
+echo "== the tool ops' FFmpeg and Blender, from the pinned GPU tools tarball"
+TOOLS_SHA256="$(jq -er '.images[] | select(.name == "render-gpu") | .sha256' /root/MANIFEST.json)" \
+  || render_fail "MANIFEST.json pins no render-gpu tarball: bake gpu-tools first"
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/render-gpu-tools.tgz "$(cat /root/render-gpu-tools.url)"
+rm -f /root/render-gpu-tools.url
+echo "$TOOLS_SHA256  /tmp/render-gpu-tools.tgz" | sha256sum -c --strict --quiet - \
+  || render_fail "the GPU tools tarball is $(sha256sum /tmp/render-gpu-tools.tgz | cut -c1-12), MANIFEST.json pins ${TOOLS_SHA256:0:12}"
+tar -xzf /tmp/render-gpu-tools.tgz -C "$TOOLS" --no-same-owner ./bin/ffmpeg ./bin/ffprobe ./blender
+rm -f /tmp/render-gpu-tools.tgz
+TOOL_FFMPEG="$TOOLS/bin/ffmpeg"
+BLENDER="$TOOLS/blender/blender"
+[ -x "$TOOL_FFMPEG" ] && [ -x "$TOOLS/bin/ffprobe" ] && [ -x "$BLENDER" ] || render_fail "the tarball lacks bin/ffmpeg, bin/ffprobe or blender/blender"
+TOOL_FF_SPDX="$(render_ffmpeg_spdx "$TOOL_FFMPEG")"
+case "$TOOL_FF_SPDX" in LGPL-*) ;; *) render_fail "the tool ops' ffmpeg is $TOOL_FF_SPDX, not the LGPL" ;; esac
+"$TOOL_FFMPEG" -hide_banner -version > /tmp/tool_ffversion.txt 2>&1
+"$TOOL_FFMPEG" -hide_banner -encoders > /tmp/tool_encoders.txt 2>/dev/null
+for flag in --enable-gpl --enable-nonfree --enable-libx264 --enable-libx265; do
+  grep -Eq -- "(^| )$flag( |\$)" /tmp/tool_ffversion.txt && render_fail "the tool ops' ffmpeg was configured with $flag"
+done
+grep -Eq ' libx26[45] ' /tmp/tool_encoders.txt && render_fail "the tool ops' ffmpeg has a GPL encoder"
+for encoder in libopenh264 libsvtav1 libopus libwebp; do
+  grep -Eq " $encoder " /tmp/tool_encoders.txt || render_fail "the tool ops' ffmpeg lacks the $encoder encoder"
+done
+"$TOOL_FFMPEG" -hide_banner -loglevel error -f lavfi -i testsrc=duration=1:size=320x240:rate=24 -f lavfi -i sine=duration=1 \
+  -c:v libopenh264 -c:a libopus -shortest -y /tmp/tool_h264.mp4
+"$TOOLS/bin/ffprobe" -v error -show_entries stream=codec_name -of csv=p=0 /tmp/tool_h264.mp4 > /tmp/tool_h264.txt
+grep -q h264 /tmp/tool_h264.txt || render_fail "the tool ops' ffmpeg did not encode H.264 with libopenh264 on this CPU"
+render_record_binary ffmpeg "$(sed -n 's/^ffmpeg version \([^ ]*\).*/\1/p' /tmp/tool_ffversion.txt)" "$TOOL_FF_SPDX" \
+  "gpu-tools:render-gpu-tools.tgz@${TOOLS_SHA256}" "$TOOL_FFMPEG"
+MISSING_LIBS="$(ldd "$BLENDER" | awk '/not found/ {print $1}' | tr '\n' ' ')"
+[ -z "$MISSING_LIBS" ] || render_fail "blender needs libraries this image lacks: $MISSING_LIBS"
+"$BLENDER" -b --factory-startup -noaudio --version > /tmp/blender_version.txt 2>&1 || true
+grep -q "^Blender $BLENDER_VERSION" /tmp/blender_version.txt || render_fail "blender reports $(head -n 1 /tmp/blender_version.txt), not $BLENDER_VERSION"
+render_record_binary blender "$BLENDER_VERSION" GPL-3.0-or-later "gpu-tools:render-gpu-tools.tgz@${TOOLS_SHA256}" "$BLENDER"
+else
+echo "== the tool ops' FFmpeg is the image's own; Blender on first use (open)"
+# /opt/render/bin/ffmpeg is the LGPL source build (linked above). Blender is downloaded, unmodified and sha256 checked,
+# into the data volume by /opt/render/blender.sh; /opt/render/blender points there, so the worker's
+# /opt/render/blender/blender is that tree once the person has run `blender.sh enable-blender`.
+TOOLS_SHA256=""
+TOOL_FF_SPDX="$FF_SPDX"
+"$TOOLS/bin/ffmpeg" -hide_banner -version > /tmp/tool_ffversion.txt 2>&1
+install -m 755 /root/blender.sh /opt/render/blender.sh
+ln -sfn /data/.engine/blender "$TOOLS/blender"
+echo "not in the image: /opt/render/blender.sh enable-blender installs Blender $BLENDER_VERSION into /data/.engine/blender" > /tmp/blender_version.txt
+fi
+
+echo "== fonts"
+mkdir -p /usr/local/share/fonts/film /work/home/.cache/hyperframes
+if [ "$RENDER_FILM_EXTRAS" = 1 ]; then
+  tar xzf /root/fontcache.tgz -C /opt/tools/fonts --no-same-owner
+  # The woff2 faces, for fontconfig, and HyperFrames' own cache, so a render never reaches Google Fonts.
+  find /opt/tools/fonts -name '*.woff2' -exec cp {} /usr/local/share/fonts/film/ \;
+  cp -r /opt/tools/fonts/cache /work/home/.cache/hyperframes/fonts
+fi
+fc-cache -f
+FONT_COUNT="$(fc-list | wc -l)"
+# web.pdf prints Simplified Chinese client reports with the system's Noto CJK, never a downloaded face.
+[[ "$(fc-match -f '%{family}' 'Noto Sans CJK SC')" == *"Noto Sans CJK"* ]] || render_fail "fontconfig has no Noto Sans CJK SC for web.pdf"
+
+echo "== the scorecard's two outside tools"
+# check.py alone, not the ffmpeg skill: qc needs the platform check, and nothing here gets a filter-graph skill.
+if [ "$RENDER_FILM_EXTRAS" = 1 ]; then
+  tar xzf /root/ffcheck.tgz -C /opt/tools/ffcheck --no-same-owner
+  /opt/tools/venv/bin/python /opt/tools/ffcheck/check.py --help > /dev/null || { echo "ffmpeg check.py does not start" >&2; exit 1; }
+fi
+tesseract --version > /dev/null 2>&1 || { echo "tesseract does not run" >&2; exit 1; }
+ocr_languages="$(tesseract --list-langs 2>/dev/null)"
+for language in eng chi_sim chi_tra jpn spa fra deu por kor ita rus ara hin ind vie tha tur nld pol; do
+  grep -qx "$language" <<<"$ocr_languages" || { echo "caption OCR language $language missing" >&2; exit 1; }
+done
+
+echo "== the worker"
+# worker_launch.sh runs as root, remounts /dev/shm, has render_worker.py install what a call's row installs (as the row's
+# pack says) and starts render_worker.py as root, which starts each op as uid 1000 in its own PID namespace. Root owns
+# all three and the packs: the op cannot rewrite its own driver.
+if ! command -v setpriv > /dev/null; then apt_install util-linux; fi
+[ "$(setpriv --reuid 1000 --regid 1000 --init-groups id -u)" = 1000 ] || { echo "setpriv cannot drop to uid 1000" >&2; exit 1; }
+# The op runs as uid 1000 with no capability, as pid 1 of its own PID namespace (render_worker.ISOLATE): prove both here.
+# The open image is built where no namespace can be made (docker build), and runs ops in the container alone.
+if [ "$RENDER_ISOLATION" = pidns ]; then
+[ "$(unshare --pid --fork --kill-child --mount-proc setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs --inh-caps=-all --bounding-set=-all -- id -u)" = 1000 ] \
+  || render_fail "the op cannot start as uid 1000 in its own PID namespace"
+fi
+install -m 755 /root/worker_launch.sh /root/render_worker.py /root/session_server.py /opt/render/
+# The render package render_worker.py imports, /opt/render/render/{protocol,ops}.py and worker/, and the image's packs at
+# /opt/render/packs/ (<name>.py, and <name>/ with the pack's own image files). The open image gets the whole published
+# engine as a folder (the Dockerfile copied it to /root/render), with no pack.
+if [ -f /root/render.tgz ]; then
+  tar -xzf /root/render.tgz -C /opt/render --no-same-owner
+else
+  # Our scripts that run inside Blender are GPL-3.0-or-later and live in render-box-blender: the published engine
+  # names them by commit and SHA-256 (blender_files.json) and they are fetched here, into the folder the engine reads.
+  python3 /root/render/blender_files.py engine || render_fail "Render Box's Blender scripts were not fetched"
+  rm -rf /opt/render/render && cp -a /root/render /opt/render/render
+fi
+(cd /opt/render && python3 -c 'from render import ops, protocol') || { echo "the render package does not import" >&2; exit 1; }
+# The licence texts of the three components added for the identity ops, beside what they cover, from the engine's own
+# images/licenses/ (published with it, so the open image has them): deep-filter's MIT and Apache-2.0 texts under
+# /opt/tools/share/licenses/deep-filter/ (amd64 only, like the executable), the OpenVoice V2 converter's MIT text and the
+# statement of what its publisher declares in the weights' own folder, and the vendored OpenVoice and VITS code's two
+# texts, which the engine copy above already put beside that code. A missing text stops the open bake; the hosted bake
+# (bake.render_package) does not carry images/licenses yet, so it says so and goes on.
+LICENCE_SRC=/opt/render/render/images/licenses
+if [ -d "$LICENCE_SRC" ]; then
+  if [ "$RENDER_ARCH" = amd64 ]; then
+    mkdir -p /opt/tools/share/licenses/deep-filter
+    for f in LICENSE-MIT LICENSE-APACHE NOTICE.txt; do
+      [ -s "$LICENCE_SRC/deep-filter/$f" ] || render_fail "images/licenses/deep-filter/$f is missing"
+      install -m 644 "$LICENCE_SRC/deep-filter/$f" "/opt/tools/share/licenses/deep-filter/$f"
+    done
+  fi
+  for f in LICENSE LICENSE-STATEMENT.txt; do
+    [ -s "$LICENCE_SRC/openvoice-v2/$f" ] || render_fail "images/licenses/openvoice-v2/$f is missing"
+    install -m 644 "$LICENCE_SRC/openvoice-v2/$f" "/opt/tools/models/openvoice-v2-converter/$f"
+  done
+elif [ "$RENDER_IMAGE" = render-box ]; then
+  render_fail "the engine folder has no images/licenses/: the open image does not ship without the licence texts"
+else
+  echo "WARNING: this bake's render package has no images/licenses/: deep-filter and OpenVoice V2 ship without their licence texts" >&2
+fi
+for f in LICENSE LICENSE-VITS; do
+  [ -s "/opt/render/render/worker/openvoice_lite/$f" ] || render_fail "worker/openvoice_lite/$f is missing: the vendored OpenVoice and VITS code needs its notice"
+done
+bash -n /opt/render/worker_launch.sh || { echo "a worker script does not parse" >&2; exit 1; }
+# Each pack's image lines, as root in this shell: what its rows need of the image beyond the core tools.
+for lines in /opt/render/packs/*/image.sh; do
+  [ -f "$lines" ] || continue
+  echo "== the ${lines#/opt/render/packs/} lines"
+  . "$lines"
+done
+# The worker's own table, built as a worker builds it when it starts (render_worker.op_table): every pack must load
+# beside the core, and every absolute path a pack's environment names must be in the image, or nothing is baked.
+(cd /opt/render && python3 - <<'PY'
+import os
+import render_worker
+from render import ops
+core = {spec.name for spec in ops.CORE.rows}
+packs = {pack.name: pack for pack in render_worker.PACK_OF.values()}
+assert set(render_worker.OPS) - core == set(render_worker.PACK_OF), "a pack row is missing from the worker's table"
+for pack in packs.values():
+    for key, value in pack.env.items():
+        for path in value.split(":"):
+            assert not path.startswith("/") or os.path.exists(path), f"pack {pack.name}: {key} names {path}, not in the image"
+print(f"the worker's table: {len(render_worker.OPS)} ops, {len(core)} core, packs {sorted(packs) or 'none'}")
+PY
+) || render_fail "the worker's op table does not build from its packs"
+python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /opt/render/render_worker.py || { echo "render_worker.py does not parse" >&2; exit 1; }
+(cd /opt/render && python3 -c 'import ast, sys; ast.parse(open("session_server.py").read()); from render.worker import scene_rule, blender_scene') || { echo "session_server.py, scene_rule.py or blender_scene.py is not in place" >&2; exit 1; }
+render_record_binary util-linux-setpriv "$(dpkg-query -W -f='${Version}' util-linux)" GPL-2.0-or-later "apt:util-linux" "$(command -v setpriv)"
+(cd /opt/render && python3 -c 'from render.worker import ops_cpu, ops_gpu, ops_media, ops_tools, call_inputs, media_measure') || { echo "the CPU tool builders do not import" >&2; exit 1; }
+# Without a verb it prints its usage and exits 2; read that code in a condition, since this recipe stops on any failure.
+tool_rc=0; python3 -I /opt/render/render/worker/tool_run.py 2>/dev/null || tool_rc=$?
+[ "$tool_rc" = 2 ] || render_fail "tool_run.py does not start (exit $tool_rc, usage is 2)"
+
+case "${RENDER_LIGHT_SET:-}" in 0|1) ;; *) render_fail "RENDER_LIGHT_SET is '${RENDER_LIGHT_SET:-}', not 0 or 1 (carries.env)" ;; esac
+# Wave two (RENDER_WAVE2=1): more tools of the same kind, one include file per group in images/open/wave2/, each defining
+# wave2_<group>_install and wave2_<group>_check. They use the light set's helpers, so wave two needs the light set.
+case "${RENDER_WAVE2:-}" in 0|1) ;; *) render_fail "RENDER_WAVE2 is '${RENDER_WAVE2:-}', not 0 or 1 (carries.env)" ;; esac
+[ "$RENDER_WAVE2" = 0 ] || [ "$RENDER_LIGHT_SET" = 1 ] || render_fail "RENDER_WAVE2=1 needs RENDER_LIGHT_SET=1 (carries.env)"
+# A carry may name fewer groups (RENDER_WAVE2_GROUPS): cli_tools builds MLT against the recipe's own LGPL FFmpeg.
+WAVE2_GROUPS="${RENDER_WAVE2_GROUPS:-python_media web_libs cli_tools threed}"
+if [ "$RENDER_LIGHT_SET" = 1 ]; then
+  echo "== the light set: supporting tools for sandbox.run, no engine operation of their own (open)"
+  # Their pins are at the top of this file; the arm64 ones are the flavour's (open.env, KEY_ARM64), as for torch.
+  if [ "$RENDER_ARCH" = arm64 ]; then
+    for key in TORCHAUDIO_WHEEL TORCHAUDIO_BYTES TORCHAUDIO_SHA256 VMAF_URL VMAF_BYTES VMAF_SHA256; do
+      arm="${key}_ARM64"
+      [ -n "${!arm:-}" ] || render_fail "carries.env has no ${arm}: the light set has no arm64 pin for ${key}"
+      printf -v "$key" '%s' "${!arm}"
+    done
+  fi
+  LIGHT=/opt/render/render/images
+  # light_fetch URL FILE BYTES SHA256: one pinned download with the recipe's curl retries; a failed fetch, a wrong size
+  # or a wrong sha256 stops the bake and names the URL.
+  light_fetch() {
+    curl -fsSL --retry 5 --retry-all-errors -o "$2" "$1" || render_fail "could not fetch $1 (curl exit $?)"
+    [ "$(stat -c %s "$2")" = "$3" ] || render_fail "$1 is $(stat -c %s "$2") bytes, pinned $3"
+    echo "$4  $2" | sha256sum -c --strict --quiet - || render_fail "$1 is not the pinned file (sha256 $4)"
+  }
+  # light_hold PYTHON FILE: what the venv holds before the set. light_held PYTHON FILE [PACKAGE>REQUIREMENT...]: nothing it
+  # held changed, and uv pip check names no unmet requirement but the ones given (each left out on purpose).
+  light_hold() { uv pip freeze --python "$1" | LC_ALL=C sort > "$2"; }
+  light_held() {
+    local python="$1" held="$2" moved unmet
+    shift 2
+    moved="$(uv pip freeze --python "$python" | LC_ALL=C sort | comm -23 "$held" - | tr '\n' ' ')"
+    [ -z "${moved// /}" ] || render_fail "the light set changed what $python held: $moved"
+    uv pip check --python "$python" > /tmp/light-pip-check.txt 2>&1 || true
+    grep -Eq '^Checked [0-9]+ package' /tmp/light-pip-check.txt || render_fail "uv pip check did not run on $python: $(head -c 300 /tmp/light-pip-check.txt)"
+    unmet="$(grep '^The package ' /tmp/light-pip-check.txt | sed -E 's/^The package `([^`]+)` requires `([^`]+)`, but it.s not installed$/\1>\2/' \
+      | grep -vxF -f <(printf '%s\n' "$@") | tr '\n' ' ' || true)"
+    [ -z "${unmet// /}" ] || render_fail "$python: requirements the light set does not meet: $unmet"
+  }
+  mkdir -p /tmp/light
+
+  # The graphics venv: ThorVG's bindings, trimesh, OpenImageIO, OpenColorIO and colour-science.
+  light_hold /opt/tools/gfx/bin/python /tmp/light/gfx.held
+  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "thorvg-python==${THORVG_PYTHON_VERSION}" "trimesh==${TRIMESH_VERSION}" "openimageio==${OPENIMAGEIO_VERSION}" "opencolorio==${OPENCOLORIO_VERSION}" "colour-science==${COLOUR_SCIENCE_VERSION}"
+  light_held /opt/tools/gfx/bin/python /tmp/light/gfx.held
+  render_record_pip /opt/tools/gfx/bin/python thorvg-python "LGPL-2.1-only AND MIT"
+  render_record_pip /opt/tools/gfx/bin/python trimesh MIT
+  render_record_pip /opt/tools/gfx/bin/python openimageio Apache-2.0
+  render_record_pip /opt/tools/gfx/bin/python opencolorio BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python colour-science BSD-3-Clause
+
+  # The tool venv: PySceneDetect and Roboflow's trackers with supervision on the venv's own opencv-contrib-python (they
+  # ask for opencv-python, which would overwrite cv2; this is the one venv that holds OpenCV), mido, pysubs2 and
+  # OpenTimelineIO. supervision goes without PyAV: PyPI's av wheel bundles an FFmpeg with x264, which this image carries
+  # nowhere; only supervision's video readers import it. The other pins are the versions the ml venv already holds.
+  light_hold /opt/tools/venv/bin/python /tmp/light/tools.held
+  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0"
+  light_held /opt/tools/venv/bin/python /tmp/light/tools.held "scenedetect>opencv-python" "trackers>opencv-python>=4.8.0" "supervision>av>=14.2"
+  render_record_pip /opt/tools/venv/bin/python scenedetect BSD-3-Clause
+  render_record_pip /opt/tools/venv/bin/python mido MIT
+  render_record_pip /opt/tools/venv/bin/python pysubs2 MIT
+  render_record_pip /opt/tools/venv/bin/python opentimelineio Apache-2.0
+  render_record_pip /opt/tools/venv/bin/python trackers Apache-2.0
+  render_record_pip /opt/tools/venv/bin/python supervision MIT
+
+  # The ml venv: librosa and beat_this with torchaudio's CPU wheel.
+  mkdir -p /tmp/wheels
+  light_fetch "https://download.pytorch.org/whl/cpu/${TORCHAUDIO_WHEEL/+/%2B}" "/tmp/wheels/$TORCHAUDIO_WHEEL" "$TORCHAUDIO_BYTES" "$TORCHAUDIO_SHA256"
+  light_hold /opt/tools/ml/bin/python /tmp/light/ml.held
+  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/ml/bin/python --no-deps "/tmp/wheels/$TORCHAUDIO_WHEEL" "librosa==${LIBROSA_VERSION}" "cffi==2.1.1" "cloudpickle==3.1.3" "decorator==5.3.2" "joblib==1.6.0" "msgpack==1.2.4" "narwhals==2.29.0" "pycparser==3.12" "scikit-learn==1.9.1" "soundfile==0.14.0" "soxr==1.1.0" "threadpoolctl==3.8.0" "beat-this==${BEAT_THIS_VERSION}" "einops==0.8.2" "rotary-embedding-torch==0.9.2"
+  rm -rf /tmp/wheels
+  light_held /opt/tools/ml/bin/python /tmp/light/ml.held
+  [ "$(/opt/tools/ml/bin/python -c 'import torch; print(torch.__version__)')" = "${TORCH_VERSION}+cpu" ] || render_fail "the light set moved the ml venv's torch"
+  [ "$(/opt/tools/ml/bin/python -c 'import importlib.metadata as m; print(m.version("torchaudio"))')" = "${TORCHAUDIO_VERSION}+cpu" ] || render_fail "the ml venv's torchaudio is not ${TORCHAUDIO_VERSION}+cpu"
+  for py in /opt/tools/venv/bin/python /opt/tools/gfx/bin/python /opt/tools/ml/bin/python /opt/tools/manim/bin/python; do
+    ! uv pip freeze --python "$py" | grep -Eiq '^(pyfluidsynth|pretty[-_]midi|madmom)==' || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
+  done
+  render_record_pip /opt/tools/ml/bin/python librosa ISC
+  render_record_pip /opt/tools/ml/bin/python scikit-learn BSD-3-Clause
+  render_record_pip /opt/tools/ml/bin/python soundfile BSD-3-Clause
+  render_record_pip /opt/tools/ml/bin/python soxr LGPL-2.1-or-later
+  render_record_pip /opt/tools/ml/bin/python beat-this MIT
+  render_record_pip /opt/tools/ml/bin/python torchaudio BSD-2-Clause
+
+  # glTF Transform with the image's Node.js; the tree must be the measured one, package by package.
+  npm_config_before="$LIGHT_PIN_TIME" npm install --prefix /opt/tools/gltf "@gltf-transform/cli@${GLTF_TRANSFORM_VERSION}" --omit=dev --no-audit --no-fund
+  [ -x /opt/tools/gltf/node_modules/.bin/gltf-transform ] || render_fail "@gltf-transform/cli installed no gltf-transform"
+  # sharp's WebAssembly build compiles libvips (LGPL-3.0) statically into one module. On Linux sharp loads the native
+  # @img/sharp-linux-* addon with the separate libvips-cpp shared library instead, so the wasm package is removed and
+  # the tree below must not hold it.
+  rm -rf /opt/tools/gltf/node_modules/@img/sharp-wasm32
+  [ -z "$(find /opt/tools/gltf -name '*.wasm' -path '*sharp*' -print -quit)" ] || render_fail "a sharp WebAssembly module (static libvips) is still in /opt/tools/gltf"
+  python3 -I - /opt/tools/gltf/node_modules "$LIGHT/open/gltf-transform-tree.txt" "$RENDER_NODE_ARCH" <<'PY' || render_fail "the glTF Transform tree is not images/open/gltf-transform-tree.txt"
+import json, os, sys
+root, listing, arch = sys.argv[1:4]
+want = {line.split()[0].replace("{arch}", arch) for line in open(listing) if line.strip() and not line.startswith("#")}
+got = set()
+for here, _dirs, files in os.walk(root):
+    parent = os.path.dirname(here)
+    if "package.json" in files and (os.path.basename(parent) == "node_modules"
+                                    or (os.path.basename(parent).startswith("@") and os.path.basename(os.path.dirname(parent)) == "node_modules")):
+        doc = json.load(open(os.path.join(here, "package.json")))
+        if doc.get("name") and doc.get("version"):
+            got.add(f"{doc['name']}@{doc['version']}")
+if got != want:
+    sys.exit(f"installed but not listed: {sorted(got - want)}; listed but not installed: {sorted(want - got)}")
+print(f"glTF Transform: {len(got)} packages, as listed")
+PY
+  printf '#!/bin/sh\nexec /opt/tools/gltf/node_modules/.bin/gltf-transform "$@"\n' > /opt/tools/bin/gltf-transform
+  chmod 755 /opt/tools/bin/gltf-transform
+  GLTF=/opt/tools/gltf/node_modules
+  render_record_binary gltf-transform "$GLTF_TRANSFORM_VERSION" MIT "npm:@gltf-transform/cli@${GLTF_TRANSFORM_VERSION}" "$GLTF/@gltf-transform/cli/package.json"
+  # name=npm package:SPDX; sharp loads libvips from its own @img package at run time (LGPL-3.0, dynamically linked).
+  for row in meshoptimizer=meshoptimizer:MIT draco3dgltf=draco3dgltf:Apache-2.0 gltf-validator=gltf-validator:Apache-2.0 \
+             sharp=sharp:Apache-2.0 "sharp-libvips=@img/sharp-libvips-linux-${RENDER_NODE_ARCH}:LGPL-3.0-or-later"; do
+    name="${row%%=*}" pkg="${row#*=}"; pkg="${pkg%%:*}"
+    render_record_binary "$name" "$(jq -r .version "$GLTF/$pkg/package.json")" "${row##*:}" "npm:$pkg (a dependency of @gltf-transform/cli@${GLTF_TRANSFORM_VERSION})" "$GLTF/$pkg/package.json"
+  done
+
+  # Rhubarb Lip Sync, the release tree (its res/ folder beside the executable), amd64 only.
+  if [ "$RENDER_ARCH" = amd64 ]; then
+    light_fetch "$RHUBARB_URL" /tmp/rhubarb.zip "$RHUBARB_BYTES" "$RHUBARB_SHA256"
+    python3 -I -m zipfile -e /tmp/rhubarb.zip /tmp/rhubarb
+    [ -f "/tmp/rhubarb/Rhubarb-Lip-Sync-${RHUBARB_VERSION}-Linux/rhubarb" ] && [ -f "/tmp/rhubarb/Rhubarb-Lip-Sync-${RHUBARB_VERSION}-Linux/LICENSE.md" ] \
+      || render_fail "the Rhubarb ${RHUBARB_VERSION} zip has no Rhubarb-Lip-Sync-${RHUBARB_VERSION}-Linux/rhubarb or LICENSE.md"
+    rm -rf /opt/tools/rhubarb
+    mv "/tmp/rhubarb/Rhubarb-Lip-Sync-${RHUBARB_VERSION}-Linux" /opt/tools/rhubarb
+    chmod 755 /opt/tools/rhubarb/rhubarb
+    rm -rf /tmp/rhubarb /tmp/rhubarb.zip
+    printf '#!/bin/sh\nexec /opt/tools/rhubarb/rhubarb "$@"\n' > /opt/tools/bin/rhubarb
+    chmod 755 /opt/tools/bin/rhubarb
+    /opt/tools/bin/rhubarb --version > /tmp/light/rhubarb-version.txt 2>&1 || render_fail "rhubarb does not start: $(head -c 300 /tmp/light/rhubarb-version.txt)"
+    grep -q "$RHUBARB_VERSION" /tmp/light/rhubarb-version.txt || render_fail "rhubarb reports $(head -n 1 /tmp/light/rhubarb-version.txt)"
+    render_record_binary rhubarb "$RHUBARB_VERSION" MIT "$RHUBARB_URL" /opt/tools/rhubarb/rhubarb
+  else
+    echo "no Rhubarb Lip Sync on $RENDER_ARCH: release ${RHUBARB_VERSION} has no Linux arm64 asset"
+  fi
+
+  # libvmaf's vmaf executable (the image's FFmpeg has no libvmaf filter).
+  light_fetch "$VMAF_URL" /tmp/vmaf.zip "$VMAF_BYTES" "$VMAF_SHA256"
+  python3 -I -m zipfile -e /tmp/vmaf.zip /tmp/vmaf
+  [ -f /tmp/vmaf/vmaf ] || render_fail "the vmaf ${VMAF_VERSION} zip has no vmaf"
+  install -m 755 /tmp/vmaf/vmaf /opt/tools/bin/vmaf
+  rm -rf /tmp/vmaf /tmp/vmaf.zip
+  /opt/tools/bin/vmaf --version > /tmp/light/vmaf-version.txt 2>&1 || render_fail "vmaf does not start: $(head -c 300 /tmp/light/vmaf-version.txt)"
+  render_record_binary vmaf "$VMAF_VERSION" BSD-2-Clause-Patent "$VMAF_URL" /opt/tools/bin/vmaf
+
+  # FluidSynth, as its own program only, with MuseScore General installed first: it then satisfies libfluidsynth3's
+  # soundfont dependency (timgm6mb-soundfont | sf3-soundfont-gm), so apt never picks TimGM6mb (GPL-2.0).
+  apt_install musescore-general-soundfont
+  apt_install fluidsynth
+  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep -q 'install ok installed'; then
+    render_fail "timgm6mb-soundfont (GPL-2.0) is installed: the light set carries MuseScore General only"
+  fi
+  [ -s "$LIGHT_SOUNDFONT" ] || render_fail "musescore-general-soundfont installed no $LIGHT_SOUNDFONT"
+  fluidsynth --version > /tmp/light/fluidsynth-version.txt 2>&1 || render_fail "fluidsynth does not start: $(head -c 300 /tmp/light/fluidsynth-version.txt)"
+  # The program as shipped is linked with libreadline8t64 through libfluidsynth3, so its licence is recorded with GPL-3.0.
+  render_record_binary fluidsynth "$(dpkg-query -W -f='${Version}' fluidsynth)" "LGPL-2.1-or-later AND GPL-3.0-or-later" "apt:fluidsynth" /usr/bin/fluidsynth
+  render_record_binary musescore-general-soundfont "$(dpkg-query -W -f='${Version}' musescore-general-soundfont)" MIT "apt:musescore-general-soundfont" "$LIGHT_SOUNDFONT"
+
+  # The weights: MediaPipe's pose and hand bundles beside the face landmarker, Depth Anything V2 Small, YuNet and SFace,
+  # and beat_this's two checkpoints (also where beat_this looks for them by short name, in the worker's HOME).
+  for entry in $MEDIAPIPE_TASKS; do
+    path="${entry%%:*}"; sha="${entry##*:}"; bytes="${entry#*:}"; bytes="${bytes%%:*}"; file="${path##*/}"
+    light_fetch "https://storage.googleapis.com/mediapipe-models/$path" "/opt/tools/models/$file" "$bytes" "$sha"
+    render_record_weight "$file" float16/1 Apache-2.0 "https://storage.googleapis.com/mediapipe-models/$path" "/opt/tools/models/$file"
+  done
+  mkdir -p /opt/tools/models/depth-anything-v2-small /opt/tools/models/opencv-zoo/face_detection_yunet \
+           /opt/tools/models/opencv-zoo/face_recognition_sface /opt/tools/models/beat_this /work/home/.cache/torch/hub/checkpoints
+  hf_model "$DEPTH_REPO" "$DEPTH_REVISION" /opt/tools/models/depth-anything-v2-small "$DEPTH_FILES"
+  render_record_weight depth-anything-v2-small "$DEPTH_REVISION" Apache-2.0 "https://huggingface.co/$DEPTH_REPO" /opt/tools/models/depth-anything-v2-small/model.safetensors
+  hf_model "$YUNET_REPO" "$YUNET_REVISION" /opt/tools/models/opencv-zoo/face_detection_yunet "$YUNET_FILES"
+  hf_model "$SFACE_REPO" "$SFACE_REVISION" /opt/tools/models/opencv-zoo/face_recognition_sface "$SFACE_FILES"
+  render_record_weight yunet-2023mar "$YUNET_REVISION" MIT "https://huggingface.co/$YUNET_REPO/resolve/$YUNET_REVISION/face_detection_yunet_2023mar.onnx" \
+    /opt/tools/models/opencv-zoo/face_detection_yunet/face_detection_yunet_2023mar.onnx
+  render_record_weight sface-2021dec "$SFACE_REVISION" Apache-2.0 "https://huggingface.co/$SFACE_REPO/resolve/$SFACE_REVISION/face_recognition_sface_2021dec.onnx" \
+    /opt/tools/models/opencv-zoo/face_recognition_sface/face_recognition_sface_2021dec.onnx
+  for entry in $BEAT_THIS_WEIGHTS; do
+    file="${entry%%:*}"; sha="${entry##*:}"; bytes="${entry#*:}"; bytes="${bytes%%:*}"
+    light_fetch "$BEAT_THIS_WEIGHTS_URL/$file" "/opt/tools/models/beat_this/beat_this-$file" "$bytes" "$sha"
+    ln -sf "/opt/tools/models/beat_this/beat_this-$file" "/work/home/.cache/torch/hub/checkpoints/beat_this-$file"
+    render_record_weight "beat_this-${file%.ckpt}" "$BEAT_THIS_VERSION" MIT "$BEAT_THIS_WEIGHTS_URL/$file" "/opt/tools/models/beat_this/beat_this-$file"
+  done
+
+  if [ "$RENDER_WAVE2" = 1 ]; then
+    for group in $WAVE2_GROUPS; do . "$LIGHT/open/wave2/$group.sh"; "wave2_${group}_install"; done
+  fi
+
+  # Nothing may load libfluidsynth (it links GNU readline, GPL-3.0) into another process.
+  LINKED="$(find /opt/tools /opt/render -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.node' \) -exec grep -l 'libfluidsynth\.so' {} + 2>/dev/null || true)"
+  [ -z "$LINKED" ] || render_fail "these files name libfluidsynth, which the image allows only as the fluidsynth program: $LINKED"
+
+  # No wheel or npm package may bring an H.264/HEVC encoder or a GPL-configured FFmpeg: the dpkg gate above sees apt
+  # packages only. x264's and x265's own banner and entry points mark them, statically linked or not; an FFmpeg
+  # library keeps its configure line as a string. An image with Ubuntu's own FFmpeg carries x264 on purpose.
+  if [ "$RENDER_FFMPEG" = source ]; then
+  ENC_ROOTS="/opt/tools/venv /opt/tools/gfx /opt/tools/ml /opt/tools/manim /opt/tools/gltf"
+  [ "$RENDER_WAVE2" = 0 ] || ENC_ROOTS+=" /opt/tools/vendor /opt/tools/svgo /opt/tools/vex /opt/tools/chirp /opt/tools/mlt /opt/tools/imagemagick /opt/tools/gltfpack /opt/tools/kiln /opt/tools/mve"
+  # shellcheck disable=SC2086  # one folder per word
+  ENC="$(find $ENC_ROOTS -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.node' \) \
+           -exec grep -alE 'H\.264/MPEG-4 AVC codec - Copy|x264_encoder_open|x265_encoder_open|x265_api_get' {} + 2>/dev/null || true)"
+  [ -z "$ENC" ] || render_fail "these packaged libraries carry x264 or x265: $ENC"
+  # shellcheck disable=SC2086
+  ENC="$(find $ENC_ROOTS -type f -name 'libavcodec*.so*' \
+           -exec grep -alE -- '--enable-gpl|--enable-nonfree|--enable-libx264|--enable-libx265' {} + 2>/dev/null || true)"
+  [ -z "$ENC" ] || render_fail "these packaged FFmpeg libraries are configured with GPL, nonfree, x264 or x265: $ENC"
+  fi
+
+  # Each tool's licence text and provenance note beside it, from images/licenses/ (an open bake has them, see below).
+  WAVE2_LICENCES=""
+  if [ "$RENDER_WAVE2" = 1 ]; then
+    for group in $WAVE2_GROUPS; do
+      case "$group" in
+        python_media) WAVE2_LICENCES+=" vittrack:/opt/tools/models/opencv-zoo/object_tracking_vittrack lama:/opt/tools/models/lama
+          pp-ocrv5:/opt/tools/models/pp-ocrv5 doctr-models:/opt/tools/models/doctr rf-detr:/opt/tools/models/rf-detr
+          video-depth-anything-small:/opt/tools/models/video-depth-anything-small spkrec-ecapa-voxceleb:/opt/tools/models/spkrec-ecapa-voxceleb
+          parakeet-tdt-0.6b-v3:/opt/tools/models/parakeet-tdt-0.6b-v3 uharfbuzz:/opt/tools/share/licenses/uharfbuzz" ;;
+        web_libs) WAVE2_LICENCES+=" web-libs:/opt/tools/share/licenses/web-libs resvg-js:/opt/tools/share/licenses/resvg-js" ;;
+        cli_tools) WAVE2_LICENCES+=" godot:/opt/tools/godot shaka-packager:/opt/tools/share/licenses/shaka-packager mlt:/opt/tools/mlt/share/licenses/mlt
+          imagemagick:/opt/tools/imagemagick/share/licenses/imagemagick supercollider-scsynth:/opt/tools/share/licenses/supercollider-scsynth" ;;
+        threed) WAVE2_LICENCES+=" gltfpack:/opt/tools/gltfpack usd-core:/opt/tools/share/licenses/usd-core mve-texrecon:/opt/tools/mve/share/licenses
+          kiln:/opt/tools/kiln/licenses" ;;
+        *) render_fail "wave two has no group $group" ;;
+      esac
+    done
+  fi
+  for pair in thorvg:/opt/tools/share/licenses/thorvg gltf-transform:/opt/tools/share/licenses/gltf-transform \
+              vmaf:/opt/tools/share/licenses/vmaf fluidsynth:/opt/tools/share/licenses/fluidsynth \
+              mediapipe-models:/opt/tools/share/licenses/mediapipe-models \
+              depth-anything-v2-small:/opt/tools/models/depth-anything-v2-small opencv-zoo:/opt/tools/models/opencv-zoo \
+              beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb \
+              openimageio:/opt/tools/share/licenses/openimageio $WAVE2_LICENCES; do
+    name="${pair%%:*}" dest="${pair#*:}"
+    [ "$name" != rhubarb ] || [ "$RENDER_ARCH" = amd64 ] || continue
+    [ -s "$LIGHT/licenses/$name/NOTICE.txt" ] || render_fail "images/licenses/$name/NOTICE.txt is missing"
+    mkdir -p "$dest"
+    install -m 644 "$LIGHT/licenses/$name"/* "$dest/"
+  done
+  for dir in face_detection_yunet face_recognition_sface; do
+    [ -s "/opt/tools/models/opencv-zoo/$dir/LICENSE" ] || render_fail "opencv-zoo/$dir has no LICENSE"
+  done
+fi
+
+if [ "$RENDER_SERVE" = 1 ]; then
+  echo "== aiohttp for the engine's own server, render.serve (open)"
+  # The wheel open.env pins, checked by its PyPI sha256; its dependencies resolve at common.sh's pin instant. It goes to
+  # /opt/render/site, which python3 reads through one .pth file, and the installed files must be that wheel's.
+  # Each architecture has its own wheel: AIOHTTP_{WHEEL,URL,SHA256}_{AMD64,ARM64} in carries.env.
+  for key in WHEEL URL SHA256; do
+    pin="AIOHTTP_${key}_${RENDER_ARCH^^}"
+    [ -n "${!pin:-}" ] || render_fail "carries.env has no ${pin}"
+    printf -v "AIOHTTP_${key}" '%s' "${!pin}"
+  done
+  curl -fsSL --retry 5 --retry-all-errors -o "/tmp/$AIOHTTP_WHEEL" "$AIOHTTP_URL"
+  echo "$AIOHTTP_SHA256  /tmp/$AIOHTTP_WHEEL" | sha256sum -c --strict --quiet - || render_fail "aiohttp ${AIOHTTP_VERSION} is not the pinned wheel"
+  uv pip install --python /usr/local/bin/python3 --target /opt/render/site "aiohttp==${AIOHTTP_VERSION}"
+  python3 - "/tmp/$AIOHTTP_WHEEL" "$AIOHTTP_VERSION" <<'PY' || render_fail "the installed aiohttp is not the pinned wheel's files"
+import base64, csv, hashlib, io, pathlib, sys, zipfile
+wheel, version = sys.argv[1], sys.argv[2]
+rows = csv.reader(io.StringIO(zipfile.ZipFile(wheel).read(f"aiohttp-{version}.dist-info/RECORD").decode()))
+site, checked = pathlib.Path("/opt/render/site"), 0
+for path, digest, _size in rows:
+    if not digest.startswith("sha256="):
+        continue
+    got = base64.urlsafe_b64encode(hashlib.sha256((site / path).read_bytes()).digest()).rstrip(b"=").decode()
+    assert got == digest[len("sha256="):], path
+    checked += 1
+assert checked > 10, checked
+print(f"aiohttp {version}: {checked} files are the pinned wheel's")
+PY
+  echo /opt/render/site > "$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')/render-serve.pth"
+  rm -f "/tmp/$AIOHTTP_WHEEL"
+  (cd /opt/render && python3 -c 'import aiohttp; from render import serve') || render_fail "render.serve does not import"
+  render_record_pip /usr/local/bin/python3 aiohttp "Apache-2.0 AND MIT"
+fi
+
+echo "== ownership"
+chown -R root:root /opt/harness /opt/render /opt/tools
+chmod -R a+rX /opt/harness /opt/render /opt/tools
+chown -R agent:agent /work
+chmod 755 /work
+
+echo "== check as uid 1000 with the worker's HOME"
+su agent -s /bin/bash -c ". /opt/tools/env.sh; HOME=/work/home \$HF --version" >/tmp/hf_agent_version 2>&1 || { cat /tmp/hf_agent_version >&2; echo "agent cannot run hyperframes" >&2; exit 1; }
+su agent -s /bin/bash -c '/opt/tools/venv/bin/python - <<PY
+import mediapipe, numpy, PIL
+from mediapipe.tasks.python import BaseOptions, vision
+opts = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path="/opt/tools/models/face_landmarker.task"), output_face_blendshapes=True)
+vision.FaceLandmarker.create_from_options(opts).close()
+print("mediapipe", mediapipe.__version__)
+PY' >/tmp/mp_version 2>/tmp/mp_err || { tail -n 5 /tmp/mp_err >&2; echo "face landmarker does not load" >&2; exit 1; }
+# The heaviest process the image carries: the small model transcribing a tone, as uid 1000. bake.py sets it against the class.
+ffmpeg -y -v error -f lavfi -i "sine=frequency=220:duration=3" -ar 16000 -ac 1 /tmp/tone.wav
+chmod a+r /tmp/tone.wav
+RSS_WHISPER="$(render_peak_rss_mib su agent -s /bin/bash -c ". /opt/tools/env.sh; /opt/tools/bin/whisper-cli -m \$VK_WHISPER_MODEL -f /tmp/tone.wav -nt")"
+# A CPU Cycles frame of the factory scene at 4 samples, as blender.preview runs (CPU device, no GPU), as uid 1000.
+# The open image holds no Blender until the person enables it.
+RSS_BLENDER=0
+if [ "$RENDER_TOOLS" = gpu-tools ]; then
+mkdir -p /tmp/bsmoke && chmod 777 /tmp/bsmoke
+cat > /tmp/bsmoke/run.sh <<EOF
+#!/bin/bash
+set -e
+export HOME=/work/home TMPDIR=/work/tmp
+cd /tmp/bsmoke
+exec $BLENDER -b --factory-startup --disable-autoexec -noaudio --python-exit-code 3 -o /tmp/bsmoke/frame_#### \\
+  --python /opt/render/render/worker/blender_scene.py -f 1 \\
+  -- --compute cpu --patch '{"engine":"CYCLES","samples":4,"resolution_x":320,"resolution_y":180}'
+EOF
+chmod 755 /tmp/bsmoke/run.sh
+RSS_BLENDER="$(render_peak_rss_mib su agent -s /bin/bash /tmp/bsmoke/run.sh)"
+[ -s /tmp/bsmoke/frame_0001.png ] || render_fail "blender rendered no CPU Cycles frame"
+fi
+
+echo "== the tool ops on fixtures"
+# Every catalogue op once, as a worker runs it: the op table's own command for a call on fixture inputs, as uid 1000
+# in a scratch folder with out/, the image's environment, HOME=/work/home. One that fails stops the bake.
+mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke
+# The flavour's cases: the open image builds each command for what it carries (no GSAP, its own encoders), names its
+# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP).
+jq -n --arg skip "$RENDER_SMOKE_SKIP" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
+  --argjson encoders "$FF_ENCODERS" \
+  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video,
+    carries: (if $ffmpeg == "apt" then null else {gsap: ($gsap == "1"), encoders: $encoders, openh264: false} end)}' \
+  > /tmp/toolsmoke/flavour.json
+chmod a+r /tmp/toolsmoke/flavour.json
+cat > /tmp/toolsmoke/smoke.py <<'PY'
+import json, os, pathlib, shutil, subprocess, sys, time, types
+sys.path.insert(0, "/opt/render")
+from render import ops, protocol
+
+ROOT = pathlib.Path("/tmp/toolsmoke")
+FFMPEG = "/usr/bin/ffmpeg"
+FLAVOUR = json.loads((ROOT / "flavour.json").read_text())
+
+
+def fixture(folder):
+    """The shared inputs: a still, a 1 s clip, a tone, an SVG, a shader, a Lottie, a page and the programs."""
+    f = folder
+    sh = lambda *a: subprocess.run(a, check=True, capture_output=True)
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=white:s=640x480,drawbox=x=200:y=140:w=240:h=200:color=red:t=fill", "-frames:v", "1", str(f / "still.png"))
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=white:s=640x480,drawbox=x=0:y=0:w=320:h=480:color=black:t=fill", "-frames:v", "1", str(f / "mask.png"))
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10", "-f", "lavfi", "-i", "sine=duration=1", "-shortest", "-c:v", FLAVOUR["fixture_video"], "-c:a", "aac", str(f / "clip.mp4"))
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", str(f / "tone.wav"))
+    # A steady 4 s voice-band tone at 48 kHz: the converter's source and its reference (no contrast reads as speech).
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=180:duration=4", "-ar", "48000", "-ac", "1", str(f / "voice.wav"))
+    # video.face_replace's composite-only path: an edited matte (white box) and a VP9 replacement with alpha, one second
+    # each at the clip's 320x240 and 10 fps, so no face needs to be found.
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=black:s=320x240:r=10:d=1,drawbox=x=100:y=60:w=120:h=120:color=white:t=fill",
+       "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p", "-b:v", "0", "-crf", "10", str(f / "matte_in.webm"))
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10,format=yuva420p",
+       "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-b:v", "0", "-crf", "20", str(f / "plate.webm"))
+    (f / "shape.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="24" fill="#e0533d"/></svg>')
+    (f / "wave.frag").write_text("void mainImage(out vec4 c, in vec2 p){ vec2 uv = p / iResolution.xy; c = vec4(uv, 0.5 + 0.5 * sin(iTime), 1.0); }")
+    (f / "blank.json").write_text(json.dumps({"v": "5.7.4", "fr": 10, "ip": 0, "op": 10, "w": 64, "h": 64, "layers": []}))
+    (f / "graph.dot").write_text("digraph { a -> b; b -> c; }")
+    (f / "flow.mmd").write_text("graph TD; A-->B; B-->C;")
+    (f / "doc.typ").write_text("= Render\nOne page of Typst.")
+    (f / "probe.sh").write_text("ffmpeg -version | head -n 1 > out/v.txt\n")
+    (f / "plot.py").write_text("import matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [1, 4, 9])\nplt.savefig('out/plot.png')\n")
+    (f / "scene.py").write_text("from manim import *\nclass Dot1(Scene):\n    def construct(self):\n        self.add(Dot())\n")
+    # No Blender API here: an empty scene script renders Blender's factory startup scene as it is.
+    (f / "startup.py").write_text("# Blender's startup scene, rendered as it is\n")
+    (f / "box.json").write_text(json.dumps({"objects": [{"box": [200, 140, 440, 340], "label": "red box"}]}))
+    (f / "clipbox.json").write_text(json.dumps({"objects": [{"box": [60, 40, 260, 200]}]}))
+    # Two objects, a box and a point: every object after the first is prompted by a later call into the session, which
+    # a one-object case never exercises (the "maskmem_features ... cannot be empty" stop of 2026-11-26).
+    (f / "clipboxes.json").write_text(json.dumps({"objects": [{"box": [60, 40, 260, 200]},
+                                                              {"points": [[160, 200]], "point_labels": [1]}]}))
+    (f / "report.html").write_text('<!doctype html><html><head><meta charset="UTF-8"></head><body><h1>月度报告</h1><p>简体中文 text</p><img src="still.png" width="160"></body></html>', encoding="utf-8")
+    # A page without GSAP that paints its colour on the body: every image captures it, and the frame must show it.
+    (f / "plain.html").write_text('<!doctype html><html><body style="margin:0;background:#2a6"><div id="root" data-composition-id="main" data-width="320" data-height="240" data-duration="1" style="width:320px;height:240px"></div></body></html>')
+    (f / "index.html").write_text('<!doctype html><html><head><meta charset="UTF-8"><script src="vendor/gsap.min.js"></script></head><body><div id="root" data-composition-id="main" data-width="64" data-height="64" data-duration="1" style="background:#123"></div><script>window.__timelines={main:gsap.timeline({paused:true})};</script></body></html>')
+
+
+CASES = [
+    ("web.snapshot", {"at": 0}, ["index.html"], ["frame.png"]),
+    ("web.capture", {"fps": 1}, ["plain.html"], ["capture.mp4"]),
+    ("glsl.render", {"shader": "wave.frag", "seconds": 1, "width": 64, "height": 64, "fps": 10}, ["wave.frag"], ["shader.mp4"]),
+    ("lottie.render", {"animation": "blank.json"}, ["blank.json"], ["lottie.mp4"]),
+    ("manim.render", {"script": "scene.py", "scene": "Dot1", "quality": "l", "format": "png"}, ["scene.py"], ["Dot1.png"]),
+    ("mermaid.render", {"diagram": "flow.mmd", "format": "png"}, ["flow.mmd"], ["diagram.png"]),
+    ("graphviz.render", {"graph": "graph.dot", "format": "png"}, ["graph.dot"], ["graph.png"]),
+    ("typst.compile", {"document": "doc.typ"}, ["doc.typ"], ["document.pdf"]),
+    ("sandbox.run", {"runtime": "python", "entry": "plot.py"}, ["plot.py"], ["plot.png"]),
+    ("sandbox.run", {"runtime": "bash", "entry": "probe.sh", "outputs": "declared", "paths": ["out/v.txt"]}, ["probe.sh"], ["v.txt"]),
+    ("media.probe", {"files": ["clip.mp4", "tone.wav"]}, ["clip.mp4", "tone.wav"], ["probe.json"]),
+    ("media.verify", {"file": "clip.mp4", "width": 320, "height": 240, "fps": 10, "audio": "required", "container": "mp4"}, ["clip.mp4"], ["verify.json"]),
+    ("media.join", {"parts": ["clip.mp4", "clip.mp4"]}, ["clip.mp4"], ["join.mp4"]),
+    ("media.join", {"parts": ["clip.mp4", "clip.mp4"], "reencode": True, "width": 320, "height": 240}, ["clip.mp4"], ["join.mp4"]),
+    ("audio.transcribe", {"audio": "tone.wav", "language": "en"}, ["tone.wav"], ["transcript.json", "transcript.srt", "transcript.vtt", "transcript.ass"]),
+    ("web.pdf", {"page": "index.html"}, ["index.html"], ["page.pdf"]),
+    ("svg.render", {"svg": "shape.svg", "width": 128}, ["shape.svg"], ["image.png"]),
+    ("svg.render", {"svg": "shape.svg", "format": "pdf"}, ["shape.svg"], ["image.pdf"]),
+    ("svg.trace", {"image": "still.png"}, ["still.png"], ["trace.svg"]),
+    *[("image.convert", {"image": "still.png", "format": f, "width": 320}, ["still.png"], [f"image.{s}"])
+      for f, s in (("png", "png"), ("jpeg", "jpg"), ("webp", "webp"), ("avif", "avif"), ("tiff", "tif"), ("gif", "gif"))],
+    ("image.cutout", {"image": "still.png", "mask": "mask.png", "feather": 2}, ["still.png", "mask.png"], ["cutout.png"]),
+    *[("media.transcode", {"input": "clip.mp4", "container": c, "video": v}, ["clip.mp4"], [f"output.{c}"])
+      for c, v in (("mp4", "h264"), ("mp4", "hevc"), ("webm", "vp9"), ("mkv", "av1"), ("mov", "prores"), ("gif", "gif"))],
+    ("audio.process", {"audio": "tone.wav", "format": "mp3", "sample_rate": 44100, "loudness": -16}, ["tone.wav"], ["audio.mp3"]),
+    ("video.frames", {"video": "clip.mp4", "count": 4, "sheet": True}, ["clip.mp4"], ["frame_0001.png", "sheet.png"]),
+    ("video.frames", {"video": "clip.mp4", "times": [0.1, 0.5], "format": "jpeg"}, ["clip.mp4"], ["frame_0001.jpg", "frame_0002.jpg"]),
+    ("image.convert", {"image": "still.png", "format": "webp", "width": 20, "height": 20, "fit": "cover", "quality": 50, "blur_sigma": 2}, ["still.png"], ["image.webp"]),
+    ("media.evidence", {"source": "clip.mp4", "dense": [[0, 0.5]]}, ["clip.mp4"],
+     ["probe.json", "cuts.json", "measure.json", "frames.tar", "audio/audio.json", "audio/audio-00.wav"]),
+    ("web.pdf", {"page": "report.html"}, ["report.html", "still.png"], ["page.pdf"]),
+    ("media.concat", {"clips": [{"input": "clip.mp4", "in_s": 0, "out_s": 0.5, "caption": "100% one\nline two"},
+                                {"input": "clip.mp4", "in_s": 0.5, "cta": "Shop now"}], "width": 320, "height": 568},
+     ["clip.mp4"], ["output.mp4"]),
+    ("image.remove_background", {"image": "still.png", "model": "u2net"}, ["still.png"], ["cutout.png", "mask.png"]),
+    # Keep this fixture within the build worker's memory. Exercise IS-Net and U2-Net.
+    ("image.remove_background", {"image": "still.png", "model": "isnet-general-use"}, ["still.png"], ["cutout.png", "mask.png"]),
+    ("image.detect", {"image": "still.png", "labels": ["a red square"]}, ["still.png"], ["detections.json"]),
+    ("image.segment", {"image": "still.png", "prompts": "box.json", "max_objects": 1}, ["still.png", "box.json"], ["mask_01.png", "objects.json"]),
+    ("video.segment", {"video": "clip.mp4", "prompts": "clipbox.json", "max_objects": 1, "max_frames": 6}, ["clip.mp4", "clipbox.json"], ["mask_01.mp4", "cutout_01.webm"]),
+    ("video.segment", {"video": "clip.mp4", "prompts": "clipboxes.json", "frame": 2, "max_frames": 6}, ["clip.mp4", "clipboxes.json"], ["mask_01.mp4", "mask_02.mp4", "cutout_02.webm", "objects.json"]),
+    # The identity ops: the face composite from an edited matte (its report must say 0 outside the matte, checked
+    # below), a voice conversion of the tone onto itself, a clean with the FFmpeg method (16-bit behind its high-pass,
+    # 24-bit without it) and, where the image carries deep-filter (amd64), the default.
+    ("video.face_replace", {"video": "clip.mp4", "edited_matte": "matte_in.webm", "replacement": "plate.webm", "lossless": True},
+     ["clip.mp4", "matte_in.webm", "plate.webm"], ["matte.mp4", "composite.mp4", "composite.mkv", "matte.json", "report.json"]),
+    ("audio.voice_convert", {"source": "voice.wav", "target": "voice.wav", "seed": 1}, ["voice.wav"],
+     ["converted.wav", "source_se.json", "target_se.json", "timing.json", "report.json"]),
+    ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn"}, ["tone.wav"], ["cleaned.wav", "report.json"]),
+    ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn", "bit_depth": 24, "highpass_hz": 0}, ["tone.wav"], ["cleaned.wav", "report.json"]),
+    *([("audio.clean", {"audio": "tone.wav"}, ["tone.wav"], ["cleaned.wav", "report.json"])]
+      if os.access("/opt/tools/bin/deep-filter", os.X_OK) else []),
+    # Final Blender frames on the CPU through the shared scene rule: a script on the startup scene, denoised PNGs over
+    # two frames, then one EXR frame.
+    ("blender.render", {"script": "startup.py", "frame_start": 1, "frame_end": 2, "samples": 8, "denoise": True,
+                        "resolution_x": 160, "resolution_y": 90}, ["startup.py"], ["frame_0001.png", "frame_0002.png"]),
+    ("blender.render", {"script": "startup.py", "frame_start": 1, "frame_end": 1, "samples": 4, "format": "OPEN_EXR",
+                        "resolution_x": 160, "resolution_y": 90}, ["startup.py"], ["frame_0001.exr"]),
+]
+
+
+def main():
+    shared = ROOT / "fixtures"
+    shared.mkdir()
+    fixture(shared)
+    report = []
+    carries = FLAVOUR["carries"]
+    if carries is not None:
+        carries = {**carries, "tools": protocol.IMAGE_TOOLS}   # what protocol.image_carries gives a record with no tools
+        # IMAGE.json is written after this smoke, and tool_run.carries() without one runs as the hosted image (GSAP,
+        # x264): give the ops the flavour's record under RENDER_ROOT, as the worker gives them the image's.
+        (ROOT / "root" / "opt" / "render").mkdir(parents=True)
+        (ROOT / "root" / "opt" / "render" / "IMAGE.json").write_text(json.dumps({"carries": carries}))
+        os.environ["RENDER_ROOT"] = str(ROOT / "root")
+    for k, (op, params, names, wanted) in enumerate(CASES):
+        # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
+        # (web.pdf:index.html), so an op keeps every case the image can run.
+        if {op, f"{op}:{params.get('video')}", f"{op}:{names[0]}"} & set(FLAVOUR["skip"]):
+            report.append({"op": op, "params": params, "skipped": "not in this image"})
+            continue
+        spec = ops.OPS[op]
+        work = ROOT / f"{k:02d}-{op}"
+        # Only the case's own inputs, as a real call's folder holds: a page op reads every page file it is given (an
+        # image without GSAP refuses a folder whose index.html loads it), so no other case's fixture may sit beside.
+        (work / "out").mkdir(parents=True)
+        if op == "web.capture":   # the op reads the page named index.html; its fixture is the page without GSAP
+            names = ["index.html"]
+            shutil.copyfile(shared / "plain.html", work / "index.html")
+        else:
+            for n in names:
+                shutil.copyfile(shared / n, work / n)
+        call = types.SimpleNamespace(params=params, inputs=[{"name": n} for n in names],
+                                     slots=[{}] * spec.slot_count)
+        protocol.check_params(spec, params, set(names))  # the check every real call passes before its command is built
+        argv = spec.command(call if carries is None else protocol.CarriedCall(call, carries))
+        started = time.monotonic()
+        done = subprocess.run(["/usr/bin/time", "-f", "%M", "-o", str(work / "rss"), *argv], cwd=work,
+                              capture_output=True, text=True, timeout=900)
+        seconds = round(time.monotonic() - started, 1)
+        # Without H.264 an op names its container by the image's default codec (output.webm for output.mp4).
+        missing = [w for w in wanted if not (work / "out" / w).is_file()
+                   and not (carries is not None and list((work / "out").glob(pathlib.Path(w).stem + ".*")))]
+        rss = int((work / "rss").read_text().split()[-1]) // 1024 if (work / "rss").exists() else 0
+        report.append({"op": op, "params": params, "exit": done.returncode, "seconds": seconds, "rss_mib": rss,
+                       "missing": missing})
+        if op == "web.capture" and done.returncode == 0 and not missing:
+            # The capture is opened, not matched by name: its first frame must show the page's body colour (#22aa66),
+            # which an alpha capture that clears the page's backdrop turns black.
+            video = sorted((work / "out").glob("capture.*"))[0]
+            frame = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-f", "rawvideo",
+                                    "-pix_fmt", "rgb24", "-"], capture_output=True, timeout=120).stdout
+            count = len(frame) // 3
+            mean = [round(sum(frame[c::3]) / count) for c in range(3)] if count else None
+            report[-1]["first_frame_rgb"] = mean
+            if count != 320 * 240 or any(abs(m - t) > 40 for m, t in zip(mean, (0x22, 0xAA, 0x66))):
+                missing.append(f"capture's first frame is {mean} over {count} pixels, not the page's (34, 170, 102)")
+        if op == "video.face_replace" and done.returncode == 0 and not missing:
+            # The op's own proof, read back: no pixel outside the matte changed, in memory and after the FFV1 encode.
+            facts = json.loads((work / "out" / "report.json").read_text())
+            outside = (facts.get("outside_matte_max_abs_diff"), (facts.get("lossless") or {}).get("outside_matte_max_abs_diff_after_ffv1"))
+            report[-1]["outside_matte"] = outside
+            if outside != (0, 0) or facts.get("replaced_frames") != 10:
+                missing.append(f"face composite: outside the matte {outside}, {facts.get('replaced_frames')} of 10 frames")
+        if op == "audio.clean" and done.returncode == 0 and not missing:
+            # Each file's own header, not the report (which states both sides from the same variables): the cleaned
+            # take must have the input's rate, channel count and number of samples.
+            def wav_header(path):
+                data, pos, fmt, size = path.read_bytes(), 12, None, None
+                while pos + 8 <= len(data):
+                    tag, length = data[pos:pos + 4], int.from_bytes(data[pos + 4:pos + 8], "little")
+                    if tag == b"fmt ":
+                        fmt = data[pos + 8:pos + 24]
+                    elif tag == b"data":
+                        size = min(length, len(data) - pos - 8)
+                        break
+                    pos += 8 + length + (length & 1)
+                if data[:4] != b"RIFF" or fmt is None or size is None:
+                    return None
+                channels, rate = int.from_bytes(fmt[2:4], "little"), int.from_bytes(fmt[4:8], "little")
+                block = int.from_bytes(fmt[12:14], "little")
+                return {"rate": rate, "channels": channels, "samples": size // block if block else None}
+            before, after = wav_header(work / "tone.wav"), wav_header(work / "out" / "cleaned.wav")
+            report[-1]["wav"] = {"in": before, "out": after}
+            # A filter run that needed the C-only, one-thread second try passes, but says so in the bake's log line
+            # with the first try's failure (the op's stderr), so a fault in the image's FFmpeg stays visible.
+            fallback = json.loads((work / "out" / "report.json").read_text()).get("ffmpeg_fallback")
+            if fallback:
+                report[-1]["ffmpeg_fallback"] = fallback
+                report[-1]["first_try"] = done.stderr.strip()[-600:]
+            if before is None or before != after:
+                missing.append(f"clean: {before} in, {after} out (rate, channels, samples)")
+        if op == "video.segment" and done.returncode == 0 and not missing and params["prompts"] == "clipboxes.json":
+            # Both objects tracked over all six frames, each with some area: forward from frame 2 and back to 0.
+            rows = json.loads((work / "out" / "objects.json").read_text()).get("objects") or []
+            report[-1]["mean_area_px"] = [r.get("mean_area_px") for r in rows]
+            if len(rows) != 2 or any(r.get("frames") != 6 or not r.get("mean_area_px") for r in rows):
+                missing.append(f"two-object segment: {report[-1]['mean_area_px']} mean px over {len(rows)} objects")
+        if done.returncode != 0 or missing:
+            print(done.stdout[-3000:], done.stderr[-3000:], file=sys.stderr)
+            print(json.dumps(report[-1]), file=sys.stderr)
+            print(json.dumps(report))
+            return 1
+    print(json.dumps(report))
+    return 0
+
+
+sys.exit(main())
+PY
+chmod a+r /tmp/toolsmoke/smoke.py
+# The op's environment is env.sh's with the worker's HOME and TMPDIR, as IMAGE.json gives it.
+TOOL_SMOKE="$(su agent -s /bin/bash -c '. /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp; cd /tmp/toolsmoke && python3 /tmp/toolsmoke/smoke.py' 2>/tmp/toolsmoke.err | tail -n 1)" \
+  || { tail -c 4000 /tmp/toolsmoke.err >&2; render_fail "a tool op failed on its fixture: $(tail -n 1 /tmp/toolsmoke.err)"; }
+jq -e 'type == "array" and length > 0' >/dev/null <<<"$TOOL_SMOKE" || render_fail "the tool ops' smoke printed no report"
+echo "tool ops: $TOOL_SMOKE"
+
+LIGHT_REPORT=null WAVE2_REPORT=null
+if [ "$RENDER_LIGHT_SET" = 1 ]; then
+echo "== the light set's checks, as uid 1000 with the worker's HOME"
+# One small real task per tool, run the way a sandbox.run script would run it. Any failure stops the bake.
+mkdir -p /tmp/lightcheck && chmod 777 /tmp/lightcheck
+cp /tmp/whisper-speech.wav /tmp/lightcheck/speech.wav
+# Fixtures, made as root with the image's FFmpeg and the standard library: a two-shot clip with one cut, a 720p-ish
+# pair for VMAF, a Lottie with one animated box, and a small binary glTF sphere.
+ffmpeg -y -v error -f lavfi -i "testsrc2=s=320x240:r=24:d=2,format=yuv420p" -f lavfi -i "smptebars=s=320x240:r=24:d=2,format=yuv420p" \
+  -filter_complex "[0][1]concat=n=2:v=1:a=0,format=yuvj420p[v]" -map "[v]" -c:v mjpeg -q:v 4 /tmp/lightcheck/cuts.avi
+ffmpeg -y -v error -f lavfi -i "testsrc2=s=640x360:r=24:d=0.5" -pix_fmt yuv420p /tmp/lightcheck/ref.y4m
+ffmpeg -y -v error -i /tmp/lightcheck/ref.y4m -vf "noise=alls=12:allf=t,gblur=sigma=1" -pix_fmt yuv420p /tmp/lightcheck/dist.y4m
+python3 -I - /tmp/lightcheck <<'PY'
+import json, math, struct, sys
+from array import array
+from pathlib import Path
+d = Path(sys.argv[1])
+key = lambda t, s: {"t": t, "s": s, "i": {"x": [0.5], "y": [0.5]}, "o": {"x": [0.5], "y": [0.5]}}
+box = {"ty": "gr", "nm": "g", "it": [
+    {"ty": "rc", "nm": "r", "d": 1, "p": {"a": 0, "k": [0, 0]}, "s": {"a": 0, "k": [220, 220]}, "r": {"a": 0, "k": 32}},
+    {"ty": "fl", "nm": "f", "c": {"a": 0, "k": [0.9, 0.3, 0.2, 1]}, "o": {"a": 0, "k": 100}, "r": 1},
+    {"ty": "tr", "p": {"a": 0, "k": [0, 0]}, "a": {"a": 0, "k": [0, 0]}, "s": {"a": 0, "k": [100, 100]}, "r": {"a": 0, "k": 0}, "o": {"a": 0, "k": 100}}]}
+(d / "box.json").write_text(json.dumps({"v": "5.7.4", "fr": 30, "ip": 0, "op": 60, "w": 512, "h": 512, "nm": "check", "ddd": 0, "assets": [],
+    "layers": [{"ddd": 0, "ind": 1, "ty": 4, "nm": "box", "sr": 1, "ip": 0, "op": 60, "st": 0, "bm": 0,
+                "ks": {"o": {"a": 0, "k": 100}, "r": {"a": 1, "k": [key(0, [0]), {"t": 60, "s": [360]}]},
+                       "p": {"a": 0, "k": [256, 256, 0]}, "a": {"a": 0, "k": [0, 0, 0]},
+                       "s": {"a": 1, "k": [key(0, [60, 60, 100]), key(30, [120, 120, 100]), {"t": 60, "s": [60, 60, 100]}]}},
+                "shapes": [box]}]}))
+seg, pos, idx = 16, array("f"), array("I")      # a UV sphere: positions, normals (the same), 32-bit indices
+for i in range(seg + 1):
+    for j in range(seg + 1):
+        th, ph = math.pi * i / seg, 2 * math.pi * j / seg
+        pos.extend([math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph)])
+for i in range(seg):
+    for j in range(seg):
+        a = i * (seg + 1) + j
+        b = a + seg + 1
+        if i != 0:
+            idx.extend([a, a + 1, b])
+        if i != seg - 1:
+            idx.extend([a + 1, b + 1, b])
+n, pb, ib = len(pos) // 3, pos.tobytes(), idx.tobytes()
+blob = pb + pb + ib
+doc = {"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}],
+       "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2, "mode": 4}]}],
+       "buffers": [{"byteLength": len(blob)}],
+       "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(pb), "target": 34962},
+                       {"buffer": 0, "byteOffset": len(pb), "byteLength": len(pb), "target": 34962},
+                       {"buffer": 0, "byteOffset": 2 * len(pb), "byteLength": len(ib), "target": 34963}],
+       "accessors": [{"bufferView": 0, "componentType": 5126, "count": n, "type": "VEC3",
+                      "min": [min(pos[k::3]) for k in range(3)], "max": [max(pos[k::3]) for k in range(3)]},
+                     {"bufferView": 1, "componentType": 5126, "count": n, "type": "VEC3"},
+                     {"bufferView": 2, "componentType": 5125, "count": len(idx), "type": "SCALAR"}]}
+js = json.dumps(doc, separators=(",", ":")).encode()
+js += b" " * (-len(js) % 4)
+blob += b"\0" * (-len(blob) % 4)
+(d / "sphere.glb").write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(js) + len(blob)) + struct.pack("<II", len(js), 0x4E4F534A)
+                               + js + struct.pack("<II", len(blob), 0x004E4942) + blob)
+(d / "faces.txt").write_text(str(len(idx) // 3))
+PY
+chmod -R a+rwX /tmp/lightcheck
+# The graphics venv: ThorVG draws a shape and a Lottie frame, trimesh reads the sphere and writes a GLB, OpenImageIO
+# round-trips a float EXR, OpenColorIO's built-in ACES config and colour-science convert it.
+cat > /tmp/lightcheck/gfx.py <<'PY'
+import io, json, os, re, sys
+import importlib.metadata as md
+import numpy as np
+pins = json.loads(sys.argv[1])
+for dist, version in pins.items():
+    assert md.version(dist) == version, (dist, md.version(dist), version)
+report = {}
+import thorvg_python as tvg
+engine = tvg.Engine(threads=0)
+canvas = tvg.SwCanvas(engine)
+canvas.set_target(64, 64)                     # ABGR8888: a << 24 | b << 16 | g << 8 | r
+rect = tvg.Shape(engine)
+rect.append_rect(8, 8, 48, 48, 0, 0, True)
+rect.set_fill_color(255, 0, 0, 255)
+assert canvas.add(rect) == tvg.Result.SUCCESS
+canvas.update(); canvas.draw(True); canvas.sync()
+centre = canvas.buffer_arr[32 * 64 + 32]
+assert (centre >> 24) == 0xFF and (centre & 0xFF) == 0xFF and (centre >> 8) & 0xFFFF == 0, hex(centre)
+lottie = tvg.SwCanvas(engine)
+lottie.set_target(64, 64)
+anim = tvg.LottieAnimation(engine)
+pic = anim.get_picture()
+assert pic.load(os.path.abspath("box.json")) == tvg.Result.SUCCESS
+pic.set_size(64, 64)
+assert lottie.add(pic) == tvg.Result.SUCCESS
+result, total = anim.get_total_frame()
+assert result == tvg.Result.SUCCESS and total >= 59, (result, total)
+assert anim.set_frame(30.0) == tvg.Result.SUCCESS
+lottie.update(); lottie.draw(True); lottie.sync()
+lit = sum(1 for v in lottie.buffer_arr if v >> 24)
+assert lit > 200, lit
+report["thorvg"] = {"shape_centre": hex(centre), "lottie_frames": total, "lottie_lit_px": lit}
+import trimesh
+mesh = trimesh.load("sphere.glb", force="mesh")
+assert len(mesh.faces) == int(open("faces.txt").read()), len(mesh.faces)
+ico = trimesh.creation.icosphere(subdivisions=3)
+back = trimesh.load(io.BytesIO(ico.export(file_type="glb")), file_type="glb", force="mesh")
+assert len(ico.faces) == len(back.faces) == 1280, (len(ico.faces), len(back.faces))
+report["trimesh"] = {"sphere_faces": len(mesh.faces), "icosphere_roundtrip_faces": len(back.faces)}
+import OpenImageIO as oiio
+import PyOpenColorIO as OCIO
+import colour
+# What the OpenImageIO wheel carries, compiled into libOpenImageIO: its format plugins and the library behind each.
+# FFmpeg, libheif (and its HEVC codecs) and LibRaw are not allowed in statically; the list is kept with the licences.
+formats = set(oiio.get_string_attribute("format_list").split(","))
+libraries = oiio.get_string_attribute("library_list")
+banned = sorted(formats & {"ffmpeg", "heif", "raw"})
+assert not banned, f"the OpenImageIO wheel has format plugins this image does not allow: {banned}"
+for entry in filter(None, libraries.split(";")):
+    assert not re.search(r"(?i)ffmpeg|libav|heif|de265|x264|x265|openh264|libraw", entry), f"OpenImageIO bundles {entry}"
+report["openimageio"] = {"formats": sorted(formats), "library_list": libraries}
+img = np.linspace(0.0, 2.0, 32 * 32 * 3, dtype=np.float32).reshape(32, 32, 3)
+out = oiio.ImageOutput.create("plate.exr")
+assert out is not None and out.open("plate.exr", oiio.ImageSpec(32, 32, 3, "float")), oiio.geterror()
+assert out.write_image(img), out.geterror()
+out.close()
+inp = oiio.ImageInput.open("plate.exr")
+assert inp is not None, oiio.geterror()
+back = inp.read_image("float")
+inp.close()
+assert back.shape == img.shape and np.array_equal(back, img), "the EXR did not read back the same pixels"
+cfg = OCIO.Config.CreateFromFile("ocio://cg-config-latest")
+display = cfg.getDefaultDisplay()
+view = cfg.getDefaultView(display)
+cpu = cfg.getProcessor(OCIO.DisplayViewTransform(src="ACEScg", display=display, view=view)).getDefaultCPUProcessor()
+shown = np.ascontiguousarray(back, dtype=np.float32).copy()
+cpu.applyRGB(shown)
+assert np.isfinite(shown).all() and not np.array_equal(shown, back), "OCIO changed nothing"
+srgb = colour.RGB_to_RGB(back, colour.RGB_COLOURSPACES["ACEScg"], colour.RGB_COLOURSPACES["sRGB"], apply_cctf_encoding=True)
+assert srgb.shape == back.shape and np.isfinite(srgb).all()
+report["colour"] = {"ocio": f"ACEScg -> {display} / {view}", "exr_roundtrip": True}
+print(json.dumps({"venv": "gfx", **report}), flush=True)
+os._exit(0)   # ThorVG's ctypes objects are freed with the process, not by interpreter shutdown in arbitrary order
+PY
+# The tool venv: PySceneDetect on the image's OpenCV, mido and FluidSynth rendering a MIDI file with MuseScore General,
+# pysubs2, OpenTimelineIO, MediaPipe's pose and hand bundles, OpenCV Zoo's YuNet and SFace, and ByteTrack from trackers
+# keeping two boxes apart.
+cat > /tmp/lightcheck/tools.py <<'PY'
+import json, os, subprocess, sys, wave
+import importlib.metadata as md
+import numpy as np
+pins, soundfont = json.loads(sys.argv[1]), sys.argv[2]
+for dist, version in pins.items():
+    assert md.version(dist) == version, (dist, md.version(dist), version)
+report = {}
+import cv2
+from scenedetect import ContentDetector, detect
+scenes = detect("cuts.avi", ContentDetector())
+assert len(scenes) >= 2, f"{len(scenes)} scenes in a clip with one cut"
+report["scenedetect"] = {"scenes": len(scenes), "opencv": cv2.__version__}
+import mido
+mid = mido.MidiFile(ticks_per_beat=480)
+track = mido.MidiTrack()
+mid.tracks.append(track)
+track.append(mido.Message("program_change", program=0, channel=0, time=0))
+for note in (60, 64, 67, 72):
+    track.append(mido.Message("note_on", note=note, velocity=90, channel=0, time=0))
+    track.append(mido.Message("note_off", note=note, velocity=0, channel=0, time=480))
+mid.save("song.mid")
+assert abs(mido.MidiFile("song.mid").length - 2.0) < 0.01
+done = subprocess.run(["fluidsynth", "-ni", "-q", "-r", "44100", "-g", "0.7", "-T", "wav", "-F", "song.wav", soundfont, "song.mid"],
+                      capture_output=True, text=True, timeout=120)
+assert done.returncode == 0 and os.path.exists("song.wav"), (done.returncode, done.stderr[-400:])
+with wave.open("song.wav") as w:
+    frames, rate = w.getnframes(), w.getframerate()
+    peak = int(np.abs(np.frombuffer(w.readframes(frames), dtype="<i2")).max())
+assert rate == 44100 and frames >= 44100 * 2 and peak > 1000, (rate, frames, peak)
+report["fluidsynth"] = {"seconds": round(frames / rate, 2), "peak": peak}
+import pysubs2
+subs = pysubs2.SSAFile()
+for k in range(3):
+    subs.append(pysubs2.SSAEvent(start=k * 2000, end=k * 2000 + 1500, text=f"line {k + 1}"))
+subs.save("cues.srt")
+back = pysubs2.load("cues.srt")
+back.shift(s=1.5)
+back.save("cues.ass")
+again = pysubs2.load("cues.ass")
+assert [e.start for e in again] == [1500, 3500, 5500] and again[2].text == "line 3", [e.start for e in again]
+report["pysubs2"] = {"cues": len(again)}
+import opentimelineio as otio
+rt = otio.opentime.RationalTime
+timeline = otio.schema.Timeline(name="check")
+track = otio.schema.Track(name="V1")
+for k in range(3):
+    track.append(otio.schema.Clip(name=f"shot{k}", media_reference=otio.schema.ExternalReference(target_url=f"shot{k}.mp4"),
+                                  source_range=otio.opentime.TimeRange(rt(0, 24), rt(48, 24))))
+timeline.tracks.append(track)
+again = otio.adapters.read_from_string(otio.adapters.write_to_string(timeline, "otio_json"), "otio_json")
+assert again.is_equivalent_to(timeline) and len(list(again.find_clips())) == 3 and again.duration().to_seconds() == 6.0
+report["opentimelineio"] = {"clips": 3, "seconds": 6.0}
+import mediapipe as mp
+from mediapipe.tasks.python import BaseOptions, vision
+image = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.full((256, 256, 3), 128, dtype=np.uint8))
+for name in ("pose_landmarker_lite", "pose_landmarker_full"):
+    opts = vision.PoseLandmarkerOptions(base_options=BaseOptions(model_asset_path=f"/opt/tools/models/{name}.task"),
+                                        running_mode=vision.RunningMode.IMAGE)
+    with vision.PoseLandmarker.create_from_options(opts) as marker:
+        assert isinstance(marker.detect(image).pose_landmarks, list)
+opts = vision.HandLandmarkerOptions(base_options=BaseOptions(model_asset_path="/opt/tools/models/hand_landmarker.task"),
+                                    running_mode=vision.RunningMode.IMAGE, num_hands=2)
+with vision.HandLandmarker.create_from_options(opts) as marker:
+    assert isinstance(marker.detect(image).hand_landmarks, list)
+report["mediapipe"] = {"tasks": ["pose_landmarker_lite", "pose_landmarker_full", "hand_landmarker"]}
+zoo = "/opt/tools/models/opencv-zoo"
+grey = np.full((240, 320, 3), 128, dtype=np.uint8)
+detector = cv2.FaceDetectorYN.create(f"{zoo}/face_detection_yunet/face_detection_yunet_2023mar.onnx", "", (320, 240), 0.6, 0.3, 5000)
+detector.detect(grey)
+recognizer = cv2.FaceRecognizerSF.create(f"{zoo}/face_recognition_sface/face_recognition_sface_2021dec.onnx", "")
+feature = recognizer.feature(np.full((112, 112, 3), 128, dtype=np.uint8))
+assert feature.shape == (1, 128), feature.shape
+report["opencv_zoo"] = {"sface_feature": list(feature.shape)}
+import supervision as sv
+from trackers import ByteTrackTracker
+bytetrack, ids = ByteTrackTracker(), set()
+for frame in range(20):
+    boxes = np.array([[10 + 2 * frame, 10, 60 + 2 * frame, 60], [200 - 2 * frame, 100, 260 - 2 * frame, 160]], dtype=np.float32)
+    tracked = bytetrack.update(sv.Detections(xyxy=boxes, confidence=np.array([0.9, 0.9], dtype=np.float32),
+                                             class_id=np.zeros(2, dtype=int)))
+    if frame >= 3:
+        ids.update(int(i) for i in tracked.tracker_id if i >= 0)
+assert len(ids) == 2, ids
+report["trackers"] = {"track_ids": sorted(ids)}
+print(json.dumps({"venv": "tools", **report}), flush=True)
+PY
+# The ml venv: librosa and beat_this on a click track, and Depth Anything V2 Small on a gradient.
+cat > /tmp/lightcheck/ml.py <<'PY'
+import json, sys
+import importlib.metadata as md
+import numpy as np
+pins, models = json.loads(sys.argv[1]), sys.argv[2]
+for dist, version in pins.items():
+    assert md.version(dist) == version, (dist, md.version(dist), version)
+report = {}
+sr = 22050
+t = np.arange(int(sr * 20)) / sr                 # 20 s: a click every 0.5 s (120 bpm), an accent every 2 s, a low tone
+y = (0.5 * np.sin(2 * np.pi * 1000 * t) * ((t % 0.5) < 0.03) + 0.3 * np.sin(2 * np.pi * 1500 * t) * ((t % 2) < 0.03)
+     + 0.15 * np.sin(2 * np.pi * (220 + 55 * (np.floor(t / 4) % 4)) * t)).astype(np.float32)
+import librosa
+onsets = librosa.onset.onset_detect(y=y, sr=sr)
+tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
+tempo = float(np.atleast_1d(tempo)[0])
+assert 30 <= len(onsets) <= 50 and len(beats) >= 10 and tempo > 0, (len(onsets), len(beats), tempo)
+report["librosa"] = {"onsets": int(len(onsets)), "beats": int(len(beats)), "tempo": round(tempo, 1)}
+from beat_this.inference import Audio2Beats
+found = {}
+for name in ("final0", "small0"):
+    tracker = Audio2Beats(checkpoint_path=f"{models}/beat_this/beat_this-{name}.ckpt", device="cpu", dbn=False)
+    beats_s, downbeats_s = tracker(y, sr)
+    found[name] = [len(beats_s), len(downbeats_s)]
+assert found["final0"][0] >= 20, found
+report["beat_this"] = found
+import torch
+from PIL import Image
+from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+src = f"{models}/depth-anything-v2-small"
+processor = AutoImageProcessor.from_pretrained(src)
+model = AutoModelForDepthEstimation.from_pretrained(src).eval()
+ramp = np.linspace(0, 255, 160, dtype=np.uint8)
+picture = Image.fromarray(np.stack([np.tile(ramp, (120, 1))] * 3, axis=-1))
+with torch.inference_mode():
+    depth = model(**processor(images=picture, return_tensors="pt")).predicted_depth
+assert depth.ndim == 3 and bool(torch.isfinite(depth).all()) and float(depth.std()) > 0, (tuple(depth.shape), float(depth.std()))
+report["depth_anything"] = {"shape": list(depth.shape)}
+print(json.dumps({"venv": "ml", **report}), flush=True)
+PY
+chmod a+r /tmp/lightcheck/*.py
+LIGHT_ENV=". /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; cd /tmp/lightcheck"
+GFX_PINS="$(jq -cn --arg a "$THORVG_PYTHON_VERSION" --arg b "$TRIMESH_VERSION" --arg c "$OPENIMAGEIO_VERSION" --arg d "$OPENCOLORIO_VERSION" --arg e "$COLOUR_SCIENCE_VERSION" \
+  '{"thorvg-python": $a, trimesh: $b, openimageio: $c, opencolorio: $d, "colour-science": $e}')"
+TOOLS_PINS="$(jq -cn --arg a "$SCENEDETECT_VERSION" --arg b "$MIDO_VERSION" --arg c "$PYSUBS2_VERSION" --arg d "$OPENTIMELINEIO_VERSION" --arg e "$NUMPY_VERSION" --arg f "$OPENCV_CONTRIB_VERSION" --arg g "$TRACKERS_VERSION" --arg h "$SUPERVISION_VERSION" \
+  '{scenedetect: $a, mido: $b, pysubs2: $c, opentimelineio: $d, numpy: $e, "opencv-contrib-python": $f, trackers: $g, supervision: $h}')"
+ML_PINS="$(jq -cn --arg a "$LIBROSA_VERSION" --arg b "$BEAT_THIS_VERSION" --arg e "${TORCH_VERSION}+cpu" --arg f "$TRANSFORMERS_VERSION" \
+  '{librosa: $a, "beat-this": $b, torch: $e, transformers: $f}')"
+light_run() {  # NAME COMMAND: one check as uid 1000; its last stdout line is its report
+  local name="$1" out
+  out="$(su agent -s /bin/bash -c "$LIGHT_ENV; $2" 2>/tmp/lightcheck/$name.err | tail -n 1)" \
+    || { tail -c 3000 "/tmp/lightcheck/$name.err" >&2; render_fail "the light set's $name check failed: $(tail -n 1 "/tmp/lightcheck/$name.err")"; }
+  jq -e 'type == "object"' >/dev/null 2>&1 <<<"$out" || { tail -c 3000 "/tmp/lightcheck/$name.err" >&2; render_fail "the light set's $name check printed no report"; }
+  echo "light set $name: $out"
+  LIGHT_REPORT="$(jq -c --argjson row "$out" '. + [$row]' <<<"${LIGHT_REPORT/#null/[]}")"
+}
+light_run gfx "/opt/tools/gfx/bin/python -I gfx.py '$GFX_PINS'"
+# The libraries compiled into this OpenImageIO, as it reports them, beside its licence note.
+jq -er '.[] | select(.venv == "gfx") | .openimageio.library_list | gsub(";"; "\n")' <<<"$LIGHT_REPORT" \
+  > /opt/tools/share/licenses/openimageio/library_list.txt || render_fail "the gfx check reported no OpenImageIO library list"
+chmod 644 /opt/tools/share/licenses/openimageio/library_list.txt
+light_run tools "/opt/tools/venv/bin/python -I tools.py '$TOOLS_PINS' $LIGHT_SOUNDFONT"
+light_run ml "/opt/tools/ml/bin/python -I ml.py '$ML_PINS' /opt/tools/models"
+# The command line tools: glTF Transform's inspect, meshopt, draco and validate on the sphere, sharp drawing a PNG with
+# its libvips, vmaf scoring the pair, and (amd64) Rhubarb's mouth cues for the whisper.cpp speech sample.
+cat > /tmp/lightcheck/cli.sh <<'EOF'
+set -euo pipefail
+gltf-transform inspect sphere.glb > inspect.txt
+gltf-transform meshopt sphere.glb meshopt.glb > /dev/null
+gltf-transform draco sphere.glb draco.glb > /dev/null
+gltf-transform validate sphere.glb > validate.txt
+[ -s meshopt.glb ] && [ -s draco.glb ] || { echo "glTF Transform wrote no meshopt.glb or draco.glb" >&2; exit 1; }
+node -e "const m = require('/opt/tools/gltf/node_modules/sharp'); const sharp = m.default || m;
+  sharp({create: {width: 8, height: 8, channels: 3, background: '#e0533d'}}).png().toBuffer()
+    .then((b) => { if (b.length < 40) process.exit(3); console.error('sharp ' + sharp.versions.vips); })
+    .catch((e) => { console.error(e); process.exit(2); });"
+vmaf -r ref.y4m -d dist.y4m --json -o vmaf.json > /dev/null
+python3 -I -c 'import json; s = json.load(open("vmaf.json"))["pooled_metrics"]["vmaf"]["mean"]; assert 0 < s <= 100, s; print("vmaf", s)' >&2
+if [ -x /opt/tools/bin/rhubarb ]; then
+  rhubarb -q -f json -o mouth.json speech.wav
+  python3 -I -c 'import json; n = len(json.load(open("mouth.json"))["mouthCues"]); assert n >= 5, n; print("rhubarb cues", n)' >&2
+fi
+python3 -I -c 'import json, os; print(json.dumps({"cli": "ok", "meshopt_bytes": os.path.getsize("meshopt.glb"), "draco_bytes": os.path.getsize("draco.glb"),
+  "vmaf": round(json.load(open("vmaf.json"))["pooled_metrics"]["vmaf"]["mean"], 3),
+  "rhubarb_cues": len(json.load(open("mouth.json"))["mouthCues"]) if os.path.exists("mouth.json") else None}))'
+EOF
+chmod a+r /tmp/lightcheck/cli.sh
+light_run cli "bash /tmp/lightcheck/cli.sh"
+if [ "$RENDER_WAVE2" = 1 ]; then
+  # Wave two's checks run offline: every proxy variable points at a port nothing listens on, so a tool that would fetch
+  # on a cache miss (Python's urllib, requests and httpx, curl, npm; the pages' Chrome has its own --proxy-server)
+  # fails here instead of in an offline sandbox. Node's own fetch ignores these variables. What the checks leave in the
+  # worker's HOME and TMPDIR (Chrome profiles, Godot's user data, mktemp folders) is removed, so none of it is baked in.
+  find /work/home /work/tmp -mindepth 1 | LC_ALL=C sort > /tmp/lightcheck/work-before.txt
+  LIGHT_ENV_SET="$LIGHT_ENV"
+  LIGHT_ENV="$LIGHT_ENV; export http_proxy=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 no_proxy=127.0.0.1,localhost NO_PROXY=127.0.0.1,localhost"
+  for group in $WAVE2_GROUPS; do "wave2_${group}_check"; done
+  LIGHT_ENV="$LIGHT_ENV_SET"
+  find /work/home /work/tmp -mindepth 1 | LC_ALL=C sort | LC_ALL=C comm -13 /tmp/lightcheck/work-before.txt - | xargs -r -d '\n' rm -rf --
+  # Wave two's rows (each tagged "wave2": its group) go to VERSIONS.wave2, the rest stay the light set's.
+  WAVE2_REPORT="$(jq -c '[.[] | select(has("wave2"))]' <<<"$LIGHT_REPORT")"
+  LIGHT_REPORT="$(jq -c '[.[] | select(has("wave2") | not)]' <<<"$LIGHT_REPORT")"
+fi
+fi
+echo "== the served transcription against whisper-cli"
+# audio.transcribe's warm state, as a session runs it: tool_run.py serve transcribe (whisper-server holding the model)
+# answers the tone fixture call and the speech sample, auto-detected and named, then the tone and the speech again on
+# the same server. Each answer must say the server heard it (notes.heard_by: a fallback to whisper-cli writes the
+# one-shot bytes too, so sameness alone proves nothing) and its four files must be the one-shot call's bytes, the
+# speech's from one-shot calls made here. The speech must give words. Any difference stops the bake: a state must
+# never change a transcript.
+cat > /tmp/toolsmoke/served.py <<'PY'
+import hashlib, json, pathlib, shutil, subprocess, sys, time, types
+sys.path.insert(0, "/opt/render")
+from render import ops, protocol
+from render.worker import ops_tools
+
+ROOT = pathlib.Path("/tmp/toolsmoke")
+SPEECH = pathlib.Path("/tmp/whisper-speech.wav")
+FILES = ("transcript.json", "transcript.srt", "transcript.vtt", "transcript.ass")
+spec = ops.OPS["audio.transcribe"]
+
+
+def argv_for(params):
+    return spec.command(types.SimpleNamespace(params=params, inputs=[{"name": params["audio"]}],
+                                              slots=[{}] * spec.slot_count))
+
+
+def folder(name, audio):
+    work = ROOT / name
+    shutil.copytree(ROOT / "fixtures", work)
+    if audio == "speech.wav":
+        shutil.copy(SPEECH, work / "speech.wav")
+    (work / "out").mkdir()
+    return work
+
+
+CASES = {"tone-en": {"audio": "tone.wav", "language": "en"}, "speech-auto": {"audio": "speech.wav"},
+         "speech-en": {"audio": "speech.wav", "language": "en"}}
+once = {"tone-en": next(ROOT.glob("*-audio.transcribe"))}   # the tool smoke's one-shot call of the same params
+for case in ("speech-auto", "speech-en"):
+    work = folder(f"once-{case}", "speech.wav")
+    done = subprocess.run(argv_for(CASES[case]), cwd=work, capture_output=True, text=True, timeout=900)
+    if done.returncode != 0:
+        print(done.stdout[-3000:], done.stderr[-3000:], file=sys.stderr)
+        sys.exit(f"the one-shot {case} call exited {done.returncode}")
+    once[case] = work
+started = time.monotonic()
+proc = subprocess.Popen(ops_tools.serve_command("audio.transcribe", protocol.IMAGE_TOOLS), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                        text=True, cwd=ROOT)
+hello = json.loads(proc.stdout.readline())
+load_s = round(time.monotonic() - started, 2)
+calls = []
+for k, case in enumerate(("tone-en", "speech-auto", "speech-en", "tone-en", "speech-auto"), 1):
+    params = CASES[case]
+    work = folder(f"served-{k}-{case}", params["audio"])
+    argv = argv_for(params)
+    began = time.monotonic()
+    proc.stdin.write(json.dumps({"seq": k, "verb": argv[3], "spec": json.loads(argv[4]), "cwd": str(work)}) + "\n")
+    proc.stdin.flush()
+    answer = json.loads(proc.stdout.readline())
+    differ = [f for f in FILES if not (work / "out" / f).is_file()
+              or (work / "out" / f).read_bytes() != (once[case] / "out" / f).read_bytes()]
+    doc = json.loads((once[case] / "out" / "transcript.json").read_text())
+    calls.append({"case": case, "exit": answer.get("exit_code"), "notes": answer.get("notes"), "differ": differ,
+                  "seconds": round(time.monotonic() - began, 2), "words": len(doc.get("words") or []),
+                  "language": doc.get("language")})
+proc.stdin.write('{"quit": true}\n')
+proc.stdin.close()
+proc.wait(timeout=60)
+served = all(c["exit"] == 0 and (c["notes"] or {}).get("heard_by") == "whisper-server" for c in calls)
+same = all(not c["differ"] for c in calls)
+speech = all(c["words"] >= 10 for c in calls if c["case"].startswith("speech"))
+print(json.dumps({"same_bytes": same, "served": served, "speech_words": speech, "models": hello.get("models"),
+                  "load_s": load_s, "speech_sha256": hashlib.sha256(SPEECH.read_bytes()).hexdigest(),
+                  "calls": calls}))
+PY
+chmod a+r /tmp/toolsmoke/served.py
+WHISPER_SERVED="$(su agent -s /bin/bash -c '. /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp; cd /tmp/toolsmoke && python3 /tmp/toolsmoke/served.py' 2>/tmp/served.err | tail -n 1)" \
+  || { tail -c 4000 /tmp/served.err >&2; render_fail "the served transcription did not run"; }
+echo "served transcription: $WHISPER_SERVED"
+jq -e '.served == true' >/dev/null <<<"$WHISPER_SERVED" \
+  || { tail -c 4000 /tmp/served.err >&2; render_fail "whisper-server did not hear every served call itself: $WHISPER_SERVED"; }
+jq -e '.same_bytes == true and .speech_words == true' >/dev/null <<<"$WHISPER_SERVED" \
+  || { tail -c 4000 /tmp/served.err >&2; render_fail "whisper-server's transcription is not whisper-cli's: $WHISPER_SERVED"; }
+rm -f /tmp/whisper-speech.wav
+RSS_TOOLS="$(jq '[.[].rss_mib] | max' <<<"$TOOL_SMOKE")"
+STARTUP_RSS_MIB="$(( RSS_WHISPER > RSS_BLENDER ? RSS_WHISPER : RSS_BLENDER ))"
+STARTUP_RSS_MIB="$(( STARTUP_RSS_MIB > RSS_TOOLS ? STARTUP_RSS_MIB : RSS_TOOLS ))"
+
+echo "== the WebGPU probe"
+cat > /tmp/webgpu_probe.html <<'EOF'
+<!doctype html><html><head><meta charset="UTF-8"></head><body>WebGPU probe</body></html>
+EOF
+cat > /tmp/webgpu_probe.cjs <<'EOF'
+// Chrome with the flags in argv[2] asks for a WebGPU adapter and runs one compute shader that writes 42.
+const where = ["/opt/tools/hf/node_modules/hyperframes", "/opt/tools/hf/node_modules"];
+let puppeteer = null, found = null;
+for (const name of ["puppeteer-core", "puppeteer"]) {
+  try { found = require.resolve(name, { paths: where }); puppeteer = require(found); break; } catch (e) { /* next */ }
+}
+const done = (doc) => { process.stdout.write(JSON.stringify(doc) + "\n"); process.exit(0); };
+if (!puppeteer) done({ pass: false, reason: "no puppeteer in the hyperframes install to drive Chrome" });
+const flags = JSON.parse(process.argv[2]);
+setTimeout(() => done({ pass: false, reason: "the probe did not finish in 90 s", flags }), 90000).unref();
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: process.env.CHROME, headless: true, args: flags });
+  try {
+    const page = await browser.newPage();
+    await page.goto("file:///tmp/webgpu_probe.html");
+    const result = await page.evaluate(async () => {
+      if (!("gpu" in navigator)) return { pass: false, reason: "navigator.gpu is absent" };
+      const adapter = await navigator.gpu.requestAdapter();
+      if (!adapter) return { pass: false, reason: "requestAdapter returned no adapter" };
+      const i = adapter.info || {};
+      const info = { vendor: i.vendor, architecture: i.architecture, device: i.device, description: i.description };
+      const device = await adapter.requestDevice();
+      const module = device.createShaderModule({ code:
+        "@group(0) @binding(0) var<storage, read_write> out: array<u32>; @compute @workgroup_size(1) fn main() { out[0] = 42u; }" });
+      const pipeline = device.createComputePipeline({ layout: "auto", compute: { module, entryPoint: "main" } });
+      const store = device.createBuffer({ size: 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
+      const read = device.createBuffer({ size: 4, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+      const group = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: store } }] });
+      const encoder = device.createCommandEncoder();
+      const pass = encoder.beginComputePass();
+      pass.setPipeline(pipeline); pass.setBindGroup(0, group); pass.dispatchWorkgroups(1); pass.end();
+      encoder.copyBufferToBuffer(store, 0, read, 0, 4);
+      device.queue.submit([encoder.finish()]);
+      await read.mapAsync(GPUMapMode.READ);
+      const value = new Uint32Array(read.getMappedRange())[0];
+      return { pass: value === 42, reason: value === 42 ? "a compute shader ran and wrote 42" : `the compute shader wrote ${value}`, adapter: info };
+    });
+    done({ ...result, flags, chrome: await browser.version(), driver: found });
+  } catch (e) {
+    done({ pass: false, reason: String(e && e.message || e).slice(0, 300), flags });
+  } finally {
+    await browser.close().catch(() => {});
+  }
+})().catch((e) => done({ pass: false, reason: String(e && e.message || e).slice(0, 300), flags }));
+EOF
+chmod a+r /tmp/webgpu_probe.html /tmp/webgpu_probe.cjs
+WEBGPU="$(su agent -s /bin/bash -c ". /opt/tools/env.sh; HOME=/work/home TMPDIR=/work/tmp timeout 120 node /tmp/webgpu_probe.cjs '$WEBGPU_FLAGS'" 2>/tmp/webgpu_probe.err | tail -n 1)" || true
+jq -e 'has("pass")' >/dev/null 2>&1 <<<"$WEBGPU" || WEBGPU="$(jq -cn --arg e "$(tail -c 300 /tmp/webgpu_probe.err)" --argjson f "$WEBGPU_FLAGS" '{pass: false, reason: ("the probe printed no answer: " + $e), flags: $f}')"
+echo "WebGPU probe: $WEBGPU"
+
+echo "== versions and image report"
+CHROME_VERSION="$("$CHROME" --version 2>/dev/null || echo unreadable)"
+VERSIONS="$(jq -n --arg node "$(node --version)" --arg hf "$(tail -n 1 /tmp/hf_agent_version)" \
+  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | head -n 1)" \
+  --arg ffmpeg_config "$(ffmpeg -hide_banner -version | sed -n 's/^configuration: //p')" \
+  --arg tesseract "$(tesseract --version 2>&1 | head -n 1)" \
+  --arg whisper "$WHISPER_TAG" --arg whisper_help "$WHISPER" --arg mediapipe "$(tail -n 1 /tmp/mp_version)" \
+  --arg fonts "$FONT_COUNT" --arg python "$(python3 --version)" \
+  --arg tool_ffmpeg "$(head -n 1 /tmp/tool_ffversion.txt)" --arg tool_ffmpeg_spdx "$TOOL_FF_SPDX" \
+  --arg blender "$(head -n 1 /tmp/blender_version.txt)" --arg tools_sha256 "$TOOLS_SHA256" --argjson webgpu "$WEBGPU" \
+  --argjson rss "$(jq -n --argjson w "$RSS_WHISPER" --argjson b "$RSS_BLENDER" --argjson t "$RSS_TOOLS" '{whisper: $w, blender_preview: $b, tool_ops: $t}')" \
+  --argjson tool_ops "$TOOL_SMOKE" --argjson whisper_served "$WHISPER_SERVED" --arg manim "$MANIM_VERSION" --arg torch "$TORCH_VERSION" --arg transformers "$TRANSFORMERS_VERSION" \
+  --arg rembg "$REMBG_VERSION" --arg typst "$TYPST_VERSION" --arg resvg "$RESVG_VERSION" --arg mermaid_cli "$MERMAID_CLI_VERSION" \
+  --argjson light_set "$LIGHT_REPORT" --argjson wave2 "$WAVE2_REPORT" \
+  '{light_set: $light_set, wave2: $wave2, node: $node, hyperframes: $hf, chrome: $chrome, chrome_path: $chrome_path, ffmpeg: $ffmpeg, ffmpeg_config: $ffmpeg_config,
+    tesseract: $tesseract, whisper: $whisper, whisper_help: $whisper_help, mediapipe: $mediapipe, font_files: $fonts, python: $python,
+    tool_ffmpeg: $tool_ffmpeg, tool_ffmpeg_spdx: $tool_ffmpeg_spdx, blender: $blender, gpu_tools_sha256: $tools_sha256,
+    webgpu: $webgpu, peak_rss_mib: $rss, tool_ops: $tool_ops, whisper_served: $whisper_served, manim: $manim, torch: $torch, transformers: $transformers,
+    rembg: $rembg, typst: $typst, resvg: $resvg, mermaid_cli: $mermaid_cli}')"
+# The open image's report lists its FFmpeg's encoders (protocol.image_carries reads them; it records no GSAP).
+if [ "$RENDER_FFMPEG" = source ]; then
+  VERSIONS="$(jq -c --argjson encoders "$FF_ENCODERS" '. + {ffmpeg_encoders: $encoders, h264: {encoder_in_ffmpeg: false, openh264: "opt-in: /opt/render/codecs.sh enable-openh264 (Cisco binary into /data/.engine/codecs); not in the image"}}' <<<"$VERSIONS")"
+fi
+du -sh /opt/harness /opt/render /opt/render/blender/ /opt/tools /opt/tools/hfhome /opt/tools/models /opt/tools/venv /opt/tools/ml /opt/tools/manim /opt/tools/gfx || true
+df -h / /dev/shm
+render_cleanup
+render_write_image_json "$RENDER_IMAGE" /opt/tools/env.sh "$STARTUP_RSS_MIB" "$VERSIONS" \
+  PATH HF CHROME HYPERFRAMES_BROWSER_PATH PRODUCER_HEADLESS_SHELL_PATH PUPPETEER_EXECUTABLE_PATH PUPPETEER_SKIP_DOWNLOAD \
+  HYPERFRAMES_NO_TELEMETRY HYPERFRAMES_NO_UPDATE_CHECK HYPERFRAMES_FFMPEG_PATH HYPERFRAMES_FFPROBE_PATH HYPERFRAMES_WHISPER_PATH \
+  VK_WHISPER_MODEL TZ HOME=/work/home TMPDIR=/work/tmp
+echo SETUP_OK

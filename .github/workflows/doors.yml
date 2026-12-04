@@ -1,0 +1,910 @@
+# Run a first render using Docker on Linux amd64 and arm64, or using a checkout or pipx on Ubuntu, macOS, and Windows.
+# Branch pushes run the Ubuntu and Windows install checks, plus Docker checks when anything under render/ (the image's
+# build context: engine, worker and image files) changes.
+# Release tags run the full matrix, the tutorials (examples/) and the identity check. A manual run can select an install
+# route and include the acceptance walk, the tutorials (all, or a comma-separated list) or the identity check.
+# Jobs attach reports and synthetic render outputs. Tenant keys stay in the runner's temporary directory.
+#
+# The image is built once per run and architecture, by the image job (image-amd64, image-arm64), from source with the
+# documented build line, started once with the documented run line, and pushed to this repository's own container
+# registry namespace (ghcr.io/<owner>/<repo>/render-box-ci:<sha>-<arch>, private like the repository). Every job that
+# runs the image (the Docker door, the acceptance walk, the tutorials, the identity check) pulls that exact image by
+# its digest and tags it render-box:ci, and checks that its label render-box.context-tree is the tree of render/
+# at this commit. Only the image job may write packages; the others may only read them.
+#
+# Reusing an image (the image_ref input of a manual run): the digest an earlier run's image-amd64 job printed in its
+# summary (sha256:..., or the whole ghcr.io/...@sha256:... reference). The build is then skipped and the tutorials, the
+# acceptance walk and the identity check run on that image. It is safe only when nothing under render/ changed since
+# the run that built it (render/images, the engine, the worker and every other file of the build context): a change
+# to examples/, docs/, skills/ or this workflow alone is safe. The context-tree label enforces this: an image built
+# from another render/ tree fails the pull step, saying so. The Docker door is not run with image_ref, since its job
+# is to prove the image builds from source.
+#
+# Tutorial media that is not in the repository is downloaded from the release named by the repository variable
+# TUTORIAL_ASSETS_TAG in this repository (default tutorial-assets-1), with gh release download and the job's own token
+# (contents: read). Each file is checked against the sha256 and bytes its pin file records. No tutorial pins such
+# media now: each film fetches its own pinned files. A missing release or file, or bytes other than the pinned ones,
+# fails that tutorial, saying which.
+name: doors
+
+on:
+  workflow_dispatch:
+    inputs:
+      doors:
+        description: "Which doors: all, docker, native, package or none (none: only the passlist, tutorial or identity jobs chosen)"
+        default: all
+        type: choice
+        options: [all, docker, native, package, none]
+      macos:
+        description: "Include the macOS install jobs"
+        default: true
+        type: boolean
+      passlist:
+        description: "Run the standalone acceptance walk with synthetic inputs"
+        default: false
+        type: boolean
+      frames:
+        description: "passlist: the long frame range, frames 1 to N of the fixture"
+        default: 2400
+        type: number
+      tutorial:
+        description: "Build the tutorials (examples/) at CI size on two local engines"
+        default: false
+        type: boolean
+      tutorials:
+        description: "tutorial: all, or a comma-separated list of folders under examples/ (the-iris, one-day-of-tides, ...)"
+        default: all
+        type: string
+      identity:
+        description: "Run video.face_replace, audio.voice_convert and audio.clean on pinned public-domain fixtures (Linux amd64)"
+        default: false
+        type: boolean
+      image_ref:
+        description: "Optional: the amd64 image digest an earlier run printed (sha256:...). Skips the build; only safe when render/ is unchanged since that run (checked)"
+        default: ""
+        type: string
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    paths: ["render/**", "pyproject.toml", ".github/workflows/doors.yml"]
+
+# A newer push replaces an older push's run on the same ref. A manual run has a group of its own (its run id), so it
+# is never cancelled by a push or by another manual run with other inputs (a long identity run, then a tutorial run).
+concurrency:
+  group: doors-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      docker: ${{ steps.plan.outputs.docker }}
+      native: ${{ steps.plan.outputs.native }}
+      package: ${{ steps.plan.outputs.package }}
+      image: ${{ steps.plan.outputs.image }}
+      image_ref: ${{ steps.plan.outputs.image_ref }}
+      passlist: ${{ steps.plan.outputs.passlist }}
+      tutorial: ${{ steps.plan.outputs.tutorial }}
+      identity: ${{ steps.plan.outputs.identity }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          DOORS: ${{ inputs.doors }}
+          MACOS: ${{ inputs.macos }}
+          PASSLIST: ${{ inputs.passlist }}
+          TUTORIAL: ${{ inputs.tutorial }}
+          IDENTITY: ${{ inputs.identity }}
+          IMAGE_REF: ${{ inputs.image_ref }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          select=all; macos=false; images=false
+          passlist=false; tutorial=false; identity=false
+          if [ "$EVENT" = workflow_dispatch ]; then
+            select="${DOORS:-all}"; macos="${MACOS:-true}"; images=true
+            [ "${PASSLIST:-}" = true ] && passlist=true
+            [ "${TUTORIAL:-}" = true ] && tutorial=true
+            [ "${IDENTITY:-}" = true ] && identity=true
+          elif [ "$REF_TYPE" = tag ]; then
+            macos=true; images=true; tutorial=true; identity=true
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE" "$AFTER" | grep -q '^render/' && images=true || true   # the build context
+          else
+            images=true   # a new branch has no earlier commit to compare with
+          fi
+          # image_ref: a digest of this repository's image, as an earlier run's image-amd64 job printed it
+          base="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-ci"
+          ref=""
+          if [ -n "${IMAGE_REF:-}" ]; then
+            if [[ "$IMAGE_REF" =~ ^sha256:[0-9a-f]{64}$ ]]; then ref="$base@$IMAGE_REF"
+            elif [[ "$IMAGE_REF" =~ ^[^@]+@sha256:[0-9a-f]{64}$ ]] && [ "${IMAGE_REF%@*}" = "$base" ]; then ref="$IMAGE_REF"
+            else
+              echo "::error::image_ref must be sha256:<64 hex> or $base@sha256:<64 hex>, not $IMAGE_REF"
+              exit 1
+            fi
+          fi
+          docker='[]'; native='[]'; package='[]'
+          if [ "$images" = true ] && { [ "$select" = all ] || [ "$select" = docker ]; }; then
+            if [ -n "$ref" ]; then
+              echo "::notice::image_ref is set: the Docker door, which proves the image builds from source, is not run"
+            else
+              docker='[{"name":"docker-amd64","os":"ubuntu-24.04","arch":"x86_64","key":"amd64","timeout":90,"blender":false},
+                       {"name":"docker-arm64","os":"ubuntu-24.04-arm","arch":"aarch64","key":"arm64","timeout":90,"blender":true}]'
+            fi
+          fi
+          # What the image job builds: both architectures for the Docker door, amd64 for every other job that runs the
+          # image, nothing when image_ref names an earlier one.
+          image='[]'
+          if [ -z "$ref" ]; then
+            if [ "$docker" != '[]' ]; then
+              image='[{"key":"amd64","os":"ubuntu-24.04"},{"key":"arm64","os":"ubuntu-24.04-arm"}]'
+            elif [ "$passlist" = true ] || [ "$tutorial" = true ] || [ "$identity" = true ]; then
+              image='[{"key":"amd64","os":"ubuntu-24.04"}]'
+            fi
+          fi
+          mk() {   # mk <native|package> <timeout ubuntu> <timeout macos> <timeout windows>
+            local out='[{"name":"'"$1"'-ubuntu","os":"ubuntu-24.04","bin":"bin","timeout":'"$2"'}'
+            [ "$macos" = true ] && out="$out"',{"name":"'"$1"'-macos","os":"macos-latest","bin":"bin","timeout":'"$3"'}'
+            echo "$out"',{"name":"'"$1"'-windows","os":"windows-latest","bin":"Scripts","timeout":'"$4"'}]'
+          }
+          if [ "$select" = all ] || [ "$select" = native ]; then native="$(mk native 25 30 35)"; fi
+          if [ "$select" = all ] || [ "$select" = package ]; then package="$(mk package 20 25 30)"; fi
+          {
+            echo "docker=$(echo "$docker" | jq -c .)"; echo "native=$(echo "$native" | jq -c .)"
+            echo "package=$(echo "$package" | jq -c .)"; echo "image=$(echo "$image" | jq -c .)"
+            echo "image_ref=$ref"; echo "passlist=$passlist"; echo "tutorial=$tutorial"; echo "identity=$identity"
+          } >> "$GITHUB_OUTPUT"
+          echo "plan: select=$select macos=$macos images=$images build=$(echo "$image" | jq -r '[.[].key] | join(",")') image_ref=${ref:-none} passlist=$passlist tutorial=$tutorial identity=$identity" >> "$GITHUB_STEP_SUMMARY"
+
+  # The image, built once per architecture for every job of this run that runs it. Part of the Docker door's proof:
+  # this job builds it from source with the documented line and starts it with the documented line before pushing it;
+  # the docker-<arch> jobs then make the first render on exactly this image. Its digest is this job's output (one
+  # output name an architecture, so the two matrix legs never overwrite each other).
+  image:
+    needs: plan
+    if: needs.plan.outputs.image != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.image) }}
+    name: image-${{ matrix.key }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      amd64: ${{ steps.push.outputs.amd64 }}
+      arm64: ${{ steps.push.outputs.arm64 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - name: free disk
+        # The runner lists 14 GB; the image needs about twice its final size while it builds. How much this frees is
+        # unmeasured: the two df files in the artifact are the evidence.
+        run: |
+          mkdir -p out
+          df -h / /mnt | tee out/df-before.txt
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / /mnt | tee out/df-after.txt
+      - name: build the image from source on this architecture
+        # The documented line plus labels: the render/ tree it was built from (checked by every job that pulls it),
+        # and the repository it belongs to (which links the package to this repository and its access).
+        run: |
+          set -o pipefail
+          docker build -f render/images/Dockerfile -t render-box:ci \
+            --label "render-box.context-tree=$(git rev-parse HEAD:render)" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            render 2>&1 | tee out/build.log
+      - name: start it with the documented line
+        run: |
+          set -euo pipefail
+          docker run -d --name eng -p 127.0.0.1:8080:8080 --shm-size=2g -v render-data:/data render-box:ci
+          ok=false
+          for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8080/health > out/health.json 2>/dev/null && { ok=true; break; }; sleep 2; done
+          docker logs eng > out/engine.log 2>&1 || true
+          [ "$ok" = true ] || { echo "::error::the image did not answer /health in 240 s after the documented run line"; exit 1; }
+          docker rm -f eng > /dev/null
+          docker volume rm render-data > /dev/null
+      - name: push it to this repository's registry
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ matrix.key }}
+        run: |
+          set -euo pipefail
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-ci"   # the registry takes lower case names only
+          tag="$repo:$GITHUB_SHA-$KEY"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag render-box:ci "$tag"
+          docker push "$tag" 2>&1 | tee out/push.log
+          ref="$(docker image inspect --format '{{ range .RepoDigests }}{{ println . }}{{ end }}' "$tag" | grep -m 1 "^$repo@sha256:" || true)"
+          [ -n "$ref" ] || { echo "::error::the push of $tag reported no digest"; exit 1; }
+          echo "$KEY=$ref" >> "$GITHUB_OUTPUT"
+          echo "$ref" | tee out/image-ref.txt
+          echo "image $KEY: \`$ref\` (image_ref ${ref#*@} for a later manual run while render/ is unchanged)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: image-${{ matrix.key }}
+          path: out
+          retention-days: 14
+
+  docker:
+    needs: [plan, image]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.docker != '[]' && needs.image.result != 'skipped' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.docker) }}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.timeout }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - name: free disk
+        # The pulled image is held compressed and unpacked while it is pulled. How much this frees is unmeasured: the
+        # two df files in the artifact are the evidence.
+        run: |
+          mkdir -p out
+          df -h / /mnt | tee out/df-before.txt
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / /mnt | tee out/df-after.txt
+      - name: pull the image built for this commit on this architecture
+        # built from source by image-<arch> (its artifact holds build.log); pulled by digest, tagged render-box:ci
+        env:
+          REF: ${{ needs.image.outputs[matrix.key] }}
+          ARCH: ${{ matrix.key }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ -n "$REF" ] || { echo "::error::image-$ARCH pushed no image: its log says why"; exit 1; }
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$REF" > out/pull.log
+          docker tag "$REF" render-box:ci
+          want="$(git rev-parse HEAD:render)"
+          got="$(docker image inspect --format '{{ index .Config.Labels "render-box.context-tree" }}' render-box:ci)"
+          arch="$(docker image inspect --format '{{ .Architecture }}' render-box:ci)"
+          [ "$got" = "$want" ] || { echo "::error::$REF was built from render/ tree $got; this commit's is $want"; exit 1; }
+          [ "$arch" = "$ARCH" ] || { echo "::error::$REF is $arch, not $ARCH"; exit 1; }
+          echo "$REF" | tee out/image-ref.txt
+      - name: start it with the documented line
+        run: docker run -d --name eng -p 127.0.0.1:8080:8080 --shm-size=2g -v render-data:/data render-box:ci
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: first render
+        run: |
+          python -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install --quiet pypdf
+          for i in $(seq 1 90); do docker cp eng:/data/tenants.json "$RUNNER_TEMP/tenants.json" 2>/dev/null && break; sleep 2; done
+          "$RUNNER_TEMP/v/bin/python" render/ci/first_render.py --tenants-file "$RUNNER_TEMP/tenants.json" --out out \
+            --expect typst,media,chrome,kit --arch "${{ matrix.arch }}" --require-text
+      - name: Blender on arm64 (recorded, not gating)
+        # blender.org has no Linux arm64 build: blender.sh installs Ubuntu's package at first use. Whether the ops then
+        # list as available is a fact the first run records.
+        if: always() && matrix.blender
+        continue-on-error: true
+        run: |
+          docker exec eng /opt/render/blender.sh enable-blender 2>&1 | tee out/blender-enable.txt
+          docker restart eng
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && break; sleep 2; done
+          python - <<'PY' | tee out/blender-after.txt
+          import json, os, urllib.request
+          key = next(iter(json.load(open(os.environ["RUNNER_TEMP"] + "/tenants.json"))))
+          req = urllib.request.Request("http://127.0.0.1:8080/render/ops", headers={"Authorization": "Bearer " + key})
+          rows = {r["name"]: r for r in json.load(urllib.request.urlopen(req))["ops"]}
+          print("blender.render after enable-blender:", json.dumps(rows["blender.render"].get("unavailable") or "available"))
+          PY
+      - name: image facts, engine log
+        if: always()
+        run: |
+          docker logs eng > out/engine.log 2>&1 || true
+          docker exec eng cat /opt/render/IMAGE.json > out/IMAGE.json 2>/dev/null || true
+          { docker image ls render-box:ci; docker history --no-trunc render-box:ci; } > out/image.txt 2>&1 || true
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: out
+          retention-days: 14
+
+  native:
+    needs: plan
+    if: needs.plan.outputs.native != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.native) }}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.timeout }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: setup, serve, first render
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ "$RUNNER_OS" = Windows ]; then docker info --format '{{.OSType}}' > out/docker-ostype.txt 2>&1 || true; fi
+          python -m venv "$RUNNER_TEMP/v"
+          V="$RUNNER_TEMP/v/${{ matrix.bin }}"
+          "$V/python" -m pip install --quiet aiohttp pypdf
+          export RENDER_DATA="$RUNNER_TEMP/render-data" RENDER_PORT=8080
+          # Find what is installed, fetch what is missing from the official sources (--yes answers the questions).
+          # (what setup says on stderr goes to out/setup.log, printed below if the step fails)
+          "$V/python" -m render.cli setup --yes --json > out/setup.json 2> out/setup.log
+          "$V/python" -u -m render.serve > out/engine.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          "$V/python" -u render/ci/first_render.py --tenants-file "$RENDER_DATA/tenants.json" --out out --expect typst,media,chrome --require-text 2>&1 | tee out/first_render.txt
+      - name: what the step wrote (setup, engine, first render)
+        if: failure()
+        run: |
+          for f in setup.log engine.log first_render.txt; do
+            if [ -f "out/$f" ]; then echo "::group::out/$f, last 120 lines"; tail -n 120 "out/$f"; echo "::endgroup::"
+            else echo "out/$f was not written: the step stopped before that stage"; fi
+          done
+          ls -la out || true
+      - name: summary
+        if: always()
+        run: cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: out
+          retention-days: 14
+
+  package:
+    needs: plan
+    if: needs.plan.outputs.package != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.package) }}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.timeout }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: install the package, setup, serve, first render
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python -m venv "$RUNNER_TEMP/p"
+          python -m venv "$RUNNER_TEMP/v"
+          P="$RUNNER_TEMP/p/${{ matrix.bin }}"; V="$RUNNER_TEMP/v/${{ matrix.bin }}"
+          "$P/python" -m pip install --quiet pipx
+          "$V/python" -m pip install --quiet pypdf
+          export PIPX_HOME="$RUNNER_TEMP/pipx-home" PIPX_BIN_DIR="$RUNNER_TEMP/pipx-bin"
+          # install as the guide says (pipx install git+<address>), from this checkout's git repository at the walked commit
+          SRC="$GITHUB_WORKSPACE"; if command -v cygpath >/dev/null 2>&1; then SRC="$(cygpath -m "$SRC")"; SRC="/$SRC"; fi
+          # Git Bash leaves this one argument alone (MSYS2_ARG_CONV_EXCL). MSYS_NO_PATHCONV would also switch off the path
+          # conversion git's own file:// clone relies on, and the clone then fails on Windows with '/D:/...' not a repository.
+          MSYS2_ARG_CONV_EXCL='git+file:' "$P/python" -m pipx install "git+file://$SRC@${{ github.sha }}"
+          BIN="$PIPX_BIN_DIR"; if command -v cygpath >/dev/null 2>&1; then BIN="$(cygpath -u "$BIN")"; fi
+          export PATH="$BIN:$PATH"
+          render --version | tee out/version.txt
+          export RENDER_DATA="$RUNNER_TEMP/render-data" RENDER_PORT=8080
+          render setup --yes --json > out/setup.json 2> out/setup.log
+          render serve > out/engine.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          "$V/python" -u render/ci/first_render.py --tenants-file "$RENDER_DATA/tenants.json" --out out --expect typst,media,chrome --require-text 2>&1 | tee out/first_render.txt
+      - name: what the step wrote (setup, engine, first render)
+        if: failure()
+        run: |
+          for f in setup.log engine.log first_render.txt; do
+            if [ -f "out/$f" ]; then echo "::group::out/$f, last 120 lines"; tail -n 120 "out/$f"; echo "::endgroup::"
+            else echo "out/$f was not written: the step stopped before that stage"; fi
+          done
+          ls -la out || true
+      - name: summary
+        if: always()
+        run: cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: out
+          retention-days: 14
+
+  # Uses a locally generated Blender scene and two local tenants. The walk checks a synthetic world bundle round trip.
+  passlist:
+    needs: [plan, image]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.passlist == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      packages: read
+    env:
+      FRAMES: ${{ inputs.frames }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: free disk
+        run: |
+          mkdir -p out fixture
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tee out/df.txt
+      - name: pull the image (built once for this run, or image_ref)
+        env:
+          REF: ${{ needs.plan.outputs.image_ref || needs.image.outputs.amd64 }}
+          ARCH: amd64
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ -n "$REF" ] || { echo "::error::image-$ARCH pushed no image: its log says why"; exit 1; }
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$REF" > out/pull.log
+          docker tag "$REF" render-box:ci
+          want="$(git rev-parse HEAD:render)"
+          got="$(docker image inspect --format '{{ index .Config.Labels "render-box.context-tree" }}' render-box:ci)"
+          arch="$(docker image inspect --format '{{ .Architecture }}' render-box:ci)"
+          [ "$got" = "$want" ] || { echo "::error::$REF was built from render/ tree $got; this commit's is $want"; exit 1; }
+          [ "$arch" = "$ARCH" ] || { echo "::error::$REF is $arch, not $ARCH"; exit 1; }
+          echo "$REF" | tee out/image-ref.txt
+      - name: start the local engine with Blender and two tenants
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/restart_a.sh" <<'SH'
+          set -u
+          docker kill eng >/dev/null 2>&1 || true
+          for i in $(seq 1 30); do docker inspect eng >/dev/null 2>&1 || break; sleep 1; done
+          docker run -d --name eng --rm -p 127.0.0.1:8080:8080 --shm-size=2g -v render-data:/data render-box:ci >/dev/null
+          for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && exit 0; sleep 2; done
+          echo "engine did not answer /health in 240 s" >&2; exit 1
+          SH
+          start=$(date +%s)
+          bash "$RUNNER_TEMP/restart_a.sh"
+          echo "first /health after $(( $(date +%s) - start )) s" | tee out/first-health.txt
+          for i in $(seq 1 60); do docker exec eng test -s /data/tenants.json && break; sleep 2; done
+          docker exec eng /opt/render/blender.sh enable-blender > out/blender-enable.txt 2>&1
+          # The second key, added to the engine's own tenant file (written by the engine's user, mode 0600), never printed.
+          docker exec -i eng python3 - <<'PY'
+          import json, os, secrets
+          path = "/data/tenants.json"
+          doc = json.load(open(path))
+          if not any(v.get("tenant") == "t2" for v in doc.values()):
+              doc[secrets.token_urlsafe(32)] = {"tenant": "t2", "ops": "*", "priorities": ["high", "normal", "low"]}
+          fd = os.open(path + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+          with os.fdopen(fd, "w") as f:
+              json.dump(doc, f, indent=2)
+          os.replace(path + ".new", path)
+          print("tenants:", sorted(v.get("tenant") for v in doc.values()))
+          PY
+          bash "$RUNNER_TEMP/restart_a.sh"   # Blender and the second key are read at start
+          docker cp eng:/data/tenants.json "$RUNNER_TEMP/tenants.json"
+      - name: make the fixture with the image's own Blender
+        run: |
+          set -euo pipefail
+          docker cp render/ci/passlist_scene.py eng:/tmp/passlist_scene.py
+          docker exec eng sh -c 'mkdir -p /tmp/fx && /opt/render/blender/blender -b --factory-startup -noaudio --python /tmp/passlist_scene.py -- --save /tmp/fx/fixture.blend --frames "$0"' "$FRAMES" > out/fixture.log 2>&1 \
+            || { tail -n 60 out/fixture.log; exit 1; }
+          docker cp eng:/tmp/fx/fixture.blend fixture/fixture.blend
+          cp render/ci/passlist_scene.py fixture/
+          (cd fixture && sha256sum fixture.blend passlist_scene.py | tee SHA256SUMS)
+      - name: walk the pass list
+        run: |
+          set -uo pipefail
+          key() { python3 -c 'import json,sys; print(next(k for k, v in json.load(open(sys.argv[1])).items() if v["tenant"] == sys.argv[2]))' "$RUNNER_TEMP/tenants.json" "$1"; }
+          K1="$(key local)"; K2="$(key t2)"
+          echo "::add-mask::$K1"; echo "::add-mask::$K2"
+          export RENDER_URL=http://127.0.0.1:8080 RENDER_KEY="$K1" RENDER_KEY_2="$K2"
+          python3 -u render/ci/passlist.py walk --out out --frames "$FRAMES" --fixture fixture/fixture.blend \
+            --exec "docker exec -u 0 eng" --data /data --restart "bash $RUNNER_TEMP/restart_a.sh" \
+            --cli "docker exec -e RENDER_URL=http://127.0.0.1:8080 -e RENDER_KEY eng python3 -m render.cli" \
+            --expect-isolation user 2>&1 | tee out/passlist.txt
+      - name: engine log, summary
+        if: always()
+        run: |
+          docker logs eng > out/engine.log 2>&1 || true
+          docker exec eng /opt/render/blender.sh status > out/blender-status.json 2>/dev/null || true
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: passlist
+          path: |
+            out
+            fixture
+          retention-days: 14
+
+  # The tutorials (examples/), by hand (the tutorial input, narrowed by the tutorials input) and on release tags. Every
+  # folder examples/<slug>/ holding build.py and expected.json is a tutorial (common/ is the shared helpers), so a new
+  # tutorial needs no edit here. A row's fields: name (its folder), timeout (minutes), blender (enable Blender on both
+  # engines), flags (its build.py's own flags), pin (a pin file, relative to its folder, naming the media fetched from
+  # the TUTORIAL_ASSETS_TAG release; empty for none) and skip_ok (the report steps that may end SKIP: every other SKIP
+  # fails the job, since build.py exits 0 on a SKIP and a skipped stage proves nothing). They are read from the folder:
+  # blender when render/blender_files.json pins a scene script under its world/ (the Blender files are GPL-3.0-or-later
+  # and come from render-box-blender), flags --size ci when expected.json has a ci size, pin when build.py
+  # takes --assets-dir (the world/ JSON file that pins a source or assets by sha256). timeout and skip_ok cannot be
+  # read: a folder without a row in LIMITS gets 210 minutes and no allowed SKIP; add its row once it is measured.
+  # Timeouts: The Iris was measured on the first run (2 vCPU, one machine an engine): 384 Cycles frames at 640x360,
+  # 8 samples, took about 65 minutes, about 10 s a frame. --size ci now renders beauty at 4 samples and the depth and
+  # alpha plates at 1. Bound, at the measured 10 s a frame whatever the samples: 674 Blender frames on the first
+  # engine (384 beauty, 48 of version 1, 2 probes, 240 plate frames) about 112 min, 96 on the second about 16 min,
+  # the image build and every other call about 35 min: about 165 min, so 210. The Last Train uses no Blender and is
+  # not measured end to end: face replacement was measured at
+  # about 5 s an input second at 1080p on 16 vCPU, so its one replaced shot (179 frames, 7.5 s, at 1280x720) is
+  # about 40 s there and up to about 5 min on this 2 to 4 vCPU runner, plus two composite-only runs; the occluder
+  # recipe (SAM 2.1 small, up to 240 frames, one at a time) about 15 min; two 480-frame caption captures about
+  # 16 min; three cuts of 480 frames in two items and six VP9 deliveries about 30 min; clean, convert and eight
+  # transcripts about 10 min; the image build with the ML tools about 45 min: about 125 min, so 210.
+  # The image is now built once in image-amd64 and pulled here in minutes, so each bound holds the build's time as
+  # slack. Tighten them from the first runs. The scheduler runs one call at a time on a one-machine
+  # engine, so no call waits in the engine's one-hour line.
+  tutorials:
+    needs: plan
+    if: needs.plan.outputs.tutorial == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            examples
+            render
+      - id: pick
+        env:
+          PICK: ${{ inputs.tutorials }}
+          EXAMPLES: examples
+          BLENDER_PIN: render/blender_files.json
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          LIMITS = {
+              "the-iris": {"timeout": 210},
+          }
+          # the Blender files' pin: a tutorial whose world/ has a pinned scene script renders with Blender
+          BLENDER = json.loads(Path(os.environ.get("BLENDER_PIN") or "render/blender_files.json").read_text())["files"]
+
+          def pins(path):
+              try:
+                  doc = json.loads(path.read_text())
+              except (ValueError, UnicodeDecodeError):
+                  return False
+              if not isinstance(doc, dict):
+                  return False
+              source, assets = doc.get("source"), doc.get("assets")
+              return (isinstance(source, dict) and "sha256" in source) or (
+                  isinstance(assets, dict) and bool(assets) and all(isinstance(a, dict) and "sha256" in a for a in assets.values()))
+
+          def row(folder):
+              world = folder / "world"
+              expected = json.loads((folder / "expected.json").read_text())
+              sizes = expected.get("sizes") if isinstance(expected, dict) else None
+              pin = ""
+              if "--assets-dir" in (folder / "build.py").read_text():
+                  found = [p for p in sorted(world.rglob("*.json")) if pins(p)] if world.is_dir() else []
+                  if not found:
+                      sys.exit(f"::error::examples/{folder.name}/build.py takes --assets-dir, but no JSON under its world/ pins a file by sha256")
+                  pin = found[0].relative_to(folder).as_posix()
+              limits = LIMITS.get(folder.name, {})
+              return {"name": folder.name, "timeout": limits.get("timeout", 210),
+                      "blender": any(rel.startswith(f"examples/{folder.name}/world/") for rel in BLENDER),
+                      "flags": "--size ci" if isinstance(sizes, dict) and "ci" in sizes else "",
+                      "pin": pin, "skip_ok": limits.get("skip_ok", "")}
+
+          root = Path(os.environ.get("EXAMPLES") or "examples")
+          folders = sorted(p for p in root.iterdir() if p.is_dir() and p.name != "common"
+                           and (p / "build.py").is_file() and (p / "expected.json").is_file())
+          known = [f.name for f in folders]
+          pick = (os.environ.get("PICK") or "all").strip()
+          wanted = known if pick in ("", "all") else [p.strip() for p in pick.split(",") if p.strip()]
+          unknown = [w for w in wanted if w not in known]
+          if unknown or not wanted:
+              print(f"::error::tutorials: {unknown or pick!r} not among {', '.join(known)} (or all)")
+              sys.exit(1)
+          rows = [row(f) for f in folders if f.name in wanted]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("matrix=" + json.dumps(rows, separators=(",", ":")) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("tutorials:\n" + "".join(f"- {json.dumps(r)}\n" for r in rows))
+          PY
+
+  # Each selected tutorial built end to end on Linux amd64. Two engines start from this run's image (or image_ref),
+  # each on its own data volume (Blender enabled only where the row says): the first renders both world versions, the
+  # second is the fresh engine the .rwb.gz is imported into and parts are rerendered on. Only the reviewed artifacts are
+  # uploaded: review/ (the deliveries, posters or stills, contact sheets, PDFs, the .rwb.gz with its manifest), the
+  # summary and report, and the call receipts, signed links removed by the driver. Never files/, kept/, a plain
+  # .rwb, the tenant files (they stay in the runner's temporary directory) or the fetched assets.
+  tutorial:
+    needs: [plan, image, tutorials]
+    if: ${{ !cancelled() && needs.tutorials.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.tutorials.outputs.matrix) }}
+    name: tutorial-${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.timeout }}
+    permissions:
+      contents: read
+      packages: read
+    env:
+      NAME: ${{ matrix.name }}
+      FLAGS: ${{ matrix.flags }}
+      PIN: ${{ matrix.pin }}
+      BLENDER: ${{ matrix.blender }}
+      SKIP_OK: ${{ matrix.skip_ok }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: free disk
+        run: |
+          mkdir -p out
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tee out/df.txt
+      - name: fetch the pinned media
+        # Before the image pull, so a missing release, file or wrong download fails in seconds. A tutorial whose
+        # media cannot be fetched fails: a skipped tutorial proves nothing.
+        if: matrix.pin != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ vars.TUTORIAL_ASSETS_TAG || 'tutorial-assets-1' }}
+        run: |
+          set -euo pipefail
+          # one line a file: name, sha256, bytes (insert.json's source, or every entry of assets.json's assets)
+          python3 - "examples/$NAME/$PIN" > "$RUNNER_TEMP/pins.txt" <<'PY'
+          import json, sys
+          doc = json.load(open(sys.argv[1]))
+          pins = {doc["source"]["name"]: doc["source"]} if "source" in doc else doc["assets"]
+          for name, pin in pins.items():
+              if not name or "/" in name or name.startswith(".") or any(c in name for c in "*?[] "):
+                  sys.exit(f"{sys.argv[1]} names no plain file: {name!r}")
+              print(name, pin["sha256"], pin["bytes"])
+          PY
+          if ! gh release view "$TAG" > /dev/null; then
+            echo "::error::$NAME needs the media pinned in examples/$NAME/$PIN, which is not in the repository, from the release $TAG of $GH_REPO; that release was not found (set the repository variable TUTORIAL_ASSETS_TAG, or publish the release)"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/assets"
+          : > out/assets.txt
+          while read -r name sha bytes; do
+            if ! gh release download "$TAG" --pattern "$name" --dir "$RUNNER_TEMP/assets" --clobber; then
+              echo "::error::the release $TAG of $GH_REPO has no asset $name (pinned in examples/$NAME/$PIN)"
+              exit 1
+            fi
+            got_bytes="$(stat -c %s "$RUNNER_TEMP/assets/$name")"
+            got_sha="$(sha256sum "$RUNNER_TEMP/assets/$name" | cut -d' ' -f1)"
+            if [ "$got_bytes" != "$bytes" ] || [ "$got_sha" != "$sha" ]; then
+              echo "::error::$name from the release $TAG is $got_bytes bytes, sha256 $got_sha; examples/$NAME/$PIN pins $bytes bytes, sha256 $sha"
+              exit 1
+            fi
+            echo "$sha  $name ($bytes bytes, as pinned, from release $TAG)" | tee -a out/assets.txt
+          done < "$RUNNER_TEMP/pins.txt"
+          [ -s out/assets.txt ] || { echo "::error::examples/$NAME/$PIN pins no file"; exit 1; }
+      - name: pull the image (built once for this run, or image_ref)
+        env:
+          REF: ${{ needs.plan.outputs.image_ref || needs.image.outputs.amd64 }}
+          ARCH: amd64
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ -n "$REF" ] || { echo "::error::image-$ARCH pushed no image: its log says why"; exit 1; }
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$REF" > out/pull.log
+          docker tag "$REF" render-box:ci
+          want="$(git rev-parse HEAD:render)"
+          got="$(docker image inspect --format '{{ index .Config.Labels "render-box.context-tree" }}' render-box:ci)"
+          arch="$(docker image inspect --format '{{ .Architecture }}' render-box:ci)"
+          [ "$got" = "$want" ] || { echo "::error::$REF was built from render/ tree $got; this commit's is $want"; exit 1; }
+          [ "$arch" = "$ARCH" ] || { echo "::error::$REF is $arch, not $ARCH"; exit 1; }
+          echo "image: \`$REF\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: start two engines
+        # Each engine listens on the port it is published on (RENDER_PORT), so the links it signs
+        # (RENDER_PUBLIC_URL, default http://127.0.0.1:<RENDER_PORT>) reach it from the runner and from inside its
+        # own container alike. Publishing the second on 8081 while it listened on 8080 made its upload slots point at
+        # the first engine, whose secret refused the PUT (403): the first tutorial run's second-import failure.
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            port=$((8079 + n))
+            docker run -d --name "eng$n" -e "RENDER_PORT=$port" -p "127.0.0.1:$port:$port" --shm-size=2g \
+              -v "tutorial-data-$n:/data" render-box:ci
+          done
+          for n in 1 2; do
+            for i in $(seq 1 90); do docker exec "eng$n" test -s /data/tenants.json && break; sleep 2; done
+            if [ "$BLENDER" = true ]; then
+              docker exec "eng$n" /opt/render/blender.sh enable-blender > "out/blender-enable-$n.txt" 2>&1
+              docker restart "eng$n"   # Blender is read at start
+            fi
+          done
+          for port in 8080 8081; do
+            ok=false
+            for i in $(seq 1 120); do curl -fsS "http://127.0.0.1:$port/health" >/dev/null 2>&1 && { ok=true; break; }; sleep 2; done
+            [ "$ok" = true ] || { echo "the engine on $port did not answer /health in 240 s" >&2; exit 1; }
+          done
+          docker cp eng1:/data/tenants.json "$RUNNER_TEMP/tenants-1.json"
+          docker cp eng2:/data/tenants.json "$RUNNER_TEMP/tenants-2.json"
+      - name: build the tutorial
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install --quiet pypdf
+          read -r -a flags <<< "$FLAGS"
+          if [ -n "$PIN" ]; then flags+=(--assets-dir "$RUNNER_TEMP/assets"); fi
+          "$RUNNER_TEMP/v/bin/python" -u "examples/$NAME/build.py" "${flags[@]}" --out out \
+            --url http://127.0.0.1:8080 --tenants-file "$RUNNER_TEMP/tenants-1.json" \
+            --second-url http://127.0.0.1:8081 --second-tenants-file "$RUNNER_TEMP/tenants-2.json" 2>&1 | tee out/build.txt
+      - name: no step skipped
+        # build.py exits 0 when no step failed, a SKIP included. Here only the row's skip_ok steps may be skipped.
+        run: |
+          python3 - out/report.json <<'PY'
+          import json, os, sys
+          allowed = set(os.environ.get("SKIP_OK", "").split())
+          steps = json.load(open(sys.argv[1]))["steps"]
+          bad = [s for s in steps if s["result"] == "SKIP" and s["step"] not in allowed]
+          for s in steps:
+              if s["result"] == "SKIP":
+                  print(("allowed" if s["step"] in allowed else "::error::not allowed") + f" SKIP {s['step']}: {s['detail']}")
+          sys.exit(1 if bad else 0)
+          PY
+      - name: summary
+        if: always()
+        run: cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            out/review
+            out/summary.md
+            out/report.json
+            out/receipts
+          if-no-files-found: warn
+          retention-days: 14
+
+  # The identity ops (render/ci/identity_check.py) on Linux amd64, by hand (the identity input) and on release tags:
+  # this run's amd64 image (or image_ref), one engine, and each op's promise checked from its outputs. The fixtures are
+  # fetched by https and checked by sha256 when the check runs. The image's arm64 build carries no deep-filter, so this
+  # job is amd64.
+  # The fixtures are engineering fixtures, NOT approved for release: they show and voice real people, and public domain
+  # is not their consent. The job keeps and uploads no replaced face, converted voice or cleaned take: only the
+  # pass/fail summary, the numbers, the JSON reports and the sha256 sums (identity_check.py never writes the media).
+  identity:
+    needs: [plan, image]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.identity == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: the Blender files (render-box-blender, GPL-3.0-or-later)
+        # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
+        # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
+        # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
+        uses: enlightenanimation/render-box-blender@8614da864e2b23bf25b798e124d8486713c0c367
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: free disk
+        run: |
+          mkdir -p out
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tee out/df.txt
+      - name: pull the image (built once for this run, or image_ref)
+        env:
+          REF: ${{ needs.plan.outputs.image_ref || needs.image.outputs.amd64 }}
+          ARCH: amd64
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ -n "$REF" ] || { echo "::error::image-$ARCH pushed no image: its log says why"; exit 1; }
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$REF" > out/pull.log
+          docker tag "$REF" render-box:ci
+          want="$(git rev-parse HEAD:render)"
+          got="$(docker image inspect --format '{{ index .Config.Labels "render-box.context-tree" }}' render-box:ci)"
+          arch="$(docker image inspect --format '{{ .Architecture }}' render-box:ci)"
+          [ "$got" = "$want" ] || { echo "::error::$REF was built from render/ tree $got; this commit's is $want"; exit 1; }
+          [ "$arch" = "$ARCH" ] || { echo "::error::$REF is $arch, not $ARCH"; exit 1; }
+          echo "$REF" | tee out/image-ref.txt
+      - name: start it with the documented line
+        run: |
+          docker run -d --name eng -p 127.0.0.1:8080:8080 --shm-size=2g -v identity-data:/data render-box:ci
+          for i in $(seq 1 90); do docker cp eng:/data/tenants.json "$RUNNER_TEMP/tenants.json" 2>/dev/null && break; sleep 2; done
+      - name: identity check
+        run: python render/ci/identity_check.py --tenants-file "$RUNNER_TEMP/tenants.json" --out out --cache "$RUNNER_TEMP/fixtures"
+      - name: engine log, summary
+        if: always()
+        run: |
+          docker logs eng > out/engine.log 2>&1 || true
+          docker exec eng cat /opt/render/IMAGE.json > out/IMAGE.json 2>/dev/null || true
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: identity
+          path: |
+            out/summary.md
+            out/report.json
+            out/ops.json
+            out/host.json
+            out/files
+            out/calls
+          if-no-files-found: warn
+          retention-days: 14

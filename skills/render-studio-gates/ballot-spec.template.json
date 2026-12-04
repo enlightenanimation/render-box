@@ -1,0 +1,28 @@
+{
+  "gate": "boards-s07",
+  "mode": "rubric",
+  "lock": false,
+  "max_calls": 12,
+  "paid_approved": false,
+  "generator_family": "family-g",
+  "candidates": [
+    {"id": "c1", "evidence": ["evidence/boards-s07/c1_sheet.png", "evidence/boards-s07/c1_sheet.json", "shots/S07.json"]},
+    {"id": "c2", "evidence": ["evidence/boards-s07/c2_sheet.png", "evidence/boards-s07/c2_sheet.json", "shots/S07.json"]},
+    {"id": "c3", "evidence": ["evidence/boards-s07/c3_sheet.png", "evidence/boards-s07/c3_sheet.json", "shots/S07.json"]}
+  ],
+  "criteria": [
+    {"id": "carries_beat", "question": "Does the frame alone, with no words, show the beat named on the card?",
+     "anchors": {"1": "the beat cannot be told from the frame", "3": "the beat is there but a second subject competes", "5": "one reading, at a glance"}},
+    {"id": "matches_card", "question": "Do lens, framing, light direction and the three depth layers match the shot card?",
+     "anchors": {"1": "two or more fields wrong", "3": "one field wrong", "5": "all fields match"}},
+    {"id": "identity", "question": "Is each character the one on its reference sheet (silhouette, palette, costume for this scene)?",
+     "anchors": {"1": "a different character", "3": "right character, one detail wrong", "5": "same character, right state"}},
+    {"id": "not_slide", "question": "Photographed or painted scene with depth, or slide, web page or UI?",
+     "anchors": {"1": "slide, web page or UI", "3": "a scene with a flat, card-like region", "5": "a scene with depth"}}
+  ],
+  "voters": [
+    {"id": "v1", "family": "family-a", "model": "model-a", "paid": false, "admitted": true},
+    {"id": "v2", "family": "family-b", "model": "model-b", "paid": false, "admitted": true},
+    {"id": "v3", "family": "family-c", "model": "model-c", "paid": false, "admitted": true}
+  ]
+}

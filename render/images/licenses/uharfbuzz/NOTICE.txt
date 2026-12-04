@@ -1,0 +1,12 @@
+uharfbuzz 0.57.0 and the HarfBuzz it bundles
+
+uharfbuzz (https://github.com/harfbuzz/uharfbuzz, Apache-2.0, its LICENSE in the wheel's .dist-info folder) is
+installed in /opt/tools/gfx from PyPI's cp311-abi3 manylinux_2_28 wheel. Its extension module compiles HarfBuzz in
+from source (harfbuzz/src/harfbuzz-world.cc of the harfbuzz submodule at commit
+35f656a1a2bab548ea7f54a6dd3fba2b09680d14, HarfBuzz 15.0.0); the image's own libharfbuzz is not used.
+
+HarfBuzz is under the "Old MIT" licence, which asks that its copyright notice and two paragraphs appear in all copies.
+The wheel carries no copy, so COPYING-HARFBUZZ beside this file is HarfBuzz's COPYING at that commit, byte for byte
+(1971 bytes, sha256 ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64).
+
+No engine operation uses it. It is available to scripts run by sandbox.run, as uharfbuzz in the gfx venv.

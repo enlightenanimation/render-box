@@ -1,0 +1,16 @@
+OpenCV Zoo VitTrack single-object tracker (ONNX)
+
+File, unmodified, in /opt/tools/models/opencv-zoo/object_tracking_vittrack/:
+- object_tracking_vittrack_2023sep.onnx, 714726 bytes, sha256
+  2990f0b7cd44d92afa48cd97db6de7be113fc1d9594fddb74e2725c10478e91d, from
+  https://huggingface.co/opencv/object_tracking_vittrack at revision 868e4c941984c6363594ec34ee1c3ba0b75378a3
+
+Licence: Apache-2.0. The repository's LICENSE file at that revision is the Apache License 2.0 text (11358 bytes,
+sha256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30, the same file as SFace's) and its README
+says all files in it are licensed under Apache 2.0. The model card states no licence in its metadata. The build
+fetches that LICENSE at the pinned revision, checks its size and sha256, and installs it beside the weight.
+
+Open: the model card states no terms for the training data.
+
+No engine operation uses it. It is available to scripts run by sandbox.run, through cv2.TrackerVit of the tool venv's
+opencv-contrib-python 5.0.0.93 (TrackerVit_Params().net = the file above).

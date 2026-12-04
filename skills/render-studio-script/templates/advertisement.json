@@ -1,0 +1,29 @@
+{
+ "schema": "studio.script.v1",
+ "content_type": "advertisement",
+ "format": "av",
+ "script": "script/script.av.md",
+ "runtime_s": 15,
+ "fps": 24,
+ "words_per_second": 2.5,
+ "spoken_share_max": 0.60,
+ "hook_deadline_s": 3,
+ "max_line_words": 12,
+ "characters": ["nurse"],
+ "props_used": ["old-flask", "flask", "probe-thermometer"],
+ "text_in_frame": [{"beat": "b4", "prop": "probe-thermometer", "text": "68"}, {"beat": "b5", "prop": "flask", "text": "BRAND"}],
+ "hook": {"beat": "b1", "question": "Why is her soup cold?", "answered_by": "b4"},
+ "ending": {"beat": "b4", "image": "Steam curling up through the streetlight from her cup", "sound": "A full, heavy pour"},
+ "beats": [
+  {"id": "b1", "t0": 0, "t1": 3, "kind": "story", "part": "hook", "carrier": "prop", "seen": "Grey soup with no steam, poured in sleet", "heard": "A thin glug; sleet on the roof", "change": "Her meal is ruined", "value_before": 0.0, "value_after": -0.5},
+  {"id": "b2", "t0": 3, "t1": 5, "kind": "story", "part": "problem", "carrier": "performance", "seen": "She lowers the cup; her breath steams, the soup does not", "heard": "A bus passing without stopping", "change": "The cost lands on her", "value_before": -0.5, "value_after": -0.8},
+  {"id": "b3", "t0": 5, "t1": 9, "kind": "story", "part": "solution", "carrier": "prop", "seen": "The steel flask sealed with two clicks", "heard": "Two crisp clicks", "change": "A fix in hand", "value_before": -0.8, "value_after": 0.2},
+  {"id": "b4", "t0": 9, "t1": 12.5, "kind": "story", "part": "proof", "carrier": "prop", "seen": "Steam and a 68 degree reading in the same sleet", "heard": "A full, heavy pour", "change": "The promise is shown kept", "value_before": 0.2, "value_after": 0.8},
+  {"id": "b5", "t0": 12.5, "t1": 15, "kind": "title", "part": "cta", "carrier": "prop", "seen": "Packshot on the bench", "heard": "Product name and promise, spoken", "change": "The name is attached to the proof", "value_before": 0.8, "value_after": 0.4}
+ ],
+ "lines": [
+  {"id": "l01", "beat": "b3", "speaker": "NARRATOR", "kind": "vo", "text": "Two clicks and it's sealed."},
+  {"id": "l02", "beat": "b4", "speaker": "NARRATOR", "kind": "vo", "text": "Thirteen hours later. Still steaming."},
+  {"id": "l03", "beat": "b5", "speaker": "NARRATOR", "kind": "vo", "text": "[BRAND]. Hot when you get there."}
+ ]
+}

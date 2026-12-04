@@ -1,0 +1,14 @@
+LaMa (big-lama) inpainting, ONNX export
+
+File, unmodified, in /opt/tools/models/lama/:
+- lama_fp32.onnx, 208044816 bytes, sha256 1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6, from
+  https://huggingface.co/Carve/LaMa-ONNX at revision c3c0c9e468934d62e79c329e35d82dd09ff8c444
+It is an ONNX port (opset 17, fixed 512x512 input, inputs "image" and "mask") of the big-lama PyTorch model of
+https://github.com/advimman/lama.
+
+Licence: Apache-2.0. The model card declares license: apache-2.0, and the original repository's LICENSE
+(advimman/lama) is the Apache License 2.0. LICENSE-APACHE beside this file is the Apache License 2.0 text.
+
+Open: big-lama is trained on Places2; no statement covers that dataset's terms for the weights.
+
+No engine operation uses it. It is available to scripts run by sandbox.run, with the ml venv's onnxruntime.

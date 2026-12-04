@@ -1,0 +1,31 @@
+MediaPipe Pose Landmarker (lite and full) and Hand Landmarker model bundles
+
+Files, unmodified, in /opt/tools/models/:
+- pose_landmarker_lite.task, 5777746 bytes, sha256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a,
+  from https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+- pose_landmarker_full.task, 9398198 bytes, sha256 5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1,
+  from https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
+- hand_landmarker.task, 7819105 bytes, sha256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1,
+  from https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+Licence: Apache-2.0. Google's own model cards state it:
+- "Model Card BlazePose GHUM 3D", https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf
+  (sha256 e982460cedece5ad9a46aa8f13523328e9ab95d7d5b2b8c99b33f13f6a79ca86), "LICENSED UNDER Apache License, Version 2.0";
+  the card covers the pose landmark models.
+- "Model Card Hand Tracking (Lite/Full) with Fairness Oct 2021",
+  https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Hand%20Tracking%20(Lite_Full)%20with%20Fairness%20Oct%202021.pdf
+  (sha256 43127ff8a92e22717f0d8c30dab3efef4641a29cbf50b15ae3de001be94ab76b), "LICENSED UNDER ... Apache License, Version 2.0".
+Google's documentation pages for the two tasks state no licence for the bundles themselves (Creative Commons
+Attribution 4.0 for the page, Apache 2.0 for code samples). The community mirrors
+https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite and
+https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full declare license: apache-2.0 and list the same size and
+sha256 as the lite and hand files above. The mirror of the full model
+(https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full) lists a file of the same size with a different
+sha256; the full bundle here is Google's, by its own URL.
+
+LICENSE-APACHE beside this file is the Apache License 2.0 text (https://www.apache.org/licenses/LICENSE-2.0.txt).
+
+Open: a model card names the model, not the exact .task revision (float16/1); the bundles carry no licence file of
+their own.
+
+No engine operation uses them. They are available to scripts run by sandbox.run, with the tool venv's MediaPipe 1.2.0.

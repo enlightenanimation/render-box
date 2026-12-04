@@ -1,0 +1,25 @@
+Video Depth Anything Small (relative depth), with its inference code
+
+Files in /opt/tools/models/video-depth-anything-small/:
+- video_depth_anything_vits.pth, 116440756 bytes, sha256
+  13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609, unmodified, from
+  https://huggingface.co/depth-anything/Video-Depth-Anything-Small at revision 256875362cff76724b920335dfb4b29dd611f66e
+- src/: video_depth_anything/ and utils/util.py of https://github.com/DepthAnything/Video-Depth-Anything at tag v1.3.1
+  (commit aa35cb905c1c62278d222452122d668f6bd597cb), unmodified, each file checked against its git blob id in that
+  commit's tree; src/LICENSE is that commit's LICENSE (Apache License 2.0).
+- src/easydict.py: a five-line stand-in for easydict.EasyDict (a dict with attribute access), written for this image
+  and released under the MIT licence. The upstream code imports easydict (LGPL-3.0-only) only for EasyDict(**kwargs);
+  easydict itself is not installed. The upstream requirements.txt (numpy 1.24, torch 2.1.1, xformers) is not used:
+  the code runs on the ml venv's torch without xformers.
+
+Licence: Apache-2.0, code and weights. The model card at the pinned revision declares license: apache-2.0, and the
+upstream README says "Video-Depth-Anything-Small model is under the Apache-2.0 license." Base and Large are
+CC-BY-NC-4.0, and the metric models are trained on Virtual KITTI (non-commercial terms): none of them is in the
+image. LICENSE-APACHE beside this file is the Apache License 2.0 text.
+
+Open: neither the card nor the README states terms for the training data.
+
+No engine operation uses it. It is available to scripts run by sandbox.run, with the ml venv's torch:
+sys.path.insert(0, "/opt/tools/models/video-depth-anything-small/src"), then
+VideoDepthAnything(encoder="vits", features=64, out_channels=[48, 96, 192, 384]) and load_state_dict of the file
+above (torch.load(..., map_location="cpu", weights_only=True)); infer_video_depth(frames, fps, device="cpu", fp32=True).

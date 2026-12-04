@@ -1,0 +1,19 @@
+{
+  "id": "d03",
+  "speaker": "mara",
+  "text": "Same time tomorrow?",
+  "cue": "d03",
+  "shot": "s1_07",
+  "direction": {
+    "take_goal": "she offers it lightly so it is easy to refuse",
+    "style": "quiet, almost amused, holding back how much she wants a yes",
+    "pace_wps": 2.0,
+    "emphasis": ["tomorrow"],
+    "pauses": [{"after": "time", "seconds": 0.25}],
+    "final_contour": "rise",
+    "nonverbal": ["breath before"],
+    "subtext": "she is asking for more than a lesson"
+  },
+  "voice": {"provider": "gemini", "model": "<speech model id from the frozen voice spec>", "voice_id": "<frozen voice id>"},
+  "takes": 8
+}

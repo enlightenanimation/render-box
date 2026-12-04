@@ -1,0 +1,14 @@
+OpenVoice V2 tone colour converter (checkpoint.pth and config.json)
+
+Source: https://huggingface.co/myshell-ai/OpenVoiceV2 at revision fd981100305a0e4291f93a9ad169c6d9f7bed54a,
+files converter/checkpoint.pth and converter/config.json.
+
+What the publisher declares: the model repository's card (README.md, on the repository's main branch, revision
+f36e7edfe1684461a8343844af60babc2efbb727) has the metadata "license: mit" and says OpenVoice V1 and V2 are
+released under the MIT License, free for commercial use. The pinned revision fd981100... has no README.md and so
+carries no card of its own; the declaration is from the later revision. The OpenVoice code repository
+(https://github.com/myshell-ai/OpenVoice, commit 74a1d147b17a8c3092dd5430504bd83ef6c7eb23) says the same in its
+README and holds the LICENSE text beside this file, Copyright 2024 MyShell.ai.
+
+Neither README states a separate licence for the weights beyond that MIT declaration, and neither says what terms
+apply to the training data the weights were learned from.

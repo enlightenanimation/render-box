@@ -1,0 +1,97 @@
+{
+ "schema": "studio.shot.v1",
+ "scene": "SC2",
+ "fps": 24,
+ "kind": "shot",
+ "diegetic_text": [],
+ "prop_ids": [],
+ "exempt": [],
+ "takes": 1,
+ "id": "S09",
+ "order": 9,
+ "duration_frames": 72,
+ "handles_frames": 0,
+ "carrier": "prop",
+ "route": "A",
+ "size": "ECU",
+ "angle": "high, looking down",
+ "lens": 85,
+ "mount": "tripod",
+ "move": "static",
+ "move_detail": "none",
+ "move_reason": "the stopped mechanism is evidence; hold on it",
+ "axis_side": "on",
+ "screen_direction": "none",
+ "eyeline": "none",
+ "action": "A snapped brass tooth rocks on the gear housing",
+ "beats": [
+  {
+   "t": [
+    0,
+    3
+   ],
+   "seen": "the broken tooth rocks twice and settles",
+   "heard": "two small metal taps"
+  }
+ ],
+ "light_kit": {
+  "kit": "night_practical",
+  "key": {
+   "source": "oil lamp",
+   "motivated_by": "the desk oil lamp",
+   "kelvin": 2400,
+   "side": "frame left"
+  },
+  "fill": {
+   "source": "beam spill",
+   "kelvin": 3200
+  },
+  "key_to_fill": 6,
+  "practicals": []
+ },
+ "light_change": false,
+ "wardrobe": {},
+ "palette_token": "SC2",
+ "colour_target": "SC2",
+ "depth_layers": [
+  "gear teeth edge, soft, foreground",
+  "the snapped tooth on the housing",
+  "oil sheen and lamp glow, soft"
+ ],
+ "sound_line": "Two taps of the loose tooth, then near silence: the room tone of a stopped machine.",
+ "sound": {
+  "ambience": "room tone, -60 dBFS",
+  "music": "none",
+  "effects": [
+   "tap 0.6 s",
+   "tap 1.4 s"
+  ],
+  "silences": [
+   {
+    "t": [
+     2.0,
+     3.0
+    ],
+    "floor_dbfs": [
+     -70,
+     -55
+    ]
+   }
+  ],
+  "hierarchy": [
+   "effects",
+   "ambience",
+   "music"
+  ]
+ },
+ "holds": [
+  [
+   48,
+   71
+  ]
+ ],
+ "prohibited": [
+  "text or lettering",
+  "UI graphics"
+ ]
+}

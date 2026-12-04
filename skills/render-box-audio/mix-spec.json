@@ -1,0 +1,17 @@
+{
+  "schema": "studio.mix_in.v1",
+  "master": "master.wav",
+  "delivery": "final.mp4",
+  "stems": {
+    "dialogue": "stems/dialogue.wav",
+    "music": "stems/music.wav",
+    "effects": "stems/effects.wav",
+    "ambience": "stems/ambience.wav"
+  },
+  "cues": "sound/cues.json",
+  "cuts": "edit/cuts.json",
+  "brief": {"target_lufs": -16, "tolerance_lu": 1, "true_peak_dbtp": -1, "lra": [4, 12], "fps": 24, "silent": false},
+  "transcripts": {"dry": "transcripts/dialogue_dry.json", "mix": "transcripts/master.json"},
+  "score": "music/score.mid",
+  "detune_curve": []
+}

@@ -1,0 +1,52 @@
+---
+name: render-box-blender
+description: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Use when a task needs a .blend file or a Blender Python script turned into images or an animation.
+---
+
+# Blender on Render Box
+
+Read `render-box` first for the flow (`ops_list`, `call_start`, `call_wait`). This skill is what is different for Blender.
+
+## Check that Blender is there
+
+`ops_list` shows `blender.preview` and `blender.render`. If they are unavailable the reason says how to set Blender up:
+in the Docker image run `/opt/render/blender.sh enable-blender` and restart the engine (Blender is fetched from the
+Blender Foundation, never shipped in the image); without Docker, `render setup --only blender`. It is Blender 5.3 where
+the Foundation publishes it; on Linux arm64 read the host's note.
+
+## The scene
+
+Name the scene as inputs: a `.blend` file (`params.blend` is its input name), a Python script (`params.script`) run on
+Blender's factory startup scene (a cube, a camera and a light; clear them first if you want an empty scene), or both:
+the script is applied to the `.blend`. Put textures and linked files beside the `.blend` as inputs under the same
+relative paths.
+
+## Preview, then final
+
+1. `blender.preview {frame_start, frame_end, samples}`: Cycles on CPU at 1 to 16 samples, one PNG a frame, fast. Look
+   at it, change the script, repeat.
+2. `blender.render {frame_start, frame_end, samples, denoise, format, resolution_x, resolution_y, resolution_percentage}`:
+   the final frames. `samples` 1 to 4096; `denoise: true` runs OpenImageDenoise; `format` is `PNG` or `OPEN_EXR`.
+   About a minute a 1080p frame at 128 samples on one machine; the time grows with samples and pixels.
+
+Only Cycles runs, on an NVIDIA L4 when one is free and on 16 vCPU otherwise. EEVEE and Workbench are not offered; a file saved with EEVEE needs the engine
+set to Cycles by the script or by the call.
+
+## Send the whole range as one call
+
+A range longer than 24 frames is split into items of 24 frames, each on its own machine at once. Never send one call
+per frame. Each item must finish inside its time limit, so at high samples or 4K send items of fewer frames. To compare
+looks (samples, cameras, lights), send them as `items` of one call, not one after another.
+
+## Frames to video
+
+Outputs are `out/frame_NNNN.png`. Make a video with `ffmpeg.run`, the frames as inputs and an image-sequence pattern:
+`{"args": ["-framerate", "24", "-i", "frame_%04d.png", "-c:v", "libsvtav1", "-pix_fmt", "yuv420p", "out/shot.mp4"]}`.
+That file is AV1 on every host, because `ffmpeg.run` has no x264. For H.264 run `media.transcode {input, container: "mp4",
+video: "h264"}` on it: the hosted Render Box has x264; the open image has H.264 only after its operator ran
+`enable-openh264`, and then at `video_bitrate_k`, not CRF.
+
+## Many edits on one scene
+
+To change a scene by small steps (move a light, try a camera), open a session on a world and send each change as a
+session call: the scene stays loaded. See `render-box-worlds`.

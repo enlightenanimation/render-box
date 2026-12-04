@@ -1,0 +1,20 @@
+PP-OCRv5 mobile text detection and recognition models (ONNX), for RapidOCR
+
+Files, unmodified, in /opt/tools/models/pp-ocrv5/, from
+https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/, the URLs and sha256 values that
+rapidocr/default_models.yaml names at RapidOCR v3.10.0:
+- ch_PP-OCRv5_det_mobile.onnx, 4819576 bytes, sha256 4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae
+- ch_PP-OCRv5_rec_mobile.onnx, 16631306 bytes, sha256 5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5
+- en_PP-OCRv5_rec_mobile.onnx, 7872351 bytes, sha256 c3461add59bb4323ecba96a492ab75e06dda42467c9e3d0c18db5d1d21924be8
+The text-direction classifier is the ch_ppocr_mobile_v2.0_cls_mobile.onnx that the rapidocr 3.10.0 wheel ships in
+its own package folder.
+
+Licence: Apache-2.0. The models are PaddleOCR's (https://github.com/PaddlePaddle/PaddleOCR, Apache License 2.0),
+converted to ONNX by RapidOCR (https://github.com/RapidAI/RapidOCR, LICENSE at v3.10.0: Apache License 2.0).
+LICENSE-APACHE beside this file is the Apache License 2.0 text.
+
+Open: no statement covers the training data's terms.
+
+No engine operation uses them. They are available to scripts run by sandbox.run, with the ml venv's rapidocr 3.10.0:
+RapidOCR(params={"Det.model_path": ..., "Rec.model_path": ...}) with the files above (its own default is PP-OCRv6,
+which is not in the image).

@@ -1,0 +1,194 @@
+{
+  "schema": "studio.light_kits.v1",
+  "note": "Starting values to calibrate on the first approved shots. Levels are scene-linear luminance on clay of albedo 0.40; display values are 0..1 after the AgX view.",
+  "kits": {
+    "night_practical": {
+      "key": {
+        "name": "LGT_key_lamp",
+        "type": "POINT",
+        "radius_m": [
+          0.05,
+          0.15
+        ],
+        "kelvin": [
+          2400,
+          2800
+        ],
+        "distance_m": [
+          1.0,
+          2.0
+        ]
+      },
+      "fill": {
+        "name": "LGT_fill_moon",
+        "type": "AREA",
+        "kelvin": [
+          6500,
+          9000
+        ],
+        "power_share_of_key": [
+          0.02,
+          0.05
+        ]
+      },
+      "practicals": {
+        "shade_emission": [
+          8,
+          20
+        ],
+        "kelvin": [
+          2400,
+          2800
+        ]
+      },
+      "ratio_band": [
+        6,
+        10
+      ],
+      "ratio_band_face": [
+        4,
+        6
+      ],
+      "key_level": [
+        0.25,
+        0.45
+      ],
+      "shadow_level": [
+        0.03,
+        0.06
+      ],
+      "display_mean": [
+        0.12,
+        0.22
+      ],
+      "p1_min": 0.01
+    },
+    "motivated_window": {
+      "key": {
+        "name": "LGT_key_sun",
+        "type": "SUN",
+        "angle_deg": [
+          2.5,
+          3.5
+        ],
+        "kelvin": [
+          5200,
+          5800
+        ]
+      },
+      "fill": {
+        "name": "LGT_fill_sky",
+        "type": "AREA",
+        "kelvin": [
+          6500,
+          7500
+        ],
+        "world_fill": true
+      },
+      "practicals": {
+        "shade_emission": [
+          4,
+          12
+        ],
+        "kelvin": [
+          2700,
+          3200
+        ]
+      },
+      "ratio_band": [
+        2,
+        4
+      ],
+      "ratio_band_face": [
+        2,
+        3
+      ],
+      "key_level": [
+        0.3,
+        0.6
+      ],
+      "shadow_level": [
+        0.08,
+        0.2
+      ],
+      "display_mean": [
+        0.3,
+        0.5
+      ],
+      "p1_min": 0.02
+    },
+    "storm_dusk": {
+      "key": {
+        "name": "LGT_key_lamp",
+        "type": "SPOT",
+        "size_m": [
+          0.3,
+          0.5
+        ],
+        "kelvin": [
+          2900,
+          3300
+        ],
+        "distance_m": [
+          1.5,
+          3.0
+        ]
+      },
+      "fill": {
+        "name": "LGT_fill_sky",
+        "type": "AREA",
+        "kelvin": [
+          7000,
+          8000
+        ],
+        "world_fill": true
+      },
+      "practicals": {
+        "shade_emission": [
+          8,
+          16
+        ],
+        "kelvin": [
+          2300,
+          2700
+        ],
+        "flash": {
+          "name": "LGT_prac_lightning",
+          "kelvin": [
+            6500,
+            7500
+          ],
+          "frames": 2
+        }
+      },
+      "rim": {
+        "name": "LGT_rim_sky",
+        "kelvin": [
+          7000,
+          8000
+        ]
+      },
+      "ratio_band": [
+        6,
+        10
+      ],
+      "ratio_band_face": [
+        4,
+        6
+      ],
+      "key_level": [
+        0.25,
+        0.45
+      ],
+      "shadow_level": [
+        0.04,
+        0.09
+      ],
+      "display_mean": [
+        0.14,
+        0.26
+      ],
+      "p1_min": 0.01
+    }
+  }
+}

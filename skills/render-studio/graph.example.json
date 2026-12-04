@@ -1,0 +1,30 @@
+{
+  "schema": "studio.graph.v1",
+  "stages": [
+    {"id": "brief", "needs": [], "inputs": ["request.md"], "params": {}, "code": ["pipeline/checks/check_brief.py"], "gate": {"kind": "checks"}},
+    {"id": "premise", "needs": ["brief"], "inputs": [], "params": {}, "code": ["pipeline/checks/check_premise.py"], "gate": {"kind": "lock", "voters": 3, "criteria": ["clarity", "originality", "stake", "ending_image", "remove_test"]}},
+    {"id": "bible", "needs": ["premise"], "inputs": [], "params": {}, "code": ["pipeline/checks/check_bible.py"], "gate": {"kind": "vote", "voters": 3, "criteria": ["timeline", "world_rules", "appearance", "plot_logic"]}},
+    {"id": "script", "needs": ["bible"], "inputs": [], "params": {}, "code": ["pipeline/checks/script_check.py"], "gate": {"kind": "lock", "voters": 3}},
+    {"id": "theme-tempo", "needs": ["script"], "inputs": [], "params": {}, "code": ["pipeline/checks/score_check.py"], "gate": {"kind": "checks"}},
+    {"id": "shot-cards", "needs": ["script", "theme-tempo"], "inputs": [], "params": {}, "code": ["pipeline/checks/card_lint.py"], "gate": {"kind": "vote", "voters": 3, "criteria": ["carrier_carries", "withheld_kept", "coverage", "one_idea"]}},
+    {"id": "look-dev", "needs": ["bible", "shot-cards"], "inputs": [], "params": {}, "code": ["pipeline/checks/look_measure.py"], "gate": {"kind": "vote", "voters": 3, "criteria": ["same_character", "style_match", "one_place", "arc"]}},
+    {"id": "boards-s01", "needs": ["shot-cards", "look-dev"], "inputs": [], "params": {}, "code": ["pipeline/checks/board_measure.py"], "gate": {"kind": "vote", "voters": 3, "criteria": ["matches_card", "same_character", "continuity", "not_slide", "reads_without_text"]}},
+    {"id": "boards-s14", "needs": ["shot-cards", "look-dev"], "inputs": [], "params": {}, "code": ["pipeline/checks/board_measure.py"], "gate": {"kind": "vote", "voters": 3, "criteria": ["matches_card", "same_character", "continuity", "not_slide", "reads_without_text"]}},
+    {"id": "animatic", "needs": ["boards-s01", "boards-s14", "theme-tempo"], "inputs": [], "params": {}, "code": ["pipeline/checks/assemble_animatic.py"], "gate": {"kind": "lock", "voters": 3, "human": true, "criteria": ["retell_matches", "timing", "ending_lands", "lines_fit", "music_supports"]}},
+    {"id": "previs-s01", "needs": ["animatic"], "inputs": [], "params": {}, "code": ["pipeline/checks/previs_checks.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "assets-matte", "needs": ["animatic", "previs-s01"], "inputs": [], "params": {}, "code": ["pipeline/checks/asset_checks.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "lighting-s01", "needs": ["previs-s01", "assets-matte"], "inputs": [], "params": {}, "code": ["pipeline/checks/light_checks.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "anchors-s01", "needs": ["lighting-s01"], "inputs": [], "params": {}, "code": ["pipeline/checks/anchor_checks.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "anchors-s14", "needs": ["boards-s14", "look-dev", "animatic"], "inputs": [], "params": {}, "code": ["pipeline/checks/anchor_checks.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "voice", "needs": ["animatic"], "inputs": [], "params": {}, "code": ["pipeline/checks/take_check.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "animation-s01", "needs": ["anchors-s01", "voice"], "inputs": [], "params": {}, "code": ["pipeline/checks/motion_check.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "shots-s01", "needs": ["animation-s01"], "inputs": [], "params": {"route": "A"}, "code": ["pipeline/checks/shot_check.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "shots-s14", "needs": ["anchors-s14", "voice"], "inputs": [], "params": {"route": "C"}, "code": ["pipeline/checks/shot_check.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "edit-r1", "needs": ["shots-s01", "shots-s14"], "inputs": [], "params": {}, "code": ["pipeline/checks/edit_check.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "edit-r2", "needs": ["edit-r1"], "inputs": [], "params": {}, "code": ["pipeline/checks/edit_check.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "edit-r3", "needs": ["edit-r2"], "inputs": [], "params": {}, "code": ["pipeline/checks/edit_check.py"], "gate": {"kind": "lock", "voters": 3}},
+    {"id": "score-sfx", "needs": ["edit-r3", "theme-tempo"], "inputs": [], "params": {}, "code": ["pipeline/checks/score_check.py", "studio/mix_gate.py", "studio/audio_measure.py", "studio/timeline.py", "studio/score.py", "studio/media.py", "studio/canon.py"], "gate": {"kind": "vote", "voters": 3}},
+    {"id": "mix", "needs": ["edit-r3", "voice", "score-sfx"], "inputs": [], "params": {}, "code": ["studio/mix_gate.py", "studio/audio_measure.py", "studio/timeline.py", "studio/score.py", "studio/media.py", "studio/canon.py"], "gate": {"kind": "lock", "voters": 3, "human": true}},
+    {"id": "grade-deliver", "needs": ["mix"], "inputs": [], "params": {}, "code": ["pipeline/checks/grade.py"], "gate": {"kind": "lock", "voters": 3, "human": true}}
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "_note": "One key per world file. Write each value to the path named by its key. Ids are lowercase with dashes. story_start is day<N>T<HH:MM>. A prop's where is a character id or <location id>:<spot>.",
+  "characters/mara.json": {
+    "schema": "studio.character.v1",
+    "id": "mara",
+    "kind": "person",
+    "want": "to keep the piano closed",
+    "need": "to play for someone again",
+    "flaw": "stopped playing when her hands began to shake",
+    "lie": "a shaking hand cannot make music",
+    "persistent": {
+      "silhouette": "small, round-shouldered, hair pinned up",
+      "palette_hex": ["#6b4f3a", "#c9b79c", "#2e3a48"],
+      "costume": "grey cardigan over a dark blue dress",
+      "refs": ["look/mara_turnaround.png"],
+      "voice": {"diction": "plain, clipped", "sentence_words": [2, 6], "tics": ["hums before she speaks"], "samples": ["Not tonight.", "Again.", "Once more, then."]}
+    },
+    "states": [
+      {"scene": "b1", "outfit": "cardigan", "emotion": "guarded", "hands": "right hand trembles", "injuries": "none"},
+      {"scene": "b2", "outfit": "cardigan", "emotion": "irritated", "hands": "right hand trembles", "injuries": "none"},
+      {"scene": "b3", "outfit": "cardigan, sleeves pushed up", "emotion": "absorbed", "hands": "steadier while playing", "injuries": "none"},
+      {"scene": "b4", "outfit": "cardigan, sleeves pushed up", "emotion": "startled, then understanding", "hands": "still", "injuries": "none"},
+      {"scene": "b5", "outfit": "cardigan, sleeves pushed up", "emotion": "warm", "hands": "steady", "injuries": "none"}
+    ]
+  },
+  "characters/ai.json": {
+    "schema": "studio.character.v1",
+    "id": "ai",
+    "kind": "ai",
+    "want": "for her to play again",
+    "need": "to be found out",
+    "flaw": "can only act through the humidifier, a speaker light and the speaker",
+    "lie": "help that is seen is refused",
+    "persistent": {
+      "silhouette": "a shelf speaker with an amber LED behind its grille, and the humidifier vent",
+      "palette_hex": ["#ffb347"],
+      "costume": "none",
+      "refs": ["look/speaker_sheet.png"],
+      "behaviour": [
+        {"emotion": "waiting", "hue_deg": 35, "intensity": 0.2},
+        {"emotion": "attentive", "hue_deg": 32, "intensity": 0.5},
+        {"emotion": "answering", "hue_deg": "follows pitch (curves/pitch_to_hue.json)", "intensity": 0.8}
+      ],
+      "voice": {"diction": "soft, even", "sentence_words": [3, 3], "tics": [], "samples": ["Same time tomorrow?"]}
+    },
+    "states": [
+      {"scene": "b1", "emotion": "waiting"}, {"scene": "b2", "emotion": "waiting"}, {"scene": "b3", "emotion": "attentive"},
+      {"scene": "b4", "emotion": "attentive"}, {"scene": "b5", "emotion": "answering"}
+    ]
+  },
+  "relations.json": {
+    "schema": "studio.relations.v1",
+    "edges": [
+      {"source": "mara", "target": "ai", "type": "ignores", "power": 0.7, "trust": -0.2, "since_beat": "b1"},
+      {"source": "mara", "target": "ai", "type": "plays for", "power": 0.5, "trust": 0.6, "since_beat": "b4"}
+    ]
+  },
+  "timeline.json": {
+    "schema": "studio.timeline.v1",
+    "runtime_s": 75,
+    "scenes": [
+      {"id": "b1", "location": "living-room", "story_start": "day1T19:00", "story_elapsed_h": 0.1, "screen_s": 12, "characters": ["mara", "ai"], "polarity_in": -0.2, "polarity_out": -0.6},
+      {"id": "b2", "location": "living-room", "story_start": "day2T19:00", "story_elapsed_h": 120, "screen_s": 18, "characters": ["mara", "ai"], "polarity_in": -0.6, "polarity_out": -1.0},
+      {"id": "b3", "location": "living-room", "story_start": "day7T19:00", "story_elapsed_h": 1, "screen_s": 15, "characters": ["mara", "ai"], "polarity_in": -1.0, "polarity_out": -0.3},
+      {"id": "b4", "location": "living-room", "story_start": "day7T21:30", "story_elapsed_h": 0.2, "screen_s": 10, "characters": ["mara", "ai"], "polarity_in": -0.3, "polarity_out": 0.5},
+      {"id": "b5", "location": "living-room", "story_start": "day7T21:45", "story_elapsed_h": 0.3, "screen_s": 20, "characters": ["mara", "ai"], "polarity_in": 0.5, "polarity_out": 0.9}
+    ],
+    "flashbacks": [],
+    "ending_sign": 1
+  },
+  "world_rules.json": {
+    "schema": "studio.world_rules.v1",
+    "rules": [
+      {"id": "R1", "rule": "The AI acts only through the humidifier, the speaker light and the speaker."},
+      {"id": "R2", "rule": "The AI speaks exactly once, in b5."},
+      {"id": "R3", "rule": "The speaker light's hue follows the pitch being played, by the curve in curves/pitch_to_hue.json."},
+      {"id": "R4", "rule": "No screen, label or paper in the flat shows legible text."}
+    ]
+  },
+  "locations.json": {
+    "schema": "studio.locations.v1",
+    "locations": [
+      {"id": "living-room", "description": "small flat, upright piano against the inner wall, window to the left, shelf speaker above the piano",
+       "lighting_motif": "warm tungsten lamp at 2700 K by day's end; the amber LED alone after the power cut", "scenes": ["b1", "b2", "b3", "b4", "b5"]}
+    ]
+  },
+  "props.json": {
+    "schema": "studio.props.v1",
+    "props": [
+      {"id": "piano", "description": "upright piano, worn walnut", "text": "", "words": [], "where": {"b1": "living-room:inner-wall", "b2": "living-room:inner-wall", "b3": "living-room:inner-wall", "b4": "living-room:inner-wall", "b5": "living-room:inner-wall"}},
+      {"id": "tuning-wrench", "description": "steel T-handle tuning wrench", "text": "", "words": [], "where": {"b1": "living-room:drawer", "b2": "living-room:drawer", "b3": "mara", "b4": "living-room:piano-top", "b5": "living-room:piano-top"}},
+      {"id": "humidifier", "description": "white cylinder humidifier, vent facing the open piano back", "text": "", "words": [], "where": {"b1": "living-room:floor-by-piano", "b2": "living-room:floor-by-piano", "b3": "living-room:floor-by-piano", "b4": "living-room:floor-by-piano", "b5": "living-room:floor-by-piano"}},
+      {"id": "speaker", "description": "fabric-grille shelf speaker with an amber LED behind the grille", "text": "", "words": [], "where": {"b1": "living-room:shelf", "b2": "living-room:shelf", "b3": "living-room:shelf", "b4": "living-room:shelf", "b5": "living-room:shelf"}}
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "schema": "hover-rally.expected.v2",
+ "sizes": {
+  "ci": {"width": 640, "height": 360, "samples": 4},
+  "film": {"width": 1920, "height": 1080, "samples": 80}
+ },
+ "v1": {
+  "edit": {"from": "\"one\": [[100, \"go\"], [352, \"back\"]]", "to": "\"one\": [[100, \"go\"]]"},
+  "shots": [9, 10, 11, 12, 13, 14, 15],
+  "ran": ["bake", "frames", "sound", "finish"]
+ }
+}

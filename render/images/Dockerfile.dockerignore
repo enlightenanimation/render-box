@@ -1,0 +1,33 @@
+# The build context of images/Dockerfile is the engine folder. Not part of the published engine
+# (test_render_core_cloud_free.NOT_PUBLISHED), so never in the open image:
+images/bake.py
+images/MANIFEST.json
+images/agent.sh
+images/carries/hosted.env
+live
+# The standalone image uses local processes and storage. Hosted adapters and
+# the library provisioning inputs belong to the deployment that uses them.
+sandbox.py
+staging.py
+tiers/aca.py
+tiers/batch.py
+tiers/gce.py
+tiers/fake.py
+images/gpu_start.sh
+images/gpu_tools.sh
+library/azure.py
+library/ingest
+library/recipes
+# Published at the top of the public repository, not under render/ (live/export_repository.sh maps them); the
+# image has no use for them.
+docs
+skills
+packaging
+examples
+ci/doors.yml
+# Local leftovers.
+images/out
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.DS_Store

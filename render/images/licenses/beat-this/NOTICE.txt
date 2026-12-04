@@ -1,0 +1,20 @@
+beat_this 1.1.0 checkpoints final0 and small0
+
+Files, unmodified, in /opt/tools/models/beat_this/:
+- beat_this-final0.ckpt, 81058141 bytes, sha256 8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331
+- beat_this-small0.ckpt, 8451101 bytes, sha256 6074be2c4d490c5f6101fcc374a1ec72ae93456e23bb6019783b849f5dc7d47b
+from https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/final0.ckpt and .../small0.ckpt, the address
+beat_this 1.1.0 itself downloads them from (CHECKPOINT_URL in beat_this/inference.py at tag v1.1.0). Each is also linked
+as /work/home/.cache/torch/hub/checkpoints/beat_this-<name>.ckpt, where beat_this looks for them by short name.
+
+Licence: MIT. LICENSE beside this file is the LICENSE of https://github.com/CPJKU/beat_this at tag v1.1.0 (commit
+ad7974846029835307ba19a3d5cefbf40b243041), byte for byte, Copyright (c) 2024 Institute of Computational Perception,
+JKU Linz. The repository's README says "The code and the published model weights are released under the MIT
+license" from commit b95c8ab0c5 (28 May 2026, "Clarify license for model checkpoints"), which is later than the tag;
+the tagged tree does not name the weights.
+
+Open: the same README says some of the training files are fully copyrighted or under limited Creative Commons
+licences, and leaves it to the user to assess whether that affects their use. The beat_this package is installed
+without madmom (its DBN post-processing is non-commercial); call it with dbn=False.
+
+No engine operation uses them. They are available to scripts run by sandbox.run, with the ml venv's beat_this.

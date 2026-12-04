@@ -1,0 +1,19 @@
+{
+ "frames": 624,
+ "log": {"seven": [[104, "go"], [196, "boost"]], "one": [[100, "go"], [352, "back"]]},
+ "dune": [12300, 1400, 400],
+ "thrust_seven": 209715,
+ "drag_seven": 108661,
+ "thrust_one": 314573,
+ "drag_one": 162991,
+ "lane_seven": -6554,
+ "lane_one": 6554,
+ "start_one": 0,
+ "pass_lane": 19661,
+ "choke_ticks": 8,
+ "flag_d": 917504,
+ "sun": [18, 9, 4.5],
+ "sky": 0.9,
+ "exposure": 0.0,
+ "scenery_seed": 5
+}

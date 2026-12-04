@@ -1,0 +1,10 @@
+gltfpack 1.3.0 (meshoptimizer's glTF optimiser, WebAssembly build)
+
+Source: npm, gltfpack@1.3.0 (no dependencies; sha512 integrity in images/open/wave2/threed-npm-tree.txt, checked by
+npm and again by the build), installed with the image's Node.js into /opt/tools/gltfpack and started as
+/opt/tools/bin/gltfpack. The same package runs on linux/amd64 and linux/arm64. The WASM build has no -tc (KTX2)
+texture compression.
+
+Licence: MIT. LICENSE.md beside this file is meshoptimizer's LICENSE.md at tag v1.3, byte for byte.
+
+No engine operation uses it. It is available to scripts run by sandbox.run.

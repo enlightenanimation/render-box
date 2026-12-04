@@ -1,0 +1,5 @@
+{
+ "ramp": {"peak": 40, "centre": 66, "hold": 72, "ease": 28},
+ "sky_dusk": 0,
+ "sky_dawn": 0
+}

@@ -1,0 +1,7087 @@
+{
+ "docs": [
+  {
+   "path": "docs/agents.md",
+   "sections": [
+    "Add Render Box to your client",
+    "Give it the skills",
+    "A first render as tool calls",
+    "Worlds and sessions",
+    "Faces and voices",
+    "The examples",
+    "The studio kit",
+    "Reference"
+   ],
+   "summary": "Render Box speaks MCP, so your agent can use every engine verb as a tool, and the skills in `skills/` teach it how.",
+   "title": "Connect an AI agent"
+  },
+  {
+   "path": "docs/films.md",
+   "sections": [
+    "Storm Front",
+    "The Last Train",
+    "A World from a Seed",
+    "One Day of Tides",
+    "Smoke and Silk",
+    "The Iris",
+    "Hover Rally",
+    "The Chain Reaction",
+    "A Door Opens in the Courtyard",
+    "Weather in a Jar",
+    "Rain"
+   ],
+   "summary": "Eleven films, each made by code and each changed by one edit.",
+   "title": "The films"
+  },
+  {
+   "path": "docs/first-render.md",
+   "sections": [
+    "Install the engine",
+    "Connect",
+    "Render the poster",
+    "Check what you got",
+    "Save a second version",
+    "From an agent",
+    "What it runs on",
+    "When something goes wrong"
+   ],
+   "summary": "Install the engine on your own computer, render a one-page poster, and check that the file you downloaded is the one the engine made.",
+   "title": "Get Render Box running"
+  },
+  {
+   "path": "docs/ml-models.md",
+   "sections": [
+    "Operations by area",
+    "Find it, follow it, cut it out",
+    "The ML set",
+    "Faces and voices",
+    "Supporting tools for your scripts",
+    "Held, left out, and not built yet",
+    "Reference"
+   ],
+   "summary": "Every operation Render Box can run, what it is for, and the tools and models behind it.",
+   "title": "What's inside"
+  },
+  {
+   "path": "docs/release-notes.md",
+   "sections": [
+    "The Blender files move to their own repository, 4 December 2026",
+    "Engine fix, 4 December 2026",
+    "Documentation, 4 December 2026",
+    "Documentation, 3 December 2026",
+    "Release candidate 4, 26 November 2026",
+    "What is new",
+    "Tutorials",
+    "Known limits",
+    "Upgrade notes"
+   ],
+   "summary": "What changed in each release, newest first; where nothing has checked a claim, it says \"not yet verified\".",
+   "title": "Release notes"
+  },
+  {
+   "path": "docs/self-hosting.md",
+   "sections": [
+    "How it works",
+    "Settings",
+    "Size the host",
+    "Behind a proxy with TLS",
+    "Keys",
+    "Capacity, disk and upgrades",
+    "What it protects, and what it does not",
+    "How much ops are kept apart",
+    "Operations that run your code",
+    "Files and links",
+    "Reporting a problem",
+    "Reference"
+   ],
+   "summary": "Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.",
+   "title": "Run it for yourself or a team"
+  }
+ ],
+ "examples": [
+  {
+   "files": [
+    "examples/the-iris/CREDITS.md",
+    "examples/the-iris/README.md",
+    "examples/the-iris/build.py",
+    "examples/the-iris/expected.json",
+    "examples/the-iris/world/assets.json",
+    "examples/the-iris/world/film.py",
+    "examples/the-iris/world/mix.py",
+    "examples/the-iris/world/params.json",
+    "examples/the-iris/world/samples.json",
+    "examples/the-iris/world/shots.py",
+    "examples/the-iris/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "the-iris",
+   "ops": [
+    "blender.render"
+   ],
+   "path": "examples/the-iris/README.md",
+   "stages": [],
+   "summary": "A 26.7 s photoreal film: an old camera on a market stall wants somebody to look at it, and a lost balloon finally does; it teaches one mechanism driven by one number, the frame the iris closes.",
+   "teaches": "One mechanism and one frame number: an iris posed from one function, a frame drawn first and shown later as a print, and a consequence measured at that frame (is the balloon in front of the lens?); a photoreal market of pinned public scans",
+   "title": "The Iris",
+   "tools": [
+    "d3",
+    "python"
+   ]
+  },
+  {
+   "files": [
+    "examples/one-day-of-tides/CREDITS.md",
+    "examples/one-day-of-tides/README.md",
+    "examples/one-day-of-tides/build.py",
+    "examples/one-day-of-tides/expected.json",
+    "examples/one-day-of-tides/world/assets.json",
+    "examples/one-day-of-tides/world/bake.py",
+    "examples/one-day-of-tides/world/bake.sh",
+    "examples/one-day-of-tides/world/data/PROVENANCE.md",
+    "examples/one-day-of-tides/world/data/water_level.csv",
+    "examples/one-day-of-tides/world/film.py",
+    "examples/one-day-of-tides/world/mix.py",
+    "examples/one-day-of-tides/world/params.json",
+    "examples/one-day-of-tides/world/samples.json",
+    "examples/one-day-of-tides/world/shots.py",
+    "examples/one-day-of-tides/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "one-day-of-tides",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/one-day-of-tides/README.md",
+   "stages": [],
+   "summary": "A 26 s photoreal film: a rowing boat left on a San Francisco mud bank at dawn, and a day's real tide that stops ten centimetres short of floating it until a passing ship's wake does; it teaches real data that decides, where one number takes the ship away and leaves the boat on the mud.",
+   "teaches": "Real data decides: one day of NOAA water levels and the sun's real path move the water, the light and the three skies over a rowing boat left on a mud bank; a passing ship's wake, with its speed from the depth, is what floats it",
+   "title": "One Day of Tides",
+   "tools": [
+    "d3",
+    "python"
+   ]
+  },
+  {
+   "files": [
+    "examples/weather-in-a-jar/CREDITS.md",
+    "examples/weather-in-a-jar/README.md",
+    "examples/weather-in-a-jar/build.py",
+    "examples/weather-in-a-jar/expected.json",
+    "examples/weather-in-a-jar/world/assets.json",
+    "examples/weather-in-a-jar/world/film.py",
+    "examples/weather-in-a-jar/world/mix.py",
+    "examples/weather-in-a-jar/world/mouse.py",
+    "examples/weather-in-a-jar/world/params.json",
+    "examples/weather-in-a-jar/world/samples.json",
+    "examples/weather-in-a-jar/world/shots.py",
+    "examples/weather-in-a-jar/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "weather-in-a-jar",
+   "ops": [
+    "blender.render"
+   ],
+   "path": "examples/weather-in-a-jar/README.md",
+   "stages": [],
+   "summary": "A 25 s photoreal film: a mouse on a hot windowsill wants a drink, and the only water is a storm shut in a jar; it teaches one angle that decides where the rain falls, the way the glass cracks.",
+   "teaches": "One angle decides where the rain falls: a storm as code (a noise volume with a light inside it, rain placed from its underside), a mouse that acts, and every consequence read from the way the crack faces",
+   "title": "Weather in a Jar",
+   "tools": [
+    "python",
+    "tone"
+   ]
+  },
+  {
+   "files": [
+    "examples/the-last-train/CREDITS.md",
+    "examples/the-last-train/README.md",
+    "examples/the-last-train/build.py",
+    "examples/the-last-train/expected.json",
+    "examples/the-last-train/world/assets.json",
+    "examples/the-last-train/world/bake.py",
+    "examples/the-last-train/world/bake.sh",
+    "examples/the-last-train/world/film.py",
+    "examples/the-last-train/world/mix.py",
+    "examples/the-last-train/world/mouse.py",
+    "examples/the-last-train/world/params.json",
+    "examples/the-last-train/world/samples.json",
+    "examples/the-last-train/world/shots.py",
+    "examples/the-last-train/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "the-last-train",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/the-last-train/README.md",
+   "stages": [],
+   "summary": "A 26 s photoreal film: a street rat on a rainy night platform wants the last train, and it brakes in on the wet rails to stop with a door in front of it; it teaches a stop worked out once, where one number for the rail's grip slides the door past the rat.",
+   "teaches": "A stop worked out once: a train braking on a wet rail at what the rail's grip allows decides where its doors stop, when they open and close, and whether a rat that waits at the worn place on the platform edge gets aboard; a night station built in code round pinned public scans, with the rat acted by code",
+   "title": "The Last Train",
+   "tools": [
+    "d3",
+    "python",
+    "tone"
+   ]
+  },
+  {
+   "files": [
+    "examples/courtyard-portal/CREDITS.md",
+    "examples/courtyard-portal/README.md",
+    "examples/courtyard-portal/build.py",
+    "examples/courtyard-portal/expected.json",
+    "examples/courtyard-portal/world/assets.json",
+    "examples/courtyard-portal/world/film.py",
+    "examples/courtyard-portal/world/mix.py",
+    "examples/courtyard-portal/world/params.json",
+    "examples/courtyard-portal/world/samples.json",
+    "examples/courtyard-portal/world/shots.py",
+    "examples/courtyard-portal/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "courtyard-portal",
+   "ops": [
+    "blender.render"
+   ],
+   "path": "examples/courtyard-portal/README.md",
+   "stages": [],
+   "summary": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
+   "teaches": "One number that moves a whole set, and a consequence that is geometry (does the column keep the light off the cat?); a summer garden lit by its own sun behind a winter wall",
+   "title": "A Door Opens in the Courtyard",
+   "tools": [
+    "d3",
+    "python"
+   ]
+  },
+  {
+   "files": [
+    "examples/hover-rally/CREDITS.md",
+    "examples/hover-rally/README.md",
+    "examples/hover-rally/build.py",
+    "examples/hover-rally/expected.json",
+    "examples/hover-rally/world/assets.json",
+    "examples/hover-rally/world/bake.py",
+    "examples/hover-rally/world/bake.sh",
+    "examples/hover-rally/world/film.py",
+    "examples/hover-rally/world/mix.py",
+    "examples/hover-rally/world/params.json",
+    "examples/hover-rally/world/samples.json",
+    "examples/hover-rally/world/shots.py",
+    "examples/hover-rally/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "hover-rally",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/hover-rally/README.md",
+   "stages": [],
+   "summary": "A 26 s photoreal film: two toy hovercraft race up a dune at sundown, and the old one's fan dies halfway; it teaches a game that decides and a film that draws, where one word of the input log moves the craft, the cameras and the sound.",
+   "teaches": "A game decides, the film draws: an integer-only race played from an input log moves two toy hovercraft, the cameras that follow them and the sound of their fans; one word changes all three",
+   "title": "Hover Rally",
+   "tools": [
+    "d3",
+    "python"
+   ]
+  },
+  {
+   "files": [
+    "examples/smoke-and-silk/CREDITS.md",
+    "examples/smoke-and-silk/README.md",
+    "examples/smoke-and-silk/build.py",
+    "examples/smoke-and-silk/expected.json",
+    "examples/smoke-and-silk/world/assets.json",
+    "examples/smoke-and-silk/world/film.py",
+    "examples/smoke-and-silk/world/mix.py",
+    "examples/smoke-and-silk/world/moth.py",
+    "examples/smoke-and-silk/world/params.json",
+    "examples/smoke-and-silk/world/samples.json",
+    "examples/smoke-and-silk/world/shots.py",
+    "examples/smoke-and-silk/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "smoke-and-silk",
+   "ops": [
+    "blender.render",
+    "media.verify",
+    "sandbox.run"
+   ],
+   "path": "examples/smoke-and-silk/README.md",
+   "stages": [],
+   "summary": "A 26.7 s photoreal film: a moth wants a candle flame and a silk curtain reaches it first; it teaches one clock for picture and sound, a forty-times slow motion whose wing sound slows on the same curve.",
+   "teaches": "One clock for picture and sound: a moth's leap slows forty times and back on a speed ramp, its wings' sound slows and falls through the same curve, and the wind keeps its own clock; a photoreal set from pinned public scans, with the moth and the silk made by code",
+   "title": "Smoke and Silk",
+   "tools": [
+    "d3",
+    "python",
+    "tone"
+   ]
+  },
+  {
+   "files": [
+    "examples/chain-reaction/CREDITS.md",
+    "examples/chain-reaction/README.md",
+    "examples/chain-reaction/build.py",
+    "examples/chain-reaction/expected.json",
+    "examples/chain-reaction/world/assets.json",
+    "examples/chain-reaction/world/bake.py",
+    "examples/chain-reaction/world/bake.sh",
+    "examples/chain-reaction/world/film.py",
+    "examples/chain-reaction/world/mix.py",
+    "examples/chain-reaction/world/mouse.py",
+    "examples/chain-reaction/world/params.json",
+    "examples/chain-reaction/world/samples.json",
+    "examples/chain-reaction/world/shots.py",
+    "examples/chain-reaction/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "chain-reaction",
+   "ops": [
+    "blender.render",
+    "media.verify",
+    "sandbox.run"
+   ],
+   "path": "examples/chain-reaction/README.md",
+   "stages": [],
+   "summary": "A 26.8 s photoreal film: a mouse sends a lime into a run of dominoes to spring a cheese trap, and a second mouse finishes the job; it teaches one physics bake as the source of every movement and every knock.",
+   "teaches": "A rigid-body bake as the single source of picture and sound: one run gives every shot's poses and every knock, on a clock each shot runs at its own speed; photoreal acting by code in a kitchen of pinned public scans",
+   "title": "The Chain Reaction",
+   "tools": [
+    "blender",
+    "d3",
+    "ffmpeg",
+    "numpy",
+    "python",
+    "tone"
+   ]
+  },
+  {
+   "files": [
+    "examples/rain/CREDITS.md",
+    "examples/rain/README.md",
+    "examples/rain/build.py",
+    "examples/rain/expected.json",
+    "examples/rain/world/assets.json",
+    "examples/rain/world/film.py",
+    "examples/rain/world/mix.py",
+    "examples/rain/world/params.json",
+    "examples/rain/world/samples.json",
+    "examples/rain/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "rain",
+   "ops": [
+    "blender.render"
+   ],
+   "path": "examples/rain/README.md",
+   "stages": [],
+   "summary": "A 25 s photoreal film: a rubber duck wants rain, the storm carries it to a drain, and two yellow boots land first; it teaches one frame number that decides the ending, with the water and the splash made by code.",
+   "teaches": "One frame number decides the ending: water as code (a gutter height field, rings from every drop, a splash crown torn into ballistic drops), and every consequence read from the frame the boots land",
+   "title": "Rain",
+   "tools": [
+    "d3",
+    "ffmpeg",
+    "numpy",
+    "python",
+    "tone"
+   ]
+  },
+  {
+   "files": [
+    "examples/seed-world/CREDITS.md",
+    "examples/seed-world/README.md",
+    "examples/seed-world/build.py",
+    "examples/seed-world/expected.json",
+    "examples/seed-world/world/assets.json",
+    "examples/seed-world/world/bake.py",
+    "examples/seed-world/world/bake.sh",
+    "examples/seed-world/world/film.py",
+    "examples/seed-world/world/mix.py",
+    "examples/seed-world/world/params.json",
+    "examples/seed-world/world/samples.json",
+    "examples/seed-world/world/shots.py",
+    "examples/seed-world/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "seed-world",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/seed-world/README.md",
+   "stages": [],
+   "summary": "A 26 s photoreal film: a dandelion seed blown towards a puddle after rain, a gust that puts it down in a crack of soil instead, and the plant that grows there; it teaches a flight worked out once, where one number leaves the seed stuck in the water and nothing grows.",
+   "teaches": "A flight worked out once: one dandelion seed carried by a breeze, a warm updraft and one gust, falling at its measured speed, decides where it lands; seeds, clocks and florets on the golden angle, and a plant whose every part is a curve of the day",
+   "title": "A World from a Seed",
+   "tools": [
+    "chirp",
+    "d3",
+    "python"
+   ]
+  },
+  {
+   "files": [
+    "examples/storm-front/CREDITS.md",
+    "examples/storm-front/README.md",
+    "examples/storm-front/build.py",
+    "examples/storm-front/expected.json",
+    "examples/storm-front/world/assets.json",
+    "examples/storm-front/world/bake.py",
+    "examples/storm-front/world/bake.sh",
+    "examples/storm-front/world/film.py",
+    "examples/storm-front/world/mix.py",
+    "examples/storm-front/world/params.json",
+    "examples/storm-front/world/samples.json",
+    "examples/storm-front/world/shots.py",
+    "examples/storm-front/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "storm-front",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/storm-front/README.md",
+   "stages": [],
+   "summary": "A 26 s photoreal film: an old weathercock on a barn has been rusted fast to east for years, and the gust behind a storm front breaks it free; it teaches stick and slip worked out once, where one number for the rust's hold leaves the cock pointing the wrong way.",
+   "teaches": "Stick and slip worked out once: the wind of a storm front, veering and rising with a gust behind it, turns an old weathercock against the rust that has held it for years, and decides the frame it breaks free; a field of grass that leans with the wind where it stands, a barn and a vane built in code round pinned public scans",
+   "title": "Storm Front",
+   "tools": [
+    "d3",
+    "python",
+    "tone"
+   ]
+  },
+  {
+   "files": [
+    "examples/common/README.md",
+    "examples/common/__init__.py",
+    "examples/common/client.py",
+    "examples/common/film/finish.sh",
+    "examples/common/film/kit.py",
+    "examples/common/film/lib.py",
+    "examples/common/film/sampler.py",
+    "examples/common/film/sound.sh",
+    "examples/common/scanfilm.py"
+   ],
+   "kind": "helpers",
+   "name": "common",
+   "ops": [
+    "blender.render",
+    "ffmpeg.run",
+    "media.verify",
+    "sandbox.run",
+    "video.face_replace",
+    "web.capture"
+   ],
+   "path": "examples/common/README.md",
+   "stages": [],
+   "summary": "The helpers every example driver shares, standard library only: the engine client, the scheduler, the report, and readers for PNG, WAV and PDF.",
+   "teaches": "`client.py` holds what every example's `build.py` needs and nothing specific to one tutorial.",
+   "title": "Shared helpers for the example drivers",
+   "tools": [
+    "blender",
+    "chrome-headless-shell",
+    "ffmpeg",
+    "numpy",
+    "python"
+   ]
+  }
+ ],
+ "generator": "docs/index/build_index.py",
+ "kit": {
+  "checks": [
+   {
+    "id": "B01",
+    "named_by": [
+     "render-box-audio",
+     "render-studio",
+     "render-studio-gates",
+     "render-studio-grade-deliver",
+     "render-studio-mix",
+     "render-studio-script"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B02",
+    "named_by": [
+     "render-studio-brief",
+     "render-studio-grade-deliver",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B03",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-brief",
+     "render-studio-grade-deliver",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B04",
+    "named_by": [
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B05",
+    "named_by": [
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B06",
+    "named_by": [
+     "render-studio-mix",
+     "render-studio-voice"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B07",
+    "named_by": [
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B08",
+    "named_by": [
+     "render-studio-mix",
+     "render-studio-voice"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B09",
+    "named_by": [
+     "render-studio-edit",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B10",
+    "named_by": [
+     "render-studio-edit",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B11",
+    "named_by": [
+     "render-box-audio",
+     "render-box-speech",
+     "render-studio-mix",
+     "render-studio-voice"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B12",
+    "named_by": [
+     "render-box-audio",
+     "render-box-speech",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B13",
+    "named_by": [
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B14",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-brief",
+     "render-studio-grade-deliver",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B15",
+    "named_by": [
+     "render-box-timefunc",
+     "render-studio",
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B16",
+    "named_by": [
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B17",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B18",
+    "named_by": [
+     "render-box-audio",
+     "render-studio",
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B19",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-grade-deliver",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B20",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-grade-deliver",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B21",
+    "named_by": [
+     "render-box-speech",
+     "render-studio-mix",
+     "render-studio-voice"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B22",
+    "named_by": [
+     "render-box-speech",
+     "render-studio-mix",
+     "render-studio-voice"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B23",
+    "named_by": [
+     "render-studio-brief",
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "B24",
+    "named_by": [
+     "render-box-audio",
+     "render-studio",
+     "render-studio-gates",
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W01",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-gates",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W02",
+    "named_by": [
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W03",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W04",
+    "named_by": [
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W05",
+    "named_by": [
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W06",
+    "named_by": [
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W07",
+    "named_by": [
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "W08",
+    "named_by": [
+     "render-box-audio",
+     "render-studio-gates",
+     "render-studio-mix"
+    ],
+    "owner": "mix-gate",
+    "path": "studio/mix_gate.py"
+   },
+   {
+    "id": "lint.card",
+    "named_by": [
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-shot-cards"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "lint.budget",
+    "named_by": [
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-shot-cards"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "lint.prompt",
+    "named_by": [
+     "render-box-generators",
+     "render-studio-anchors",
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-shot-cards",
+     "render-studio-storyboard"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "lint.dom",
+    "named_by": [
+     "render-box-timefunc",
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-shot-cards"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "lint.ffmpeg",
+    "named_by": [
+     "render-studio-frames-are-film",
+     "render-studio-gates"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "pixel.ocr",
+    "named_by": [
+     "render-box-generators",
+     "render-box-read-text",
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio-frames-are-film",
+     "render-studio-gates"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "pixel.rectangle",
+    "named_by": [
+     "render-box-generators",
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio-frames-are-film",
+     "render-studio-gates"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "pixel.depth",
+    "named_by": [
+     "render-box-generators",
+     "render-box-glsl",
+     "render-box-vision-measure",
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-previs"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "pixel.static",
+    "named_by": [
+     "render-box-generators",
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio-frames-are-film",
+     "render-studio-gates"
+    ],
+    "owner": "not-slide",
+    "path": "studio/not_slide.py"
+   },
+   {
+    "id": "colour",
+    "named_by": [],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "colour_hue",
+    "named_by": [
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio-lighting",
+     "render-studio-look-dev",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "colour_luma_p2",
+    "named_by": [
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio-lighting",
+     "render-studio-look-dev",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "colour_luma_p98",
+    "named_by": [
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio-lighting",
+     "render-studio-look-dev",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "hue_follow",
+    "named_by": [
+     "render-box-vision-measure",
+     "render-studio-grade-deliver",
+     "render-studio-lighting",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "pose_hands",
+    "named_by": [
+     "render-box-vision-measure",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "pose_jitter",
+    "named_by": [
+     "render-box-vision-measure",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "pose_limbs",
+    "named_by": [
+     "render-box-vision-measure",
+     "render-studio-shots"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "seam",
+    "named_by": [
+     "render-box-vision-measure",
+     "render-studio-assets-matte"
+    ],
+    "owner": "picture",
+    "path": "studio/picture.py"
+   },
+   {
+    "id": "bilabials_close",
+    "named_by": [
+     "render-box-speech",
+     "render-studio-animation"
+    ],
+    "owner": "lipsync",
+    "path": "studio/lipsync.py"
+   },
+   {
+    "id": "mouth_opens",
+    "named_by": [
+     "render-box-speech",
+     "render-studio-animation"
+    ],
+    "owner": "lipsync",
+    "path": "studio/lipsync.py"
+   },
+   {
+    "id": "A01",
+    "named_by": [
+     "render-studio-animation"
+    ],
+    "owner": "render-studio-animation",
+    "path": "skills/render-studio-animation/motion_check.py"
+   },
+   {
+    "id": "A02",
+    "named_by": [
+     "render-studio-animation"
+    ],
+    "owner": "render-studio-animation",
+    "path": "skills/render-studio-animation/motion_check.py"
+   },
+   {
+    "id": "A03",
+    "named_by": [
+     "render-studio-animation"
+    ],
+    "owner": "render-studio-animation",
+    "path": "skills/render-studio-animation/motion_check.py"
+   },
+   {
+    "id": "A04",
+    "named_by": [
+     "render-studio-animation"
+    ],
+    "owner": "render-studio-animation",
+    "path": "skills/render-studio-animation/motion_check.py"
+   },
+   {
+    "id": "A05",
+    "named_by": [
+     "render-studio-animation"
+    ],
+    "owner": "render-studio-animation",
+    "path": "skills/render-studio-animation/motion_check.py"
+   },
+   {
+    "id": "A06",
+    "named_by": [
+     "render-studio-animation"
+    ],
+    "owner": "render-studio-animation",
+    "path": "skills/render-studio-animation/motion_check.py"
+   },
+   {
+    "id": "D01",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D02",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D03",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D04",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D05",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D06",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D07",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D08",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "D09",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/SKILL.md"
+   },
+   {
+    "id": "E01",
+    "named_by": [
+     "render-studio-edit",
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E02",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E03",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E04",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E05",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E06",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E07",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "E08",
+    "named_by": [
+     "render-studio-edit"
+    ],
+    "owner": "render-studio-edit",
+    "path": "skills/render-studio-edit/edit_check.py"
+   },
+   {
+    "id": "G01",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/grade.py"
+   },
+   {
+    "id": "G02",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/grade.py"
+   },
+   {
+    "id": "G03",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/grade.py"
+   },
+   {
+    "id": "G04",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/grade.py"
+   },
+   {
+    "id": "G05",
+    "named_by": [
+     "render-studio-grade-deliver"
+    ],
+    "owner": "render-studio-grade-deliver",
+    "path": "skills/render-studio-grade-deliver/grade.py"
+   },
+   {
+    "id": "M01",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M02",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M03",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M04",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M05",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M06",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M07",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "M08",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "MW01",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "MW02",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "MW03",
+    "named_by": [
+     "render-studio-score-sound"
+    ],
+    "owner": "render-studio-score-sound",
+    "path": "skills/render-studio-score-sound/score_check.py"
+   },
+   {
+    "id": "S01",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S02",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/shot_check.py"
+   },
+   {
+    "id": "S03",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/shot_check.py"
+   },
+   {
+    "id": "S04",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S05",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S06",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S07",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S08",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S09",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/shot_check.py"
+   },
+   {
+    "id": "S10",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S11",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/SKILL.md"
+   },
+   {
+    "id": "S12",
+    "named_by": [
+     "render-studio-shots"
+    ],
+    "owner": "render-studio-shots",
+    "path": "skills/render-studio-shots/shot_check.py"
+   },
+   {
+    "id": "V01",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V02",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V03",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V04",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V05",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V06",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V07",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V08",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   },
+   {
+    "id": "V09",
+    "named_by": [
+     "render-studio-voice"
+    ],
+    "owner": "render-studio-voice",
+    "path": "skills/render-studio-voice/take_check.py"
+   }
+  ],
+  "commands": [
+   {
+    "name": "audio-sheet",
+    "named_by": [
+     "render-box-audio",
+     "render-box-studio",
+     "render-studio",
+     "render-studio-animatic",
+     "render-studio-edit",
+     "render-studio-gates",
+     "render-studio-look-dev",
+     "render-studio-mix",
+     "render-studio-score-sound",
+     "render-studio-shot-cards",
+     "render-studio-storyboard",
+     "render-studio-voice"
+    ],
+    "path": "studio/audio_sheet.py",
+    "summary": "The audio sheet: a film's sound drawn as pictures and written as numbers, so a model that cannot hear can judge it."
+   },
+   {
+    "name": "lipsync",
+    "named_by": [
+     "render-box-speech",
+     "render-studio",
+     "render-studio-animation",
+     "render-studio-gates",
+     "render-studio-shots"
+    ],
+    "path": "studio/lipsync.py",
+    "summary": "Lip sync measured from timings alone: does the mouth open as each word starts, and close on P, B and M?"
+   },
+   {
+    "name": "mix-gate",
+    "named_by": [
+     "render-box-audio",
+     "render-box-studio",
+     "render-studio",
+     "render-studio-gates",
+     "render-studio-grade-deliver",
+     "render-studio-mix",
+     "render-studio-score-sound"
+    ],
+    "path": "studio/mix_gate.py",
+    "summary": "The mix gate: a film's mix measured against fixed numbers, so a model that cannot hear can approve or bounce it."
+   },
+   {
+    "name": "not-slide",
+    "named_by": [
+     "render-box-generators",
+     "render-box-glsl",
+     "render-box-lottie-thorvg",
+     "render-box-manim",
+     "render-box-procedural",
+     "render-box-read-text",
+     "render-box-threejs",
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio",
+     "render-studio-anchors",
+     "render-studio-animatic",
+     "render-studio-animation",
+     "render-studio-assets-matte",
+     "render-studio-edit",
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-grade-deliver",
+     "render-studio-look-dev",
+     "render-studio-previs",
+     "render-studio-shot-cards",
+     "render-studio-shots",
+     "render-studio-storyboard"
+    ],
+    "path": "studio/not_slide.py",
+    "summary": "The not-slide check: a film frame must read as a lit scene with depth, never as a slide, web page or UI."
+   },
+   {
+    "name": "picture",
+    "named_by": [
+     "render-box-glsl",
+     "render-box-lottie-thorvg",
+     "render-box-manim",
+     "render-box-procedural",
+     "render-box-threejs",
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio",
+     "render-studio-anchors",
+     "render-studio-animatic",
+     "render-studio-assets-matte",
+     "render-studio-gates",
+     "render-studio-grade-deliver",
+     "render-studio-lighting",
+     "render-studio-look-dev",
+     "render-studio-script",
+     "render-studio-shot-cards",
+     "render-studio-shots",
+     "render-studio-storyboard"
+    ],
+    "path": "studio/picture.py",
+    "summary": "Picture checks a gate can count on before any model votes: colour per shot, light following the score, matte seams and generated acting."
+   },
+   {
+    "name": "sheets",
+    "named_by": [
+     "render-box-generators",
+     "render-box-glsl",
+     "render-box-lottie-thorvg",
+     "render-box-manim",
+     "render-box-threejs",
+     "render-box-timefunc",
+     "render-box-vision-measure",
+     "render-studio",
+     "render-studio-anchors",
+     "render-studio-animatic",
+     "render-studio-animation",
+     "render-studio-assets-matte",
+     "render-studio-edit",
+     "render-studio-frames-are-film",
+     "render-studio-gates",
+     "render-studio-grade-deliver",
+     "render-studio-lighting",
+     "render-studio-look-dev",
+     "render-studio-previs",
+     "render-studio-shot-cards",
+     "render-studio-shots",
+     "render-studio-storyboard"
+    ],
+    "path": "studio/sheets.py",
+    "summary": "Evidence sheets: a film's frames laid out as pictures a model can judge, each with a JSON sidecar it can cite."
+   }
+  ],
+  "guide": "docs/agents.md"
+ },
+ "layout": "Paths are relative to the engine folder. In the public repository docs/, skills/, examples/ and the top-level guides sit at its top and every other path is under render/.",
+ "llms_txt": "docs/index/llms.txt",
+ "ml": [
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "From an approved face plate. A still plate cannot move its mouth or eyes, and past 45 degrees of head turn only part of the face is replaced. In one dark shot the result did not match its donor by video.face_match (-0.11).",
+   "ops": [
+    "video.face_replace"
+   ],
+   "skill": "render-box-identity",
+   "state": "has run",
+   "want": "put a consented face on a shot"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Same words, timing and number of samples. The model works below 11 kHz.",
+   "ops": [
+    "audio.voice_convert"
+   ],
+   "skill": "render-box-identity",
+   "state": "has run",
+   "want": "give a take a consented voice"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Steady noise, hum and room tone.",
+   "ops": [
+    "audio.clean"
+   ],
+   "skill": "render-box-identity",
+   "state": "has run",
+   "want": "clean a noisy line, same length"
+  },
+  {
+   "examples": [],
+   "needs": "CPU, amd64 only",
+   "note": "Rhubarb's mouth cues. No finished film uses them yet.",
+   "ops": [],
+   "skill": "render-box-speech",
+   "state": "has run",
+   "want": "time the mouth shapes of a drawn or 3D character"
+  },
+  {
+   "examples": [],
+   "needs": "GPU",
+   "note": "Hosted service, 1 Dec 2026: 81 frames of 720p in 65 s; before the encode nothing outside the lower face changed, and the mouth followed the line at 0.62 (-0.03 before), one frame early, on an invented face that was lit and front on. On a dark face in three-quarter view a spoken line gave 0.73 at no lag, where its own mouth already scored 0.79 three frames early, and its teeth were soft. A whispered line gave 0.26 on the lit face and 0.32 on the dark one: the whisper measured low, not the face. Not judged by a person yet.",
+   "ops": [
+    "video.lip_sync"
+   ],
+   "skill": "render-box-identity",
+   "state": "has run",
+   "want": "make a filmed face say a new line (lip sync)"
+  },
+  {
+   "examples": [],
+   "needs": "CPU, GPU",
+   "note": "Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in 92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from run to run. Not listened to by a person yet.",
+   "ops": [
+    "audio.speak"
+   ],
+   "skill": "render-studio-voice",
+   "state": "has run",
+   "want": "perform a line to a direction (voice acting)"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own can be rendered again under other lamps.",
+   "ops": [
+    "video.relight"
+   ],
+   "skill": "render-studio-lighting",
+   "state": "has run",
+   "want": "relight filmed footage"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Hosted service, 1 Dec 2026: 4 s of 720p in 19 s. Colour only. The result's mean is held to the share of the way that strength asks for: a dark shot of lightness 27.4 came out at 22.2 for a reference of 22.9 at strength 1, where the first image's model alone went to 17.8, darker than both. Check skin.",
+   "ops": [
+    "video.grade_match"
+   ],
+   "skill": "render-studio-grade-deliver",
+   "state": "has run",
+   "want": "grade from a reference picture with a learned model"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Captions come too.",
+   "ops": [
+    "audio.transcribe"
+   ],
+   "skill": "render-box-speech",
+   "state": "has run",
+   "want": "speech to text with word times"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "One picture.",
+   "ops": [
+    "image.detect",
+    "image.segment"
+   ],
+   "skill": "render-box-detect-track-depth",
+   "state": "has run",
+   "want": "find things by words and cut them out"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "A matte and a cut-out for each thing. A person half hidden in the dark came back from a label as the head and a strip of coat, and from a box round all of him, or a point on each part that shows, as the head and the coat.",
+   "ops": [
+    "video.segment"
+   ],
+   "skill": "render-box-detect-track-depth",
+   "state": "has run",
+   "want": "follow things through a clip"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Four models.",
+   "ops": [
+    "image.remove_background"
+   ],
+   "skill": "render-box-cutout-inpaint",
+   "state": "has run",
+   "want": "remove a background"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "One picture. Hosted service, 1 Dec 2026: a seated figure removed from a 720p frame in 15 s, every pixel outside the mask, grown by four, unchanged. The fill is invented.",
+   "ops": [
+    "image.inpaint"
+   ],
+   "skill": "render-box-cutout-inpaint",
+   "state": "has run",
+   "want": "remove a thing and fill the hole"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Hosted service, 1 Dec 2026: two shots, 24 frames of 720p each, in 25 s and 28 s. Relative depth, never metres.",
+   "ops": [
+    "video.depth"
+   ],
+   "skill": "render-box-detect-track-depth",
+   "state": "has run",
+   "want": "depth of a clip"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Checked on synthetic frames.",
+   "ops": [],
+   "skill": "render-box-detect-track-depth",
+   "state": "has run",
+   "want": "pose and hands"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "A frame, a sign or a whole page.",
+   "ops": [],
+   "skill": "render-box-read-text",
+   "state": "has run",
+   "want": "read the text in a picture"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Hosted service, 1 Dec 2026: a clip against its own invented person 0.96, against two other invented people -0.13 and -0.01 (the same person is 0.363 and above). A measure, never proof of who someone is; no two real consented faces have been compared.",
+   "ops": [
+    "video.face_match"
+   ],
+   "skill": "render-box-vision-measure",
+   "state": "has run",
+   "want": "check two faces are the same person"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "Hosted service, 1 Dec 2026: one invented voice in two moods 0.52, different voices 0.11 and 0.06 (the same speaker is 0.25 and above); in the image's own test a converted voice against its target 0.47. No two real consented voices have been compared.",
+   "ops": [
+    "audio.speaker_match"
+   ],
+   "skill": "render-box-speech-recognition-detail",
+   "state": "has run",
+   "want": "check two takes are the same speaker"
+  },
+  {
+   "examples": [],
+   "needs": "GPU",
+   "note": "Hosted service, 1 Dec 2026: two shots, 25 frames of 720p to 1080p each, in 174 s and 171 s. Detail is invented: never evidence of what a camera saw.",
+   "ops": [
+    "video.upscale"
+   ],
+   "skill": "render-studio-grade-deliver",
+   "state": "has run",
+   "want": "upscale a clip"
+  },
+  {
+   "examples": [],
+   "needs": "GPU",
+   "note": "Hosted service, 1 Dec 2026: two shots, 48 frames at 24 a second to 95 at 48, in 38 s and 40 s. Cut at shot changes first.",
+   "ops": [
+    "video.interpolate"
+   ],
+   "skill": "render-studio-grade-deliver",
+   "state": "has run",
+   "want": "make a clip's motion smoother"
+  },
+  {
+   "examples": [],
+   "needs": "GPU",
+   "note": "No model and no operation: video.relight adds a light and cannot take the old one away.",
+   "ops": [],
+   "skill": null,
+   "state": "not run yet",
+   "want": "replace the light of filmed footage"
+  },
+  {
+   "examples": [],
+   "needs": "GPU",
+   "note": "No model and no operation: video.face_replace's plate cannot move its mouth or eyes.",
+   "ops": [],
+   "skill": "render-box-identity",
+   "state": "not run yet",
+   "want": "put a consented face on a speaking close-up"
+  }
+ ],
+ "ops": [
+  {
+   "examples": [
+    "common"
+   ],
+   "family": "web.capture",
+   "name": "web.capture",
+   "params": [
+    "fps",
+    "seconds"
+   ],
+   "skills": [
+    "render-box-3d-assets",
+    "render-box-game-engines-physics",
+    "render-box-lottie-thorvg",
+    "render-box-pages",
+    "render-box-threejs",
+    "render-box-timefunc",
+    "render-box-web-motion-libraries",
+    "render-studio",
+    "render-studio-animation",
+    "render-studio-brief",
+    "render-studio-shots"
+   ],
+   "summary": "Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as...",
+   "version": 3
+  },
+  {
+   "examples": [],
+   "family": "web.snapshot",
+   "name": "web.snapshot",
+   "params": [
+    "at"
+   ],
+   "skills": [
+    "render-box-game-engines-physics",
+    "render-box-pages",
+    "render-box-threejs",
+    "render-box-timefunc",
+    "render-box-web-motion-libraries"
+   ],
+   "summary": "One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image with the same page and vendor/ libraries as web.capture.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "web.pdf",
+   "name": "web.pdf",
+   "params": [
+    "page"
+   ],
+   "skills": [
+    "render-box-pages"
+   ],
+   "summary": "Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to out/page.pdf with the image's Chrome, with the report print settings: no header or footer, 15 s of virtual time for scripts and fonts to settle; page size and...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "glsl.render",
+   "name": "glsl.render",
+   "params": [
+    "fps",
+    "height",
+    "seconds",
+    "shader",
+    "still",
+    "width"
+   ],
+   "skills": [
+    "render-box-glsl",
+    "render-box-procedural"
+   ],
+   "summary": "A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution).",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "lottie.render",
+   "name": "lottie.render",
+   "params": [
+    "animation",
+    "fps",
+    "height",
+    "still_frame",
+    "width"
+   ],
+   "skills": [
+    "render-box-lottie-thorvg"
+   ],
+   "summary": "A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to out/lottie.mp4 at the file's own size, frame rate and length unless set; still_frame writes out/frame.png instead.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "manim.render",
+   "name": "manim.render",
+   "params": [
+    "format",
+    "fps",
+    "quality",
+    "scene",
+    "script",
+    "transparent"
+   ],
+   "skills": [
+    "render-box-manim"
+   ],
+   "summary": "Manim Community: renders one Scene class of a Python script to out/<scene>.<format>. Quality l 480p15, m 720p30, h 1080p60 (default), p 1440p60, k 2160p60.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "mermaid.render",
+   "name": "mermaid.render",
+   "params": [
+    "background",
+    "diagram",
+    "format",
+    "scale",
+    "theme",
+    "width"
+   ],
+   "skills": [
+    "render-box-documents-diagrams"
+   ],
+   "summary": "A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "graphviz.render",
+   "name": "graphviz.render",
+   "params": [
+    "dpi",
+    "format",
+    "graph",
+    "layout"
+   ],
+   "skills": [
+    "render-box-documents-diagrams"
+   ],
+   "summary": "A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "typst.compile",
+   "name": "typst.compile",
+   "params": [
+    "document",
+    "format",
+    "ppi"
+   ],
+   "skills": [
+    "render-box-documents-diagrams",
+    "render-box-read-text"
+   ],
+   "summary": "A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages).",
+   "version": 1
+  },
+  {
+   "examples": [
+    "one-day-of-tides",
+    "the-last-train",
+    "hover-rally",
+    "smoke-and-silk",
+    "chain-reaction",
+    "seed-world",
+    "storm-front",
+    "common"
+   ],
+   "family": "sandbox.run",
+   "name": "sandbox.run",
+   "params": [
+    "argv",
+    "entry",
+    "outputs",
+    "paths",
+    "runtime"
+   ],
+   "skills": [
+    "render-box-3d-assets",
+    "render-box-audio",
+    "render-box-cutout-inpaint",
+    "render-box-detect-track-depth",
+    "render-box-documents-diagrams",
+    "render-box-game-engines-physics",
+    "render-box-glsl",
+    "render-box-image-convert-vector",
+    "render-box-join-subtitles-package",
+    "render-box-lottie-thorvg",
+    "render-box-manim",
+    "render-box-procedural",
+    "render-box-read-text",
+    "render-box-sound-synthesis",
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-box-studio",
+    "render-box-threejs",
+    "render-box-timefunc",
+    "render-box-vision-measure",
+    "render-box-web-motion-libraries",
+    "render-studio",
+    "render-studio-anchors",
+    "render-studio-animatic",
+    "render-studio-animation",
+    "render-studio-assets-matte",
+    "render-studio-brief",
+    "render-studio-edit",
+    "render-studio-frames-are-film",
+    "render-studio-gates",
+    "render-studio-grade-deliver",
+    "render-studio-lighting",
+    "render-studio-look-dev",
+    "render-studio-mix",
+    "render-studio-premise",
+    "render-studio-previs",
+    "render-studio-score-sound",
+    "render-studio-script",
+    "render-studio-shot-cards",
+    "render-studio-shots",
+    "render-studio-story-bible",
+    "render-studio-storyboard",
+    "render-studio-voice"
+   ],
+   "summary": "Runs your own script over the call's inputs: runtime python (numpy, Pillow, matplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "blender",
+   "name": "blender.preview",
+   "params": [
+    "blend",
+    "frame_end",
+    "frame_start",
+    "samples",
+    "script"
+   ],
+   "skills": [
+    "render-box-blender",
+    "render-box-manim",
+    "render-box-procedural",
+    "render-studio",
+    "render-studio-animation",
+    "render-studio-assets-matte",
+    "render-studio-look-dev",
+    "render-studio-previs",
+    "render-studio-shots"
+   ],
+   "summary": "Blender Cycles (on a GPU where the machine has one: the hosted engine asks for an NVIDIA L4 and falls back to 16 vCPU), at most 16 samples, one out/frame_NNNN.png a frame: a scene from a .blend input, from a Python script run on...",
+   "version": 2
+  },
+  {
+   "examples": [
+    "the-iris",
+    "one-day-of-tides",
+    "weather-in-a-jar",
+    "the-last-train",
+    "courtyard-portal",
+    "hover-rally",
+    "smoke-and-silk",
+    "chain-reaction",
+    "rain",
+    "seed-world",
+    "storm-front",
+    "common"
+   ],
+   "family": "blender.render",
+   "name": "blender.render",
+   "params": [
+    "blend",
+    "denoise",
+    "format",
+    "frame_end",
+    "frame_start",
+    "resolution_percentage",
+    "resolution_x",
+    "resolution_y",
+    "samples",
+    "script"
+   ],
+   "skills": [
+    "render-box-blender",
+    "render-box-manim",
+    "render-box-procedural",
+    "render-studio",
+    "render-studio-lighting",
+    "render-studio-look-dev",
+    "render-studio-shot-cards",
+    "render-studio-shots"
+   ],
+   "summary": "Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you...",
+   "version": 3
+  },
+  {
+   "examples": [
+    "common"
+   ],
+   "family": "ffmpeg",
+   "name": "ffmpeg.run",
+   "params": [
+    "args"
+   ],
+   "skills": [
+    "render-box",
+    "render-box-audio",
+    "render-box-blender",
+    "render-box-generators",
+    "render-box-glsl",
+    "render-box-join-subtitles-package",
+    "render-box-lottie-thorvg",
+    "render-box-manim",
+    "render-box-studio",
+    "render-box-timefunc",
+    "render-studio-edit",
+    "render-studio-frames-are-film",
+    "render-studio-grade-deliver",
+    "render-studio-mix",
+    "render-studio-previs",
+    "render-studio-score-sound",
+    "render-studio-shots",
+    "render-studio-voice"
+   ],
+   "summary": "Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL encoder or filter); inputs are the call's, outputs go under out/. Prefer media.transcode, video.frames or audio.process.",
+   "version": 2
+  },
+  {
+   "examples": [],
+   "family": "media.transcode",
+   "name": "media.transcode",
+   "params": [
+    "audio",
+    "audio_bitrate_k",
+    "audio_channels",
+    "audio_rate",
+    "container",
+    "crf",
+    "duration",
+    "fps",
+    "height",
+    "input",
+    "speed",
+    "start",
+    "video",
+    "video_bitrate_k",
+    "width"
+   ],
+   "skills": [
+    "render-box",
+    "render-box-blender",
+    "render-box-generators",
+    "render-box-join-subtitles-package",
+    "render-studio-brief",
+    "render-studio-grade-deliver",
+    "render-studio-previs"
+   ],
+   "summary": "Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, ProRes or GIF, each where the image has its encoder; AAC, Opus, MP3, FLAC, PCM, Vorbis; optional scale (width or height, aspect kept), fps, CRF, speed,...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.frames",
+   "name": "video.frames",
+   "params": [
+    "columns",
+    "count",
+    "duration",
+    "every_s",
+    "format",
+    "sheet",
+    "start",
+    "times",
+    "video",
+    "width"
+   ],
+   "skills": [
+    "render-box-manim",
+    "render-box-read-text",
+    "render-box-timefunc",
+    "render-box-vision-measure",
+    "render-studio-animatic",
+    "render-studio-edit",
+    "render-studio-frames-are-film",
+    "render-studio-grade-deliver",
+    "render-studio-shots"
+   ],
+   "summary": "Samples frames from a video: every_s seconds, count frames spread evenly, or one frame at each second in times, in the order given (at most 120), as out/frame_NNNN.<png|jpeg>, optionally scaled to width; sheet adds out/sheet.<format>, a...",
+   "version": 2
+  },
+  {
+   "examples": [],
+   "family": "audio.process",
+   "name": "audio.process",
+   "params": [
+    "audio",
+    "bit_depth",
+    "bitrate_k",
+    "channels",
+    "duration",
+    "format",
+    "loudness",
+    "sample_rate",
+    "start"
+   ],
+   "skills": [
+    "render-box-audio",
+    "render-box-sound-synthesis",
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-studio-mix"
+   ],
+   "summary": "Audio from any audio or video input: resample (SoX resampler), channels, trim (start, duration), EBU R128 loudness to a LUFS target, bit depth, format.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "media.probe",
+   "name": "media.probe",
+   "params": [
+    "files"
+   ],
+   "skills": [
+    "render-box-audio",
+    "render-box-cutout-inpaint",
+    "render-box-documents-diagrams",
+    "render-box-generators",
+    "render-box-image-convert-vector",
+    "render-box-join-subtitles-package",
+    "render-studio-grade-deliver",
+    "render-studio-previs",
+    "render-studio-script",
+    "render-studio-shots"
+   ],
+   "summary": "ffprobe's JSON of each input named in files (format, streams, chapters: duration, codecs, sizes, frame rates, rotation) in out/probe.json, keyed by input name.",
+   "version": 1
+  },
+  {
+   "examples": [
+    "smoke-and-silk",
+    "chain-reaction",
+    "common"
+   ],
+   "family": "media.verify",
+   "name": "media.verify",
+   "params": [
+    "audio",
+    "container",
+    "duration_s",
+    "duration_tolerance_s",
+    "file",
+    "fps",
+    "height",
+    "video_codec",
+    "width"
+   ],
+   "skills": [
+    "render-box-join-subtitles-package",
+    "render-studio-grade-deliver",
+    "render-studio-shots"
+   ],
+   "summary": "Verifies one produced file as a viewer would: ffprobe, a full decode of every video and audio stream, one decoded picture at the start, middle and end, the file's sha256 and size.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "media.join",
+   "name": "media.join",
+   "params": [
+    "container",
+    "fps",
+    "height",
+    "parts",
+    "reencode",
+    "width"
+   ],
+   "skills": [
+    "render-box-join-subtitles-package"
+   ],
+   "summary": "Joins 2 to 64 inputs in order into out/join.<container> (default mp4).",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "audio.transcribe",
+   "name": "audio.transcribe",
+   "params": [
+    "audio",
+    "language"
+   ],
+   "skills": [
+    "render-box-audio",
+    "render-box-join-subtitles-package",
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-studio-edit",
+    "render-studio-mix",
+    "render-studio-script",
+    "render-studio-shots",
+    "render-studio-voice"
+   ],
+   "summary": "Speech to text with whisper.cpp (the small multilingual model) from any audio or video input: out/transcript.json (language, text, and every word with its start, end and probability), and captions as out/transcript.srt, .vtt and .ass.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "media.evidence",
+   "name": "media.evidence",
+   "params": [
+    "audio_window_samples",
+    "dense",
+    "end",
+    "max_seconds",
+    "mode",
+    "source",
+    "start"
+   ],
+   "skills": [
+    "render-box-audio"
+   ],
+   "summary": "Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "media.concat",
+   "name": "media.concat",
+   "params": [
+    "clips",
+    "crf",
+    "fps",
+    "height",
+    "width"
+   ],
+   "skills": [
+    "render-studio-animatic",
+    "render-studio-frames-are-film"
+   ],
+   "summary": "Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, out_s} (seconds; out_s absent runs to the clip's end), scaled only down and padded with black to width x height (default 1080x1920, even), optional fps, its...",
+   "version": 2
+  },
+  {
+   "examples": [],
+   "family": "image.convert",
+   "name": "image.convert",
+   "params": [
+    "blur_sigma",
+    "fit",
+    "format",
+    "height",
+    "image",
+    "quality",
+    "width"
+   ],
+   "skills": [
+    "render-box-image-convert-vector"
+   ],
+   "summary": "Converts and resamples one image with libvips: format, a width and/or height box with fit contain (default, inside the box), cover (fills it, cropped to the most interesting part) or fill (stretched), quality, and blur_sigma, a Gaussian...",
+   "version": 2
+  },
+  {
+   "examples": [],
+   "family": "svg.trace",
+   "name": "svg.trace",
+   "params": [
+    "color_precision",
+    "colormode",
+    "corner_threshold",
+    "filter_speckle",
+    "image",
+    "layer_difference",
+    "length_threshold",
+    "mode",
+    "path_precision",
+    "splice_threshold"
+   ],
+   "skills": [
+    "render-box-image-convert-vector"
+   ],
+   "summary": "Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "svg.render",
+   "name": "svg.render",
+   "params": [
+    "format",
+    "height",
+    "svg",
+    "width",
+    "zoom"
+   ],
+   "skills": [
+    "render-box-documents-diagrams",
+    "render-box-image-convert-vector"
+   ],
+   "summary": "Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "image.cutout",
+   "name": "image.cutout",
+   "params": [
+    "feather",
+    "image",
+    "invert",
+    "mask"
+   ],
+   "skills": [
+    "render-box-cutout-inpaint"
+   ],
+   "summary": "A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by a blur radius in pixels, to out/cutout.png.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "image.remove_background",
+   "name": "image.remove_background",
+   "params": [
+    "alpha_matting",
+    "image",
+    "model"
+   ],
+   "skills": [
+    "render-box-cutout-inpaint",
+    "render-studio-assets-matte",
+    "render-studio-look-dev"
+   ],
+   "summary": "Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net or U2-Net.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "image.detect",
+   "name": "image.detect",
+   "params": [
+    "box_threshold",
+    "image",
+    "labels",
+    "text_threshold"
+   ],
+   "skills": [
+    "render-box-detect-track-depth",
+    "render-box-vision-measure",
+    "render-studio-look-dev",
+    "render-studio-storyboard"
+   ],
+   "summary": "Text-prompted object detection with Grounding DINO tiny: labels are short phrases (\"a red car\"); writes out/detections.json (boxes in pixels, scores, labels) and out/annotated.png.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "image.segment",
+   "name": "image.segment",
+   "params": [
+    "box_threshold",
+    "image",
+    "labels",
+    "max_objects",
+    "prompts",
+    "text_threshold"
+   ],
+   "skills": [
+    "render-box-cutout-inpaint",
+    "render-box-detect-track-depth",
+    "render-studio-assets-matte"
+   ],
+   "summary": "Object segmentation and separation with SAM 2.1 small: prompt by labels (Grounding DINO finds the boxes) or by a prompts JSON input ({\"objects\": [{\"box\": [x1,y1,x2,y2]} or {\"points\": [[x,y]], \"point_labels\": [1]}]}, or a box and points...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.segment",
+   "name": "video.segment",
+   "params": [
+    "box_threshold",
+    "frame",
+    "labels",
+    "max_frames",
+    "max_objects",
+    "prompts",
+    "text_threshold",
+    "video"
+   ],
+   "skills": [
+    "render-box-detect-track-depth",
+    "render-box-identity",
+    "render-box-vision-measure"
+   ],
+   "summary": "Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) by labels or a prompts JSON as image.segment (a label can bring back only the head of someone half hidden, where a box round all of them, or a point on each...",
+   "version": 1
+  },
+  {
+   "examples": [
+    "common"
+   ],
+   "family": "video.face_replace",
+   "name": "video.face_replace",
+   "params": [
+    "colour_strength",
+    "crf",
+    "donor",
+    "edited_matte",
+    "erode",
+    "feather",
+    "lossless",
+    "matte_floor",
+    "max_faces",
+    "max_frames",
+    "max_gap_s",
+    "max_side",
+    "occlusion",
+    "occlusion_feather_px",
+    "occlusion_grow_px",
+    "replacement",
+    "smooth",
+    "start",
+    "tile_px",
+    "track",
+    "video"
+   ],
+   "skills": [
+    "render-box",
+    "render-box-identity"
+   ],
+   "summary": "Replaces one person's face in one shot with an approved donor plate, on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "audio.voice_convert",
+   "name": "audio.voice_convert",
+   "params": [
+    "seed",
+    "source",
+    "target",
+    "tau"
+   ],
+   "skills": [
+    "render-box",
+    "render-box-identity",
+    "render-box-speech"
+   ],
+   "summary": "Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's tone colour converter, on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "audio.clean",
+   "name": "audio.clean",
+   "params": [
+    "atten_limit_db",
+    "audio",
+    "bit_depth",
+    "highpass_hz",
+    "max_lag_s",
+    "method",
+    "postfilter",
+    "reduction_db",
+    "tail_pad_s"
+   ],
+   "skills": [
+    "render-box",
+    "render-box-identity",
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-studio-mix"
+   ],
+   "summary": "Takes steady noise, hum and room tone out of a speech recording and gives back a take with the same length, sample rate and channel count, with the same number of samples, so it lines up with the original: out/cleaned.wav has the...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.face_match",
+   "name": "video.face_match",
+   "params": [
+    "every_s",
+    "max_stills",
+    "reference",
+    "subject"
+   ],
+   "skills": [
+    "render-box-identity",
+    "render-studio-shots"
+   ],
+   "summary": "Measures whether a clip or picture (subject) shows the face of a reference clip or picture: YuNet (MIT) and SFace (Apache-2.0), on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "audio.speaker_match",
+   "name": "audio.speaker_match",
+   "params": [
+    "reference",
+    "subject"
+   ],
+   "skills": [
+    "render-box-identity",
+    "render-box-speech",
+    "render-studio-voice"
+   ],
+   "summary": "Measures whether a recording (subject) sounds like the speaker of a reference: SpeechBrain's ECAPA-TDNN (Apache-2.0), on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.depth",
+   "name": "video.depth",
+   "params": [
+    "max_frames",
+    "side",
+    "video"
+   ],
+   "skills": [
+    "render-box-detect-track-depth"
+   ],
+   "summary": "Estimates relative depth for each frame of a clip with Video Depth Anything Small (Apache-2.0), steady over time, on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "image.inpaint",
+   "name": "image.inpaint",
+   "params": [
+    "grow",
+    "image",
+    "mask"
+   ],
+   "skills": [
+    "render-box-cutout-inpaint"
+   ],
+   "summary": "Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.0), on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "audio.speak",
+   "name": "audio.speak",
+   "params": [
+    "language",
+    "script",
+    "seed",
+    "takes"
+   ],
+   "skills": [
+    "render-box-speech",
+    "render-studio-animatic",
+    "render-studio-script",
+    "render-studio-voice"
+   ],
+   "summary": "Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a GPU machine when one is free and on CPU otherwise.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.lip_sync",
+   "name": "video.lip_sync",
+   "params": [
+    "audio",
+    "max_frames",
+    "trim",
+    "video"
+   ],
+   "skills": [
+    "render-box-identity"
+   ],
+   "summary": "Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine when one is free and on CPU otherwise.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.grade_match",
+   "name": "video.grade_match",
+   "params": [
+    "reference",
+    "strength",
+    "video"
+   ],
+   "skills": [
+    "render-studio-grade-deliver"
+   ],
+   "summary": "Grades a clip or a picture to a reference picture or clip with a learned colour model (ModFlows, MIT), on CPU, and gives the grade back as a LUT so it stays editable.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.relight",
+   "name": "video.relight",
+   "params": [
+    "ambient",
+    "azimuth",
+    "blue",
+    "elevation",
+    "green",
+    "kelvin",
+    "key",
+    "max_frames",
+    "red",
+    "video"
+   ],
+   "skills": [
+    "render-studio-lighting"
+   ],
+   "summary": "Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on CPU.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.interpolate",
+   "name": "video.interpolate",
+   "params": [
+    "factor",
+    "max_frames",
+    "video"
+   ],
+   "skills": [
+    "render-studio-grade-deliver"
+   ],
+   "summary": "Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "video.upscale",
+   "name": "video.upscale",
+   "params": [
+    "height",
+    "max_frames",
+    "seed",
+    "video"
+   ],
+   "skills": [
+    "render-studio-grade-deliver"
+   ],
+   "summary": "Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only: the call waits in line until one is free.",
+   "version": 1
+  }
+ ],
+ "routes": [
+  {
+   "how": "Cycles on CPU, `blender.render` (clay at 16 samples or fewer with `blender.preview`)",
+   "needs": "previs, lighting pass",
+   "route": "A",
+   "use_for": "macro, props, the camera move that must match previs"
+  },
+  {
+   "how": "MiniMax H3 with reference images, a reference video and, for lip-synced takes, reference audio (outside the image)",
+   "needs": "anchors, voice take",
+   "route": "B",
+   "use_for": "lip-synced takes, time-lapse"
+  },
+  {
+   "how": "Gemini Omni from a first and a last frame (outside the image)",
+   "needs": "anchors",
+   "route": "C",
+   "use_for": "wides, hands, back views of people"
+  },
+  {
+   "how": "An in-engine element over a generated plate, with a depth matte",
+   "needs": "anchors, previs, matte",
+   "route": "E",
+   "use_for": "an in-engine character or light in a generated room"
+  },
+  {
+   "how": "HyperFrames, or ThorVG cut-out",
+   "needs": "rig, pose list",
+   "route": "2D",
+   "use_for": "the 2D variant"
+  }
+ ],
+ "schema": "render.index.v1",
+ "skills": [
+  {
+   "checks": [],
+   "description": "Render video, images, 3D, documents and diagrams with Render Box (MCP at /render/mcp, REST under /render) with ops_list, call_start, call_wait and call_get. Use for Blender, FFmpeg, HyperFrames page capture, Typst, Manim, Mermaid, Graphviz, SVG and image work, segmentation, dialogue clean-up, and consented face or voice replacement on files you send.",
+   "files": [
+    "skills/render-box/SKILL.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box",
+   "ops": [
+    "audio.clean",
+    "audio.voice_convert",
+    "ffmpeg.run",
+    "media.transcode",
+    "video.face_replace"
+   ],
+   "path": "skills/render-box/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "ffmpeg",
+    "graphviz",
+    "hyperframes",
+    "manim",
+    "mermaid-cli",
+    "typst"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE with mvs-texturing for models built from photos). Load it when a person gives you an OBJ, glTF, GLB or USD file to convert, make smaller or check, or asks for a model made from photographs.",
+   "files": [
+    "skills/render-box-3d-assets/SKILL.md",
+    "skills/render-box-3d-assets/SOURCES.md",
+    "skills/render-box-3d-assets/lessons.md",
+    "skills/render-box-3d-assets/recipe.sh"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-3d-assets",
+   "ops": [
+    "sandbox.run",
+    "web.capture"
+   ],
+   "path": "skills/render-box-3d-assets/SKILL.md",
+   "stages": [],
+   "tools": [
+    "assimp",
+    "blender",
+    "draco3dgltf",
+    "gltf-transform",
+    "gltf-validator",
+    "gltfpack",
+    "kiln",
+    "libtbb12",
+    "meshoptimizer",
+    "mve",
+    "mvs-texturing",
+    "numpy",
+    "three",
+    "trimesh",
+    "usd-core"
+   ]
+  },
+  {
+   "checks": [
+    "B01",
+    "B03",
+    "B11",
+    "B12",
+    "B14",
+    "B17",
+    "B18",
+    "B19",
+    "B20",
+    "B24",
+    "W01",
+    "W03",
+    "W08"
+   ],
+   "description": "Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with FFmpeg, the audio sheet and the mix gate). Load it before you write a music cue, render or mix a stem, or claim anything about how a film sounds.",
+   "files": [
+    "skills/render-box-audio/SKILL.md",
+    "skills/render-box-audio/SOURCES.md",
+    "skills/render-box-audio/audio-sheet-spec.json",
+    "skills/render-box-audio/cue-sheet.json",
+    "skills/render-box-audio/lessons.md",
+    "skills/render-box-audio/mix-spec.json",
+    "skills/render-box-audio/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "audio-sheet",
+    "mix-gate"
+   ],
+   "name": "render-box-audio",
+   "ops": [
+    "audio.process",
+    "audio.transcribe",
+    "ffmpeg.run",
+    "media.evidence",
+    "media.probe",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-audio/SKILL.md",
+   "stages": [],
+   "tools": [
+    "beat-this",
+    "beat_this-final0",
+    "beat_this-small0",
+    "ffmpeg",
+    "fluidsynth",
+    "librosa",
+    "mido",
+    "musescore-general-soundfont",
+    "numpy",
+    "opentimelineio",
+    "pyloudnorm",
+    "tone"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Use when a task needs a .blend file or a Blender Python script turned into images or an animation.",
+   "files": [
+    "skills/render-box-blender/SKILL.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-blender",
+   "ops": [
+    "blender.preview",
+    "blender.render",
+    "ffmpeg.run",
+    "media.transcode"
+   ],
+   "path": "skills/render-box-blender/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Cut a subject out of a picture with image.cutout from a mask (made by image.remove_background or image.segment), and fill a masked hole with the lama-fp32 inpainting model in sandbox.run on Render Box. Load it before you need transparent cut-outs, clean plates with an object removed, or alpha you can measure.",
+   "files": [
+    "skills/render-box-cutout-inpaint/SKILL.md",
+    "skills/render-box-cutout-inpaint/SOURCES.md",
+    "skills/render-box-cutout-inpaint/lessons.md",
+    "skills/render-box-cutout-inpaint/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-cutout-inpaint",
+   "ops": [
+    "image.cutout",
+    "image.inpaint",
+    "image.remove_background",
+    "image.segment",
+    "media.probe",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-cutout-inpaint/SKILL.md",
+   "stages": [],
+   "tools": [
+    "birefnet-general",
+    "birefnet-general-lite",
+    "lama-fp32",
+    "numpy",
+    "onnxruntime",
+    "pillow",
+    "rembg-isnet-general-use",
+    "rembg-u2net",
+    "sam2.1-hiera-small"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Find objects, follow one through a clip and measure relative depth on Render Box with sandbox.run (RF-DETR Small and Seg Small, the VitTrack tracker in OpenCV, Video Depth Anything Small, supervision). Load it when a person asks for boxes or masks of everyday objects, a tracked point on a moving subject, or a depth map of footage, after render-box-vision-measure and before you trust any of the three.",
+   "files": [
+    "skills/render-box-detect-track-depth/SKILL.md",
+    "skills/render-box-detect-track-depth/SOURCES.md",
+    "skills/render-box-detect-track-depth/detect.py",
+    "skills/render-box-detect-track-depth/lessons.md",
+    "skills/render-box-detect-track-depth/recipe.sh"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-detect-track-depth",
+   "ops": [
+    "image.detect",
+    "image.segment",
+    "sandbox.run",
+    "video.depth",
+    "video.segment"
+   ],
+   "path": "skills/render-box-detect-track-depth/SKILL.md",
+   "stages": [],
+   "tools": [
+    "av",
+    "depth-anything-v2-small",
+    "ffmpeg",
+    "grounding-dino-tiny",
+    "opencv-contrib-python",
+    "opencv-python-headless",
+    "rf-detr-seg-small",
+    "rf-detr-small",
+    "rfdetr",
+    "supervision",
+    "torch",
+    "torchvision",
+    "video-depth-anything-code",
+    "video-depth-anything-small",
+    "vittrack-2023sep"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Make documents and diagrams on Render Box with typst.compile (PDF or page images), mermaid.render and graphviz.render (SVG, PNG, PDF), and prove the result. Load it before you typeset a report or draw a flow, tree or network for a deliverable or a note.",
+   "files": [
+    "skills/render-box-documents-diagrams/SKILL.md",
+    "skills/render-box-documents-diagrams/SOURCES.md",
+    "skills/render-box-documents-diagrams/lessons.md",
+    "skills/render-box-documents-diagrams/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-documents-diagrams",
+   "ops": [
+    "graphviz.render",
+    "media.probe",
+    "mermaid.render",
+    "sandbox.run",
+    "svg.render",
+    "typst.compile"
+   ],
+   "path": "skills/render-box-documents-diagrams/SKILL.md",
+   "stages": [],
+   "tools": [
+    "chrome-headless-shell",
+    "graphviz",
+    "mermaid-cli",
+    "pypdfium2",
+    "typst"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Capture a Godot scene, a 2D game engine scene (Phaser, PixiJS, KAPLAY, PlayCanvas) or a physics toy (Rapier, Jolt) as film frames on Render Box through sandbox.run and web.capture. Load it when a person wants game-engine or physics motion rendered to video, before you pick an engine, and before you let any engine run on its own clock.",
+   "files": [
+    "skills/render-box-game-engines-physics/SKILL.md",
+    "skills/render-box-game-engines-physics/SOURCES.md",
+    "skills/render-box-game-engines-physics/bake.mjs",
+    "skills/render-box-game-engines-physics/lessons.md",
+    "skills/render-box-game-engines-physics/recipe.sh"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-game-engines-physics",
+   "ops": [
+    "sandbox.run",
+    "web.capture",
+    "web.snapshot"
+   ],
+   "path": "skills/render-box-game-engines-physics/SKILL.md",
+   "stages": [],
+   "tools": [
+    "d3",
+    "ffmpeg",
+    "godot",
+    "jolt-physics",
+    "kaplay",
+    "node",
+    "phaser",
+    "pixi.js",
+    "playcanvas",
+    "rapier2d-compat",
+    "rapier3d-compat",
+    "xvfb"
+   ]
+  },
+  {
+   "checks": [
+    "lint.prompt",
+    "pixel.depth",
+    "pixel.ocr",
+    "pixel.rectangle",
+    "pixel.static"
+   ],
+   "description": "Call outside generation models (MiniMax H3 video in first/last-frame or reference mode, Gemini Omni video, Gemini and MiniMax speech, image models with reference images) through their documented inputs, with prompt skeletons, a provenance record for every output, a spend ledger under the brief's cost cap, and measured checks before anything is accepted. Load it before any paid generation call, or before using a generated shot, take or frame.",
+   "files": [
+    "skills/render-box-generators/SKILL.md",
+    "skills/render-box-generators/SOURCES.md",
+    "skills/render-box-generators/lessons.md",
+    "skills/render-box-generators/prompt-skeletons.md",
+    "skills/render-box-generators/provenance.json",
+    "skills/render-box-generators/providers.md",
+    "skills/render-box-generators/spend.json"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "sheets"
+   ],
+   "name": "render-box-generators",
+   "ops": [
+    "ffmpeg.run",
+    "media.probe",
+    "media.transcode"
+   ],
+   "path": "skills/render-box-generators/SKILL.md",
+   "stages": [],
+   "tools": [
+    "hyperframes",
+    "opencolorio",
+    "thorvg-python",
+    "tone"
+   ]
+  },
+  {
+   "checks": [
+    "pixel.depth"
+   ],
+   "description": "Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, fire, haze, light and procedural surface layers), with seekable time, exact loops and checks for NaNs, determinism and seams; load it before writing any shader for a shot.",
+   "files": [
+    "skills/render-box-glsl/SKILL.md",
+    "skills/render-box-glsl/SOURCES.md",
+    "skills/render-box-glsl/lessons.md",
+    "skills/render-box-glsl/night_sea.frag"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-box-glsl",
+   "ops": [
+    "ffmpeg.run",
+    "glsl.render",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-glsl/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "glslang",
+    "lottie-web"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Replace a face in a shot (video.face_replace), convert a performance to another voice (audio.voice_convert) or clean a dialogue take (audio.clean) on Render Box, with consent and with every part kept separately editable. Use before any face or voice replacement, and when a take needs noise or hum removed without changing its length.",
+   "files": [
+    "skills/render-box-identity/SKILL.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-identity",
+   "ops": [
+    "audio.clean",
+    "audio.speaker_match",
+    "audio.voice_convert",
+    "video.face_match",
+    "video.face_replace",
+    "video.lip_sync",
+    "video.segment"
+   ],
+   "path": "skills/render-box-identity/SKILL.md",
+   "stages": [],
+   "tools": [
+    "deep-filter",
+    "tone"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Convert, resize and blur images with image.convert (libvips), rasterise or convert SVG with svg.render (resvg, librsvg), and trace a raster to vectors with svg.trace (vtracer) on Render Box. Load it before you change an image format or size, make a thumbnail ladder, turn an SVG into PNG or PDF, or vectorise flat artwork.",
+   "files": [
+    "skills/render-box-image-convert-vector/SKILL.md",
+    "skills/render-box-image-convert-vector/SOURCES.md",
+    "skills/render-box-image-convert-vector/lessons.md",
+    "skills/render-box-image-convert-vector/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-image-convert-vector",
+   "ops": [
+    "image.convert",
+    "media.probe",
+    "sandbox.run",
+    "svg.render",
+    "svg.trace"
+   ],
+   "path": "skills/render-box-image-convert-vector/SKILL.md",
+   "stages": [],
+   "tools": [
+    "ffmpeg",
+    "librsvg",
+    "libvips",
+    "numpy",
+    "pillow",
+    "resvg",
+    "vtracer"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and package it for streaming with Shaka Packager. Load it when pieces rendered apart must become one deliverable.",
+   "files": [
+    "skills/render-box-join-subtitles-package/SKILL.md",
+    "skills/render-box-join-subtitles-package/SOURCES.md",
+    "skills/render-box-join-subtitles-package/lessons.md",
+    "skills/render-box-join-subtitles-package/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-join-subtitles-package",
+   "ops": [
+    "audio.transcribe",
+    "ffmpeg.run",
+    "media.join",
+    "media.probe",
+    "media.transcode",
+    "media.verify",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-join-subtitles-package/SKILL.md",
+   "stages": [],
+   "tools": [
+    "mediainfo",
+    "whisper.cpp"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it before any Lottie work on Render Box.",
+   "files": [
+    "skills/render-box-lottie-thorvg/SKILL.md",
+    "skills/render-box-lottie-thorvg/SOURCES.md",
+    "skills/render-box-lottie-thorvg/lessons.md",
+    "skills/render-box-lottie-thorvg/render_layer.sh",
+    "skills/render-box-lottie-thorvg/template.lottie.json",
+    "skills/render-box-lottie-thorvg/thorvg_frames.py"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-box-lottie-thorvg",
+   "ops": [
+    "ffmpeg.run",
+    "lottie.render",
+    "sandbox.run",
+    "web.capture"
+   ],
+   "path": "skills/render-box-lottie-thorvg/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "chrome-headless-shell",
+    "lottie-web",
+    "thorvg-python"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and never to make a full-frame explainer shot.",
+   "files": [
+    "skills/render-box-manim/SKILL.md",
+    "skills/render-box-manim/SOURCES.md",
+    "skills/render-box-manim/board.py",
+    "skills/render-box-manim/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-box-manim",
+   "ops": [
+    "blender.preview",
+    "blender.render",
+    "ffmpeg.run",
+    "manim.render",
+    "sandbox.run",
+    "video.frames"
+   ],
+   "path": "skills/render-box-manim/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "manim",
+    "manimpango",
+    "pycairo"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Use for motion graphics, code-to-image and printed reports.",
+   "files": [
+    "skills/render-box-pages/SKILL.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-pages",
+   "ops": [
+    "web.capture",
+    "web.pdf",
+    "web.snapshot"
+   ],
+   "path": "skills/render-box-pages/SKILL.md",
+   "stages": [],
+   "tools": [
+    "babylonjs",
+    "chrome-headless-shell",
+    "d3",
+    "hyperframes",
+    "lottie-web",
+    "p5",
+    "three"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader, Blender) agrees; load it before any noise, Geometry Nodes or seeded generation on Render Box.",
+   "files": [
+    "skills/render-box-procedural/SKILL.md",
+    "skills/render-box-procedural/SOURCES.md",
+    "skills/render-box-procedural/geometry_nodes.md",
+    "skills/render-box-procedural/gn_seed.py",
+    "skills/render-box-procedural/lessons.md",
+    "skills/render-box-procedural/noise/noise.glsl",
+    "skills/render-box-procedural/noise/noise.js",
+    "skills/render-box-procedural/noise/noise.py"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture"
+   ],
+   "name": "render-box-procedural",
+   "ops": [
+    "blender.preview",
+    "blender.render",
+    "glsl.render",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-procedural/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "numpy",
+    "pillow",
+    "python",
+    "three"
+   ]
+  },
+  {
+   "checks": [
+    "pixel.ocr"
+   ],
+   "description": "Read text out of images and PDFs on Render Box with rapidocr, python-doctr and pypdfium2 in sandbox.run (tesseract on both images), and prove the reading against a known sentence. Load it before you claim what a screenshot, scan, slide or PDF says, or that a picture holds no text.",
+   "files": [
+    "skills/render-box-read-text/SKILL.md",
+    "skills/render-box-read-text/SOURCES.md",
+    "skills/render-box-read-text/lessons.md",
+    "skills/render-box-read-text/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide"
+   ],
+   "name": "render-box-read-text",
+   "ops": [
+    "sandbox.run",
+    "typst.compile",
+    "video.frames"
+   ],
+   "path": "skills/render-box-read-text/SKILL.md",
+   "stages": [],
+   "tools": [
+    "numpy",
+    "pillow",
+    "pypdfium2",
+    "python",
+    "python-doctr",
+    "rapidocr",
+    "typst"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Synthesise effects, drones and chiptune cues from code on Render Box with sandbox.run (Csound, SuperCollider's scsynth in non-real-time mode, Chirp, and pretty-midi for note files), with no SoundFont needed. Load it when a person wants a sound made from a score or a script rather than played from a General MIDI bank, after render-box-audio has set the cue sheet.",
+   "files": [
+    "skills/render-box-sound-synthesis/SKILL.md",
+    "skills/render-box-sound-synthesis/SOURCES.md",
+    "skills/render-box-sound-synthesis/lessons.md",
+    "skills/render-box-sound-synthesis/recipe.sh"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-sound-synthesis",
+   "ops": [
+    "audio.process",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-sound-synthesis/SKILL.md",
+   "stages": [],
+   "tools": [
+    "chirp",
+    "csound",
+    "ffmpeg",
+    "librosa",
+    "musescore-general-soundfont",
+    "numpy",
+    "pretty-midi",
+    "supercollider-scsynth",
+    "tone"
+   ]
+  },
+  {
+   "checks": [
+    "B11",
+    "B12",
+    "B21",
+    "B22",
+    "bilabials_close",
+    "mouth_opens"
+   ],
+   "description": "Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp transcripts with word times, words per second and pauses, pitch contours, Rhubarb mouth cues, audio.clean and consented audio.voice_convert, the lip-sync check). Load it before you pick a take, cut a line into the dialogue stem, drive a mouth, or claim a line says or sounds like what the script asks.",
+   "files": [
+    "skills/render-box-speech/SKILL.md",
+    "skills/render-box-speech/SOURCES.md",
+    "skills/render-box-speech/lessons.md",
+    "skills/render-box-speech/line.json",
+    "skills/render-box-speech/recipes.md",
+    "skills/render-box-speech/take-metrics.json"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "lipsync"
+   ],
+   "name": "render-box-speech",
+   "ops": [
+    "audio.clean",
+    "audio.process",
+    "audio.speak",
+    "audio.speaker_match",
+    "audio.transcribe",
+    "audio.voice_convert",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-speech/SKILL.md",
+   "stages": [],
+   "tools": [
+    "deep-filter",
+    "librosa",
+    "numpy",
+    "pillow",
+    "python",
+    "rhubarb",
+    "speechbrain",
+    "spkrec-ecapa-voxceleb",
+    "tone",
+    "whisper.cpp"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Go deeper than render-box-speech on Render Box with sandbox.run - find where speech starts and stops (Silero VAD), get a second transcript from Parakeet through onnx-asr, and compare how close two recordings are as voices (SpeechBrain ECAPA embeddings). Load it when a person needs speech cuts by voice activity, a non-whisper transcript, or a speaker-closeness number, after render-box-speech.",
+   "files": [
+    "skills/render-box-speech-recognition-detail/SKILL.md",
+    "skills/render-box-speech-recognition-detail/SOURCES.md",
+    "skills/render-box-speech-recognition-detail/lessons.md",
+    "skills/render-box-speech-recognition-detail/run.sh",
+    "skills/render-box-speech-recognition-detail/vad.py"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-speech-recognition-detail",
+   "ops": [
+    "audio.clean",
+    "audio.process",
+    "audio.transcribe",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-speech-recognition-detail/SKILL.md",
+   "stages": [],
+   "tools": [
+    "ggml-small.bin",
+    "numpy",
+    "onnx-asr",
+    "parakeet-tdt-0.6b-v3-int8",
+    "silero-vad",
+    "soundfile",
+    "speechbrain",
+    "spkrec-ecapa-voxceleb",
+    "torchaudio",
+    "whisper.cpp",
+    "whisper.cpp-server"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Make an animated film on Render Box as studio stages (script, boards, animatic, shots, edit, score, mix, grade), each made by a model and approved by a gate of numbers then model votes, with the studio kit's audio sheets, mix gate and not-slide check. Use for any multi-stage film or when an agent must judge sound it cannot hear.",
+   "files": [
+    "skills/render-box-studio/SKILL.md"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "audio-sheet",
+    "mix-gate"
+   ],
+   "name": "render-box-studio",
+   "ops": [
+    "ffmpeg.run",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-studio/SKILL.md",
+   "stages": [],
+   "tools": [
+    "tone"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page draws with THREE.",
+   "files": [
+    "skills/render-box-threejs/SKILL.md",
+    "skills/render-box-threejs/SOURCES.md",
+    "skills/render-box-threejs/lessons.md",
+    "skills/render-box-threejs/template/scene.js",
+    "skills/render-box-threejs/template/shot.js"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-box-threejs",
+   "ops": [
+    "sandbox.run",
+    "web.capture",
+    "web.snapshot"
+   ],
+   "path": "skills/render-box-threejs/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "three"
+   ]
+  },
+  {
+   "checks": [
+    "B15",
+    "colour_hue",
+    "colour_luma_p2",
+    "colour_luma_p98",
+    "lint.dom",
+    "pixel.ocr",
+    "pixel.rectangle",
+    "pixel.static"
+   ],
+   "description": "Animate a shot as a pure, seeded render-at-time function in a HyperFrames page and capture it frame by frame on Render Box; load it before writing any canvas, WebGL or page animation, and before the three.js, procedural, GLSL or Lottie skills, which build on it.",
+   "files": [
+    "skills/render-box-timefunc/SKILL.md",
+    "skills/render-box-timefunc/SOURCES.md",
+    "skills/render-box-timefunc/checks/frames.py",
+    "skills/render-box-timefunc/checks/lint.py",
+    "skills/render-box-timefunc/lessons.md",
+    "skills/render-box-timefunc/template/compositions/scene0.html",
+    "skills/render-box-timefunc/template/index.html",
+    "skills/render-box-timefunc/template/scene.js",
+    "skills/render-box-timefunc/template/shot.js"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-box-timefunc",
+   "ops": [
+    "ffmpeg.run",
+    "sandbox.run",
+    "video.frames",
+    "web.capture",
+    "web.snapshot"
+   ],
+   "path": "skills/render-box-timefunc/SKILL.md",
+   "stages": [],
+   "tools": [
+    "hyperframes",
+    "lottie-web",
+    "opencolorio",
+    "three"
+   ]
+  },
+  {
+   "checks": [
+    "colour_hue",
+    "colour_luma_p2",
+    "colour_luma_p98",
+    "hue_follow",
+    "pixel.depth",
+    "pixel.ocr",
+    "pixel.rectangle",
+    "pixel.static",
+    "pose_hands",
+    "pose_jitter",
+    "pose_limbs",
+    "seam"
+   ],
+   "description": "Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf, OpenCV optical flow, Tesseract). Load it before any gate needs a number about a picture: acting and limb quality, identity, depth layers, cuts, camera moves, flicker or encode quality.",
+   "files": [
+    "skills/render-box-vision-measure/SKILL.md",
+    "skills/render-box-vision-measure/SOURCES.md",
+    "skills/render-box-vision-measure/lessons.md",
+    "skills/render-box-vision-measure/measure-report.json",
+    "skills/render-box-vision-measure/recipes.md"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-box-vision-measure",
+   "ops": [
+    "image.detect",
+    "sandbox.run",
+    "video.frames",
+    "video.segment"
+   ],
+   "path": "skills/render-box-vision-measure/SKILL.md",
+   "stages": [],
+   "tools": [
+    "av",
+    "depth-anything-v2-small",
+    "face_landmarker.task",
+    "ffmpeg",
+    "hand_landmarker.task",
+    "librosa",
+    "mediapipe",
+    "numpy",
+    "opencv-contrib-python",
+    "opentimelineio",
+    "pillow",
+    "pose_landmarker_full.task",
+    "pose_landmarker_lite.task",
+    "scenedetect",
+    "sface-2021dec",
+    "tesseract-ocr",
+    "trackers",
+    "transformers",
+    "vmaf",
+    "yunet-2023mar"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Drive Anime.js, Theatre.js, React Three Fiber, postprocessing effects and three-mesh-bvh from a frame number so a HyperFrames page seeks to any frame on Render Box. Load it when a person asks for animated web graphics with timelines, keyframe sheets, React scenes or bloom and vignette effects, after render-box-timefunc and render-box-threejs and before you write the page.",
+   "files": [
+    "skills/render-box-web-motion-libraries/SKILL.md",
+    "skills/render-box-web-motion-libraries/SOURCES.md",
+    "skills/render-box-web-motion-libraries/lessons.md",
+    "skills/render-box-web-motion-libraries/scene.mjs",
+    "skills/render-box-web-motion-libraries/theatre-state.json"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-web-motion-libraries",
+   "ops": [
+    "sandbox.run",
+    "web.capture",
+    "web.snapshot"
+   ],
+   "path": "skills/render-box-web-motion-libraries/SKILL.md",
+   "stages": [],
+   "tools": [
+    "animejs",
+    "chrome-headless-shell",
+    "d3",
+    "ffmpeg",
+    "hyperframes",
+    "postprocessing",
+    "react-postprocessing",
+    "react-three-fiber",
+    "theatre-core",
+    "three",
+    "three-0.187.0",
+    "three-mesh-bvh"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Use when work spans many calls or many agents.",
+   "files": [
+    "skills/render-box-worlds/SKILL.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-worlds",
+   "ops": [],
+   "path": "skills/render-box-worlds/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender"
+   ]
+  },
+  {
+   "checks": [
+    "B01",
+    "B15",
+    "B18",
+    "B24"
+   ],
+   "description": "Run a staged animation-studio film on Render Box, from brief to delivery, and pick the next stage, its route and its skill. Load this first for any narrative short, then load the stage skill it names.",
+   "files": [
+    "skills/render-studio/SKILL.md",
+    "skills/render-studio/SOURCES.md",
+    "skills/render-studio/graph.example.json",
+    "skills/render-studio/lessons.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "lipsync",
+    "mix-gate",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio",
+   "ops": [
+    "blender.preview",
+    "blender.render",
+    "sandbox.run",
+    "web.capture"
+   ],
+   "path": "skills/render-studio/SKILL.md",
+   "stages": [],
+   "tools": [
+    "hyperframes",
+    "thorvg-python"
+   ]
+  },
+  {
+   "checks": [
+    "lint.prompt"
+   ],
+   "description": "Make each generated shot's first and last frames (and at most one timestamped middle frame) by restyling the lit previs or the board, and prove they keep the staging, identity and colour before any video is paid for. Load it after lighting passes and before every route B, C or E shot is generated.",
+   "files": [
+    "skills/render-studio-anchors/SKILL.md",
+    "skills/render-studio-anchors/SOURCES.md",
+    "skills/render-studio-anchors/anchor_checks.py",
+    "skills/render-studio-anchors/anchor_prompt.txt",
+    "skills/render-studio-anchors/lessons.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-anchors",
+   "ops": [
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-anchors/SKILL.md",
+   "stages": [
+    {
+     "id": "anchors-<shot>",
+     "number": 12
+    }
+   ],
+   "tools": [
+    "opencv-contrib-python",
+    "sface-2021dec",
+    "yunet-2023mar"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Assemble and lock the studio film's animatic - the keeper boards timed to the shot cards on an OpenTimelineIO timeline with scratch dialogue and a temp MIDI score, measured for runtime, ending position and line fit, read through an audio sheet, tested by a silent retell, and locked by three of three reviewers plus the owner, which also freezes the motif, tempo map and any picture-driving curve. Load it after the boards pass and before previs, anchors, voice or any paid video.",
+   "files": [
+    "skills/render-studio-animatic/SKILL.md",
+    "skills/render-studio-animatic/SOURCES.md",
+    "skills/render-studio-animatic/assemble_animatic.py",
+    "skills/render-studio-animatic/lessons.md",
+    "skills/render-studio-animatic/pitch_to_hue.template.json",
+    "skills/render-studio-animatic/retell_ballot.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-animatic",
+   "ops": [
+    "audio.speak",
+    "media.concat",
+    "sandbox.run",
+    "video.frames"
+   ],
+   "path": "skills/render-studio-animatic/SKILL.md",
+   "stages": [
+    {
+     "id": "animatic",
+     "number": 8
+    }
+   ],
+   "tools": [
+    "ffmpeg",
+    "fluidsynth",
+    "mido",
+    "opentimelineio"
+   ]
+  },
+  {
+   "checks": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "bilabials_close",
+    "mouth_opens"
+   ],
+   "description": "Animate rigged characters for a staged film in three passes (blocking, spline, polish, with facial animation and lip sync from the picked voice take), in Blender for 3D or as a 2D cut-out page, each pass measured before it is judged. Load it for stage 14 on route A, E and 2D shots, once rigs, previs and voice picks exist.",
+   "files": [
+    "skills/render-studio-animation/SKILL.md",
+    "skills/render-studio-animation/SOURCES.md",
+    "skills/render-studio-animation/lessons.md",
+    "skills/render-studio-animation/motion_check.py",
+    "skills/render-studio-animation/motion_spec.template.json",
+    "skills/render-studio-animation/mouth_map.json",
+    "skills/render-studio-animation/poses.template.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "lipsync",
+    "not-slide",
+    "sheets"
+   ],
+   "name": "render-studio-animation",
+   "ops": [
+    "blender.preview",
+    "sandbox.run",
+    "web.capture"
+   ],
+   "path": "skills/render-studio-animation/SKILL.md",
+   "stages": [
+    {
+     "id": "animation-<shot>",
+     "number": 14
+    }
+   ],
+   "tools": [
+    "blender",
+    "bone-2d",
+    "rhubarb"
+   ]
+  },
+  {
+   "checks": [
+    "seam"
+   ],
+   "description": "Build the film's 3D assets (props, machines, characters, rigs, face shapes) as named-part Blender scenes exported to GLB, and its matte paintings as projected depth layers matched to the previs camera, each proved by measured checks before any shot uses them. Load it after previs passes and before lighting, whenever a shot needs a new asset or a painted background.",
+   "files": [
+    "skills/render-studio-assets-matte/SKILL.md",
+    "skills/render-studio-assets-matte/SOURCES.md",
+    "skills/render-studio-assets-matte/asset_checks.py",
+    "skills/render-studio-assets-matte/lessons.md",
+    "skills/render-studio-assets-matte/parts.template.json",
+    "skills/render-studio-assets-matte/plate_brief.template.json",
+    "skills/render-studio-assets-matte/run_asset_checks.sh"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-assets-matte",
+   "ops": [
+    "blender.preview",
+    "image.remove_background",
+    "image.segment",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-assets-matte/SKILL.md",
+   "stages": [
+    {
+     "id": "assets-matte",
+     "number": 10
+    }
+   ],
+   "tools": [
+    "blender",
+    "depth-anything-v2-small",
+    "gltf-transform",
+    "hyperframes",
+    "numpy",
+    "thorvg-python"
+   ]
+  },
+  {
+   "checks": [
+    "B02",
+    "B03",
+    "B14",
+    "B23"
+   ],
+   "description": "Write and check brief.json, the first stage of a studio film: runtime, frame rate, shot cap, routes, loudness targets, money cap with priced lines, voter families, owner gates and the licence ledger. Load it before any premise, whenever a film's scope or budget changes, or when a later gate fails on a number the brief sets.",
+   "files": [
+    "skills/render-studio-brief/SKILL.md",
+    "skills/render-studio-brief/SOURCES.md",
+    "skills/render-studio-brief/brief.template.json",
+    "skills/render-studio-brief/check_brief.py",
+    "skills/render-studio-brief/lessons.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [],
+   "name": "render-studio-brief",
+   "ops": [
+    "media.transcode",
+    "sandbox.run",
+    "web.capture"
+   ],
+   "path": "skills/render-studio-brief/SKILL.md",
+   "stages": [
+    {
+     "id": "brief",
+     "number": 0
+    }
+   ],
+   "tools": [
+    "blender",
+    "fluidsynth",
+    "python"
+   ]
+  },
+  {
+   "checks": [
+    "B09",
+    "B10",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08"
+   ],
+   "description": "Cut a staged film in three named rounds (assembly, rough, fine and lock) as OpenTimelineIO files on Render Box, measuring every cut and keeping a round only when it beats the one before. Load it once shots and takes exist and the animatic is locked, and again whenever the edit is reopened.",
+   "files": [
+    "skills/render-studio-edit/SKILL.md",
+    "skills/render-studio-edit/SOURCES.md",
+    "skills/render-studio-edit/detect_cuts.sh",
+    "skills/render-studio-edit/edit_check.py",
+    "skills/render-studio-edit/lessons.md",
+    "skills/render-studio-edit/rhythm_plan.json",
+    "skills/render-studio-edit/round_notes.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "not-slide",
+    "sheets"
+   ],
+   "name": "render-studio-edit",
+   "ops": [
+    "audio.transcribe",
+    "ffmpeg.run",
+    "sandbox.run",
+    "video.frames"
+   ],
+   "path": "skills/render-studio-edit/SKILL.md",
+   "stages": [
+    {
+     "id": "edit-r<n>",
+     "number": 16
+    }
+   ],
+   "tools": [
+    "ffmpeg",
+    "opentimelineio",
+    "scenedetect",
+    "tone"
+   ]
+  },
+  {
+   "checks": [
+    "lint.budget",
+    "lint.card",
+    "lint.dom",
+    "lint.ffmpeg",
+    "lint.prompt",
+    "pixel.depth",
+    "pixel.ocr",
+    "pixel.rectangle",
+    "pixel.static"
+   ],
+   "description": "The owner rule that every frame of a studio film is a photographed or painted scene, never a slide, card or web page, and the not-slide check (prompt, DOM and FFmpeg lints, OCR, flat rectangles, depth bands, frozen runs, then a vote) that enforces it. Load it with every stage that makes pictures (shot cards, boards, previs, anchors, shots, HyperFrames pages) and before writing any image or video prompt.",
+   "files": [
+    "skills/render-studio-frames-are-film/SKILL.md",
+    "skills/render-studio-frames-are-film/SOURCES.md",
+    "skills/render-studio-frames-are-film/depth_bands.py",
+    "skills/render-studio-frames-are-film/lessons.md",
+    "skills/render-studio-frames-are-film/props.template.json",
+    "skills/render-studio-frames-are-film/run_depth.sh"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "not-slide",
+    "sheets"
+   ],
+   "name": "render-studio-frames-are-film",
+   "ops": [
+    "ffmpeg.run",
+    "media.concat",
+    "sandbox.run",
+    "video.frames"
+   ],
+   "path": "skills/render-studio-frames-are-film/SKILL.md",
+   "stages": [],
+   "tools": [
+    "depth-anything-v2-small",
+    "ffmpeg",
+    "hyperframes",
+    "tesseract-ocr"
+   ]
+  },
+  {
+   "checks": [
+    "B01",
+    "B24",
+    "W01",
+    "W08",
+    "lint.budget",
+    "lint.card",
+    "lint.dom",
+    "lint.ffmpeg",
+    "lint.prompt",
+    "pixel.depth",
+    "pixel.ocr",
+    "pixel.rectangle",
+    "pixel.static"
+   ],
+   "description": "Run the gate that ends every studio stage: build and hash the evidence pack, run the numeric checks, plan and send a batched vote of three model reviewers from different families, reduce it, sign the gate file and write a fix note on fail. Load it before the first gate of any film, when building a calibration pack, or when a vote splits.",
+   "files": [
+    "skills/render-studio-gates/SKILL.md",
+    "skills/render-studio-gates/SOURCES.md",
+    "skills/render-studio-gates/ballot-spec.template.json",
+    "skills/render-studio-gates/calibration.template.json",
+    "skills/render-studio-gates/lessons.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "lipsync",
+    "mix-gate",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-gates",
+   "ops": [
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-gates/SKILL.md",
+   "stages": [],
+   "tools": []
+  },
+  {
+   "checks": [
+    "B01",
+    "B02",
+    "B03",
+    "B14",
+    "B19",
+    "B20",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "E01",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "hue_follow"
+   ],
+   "description": "Give a finished cut one display-space grade across every route (in-engine renders and generated video alike), conform it at full size with the locked mix, encode the deliverable, and rerun every gate on the delivered bytes. Load it after the mix is locked, and whenever the cut, the mix or a shot changes after delivery.",
+   "files": [
+    "skills/render-studio-grade-deliver/SKILL.md",
+    "skills/render-studio-grade-deliver/SOURCES.md",
+    "skills/render-studio-grade-deliver/grade.py",
+    "skills/render-studio-grade-deliver/lessons.md",
+    "skills/render-studio-grade-deliver/qc_deliver.sh",
+    "skills/render-studio-grade-deliver/qc_report.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "mix-gate",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-grade-deliver",
+   "ops": [
+    "ffmpeg.run",
+    "media.probe",
+    "media.transcode",
+    "media.verify",
+    "sandbox.run",
+    "video.frames",
+    "video.grade_match",
+    "video.interpolate",
+    "video.upscale"
+   ],
+   "path": "skills/render-studio-grade-deliver/SKILL.md",
+   "stages": [
+    {
+     "id": "grade-deliver",
+     "number": 19
+    }
+   ],
+   "tools": [
+    "blender",
+    "ffmpeg",
+    "opencolorio",
+    "openh264",
+    "vmaf"
+   ]
+  },
+  {
+   "checks": [
+    "colour_hue",
+    "colour_luma_p2",
+    "colour_luma_p98",
+    "hue_follow"
+   ],
+   "description": "Light each shot on grey clay with a measured three-layer kit (key, fill, practicals) in kelvin, then prove key-to-fill ratio, levels, clipping and colour against the colour script by numbers before anchors or shots are made. Load it after previs and assets pass, for every in-engine shot and every shot whose anchors are restyled from previs.",
+   "files": [
+    "skills/render-studio-lighting/SKILL.md",
+    "skills/render-studio-lighting/SOURCES.md",
+    "skills/render-studio-lighting/lessons.md",
+    "skills/render-studio-lighting/light_checks.py",
+    "skills/render-studio-lighting/light_kits.json",
+    "skills/render-studio-lighting/lighting.template.json",
+    "skills/render-studio-lighting/run_light.sh"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-lighting",
+   "ops": [
+    "blender.render",
+    "sandbox.run",
+    "video.relight"
+   ],
+   "path": "skills/render-studio-lighting/SKILL.md",
+   "stages": [
+    {
+     "id": "lighting-<shot>",
+     "number": 11
+    }
+   ],
+   "tools": [
+    "blender",
+    "numpy",
+    "pillow"
+   ]
+  },
+  {
+   "checks": [
+    "colour_hue",
+    "colour_luma_p2",
+    "colour_luma_p98"
+   ],
+   "description": "Lock a studio film's look before any board is drawn - a style preset (palette hex, outline and shadow rules, materials, motion language, signature features), character turnarounds and expression sheets, location plates and a per-scene colour script with numeric targets - measured for palette distance, silhouette overlap and colour targets, then voted. Load it after shot cards and before boards, previs or anchors.",
+   "files": [
+    "skills/render-studio-look-dev/SKILL.md",
+    "skills/render-studio-look-dev/SOURCES.md",
+    "skills/render-studio-look-dev/colour_script.template.json",
+    "skills/render-studio-look-dev/lessons.md",
+    "skills/render-studio-look-dev/look_measure.py",
+    "skills/render-studio-look-dev/style_preset.template.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-look-dev",
+   "ops": [
+    "blender.preview",
+    "blender.render",
+    "image.detect",
+    "image.remove_background",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-look-dev/SKILL.md",
+   "stages": [
+    {
+     "id": "look-dev",
+     "number": 6
+    }
+   ],
+   "tools": [
+    "tone"
+   ]
+  },
+  {
+   "checks": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B19",
+    "B20",
+    "B21",
+    "B22",
+    "B23",
+    "B24",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08"
+   ],
+   "description": "Mix a film's dialogue, music, effects and ambience stems into a master on Render Box and pass the measured mix blockers (loudness, peaks, clicks, silence, intelligibility, ducking, sync, mono, bandwidth) before anyone votes. Load it after picture lock (R3) and the score stage, when the stems exist, and whenever a stem or the cut changes.",
+   "files": [
+    "skills/render-studio-mix/SKILL.md",
+    "skills/render-studio-mix/SOURCES.md",
+    "skills/render-studio-mix/lessons.md",
+    "skills/render-studio-mix/make_ir.py",
+    "skills/render-studio-mix/mix.sh",
+    "skills/render-studio-mix/mix_in.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "mix-gate"
+   ],
+   "name": "render-studio-mix",
+   "ops": [
+    "audio.clean",
+    "audio.process",
+    "audio.transcribe",
+    "ffmpeg.run",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-mix/SKILL.md",
+   "stages": [
+    {
+     "id": "mix",
+     "number": 18
+    }
+   ],
+   "tools": [
+    "ffmpeg",
+    "tone"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Write and lock the premise of a studio film: 3 to 5 independent one-line premises, the ending image first, and a beats.json saying what each beat shows, sounds like and withholds, then a pairwise lock vote. Load it after the brief passes, or when a later gate bounces to the premise.",
+   "files": [
+    "skills/render-studio-premise/SKILL.md",
+    "skills/render-studio-premise/SOURCES.md",
+    "skills/render-studio-premise/beats.template.json",
+    "skills/render-studio-premise/check_premise.py",
+    "skills/render-studio-premise/cliches.md",
+    "skills/render-studio-premise/lessons.md",
+    "skills/render-studio-premise/premise.template.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [],
+   "name": "render-studio-premise",
+   "ops": [
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-premise/SKILL.md",
+   "stages": [
+    {
+     "id": "premise",
+     "number": 1
+    }
+   ],
+   "tools": []
+  },
+  {
+   "checks": [
+    "pixel.depth"
+   ],
+   "description": "Block a shot in headless Blender with grey clay, real lenses and timed cameras, then prove its framing, timing and geometry by numbers before anything costly is made from it. Load it after the animatic lock for every in-engine (route A or E) shot and every shot whose camera moves.",
+   "files": [
+    "skills/render-studio-previs/SKILL.md",
+    "skills/render-studio-previs/SOURCES.md",
+    "skills/render-studio-previs/lessons.md",
+    "skills/render-studio-previs/previs_checks.py",
+    "skills/render-studio-previs/run_checks.sh",
+    "skills/render-studio-previs/shots.template.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "not-slide",
+    "sheets"
+   ],
+   "name": "render-studio-previs",
+   "ops": [
+    "blender.preview",
+    "ffmpeg.run",
+    "media.probe",
+    "media.transcode",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-previs/SKILL.md",
+   "stages": [
+    {
+     "id": "previs-<shot>",
+     "number": 9
+    }
+   ],
+   "tools": [
+    "blender"
+   ]
+  },
+  {
+   "checks": [
+    "B07",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B23",
+    "B24",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "MW01",
+    "MW02",
+    "MW03",
+    "W04",
+    "W06"
+   ],
+   "description": "Write a film's theme and tempo map after the script (stage 4), then its score as MIDI cues on that tempo map and its effects and ambience from a cue sheet once the picture is locked (stage 17), proving every cue by measurement because no agent can hear it. Load it after the script locks, and again once edit R3 locks, to spot, compose, render and check music, effects, ambience and declared silences.",
+   "files": [
+    "skills/render-studio-score-sound/PROVENANCE.example.jsonl",
+    "skills/render-studio-score-sound/SKILL.md",
+    "skills/render-studio-score-sound/SOURCES.md",
+    "skills/render-studio-score-sound/cue_plan.json",
+    "skills/render-studio-score-sound/cues_template.json",
+    "skills/render-studio-score-sound/lessons.md",
+    "skills/render-studio-score-sound/render_cue.sh",
+    "skills/render-studio-score-sound/score_check.py"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "mix-gate"
+   ],
+   "name": "render-studio-score-sound",
+   "ops": [
+    "ffmpeg.run",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-score-sound/SKILL.md",
+   "stages": [
+    {
+     "id": "theme-tempo",
+     "number": 4
+    },
+    {
+     "id": "score-sfx",
+     "number": 17
+    }
+   ],
+   "tools": [
+    "beat-this",
+    "beat_this-final0",
+    "beat_this-small0",
+    "ffmpeg",
+    "fluidsynth",
+    "librosa",
+    "mido",
+    "musescore-general-soundfont",
+    "numpy",
+    "tone"
+   ]
+  },
+  {
+   "checks": [
+    "B01"
+   ],
+   "description": "Write, time and lock the script for a studio film (stage 3), as Fountain or a two-column A/V table with a JSON sidecar, using one rule file per content type; load it after the premise and story bible pass and before any shot card is written.",
+   "files": [
+    "skills/render-studio-script/SKILL.md",
+    "skills/render-studio-script/SOURCES.md",
+    "skills/render-studio-script/cliches.md",
+    "skills/render-studio-script/content/advertisement.md",
+    "skills/render-studio-script/content/documentary.md",
+    "skills/render-studio-script/content/science-explainer.md",
+    "skills/render-studio-script/content/short-drama.md",
+    "skills/render-studio-script/content/short-vertical.md",
+    "skills/render-studio-script/content/youtube-long.md",
+    "skills/render-studio-script/criteria.json",
+    "skills/render-studio-script/lessons.md",
+    "skills/render-studio-script/script_check.py",
+    "skills/render-studio-script/templates/advertisement.av.md",
+    "skills/render-studio-script/templates/advertisement.json",
+    "skills/render-studio-script/templates/documentary.av.md",
+    "skills/render-studio-script/templates/documentary.json",
+    "skills/render-studio-script/templates/science-explainer.av.md",
+    "skills/render-studio-script/templates/science-explainer.json",
+    "skills/render-studio-script/templates/short-drama.fountain",
+    "skills/render-studio-script/templates/short-drama.json",
+    "skills/render-studio-script/templates/short-vertical.fountain",
+    "skills/render-studio-script/templates/short-vertical.json",
+    "skills/render-studio-script/templates/youtube-long.av.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "picture"
+   ],
+   "name": "render-studio-script",
+   "ops": [
+    "audio.speak",
+    "audio.transcribe",
+    "media.probe",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-script/SKILL.md",
+   "stages": [
+    {
+     "id": "script",
+     "number": 3
+    }
+   ],
+   "tools": [
+    "manim",
+    "tone"
+   ]
+  },
+  {
+   "checks": [
+    "lint.budget",
+    "lint.card",
+    "lint.dom",
+    "lint.prompt"
+   ],
+   "description": "Write and lint the studio film's shot cards (shots/<id>.json with size, lens, mount, move and its reason, axis side, timed beats, one motivated key light, palette token, carrier, sound split by stem, prohibited list, route, duration), then translate each card into a Cycles, H3 or Omni prompt. Load it after the script locks and before look development, boards or any shot prompt.",
+   "files": [
+    "skills/render-studio-shot-cards/SKILL.md",
+    "skills/render-studio-shot-cards/SOURCES.md",
+    "skills/render-studio-shot-cards/card_lint.py",
+    "skills/render-studio-shot-cards/example/shots/S07.json",
+    "skills/render-studio-shot-cards/example/shots/S08.json",
+    "skills/render-studio-shot-cards/example/shots/S09.json",
+    "skills/render-studio-shot-cards/example/targets.json",
+    "skills/render-studio-shot-cards/lessons.md",
+    "skills/render-studio-shot-cards/prompt_skeleton.md",
+    "skills/render-studio-shot-cards/shot_card.template.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-shot-cards",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-shot-cards/SKILL.md",
+   "stages": [
+    {
+     "id": "shot-cards",
+     "number": 5
+    }
+   ],
+   "tools": [
+    "hyperframes"
+   ]
+  },
+  {
+   "checks": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "colour_hue",
+    "colour_luma_p2",
+    "colour_luma_p98",
+    "hue_follow",
+    "pose_hands",
+    "pose_jitter",
+    "pose_limbs"
+   ],
+   "description": "Make each shot of a staged film by its route (A in-engine Cycles, B MiniMax H3 with references, C Gemini Omni from first and last frames, E hybrid, 2D page), as several takes checked against anchors, previs camera, neighbours and budget before a vote picks one. Load it for stage 13, after the anchor frames have passed their gate.",
+   "files": [
+    "skills/render-studio-shots/SKILL.md",
+    "skills/render-studio-shots/SOURCES.md",
+    "skills/render-studio-shots/lessons.md",
+    "skills/render-studio-shots/prompts.md",
+    "skills/render-studio-shots/receipt.template.json",
+    "skills/render-studio-shots/shot_check.py"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "lipsync",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-shots",
+   "ops": [
+    "audio.transcribe",
+    "blender.preview",
+    "blender.render",
+    "ffmpeg.run",
+    "media.probe",
+    "media.verify",
+    "sandbox.run",
+    "video.face_match",
+    "video.frames",
+    "web.capture"
+   ],
+   "path": "skills/render-studio-shots/SKILL.md",
+   "stages": [
+    {
+     "id": "shots-<shot>",
+     "number": 15
+    }
+   ],
+   "tools": [
+    "depth-anything-v2-small",
+    "face_landmarker.task",
+    "ffmpeg",
+    "mediapipe",
+    "sface-2021dec",
+    "yunet-2023mar"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Build the story bible of a studio film as typed files (characters with persistent identity and per-scene states, relations, timeline, world rules, locations, props) and check them by code and by three model families before the script. Load it after the premise locks, or when a later gate finds a continuity error.",
+   "files": [
+    "skills/render-studio-story-bible/SKILL.md",
+    "skills/render-studio-story-bible/SOURCES.md",
+    "skills/render-studio-story-bible/bible.template.json",
+    "skills/render-studio-story-bible/check_bible.py",
+    "skills/render-studio-story-bible/lessons.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [],
+   "name": "render-studio-story-bible",
+   "ops": [
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-story-bible/SKILL.md",
+   "stages": [
+    {
+     "id": "bible",
+     "number": 2
+    }
+   ],
+   "tools": [
+    "python"
+   ]
+  },
+  {
+   "checks": [
+    "lint.prompt"
+   ],
+   "description": "Draw the studio film's boards - three 1K thumbnails per shot from the locked look references, the best one kept at 2K with a sidecar, fixes made by annotating a copy and regenerating a clean frame - and gate them on the not-slide check, annotation leaks, copy-paste framing, identity and board-against-card questions. Load it after look development locks and before the animatic or any anchor frame.",
+   "files": [
+    "skills/render-studio-storyboard/SKILL.md",
+    "skills/render-studio-storyboard/SOURCES.md",
+    "skills/render-studio-storyboard/board_measure.py",
+    "skills/render-studio-storyboard/board_prompt.md",
+    "skills/render-studio-storyboard/board_sidecar.template.json",
+    "skills/render-studio-storyboard/lessons.md"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet",
+    "not-slide",
+    "picture",
+    "sheets"
+   ],
+   "name": "render-studio-storyboard",
+   "ops": [
+    "image.detect",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-storyboard/SKILL.md",
+   "stages": [
+    {
+     "id": "boards-<shot>",
+     "number": 7
+    }
+   ],
+   "tools": []
+  },
+  {
+   "checks": [
+    "B06",
+    "B08",
+    "B11",
+    "B21",
+    "B22",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09"
+   ],
+   "description": "Cast, direct, generate and pick dialogue takes for a staged film (stage 13, voice acting), measured by transcript, timing and pitch because no agent can hear them. Load it after the script and animatic are locked and before animation or lip sync needs a take.",
+   "files": [
+    "skills/render-studio-voice/SKILL.md",
+    "skills/render-studio-voice/SOURCES.md",
+    "skills/render-studio-voice/lessons.md",
+    "skills/render-studio-voice/take_check.py",
+    "skills/render-studio-voice/take_spec.template.json",
+    "skills/render-studio-voice/voice_spec.template.json"
+   ],
+   "kind": "stage",
+   "kit_commands": [
+    "audio-sheet"
+   ],
+   "name": "render-studio-voice",
+   "ops": [
+    "audio.speak",
+    "audio.speaker_match",
+    "audio.transcribe",
+    "ffmpeg.run",
+    "sandbox.run"
+   ],
+   "path": "skills/render-studio-voice/SKILL.md",
+   "stages": [
+    {
+     "id": "voice",
+     "number": 13
+    }
+   ],
+   "tools": [
+    "speechbrain",
+    "tone",
+    "whisper.cpp"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "gate": "checks",
+   "id": "brief",
+   "number": 0,
+   "outputs": "`brief.json`, `request.md`",
+   "skill": "render-studio-brief"
+  },
+  {
+   "gate": "lock (mode pairwise)",
+   "id": "premise",
+   "number": 1,
+   "outputs": "`premise.json`, `ending_image.md`, `beats.json`",
+   "skill": "render-studio-premise"
+  },
+  {
+   "gate": "vote",
+   "id": "bible",
+   "number": 2,
+   "outputs": "`characters/<id>.json`, `relations.json`, `timeline.json`, `world_rules.json`, `props.json`, `locations.json`",
+   "skill": "render-studio-story-bible"
+  },
+  {
+   "gate": "lock",
+   "id": "script",
+   "number": 3,
+   "outputs": "`script/script.fountain` (or `.av.md`), `script/script.json`, `script/table_read/<line>.wav`",
+   "skill": "render-studio-script"
+  },
+  {
+   "gate": "checks",
+   "id": "theme-tempo",
+   "number": 4,
+   "outputs": "`music/motif.mid`, `music/motif_plan.json`, `music/tempo_map.mid`, `curves/pitch_to_hue.json`",
+   "skill": "render-studio-score-sound"
+  },
+  {
+   "gate": "vote",
+   "id": "shot-cards",
+   "number": 5,
+   "outputs": "`shots/<id>.json` (`studio.shot.v1`), `shots/targets.json`",
+   "skill": "render-studio-shot-cards"
+  },
+  {
+   "gate": "vote",
+   "id": "look-dev",
+   "number": 6,
+   "outputs": "`look/style_preset.json`, `look/colour_script.json`, sheets, plates",
+   "skill": "render-studio-look-dev"
+  },
+  {
+   "gate": "vote (3 candidates)",
+   "id": "boards-<shot>",
+   "number": 7,
+   "outputs": "`boards/<id>.png`, `boards/<id>.json`",
+   "skill": "render-studio-storyboard"
+  },
+  {
+   "gate": "lock (O)",
+   "id": "animatic",
+   "number": 8,
+   "outputs": "`animatic/animatic.otio`, `animatic/cuts.json`, `animatic/locks.json`",
+   "skill": "render-studio-animatic"
+  },
+  {
+   "gate": "vote",
+   "id": "previs-<shot>",
+   "number": 9,
+   "outputs": "`previs/previs.blend`, `previs/camera/<id>.json`, clay frames, depth",
+   "skill": "render-studio-previs"
+  },
+  {
+   "gate": "vote",
+   "id": "assets-matte",
+   "number": 10,
+   "outputs": "`assets/<id>/<id>.glb`, `matte/<id>/plate.png`, rigs",
+   "skill": "render-studio-assets-matte"
+  },
+  {
+   "gate": "vote",
+   "id": "lighting-<shot>",
+   "number": 11,
+   "outputs": "`lighting/lit.blend`, `lighting/ref/<id>_first.png`, reports",
+   "skill": "render-studio-lighting"
+  },
+  {
+   "gate": "vote, before any video spend",
+   "id": "anchors-<shot>",
+   "number": 12,
+   "outputs": "`anchors/<id>_first.png`, `anchors/<id>_last.png`",
+   "skill": "render-studio-anchors"
+  },
+  {
+   "gate": "vote",
+   "id": "voice",
+   "number": 13,
+   "outputs": "`voice/<line>/take_<k>.wav`, `voice/<line>/pick.wav`, `voice/<line>/pick.json`, `voice/spec/<char>.json`",
+   "skill": "render-studio-voice"
+  },
+  {
+   "gate": "vote",
+   "id": "animation-<shot>",
+   "number": 14,
+   "outputs": "caches, `face/<id>/mouth.json`, `face/<id>/mouth_frames.json` (routes A, E, 2D)",
+   "skill": "render-studio-animation"
+  },
+  {
+   "gate": "vote (2 candidates, 3 for acting)",
+   "id": "shots-<shot>",
+   "number": 15,
+   "outputs": "the shot file and its provenance receipt",
+   "skill": "render-studio-shots"
+  },
+  {
+   "gate": "vote (mode pairwise); R3 is the picture lock, lock (mode pairwise)",
+   "id": "edit-r<n>",
+   "number": 16,
+   "outputs": "`edit/r<n>.otio`, `edit/cuts.json` (`studio.cuts.v1`)",
+   "skill": "render-studio-edit"
+  },
+  {
+   "gate": "B15 to B18, vote",
+   "id": "score-sfx",
+   "number": 17,
+   "outputs": "`sound/cues.json` (`studio.cues.v1`), `music/<cue>.mid`, `music/score.mid`, `music/detune_curve.json`, `stems/music.wav`, effects, ambience",
+   "skill": "render-studio-score-sound"
+  },
+  {
+   "gate": "lock (O), B01 to B24",
+   "id": "mix",
+   "number": 18,
+   "outputs": "`stems/dialogue.wav`, `transcripts/dialogue_dry.json`, `transcripts/master.json`, `master.wav`, `mix_report.json`",
+   "skill": "render-studio-mix"
+  },
+  {
+   "gate": "lock (O), every check rerun on delivered bytes",
+   "id": "grade-deliver",
+   "number": 19,
+   "outputs": "`deliver/final.webm`, `deliver/qc_report.json`",
+   "skill": "render-studio-grade-deliver"
+  }
+ ],
+ "start_here": [
+  {
+   "path": "README.md",
+   "why": "What the engine does, shown in pictures, and where to begin."
+  },
+  {
+   "path": "docs/agents.md",
+   "why": "Connecting an agent over MCP, the skills, worlds and sessions, and the studio kit."
+  },
+  {
+   "path": "skills/render-box/SKILL.md",
+   "why": "The call flow every render uses: ops, inputs, calls, outputs, errors."
+  },
+  {
+   "path": "docs/first-render.md",
+   "why": "Installing the engine, one verified render, the usual snags and what it runs on."
+  },
+  {
+   "path": "skills/render-studio/SKILL.md",
+   "why": "The router for a staged film: picks the next stage, its route and skill."
+  },
+  {
+   "path": "skills/render-studio-frames-are-film/SKILL.md",
+   "why": "The owner rule every picture stage follows."
+  },
+  {
+   "path": "skills/render-studio-gates/SKILL.md",
+   "why": "How a gate decides: numbers first, then a batch of votes."
+  }
+ ],
+ "tools": [
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0 AND MIT",
+   "name": "aiohttp",
+   "source": "pypi:aiohttp==3.14.5 (cp312 manylinux x86_64 wheel; sha256 is the wheel's; arm64: the cp312 manylinux aarch64 wheel of the same version, with its own sha256)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.14.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "av",
+   "source": "pypi:av==19.0.2 (sdist, built against /opt/ffmpeg)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth",
+    "render-box-vision-measure"
+   ],
+   "version": "19.0.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "babylonjs",
+   "source": "npm:babylonjs@9.35.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-pages"
+   ],
+   "version": "9.35.0"
+  },
+  {
+   "images": [],
+   "kind": "binary",
+   "licence": "GPL-3.0-or-later",
+   "name": "blender",
+   "source": "https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-3d-assets",
+    "render-box-blender",
+    "render-box-glsl",
+    "render-box-lottie-thorvg",
+    "render-box-manim",
+    "render-box-procedural",
+    "render-box-threejs",
+    "render-box-worlds",
+    "render-studio-animation",
+    "render-studio-assets-matte",
+    "render-studio-brief",
+    "render-studio-grade-deliver",
+    "render-studio-lighting",
+    "render-studio-previs"
+   ],
+   "version": "5.3.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "chrome-headless-shell",
+   "source": "debian:trixie chromium-headless-shell (images/open/chromium.sh), on a stub libopenh264.so.8",
+   "status": "taught",
+   "taught_by": [
+    "render-box-documents-diagrams",
+    "render-box-lottie-thorvg",
+    "render-box-pages",
+    "render-box-web-motion-libraries"
+   ],
+   "version": "Debian 13 chromium-headless-shell, as the build day's archive holds it"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "ISC",
+   "name": "d3",
+   "source": "npm:d3@7.9.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics",
+    "render-box-pages",
+    "render-box-web-motion-libraries"
+   ],
+   "version": "7.9.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT OR Apache-2.0",
+   "name": "deep-filter",
+   "source": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl",
+   "status": "taught",
+   "taught_by": [
+    "render-box-identity",
+    "render-box-speech"
+   ],
+   "version": "0.5.6"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "openvoice-lite",
+   "source": "https://github.com/myshell-ai/OpenVoice/tree/74a1d147b17a8c3092dd5430504bd83ef6c7eb23",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "74a1d147b17a8c3092dd5430504bd83ef6c7eb23"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later",
+   "name": "ffmpeg",
+   "source": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-audio",
+    "render-box-detect-track-depth",
+    "render-box-game-engines-physics",
+    "render-box-image-convert-vector",
+    "render-box-sound-synthesis",
+    "render-box-vision-measure",
+    "render-box-web-motion-libraries",
+    "render-studio-animatic",
+    "render-studio-edit",
+    "render-studio-frames-are-film",
+    "render-studio-grade-deliver",
+    "render-studio-mix",
+    "render-studio-score-sound",
+    "render-studio-shots"
+   ],
+   "version": "9.0.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "glslang",
+   "source": "apt:glslang-tools",
+   "status": "taught",
+   "taught_by": [
+    "render-box-glsl"
+   ],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "EPL-1.0",
+   "name": "graphviz",
+   "source": "apt:graphviz",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-documents-diagrams"
+   ],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "hyperframes",
+   "source": "npm:hyperframes@0.8.206",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-generators",
+    "render-box-pages",
+    "render-box-timefunc",
+    "render-box-web-motion-libraries",
+    "render-studio",
+    "render-studio-assets-matte",
+    "render-studio-frames-are-film",
+    "render-studio-shot-cards"
+   ],
+   "version": "0.8.206"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later",
+   "name": "librsvg",
+   "source": "apt:librsvg2-bin",
+   "status": "taught",
+   "taught_by": [
+    "render-box-image-convert-vector"
+   ],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later",
+   "name": "libvips",
+   "source": "apt:libvips-tools",
+   "status": "taught",
+   "taught_by": [
+    "render-box-image-convert-vector"
+   ],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "lottie-web",
+   "source": "npm:lottie-web@5.13.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-glsl",
+    "render-box-lottie-thorvg",
+    "render-box-pages",
+    "render-box-timefunc"
+   ],
+   "version": "5.13.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "manim",
+   "source": "pypi:manim==0.22.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-manim",
+    "render-studio-script"
+   ],
+   "version": "0.22.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "manimpango",
+   "source": "pypi:manimpango==0.7.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-manim"
+   ],
+   "version": "0.7.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LicenseRef-Matplotlib",
+   "name": "matplotlib",
+   "source": "pypi:matplotlib==3.11.2",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.11.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "mediapipe",
+   "source": "pypi:mediapipe==1.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-shots"
+   ],
+   "version": "1.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "mermaid-cli",
+   "source": "npm:@mermaid-js/mermaid-cli@12.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-documents-diagrams"
+   ],
+   "version": "12.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "node",
+   "source": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz (arm64: https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-arm64.tar.xz)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "22.23.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "numpy",
+   "source": "pypi:numpy==2.5.4",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets",
+    "render-box-audio",
+    "render-box-cutout-inpaint",
+    "render-box-image-convert-vector",
+    "render-box-procedural",
+    "render-box-read-text",
+    "render-box-sound-synthesis",
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-box-vision-measure",
+    "render-studio-assets-matte",
+    "render-studio-lighting",
+    "render-studio-score-sound"
+   ],
+   "version": "2.5.4"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "onnxruntime",
+   "source": "pypi:onnxruntime==1.31.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "1.31.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "opencv-contrib-python",
+   "source": "pypi:opencv-contrib-python==5.0.0.93",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth",
+    "render-box-vision-measure",
+    "render-studio-anchors"
+   ],
+   "version": "5.0.0.93"
+  },
+  {
+   "images": [],
+   "kind": "binary",
+   "licence": "BSD-2-Clause",
+   "name": "openh264",
+   "source": "https://ciscobinary.openh264.org/ (libopenh264-2.6.0-linux64.8.so.bz2 and libopenh264-2.6.0-linux-arm64.8.so.bz2)",
+   "status": "taught",
+   "taught_by": [
+    "render-studio-grade-deliver"
+   ],
+   "version": "2.6.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-only",
+   "name": "p5",
+   "source": "npm:p5@2.3.4",
+   "status": "taught",
+   "taught_by": [
+    "render-box-pages"
+   ],
+   "version": "2.3.4"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "HPND",
+   "name": "pillow",
+   "source": "pypi:pillow==13.0.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint",
+    "render-box-image-convert-vector",
+    "render-box-procedural",
+    "render-box-read-text",
+    "render-box-speech",
+    "render-box-vision-measure",
+    "render-studio-lighting"
+   ],
+   "version": "13.0.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-only OR MPL-1.1",
+   "name": "pycairo",
+   "source": "pypi:pycairo==1.29.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-manim"
+   ],
+   "version": "1.29.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "PSF-2.0",
+   "name": "python",
+   "source": "https://github.com/astral-sh/python-build-standalone",
+   "status": "taught",
+   "taught_by": [
+    "render-box-procedural",
+    "render-box-read-text",
+    "render-box-speech",
+    "render-studio-brief",
+    "render-studio-story-bible"
+   ],
+   "version": "3.12 (3.12.12 in the sandbox images, common.sh's RENDER_PYTHON)"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "rembg",
+   "source": "pypi:rembg==2.0.87",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "2.0.87"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0 OR MIT",
+   "name": "resvg",
+   "source": "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz (arm64: https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-aarch64.tar.gz)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-image-convert-vector"
+   ],
+   "version": "0.49.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "tesseract-ocr",
+   "source": "apt:tesseract-ocr",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-frames-are-film"
+   ],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LPPL-1.3c",
+   "name": "texlive",
+   "source": "apt:texlive-latex-base",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "three",
+   "source": "npm:three@0.147.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets",
+    "render-box-pages",
+    "render-box-procedural",
+    "render-box-threejs",
+    "render-box-timefunc",
+    "render-box-web-motion-libraries"
+   ],
+   "version": "0.147.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "torch",
+   "source": "https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "2.14.1+cpu"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "torchvision",
+   "source": "https://download.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "0.29.1+cpu"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "transformers",
+   "source": "pypi:transformers==5.22.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure"
+   ],
+   "version": "5.22.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "typst",
+   "source": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz (arm64: https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-unknown-linux-musl.tar.xz)",
+   "status": "taught",
+   "taught_by": [
+    "render-box",
+    "render-box-documents-diagrams",
+    "render-box-read-text"
+   ],
+   "version": "0.15.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "GPL-2.0-or-later",
+   "name": "util-linux-setpriv",
+   "source": "apt:util-linux",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "apt snapshot 20261110T230000Z"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT OR Apache-2.0",
+   "name": "uv",
+   "source": "https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz (arm64: https://github.com/astral-sh/uv/releases/download/0.9.5/uv-aarch64-unknown-linux-gnu.tar.gz)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.9.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "vtracer",
+   "source": "pypi:vtracer==0.6.15",
+   "status": "taught",
+   "taught_by": [
+    "render-box-image-convert-vector"
+   ],
+   "version": "0.6.15"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "whisper.cpp",
+   "source": "git+https://github.com/ggml-org/whisper.cpp@v1.9.5",
+   "status": "taught",
+   "taught_by": [
+    "render-box-join-subtitles-package",
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-studio-voice"
+   ],
+   "version": "v1.9.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "whisper.cpp-server",
+   "source": "git+https://github.com/ggml-org/whisper.cpp@v1.9.5",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "v1.9.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-only AND MIT",
+   "name": "thorvg-python",
+   "source": "pypi:thorvg-python==1.1.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-generators",
+    "render-box-lottie-thorvg",
+    "render-studio",
+    "render-studio-assets-matte"
+   ],
+   "version": "1.1.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "trimesh",
+   "source": "pypi:trimesh==5.2.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "5.2.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "openimageio",
+   "source": "pypi:openimageio==3.2.2.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.2.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "opencolorio",
+   "source": "pypi:opencolorio==2.6.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-generators",
+    "render-box-timefunc",
+    "render-studio-grade-deliver"
+   ],
+   "version": "2.6.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "colour-science",
+   "source": "pypi:colour-science==0.4.7",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.4.7"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "scenedetect",
+   "source": "pypi:scenedetect==0.7.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-edit"
+   ],
+   "version": "0.7.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "mido",
+   "source": "pypi:mido==1.3.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-studio-animatic",
+    "render-studio-score-sound"
+   ],
+   "version": "1.3.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "pysubs2",
+   "source": "pypi:pysubs2==1.9.1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.9.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "opentimelineio",
+   "source": "pypi:opentimelineio==0.18.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-box-vision-measure",
+    "render-studio-animatic",
+    "render-studio-edit"
+   ],
+   "version": "0.18.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "ISC",
+   "name": "librosa",
+   "source": "pypi:librosa==1.0.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-box-sound-synthesis",
+    "render-box-speech",
+    "render-box-vision-measure",
+    "render-studio-score-sound"
+   ],
+   "version": "1.0.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "scikit-learn",
+   "source": "pypi:scikit-learn==1.9.1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.9.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "soundfile",
+   "source": "pypi:soundfile==0.14.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "0.14.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later",
+   "name": "soxr",
+   "source": "pypi:soxr==1.1.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "beat-this",
+   "source": "pypi:beat-this==1.1.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-studio-score-sound"
+   ],
+   "version": "1.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-2-Clause",
+   "name": "torchaudio",
+   "source": "https://download.pytorch.org/whl/cpu/torchaudio-2.11.1%2Bcpu-py3-none-manylinux_2_28_x86_64.whl (arm64: the same version's manylinux_2_28_aarch64 wheel)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "2.11.1+cpu"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "trackers",
+   "source": "pypi:trackers==2.7.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure"
+   ],
+   "version": "2.7.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "supervision",
+   "source": "pypi:supervision==0.32.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "0.32.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "gltf-transform",
+   "source": "npm:@gltf-transform/cli@4.5.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets",
+    "render-studio-assets-matte"
+   ],
+   "version": "4.5.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "meshoptimizer",
+   "source": "npm:meshoptimizer@1.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "1.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "draco3dgltf",
+   "source": "npm:draco3dgltf@1.5.9",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "1.5.9"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "gltf-validator",
+   "source": "npm:gltf-validator@2.0.0-dev.3.10",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "2.0.0-dev.3.10"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "sharp",
+   "source": "npm:sharp@0.35.5",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.35.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-3.0-or-later",
+   "name": "sharp-libvips",
+   "source": "npm:@img/sharp-libvips-linux-x64@1.3.4 (arm64: @img/sharp-libvips-linux-arm64@1.3.4)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.3.4"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "rhubarb",
+   "source": "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech",
+    "render-studio-animation"
+   ],
+   "version": "1.14.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-2-Clause-Patent",
+   "name": "vmaf",
+   "source": "https://github.com/Netflix/vmaf/releases/download/v3.2.1/vmaf-linux-x86_64-clang.zip (arm64: vmaf-linux-arm64-clang.zip of the same release)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-grade-deliver"
+   ],
+   "version": "3.2.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later AND GPL-3.0-or-later",
+   "name": "fluidsynth",
+   "source": "apt:fluidsynth",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-studio-animatic",
+    "render-studio-brief",
+    "render-studio-score-sound"
+   ],
+   "version": "apt snapshot (measured 2.3.4-1build3)"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "musescore-general-soundfont",
+   "source": "apt:musescore-general-soundfont",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-box-sound-synthesis",
+    "render-studio-score-sound"
+   ],
+   "version": "apt snapshot (measured 0.2.1-1)"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "pyloudnorm",
+   "source": "pypi:pyloudnorm==0.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio"
+   ],
+   "version": "0.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0 AND MIT-Modern-Variant",
+   "name": "uharfbuzz",
+   "source": "pypi:uharfbuzz==0.57.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.57.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "pretty-midi",
+   "source": "pypi:pretty-midi==0.2.11.post0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-sound-synthesis"
+   ],
+   "version": "0.2.11.post0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "silero-vad",
+   "source": "pypi:silero-vad==6.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "6.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "opencv-python-headless",
+   "source": "pypi:opencv-python-headless==5.0.0.93",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "5.0.0.93"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "rapidocr",
+   "source": "pypi:rapidocr==3.10.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-read-text"
+   ],
+   "version": "3.10.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "python-doctr",
+   "source": "pypi:python-doctr==1.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-read-text"
+   ],
+   "version": "1.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0 OR BSD-3-Clause",
+   "name": "pypdfium2",
+   "source": "pypi:pypdfium2==5.15.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-documents-diagrams",
+    "render-box-read-text"
+   ],
+   "version": "5.15.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "rfdetr",
+   "source": "pypi:rfdetr==1.12.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "1.12.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "speechbrain",
+   "source": "pypi:speechbrain==1.1.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech",
+    "render-box-speech-recognition-detail",
+    "render-studio-voice"
+   ],
+   "version": "1.1.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "sentencepiece",
+   "source": "pypi:sentencepiece==0.2.3",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.2.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "onnx-asr",
+   "source": "pypi:onnx-asr==0.12.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "0.12.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "video-depth-anything-code",
+   "source": "git+https://github.com/DepthAnything/Video-Depth-Anything@aa35cb905c1c62278d222452122d668f6bd597cb",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "v1.3.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "rapier3d-compat",
+   "source": "npm:@dimforge/rapier3d-compat@0.21.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "0.21.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "rapier2d-compat",
+   "source": "npm:@dimforge/rapier2d-compat@0.21.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "0.21.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "jolt-physics",
+   "source": "npm:jolt-physics@1.1.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "1.1.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "animejs",
+   "source": "npm:animejs@4.5.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "4.5.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND ISC AND BSD-3-Clause",
+   "name": "pixi.js",
+   "source": "npm:pixi.js@8.23.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "8.23.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "kaplay",
+   "source": "npm:kaplay@3001.0.19",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "3001.0.19"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "phaser",
+   "source": "npm:phaser@4.2.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "4.2.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "playcanvas",
+   "source": "npm:playcanvas@2.24.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "2.24.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "three-0.187.0",
+   "source": "npm:three@0.187.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "0.187.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "three-mesh-bvh",
+   "source": "npm:three-mesh-bvh@0.10.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "0.10.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND BSD-3-Clause",
+   "name": "react-three-fiber",
+   "source": "npm:@react-three/fiber@9.8.2 + react@19.3.1 (esbuild 0.28.2 bundle)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "9.8.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND Zlib AND ISC AND BSD-3-Clause AND Apache-2.0",
+   "name": "react-postprocessing",
+   "source": "npm:@react-three/postprocessing@3.2.2 + @react-three/fiber@9.8.2 + postprocessing@6.39.6 (esbuild 0.28.2 bundle)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "3.2.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Zlib",
+   "name": "postprocessing",
+   "source": "npm:postprocessing@6.39.6",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "6.39.6"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0 AND MIT",
+   "name": "theatre-core",
+   "source": "npm:@theatre/core@0.7.2 + @theatre/dataverse@0.7.2 (esbuild 0.28.2 bundle)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-web-motion-libraries"
+   ],
+   "version": "0.7.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND 0BSD",
+   "name": "tone",
+   "source": "npm:tone@15.1.22",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-box-generators",
+    "render-box-identity",
+    "render-box-sound-synthesis",
+    "render-box-speech",
+    "render-box-studio",
+    "render-studio-edit",
+    "render-studio-look-dev",
+    "render-studio-mix",
+    "render-studio-score-sound",
+    "render-studio-script",
+    "render-studio-voice"
+   ],
+   "version": "15.1.22"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "bone-2d",
+   "source": "git+https://github.com/iamgatz/Bone-2D@9e7ddb2f6e4fa4afae8427491c98197fea2e6312",
+   "status": "taught",
+   "taught_by": [
+    "render-studio-animation"
+   ],
+   "version": "1.7.0 @ 9e7ddb2f6e4fa4afae8427491c98197fea2e6312"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause",
+   "name": "svgo",
+   "source": "npm:svgo@4.1.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "4.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND MPL-2.0",
+   "name": "vex",
+   "source": "git+https://github.com/uilianks/vex@4f9d9c7ad01c8d617cb58786e1ee2de55b544178",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.1.0 @ 4f9d9c7ad01c8d617cb58786e1ee2de55b544178"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND MPL-2.0",
+   "name": "chirp",
+   "source": "git+https://github.com/uilianks/chirp@cf19067075c345f2c400edb4ba30c10c3ba01791",
+   "status": "taught",
+   "taught_by": [
+    "render-box-sound-synthesis"
+   ],
+   "version": "0.1.0 @ cf19067075c345f2c400edb4ba30c10c3ba01791"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MPL-2.0",
+   "name": "resvg-js",
+   "source": "npm:@resvg/resvg-js@2.6.2 + @resvg/resvg-js-linux-x64-gnu@2.6.2 (arm64: @resvg/resvg-js-linux-arm64-gnu@2.6.2)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "2.6.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "godot",
+   "source": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip (arm64: Godot_v4.7.2-stable_linux.arm64.zip of the same release)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "4.7.2-stable"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT AND X11",
+   "name": "xvfb",
+   "source": "apt:xvfb (with xauth=1:1.1.2-1build1, libxcursor1=1:1.2.1-1build1, libxinerama1=2:1.1.4-3build1)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-game-engines-physics"
+   ],
+   "version": "apt, at least 2:21.1.12-1ubuntu1.9 (noble-updates; measured 2:21.1.12-1ubuntu1.9)"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND MIT",
+   "name": "assimp",
+   "source": "apt:assimp-utils=5.3.1+ds-2build1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "5.3.1+ds-2build1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "shaka-packager",
+   "source": "https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-x64 (arm64: packager-linux-arm64 of the same release)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.9.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-2-Clause AND Zlib",
+   "name": "mediainfo",
+   "source": "https://mediaarea.net/repo/deb/ubuntu/pool/noble/main/m/mediainfo/mediainfo_26.10-1_amd64.deb (with libmediainfo0v5_26.10-1 and libzen0v5_0.4.41-1 from the same pool; arm64: the _arm64.deb files)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-join-subtitles-package"
+   ],
+   "version": "26.10-1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later",
+   "name": "csound",
+   "source": "apt:csound=1:6.18.1+dfsg-1ubuntu4",
+   "status": "taught",
+   "taught_by": [
+    "render-box-sound-synthesis"
+   ],
+   "version": "1:6.18.1+dfsg-1ubuntu4"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "GPL-3.0-or-later",
+   "name": "supercollider-scsynth",
+   "source": "apt:supercollider-server=1:3.13.0+repack-1ubuntu3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-sound-synthesis"
+   ],
+   "version": "1:3.13.0+repack-1ubuntu3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+   "name": "mlt",
+   "source": "https://github.com/mltframework/mlt/releases/download/v7.42.0/mlt-7.42.0.tar.gz",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "7.42.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "ImageMagick",
+   "name": "imagemagick",
+   "source": "git+https://github.com/ImageMagick/ImageMagick@dcec873ede2912a1b045a50fd54cd138ee5f3fa4 (tag 7.1.2-36)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "7.1.2-36"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "gltfpack",
+   "source": "npm:gltfpack@1.3.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "1.3.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LicenseRef-TOST-1.0",
+   "name": "usd-core",
+   "source": "https://files.pythonhosted.org/packages/68/37/01c0d76d58fc95e24d786e8399cffe352eb147e8d41dea49a923fca9c961/usd_core-26.11-cp312-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (arm64: https://files.pythonhosted.org/packages/ba/96/1cb21601562c49172b5ea2cbef7311859e6f0169836e1b6dbbae497bbbab/usd_core-26.11-cp312-none-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "26.11"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause AND BSD-2-Clause",
+   "name": "mve",
+   "source": "git+https://github.com/simonfuhrmann/mve@bf2279f161ba962072ecac85224c15e82bc5f52e",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "git bf2279f161ba962072ecac85224c15e82bc5f52e"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause AND BSD-2-Clause AND Zlib AND MPL-2.0",
+   "name": "mvs-texturing",
+   "source": "git+https://github.com/nmoehrle/mvs-texturing@f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1 (with nmoehrle/mve@91c0f3fde0781399b2fe872d8e52e4899274a84a, nmoehrle/rayint@b62c8905f6dd11a179128517e814e0e00f9bb809, dthuerck/mapmap_cpu@fa526e0963ca3e431a02aa7b9e87b85ba8a8e304)",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "git f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "libtbb12",
+   "source": "apt:libtbb12",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "apt snapshot (measured 2021.11.0-2ubuntu2)"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "kiln",
+   "source": "git+https://github.com/uilianks/kiln@48a65ab0b4bbfb956efb916e955be9d79c63b8a9",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "face_landmarker.task",
+   "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-shots"
+   ],
+   "version": "float16/1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "ggml-small.bin",
+   "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "5359861c739e955e79d9a303bcbc70fb988958b1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "rembg-u2net",
+   "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "v0.0.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "rembg-isnet-general-use",
+   "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "v0.0.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "birefnet-general",
+   "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "epoch_244"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "birefnet-general-lite",
+   "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "epoch_232"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "sam2.1-hiera-small",
+   "source": "https://huggingface.co/facebook/sam2.1-hiera-small",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "grounding-dino-tiny",
+   "source": "https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "openvoice-v2-converter",
+   "source": "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/fd981100305a0e4291f93a9ad169c6d9f7bed54a/converter/checkpoint.pth",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "fd981100305a0e4291f93a9ad169c6d9f7bed54a"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "pose_landmarker_lite.task",
+   "source": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure"
+   ],
+   "version": "float16/1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "pose_landmarker_full.task",
+   "source": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure"
+   ],
+   "version": "float16/1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "hand_landmarker.task",
+   "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure"
+   ],
+   "version": "float16/1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "depth-anything-v2-small",
+   "source": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth",
+    "render-box-vision-measure",
+    "render-studio-assets-matte",
+    "render-studio-frames-are-film",
+    "render-studio-shots"
+   ],
+   "version": "5426e4f0f36572d16453bbda7a8389317b1bef99"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "yunet-2023mar",
+   "source": "https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310/face_detection_yunet_2023mar.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-anchors",
+    "render-studio-shots"
+   ],
+   "version": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "sface-2021dec",
+   "source": "https://huggingface.co/opencv/face_recognition_sface/resolve/3d7082438a6e4551e840c9b2bb60b71e8da4b524/face_recognition_sface_2021dec.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-vision-measure",
+    "render-studio-anchors",
+    "render-studio-shots"
+   ],
+   "version": "3d7082438a6e4551e840c9b2bb60b71e8da4b524"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "beat_this-final0",
+   "source": "https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/final0.ckpt",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-studio-score-sound"
+   ],
+   "version": "1.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "MIT",
+   "name": "beat_this-small0",
+   "source": "https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/small0.ckpt",
+   "status": "taught",
+   "taught_by": [
+    "render-box-audio",
+    "render-studio-score-sound"
+   ],
+   "version": "1.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "vittrack-2023sep",
+   "source": "https://huggingface.co/opencv/object_tracking_vittrack/resolve/868e4c941984c6363594ec34ee1c3ba0b75378a3/object_tracking_vittrack_2023sep.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "868e4c941984c6363594ec34ee1c3ba0b75378a3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "lama-fp32",
+   "source": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cutout-inpaint"
+   ],
+   "version": "c3c0c9e468934d62e79c329e35d82dd09ff8c444"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "ch_PP-OCRv5_det_mobile",
+   "source": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "rapidocr-v3.10.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "ch_PP-OCRv5_rec_mobile",
+   "source": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/ch_PP-OCRv5_rec_mobile.onnx",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "rapidocr-v3.10.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "en_PP-OCRv5_rec_mobile",
+   "source": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/en_PP-OCRv5_rec_mobile.onnx",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "rapidocr-v3.10.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "doctr-fast_base",
+   "source": "https://github.com/mindee/doctr/releases/download/v0.8.1/fast_base-688a8b34.pt",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "v0.8.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "doctr-db_mobilenet_v3_large",
+   "source": "https://github.com/mindee/doctr/releases/download/v0.8.1/db_mobilenet_v3_large-21748dd0.pt",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "v0.8.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "doctr-crnn_vgg16_bn",
+   "source": "https://github.com/mindee/doctr/releases/download/v0.12.0/crnn_vgg16_bn-0417f351.pt",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "v0.12.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "doctr-crnn_mobilenet_v3_small_pt",
+   "source": "https://github.com/mindee/doctr/releases/download/v0.3.1/crnn_mobilenet_v3_small_pt-3b919a02.pt",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "v0.3.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "rf-detr-small",
+   "source": "https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "rfdetr-1.12.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "rf-detr-seg-small",
+   "source": "https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "rfdetr-1.12.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "video-depth-anything-small",
+   "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small",
+   "status": "taught",
+   "taught_by": [
+    "render-box-detect-track-depth"
+   ],
+   "version": "256875362cff76724b920335dfb4b29dd611f66e"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "spkrec-ecapa-voxceleb",
+   "source": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech",
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC-BY-4.0",
+   "name": "parakeet-tdt-0.6b-v3-int8",
+   "source": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech-recognition-detail"
+   ],
+   "version": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce"
+  }
+ ]
+}

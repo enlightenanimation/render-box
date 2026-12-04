@@ -1,0 +1,105 @@
+{
+  "cue": "M2",
+  "purpose": "first wrong note: the lullaby motif, one note sharp",
+  "midi": "music/M2.mid",
+  "fps": 24,
+  "in_frame": 288,
+  "out_frame": 672,
+  "bars": 8,
+  "key": {
+    "tonic": "D",
+    "mode": "major"
+  },
+  "chords": [
+    "I",
+    "vi",
+    "IV",
+    "V",
+    "I",
+    "IV",
+    "V",
+    "I"
+  ],
+  "parts": [
+    {
+      "channel": 0,
+      "program": 0,
+      "name": "piano",
+      "low": 36,
+      "high": 96
+    },
+    {
+      "channel": 1,
+      "program": 48,
+      "name": "strings",
+      "low": 40,
+      "high": 84
+    },
+    {
+      "channel": 2,
+      "program": 46,
+      "name": "harp",
+      "low": 36,
+      "high": 91
+    },
+    {
+      "channel": 3,
+      "program": 0,
+      "name": "piano, detuned note only (pitch bend, range 2 semitones)",
+      "low": 36,
+      "high": 96
+    }
+  ],
+  "melody_channel": 0,
+  "max_polyphony": 8,
+  "motif": {
+    "id": "lullaby",
+    "intervals": [
+      2,
+      2,
+      -4,
+      5
+    ],
+    "min_count": 3,
+    "allow": [
+      "transpose",
+      "invert",
+      "augment"
+    ]
+  },
+  "hit_points": [
+    {
+      "frame": 336,
+      "sync": "hard",
+      "on_beat": true,
+      "what": "hammer strikes the detuned string (downbeat of bar 2)"
+    },
+    {
+      "frame": 492,
+      "sync": "soft",
+      "what": "she looks up from the keys"
+    }
+  ],
+  "tension": [
+    0.2,
+    0.3,
+    0.4,
+    0.55,
+    0.7,
+    0.8,
+    0.5,
+    0.25
+  ],
+  "detune_curve": [
+    {
+      "t_s": 0.0,
+      "cents": 0
+    },
+    {
+      "t_s": 16.0,
+      "cents": 18
+    }
+  ],
+  "beats": "out/M2.beats.json",
+  "notes": "Times inside the MIDI and detune_curve.t_s start at 0 = in_frame (cue-relative). hit_points are film frames. beats is filled in after the render step; leave it out on the first run. The gates read only music/score.mid and music/detune_curve.json, both on the film timeline."
+}

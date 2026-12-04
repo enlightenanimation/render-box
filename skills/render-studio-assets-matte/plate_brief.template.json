@@ -1,0 +1,26 @@
+{
+  "schema": "studio.plate_brief.v1",
+  "id": "courtyard",
+  "shots": ["S11", "S12"],
+  "camera": "CAM_S11",
+  "camera_json": "previs/camera/S11.json",
+  "projection_frame": 2401,
+  "frame_in": 2401,
+  "frame_out": 2472,
+  "resolution": [1920, 1080],
+  "plate_px": [3840, 2160],
+  "horizon_row_px": 612.0,
+  "vanishing_px": {"x": [-1840.0, 612.0], "y": [2210.0, 612.0]},
+  "light": {"kit": "storm_dusk", "key_azimuth_deg": 250, "key_elevation_deg": 8},
+  "palette_token": "courtyard_dusk",
+  "layers": [
+    {"object": "MAT_courtyard_arcade", "depth_m": 6.0, "overlap_px": 40},
+    {"object": "MAT_courtyard_tower", "depth_m": 40.0, "overlap_px": 24},
+    {"object": "MAT_courtyard_hills", "depth_m": 400.0, "overlap_px": 16},
+    {"object": "MAT_courtyard_sky", "depth_m": 1000.0, "infinite": true, "drift_deg": 0.6}
+  ],
+  "seams": [
+    {"between": ["MAT_courtyard_arcade", "MAT_courtyard_tower"], "note": "arcade roofline"}
+  ],
+  "keep_clear": "the gate opening at frame centre-left, where the in-engine gate asset stands"
+}

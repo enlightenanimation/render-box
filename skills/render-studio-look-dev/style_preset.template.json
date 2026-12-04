@@ -1,0 +1,22 @@
+{
+  "schema": "studio.style_preset.v1",
+  "name": "salt-glass",
+  "version": 3,
+  "locked": false,
+  "output_spec": "16:9, 1920x1080 keepers, 1K thumbnails; one frame per call; painted 3D look, soft volumetric light, fine film grain",
+  "technical_route": {"generated": "an image model behind the generation gateway, outside the engine, for sheets, boards and anchors (routes B, C)",
+                      "in_engine": "Cycles, AgX view, look None, frozen clay geometry with materials swapped (routes A, E)"},
+  "palette": {"storm_slate": "#2E3A4A", "sky_grey": "#5C6E82", "beam_amber": "#E8A13A",
+              "oilskin_yellow": "#C9A227", "skin_warm": "#C58C6C"},
+  "outline": "no drawn outlines; every silhouette reads by a rim of cool sky light or the amber beam",
+  "shadow": "two tones, hard edged; shadows lean blue-grey, never black; contact shadows dark and short",
+  "materials": "matte painted surfaces, wet stone with broad soft speculars, brass worn bright at the edges",
+  "motion_language": "weighted and slow; holds of 12-24 frames before a change; ease in over 6-8 frames, overshoot only on a shock",
+  "signature_features": [
+    "the amber beam is the only saturated colour in any night frame",
+    "rain streaks on glass in every interior with a window",
+    "faces lit from one side only"
+  ],
+  "creative_seed": "a keeper and a lamp that will not turn: the storm outside, the warmth inside",
+  "changes_log": "look/changes.jsonl"
+}
