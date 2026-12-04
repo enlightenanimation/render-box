@@ -229,6 +229,7 @@ brief → premise → story bible → script → theme and tempo → shot cards 
 | **[Self-hosting](docs/self-hosting.md)** | Settings, sizing, a TLS proxy and how the server works |
 | **[Films](docs/films.md)** | Every film, how it is built and how to change it |
 | **[What's inside](docs/ml-models.md)** | Every tool and model, its licence and whether we have run it |
+| **[How fast it runs](docs/gpu-benchmark.md)** | The hosted Render Box timed on five kinds of GPU and on a CPU machine, with the cost of each job |
 | **[The index for agents](docs/index/llms.txt)** | A short page listing the docs in the order an agent needs them |
 | **[Release notes](docs/release-notes.md)** | What changed, newest first |
 

@@ -3,12 +3,15 @@
 images/bake.py
 images/MANIFEST.json
 images/agent.sh
+images/gw_proxy.py
 images/carries/hosted.env
 live
 # The standalone image uses local processes and storage. Hosted adapters and
 # the library provisioning inputs belong to the deployment that uses them.
 sandbox.py
 staging.py
+staging_gcs.py
+gcs.py
 tiers/aca.py
 tiers/batch.py
 tiers/gce.py
@@ -16,6 +19,7 @@ tiers/fake.py
 images/gpu_start.sh
 images/gpu_tools.sh
 library/azure.py
+library/google.py
 library/ingest
 library/recipes
 # Published at the top of the public repository, not under render/ (live/export_repository.sh maps them); the

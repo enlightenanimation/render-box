@@ -113,7 +113,7 @@ def serve(command):
                                                                     "Content-Type": "application/json"})
             except (http.client.HTTPException, OSError):
                 continue
-            if status in (201, 403, 409):
+            if status in (200, 201, 403, 409):   # 201 from Azure, 200 from Google: either kept the answer
                 return
     finally:
         with LOCK:

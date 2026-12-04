@@ -33,17 +33,25 @@ Public API:
   ``resume()`` (fold the ledger after a restart; on the loop), ``load()`` (``/health``'s capacity fields).
 - ``CapacityRefusal(code, message, *, retry_after_s, running, capacity)``: the 503 of ``RENDER_CAPACITY_FULL`` (a
   GPU call or GPU session open, ``can_start``) and ``RENDER_TENANT_BUSY``; the route answers it with ``Retry-After``.
-- ``Ledger(directory, kinds, *, scrub, clock)``: the engine's append-only ``receipts.jsonl`` discipline (one JSON row
+- ``LedgerFiles(directory, segment_bytes)``: where the ledger's rows live, shared by the gateway's own writes and the
+  engine's: one ``receipts.jsonl``, or segments in generations for a bucket mounted as files (its class docstring).
+- ``Ledger(directory, kinds, *, scrub, clock, files)``: the engine's append-only ``receipts.jsonl`` discipline (one JSON row
   per line, ``at`` stamped, fsynced before anything acts on it) for the kinds it is given (``{kind: the field naming its
   record}``); ``append(row)`` and ``append_many(rows)`` (one fsync); ``load()`` folds them by that field, last row's
   fields winning; ``compact(keep)`` rewrites the file atomically with one folded row for each kept record of the kinds
   ``keep`` names, dropping their other records, and every other row unchanged. The engine's kinds are
-  ``ENGINE_KINDS``: ``render_call``, ``worker``, ``batch_job``, ``render_session``.
+  ``ENGINE_KINDS``: ``render_call``, ``worker``, ``batch_job``, ``render_session``. The file is only read as a stream,
+  a line at a time; a start reads it once (``preload``: the gateway's loaders, the engine's fold and the rows a
+  compaction copies, in one pass).
 
 Retention. A terminal call (with its items), a closed session, and a deleted worker or job are kept ``RETAIN_S`` (two
 days: the day its staging outputs live, and a day's margin for a caller to read its answer or repeat its key) after
 they ended, and then forgotten: ``resume`` drops them and compacts the ledger, and a running engine drops them from
-memory hourly. A key repeated after that is a new call. Memory, the ledger and every scan of them are therefore bounded
+memory hourly. A key repeated after that is a new call. Until then a finished call keeps everything a caller, its
+receipt or its money reads (request, state, outputs, items, meters, error, handle, key) but not what only a running call
+needs: its worker call, its grants but the output blobs and held files, and the worker's copied image report but the
+image's identity (``finished_row``): on the ledger from its settle row and its resume, in memory ``THIN_AFTER_S`` after
+it ended. Memory, the ledger and every scan of them are therefore bounded
 by the work of the last two days.
 
 Admission. ``max_workers`` caps the number of worker units the dispatcher can grant. A call can hold one or
@@ -329,16 +337,17 @@ import asyncio
 import hashlib
 import json
 import os
+import re
 import threading
 import time
 from dataclasses import dataclass, field, replace as dc_replace
 from pathlib import Path
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any, Callable, Iterator, Mapping, Sequence
 
 from .ops import OPS, OpSpec, image_carries_of, shares
 from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
                        SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
-                       UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
+                       TERMINAL_STATES, UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
                        request_sha256, unix_of, upload_scope)
 from .tiers.base import CreateRefused, Slot, TierHandle, batch_job_record
 from .world import scope_of, touched
@@ -463,6 +472,60 @@ ENGINE_KINDS = {"render_call": "call_id", "worker": "name", "batch_job": "job_id
 RETAIN_S = 2 * 24 * 3600
 #: How often a running engine forgets what passed ``RETAIN_S``.
 EVICT_EVERY_S = 3600
+#: A finished call is thinned (``finished_row``) in memory this long after it ended, by the hourly pass: its settle,
+#: its join and its parent's view have long read what is dropped.
+THIN_AFTER_S = 600
+#: What a finished render call keeps of its grants: the blobs its outputs were written to, read by its id or key until it
+#: is forgotten, and the world files a session's exec brought in. Upload slots, staged inputs, the result blob, a batch's
+#: item bookkeeping and the lead are a running call's alone.
+FINISHED_GRANTS = ("output_blobs", "held")
+#: What a finished call keeps of the image report its worker copied into the result: which image ran it. The report itself
+#: (binaries, weights, versions: about 39 KB) is the same for every call on that image and stays in the image
+#: (/opt/render/IMAGE.json) and in MANIFEST.json; nothing reads it from a call. On 2 Dec 2026 a 212 MB ledger was 95%
+#: finished calls' running-only fields and this copy, and the gateway that folded it at its start ran out of memory.
+IMAGE_IDENTITY = ("name", "recipe_sha256", "inputs_sha256", "built_at")
+#: The kinds a compaction folds and may drop (``Dispatcher._retained``); every other row is copied as it was.
+COMPACTED_KINDS = frozenset({"render_call", "render_session", "worker", "batch_job"})
+
+
+def finished_grants(grants: Any) -> Any:
+    """A finished call's grants: ``FINISHED_GRANTS`` only. A call that held grants still holds a truthy one, which is
+    how a view tells an item that ran from a batch's parent (``Dispatcher.record``). Grants already thin come back as
+    they are, so a record thinned before is not counted as changed and no compaction rewrites the ledger for it."""
+    if not isinstance(grants, Mapping) or not grants:
+        return grants
+    kept = {k: grants[k] for k in FINISHED_GRANTS if k in grants}
+    if len(kept) == len(grants) or (not kept and dict(grants) == {"finished": True}):
+        return grants
+    return kept or {"finished": True}
+
+
+def finished_worker(worker: Any) -> Any:
+    """A result's worker block with its image report cut to ``IMAGE_IDENTITY``; every other fact kept."""
+    image = worker.get("image") if isinstance(worker, Mapping) else None
+    if not isinstance(image, Mapping) or set(image) <= set(IMAGE_IDENTITY):
+        return worker
+    return {**worker, "image": {k: image[k] for k in IMAGE_IDENTITY if k in image}}
+
+
+def finished_row(kind: str, doc: Mapping[str, Any]) -> Mapping[str, Any]:
+    """A folded ledger record without what only a running call needs, once its result is terminal: the worker call
+    (sent only to a call that still runs), the grants but ``FINISHED_GRANTS``, and the copied image report but the
+    image's identity. Its request, state, outputs, items, meters, error, handle and idempotency key are kept, so a
+    repeat by key, a read of its outputs, its receipt and its money read as before for the whole ``RETAIN_S``. Every
+    other kind, and a call still open, is returned as it is."""
+    result = doc.get("result") if kind == "render_call" else None
+    if not isinstance(result, Mapping) or result.get("state") not in TERMINAL_STATES:
+        return doc
+    worker = finished_worker(result.get("worker"))
+    grants = finished_grants(doc.get("grants"))
+    if "worker_call" not in doc and worker is result.get("worker") and grants is doc.get("grants"):
+        return doc
+    thin = {k: v for k, v in doc.items() if k != "worker_call"}
+    if "grants" in doc:
+        thin["grants"] = grants
+    thin["result"] = {**result, "worker": worker} if "worker" in result else dict(result)
+    return thin
 
 
 class CapacityRefusal(RenderRefusal):
@@ -492,18 +555,245 @@ class BusyRefusal(RenderRefusal):
 
 # -- the ledger --------------------------------------------------------------------------------------------
 
-class Ledger:
-    """``<directory>/receipts.jsonl``, the gateway's ledger file and discipline: a row is on disk and fsynced before
-    the act it records; a torn last row is tolerated and the row before it still holds what was known."""
+#: A segment's name: its generation and its place in it (``LedgerFiles``).
+SEGMENT_RE = re.compile(r"^g(\d{6})-(\d{6})\.jsonl$")
+DONE_RE = re.compile(r"^g(\d{6})\.done$")
 
-    def __init__(self, directory: str | Path, kinds: Mapping[str, str] = ENGINE_KINDS, *,
-                 scrub: Callable[[bytes], bytes] | None = None, clock: Callable[[], float] = time.time) -> None:
+
+class LedgerFiles:
+    """Where the ledger's rows live, for both of its writers (the gateway's own kinds and the engine's ``Ledger``) and
+    every reader, behind one lock. Two layouts:
+
+    - one file, ``<directory>/receipts.jsonl`` (``segment_bytes`` None): the Azure Files share's layout, unchanged.
+    - segments, ``<directory>/ledger/g<generation>-<n>.jsonl`` (``segment_bytes`` set): for a bucket mounted as files,
+      where every fsync uploads the whole file, so a file is kept small. A segment ends at ``segment_bytes`` and at every
+      start (a start never appends to a segment a crash may have torn). A rewrite (``Ledger.compact``) writes the next
+      generation, and that generation counts only once its ``g<generation>.done`` is on disk; then the older ones and
+      the old single file go. Generation 0 needs no mark. A generation above the counted one with no mark is a rewrite
+      a crash stopped, ignored and removed at the next start.
+
+    Rows are read in order: the old single file first while the counted generation is 0 (a ledger carried over from the
+    one-file layout, so the way back and forth reads the same rows), then the counted generation's segments by number.
+    A torn row (a crash mid-write) is skipped by every reader; in the one-file layout its line is ended once read."""
+
+    def __init__(self, directory: str | Path, segment_bytes: int | None = None) -> None:
         self.directory = Path(directory)
         self.path = self.directory / "receipts.jsonl"
+        self.segment_bytes = int(segment_bytes) if segment_bytes else None
+        self.segments_dir = self.directory / "ledger"
+        self.lock = threading.Lock()
+        #: The segment new rows go to and the bytes in it (segments only); a start opens a new one on its first append.
+        self._current: Path | None = None
+        self._generation: int | None = None
+        self._size = 0
+
+    # -- the layout's names -----------------------------------------------------------------------------------------
+
+    def _segments(self) -> list[tuple[int, int, Path]]:
+        if not self.segments_dir.is_dir():
+            return []
+        found = []
+        for entry in self.segments_dir.iterdir():
+            match = SEGMENT_RE.match(entry.name)
+            if match:
+                found.append((int(match.group(1)), int(match.group(2)), entry))
+        return sorted(found)
+
+    def _done(self) -> set[int]:
+        if not self.segments_dir.is_dir():
+            return set()
+        return {int(m.group(1)) for e in self.segments_dir.iterdir() if (m := DONE_RE.match(e.name))}
+
+    def generation(self) -> int:
+        """The generation that counts: the highest one marked done, else 0."""
+        return max(self._done() | {0})
+
+    def _segment(self, generation: int, n: int) -> Path:
+        return self.segments_dir / f"g{generation:06d}-{n:06d}.jsonl"
+
+    def files(self) -> list[Path]:
+        """The files that hold the ledger now, in reading order."""
+        if self.segment_bytes is None:
+            return [self.path] if self.path.exists() else []
+        live = self.generation()
+        old = [self.path] if live == 0 and self.path.exists() else []
+        return old + [path for gen, _n, path in self._segments() if gen == live]
+
+    # -- reading ----------------------------------------------------------------------------------------------------
+
+    def lines(self, read_to: dict[Path, int] | None = None) -> Iterator[bytes]:
+        """Every line in order, one at a time (a torn last line of a file included: its reader skips it). ``read_to``
+        receives each file's bytes read, the mark ``Rewrite.commit`` copies on from."""
+        for path in self.files():
+            read = 0
+            torn = False
+            try:
+                handle = open(path, "rb")
+            except FileNotFoundError:
+                continue
+            with handle:
+                for line in handle:
+                    read += len(line)
+                    torn = not line.endswith(b"\n")
+                    yield line
+            if read_to is not None:
+                read_to[path] = read
+            if torn and self.segment_bytes is None:
+                with self.lock, open(path, "ab") as f:   # ended, so the next row is a row of its own
+                    f.write(b"\n")
+                if read_to is not None:
+                    read_to[path] = read + 1
+
+    def tidy(self) -> None:
+        """A start's clean-up (segments only): the generations a finished rewrite left behind and a rewrite a crash
+        stopped are removed, and the next append opens a new segment."""
+        if self.segment_bytes is None:
+            return
+        with self.lock:
+            live = self.generation()
+            for gen, _n, path in self._segments():
+                if gen != live:
+                    path.unlink(missing_ok=True)
+            for gen in self._done():
+                if gen < live:
+                    (self.segments_dir / f"g{gen:06d}.done").unlink(missing_ok=True)
+            if live > 0:
+                self.path.unlink(missing_ok=True)
+            self._current, self._generation = None, None
+
+    # -- writing ----------------------------------------------------------------------------------------------------
+
+    def append(self, data: bytes) -> None:
+        """Whole rows, on disk (fsynced) before the call returns."""
+        with self.lock:
+            self._append_locked(data)
+
+    def _append_locked(self, data: bytes) -> None:
+        self.directory.mkdir(parents=True, exist_ok=True)
+        if self.segment_bytes is None:
+            target = self.path
+        else:
+            target = self._target(len(data))
+        with open(target, "ab") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+
+    def _target(self, size: int) -> Path:
+        """The segment the next ``size`` bytes go to: the current one while it has room, else a new one (always a new
+        one for this process's first append and after a rewrite). Its size is kept here, so an append lists nothing."""
+        if self._current is not None and (self._size == 0 or self._size + size <= self.segment_bytes):
+            self._size += size
+            return self._current
+        live = self.generation()
+        self.segments_dir.mkdir(parents=True, exist_ok=True)
+        numbers = [n for gen, n, _p in self._segments() if gen == live]
+        self._current = self._segment(live, (max(numbers) + 1) if numbers else 0)
+        self._current.touch()
+        self._generation, self._size = live, size
+        return self._current
+
+    def rewrite(self) -> "Rewrite":
+        """A new copy of the ledger to write (``Rewrite``), which replaces it only at ``commit``."""
+        return Rewrite(self)
+
+
+class Rewrite:
+    """A rewrite of the ledger (``Ledger.compact``): rows written here, then ``commit(read_to)`` copies on the rows
+    appended since ``read_to`` and puts the copy in the ledger's place in one step: a renamed file, or a generation's
+    done mark. ``discard`` drops it. Its ``write`` is a file's, so a pass copies straight into it."""
+
+    def __init__(self, files: LedgerFiles) -> None:
+        self.files = files
+        if files.segment_bytes is None:
+            self.tmp = files.path.with_name(files.path.name + ".compact")
+            self.generation = None
+            self._handle = open(self.tmp, "wb")
+        else:
+            self.tmp = None
+            self.generation = files.generation() + 1
+            for gen, _n, path in files._segments():   # a rewrite a crash stopped at this number
+                if gen == self.generation:
+                    path.unlink(missing_ok=True)
+            files.segments_dir.mkdir(parents=True, exist_ok=True)
+            self._n, self._size = 0, 0
+            self._handle = open(files._segment(self.generation, 0), "wb")
+
+    def write(self, data: bytes) -> None:
+        if self.generation is not None and self._size > 0 and self._size + len(data) > self.files.segment_bytes:
+            self._roll()
+        self._handle.write(data)
+        if self.generation is not None:
+            self._size += len(data)
+
+    def _roll(self) -> None:
+        self._handle.flush()
+        os.fsync(self._handle.fileno())
+        self._handle.close()
+        self._n, self._size = self._n + 1, 0
+        self._handle = open(self.files._segment(self.generation, self._n), "wb")
+
+    def commit(self, read_to: Mapping[Path, int]) -> None:
+        """The rows appended after ``read_to`` copied on, then the copy in the ledger's place, under the writers' lock."""
+        files = self.files
+        with files.lock:
+            for path in files.files():
+                start = read_to.get(path, 0)
+                if not path.exists() or path.stat().st_size <= start:
+                    continue
+                with open(path, "rb") as f:
+                    f.seek(start)
+                    for line in f:   # by the line, so a new segment never splits a row
+                        self.write(line)
+            self._handle.flush()
+            os.fsync(self._handle.fileno())
+            self._handle.close()
+            if self.generation is None:
+                os.replace(self.tmp, files.path)
+                return
+            mark = files.segments_dir / f"g{self.generation:06d}.done"
+            with open(mark, "wb") as f:
+                f.flush()
+                os.fsync(f.fileno())
+            files._current, files._generation = None, None
+        files.tidy()
+
+    def discard(self) -> None:
+        try:
+            self._handle.close()
+        except OSError:
+            pass
+        if self.generation is None:
+            self.tmp.unlink(missing_ok=True)
+            return
+        for gen, _n, path in self.files._segments():
+            if gen == self.generation:
+                path.unlink(missing_ok=True)
+
+
+class Ledger:
+    """``<directory>/receipts.jsonl``, the gateway's ledger file and discipline: a row is on disk and fsynced before
+    the act it records; a torn last row is tolerated and the row before it still holds what was known.
+
+    The file is only ever read as a stream, one line at a time, never whole into memory (2 Dec 2026: a gateway that read
+    its 212 MB ledger whole, three times over, ran out of its 2 GiB before it listened). A start reads it once
+    (``preload``): that one pass hands every row to the gateway's own loaders, folds this ledger's kinds for the
+    engine's ``load``, and copies every row a compaction keeps as it was into the compaction's file, so ``compact``
+    then only writes the folded records it keeps and the rows appended since."""
+
+    def __init__(self, directory: str | Path, kinds: Mapping[str, str] = ENGINE_KINDS, *,
+                 scrub: Callable[[bytes], bytes] | None = None, clock: Callable[[], float] = time.time,
+                 files: LedgerFiles | None = None) -> None:
+        #: Where the rows live (``LedgerFiles``): the gateway passes the one it writes its own kinds to, so both
+        #: writers share one layout and one lock (an append and a rewrite's last step never interleave).
+        self.files = files or LedgerFiles(directory)
+        self.directory = self.files.directory
+        self.path = self.files.path
         self.kinds = dict(kinds)
         self.scrub, self.clock = scrub or (lambda raw: raw), clock
-        #: An append and the last step of a compaction (the tail it copies, then the rename) never interleave.
-        self._lock = threading.Lock()
+        #: What ``preload`` read, for the next ``load`` (the fold) and ``compact`` (the rest of that one pass).
+        self._preloaded: dict[str, dict[str, dict[str, Any]]] | None = None
+        self._pending: dict[str, Any] | None = None
 
     def append(self, row: Mapping[str, Any]) -> dict[str, Any]:
         return self.append_many([row])[0]
@@ -517,71 +807,104 @@ class Ledger:
             doc = {**row, "at": self.clock()}
             docs.append(doc)
             data += self.scrub((json.dumps(doc, separators=(",", ":"), default=str) + "\n").encode())
-        self.directory.mkdir(parents=True, exist_ok=True)
-        with self._lock, open(self.path, "ab") as f:
-            f.write(data)
-            f.flush()
-            os.fsync(f.fileno())
+        self.files.append(data)
         return docs
 
-    def compact(self, keep: Mapping[str, set[str]]) -> int:
-        """Rewrite the file with one folded row for each record of a ``keep`` kind whose id is kept, dropping that
-        kind's other records, and every row of another kind as it was, in order. Atomic (a temporary file renamed
-        over the ledger); rows appended meanwhile are copied over under the lock first. Returns the rows dropped."""
-        if not self.path.exists():
-            return 0
-        raw = self.path.read_bytes()
-        others, folded, dropped = [], {}, 0
-        for line in raw.splitlines():
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            kind = row.get("kind") if isinstance(row, dict) else None
-            if kind not in keep or kind not in self.kinds:
-                others.append(line)
-                continue
-            key = row.get(self.kinds[kind])
-            if key in keep[kind]:
-                folded[(kind, key)] = {**folded.get((kind, key), {}), **row}
-            else:
-                dropped += 1
-        if dropped == 0:
-            return 0
-        body = b"".join(line + b"\n" for line in others) + b"".join(
-            json.dumps(doc, separators=(",", ":"), default=str).encode() + b"\n" for doc in folded.values())
-        tmp = self.path.with_name(self.path.name + ".compact")
-        with self._lock:
-            with open(self.path, "rb") as f:
-                f.seek(len(raw))
-                tail = f.read()
-            with open(tmp, "wb") as f:
-                f.write(body + tail)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, self.path)
-        return dropped
-
-    def load(self) -> dict[str, dict[str, dict[str, Any]]]:
-        """Its kinds folded by id, a later row's fields winning over an earlier one's (a row may carry only what
-        changed); other kinds are left alone."""
+    def _pass(self, *, visit: Callable[[dict[str, Any]], None] | None = None,
+              shape: Callable[[str, Mapping[str, Any]], Mapping[str, Any]] | None = None,
+              fold: bool = True, copy_to: Any = None, compacted: frozenset[str] = frozenset()) -> dict[str, Any]:
+        """One pass over the file, a line at a time. Every row, in order, goes to ``visit``; with ``fold`` this ledger's
+        kinds are folded by their id (a later row's fields win), ``shape`` applied to a record after each of its rows;
+        ``copy_to`` (an open file) receives every row a compaction of the ``compacted`` kinds keeps as it was: every row
+        of another kind (never a torn one). A torn last row gets its line ended, so the file stays appendable.
+        Returns {folded, rows: rows per (kind, id) of the compacted kinds in the order each first appears, unkeyed: such
+        rows with no id, shaped: the (kind, id) whose record ``shape`` changed, end: the offset read to, compacted}."""
         folded: dict[str, dict[str, dict[str, Any]]] = {kind: {} for kind in self.kinds}
-        if not self.path.exists():
-            return folded
-        raw = self.path.read_bytes()
-        if raw and not raw.endswith(b"\n"):
-            with open(self.path, "ab") as f:
-                f.write(b"\n")
-        for line in raw.splitlines():
+        rows: dict[tuple[str, str], int] = {}
+        shaped: set[tuple[str, str]] = set()
+        unkeyed = 0
+        read_to: dict[Path, int] = {}
+        for line in self.files.lines(read_to):
             try:
                 row = json.loads(line)
             except ValueError:
-                continue
+                continue   # the torn row: the row before it still holds what was known
             kind = row.get("kind") if isinstance(row, dict) else None
-            if kind in folded and isinstance(row.get(self.kinds[kind]), str):
-                key = row[self.kinds[kind]]
-                folded[kind][key] = {**folded[kind].get(key, {}), **row}
-        return folded
+            if visit is not None and isinstance(row, dict):
+                visit(row)
+            field = self.kinds.get(kind) if isinstance(kind, str) else None
+            key = row.get(field) if field is not None else None
+            if fold and field is not None and isinstance(key, str):
+                held = folded[kind].get(key)
+                doc = {**held, **row} if held is not None else dict(row)   # never the row ``visit`` holds
+                if shape is not None:
+                    thin = shape(kind, doc)
+                    if thin is not doc:
+                        shaped.add((kind, key))
+                    doc = thin
+                folded[kind][key] = doc
+            if kind in compacted and field is not None:
+                if isinstance(key, str):
+                    rows[(kind, key)] = rows.get((kind, key), 0) + 1
+                else:
+                    unkeyed += 1
+                continue
+            if copy_to is not None:
+                copy_to.write(line if line.endswith(b"\n") else line + b"\n")
+        return {"folded": folded, "rows": rows, "unkeyed": unkeyed, "shaped": shaped, "read_to": read_to,
+                "compacted": compacted}
+
+    def scan(self, visit: Callable[[dict[str, Any]], None]) -> None:
+        """Every row to ``visit``, in order, one at a time; nothing folded or kept."""
+        self._pass(visit=visit, fold=False)
+
+    def preload(self, visit: Callable[[dict[str, Any]], None] | None = None,
+                shape: Callable[[str, Mapping[str, Any]], Mapping[str, Any]] | None = finished_row) -> None:
+        """A start's one read (class docstring): ``visit`` gets every row, this ledger's kinds are folded (each record
+        ``shape``d as it folds, so a finished call never holds its running-only fields in memory) for the next
+        ``load``, and the rows a compaction keeps as they were are copied into its file for the next ``compact``."""
+        self.directory.mkdir(parents=True, exist_ok=True)
+        self.files.tidy()
+        out = self.files.rewrite()
+        read = self._pass(visit=visit, shape=shape, copy_to=out, compacted=frozenset(COMPACTED_KINDS & set(self.kinds)))
+        self._preloaded = read["folded"]
+        self._pending = {**read, "rewrite": out}
+
+    def load(self, shape: Callable[[str, Mapping[str, Any]], Mapping[str, Any]] | None = None
+             ) -> dict[str, dict[str, dict[str, Any]]]:
+        """Its kinds folded by id, a later row's fields winning over an earlier one's (a row may carry only what
+        changed); other kinds are left alone. What ``preload`` folded, once, else one streamed pass."""
+        if self._preloaded is not None:
+            folded, self._preloaded = self._preloaded, None
+            return folded
+        return self._pass(shape=shape)["folded"]
+
+    def compact(self, keep: Mapping[str, set[str]], *,
+                shape: Callable[[str, Mapping[str, Any]], Mapping[str, Any]] | None = None) -> int:
+        """Rewrite the file with one folded row for each kept record of a ``keep`` kind, dropping that kind's other
+        records, and every row of another kind as it was, in order; a record ``shape`` changes is written as shaped.
+        Atomic (a temporary file renamed over the ledger); rows appended meanwhile are copied over under the lock
+        first. Right after a ``preload`` of the same kinds it writes only the kept records and that tail; else it reads
+        the file once, as a stream. Nothing is rewritten when nothing is dropped or shaped. Returns the rows dropped."""
+        kinds = frozenset(k for k in keep if k in self.kinds)
+        pending, self._pending = self._pending, None
+        if pending is None or pending["compacted"] != kinds:
+            if pending is not None:
+                pending["rewrite"].discard()
+            if not self.files.files():
+                return 0
+            out = self.files.rewrite()
+            pending = {**self._pass(shape=shape, copy_to=out, compacted=kinds), "rewrite": out}
+        folded, out = pending["folded"], pending["rewrite"]
+        dropped = pending["unkeyed"] + sum(n for (kind, key), n in pending["rows"].items() if key not in keep[kind])
+        kept = [(kind, key) for kind, key in pending["rows"] if key in keep[kind] and key in folded[kind]]
+        if dropped == 0 and not any(k in pending["shaped"] for k in kept):
+            out.discard()
+            return 0
+        for kind, key in kept:
+            out.write(json.dumps(folded[kind][key], separators=(",", ":"), default=str).encode() + b"\n")
+        out.commit(pending["read_to"])
+        return dropped
 
 
 # -- the records -------------------------------------------------------------------------------------------
@@ -1609,6 +1932,10 @@ class Dispatcher:
         calls, sessions = self._ended_before(self._evicted_at - RETAIN_S)
         for call_id in calls:
             self._calls.pop(call_id)
+        thin_before = self._evicted_at - THIN_AFTER_S
+        for rec in self._calls.values():   # what stays: a finished call without its running-only fields (``finished_row``)
+            if rec.result.terminal and (unix_of(rec.result.finished_at) or self._evicted_at) <= thin_before:
+                self._thin(rec)
         for session_id in sessions:
             self._sessions.pop(session_id)
         # by what each key names: a session call's scope is its session's, which may be forgotten first
@@ -4613,7 +4940,7 @@ class Dispatcher:
         running calls past their wall have their result read once; open sessions are closed (the scene they held is
         a cache, and their worker is deleted). Then every render worker that no open call, session or hold names,
         and that is older than this restart, is deleted."""
-        folded = self.ledger.load()
+        folded = self.ledger.load(shape=finished_row)   # a finished call arrives without its running-only fields
         counts = {"terminal": 0, "queued": 0, "running": 0, "settled": 0, "sessions_closed": 0}
         rows = folded["render_call"]
         recs: dict[str, _Call] = {}
@@ -4706,7 +5033,7 @@ class Dispatcher:
                 self._spawn(rec, self._run(rec, resumed=True))
         evicted = self.evict()
         counts["forgotten"] = evicted["calls"] + evicted["sessions"]
-        counts["ledger_rows_dropped"] = self.ledger.compact(self._retained(folded))
+        counts["ledger_rows_dropped"] = self.ledger.compact(self._retained(folded), shape=finished_row)
         self._spawn_free(self._sweep({"purpose": "render"}, older_than=self.clock() - RESUME_SWEEP_GRACE_S))
         return counts
 
@@ -4799,8 +5126,20 @@ class Dispatcher:
     def _record(self, rec: _Call, *, first: bool = False, with_grants: bool = False) -> None:
         self.ledger.append(self._call_row(rec, first=first, with_grants=with_grants))
 
+    @staticmethod
+    def _thin(rec: _Call) -> None:
+        """A finished call in memory as ``finished_row`` leaves it on the ledger."""
+        rec.worker_call = None
+        rec.grants = finished_grants(rec.grants)
+        worker = finished_worker(rec.result.worker)
+        if worker is not rec.result.worker:
+            rec.result = _replace(rec.result, worker=worker)
+
     def _call_row(self, rec: _Call, *, first: bool = False, with_grants: bool = False) -> dict[str, Any]:
-        row: dict[str, Any] = {"kind": "render_call", "call_id": rec.call_id, "result": rec.result.to_json(),
+        result = rec.result.to_json()
+        if rec.result.terminal and "worker" in result:   # the copied image report stays in memory, never on the ledger
+            result["worker"] = finished_worker(result["worker"])
+        row: dict[str, Any] = {"kind": "render_call", "call_id": rec.call_id, "result": result,
                                "attempt": rec.attempt, "handle": None if rec.handle is None else rec.handle.to_json(),
                                "dispatched_at": rec.dispatched_at}
         if rec.parent is None:   # the line (module docstring, Admission): a restart puts a queued call back in its place

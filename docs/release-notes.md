@@ -6,6 +6,12 @@ What changed in each release, newest first; where nothing has checked a claim, i
 
 The Last Train as it is now, remade after release candidate 4; notes about its earlier version say so.
 
+## How fast the hosted machines are, 4 December 2026
+
+A new page, [what it runs on, and how fast](gpu-benchmark.md), times the hosted Render Box's operations on the L4 it
+uses today, four other NVIDIA GPUs and its CPU machine: three runs each, with seconds, peak memory and cost per job,
+and what was not measured. The engine did not change.
+
 ## The Blender files move to their own repository, 4 December 2026
 
 Render Box's files that run inside Blender use Blender's Python API, so they are GPL-3.0-or-later. They now live in

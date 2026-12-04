@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" width="720" height="338" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Render Box speed on Google machines, beside the L4</title>
+<desc id="d">Geometric mean speed over 5 operations, L4 = 1.0: CPU only (t2d-standard-16) 0.19; NVIDIA T4 0.66; NVIDIA L4 (today) 1.00; NVIDIA A100 40 GB 1.10; NVIDIA H100 80 GB 1.75; NVIDIA RTX PRO 6000 2.64</desc>
+<style>.s{fill:#ffffff}.p{fill:#191919}.q{fill:#666666}.g{stroke:#e6e6e6}.r{stroke:#9c9c9c}.b{fill:#257de0}@media (prefers-color-scheme: dark){.s{fill:#191919}.p{fill:#efefef}.q{fill:#9c9c9c}.g{stroke:#333333}.r{stroke:#666666}.b{fill:#338ced}}</style>
+<rect class="s" width="720" height="338"/>
+<text class="p" x="16" y="26" font-size="16" font-weight="600">Speed beside today's L4 (L4 = 1.0, higher is faster)</text>
+<text class="q" x="16" y="46" font-size="12">Geometric mean of the warm runs of the 5 operations every machine finished:</text>
+<text class="q" x="16" y="62" font-size="12">Blender Cycles, voice, lip sync, interpolation, tracking.</text>
+<text class="q" x="16" y="78" font-size="12">The CPU machine runs voice and lip sync in 32-bit floats, as the service does there; the GPUs run them in 16-bit.</text>
+<line class="g" x1="210.0" x2="210.0" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="210.0" y="300" font-size="11" text-anchor="middle">0×</text>
+<line class="g" x1="283.3" x2="283.3" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="283.3" y="300" font-size="11" text-anchor="middle">0.5×</text>
+<line class="g" x1="356.7" x2="356.7" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="356.7" y="300" font-size="11" text-anchor="middle">1×</text>
+<line class="g" x1="430.0" x2="430.0" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="430.0" y="300" font-size="11" text-anchor="middle">1.5×</text>
+<line class="g" x1="503.3" x2="503.3" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="503.3" y="300" font-size="11" text-anchor="middle">2×</text>
+<line class="g" x1="576.7" x2="576.7" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="576.7" y="300" font-size="11" text-anchor="middle">2.5×</text>
+<line class="g" x1="650.0" x2="650.0" y1="94" y2="282" stroke-width="1"/>
+<text class="q" x="650.0" y="300" font-size="11" text-anchor="middle">3×</text>
+<line class="r" x1="356.7" x2="356.7" y1="94" y2="282" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text class="p" x="200" y="113.0" font-size="13" text-anchor="end">CPU only (t2d-standard-16)</text>
+<path class="b" d="M210,100 h24.3 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-24.3 z"><title>CPU only (t2d-standard-16): 0.19× the L4</title></path>
+<text class="p" x="244.3" y="113.0" font-size="12">0.19×</text>
+<text class="p" x="200" y="145.0" font-size="13" text-anchor="end">NVIDIA T4</text>
+<path class="b" d="M210,132 h92.1 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-92.1 z"><title>NVIDIA T4: 0.66× the L4</title></path>
+<text class="p" x="312.1" y="145.0" font-size="12">0.66×</text>
+<text class="p" x="200" y="177.0" font-size="13" text-anchor="end" font-weight="600">NVIDIA L4 (today)</text>
+<path class="b" d="M210,164 h142.7 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-142.7 z"><title>NVIDIA L4 (today): 1.00× the L4</title></path>
+<text class="p" x="362.7" y="177.0" font-size="12">1.00×</text>
+<text class="p" x="200" y="209.0" font-size="13" text-anchor="end">NVIDIA A100 40 GB</text>
+<path class="b" d="M210,196 h157.6 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-157.6 z"><title>NVIDIA A100 40 GB: 1.10× the L4</title></path>
+<text class="p" x="377.6" y="209.0" font-size="12">1.10×</text>
+<text class="p" x="200" y="241.0" font-size="13" text-anchor="end">NVIDIA H100 80 GB</text>
+<path class="b" d="M210,228 h252.8 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-252.8 z"><title>NVIDIA H100 80 GB: 1.75× the L4</title></path>
+<text class="p" x="472.8" y="241.0" font-size="12">1.75×</text>
+<text class="p" x="200" y="273.0" font-size="13" text-anchor="end">NVIDIA RTX PRO 6000</text>
+<path class="b" d="M210,260 h383.4 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-383.4 z"><title>NVIDIA RTX PRO 6000: 2.64× the L4</title></path>
+<text class="p" x="603.4" y="273.0" font-size="12">2.64×</text>
+<text class="q" x="16" y="328" font-size="11">Google Compute Engine, us-central1, 4 Dec 2026; the hosted Render Box image of that day; three runs each, the median of runs 2 and 3.</text>
+</svg>

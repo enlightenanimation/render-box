@@ -211,6 +211,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 ## Other documents
 
 - `docs/films.md`, The films: Eleven films, each made by code and each changed by one edit.
+- `docs/gpu-benchmark.md`, What it runs on, and how fast: The hosted Superdirector Cloud Render Box runs on Google Compute Engine.
 - `docs/ml-models.md`, What's inside: Every operation Render Box can run, what it is for, and the tools and models behind it.
 - `docs/release-notes.md`, Release notes: What changed in each release, newest first; where nothing has checked a claim, it says "not yet verified".
 - `docs/self-hosting.md`, Run it for yourself or a team: Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.
