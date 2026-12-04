@@ -301,6 +301,54 @@
    "film": "self-hosting",
    "cut": "render ops list counted, and each reason an op is unavailable with how many ops it holds back, text as printed; long lines wrapped as a terminal wraps them",
    "render": "the open engine from a checkout on a Mac, arm64, Python 3.12, 4 December 2026; the captured text drawn in DejaVu Sans Mono"
+  },
+  "mark.webp": {
+   "sha256": "246c45259605864dc6b97149b7bff5755f6a3ea8b989904c0153f568fcb560d6",
+   "film": "rain",
+   "cut": "still-rain.webp's rubber duck in a circle (a square of 860 px about its head, scaled to 256 px), transparent outside it",
+   "render": "hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a"
+  },
+  "hero-light.webp": {
+   "sha256": "92e72af1a0679a9748769543417088dfb6af094e594de6ae02119690ee588a57",
+   "film": ["rain", "chain-reaction", "the-iris", "smoke-and-silk", "courtyard-portal", "weather-in-a-jar", "hover-rally", "one-day-of-tides", "seed-world", "the-last-train", "storm-front"],
+   "cut": "the eleven still-<film>.webp pictures in a 4 x 3 grid, each title under it in DM Sans, the twelfth cell a card: Eleven films, each one a script you can read and run; on GitHub's light page colour",
+   "render": ["hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a", "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964", "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f", "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99", "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6", "hosted Render Box, 2 December 2026, renders/run_5884e9e062530336ff377ff6 and renders/run_e5bce162fc90607231bce432", "hosted Render Box, 2 December 2026, renders/run_85dc474c6550aacf220b26c2 and renders/run_dadadcf2109ac19833b3a8ea", "hosted Render Box, 2 December 2026, renders/run_1a747af85a04c877c1c8a739, renders/run_f965645fbf3c042099739276 and renders/run_93fbba16d7164fe8307acda7", "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00", "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e", "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"]
+  },
+  "hero-dark.webp": {
+   "sha256": "cd09142b871029ee4349b4eb99f5174d7762da6a599796f91fd7d62437218b31",
+   "film": ["rain", "chain-reaction", "the-iris", "smoke-and-silk", "courtyard-portal", "weather-in-a-jar", "hover-rally", "one-day-of-tides", "seed-world", "the-last-train", "storm-front"],
+   "cut": "as hero-light.webp, on GitHub's dark page colour",
+   "render": ["hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a", "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964", "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f", "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99", "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6", "hosted Render Box, 2 December 2026, renders/run_5884e9e062530336ff377ff6 and renders/run_e5bce162fc90607231bce432", "hosted Render Box, 2 December 2026, renders/run_85dc474c6550aacf220b26c2 and renders/run_dadadcf2109ac19833b3a8ea", "hosted Render Box, 2 December 2026, renders/run_1a747af85a04c877c1c8a739, renders/run_f965645fbf3c042099739276 and renders/run_93fbba16d7164fe8307acda7", "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00", "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e", "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"]
+  },
+  "how-light.webp": {
+   "sha256": "bd3fef9d7cffbe6e98ce91bb3309f8a878307e0bb74326c62b6d93c7bdaa3f83",
+   "film": "readme",
+   "cut": "the README's diagram: the agent reads the map (the docs and 49 skills) and sends a call with its key to the engine's one door; a worker runs the tool and writes outputs and a receipt to the data folder, which keeps the worlds and every version; a signed link per file comes back. DM Sans on GitHub's light page colour",
+   "render": "drawn with Pillow on a Mac, 4 December 2026, from docs/self-hosting.md's description of how a call moves"
+  },
+  "how-dark.webp": {
+   "sha256": "e6f0cd56f6b9057926b06ab4e1a09164ecc5a10260f5075dce56efa2b5005bc6",
+   "film": "readme",
+   "cut": "as how-light.webp, on GitHub's dark page colour",
+   "render": "drawn with Pillow on a Mac, 4 December 2026, from docs/self-hosting.md's description of how a call moves"
+  },
+  "readme-map.webp": {
+   "sha256": "8b0ba7afea794da2603407ec3cb4ec372ed4b139f6708e30a6487f7269956e8c",
+   "film": "readme",
+   "cut": "docs_list {q: world} (guides.GUIDES.listing, the function the verb calls) and the blender.render row of ops_list (Engine.ops of an engine made by serve.build_engine over a data folder holding only the Quick start's tools, typst and fonts); values as answered, long ones shortened to ..., start_here, available and unavailable boxed",
+   "render": "the open engine's own code from a checkout of render-box d2092c6, run in process (no server) on a Mac, arm64, Python 3.12, 4 December 2026; the run's JSON lines laid out one step a few lines and drawn in DejaVu Sans Mono"
+  },
+  "readme-worlds.webp": {
+   "sha256": "ae2f1363c1171f58921bf6e790bdfefe3aaddb1f17e01ffac4532739ee9da62b",
+   "film": "readme",
+   "cut": "one world on a local engine's folder (world.Worlds over local.ServedStore): world_create, agent-a's world_change with if_version 0, agent-b's world_change with if_version 0 refused WORLD_MOVED, world_history's head, a fork of version 1 and the count of stored files before and after it; the versions, the refusal and the count boxed",
+   "render": "the open engine's own code from a checkout of render-box d2092c6, run in process (no server) on a Mac, arm64, Python 3.12, 4 December 2026; the run's JSON lines laid out one step a few lines and drawn in DejaVu Sans Mono"
+  },
+  "readme-share.webp": {
+   "sha256": "8d705905920a31460cc340ab8ee56a10c1ce64df6365dd8887e0896db205951c",
+   "film": "readme",
+   "cut": "that world exported at engine A (the .rwb file laid out by LocalStaging.compose) and imported at engine B, a second data folder, from B's own upload link, as test_render_world_bundle's local-engine test does: B's versions with their origin and poster.typ's SHA-256, equal to A's, and a second import answering already: true",
+   "render": "the open engine's own code from a checkout of render-box d2092c6, run in process (no server) on a Mac, arm64, Python 3.12, 4 December 2026; the run's JSON lines laid out one step a few lines and drawn in DejaVu Sans Mono"
   }
  }
 }
