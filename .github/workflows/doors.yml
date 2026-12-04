@@ -413,6 +413,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # pipx clones this checkout (git+file://). pip asks for a blob-less clone, and from a shallow repository git
+          # then fetches every file on its own: 9 minutes a clone on ubuntu-24.04, past the job's limit. From the whole
+          # history the filter is ignored and the clone takes under a second.
+          fetch-depth: 0
       - name: the Blender files (render-box-blender, GPL-3.0-or-later)
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
