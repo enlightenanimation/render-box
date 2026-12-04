@@ -936,7 +936,9 @@ CORE = Pack("core", (
             params={"args": Param("argv", required=True)},
             est=estimate(0.4, "input_second", "design estimate for a 1080p libopenh264 encode on 16 vCPU"),
             guidance=("Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL "
-                      "encoder or filter); inputs are the call's, outputs go under out/. Prefer media.transcode, "
+                      "encoder or filter); inputs are the call's, outputs go under out/. A drawtext that names no font file "
+                      "draws in DejaVu Sans Bold; for another face send its font file as an input and name it in fontfile. "
+                      "Prefer media.transcode, "
                       "video.frames or audio.process. To compare encodes, send one call with items, one args each, so "
                       "each runs on its own machine at once.")),
     # Unoffered. NVENC on the Batch GPU node (live A4, 11-10: h264_nvenc at 265 fps on a Spot T4).

@@ -7,7 +7,7 @@
 #
 # The image is built once per run and architecture, by the image job (image-amd64, image-arm64), from source with the
 # documented build line, started once with the documented run line, and pushed to this repository's own container
-# registry namespace (ghcr.io/<owner>/<repo>/render-box-ci:<sha>-<arch>, private like the repository). Every job that
+# registry namespace (ghcr.io/<owner>/<repo>/render-box-test:<sha>-<arch>; a new package there is private). Every job that
 # runs the image (the Docker door, the acceptance walk, the tutorials, the identity check) pulls that exact image by
 # its digest and tags it render-box:ci, and checks that its label render-box.context-tree is the tree of render/
 # at this commit. Only the image job may write packages; the others may only read them.
@@ -124,7 +124,7 @@ jobs:
             images=true   # a new branch has no earlier commit to compare with
           fi
           # image_ref: a digest of this repository's image, as an earlier run's image-amd64 job printed it
-          base="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-ci"
+          base="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-test"
           ref=""
           if [ -n "${IMAGE_REF:-}" ]; then
             if [[ "$IMAGE_REF" =~ ^sha256:[0-9a-f]{64}$ ]]; then ref="$base@$IMAGE_REF"
@@ -231,7 +231,7 @@ jobs:
           KEY: ${{ matrix.key }}
         run: |
           set -euo pipefail
-          repo="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-ci"   # the registry takes lower case names only
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-test"   # the registry takes lower case names only
           tag="$repo:$GITHUB_SHA-$KEY"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag render-box:ci "$tag"

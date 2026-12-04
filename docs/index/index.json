@@ -2191,7 +2191,7 @@
     "render-studio-shots",
     "render-studio-voice"
    ],
-   "summary": "Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL encoder or filter); inputs are the call's, outputs go under out/. Prefer media.transcode, video.frames or audio.process.",
+   "summary": "Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL encoder or filter); inputs are the call's, outputs go under out/. A drawtext that names no font file draws in DejaVu Sans Bold; for...",
    "version": 2
   },
   {

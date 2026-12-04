@@ -25,6 +25,11 @@ nonfree parts; a native host's own FFmpeg), and the builder refuses, by name:
   it follows ``-f lavfi`` (then it is a filter graph of allowed sources and filters);
 - an output outside ``out/`` (the op's one declared folder).
 
+Then one addition: a ``drawtext`` that names no font file of its own gets ``fontfile=`` the record's
+``caption-font`` (DejaVu Sans Bold, ``with_default_font``). The LGPL build has no fontconfig, so without one drawtext
+has no face to draw in and FFmpeg exits 234 before a frame; a caller who wants another face sends its font file as an
+input and names it.
+
 ``blender_command(call)``: ``blender -b --factory-startup --disable-autoexec -noaudio <blend>
 --python-exit-code 3 -o out/frame_#### --python blender_scene.py -a -- --compute gpu --patch <json>``. The scene
 script (``blender_scene.py``, the rule one-shot renders, sessions and the node's boot probe share) applies the call's
@@ -46,7 +51,7 @@ import os
 import re
 from typing import Iterable
 
-from ..protocol import RenderRefusal, WorkerCall, valid_path
+from ..protocol import RenderRefusal, WorkerCall, carried, valid_path
 from . import scene_rule
 from .call_inputs import tool
 
@@ -225,6 +230,38 @@ def check_graph(graph: str, inputs: Iterable[str]) -> None:
             _check_filter(item, held)
 
 
+_LEADING_LABELS_RE = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*")
+_TRAILING_LABELS_RE = re.compile(r"(?:\s*\[[^\]]*\])*\s*$")
+
+
+def _names_font(args: str) -> bool:
+    """A ``drawtext``'s options name a font file: a ``fontfile`` key, or a first value with no key (drawtext's first
+    option is ``fontfile``)."""
+    options = _split(args, ":") if args.strip() else []
+    if options and "=" not in options[0] and options[0].strip():
+        return True
+    return any(_unquote(option.partition("=")[0]) == "fontfile" for option in options if "=" in option)
+
+
+def with_default_font(graph: str, font: str) -> str:
+    """``graph`` with ``fontfile=<font>`` after the options of every ``drawtext`` that names no font file; every other
+    byte as sent (the parts ``_split`` returns join back to the text it split)."""
+    chains = []
+    for chain in _split(graph, ";"):
+        items = []
+        for item in _split(chain, ","):
+            lead = _LEADING_LABELS_RE.match(item).end()
+            trail = max(lead, _TRAILING_LABELS_RE.search(item, lead).start())
+            body = item[lead:trail]
+            head, eq, args = body.partition("=")
+            if head.split("@", 1)[0].strip() == "drawtext" and not _names_font(args):
+                joint = "=" if not eq else (":" if args.strip() and not args.rstrip().endswith(":") else "")
+                body = f"{body}{joint}fontfile={font}"
+            items.append(item[:lead] + body + item[trail:])
+        chains.append(",".join(items))
+    return ";".join(chains)
+
+
 # -- ffmpeg.nvenc and ffmpeg.run --------------------------------------------------------------------------------------------
 
 def _sequence_matches(pattern: str, inputs: set[str]) -> bool:
@@ -266,6 +303,7 @@ def ffmpeg_command(call: WorkerCall) -> list[str]:
     pending_format: str | None = None
     seen_input = seen_output = False
     file_inputs: list[int] = []
+    graphs: list[int] = []
     k = 0
     while k < len(args):
         token = args[k]
@@ -294,6 +332,7 @@ def ffmpeg_command(call: WorkerCall) -> list[str]:
         if base == "i":
             if pending_format == "lavfi":
                 check_graph(value, inputs)
+                graphs.append(k + 1)
             else:
                 _check_input(value, inputs)
                 file_inputs.append(k)
@@ -306,6 +345,7 @@ def ffmpeg_command(call: WorkerCall) -> list[str]:
             _check_codec(value)
         elif base in FILTER_OPTIONS:
             check_graph(value, inputs)
+            graphs.append(k + 1)
         elif base == "hwaccel" and value not in HWACCELS:
             raise _refuse(f"hwaccel {value[:40]!r} is not on the allowlist")
         elif "/" in value and base not in ("metadata", "b", "maxrate", "minrate", "bufsize"):
@@ -321,6 +361,10 @@ def ffmpeg_command(call: WorkerCall) -> list[str]:
     # FFmpeg probes an input's bytes when no -f names its format: an "mp4" that is a playlist would open the network
     # reads it lists. Every file input may open only files and pipes (P1); a lavfi graph opens no protocol.
     argv = list(args)
+    font = carried(call)["tools"].get("caption-font")
+    if font:   # the LGPL build has no fontconfig: a drawtext with no font file of its own would have no face
+        for k in graphs:
+            argv[k] = with_default_font(argv[k], font)
     for k in reversed(file_inputs):
         argv[k:k] = PROTOCOL_WHITELIST
     return [tool(call, "ffmpeg.lgpl"), "-nostdin", "-hide_banner", "-y", *argv]
