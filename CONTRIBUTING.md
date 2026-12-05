@@ -4,6 +4,24 @@ Thank you for helping. This page covers what you need to change the engine and t
 [under the hood](docs/self-hosting.md#under-the-hood) first: it says which file owns what, and how one call travels
 through the engine.
 
+## Taking part
+
+- **A question or an idea:** start a thread in [Discussions](https://github.com/enlightenanimation/render-box/discussions).
+- **Something that does not work:** open an [issue](https://github.com/enlightenanimation/render-box/issues/new/choose)
+  with what you ran, what it printed, and the commit and platform you run it on.
+- **A change:** fork the repository, make the change on a branch and open a pull request to `main`. Every change
+  reaches `main` through a pull request.
+- **A security problem:** report it privately, never in an issue; [SECURITY.md](SECURITY.md) says how.
+- **The files that run inside Blender** (anything that imports `bpy`) live in
+  [render-box-blender](https://github.com/enlightenanimation/render-box-blender) under GPL-3.0-or-later. Changes to
+  them go to that repository.
+
+Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+**What a pull request must pass.** The checks in [run one check](#run-one-check) that cover what you changed, and, for a
+change to `render/`, `pyproject.toml` or the workflow, the install workflow on your own fork (it does not run on pull
+requests here, so link your fork's run). Then a maintainer reviews it. The pull request template lists what to include.
+
 There are five kinds of contribution, each with its own steps:
 
 1. [A new operation](#1-a-new-operation)
@@ -375,4 +393,4 @@ These are what the existing files do; follow them so a change reads like the cod
   request here as usual; when it is accepted, a maintainer applies it to the source tree and the next export carries
   it, so the commit that lands may differ from yours.
 
-For security problems, do not open a public issue; see [docs/self-hosting.md](docs/self-hosting.md#reporting-a-problem).
+For security problems, do not open a public issue; see [SECURITY.md](SECURITY.md).

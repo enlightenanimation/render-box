@@ -29,6 +29,8 @@ skills
 packaging
 examples
 ci/doors.yml
+ci/ISSUE_TEMPLATE
+ci/pull_request_template.md
 # Local leftovers.
 images/out
 **/__pycache__

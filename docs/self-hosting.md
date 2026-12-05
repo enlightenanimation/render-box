@@ -252,8 +252,9 @@ Treat a signed link like a password until it expires. Do not post links in publi
 
 ## Reporting a problem
 
-Report security concerns to a maintainer through a private channel, with the engine revision, platform and steps to
-reproduce. Remove keys, signed links and private assets from the report.
+Report a security concern privately, through **Report a vulnerability** on the repository's Security tab (see
+[SECURITY.md](../SECURITY.md)), with the engine revision, platform and steps to reproduce. Remove keys, signed links and
+private assets from the report.
 
 ## Reference
 
