@@ -24,6 +24,10 @@ against `render/blender_files.json` and puts it in its film's `world/`).
 | [A World from a Seed](seed-world/README.md) | A flight worked out once: one dandelion seed carried by a breeze, a warm updraft and one gust, falling at its measured speed, decides where it lands; seeds, clocks and florets on the golden angle, and a plant whose every part is a curve of the day | `sandbox.run`, `blender.render`, `media.verify` | 26 s | `gust` goes from 1 to 0: the seed sticks in the puddle, nothing grows and no seeds fly. The flight is baked again; shots 5 to 11 and the sound are made again; shots 1 to 4 are reused byte for byte | Yes: 132 MB of CC0 models, textures, the sky and recordings, fetched by address and refused unless their SHA-256 is the pinned one |
 | [Storm Front](storm-front/README.md) | Stick and slip worked out once: the wind of a storm front, veering and rising with a gust behind it, turns an old weathercock against the rust that has held it for years, and decides the frame it breaks free; a field of grass that leans with the wind where it stands, a barn and a vane built in code round pinned public scans | `sandbox.run`, `blender.render`, `media.verify` | 26 s | `rust` goes from 3 to 5: the gust only makes the cock shudder, and it still points east when the last flash finds it. The wind is baked again; shots 5 to 9 and the sound are made again; shots 1 to 4 are reused byte for byte | Yes: 112 MB of CC0 models, textures, the skies and recordings, fetched by address and refused unless their SHA-256 is the pinned one |
 
+[The Last Train, New York](the-last-train-nyc/README.md) is a longer companion to The Last Train: 84 s, three rats
+and a night porter in an invented New York station, with 24 shots and three plot lines that cross. It has no driver
+and no second version yet; its README lists the Render Box calls that made it.
+
 No example needs media from a release: each `build.py` fetches the files its world pins, by address, and refuses
 any bytes other than the pinned ones.
 

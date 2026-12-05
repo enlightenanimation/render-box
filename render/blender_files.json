@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "477f834883aefe22ce409e84a2b1436fd1b30d43",
+ "commit": "044772f1505328e8fe7a688043e0083233cacd5e",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -25,6 +25,15 @@
   "examples/storm-front/world/shots.py": "ad5f6631d17c62342cdf56919da1d307f8eabe7a2f5ea8b1a7c20deaa280160e",
   "examples/the-iris/world/film.py": "47ce25cb9d4135951f48025294d543ca3e3ba8e57943645d8fb821c20b48fbee",
   "examples/the-iris/world/shots.py": "d96235e9b77318e256d9a092515cc279c25ad523efb6c5f6fe0c38e79e27b490",
+  "examples/the-last-train-nyc/world/cast.py": "51613ac0cdc4ee1e4030305d9eabfcafcb5b0c379a1946deeffb93e739b0c2f6",
+  "examples/the-last-train-nyc/world/dress.py": "60bfc277d30ed304759e484f8f4a11eb346e044b96c9db81318d231daa53feb2",
+  "examples/the-last-train-nyc/world/film.py": "bd1960c77988ffbae1b1253967f87cbf65e5f49ad152039293695ba2e8338ff1",
+  "examples/the-last-train-nyc/world/go.py": "fb2b8c30b8a0c4e1f5ef531686ec9e79d3b39868858c9cfa0abee7b6c427790d",
+  "examples/the-last-train-nyc/world/lib.py": "24d0b05aa9734f8b9f66b5e3a57cc9b060327066cbaa9983abab4ba91a3d0616",
+  "examples/the-last-train-nyc/world/mouse.py": "751b170fae16408a65d2a470a02b54ef018d9ba89131140b1496779c0144164b",
+  "examples/the-last-train-nyc/world/porter.py": "4cf37d1d4f1a685cd423dfe7b2e7ed16ffa22c54e9293f69cdc4b4e66ebf522f",
+  "examples/the-last-train-nyc/world/shots.py": "c7f20f8097817af88f797f69bf800b963606b72bb4b66bcc16538e2aef16c6cc",
+  "examples/the-last-train-nyc/world/train.py": "2cda79acb7452a4dcdf28d331814947aff80676db224f218fe4515be70b75f50",
   "examples/the-last-train/world/film.py": "e00094275ec2676b562ffb6923e65d83a4176e2bd83eac31739a5889270b82ba",
   "examples/the-last-train/world/mouse.py": "751b170fae16408a65d2a470a02b54ef018d9ba89131140b1496779c0144164b",
   "examples/the-last-train/world/shots.py": "5408bd7bdfbeb192e3869ff8b29594d28cf1ced6af449624cda2b033fe35e804",
