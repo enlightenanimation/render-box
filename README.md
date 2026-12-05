@@ -17,9 +17,9 @@ AI agents call it over HTTP or MCP to make video, images and documents with Blen
 
 <br>
 
-<img src="docs/media/hero-the-last-train.webp" width="900" alt="From The Last Train: a rat runs along a station platform, a green train pulls in, its doors open and the rat jumps aboard">
+<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from each of the eleven films: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head, a rat on a station platform and a weathercock in the wind">
 
-<sub>From <a href="examples/the-last-train/README.md">The Last Train</a>, one of the eleven films below. <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-720.mp4">Watch the whole film</a></sub>
+<sub>About one second from each of the eleven films below, in the same order. <a href="#films">See the films</a></sub>
 
 </div>
 

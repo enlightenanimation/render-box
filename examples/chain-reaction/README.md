@@ -34,7 +34,7 @@ world/
   params.json       the table: the ramp, the lime, the two rows, the weights, the trap, the clock
   bake.py  bake.sh  the rigid bodies, once (Blender, one thread)
   film.py           the kitchen, the light, the dominoes posed from the bake; reads lib.py, mouse.py and shots.py
-  mouse.py          the mouse: a rat's model made small and round, fur as hair curves, every joint posed by code
+  mouse.py          the mouse: a rat's model made small and round, fur as hair curves, legs that step, joints posed by code
   shots.py          what happens in each shot: the mice, the trap, the cheese, the camera
   mix.py            the score, and one knock for every contact
   assets.json       103 files from Poly Haven; samples.json  71 recordings from VSCO 2 CE
@@ -97,6 +97,6 @@ Both versions end in a world (`params.json` is the only file that differs), expo
 
 ## What it does not do
 
-The mice are not simulated: they are posed by code, and the little run they take in the wide shot slides a hair's breadth
-on the table. The push that starts it all and the push that ends it are moving bodies in the bake, so the blocks answer
-them; the mouse's paw is then posed to be where that push is.
+The mice are not simulated: they are posed by code. The big mouse's paws are set down and lifted again with the ground
+it covers, so its run in the wide shot no longer slides on the table. The push that starts it all and the push that ends
+it are moving bodies in the bake, so the blocks answer them; the mouse's paw is then posed to be where that push is.

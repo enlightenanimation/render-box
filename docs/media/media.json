@@ -3,10 +3,10 @@
  "why": "The only non-text files in the repository. The leak check refuses any other, and any of these whose bytes are not the ones reviewed here or that carries metadata.",
  "files": {
   "chain-reaction.webp": {
-   "sha256": "22fa3b63c74a542ecdf9bb829d2dc91d32a5a16b9a7ec956c5a593cb5da2757a",
+   "sha256": "658231b0e29bd4ee9e6faa5fa9e2fe94b198ea7609e7eeb9ac54acc575d93248",
    "film": "chain-reaction",
    "cut": "11.75 to 14.75 s, picture only",
-   "render": "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964"
+   "render": "hosted Render Box, 1 and 5 December 2026: renders/run_f2df1e6bd99fa16c8a10790a and renders/run_2f89dd3da02f2de23a5d06c0 (1 December), the big mouse's three runs again in renders/run_9287a20aea09945e8547ac60 (5 December), joined in renders/run_e44f1c101253882b97001b04"
   },
   "courtyard-portal.webp": {
    "sha256": "5ba0daa5c1d18887f1fee4f45d9f1d7c62d5f729b4240834ad33a1e1c1b1f03f",
@@ -147,10 +147,10 @@
    "render": "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00"
   },
   "still-the-last-train.webp": {
-   "sha256": "5f3a4953672c710ddba375f737233b61239dedd8118eb4742c1f335d50d4d4d9",
+   "sha256": "fd44b7c61b1e9ddc0e428b7abbbad68dddf323e89995171147a9f87622dbdd6f",
    "film": "the-last-train",
    "cut": "frame 330 of the delivered film, 1920x1080, a still",
-   "render": "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e"
+   "render": "hosted Render Box, 5 December 2026: the whole film again (the darker rat, its steps) in renders/run_9889b96a4336d263b1772dad, joined with the sound of renders/run_9dff398ada2cc4d92ea2ab0f in renders/run_3b88ff3d6284024239130d7b"
   },
   "still-weather-in-a-jar.webp": {
    "sha256": "2fce06220a8b208821419466bec008c328f4f487df34f8aeb20dd7d88291653c",
@@ -171,16 +171,16 @@
    "render": "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f"
   },
   "the-last-train.webp": {
-   "sha256": "40418fe507b3a7806a834450b5f66a819ce0cbe0a7be08ae4a9a3c6c29f43bd2",
+   "sha256": "90b234ed3e5ca726ece94bcca3cfbf4ac445901f4d1ecb46fde5ac42503879b3",
    "film": "the-last-train",
    "cut": "12.6 to 15.6 s, picture only",
-   "render": "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e"
+   "render": "hosted Render Box, 5 December 2026: the whole film again (the darker rat, its steps) in renders/run_9889b96a4336d263b1772dad, joined with the sound of renders/run_9dff398ada2cc4d92ea2ab0f in renders/run_3b88ff3d6284024239130d7b"
   },
   "weather-in-a-jar.webp": {
-   "sha256": "d60f0c246d1a31dfa5a1c1581b1eabb3abd863a0bd63768840e44b7117687b90",
+   "sha256": "f963ab0b49177fa04e6123c54016bac303a875e8b622a898925ba31b471bdfbe",
    "film": "weather-in-a-jar",
    "cut": "19 to 22 s, picture only",
-   "render": "hosted Render Box, 2 December 2026, renders/run_5884e9e062530336ff377ff6 and renders/run_e5bce162fc90607231bce432"
+   "render": "hosted Render Box, 2 and 5 December 2026: renders/run_5884e9e062530336ff377ff6, renders/run_e5bce162fc90607231bce432 and renders/run_79da032f1bccbf81af165e96 (2 December), the mouse's walking shots again in renders/run_a07d4550fb5608ee2ac57a41 and renders/run_adfaeb8ed50a33a54f8760cf (5 December), joined in renders/run_afbb1db855c09135303ba1e5"
   },
   "first-render-engine-up.webp": {
    "sha256": "45815bb833e79e84559bc0c39a98c7eee1699d49f522e5108d52c322e8a5f9c1",
@@ -338,70 +338,76 @@
    "cut": "that world exported at engine A (the .rwb file laid out by LocalStaging.compose) and imported at engine B, a second data folder, from B's own upload link, as test_render_world_bundle's local-engine test does: B's versions with their origin and poster.typ's SHA-256, equal to A's, and a second import answering already: true",
    "render": "the open engine's own code from a checkout of render-box d2092c6, run in process (no server) on a Mac, arm64, Python 3.12, 4 December 2026; the run's JSON lines laid out one step a few lines and drawn in DejaVu Sans Mono, the pane titles rewritten in plain words the same day"
   },
+  "hero-quick-cut.webp": {
+   "sha256": "f10f1444cf17967ae67ab0406c87afee82f34b3707e718a5e6d06733bac31eab",
+   "film": ["rain", "chain-reaction", "the-iris", "smoke-and-silk", "courtyard-portal", "weather-in-a-jar", "hover-rally", "one-day-of-tides", "seed-world", "the-last-train", "storm-front"],
+   "cut": "rain 9.217 to 10.3 s; chain-reaction 10.617 to 11.7 s; the-iris 18.15 to 19.233 s; smoke-and-silk 13.417 to 14.5 s; courtyard-portal 22.3 to 23.383 s; weather-in-a-jar 8.125 to 9.208 s; hover-rally 12.125 to 13.208 s; one-day-of-tides 18.287 to 19.37 s; seed-world 22.893 to 23.976 s; the-last-train 2.942 to 4.025 s; storm-front 11.983 to 13.066 s of each <film>.mp4 (the files on release tutorial-films-2), one shot each, joined with hard cuts in the order of the README's films table, 1280 px wide, 24 frames a second, 286 frames (11.92 s); a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
+   "render": ["hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a", "hosted Render Box, 1 and 5 December 2026: renders/run_f2df1e6bd99fa16c8a10790a and renders/run_2f89dd3da02f2de23a5d06c0 (1 December), the big mouse's three runs again in renders/run_9287a20aea09945e8547ac60 (5 December), joined in renders/run_e44f1c101253882b97001b04", "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f", "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99", "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6", "hosted Render Box, 2 and 5 December 2026: renders/run_5884e9e062530336ff377ff6, renders/run_e5bce162fc90607231bce432 and renders/run_79da032f1bccbf81af165e96 (2 December), the mouse's walking shots again in renders/run_a07d4550fb5608ee2ac57a41 and renders/run_adfaeb8ed50a33a54f8760cf (5 December), joined in renders/run_afbb1db855c09135303ba1e5", "hosted Render Box, 2 December 2026, renders/run_85dc474c6550aacf220b26c2 and renders/run_dadadcf2109ac19833b3a8ea", "hosted Render Box, 2 December 2026, renders/run_1a747af85a04c877c1c8a739, renders/run_f965645fbf3c042099739276 and renders/run_93fbba16d7164fe8307acda7", "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00", "hosted Render Box, 5 December 2026: the whole film again (the darker rat, its steps) in renders/run_9889b96a4336d263b1772dad, joined with the sound of renders/run_9dff398ada2cc4d92ea2ab0f in renders/run_3b88ff3d6284024239130d7b", "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"]
+  },
   "hero-the-last-train.webp": {
-   "sha256": "6751838b65d9d9b4b435bb7fb503303a7b31f14ae88ac637597ef439242c5407",
+   "sha256": "e6d47a894151acdba02bc7c540ab5c1c52f220454a5c1cd2203b7d430c2b9c64",
    "film": "the-last-train",
-   "cut": "2.75 to 8 s and 11.5 to 14 s of the-last-train-720.mp4 (the file on release tutorial-films-2), joined at the film's own cuts, 960 px wide, 24 frames a second, 186 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 80, method 6) and joined by webpmux",
-   "render": "hosted Render Box, 2 December 2026, renders/run_5005ee897e756d6b2f625707 and renders/run_c2960e05b34a5839a865216e"
+   "cut": "2.75 to 8 s and 11.5 to 14 s of the-last-train.mp4 (the file on release tutorial-films-2), joined at the film's own cuts, 960 px wide, 24 frames a second, 186 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
+   "render": "hosted Render Box, 5 December 2026: the whole film again (the darker rat, its steps) in renders/run_9889b96a4336d263b1772dad, joined with the sound of renders/run_9dff398ada2cc4d92ea2ab0f in renders/run_3b88ff3d6284024239130d7b"
   },
   "loop-rain.webp": {
-   "sha256": "98fa1bd753cc25315e17da4f03d0e08f641b433dd1f1661f5aaab7835755a2cf",
+   "sha256": "10aa8ec3d3f22b6e6213fbef7d3f06ff02155f204e89b015dd1134fc42024fca",
    "film": "rain",
-   "cut": "4.6 to 9.6 s of rain-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 121 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "4.6 to 9.6 s of rain.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 121 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a"
   },
   "loop-chain-reaction.webp": {
-   "sha256": "4dbd29d759e023c0d51c5850f347295d68495869e9217fc147bb6c1df1963b36",
+   "sha256": "b6274e1723bdd5ce17fe2552467a6200491764d0df66ca10348523e80e7f0dd2",
    "film": "chain-reaction",
-   "cut": "20.35 to 25 s of chain-reaction-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 113 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
-   "render": "hosted Render Box, 1 December 2026, renders/run_6220561659f0009c14634964"
+   "cut": "20.35 to 25 s of chain-reaction.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 113 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
+   "render": "hosted Render Box, 1 and 5 December 2026: renders/run_f2df1e6bd99fa16c8a10790a and renders/run_2f89dd3da02f2de23a5d06c0 (1 December), the big mouse's three runs again in renders/run_9287a20aea09945e8547ac60 (5 December), joined in renders/run_e44f1c101253882b97001b04"
   },
   "loop-the-iris.webp": {
-   "sha256": "3b82c5a9174a0c4df736c8753b45531e7824fa4c8102411138bdd7da8d6ff124",
+   "sha256": "7640ba5748f9376277909125de8c232ce172ee11221bbab7624d4dc49c096259",
    "film": "the-iris",
-   "cut": "18 to 23 s of the-iris-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "18 to 23 s of the-iris.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 1 December 2026, renders/run_dcbc57455637bacf34807f1f"
   },
   "loop-smoke-and-silk.webp": {
-   "sha256": "8f668aefcc01b8e121394d213778e456e9cf8aa73955348222fc9a127cfa0d3d",
+   "sha256": "0098ca27fa3ad1b488f3ee90b23b3428aeb92a9696ab70622c7c84805e3b618c",
    "film": "smoke-and-silk",
-   "cut": "12.4 to 16.3 s of smoke-and-silk-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 94 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "12.4 to 16.3 s of smoke-and-silk.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 94 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_d0f83cb54c032f91ba021f99"
   },
   "loop-courtyard-portal.webp": {
-   "sha256": "a3489190496903aba5dd6c02562e5b323b5a7eea95f6806f8ffaa82c467b061c",
+   "sha256": "09fe749341ffcc372e546c63842a9e9efbc5b3158c3f58c0cec63dfa4fbf3c9e",
    "film": "courtyard-portal",
-   "cut": "20.25 to 25.25 s of courtyard-portal-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "20.25 to 25.25 s of courtyard-portal.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_51cf4f58093afa3664c94bf6"
   },
   "loop-weather-in-a-jar.webp": {
-   "sha256": "8b6d21327cef700f547709ed3ac7a6614e9996cfdc32963ced6cf1288ecfaf37",
+   "sha256": "d0a0a4a9e23f7bd2935df2074593733686e4b80757f2f056be5d3912fdc9b16e",
    "film": "weather-in-a-jar",
-   "cut": "18 to 23 s of weather-in-a-jar-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
-   "render": "hosted Render Box, 2 December 2026, renders/run_5884e9e062530336ff377ff6 and renders/run_e5bce162fc90607231bce432"
+   "cut": "18 to 23 s of weather-in-a-jar.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
+   "render": "hosted Render Box, 2 and 5 December 2026: renders/run_5884e9e062530336ff377ff6, renders/run_e5bce162fc90607231bce432 and renders/run_79da032f1bccbf81af165e96 (2 December), the mouse's walking shots again in renders/run_a07d4550fb5608ee2ac57a41 and renders/run_adfaeb8ed50a33a54f8760cf (5 December), joined in renders/run_afbb1db855c09135303ba1e5"
   },
   "loop-hover-rally.webp": {
-   "sha256": "efc92e5a40ef84704ab7302db0cd01850d56672ce20c2ba106ff85d9fe85ecab",
+   "sha256": "c8e36ef10d39a3e183b2d81a184a54ce3c00a6b4194761404fb90abeff84ba9d",
    "film": "hover-rally",
-   "cut": "17.33 to 22.33 s of hover-rally-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "17.33 to 22.33 s of hover-rally.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_85dc474c6550aacf220b26c2 and renders/run_dadadcf2109ac19833b3a8ea"
   },
   "loop-one-day-of-tides.webp": {
-   "sha256": "23fd062ce29db291d64dee017c1dd98c67c5dc721072af0fec261a86863fa02b",
+   "sha256": "e49ba6116ca7f32754dec4583d06f8b2d622267cc7c55202256f3eeb8fed9d41",
    "film": "one-day-of-tides",
-   "cut": "14.5 to 19.5 s of one-day-of-tides-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "14.5 to 19.5 s of one-day-of-tides.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 120 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_1a747af85a04c877c1c8a739, renders/run_f965645fbf3c042099739276 and renders/run_93fbba16d7164fe8307acda7"
   },
   "loop-seed-world.webp": {
-   "sha256": "780988b10e3b4b4a93b7089fa0dac0fb827cd53e9cddf94786dd1d350bbb1dad",
+   "sha256": "e6831061ad80e13f54a94543407b427623a343e3965eddc5735341e8504bb801",
    "film": "seed-world",
-   "cut": "20 to 25.5 s of seed-world-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 132 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "20 to 25.5 s of seed-world.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 132 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_eeeec43b5561944c9ae93677 and renders/run_57a0b8e08f8aa7341707ce00"
   },
   "loop-storm-front.webp": {
-   "sha256": "0747c4449173e013d58ad9c27067fe10e09eab76d3e8a28ea48712ff15a4dd77",
+   "sha256": "f9a015c9f9f7c5e0b8f6692adc2461f0fd0d3d5a337e32292e1081d445f65b0f",
    "film": "storm-front",
-   "cut": "21.5 to 25.5 s of storm-front-720.mp4 (the file on release tutorial-films-2), 640 px wide, 24 frames a second, 96 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 78, method 6) and joined by webpmux",
+   "cut": "21.5 to 25.5 s of storm-front.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 96 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"
   }
  }

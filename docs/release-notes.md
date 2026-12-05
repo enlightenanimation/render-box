@@ -6,6 +6,30 @@ What changed in each release, newest first; where nothing has checked a claim, i
 
 The Last Train as it is now, remade after release candidate 4; notes about its earlier version say so.
 
+## Since the first public day, 5 December 2026
+
+If you installed Render Box on 4 December, this is what has changed since.
+
+- **The mice step.** In The Last Train, Weather in a Jar and Chain Reaction, the rat and the mice now set each paw down
+  on one spot and lift it again in time with the ground they cover, so their feet no longer slide. The three films
+  were rendered again in full at 1920x1080 on the hosted Render Box, and the rat's coat is now street-rat dark.
+- **The Last Train's rain and rat.** In the file released on 4 December, the falling rain did not show and the rat had
+  no fur. Both are back in the new file.
+- **The films to download.** In the [Tutorial films 2](https://github.com/enlightenanimation/render-box/releases/tag/tutorial-films-2)
+  release, the six files of those three films (`<film>.mp4` and `<film>-720.mp4`) are replaced. The other eight films
+  are unchanged. Their scripts are in render-box-blender, at the commit `render/blender_files.json` pins.
+- **Sharper pictures on the front page.** The README opens on a quick cut of all eleven films, about a second of each,
+  and its looping pictures are now cut from the 1080p films instead of the 720p copies.
+- **How fast it runs.** A new page, [what it runs on, and how fast](gpu-benchmark.md), times the hosted Render Box on
+  five kinds of GPU and a CPU machine, with the cost of each job (see the note below).
+- **Taking part.** Discussions are open for questions and ideas, issues for faults, and pull requests to `main` for
+  changes. [CONTRIBUTING.md](../CONTRIBUTING.md#taking-part) says what a pull request must pass, and
+  [SECURITY.md](../SECURITY.md) says how to report a security problem privately. There is a short
+  [code of conduct](../CODE_OF_CONDUCT.md).
+- **Fixed later on 4 December.** `render setup` fetches Blender from Blender's official mirrors when
+  download.blender.org refuses it, each download checked against the pinned SHA-256. A `drawtext` that names no font
+  file draws in DejaVu Sans Bold.
+
 ## How fast the hosted machines are, 4 December 2026
 
 A new page, [what it runs on, and how fast](gpu-benchmark.md), times the hosted Render Box's operations on the L4 it
