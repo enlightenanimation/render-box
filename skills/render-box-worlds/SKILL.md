@@ -25,6 +25,40 @@ version's files, or with `path` reads one as a link (valid an hour). `world_vers
 every file of a version with a read link. `world_events {world_id, since, wait_s}` is the change feed. Its
 `wait_s` holds only while a session of your tenant is open on the world; with none open it answers at once, `waited: false`.
 
+## Edit one world with several agents
+
+Use a shared accepted version and one coordinator to integrate changes. Give each agent the exact world ID,
+base version, required input files and allowed output paths. Independent work can
+render the same base in parallel or use cheap forks. For a shared binary scene such as a `.blend` file,
+keep one owner for the final scene. Agents can make separate assets, settings or scripted edits on forks.
+
+1. Each agent records the exact inputs it read and their SHA-256 values, the paths it intends to write, move or
+   delete, and a small check for its result. Keep the fork and candidate output separate from the accepted world.
+2. The coordinator reads the base, current target head and result. Compare each named path by content. If the
+   head is unchanged for that path, carry the agent's change. If both branches changed the path to the same
+   bytes, keep one copy. If both changed it differently, inspect and resolve it before publishing either change.
+   A move uses both its old and new paths. For structured documents, reconcile the owning fields or entities and
+   check the combined result. For a binary scene, replay compatible edits against the chosen scene and rerender
+   the affected check.
+3. Compare the declared input hashes against the current target as well. If an input changed, repeat or rerun
+   the dependent check even when the output path is disjoint. Apply the accepted paths in one
+   `world_change` with `if_version` set to the reviewed head. Record the source branch, base version and receipt
+   beside the accepted result. Keep other shared writes routed through the coordinator during this review and commit.
+4. Reopen the new version and check the joined result. Carry earlier checks whose full inputs still agree.
+
+The current engine checks only the paths named by a `world_change`, including the two endpoints of a move.
+Disjoint written paths can land from the same base if they still match that base. For `WORLD_MOVED` with named
+paths, reopen the current head and review those paths. With an empty path list, reread the head and recheck the
+inputs before retrying. Forks record the source version. The coordinator applies a reviewed patch to the target;
+there is no automatic fork merge or semantic comparison of scene contents. This workflow applies the discipline of
+a three-way merge through the existing file operations.
+
+| Two contributions | Integration decision |
+| --- | --- |
+| One agent edits a prop pose file and another edits a lighting file. | Carry both if their inputs still match. Reopen a combined frame before accepting it. |
+| Both agents edit different objects inside the same `.blend`. | Send both edits to the scene owner to replay on one selected file. Check the affected objects and a held object. |
+| One agent retimes a latch, while another cut Foley against the earlier release. | Reopen the event-to-sample mapping before accepting the Foley. The paths are separate and the dependency is shared. |
+
 ## Render from a world
 
 `call_start {world: {id, version?}}` loads that version's files as inputs under their paths; no version means the head.
@@ -63,7 +97,7 @@ To hand a world to a person, compress the export on your own machine; the engine
 
 ## Habits
 
-- Read the head, change with `if_version`, retry on `WORLD_MOVED`. Never assume nobody else is writing.
+- Read the selected version and include `if_version`. If the World moves, check the named paths and the inputs before retrying.
 - One world per project; fork to try a variant without touching the original.
 - Check `verb_list` for whether this engine can delete a world; if not, a world stays until the operator removes the data. Put no secrets in one.
 
