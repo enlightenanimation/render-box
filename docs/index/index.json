@@ -7,6 +7,7 @@
     "Give it the skills",
     "A first render as tool calls",
     "Worlds and sessions",
+    "Previs and shot handoffs",
     "Faces and voices",
     "The examples",
     "The studio kit",
@@ -75,6 +76,16 @@
    ],
    "summary": "Every operation Render Box can run, what it is for, and the tools and models behind it.",
    "title": "What's inside"
+  },
+  {
+   "path": "docs/previs-and-performance.md",
+   "sections": [
+    "Keep the shot editable",
+    "Keep the performance separate from the identity",
+    "A tutorial that exercises the handoffs"
+   ],
+   "summary": "Use the World to author a shot that can be reopened, revised and measured.",
+   "title": "Editable previs and performance handoffs"
   },
   {
    "path": "docs/release-notes.md",

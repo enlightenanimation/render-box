@@ -113,9 +113,14 @@ A **world** keeps named files with a version history, so several agents can read
 - A session is `session_open`, then `session_call` per step, then `session_close`. It holds a machine until closed or
   idle, so close it when you are done.
 
-The [worlds skill](../skills/render-box-worlds/SKILL.md) has the details.
+The [worlds skill](../skills/render-box-worlds/SKILL.md#edit-one-world-with-several-agents) walks through a reviewed merge of agent contributions.
 
 </details>
+
+## Previs and shot handoffs
+
+Use the [editable previs and performance workflow](previs-and-performance.md) when another tool will finish a shot.
+Keep the layout, camera, actor blocking, performance and final mix independently verifiable.
 
 ## Faces and voices
 
