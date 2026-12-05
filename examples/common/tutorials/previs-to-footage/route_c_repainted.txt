@@ -1,0 +1,6 @@
+integrated_multimodal_description:
+Single continuous shot, 6 s. Starts exactly on the supplied first frame: a wide shot on a 35 mm lens of a flat concrete rooftop at dusk; the woman, short dark curly hair, olive skin, a mustard-yellow knit sweater and dark jeans, white canvas sneakers, stands by the stair hut on the right. Foreground: bare grey concrete roof. Midground: a plain wooden chair in front of a low concrete parapet. Background: a soft city skyline far below, blue dusk sky with a warm glow at the horizon. Light: low warm sun from the left, cool blue sky fill, no practicals. Keep the photographic look of the frames.
+0-3 s: she walks across the roof to the chair. 3-4 s: she turns to face the camera. 4-5 s: she sits down on the chair. 5-6 s: she rests her hands on her knees and looks at the camera, ending exactly on the supplied last frame.
+Camera: one slow steady push in toward the chair at eye level, about three metres over the whole shot. No cuts. No written words or lettering anywhere, no overlays, no borders.
+overall_soundscape: quiet rooftop wind, distant city hum, her footsteps on concrete, a soft creak as she sits.
+non_diegetic_music: none.

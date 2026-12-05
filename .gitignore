@@ -17,6 +17,10 @@ __pycache__/
 /examples/the-iris/world/shots.py
 /examples/common/film/kit.py
 /examples/common/film/lib.py
+/examples/common/tutorials/roof-set/build_set.bpy.py
+/examples/common/tutorials/previs-to-footage/previs_shot.bpy.py
+/examples/common/tutorials/previs-to-footage/look_a.bpy.py
+/examples/common/tutorials/performance/perform.bpy.py
 /examples/chain-reaction/world/bake.py
 /examples/chain-reaction/world/film.py
 /examples/chain-reaction/world/mouse.py

@@ -77,6 +77,28 @@
    "title": "What's inside"
   },
   {
+   "path": "docs/performance-footage.md",
+   "sections": [
+    "What you need",
+    "Steps",
+    "What it cost and how long it took",
+    "What did not work"
+   ],
+   "summary": "You key a dance step and an arm gesture on a jointed figure in Blender, render it as a grey clay clip, and give that clip and her picture to a video model so she moves on your timing.",
+   "title": "Performance: a person moving with the whole body"
+  },
+  {
+   "path": "docs/previs-to-footage.md",
+   "sections": [
+    "What you need",
+    "Steps",
+    "What it cost and how long it took",
+    "What did not work"
+   ],
+   "summary": "You block a 6-second shot on a 3D roof, with the camera move and the timing written as numbers, then make footage from it three ways.",
+   "title": "3D previs to footage: the routes"
+  },
+  {
    "path": "docs/release-notes.md",
    "sections": [
     "Since the first public day, 5 December 2026",
@@ -112,6 +134,31 @@
    ],
    "summary": "Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.",
    "title": "Run it for yourself or a team"
+  },
+  {
+   "path": "docs/several-agents-one-box.md",
+   "sections": [
+    "The setup",
+    "What happened",
+    "The collision we made on purpose",
+    "What broke, and what was missing",
+    "Checking the pages",
+    "Time and cost",
+    "What would help"
+   ],
+   "summary": "Three agents made the three footage tutorials at the same time, on one Render Box and one world, and coordinated only through the world's versions.",
+   "title": "Several agents, one box"
+  },
+  {
+   "path": "docs/talking-to-camera.md",
+   "sections": [
+    "What you need",
+    "Steps",
+    "What it cost and how long it took",
+    "What did not work"
+   ],
+   "summary": "You make a 12-second film of a woman on a rooftop telling the camera, in three sentences, why she blocks a scene in grey boxes before she films it.",
+   "title": "A person talking to the camera"
   }
  ],
  "examples": [
@@ -481,13 +528,49 @@
     "examples/common/film/lib.py",
     "examples/common/film/sampler.py",
     "examples/common/film/sound.sh",
-    "examples/common/scanfilm.py"
+    "examples/common/scanfilm.py",
+    "examples/common/tutorials/README.md",
+    "examples/common/tutorials/performance/cut.sh",
+    "examples/common/tutorials/performance/encode_clay.sh",
+    "examples/common/tutorials/performance/measure.py",
+    "examples/common/tutorials/performance/measure.sh",
+    "examples/common/tutorials/performance/perform.bpy.py",
+    "examples/common/tutorials/performance/prompt_driven.txt",
+    "examples/common/tutorials/performance/prompt_full_body.txt",
+    "examples/common/tutorials/performance/prompt_words.txt",
+    "examples/common/tutorials/performance/run_perform.sh",
+    "examples/common/tutorials/person/person.json",
+    "examples/common/tutorials/previs-to-footage/assemble.sh",
+    "examples/common/tutorials/previs-to-footage/conform.py",
+    "examples/common/tutorials/previs-to-footage/conform.sh",
+    "examples/common/tutorials/previs-to-footage/encode.sh",
+    "examples/common/tutorials/previs-to-footage/look_a.bpy.py",
+    "examples/common/tutorials/previs-to-footage/measure.py",
+    "examples/common/tutorials/previs-to-footage/measure.sh",
+    "examples/common/tutorials/previs-to-footage/previs.sh",
+    "examples/common/tutorials/previs-to-footage/previs_shot.bpy.py",
+    "examples/common/tutorials/previs-to-footage/route_b.txt",
+    "examples/common/tutorials/previs-to-footage/route_c_clay_ends.txt",
+    "examples/common/tutorials/previs-to-footage/route_c_frame_1.txt",
+    "examples/common/tutorials/previs-to-footage/route_c_frame_2.txt",
+    "examples/common/tutorials/previs-to-footage/route_c_repainted.txt",
+    "examples/common/tutorials/previs-to-footage/shot.json",
+    "examples/common/tutorials/roof-set/build_set.bpy.py",
+    "examples/common/tutorials/roof-set/run.sh",
+    "examples/common/tutorials/talking-to-camera/edit.json",
+    "examples/common/tutorials/talking-to-camera/face_prompt.txt",
+    "examples/common/tutorials/talking-to-camera/face_prompt_reference_audio.txt",
+    "examples/common/tutorials/talking-to-camera/pad.json",
+    "examples/common/tutorials/talking-to-camera/script.json"
    ],
    "kind": "helpers",
    "name": "common",
    "ops": [
+    "audio.speak",
+    "blender.preview",
     "blender.render",
     "ffmpeg.run",
+    "image.detect",
     "media.verify",
     "sandbox.run",
     "video.face_replace",
@@ -502,7 +585,12 @@
     "blender",
     "chrome-headless-shell",
     "ffmpeg",
+    "matplotlib",
+    "mediapipe",
     "numpy",
+    "opencv-contrib-python",
+    "pose_landmarker_full.task",
+    "pose_landmarker_lite.task",
     "python"
    ]
   },
@@ -2156,7 +2244,9 @@
    "version": 1
   },
   {
-   "examples": [],
+   "examples": [
+    "common"
+   ],
    "family": "blender",
    "name": "blender.preview",
    "params": [
@@ -2562,7 +2652,9 @@
    "version": 1
   },
   {
-   "examples": [],
+   "examples": [
+    "common"
+   ],
    "family": "image.detect",
    "name": "image.detect",
    "params": [
@@ -2765,7 +2857,9 @@
    "version": 1
   },
   {
-   "examples": [],
+   "examples": [
+    "common"
+   ],
    "family": "audio.speak",
    "name": "audio.speak",
    "params": [

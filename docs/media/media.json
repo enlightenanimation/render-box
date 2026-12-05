@@ -415,6 +415,156 @@
    "film": "the-last-train-nyc",
    "cut": "71 to 74 s of the-last-train-nyc.mp4 (the file on release tutorial-films-2), frames 1705 to 1776, one shot, 960 px wide, 24 frames a second, 72 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 5 December 2026: 24 shots of blender.render frames, finished and cut with the sound of renders/run_ba04a23830504b27029e5b22 in renders/run_6d76382a6e86a3db7d60684d"
+  },
+  "tut-her-full-body.webp": {
+   "sha256": "77c2a9450aac026d72c0b660c987619fdb631ff3539054465e6d6a07b5a8e06c",
+   "film": "tutorial-person",
+   "cut": "the invented woman's full-body picture from MiniMax image-01, a still",
+   "render": "hosted Render Box, 5 December 2026 and MiniMax image-01"
+  },
+  "tut-her-waist-up.webp": {
+   "sha256": "3787f481c515c95fb3f301148b4a434985ed38e098d94ca70d7e4bd064053de5",
+   "film": "tutorial-person",
+   "cut": "the invented woman's waist-up picture from MiniMax image-01, a still",
+   "render": "hosted Render Box, 5 December 2026 and MiniMax image-01"
+  },
+  "tut-performance-1.webp": {
+   "sha256": "b811e8d490443e3b33147c26bf10a50cacb9393d2603f5026817dd48ba84013c",
+   "film": "performance-footage",
+   "cut": "step 1: her full-body picture, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-2.webp": {
+   "sha256": "2148bbeee14b5c8453ed336c6a9150cd81ac49156e20c473e4cf29a937d8198b",
+   "film": "performance-footage",
+   "cut": "step 2: six of the keyed poses, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-3.webp": {
+   "sha256": "bbed6cb61fa8c1b21e3e76885cc6abe586b74e1674b2b9d6535cddf10e5e9c13",
+   "film": "performance-footage",
+   "cut": "step 3: the clay figure at the top of the reach, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-4.webp": {
+   "sha256": "f42ad499c9e512c355dc31bdb54ef321d2cf15c3f415ea25530c2ca9d2ff94a9",
+   "film": "performance-footage",
+   "cut": "step 4: clay above the driven take at 1.25, 3.0 and 5.4 s, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-5.webp": {
+   "sha256": "885977560a352c8f4346e4ab9a6ebe0bfc3d8dd7732c8d04c9e257d9851d7f6e",
+   "film": "performance-footage",
+   "cut": "step 5: clay above the words-only take at the same moments, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-6.webp": {
+   "sha256": "77d07819a5e18ba967de700e7aecbb3e13eba0860f7830a3a800b58a3549da86",
+   "film": "performance-footage",
+   "cut": "step 6: the arm raise and step plot from measure.py, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-7.webp": {
+   "sha256": "80f09013f7d32c422ef6bb317f66d2bf649b9d1577906e469d8416f6a9a3ddd0",
+   "film": "performance-footage",
+   "cut": "step 7: one frame of the driven take in the film, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-performance-loop.webp": {
+   "sha256": "a3e8dfe90cac15e6e1a5eeb4839b6dacb33ba0ad14fda501f9275c698bc81c63",
+   "film": "performance-footage",
+   "cut": "0 to 18 s, every frame of the film's full-quality file at 960 px, picture only",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-1.webp": {
+   "sha256": "d9a5dcd0f13136a9794370f699521b5440886f0297472b5287dd90029b76ba6d",
+   "film": "previs-to-footage",
+   "cut": "step 1: the plan from above, drawn from camera.json, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-2.webp": {
+   "sha256": "acdc3ca5c956eeba05dd49048b6d098059ce6c117cc0734404be7ee7a4ddf3cd",
+   "film": "previs-to-footage",
+   "cut": "step 2: clay previs frames 1, 72 and 144, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-3.webp": {
+   "sha256": "10c02c4b30c139b6a4626e20d5f953fbd812e132cf2f938f944b5d06fea7136d",
+   "film": "previs-to-footage",
+   "cut": "step 3: route A frames 1, 72 and 144, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-4.webp": {
+   "sha256": "fb8661e9f83a85f64c5ed2cb5dffd8bcb0ce72344674c67866c91b3aad5d079b",
+   "film": "previs-to-footage",
+   "cut": "step 4: route C first and last frames, both takes, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-5.webp": {
+   "sha256": "228c833fad3273f9faa1210d9381c5b978ee82772a4099a5c144cb7d0d8286ac",
+   "film": "previs-to-footage",
+   "cut": "step 5: route B first, middle and last frames, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-6.webp": {
+   "sha256": "36090bce3f614ea36dfd2400fc25f1f12ff54b7a18e98c74ca20bbdfc4387f0b",
+   "film": "previs-to-footage",
+   "cut": "step 6: the measure plot from measure.py, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-7.webp": {
+   "sha256": "26003ebc3becea40e0b26afd1947b5cec5d5331ba8069d5e099b7330842a6b90",
+   "film": "previs-to-footage",
+   "cut": "step 7: the four routes side by side, one frame of the film, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-previs-loop.webp": {
+   "sha256": "747f8da68e7ffb7a46da120cf6deab85d30528c53351550ad9b24205905978c8",
+   "film": "previs-to-footage",
+   "cut": "0 to 12 s, every frame of the film's full-quality file at 960 px, picture only",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-1.webp": {
+   "sha256": "0e62c041de0b064a34c3a6ee244aa37b6b78561d347b38b4a00a631e9d366ca2",
+   "film": "talking-to-camera",
+   "cut": "step 1: her picture, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-2.webp": {
+   "sha256": "49ab86125451ee9c35c7728919abc2db9ec8a19d4bf9876554d4788392cb80f4",
+   "film": "talking-to-camera",
+   "cut": "step 2: the four takes' waveforms, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-3.webp": {
+   "sha256": "ecf07463a9200519bf5da7301307bed17820c22a13bef001f2cf6a707687fd8c",
+   "film": "talking-to-camera",
+   "cut": "step 3: take 03 with its word times, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-4.webp": {
+   "sha256": "ae13665d855e888f0afea57a3b13a0b5ecbd9a8d0f721728f83307a46e22b14c",
+   "film": "talking-to-camera",
+   "cut": "step 4: one frame of the face clip made with the line as reference audio, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-5.webp": {
+   "sha256": "fb3f16c6a886b98139f93fe9f3cb9ce084019c42bf4ce9d697a76d9ba8fa77f2",
+   "film": "talking-to-camera",
+   "cut": "step 5: her mouth before and after lip sync, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-6.webp": {
+   "sha256": "7c89ea71fb0fc60eac0910996d88b6eaaf407e1d74e7f875046b2c7a60bb6df1",
+   "film": "talking-to-camera",
+   "cut": "step 6: one captioned frame of the film, a still",
+   "render": "hosted Render Box, 5 December 2026"
+  },
+  "tut-talking-loop.webp": {
+   "sha256": "20c89e1f51fb46d3e9d7850fe4d98532eec0aebf5a9a980a3f5bb1e881368542",
+   "film": "talking-to-camera",
+   "cut": "0 to 12 s, every frame of the film's full-quality file at 960 px, picture only",
+   "render": "hosted Render Box, 5 December 2026"
   }
  }
 }

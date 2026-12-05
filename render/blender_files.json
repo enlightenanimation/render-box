@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "044772f1505328e8fe7a688043e0083233cacd5e",
+ "commit": "922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -9,6 +9,10 @@
   "examples/chain-reaction/world/shots.py": "13d851a437f27ab88d0a384e6b6f14005f9e4c2b89525bc98985bc863855fb96",
   "examples/common/film/kit.py": "d794fc5e3e0e41654dc7184b42c14837fdc1a0e1131e0e88e8dec84d7e077eba",
   "examples/common/film/lib.py": "79d981c9bb948d9aa57c5e75afb1ebe1170c5b83107cfe3cd3dd62f40eebf1e5",
+  "examples/common/tutorials/performance/perform.bpy.py": "2285240220ac31b752403b5bf798a9fc22ddc84b1efe9a88e6d84d5cd35172df",
+  "examples/common/tutorials/previs-to-footage/look_a.bpy.py": "17ff6d840ed078b37fb21e6b3e51ca16b33942358f3b916446c93dfa7f93558e",
+  "examples/common/tutorials/previs-to-footage/previs_shot.bpy.py": "fe8435c8add68b46b668433ec00fd5f29464438513fcc462e501ac26ebe0095f",
+  "examples/common/tutorials/roof-set/build_set.bpy.py": "6c0d587ab2e4fd3b2efbbc937175e0f71350dd80834542045b98b526b21077ca",
   "examples/courtyard-portal/world/film.py": "8770ab401c81c76ecf173f9219df60338090d21d62b4fc99c58fbc82ff4bdac6",
   "examples/courtyard-portal/world/shots.py": "b01e8a84e35e56c2fa31367d5a86d50e12eadb85839d3f260ffc39baa9743a35",
   "examples/hover-rally/world/film.py": "8e9815aa8a0a3f539b9c4f83365c86de5ef77c1b44b782b2daed962f51d5216c",

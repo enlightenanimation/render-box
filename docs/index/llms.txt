@@ -214,8 +214,12 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 - `docs/films.md`, The films: Eleven films, each made by code and each changed by one edit.
 - `docs/gpu-benchmark.md`, What it runs on, and how fast: The hosted Superdirector Cloud Render Box runs on Google Compute Engine.
 - `docs/ml-models.md`, What's inside: Every operation Render Box can run, what it is for, and the tools and models behind it.
+- `docs/performance-footage.md`, Performance: a person moving with the whole body: You key a dance step and an arm gesture on a jointed figure in Blender, render it as a grey clay clip, and give that clip and her picture to a video model so she moves on your timing.
+- `docs/previs-to-footage.md`, 3D previs to footage: the routes: You block a 6-second shot on a 3D roof, with the camera move and the timing written as numbers, then make footage from it three ways.
 - `docs/release-notes.md`, Release notes: What changed in each release, newest first; where nothing has checked a claim, it says "not yet verified".
 - `docs/self-hosting.md`, Run it for yourself or a team: Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.
+- `docs/several-agents-one-box.md`, Several agents, one box: Three agents made the three footage tutorials at the same time, on one Render Box and one world, and coordinated only through the world's versions.
+- `docs/talking-to-camera.md`, A person talking to the camera: You make a 12-second film of a woman on a rooftop telling the camera, in three sentences, why she blocks a scene in grey boxes before she films it.
 
 ## Gaps
 
