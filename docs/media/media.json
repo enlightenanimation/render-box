@@ -409,6 +409,12 @@
    "film": "storm-front",
    "cut": "21.5 to 25.5 s of storm-front.mp4 (the file on release tutorial-films-2), 960 px wide, 24 frames a second, 96 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
    "render": "hosted Render Box, 2 December 2026, renders/run_b679c840850fee018f74451e and renders/run_2bc6d1ba39b2b7dfe291a865"
+  },
+  "loop-the-last-train-nyc.webp": {
+   "sha256": "1a05d8405cb0159d617dc28710cebf437901e54f817bc659b97fe069432b7b67",
+   "film": "the-last-train-nyc",
+   "cut": "71 to 74 s of the-last-train-nyc.mp4 (the file on release tutorial-films-2), frames 1705 to 1776, one shot, 960 px wide, 24 frames a second, 72 frames; a looping animated WebP, each frame a full lossy picture made by libwebp's cwebp (quality 88, method 6) and joined by webpmux",
+   "render": "hosted Render Box, 5 December 2026: 24 shots of blender.render frames, finished and cut with the sound of renders/run_ba04a23830504b27029e5b22 in renders/run_6d76382a6e86a3db7d60684d"
   }
  }
 }
