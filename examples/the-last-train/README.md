@@ -24,7 +24,8 @@ What it teaches:
   result: `grip 0.12 ; decel 1.059 m/s2 ; stops 30.2 m after the board, front at -16.0 ; nearest door -0.0 m, the
   rat at 0.0 ; doors open 310 close 418 ; the rat gets in at frame 325`.
 - **A rat that acts.** [`world/mouse.py`](https://github.com/enlightenanimation/render-box-blender/blob/main/examples/the-last-train/world/mouse.py) takes a scanned rat, gives it a body that bends, fur and
-  whiskers, and walks, runs and jumps it on a gait read from its speed, so its feet keep time with the ground.
+  whiskers, and legs that step: each paw is set down at one spot on the ground and lifted again in time with the
+  distance the body covers, so its feet do not slide. Its jump keeps legs posed by hand.
 - **A station built in code round a few scans.** [`world/film.py`](https://github.com/enlightenanimation/render-box-blender/blob/main/examples/the-last-train/world/film.py) builds the platform, its yellow edge
   and worn door marks, the puddles, the rails and sleepers on gravel, the train (its body, lit windows, sliding doors,
   wheels and lamps) and the rain round each camera; the bench, the lamp, the bin, the fence, the bun and the rat are
@@ -45,7 +46,7 @@ world/
   params.json       grip, the train, the dwell, the rat, the lamps and the look
   bake.py, bake.sh  the train's run and stop, its doors, the rat's run or jump, one run into bake.json
   film.py           the station, the rails, the train and the rain built in code
-  mouse.py          the rat: body, fur, whiskers and gait
+  mouse.py          the rat: body, fur, whiskers and legs that step with the ground it covers
   shots.py          the nine cameras, the rat on every frame, the rain round each camera, the lamps and the sky
   mix.py            rain, the town, the rails, the brakes, the doors, the rat, the music; all read from bake.json
   assets.json       57 files from Poly Haven; samples.json  28 recordings
@@ -100,6 +101,6 @@ rat quicker (`rat.speed`) and see how much grip it can spare.
 ## What it does not do
 
 The train is not simulated: its braking is one constant deceleration from the board to the stop, with no wheel slip,
-no driver and no signal. The rat follows a path the bake lays down rather than deciding anything, and its gait is a
-cycle read from its speed. The rain is streaks falling round each camera and puddles that shiver, not a weather
-simulation, and nothing gets wetter or drier as the film goes on.
+no driver and no signal. The rat follows a path the bake lays down rather than deciding anything, and its steps are
+set by the ground it covers, not chosen. The rain is streaks falling round each camera and puddles that shiver, not a
+weather simulation, and nothing gets wetter or drier as the film goes on.

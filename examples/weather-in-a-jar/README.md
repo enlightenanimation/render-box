@@ -21,7 +21,8 @@ What it teaches:
   shows through it. The rain is drops placed frame by frame from its underside.
 - **An animal that acts.** The mouse starts from a scanned rat, made small and round, with fur as hair curves.
   [`world/shots.py`](https://github.com/enlightenanimation/render-box-blender/blob/main/examples/weather-in-a-jar/world/shots.py) gives its pose for every frame in degrees and millimetres: where it stands, which
-  way it faces, how far it reaches up the glass, its ears, its nose and its breath.
+  way it faces, how far it reaches up the glass, its ears, its nose and its breath. Its paws step with the ground it
+  covers: each one is set down at a spot and lifted again as the body moves on, so its feet do not slide.
 
 ## What is in the folder
 
@@ -32,7 +33,7 @@ world/
   timeline.json     14 shots as first and last frame, and the stills of the contact sheet
   params.json       crack_deg: the way the crack in the glass faces
   film.py           the sill, the jar, the storm, the rain, the crack and the shard; reads lib.py, mouse.py and shots.py
-  mouse.py          the mouse: a rat's model made small, fur, whiskers, and a body that can act
+  mouse.py          the mouse: a rat's model made small, fur, whiskers, legs that step, and a body that can act
   shots.py          who does what in each shot, the cameras and the light
   mix.py            the storm, the hush, the crack, the break and the pizzicato; every event placed by film frame
   assets.json       37 files from Poly Haven; samples.json  44 recordings
