@@ -1,0 +1,19 @@
+{
+ "what": "One invented woman, early thirties, short dark curly hair, olive skin, mustard-yellow knit sweater, dark jeans. Nobody real.",
+ "how": "MiniMax image-01 through the mmx command, from the written descriptions below. Nobody real was described, shown or used: no photograph of a person went in.",
+ "pictures": [
+  {
+   "name": "waist-up, on the chair, looking at the camera",
+   "picture": "docs/media/tut-her-waist-up.webp",
+   "made_with": "mmx image generate --aspect-ratio 16:9 --n 3 (kept the first of three)",
+   "prompt": "A photograph of an invented woman in her early thirties with short dark curly hair and olive skin, wearing a mustard-yellow knit sweater and dark jeans, sitting on a plain wooden chair on a flat grey concrete rooftop at dusk. Behind her a low concrete parapet and a soft out-of-focus city skyline. Warm low sun from the left, cool blue sky. She looks straight into the camera with a calm, small smile, hands resting on her knees. Framed from the waist up, eye-level camera, 35mm lens, natural photographic look, real skin texture. No written words, no logos, no watermark."
+  },
+  {
+   "name": "full body, standing on the roof, facing the camera",
+   "picture": "docs/media/tut-her-full-body.webp",
+   "made_with": "mmx image generate --aspect-ratio 16:9 --n 2 --subject-ref type=character,image=<the waist-up picture> (two rounds, kept round 2 picture 1)",
+   "prompt": "A wide full-length photograph of the same invented woman in her early thirties with short dark curly hair and olive skin, wearing a mustard-yellow knit sweater, dark jeans and plain white canvas sneakers, standing alone in the middle of a flat grey concrete rooftop at dusk. She fills about two thirds of the frame height: clear empty space above her hair and a strip of concrete floor below her shoes, both shoes fully visible. She stands upright facing the camera and looks into the lens with a calm small smile, arms loose at her sides, feet hip-width apart. Behind her a low concrete parapet and a soft out-of-focus city skyline far below. Warm low sun from the left, cool blue sky. Eye-level camera, 35mm lens, natural photographic look, real skin texture. No furniture, no written words, no logos, no watermark."
+  }
+ ],
+ "voice": "audio.speak (Qwen3-TTS) from the written voice description in talking-to-camera/script.json; seed 1107 (take 03)."
+}

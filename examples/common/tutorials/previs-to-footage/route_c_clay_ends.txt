@@ -1,0 +1,6 @@
+integrated_multimodal_description:
+Single continuous shot, 6 s. Starts exactly on the supplied first frame: a wide shot on a 35 mm lens of a grey clay model of a flat rooftop at dusk; a jointed grey mannequin stands in front of the box-shaped stair hut on the right. Foreground: bare grey roof. Midground: a small grey chair in front of a low grey parapet. Background: grey block buildings and a flat blue-grey sky. Light: one low sun from the left, soft sky fill. Keep the rendered look of the frames: matte grey clay surfaces, simple shapes, flat blue-grey sky; no photoreal repaint, no new objects.
+0-3 s: the mannequin walks across the roof to the chair. 3-4 s: it turns to face the camera. 4-5 s: it sits down on the chair. 5-6 s: it rests its hands on its knees, ending exactly on the supplied last frame.
+Camera: one slow steady push in toward the chair at eye level, about three and a half metres over the whole shot. No cuts. No written words or lettering anywhere, no overlays, no borders.
+overall_soundscape: quiet wind, soft footsteps on concrete.
+non_diegetic_music: none.
