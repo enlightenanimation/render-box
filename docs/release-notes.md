@@ -15,6 +15,11 @@ If you installed Render Box on 4 December, this is what has changed since.
   were rendered again in full at 1920x1080 on the hosted Render Box, and the rat's coat is now street-rat dark.
 - **The Last Train's rain and rat.** In the file released on 4 December, the falling rain did not show and the rat had
   no fur. Both are back in the new file.
+- **A new film: The Last Train, New York.** An 84 s companion to The Last Train, in an invented New York station at
+  1:09 in the morning: three rats and a night porter each want something before the last train goes, and their plots
+  cross. It has 24 shots, rendered at 1920x1080 on the hosted Render Box. Its
+  [README](../examples/the-last-train-nyc/README.md) lists the calls that made it, and it is on the front page beside
+  The Last Train. `the-last-train-nyc.mp4` and `the-last-train-nyc-720.mp4` are in the Tutorial films 2 release.
 - **The films to download.** In the [Tutorial films 2](https://github.com/enlightenanimation/render-box/releases/tag/tutorial-films-2)
   release, the six files of those three films (`<film>.mp4` and `<film>-720.mp4`) are replaced. The other eight films
   are unchanged. Their scripts are in render-box-blender, at the commit `render/blender_files.json` pins.

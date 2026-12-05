@@ -505,6 +505,49 @@
     "numpy",
     "python"
    ]
+  },
+  {
+   "files": [
+    "examples/the-last-train-nyc/CREDITS.md",
+    "examples/the-last-train-nyc/README.md",
+    "examples/the-last-train-nyc/finish/cut.sh",
+    "examples/the-last-train-nyc/finish/finish.sh",
+    "examples/the-last-train-nyc/finish/finish_all.sh",
+    "examples/the-last-train-nyc/finish/post_video.py",
+    "examples/the-last-train-nyc/world/assets.json",
+    "examples/the-last-train-nyc/world/cast.py",
+    "examples/the-last-train-nyc/world/dress.py",
+    "examples/the-last-train-nyc/world/film.py",
+    "examples/the-last-train-nyc/world/go.py",
+    "examples/the-last-train-nyc/world/kit.json",
+    "examples/the-last-train-nyc/world/lib.py",
+    "examples/the-last-train-nyc/world/mix.py",
+    "examples/the-last-train-nyc/world/mouse.py",
+    "examples/the-last-train-nyc/world/porter.py",
+    "examples/the-last-train-nyc/world/samples.json",
+    "examples/the-last-train-nyc/world/shots.py",
+    "examples/the-last-train-nyc/world/timeline.json",
+    "examples/the-last-train-nyc/world/train.py"
+   ],
+   "kind": "helpers",
+   "name": "the-last-train-nyc",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/the-last-train-nyc/README.md",
+   "stages": [],
+   "summary": "An 84 s photoreal companion to The Last Train: three rats and a night porter in an invented New York station at 1:09 in the morning, each wanting something before the last train goes; it shows 24 shots and three plot lines that cross, all on one train schedule, made by Render Box calls its README lists.",
+   "teaches": "An 84 s film (16:9, 2,016 frames at 24 fps, 1920x1080, with sound), a longer companion to [The Last Train](../the-last-train/README.md).",
+   "title": "The Last Train, New York",
+   "tools": [
+    "blender",
+    "d3",
+    "ffmpeg",
+    "numpy",
+    "python",
+    "tone"
+   ]
   }
  ],
  "generator": "docs/index/build_index.py",
@@ -2052,7 +2095,8 @@
     "chain-reaction",
     "seed-world",
     "storm-front",
-    "common"
+    "common",
+    "the-last-train-nyc"
    ],
    "family": "sandbox.run",
    "name": "sandbox.run",
@@ -2149,7 +2193,8 @@
     "rain",
     "seed-world",
     "storm-front",
-    "common"
+    "common",
+    "the-last-train-nyc"
    ],
    "family": "blender.render",
    "name": "blender.render",

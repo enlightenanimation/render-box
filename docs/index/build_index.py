@@ -73,6 +73,10 @@ EXAMPLE_SUMMARIES: Mapping[str, str] = {
     "the-last-train": "A 26 s photoreal film: a street rat on a rainy night platform wants the last train, and it brakes "
                       "in on the wet rails to stop with a door in front of it; it teaches a stop worked out once, where one "
                       "number for the rail's grip slides the door past the rat.",
+    "the-last-train-nyc": "An 84 s photoreal companion to The Last Train: three rats and a night porter in an invented New "
+                          "York station at 1:09 in the morning, each wanting something before the last train goes; it shows "
+                          "24 shots and three plot lines that cross, all on one train schedule, made by Render Box calls its "
+                          "README lists.",
     "courtyard-portal": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall "
                         "opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
     "hover-rally": "A 26 s photoreal film: two toy hovercraft race up a dune at sundown, and the old one's fan dies "

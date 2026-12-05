@@ -207,6 +207,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 - `examples/seed-world/README.md`, A World from a Seed: A 26 s photoreal film: a dandelion seed blown towards a puddle after rain, a gust that puts it down in a crack of soil instead, and the plant that grows there; it teaches a flight worked out once, where one number leaves the seed stuck in the water and nothing grows.
 - `examples/storm-front/README.md`, Storm Front: A 26 s photoreal film: an old weathercock on a barn has been rusted fast to east for years, and the gust behind a storm front breaks it free; it teaches stick and slip worked out once, where one number for the rust's hold leaves the cock pointing the wrong way. Stages: none, it is not a staged film.
 - `examples/common/README.md`, Shared helpers for the example drivers: The helpers every example driver shares, standard library only: the engine client, the scheduler, the report, and readers for PNG, WAV and PDF.
+- `examples/the-last-train-nyc/README.md`, The Last Train, New York: An 84 s photoreal companion to The Last Train: three rats and a night porter in an invented New York station at 1:09 in the morning, each wanting something before the last train goes; it shows 24 shots and three plot lines that cross, all on one train schedule, made by Render Box calls its README lists.
 
 ## Other documents
 

@@ -165,7 +165,7 @@ code, and the music is made from free samples. All sources are credited in
 <tr>
 <td width="33%" valign="top"><a href="examples/the-last-train/README.md"><img src="docs/media/hero-the-last-train.webp" width="100%" alt="A rat runs along a platform as a train pulls in, then jumps through its open doors"></a><br><b>The Last Train</b><br>A rat waits where the doors always stop.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-720.mp4">Watch</a> · <a href="examples/the-last-train/README.md">Tutorial</a></td>
 <td width="33%" valign="top"><a href="examples/storm-front/README.md"><img src="docs/media/loop-storm-front.webp" width="100%" alt="Grass whips around a barn, lightning flashes, and the weathercock on the roof swings free"></a><br><b>Storm Front</b><br>A gust breaks a rusted weathercock free.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/storm-front-720.mp4">Watch</a> · <a href="examples/storm-front/README.md">Tutorial</a></td>
-<td width="33%" valign="top"></td>
+<td width="33%" valign="top"><a href="examples/the-last-train-nyc/README.md"><img src="docs/media/loop-the-last-train-nyc.webp" width="100%" alt="From inside the train, a young rat leaps through the open doors and runs past the porter's rubber boots"></a><br><b>The Last Train, New York</b><br>Three rats and a night porter, and one last train.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-nyc-720.mp4">Watch</a> · <a href="examples/the-last-train-nyc/README.md">Tutorial</a></td>
 </tr>
 </table>
 
