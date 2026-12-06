@@ -15,7 +15,10 @@ UI of 3D widgets. Reason: the kit's `not-slide` and the reviewers' slide questio
 
 ## The version is r147, a global script
 
-The image vendors `three@0.147.0` as `vendor/three.min.js` (its `build/three.min.js`). Load it with
+The engine supplies `three@0.147.0` as `vendor/three.min.js` (its `build/three.min.js`). It is not a file in this
+repository: when it renders a page, the engine copies it into the page's `vendor/` folder (`copy_vendor` in
+`render/worker/tool_run.py`), from the image's `/opt/tools/vendor/`, or on a local engine from npm `three@0.147.0`,
+fetched once (`VENDOR` in `render/toolchain.py`). Load it with
 `<script src="vendor/three.min.js"></script>` and use `THREE.*`. No module imports, no `three/addons`, no
 `OrbitControls`, `GLTFLoader` or post-processing: they are not vendored. Most examples online (and the skill set
 in SOURCES) target r186. Translate them:

@@ -211,7 +211,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Other documents
 
-- `docs/films.md`, The films: Eleven films, each made by code and each changed by one edit.
+- `docs/films.md`, The films: Twelve films, each made by code.
 - `docs/gpu-benchmark.md`, What it runs on, and how fast: The hosted Superdirector Cloud Render Box runs on Google Compute Engine.
 - `docs/ml-models.md`, What's inside: Every operation Render Box can run, what it is for, and the tools and models behind it.
 - `docs/performance-footage.md`, Performance: a person moving with the whole body: You key a dance step and an arm gesture on a jointed figure in Blender, render it as a grey clay clip, and give that clip and her picture to a video model so she moves on your timing.

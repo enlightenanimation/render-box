@@ -1,6 +1,7 @@
 # The films
 
-Eleven films, each made by code and each changed by one edit.
+Twelve films, each made by code. Eleven are each changed by one edit; the newest, The Last Train, New York, has no
+second version yet.
 
 <img src="media/reel.webp" width="640" alt="Short cuts: yellow boots land by a rubber duck, a lime knocks over a run of dominoes, a red balloon looks into a lens, a moth reaches for a candle flame, a door opens on summer">
 
@@ -52,6 +53,20 @@ One `blender.render` call of 53 pieces on Google machines, about 3.2 dollars of 
 the doors close before the rat gets there. The run, seven shots and the sound are made again.
 
 [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-720.mp4) ([1080p](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train.mp4)) · [How it is made](../examples/the-last-train/README.md)
+
+## The Last Train, New York
+
+<a href="../examples/the-last-train-nyc/README.md"><img src="media/loop-the-last-train-nyc.webp" width="640" alt="From inside the train, a young rat leaps through the open doors and runs past the porter's rubber boots"></a>
+
+84 s, 24 shots at 1920×1080, a longer companion to The Last Train. At 1:09 in the morning, in an invented New York
+station, three rats and a night porter each want something before the last train goes, and their plots cross.
+
+**How.** A station built in code round a few scans, and one train schedule that every plot line reads. A kit call,
+then the frames, as `blender.render` calls on the hosted Render Box; its README lists each call.
+
+**Change one thing.** Not yet: it has no driver (`build.py`) and no second version.
+
+[Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-nyc-720.mp4) ([1080p](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-nyc.mp4)) · [How it is made](../examples/the-last-train-nyc/README.md)
 
 ## A World from a Seed
 
