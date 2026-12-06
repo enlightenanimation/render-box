@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/mark.webp" width="112" alt="The rubber duck from Rain, in a circle">&nbsp;&nbsp;&nbsp;<img src="docs/media/enlighten-mark.webp" width="112" alt="The Enlighten Animation mark">
+<img src="docs/media/duck-mark.webp" width="160" alt="The rubber duck from Rain in a circle, with the gold Enlighten Animation mark on a small dark badge at its lower right">
 
 # Superdirector Render Box
 
