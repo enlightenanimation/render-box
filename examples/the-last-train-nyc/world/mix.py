@@ -114,7 +114,7 @@ def burst(sec, lo, hi, dec, tilt=0.4):
 
 # ---- the station: its room, the tubes' buzz, the flickering one, the city far above, another line far off
 M.add(amb, noise_(T, 25, 220, 1.2), 0, 0.05)
-M.add(amb, noise_(T, 300, 6000, 0.6), 0, 0.006)
+M.add(amb, noise_(T, 60, 900, 1.0), 0, 0.006)     # the tunnel's air, dark: a bright steady hiss reads as rain
 hum = tone(120, T, ((1, 1.0), (2, 0.45), (3, 0.25), (5, 0.08)))
 M.add(amb, np.repeat(hum[:, None], 2, 1), 0, 0.004)
 t = 0.4
@@ -138,7 +138,7 @@ M.add(fx, modal([(900, 1, 0.03), (2400, 0.5, 0.02), (180, 0.4, 0.06)], 0.3, 0.6,
 def feet(f0, f1, rate, g, pan=0.0):
     t_ = at(f0)
     while t_ < at(f1):
-        M.add(fx, tap(int(t_ * 1000), 2500, 9000, 0.012, 0.0015), t_, g, pan + R.uniform(-0.15, 0.15))
+        M.add(fx, tap(int(t_ * 1000), 250, 1500, 0.03, 0.006), t_, g * 0.8, pan + R.uniform(-0.15, 0.15))   # soft pads: fast high clicks read as rain
         t_ += 1.0 / rate * R.uniform(0.85, 1.15)
 
 
@@ -158,9 +158,7 @@ squeak(698, 0.02, 4600, 2400, 0.12)                             # knocked
 M.add(fx, tap(714, 400, 3000, 0.03, 0.006), at(714), 0.03, 0.3)  # the crust lands, and once more
 M.add(fx, tap(722, 400, 3000, 0.03, 0.006), at(722), 0.015, 0.3)
 feet(758, 790, 16.0, 0.022, -0.1)                # Grey's dash
-feet(778, 808, 15.0, 0.018, 0.2)
 feet(817, 936, 16.0, 0.024, 0.0)                 # the chase
-feet(830, 936, 15.0, 0.018, 0.1)
 feet(1009, 1030, 14.0, 0.016)
 M.add(fx, tap(1040, 400, 3000, 0.03, 0.006), at(1040), 0.02)    # the crust dropped
 squeak(1050, 0.03, 3800, -900, 0.22, -0.1)                       # Grey turns on Mags
