@@ -308,11 +308,11 @@
    "cut": "still-rain.webp's rubber duck in a circle (a square of 860 px about its head, scaled to 256 px), transparent outside it",
    "render": "hosted Render Box, 2 December 2026, renders/run_9e725a50a979a17674f3818a"
   },
-  "enlighten-mark.webp": {
-   "sha256": "b11f965455db7f952e1cab2b2d16c7cbfa3b8bfa8d5ebffca193b10b1cd42937",
+  "duck-mark.webp": {
+   "sha256": "c04a7dd6117932209e3f3665d14f7521eb8b10b5deaaa73e88a785e4eb034eeb",
    "film": "readme",
-   "cut": "the Enlighten Animation mark in gold, from the studio's brand file enlighten-mark-gold-512.png (SHA-256 f0a8d94d2b645174cef2674619f18a979c602f3600d7ccb537178f833b9a308d), scaled to 256 px, transparent outside it",
-   "render": "not rendered: the studio's own brand file, scaled with Pillow on a Mac, 6 December 2026"
+   "cut": "mark.webp's duck circle (256 px, enlarged to 512 px), with the Enlighten Animation mark in gold (the studio's brand file enlighten-mark-gold-2048.png, SHA-256 c7bc041bc99b179ce3e9d2db4b428c80dd52b43794ea0a481768ae2871ee1a48) on a near-black disc at its lower right, scaled to 256 px, transparent outside it",
+   "render": "not rendered: composed with Pillow on a Mac from mark.webp and the studio's own brand file, 6 December 2026"
   },
   "how-light.webp": {
    "sha256": "04ff62831f11568db5a28cc113205f004fbb13f44a0b1ae6c251f6774319ddcb",
