@@ -63,10 +63,12 @@ on:
         description: "Optional: the amd64 image digest an earlier run printed (sha256:...). Skips the build; only safe when render/ is unchanged since that run (checked)"
         default: ""
         type: string
+  # Every push runs, so doors-ok (the last job) reports on every commit and main's protection can require it. A push
+  # that changes nothing under render/, pyproject.toml or this workflow plans no door (the plan job decides), and
+  # doors-ok is green at once.
   push:
     branches: ["**"]
     tags: ["v*"]
-    paths: ["render/**", "pyproject.toml", ".github/workflows/doors.yml"]
 
 # A newer push replaces an older push's run on the same ref. A manual run has a group of its own (its run id), so it
 # is never cancelled by a push or by another manual run with other inputs (a long identity run, then a tutorial run).
@@ -107,6 +109,7 @@ jobs:
           IMAGE_REF: ${{ inputs.image_ref }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          MAIN: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           select=all; macos=false; images=false
@@ -122,6 +125,18 @@ jobs:
             git diff --name-only "$BEFORE" "$AFTER" | grep -q '^render/' && images=true || true   # the build context
           else
             images=true   # a new branch has no earlier commit to compare with
+          fi
+          # A branch push needs a door only when it changes render/, pyproject.toml or this workflow: compared with the
+          # push's earlier commit, or for a new branch with where it left the default branch. Nothing to compare with
+          # means every door, as before.
+          if [ "$EVENT" = push ] && [ "$REF_TYPE" = branch ]; then
+            base=""
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then base="$BEFORE"
+            else base="$(git merge-base "origin/$MAIN" "$AFTER" 2>/dev/null || true)"; fi
+            if [ -n "$base" ] && ! git diff --name-only "$base" "$AFTER" | grep -qE '^(render/|pyproject\.toml$|\.github/workflows/doors\.yml$)'; then
+              select=none; images=false
+              echo "::notice::no door needed: this push changes nothing under render/, pyproject.toml or the doors workflow"
+            fi
           fi
           # image_ref: a digest of this repository's image, as an earlier run's image-amd64 job printed it
           base="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-test"
@@ -912,3 +927,24 @@ jobs:
             out/calls
           if-no-files-found: warn
           retention-days: 14
+
+  # The one check main's protection requires. It reports on every push: green when this push needed no door, or when
+  # every door it needed passed; red when the plan or any door failed or was cancelled. A skipped door was not needed.
+  # It runs even when the run is cancelled (always()), so a cancelled run reads red, never a skipped pass.
+  doors-ok:
+    needs: [plan, image, docker, native, package, passlist, tutorials, tutorial, identity]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - id: verdict
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          set -euo pipefail
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          plan="$(echo "$RESULTS" | jq -r '.plan.result')"
+          bad="$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key) \(.value.result)"] | join(", ")')"
+          if [ "$plan" != success ]; then echo "::error::the plan job did not succeed: $plan"; exit 1; fi
+          if [ -n "$bad" ]; then echo "::error::doors not passed: $bad"; exit 1; fi
+          echo "doors-ok: every door this push needed passed, or none was needed" | tee -a "$GITHUB_STEP_SUMMARY"
