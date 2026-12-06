@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/mark.webp" width="112" alt="The rubber duck from Rain, in a circle">
+<img src="docs/media/mark.webp" width="112" alt="The rubber duck from Rain, in a circle">&nbsp;&nbsp;&nbsp;<img src="docs/media/enlighten-mark.webp" width="112" alt="The Enlighten Animation mark">
 
 # Superdirector Render Box
 
@@ -260,3 +260,6 @@ API, so they are licensed GPL-3.0-or-later and kept in a separate repository,
 them. `render setup --only blender`, the Docker build and `python3 render/blender_files.py examples` download them at
 a pinned commit and check each file's SHA-256. The third-party tools keep their own licences, which are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The Enlighten Animation mark at the top of this page is not covered by the Apache License: as its section 6 says,
+the licence gives no permission to use trade names or marks.
