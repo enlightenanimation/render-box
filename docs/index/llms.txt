@@ -213,6 +213,10 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 - `docs/films.md`, The films: Eleven films, each made by code and each changed by one edit.
 - `docs/gpu-benchmark.md`, What it runs on, and how fast: The hosted Superdirector Cloud Render Box runs on Google Compute Engine.
+- `docs/methods-3d-camera.md`, Verified Methods: 3D, Camera & Lighting: Six meaning-checked, permissively licensed methods for quaternion poses, clip-depth projections, scripted camera roles, turn continuity, normal atlases, and microfacet falloff.
+- `docs/methods-audio-video.md`, Verified Methods: Audio, Video & Captions: Six meaning-checked, permissively licensed methods for audio timing, captions, temporal effects, and sample storage.
+- `docs/methods-color-image.md`, Verified Methods: Color, Image & Compositing: Six meaning-checked, permissively licensed methods for denoiser guides, filter padding, spatial edits, hue transitions, and vector previews.
+- `docs/methods-typography-layout.md`, Verified Methods: Typography, SVG & Vector Layout: Six meaning-checked, permissively licensed methods for progressive stroke reveals, fill rules, mirrored SVG gradients, shaped-cluster text highlights, compound paths, and OpenType feature proofs.
 - `docs/ml-models.md`, What's inside: Every operation Render Box can run, what it is for, and the tools and models behind it.
 - `docs/performance-footage.md`, Performance: a person moving with the whole body: You key a dance step and an arm gesture on a jointed figure in Blender, render it as a grey clay clip, and give that clip and her picture to a video model so she moves on your timing.
 - `docs/previs-to-footage.md`, 3D previs to footage: the routes: You block a 6-second shot on a 3D roof, with the camera move and the timing written as numbers, then make footage from it three ways.

@@ -63,6 +63,58 @@
    "title": "What it runs on, and how fast"
   },
   {
+   "path": "docs/methods-3d-camera.md",
+   "sections": [
+    "Align quaternion signs before interpolating a pose",
+    "Bind a projection to the target clip-depth range",
+    "Bind camera roles to scripted beats instead of scene insertion order",
+    "Check adjacent camera turns for angular velocity jumps",
+    "Clear or preserve the normal-atlas underlay deliberately",
+    "Compare grazing tails when choosing a rough dielectric normal distribution"
+   ],
+   "summary": "Six meaning-checked, permissively licensed methods for quaternion poses, clip-depth projections, scripted camera roles, turn continuity, normal atlases, and microfacet falloff.",
+   "title": "Verified Methods: 3D, Camera & Lighting"
+  },
+  {
+   "path": "docs/methods-audio-video.md",
+   "sections": [
+    "Align each caption line within a common two-line region",
+    "Change a live audio control with a continuous ramp",
+    "Compare per-event subtitle margins with inherited style spacing",
+    "Declare the input frame window for a temporal effect",
+    "Bind sample table index travel to native sample count and duration",
+    "Compare EXR sample order independently of scanline storage order"
+   ],
+   "summary": "Six meaning-checked, permissively licensed methods for audio timing, captions, temporal effects, and sample storage.",
+   "title": "Verified Methods: Audio, Video & Captions"
+  },
+  {
+   "path": "docs/methods-color-image.md",
+   "sections": [
+    "Align denoiser guide buffers with the color pass",
+    "Allow spatial padding for an on-object filter",
+    "Audit a histogram-blind edit with a shuffled plate",
+    "Choose the hue path through an animated color transition",
+    "Compare denoising after a one-pixel shift before choosing decimation",
+    "Crop a vector preview to its live effect extent"
+   ],
+   "summary": "Six meaning-checked, permissively licensed methods for denoiser guides, filter padding, spatial edits, hue transitions, and vector previews.",
+   "title": "Verified Methods: Color, Image & Compositing"
+  },
+  {
+   "path": "docs/methods-typography-layout.md",
+   "sections": [
+    "Carry contour breaks through a progressive stroke reveal",
+    "Choose the fill rule for a nested vector emblem",
+    "Clone a shared box gradient when baking one SVG mirror",
+    "Highlight text by shaped clusters",
+    "Import disconnected SVG subpaths as one compound item",
+    "Keep font feature source editable through a shaped title proof"
+   ],
+   "summary": "Six meaning-checked, permissively licensed methods for progressive stroke reveals, fill rules, mirrored SVG gradients, shaped-cluster text highlights, compound paths, and OpenType feature proofs.",
+   "title": "Verified Methods: Typography, SVG & Vector Layout"
+  },
+  {
    "path": "docs/ml-models.md",
    "sections": [
     "Operations by area",
