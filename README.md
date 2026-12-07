@@ -17,9 +17,9 @@ AI agents call it over HTTP or MCP to make video, images and documents with Blen
 
 <br>
 
-<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from each of the eleven films: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head, a rat on a station platform and a weathercock in the wind">
+<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from eleven of the films: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head, a rat on a station platform and a weathercock in the wind">
 
-<sub>About one second from each of the eleven films below, in the same order. <a href="#films">See the films</a></sub>
+<sub>About one second from eleven of the films below, in their order. <a href="#films">See the films</a></sub>
 
 </div>
 
@@ -228,6 +228,10 @@ brief → premise → story bible → script → theme and tempo → shot cards 
 | **[Connect an AI agent](docs/agents.md)** | Claude Code, Codex and other agents, the skills, and a first render as tool calls |
 | **[Self-hosting](docs/self-hosting.md)** | Settings, sizing, a TLS proxy and how the server works |
 | **[Films](docs/films.md)** | Every film, how it is built and how to change it |
+| **[3D previs to footage](docs/previs-to-footage.md)** | A shot blocked on a 3D roof, made into footage three ways and measured against the plan |
+| **[A person talking to the camera](docs/talking-to-camera.md)** | Written words to a voice, to a face that says them, to captions |
+| **[A person moving with the whole body](docs/performance-footage.md)** | A dance step keyed on a clay figure in Blender, given to a video model so she moves on your timing |
+| **[Several agents, one box](docs/several-agents-one-box.md)** | How three agents made those three tutorials at once on one box: what worked, what broke, time and cost |
 | **[What's inside](docs/ml-models.md)** | Every tool and model, its licence and whether we have run it |
 | **[How fast it runs](docs/gpu-benchmark.md)** | The hosted Render Box timed on five kinds of GPU and on a CPU machine, with the cost of each job |
 | **[The index for agents](docs/index/llms.txt)** | A short page listing the docs in the order an agent needs them |
