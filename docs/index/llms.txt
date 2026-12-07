@@ -211,7 +211,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Other documents
 
-- `docs/films.md`, The films: Eleven films, each made by code and each changed by one edit.
+- `docs/films.md`, The films: Twelve films, each made by code.
 - `docs/gpu-benchmark.md`, What it runs on, and how fast: The hosted Superdirector Cloud Render Box runs on Google Compute Engine.
 - `docs/methods-3d-camera.md`, Verified Methods: 3D, Camera & Lighting: Six meaning-checked, permissively licensed methods for quaternion poses, clip-depth projections, scripted camera roles, turn continuity, normal atlases, and microfacet falloff.
 - `docs/methods-audio-video.md`, Verified Methods: Audio, Video & Captions: Six meaning-checked, permissively licensed methods for audio timing, captions, temporal effects, and sample storage.
