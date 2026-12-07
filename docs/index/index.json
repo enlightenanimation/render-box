@@ -169,18 +169,14 @@
     "examples/the-iris/build.py",
     "examples/the-iris/expected.json",
     "examples/the-iris/world/assets.json",
-    "examples/the-iris/world/film.py",
     "examples/the-iris/world/mix.py",
     "examples/the-iris/world/params.json",
     "examples/the-iris/world/samples.json",
-    "examples/the-iris/world/shots.py",
     "examples/the-iris/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "the-iris",
-   "ops": [
-    "blender.render"
-   ],
+   "ops": [],
    "path": "examples/the-iris/README.md",
    "stages": [],
    "summary": "A 26.7 s photoreal film: an old camera on a market stall wants somebody to look at it, and a lost balloon finally does; it teaches one mechanism driven by one number, the frame the iris closes.",
@@ -202,17 +198,14 @@
     "examples/one-day-of-tides/world/bake.sh",
     "examples/one-day-of-tides/world/data/PROVENANCE.md",
     "examples/one-day-of-tides/world/data/water_level.csv",
-    "examples/one-day-of-tides/world/film.py",
     "examples/one-day-of-tides/world/mix.py",
     "examples/one-day-of-tides/world/params.json",
     "examples/one-day-of-tides/world/samples.json",
-    "examples/one-day-of-tides/world/shots.py",
     "examples/one-day-of-tides/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "one-day-of-tides",
    "ops": [
-    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/one-day-of-tides/README.md",
@@ -232,19 +225,14 @@
     "examples/weather-in-a-jar/build.py",
     "examples/weather-in-a-jar/expected.json",
     "examples/weather-in-a-jar/world/assets.json",
-    "examples/weather-in-a-jar/world/film.py",
     "examples/weather-in-a-jar/world/mix.py",
-    "examples/weather-in-a-jar/world/mouse.py",
     "examples/weather-in-a-jar/world/params.json",
     "examples/weather-in-a-jar/world/samples.json",
-    "examples/weather-in-a-jar/world/shots.py",
     "examples/weather-in-a-jar/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "weather-in-a-jar",
-   "ops": [
-    "blender.render"
-   ],
+   "ops": [],
    "path": "examples/weather-in-a-jar/README.md",
    "stages": [],
    "summary": "A 25 s photoreal film: a mouse on a hot windowsill wants a drink, and the only water is a storm shut in a jar; it teaches one angle that decides where the rain falls, the way the glass cracks.",
@@ -264,18 +252,14 @@
     "examples/the-last-train/world/assets.json",
     "examples/the-last-train/world/bake.py",
     "examples/the-last-train/world/bake.sh",
-    "examples/the-last-train/world/film.py",
     "examples/the-last-train/world/mix.py",
-    "examples/the-last-train/world/mouse.py",
     "examples/the-last-train/world/params.json",
     "examples/the-last-train/world/samples.json",
-    "examples/the-last-train/world/shots.py",
     "examples/the-last-train/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "the-last-train",
    "ops": [
-    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/the-last-train/README.md",
@@ -296,18 +280,14 @@
     "examples/courtyard-portal/build.py",
     "examples/courtyard-portal/expected.json",
     "examples/courtyard-portal/world/assets.json",
-    "examples/courtyard-portal/world/film.py",
     "examples/courtyard-portal/world/mix.py",
     "examples/courtyard-portal/world/params.json",
     "examples/courtyard-portal/world/samples.json",
-    "examples/courtyard-portal/world/shots.py",
     "examples/courtyard-portal/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "courtyard-portal",
-   "ops": [
-    "blender.render"
-   ],
+   "ops": [],
    "path": "examples/courtyard-portal/README.md",
    "stages": [],
    "summary": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
@@ -327,17 +307,14 @@
     "examples/hover-rally/world/assets.json",
     "examples/hover-rally/world/bake.py",
     "examples/hover-rally/world/bake.sh",
-    "examples/hover-rally/world/film.py",
     "examples/hover-rally/world/mix.py",
     "examples/hover-rally/world/params.json",
     "examples/hover-rally/world/samples.json",
-    "examples/hover-rally/world/shots.py",
     "examples/hover-rally/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "hover-rally",
    "ops": [
-    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/hover-rally/README.md",
@@ -357,12 +334,9 @@
     "examples/smoke-and-silk/build.py",
     "examples/smoke-and-silk/expected.json",
     "examples/smoke-and-silk/world/assets.json",
-    "examples/smoke-and-silk/world/film.py",
     "examples/smoke-and-silk/world/mix.py",
-    "examples/smoke-and-silk/world/moth.py",
     "examples/smoke-and-silk/world/params.json",
     "examples/smoke-and-silk/world/samples.json",
-    "examples/smoke-and-silk/world/shots.py",
     "examples/smoke-and-silk/world/timeline.json"
    ],
    "kind": "tutorial",
@@ -390,14 +364,10 @@
     "examples/chain-reaction/build.py",
     "examples/chain-reaction/expected.json",
     "examples/chain-reaction/world/assets.json",
-    "examples/chain-reaction/world/bake.py",
     "examples/chain-reaction/world/bake.sh",
-    "examples/chain-reaction/world/film.py",
     "examples/chain-reaction/world/mix.py",
-    "examples/chain-reaction/world/mouse.py",
     "examples/chain-reaction/world/params.json",
     "examples/chain-reaction/world/samples.json",
-    "examples/chain-reaction/world/shots.py",
     "examples/chain-reaction/world/timeline.json"
    ],
    "kind": "tutorial",
@@ -415,10 +385,7 @@
    "tools": [
     "blender",
     "d3",
-    "ffmpeg",
-    "numpy",
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -428,7 +395,6 @@
     "examples/rain/build.py",
     "examples/rain/expected.json",
     "examples/rain/world/assets.json",
-    "examples/rain/world/film.py",
     "examples/rain/world/mix.py",
     "examples/rain/world/params.json",
     "examples/rain/world/samples.json",
@@ -436,9 +402,7 @@
    ],
    "kind": "tutorial",
    "name": "rain",
-   "ops": [
-    "blender.render"
-   ],
+   "ops": [],
    "path": "examples/rain/README.md",
    "stages": [],
    "summary": "A 25 s photoreal film: a rubber duck wants rain, the storm carries it to a drain, and two yellow boots land first; it teaches one frame number that decides the ending, with the water and the splash made by code.",
@@ -446,7 +410,6 @@
    "title": "Rain",
    "tools": [
     "d3",
-    "ffmpeg",
     "numpy",
     "python",
     "tone"
@@ -461,17 +424,14 @@
     "examples/seed-world/world/assets.json",
     "examples/seed-world/world/bake.py",
     "examples/seed-world/world/bake.sh",
-    "examples/seed-world/world/film.py",
     "examples/seed-world/world/mix.py",
     "examples/seed-world/world/params.json",
     "examples/seed-world/world/samples.json",
-    "examples/seed-world/world/shots.py",
     "examples/seed-world/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "seed-world",
    "ops": [
-    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/seed-world/README.md",
@@ -494,17 +454,14 @@
     "examples/storm-front/world/assets.json",
     "examples/storm-front/world/bake.py",
     "examples/storm-front/world/bake.sh",
-    "examples/storm-front/world/film.py",
     "examples/storm-front/world/mix.py",
     "examples/storm-front/world/params.json",
     "examples/storm-front/world/samples.json",
-    "examples/storm-front/world/shots.py",
     "examples/storm-front/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "storm-front",
    "ops": [
-    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/storm-front/README.md",
@@ -524,8 +481,6 @@
     "examples/common/__init__.py",
     "examples/common/client.py",
     "examples/common/film/finish.sh",
-    "examples/common/film/kit.py",
-    "examples/common/film/lib.py",
     "examples/common/film/sampler.py",
     "examples/common/film/sound.sh",
     "examples/common/scanfilm.py",
@@ -534,7 +489,6 @@
     "examples/common/tutorials/performance/encode_clay.sh",
     "examples/common/tutorials/performance/measure.py",
     "examples/common/tutorials/performance/measure.sh",
-    "examples/common/tutorials/performance/perform.bpy.py",
     "examples/common/tutorials/performance/prompt_driven.txt",
     "examples/common/tutorials/performance/prompt_full_body.txt",
     "examples/common/tutorials/performance/prompt_words.txt",
@@ -544,18 +498,15 @@
     "examples/common/tutorials/previs-to-footage/conform.py",
     "examples/common/tutorials/previs-to-footage/conform.sh",
     "examples/common/tutorials/previs-to-footage/encode.sh",
-    "examples/common/tutorials/previs-to-footage/look_a.bpy.py",
     "examples/common/tutorials/previs-to-footage/measure.py",
     "examples/common/tutorials/previs-to-footage/measure.sh",
     "examples/common/tutorials/previs-to-footage/previs.sh",
-    "examples/common/tutorials/previs-to-footage/previs_shot.bpy.py",
     "examples/common/tutorials/previs-to-footage/route_b.txt",
     "examples/common/tutorials/previs-to-footage/route_c_clay_ends.txt",
     "examples/common/tutorials/previs-to-footage/route_c_frame_1.txt",
     "examples/common/tutorials/previs-to-footage/route_c_frame_2.txt",
     "examples/common/tutorials/previs-to-footage/route_c_repainted.txt",
     "examples/common/tutorials/previs-to-footage/shot.json",
-    "examples/common/tutorials/roof-set/build_set.bpy.py",
     "examples/common/tutorials/roof-set/run.sh",
     "examples/common/tutorials/talking-to-camera/edit.json",
     "examples/common/tutorials/talking-to-camera/face_prompt.txt",
@@ -567,7 +518,6 @@
    "name": "common",
    "ops": [
     "audio.speak",
-    "blender.preview",
     "blender.render",
     "ffmpeg.run",
     "image.detect",
@@ -603,19 +553,10 @@
     "examples/the-last-train-nyc/finish/finish_all.sh",
     "examples/the-last-train-nyc/finish/post_video.py",
     "examples/the-last-train-nyc/world/assets.json",
-    "examples/the-last-train-nyc/world/cast.py",
-    "examples/the-last-train-nyc/world/dress.py",
-    "examples/the-last-train-nyc/world/film.py",
-    "examples/the-last-train-nyc/world/go.py",
     "examples/the-last-train-nyc/world/kit.json",
-    "examples/the-last-train-nyc/world/lib.py",
     "examples/the-last-train-nyc/world/mix.py",
-    "examples/the-last-train-nyc/world/mouse.py",
-    "examples/the-last-train-nyc/world/porter.py",
     "examples/the-last-train-nyc/world/samples.json",
-    "examples/the-last-train-nyc/world/shots.py",
-    "examples/the-last-train-nyc/world/timeline.json",
-    "examples/the-last-train-nyc/world/train.py"
+    "examples/the-last-train-nyc/world/timeline.json"
    ],
    "kind": "helpers",
    "name": "the-last-train-nyc",
@@ -2244,9 +2185,7 @@
    "version": 1
   },
   {
-   "examples": [
-    "common"
-   ],
+   "examples": [],
    "family": "blender",
    "name": "blender.preview",
    "params": [
@@ -2272,17 +2211,8 @@
   },
   {
    "examples": [
-    "the-iris",
-    "one-day-of-tides",
-    "weather-in-a-jar",
-    "the-last-train",
-    "courtyard-portal",
-    "hover-rally",
     "smoke-and-silk",
     "chain-reaction",
-    "rain",
-    "seed-world",
-    "storm-front",
     "common",
     "the-last-train-nyc"
    ],
@@ -3529,7 +3459,6 @@
     "skills/render-box-procedural/SKILL.md",
     "skills/render-box-procedural/SOURCES.md",
     "skills/render-box-procedural/geometry_nodes.md",
-    "skills/render-box-procedural/gn_seed.py",
     "skills/render-box-procedural/lessons.md",
     "skills/render-box-procedural/noise/noise.glsl",
     "skills/render-box-procedural/noise/noise.js",
