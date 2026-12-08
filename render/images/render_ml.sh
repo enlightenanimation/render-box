@@ -81,19 +81,22 @@ TOOLS='"tools":{"ffmpeg":"/usr/bin/ffmpeg","ffprobe":"/usr/bin/ffprobe","models"
 echo '{"lines":[{"text":"The kettle is on."}]}' > script.json
 echo '{"kind":"studio.direction.v1","lines":[{"id":"l1","text":"The kettle is on.","curve":[{"t":1,"pause_s":0.3},{"t":3,"emphasis":1,"pace_wps":2.5}]}]}' > direct.json
 /usr/bin/ffmpeg -nostdin -v error -f lavfi -i sine=frequency=180:duration=1.5 -ar 48000 line.wav
+# check OP PARAMS: ml_media.py's verb of OP (its name after the dot) on the fixtures; each op that passes is listed in
+# ML.json's tool_ops, which image_labels.py reads for the image's labels.
+PROVEN=/var/tmp/ml-proven.txt; : > "$PROVEN"
 check() {
   rm -rf out; mkdir out
-  "$MLG/bin/python" -I /opt/render/render/worker/ml_media.py "$1" "{\"params\":$2,$TOOLS}" || ml_fail "the ML set's $1 did not run"
+  "$MLG/bin/python" -I /opt/render/render/worker/ml_media.py "${1#*.}" "{\"params\":$2,$TOOLS}" || ml_fail "the ML set's $1 did not run"
   [ -s out/report.json ] || ml_fail "the ML set's $1 wrote no report"
+  [ -z "${3:-}" ] || for f in $3; do [ -s "out/$f" ] || ml_fail "the ML set's $1 wrote no $f"; done
+  echo "$1" >> "$PROVEN"
 }
-check grade_match '{"video":"clip.mp4","reference":"ref.png"}'
-check relight '{"video":"clip.mp4"}'
-check interpolate '{"video":"clip.mp4","max_frames":3}'
-check speak '{"script":"script.json"}'
-check direct '{"script":"direct.json"}'
-[ -s out/line_01.wav ] && [ -s out/plan.json ] && [ -s out/metrics.json ] || ml_fail "the ML set's direct wrote no line, plan or metrics"
-check from_audio '{"audio":"line.wav","identity":"Claire","fps":30}'
-[ -s out/face.json ] || ml_fail "the ML set's from_audio wrote no face.json"
+check video.grade_match '{"video":"clip.mp4","reference":"ref.png"}'
+check video.relight '{"video":"clip.mp4"}'
+check video.interpolate '{"video":"clip.mp4","max_frames":3}'
+check audio.speak '{"script":"script.json"}'
+check audio.direct '{"script":"direct.json"}' "line_01.wav plan.json metrics.json"
+check face.from_audio '{"audio":"line.wav","identity":"Claire","fps":30}' face.json
 "$MLG/bin/python" -c 'from diffusers import AutoencoderKL, UNet2DConditionModel; from transformers import WhisperModel; import mediapipe, librosa, peft, omegaconf, rotary_embedding_torch'
 cd /; rm -rf "$work"
 
@@ -104,9 +107,11 @@ rows = [line.split() for line in open(folder + "/models.txt") if line.strip() an
 packages = [line.split(" ")[0] for name in ("/requirements.txt", "/pe-core.txt") for line in open(folder + name)
             if line[:1].isalnum()]
 used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
+proven = [line.strip() for line in open("/var/tmp/ml-proven.txt") if line.strip()]
 json.dump({"torch": torch, "packages": packages, "seedvr2": seedvr2, "disk_used_mib": used, "weights": [
-    {"name": f"{d}/{f}", "bytes": int(n), "sha256": s, "licence": l, "url": u} for d, f, n, s, l, u in rows]},
+    {"name": f"{d}/{f}", "bytes": int(n), "sha256": s, "licence": l, "url": u} for d, f, n, s, l, u in rows],
+    "tool_ops": [{"op": op, "exit": 0, "missing": []} for op in proven]},
     open("/opt/render/ML.json", "w"), indent=1)
 print(json.dumps({"ml_weights": len(rows), "ml_bytes": sum(int(r[2]) for r in rows), "disk_used_mib": used}))
 PY
-rm -rf /var/tmp/uv-ml /var/tmp/torch-gpu.txt /var/tmp/seedvr2.tgz
+rm -rf /var/tmp/uv-ml /var/tmp/torch-gpu.txt /var/tmp/seedvr2.tgz /var/tmp/ml-proven.txt

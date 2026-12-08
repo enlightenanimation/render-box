@@ -37,7 +37,7 @@ def clean(text: str) -> str:
 def last_json(text: str, marker: str) -> Any:
     """The last ``MARKER {json}`` record in serial text that reads whole, after ``clean``; None when none does. The
     runner's copy of a line follows the script's own, so a copy a console record cut is passed over, not read as the
-    answer (the cache warm's GPU_WARM_REPORT reads this way)."""
+    answer (the cache warm's GPU_WARM_REPORT and the canary's CANARY_RESULT read this way)."""
     for found in reversed(re.findall(re.escape(marker) + r" (\{.*\})", clean(text))):
         try:
             return json.loads(found)

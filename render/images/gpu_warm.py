@@ -32,7 +32,13 @@ Cases (scripts given to the interpreters ``gpu.env`` names, ``CASES``):
 - ``physics_batch``: the image's own ``physics.batch`` (``worker/physics.py batch``) on the humanoid, 1,024 rows x 100
   steps, which must report the ``mujoco_warp`` engine. ``gpu.env``'s ``WARP_CACHE_PATH`` is set here, so the runner
   compiles into the baked cache itself: the op's own kernels (its determinism and sizes, not only the plain step's) are
-  what a call then finds warm on each architecture.
+  what a call then finds warm on each architecture;
+- ``hair_batch``: the image's own ``hair.batch`` (``worker/hair.py batch``), 500 strands of 9 particles for 50 steps,
+  which must report the ``warp`` engine;
+- ``text_match``: the image's own ``measure.text_match`` (``worker/tool_run.py``) on one test-pattern frame, PE-Core in
+  the ML interpreter, which must write its metrics.
+
+``PROVES`` names the op each case runs as a call does: those cases are the bake's proof of the GPU ops' image labels.
 """
 from __future__ import annotations
 
@@ -133,6 +139,33 @@ assert report.get("engine") == "mujoco_warp", report.get("engine")
 print("OK", report.get("state_hash"))
 """
 
+_HAIR = """
+import json, os, subprocess, sys, tempfile
+work = tempfile.mkdtemp()
+spec = {"params": {"steps": 50, "count": 1, "strands": 500, "segments": 8}, "inputs": [], "room": 8}
+done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/hair.py", "batch", json.dumps(spec)],
+                      cwd=work, capture_output=True, text=True, timeout=600)
+assert done.returncode == 0, done.stderr[-600:]
+report = json.load(open(os.path.join(work, "out", "report.json")))
+assert report.get("engine") == "warp", report.get("engine")
+print("OK", report.get("state_hash"))
+"""
+
+_TEXT_MATCH = """
+import json, os, subprocess, sys, tempfile
+work = tempfile.mkdtemp()
+os.makedirs(os.path.join(work, "out"))
+subprocess.run(["/usr/bin/ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=384x384", "-frames:v", "1",
+                os.path.join(work, "still.png")], check=True)
+spec = {"params": {"candidate": ["still.png"], "prompt": ["a test pattern of coloured bars"], "max_frames": 1},
+        "inputs": ["still.png"], "room": 8}
+done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/tool_run.py", "measure_text_match", json.dumps(spec)],
+                      cwd=work, capture_output=True, text=True, timeout=600)
+assert done.returncode == 0, (done.stderr or done.stdout)[-600:]
+metrics = json.load(open(os.path.join(work, "out", "metrics.json")))
+print("OK", metrics.get("verdict"))
+"""
+
 #: name -> (interpreter env name or path, script, argv)
 CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "mjwarp_humanoid": ("RENDER_GPUSIM_PYTHON", _MJWARP, (f"{MODELS}/humanoid.xml", "1024", "96", "384")),
@@ -144,7 +177,15 @@ CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     # The interpreter physics.batch's record names (protocol.ML_TOOLS["python.gpusim"], the python-gpu launcher with
     # gpusim's CUDA libraries on the library path): the warm runs the op exactly as a call does.
     "physics_batch": (GPUSIM_PYTHON, _PHYSICS, (f"{MODELS}/humanoid.xml",)),
+    # The image's own hair.batch (Warp, 500 strands x 9 particles, 50 steps) and measure.text_match (PE-Core on one
+    # frame in the ML interpreter, on the GPU): the only bake runs of either op, so their image labels rest on them.
+    "hair_batch": (GPUSIM_PYTHON, _HAIR, ()),
+    "text_match": ("/opt/tools/ml/bin/python", _TEXT_MATCH, ()),
 }
+#: The op each case runs as a call does: a case that passes on every architecture the op's row names
+#: (``ops.OpSpec.machines``) proves that op for the image's labels (``image_labels.py``).
+PROVES = {"physics_batch": "physics.batch", "a2f_cuda": "face.from_audio", "hair_batch": "hair.batch",
+          "text_match": "measure.text_match"}
 #: Cases whose warm run must be faster than the cold one (OpenMM keeps no compile cache, it proves NVRTC loads; A2F
 #: proves ONNX Runtime's CUDA provider loads).
 CACHED = ("mjwarp_humanoid", "mjwarp_two_link", "mjx_humanoid", "triton_add", "physics_batch")

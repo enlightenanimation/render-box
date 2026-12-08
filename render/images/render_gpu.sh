@@ -44,7 +44,7 @@ export UV_CACHE_DIR=/var/tmp/uv-gpu UV_LINK_MODE=hardlink UV_NO_PROGRESS=1
 # launcher VENV: bin/python-gpu, the venv's python with its own CUDA 13 libraries first on the library path.
 launcher() {
   local venv="$1" lib
-  lib="$(find "$venv/lib" -path '*/nvidia/cu13/lib' -type d | head -n 1)"
+  lib="$(find "$venv/lib" -path '*/nvidia/cu13/lib' -type d | sed -n 1p)"
   [ -n "$lib" ] || gpu_fail "$venv has no nvidia/cu13/lib"
   ls "$lib"/libnvrtc-builtins.so* >/dev/null 2>&1 || gpu_fail "$venv's nvidia/cu13/lib has no libnvrtc-builtins"
   printf '#!/bin/sh\nexport LD_LIBRARY_PATH="%s${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "%s" "$@"\n' \

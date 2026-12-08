@@ -282,8 +282,8 @@ if [ "$RENDER_FFMPEG" = source ]; then
       --extra-ldflags="-L/tmp/oh264/lib -Wl,--disable-new-dtags -Wl,-rpath,/data/.engine/codecs:/opt/ffmpeg/lib" \
     && make -j"$(nproc)" ffmpeg )
   install -m 755 /tmp/ffmpeg-oh264/ffmpeg /opt/ffmpeg/bin/ffmpeg-openh264
-  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8' || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
-  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8 => not found' || render_fail "an OpenH264 library is already in the image"
+  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8' >/dev/null || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
+  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8 => not found' >/dev/null || render_fail "an OpenH264 library is already in the image"
   mkdir -p /opt/ffmpeg/share/licenses/openh264-headers
   cp "/tmp/openh264-${OPENH264_VERSION}/LICENSE" /opt/ffmpeg/share/licenses/openh264-headers/
   rm -rf /tmp/ffmpeg.tar.xz "/tmp/ffmpeg-${FFMPEG_VERSION}" /tmp/ffmpeg-oh264 /tmp/ff-oh264 /tmp/openh264.tar.gz "/tmp/openh264-${OPENH264_VERSION}" /tmp/oh264
@@ -444,7 +444,7 @@ render_record_binary whisper.cpp-server "$WHISPER_TAG" MIT "git+https://github.c
 render_record_weight ggml-small.bin "$MODEL_REVISION" MIT "https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_REVISION}/ggml-small.bin" /opt/tools/models/ggml-small.bin
 # HyperFrames looks under $HOME, and the worker's HOME is /work/home.
 ln -sf /opt/tools/models/ggml-small.bin /work/home/.cache/hyperframes/whisper/models/ggml-small.bin
-WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | head -n 1 | cut -c1-60 || true)"
+WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | sed -n 1p | cut -c1-60 || true)"
 
 cat > /opt/tools/env.sh <<EOF
 # Sourced by anything that renders. Absolute paths only, so nothing reaches npm or a HOME cache.
@@ -538,8 +538,8 @@ echo "$TYPST_SHA256  /tmp/typst.txz" | sha256sum -c --strict --quiet - || render
 tar -xJf /tmp/typst.txz -C /tmp --no-same-owner
 install -m 755 /tmp/typst-${RENDER_UNAME}-unknown-linux-musl/typst /opt/tools/bin/typst
 rm -rf /tmp/resvg.tgz /tmp/typst.txz /tmp/typst-${RENDER_UNAME}-unknown-linux-musl
-/opt/tools/bin/resvg --version | grep -q "$RESVG_VERSION" || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
-/opt/tools/bin/typst --version | grep -q "$TYPST_VERSION" || render_fail "typst reports $(/opt/tools/bin/typst --version)"
+/opt/tools/bin/resvg --version | grep "$RESVG_VERSION" >/dev/null || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
+/opt/tools/bin/typst --version | grep "$TYPST_VERSION" >/dev/null || render_fail "typst reports $(/opt/tools/bin/typst --version)"
 render_record_binary resvg "$RESVG_VERSION" "Apache-2.0 OR MIT" "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-${RENDER_UNAME}.tar.gz" /opt/tools/bin/resvg
 render_record_binary typst "$TYPST_VERSION" Apache-2.0 "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${RENDER_UNAME}-unknown-linux-musl.tar.xz" /opt/tools/bin/typst
 
@@ -575,7 +575,7 @@ for need in ("libsvtav1", "libvpx-vp9", "qtrle"):
     if need not in av.codecs_available: sys.exit(f"av lacks {need}, which Manim needs")
 print("av", av.__version__, "on", {k: ".".join(map(str, v)) for k, v in av.library_versions.items()})
 PY
-  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | head -n 1)"
+  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | sed -n 1p)"
   [ -n "$AV_EXT" ] || render_fail "no av extension module links libavcodec"
   case "$(ldd "$AV_EXT" | awk '/libavcodec/ {print $3}')" in /opt/ffmpeg/lib/libavcodec.so.*) ;;
     *) render_fail "av's libavcodec is not /opt/ffmpeg/lib's" ;; esac
@@ -682,7 +682,7 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   echo "$DEEPFILTER_SHA256  /tmp/deep-filter" | sha256sum -c --strict --quiet - || render_fail "deep-filter ${DEEPFILTER_VERSION} is not the pinned executable"
   install -m 755 /tmp/deep-filter /opt/tools/bin/deep-filter
   rm -f /tmp/deep-filter
-  /opt/tools/bin/deep-filter --version 2>&1 | grep -q "$DEEPFILTER_VERSION" || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | head -n 1)"
+  /opt/tools/bin/deep-filter --version 2>&1 | grep "$DEEPFILTER_VERSION" >/dev/null || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | sed -n 1p)"
   render_record_binary deep-filter "$DEEPFILTER_VERSION" "MIT OR Apache-2.0" "$DEEPFILTER_URL" /opt/tools/bin/deep-filter
 else
   echo "no deep-filter on $RENDER_ARCH: the release's aarch64 build is not pinned, so audio.clean runs only its FFmpeg methods here"
@@ -960,7 +960,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   [ "$(/opt/tools/ml/bin/python -c 'import torch; print(torch.__version__)')" = "${TORCH_VERSION}+cpu" ] || render_fail "the light set moved the ml venv's torch"
   [ "$(/opt/tools/ml/bin/python -c 'import importlib.metadata as m; print(m.version("torchaudio"))')" = "${TORCHAUDIO_VERSION}+cpu" ] || render_fail "the ml venv's torchaudio is not ${TORCHAUDIO_VERSION}+cpu"
   for py in /opt/tools/venv/bin/python /opt/tools/gfx/bin/python /opt/tools/ml/bin/python /opt/tools/manim/bin/python; do
-    ! uv pip freeze --python "$py" | grep -Eiq '^(pyfluidsynth|pretty[-_]midi|madmom)==' || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
+    ! uv pip freeze --python "$py" | grep -Ei '^(pyfluidsynth|pretty[-_]midi|madmom)==' >/dev/null || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
   done
   render_record_pip /opt/tools/ml/bin/python librosa ISC
   render_record_pip /opt/tools/ml/bin/python scikit-learn BSD-3-Clause
@@ -1036,7 +1036,7 @@ PY
   # soundfont dependency (timgm6mb-soundfont | sf3-soundfont-gm), so apt never picks TimGM6mb (GPL-2.0).
   apt_install musescore-general-soundfont
   apt_install fluidsynth
-  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep -q 'install ok installed'; then
+  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep 'install ok installed' >/dev/null; then
     render_fail "timgm6mb-soundfont (GPL-2.0) is installed: the light set carries MuseScore General only"
   fi
   [ -s "$LIGHT_SOUNDFONT" ] || render_fail "musescore-general-soundfont installed no $LIGHT_SOUNDFONT"
@@ -1063,7 +1063,7 @@ PY
     > /tmp/light/sfizz-cmake.log 2>&1 || render_fail "sfizz's cmake failed: $(tail -c 600 /tmp/light/sfizz-cmake.log)"
   cmake --build /tmp/sfizz-build -j"$(nproc)" --target sfizz_render > /tmp/light/sfizz-build.log 2>&1 \
     || render_fail "sfizz_render did not build: $(tail -c 600 /tmp/light/sfizz-build.log)"
-  SFIZZ_BIN="$(find /tmp/sfizz-build -type f -name sfizz_render -perm -u+x | head -n 1)"
+  SFIZZ_BIN="$(find /tmp/sfizz-build -type f -name sfizz_render -perm -u+x | sed -n 1p)"
   [ -n "$SFIZZ_BIN" ] || render_fail "the sfizz build made no sfizz_render"
   install -m 755 "$SFIZZ_BIN" /opt/tools/bin/sfizz_render
   /opt/tools/bin/sfizz_render --help > /tmp/light/sfizz-help.txt 2>&1 || true
@@ -1256,10 +1256,11 @@ echo "== the tool ops on fixtures"
 # in a scratch folder with out/, the image's environment, HOME=/work/home. One that fails stops the bake.
 mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke
 # The flavour's cases: the open image builds each command for what it carries (no GSAP, its own encoders), names its
-# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP).
+# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP). RENDER_SMOKE_FIRST (the GCE
+# bake's risk list: ops whose cases no proven image ran) names the ops whose cases run first, so a new one fails early.
 jq -n --arg skip "$RENDER_SMOKE_SKIP" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
-  --argjson encoders "$FF_ENCODERS" \
-  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video,
+  --argjson encoders "$FF_ENCODERS" --arg first "${RENDER_SMOKE_FIRST:-}" \
+  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video, first: ($first | split(",") | map(select(length > 0))),
     carries: (if $ffmpeg == "apt" then null else {gsap: ($gsap == "1"), encoders: $encoders, openh264: false} end)}' \
   > /tmp/toolsmoke/flavour.json
 chmod a+r /tmp/toolsmoke/flavour.json
@@ -1906,7 +1907,11 @@ def main():
         (ROOT / "root" / "opt" / "render").mkdir(parents=True)
         (ROOT / "root" / "opt" / "render" / "IMAGE.json").write_text(json.dumps({"carries": carries}))
         os.environ["RENDER_ROOT"] = str(ROOT / "root")
-    for k, (op, params, names, wanted) in enumerate(CASES):
+    # The risk list's cases first, each only when every input it names is a fixture already there (a case another
+    # case's output feeds keeps its place after it).
+    first, ready = set(FLAVOUR.get("first") or []), {p.name for p in shared.iterdir()} | {"index.html"}
+    early = [c for c in CASES if c[0] in first and set(c[2]) <= ready]
+    for k, (op, params, names, wanted) in enumerate(early + [c for c in CASES if not any(c is e for e in early)]):
         # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
         # (web.pdf:index.html), so an op keeps every case the image can run.
         if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
@@ -2638,9 +2643,9 @@ echo "WebGPU probe: $WEBGPU"
 echo "== versions and image report"
 CHROME_VERSION="$("$CHROME" --version 2>/dev/null || echo unreadable)"
 VERSIONS="$(jq -n --arg node "$(node --version)" --arg hf "$(tail -n 1 /tmp/hf_agent_version)" \
-  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | head -n 1)" \
+  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | sed -n 1p)" \
   --arg ffmpeg_config "$(ffmpeg -hide_banner -version | sed -n 's/^configuration: //p')" \
-  --arg tesseract "$(tesseract --version 2>&1 | head -n 1)" \
+  --arg tesseract "$(tesseract --version 2>&1 | sed -n 1p)" \
   --arg whisper "$WHISPER_TAG" --arg whisper_help "$WHISPER" --arg mediapipe "$(tail -n 1 /tmp/mp_version)" \
   --arg fonts "$FONT_COUNT" --arg python "$(python3 --version)" \
   --arg tool_ffmpeg "$(head -n 1 /tmp/tool_ffversion.txt)" --arg tool_ffmpeg_spdx "$TOOL_FF_SPDX" \
