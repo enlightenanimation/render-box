@@ -17,9 +17,9 @@ AI agents call it over HTTP or MCP to make video, images and documents with Blen
 
 <br>
 
-<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from eleven of the films: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head, a rat on a station platform and a weathercock in the wind">
+<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from eleven of the twelve films: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head, a rat on a station platform and a weathercock in the wind">
 
-<sub>About one second from eleven of the films below, in their order. <a href="#films">See the films</a></sub>
+<sub>About one second from eleven of the twelve films below, in their order. <a href="#films">See the films</a></sub>
 
 </div>
 

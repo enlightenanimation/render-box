@@ -4,8 +4,10 @@ The hosted Superdirector Cloud Render Box runs on Google Compute Engine. A GPU c
 `g2-standard-16` machine); every other call gets a 16-vCPU `t2d-standard-16`. On 4 December 2026 we ran the same
 operations, on the same inputs and the same image, on five kinds of NVIDIA GPU and on that CPU machine, three times each.
 
-This page is about the hosted service's machines. The open engine you run yourself uses whatever host you give it; to
-size one, see [self-hosting](self-hosting.md#size-the-host).
+This page is about the hosted service's machines. The open engine you run yourself uses whatever host you give it
+(some dispatcher comments and constants in `render/dispatcher.py` still mention Azure from an earlier cloud backend,
+while the hosted service runs on Google Compute Engine); to size a self-hosted machine, see
+[self-hosting](self-hosting.md#size-the-host).
 
 <img src="media/gpu-benchmark.svg" width="720" alt="Speed beside today's L4 (L4 = 1.0): CPU only 0.19, T4 0.66, L4 1.00, A100 40 GB 1.10, H100 80 GB 1.75, RTX PRO 6000 2.64">
 
