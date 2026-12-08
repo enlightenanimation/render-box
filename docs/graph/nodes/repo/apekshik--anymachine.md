@@ -15,3 +15,8 @@ Agent workflow to model, rig and animate machines in Blender from a reference im
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Generate a hard-surface reference kit: turnaround first, then edited detail sheets](../method/generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets.md) (`method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`) part of this
+- [GLB round-trip pose distance, clash and motion check](../verifier/glb-round-trip-pose-distance-clash-and-motion-check.md) (`verifier:glb-round-trip-pose-distance-clash-and-motion-check`) part of this

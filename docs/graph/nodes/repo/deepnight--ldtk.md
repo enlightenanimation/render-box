@@ -2,13 +2,14 @@
 
 Source repository · `repo:deepnight/ldtk`
 
-Level Designer Toolkit: 2D level editor saving levels as readable JSON.
+2D level editor with auto-layer rules and a documented JSON project format, plus sample projects that show rule tiles, stamps and separate level files.
 
 - Source: https://github.com/deepnight/ldtk
 - Pinned at: 2b7b5512f2f88fa281cb6492debbb26ead7838d4
 - Licence: MIT
-- Also called: Level Designer Toolkit
+- Also called: 2d level editor, Level Designer Toolkit, level designer toolkit
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [LDtk project](../format/ldtk.md) (`format:ldtk`)

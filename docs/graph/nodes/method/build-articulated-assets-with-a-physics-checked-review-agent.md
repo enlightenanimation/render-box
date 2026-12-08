@@ -42,4 +42,7 @@ repo:physicalvision/artisan; post:2118350120538255664
 
 ## Linked from
 
+- [Plan and repair USD physics articulation from part boxes with simulation feedback](plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback.md) (`method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback`) alternative to this
+- [Repair a generated model only for listed review defects](repair-a-generated-model-only-for-listed-review-defects.md) (`method:repair-a-generated-model-only-for-listed-review-defects`) uses this
 - [Artisan](../repo/physicalvision--artisan.md) (`repo:physicalvision/artisan`) implements this
+- [Articulated asset collision, stability and mass benchmark](../verifier/articulated-asset-collision-stability-mass-benchmark.md) (`verifier:articulated-asset-collision-stability-mass-benchmark`) verifies this

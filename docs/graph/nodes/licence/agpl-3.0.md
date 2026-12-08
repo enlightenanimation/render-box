@@ -18,11 +18,11 @@ Licence · `licence:agpl-3.0`
 - [spritebrew](../repo/galbanese09--spritebrew.md) (`repo:galbanese09/spritebrew`) requires this
 - [GridSound](../repo/gridsound--daw.md) (`repo:gridsound/daw`) requires this
 - [CozyClay](../repo/had0yun--cozyclay.md) (`repo:had0yun/cozyclay`) requires this
-- [neonclipping](../repo/iamajmeena--neonclipping.md) (`repo:iamajmeena/neonclipping`) requires this
+- [NeonClipping](../repo/iamajmeena--neonclipping.md) (`repo:iamajmeena/neonclipping`) requires this
 - [cobalt](../repo/imputnet--cobalt.md) (`repo:imputnet/cobalt`) requires this
 - [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`) requires this
 - [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`) requires this
-- [poki](../repo/josssphzhou--poki.md) (`repo:josssphzhou/poki`) requires this
+- [Poki](../repo/josssphzhou--poki.md) (`repo:josssphzhou/poki`) requires this
 - [doop](../repo/kgoedecke--doop.md) (`repo:kgoedecke/doop`) requires this
 - [KPix](../repo/krush62--kpix.md) (`repo:krush62/kpix`) requires this
 - [Lumina-Layers](../repo/lumina-layer-studio--lumina-layers.md) (`repo:lumina-layer-studio/lumina-layers`) requires this
@@ -30,7 +30,7 @@ Licence · `licence:agpl-3.0`
 - [moyin-creator](../repo/memecalculate--moyin-creator.md) (`repo:memecalculate/moyin-creator`) requires this
 - [ODM](../repo/opendronemap--odm.md) (`repo:opendronemap/odm`) requires this
 - [Era3D](../repo/penghtyx--era3d.md) (`repo:penghtyx/era3d`) requires this
-- [clarity-upscaler](../repo/philz1337x--clarity-upscaler.md) (`repo:philz1337x/clarity-upscaler`) requires this
+- [Clarity Upscaler](../repo/philz1337x--clarity-upscaler.md) (`repo:philz1337x/clarity-upscaler`) requires this
 - [OpenSplat](../repo/pierotofy--opensplat.md) (`repo:pierotofy/opensplat`) requires this
 - [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`) requires this
 - [Repath Studio](../repo/repath-studio--repath-studio.md) (`repo:repath-studio/repath-studio`) requires this

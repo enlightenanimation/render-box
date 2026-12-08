@@ -14,3 +14,7 @@ Browser app that turns text and images into OpenSCAD models through Claude, with
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): LLM-written parametric CAD, OpenSCAD instead of build123d
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [OpenSCAD](../format/scad.md) (`format:scad`)
+
+## Linked from
+
+- [Write parametric OpenSCAD with customizer ranges](../method/write-parametric-openscad-with-customizer-ranges.md) (`method:write-parametric-openscad-with-customizer-ranges`) part of this

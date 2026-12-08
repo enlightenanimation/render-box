@@ -12,3 +12,7 @@ Browsable atlas of 7,539 illustrated female character references, searchable in 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a reference atlas from ID-labelled contact-sheet prompts](../method/build-a-reference-atlas-from-id-labelled-contact-sheet-prompts.md) (`method:build-a-reference-atlas-from-id-labelled-contact-sheet-prompts`) part of this

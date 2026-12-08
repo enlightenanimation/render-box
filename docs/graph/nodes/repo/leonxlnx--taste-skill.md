@@ -12,3 +12,7 @@ Agent skill with concrete visual design rules for building polished web pages; r
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [tasteskill gate (consistency and layout checks in a real browser)](../verifier/design-taste-gate.md) (`verifier:design-taste-gate`) part of this

@@ -12,3 +12,7 @@ One-minute Chinese ink-wash animation made entirely in code: ten landscapes, lay
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Paint a film in code as depth cards compared with reference paintings](../method/paint-a-film-in-code-as-depth-cards-compared-to-reference-paintings.md) (`method:paint-a-film-in-code-as-depth-cards-compared-to-reference-paintings`) part of this

@@ -7,3 +7,7 @@ Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.
 - Status: offered
 - State: world_derived
 - Also called: hair.batch
+
+## Linked from
+
+- [Simulate cloth, rods and rigid bodies headless with pyPBD](../method/simulate-cloth-and-rods-headless-with-pypbd.md) (`method:simulate-cloth-and-rods-headless-with-pypbd`) alternative to this

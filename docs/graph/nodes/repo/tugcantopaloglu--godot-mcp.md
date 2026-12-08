@@ -2,7 +2,7 @@
 
 Source repository · `repo:tugcantopaloglu/godot-mcp`
 
-MCP server with 159 tools for assistants to edit Godot scenes, generate and validate GDScript, change node properties and drive a running game while capturing errors.
+MCP server that drives the Godot editor and runtime for agents.
 
 - Source: https://github.com/tugcantopaloglu/godot-mcp
 - Pinned at: 5f0bdad73074eb0c1666ab5ce49673862ba94cb8

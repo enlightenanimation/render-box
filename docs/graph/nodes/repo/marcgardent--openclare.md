@@ -13,3 +13,7 @@ Blender add-on converting triangle meshes to quads with edge flow guided by draw
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Quad remesh bench against QuadriFlow](../verifier/quad-remesh-bench-against-quadriflow.md) (`verifier:quad-remesh-bench-against-quadriflow`) part of this

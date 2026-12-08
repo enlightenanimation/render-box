@@ -16,4 +16,5 @@ Relights a video to a target lighting while jointly predicting albedo; code and 
 
 ## Linked from
 
+- [Rewrite short prompts with an LLM before generation](../method/rewrite-short-prompts-with-an-llm-before-generation.md) (`method:rewrite-short-prompts-with-an-llm-before-generation`) part of this
 - [UniRelight weights](../model/nvidia--unirelight.md) (`model:nvidia/unirelight`) part of this

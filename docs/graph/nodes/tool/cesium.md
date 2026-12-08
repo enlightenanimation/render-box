@@ -14,4 +14,5 @@ Open 3D globe and 3D Tiles streaming library.
 
 ## Linked from
 
+- [Write a Cesium CustomShader against feature ids and metadata](../method/write-a-cesium-customshader-against-feature-ids-and-metadata.md) (`method:write-a-cesium-customshader-against-feature-ids-and-metadata`) uses this
 - [RealWorldMC](../repo/teddy563--realworldmc.md) (`repo:teddy563/realworldmc`) uses this

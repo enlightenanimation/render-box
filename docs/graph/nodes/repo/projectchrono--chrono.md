@@ -12,3 +12,7 @@ Project Chrono multibody, granular and vehicle dynamics engine with Python bindi
 ## Links
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+
+## Linked from
+
+- [Render a multibody simulation through a Blender postprocess export](../method/render-a-multibody-simulation-through-a-blender-postprocess-export.md) (`method:render-a-multibody-simulation-through-a-blender-postprocess-export`) part of this

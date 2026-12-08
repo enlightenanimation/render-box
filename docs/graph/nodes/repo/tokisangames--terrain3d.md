@@ -4,7 +4,7 @@ Source repository · `repo:tokisangames/terrain3d`
 
 Editable large-terrain system for Godot with clipmap meshes and texture painting.
 
-- Source: https://github.com/TokisanGames/Terrain3D
+- Source: https://github.com/tokisangames/terrain3d
 - Pinned at: 69699ff0e3b629230dd1a0d7e6e7dda84cca2d26
 - Licence: MIT
 - Also called: terrain3d

@@ -12,3 +12,7 @@ MIT C++ 2D engine with Box2D for desktop, mobile and web.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Test an engine editor by scripted input and screenshots](../method/drive-an-engine-editor-by-scripted-input-and-screenshots.md) (`method:drive-an-engine-editor-by-scripted-input-and-screenshots`) part of this

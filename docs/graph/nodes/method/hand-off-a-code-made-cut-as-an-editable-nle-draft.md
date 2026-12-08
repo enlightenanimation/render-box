@@ -45,4 +45,6 @@ post:2116164468015337516; repo:yeje-cpu/easy-jianying
 
 ## Linked from
 
+- [Edit video by patching a project file with live preview](edit-video-by-patching-a-project-file-with-live-preview.md) (`method:edit-video-by-patching-a-project-file-with-live-preview`) alternative to this
+- [Rough-cut a talking head with rules, then agent sentence edits](rough-cut-talking-head-with-rules-then-agent-sentence-edits.md) (`method:rough-cut-talking-head-with-rules-then-agent-sentence-edits`) implements this
 - [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`) implements this

@@ -12,3 +12,8 @@ Takes generated pixel characters (PixelLab) and separates hats, armour, hair and
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [A/B trim hard-coded prompt words and audit prompt assumptions](../method/ab-trim-hard-coded-prompt-words-and-audit-prompt-assumptions.md) (`method:ab-trim-hard-coded-prompt-words-and-audit-prompt-assumptions`) part of this
+- [Complete a sprite direction by masked side-panel inpainting](../method/complete-a-sprite-direction-by-masked-side-panel-inpainting.md) (`method:complete-a-sprite-direction-by-masked-side-panel-inpainting`) part of this

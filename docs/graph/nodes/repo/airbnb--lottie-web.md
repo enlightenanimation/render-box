@@ -14,3 +14,7 @@ Airbnb's Lottie JSON animation player for the web (SVG, canvas, HTML renderers).
 - implements [Lottie JSON](../format/lottie.md) (`format:lottie`)
 - part of [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Lottie frame-sheet pixelmatch regression](../verifier/lottie-frame-sheet-pixelmatch-regression.md) (`verifier:lottie-frame-sheet-pixelmatch-regression`) part of this

@@ -12,3 +12,10 @@ Coding agent makes a music video for a song in six stages; every frame drawn in 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Draw a whole music video in code as a function of time](../method/code-drawn-music-video-timed-to-lyrics-and-beats.md) (`method:code-drawn-music-video-timed-to-lyrics-and-beats`) part of this
+- [Cut a one-frame match-cut promo on a fixed geometric anchor](../method/geometric-anchor-match-cut-promo.md) (`method:geometric-anchor-match-cut-promo`) part of this
+- [Route each shot to a video model, Blender or code by its physics](../method/route-shots-by-physics-to-video-model-blender-or-code.md) (`method:route-shots-by-physics-to-video-model-blender-or-code`) part of this
+- [Write a soundtrack as a Python score played by CC0 instrument samples](../method/score-video-music-with-cc0-sampled-instruments.md) (`method:score-video-music-with-cc0-sampled-instruments`) part of this

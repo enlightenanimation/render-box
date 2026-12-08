@@ -18,3 +18,4 @@ Gaussian splat trainer and viewer in Rust/WebGPU without CUDA lock-in.
 ## Linked from
 
 - [perf-gs](electronicarts--perf-gs.md) (`repo:electronicarts/perf-gs`) alternative to this
+- [Finite-difference gradient check for a differentiable rasterizer](../verifier/finite-difference-gradient-check-for-differentiable-rasterizer.md) (`verifier:finite-difference-gradient-check-for-differentiable-rasterizer`) part of this

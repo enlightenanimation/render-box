@@ -12,3 +12,8 @@ Voxel toolkit: editor, animation, thumbnailer and voxconvert format converter CL
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Generate and convert voxel models headless with vengi Lua](../method/generate-and-convert-voxel-models-headless-with-vengi-lua.md) (`method:generate-and-convert-voxel-models-headless-with-vengi-lua`) part of this
+- [Voxel format load/save test corpus](../verifier/voxel-format-load-save-test-corpus.md) (`verifier:voxel-format-load-save-test-corpus`) part of this

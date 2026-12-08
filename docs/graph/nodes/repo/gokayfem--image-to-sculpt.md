@@ -17,3 +17,4 @@ Agent pipeline that sculpts and paints a character in stock Blender with brush s
 ## Linked from
 
 - [Hold out a view when fitting a sculpt to one image](../method/hold-out-a-view-when-fitting-a-sculpt-to-one-image.md) (`method:hold-out-a-view-when-fitting-a-sculpt-to-one-image`) uses this
+- [Sculpt a mesh measured against one image](../method/sculpt-a-mesh-measured-against-one-image.md) (`method:sculpt-a-mesh-measured-against-one-image`) part of this

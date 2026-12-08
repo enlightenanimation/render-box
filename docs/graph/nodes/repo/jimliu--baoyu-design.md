@@ -11,3 +11,7 @@ Four agent skills (slides, design canvas, design system, dashboard) bringing art
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Make agent output as typed folders that open as a live, editable, commentable page](../method/make-agent-artifacts-as-typed-folders-with-a-live-editable-page.md) (`method:make-agent-artifacts-as-typed-folders-with-a-live-editable-page`) part of this

@@ -12,3 +12,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Direct a one-shape UI launch film as a pure function of time on a beat grid](../method/direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid.md) (`method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid`) part of this

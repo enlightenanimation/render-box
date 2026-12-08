@@ -11,3 +11,9 @@ WebGPU browser action RPG whose models, animation, effects and sound are all mad
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Keep every measure as a permanent lab command that must catch a planted canary](../method/keep-every-measure-permanent-and-prove-it-catches-a-canary.md) (`method:keep-every-measure-permanent-and-prove-it-catches-a-canary`) part of this
+- [Face harness: compare a rendered head with a reference picture feature by feature](../verifier/face-feature-comparison-against-a-reference-picture.md) (`verifier:face-feature-comparison-against-a-reference-picture`) part of this
+- [Frame-stall scenarios from browser performance traces](../verifier/frame-stall-scenarios-from-browser-performance-traces.md) (`verifier:frame-stall-scenarios-from-browser-performance-traces`) part of this

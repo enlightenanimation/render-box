@@ -14,3 +14,7 @@ Model-written semantic SVG as visual code with a render-and-compare fidelity che
 - alternative to [svg.trace](../op/svg.trace.md) (`op:svg.trace`): semantic model-written SVG versus raster tracing
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [SVG](../format/svg.md) (`format:svg`)
+
+## Linked from
+
+- [CodeVQA: answer questions from the rendered SVG](../verifier/codevqa-answer-questions-from-the-rendered-svg.md) (`verifier:codevqa-answer-questions-from-the-rendered-svg`) part of this

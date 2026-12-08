@@ -12,3 +12,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Apply motion craft rules to generated Remotion compositions](../method/apply-motion-craft-rules-to-generated-remotion-compositions.md) (`method:apply-motion-craft-rules-to-generated-remotion-compositions`) part of this

@@ -15,4 +15,6 @@ Keeps editable text-grid or code source beside each sprite PNG so agents edit on
 
 ## Linked from
 
+- [Benchmark a skill package with paired blind agent runs](../method/benchmark-a-skill-package-with-paired-blind-agent-runs.md) (`method:benchmark-a-skill-package-with-paired-blind-agent-runs`) part of this
 - [Report changed pixels to prove a scoped sprite edit](../method/report-changed-pixels-to-prove-a-scoped-sprite-edit.md) (`method:report-changed-pixels-to-prove-a-scoped-sprite-edit`) uses this
+- [Pixel-art render contract flags](../verifier/pixel-art-render-contract-flags.md) (`verifier:pixel-art-render-contract-flags`) part of this

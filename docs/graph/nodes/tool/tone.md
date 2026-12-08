@@ -9,3 +9,4 @@ Tool or engine · `tool:tone`
 ## Linked from
 
 - [GridSound](../repo/gridsound--daw.md) (`repo:gridsound/daw`) alternative to this
+- [Offline render compared to reference WAV](../verifier/offline-render-compared-to-reference-wav.md) (`verifier:offline-render-compared-to-reference-wav`) uses this

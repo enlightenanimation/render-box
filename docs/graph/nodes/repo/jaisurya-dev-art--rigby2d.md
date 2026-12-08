@@ -12,3 +12,7 @@ Open Spine-like 2D rigging editor: bones and meshes, PSD auto-rig, lip sync, Pyt
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Cross-runtime skeletal animation pose goldens](../verifier/cross-runtime-skeletal-pose-goldens.md) (`verifier:cross-runtime-skeletal-pose-goldens`) part of this

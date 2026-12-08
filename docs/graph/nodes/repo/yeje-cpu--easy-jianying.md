@@ -14,3 +14,8 @@ Pushes a code-made edit into the latest encrypted JianYing/CapCut draft format f
 - implements [Hand off a code-made cut as an editable editor draft](../method/hand-off-a-code-made-cut-as-an-editable-nle-draft.md) (`method:hand-off-a-code-made-cut-as-an-editable-nle-draft`)
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [pyJianYingDraft](guanyixuan--pyjianyingdraft.md) (`repo:guanyixuan/pyjianyingdraft`)
+
+## Linked from
+
+- [Cut clips on detected beats with editor beat markers](../method/cut-clips-on-detected-beats-with-editor-beat-markers.md) (`method:cut-clips-on-detected-beats-with-editor-beat-markers`) part of this
+- [Rough-cut a talking head with rules, then agent sentence edits](../method/rough-cut-talking-head-with-rules-then-agent-sentence-edits.md) (`method:rough-cut-talking-head-with-rules-then-agent-sentence-edits`) part of this

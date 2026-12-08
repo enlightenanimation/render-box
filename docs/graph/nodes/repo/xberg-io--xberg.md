@@ -13,3 +13,15 @@ Rust extraction engine over 107 document formats plus audio and source code.
 
 - alternative to [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`): one extraction layer across formats
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Choose document extraction output by its consumer](../method/choose-document-extraction-output-by-its-consumer.md) (`method:choose-document-extraction-output-by-its-consumer`) part of this
+- [Extract tables with a layout model, then rebuild cells](../method/extract-tables-with-a-layout-model-then-cell-reconstruction.md) (`method:extract-tables-with-a-layout-model-then-cell-reconstruction`) part of this
+- [OCR scanned pages with preprocessing, page acceptance and backend-aware confidence](../method/ocr-scanned-pages-with-calibrated-preprocessing-and-page-acceptance.md) (`method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-acceptance`) part of this
+- [Xberg](../tool/xberg.md) (`tool:xberg`) part of this
+- [Chunker golden, oracle and differential tests](../verifier/chunker-golden-oracle-and-differential-tests.md) (`verifier:chunker-golden-oracle-and-differential-tests`) part of this
+- [Cross-format extraction parity](../verifier/cross-format-extraction-parity.md) (`verifier:cross-format-extraction-parity`) part of this
+- [Document extraction benchmark with independent ground truth](../verifier/document-extraction-benchmark-with-independent-ground-truth.md) (`verifier:document-extraction-benchmark-with-independent-ground-truth`) part of this
+- [OCR word-multiset regression against a pinned baseline](../verifier/ocr-word-multiset-regression-against-pinned-baseline.md) (`verifier:ocr-word-multiset-regression-against-pinned-baseline`) part of this
+- [PDF text extraction regression fixtures](../verifier/pdf-text-extraction-regression-fixtures.md) (`verifier:pdf-text-extraction-regression-fixtures`) part of this

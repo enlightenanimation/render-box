@@ -42,3 +42,8 @@ post:2128710889452851423
 
 - alternative to [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`): same three-route trade-off framed by an outside creator
 - uses [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`)
+
+## Linked from
+
+- [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) alternative to this
+- [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) part of this

@@ -16,3 +16,4 @@ Open agent plugin separating design drafting from review: an "elephant" agent dr
 ## Linked from
 
 - [Draft with full context, then review with fresh subagents](../method/draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`) cites this
+- [Keep a contract README per directory: interface, invariants, side effects](../method/keep-a-contract-readme-per-directory.md) (`method:keep-a-contract-readme-per-directory`) part of this

@@ -1,13 +1,13 @@
-# Mr. Panda's portfolio
+# Mr Panda's portfolio
 
 Source repository · `repo:andrewwoan/mr-pandas-psychologically-safe-portfolio`
 
-Codrops concept portfolio whose source shows a Blender-modelled scene brought into a Three.js site.
+Stylised three.js 3D portfolio site with its README describing the build.
 
 - Source: https://github.com/andrewwoan/mr-pandas-psychologically-safe-portfolio
 - Pinned at: 8f66120fa633dfb08abded0c9e71e8982a351cfe
 - Licence: MIT
-- Also called: Codrops portfolio
+- Also called: Codrops portfolio, three.js portfolio
 
 ## Links
 

@@ -12,3 +12,7 @@ Source of a code-made karaoke music video.
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Paint each shot as a pure function of song time](../method/paint-each-shot-as-a-pure-function-of-song-time.md) (`method:paint-each-shot-as-a-pure-function-of-song-time`) part of this

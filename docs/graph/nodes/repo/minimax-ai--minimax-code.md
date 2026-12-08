@@ -12,3 +12,9 @@ MiniMax's terminal coding agent, shown driving a Flash-tier model to write a pla
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Author office documents through a routed skill and render pages to check](../method/author-office-documents-through-a-routed-skill-and-render-pages-to-check.md) (`method:author-office-documents-through-a-routed-skill-and-render-pages-to-check`) part of this
+- [Refuse off-role work with a role-mismatch gate per subagent role](../method/refuse-off-role-work-with-a-role-mismatch-gate-per-subagent-role.md) (`method:refuse-off-role-work-with-a-role-mismatch-gate-per-subagent-role`) part of this
+- [Strict XML review candidates with priority and line targets](../verifier/strict-xml-review-candidates-with-priority-and-line-targets.md) (`verifier:strict-xml-review-candidates-with-priority-and-line-targets`) part of this

@@ -13,3 +13,10 @@ Free Blender retopology add-on turning dense sculpts and scans into low-poly qua
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Fix bad mesh faces in a measure-fix-remeasure loop that never worsens](../method/fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-worsens.md) (`method:fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-worsens`) part of this
+- [Retopologize headless with CurioMesh under a detail-loss guard](../method/retopologize-headless-with-curiomesh-under-a-detail-loss-guard.md) (`method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard`) part of this
+- [Treat a tool refusal as information and change the next try](../method/treat-a-tool-refusal-as-information-and-change-the-next-try.md) (`method:treat-a-tool-refusal-as-information-and-change-the-next-try`) part of this
+- [CurioMesh look-measure-report check](../verifier/curiomesh-look-measure-report-check.md) (`verifier:curiomesh-look-measure-report-check`) part of this

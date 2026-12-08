@@ -14,3 +14,4 @@ Informal model eval widely posted by @dextune: ask a model or coding agent for a
 
 - [awesome-ai-built-games](../repo/lappemic--awesome-ai-built-games.md) (`repo:lappemic/awesome-ai-built-games`) cites this
 - [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`) cites this
+- [One-shot game small check](one-shot-small-check.md) (`verifier:one-shot-small-check`) alternative to this

@@ -14,3 +14,8 @@ Connects an AI assistant to Blender through MCP for modelling, scene setup, anim
 - alternative to [blender-mcp](ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`): another Blender MCP connector
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Measure, then repair an imported mesh](../method/measure-then-repair-an-imported-mesh.md) (`method:measure-then-repair-an-imported-mesh`) part of this
+- [Screenshot and critique after each structural Blender change](../method/screenshot-and-critique-after-each-structural-blender-change.md) (`method:screenshot-and-critique-after-each-structural-blender-change`) part of this

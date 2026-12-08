@@ -9,3 +9,8 @@ Fixed prompts such as a pelican riding a bicycle with synchronized wheels, crank
 ## Links
 
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [One-shot autonomous build with headless self-check](../method/one-shot-autonomous-build-with-headless-self-check.md) (`method:one-shot-autonomous-build-with-headless-self-check`) alternative to this
+- [LLM-written three.js compatibility corpus](llm-written-three-js-compat-corpus.md) (`verifier:llm-written-three-js-compat-corpus`) alternative to this

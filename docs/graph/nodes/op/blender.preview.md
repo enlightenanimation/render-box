@@ -7,3 +7,8 @@ Blender Cycles (on a GPU where the machine has one: the hosted engine asks for a
 - Status: offered
 - State: world_derived
 - Also called: blender
+
+## Linked from
+
+- [Match a reference image in Blender by written analysis and screenshot convergence](../method/match-a-reference-image-in-blender-by-written-analysis-and-screenshot-convergence.md) (`method:match-a-reference-image-in-blender-by-written-analysis-and-screenshot-convergence`) uses this
+- [Blender asset QA ship verdict with required screenshot angles](../verifier/blender-asset-qa-ship-verdict-with-required-angles.md) (`verifier:blender-asset-qa-ship-verdict-with-required-angles`) uses this

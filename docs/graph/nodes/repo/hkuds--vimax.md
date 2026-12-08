@@ -12,3 +12,7 @@ Multi-agent system that acts as director, writer and producer to turn an idea, s
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Run idea-to-video as an artifact DAG with approval gates](../method/run-idea-to-video-as-an-artifact-dag-with-approval-gates.md) (`method:run-idea-to-video-as-an-artifact-dag-with-approval-gates`) part of this

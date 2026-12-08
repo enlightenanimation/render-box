@@ -12,3 +12,8 @@ Animation library for React and JavaScript (formerly Framer Motion).
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Animate layout changes with FLIP projection deltas](../method/animate-layout-changes-with-flip-projection-deltas.md) (`method:animate-layout-changes-with-flip-projection-deltas`) part of this
+- [Web animation library cold-start and interrupt benchmarks](../verifier/web-animation-library-cold-start-and-interrupt-benchmarks.md) (`verifier:web-animation-library-cold-start-and-interrupt-benchmarks`) part of this

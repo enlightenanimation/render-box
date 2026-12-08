@@ -45,4 +45,5 @@ https://github.com/gokayfem/reference-to-game; x.com post 2124805160673165671
 
 ## Linked from
 
+- [Build photoreal scenes from material systems, not hand-placed meshes](build-photoreal-scenes-from-material-systems-not-hand-placed-meshes.md) (`method:build-photoreal-scenes-from-material-systems-not-hand-placed-meshes`) uses this
 - [reference-to-game](../repo/gokayfem--reference-to-game.md) (`repo:gokayfem/reference-to-game`) implements this

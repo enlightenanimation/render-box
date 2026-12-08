@@ -1,14 +1,20 @@
-# MiniMax-H3-Tiny
+# H3-Tiny
 
 Source repository · `repo:fuyi25/minimax-h3-tiny`
 
-MiniMax H3 Ref2VA pruned from 33B to 17B and 14B for joint video+audio, first/last frame, 6-step checkpoints.
+Structured pruning of MiniMax H3 Ref2VA joint video and audio model from 33B to 17B and 14B, with recovered, few-step and INT8 ComfyUI checkpoints.
 
-- Source: https://github.com/fuyi25/MiniMax-H3-Tiny
+- Source: https://github.com/fuyi25/minimax-h3-tiny
 - Pinned at: 408d92a0e86117400ad734514d603d96b286e1e6
 - Licence: Apache-2.0
-- Also called: h3 tiny, pruned video model
+- Also called: h3 tiny, pruned minimax h3, pruned video model
 
 ## Links
 
+- alternative to [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): About half the parameters; INT8 files use roughly half the VRAM per its README
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+
+## Linked from
+
+- [Prune video transformer blocks by measured influence](../method/prune-video-transformer-blocks-by-measured-influence.md) (`method:prune-video-transformer-blocks-by-measured-influence`) part of this

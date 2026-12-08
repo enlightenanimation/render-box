@@ -13,3 +13,7 @@ Source repository · `repo:taruntomar122/deltasr`
 
 - alternative to [video.upscale](../op/video.upscale.md) (`op:video.upscale`): tiny CPU-friendly versus SeedVR2 3B on GPU
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Causal video super-resolution protocol (DeltaSR)](../verifier/causal-video-super-resolution-protocol.md) (`verifier:causal-video-super-resolution-protocol`) part of this

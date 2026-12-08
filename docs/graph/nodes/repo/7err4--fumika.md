@@ -11,3 +11,7 @@ Local story-to-comic pipeline: one line per panel, lays out pages, renders three
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Ship ComfyUI workflows as templated app plugins](../method/ship-comfyui-workflows-as-templated-app-plugins.md) (`method:ship-comfyui-workflows-as-templated-app-plugins`) part of this

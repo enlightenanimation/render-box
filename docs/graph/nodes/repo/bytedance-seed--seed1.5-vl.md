@@ -12,3 +12,7 @@ ByteDance VLM with thinking mode; technical report claims SOTA on 38 of 60 bench
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Prompt a VLM GUI agent with a typed point action space](../method/prompt-a-vlm-gui-agent-with-a-typed-point-action-space.md) (`method:prompt-a-vlm-gui-agent-with-a-typed-point-action-space`) part of this

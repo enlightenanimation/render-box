@@ -41,3 +41,7 @@ post:2129598778407551175; github.com/chingswy/unrender
 ## Links
 
 - part of [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`)
+
+## Linked from
+
+- [Generate an orthographic view sheet first, then each view alone at full resolution](generate-an-orthographic-view-sheet-then-full-resolution-single-views.md) (`method:generate-an-orthographic-view-sheet-then-full-resolution-single-views`) uses this

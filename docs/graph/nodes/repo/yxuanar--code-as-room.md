@@ -11,3 +11,7 @@ Converts a top-view room image into executable Blender code for geometry, materi
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Prompt top-down orthographic room images for code reconstruction](../method/prompt-top-down-orthographic-room-images-for-reconstruction.md) (`method:prompt-top-down-orthographic-room-images-for-reconstruction`) part of this

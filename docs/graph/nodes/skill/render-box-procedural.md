@@ -8,6 +8,7 @@ Make terrain, scatter, textures and other procedural elements as pure functions 
 
 ## Linked from
 
+- [Draw seeded SVG art from named random streams](../method/draw-seeded-svg-art-from-named-random-streams.md) (`method:draw-seeded-svg-art-from-named-random-streams`) alternative to this
 - [Erode a noise heightmap with simulated droplets](../method/erode-a-noise-heightmap-with-simulated-droplets.md) (`method:erode-a-noise-heightmap-with-simulated-droplets`) uses this
 - [kagit-kart](../repo/burakerdemci--kagit-kart.md) (`repo:burakerdemci/kagit-kart`) cites this
 - [MarkovJunior](../repo/mxgmn--markovjunior.md) (`repo:mxgmn/markovjunior`) alternative to this

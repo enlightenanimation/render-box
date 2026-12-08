@@ -12,3 +12,7 @@ agent skill turning a website URL into a narrated promo using real UI captures a
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Code-drawn video where the user picks only the style](../method/code-drawn-video-where-the-user-picks-only-the-style.md) (`method:code-drawn-video-where-the-user-picks-only-the-style`) part of this

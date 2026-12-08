@@ -13,3 +13,8 @@ JS/TS 2D-3D game engine running unchanged on WebGPU, WebGL 2 or Canvas2D, with p
 
 - alternative to [phaser](../tool/phaser.md) (`tool:phaser`): another browser game engine capturable by web.capture
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [melonJS](../tool/melonjs.md) (`tool:melonjs`) part of this
+- [Headless browser game smoke check](../verifier/headless-browser-game-smoke-check.md) (`verifier:headless-browser-game-smoke-check`) part of this

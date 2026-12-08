@@ -45,7 +45,7 @@ Licence · `licence:unknown`
 - [DiffPhy](../repo/bwgzk-keke--diffphy.md) (`repo:bwgzk-keke/diffphy`) requires this
 - [cadquery](../repo/cadquery--cadquery.md) (`repo:cadquery/cadquery`) requires this
 - [TostAI Sprite Sheet Studio](../repo/camenduru--tostai-sprite-sheet-studio.md) (`repo:camenduru/tostai-sprite-sheet-studio`) requires this
-- [castle-engine](../repo/castle-engine--castle-engine.md) (`repo:castle-engine/castle-engine`) requires this
+- [Castle Game Engine](../repo/castle-engine--castle-engine.md) (`repo:castle-engine/castle-engine`) requires this
 - [FrameDiffuser](../repo/cgtuebingen--framediffuser.md) (`repo:cgtuebingen/framediffuser`) requires this
 - [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`) requires this
 - [VGGT-Diff](../repo/chenkangjie1123--vggt-diff.md) (`repo:chenkangjie1123/vggt-diff`) requires this
@@ -170,12 +170,12 @@ Licence · `licence:unknown`
 - [mesh2motion-app](../repo/mesh2motion--mesh2motion-app.md) (`repo:mesh2motion/mesh2motion-app`) requires this
 - [DiffLocks](../repo/meshcapade--difflocks.md) (`repo:meshcapade/difflocks`) requires this
 - [awesome-minimax-h3-integration](../repo/minimax-ai--awesome-minimax-h3-integration.md) (`repo:minimax-ai/awesome-minimax-h3-integration`) requires this
-- [MCP Apps extension](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`) requires this
+- [MCP Apps SDK (ext-apps)](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`) requires this
 - [MonoGame](../repo/monogame--monogame.md) (`repo:monogame/monogame`) requires this
 - [PNGTuber-Remix](../repo/mudkipworld--pngtuber-remix.md) (`repo:mudkipworld/pngtuber-remix`) requires this
 - [WaveFunctionCollapse](../repo/mxgmn--wavefunctioncollapse.md) (`repo:mxgmn/wavefunctioncollapse`) requires this
 - [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`) requires this
-- [hyperframes-student-kit](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`) requires this
+- [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`) requires this
 - [DUSt3R](../repo/naver--dust3r.md) (`repo:naver/dust3r`) requires this
 - [MASt3R](../repo/naver--mast3r.md) (`repo:naver/mast3r`) requires this
 - [RoMa](../repo/naver--roma.md) (`repo:naver/roma`) requires this
@@ -217,11 +217,11 @@ Licence · `licence:unknown`
 - [papercraft-scrollytelling](../repo/raymondbuilt--papercraft-scrollytelling.md) (`repo:raymondbuilt/papercraft-scrollytelling`) requires this
 - [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`) requires this
 - [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`) requires this
-- [Remotion skills](../repo/remotion-dev--skills.md) (`repo:remotion-dev/skills`) requires this
+- [Remotion agent skills](../repo/remotion-dev--skills.md) (`repo:remotion-dev/skills`) requires this
 - [renpy](../repo/renpy--renpy.md) (`repo:renpy/renpy`) requires this
 - [ICEdit](../repo/river-zhang--icedit.md) (`repo:river-zhang/icedit`) requires this
 - [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`) requires this
-- [lingbot-map-v2](../repo/robbyant--lingbot-map-v2.md) (`repo:robbyant/lingbot-map-v2`) requires this
+- [LingBot-Map 2.0](../repo/robbyant--lingbot-map-v2.md) (`repo:robbyant/lingbot-map-v2`) requires this
 - [RoboCasa](../repo/robocasa--robocasa.md) (`repo:robocasa/robocasa`) requires this
 - [SurfacePsycho](../repo/romainguimbal--surfacepsycho.md) (`repo:romainguimbal/surfacepsycho`) requires this
 - [DSO](../repo/ruiningli--dso.md) (`repo:ruiningli/dso`) requires this

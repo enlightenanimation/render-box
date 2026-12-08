@@ -12,3 +12,7 @@ Game Boy/Color emulator with debugger and an embedded MCP server so coding agent
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Debug a game through an emulator MCP server](../method/debug-a-game-through-an-emulator-mcp-server.md) (`method:debug-a-game-through-an-emulator-mcp-server`) part of this

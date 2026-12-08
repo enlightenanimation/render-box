@@ -12,3 +12,9 @@ MCP server letting an agent create KiCad projects, edit schematics, place and ro
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Author KiCad schematics headlessly and trust kicad-cli ERC](../method/author-kicad-schematics-headlessly-and-trust-kicad-cli-erc.md) (`method:author-kicad-schematics-headlessly-and-trust-kicad-cli-erc`) part of this
+- [Create a KiCad footprint from package pitch and land pattern](../method/create-a-kicad-footprint-from-package-pitch-and-land-pattern.md) (`method:create-a-kicad-footprint-from-package-pitch-and-land-pattern`) part of this
+- [IPC-7351 footprint review checklist](../verifier/ipc-7351-footprint-review-checklist.md) (`verifier:ipc-7351-footprint-review-checklist`) part of this

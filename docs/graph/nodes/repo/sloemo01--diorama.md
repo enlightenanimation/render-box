@@ -14,3 +14,8 @@ Playbook and code kit for agents building animated pixel-art three.js dioramas: 
 - cites [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Build a rotatable Three.js diorama behind look and sourcing gates](../method/build-a-rotatable-threejs-diorama-behind-look-and-sourcing-gates.md) (`method:build-a-rotatable-threejs-diorama-behind-look-and-sourcing-gates`) part of this
+- [Treat a one-line subject as a commission](../method/treat-a-one-line-subject-as-a-commission.md) (`method:treat-a-one-line-subject-as-a-commission`) part of this

@@ -13,3 +13,7 @@ Shows that a Live2D motion is JSON keyframe curves per model parameter, so new m
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Live2D motion JSON](../format/live2d-motion-json.md) (`format:live2d-motion-json`)
+
+## Linked from
+
+- [Generate Live2D motions from analyzed parameter ranges](../method/generate-live2d-motions-from-analyzed-parameter-ranges.md) (`method:generate-live2d-motions-from-analyzed-parameter-ranges`) part of this

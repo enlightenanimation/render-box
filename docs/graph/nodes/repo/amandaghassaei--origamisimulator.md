@@ -12,3 +12,7 @@ GPU-based origami simulator folding crease patterns in real time in the browser.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Simulate folding with bar and hinge constraints](../method/simulate-folding-with-bar-and-hinge-constraints.md) (`method:simulate-folding-with-bar-and-hinge-constraints`) alternative to this

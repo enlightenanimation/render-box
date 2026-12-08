@@ -16,3 +16,4 @@ Library of 100,000+ 3D objects each written as a readable program; Sand3D Organi
 ## Linked from
 
 - [Sand3D Organic](../project/sand3d-organic.md) (`project:sand3d-organic`) part of this
+- [Blender build determinism digest with golden files per bpy version](../verifier/bpy-determinism-digest-harness.md) (`verifier:bpy-determinism-digest-harness`) part of this

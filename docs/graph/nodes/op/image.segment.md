@@ -7,3 +7,7 @@ Object segmentation and separation with SAM 2.1 small: prompt by labels (Groundi
 - Status: offered
 - State: files
 - Also called: image.segment
+
+## Linked from
+
+- [Rebuild footage as beat-cut particle styles](../method/rebuild-footage-as-beat-cut-particle-styles.md) (`method:rebuild-footage-as-beat-cut-particle-styles`) uses this

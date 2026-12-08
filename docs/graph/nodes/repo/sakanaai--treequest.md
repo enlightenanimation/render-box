@@ -15,4 +15,5 @@ Library for adaptive-branching Monte Carlo tree search letting several LLMs coop
 
 ## Linked from
 
+- [Solve grid tasks by writing transform code with per-example feedback](../method/solve-grid-tasks-by-writing-transform-code-with-per-example-feedback.md) (`method:solve-grid-tasks-by-writing-transform-code-with-per-example-feedback`) uses this
 - [AB-MCTS ARC-AGI-2](sakanaai--ab-mcts-arc2.md) (`repo:sakanaai/ab-mcts-arc2`) uses this

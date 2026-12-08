@@ -13,3 +13,8 @@ Open IFC library and geometry engine (C++ and Python) with IfcConvert to other f
 
 - requires [LGPL-3.0](../licence/lgpl-3.0.md) (`licence:lgpl-3.0`)
 - uses [IFC](../format/ifc.md) (`format:ifc`)
+
+## Linked from
+
+- [Turn a lidar scan into a measured IFC twin](../method/turn-a-lidar-scan-into-a-measured-ifc-twin.md) (`method:turn-a-lidar-scan-into-a-measured-ifc-twin`) requires this
+- [IFC model check against IDS information requirements](../verifier/ifc-ids-information-requirements-check.md) (`verifier:ifc-ids-information-requirements-check`) part of this

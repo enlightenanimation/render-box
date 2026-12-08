@@ -11,3 +11,7 @@ Agent skill drawing detailed interactive isometric SVG illustrations of machines
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Explain a concept as a crafted isometric physical object](../method/explain-a-concept-as-a-crafted-isometric-physical-object.md) (`method:explain-a-concept-as-a-crafted-isometric-physical-object`) part of this

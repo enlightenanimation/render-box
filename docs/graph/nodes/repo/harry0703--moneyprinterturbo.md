@@ -12,3 +12,7 @@ Keyword to short video: LLM script, stock footage, subtitles, music and voice-ov
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Make a short video from a topic with script, stock clips, voice and subtitles](../method/make-a-short-video-from-a-topic-with-script-stock-clips-voice-and-subtitles.md) (`method:make-a-short-video-from-a-topic-with-script-stock-clips-voice-and-subtitles`) part of this

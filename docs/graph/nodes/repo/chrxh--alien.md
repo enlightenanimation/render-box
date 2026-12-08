@@ -12,3 +12,7 @@ CUDA artificial-life engine simulating millions of particles forming solids, flu
 ## Links
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+
+## Linked from
+
+- [Review a diff intent-blind in a fresh context](../method/review-a-diff-intent-blind-in-a-fresh-context.md) (`method:review-a-diff-intent-blind-in-a-fresh-context`) part of this

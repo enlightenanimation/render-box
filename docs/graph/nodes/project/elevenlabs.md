@@ -10,3 +10,7 @@ Commercial voice cloning and TTS.
 ## Links
 
 - alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): closed voice clone
+
+## Linked from
+
+- [Make a lip-synced AI avatar of yourself](../method/create-ai-avatar.md) (`method:create-ai-avatar`) uses this

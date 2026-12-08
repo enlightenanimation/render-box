@@ -13,3 +13,7 @@ HIP (AMD ROCm) C port of MiniMax H3 inference.
 
 - implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [h3-hip md5 regression gate](../verifier/h3-hip-md5-regression-gate.md) (`verifier:h3-hip-md5-regression-gate`) part of this

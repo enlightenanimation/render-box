@@ -16,4 +16,5 @@ Script or audio to lip-synced 2D cut-out video; the animation is a CSV with one 
 
 ## Linked from
 
+- [Drive 2D puppet head and eye direction from word-span JSON](../method/drive-2d-puppet-head-and-eye-direction-from-word-span-json.md) (`method:drive-2d-puppet-head-and-eye-direction-from-word-span-json`) part of this
 - [Keep a 2D animation as a per-frame CSV dope sheet](../method/keep-a-2d-animation-as-a-per-frame-csv-dope-sheet.md) (`method:keep-a-2d-animation-as-a-per-frame-csv-dope-sheet`) uses this

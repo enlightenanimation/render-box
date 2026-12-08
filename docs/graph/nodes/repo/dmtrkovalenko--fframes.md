@@ -13,3 +13,8 @@ Rust video-from-code framework: each frame is an SVG tree returned by a function
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): both render video from code; fframes uses Rust SVG trees instead of HTML pages
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Review a code-rendered video without watching it](../method/review-a-code-rendered-video-without-watching-it.md) (`method:review-a-code-rendered-video-without-watching-it`) part of this
+- [Video frame sweep for missing glyphs and clipped text](../verifier/video-frame-sweep-for-missing-glyphs-and-clipped-text.md) (`verifier:video-frame-sweep-for-missing-glyphs-and-clipped-text`) part of this

@@ -17,4 +17,6 @@ Godot editor add-on exposing an MCP server so Claude Code, Codex or Cursor build
 
 ## Linked from
 
+- [Bootstrap a headless engine in a session-start hook](../method/bootstrap-a-headless-engine-in-a-session-start-hook.md) (`method:bootstrap-a-headless-engine-in-a-session-start-hook`) part of this
 - [godot-mcp](tugcantopaloglu--godot-mcp.md) (`repo:tugcantopaloglu/godot-mcp`) alternative to this
+- [Godot AI live-editor verification](../verifier/godot-ai-live-editor-verification.md) (`verifier:godot-ai-live-editor-verification`) part of this

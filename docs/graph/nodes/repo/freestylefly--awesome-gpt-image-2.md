@@ -2,12 +2,12 @@
 
 Source repository · `repo:freestylefly/awesome-gpt-image-2`
 
-Large open prompt template library for GPT-Image-2.
+Curated gpt-image-2 prompt gallery and template library with style and scene tags, plus a style-library agent skill.
 
 - Source: https://github.com/freestylefly/awesome-gpt-image-2
 - Pinned at: a6a9f3f1b2c72b19dc34f7bacf0f275035aadf54
 - Licence: MIT
-- Also called: gpt image prompts
+- Also called: gpt image 2 prompts, gpt image prompts, image prompt templates
 
 ## Links
 

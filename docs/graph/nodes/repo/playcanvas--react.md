@@ -14,3 +14,7 @@ React library wrapping the PlayCanvas engine with a scene API, Suspense asset lo
 - alternative to [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`): React scene graph over PlayCanvas instead of three.js
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [playcanvas](../tool/playcanvas.md) (`tool:playcanvas`)
+
+## Linked from
+
+- [Pixel compare of two live WebGL pages under a held frame loop](../verifier/held-frame-loop-pixel-compare.md) (`verifier:held-frame-loop-pixel-compare`) part of this

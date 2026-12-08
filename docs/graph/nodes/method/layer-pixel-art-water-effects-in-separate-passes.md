@@ -41,4 +41,5 @@ post:2122714537824825660 (Kimo pond comparison)
 
 ## Linked from
 
+- [Clean a concept into a shader-ready background plate](clean-a-concept-into-a-shader-ready-background-plate.md) (`method:clean-a-concept-into-a-shader-ready-background-plate`) uses this
 - [Pixel-art pond water layering](../project/pixel-art-pond-water-layering.md) (`project:pixel-art-pond-water-layering`) implements this

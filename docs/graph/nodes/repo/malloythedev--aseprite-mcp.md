@@ -12,3 +12,8 @@ MCP server with 165 tools letting agents draw sprites in a live Aseprite documen
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Route around crashing headless Aseprite script APIs](../method/route-around-crashing-headless-aseprite-script-apis.md) (`method:route-around-crashing-headless-aseprite-script-apis`) part of this
+- [Labelled corpus with seeded mutants for quality measures](../verifier/labelled-corpus-with-seeded-mutants-for-quality-measures.md) (`verifier:labelled-corpus-with-seeded-mutants-for-quality-measures`) part of this

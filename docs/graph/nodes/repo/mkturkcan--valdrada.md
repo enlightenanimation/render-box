@@ -11,3 +11,7 @@ New York City digital twin built from public records with traffic and pedestrian
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build procedural buildings from typology dimension sheets](../method/build-procedural-buildings-from-typology-dimension-sheets.md) (`method:build-procedural-buildings-from-typology-dimension-sheets`) part of this

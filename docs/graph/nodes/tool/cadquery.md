@@ -14,4 +14,7 @@ Python parametric CAD library on the OpenCascade kernel.
 
 ## Linked from
 
+- [Design a printable part in phased, previewed CadQuery steps](../method/design-a-printable-part-in-phased-previewed-cadquery-steps.md) (`method:design-a-printable-part-in-phased-previewed-cadquery-steps`) uses this
+- [Generate a CAD part requirements-first with measured dimensions](../method/generate-a-cad-part-requirements-first-with-measured-dimensions.md) (`method:generate-a-cad-part-requirements-first-with-measured-dimensions`) requires this
 - [cad-skill](../repo/flowful-ai--cad-skill.md) (`repo:flowful-ai/cad-skill`) uses this
+- [build123d](build123d.md) (`tool:build123d`) alternative to this

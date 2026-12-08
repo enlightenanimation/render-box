@@ -14,4 +14,11 @@ Agent skills collection including debug-hypothesis, which forces hypotheses and 
 
 ## Linked from
 
+- [Aggregate many research notes by navigating them, not concatenating them](../method/agentic-aggregation-of-research-sources.md) (`method:agentic-aggregation-of-research-sources`) part of this
+- [Drive a failing check to green with smallest-diff rounds and a cap](../method/build-until-pass.md) (`method:build-until-pass`) part of this
+- [Compress every subagent prompt into a short brief before spawning](../method/compress-subagent-briefs.md) (`method:compress-subagent-briefs`) part of this
+- [Gated spec, plan, build, test, review, ship lifecycle for an agent](../method/gated-spec-plan-build-test-review-ship.md) (`method:gated-spec-plan-build-test-review-ship`) part of this
+- [Debug by falsifying hypotheses before writing any fix](../method/hypothesis-driven-debugging.md) (`method:hypothesis-driven-debugging`) part of this
 - [List debug hypotheses with evidence before changing code](../method/list-debug-hypotheses-with-evidence-before-changing-code.md) (`method:list-debug-hypotheses-with-evidence-before-changing-code`) part of this
+- [Run long agent work as project, sprint and task with resumable state and a review loop](../method/project-sprint-task-hierarchy-with-review-loop.md) (`method:project-sprint-task-hierarchy-with-review-loop`) part of this
+- [Route a skill collection by phase of work](../method/route-skills-by-work-phase.md) (`method:route-skills-by-work-phase`) part of this

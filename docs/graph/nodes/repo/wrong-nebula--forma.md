@@ -14,3 +14,9 @@ Agent-oriented Rust 3D modeling engine with a declarative Forma-Pipe language, C
 - alternative to [blender](../tool/blender.md) (`tool:blender`): author reports 1.7MB vs 953MB, up to 89x faster GLB export and fewer output tokens than bpy scripts
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+
+## Linked from
+
+- [Hill-climb kernels behind a parity gate](../method/hill-climb-kernels-behind-a-parity-gate.md) (`method:hill-climb-kernels-behind-a-parity-gate`) part of this
+- [Model solid parts through a transactional CAD MCP](../method/model-solid-parts-through-a-transactional-cad-mcp.md) (`method:model-solid-parts-through-a-transactional-cad-mcp`) part of this
+- [Sculta reference mesh benchmark](../verifier/sculta-reference-mesh-benchmark.md) (`verifier:sculta-reference-mesh-benchmark`) part of this

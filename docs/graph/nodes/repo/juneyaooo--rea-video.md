@@ -13,3 +13,8 @@ Skill-based method for reverse-engineering a reference animation into components
 
 - alternative to [HyperFrames /reverse-any-video skill](../project/hyperframes-reverse-any-video.md) (`project:hyperframes-reverse-any-video`): both reverse a reference clip into a reproducible code video
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Reverse-engineer a video per shot with evidence and stated uncertainty](../method/reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty.md) (`method:reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty`) part of this
+- [Shot production-type classification accuracy on held-out sets](../verifier/shot-production-type-classification-holdout-accuracy.md) (`verifier:shot-production-type-classification-holdout-accuracy`) part of this

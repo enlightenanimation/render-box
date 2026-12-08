@@ -12,3 +12,8 @@ Web app and library for exploring and animating millions of geolocated points wi
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Choose a kepler.gl layer by geometry and animate it over time](../method/choose-a-kepler-gl-layer-by-geometry-and-animate-it-over-time.md) (`method:choose-a-kepler-gl-layer-by-geometry-and-animate-it-over-time`) part of this
+- [Export a standalone kepler.gl HTML map from Python](../method/export-a-standalone-kepler-gl-html-map-from-python.md) (`method:export-a-standalone-kepler-gl-html-map-from-python`) part of this

@@ -12,3 +12,8 @@ Agent gathers real map data, refines geometry, reviews a styled patch and grows 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Paint an isometric city map from registered source windows by context infill](../method/paint-an-isometric-city-map-from-registered-source-windows-by-context-infill.md) (`method:paint-an-isometric-city-map-from-registered-source-windows-by-context-infill`) part of this
+- [Source-art registration and hash guard](../verifier/source-art-registration-hash-guard.md) (`verifier:source-art-registration-hash-guard`) part of this

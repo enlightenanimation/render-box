@@ -12,3 +12,7 @@ JavaScript library for interactive web maps from any tile or vector source; modu
 ## Links
 
 - requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
+
+## Linked from
+
+- [Map rendering tests against expected PNG](../verifier/map-rendering-tests-against-expected-png.md) (`verifier:map-rendering-tests-against-expected-png`) part of this

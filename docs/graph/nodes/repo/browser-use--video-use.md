@@ -13,3 +13,8 @@ Agent editing skill: from a footage folder, cut filler and dead air, grade segme
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+
+## Linked from
+
+- [Edit video from a packed transcript with hard ffmpeg rules](../method/edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules.md) (`method:edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules`) part of this
+- [Plan a Manim explainer by narrative and opacity layers](../method/plan-a-manim-explainer-by-narrative-and-opacity-layers.md) (`method:plan-a-manim-explainer-by-narrative-and-opacity-layers`) part of this

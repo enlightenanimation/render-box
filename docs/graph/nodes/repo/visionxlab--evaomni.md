@@ -12,3 +12,7 @@ Source repository · `repo:visionxlab/evaomni`
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Timestamped-evidence multiple-choice prompt](../verifier/timestamped-evidence-mcq-prompt.md) (`verifier:timestamped-evidence-mcq-prompt`) part of this

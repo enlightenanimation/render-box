@@ -11,3 +11,7 @@ Agent skill: a short gameplay clip is the design doc; the agent studies frames, 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Rebuild a generated gameplay video as a playable browser game](../method/rebuild-a-generated-gameplay-video-as-a-playable-browser-game.md) (`method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game`) part of this

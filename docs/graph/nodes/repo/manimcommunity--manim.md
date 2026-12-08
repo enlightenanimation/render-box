@@ -13,3 +13,7 @@ Python engine for programmatic math animation; in the image.
 
 - part of [manim](../tool/manim.md) (`tool:manim`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Manim graphical unit frame tests](../verifier/manim-graphical-unit-frame-tests.md) (`verifier:manim-graphical-unit-frame-tests`) part of this

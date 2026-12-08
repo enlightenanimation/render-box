@@ -12,3 +12,8 @@ Open push-pull modeller for Mac, Windows and Linux that opens SketchUp files, bu
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Script product demo captures that drive the real app by labels](../method/script-product-demo-captures-that-drive-the-real-app-by-labels.md) (`method:script-product-demo-captures-that-drive-the-real-app-by-labels`) part of this
+- [Text-to-CAD mini-model eval on described fixtures](../verifier/text-to-cad-minimodel-eval-on-described-fixtures.md) (`verifier:text-to-cad-minimodel-eval-on-described-fixtures`) part of this

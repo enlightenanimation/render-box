@@ -11,3 +11,7 @@ Agent skill turning a one-line brief into a short film with custom code renderer
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Make a short film from an open brief by looking after every step](../method/make-a-short-film-by-looking-at-each-step.md) (`method:make-a-short-film-by-looking-at-each-step`) part of this

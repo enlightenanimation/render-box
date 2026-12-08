@@ -6,3 +6,7 @@ Open agent harness by Nous Research: memory in MEMORY.md and USER.md with option
 
 - Source: https://github.com/NousResearch/hermes-agent
 - Also called: hermes, hermes agent
+
+## Linked from
+
+- [Hermes official plugins](nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`) part of this

@@ -13,3 +13,7 @@ Codex skill rebuilding a diagram screenshot or paper figure as an editable Power
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [PowerPoint deck](../format/pptx.md) (`format:pptx`)
+
+## Linked from
+
+- [Rebuild an image as element-level editable PPTX](../method/rebuild-an-image-as-element-level-editable-pptx.md) (`method:rebuild-an-image-as-element-level-editable-pptx`) part of this

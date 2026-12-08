@@ -12,3 +12,7 @@ Claude skill turning a myth into a narrated paper-diorama MP4, with a QC script 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Produce a narrated cut-paper diorama myth short from a locked look specification](../method/produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-spec.md) (`method:produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-spec`) part of this

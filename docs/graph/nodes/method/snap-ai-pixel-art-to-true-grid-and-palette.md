@@ -44,5 +44,7 @@ repo:kennethjallen/proper-pixel-art; repo:hugo-dz/spritefusion-pixel-snapper
 
 ## Linked from
 
+- [State the pixel cell size and sprite height when asking for pixel art](state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art.md) (`method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art`) uses this
 - [Sprite Fusion Pixel Snapper](../repo/hugo-dz--spritefusion-pixel-snapper.md) (`repo:hugo-dz/spritefusion-pixel-snapper`) implements this
 - [Proper Pixel Art](../repo/kennethjallen--proper-pixel-art.md) (`repo:kennethjallen/proper-pixel-art`) implements this
+- [Pixel-art grid recovery benchmark (xbench)](../verifier/pixel-art-grid-recovery-benchmark.md) (`verifier:pixel-art-grid-recovery-benchmark`) verifies this

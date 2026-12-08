@@ -13,3 +13,7 @@ Skill splitting a story idea into writer, script review, art direction and camer
 
 - alternative to [render-studio](../skill/render-studio.md) (`skill:render-studio`): lighter role-split staged plan for one style
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Review a script for plot conveniences with a visible-facts ledger](../method/review-a-script-for-plot-conveniences-with-a-visible-facts-ledger.md) (`method:review-a-script-for-plot-conveniences-with-a-visible-facts-ledger`) part of this

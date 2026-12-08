@@ -12,3 +12,11 @@ Open agent skill set for video with 100+ visual themes and effects (text behind 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Draft a cheap still, check it, then animate under a spend cap](../method/draft-a-cheap-still-check-it-then-animate-under-a-spend-cap.md) (`method:draft-a-cheap-still-check-it-then-animate-under-a-spend-cap`) part of this
+- [Make a short vertical video from an approved storyboard file](../method/make-a-short-vertical-video-from-an-approved-storyboard-file.md) (`method:make-a-short-vertical-video-from-an-approved-storyboard-file`) part of this
+- [Reverse-engineer a reference video hook and style from frames](../method/reverse-engineer-a-reference-video-hook-and-style-from-frames.md) (`method:reverse-engineer-a-reference-video-hook-and-style-from-frames`) part of this
+- [Hook-weighted social post rubric](../verifier/hook-weighted-social-post-rubric.md) (`verifier:hook-weighted-social-post-rubric`) part of this
+- [Short-video face, caption, safe-zone and signal QA](../verifier/short-video-face-caption-safe-zone-and-signal-qa.md) (`verifier:short-video-face-caption-safe-zone-and-signal-qa`) part of this

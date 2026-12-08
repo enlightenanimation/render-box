@@ -13,3 +13,7 @@ Vue 3 WebGIS case library of CesiumJS and three.js effects (radar scans, water, 
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Write a Cesium CustomShader against feature ids and metadata](../method/write-a-cesium-customshader-against-feature-ids-and-metadata.md) (`method:write-a-cesium-customshader-against-feature-ids-and-metadata`) part of this

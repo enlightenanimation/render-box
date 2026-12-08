@@ -13,3 +13,8 @@ Local server and node graph for image generation across GPT, Grok, Gemini, Novel
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+
+## Linked from
+
+- [Generate UI concepts and cutout assets before frontend code](../method/generate-ui-concepts-and-cutout-assets-before-frontend-code.md) (`method:generate-ui-concepts-and-cutout-assets-before-frontend-code`) part of this
+- [Write an image prompt as a structured spec with cutout backgrounds](../method/write-an-image-prompt-as-a-structured-spec-with-cutout-backgrounds.md) (`method:write-an-image-prompt-as-a-structured-spec-with-cutout-backgrounds`) part of this

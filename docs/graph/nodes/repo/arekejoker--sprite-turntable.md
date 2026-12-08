@@ -15,4 +15,5 @@ Generates a 72-frame transparent 360-degree character turntable from one front v
 
 ## Linked from
 
+- [Build a 360-degree sprite turntable from one front view](../method/build-a-360-sprite-turntable-from-one-front-view.md) (`method:build-a-360-sprite-turntable-from-one-front-view`) part of this
 - [MiniMax-H3 360 Orbit LoRA](../model/pablodawson--minimax-h3-360-orbit-lora.md) (`model:pablodawson/minimax-h3-360-orbit-lora`) alternative to this

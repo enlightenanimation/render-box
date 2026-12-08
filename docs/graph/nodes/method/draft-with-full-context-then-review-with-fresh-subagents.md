@@ -41,3 +41,12 @@ repo:google/elephant-goldfish-model; post:2117119514454172050
 ## Links
 
 - cites [Elephant-Goldfish Model](../repo/google--elephant-goldfish-model.md) (`repo:google/elephant-goldfish-model`)
+
+## Linked from
+
+- [Attack a proposal with independent seats, then distill](attack-a-proposal-with-independent-seats-then-distill.md) (`method:attack-a-proposal-with-independent-seats-then-distill`) alternative to this
+- [Author a multi-agent workflow script with fresh eyes, typed results and command gates](author-a-multi-agent-workflow-script-with-fresh-eyes-and-command-gates.md) (`method:author-a-multi-agent-workflow-script-with-fresh-eyes-and-command-gates`) uses this
+- [Critic agent that judges against owner standards but never authorises](critic-agent-that-judges-against-owner-standards-but-never-authorises.md) (`method:critic-agent-that-judges-against-owner-standards-but-never-authorises`) alternative to this
+- [Fan out bounded reviewers and reconcile structured findings](fan-out-bounded-reviewers-and-reconcile-structured-findings.md) (`method:fan-out-bounded-reviewers-and-reconcile-structured-findings`) alternative to this
+- [Keep a contract README per directory: interface, invariants, side effects](keep-a-contract-readme-per-directory.md) (`method:keep-a-contract-readme-per-directory`) uses this
+- [Run each plan task through implementer, spec-review and quality-review subagents](run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents.md) (`method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents`) uses this

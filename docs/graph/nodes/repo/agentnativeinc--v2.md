@@ -12,3 +12,7 @@ v2: open version control for agentic video editing storing prompts, files and co
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Verify a CLI change in a throwaway home with proof](../method/verify-a-cli-change-in-a-throwaway-home-with-proof.md) (`method:verify-a-cli-change-in-a-throwaway-home-with-proof`) part of this

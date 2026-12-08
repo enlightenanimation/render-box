@@ -12,3 +12,7 @@ Use cases, patterns, prompts and starter code for TypeSafe Jev, a fast System On
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Put a typed decision model behind deterministic code](../method/put-a-typed-decision-model-behind-deterministic-code.md) (`method:put-a-typed-decision-model-behind-deterministic-code`) part of this

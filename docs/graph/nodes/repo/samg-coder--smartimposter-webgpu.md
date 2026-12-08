@@ -12,3 +12,7 @@ Rust/WASM WebGPU forest renderer: all LOD bands share one G-buffer and lighting 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Picture-before-speed reference capture benchmark](../verifier/picture-before-speed-reference-capture-benchmark.md) (`verifier:picture-before-speed-reference-capture-benchmark`) part of this

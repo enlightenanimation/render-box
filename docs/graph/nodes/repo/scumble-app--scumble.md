@@ -11,3 +11,7 @@ Windows AI inpainting editor returning colour-matched, feathered layers via loca
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Rewrite a request into a model-family image prompt template](../method/rewrite-a-request-into-a-model-family-image-prompt-template.md) (`method:rewrite-a-request-into-a-model-family-image-prompt-template`) part of this

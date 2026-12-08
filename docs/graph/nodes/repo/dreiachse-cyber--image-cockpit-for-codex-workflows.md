@@ -12,3 +12,7 @@ Local Codex workflow for pixel art: prompt generation, region-comment edits and 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Compile sprite animation prompts and QA from one versioned motion recipe](../method/compile-sprite-animation-prompts-and-qa-from-one-versioned-motion-recipe.md) (`method:compile-sprite-animation-prompts-and-qa-from-one-versioned-motion-recipe`) part of this

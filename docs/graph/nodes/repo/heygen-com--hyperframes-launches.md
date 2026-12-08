@@ -13,3 +13,7 @@ HeyGen's set of launch-video compositions and recipes for HyperFrames.
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+
+## Linked from
+
+- [Re-brand a finished motion template without retiming it](../method/rebrand-a-finished-motion-template.md) (`method:rebrand-a-finished-motion-template`) part of this

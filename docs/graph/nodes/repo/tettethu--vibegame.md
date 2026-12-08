@@ -13,3 +13,9 @@ Framework with an agent team (Claude Code or Codex runtimes) and a Phaser-based 
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [phaser](../tool/phaser.md) (`tool:phaser`)
+
+## Linked from
+
+- [Distill a finished project into reusable priors](../method/distill-a-finished-project-into-reusable-priors.md) (`method:distill-a-finished-project-into-reusable-priors`) part of this
+- [Lead a game build through an agent team with reviewer gates](../method/lead-a-game-build-through-an-agent-team-with-reviewer-gates.md) (`method:lead-a-game-build-through-an-agent-team-with-reviewer-gates`) part of this
+- [VibeGame runtime-bridge regression tests](../verifier/vibegame-runtime-bridge-regression-tests.md) (`verifier:vibegame-runtime-bridge-regression-tests`) part of this

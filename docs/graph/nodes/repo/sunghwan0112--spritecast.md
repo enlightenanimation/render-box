@@ -12,3 +12,8 @@ Claude Code plugin turning one front illustration into an 8-direction walk by gu
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Redraw a game-camera 3D guide into a true-size sprite](../method/redraw-a-game-camera-3d-guide-into-a-true-size-sprite.md) (`method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`) part of this
+- [State the pixel cell size and sprite height when asking for pixel art](../method/state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art.md) (`method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art`) part of this

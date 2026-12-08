@@ -41,3 +41,7 @@ repo:rhinoc/xprite-pixelate; https://outtascope.com/writing/pixel-art-restoratio
 ## Links
 
 - cites [xprite-pixelate](../repo/rhinoc--xprite-pixelate.md) (`repo:rhinoc/xprite-pixelate`)
+
+## Linked from
+
+- [Pixel-art grid recovery benchmark (xbench)](../verifier/pixel-art-grid-recovery-benchmark.md) (`verifier:pixel-art-grid-recovery-benchmark`) verifies this

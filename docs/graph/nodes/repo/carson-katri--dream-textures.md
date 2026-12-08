@@ -2,12 +2,12 @@
 
 Source repository · `repo:carson-katri/dream-textures`
 
-Blender add-on running Stable Diffusion for textures, seamless tiles and depth-projected scene texturing.
+Blender add-on running Stable Diffusion inside Blender: seamless textures, texture projection onto meshes, render-pass re-texturing and upscaling.
 
 - Source: https://github.com/carson-katri/dream-textures
 - Pinned at: 5895fcb5cb20eab1885276145b4d6ecec3d5a191
-- Licence: GPL-3.0
-- Also called: dream textures blender
+- Licence: GPL-3.0-only
+- Also called: dream textures, dream textures blender, stable diffusion blender
 
 ## Links
 

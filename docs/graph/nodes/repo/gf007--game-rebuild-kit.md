@@ -12,3 +12,7 @@ Agent skill to trace a game's algorithms, data and rendering from a build, then 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Trace input to observable result before rebuilding a game behaviour](../method/trace-input-to-observable-result-before-rebuilding-game-behavior.md) (`method:trace-input-to-observable-result-before-rebuilding-game-behavior`) part of this

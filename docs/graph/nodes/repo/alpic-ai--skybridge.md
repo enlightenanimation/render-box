@@ -12,3 +12,8 @@ TypeScript/React framework for MCP Apps that run in Claude, ChatGPT and VS Code,
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build an MCP app spec first and verify by rendering the view](../method/build-an-mcp-app-spec-first-and-verify-by-rendering-the-view.md) (`method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view`) part of this
+- [MCP app tool-reach evals](../verifier/mcp-app-tool-reach-evals.md) (`verifier:mcp-app-tool-reach-evals`) part of this

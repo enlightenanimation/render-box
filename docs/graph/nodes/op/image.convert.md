@@ -7,3 +7,7 @@ Converts and resamples one image with libvips: format, a width and/or height box
 - Status: offered
 - State: files
 - Also called: image.convert
+
+## Linked from
+
+- [Transparent PNG asset generation with alpha verification](../method/codex-gpt-image-2-5-flare.md) (`method:codex-gpt-image-2-5-flare`) uses this

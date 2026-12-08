@@ -13,3 +13,7 @@ Python inverse kinematics library loading URDF chains.
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [urdf](../format/urdf.md) (`format:urdf`)
+
+## Linked from
+
+- [Solve inverse kinematics on a URDF chain with an active-link mask](../method/solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask.md) (`method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask`) part of this

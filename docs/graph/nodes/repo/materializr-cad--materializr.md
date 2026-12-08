@@ -14,3 +14,8 @@ Parametric CAD with constrained sketches and replayable feature history; threads
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
 - uses [STL](../format/stl.md) (`format:stl`)
+
+## Linked from
+
+- [Trace a sibling feature to find the whole edit set](../method/trace-a-sibling-feature-to-find-the-whole-edit-set.md) (`method:trace-a-sibling-feature-to-find-the-whole-edit-set`) part of this
+- [CAD assistant harness against a mock small model](../verifier/cad-assistant-harness-against-a-mock-small-model.md) (`verifier:cad-assistant-harness-against-a-mock-small-model`) part of this

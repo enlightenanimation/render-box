@@ -12,3 +12,7 @@ Bevy-based Rust 2D/3D engine where every system is a replaceable plugin
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Physics backend conformance and stability bench](../verifier/physics-backend-conformance-and-stability-bench.md) (`verifier:physics-backend-conformance-and-stability-bench`) part of this

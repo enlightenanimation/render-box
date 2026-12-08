@@ -11,3 +11,7 @@ C++ Godot plugin for behaviour trees and state machines driving characters.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Author NPC behaviour as a behaviour tree over a blackboard](../method/author-npc-behaviour-as-a-behaviour-tree-over-a-blackboard.md) (`method:author-npc-behaviour-as-a-behaviour-tree-over-a-blackboard`) part of this

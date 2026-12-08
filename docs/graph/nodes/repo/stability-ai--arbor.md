@@ -13,3 +13,7 @@ Constrains TRELLIS generation with labelled hull, avoidance and touch meshes plu
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`)
+
+## Linked from
+
+- [Arbor constraint benchmark](../verifier/arbor-constraint-benchmark.md) (`verifier:arbor-constraint-benchmark`) part of this

@@ -12,3 +12,8 @@ Phosphene: local Mac app running LTX video with sound, images, songs and speech
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Append deterministic guard sentences to a no-negative-prompt video model](../method/append-deterministic-guard-sentences-to-a-no-negative-prompt-video-model.md) (`method:append-deterministic-guard-sentences-to-a-no-negative-prompt-video-model`) part of this
+- [Write a long one-shot video as five-second beats with one camera line](../method/write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line.md) (`method:write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line`) part of this

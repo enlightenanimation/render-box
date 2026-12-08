@@ -14,3 +14,7 @@ Agent skill for writing Seedance 2 shot lists and prompts.
 - alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): prompt-writing skill for a closed video model
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Seedance 2.0](../model/seedance-2-0.md) (`model:seedance-2-0`)
+
+## Linked from
+
+- [Write Seedance 2 prompts with @ reference roles](../method/write-seedance-2-prompts-with-at-reference-roles.md) (`method:write-seedance-2-prompts-with-at-reference-roles`) part of this

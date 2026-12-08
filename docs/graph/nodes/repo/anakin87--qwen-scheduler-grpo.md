@@ -12,3 +12,7 @@ Worked example fine-tuning Qwen2.5-Coder-7B with GRPO to produce schedules, wher
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Train a small model on a constrained planning task with GRPO rule rewards](../method/train-a-small-model-on-a-constrained-planning-task-with-grpo-rule-rewards.md) (`method:train-a-small-model-on-a-constrained-planning-task-with-grpo-rule-rewards`) part of this

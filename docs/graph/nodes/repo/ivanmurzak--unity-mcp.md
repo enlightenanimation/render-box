@@ -12,3 +12,9 @@ MCP bridge letting agents edit Unity scenes and assets, compile C# and run EditM
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Expose an engine subsystem to agents as a query-and-mutate language source](../method/expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source.md) (`method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source`) part of this
+- [Reflective API crash sweep over every engine type](../verifier/reflective-api-crash-sweep-over-every-engine-type.md) (`verifier:reflective-api-crash-sweep-over-every-engine-type`) part of this
+- [Test filter oracle: reported count equals executed tests](../verifier/test-filter-oracle-matching-reported-and-executed-tests.md) (`verifier:test-filter-oracle-matching-reported-and-executed-tests`) part of this

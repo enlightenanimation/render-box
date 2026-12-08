@@ -12,3 +12,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render a seekable HTML motion film frame by frame](../method/render-a-seekable-html-motion-film-frame-by-frame.md) (`method:render-a-seekable-html-motion-film-frame-by-frame`) part of this

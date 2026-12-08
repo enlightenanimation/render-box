@@ -12,3 +12,7 @@ Agent video shot-making skill named in a list of agent video repos; read pending
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Build a product promo from real page captures and shot recipe cards](../method/build-a-product-promo-from-real-page-captures-and-shot-recipe-cards.md) (`method:build-a-product-promo-from-real-page-captures-and-shot-recipe-cards`) part of this

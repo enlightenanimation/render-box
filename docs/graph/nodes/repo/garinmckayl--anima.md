@@ -12,3 +12,7 @@ Claude Code skill building interactive biology figures as HTML where every numbe
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a sourced interactive biology figure](../method/build-a-sourced-interactive-biology-figure.md) (`method:build-a-sourced-interactive-biology-figure`) part of this

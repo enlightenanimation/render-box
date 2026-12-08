@@ -13,3 +13,9 @@ Beginner-friendly AI short-drama maker: one prompt drives script writing, direct
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+
+## Linked from
+
+- [Generate reference anchors: character sheet, empty scene plate, white prop still](../method/generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still.md) (`method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still`) part of this
+- [Split a script into 8-15 s storyboard paragraphs with 3 s video-prompt lines](../method/split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines.md) (`method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines`) part of this
+- [Turn a novel into an AI short drama through staged agent tools](../method/turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools.md) (`method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools`) part of this

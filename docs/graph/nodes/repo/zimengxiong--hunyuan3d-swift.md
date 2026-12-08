@@ -12,3 +12,7 @@ Swift and MLX ports of Hunyuan3D shape and paint for Apple Silicon in 5.6 GB.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Port a model with layer-by-layer parity fixtures](../method/port-a-model-with-layer-by-layer-parity-fixtures.md) (`method:port-a-model-with-layer-by-layer-parity-fixtures`) part of this

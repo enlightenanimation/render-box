@@ -12,3 +12,7 @@ Free local BIM modeller where one building model keeps plans, sections and eleva
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [BIM geometry goldens and exchange round trips](../verifier/bim-geometry-goldens-and-exchange-round-trips.md) (`verifier:bim-geometry-goldens-and-exchange-round-trips`) part of this

@@ -13,3 +13,8 @@ Skill and toolkit turning images, videos, sketches, models, audio or text into p
 
 - implements [Fix the largest mismatch with the reference before adding scope](../method/fix-the-largest-reference-mismatch-first.md) (`method:fix-the-largest-reference-mismatch-first`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a playable game from visual references with evidence](../method/build-a-playable-game-from-visual-references-with-evidence.md) (`method:build-a-playable-game-from-visual-references-with-evidence`) part of this
+- [Turn a gameplay image into a game development sheet](../method/turn-a-gameplay-image-into-a-game-development-sheet.md) (`method:turn-a-gameplay-image-into-a-game-development-sheet`) part of this

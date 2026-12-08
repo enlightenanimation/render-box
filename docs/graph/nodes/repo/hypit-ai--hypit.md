@@ -12,3 +12,8 @@ Open system that lets any agent make videos; given a reference video link it dec
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Anchor video events to script moments so a new delivery retimes the edit](../method/anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit.md) (`method:anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit`) part of this
+- [Keep proven prompt wording as data-only prompt kits](../method/keep-proven-prompt-wording-as-data-only-prompt-kits.md) (`method:keep-proven-prompt-wording-as-data-only-prompt-kits`) part of this

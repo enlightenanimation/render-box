@@ -13,3 +13,7 @@ JavaScript library drawing interactive figures from data and layout JSON: statis
 
 - alternative to [d3](../tool/d3.md) (`tool:d3`): declarative JSON figure spec instead of hand-built D3
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Plotly image baseline mock comparison](../verifier/plotly-image-baseline-mock-comparison.md) (`verifier:plotly-image-baseline-mock-comparison`) part of this

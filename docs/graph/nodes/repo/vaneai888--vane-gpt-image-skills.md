@@ -11,3 +11,7 @@ Collection of GPT Image workflows as skills with examples: sticker sets, cinemat
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Preview a 3x3 grid, then generate each selected image separately](../method/preview-grid-then-generate-each-selected-image-separately.md) (`method:preview-grid-then-generate-each-selected-image-separately`) part of this

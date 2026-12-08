@@ -11,3 +11,7 @@ One-step 2x/4x latent-space upscaling and frame interpolation for Wan 2.1 and Qw
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Latent parity against research code](../verifier/latent-parity-against-research-code.md) (`verifier:latent-parity-against-research-code`) part of this

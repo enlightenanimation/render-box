@@ -12,3 +12,7 @@ Gallery of 43+ self-contained CSS transitions with a timing/easing playground; a
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Polish UI motion by usage-matched duration tokens](../method/polish-ui-motion-by-usage-matched-duration-tokens.md) (`method:polish-ui-motion-by-usage-matched-duration-tokens`) part of this

@@ -14,3 +14,11 @@ Harness that splits Blender clay-pass renders from review passes and checks cut 
 - alternative to [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`): both gate clay previs before generated shots
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Block shots in a headless Blender greybox before paying for generation](../method/block-shots-in-headless-blender-greybox-before-paying-for-generation.md) (`method:block-shots-in-headless-blender-greybox-before-paying-for-generation`) part of this
+- [Feed the video model a flat grey greybox, not the colourful review render](../method/feed-the-video-model-a-flat-grey-greybox-not-the-review-render.md) (`method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render`) part of this
+- [Order a greybox V2V prompt in fixed sections with falsifiable lines](../method/order-greybox-v2v-prompt-sections-with-falsifiable-lines.md) (`method:order-greybox-v2v-prompt-sections-with-falsifiable-lines`) part of this
+- [Check a greybox prompt against its scene file](../verifier/check-greybox-prompt-against-the-scene-file.md) (`verifier:check-greybox-prompt-against-the-scene-file`) part of this
+- [Verify generated cuts against the greybox scene](../verifier/verify-generated-cuts-against-the-greybox-scene.md) (`verifier:verify-generated-cuts-against-the-greybox-scene`) part of this

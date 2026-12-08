@@ -14,3 +14,7 @@ Several hundred GLSL ES 3.00 / WebGL2 procedural graphics studies (fur, cloth, g
 - cites [glsl.render](../op/glsl.render.md) (`op:glsl.render`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [GLSL](../format/glsl.md) (`format:glsl`)
+
+## Linked from
+
+- [Speed up raymarched SDF shaders only on measured wins](../method/speed-up-raymarched-sdf-shaders-only-on-measured-wins.md) (`method:speed-up-raymarched-sdf-shaders-only-on-measured-wins`) part of this

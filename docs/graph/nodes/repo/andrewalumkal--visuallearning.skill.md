@@ -12,3 +12,7 @@ Agent skill that turns abstract teaching concepts into interactive animations an
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a sourced visual explainer with proposal first and independent review](../method/build-a-sourced-visual-explainer-with-proposal-and-independent-review.md) (`method:build-a-sourced-visual-explainer-with-proposal-and-independent-review`) part of this

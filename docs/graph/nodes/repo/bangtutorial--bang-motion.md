@@ -13,3 +13,8 @@ Motion-design skill: design plan before code, 19 opener structures, 6 explainer 
 
 - alternative to [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`): both give agents motion rules for code animation
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build browser motion graphics that move like video, not slides](../method/build-browser-motion-graphics-that-move-like-video-not-slides.md) (`method:build-browser-motion-graphics-that-move-like-video-not-slides`) part of this
+- [Anti-slide-deck structural check](../verifier/anti-slide-deck-structural-check.md) (`verifier:anti-slide-deck-structural-check`) part of this

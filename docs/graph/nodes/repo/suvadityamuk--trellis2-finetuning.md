@@ -13,3 +13,7 @@ Containers converting a mesh repository into latents and training LoRA adapters 
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`)
+
+## Linked from
+
+- [LoRA fine-tune TRELLIS.2 geometry on your own meshes](../method/lora-finetune-trellis2-geometry-on-your-own-meshes.md) (`method:lora-finetune-trellis2-geometry-on-your-own-meshes`) part of this

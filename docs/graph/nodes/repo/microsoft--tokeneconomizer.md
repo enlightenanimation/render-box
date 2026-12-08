@@ -11,3 +11,7 @@ Reduces coding-agent cost without changing the model: reusable micro skills for 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Cut agent cost with learned micro-skills, tool pruning and a loop guard](../method/cut-agent-cost-with-learned-micro-skills-tool-pruning-and-a-loop-guard.md) (`method:cut-agent-cost-with-learned-micro-skills-tool-pruning-and-a-loop-guard`) part of this

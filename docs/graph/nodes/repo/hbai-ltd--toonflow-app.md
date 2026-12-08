@@ -12,3 +12,8 @@ Novel-to-short-drama app with shot framing and emotion controls; unread.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Run video production stages as save, read back, confirm](../method/run-video-production-stages-as-save-readback-confirm.md) (`method:run-video-production-stages-as-save-readback-confirm`) part of this
+- [Write generation prompts from visible verbs and measurable facts](../method/write-generation-prompts-from-visible-verbs-and-measurable-facts.md) (`method:write-generation-prompts-from-visible-verbs-and-measurable-facts`) part of this

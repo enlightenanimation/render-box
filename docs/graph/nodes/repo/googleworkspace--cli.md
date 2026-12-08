@@ -11,3 +11,8 @@ Command line access to Gmail, Drive and other Workspace APIs for agents.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Generate an agent CLI surface from API discovery documents](../method/generate-an-agent-cli-surface-from-api-discovery-documents.md) (`method:generate-an-agent-cli-surface-from-api-discovery-documents`) part of this
+- [Layer agent skills as shared, service, helper, persona and recipe skills](../method/layer-agent-skills-as-shared-service-helper-persona-and-recipe.md) (`method:layer-agent-skills-as-shared-service-helper-persona-and-recipe`) part of this

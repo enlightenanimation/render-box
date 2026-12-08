@@ -15,5 +15,6 @@ Free local node-graph canvas chaining image and video generation (grid split, hi
 
 ## Linked from
 
+- [Compose a video prompt from character images and a scene archetype profile](../method/compose-a-video-prompt-from-character-images-and-a-scene-archetype-profile.md) (`method:compose-a-video-prompt-from-character-images-and-a-scene-archetype-profile`) part of this
 - [Flora](../project/flora.md) (`project:flora`) alternative to this
 - [Weavy](../project/weavy.md) (`project:weavy`) alternative to this

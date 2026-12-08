@@ -12,3 +12,8 @@ VS Code extension that finds proof holes, generates LLM candidates and keeps onl
 ## Links
 
 - requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`)
+
+## Linked from
+
+- [Generate proofs and keep only checker-accepted candidates](../method/generate-proofs-and-keep-only-checker-accepted-candidates.md) (`method:generate-proofs-and-keep-only-checker-accepted-candidates`) part of this
+- [CoqPilot proof benchmark](../verifier/coqpilot-proof-benchmark.md) (`verifier:coqpilot-proof-benchmark`) part of this

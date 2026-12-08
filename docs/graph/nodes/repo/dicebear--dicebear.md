@@ -2,12 +2,12 @@
 
 Source repository · `repo:dicebear/dicebear`
 
-Seed string to deterministic SVG avatar in 63 styles; store the seed, not the image.
+Seeded procedural SVG avatar library with ports in JS, Python, PHP, Dart, C#, Rust and Go kept identical by shared fixtures.
 
 - Source: https://github.com/dicebear/dicebear
 - Pinned at: e97a52e1323e7f94b226f9f21d5301c9ea2ab1d7
 - Licence: MIT
-- Also called: avatars, deterministic svg
+- Also called: avatar generator svg, avatars, deterministic svg
 
 ## Links
 

@@ -16,5 +16,6 @@ Official CLI to create Colab CPU/GPU/TPU sessions, run code, sync files and scri
 
 ## Linked from
 
+- [Run GPU work on a rented Colab kernel from the CLI](../method/run-gpu-work-on-a-rented-colab-kernel-from-the-cli.md) (`method:run-gpu-work-on-a-rented-colab-kernel-from-the-cli`) part of this
 - [Google Colab](../project/google-colab.md) (`project:google-colab`) part of this
 - [Google Colab CLI](../tool/google-colab-cli.md) (`tool:google-colab-cli`) duplicate of this

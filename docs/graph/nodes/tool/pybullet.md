@@ -1,0 +1,17 @@
+# PyBullet
+
+Tool or engine · `tool:pybullet`
+
+Python bindings for the Bullet physics SDK with URDF, SDF and MJCF loading, robot control and a CPU renderer for camera images in headless DIRECT mode.
+
+- Source: https://pybullet.org
+- Licence: Zlib
+- Also called: bullet physics python, pybullet
+
+## Links
+
+- part of [Bullet Physics](../repo/bulletphysics--bullet3.md) (`repo:bulletphysics/bullet3`)
+
+## Linked from
+
+- [Simulate headless with PyBullet DIRECT and CPU camera images](../method/simulate-headless-with-pybullet-direct-and-cpu-camera-images.md) (`method:simulate-headless-with-pybullet-direct-and-cpu-camera-images`) requires this

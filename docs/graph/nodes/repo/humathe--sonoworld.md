@@ -12,3 +12,7 @@ SonoWorld: single image or panorama to 3D scene with spatialized sound
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Infer grounded sound sources from an image as loudness-ordered JSON](../method/infer-grounded-sound-sources-from-an-image-as-loudness-ordered-json.md) (`method:infer-grounded-sound-sources-from-an-image-as-loudness-ordered-json`) part of this

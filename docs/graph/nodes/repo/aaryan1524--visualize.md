@@ -13,3 +13,8 @@ Agent skill that turns a one-line request about a machine, phenomenon or algorit
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+
+## Linked from
+
+- [Build a verified visual explainer with two engines](../method/build-a-verified-visual-explainer-with-two-engines.md) (`method:build-a-verified-visual-explainer-with-two-engines`) part of this
+- [Explainer reader-benefit eval](../verifier/explainer-reader-benefit-eval.md) (`verifier:explainer-reader-benefit-eval`) part of this

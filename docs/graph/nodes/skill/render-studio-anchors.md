@@ -8,6 +8,7 @@ Make each generated shot's first and last frames (and at most one timestamped mi
 
 ## Linked from
 
+- [Write a clay-bound V2V prompt per video model](../method/clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) alternative to this
 - [Composite a moving vehicle interior from chroma-key window plates](../method/composite-a-moving-vehicle-interior-from-chroma-key-window-plates.md) (`method:composite-a-moving-vehicle-interior-from-chroma-key-window-plates`) uses this
 - [Midjourney Video](../model/midjourney-video.md) (`model:midjourney-video`) alternative to this
 - [Clay-model look-lock workflow](../project/clay-makeup-color-card-workflow.md) (`project:clay-makeup-color-card-workflow`) alternative to this

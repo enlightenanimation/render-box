@@ -11,3 +11,9 @@ Codex workflow from a story prompt to a stop-motion short: generated stills in c
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Assemble image prompts from a fixed style anchor and slot file](../method/assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file.md) (`method:assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file`) part of this
+- [Composite stop motion from generated transparent asset sheets](../method/composite-stop-motion-from-generated-transparent-asset-sheets.md) (`method:composite-stop-motion-from-generated-transparent-asset-sheets`) part of this
+- [Stop-motion short must-pass review](../verifier/stop-motion-short-must-pass-review.md) (`verifier:stop-motion-short-must-pass-review`) part of this

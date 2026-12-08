@@ -14,3 +14,12 @@ Nine agent skills driving Blender by Python through modelling, rigging, characte
 - alternative to [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`): both teach agents to build Blender shots; this one adds rigging recipes and a review skill
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Block body animation from beats with support and reading criteria](../method/block-body-animation-from-beats-with-support-and-reading-criteria.md) (`method:block-body-animation-from-beats-with-support-and-reading-criteria`) part of this
+- [Describe a gesture before angles and check contacts](../method/describe-a-gesture-before-angles-and-check-contacts.md) (`method:describe-a-gesture-before-angles-and-check-contacts`) part of this
+- [Lock a delivery contract with explicit frame counts](../method/lock-a-delivery-contract-with-explicit-frame-counts.md) (`method:lock-a-delivery-contract-with-explicit-frame-counts`) part of this
+- [Map each rig need to a capability and an observable test](../method/map-each-rig-need-to-a-capability-and-an-observable-test.md) (`method:map-each-rig-need-to-a-capability-and-an-observable-test`) part of this
+- [Run a 3D production as owned specialist roles with gates](../method/run-a-3d-production-as-owned-specialist-roles-with-gates.md) (`method:run-a-3d-production-as-owned-specialist-roles-with-gates`) part of this
+- [Independent 3D quality review](../verifier/independent-3d-quality-review.md) (`verifier:independent-3d-quality-review`) part of this

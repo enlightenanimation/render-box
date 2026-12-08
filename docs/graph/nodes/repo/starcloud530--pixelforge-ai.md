@@ -12,3 +12,8 @@ Local CLI that coding agents call to create, animate and export pixel sprites as
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Draw indexed pixel sprites in silhouette, flats, details stages](../method/draw-indexed-pixel-sprites-in-silhouette-flats-details-stages.md) (`method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages`) part of this
+- [Read-only pixel sprite critique that must list defects](../verifier/read-only-pixel-sprite-critique.md) (`verifier:read-only-pixel-sprite-critique`) part of this

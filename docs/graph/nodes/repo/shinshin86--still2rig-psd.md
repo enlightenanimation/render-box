@@ -14,4 +14,6 @@ Agent runs See-through to split an anime still into layers, assembles a PSD, che
 
 ## Linked from
 
+- [Convert a still character image into a layered PSD by a layer contract](../method/convert-a-still-character-image-into-a-layered-psd-by-layer-contract.md) (`method:convert-a-still-character-image-into-a-layered-psd-by-layer-contract`) part of this
 - [See-through](../model/see-through.md) (`model:see-through`) part of this
+- [Still2Rig motion QA contract](../verifier/still2rig-motion-qa-contract.md) (`verifier:still2rig-motion-qa-contract`) part of this

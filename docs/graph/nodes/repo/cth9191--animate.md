@@ -12,3 +12,7 @@ Claude Code skill making short procedural canvas animation videos in seven style
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render a deterministic single-canvas animation with a synthesized score](../method/render-a-deterministic-single-canvas-animation-with-synthesized-score.md) (`method:render-a-deterministic-single-canvas-animation-with-synthesized-score`) part of this

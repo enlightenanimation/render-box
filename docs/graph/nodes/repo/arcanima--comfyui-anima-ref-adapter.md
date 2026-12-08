@@ -14,3 +14,7 @@ ComfyUI reference adapter that carries a character's identity and style from one
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [Anima](../model/anima.md) (`model:anima`)
 - uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+
+## Linked from
+
+- [Condition anime image generation on a reference adapter, stitching refs for several characters](../method/condition-anime-image-generation-on-a-reference-adapter-with-stitched-multi-character-refs.md) (`method:condition-anime-image-generation-on-a-reference-adapter-with-stitched-multi-character-refs`) part of this

@@ -13,3 +13,9 @@ Simulates 3D movement by deforming 2D character parts; own format plus inochi2d 
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [Inochi2D](inochi2d--inochi2d.md) (`repo:inochi2d/inochi2d`)
+
+## Linked from
+
+- [Catchlight model (.clm)](../format/clm.md) (`format:clm`) part of this
+- [Film a rigged model as shots of lossless passes](../method/film-a-rigged-model-as-shots-of-lossless-passes.md) (`method:film-a-rigged-model-as-shots-of-lossless-passes`) part of this
+- [Rig a 2D character from one illustration via layer split](../method/rig-a-2d-character-from-one-illustration-via-layer-split.md) (`method:rig-a-2d-character-from-one-illustration-via-layer-split`) part of this

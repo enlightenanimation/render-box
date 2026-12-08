@@ -17,3 +17,5 @@ Post-training acceleration moving pretrained diffusion models into a deeply comp
 
 - [DC-Gen-FLUX.1-Krea-12B](../model/dc-gen-flux-1-krea-12b.md) (`model:dc-gen-flux-1-krea-12b`) part of this
 - [DC-Gen](../paper/arxiv--2509.25180.md) (`paper:arxiv:2509.25180`) implements this
+- [ShieldGemma prompt safety check](../verifier/shieldgemma-prompt-safety-check.md) (`verifier:shieldgemma-prompt-safety-check`) part of this
+- [VIEScore image-edit judge](../verifier/viescore.md) (`verifier:viescore`) part of this

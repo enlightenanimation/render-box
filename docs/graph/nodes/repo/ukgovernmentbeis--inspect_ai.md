@@ -12,3 +12,10 @@ UK AI Security Institute framework for LLM evaluations with 200+ ready evals, sa
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Evaluate an agent as a task of dataset, solver and scorer in a sandbox](../method/evaluate-an-agent-as-dataset-solver-scorer-in-a-sandbox.md) (`method:evaluate-an-agent-as-dataset-solver-scorer-in-a-sandbox`) part of this
+- [Gate agent tool calls with a layered approval policy](../method/gate-agent-tool-calls-with-a-layered-approval-policy.md) (`method:gate-agent-tool-calls-with-a-layered-approval-policy`) part of this
+- [Inject a static tool binary into running sandbox containers](../method/inject-a-static-tool-binary-into-running-sandbox-containers.md) (`method:inject-a-static-tool-binary-into-running-sandbox-containers`) part of this
+- [Prompt cache proven by cache-read tokens](../verifier/prompt-cache-proven-by-cache-read-tokens.md) (`verifier:prompt-cache-proven-by-cache-read-tokens`) part of this

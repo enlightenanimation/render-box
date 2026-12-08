@@ -12,3 +12,7 @@ Streaming video-to-3D reconstruction with trajectory memory to correct drift, br
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [LingBot-Map 3D reconstruction benchmark](../verifier/lingbot-map-3d-reconstruction-benchmark.md) (`verifier:lingbot-map-3d-reconstruction-benchmark`) part of this

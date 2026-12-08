@@ -12,3 +12,7 @@ Source repository · `repo:xiaoyecodes/code-animation-prompts`
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Pick an animation style from an indexed prompt library](../method/pick-an-animation-style-from-an-indexed-prompt-library.md) (`method:pick-an-animation-style-from-an-indexed-prompt-library`) part of this

@@ -12,3 +12,8 @@ Claude Code plugin that writes pixel-art game effects in Rust from a description
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Draw a pixel VFX once from a brief as shade maps plus a glow layer](../method/draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-layer.md) (`method:draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-layer`) part of this
+- [beanfx plugin eval cases](../verifier/beanfx-plugin-eval-cases.md) (`verifier:beanfx-plugin-eval-cases`) part of this

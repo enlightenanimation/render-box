@@ -11,3 +11,7 @@ Node-based procedural terrain with 40+ nodes, hydraulic and wind erosion, export
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Browse an app's HTTP API one directory level at a time](../method/browse-an-app-http-api-one-directory-level-at-a-time.md) (`method:browse-an-app-http-api-one-directory-level-at-a-time`) part of this

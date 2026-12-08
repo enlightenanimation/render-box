@@ -11,3 +11,8 @@ Claude Code plugin building real-size Blender models from a description or photo
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Forge a game-ready Blender asset under measured rules](../method/forge-a-game-ready-blender-asset-under-measured-rules.md) (`method:forge-a-game-ready-blender-asset-under-measured-rules`) part of this
+- [Asset brief bench with ground-truth compare](../verifier/kiln-brief-bench-with-ground-truth-compare.md) (`verifier:kiln-brief-bench-with-ground-truth-compare`) part of this

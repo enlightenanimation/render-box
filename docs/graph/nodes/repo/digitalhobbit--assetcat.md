@@ -12,3 +12,7 @@ Local web UI and CLI to search game asset libraries by description and style and
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Pull library assets with their licence and provenance](../method/pull-library-assets-with-their-licence-and-provenance.md) (`method:pull-library-assets-with-their-licence-and-provenance`) part of this

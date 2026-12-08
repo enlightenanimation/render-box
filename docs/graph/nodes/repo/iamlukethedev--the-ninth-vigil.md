@@ -13,3 +13,7 @@ Isometric browser RPG generating every texture, mesh, rig, animation and sound a
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Deterministic canonical shot capture with frame stats and pixel diff](../verifier/deterministic-canonical-shot-capture-with-frame-stats-and-pixel-diff.md) (`verifier:deterministic-canonical-shot-capture-with-frame-stats-and-pixel-diff`) part of this

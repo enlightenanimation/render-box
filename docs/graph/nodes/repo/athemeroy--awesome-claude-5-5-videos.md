@@ -12,3 +12,8 @@ Curated list of videos made by Claude as code, with prompts.
 ## Links
 
 - requires [CC-BY-4.0](../licence/cc-by-4.0.md) (`licence:cc-by-4.0`)
+
+## Linked from
+
+- [Commission a code-animation video with a sample render first](../method/commission-a-code-animation-video-with-a-sample-render-first.md) (`method:commission-a-code-animation-video-with-a-sample-render-first`) part of this
+- [Word n-gram prompt overlap](../verifier/word-ngram-prompt-overlap.md) (`verifier:word-ngram-prompt-overlap`) part of this

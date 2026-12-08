@@ -13,3 +13,7 @@ Catalog of 7,900+ checked SVG brand logos, cloud-diagram icons and country flags
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [SVG](../format/svg.md) (`format:svg`)
+
+## Linked from
+
+- [Fetch brand SVG logos from a predictable CDN path](../method/fetch-brand-svg-logos-from-a-predictable-cdn-path.md) (`method:fetch-brand-svg-logos-from-a-predictable-cdn-path`) part of this

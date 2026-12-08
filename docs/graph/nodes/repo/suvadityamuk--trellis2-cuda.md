@@ -13,3 +13,7 @@ C++/CUDA port of TRELLIS.2 image-to-mesh with no Python at runtime; parity build
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+
+## Linked from
+
+- [Mesh parity of an optimised 3D-generation kernel against eager output](../verifier/kernel-port-mesh-parity.md) (`verifier:kernel-port-mesh-parity`) part of this

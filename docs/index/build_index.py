@@ -1,8 +1,12 @@
 """Build the map an agent reads first: ``index.json`` (schema ``render.index.v1``) and ``llms.txt``.
 
-    python3 docs/index/build_index.py            # rewrite both files beside this script
-    python3 docs/index/build_index.py --out DIR  # write them into DIR instead
-    python3 docs/index/build_index.py --check    # exit 1 when the committed files are stale
+    python3 docs/index/build_index.py            # rebuild the knowledge graph, then rewrite both files beside this script
+    python3 docs/index/build_index.py --out DIR  # write the two files into DIR instead (the graph is left as it is)
+    python3 docs/index/build_index.py --check    # exit 1 when the committed graph or files are stale
+
+It is the one command after any change to a doc, skill, op, tool or example: it runs ``build_graph.py`` first, since
+the index states the graph's counts (``build_graph.py`` alone still builds a private graph with ``--records``,
+``--private`` and ``--out``).
 
 It also sets the counts the guides state (the operations and skills in ``README.md``, the operations and areas in
 ``docs/ml-models.md``) from the same tree, so no count is written by hand; ``--check`` fails when one is stale.
@@ -26,6 +30,7 @@ import ast
 import functools
 import hashlib
 import importlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -854,6 +859,15 @@ def render_all(tree: Tree) -> tuple[dict[str, str], dict[str, str]]:
              "llms.txt": render_llms(index)}, counted_guides(tree, index))
 
 
+def load_build_graph() -> types.ModuleType:
+    """``build_graph.py`` beside this script, as a module (it loads this one the same way)."""
+    spec = importlib.util.spec_from_file_location("build_graph", HERE / "build_graph.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("build_graph", module)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main(argv: Sequence[str]) -> int:
     """Write or check the two files; 0 when written or current, 1 when ``--check`` finds them stale."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -861,6 +875,9 @@ def main(argv: Sequence[str]) -> int:
     ap.add_argument("--check", action="store_true", help="compare with the files in --out instead of writing")
     args = ap.parse_args(argv)
     base, source = find_base(HERE)
+    graph_stale = False
+    if args.out.resolve() == HERE:  # the committed tree: the graph first, since the index reads its counts
+        graph_stale = load_build_graph().main(["--check"] if args.check else []) != 0
     writes_bytecode = sys.dont_write_bytecode
     sys.dont_write_bytecode = True  # importing ops and the kit must leave no __pycache__ in the engine tree
     tree = Tree(base, source, tracked_files(base))
@@ -874,7 +891,7 @@ def main(argv: Sequence[str]) -> int:
         stale += [rel for rel, text in guides.items() if tree.read(rel) != text]
         for name in stale:
             print(f"build_index: {name} is stale; run build_index.py", file=sys.stderr)
-        return 1 if stale else 0
+        return 1 if stale or graph_stale else 0
     args.out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         (args.out / name).write_text(text, encoding="utf-8", newline="\n")

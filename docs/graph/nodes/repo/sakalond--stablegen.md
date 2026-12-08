@@ -13,3 +13,7 @@ Blender add-on: mesh from prompt or image, view-consistent texturing via ComfyUI
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Texture a mesh from ordered cameras with per-view prompts](../method/texture-a-mesh-from-ordered-cameras-with-per-view-prompts.md) (`method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts`) part of this

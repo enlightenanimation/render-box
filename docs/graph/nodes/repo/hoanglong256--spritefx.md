@@ -15,4 +15,5 @@ Python tool and Claude Code skill generating pixel VFX sprite sheets for Godot, 
 
 ## Linked from
 
+- [Author pixel VFX as a JSON effect spec rendered to palette-locked sheets](../method/author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets.md) (`method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets`) part of this
 - [spritefx output checks](../verifier/spritefx-checks.md) (`verifier:spritefx-checks`) part of this

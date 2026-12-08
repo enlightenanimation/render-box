@@ -2,12 +2,12 @@
 
 Source repository · `repo:peter-kocsis/intrinsicimagediffusion`
 
-Probabilistic diffusion that estimates albedo, roughness and metallic maps from one image.
+Diffusion model that estimates albedo, roughness and metallic maps from one indoor image.
 
-- Source: https://github.com/peter-kocsis/IntrinsicImageDiffusion
+- Source: https://github.com/peter-kocsis/intrinsicimagediffusion
 - Pinned at: 59da5826c4b336a2d5905a9286855c5698778fd6
 - Licence: unknown
-- Also called: material estimation, pbr from image
+- Also called: intrinsic decomposition, material estimation, pbr from image
 
 ## Links
 

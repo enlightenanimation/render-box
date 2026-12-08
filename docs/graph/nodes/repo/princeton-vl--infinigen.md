@@ -16,4 +16,6 @@ Princeton procedural generator of photoreal Blender scenes with labels for visio
 
 ## Linked from
 
+- [Generate labelled synthetic datasets from a recipe](../method/generate-labeled-synthetic-datasets-from-a-recipe.md) (`method:generate-labeled-synthetic-datasets-from-a-recipe`) requires this
 - [Infinigen articulated dataset](../project/infinigen-articulated-dataset.md) (`project:infinigen-articulated-dataset`) part of this
+- [Two-alternative forced-choice realism study with binomial confidence](../verifier/two-alternative-forced-choice-realism-study-with-binomial-ci.md) (`verifier:two-alternative-forced-choice-realism-study-with-binomial-ci`) part of this

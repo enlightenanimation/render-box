@@ -7,3 +7,7 @@ Resolves a cue sheet on the shared timeline: each cue is a small text file, soun
 - Status: offered
 - State: world_derived
 - Also called: sound.cues
+
+## Linked from
+
+- [Drive score, mix, subtitles and checks from one timeline file](../method/drive-score-mix-subtitles-and-checks-from-one-timeline.md) (`method:drive-score-mix-subtitles-and-checks-from-one-timeline`) uses this

@@ -12,3 +12,7 @@ Piskel: browser sprite editor exporting animated GIFs
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Review a change against spec claims and their e2e coverage](../method/review-a-change-against-spec-claims-and-their-e2e-coverage.md) (`method:review-a-change-against-spec-claims-and-their-e2e-coverage`) part of this

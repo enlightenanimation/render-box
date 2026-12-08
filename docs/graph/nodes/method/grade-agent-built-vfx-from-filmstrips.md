@@ -41,3 +41,8 @@ post:2117798991438192931; post:2117802745659113767; github.com/kanaworksai-hue/e
 ## Links
 
 - part of [effekseer-vfx-skill](../repo/kanaworksai-hue--effekseer-vfx-skill.md) (`repo:kanaworksai-hue/effekseer-vfx-skill`)
+
+## Linked from
+
+- [Draft, render, look and refine a code-drawn pixel effect](draft-render-look-refine-a-code-drawn-pixel-effect.md) (`method:draft-render-look-refine-a-code-drawn-pixel-effect`) alternative to this
+- [Review renders as contact sheets at timeline beats](review-renders-as-contact-sheets-at-timeline-beats.md) (`method:review-renders-as-contact-sheets-at-timeline-beats`) alternative to this

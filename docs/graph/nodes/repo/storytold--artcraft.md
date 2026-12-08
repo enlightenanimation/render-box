@@ -14,4 +14,5 @@ Crafting engine for artists and filmmakers staging canvas and 3D scenes that fee
 
 ## Linked from
 
+- [Plan video generation requests as drafts to estimate cost before upload](../method/plan-video-generation-requests-as-drafts-to-estimate-cost-before-upload.md) (`method:plan-video-generation-requests-as-drafts-to-estimate-cost-before-upload`) part of this
 - [Craft Apps](../project/craft-apps.md) (`project:craft-apps`) part of this

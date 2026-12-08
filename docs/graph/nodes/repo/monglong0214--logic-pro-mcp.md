@@ -11,3 +11,7 @@ Local MCP server combining CoreMIDI, Accessibility, AppleScript and MCU to let a
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Fixed oracle verifier with independent readback](../verifier/fixed-oracle-verifier-with-independent-readback.md) (`verifier:fixed-oracle-verifier-with-independent-readback`) part of this

@@ -13,3 +13,7 @@ Engine and 20 example sites for interactive 3D landing pages built from a brief:
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Build a landing page whose 3D scene carries the whole page](../method/scroll-driven-3d-brand-world-page.md) (`method:scroll-driven-3d-brand-world-page`) part of this

@@ -12,3 +12,7 @@ CLI an agent can use to read, post and reply on Xiaohongshu, Douyin, Bilibili, X
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Self-repair a broken site adapter from a captured trace](../method/self-repair-a-broken-site-adapter-from-a-trace.md) (`method:self-repair-a-broken-site-adapter-from-a-trace`) part of this

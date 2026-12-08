@@ -13,3 +13,7 @@ Epic Games plugin giving Claude Code skills to operate Unreal Engine projects.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`)
+
+## Linked from
+
+- [Design AI-callable engine toolsets with CRUD symmetry and on-demand discovery](../method/design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery.md) (`method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery`) part of this

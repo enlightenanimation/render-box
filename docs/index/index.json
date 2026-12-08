@@ -870,38 +870,38 @@
  "graph": {
   "counts": {
    "by_edge": {
-    "alternative_to": 268,
+    "alternative_to": 545,
     "better_than": 3,
-    "cites": 15,
+    "cites": 21,
     "duplicate_of": 3,
-    "implements": 70,
-    "part_of": 73,
-    "requires": 1265,
-    "supersedes": 5,
-    "uses": 559,
-    "verifies": 14
+    "implements": 101,
+    "part_of": 2154,
+    "requires": 1834,
+    "supersedes": 6,
+    "uses": 1409,
+    "verifies": 556
    },
    "by_type": {
-    "format": 61,
+    "format": 103,
     "licence": 16,
-    "method": 165,
+    "method": 1724,
     "model": 198,
     "op": 96,
     "paper": 162,
-    "project": 238,
-    "repo": 1300,
+    "project": 241,
+    "repo": 1318,
     "skill": 54,
-    "tool": 192,
-    "verifier": 21
+    "tool": 234,
+    "verifier": 524
    },
-   "edges": 2275,
-   "nodes": 2503
+   "edges": 6632,
+   "nodes": 4670
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "488028b75bd1361ede80e9cf34981d76b0a56cd7ada74786b3809ed137495239",
-  "version": "2202710e12a42aa6"
+  "sha256": "d26a4b6cbac9546e7f8fb69a86998078930ca42210b78c51b00ccba73f9da581",
+  "version": "e30159abcad6385c"
  },
  "kit": {
   "checks": [

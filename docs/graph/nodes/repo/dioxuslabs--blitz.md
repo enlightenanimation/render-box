@@ -14,4 +14,5 @@ Native HTML and CSS rendering engine in Rust, no browser.
 
 ## Linked from
 
+- [Render HTML headless to PNG with Blitz and gate on WPT](../method/render-html-headless-to-png-with-blitz-and-gate-on-wpt.md) (`method:render-html-headless-to-png-with-blitz-and-gate-on-wpt`) part of this
 - [Raea](../project/raea.md) (`project:raea`) uses this

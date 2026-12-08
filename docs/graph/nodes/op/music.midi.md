@@ -11,3 +11,4 @@ Compiles MIDI regions to one Standard MIDI File and checks them, with no audio.
 ## Linked from
 
 - [ABC music notation](../format/abc.md) (`format:abc`) alternative to this
+- [Compose music as an editable session file with stem delivery](../method/compose-music-as-an-editable-session-file-with-stem-delivery.md) (`method:compose-music-as-an-editable-session-file-with-stem-delivery`) alternative to this

@@ -1,0 +1,43 @@
+# Extract a reusable style config from reference media
+
+Method · `method:extract-a-reusable-style-config-from-reference-media`
+
+Scan reference images, video, URLs or a written look and draft a structured style configuration that later generations reuse.
+
+- Also called: look from references, style extraction, style library
+
+## When to use
+
+A brand or footage look must carry across many generated shots.
+
+## Decide
+
+Describe the look as fields, not one adjective string.
+
+## Inputs
+
+Reference media or text.
+
+## Method
+
+Inspect references; fill config fields (palette, lighting, lens, texture, mood); save as a library style; test on a sample shot.
+
+## Expected artifact
+
+Style config record.
+
+## Check
+
+Sample shot matches references by eye and palette.
+
+## Failure clue
+
+Style text naming the subject instead of the look.
+
+## Provenance
+
+github.com/openstory-so/openstory skills/create-style
+
+## Links
+
+- part of [OpenStory](../repo/openstory-so--openstory.md) (`repo:openstory-so/openstory`)

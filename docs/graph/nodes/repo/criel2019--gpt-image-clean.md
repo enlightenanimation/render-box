@@ -12,3 +12,7 @@ Local edge-following denoise with optional line restoration and a flatten pass f
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Clean generated image surfaces with edge-aware smoothing](../method/clean-generated-image-surfaces-with-edge-aware-smoothing.md) (`method:clean-generated-image-surfaces-with-edge-aware-smoothing`) part of this

@@ -13,3 +13,7 @@ Layered PSD to rigged 2D character with skeletons, physics hair and presets, age
 
 - alternative to [puppet.render](../op/puppet.render.md) (`op:puppet.render`): PSD-to-puppet rig
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [psd2live software-render parity and physics golden schedules](../verifier/psd2live-software-render-parity-and-physics-golden.md) (`verifier:psd2live-software-render-parity-and-physics-golden`) part of this

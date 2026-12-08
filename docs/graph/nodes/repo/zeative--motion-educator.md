@@ -11,3 +11,7 @@ Skill plus film engine for teardown explainers: researched facts, approved story
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Make an educational film in a named template, checked against golden stills](../method/make-an-educational-film-in-a-named-template-checked-against-golden-stills.md) (`method:make-an-educational-film-in-a-named-template-checked-against-golden-stills`) part of this

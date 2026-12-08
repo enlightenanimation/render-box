@@ -14,3 +14,7 @@ Claude Code skill rendering faceless 9:16 cut-paper explainer reels locally: Kok
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [MP4](../format/mp4.md) (`format:mp4`)
 - uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)
+
+## Linked from
+
+- [Make a vertical explainer reel clocked by its voice lines](../method/voice-clocked-paper-explainer-reel.md) (`method:voice-clocked-paper-explainer-reel`) part of this

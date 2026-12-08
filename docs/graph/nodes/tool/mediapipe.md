@@ -15,3 +15,4 @@ Google on-device ML tasks (face, pose, hand landmarks); used for webcam face tra
 - [XR Animator (SystemAnimatorOnline)](../repo/butzyung--systemanimatoronline.md) (`repo:butzyung/systemanimatoronline`) uses this
 - [MediaPipe](../repo/google-ai-edge--mediapipe.md) (`repo:google-ai-edge/mediapipe`) part of this
 - [LivLiv Player](../repo/livliv-dev--player.md) (`repo:livliv-dev/player`) uses this
+- [Identity Shape Error (ISE)](../verifier/identity-shape-error-for-face-reconstruction.md) (`verifier:identity-shape-error-for-face-reconstruction`) uses this

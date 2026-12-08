@@ -12,3 +12,7 @@ Plain WebGL2 renderer of stacked textured slices that stay solid under camera tu
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render sprite-stack scenes with instanced slices and a G-buffer](../method/render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer.md) (`method:render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer`) part of this

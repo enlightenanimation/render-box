@@ -13,3 +13,8 @@ Listing photos to Blender house: camera recovery, walls, stairs, furniture, matc
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Reconstruct a listed house in Blender from its photos](../method/reconstruct-a-listed-house-in-blender-from-photos.md) (`method:reconstruct-a-listed-house-in-blender-from-photos`) part of this
+- [Photoreal house reconstruction detail checklist](../verifier/photoreal-house-reconstruction-detail-checklist.md) (`verifier:photoreal-house-reconstruction-detail-checklist`) part of this

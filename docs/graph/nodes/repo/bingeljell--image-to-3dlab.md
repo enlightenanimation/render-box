@@ -13,3 +13,7 @@ Local browser studio turning an image into a rigged textured GLB character with 
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+
+## Linked from
+
+- [Pick the source picture for image-to-3D by single-variable tests](../method/pick-the-source-picture-for-image-to-3d-by-single-variable-tests.md) (`method:pick-the-source-picture-for-image-to-3d-by-single-variable-tests`) part of this

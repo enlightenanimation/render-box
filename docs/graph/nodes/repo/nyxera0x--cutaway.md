@@ -13,3 +13,7 @@ Claude Code skill rebuilding a reference picture as a three.js object that comes
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Build a coded cutaway from one reference with a graded still loop](../method/build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop.md) (`method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`) part of this

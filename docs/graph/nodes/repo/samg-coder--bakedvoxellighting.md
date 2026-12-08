@@ -13,3 +13,7 @@ three.js 16 km2 forest whose lighting is baked on the GPU in the browser and cac
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Prompt de-lit albedo and alpha cutout textures](../method/prompt-delit-albedo-and-alpha-cutout-textures.md) (`method:prompt-delit-albedo-and-alpha-cutout-textures`) part of this

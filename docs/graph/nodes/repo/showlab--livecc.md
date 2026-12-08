@@ -12,3 +12,7 @@ Video LLM trained on streaming ASR transcripts to give real-time commentary over
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Filter speech transcripts into live-commentary training pairs without leaking the answer](../method/filter-asr-into-commentary-training-queries-without-leaking-answers.md) (`method:filter-asr-into-commentary-training-queries-without-leaking-answers`) part of this

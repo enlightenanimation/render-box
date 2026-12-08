@@ -13,3 +13,9 @@ Agent skills and a Remotion library that turn research, script and storyboard in
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+
+## Linked from
+
+- [Make a papercut explainer reel in staged skills](../method/make-a-papercut-explainer-reel-in-staged-skills.md) (`method:make-a-papercut-explainer-reel-in-staged-skills`) part of this
+- [Split explainer elements between code-built and generated](../method/split-explainer-elements-between-code-and-image-generation.md) (`method:split-explainer-elements-between-code-and-image-generation`) part of this
+- [Write a three-layer reel hook (say, write, show)](../method/write-a-three-layer-reel-hook.md) (`method:write-a-three-layer-reel-hook`) part of this

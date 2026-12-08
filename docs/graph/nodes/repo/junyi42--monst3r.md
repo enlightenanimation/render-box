@@ -13,3 +13,7 @@ Feed-forward pointmaps for dynamic scenes from unposed video, giving video depth
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [DUSt3R](naver--dust3r.md) (`repo:naver/dust3r`)
+
+## Linked from
+
+- [Video depth AbsRel and delta after scale-and-shift alignment](../verifier/video-depth-abs-rel-and-delta-after-scale-shift-alignment.md) (`verifier:video-depth-abs-rel-and-delta-after-scale-shift-alignment`) part of this

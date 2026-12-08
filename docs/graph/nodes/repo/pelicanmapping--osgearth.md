@@ -11,3 +11,7 @@ C++ geospatial 3D mapping SDK on OpenSceneGraph and GDAL.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Prompt an image model for a four-quadrant foliage atlas](../method/prompt-an-image-model-for-a-four-quadrant-foliage-atlas.md) (`method:prompt-an-image-model-for-a-four-quadrant-foliage-atlas`) part of this

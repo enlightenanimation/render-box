@@ -13,3 +13,10 @@ Agent pipeline generating complete Godot games from a prompt; listed in the open
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [godot](../tool/godot.md) (`tool:godot`)
+
+## Linked from
+
+- [Build a browser game in isolated versions with a state bridge](../method/build-a-browser-game-in-isolated-versions-with-a-state-bridge.md) (`method:build-a-browser-game-in-isolated-versions-with-a-state-bridge`) part of this
+- [Choose a game engine by how the user watches](../method/choose-a-game-engine-by-how-the-user-watches.md) (`method:choose-a-game-engine-by-how-the-user-watches`) part of this
+- [Choose generated asset sources by type and budget](../method/choose-generated-asset-sources-by-type-and-budget.md) (`method:choose-generated-asset-sources-by-type-and-budget`) part of this
+- [Write host-neutral agent skills](../method/write-host-neutral-agent-skills.md) (`method:write-host-neutral-agent-skills`) part of this

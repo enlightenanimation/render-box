@@ -12,3 +12,7 @@ browser-use's fast, low-cost web agent built on the Jev decision model.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Drive a web page with one typed operation and target per step](../method/drive-a-web-page-with-one-typed-operation-and-target-per-step.md) (`method:drive-a-web-page-with-one-typed-operation-and-target-per-step`) part of this

@@ -16,6 +16,7 @@ MCP server connecting Claude to a running Blender so the model builds and edits 
 
 ## Linked from
 
+- [Direct Blender asset work through a routed specialist skill pack over MCP](../method/direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp.md) (`method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp`) uses this
 - [Rig cloth with bone chains for follow-through](../method/rig-cloth-with-bone-chains-for-follow-through.md) (`method:rig-cloth-with-bone-chains-for-follow-through`) uses this
 - [Give an agent a long part-by-part spec for a 3D character](../method/write-a-long-part-by-part-spec-for-agent-character-builds.md) (`method:write-a-long-part-by-part-spec-for-agent-character-builds`) uses this
 - [blenderwright](holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`) alternative to this

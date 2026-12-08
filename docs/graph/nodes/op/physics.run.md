@@ -10,6 +10,10 @@ Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C 
 
 ## Linked from
 
+- [Author and attach MuJoCo models procedurally with MjSpec](../method/author-and-attach-mujoco-models-procedurally-with-mjspec.md) (`method:author-and-attach-mujoco-models-procedurally-with-mjspec`) uses this
+- [Compare MuJoCo CPU and GPU (MJWarp/MJX) physics stage by stage](../method/compare-mujoco-cpu-and-gpu-physics-stage-by-stage.md) (`method:compare-mujoco-cpu-and-gpu-physics-stage-by-stage`) uses this
+- [Record MuJoCo rollouts as qpos for a live browser simulator](../method/record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator.md) (`method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`) alternative to this
+- [Step, batch and identify MuJoCo models in Python](../method/step-and-identify-mujoco-models-in-python.md) (`method:step-and-identify-mujoco-models-in-python`) uses this
 - [How far is video generation from world model](../paper/arxiv--2411.02385.md) (`paper:arxiv:2411.02385`) cites this
 - [NeDO: Neural Deformable Optimizer](../paper/nedo.md) (`paper:nedo`) alternative to this
 - [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`) alternative to this

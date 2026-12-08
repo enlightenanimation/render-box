@@ -17,5 +17,6 @@ Codex/Claude skill and Python CLI turning one character image into game-ready sp
 
 ## Linked from
 
+- [Append conditional engine pieces to the caller's prompt and freeze them](../method/append-conditional-engine-pieces-to-the-callers-prompt-and-freeze-them.md) (`method:append-conditional-engine-pieces-to-the-callers-prompt-and-freeze-them`) part of this
 - [Agent Sprite Forge](0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`) alternative to this
 - [Game Asset Studio](jayspiffy--gameassetstudio.md) (`repo:jayspiffy/gameassetstudio`) alternative to this

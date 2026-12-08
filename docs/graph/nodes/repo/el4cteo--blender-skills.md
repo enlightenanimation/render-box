@@ -14,3 +14,11 @@ Agent skills for Blender.
 - alternative to [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`): both teach an agent to script Blender scenes; this one splits work into 28 task skills
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Budget assets per target platform](../method/budget-assets-per-target-platform.md) (`method:budget-assets-per-target-platform`) part of this
+- [Export Blender assets with verified engine presets](../method/export-blender-assets-with-engine-presets.md) (`method:export-blender-assets-with-engine-presets`) part of this
+- [Gate every Blender asset with numbers, then pictures](../method/gate-every-blender-asset-with-numbers-then-pictures.md) (`method:gate-every-blender-asset-with-numbers-then-pictures`) part of this
+- [Route Blender work through one core skill](../method/route-blender-work-through-a-core-skill.md) (`method:route-blender-work-through-a-core-skill`) part of this
+- [Blender asset QA gate](../verifier/blender-asset-qa-gate.md) (`verifier:blender-asset-qa-gate`) part of this

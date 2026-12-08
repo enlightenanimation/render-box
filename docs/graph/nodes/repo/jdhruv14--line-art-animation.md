@@ -13,3 +13,7 @@ Claude skill and TypeScript library for interactive SVG line figures that walk a
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [SVG](../format/svg.md) (`format:svg`)
+
+## Linked from
+
+- [Build animated line-art components in SVG with gait and frame-strip checks](../method/build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks.md) (`method:build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks`) part of this

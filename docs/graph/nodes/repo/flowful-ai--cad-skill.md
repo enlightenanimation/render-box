@@ -14,3 +14,7 @@ Agent skill for printable parametric parts in CadQuery: enclosures from board si
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): CadQuery skill versus build123d op on the same OCCT kernel
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [CadQuery](../tool/cadquery.md) (`tool:cadquery`)
+
+## Linked from
+
+- [Design a printable part in phased, previewed CadQuery steps](../method/design-a-printable-part-in-phased-previewed-cadquery-steps.md) (`method:design-a-printable-part-in-phased-previewed-cadquery-steps`) part of this

@@ -44,3 +44,7 @@ post:1994964808761053690 (Nano Banana Pro grid then Sora 2)
 - uses [Nano Banana Pro](../model/nano-banana-pro.md) (`model:nano-banana-pro`)
 - uses [Sora 2](../model/sora-2.md) (`model:sora-2`)
 - uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
+
+## Linked from
+
+- [Build a reference atlas from ID-labelled contact-sheet prompts](build-a-reference-atlas-from-id-labelled-contact-sheet-prompts.md) (`method:build-a-reference-atlas-from-id-labelled-contact-sheet-prompts`) alternative to this

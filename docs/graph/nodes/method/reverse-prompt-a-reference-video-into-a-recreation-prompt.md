@@ -42,3 +42,7 @@ post:2122063438222663798
 ## Links
 
 - uses [Wan 3.0 Prime](../model/wan-3-0-prime.md) (`model:wan-3-0-prime`)
+
+## Linked from
+
+- [Clone a reference clip's style into a validated render template](clone-a-reference-clip-style-into-a-validated-render-template.md) (`method:clone-a-reference-clip-style-into-a-validated-render-template`) alternative to this

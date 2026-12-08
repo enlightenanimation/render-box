@@ -12,3 +12,7 @@ Narration lines to a voiced 20-second pixel-art RPG explainer MP4.
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Choose explainer art route by observed image generation](../method/choose-explainer-art-route-by-observed-image-generation.md) (`method:choose-explainer-art-route-by-observed-image-generation`) part of this

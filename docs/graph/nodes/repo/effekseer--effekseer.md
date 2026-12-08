@@ -12,3 +12,7 @@ Particle effect editor and runtime with plugins for many engines.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Effekseer effect](../format/efkefc.md) (`format:efkefc`) part of this

@@ -11,3 +11,7 @@ Native Mac app running the Iris-3B pixel-space diffusion model (no VAE) locally:
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Category-balanced text-to-image prompt bench](../verifier/category-balanced-text-to-image-prompt-bench.md) (`verifier:category-balanced-text-to-image-prompt-bench`) part of this

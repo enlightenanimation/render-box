@@ -13,3 +13,9 @@ TradingView's TypeScript canvas library for interactive time-series charts.
 
 - alternative to [d3](../tool/d3.md) (`tool:d3`): purpose-built financial chart renderer
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Resolve a library API from installed typings before answering](../method/resolve-a-library-api-from-installed-typings-before-answering.md) (`method:resolve-a-library-api-from-installed-typings-before-answering`) part of this
+- [Write a canvas chart plugin as a custom series or a primitive](../method/write-a-canvas-chart-plugin-as-custom-series-or-primitive.md) (`method:write-a-canvas-chart-plugin-as-custom-series-or-primitive`) part of this
+- [Chart screenshot, interaction and coverage end-to-end tests](../verifier/chart-screenshot-interaction-and-coverage-e2e.md) (`verifier:chart-screenshot-interaction-and-coverage-e2e`) part of this

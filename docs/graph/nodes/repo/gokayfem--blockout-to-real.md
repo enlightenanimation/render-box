@@ -13,3 +13,7 @@ Rebuilds grey Blender blockouts with PBR materials and fitted lights against gen
 
 - implements [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Make a grey blockout photoreal by a target image and UV back-projection](../method/make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection.md) (`method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`) part of this

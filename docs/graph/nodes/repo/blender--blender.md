@@ -13,3 +13,8 @@ Open 3D suite: modelling, rigging, animation, simulation, Cycles and EEVEE rende
 
 - part of [blender](../tool/blender.md) (`tool:blender`)
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Blender performance benchmark with revision bisect](../verifier/blender-performance-benchmark-with-revision-bisect.md) (`verifier:blender-performance-benchmark-with-revision-bisect`) part of this
+- [Blender Python and render regression suite](../verifier/blender-python-and-render-regression-suite.md) (`verifier:blender-python-and-render-regression-suite`) part of this

@@ -12,3 +12,7 @@ Framework training LLM agents with multi-turn RL in environments (StarPO), repro
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Filter RL rollout groups by score before the policy update](../method/filter-rl-rollout-groups-by-score-before-the-policy-update.md) (`method:filter-rl-rollout-groups-by-score-before-the-policy-update`) part of this

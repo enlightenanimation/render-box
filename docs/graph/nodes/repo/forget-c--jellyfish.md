@@ -12,3 +12,13 @@ TypeScript AI short-drama factory: script to shots with character/scene/prop con
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Compile shot prompts only after production units are assembled](../method/compile-shot-prompts-only-after-production-units-are-assembled.md) (`method:compile-shot-prompts-only-after-production-units-are-assembled`) part of this
+- [Plan oversized work as tracer-bullet tickets with blocking edges](../method/plan-oversized-work-as-tracer-bullet-tickets-with-blocking-edges.md) (`method:plan-oversized-work-as-tracer-bullet-tickets-with-blocking-edges`) part of this
+- [Review generated footage only from observed evidence](../method/review-generated-footage-only-from-observed-evidence.md) (`method:review-generated-footage-only-from-observed-evidence`) part of this
+- [Scope each reference image by its role in asset sheet prompts](../method/scope-reference-images-by-role-in-asset-sheet-prompts.md) (`method:scope-reference-images-by-role-in-asset-sheet-prompts`) part of this
+- [Stage a shot from what the viewer must see first](../method/stage-a-shot-from-what-the-viewer-must-see-first.md) (`method:stage-a-shot-from-what-the-viewer-must-see-first`) part of this
+- [Write an image-to-video prompt as frozen start, ordered actions and end state](../method/write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state.md) (`method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state`) part of this
+- [Generation request check card, before and after generation](../verifier/generation-request-check-card-before-and-after.md) (`verifier:generation-request-check-card-before-and-after`) part of this

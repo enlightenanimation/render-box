@@ -13,3 +13,7 @@ Game engine with Python gameplay and tools over a C++ runtime, Vulkan renderer a
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`)
+
+## Linked from
+
+- [Infernux GPU and acceptance gates](../verifier/infernux-gpu-and-acceptance-gates.md) (`verifier:infernux-gpu-and-acceptance-gates`) part of this

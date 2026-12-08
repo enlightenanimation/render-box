@@ -12,3 +12,7 @@ NVIDIA extension for the Pi coding agent trimming repeated turns, context replay
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Hand a task verbatim to a second agent with the session as prefix](../method/hand-a-task-verbatim-to-a-second-agent-with-session-prefix.md) (`method:hand-a-task-verbatim-to-a-second-agent-with-session-prefix`) part of this

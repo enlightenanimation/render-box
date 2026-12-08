@@ -2,12 +2,12 @@
 
 Source repository · `repo:threedle/ll3m`
 
-Large Language 3D Modelers: plan, retrieve, code, critic and verification agents write and edit Blender Python to build 3D assets from text.
+Multi-agent system where language models write Blender Python to build 3D assets; academic evaluation licence.
 
 - Source: https://github.com/threedle/ll3m
 - Pinned at: b5e79c3efa862efcc6e4105ce48245230fee3ebf
-- Licence: unknown
-- Also called: ll3m, llm blender agents
+- Licence: proprietary
+- Also called: large language 3d modelers, ll3m, llm blender agents
 
 ## Links
 

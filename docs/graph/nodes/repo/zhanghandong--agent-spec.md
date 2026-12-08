@@ -12,3 +12,9 @@ Task-contract specs with BDD scenarios and test selectors that gate agent work l
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Route requirement prose into proposal, decision, requirement or task contract](../method/route-requirement-prose-into-proposal-decision-requirement-or-task-contract.md) (`method:route-requirement-prose-into-proposal-decision-requirement-or-task-contract`) part of this
+- [Verify agent code against a task contract where skip is not pass](../method/verify-agent-code-against-a-task-contract-where-skip-is-not-pass.md) (`method:verify-agent-code-against-a-task-contract-where-skip-is-not-pass`) part of this
+- [Fingerprinted agent A/B experiment with rubrics](../verifier/fingerprinted-agent-ab-experiment-with-rubrics.md) (`verifier:fingerprinted-agent-ab-experiment-with-rubrics`) part of this

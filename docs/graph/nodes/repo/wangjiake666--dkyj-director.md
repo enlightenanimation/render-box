@@ -12,3 +12,7 @@ Director desk for steering AI video from Blender clay blockouts.
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Cut several camera shots over one shared blocking timeline](../method/cut-several-camera-shots-over-one-shared-blocking-timeline.md) (`method:cut-several-camera-shots-over-one-shared-blocking-timeline`) part of this

@@ -14,4 +14,5 @@ Hugging Face library for running diffusion models.
 
 ## Linked from
 
+- [Compose a diffusion pipeline from single-verb stages](../method/compose-a-diffusion-pipeline-from-single-verb-stages.md) (`method:compose-a-diffusion-pipeline-from-single-verb-stages`) alternative to this
 - [Pallaidium](../repo/tin2tin--pallaidium.md) (`repo:tin2tin/pallaidium`) uses this

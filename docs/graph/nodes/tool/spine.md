@@ -10,4 +10,5 @@ Proprietary 2D skeletal animation editor; its runtimes need a Spine licence, a c
 
 ## Linked from
 
+- [Rig Spine skeleton JSON from separated part images](../method/rig-spine-skeleton-json-from-separated-part-images.md) (`method:rig-spine-skeleton-json-from-separated-part-images`) requires this
 - [DragonBones](dragonbones.md) (`tool:dragonbones`) alternative to this

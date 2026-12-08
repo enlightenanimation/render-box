@@ -13,3 +13,7 @@ Five-stage prompt and demo for an agent driving local Blender to build a lit, te
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Build a room interior in headless Blender in five staged prompts](../method/build-a-room-interior-in-headless-blender-in-five-staged-prompts.md) (`method:build-a-room-interior-in-headless-blender-in-five-staged-prompts`) part of this

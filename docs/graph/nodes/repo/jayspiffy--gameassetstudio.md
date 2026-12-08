@@ -14,3 +14,7 @@ Open local-GPU suite generating characters, turning them into animated sprites, 
 - alternative to [sprite-gen](aldegad--sprite-gen.md) (`repo:aldegad/sprite-gen`): both turn characters into sprite sheets; this one runs locally and adds tiles, normal maps and engine export
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [godot](../tool/godot.md) (`tool:godot`)
+
+## Linked from
+
+- [Run a local 2D game-asset generation pipeline with a style guide and QA repair loop](../method/run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair.md) (`method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair`) part of this

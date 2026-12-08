@@ -42,3 +42,8 @@ post:2116838490478649666 (Vercel agent tool reduction, summary of 57 papers)
 ## Links
 
 - uses [render-studio-gates](../skill/render-studio-gates.md) (`skill:render-studio-gates`)
+
+## Linked from
+
+- [Cut agent cost with learned micro-skills, tool pruning and a loop guard](cut-agent-cost-with-learned-micro-skills-tool-pruning-and-a-loop-guard.md) (`method:cut-agent-cost-with-learned-micro-skills-tool-pruning-and-a-loop-guard`) alternative to this
+- [Review an agent trajectory into harness fixes](review-an-agent-trajectory-into-harness-fixes.md) (`method:review-an-agent-trajectory-into-harness-fixes`) alternative to this

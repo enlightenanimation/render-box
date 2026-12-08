@@ -13,3 +13,7 @@ MiniMax H3 inference engine named in a roundup of native engines; read pending.
 
 - implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Cut video DiT cost with few-step LoRAs, sparse attention and draft steps](../method/cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps.md) (`method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps`) part of this

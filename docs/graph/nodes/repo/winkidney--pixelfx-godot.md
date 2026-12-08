@@ -11,3 +11,7 @@ Source repository · `repo:winkidney/pixelfx-godot`
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Draft, render, look and refine a code-drawn pixel effect](../method/draft-render-look-refine-a-code-drawn-pixel-effect.md) (`method:draft-render-look-refine-a-code-drawn-pixel-effect`) part of this

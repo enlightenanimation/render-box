@@ -17,4 +17,6 @@ Agent skill building papercraft-style 3D web scenes; base for handcraft-3d-studi
 
 ## Linked from
 
+- [Build a pop-up papercraft world in the browser](../method/papercraft-pop-up-diorama-style.md) (`method:papercraft-pop-up-diorama-style`) part of this
 - [handcraft-3d-studio](lampooo--handcraft-3d-studio.md) (`repo:lampooo/handcraft-3d-studio`) uses this
+- [Cut-out extraction checked on drawn sheets with a known answer](../verifier/cutout-rim-error-on-known-sheets.md) (`verifier:cutout-rim-error-on-known-sheets`) part of this

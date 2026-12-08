@@ -11,3 +11,7 @@ NVIDIA code for 3DGRT ray-traced Gaussians and 3DGUT distorted-camera rasterizat
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Held-out view PSNR/SSIM/LPIPS benchmark](../verifier/held-out-view-psnr-ssim-lpips-benchmark.md) (`verifier:held-out-view-psnr-ssim-lpips-benchmark`) part of this

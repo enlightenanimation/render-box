@@ -12,3 +12,8 @@ Bevy plugin for procedural voxel terrain where stored edits override generation.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Write code comments for two readers by item visibility](../method/write-code-comments-for-two-readers-by-item-visibility.md) (`method:write-code-comments-for-two-readers-by-item-visibility`) part of this
+- [Audit that each tunable setting visibly changes the render](../verifier/audit-that-each-tunable-setting-visibly-changes-the-render.md) (`verifier:audit-that-each-tunable-setting-visibly-changes-the-render`) part of this

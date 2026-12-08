@@ -40,3 +40,8 @@ repo:playableintelligence/game-creator; post:2127843171933585853
 
 - uses [interactive.play](../op/interactive.play.md) (`op:interactive.play`)
 - uses [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`)
+
+## Linked from
+
+- [Generate engine code from a task packet, then repair from structured failures](generate-engine-code-from-a-task-packet-then-repair-from-structured-failures.md) (`method:generate-engine-code-from-a-task-packet-then-repair-from-structured-failures`) alternative to this
+- [Close a visible change only after launching into its scene and reading a screenshot](launch-into-the-touched-scene-capture-and-read-the-screenshot.md) (`method:launch-into-the-touched-scene-capture-and-read-the-screenshot`) alternative to this

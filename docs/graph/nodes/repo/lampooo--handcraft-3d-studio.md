@@ -13,3 +13,7 @@ Skill extending papercraft with watercolour card, cut-paper lightbox and clay-fe
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [papercraft](xikhar--papercraft.md) (`repo:xikhar/papercraft`)
+
+## Linked from
+
+- [Build one handcraft miniature scene and reuse it across web, book, video and posters](../method/build-one-handcraft-miniature-scene-and-reuse-it-across-web-book-video-and-posters.md) (`method:build-one-handcraft-miniature-scene-and-reuse-it-across-web-book-video-and-posters`) part of this

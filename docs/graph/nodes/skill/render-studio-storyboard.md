@@ -8,5 +8,6 @@ Draw the studio film's boards - three 1K thumbnails per shot from the locked loo
 
 ## Linked from
 
+- [Bound a storyboard prompt by the assets you can build](../method/bound-a-storyboard-prompt-by-the-assets-you-can-build.md) (`method:bound-a-storyboard-prompt-by-the-assets-you-can-build`) alternative to this
 - [Generate a 3x3 contact sheet of shot types from one image](../method/generate-a-3x3-contact-sheet-of-shot-types-from-one-image.md) (`method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image`) alternative to this
 - [CINEMA DNA](../repo/dacnay816y62-hub--cinema-dna-21x9x3.md) (`repo:dacnay816y62-hub/cinema-dna-21x9x3`) alternative to this

@@ -12,3 +12,7 @@ Agent skill reading a website's brand, developing a visual concept and animating
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Direct a motion-graphics film from a brand-owned idea with measured timing](../method/brand-owned-idea-motion-film-with-measured-curves.md) (`method:brand-owned-idea-motion-film-with-measured-curves`) part of this

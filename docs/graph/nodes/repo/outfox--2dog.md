@@ -13,3 +13,8 @@ Loads Godot as a library inside .NET applications, including running a real engi
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [godot](../tool/godot.md) (`tool:godot`)
+
+## Linked from
+
+- [Install a live-engine REPL guide where coding agents read](../method/install-a-live-engine-repl-guide-where-coding-agents-read.md) (`method:install-a-live-engine-repl-guide-where-coding-agents-read`) part of this
+- [Real Godot engine inside .NET test fixtures](../verifier/real-godot-engine-in-dotnet-test-fixtures.md) (`verifier:real-godot-engine-in-dotnet-test-fixtures`) part of this

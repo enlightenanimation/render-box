@@ -12,3 +12,11 @@ InvokeAI: unified canvas with inpaint, outpaint and node workflows for image gen
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Compile box regions into a layout prompt](../method/compile-box-regions-into-a-layout-prompt.md) (`method:compile-box-regions-into-a-layout-prompt`) part of this
+- [Expand short requests with the model family's own enhancer prompt](../method/expand-short-requests-with-the-model-family-enhancer-prompt.md) (`method:expand-short-requests-with-the-model-family-enhancer-prompt`) part of this
+- [Generate prompt variants from a wildcard grammar](../method/generate-prompt-variants-from-a-wildcard-grammar.md) (`method:generate-prompt-variants-from-a-wildcard-grammar`) part of this
+- [Label each reference by modality in a ref2va prompt](../method/label-each-reference-by-modality-in-a-ref2va-prompt.md) (`method:label-each-reference-by-modality-in-a-ref2va-prompt`) part of this
+- [Regional prompting by masked cross-attention](../method/regional-prompting-by-masked-cross-attention.md) (`method:regional-prompting-by-masked-cross-attention`) part of this

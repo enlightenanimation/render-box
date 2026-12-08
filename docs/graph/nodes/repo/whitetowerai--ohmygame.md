@@ -12,3 +12,7 @@ Open AI game studio for solo developers: an agent designs, generates images, vid
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Author a branching playable as nodes that emit declared signals over shared state](../method/author-a-branching-playable-as-signal-emitting-nodes-over-shared-state.md) (`method:author-a-branching-playable-as-signal-emitting-nodes-over-shared-state`) part of this

@@ -12,3 +12,7 @@ Open YAML-driven fine-tuning framework (LoRA, QLoRA, FSDP2, expert parallel for 
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Fine-tune a model from one YAML config and inspect its label masks](../method/fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks.md) (`method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks`) part of this

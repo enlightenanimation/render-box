@@ -11,3 +11,7 @@ Black Forest Labs open 5.6B image transformer for text-to-image and editing with
 ## Links
 
 - part of [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`)
+
+## Linked from
+
+- [Expand short requests with the model family's own enhancer prompt](../method/expand-short-requests-with-the-model-family-enhancer-prompt.md) (`method:expand-short-requests-with-the-model-family-enhancer-prompt`) uses this

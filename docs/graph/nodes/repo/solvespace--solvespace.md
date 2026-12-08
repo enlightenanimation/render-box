@@ -12,3 +12,7 @@ Parametric 2D/3D constraint-based CAD with a geometric constraint solver.
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [SolveSpace golden-file CAD regression](../verifier/solvespace-golden-render-regression.md) (`verifier:solvespace-golden-render-regression`) part of this

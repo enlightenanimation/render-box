@@ -11,3 +11,7 @@ First/last-frame LoRA for MiniMax H3: the same photo as both keyframes yields a 
 ## Links
 
 - alternative to [sprite-turntable](../repo/arekejoker--sprite-turntable.md) (`repo:arekejoker/sprite-turntable`): video-model orbit versus frame-set turntable
+
+## Linked from
+
+- [Build a 360-degree sprite turntable from one front view](../method/build-a-360-sprite-turntable-from-one-front-view.md) (`method:build-a-360-sprite-turntable-from-one-front-view`) uses this

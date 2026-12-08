@@ -12,3 +12,7 @@ Source repository · `repo:jackdamnielzz/asset-forge`
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Command-first asset engine with a headless browser renderer](../method/command-first-asset-engine-with-a-headless-browser-renderer.md) (`method:command-first-asset-engine-with-a-headless-browser-renderer`) part of this

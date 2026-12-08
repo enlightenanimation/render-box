@@ -9,3 +9,4 @@ Tool or engine · `tool:lottie-web`
 ## Linked from
 
 - [lottie-web](../repo/airbnb--lottie-web.md) (`repo:airbnb/lottie-web`) part of this
+- [Lottie frame-sheet pixelmatch regression](../verifier/lottie-frame-sheet-pixelmatch-regression.md) (`verifier:lottie-frame-sheet-pixelmatch-regression`) uses this

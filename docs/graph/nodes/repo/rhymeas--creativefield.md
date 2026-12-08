@@ -11,3 +11,7 @@ Local ComfyUI studio exposing image, video and 3D workflows behind simple panels
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Validate ComfyUI API graphs on CPU without executing them](../verifier/validate-comfyui-api-graphs-without-execution.md) (`verifier:validate-comfyui-api-graphs-without-execution`) part of this

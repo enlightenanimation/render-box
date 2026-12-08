@@ -12,3 +12,7 @@ Caire: Go seam-carving content-aware resize with face protection and masks
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Resize an image by content-aware seam carving](../method/resize-an-image-by-content-aware-seam-carving.md) (`method:resize-an-image-by-content-aware-seam-carving`) part of this

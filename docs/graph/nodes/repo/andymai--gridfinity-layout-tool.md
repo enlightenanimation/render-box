@@ -13,3 +13,10 @@ Plans Gridfinity drawer layouts and exports printable bins and baseplates (param
 
 - requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
 - uses [STL](../format/stl.md) (`format:stl`)
+
+## Linked from
+
+- [Gate agent commits with blocking pre-tool hooks](../method/gate-agent-commits-with-blocking-pre-tool-hooks.md) (`method:gate-agent-commits-with-blocking-pre-tool-hooks`) part of this
+- [Investigate a bug layer by layer with parallel subagents](../method/investigate-a-bug-layer-by-layer-with-parallel-subagents.md) (`method:investigate-a-bug-layer-by-layer-with-parallel-subagents`) part of this
+- [Plan a Gridfinity drawer organizer through MCP tools](../method/plan-a-gridfinity-drawer-organizer-through-mcp-tools.md) (`method:plan-a-gridfinity-drawer-organizer-through-mcp-tools`) part of this
+- [Printable bin geometry scenario and export checks](../verifier/printable-bin-geometry-scenario-and-export-checks.md) (`verifier:printable-bin-geometry-scenario-and-export-checks`) part of this

@@ -45,5 +45,7 @@ post:2129523752644100415; project:blender-skills-local-h3-study
 
 ## Linked from
 
+- [Generate a hard-surface reference kit: turnaround first, then edited detail sheets](generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets.md) (`method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`) alternative to this
+- [Generate reference anchors: character sheet, empty scene plate, white prop still](generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still.md) (`method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still`) uses this
 - [FLUX.2 klein 4B sprite-sheet LoRA](../model/fal--flux-2-klein-4b-spritesheet-lora.md) (`model:fal/flux-2-klein-4b-spritesheet-lora`) implements this
 - [Blender skills plus local H3 study](../project/blender-skills-local-h3-study.md) (`project:blender-skills-local-h3-study`) implements this

@@ -7,3 +7,7 @@ Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, 
 - Status: offered
 - State: files
 - Also called: media.concat
+
+## Linked from
+
+- [Stitch stills, dialogue, music and video into one sequence](../method/stitch-stills-dialogue-music-and-video-into-one-sequence.md) (`method:stitch-stills-dialogue-music-and-video-into-one-sequence`) alternative to this

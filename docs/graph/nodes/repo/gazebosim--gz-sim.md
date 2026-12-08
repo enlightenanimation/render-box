@@ -13,3 +13,9 @@ Open robotics simulator with several physics engines and noisy sensor models (ca
 
 - alternative to [physics.run](../op/physics.run.md) (`op:physics.run`): robot and sensor simulation versus MuJoCo stepping
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [SDFormat (Simulation Description Format)](../format/sdformat.md) (`format:sdformat`) uses this
+- [Generate procedural SDFormat model datasets with Blender Geometry Nodes](../method/generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes.md) (`method:generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes`) part of this
+- [Gazebo headless step-and-assert integration test](../verifier/gz-sim-headless-step-and-assert-integration-test.md) (`verifier:gz-sim-headless-step-and-assert-integration-test`) part of this

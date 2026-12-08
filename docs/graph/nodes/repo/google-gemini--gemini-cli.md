@@ -15,4 +15,6 @@ Google's open terminal agent for Gemini models.
 
 ## Linked from
 
+- [Fix, evaluate, revise loop from a workable bug spec](../method/fix-evaluate-revise-loop-from-a-workable-bug-spec.md) (`method:fix-evaluate-revise-loop-from-a-workable-bug-spec`) part of this
 - [Jules extension for Gemini CLI](gemini-cli-extensions--jules.md) (`repo:gemini-cli-extensions/jules`) part of this
+- [Behavioural agent evals with usually-passes and always-passes policies](../verifier/behavioral-agent-evals-with-usually-and-always-pass-policies.md) (`verifier:behavioral-agent-evals-with-usually-and-always-pass-policies`) part of this

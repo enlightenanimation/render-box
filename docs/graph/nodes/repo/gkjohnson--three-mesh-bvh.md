@@ -11,3 +11,8 @@ A BVH implementation to speed up raycasting and enable spatial queries against t
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Accelerate raycasts and shape queries with a mesh BVH](../method/accelerate-raycasts-and-shapecasts-with-a-mesh-bvh.md) (`method:accelerate-raycasts-and-shapecasts-with-a-mesh-bvh`) part of this
+- [Generate a signed distance field from a mesh with a BVH](../method/generate-a-signed-distance-field-from-a-mesh-with-a-bvh.md) (`method:generate-a-signed-distance-field-from-a-mesh-with-a-bvh`) part of this

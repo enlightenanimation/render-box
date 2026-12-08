@@ -2,12 +2,12 @@
 
 Source repository · `repo:pelicanmapping/rocky`
 
-C++ SDK rendering maps and globes from GeoTIFF, OSM and other geodata in many projections.
+C++17 geospatial globe renderer on VulkanSceneGraph; design notes cover vector overlays on terrain, picking and a city benchmark, with a raster fallback that warns instead of silently switching.
 
-- Source: MIT
+- Source: https://github.com/pelicanmapping/rocky
 - Pinned at: 9693ca29d0ef8014cf1fb732d10ef140464e66ff
 - Licence: MIT
-- Also called: rocky globe
+- Also called: rocky globe, vsg geospatial
 
 ## Links
 

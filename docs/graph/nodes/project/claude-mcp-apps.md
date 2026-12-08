@@ -10,4 +10,8 @@ Claude support for the MCP Apps extension: app tools and embedded sites run insi
 
 ## Links
 
-- implements [MCP Apps extension](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`)
+- implements [MCP Apps SDK (ext-apps)](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`)
+
+## Linked from
+
+- [Serve an interactive view from an MCP tool as a UI resource](../method/serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource.md) (`method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`) cites this

@@ -12,3 +12,7 @@ Open Sora Plan 1.3 open video generation release
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Refine short video prompts into structured captions](../method/refine-short-video-prompts-into-structured-captions.md) (`method:refine-short-video-prompts-into-structured-captions`) part of this

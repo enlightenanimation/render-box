@@ -16,8 +16,18 @@ React framework that renders video from components frame by frame; agent skills 
 
 ## Linked from
 
+- [Choose one map technique per map animation shot](../method/choose-one-map-technique-per-map-animation-shot.md) (`method:choose-one-map-technique-per-map-animation-shot`) part of this
+- [Cut out a subject with an image model, then clean the alpha edge](../method/cut-out-a-subject-with-an-image-model-then-clean-the-alpha-edge.md) (`method:cut-out-a-subject-with-an-image-model-then-clean-the-alpha-edge`) part of this
+- [Dogfood an editor by finishing a real video each loop](../method/dogfood-an-editor-by-finishing-a-real-video-each-loop.md) (`method:dogfood-an-editor-by-finishing-a-real-video-each-loop`) part of this
+- [Fix the first wrong decision, not the symptom](../method/fix-the-first-wrong-decision-not-the-symptom.md) (`method:fix-the-first-wrong-decision-not-the-symptom`) part of this
+- [Prompt to motion graphics with a code example library](../method/prompt-to-motion-graphics-with-a-code-example-library.md) (`method:prompt-to-motion-graphics-with-a-code-example-library`) part of this
+- [Record a product demo and import it as an editable composition](../method/record-a-product-demo-and-import-it-as-an-editable-composition.md) (`method:record-a-product-demo-and-import-it-as-an-editable-composition`) part of this
+- [Render a transparent ProRes master, then derive browser alpha videos](../method/render-a-transparent-prores-master-then-derive-browser-alpha-videos.md) (`method:render-a-transparent-prores-master-then-derive-browser-alpha-videos`) part of this
+- [Test a feature at the widest stable boundary](../method/test-a-feature-at-the-widest-stable-boundary.md) (`method:test-a-feature-at-the-widest-stable-boundary`) part of this
 - [Remotion prompts gallery](../project/remotion-prompts.md) (`project:remotion-prompts`) part of this
 - [papercut-explainer](0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`) uses this
 - [huashu-art-motion](alchaincyf--huashu-art-motion.md) (`repo:alchaincyf/huashu-art-motion`) uses this
 - [claude-animated-shorts](mromidev--claude-animated-shorts.md) (`repo:mromidev/claude-animated-shorts`) uses this
-- [Remotion skills](remotion-dev--skills.md) (`repo:remotion-dev/skills`) uses this
+- [Remotion agent skills](remotion-dev--skills.md) (`repo:remotion-dev/skills`) uses this
+- [Remotion render-determinism lint rules](../verifier/remotion-render-determinism-lint-rules.md) (`verifier:remotion-render-determinism-lint-rules`) part of this
+- [Remotion web-renderer cross-browser fixture snapshots](../verifier/remotion-web-renderer-cross-browser-fixture-snapshots.md) (`verifier:remotion-web-renderer-cross-browser-fixture-snapshots`) part of this

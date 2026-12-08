@@ -10,6 +10,7 @@ Adds one directional light to a clip from depth it estimates (Depth Anything V2 
 
 ## Linked from
 
+- [Relight and HDR-match an insert before compositing on a plate](../method/relight-and-hdr-match-an-insert-before-compositing-on-a-plate.md) (`method:relight-and-hdr-match-an-insert-before-compositing-on-a-plate`) alternative to this
 - [relighting-kontext-dev-lora-v3](../model/kontext-community--relighting-kontext-dev-lora-v3.md) (`model:kontext-community/relighting-kontext-dev-lora-v3`) alternative to this
 - [IC-Light](../model/lllyasviel--ic-light.md) (`model:lllyasviel/ic-light`) alternative to this
 - [LTX 2.5 Compositing](../model/ltx-2-5-compositing.md) (`model:ltx-2-5-compositing`) alternative to this

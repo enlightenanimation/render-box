@@ -14,3 +14,10 @@ Open contact solver for shells, solids, rods, rigid bodies and sand on GPU or CP
 - alternative to [physics.run](../op/physics.run.md) (`op:physics.run`): penetration-free contact solver for cloth, solids and sand
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Script a contact simulation with the ppf Python frontend](../method/script-a-contact-simulation-with-the-ppf-python-frontend.md) (`method:script-a-contact-simulation-with-the-ppf-python-frontend`) part of this
+- [Serve workflow prompt templates over MCP](../method/serve-workflow-prompt-templates-over-mcp.md) (`method:serve-workflow-prompt-templates-over-mcp`) part of this
+- [Derive MCP prompt coverage from prompts/list](../verifier/derive-mcp-prompt-coverage-from-prompts-list.md) (`verifier:derive-mcp-prompt-coverage-from-prompts-list`) part of this
+- [Reject initially intersecting contact scenes](../verifier/reject-initially-intersecting-contact-scenes.md) (`verifier:reject-initially-intersecting-contact-scenes`) part of this

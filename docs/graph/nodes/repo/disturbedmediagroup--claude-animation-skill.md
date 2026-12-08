@@ -13,3 +13,7 @@ Claude skill for Blender animation.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Direct a Blender camera move from a hero frame with sensor-first lens math](../method/direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math.md) (`method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`) part of this

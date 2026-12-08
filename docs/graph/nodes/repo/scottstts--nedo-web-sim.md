@@ -14,3 +14,7 @@ npm package (nedo-web-sim) wrapping the NeDO neural deformation solver as a rend
 - implements [NeDO: Neural Deformable Optimizer](../paper/nedo.md) (`paper:nedo`)
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Ship a ported physics library only with measured parity and contact checks](../method/no-claim-without-measured-parity-for-a-physics-port.md) (`method:no-claim-without-measured-parity-for-a-physics-port`) part of this

@@ -12,3 +12,7 @@ Working 3D browser simulation of Leibniz's stepped reckoner, one crank turn at a
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Run named acceptance checks on an exported GLB mechanism](../method/run-named-acceptance-checks-on-an-exported-glb-mechanism.md) (`method:run-named-acceptance-checks-on-an-exported-glb-mechanism`) part of this

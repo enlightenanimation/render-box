@@ -13,3 +13,7 @@ Browser tool building Gaussian splat scenes from signed distance field code, cov
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+
+## Linked from
+
+- [Author an SDF splat scene from a prompt and judge its screenshot](../method/author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot.md) (`method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot`) part of this

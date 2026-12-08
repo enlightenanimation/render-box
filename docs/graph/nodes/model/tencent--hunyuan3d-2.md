@@ -6,3 +6,7 @@ Tencent image-to-3D model with a multi-view variant; one of the models compared 
 
 - Source: https://github.com/Tencent-Hunyuan/Hunyuan3D-2
 - Also called: hunyuan3d 2, hunyuan3d 2mv
+
+## Linked from
+
+- [Turn one image into a GLB with a ComfyUI Hunyuan3D graph](../method/turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph.md) (`method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`) uses this

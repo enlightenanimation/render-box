@@ -12,3 +12,13 @@ list of open AI short-drama pipelines: script to character, scene, storyboard, f
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Admit production assets only when continuity needs them](../method/admit-production-assets-only-when-continuity-needs-them.md) (`method:admit-production-assets-only-when-continuity-needs-them`) part of this
+- [Freeze one creative direction at one alignment checkpoint](../method/freeze-one-creative-direction-at-one-alignment-checkpoint.md) (`method:freeze-one-creative-direction-at-one-alignment-checkpoint`) part of this
+- [Pack generation segments from the whole film timeline](../method/pack-generation-segments-from-the-whole-film-timeline.md) (`method:pack-generation-segments-from-the-whole-film-timeline`) part of this
+- [Pick the script form from the need type](../method/pick-the-script-form-from-the-need-type.md) (`method:pick-the-script-form-from-the-need-type`) part of this
+- [Plan music cues from a transcript timeline](../method/plan-music-cues-from-a-transcript-timeline.md) (`method:plan-music-cues-from-a-transcript-timeline`) part of this
+- [Route each specialist result through one skill and one output schema](../method/route-each-specialist-result-through-one-skill-and-one-output-schema.md) (`method:route-each-specialist-result-through-one-skill-and-one-output-schema`) part of this
+- [Separate source facts, inferences and invented design](../method/separate-source-facts-inferences-and-invented-design.md) (`method:separate-source-facts-inferences-and-invented-design`) part of this

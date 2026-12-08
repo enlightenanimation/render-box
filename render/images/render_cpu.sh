@@ -1851,7 +1851,7 @@ CASES = [
                        "face": "puppet_face.json"},
      ["puppet_rig.json", "puppet.curves.jsonl", "step.bvh", "puppet_face.json", "p_torso.png", "p_arm.png",
       "p_head.png", "p_mouth.png", "p_mouth_open.png"], ["puppet.mp4", "motion.json", "report.json"]),
-    # blender.check reads the same figure's facts without rendering: meshes counted and closed-checked, and no camera.
+    # blender.check reads the same figure's facts without rendering: meshes counted and closed-checked, and its camera.
     ("blender.check", {"blend": "smoke.blend"}, ["smoke.blend"], ["facts.json", "metrics.json"]),
     # cad.build: the plate built, measured, exported and drawn on Mesa's EGL device, judged against its own spec (every
     # check passes, read back below); model.preview draws the STEP it wrote (copied into the shared fixtures). amd64
@@ -1983,15 +1983,17 @@ def main():
                     or "motion" not in (facts.get("drivers") or {}).get("arm", []):
                 missing.append(f"puppet: {report[-1]['puppet']}, not 10 frames with the mouth and arm driven")
         if op == "blender.check" and done.returncode == 0 and not missing:
-            # The facts are read back: the figure's meshes are listed and checked, and a figure file has no camera,
-            # so active_camera fails (a blocker in metrics.json; the call still exits 0).
+            # The facts are read back: the figure's meshes are listed and checked, and active_camera fails exactly
+            # when the facts name no camera (a blocker in metrics.json; the call still exits 0). human.build starts
+            # from Blender's factory scene, whose camera it keeps (8 Dec 2026: the first bake to reach this case).
             facts = json.loads((work / "out" / "facts.json").read_text())
             metrics = json.loads((work / "out" / "metrics.json").read_text())
             meshes = facts.get("meshes") or []
             report[-1]["check"] = {"meshes": len(meshes), "checked": sum(1 for m in meshes if m.get("checked")),
-                                   "blockers": metrics.get("blockers_failed"), "collect_s": facts.get("collect_s")}
-            if not meshes or not any(m.get("checked") for m in meshes) or "active_camera" not in metrics.get(
-                    "blockers_failed", []) or metrics.get("schema") != "studio.report.v1":
+                                   "camera": facts.get("camera"), "blockers": metrics.get("blockers_failed"),
+                                   "collect_s": facts.get("collect_s")}
+            if not meshes or not any(m.get("checked") for m in meshes) or ("active_camera" in metrics.get(
+                    "blockers_failed", [])) == bool(facts.get("camera")) or metrics.get("schema") != "studio.report.v1":
                 missing.append(f"check: {report[-1]['check']}")
         if op == "cad.build" and done.returncode == 0 and not missing:
             # The part is read back: one valid, watertight solid within its spec, and a preview F3D drew offscreen.

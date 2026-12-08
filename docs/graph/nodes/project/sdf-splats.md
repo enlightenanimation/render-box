@@ -11,3 +11,7 @@ Web demo hybrid that combines explicit Gaussian splats for detail with an implic
 ## Links
 
 - uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+
+## Linked from
+
+- [Author an SDF splat scene from a prompt and judge its screenshot](../method/author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot.md) (`method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot`) uses this

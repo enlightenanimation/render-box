@@ -12,3 +12,7 @@ agent skill packaging a gongbi animation style: story to script, characters, ass
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Write a style-locked, timecoded video shot prompt with sound layers](../method/write-a-style-locked-timecoded-video-shot-prompt-with-sound-layers.md) (`method:write-a-style-locked-timecoded-video-shot-prompt-with-sound-layers`) part of this

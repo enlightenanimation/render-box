@@ -12,3 +12,7 @@ Draw floor plans in the browser with snapping and walk them in 3D.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Author a floor plan file from a description for a web editor](../method/author-a-floor-plan-file-from-a-description-for-a-web-editor.md) (`method:author-a-floor-plan-file-from-a-description-for-a-web-editor`) part of this

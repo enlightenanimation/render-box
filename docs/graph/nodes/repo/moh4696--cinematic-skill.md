@@ -14,3 +14,7 @@ Agent skill turning a documentary request into a narrated film: script, narratio
 - implements [Record each archival photo's licence when sourcing](../method/source-archival-photos-with-recorded-licences.md) (`method:source-archival-photos-with-recorded-licences`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Skia](../tool/skia.md) (`tool:skia`)
+
+## Linked from
+
+- [Film a narrated story as one camera move over one designed board](../method/one-camera-over-one-board-word-timed-film.md) (`method:one-camera-over-one-board-word-timed-film`) part of this

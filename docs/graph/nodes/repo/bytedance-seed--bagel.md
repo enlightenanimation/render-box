@@ -16,3 +16,5 @@ ByteDance 7B mixture-of-transformers model that understands and generates images
 ## Linked from
 
 - [MMaDA](gen-verse--mmada.md) (`repo:gen-verse/mmada`) alternative to this
+- [KRIS-Bench knowledge edit judge](../verifier/kris-bench-knowledge-edit-judge.md) (`verifier:kris-bench-knowledge-edit-judge`) part of this
+- [VIEScore instruction-edit judge](../verifier/viescore-instruction-edit-judge.md) (`verifier:viescore-instruction-edit-judge`) part of this

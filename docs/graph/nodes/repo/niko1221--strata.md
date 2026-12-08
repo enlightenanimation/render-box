@@ -17,3 +17,6 @@ Local inference engine for large MoE models: hot experts on GPU, full expert set
 ## Linked from
 
 - [Identity check before shipping a speed change](../method/identity-check-gate-for-speed-changes.md) (`method:identity-check-gate-for-speed-changes`) part of this
+- [Disposable agent coding-ticket bench](../verifier/disposable-agent-coding-ticket-bench.md) (`verifier:disposable-agent-coding-ticket-bench`) part of this
+- [Launch-config golden snapshot per machine class](../verifier/launch-config-golden-snapshot-per-machine-class.md) (`verifier:launch-config-golden-snapshot-per-machine-class`) part of this
+- [C1 structured-output bench with greedy identity](../verifier/speculative-decoding-greedy-identity-and-structured-output-bench.md) (`verifier:speculative-decoding-greedy-identity-and-structured-output-bench`) part of this

@@ -13,3 +13,7 @@ Source repository · `repo:kubai087/kubai-icons`
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [SVG](../format/svg.md) (`format:svg`)
+
+## Linked from
+
+- [Design an icon set from one reference icon and object actions](../method/design-an-icon-set-from-one-reference-icon-and-object-actions.md) (`method:design-an-icon-set-from-one-reference-icon-and-object-actions`) part of this

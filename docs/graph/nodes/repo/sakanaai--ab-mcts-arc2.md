@@ -13,3 +13,7 @@ Sakana's experiment code applying multi-LLM AB-MCTS to ARC-AGI-2.
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [TreeQuest](sakanaai--treequest.md) (`repo:sakanaai/treequest`)
+
+## Linked from
+
+- [Solve grid tasks by writing transform code with per-example feedback](../method/solve-grid-tasks-by-writing-transform-code-with-per-example-feedback.md) (`method:solve-grid-tasks-by-writing-transform-code-with-per-example-feedback`) part of this

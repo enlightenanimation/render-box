@@ -47,7 +47,7 @@ Licence · `licence:gpl-3.0`
 - [Voxel Builder](../repo/nimadez--voxel-builder.md) (`repo:nimadez/voxel-builder`) requires this
 - [Sverchok](../repo/nortikin--sverchok.md) (`repo:nortikin/sverchok`) requires this
 - [ComfyUI Omnichar](../repo/omnichar--comfyui-omnichar.md) (`repo:omnichar/comfyui-omnichar`) requires this
-- [OmniChar](../repo/omnichar--omnichar.md) (`repo:omnichar/omnichar`) requires this
+- [Omnichar Studio](../repo/omnichar--omnichar.md) (`repo:omnichar/omnichar`) requires this
 - [ORIPA](../repo/oripa--oripa.md) (`repo:oripa/oripa`) requires this
 - [Gridvana](../repo/osdodo--gridvana.md) (`repo:osdodo/gridvana`) requires this
 - [Palmier Pro](../repo/palmier-io--palmier-pro.md) (`repo:palmier-io/palmier-pro`) requires this

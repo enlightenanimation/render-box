@@ -17,5 +17,6 @@ Single-file C++20/CUDA MiniMax H3 inference engine with no Python, INT4 and NVFP
 
 ## Linked from
 
+- [Calibrate quantization with a diverse prompt set](../method/calibrate-quantization-with-a-diverse-prompt-set.md) (`method:calibrate-quantization-with-a-diverse-prompt-set`) part of this
 - [MiniMax-H3-INT4](../model/sfumato-ai--minimax-h3-int4.md) (`model:sfumato-ai/minimax-h3-int4`) part of this
 - [MiniMax-H3-NVFP4](../model/sfumato-ai--minimax-h3-nvfp4.md) (`model:sfumato-ai/minimax-h3-nvfp4`) part of this

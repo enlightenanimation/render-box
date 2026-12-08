@@ -12,3 +12,8 @@ Generates Minecraft worlds from OpenStreetMap and elevation data.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Arnis golden world-generation tests](../verifier/arnis-golden-world-generation-tests.md) (`verifier:arnis-golden-world-generation-tests`) part of this
+- [Arnis golden world-generation tests](../verifier/arnis-golden-world-generation-tests.md) (`verifier:arnis-golden-world-generation-tests`) verifies this

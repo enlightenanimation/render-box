@@ -1,0 +1,49 @@
+# Pick an animation style from an indexed prompt library
+
+Method · `method:pick-an-animation-style-from-an-indexed-prompt-library`
+
+Search a small index of style prompts by tag, load only the chosen prompt and its reference still, fill its placeholders, and build the animation as a seeded function of time, then check first, middle and last frames.
+
+- Source: https://github.com/xiaoyecodes/code-animation-prompts/blob/main/skills/code-animation-prompts/SKILL.md
+- Also called: code animation prompts, motion style picker, style library
+
+## When to use
+
+A code animation or HTML motion piece needs a definite visual style chosen from many.
+
+## Decide
+
+Give the user two or three matches when only a mood is given; split roles between main style, motion and layout instead of stacking every constraint.
+
+## Inputs
+
+Content, duration, aspect, frame rate, a style id or mood words.
+
+## Method
+
+Query the index, never load the whole library. Read the selected prompt and still; state when a style has no still. Fill placeholders and keep the style-defining features. Drive every frame from t in seconds with a fixed random seed; centralise copy, colour and timing.
+
+## Expected artifact
+
+An editable HTML/Canvas/SVG or Three.js project and, if asked, an MP4.
+
+## Check
+
+Render the same t twice for identical frames, different t for motion; inspect first, middle, last frames and transitions for overflow, black frames and missing images; check MP4 size, length, fps and audio.
+
+## Failure clue
+
+Inconsistent export: animation tied to wall clock or unseeded randomness; claimed video delivered as HTML only.
+
+## Provenance
+
+https://github.com/xiaoyecodes/code-animation-prompts/blob/main/skills/code-animation-prompts/SKILL.md
+
+## Links
+
+- alternative to [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`): adds a 341-style prompt library and selection rules on top of the same time-function capture
+- part of [code-animation-prompts](../repo/xiaoyecodes--code-animation-prompts.md) (`repo:xiaoyecodes/code-animation-prompts`)
+
+## Linked from
+
+- [Direct a ten-second code motion film from a style signature prompt](direct-a-ten-second-code-motion-film-from-a-style-signature-prompt.md) (`method:direct-a-ten-second-code-motion-film-from-a-style-signature-prompt`) alternative to this

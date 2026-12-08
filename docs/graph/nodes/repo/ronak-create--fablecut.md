@@ -13,3 +13,8 @@ Browser video editor whose timeline is a JSON document (clips, tracks, effects, 
 
 - alternative to [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`): JSON timeline with live browser UI
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Edit video by patching a project file with live preview](../method/edit-video-by-patching-a-project-file-with-live-preview.md) (`method:edit-video-by-patching-a-project-file-with-live-preview`) part of this
+- [Remake a reference edit from its measured blueprint](../method/remake-a-reference-edit-from-its-measured-blueprint.md) (`method:remake-a-reference-edit-from-its-measured-blueprint`) part of this

@@ -13,3 +13,7 @@ Rust XPBD 2D and 3D physics engine integrated with Bevy ECS; rigid bodies, conti
 
 - alternative to [rapier3d-compat](../tool/rapier3d-compat.md) (`tool:rapier3d-compat`): Rust physics inside Bevy ECS rather than a standalone world
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Native and WebAssembly determinism check](../verifier/native-and-wasm-determinism-check.md) (`verifier:native-and-wasm-determinism-check`) part of this

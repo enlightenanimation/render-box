@@ -7,3 +7,7 @@ Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) 
 - Status: offered
 - State: files
 - Also called: video.segment
+
+## Linked from
+
+- [Track mattes from VLM-named objects with SAM3](../method/track-mattes-from-vlm-named-objects-with-sam3.md) (`method:track-mattes-from-vlm-named-objects-with-sam3`) alternative to this

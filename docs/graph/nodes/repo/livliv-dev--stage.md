@@ -13,3 +13,7 @@ Open AI VTuber stage for up to 30 characters (Live2D, VRM, PNGTuber) with long-t
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [LivLiv Player](livliv-dev--player.md) (`repo:livliv-dev/player`)
+
+## Linked from
+
+- [Compose multi-character turn prompts from persona cards](../method/compose-multi-character-turn-prompts-from-persona-cards.md) (`method:compose-multi-character-turn-prompts-from-persona-cards`) part of this

@@ -12,3 +12,12 @@ C/C++ local inference engine for GGUF language, vision and audio models with an 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [One scripted UI flow for demo video, e2e check and docs media](../method/one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media.md) (`method:one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media`) part of this
+- [Slice a large model by range requests for tests](../method/slice-a-large-model-by-range-requests-for-tests.md) (`method:slice-a-large-model-by-range-requests-for-tests`) part of this
+- [Backend op parity against CPU reference](../verifier/backend-op-parity-against-cpu-reference.md) (`verifier:backend-op-parity-against-cpu-reference`) part of this
+- [Converted model logits match original](../verifier/converted-model-logits-match-original.md) (`verifier:converted-model-logits-match-original`) part of this
+- [Fused vs unfused graph NMSE and fusion-count baseline](../verifier/fused-vs-unfused-graph-nmse-and-fusion-count-baseline.md) (`verifier:fused-vs-unfused-graph-nmse-and-fusion-count-baseline`) part of this
+- [Multi-server dataset eval with regex or LLM grader](../verifier/llama-eval-multi-server-dataset-grader.md) (`verifier:llama-eval-multi-server-dataset-grader`) part of this

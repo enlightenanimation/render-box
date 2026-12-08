@@ -13,3 +13,7 @@ Source of the FreeCAD parametric modeller.
 
 - part of [FreeCAD](../tool/freecad.md) (`tool:freecad`)
 - requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`)
+
+## Linked from
+
+- [FreeCAD visual baselines and CAD import test models](../verifier/freecad-visual-baselines-and-cad-import-models.md) (`verifier:freecad-visual-baselines-and-cad-import-models`) part of this

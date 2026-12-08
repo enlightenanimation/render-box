@@ -12,3 +12,7 @@ Reads a KiCad board file in the browser and makes a 12-second launch film with s
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Compile a KiCad board into a release video](../method/compile-a-kicad-board-into-a-release-video.md) (`method:compile-a-kicad-board-into-a-release-video`) part of this

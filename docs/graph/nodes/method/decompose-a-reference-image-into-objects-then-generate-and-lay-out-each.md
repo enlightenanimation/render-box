@@ -43,3 +43,7 @@ post:1835014299263365560 (o1 + GPT-4V + Rodin Gen-1)
 - uses [OpenAI o1](../project/openai-o1.md) (`project:openai-o1`)
 - uses [Rodin Gen-1](../project/rodin-gen-1.md) (`project:rodin-gen-1`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Build a specified 3D scene ground-first, then place objects](build-a-specified-scene-ground-first-then-place-objects.md) (`method:build-a-specified-scene-ground-first-then-place-objects`) alternative to this

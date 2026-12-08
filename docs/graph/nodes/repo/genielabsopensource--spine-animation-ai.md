@@ -12,3 +12,7 @@ Claude skill that places body parts from reference art, builds a Spine bone hier
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Rig Spine skeleton JSON from separated part images](../method/rig-spine-skeleton-json-from-separated-part-images.md) (`method:rig-spine-skeleton-json-from-separated-part-images`) part of this

@@ -13,3 +13,9 @@ Open music generation foundation model producing full songs from text and lyrics
 
 - alternative to [music.render](../op/music.render.md) (`op:music.render`): generative song model versus MIDI-rendered score
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render a lyric music video from audio and LRC](../method/render-a-lyric-music-video-from-audio-and-lrc.md) (`method:render-a-lyric-music-video-from-audio-and-lrc`) part of this
+- [Transcribe a song to word-timed LRC](../method/transcribe-a-song-to-word-timed-lrc.md) (`method:transcribe-a-song-to-word-timed-lrc`) part of this
+- [Write caption, lyrics and parameters before generating a song](../method/write-caption-lyrics-and-parameters-before-generating-a-song.md) (`method:write-caption-lyrics-and-parameters-before-generating-a-song`) part of this

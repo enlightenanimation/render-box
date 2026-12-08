@@ -13,3 +13,7 @@ Claude Code skill: research a real machine from one line and build a working 3D 
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Simulate a machine as one HTML page with solver-driven parts](../method/simulate-a-machine-as-one-html-page-with-solver-driven-parts.md) (`method:simulate-a-machine-as-one-html-page-with-solver-driven-parts`) part of this

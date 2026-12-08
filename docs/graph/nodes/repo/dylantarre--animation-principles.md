@@ -12,3 +12,9 @@ Disney's twelve animation principles turned into 144 agent skills, sorted by use
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Apply the twelve animation principles to a context with concrete parameter ranges](../method/map-the-twelve-animation-principles-to-a-context-with-numeric-ranges.md) (`method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`) part of this
+- [Preserve volume in squash and stretch and scale it to velocity](../method/preserve-volume-in-squash-and-stretch-scaled-to-velocity.md) (`method:preserve-volume-in-squash-and-stretch-scaled-to-velocity`) part of this
+- [Vestibular motion-safety checklist](../verifier/vestibular-motion-safety-checklist.md) (`verifier:vestibular-motion-safety-checklist`) part of this

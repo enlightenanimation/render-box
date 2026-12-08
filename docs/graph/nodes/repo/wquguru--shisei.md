@@ -12,3 +12,7 @@ Source repository · `repo:wquguru/shisei`
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [QC generated images with contact sheets and focused sub-agent passes](../method/qc-generated-images-with-contact-sheets-and-focused-subagent-passes.md) (`method:qc-generated-images-with-contact-sheets-and-focused-subagent-passes`) part of this

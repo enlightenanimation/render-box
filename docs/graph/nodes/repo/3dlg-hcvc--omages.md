@@ -13,3 +13,7 @@ Code for Object Images: 64x64 image representation of UV-mapped 3D objects gener
 
 - implements [An Object is Worth 64x64 Pixels](../paper/arxiv--2408.03178.md) (`paper:arxiv:2408.03178`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Frechet PointNet distance for generated shapes](../verifier/frechet-pointnet-distance-for-generated-shapes.md) (`verifier:frechet-pointnet-distance-for-generated-shapes`) part of this

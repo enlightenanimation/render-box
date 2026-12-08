@@ -13,3 +13,8 @@ ComfyUI nodes around a .char file holding reference images, a locked description
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
 - uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+
+## Linked from
+
+- [Address character reference images in each model's own syntax](../method/address-reference-images-in-the-models-trained-syntax.md) (`method:address-reference-images-in-the-models-trained-syntax`) part of this
+- [Pack a character into one reference file and decode it per model](../method/pack-a-character-into-one-reference-file-for-image-and-video.md) (`method:pack-a-character-into-one-reference-file-for-image-and-video`) part of this

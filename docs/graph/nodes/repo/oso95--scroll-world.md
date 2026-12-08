@@ -12,3 +12,8 @@ SKILL.md agent skill that generates isometric diorama images and camera clips an
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a scroll-scrubbed fly-through from dive and connector clips](../method/build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips.md) (`method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`) part of this
+- [Build a scroll-conducted persistent three.js world](../method/build-threejs-scroll-worlds.md) (`method:build-threejs-scroll-worlds`) cites this

@@ -44,3 +44,7 @@ post:2128882545064624130 (prompt adapted from a 1.4M-view stapler Short; three.j
 - uses [faster-whisper](../repo/systran--faster-whisper.md) (`repo:systran/faster-whisper`)
 - uses [Kokoro](../tool/kokoro.md) (`tool:kokoro`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Make a short film from an open brief by looking after every step](make-a-short-film-by-looking-at-each-step.md) (`method:make-a-short-film-by-looking-at-each-step`) alternative to this

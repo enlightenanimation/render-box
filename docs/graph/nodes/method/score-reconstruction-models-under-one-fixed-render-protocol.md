@@ -41,3 +41,7 @@ repo:dreamers-laboratory/image-to-3d-pipeline; post:2129629443039932467
 ## Links
 
 - cites [image-to-3d-pipeline](../repo/dreamers-laboratory--image-to-3d-pipeline.md) (`repo:dreamers-laboratory/image-to-3d-pipeline`)
+
+## Linked from
+
+- [Compare agent harnesses and models in clean-room workspaces](compare-agent-harnesses-in-clean-room-workspaces.md) (`method:compare-agent-harnesses-in-clean-room-workspaces`) alternative to this

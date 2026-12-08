@@ -10,4 +10,5 @@ A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by
 
 ## Linked from
 
+- [Chain image references to keep generated characters and props on model](../method/chain-image-references-for-consistent-generated-characters-and-props.md) (`method:chain-image-references-for-consistent-generated-characters-and-props`) uses this
 - [Composite a moving vehicle interior from chroma-key window plates](../method/composite-a-moving-vehicle-interior-from-chroma-key-window-plates.md) (`method:composite-a-moving-vehicle-interior-from-chroma-key-window-plates`) uses this

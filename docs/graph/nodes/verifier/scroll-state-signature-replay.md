@@ -1,0 +1,12 @@
+# Scroll state signature replay
+
+Verifier · `verifier:scroll-state-signature-replay`
+
+Record the derived scene state at sampled scroll positions, then reach those positions by drag, keys, anchors, history and reload; every signature must match.
+
+- Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/horizontal-scroll-scenes/SKILL.md
+- Also called: scroll determinism test
+
+## Links
+
+- verifies [Drive horizontal scroll scenes from scroll position alone](../method/horizontal-scroll-scenes.md) (`method:horizontal-scroll-scenes`)

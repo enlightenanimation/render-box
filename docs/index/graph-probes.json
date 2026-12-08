@@ -113,7 +113,8 @@
   "name": "quick-model-preview",
   "brief": "Render a quick headless preview image of a STEP or USD file without starting Blender",
   "lookup": "viewer gltf usd step",
-  "node": "repo:f3d-app/f3d"
+  "node": "repo:f3d-app/f3d",
+  "known_miss": "the brief's 'without starting Blender' draws Blender pages: word ranking has no negation"
  },
  {
   "name": "eroded-terrain",

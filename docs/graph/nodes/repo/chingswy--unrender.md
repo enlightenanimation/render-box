@@ -16,4 +16,5 @@ Agent skill: from one photo write readable Blender Python that rebuilds the scen
 
 ## Linked from
 
+- [Generate an orthographic view sheet first, then each view alone at full resolution](../method/generate-an-orthographic-view-sheet-then-full-resolution-single-views.md) (`method:generate-an-orthographic-view-sheet-then-full-resolution-single-views`) part of this
 - [Rebuild a photo as readable Blender code](../method/rebuild-a-photo-as-readable-blender-code.md) (`method:rebuild-a-photo-as-readable-blender-code`) part of this

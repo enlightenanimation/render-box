@@ -13,3 +13,8 @@ Open ZBrush-style sculpting app for very high polygon counts with height-grid de
 
 - alternative to [ZBrush](../tool/zbrush.md) (`tool:zbrush`): open sculptor vs proprietary
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Benchmark an agent driving a sculpting app over MCP](../method/benchmark-an-agent-driving-a-sculpting-app-over-mcp.md) (`method:benchmark-an-agent-driving-a-sculpting-app-over-mcp`) part of this
+- [Turn one image into a GLB with a ComfyUI Hunyuan3D graph](../method/turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph.md) (`method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`) part of this

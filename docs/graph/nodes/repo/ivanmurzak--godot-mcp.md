@@ -13,3 +13,8 @@ MCP bridge letting agents read and edit Godot scenes, nodes, resources and scrip
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [godot](../tool/godot.md) (`tool:godot`)
+
+## Linked from
+
+- [Extend an engine MCP through query, mutate and schema modules, not new tools](../method/extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools.md) (`method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools`) part of this
+- [Replay every guide example live against the editor](../verifier/replay-every-guide-example-live-against-the-editor.md) (`verifier:replay-every-guide-example-live-against-the-editor`) part of this

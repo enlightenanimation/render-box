@@ -12,3 +12,8 @@ Pixel art as palette-index text grids an agent draws, inspects and revises via M
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render pixel art for model inspection at integer zoom with burned coordinates](../method/render-pixel-art-for-model-inspection-at-integer-zoom-with-burned-coordinates.md) (`method:render-pixel-art-for-model-inspection-at-integer-zoom-with-burned-coordinates`) part of this
+- [Pixel-art eight-direction character benchmark](../verifier/pixel-art-eight-direction-character-benchmark.md) (`verifier:pixel-art-eight-direction-character-benchmark`) part of this

@@ -12,3 +12,7 @@ Lightweight clay-blockout tool usable without installing Blender, for steering A
 ## Links
 
 - requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+
+## Linked from
+
+- [Turn a video prompt into 3D blocking by ask, infer, omit](../method/turn-a-video-prompt-into-3d-blocking-by-ask-infer-omit.md) (`method:turn-a-video-prompt-into-3d-blocking-by-ask-infer-omit`) part of this

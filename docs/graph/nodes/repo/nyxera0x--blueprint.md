@@ -16,4 +16,5 @@ Claude Code skill: sketch or plan to per-part Blender house that renders, compar
 
 ## Linked from
 
+- [Build a house from a plan as coded Blender parts and an assembly film](../method/build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film.md) (`method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film`) part of this
 - [Render stills, compare with references and correct per part](../method/render-stills-compare-with-references-and-correct-per-part.md) (`method:render-stills-compare-with-references-and-correct-per-part`) implements this

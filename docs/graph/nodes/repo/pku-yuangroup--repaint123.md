@@ -2,9 +2,9 @@
 
 Source repository · `repo:pku-yuangroup/repaint123`
 
-Image-to-3D in about two minutes: Gaussian splat geometry, then controllable Stable Diffusion repainting of mesh textures consistent with the reference; exports a mesh.
+Image-to-3D with Gaussian splatting coarse stage and progressive multi-view repainting refinement.
 
-- Source: https://github.com/PKU-YuanGroup/repaint123
+- Source: https://github.com/pku-yuangroup/repaint123
 - Pinned at: f4350aed1bcacc96bad4361c47a0d2bd6ff44030
 - Licence: MIT
 - Also called: image to 3d repaint, repaint123

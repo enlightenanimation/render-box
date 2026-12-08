@@ -13,3 +13,8 @@ ComfyUI node suite keeping one visual-novel character consistent across sprites,
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+
+## Linked from
+
+- [Build a visual-novel character set in staged ComfyUI workflows](../method/build-a-visual-novel-character-set-in-staged-comfyui-workflows.md) (`method:build-a-visual-novel-character-set-in-staged-comfyui-workflows`) part of this
+- [Rewrite an image request in ordered committed steps](../method/rewrite-an-image-request-in-ordered-committed-steps.md) (`method:rewrite-an-image-request-in-ordered-committed-steps`) part of this

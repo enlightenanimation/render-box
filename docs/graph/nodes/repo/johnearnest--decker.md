@@ -13,3 +13,7 @@ Multimedia sketchpad for scripted interactive documents shared as one HTML file.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [HTML](../format/html.md) (`format:html`)
+
+## Linked from
+
+- [Decker deck](../format/decker-deck.md) (`format:decker-deck`) part of this

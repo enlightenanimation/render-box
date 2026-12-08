@@ -13,3 +13,7 @@ Tool to build trees and rocks (branch editing, image-to-plant, procedural bark, 
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+
+## Linked from
+
+- [Export generated plants with growth animation by default](../method/export-generated-plants-with-growth-animation-by-default.md) (`method:export-generated-plants-with-growth-animation-by-default`) part of this

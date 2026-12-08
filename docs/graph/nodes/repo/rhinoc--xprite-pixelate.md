@@ -17,3 +17,4 @@ TypeScript and WebAssembly package that finds the native pixel grid in AI-made p
 ## Linked from
 
 - [Recover the native grid of generated pixel art](../method/recover-the-native-grid-of-generated-pixel-art.md) (`method:recover-the-native-grid-of-generated-pixel-art`) cites this
+- [Pixel-art grid recovery benchmark (xbench)](../verifier/pixel-art-grid-recovery-benchmark.md) (`verifier:pixel-art-grid-recovery-benchmark`) part of this

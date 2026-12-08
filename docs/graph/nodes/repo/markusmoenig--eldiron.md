@@ -12,3 +12,8 @@ Eldiron: retro RPG creator with engine, procedural art and PBR material tools
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Eldiron materialz .material text](../format/materialz-material.md) (`format:materialz-material`) part of this
+- [Write procedural materials as row-and-tile text recipes](../method/write-procedural-materials-as-row-and-tile-text-recipes.md) (`method:write-procedural-materials-as-row-and-tile-text-recipes`) part of this

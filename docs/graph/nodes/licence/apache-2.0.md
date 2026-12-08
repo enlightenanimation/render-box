@@ -59,7 +59,7 @@ Licence · `licence:apache-2.0`
 - [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`) requires this
 - [ZenCtrl](../repo/fotographerai--zenctrl.md) (`repo:fotographerai/zenctrl`) requires this
 - [CosyVoice](../repo/funaudiollm--cosyvoice.md) (`repo:funaudiollm/cosyvoice`) requires this
-- [MiniMax-H3-Tiny](../repo/fuyi25--minimax-h3-tiny.md) (`repo:fuyi25/minimax-h3-tiny`) requires this
+- [H3-Tiny](../repo/fuyi25--minimax-h3-tiny.md) (`repo:fuyi25/minimax-h3-tiny`) requires this
 - [OctoThinker](../repo/gair-nlp--octothinker.md) (`repo:gair-nlp/octothinker`) requires this
 - [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`) requires this
 - [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`) requires this
@@ -71,7 +71,7 @@ Licence · `licence:apache-2.0`
 - [harness2](../repo/google-research--harness2.md) (`repo:google-research/harness2`) requires this
 - [AX](../repo/google--ax.md) (`repo:google/ax`) requires this
 - [Elephant-Goldfish Model](../repo/google--elephant-goldfish-model.md) (`repo:google/elephant-goldfish-model`) requires this
-- [skills](../repo/google--skills.md) (`repo:google/skills`) requires this
+- [Google agent skills](../repo/google--skills.md) (`repo:google/skills`) requires this
 - [google-colab-cli](../repo/googlecolab--google-colab-cli.md) (`repo:googlecolab/google-colab-cli`) requires this
 - [nanoemoji](../repo/googlefonts--nanoemoji.md) (`repo:googlefonts/nanoemoji`) requires this
 - [Google Workspace CLI](../repo/googleworkspace--cli.md) (`repo:googleworkspace/cli`) requires this

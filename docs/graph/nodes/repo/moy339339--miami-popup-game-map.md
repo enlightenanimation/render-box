@@ -11,3 +11,7 @@ Claude Code skill packaging a 45-second pop-up papercraft map video workflow: br
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Film a pop-up paper map in one continuous camera move](../method/film-a-pop-up-paper-map-in-one-continuous-camera-move.md) (`method:film-a-pop-up-paper-map-in-one-continuous-camera-move`) part of this

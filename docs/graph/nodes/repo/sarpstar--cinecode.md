@@ -12,3 +12,8 @@ Claude Code/Cursor pipeline: film idea to script, code-built frames, sound and M
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Write film lines by diverging, discarding the obvious, and cutting](../method/diverge-discard-converge-writer-prompt.md) (`method:diverge-discard-converge-writer-prompt`) part of this
+- [Make a short film in code through gated steps with stills before long renders](../method/gated-code-short-film-with-stills-before-render.md) (`method:gated-code-short-film-with-stills-before-render`) part of this

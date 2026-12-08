@@ -13,3 +13,7 @@ Open real-time-capable video generation model from Lightricks.
 
 - alternative to [Wan2.1](wan-video--wan2.1.md) (`repo:wan-video/wan2.1`): both open video models, and LTX is the faster one
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Clean a plate with LTX-Video inpainting in ComfyUI](../method/clean-a-plate-with-ltx-video-inpainting-in-comfyui.md) (`method:clean-a-plate-with-ltx-video-inpainting-in-comfyui`) uses this

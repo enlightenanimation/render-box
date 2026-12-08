@@ -11,3 +11,7 @@ Web and Windows client to annotate reference images with brushes, text and shape
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Convert provider API docs into an importable adapter config with an LLM](../method/convert-provider-api-docs-into-an-importable-adapter-config-with-an-llm.md) (`method:convert-provider-api-docs-into-an-importable-adapter-config-with-an-llm`) part of this

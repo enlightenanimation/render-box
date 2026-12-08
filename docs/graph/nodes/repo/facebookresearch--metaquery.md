@@ -12,3 +12,7 @@ Learned queries connect a frozen multimodal LLM to a diffusion image generator, 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Frechet Inception Distance (FID)](../verifier/fid.md) (`verifier:fid`) part of this

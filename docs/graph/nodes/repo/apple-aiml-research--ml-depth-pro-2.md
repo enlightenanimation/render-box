@@ -13,3 +13,7 @@ Metric per-pixel depth at full resolution, sharp edges and steady across frames,
 
 - alternative to [video.depth](../op/video.depth.md) (`op:video.depth`): metric depth in meters versus relative depth; weights reported noncommercial
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Convert focal-normalised inverse depth to metres](../method/convert-focal-normalized-inverse-depth-to-metres.md) (`method:convert-focal-normalized-inverse-depth-to-metres`) part of this

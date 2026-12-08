@@ -13,3 +13,7 @@ Claude Code workflow for AI animated comedy episodes: characters set up once, ea
 
 - alternative to [render-studio](../skill/render-studio.md) (`skill:render-studio`): prompt-level episode workflow with character reuse
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Assemble Seedance episode prompts with aligned reference numbers and grid cells](../method/assemble-seedance-episode-prompts-with-aligned-reference-numbers-and-grid-cells.md) (`method:assemble-seedance-episode-prompts-with-aligned-reference-numbers-and-grid-cells`) part of this

@@ -10,6 +10,8 @@ A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Sha
 
 ## Linked from
 
+- [Camera-space raindrops that refract the live scene](../method/build-lens-raindrops.md) (`method:build-lens-raindrops`) uses this
+- [Speed up raymarched SDF shaders only on measured wins](../method/speed-up-raymarched-sdf-shaders-only-on-measured-wins.md) (`method:speed-up-raymarched-sdf-shaders-only-on-measured-wins`) uses this
 - [Key a painterly post-pass to the sun height](../method/sun-driven-painterly-post-pass.md) (`method:sun-driven-painterly-post-pass`) uses this
 - [SDF rendering engine (ty_kra_lab)](../project/sdf-rendering-engine-ty-kra-lab.md) (`project:sdf-rendering-engine-ty-kra-lab`) alternative to this
 - [Web Shader Extractor](../project/web-shader-extractor.md) (`project:web-shader-extractor`) uses this

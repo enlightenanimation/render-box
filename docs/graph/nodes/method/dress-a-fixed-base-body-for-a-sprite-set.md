@@ -42,3 +42,8 @@ x.com post 2126306627548852665 (@benchmark_lb900, Gemini Carbon demo)
 ## Links
 
 - uses [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`)
+
+## Linked from
+
+- [Make a painted head follow the cursor with a pose grid](build-a-cursor-following-head-from-a-pose-grid.md) (`method:build-a-cursor-following-head-from-a-pose-grid`) alternative to this
+- [Complete a sprite direction by masked side-panel inpainting](complete-a-sprite-direction-by-masked-side-panel-inpainting.md) (`method:complete-a-sprite-direction-by-masked-side-panel-inpainting`) alternative to this

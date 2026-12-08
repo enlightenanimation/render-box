@@ -11,3 +11,7 @@ Agent skill where several independent coding agents hunt vulnerabilities, cross-
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Audit security findings against a concrete trust boundary](../method/audit-security-findings-against-a-concrete-trust-boundary.md) (`method:audit-security-findings-against-a-concrete-trust-boundary`) part of this

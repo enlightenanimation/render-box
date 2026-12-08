@@ -15,4 +15,5 @@ Prompts, GIFs, a cleanup script and a Godot scene turning ChatGPT GIFs into grid
 
 ## Linked from
 
+- [Make a pixel explosion sprite sheet and relight the background](../method/make-a-pixel-explosion-sprite-sheet-and-relight-the-background.md) (`method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background`) part of this
 - [Palette-lock generated GIF frames into a sprite sheet](../method/palette-lock-generated-gif-frames-into-a-sprite-sheet.md) (`method:palette-lock-generated-gif-frames-into-a-sprite-sheet`) uses this

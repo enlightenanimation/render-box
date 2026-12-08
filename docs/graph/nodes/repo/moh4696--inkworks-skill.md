@@ -14,3 +14,7 @@ MIT agent skill turning an explanation request into an interactive 3D engineerin
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Build an interactive mechanism explainer from one mechanism file](../method/build-an-interactive-mechanism-explainer-from-one-mechanism-file.md) (`method:build-an-interactive-mechanism-explainer-from-one-mechanism-file`) part of this

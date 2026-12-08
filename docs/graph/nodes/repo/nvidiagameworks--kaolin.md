@@ -13,3 +13,8 @@ NVIDIA PyTorch library for differentiable rendering, 3D representation conversio
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [torch](../tool/torch.md) (`tool:torch`)
+
+## Linked from
+
+- [Fit 3D geometry by differentiable rendering against target views](../method/fit-3d-geometry-by-differentiable-rendering-against-target-views.md) (`method:fit-3d-geometry-by-differentiable-rendering-against-target-views`) part of this
+- [Simulate meshes and Gaussian splats with Simplicits](../method/simulate-meshes-and-gaussian-splats-with-simplicits.md) (`method:simulate-meshes-and-gaussian-splats-with-simplicits`) part of this

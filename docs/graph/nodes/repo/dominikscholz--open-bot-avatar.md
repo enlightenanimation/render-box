@@ -12,3 +12,7 @@ agent avatar spec: one SVG path plus eyes inflated into stacked CSS 3D layers
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Design a vector avatar as geometry-only JSON](../method/design-a-vector-avatar-as-geometry-only-json.md) (`method:design-a-vector-avatar-as-geometry-only-json`) part of this

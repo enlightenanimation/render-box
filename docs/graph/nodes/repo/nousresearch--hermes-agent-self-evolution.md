@@ -13,3 +13,7 @@ Nous Research code letting an agent evolve its own prompts and skills with GEPA.
 
 - implements [GEPA: reflective prompt evolution](../paper/arxiv--2507.19457.md) (`paper:arxiv:2507.19457`)
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Evolve agent skills under constraint gates](../method/evolve-agent-skills-under-constraint-gates.md) (`method:evolve-agent-skills-under-constraint-gates`) part of this

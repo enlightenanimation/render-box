@@ -12,3 +12,9 @@ Turns a photo or address plus a style into a playable pixel JRPG world whose NPC
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Derive walkable regions from a generated map by overlay and review](../method/derive-walkable-regions-from-a-generated-map-by-overlay-and-review.md) (`method:derive-walkable-regions-from-a-generated-map-by-overlay-and-review`) part of this
+- [Generate then review a sprite sheet against a grid checklist](../method/generate-then-review-a-sprite-sheet-against-a-grid-checklist.md) (`method:generate-then-review-a-sprite-sheet-against-a-grid-checklist`) part of this
+- [Run a generative agent town with scored memory and action menus](../method/run-a-generative-agent-town-with-scored-memory-and-action-menus.md) (`method:run-a-generative-agent-town-with-scored-memory-and-action-menus`) part of this

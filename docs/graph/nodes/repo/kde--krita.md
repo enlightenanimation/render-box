@@ -12,3 +12,7 @@ Open painting application for illustration, comics, texture and matte painting.
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Image codec round trip against reference renders](../verifier/image-codec-round-trip-against-reference-renders.md) (`verifier:image-codec-round-trip-against-reference-renders`) part of this

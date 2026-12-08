@@ -12,3 +12,7 @@ Searchable gallery of 2,129 AI motion and interactive works (Blender, Three.js, 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Write a tagged brief for a code-rendered motion video](../method/write-a-tagged-brief-for-a-code-rendered-motion-video.md) (`method:write-a-tagged-brief-for-a-code-rendered-motion-video`) part of this

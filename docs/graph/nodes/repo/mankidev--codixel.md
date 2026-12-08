@@ -12,3 +12,7 @@ Claude Code workflow assembling pixel sprites in code from reference images, the
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Pixelate a reference, then rig and animate with a check per step](../method/pixelate-a-reference-then-rig-and-animate-with-a-check-per-step.md) (`method:pixelate-a-reference-then-rig-and-animate-with-a-check-per-step`) part of this

@@ -13,3 +13,7 @@ Skill that structures directing decisions before generation: style, camera and l
 
 - alternative to [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`): encodes director reasoning as a prompt skill rather than numbered shot cards
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Decide the work's form before directing an AI video](../method/classify-the-film-form-before-directing-ai-video.md) (`method:classify-the-film-form-before-directing-ai-video`) part of this

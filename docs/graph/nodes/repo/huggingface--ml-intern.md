@@ -16,4 +16,5 @@ Agent that reads papers, follows citations, runs experiments in GPU sandboxes an
 
 ## Linked from
 
+- [Look up exact API signatures before writing engine script](../method/look-up-exact-api-signatures-before-writing-engine-script.md) (`method:look-up-exact-api-signatures-before-writing-engine-script`) part of this
 - [nanowhale](../project/nanowhale.md) (`project:nanowhale`) uses this

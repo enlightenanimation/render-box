@@ -12,3 +12,7 @@ Unified transformer for multimodal understanding and generation; Show-o2 adds na
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [GenEval](../verifier/geneval.md) (`verifier:geneval`) part of this

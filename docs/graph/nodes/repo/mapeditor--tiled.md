@@ -13,3 +13,9 @@ Tiled general tile-map editor with custom properties; its TMX format is read by 
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [Tiled TMX](../format/tmx.md) (`format:tmx`)
+
+## Linked from
+
+- [Tiled JSON map](../format/tiled-json.md) (`format:tiled-json`) part of this
+- [Automap tile layers with rule maps](../method/automap-tile-layers-with-rule-maps.md) (`method:automap-tile-layers-with-rule-maps`) part of this
+- [Tiled automapping golden maps](../verifier/tiled-automapping-golden-maps.md) (`verifier:tiled-automapping-golden-maps`) part of this

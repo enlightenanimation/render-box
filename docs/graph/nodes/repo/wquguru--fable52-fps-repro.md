@@ -12,3 +12,7 @@ four one-prompt 3D game experiments as single HTML files with prompts, scripts a
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [One-shot autonomous build with headless self-check](../method/one-shot-autonomous-build-with-headless-self-check.md) (`method:one-shot-autonomous-build-with-headless-self-check`) part of this

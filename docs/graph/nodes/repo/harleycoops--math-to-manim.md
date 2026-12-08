@@ -13,3 +13,11 @@ Expands a short math prompt into a detailed scene plan, then Manim code.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [manim](../tool/manim.md) (`tool:manim`)
+
+## Linked from
+
+- [Plan an explainer from a reverse prerequisite tree](../method/plan-an-explainer-from-a-reverse-prerequisite-tree.md) (`method:plan-an-explainer-from-a-reverse-prerequisite-tree`) part of this
+- [Show text front-on before turning it into 3D](../method/show-text-front-on-before-turning-it-into-3d.md) (`method:show-text-front-on-before-turning-it-into-3d`) part of this
+- [Specialist chain for Manim films: brief, mathematics, storyboard, scene](../method/specialist-chain-brief-math-storyboard-scene-for-manim-films.md) (`method:specialist-chain-brief-math-storyboard-scene-for-manim-films`) part of this
+- [Write a verbose LaTeX scene spec before Manim code](../method/write-a-verbose-latex-scene-spec-before-manim-code.md) (`method:write-a-verbose-latex-scene-spec-before-manim-code`) part of this
+- [Weighted rubric eval of explainer scene specs](../verifier/weighted-rubric-eval-of-explainer-scene-specs.md) (`verifier:weighted-rubric-eval-of-explainer-scene-specs`) part of this

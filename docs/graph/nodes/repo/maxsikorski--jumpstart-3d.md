@@ -12,3 +12,8 @@ Free browser CAD with beginner mode for 3D printing, no install or server.
 ## Links
 
 - requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+
+## Linked from
+
+- [Drive browser CAD through MCP with checkpoints and spec checks](../method/drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks.md) (`method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks`) part of this
+- [Drawbench picture-to-CAD scorer](../verifier/drawbench-picture-to-cad-scorer.md) (`verifier:drawbench-picture-to-cad-scorer`) part of this

@@ -11,3 +11,7 @@ Engine-independent JavaScript navmesh pathfinding with an optional Phaser plugin
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a navmesh from Tiled polygons for 2D pathfinding](../method/build-a-navmesh-from-tiled-polygons-for-2d-pathfinding.md) (`method:build-a-navmesh-from-tiled-polygons-for-2d-pathfinding`) part of this

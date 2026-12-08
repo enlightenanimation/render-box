@@ -13,3 +13,7 @@ C port of MiniMax H3 inference for the DGX Spark class of machine.
 
 - implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Pick video-model speed flags by PSNR against the same-seed quality path](../method/pick-video-model-speed-flags-by-psnr-against-the-same-seed-quality-path.md) (`method:pick-video-model-speed-flags-by-psnr-against-the-same-seed-quality-path`) part of this

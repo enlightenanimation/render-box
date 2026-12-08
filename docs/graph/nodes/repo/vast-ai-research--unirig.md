@@ -12,3 +12,7 @@ Predicts skeletons and skinning weights for arbitrary 3D meshes (humans, animals
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Route and gate auto-rigging by subject class](../method/route-and-gate-auto-rigging-by-subject-class.md) (`method:route-and-gate-auto-rigging-by-subject-class`) part of this

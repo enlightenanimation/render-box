@@ -12,3 +12,7 @@ Agent design skill steering UI generation away from generic output.
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Settle UI decisions with captured references and a finish gate](../method/settle-ui-decisions-with-captured-references-and-a-finish-gate.md) (`method:settle-ui-decisions-with-captured-references-and-a-finish-gate`) part of this

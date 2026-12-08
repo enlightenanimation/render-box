@@ -12,3 +12,10 @@ MMORPG in a procedurally generated 32 km world where AI agents play through the 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Composite PBR texture sets per map into one GLB material](../method/composite-pbr-texture-sets-per-map-into-one-glb-material.md) (`method:composite-pbr-texture-sets-per-map-into-one-glb-material`) part of this
+- [Fix a Mixamo armature rotation and unit scale in headless Blender](../method/fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender.md) (`method:fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender`) part of this
+- [Generate an icon set from one approved style reference image](../method/generate-an-icon-set-from-one-approved-style-reference-image.md) (`method:generate-an-icon-set-from-one-approved-style-reference-image`) part of this
+- [Normalize a generated GLB item against measured existing assets](../method/normalize-a-generated-glb-item-against-measured-existing-assets.md) (`method:normalize-a-generated-glb-item-against-measured-existing-assets`) part of this

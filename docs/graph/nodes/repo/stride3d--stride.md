@@ -12,3 +12,7 @@ Stride MIT C# engine with realistic rendering, VR and a Game Studio editor.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Per-platform gold images with a diff viewer and promote step](../verifier/per-platform-gold-images-with-diff-and-promote.md) (`verifier:per-platform-gold-images-with-diff-and-promote`) part of this

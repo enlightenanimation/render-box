@@ -12,3 +12,7 @@ Six Claude Code skills making 9:16 reel animations with no footage (map route, e
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render a style-locked reel shot from a small JSON spec](../method/render-a-style-locked-reel-shot-from-a-small-json-spec.md) (`method:render-a-style-locked-reel-shot-from-a-small-json-spec`) part of this

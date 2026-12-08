@@ -13,3 +13,11 @@ MCP renderer where agents write JSON scene recipes, set lights and fog, import G
 
 - alternative to [web.capture](../op/web.capture.md) (`op:web.capture`): persistent stateful browser scene instead of one-shot page capture
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Compare renderer tiers at equal error, separating noise from bias](../method/compare-renderer-tiers-at-equal-error-separating-noise-from-bias.md) (`method:compare-renderer-tiers-at-equal-error-separating-noise-from-bias`) part of this
+- [Drive a 3D scene over MCP with revisioned batches and look before render](../method/drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render.md) (`method:drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render`) part of this
+- [Render agent media as immutable snapshot jobs, draft first](../method/render-agent-media-as-immutable-snapshot-jobs-draft-first.md) (`method:render-agent-media-as-immutable-snapshot-jobs-draft-first`) part of this
+- [Agent modeling bench graded by measured geometry](../verifier/agent-modeling-bench-by-measured-geometry.md) (`verifier:agent-modeling-bench-by-measured-geometry`) part of this
+- [FLIP score of renders against Blender Cycles reference scenes](../verifier/flip-score-renders-against-blender-cycles-reference-scenes.md) (`verifier:flip-score-renders-against-blender-cycles-reference-scenes`) part of this

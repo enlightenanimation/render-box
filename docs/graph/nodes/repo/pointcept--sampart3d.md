@@ -12,3 +12,7 @@ Zero-shot multi-granularity part segmentation of 3D objects.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [PartObjaverse-Tiny part segmentation evaluation](../verifier/partobjaverse-tiny-part-segmentation-eval.md) (`verifier:partobjaverse-tiny-part-segmentation-eval`) part of this

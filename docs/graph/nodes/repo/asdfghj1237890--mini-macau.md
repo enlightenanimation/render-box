@@ -12,3 +12,7 @@ Transit vehicles moving on real routes over a 3D map on a simulated clock with p
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Classify a CI failure as transient or real before rerunning](../method/classify-a-ci-failure-as-transient-or-real-before-rerunning.md) (`method:classify-a-ci-failure-as-transient-or-real-before-rerunning`) part of this

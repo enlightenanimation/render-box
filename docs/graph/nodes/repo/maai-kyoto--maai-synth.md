@@ -14,4 +14,6 @@ Synthesizes dialogue audio: LLM scripts, voice-cloned TTS per speaker, MaAI sets
 
 ## Linked from
 
+- [Annotate context-dependent readings before Japanese TTS](../method/annotate-context-dependent-readings-before-japanese-tts.md) (`method:annotate-context-dependent-readings-before-japanese-tts`) part of this
+- [Generate spoken dialogue data with scenario prompt packs](../method/generate-spoken-dialogue-data-with-scenario-prompt-packs.md) (`method:generate-spoken-dialogue-data-with-scenario-prompt-packs`) part of this
 - [MaAI](../model/maai.md) (`model:maai`) part of this

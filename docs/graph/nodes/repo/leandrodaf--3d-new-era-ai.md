@@ -12,3 +12,8 @@ Open home design editor driven by MCP clients: draw walls, furnish, check lighti
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Fill a wall with cabinet modules and derive the cut list](../method/fill-a-wall-with-cabinet-modules-and-derive-the-cut-list.md) (`method:fill-a-wall-with-cabinet-modules-and-derive-the-cut-list`) part of this
+- [Trace a scanned floor plan at calibrated scale](../method/trace-a-scanned-floor-plan-at-calibrated-scale.md) (`method:trace-a-scanned-floor-plan-at-calibrated-scale`) part of this

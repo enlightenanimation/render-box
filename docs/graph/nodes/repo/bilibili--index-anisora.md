@@ -12,3 +12,7 @@ Bilibili's open anime-style video generation model and training code.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Condition anime image-to-video prompts with appended aesthetic and motion scores](../method/condition-anime-i2v-prompts-with-appended-aesthetic-and-motion-scores.md) (`method:condition-anime-i2v-prompts-with-appended-aesthetic-and-motion-scores`) part of this

@@ -10,5 +10,6 @@ Measures whether a clip or picture (subject) shows the face of a reference clip 
 
 ## Linked from
 
+- [Build a photoreal digital twin that people who know you accept](../method/digital-twin.md) (`method:digital-twin`) uses this
 - [Lock character attributes in a structured JSON image prompt](../method/lock-character-attributes-in-a-structured-json-image-prompt.md) (`method:lock-character-attributes-in-a-structured-json-image-prompt`) verifies this
-- [OmniChar](../repo/omnichar--omnichar.md) (`repo:omnichar/omnichar`) alternative to this
+- [Omnichar Studio](../repo/omnichar--omnichar.md) (`repo:omnichar/omnichar`) alternative to this

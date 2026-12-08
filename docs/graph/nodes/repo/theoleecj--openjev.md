@@ -12,3 +12,8 @@ Independent 'semantic ifs' from open models on a home 3090: fast typed decisions
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Bind benchmark claims to hashed row evidence](../method/bind-benchmark-claims-to-hashed-row-evidence.md) (`method:bind-benchmark-claims-to-hashed-row-evidence`) part of this
+- [Semantic-if decision benchmark](../verifier/semantic-if-decision-benchmark.md) (`verifier:semantic-if-decision-benchmark`) part of this

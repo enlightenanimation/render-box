@@ -11,3 +11,9 @@ Format specification describing a visual identity so coding agents keep a design
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Describe a visual identity to agents as DESIGN.md](../method/describe-a-visual-identity-to-agents-as-design-md.md) (`method:describe-a-visual-identity-to-agents-as-design-md`) part of this
+- [Agent DX CLI scale](../verifier/agent-dx-cli-scale.md) (`verifier:agent-dx-cli-scale`) part of this
+- [DESIGN.md lint and diff](../verifier/design-md-lint-and-diff.md) (`verifier:design-md-lint-and-diff`) part of this

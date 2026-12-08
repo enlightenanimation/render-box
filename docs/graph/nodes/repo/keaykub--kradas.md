@@ -13,3 +13,7 @@ Explorable three.js paper world where houses, trees and people fold up from flat
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Render a code-drawn paper diorama story clip from a browser page](../method/render-a-code-drawn-paper-diorama-story-clip.md) (`method:render-a-code-drawn-paper-diorama-story-clip`) part of this

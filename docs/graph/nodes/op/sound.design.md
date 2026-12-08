@@ -7,3 +7,7 @@ Designed sounds made by code, with no samples: a .design.json input {sounds: [{i
 - Status: offered
 - State: world_derived
 - Also called: sound.design
+
+## Linked from
+
+- [Author synchronized game foley cue families](../method/author-game-foley.md) (`method:author-game-foley`) uses this

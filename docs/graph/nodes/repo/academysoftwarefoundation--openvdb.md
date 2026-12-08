@@ -14,3 +14,7 @@ Sparse volumetric grid library and file format for smoke, fire, clouds and level
 - implements [OpenVDB volume](../format/vdb.md) (`format:vdb`)
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Chain volume operations in vdb_tool command scripts](../method/chain-volume-operations-in-vdb-tool-scripts.md) (`method:chain-volume-operations-in-vdb-tool-scripts`) part of this

@@ -11,3 +11,7 @@ Godot visual-novel framework with templates and dialogue toolkit in GDScript.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [KonadoScript (.ks)](../format/konadoscript.md) (`format:konadoscript`) part of this

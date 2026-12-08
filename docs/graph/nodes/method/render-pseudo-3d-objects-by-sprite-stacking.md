@@ -37,3 +37,8 @@ Gaps between layers at steep angles; tall thin features breaking up.
 ## Provenance
 
 post:2122596922645213379
+
+## Linked from
+
+- [Animate a sprite-stack character with a two-bone IK walk rig](animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig.md) (`method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`) requires this
+- [Render sprite-stack scenes with instanced slices and a G-buffer](render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer.md) (`method:render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer`) alternative to this

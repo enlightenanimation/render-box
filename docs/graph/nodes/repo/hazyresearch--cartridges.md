@@ -12,3 +12,7 @@ Trains small reusable KV caches offline by self-study to stand in for long conte
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Compress a corpus into a trained KV cartridge by self-study](../method/compress-a-corpus-into-a-kv-cartridge-by-self-study.md) (`method:compress-a-corpus-into-a-kv-cartridge-by-self-study`) part of this

@@ -12,3 +12,9 @@ Designs a pleated sheet and crease pattern that folds toward a given surface, he
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Check flat-foldability with Kawasaki and Maekawa](../method/check-flat-foldability-with-kawasaki-and-maekawa.md) (`method:check-flat-foldability-with-kawasaki-and-maekawa`) part of this
+- [Design crease patterns by differentiable folding](../method/design-crease-patterns-by-differentiable-folding.md) (`method:design-crease-patterns-by-differentiable-folding`) part of this
+- [Simulate folding with bar and hinge constraints](../method/simulate-folding-with-bar-and-hinge-constraints.md) (`method:simulate-folding-with-bar-and-hinge-constraints`) part of this

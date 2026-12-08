@@ -39,3 +39,7 @@ post:2028922201790148901
 ## Links
 
 - uses [render-studio-premise](../skill/render-studio-premise.md) (`skill:render-studio-premise`)
+
+## Linked from
+
+- [Write a product film brief with a role, references and banned moves](write-a-product-film-brief-with-role-references-and-banned-moves.md) (`method:write-a-product-film-brief-with-role-references-and-banned-moves`) alternative to this

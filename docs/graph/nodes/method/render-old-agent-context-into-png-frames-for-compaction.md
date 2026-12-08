@@ -39,3 +39,9 @@ post:2100807120614834655; post:2100815992079446431; https://omp.sh
 ## Links
 
 - uses [omp agent harness](../project/omp.md) (`project:omp`)
+
+## Linked from
+
+- [Pin the deliverable findings first in context compaction](pin-the-deliverable-findings-first-in-context-compaction.md) (`method:pin-the-deliverable-findings-first-in-context-compaction`) alternative to this
+- [Run a staged agent workflow as fresh sessions from stage cards](run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards.md) (`method:run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards`) alternative to this
+- [Read back text from rendered context images](../verifier/read-back-text-from-rendered-context-images.md) (`verifier:read-back-text-from-rendered-context-images`) verifies this

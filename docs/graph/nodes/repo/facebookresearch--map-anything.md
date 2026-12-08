@@ -12,3 +12,7 @@ Single model for 12+ metric 3D tasks: multi-view reconstruction, single-image me
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [MapAnything multiview geometry benchmarks](../verifier/map-anything-multiview-geometry-benchmarks.md) (`verifier:map-anything-multiview-geometry-benchmarks`) part of this

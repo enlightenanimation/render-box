@@ -13,3 +13,7 @@ WebGL point cloud renderer on Three.js for LAS/LAZ with PotreeConverter.
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Turn a lidar scan into a measured IFC twin](../method/turn-a-lidar-scan-into-a-measured-ifc-twin.md) (`method:turn-a-lidar-scan-into-a-measured-ifc-twin`) requires this

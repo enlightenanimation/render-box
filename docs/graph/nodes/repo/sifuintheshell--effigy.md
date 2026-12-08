@@ -12,3 +12,9 @@ Local pipeline: picture or sentence to cleaned, retopologised, textured, rigged 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Escalate agent work through a model-tier ladder](../method/escalate-agent-work-through-a-model-tier-ladder.md) (`method:escalate-agent-work-through-a-model-tier-ladder`) part of this
+- [Make game-ready assets as versioned library jobs on one GPU](../method/make-game-ready-assets-as-versioned-library-jobs.md) (`method:make-game-ready-assets-as-versioned-library-jobs`) part of this
+- [Fixed-seed golden prompt set for an image-to-3D pipeline](../verifier/fixed-seed-golden-prompt-set-for-image-to-3d.md) (`verifier:fixed-seed-golden-prompt-set-for-image-to-3d`) part of this

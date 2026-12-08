@@ -9,6 +9,7 @@ Call outside generation models (MiniMax H3 video in first/last-frame or referenc
 ## Linked from
 
 - [Age generated video as home camcorder footage](../method/age-generated-video-as-home-camcorder-footage.md) (`method:age-generated-video-as-home-camcorder-footage`) uses this
+- [Choose continue, cut or new scene per generated clip join](../method/choose-continue-cut-or-new-scene-per-generated-clip-join.md) (`method:choose-continue-cut-or-new-scene-per-generated-clip-join`) uses this
 - [Dress one fixed base body to build a consistent character sprite set](../method/dress-a-fixed-base-body-for-a-sprite-set.md) (`method:dress-a-fixed-base-body-for-a-sprite-set`) uses this
 - [FLUX 3 Image Klein](../model/black-forest-labs--flux-3-image-klein.md) (`model:black-forest-labs/flux-3-image-klein`) part of this
 - [FastH3 Omni](../model/fasth3-omni.md) (`model:fasth3-omni`) alternative to this

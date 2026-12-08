@@ -13,3 +13,11 @@ Script-to-film app with character reference sheets, per-scene dialogue lip-synce
 
 - alternative to [render-studio](../skill/render-studio.md) (`skill:render-studio`): open script-to-film pipeline
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Block risky agent edits with regex hook rules](../method/block-risky-agent-edits-with-regex-hook-rules.md) (`method:block-risky-agent-edits-with-regex-hook-rules`) part of this
+- [Compile multimodal references into one Seedance prompt](../method/compile-multimodal-references-into-one-seedance-prompt.md) (`method:compile-multimodal-references-into-one-seedance-prompt`) part of this
+- [Extract a reusable style config from reference media](../method/extract-a-reusable-style-config-from-reference-media.md) (`method:extract-a-reusable-style-config-from-reference-media`) part of this
+- [Hash the inputs each artifact reads to mark staleness](../method/hash-the-inputs-each-artifact-reads-to-mark-staleness.md) (`method:hash-the-inputs-each-artifact-reads-to-mark-staleness`) part of this
+- [Stitch stills, dialogue, music and video into one sequence](../method/stitch-stills-dialogue-music-and-video-into-one-sequence.md) (`method:stitch-stills-dialogue-music-and-video-into-one-sequence`) part of this

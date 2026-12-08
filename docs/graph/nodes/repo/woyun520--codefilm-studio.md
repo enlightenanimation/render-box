@@ -11,3 +11,7 @@ One agent skill plus 32 pure-code WebGL2 and Canvas 1080p60 commercial film styl
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Render a commercial launch film from deterministic Canvas and WebGL code with one style pack](../method/render-a-commercial-film-from-deterministic-canvas-and-webgl-code.md) (`method:render-a-commercial-film-from-deterministic-canvas-and-webgl-code`) part of this

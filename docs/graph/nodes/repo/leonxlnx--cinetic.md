@@ -12,3 +12,8 @@ Cinetic 2 video skill: 192 animation components, beat-synced music, brand icons,
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Direct a code-built motion film by beats and gate it on measured frames](../method/direct-code-motion-film-with-frame-measured-gates.md) (`method:direct-code-motion-film-with-frame-measured-gates`) part of this
+- [Per-brief written expectations for a generated film](../verifier/written-expectations-film-evals.md) (`verifier:written-expectations-film-evals`) part of this

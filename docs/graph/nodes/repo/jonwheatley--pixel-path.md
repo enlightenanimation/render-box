@@ -12,3 +12,7 @@ Claude Code skill building a pixel-art fly-through of the real road between two 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Bake a real route from OpenStreetMap into a pixel-art fly-through](../method/bake-a-real-route-from-osm-into-a-pixel-art-fly-through.md) (`method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through`) part of this

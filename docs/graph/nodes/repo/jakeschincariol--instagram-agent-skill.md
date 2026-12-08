@@ -12,3 +12,8 @@ Thirteen open agent skills for Instagram research, scripting, carousels, profile
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Rank reels by outlier multiple over the account's own median](../method/rank-reels-by-outlier-multiple-over-the-accounts-own-median.md) (`method:rank-reels-by-outlier-multiple-over-the-accounts-own-median`) part of this
+- [AI text fingerprint detection panel](../verifier/ai-text-fingerprint-detection-panel.md) (`verifier:ai-text-fingerprint-detection-panel`) part of this

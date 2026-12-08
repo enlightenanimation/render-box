@@ -13,5 +13,6 @@ ByteDance GUI video editor whose draft projects can be written by code.
 
 ## Linked from
 
+- [Cut clips on detected beats with editor beat markers](../method/cut-clips-on-detected-beats-with-editor-beat-markers.md) (`method:cut-clips-on-detected-beats-with-editor-beat-markers`) uses this
 - [Hand off a code-made cut as an editable editor draft](../method/hand-off-a-code-made-cut-as-an-editable-nle-draft.md) (`method:hand-off-a-code-made-cut-as-an-editable-nle-draft`) uses this
 - [pyJianYingDraft](../repo/guanyixuan--pyjianyingdraft.md) (`repo:guanyixuan/pyjianyingdraft`) uses this

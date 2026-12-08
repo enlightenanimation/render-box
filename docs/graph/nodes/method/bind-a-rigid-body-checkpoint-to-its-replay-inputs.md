@@ -19,3 +19,8 @@ Save a falling ball before it reaches a plate. Reopen the checkpoint after chang
 ## Provenance
 
 [Upstream State Recorder](https://github.com/jrouwe/JoltPhysics/blob/1a14e5e68d25c425a70fd1f04dcad21339176615/Jolt/Physics/StateRecorder.h#L106-L108) · [Snapshot example](https://github.com/jrouwe/JoltPhysics.js/blob/4a180925b90660a19b75ae576bd8abca6673bf71/Examples/snapshot.html#L43-L93) · [Terms](https://github.com/jrouwe/JoltPhysics/blob/1a14e5e68d25c425a70fd1f04dcad21339176615/LICENSE) (MIT).
+
+## Linked from
+
+- [Exact deterministic physics checkpoint reference](../verifier/exact-deterministic-physics-checkpoint-reference.md) (`verifier:exact-deterministic-physics-checkpoint-reference`) alternative to this
+- [Sensor stream bit-replay audit](../verifier/sensor-stream-bit-replay-audit.md) (`verifier:sensor-stream-bit-replay-audit`) verifies this

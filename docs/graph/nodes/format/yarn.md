@@ -9,4 +9,4 @@ Screenplay-like branching dialogue script format compiled and run by Yarn Spinne
 
 ## Linked from
 
-- [YarnSpinner-Unity](../repo/yarnspinnertool--yarnspinner-unity.md) (`repo:yarnspinnertool/yarnspinner-unity`) uses this
+- [Yarn Spinner for Unity](../repo/yarnspinnertool--yarnspinner-unity.md) (`repo:yarnspinnertool/yarnspinner-unity`) uses this

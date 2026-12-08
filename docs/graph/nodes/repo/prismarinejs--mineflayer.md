@@ -15,4 +15,5 @@ JavaScript/Python API for Minecraft bots: perception, movement, crafting, buildi
 
 ## Linked from
 
+- [Append a fresh observation to each model call without saving it](../method/append-a-fresh-observation-to-each-model-call-without-saving-it.md) (`method:append-a-fresh-observation-to-each-model-call-without-saving-it`) uses this
 - [Jev Minecraft harness](../project/jev-minecraft-harness.md) (`project:jev-minecraft-harness`) uses this

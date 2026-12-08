@@ -11,3 +11,8 @@ Runs up to 50 LLM agents as Minecraft players through Mineflayer with objectives
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Append a fresh observation to each model call without saving it](../method/append-a-fresh-observation-to-each-model-call-without-saving-it.md) (`method:append-a-fresh-observation-to-each-model-call-without-saving-it`) part of this
+- [Referee process validates and scores a multi-agent match](../verifier/referee-process-validates-and-scores-a-multi-agent-match.md) (`verifier:referee-process-validates-and-scores-a-multi-agent-match`) part of this

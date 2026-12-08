@@ -13,3 +13,9 @@ Pipeline from a YouTube/Bilibili link: download with subtitles, LLM outline and 
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+
+## Linked from
+
+- [Clone a reference clip's style into a validated render template](../method/clone-a-reference-clip-style-into-a-validated-render-template.md) (`method:clone-a-reference-clip-style-into-a-validated-render-template`) part of this
+- [Cut a long video into topic clips via outline then timestamp prompts](../method/cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts.md) (`method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts`) part of this
+- [Clip plan constraint cases](../verifier/clip-plan-constraint-cases.md) (`verifier:clip-plan-constraint-cases`) part of this

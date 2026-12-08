@@ -12,3 +12,7 @@ agent skill building music-reactive paper-theatre scenes from a track's timbre, 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Grow a turntable miniature world as the needle first sweeps it](../method/grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it.md) (`method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it`) part of this

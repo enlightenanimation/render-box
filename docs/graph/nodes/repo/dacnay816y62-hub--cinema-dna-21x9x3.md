@@ -13,3 +13,7 @@ Agent skill for pre-production: turns a story, characters, scenes or a reference
 
 - alternative to [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`): prompt-level storyboard skill versus our gated board stage
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Fixed nine-section video prompt template check](../verifier/fixed-nine-section-video-prompt-template-check.md) (`verifier:fixed-nine-section-video-prompt-template-check`) part of this

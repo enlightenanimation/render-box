@@ -10,6 +10,7 @@ Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B
 
 ## Linked from
 
+- [Text-to-speech generation with config kept out of the skill](../method/elevenlabs-tts.md) (`method:elevenlabs-tts`) uses this
 - [Match a synthetic voice to the filmed room](../method/make-synthetic-voice-sound-recorded-in-the-room.md) (`method:make-synthetic-voice-sound-recorded-in-the-room`) uses this
 - [Audio8 TTS Realistic 0.6B](../model/edge0--audio8-tts-realistic-0.6b.md) (`model:edge0/audio8-tts-realistic-0.6b`) alternative to this
 - [PiVo 1.4M TTS](../model/empero-ai--pivo-1.4m.md) (`model:empero-ai/pivo-1.4m`) alternative to this
@@ -24,6 +25,6 @@ Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B
 - [Kokoro](../repo/hexgrad--kokoro.md) (`repo:hexgrad/kokoro`) alternative to this
 - [IndexTTS](../repo/index-tts--index-tts.md) (`repo:index-tts/index-tts`) alternative to this
 - [Qwen3-TTS](../repo/qwenlm--qwen3-tts.md) (`repo:qwenlm/qwen3-tts`) alternative to this
-- [Chatterbox](../repo/resemble-ai--chatterbox.md) (`repo:resemble-ai/chatterbox`) alternative to this
+- [Chatterbox TTS](../repo/resemble-ai--chatterbox.md) (`repo:resemble-ai/chatterbox`) alternative to this
 - [SoulX-Podcast](../repo/soul-ailab--soulx-podcast.md) (`repo:soul-ailab/soulx-podcast`) alternative to this
 - [Kokoro](../tool/kokoro.md) (`tool:kokoro`) alternative to this

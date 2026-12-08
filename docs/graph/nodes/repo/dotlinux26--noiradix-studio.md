@@ -12,3 +12,8 @@ Free browser editor for pixel art and sprite animation with palettes, symmetry, 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [PIX2 sprite text](../format/pix2.md) (`format:pix2`) part of this
+- [Author pixel-art sprites as addressable PIX2 code](../method/author-pixel-art-sprites-as-addressable-pix2-code.md) (`method:author-pixel-art-sprites-as-addressable-pix2-code`) part of this

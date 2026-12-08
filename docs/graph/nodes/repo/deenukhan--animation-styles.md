@@ -12,3 +12,7 @@ Claude Code skill retelling a story as 5-second silent MP4 clips in 39 code-draw
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Compare animation styles on one fixed story](../method/compare-animation-styles-on-one-fixed-story.md) (`method:compare-animation-styles-on-one-fixed-story`) part of this

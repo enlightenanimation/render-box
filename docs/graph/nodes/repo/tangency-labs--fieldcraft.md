@@ -12,3 +12,9 @@ Open Rust CAE: an agent plans and builds hex meshes for parametric parts, then s
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Hex-mesh a part like an analyst: look, use symmetry, plan blocks, mark and fix](../method/mesh-a-part-like-an-analyst-look-symmetry-plan-mark-relax.md) (`method:mesh-a-part-like-an-analyst-look-symmetry-plan-mark-relax`) part of this
+- [Set up a structural, heat or flow analysis for the question and check it quantitatively](../method/set-up-a-simulation-for-the-question-with-quantitative-checks.md) (`method:set-up-a-simulation-for-the-question-with-quantitative-checks`) part of this
+- [Simulation results checked against published benchmark cases](../verifier/fea-results-against-published-benchmark-oracle.md) (`verifier:fea-results-against-published-benchmark-oracle`) part of this

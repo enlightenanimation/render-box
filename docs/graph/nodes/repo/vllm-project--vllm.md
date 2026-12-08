@@ -12,3 +12,7 @@ High-throughput open model serving engine with speculative decoding and quantise
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Microbenchmark a GPU kernel correctness-first with isolated timing](../method/microbenchmark-a-gpu-kernel-correctness-first-with-isolated-timing.md) (`method:microbenchmark-a-gpu-kernel-correctness-first-with-isolated-timing`) part of this

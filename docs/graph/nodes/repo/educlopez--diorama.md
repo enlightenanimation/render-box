@@ -12,3 +12,8 @@ agent skills making animated isometric scenes as one offline HTML: SVG, pixel ar
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Write only the figure against a fixed scene kernel with a size budget](../method/write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget.md) (`method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`) part of this
+- [Diorama headless look and world check](../verifier/diorama-headless-look-and-world-check.md) (`verifier:diorama-headless-look-and-world-check`) part of this

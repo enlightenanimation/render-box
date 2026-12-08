@@ -13,3 +13,7 @@ Rust and in-browser tool that turns photos or blurry AI pixel art into true pixe
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [PNG](../format/png.md) (`format:png`)
+
+## Linked from
+
+- [Pixel-art conversion metrics in Oklab](../verifier/pixel-art-conversion-metrics-in-oklab.md) (`verifier:pixel-art-conversion-metrics-in-oklab`) part of this

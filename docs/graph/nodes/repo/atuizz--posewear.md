@@ -12,3 +12,7 @@ Over 5,700 free pose references with line art and depth maps for drawing, photog
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Compose an image-generation brief from ordered catalog reference URLs](../method/compose-an-image-generation-brief-from-ordered-catalog-reference-urls.md) (`method:compose-an-image-generation-brief-from-ordered-catalog-reference-urls`) part of this

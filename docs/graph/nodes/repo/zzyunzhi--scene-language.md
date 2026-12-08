@@ -13,3 +13,8 @@ Represents a scene as programs plus words plus embeddings so an LLM writes a sce
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Write a scene as registered shape functions over one primitive call](../method/write-a-scene-as-registered-shape-functions-over-one-primitive-call.md) (`method:write-a-scene-as-registered-shape-functions-over-one-primitive-call`) part of this
+- [Scene program spatial assertions](../verifier/scene-program-spatial-assertions.md) (`verifier:scene-program-spatial-assertions`) part of this

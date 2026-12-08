@@ -13,3 +13,8 @@ Uses H.264 motion and residual data to prune redundant reference tokens before v
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [CodecOPSD-H3-Ref2VA](../model/hikaridawn--codecopsd-h3-ref2va.md) (`model:hikaridawn/codecopsd-h3-ref2va`)
+
+## Linked from
+
+- [Compose an image from role-tagged references](../method/compose-an-image-from-role-tagged-references.md) (`method:compose-an-image-from-role-tagged-references`) part of this
+- [Write a ref2va prompt with subject definitions and retention analysis](../method/write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis.md) (`method:write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis`) part of this

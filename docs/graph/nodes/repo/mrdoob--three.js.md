@@ -13,3 +13,7 @@ JavaScript 3D library; in the image as the main web 3D engine.
 
 - part of [three](../tool/three.md) (`tool:three`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render examples against checked-in screenshot baselines](../verifier/render-examples-against-checked-in-screenshot-baselines.md) (`verifier:render-examples-against-checked-in-screenshot-baselines`) part of this

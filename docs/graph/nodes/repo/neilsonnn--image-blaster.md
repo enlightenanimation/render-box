@@ -11,3 +11,9 @@ Claude skillset turning one image into an explorable Gaussian splat environment,
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Decompose one image into a world, a clean plate, objects and sounds](../method/decompose-one-image-into-world-plate-objects-and-sounds.md) (`method:decompose-one-image-into-world-plate-objects-and-sounds`) part of this
+- [Keep agent state as indexed artifacts with sidecar request JSON](../method/keep-agent-state-as-indexed-artifacts-with-sidecar-request-json.md) (`method:keep-agent-state-as-indexed-artifacts-with-sidecar-request-json`) part of this
+- [Turn one room photo into a walkable splat room with rebuilt props](../method/turn-one-room-photo-into-a-walkable-splat-room-with-rebuilt-props.md) (`method:turn-one-room-photo-into-a-walkable-splat-room-with-rebuilt-props`) implements this

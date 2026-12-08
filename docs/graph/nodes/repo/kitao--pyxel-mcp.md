@@ -12,3 +12,7 @@ MCP server letting agents playtest Pyxel games with scheduled inputs, seeded ran
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Pyxel game anti-pattern fixtures and frame-diff checks](../verifier/pyxel-game-anti-pattern-fixtures-and-frame-diff-checks.md) (`verifier:pyxel-game-anti-pattern-fixtures-and-frame-diff-checks`) part of this

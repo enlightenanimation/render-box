@@ -11,3 +11,7 @@ A Web Audio framework for making interactive music in the browser.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Offline render compared to reference WAV](../verifier/offline-render-compared-to-reference-wav.md) (`verifier:offline-render-compared-to-reference-wav`) part of this

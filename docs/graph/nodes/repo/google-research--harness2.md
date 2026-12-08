@@ -12,3 +12,7 @@ Framework letting an agent rewrite its own harness for each task without changin
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Refine an agent harness by propose, probe, compose](../method/refine-an-agent-harness-by-propose-probe-compose.md) (`method:refine-an-agent-harness-by-propose-probe-compose`) part of this

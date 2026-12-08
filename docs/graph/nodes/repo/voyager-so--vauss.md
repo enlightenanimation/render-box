@@ -13,3 +13,7 @@ One command: frame selection, camera solve, splat training, evaluation, export t
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Reconstruct a splat from video through typed agent tools with a frozen holdout](../method/reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout.md) (`method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout`) part of this

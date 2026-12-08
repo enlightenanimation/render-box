@@ -12,3 +12,8 @@ Maps a codebase, docs, PDFs and images into a knowledge graph a coding agent que
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Turn a folder into a queryable knowledge graph with extracted and inferred edges](../method/turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-and-inferred-edges.md) (`method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-and-inferred-edges`) part of this
+- [Prompt-stated rule must match the code that enforces it](../verifier/prompt-stated-rule-must-match-the-code-that-enforces-it.md) (`verifier:prompt-stated-rule-must-match-the-code-that-enforces-it`) part of this

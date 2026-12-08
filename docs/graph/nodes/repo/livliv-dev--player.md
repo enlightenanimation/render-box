@@ -17,4 +17,5 @@ Dependency-free WebGL2 player (~30 KB gzipped) for 2.5D, VRM and PNGTuber charac
 
 ## Linked from
 
+- [LivLiv model package](../format/livliv-model.md) (`format:livliv-model`) part of this
 - [LivLiv Stage](livliv-dev--stage.md) (`repo:livliv-dev/stage`) uses this

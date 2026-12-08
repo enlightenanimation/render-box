@@ -43,3 +43,7 @@ github.com/AustinZ21/cinematic-skills; post:2129923891623510067
 
 - implements [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`)
 - uses [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`)
+
+## Linked from
+
+- [Direct a Blender camera move from a hero frame with sensor-first lens math](direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math.md) (`method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`) alternative to this

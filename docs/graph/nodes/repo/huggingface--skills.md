@@ -12,3 +12,7 @@ agent skills for dataset creation, training and evaluation on Hugging Face for C
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Estimate a model's GPU memory and fit before downloading](../method/estimate-model-gpu-memory-before-downloading.md) (`method:estimate-model-gpu-memory-before-downloading`) part of this

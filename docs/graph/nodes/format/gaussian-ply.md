@@ -10,6 +10,12 @@ PLY files carrying Gaussian splat centres, covariances, opacity and colour coeff
 
 - [SPX splat format](spx.md) (`format:spx`) alternative to this
 - [Capture performers in 4DGS and drive previs with a tracked real camera](../method/capture-performers-in-4dgs-and-drive-previs-with-a-tracked-real-camera.md) (`method:capture-performers-in-4dgs-and-drive-previs-with-a-tracked-real-camera`) uses this
+- [Decompose one image into a world, a clean plate, objects and sounds](../method/decompose-one-image-into-world-plate-objects-and-sounds.md) (`method:decompose-one-image-into-world-plate-objects-and-sounds`) uses this
+- [Reconstruct a splat from video through typed agent tools with a frozen holdout](../method/reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout.md) (`method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout`) verifies this
+- [Sculpt SDF solids in code and bake them into pixel-art Gaussian splats](../method/sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats.md) (`method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats`) uses this
+- [Simulate meshes and Gaussian splats with Simplicits](../method/simulate-meshes-and-gaussian-splats-with-simplicits.md) (`method:simulate-meshes-and-gaussian-splats-with-simplicits`) uses this
+- [Turn 360 video into a COLMAP rig and a Gaussian splat](../method/turn-360-video-into-a-colmap-rig-and-gaussian-splat.md) (`method:turn-360-video-into-a-colmap-rig-and-gaussian-splat`) uses this
+- [Turn one room photo into a walkable splat room with rebuilt props](../method/turn-one-room-photo-into-a-walkable-splat-room-with-rebuilt-props.md) (`method:turn-one-room-photo-into-a-walkable-splat-room-with-rebuilt-props`) verifies this
 - [HAC](../paper/arxiv--2403.14530.md) (`paper:arxiv:2403.14530`) uses this
 - [RaDe-GS: rasterizing depth in Gaussian splatting](../paper/arxiv--2406.01467.md) (`paper:arxiv:2406.01467`) uses this
 - [EVER](../paper/arxiv--2410.01804.md) (`paper:arxiv:2410.01804`) alternative to this
@@ -29,3 +35,6 @@ PLY files carrying Gaussian splat centres, covariances, opacity and colour coeff
 - [4K4DGen](../repo/shadowiterator--4k4dgen.md) (`repo:shadowiterator/4k4dgen`) uses this
 - [StableRecon](../repo/stable-x--stablerecon.md) (`repo:stable-x/stablerecon`) uses this
 - [Splatter Image](../repo/szymanowiczs--splatter-image.md) (`repo:szymanowiczs/splatter-image`) uses this
+- [Finite-difference gradient check for a differentiable rasterizer](../verifier/finite-difference-gradient-check-for-differentiable-rasterizer.md) (`verifier:finite-difference-gradient-check-for-differentiable-rasterizer`) verifies this
+- [Held-out view PSNR/SSIM/LPIPS benchmark](../verifier/held-out-view-psnr-ssim-lpips-benchmark.md) (`verifier:held-out-view-psnr-ssim-lpips-benchmark`) verifies this
+- [WorldMirror geometry eval: depth, normal, pose and novel view](../verifier/worldmirror-geometry-eval-depth-normal-pose-nvs.md) (`verifier:worldmirror-geometry-eval-depth-normal-pose-nvs`) verifies this

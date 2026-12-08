@@ -12,3 +12,7 @@ Agent skill (Claude Code, Codex, Gemini CLI and others) that carves a voxel volu
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Carve a sprite stack from four orthographic views](../method/carve-a-sprite-stack-from-four-orthographic-views.md) (`method:carve-a-sprite-stack-from-four-orthographic-views`) part of this

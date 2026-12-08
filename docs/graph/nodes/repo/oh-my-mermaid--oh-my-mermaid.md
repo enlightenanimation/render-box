@@ -14,3 +14,7 @@ Agent tool that scans a codebase and writes multi-level architecture documents w
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Mermaid](../format/mermaid.md) (`format:mermaid`)
 - uses [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`)
+
+## Linked from
+
+- [Document a codebase as perspective diagrams that recurse into child folders](../method/perspective-recursive-architecture-diagrams.md) (`method:perspective-recursive-architecture-diagrams`) part of this

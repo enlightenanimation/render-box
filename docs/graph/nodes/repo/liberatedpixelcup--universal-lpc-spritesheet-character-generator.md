@@ -11,3 +11,7 @@ Web tool combining open-licensed Liberated Pixel Cup art into one character spri
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+
+## Linked from
+
+- [Verify both GPU and CPU paths of a palette recolor](../method/verify-both-gpu-and-cpu-paths-of-a-palette-recolor.md) (`method:verify-both-gpu-and-cpu-paths-of-a-palette-recolor`) part of this

@@ -14,3 +14,7 @@ Agent skill installable with npx that prompts 3Blue1Brown-style Manim animations
 - alternative to [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`): another agent skill for Manim explainers
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [manim](../tool/manim.md) (`tool:manim`)
+
+## Linked from
+
+- [Plan a Manim explainer as a scene spec before code](../method/plan-a-manim-explainer-as-a-scene-spec-before-code.md) (`method:plan-a-manim-explainer-as-a-scene-spec-before-code`) part of this

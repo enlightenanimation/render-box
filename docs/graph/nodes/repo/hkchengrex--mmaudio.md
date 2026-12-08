@@ -17,3 +17,4 @@ Open video-to-audio model generating synchronised sound for silent video.
 ## Linked from
 
 - [ThinkSound](qwenaudio--thinksound.md) (`repo:qwenaudio/thinksound`) alternative to this
+- [av-benchmark video-to-audio metrics](../verifier/av-benchmark-video-to-audio-metrics.md) (`verifier:av-benchmark-video-to-audio-metrics`) part of this

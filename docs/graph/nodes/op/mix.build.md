@@ -10,4 +10,5 @@ Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, 
 
 ## Linked from
 
+- [Drive score, mix, subtitles and checks from one timeline file](../method/drive-score-mix-subtitles-and-checks-from-one-timeline.md) (`method:drive-score-mix-subtitles-and-checks-from-one-timeline`) uses this
 - [Match a synthetic voice to the filmed room](../method/make-synthetic-voice-sound-recorded-in-the-room.md) (`method:make-synthetic-voice-sound-recorded-in-the-room`) uses this

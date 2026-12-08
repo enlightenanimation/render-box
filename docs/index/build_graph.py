@@ -1,7 +1,7 @@
 """Build the Render Box knowledge graph from one source into ``docs/graph/``.
 
-    python3 docs/index/build_graph.py            # write docs/graph/graph.json and one page per node
-    python3 docs/index/build_graph.py --check    # exit 1 when the committed graph differs from the source
+    python3 docs/index/build_index.py            # the one command: this graph, then the index that states its counts
+    python3 docs/index/build_graph.py --records R --private --out DIR   # a private graph, on its own
 
 The source is the engine tree itself plus one record file:
 
@@ -306,7 +306,7 @@ def main(argv: list[str]) -> int:
                        if not (root / p).is_file() or (root / p).read_text(encoding="utf-8") != text)
         stale += sorted(on_disk - files.keys())
         for path in stale[:20]:
-            print(f"build_graph: {path} is stale; run build_graph.py", file=sys.stderr)
+            print(f"build_graph: {path} is stale; run docs/index/build_index.py", file=sys.stderr)
         return 1 if stale else 0
     for path in sorted(on_disk - files.keys()):
         (root / path).unlink()

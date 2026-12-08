@@ -12,3 +12,7 @@ Phone video to queryable 3D scenes over MCP; agents plan routes in scans; uncert
 ## Links
 
 - requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
+
+## Linked from
+
+- [Carry units and scale source in every scene measurement](../method/carry-units-and-scale-source-in-every-scene-measurement.md) (`method:carry-units-and-scale-source-in-every-scene-measurement`) part of this

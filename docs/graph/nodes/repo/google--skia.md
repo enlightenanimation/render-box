@@ -12,3 +12,7 @@ Google 2D graphics library (paths, text, images) behind Chrome; usable headless 
 ## Links
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+
+## Linked from
+
+- [Render GM cases and triage against Gold baselines](../verifier/render-gm-cases-and-triage-against-gold-baselines.md) (`verifier:render-gm-cases-and-triage-against-gold-baselines`) part of this

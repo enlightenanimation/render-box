@@ -12,3 +12,7 @@ pose reference workbench: 288 pose groups at 5 angles with depth views and promp
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Pick pose, costume and face references from a tagged catalog for image edits](../method/pick-pose-costume-and-face-references-from-a-tagged-catalog.md) (`method:pick-pose-costume-and-face-references-from-a-tagged-catalog`) part of this

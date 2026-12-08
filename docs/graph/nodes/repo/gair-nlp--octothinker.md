@@ -12,3 +12,7 @@ Mid-training recipes building reasoning base models that respond well to RL.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Few-shot math CoT eval with answer extraction](../verifier/few-shot-math-cot-eval-with-answer-extraction.md) (`verifier:few-shot-math-cot-eval-with-answer-extraction`) part of this

@@ -14,3 +14,7 @@ Claude skill for 55 to 70 second animated shorts: 2D characters in a painted 3D 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Make a cartoon 3D story short with three.js inside Remotion](../method/make-a-cartoon-3d-story-short-with-threejs-inside-remotion.md) (`method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion`) part of this

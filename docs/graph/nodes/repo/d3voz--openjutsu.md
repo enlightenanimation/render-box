@@ -14,3 +14,7 @@ Local ComfyUI app that recasts the main person in a video from a character photo
 - alternative to [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): whole-person recast versus face only
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+
+## Linked from
+
+- [Swap a video character with H3 reference video and tracked role masks](../method/swap-a-video-character-with-h3-reference-video-and-tracked-role-masks.md) (`method:swap-a-video-character-with-h3-reference-video-and-tracked-role-masks`) part of this

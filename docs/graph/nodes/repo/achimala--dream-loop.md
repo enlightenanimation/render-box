@@ -13,3 +13,7 @@ Agent loop that generates a target image, builds a game, app or scene toward it,
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`)
+
+## Linked from
+
+- [Raise a three.js scene to a realism target with a scored loop](../method/3d-realism-with-dream-loop.md) (`method:3d-realism-with-dream-loop`) uses this

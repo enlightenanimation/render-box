@@ -10,5 +10,7 @@ Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's d
 
 ## Linked from
 
+- [Write a clay-bound V2V prompt per video model](../method/clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) uses this
+- [Cut several camera shots over one shared blocking timeline](../method/cut-several-camera-shots-over-one-shared-blocking-timeline.md) (`method:cut-several-camera-shots-over-one-shared-blocking-timeline`) uses this
 - [CodeV (Tencent)](../paper/codev-tencent.md) (`paper:codev-tencent`) alternative to this
 - [Unrender](../project/unrender.md) (`project:unrender`) alternative to this

@@ -13,3 +13,7 @@ Nine ComfyUI nodes upscaling any-length video to 4K/8K tile by tile on one GPU w
 
 - alternative to [video.upscale](../op/video.upscale.md) (`op:video.upscale`): tiled streamed upscale using a large video prior
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Anchor each upscale tile to its own conditioning](../method/anchor-each-upscale-tile-to-its-own-conditioning.md) (`method:anchor-each-upscale-tile-to-its-own-conditioning`) part of this

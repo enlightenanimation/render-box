@@ -13,3 +13,7 @@ C/C++ port of Whisper speech recognition; in the image for word-timed transcript
 
 - part of [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Normalized word error rate on LibriSpeech and Earnings-21](../verifier/normalized-wer-on-librispeech-and-earnings21.md) (`verifier:normalized-wer-on-librispeech-and-earnings21`) part of this

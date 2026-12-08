@@ -12,3 +12,7 @@ Fantasy computer with code, sprite, map, sound and music editors in one cartridg
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [One probe per scripting language against the same console API](../verifier/multi-language-api-conformance-probes.md) (`verifier:multi-language-api-conformance-probes`) part of this

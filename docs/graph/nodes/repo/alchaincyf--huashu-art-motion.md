@@ -13,3 +13,7 @@ Motion dictionary of 120 labelled samples in five packs, each with a ready promp
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+
+## Linked from
+
+- [Storyboard, lint, render per shot, then gate delivery](../method/storyboard-lint-then-render-per-shot-with-gated-delivery.md) (`method:storyboard-lint-then-render-per-shot-with-gated-delivery`) part of this

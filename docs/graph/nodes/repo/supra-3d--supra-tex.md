@@ -13,3 +13,7 @@ Single photo to textured 3D asset: a 33.6M adapter predicts PBR in the reference
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+
+## Linked from
+
+- [Generate a rear-view texture from a back normal guide and a front photo](../method/generate-a-rear-view-texture-from-a-back-normal-guide-and-front-rgb.md) (`method:generate-a-rear-view-texture-from-a-back-normal-guide-and-front-rgb`) part of this

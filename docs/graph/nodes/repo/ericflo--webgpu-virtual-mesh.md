@@ -17,3 +17,4 @@ Nanite-style virtualized geometry in WebGPU: streams only the triangle clusters 
 ## Linked from
 
 - [Solstice](samg-coder--solstice.md) (`repo:samg-coder/solstice`) alternative to this
+- [WebGPU virtual geometry capture bench](../verifier/webgpu-virtual-geometry-capture-bench.md) (`verifier:webgpu-virtual-geometry-capture-bench`) part of this

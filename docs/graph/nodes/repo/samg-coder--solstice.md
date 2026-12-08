@@ -13,3 +13,7 @@ Rust/WebGPU renderer streaming virtualised geometry with dynamic GI, sky and wea
 
 - alternative to [webgpu-virtual-mesh](ericflo--webgpu-virtual-mesh.md) (`repo:ericflo/webgpu-virtual-mesh`): adds dynamic GI and atmosphere
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Test an asset exporter with a seeded faulty asset](../method/test-an-asset-exporter-with-a-seeded-faulty-asset.md) (`method:test-an-asset-exporter-with-a-seeded-faulty-asset`) part of this

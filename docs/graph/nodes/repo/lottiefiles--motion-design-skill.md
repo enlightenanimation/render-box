@@ -12,3 +12,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Choose UI motion timing and easing from the emotional target](../method/choose-ui-motion-timing-and-easing-from-the-emotional-target.md) (`method:choose-ui-motion-timing-and-easing-from-the-emotional-target`) part of this

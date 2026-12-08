@@ -13,3 +13,7 @@ Source repository · `repo:wrong-nebula/clipen`
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [DXF](../format/dxf.md) (`format:dxf`)
+
+## Linked from
+
+- [Author exact vector art in a headless NURBS DSL](../method/author-exact-vector-art-in-a-headless-nurbs-dsl.md) (`method:author-exact-vector-art-in-a-headless-nurbs-dsl`) part of this

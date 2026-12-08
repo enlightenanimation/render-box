@@ -12,3 +12,7 @@ Source repository · `repo:noniv/abyssal-garden`
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [State ordered priorities and measurable budgets in a build prompt](../method/state-ordered-priorities-and-measurable-budgets-in-a-build-prompt.md) (`method:state-ordered-priorities-and-measurable-budgets-in-a-build-prompt`) part of this

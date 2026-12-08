@@ -12,3 +12,7 @@ Ancient Greek world in Three.js built entirely from code by Claude Code (about 5
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Build a code-only three.js world to match reference images with a still-approval gate](../method/build-a-code-only-threejs-world-to-match-reference-images-with-still-approval.md) (`method:build-a-code-only-threejs-world-to-match-reference-images-with-still-approval`) part of this

@@ -12,3 +12,7 @@ ComfyUI workflow: prompt to front/left/back/right views, then Pixal3D Multiview 
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Pixal3D](tencentarc--pixal3d.md) (`repo:tencentarc/pixal3d`)
+
+## Linked from
+
+- [Write a 3D-ready subject prompt for image-to-3D](../method/write-a-3d-ready-subject-prompt-for-image-to-3d.md) (`method:write-a-3d-ready-subject-prompt-for-image-to-3d`) part of this

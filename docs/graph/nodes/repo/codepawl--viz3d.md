@@ -14,3 +14,8 @@ Skill turning hard-to-picture systems into live 3D apps, documentaries and cutaw
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Check a 3D build from a 2D plan by overlaying it on the drawing](../method/check-a-plan-built-3d-model-by-overlaying-it-on-the-drawing.md) (`method:check-a-plan-built-3d-model-by-overlaying-it-on-the-drawing`) part of this
+- [Write gaussian splats from SDFs in code and render them as pixel art](../method/write-gaussian-splats-from-sdfs-and-pixelate.md) (`method:write-gaussian-splats-from-sdfs-and-pixelate`) part of this

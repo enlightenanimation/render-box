@@ -12,3 +12,7 @@ DreamMat: geometry and light aware diffusion for PBR material generation, MIT co
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Test score-distillation guidance on a 2D image first](../method/test-score-distillation-guidance-on-a-2d-image-first.md) (`method:test-score-distillation-guidance-on-a-2d-image-first`) part of this

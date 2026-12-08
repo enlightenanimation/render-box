@@ -12,3 +12,7 @@ Library of motion-effect prompts for agents building animation.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Pick named motion moves from a numbered gallery, then rebuild them](../method/pick-named-motion-moves-from-a-numbered-gallery-then-rebuild.md) (`method:pick-named-motion-moves-from-a-numbered-gallery-then-rebuild`) part of this

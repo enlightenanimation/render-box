@@ -12,3 +12,8 @@ One sentence makes a styled world map and agent characters who act out unscripte
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Generate a top-down game map with hard constraints and VLM review](../method/generate-a-top-down-game-map-with-hard-constraints-and-vlm-review.md) (`method:generate-a-top-down-game-map-with-hard-constraints-and-vlm-review`) part of this
+- [Top-down game map constraint review](../verifier/top-down-game-map-constraint-review.md) (`verifier:top-down-game-map-constraint-review`) part of this

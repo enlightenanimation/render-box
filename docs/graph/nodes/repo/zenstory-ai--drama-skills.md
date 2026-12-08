@@ -12,3 +12,11 @@ Agent skills from idea or source novel to short drama or motion comic: source an
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Carry continuity locks from visual settings into every prompt](../method/carry-continuity-locks-from-visual-settings-into-every-prompt.md) (`method:carry-continuity-locks-from-visual-settings-into-every-prompt`) part of this
+- [Issue an independent review sheet with severity, evidence and owner](../method/issue-an-independent-review-sheet-with-severity-evidence-and-owner.md) (`method:issue-an-independent-review-sheet-with-severity-evidence-and-owner`) part of this
+- [Measure a reference drama's pacing before borrowing it](../method/measure-reference-drama-pacing-before-borrowing-it.md) (`method:measure-reference-drama-pacing-before-borrowing-it`) part of this
+- [Write an image-to-video prompt as frozen start, ordered actions and end state](../method/write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state.md) (`method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state`) part of this
+- [Isolated blind pairwise skill-arm evaluation](../verifier/isolated-blind-pairwise-skill-arm-eval.md) (`verifier:isolated-blind-pairwise-skill-arm-eval`) part of this

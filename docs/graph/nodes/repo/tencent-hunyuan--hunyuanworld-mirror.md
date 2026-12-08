@@ -12,3 +12,7 @@ Tencent feed-forward universal 3D reconstruction model (World 1.1).
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [WorldMirror geometry eval: depth, normal, pose and novel view](../verifier/worldmirror-geometry-eval-depth-normal-pose-nvs.md) (`verifier:worldmirror-geometry-eval-depth-normal-pose-nvs`) part of this

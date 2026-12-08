@@ -12,3 +12,7 @@ TypeScript Web3D library (WebGL2, WebGPU) loading glTF and VRM, with a node shad
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [VRM](../format/vrm.md) (`format:vrm`)
+
+## Linked from
+
+- [WebGL2 and WebGPU screenshot regression in one reference container](../verifier/webgl-webgpu-screenshot-regression-in-reference-container.md) (`verifier:webgl-webgpu-screenshot-regression-in-reference-container`) part of this

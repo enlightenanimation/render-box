@@ -37,3 +37,7 @@ Different answers for frames a person cannot tell apart.
 ## Provenance
 
 post:1990444804363407763
+
+## Linked from
+
+- [Validate a judge metric against labelled examples](validate-a-judge-metric-against-labelled-examples.md) (`method:validate-a-judge-metric-against-labelled-examples`) alternative to this

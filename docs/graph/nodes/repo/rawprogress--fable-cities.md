@@ -13,3 +13,7 @@ Three.js city generated from a seed on a coastline and simulated live in the bro
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Build the screenshot loop first, then gate module waves with critics](../method/build-the-screenshot-loop-first-then-gate-module-waves-with-critics.md) (`method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`) part of this

@@ -12,3 +12,10 @@ Compiles explicit models of nature, culture and art direction into deterministic
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Compile pixel-art worlds from measured tables, not drawn pixels](../method/compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels.md) (`method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`) part of this
+- [Hold agent context prose to a measured budget by deleting first](../method/hold-agent-context-prose-to-a-measured-budget-by-deleting-first.md) (`method:hold-agent-context-prose-to-a-measured-budget-by-deleting-first`) part of this
+- [Path-scope agent rules to the files they govern](../method/path-scope-agent-rules-to-the-files-they-govern.md) (`method:path-scope-agent-rules-to-the-files-they-govern`) part of this
+- [Same-seed frame pair pixel review with a three-candidate taste gate](../verifier/same-seed-frame-pair-pixel-review-with-three-candidate-taste-gate.md) (`verifier:same-seed-frame-pair-pixel-review-with-three-candidate-taste-gate`) part of this

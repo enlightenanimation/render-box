@@ -12,3 +12,10 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Drive picture and procedural sound from one timeline file](../method/drive-picture-and-procedural-sound-from-one-timeline-file.md) (`method:drive-picture-and-procedural-sound-from-one-timeline-file`) part of this
+- [Review renders as contact sheets at timeline beats](../method/review-renders-as-contact-sheets-at-timeline-beats.md) (`method:review-renders-as-contact-sheets-at-timeline-beats`) part of this
+- [Write a simulation video as a pure function of time and capture frames](../method/write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames.md) (`method:write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames`) part of this
+- [teardown](elvarofficial--teardown.md) (`repo:elvarofficial/teardown`) part of this

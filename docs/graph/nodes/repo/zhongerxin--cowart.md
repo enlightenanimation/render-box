@@ -12,3 +12,7 @@ Codex plugin with an infinite canvas for marking up images to direct edits.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Dry-run a canvas write before producing a long artifact](../method/dry-run-a-canvas-write-before-producing-a-long-artifact.md) (`method:dry-run-a-canvas-write-before-producing-a-long-artifact`) part of this

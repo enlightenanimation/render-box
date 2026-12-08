@@ -13,3 +13,7 @@ Local explainer-video studio: agent writes narration and JS drawings, MP4 render
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): word-timed JS scenes versus HyperFrames compositions
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Make a word-timed explainer video from a script and scene code](../method/make-a-word-timed-explainer-video-from-script-and-scene-code.md) (`method:make-a-word-timed-explainer-video-from-script-and-scene-code`) part of this

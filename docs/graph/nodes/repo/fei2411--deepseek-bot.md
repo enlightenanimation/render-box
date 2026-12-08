@@ -12,3 +12,11 @@ Team of long-lived bots for a DeepSeek harness with main bots, bot-to-bot messag
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Ask only open decisions in one numbered round](../method/ask-only-open-decisions-in-one-numbered-round.md) (`method:ask-only-open-decisions-in-one-numbered-round`) part of this
+- [Check the blast radius before shipping](../method/check-the-blast-radius-before-shipping.md) (`method:check-the-blast-radius-before-shipping`) part of this
+- [Record a UI demo GIF from one isolated real run](../method/record-a-ui-demo-gif-from-one-isolated-real-run.md) (`method:record-a-ui-demo-gif-from-one-isolated-real-run`) part of this
+- [Run a bug fix as a staged multi-agent goal](../method/run-a-bug-fix-as-a-staged-multi-agent-goal.md) (`method:run-a-bug-fix-as-a-staged-multi-agent-goal`) part of this
+- [Write a project verification skill and feature map](../method/write-a-project-verification-skill-and-feature-map.md) (`method:write-a-project-verification-skill-and-feature-map`) part of this

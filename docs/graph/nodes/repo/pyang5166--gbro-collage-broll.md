@@ -12,3 +12,7 @@ Agent video skill for collage-style b-roll; named in a list of agent video repos
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Make collage B-roll through metaphor, still and video gates](../method/three-gate-collage-broll-metaphor-still-video.md) (`method:three-gate-collage-broll-metaphor-still-video`) part of this

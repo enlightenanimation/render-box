@@ -12,3 +12,12 @@ Design-engineering agent skills on animation and interface polish.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Animate only composite properties within frame budget](../method/animate-only-composite-properties-within-frame-budget.md) (`method:animate-only-composite-properties-within-frame-budget`) part of this
+- [Build genuinely different UI variants behind a picker](../method/build-genuinely-different-ui-variants-behind-a-picker.md) (`method:build-genuinely-different-ui-variants-behind-a-picker`) part of this
+- [Decide an animation in order from purpose to exit](../method/decide-an-animation-in-order-from-purpose-to-exit.md) (`method:decide-an-animation-in-order-from-purpose-to-exit`) part of this
+- [Stress a UI with worst-case data behind a toggle](../method/stress-a-ui-with-worst-case-data-behind-a-toggle.md) (`method:stress-a-ui-with-worst-case-data-behind-a-toggle`) part of this
+- [Turn session corrections into written taste rules](../method/turn-session-corrections-into-written-taste-rules.md) (`method:turn-session-corrections-into-written-taste-rules`) part of this
+- [Layout shift sweep on slow network at two widths](../verifier/layout-shift-sweep-on-slow-network-at-two-widths.md) (`verifier:layout-shift-sweep-on-slow-network-at-two-widths`) part of this

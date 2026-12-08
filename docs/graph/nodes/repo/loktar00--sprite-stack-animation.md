@@ -12,3 +12,7 @@ Starter kit and agent skill drawing sprite-stacked characters on 2D canvas with 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Animate a sprite-stack character with a two-bone IK walk rig](../method/animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig.md) (`method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`) part of this

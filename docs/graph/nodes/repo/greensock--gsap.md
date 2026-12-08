@@ -13,3 +13,9 @@ JavaScript animation timelines and easing for DOM, SVG and canvas.
 
 - alternative to [animejs](../tool/animejs.md) (`tool:animejs`): GSAP timelines vs anime.js in the image
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Author a motion graphic as scoped HTML plus a seeked GSAP timeline](../method/author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline.md) (`method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`) uses this
+- [Build browser motion graphics that move like video, not slides](../method/build-browser-motion-graphics-that-move-like-video-not-slides.md) (`method:build-browser-motion-graphics-that-move-like-video-not-slides`) uses this
+- [Build a cinematic GSAP, ScrollTrigger and Lenis motion system](../method/cinematic-gsap-lenis-motion-system.md) (`method:cinematic-gsap-lenis-motion-system`) uses this

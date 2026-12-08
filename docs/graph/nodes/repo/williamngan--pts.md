@@ -13,3 +13,7 @@ TypeScript library for visualization and creative coding: geometry, vectors, sou
 
 - alternative to [p5](../tool/p5.md) (`tool:p5`): both are creative-coding canvases for generative drawings
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Render examples against checked-in screenshot baselines](../verifier/render-examples-against-checked-in-screenshot-baselines.md) (`verifier:render-examples-against-checked-in-screenshot-baselines`) part of this

@@ -12,3 +12,7 @@ Source repository · `repo:jonobr1/two.js`
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [two.js renderer image baselines and geometry fuzz](../verifier/two-js-renderer-image-baselines-and-fuzz.md) (`verifier:two-js-renderer-image-baselines-and-fuzz`) part of this

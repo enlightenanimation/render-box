@@ -12,3 +12,7 @@ Agent framework where conversations become training trajectories, models update 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [MetaClaw bench workspace tasks with graded feedback](../verifier/metaclaw-bench-workspace-tasks-with-graded-feedback.md) (`verifier:metaclaw-bench-workspace-tasks-with-graded-feedback`) part of this

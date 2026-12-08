@@ -11,3 +11,9 @@ ComfyUI nodes running TRELLIS.2 single-image to PBR mesh.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Generate a textured mesh from one image with TRELLIS.2 in ComfyUI](../method/generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui.md) (`method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui`) part of this
+- [Refine or retexture an existing mesh with TRELLIS.2](../method/refine-or-retexture-an-existing-mesh-with-trellis2.md) (`method:refine-or-retexture-an-existing-mesh-with-trellis2`) part of this
+- [Mesh audit node for generated GLB](../verifier/mesh-audit-node.md) (`verifier:mesh-audit-node`) part of this

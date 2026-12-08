@@ -15,5 +15,6 @@ Qwen's open image generation and editing model family with strong text rendering
 
 ## Linked from
 
+- [Rewrite short prompts with an LLM before generation](../method/rewrite-short-prompts-with-an-llm-before-generation.md) (`method:rewrite-short-prompts-with-an-llm-before-generation`) part of this
 - [Qwen-Image-Edit](../model/qwen--qwen-image-edit.md) (`model:qwen/qwen-image-edit`) part of this
 - [Qwen-Image-Edit-2509](../model/qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`) part of this

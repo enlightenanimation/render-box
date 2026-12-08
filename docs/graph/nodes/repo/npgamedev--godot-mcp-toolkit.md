@@ -13,3 +13,7 @@ Godot editor addon letting an MCP assistant build scenes, edit scripts, run play
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [godot](../tool/godot.md) (`tool:godot`)
+
+## Linked from
+
+- [Drive a Godot project through MCP tools](../method/drive-godot-through-mcp-with-typed-tools.md) (`method:drive-godot-through-mcp-with-typed-tools`) part of this

@@ -12,3 +12,7 @@ UNCUT: headless coding agent harness in one 7MB Go binary with four tools for pi
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Prove no silent context truncation](../verifier/prove-no-silent-context-truncation.md) (`verifier:prove-no-silent-context-truncation`) part of this

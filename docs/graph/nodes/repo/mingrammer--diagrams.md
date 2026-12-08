@@ -12,3 +12,7 @@ Python library for cloud architecture diagrams rendered through Graphviz.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [graphviz](../tool/graphviz.md) (`tool:graphviz`)
+
+## Linked from
+
+- [Draw architecture diagrams as Python with clusters and edges](../method/draw-architecture-diagrams-as-python-with-clusters-and-edges.md) (`method:draw-architecture-diagrams-as-python-with-clusters-and-edges`) part of this

@@ -9,8 +9,10 @@ OGC streaming format for massive 3D geospatial content (cities, terrain, photogr
 
 ## Linked from
 
+- [Write a Cesium CustomShader against feature ids and metadata](../method/write-a-cesium-customshader-against-feature-ids-and-metadata.md) (`method:write-a-cesium-customshader-against-feature-ids-and-metadata`) requires this
 - [Google Photorealistic 3D Tiles](../project/google-photorealistic-3d-tiles.md) (`project:google-photorealistic-3d-tiles`) uses this
 - [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`) implements this
-- [mago-3d-tiler](../repo/gaia3d--mago-3d-tiler.md) (`repo:gaia3d/mago-3d-tiler`) uses this
+- [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`) uses this
+- [mago 3DTiler](../repo/gaia3d--mago-3d-tiler.md) (`repo:gaia3d/mago-3d-tiler`) uses this
 - [OSM2World](../repo/tordanik--osm2world.md) (`repo:tordanik/osm2world`) uses this
 - [CesiumJS](../tool/cesium.md) (`tool:cesium`) uses this

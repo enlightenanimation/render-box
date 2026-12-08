@@ -14,3 +14,8 @@ Concept art to character assets: Hunyuan3D proposes, numeric gates, deformation 
 - alternative to [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`): gated concept-to-rig pipeline
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Compile a reference image into a game asset through a receipt ledger](../method/compile-a-reference-image-into-a-game-asset-through-a-receipt-ledger.md) (`method:compile-a-reference-image-into-a-game-asset-through-a-receipt-ledger`) part of this
+- [Reference Asset Compiler ledger audit](../verifier/rac-ledger-audit.md) (`verifier:rac-ledger-audit`) part of this

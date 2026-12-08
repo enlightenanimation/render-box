@@ -12,3 +12,14 @@ Open-sourced coding-agent app: Electron, web backend, agent CLI/TUI runtime and 
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Author a multi-agent workflow script with fresh eyes, typed results and command gates](../method/author-a-multi-agent-workflow-script-with-fresh-eyes-and-command-gates.md) (`method:author-a-multi-agent-workflow-script-with-fresh-eyes-and-command-gates`) part of this
+- [Author office documents through a routed skill and render pages to check](../method/author-office-documents-through-a-routed-skill-and-render-pages-to-check.md) (`method:author-office-documents-through-a-routed-skill-and-render-pages-to-check`) part of this
+- [Consolidate agent memory in a scheduled dream pass](../method/consolidate-agent-memory-in-a-scheduled-dream-pass.md) (`method:consolidate-agent-memory-in-a-scheduled-dream-pass`) part of this
+- [Freeze a session's rendered system prompt to keep the cache prefix on resume](../method/freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-prefix-on-resume.md) (`method:freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-prefix-on-resume`) part of this
+- [Run each plan task through implementer, spec-review and quality-review subagents](../method/run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents.md) (`method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents`) part of this
+- [Run the proving command before claiming done](../method/run-the-proving-command-before-claiming-done.md) (`method:run-the-proving-command-before-claiming-done`) part of this
+- [Test a skill red-green with pressure scenarios on subagents](../method/test-a-skill-red-green-with-pressure-scenarios-on-subagents.md) (`method:test-a-skill-red-green-with-pressure-scenarios-on-subagents`) part of this
+- [superpowers (obra)](obra--superpowers.md) (`repo:obra/superpowers`) part of this

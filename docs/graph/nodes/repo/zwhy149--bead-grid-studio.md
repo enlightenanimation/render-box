@@ -12,3 +12,7 @@ Browser image to printable bead pattern with palette editing, no upload.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Convert an image to a bead pattern with palette matching and despeckle](../method/convert-an-image-to-a-bead-pattern-with-palette-matching-and-despeckle.md) (`method:convert-an-image-to-a-bead-pattern-with-palette-matching-and-despeckle`) part of this

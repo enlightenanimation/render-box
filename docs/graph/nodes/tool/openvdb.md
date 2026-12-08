@@ -10,3 +10,7 @@ Sparse volumetric data structure and library for smoke, fire and clouds; VDB seq
 ## Links
 
 - uses [OpenVDB volume](../format/vdb.md) (`format:vdb`)
+
+## Linked from
+
+- [Chain volume operations in vdb_tool command scripts](../method/chain-volume-operations-in-vdb-tool-scripts.md) (`method:chain-volume-operations-in-vdb-tool-scripts`) requires this

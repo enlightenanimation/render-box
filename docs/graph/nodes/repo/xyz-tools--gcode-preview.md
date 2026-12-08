@@ -13,3 +13,9 @@ TypeScript three.js library previewing 3D-printing G-code.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [G-code](../format/gcode.md) (`format:gcode`)
+
+## Linked from
+
+- [Review a change against the mistake classes the repository already paid for](../method/review-a-diff-against-the-repos-already-paid-for-mistake-classes.md) (`method:review-a-diff-against-the-repos-already-paid-for-mistake-classes`) part of this
+- [Autonomously triage and fix only bounded, reproducible bugs](../method/triage-and-fix-only-bounded-reproducible-bugs.md) (`method:triage-and-fix-only-bounded-reproducible-bugs`) part of this
+- [Review-skill regression eval built from inverted historical fixes](../verifier/review-skill-regression-eval-from-inverted-historical-fixes.md) (`verifier:review-skill-regression-eval-from-inverted-historical-fixes`) part of this

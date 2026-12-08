@@ -12,3 +12,7 @@ Agent skills for code-only product motion shots (wireframe to glass to metal, 60
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Package one UI as a three-beat wireframe-to-glass reveal](../method/three-beat-ui-wireframe-reveal-clip.md) (`method:three-beat-ui-wireframe-reveal-clip`) part of this

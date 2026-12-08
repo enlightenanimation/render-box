@@ -13,3 +13,7 @@ Fine-tunes image diffusion models to output 3D Gaussian splats directly from tex
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
 - uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+
+## Linked from
+
+- [T3Bench and GPTEval3D text-to-3D prompt suites](../verifier/t3bench-and-gpteval3d-text-to-3d-prompt-suites.md) (`verifier:t3bench-and-gpteval3d-text-to-3d-prompt-suites`) part of this

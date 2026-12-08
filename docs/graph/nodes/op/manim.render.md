@@ -7,3 +7,10 @@ Manim Community: renders one Scene class of a Python script to out/<scene>.<form
 - Status: offered
 - State: world_derived
 - Also called: manim.render
+
+## Linked from
+
+- [Generate a teaching Manim animation with collision check and frame review](../method/generate-a-teaching-manim-animation-with-collision-check-and-frame-review.md) (`method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review`) uses this
+- [Specialist chain for Manim films: brief, mathematics, storyboard, scene](../method/specialist-chain-brief-math-storyboard-scene-for-manim-films.md) (`method:specialist-chain-brief-math-storyboard-scene-for-manim-films`) uses this
+- [Write a verbose LaTeX scene spec before Manim code](../method/write-a-verbose-latex-scene-spec-before-manim-code.md) (`method:write-a-verbose-latex-scene-spec-before-manim-code`) uses this
+- [Manim graphical unit frame tests](../verifier/manim-graphical-unit-frame-tests.md) (`verifier:manim-graphical-unit-frame-tests`) verifies this

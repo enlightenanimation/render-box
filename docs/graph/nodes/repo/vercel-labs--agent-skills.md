@@ -12,3 +12,8 @@ Vercel's agent skills including web design guidelines.
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Animate UI state changes with native view transitions](../method/animate-ui-state-changes-with-native-view-transitions.md) (`method:animate-ui-state-changes-with-native-view-transitions`) part of this
+- [Review UI code against fetched interface guidelines](../method/review-ui-code-against-fetched-interface-guidelines.md) (`method:review-ui-code-against-fetched-interface-guidelines`) part of this

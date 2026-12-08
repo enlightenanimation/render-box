@@ -42,3 +42,8 @@ repo:apekshik/anymachine; post:2125386486795342162; post:2123139308932702468
 
 - uses [blender.check](../op/blender.check.md) (`op:blender.check`)
 - uses [measure.motion](../op/measure.motion.md) (`op:measure.motion`)
+
+## Linked from
+
+- [Generate a hard-surface reference kit: turnaround first, then edited detail sheets](generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets.md) (`method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`) uses this
+- [GLB round-trip pose distance, clash and motion check](../verifier/glb-round-trip-pose-distance-clash-and-motion-check.md) (`verifier:glb-round-trip-pose-distance-clash-and-motion-check`) verifies this

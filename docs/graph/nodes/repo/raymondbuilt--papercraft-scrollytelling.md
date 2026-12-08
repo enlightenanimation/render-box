@@ -13,3 +13,7 @@ Three.js scrollytelling that folds watercolor cutouts into 3D scenes with paper 
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Build a pop-up papercraft scrollytelling diorama](../method/build-a-pop-up-papercraft-scrollytelling-diorama.md) (`method:build-a-pop-up-papercraft-scrollytelling-diorama`) part of this

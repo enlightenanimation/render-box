@@ -17,4 +17,6 @@ Vendor-neutral agent skills for directing camera moves and turning stills into f
 
 ## Linked from
 
+- [Direct shots with explicit camera instructions, not adjectives](../method/direct-shots-with-explicit-camera-instructions-not-adjectives.md) (`method:direct-shots-with-explicit-camera-instructions-not-adjectives`) part of this
 - [Specify a camera move by start, path, stop and invariants](../method/specify-a-camera-move-by-start-path-stop-and-invariants.md) (`method:specify-a-camera-move-by-start-path-stop-and-invariants`) implements this
+- [Turn stills into film with depth-parallax shots](../method/turn-stills-into-film-with-depth-parallax-shots.md) (`method:turn-stills-into-film-with-depth-parallax-shots`) part of this

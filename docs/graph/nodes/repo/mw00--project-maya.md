@@ -12,3 +12,8 @@ Local inference engine for very large MoE LLMs on consumer GPUs plus RAM; places
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Golden-corpus teacher-forced quant gate](../verifier/golden-corpus-teacher-forced-quant-gate.md) (`verifier:golden-corpus-teacher-forced-quant-gate`) part of this
+- [Incremental prompt preparation token-equality test](../verifier/incremental-prompt-preparation-token-equality.md) (`verifier:incremental-prompt-preparation-token-equality`) part of this

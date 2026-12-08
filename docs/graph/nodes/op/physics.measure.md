@@ -7,3 +7,7 @@ Measures a physics.batch or physics.run result again (its out/rows.npz as trace,
 - Status: offered
 - State: reads
 - Also called: physics.measure
+
+## Linked from
+
+- [Physics backend conformance and stability bench](../verifier/physics-backend-conformance-and-stability-bench.md) (`verifier:physics-backend-conformance-and-stability-bench`) uses this

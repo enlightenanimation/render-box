@@ -39,3 +39,8 @@ repo:chenamel/deterministic-pixel-art; post:2121173728302186658
 ## Links
 
 - uses [deterministic-pixel-art](../repo/chenamel--deterministic-pixel-art.md) (`repo:chenamel/deterministic-pixel-art`)
+
+## Linked from
+
+- [Scope an edit to existing pixel art](scope-an-edit-to-existing-pixel-art.md) (`method:scope-an-edit-to-existing-pixel-art`) uses this
+- [Pixel-art render contract flags](../verifier/pixel-art-render-contract-flags.md) (`verifier:pixel-art-render-contract-flags`) alternative to this

@@ -39,6 +39,9 @@ KINDS = ("doc", "skill", "example", "node")
 STOPWORDS = frozenset("a an and are as at be by can do for from get give how i in into is it its make me my of on one "
                       "or so that the their them then this to use want we what when with without you your".split())
 CANDIDATES = 8
+#: Candidate places kept for the engine's own guides (skills, documents, examples) ahead of knowledge-graph nodes,
+#: so thousands of nodes cannot crowd out the guide that routes the task.
+GUIDE_PLACES = 3
 #: Engine-relative folders and files the public repository keeps at its top, beside ``render/``: the one statement of
 #: that layout in Python (``docs/index/build_index.py`` and ``live/build_static_bundle.py`` read it; the export's
 #: ``TOP`` map in ``live/export_repository.sh`` places them, with its own renames).
@@ -163,7 +166,8 @@ def stems(text: str) -> set[str]:
 def ranked(rows: list[dict[str, Any]], wanted: list[str]) -> list[dict[str, Any]]:
     """When no guide holds every word, the guides that best share the request's words. Each shared word counts by how
     rare it is among the guides (a word every guide uses counts almost nothing), a word in the title counts half again,
-    and a guide must share at least two words (or the only one). Deterministic: ties go by path."""
+    and a guide must share at least two words (or the only one). The best engine guides (up to ``GUIDE_PLACES``) come
+    first, then the rest by score. Deterministic: ties go by path."""
     want = stems(" ".join(wanted))
     if not want:
         return []
@@ -176,7 +180,9 @@ def ranked(rows: list[dict[str, Any]], wanted: list[str]) -> list[dict[str, Any]
         if len(hits) >= need:
             score = sum(weight[w] for w in hits) + 0.5 * sum(weight[w] for w in hits & title)
             scored.append((-round(score, 9), row["path"], row))
-    return [row for _, _, row in sorted(scored, key=lambda t: t[:2])[:CANDIDATES]]
+    order = [row for _, _, row in sorted(scored, key=lambda t: t[:2])]
+    first = [row for row in order if row.get("kind") != "node"][:GUIDE_PLACES]
+    return (first + [row for row in order if not any(row is kept for kept in first)])[:CANDIDATES]
 
 
 #: The guides beside this file.

@@ -12,3 +12,8 @@ Together AI design skill for coding agents laying out pages around the visitor's
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Benchmark a skill as a prompt pack and in the real harness](../method/benchmark-a-skill-as-prompt-pack-and-in-the-real-harness.md) (`method:benchmark-a-skill-as-prompt-pack-and-in-the-real-harness`) part of this
+- [Sloplint design floor gates](../verifier/sloplint-design-floor-gates.md) (`verifier:sloplint-design-floor-gates`) part of this

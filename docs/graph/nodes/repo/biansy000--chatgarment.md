@@ -12,3 +12,7 @@ LLM-driven estimation, generation and editing of garments as sewing patterns for
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Describe garments as type plus geometry phrases for pattern generation](../method/describe-garments-as-type-plus-geometry-phrases-for-pattern-generation.md) (`method:describe-garments-as-type-plus-geometry-phrases-for-pattern-generation`) part of this

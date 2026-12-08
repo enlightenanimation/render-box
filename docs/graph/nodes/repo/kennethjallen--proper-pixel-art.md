@@ -13,3 +13,7 @@ Converts noisy generated pixel art to its true-resolution grid; also works on vi
 
 - implements [Snap generated pixel art to its true grid and palette](../method/snap-ai-pixel-art-to-true-grid-and-palette.md) (`method:snap-ai-pixel-art-to-true-grid-and-palette`)
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Synthetic pixel-grid detection benchmark](../verifier/synthetic-pixel-grid-detection-benchmark.md) (`verifier:synthetic-pixel-grid-detection-benchmark`) part of this

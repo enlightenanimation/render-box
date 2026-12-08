@@ -13,3 +13,10 @@ Agent writes a small YAML model (skeleton plus shapes) that renders to animated 
 
 - implements [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`)
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Model eight-direction pixel sprites as an SDF YAML spec](../method/model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec.md) (`method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`) part of this
+- [Time pixel sprite actions with anticipation, strike and recovery keys](../method/time-pixel-sprite-actions-with-anticipation-strike-recovery-keys.md) (`method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`) part of this
+- [Camera-corrected silhouette IoU against concept art](../verifier/camera-corrected-silhouette-iou-against-concept-art.md) (`verifier:camera-corrected-silhouette-iou-against-concept-art`) part of this
+- [SpriteKiln golden renders and engine import checks](../verifier/spritekiln-golden-renders-and-engine-import-checks.md) (`verifier:spritekiln-golden-renders-and-engine-import-checks`) part of this

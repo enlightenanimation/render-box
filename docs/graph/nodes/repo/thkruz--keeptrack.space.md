@@ -12,3 +12,8 @@ Browser 3D viewer tracking 50,000+ satellites with orbital mechanics, pass predi
 ## Links
 
 - requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+
+## Linked from
+
+- [Bind a local GPU e2e run to the commit as a status](../method/bind-a-local-gpu-e2e-run-to-the-commit-as-a-status.md) (`method:bind-a-local-gpu-e2e-run-to-the-commit-as-a-status`) part of this
+- [KeepTrack fixed-scene browser checks](../verifier/keeptrack-fixed-scene-layout-invariants.md) (`verifier:keeptrack-fixed-scene-layout-invariants`) part of this

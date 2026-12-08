@@ -13,3 +13,7 @@ Precision platformer whose 69 rooms are each proven beatable by an automated sol
 
 - implements [Prove every generated level beatable with a solver](../method/prove-every-generated-level-beatable-with-a-solver.md) (`method:prove-every-generated-level-beatable-with-a-solver`)
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
+
+## Linked from
+
+- [Solver proves every level room beatable](../verifier/solver-proves-every-level-room-beatable.md) (`verifier:solver-proves-every-level-room-beatable`) part of this

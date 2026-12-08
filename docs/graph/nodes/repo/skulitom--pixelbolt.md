@@ -12,3 +12,11 @@ JSON recipes rendered deterministically to sprite sheets, atlases, APNG and GIF,
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Make pixel effects and sprites as JSON recipes baked to a palette](../method/make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette.md) (`method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette`) part of this
+- [Blind walk review on clean and damaged layered sprites](../verifier/blind-walk-review-on-clean-and-damaged-sources.md) (`verifier:blind-walk-review-on-clean-and-damaged-sources`) part of this
+- [Pixel recipe golden regression](../verifier/pixel-recipe-golden-regression.md) (`verifier:pixel-recipe-golden-regression`) part of this
+- [Skill-choice evals with should-not-fire cases](../verifier/skill-choice-evals-with-should-not-fire-cases.md) (`verifier:skill-choice-evals-with-should-not-fire-cases`) part of this
+- [Zero-shot character walk eval with atlas and playback graders](../verifier/zero-shot-character-walk-eval-with-atlas-and-playback-graders.md) (`verifier:zero-shot-character-walk-eval-with-atlas-and-playback-graders`) part of this

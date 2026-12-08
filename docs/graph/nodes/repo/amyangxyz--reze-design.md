@@ -12,3 +12,7 @@ Browser MMD scene editor (characters, motions, physics) with an AI agent that se
 ## Links
 
 - requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+
+## Linked from
+
+- [Port a shader demo through a numpy reference and unit conversion](../method/port-a-shader-demo-through-a-numpy-reference-and-unit-conversion.md) (`method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversion`) part of this

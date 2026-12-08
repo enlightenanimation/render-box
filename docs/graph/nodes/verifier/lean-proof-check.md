@@ -10,4 +10,5 @@ Pass/fail check: a generated proof is accepted only if the Lean compiler and ker
 
 ## Linked from
 
+- [Generate proofs and keep only checker-accepted candidates](../method/generate-proofs-and-keep-only-checker-accepted-candidates.md) (`method:generate-proofs-and-keep-only-checker-accepted-candidates`) alternative to this
 - [Seed-Prover (ByteDance Seed)](../paper/seed-prover.md) (`paper:seed-prover`) uses this

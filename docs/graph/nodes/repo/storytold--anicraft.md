@@ -13,3 +13,7 @@ Rust/WASM vector animation editor opening FLA/XFL; exports PNG, GIF, sprite shee
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
 - uses [Lottie JSON](../format/lottie.md) (`format:lottie`)
+
+## Linked from
+
+- [anicraft Lottie/SVG parity and FLA/XFL corpus tests](../verifier/anicraft-lottie-svg-parity-and-fla-xfl-corpus.md) (`verifier:anicraft-lottie-svg-parity-and-fla-xfl-corpus`) part of this

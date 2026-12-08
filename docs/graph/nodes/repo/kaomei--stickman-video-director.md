@@ -12,3 +12,9 @@ Open skill that writes and renders stickman/cartoon explainer Shorts in a curios
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Freeze approved character and style prompt blocks](../method/freeze-approved-character-and-style-prompt-blocks.md) (`method:freeze-approved-character-and-style-prompt-blocks`) part of this
+- [Separate style, identity and first-frame references for shot prompts](../method/separate-style-identity-and-first-frame-references-for-shot-prompts.md) (`method:separate-style-identity-and-first-frame-references-for-shot-prompts`) part of this
+- [Stickman director skill assertion rubric](../verifier/stickman-director-skill-assertion-rubric.md) (`verifier:stickman-director-skill-assertion-rubric`) part of this

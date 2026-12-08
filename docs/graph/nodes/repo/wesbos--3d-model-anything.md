@@ -13,3 +13,7 @@ iPhone app recording LiDAR geometry and photos, a three.js viewer, and a scan-to
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`)
 - uses [three](../tool/three.md) (`tool:three`)
+
+## Linked from
+
+- [Rebuild an editable Three.js room from a RoomPlan scan](../method/rebuild-an-editable-threejs-room-from-a-roomplan-scan.md) (`method:rebuild-an-editable-threejs-room-from-a-roomplan-scan`) part of this

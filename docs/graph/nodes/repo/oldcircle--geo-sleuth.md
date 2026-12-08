@@ -11,3 +11,7 @@ Agent skill locating where a photo was taken from OSM geometry, skylines, satell
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Geolocate a photo on a scripted candidate board](../method/geolocate-a-photo-on-a-scripted-candidate-board.md) (`method:geolocate-a-photo-on-a-scripted-candidate-board`) part of this
