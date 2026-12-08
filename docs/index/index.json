@@ -77,6 +77,23 @@
    "title": "Verified Methods: 3D, Camera & Lighting"
   },
   {
+   "path": "docs/methods-animation-motion.md",
+   "sections": [
+    "Author a motion repeat gap as a held sample",
+    "Bind a mechanism joint to its parent frame",
+    "Carry cue timing through multiple fragmented MP4 runs",
+    "Carry release velocity into an interruptible motion spring",
+    "Check a damped spring lesson with a closed energy budget",
+    "Check object jump timing independently from its destination",
+    "Choose a GLB motion representation from the reopened asset",
+    "Hold an IK bend plane through a near-straight pose",
+    "Keep a hidden rig active when a visible prop follows its node",
+    "Keep a performance loop range separate from its alternating direction"
+   ],
+   "summary": "Ten meaning-checked, permissively licensed methods for keyframes, springs, IK/rigging, looping, and timing.",
+   "title": "Verified Methods: Animation, Rigging & Motion"
+  },
+  {
    "path": "docs/methods-audio-video.md",
    "sections": [
     "Align each caption line within a common two-line region",
@@ -101,6 +118,92 @@
    ],
    "summary": "Six meaning-checked, permissively licensed methods for denoiser guides, filter padding, spatial edits, hue transitions, and vector previews.",
    "title": "Verified Methods: Color, Image & Compositing"
+  },
+  {
+   "path": "docs/methods-compositing-vfx.md",
+   "sections": [
+    "Carry far-depth uncertainty from a disparity quantizer",
+    "Compose atmospheric transmittance and in-scattered light on a depth matte",
+    "Distinguish pixel axis depth from ray distance",
+    "Gate fog returns by round-trip path",
+    "Generate a depth-only index from the attributes that affect depth",
+    "Hold a stereo depth-edge uncertainty band through cleaning",
+    "Hold the cloud sampling lattice when opaque depth clips the ray",
+    "Keep subtitle mask order and offsets when reusing bitmap pixels",
+    "Normalize overlap contributions in a two-projector blend",
+    "Preserve extinction when subdividing a deep fog sample"
+   ],
+   "summary": "Ten meaning-checked, permissively licensed methods for depth mattes, fog/scattering, stereo cleaning, projection blending, and subtitle compositing.",
+   "title": "Verified Methods: Compositing, Depth & Atmospherics"
+  },
+  {
+   "path": "docs/methods-geometry-mesh.md",
+   "sections": [
+    "Align grid metrics before a voxel boolean",
+    "Audit enclosed volume after area-preserving mesh smoothing",
+    "Bind per-face labels to the connectivity after mesh conversion",
+    "Bound fitted curve error around a drawn cusp",
+    "Check surface connectivity with the vertex positions held fixed",
+    "Check whether polygon mesh conversion drops interior rings",
+    "Choose shell and solid voxel occupancy for different readouts",
+    "Choose signed and unsigned distance from an authored curve separately",
+    "Clip a triangle that crosses the near plane",
+    "Compare the sampled triangle area with the painted patch proportion"
+   ],
+   "summary": "Ten meaning-checked, permissively licensed methods for mesh topology, curves, voxels, clipping, and surface metrics.",
+   "title": "Verified Methods: Geometry, Meshes & Curves"
+  },
+  {
+   "path": "docs/methods-lighting-shading.md",
+   "sections": [
+    "Change shadow edge width with light source extent",
+    "Compare a procedural material across render backends",
+    "Compare reflection mip blur only on the roughness witness",
+    "Gate a stylized reflection through its receiving surface",
+    "Hold display grading fixed across a light change",
+    "Hold the base material fixed while testing a thin optical coat",
+    "Keep direct light behind a surface from becoming negative brightness",
+    "Measure a cast shadow on an editable receiver layer",
+    "Probe reflection ray bias with a contact and a thin distant object",
+    "Read back a compressed tangent-space normal map",
+    "Separate angle of incidence from material color in a lighting test",
+    "Verify distance falloff with a fixed point light"
+   ],
+   "summary": "Twelve meaning-checked, permissively licensed methods for shadows, reflections, materials, normal maps, and light falloff.",
+   "title": "Verified Methods: Lighting, Shadows & Shading"
+  },
+  {
+   "path": "docs/methods-pipeline-packaging.md",
+   "sections": [
+    "Check directional color before reusing a viewer splat export",
+    "Keep invisible RGB in a lossless edit cache",
+    "Mux the measured mix instead of the placeholder track",
+    "Parse screenplay title metadata separately from screenplay action",
+    "Recheck repeated geometry after snapping its spacing to an export grid",
+    "Reopen required records after a partial canvas import",
+    "Replay a story checkpoint with its recorded interaction result",
+    "Verify LUT boundary behavior before using it on extended values",
+    "Verify that an edit provenance manifest binds to the delivered asset"
+   ],
+   "summary": "Nine meaning-checked, permissively licensed methods for lossless caches, audio muxing, LUT boundaries, export grids, and provenance manifests.",
+   "title": "Verified Methods: Pipeline, Caching & Packaging"
+  },
+  {
+   "path": "docs/methods-simulation-physics.md",
+   "sections": [
+    "Bind a navigation bake to the collision surface and agent",
+    "Bind a rigid-body checkpoint to its replay inputs",
+    "Carry authored compliance through a time-step change in a position solver",
+    "Carry fractional births across particle steps",
+    "Check the integral of a particle density kernel across grid changes",
+    "Compare a cloth collision-pair refresh with extra solver iterations",
+    "Compare cloth sag with its pin and stretch constraints",
+    "Compare local gravity multipliers with a shared world setting",
+    "Join reordered particle cache frames by ID",
+    "Limit interaction after a constraint edit until lengths are remeasured"
+   ],
+   "summary": "Ten meaning-checked, permissively licensed methods for rigid-body checkpoints, cloth constraints, particles, and position solvers.",
+   "title": "Verified Methods: Simulation, Cloth & Particles"
   },
   {
    "path": "docs/methods-typography-layout.md",

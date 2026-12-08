@@ -214,8 +214,14 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 - `docs/films.md`, The films: Twelve films, each made by code.
 - `docs/gpu-benchmark.md`, What it runs on, and how fast: The hosted Superdirector Cloud Render Box runs on Google Compute Engine.
 - `docs/methods-3d-camera.md`, Verified Methods: 3D, Camera & Lighting: Six meaning-checked, permissively licensed methods for quaternion poses, clip-depth projections, scripted camera roles, turn continuity, normal atlases, and microfacet falloff.
+- `docs/methods-animation-motion.md`, Verified Methods: Animation, Rigging & Motion: Ten meaning-checked, permissively licensed methods for keyframes, springs, IK/rigging, looping, and timing.
 - `docs/methods-audio-video.md`, Verified Methods: Audio, Video & Captions: Six meaning-checked, permissively licensed methods for audio timing, captions, temporal effects, and sample storage.
 - `docs/methods-color-image.md`, Verified Methods: Color, Image & Compositing: Six meaning-checked, permissively licensed methods for denoiser guides, filter padding, spatial edits, hue transitions, and vector previews.
+- `docs/methods-compositing-vfx.md`, Verified Methods: Compositing, Depth & Atmospherics: Ten meaning-checked, permissively licensed methods for depth mattes, fog/scattering, stereo cleaning, projection blending, and subtitle compositing.
+- `docs/methods-geometry-mesh.md`, Verified Methods: Geometry, Meshes & Curves: Ten meaning-checked, permissively licensed methods for mesh topology, curves, voxels, clipping, and surface metrics.
+- `docs/methods-lighting-shading.md`, Verified Methods: Lighting, Shadows & Shading: Twelve meaning-checked, permissively licensed methods for shadows, reflections, materials, normal maps, and light falloff.
+- `docs/methods-pipeline-packaging.md`, Verified Methods: Pipeline, Caching & Packaging: Nine meaning-checked, permissively licensed methods for lossless caches, audio muxing, LUT boundaries, export grids, and provenance manifests.
+- `docs/methods-simulation-physics.md`, Verified Methods: Simulation, Cloth & Particles: Ten meaning-checked, permissively licensed methods for rigid-body checkpoints, cloth constraints, particles, and position solvers.
 - `docs/methods-typography-layout.md`, Verified Methods: Typography, SVG & Vector Layout: Six meaning-checked, permissively licensed methods for progressive stroke reveals, fill rules, mirrored SVG gradients, shaped-cluster text highlights, compound paths, and OpenType feature proofs.
 - `docs/ml-models.md`, What's inside: Every operation Render Box can run, what it is for, and the tools and models behind it.
 - `docs/performance-footage.md`, Performance: a person moving with the whole body: You key a dance step and an arm gesture on a jointed figure in Blender, render it as a grey clay clip, and give that clip and her picture to a video model so she moves on your timing.
