@@ -90,8 +90,6 @@ Measure: Read one center and one calibrated off-axis sample from a surveyed fron
 Control: Use the same camera projection, depth decode, units and plane pose for both samples.
 Inputs: Bind camera calibration, depth file and encoding, surveyed plane and sampled pixel positions.
 Hold: Retain the raw depth field and camera metadata. Recover the off-axis ray angle and a measured plane reference.
-Coverage: axis-depth = depth camera pixel wall plane edge | straight ahead axis axial forward
-Coverage: ray-distance = depth camera pixel wall plane edge | slanted distance ray offaxis oblique
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |
@@ -175,8 +173,6 @@ A moving endpoint can change the visible optical path. A larger discontinuity ca
 Measure: Reopen the current opaque hit on the world ray. Move its endpoint by a small ablation distance and record sample positions, interval widths and accumulated transmittance with both held and recalculated spacing. Compare both with a refined integration.
 Control: Hold camera, density field, phase and lighting. Compare a constant-density ray and a ray with no opaque hit. Measure any shadow change independent of the view transmittance.
 Inputs: Bind the ray entry, decoded opaque end, world density, step rule and phase, interval weights, lighting controls and reference integration.
-Coverage: held-grid-agrees = ray stretch cloud mist segment path interval | short shorter less physical distance length depth
-Coverage: grid-respacing-changes-opacity = sample samples places density ray cloud lattice | shift redistribute respace phase interval position grid
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |

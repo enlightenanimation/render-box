@@ -18,7 +18,7 @@ Use one synthetic splat with base color `0.5` and signed directional strength `0
 
 ### Verify
 
-The fixture reads `0.75` and `0.25` from the full state and `0.5` from both directions after dropping the directional coefficient. If the directionality survives with its peak on the wrong axis, [check the basis change](./rebase-splat-centres-and-covariances-together.md). If only the constant fields were exported, use the source state for a directional shot.
+The fixture reads `0.75` and `0.25` from the full state and `0.5` from both directions after dropping the directional coefficient. If the directionality survives with its peak on the wrong axis, check the basis change. If only the constant fields were exported, use the source state for a directional shot.
 
 [Flash3D pinned geometry and color export](https://github.com/eldar/flash3d/blob/bc1a3fa0b02f765141939a94a22349d0d5f6faf0/misc/visualise_3d.py#L102-L159) · [MIT source terms](https://github.com/eldar/flash3d/blob/bc1a3fa0b02f765141939a94a22349d0d5f6faf0/LICENSE)
 
@@ -140,7 +140,7 @@ Hold: Preserve the source snapshot and the verified independent layer while the 
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |
-| `required-branch-reopened` | The target shape opens and its declared parent, asset and binding endpoints resolve. The held shape remains available. | [Resolve the authored asset by representation](./resolve-an-authored-asset-by-representation.md) before a downstream edit. |
+| `required-branch-reopened` | The target shape opens and its declared parent, asset and binding endpoints resolve. The held shape remains available. | Resolve the authored asset by representation before a downstream edit. |
 | `dependency-missing` | The page opens and the target branch loses records after a missing or rejected dependency. | Restore the specific required input, reopen the target records and verify the exact binding before editing. |
 
 ## Replay a story checkpoint with its recorded interaction result

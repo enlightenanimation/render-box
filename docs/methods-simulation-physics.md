@@ -30,7 +30,7 @@ Inputs: Bind the collision mesh or span hashes, world transform, walkability mas
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |
-| `bake-inputs-match` | The geometry, transform and builder settings still match the opened bake and a control query reopens with the same result. | Reuse the bake and [check the current actor’s clearance](./check-passage-clearance-with-the-authored-navigation-radius.md) if a passage remains blocked. |
+| `bake-inputs-match` | The geometry, transform and builder settings still match the opened bake and a control query reopens with the same result. | Reuse the bake and check the current actor’s clearance if a passage remains blocked. |
 | `bake-inputs-changed` | The opened file belongs to older collision or agent settings, even though the surface looks similar or the height raster matches. | Bake the requested collision inputs and agent settings, reopen the replacement and repeat the held query before staging travel. |
 
 ## Bind a rigid-body checkpoint to its replay inputs
@@ -59,7 +59,7 @@ Inputs: Bind the checkpoint digest and tick, runtime build, body order and setti
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |
-| `replay-inputs-match` | The simulation settings, checkpoint, clock and continuation agree. Only presentation changed. | Reuse the checked motion. When the next edit depends on surface support, [check what the contact does to the later motion](./verify-support-after-a-contact-notification.md). |
+| `replay-inputs-match` | The simulation settings, checkpoint, clock and continuation agree. Only presentation changed. | Reuse the checked motion. When the next edit depends on surface support, check what the contact does to the later motion. |
 | `replay-inputs-changed` | An input that can affect the resumed motion, such as a collision role or step size, changed even if the checkpoint bytes agreed. | Construct the edited scene at the declared clock, reopen its state and compare the new trace before using it for a render or cue. |
 
 ## Carry authored compliance through a time-step change in a position solver

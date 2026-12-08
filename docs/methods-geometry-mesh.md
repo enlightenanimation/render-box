@@ -63,13 +63,11 @@ Verify which original triangle has each category. Pair every face ID with its co
 Measure: Compare labels per stable face identity and normalized vertex positions on the reopened mesh. Record label totals and total category areas as independent aggregate checks.
 Control: Hold geometry, label totals, area and camera. Reorder the mesh face rows while holding the earlier table. Compare that result with the same rows after an identity-based remap.
 Inputs: Bind the source face IDs, both connectivity orders, category table and its source order, vertex positions and coordinate frame, and the compared region readback.
-Coverage: labels-follow-face = face label ordinal mesh category connectivity triangle area | correct mapped current matched stable part unchanged
-Coverage: labels-follow-earlier-order = face label ordinal mesh category connectivity triangle area | wrong swapped earlier held stale array
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |
-| `labels-follow-face` | All categories remain bound to the same face identities and positions. Held totals and areas also agree. | [Confirm the visible identities after a look change](./verify-visible-part-ids-across-look-variants.md). |
-| `labels-follow-earlier-order` | The label histogram and category areas agree, but a label still occupies the earlier ordinal and has moved to another face. | [Join the rows by stable identity](./join-reconstruction-records-by-stable-ids-with-sparse-storage-indices.md), then reread both the face labels and the picture. |
+| `labels-follow-face` | All categories remain bound to the same face identities and positions. Held totals and areas also agree. | Confirm the visible identities after a look change. |
+| `labels-follow-earlier-order` | The label histogram and category areas agree, but a label still occupies the earlier ordinal and has moved to another face. | Join the rows by stable identity, then reread both the face labels and the picture. |
 
 ## Bound fitted curve error around a drawn cusp
 

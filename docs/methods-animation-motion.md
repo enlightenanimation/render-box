@@ -136,8 +136,8 @@ Inputs: Bind both candidate GLBs, the editable asset and pivot definitions, the 
 
 | Outcome | Pattern | Next step |
 | --- | --- | --- |
-| `rigid-parts` | Reopened movement is carried by named rigid nodes or by one joint influence per vertex, and fixed siblings stay fixed. The declared receiver can consume that representation. | [Verify the reopened hinge at its named poses](./verify-a-named-glb-hinge-clip-at-reopened-poses.md) before scheduling the preview. |
-| `deforming-surface` | The receiver needs changing surface shape and the opened asset carries a deforming control through joint blends or morph deltas. | [Measure the actual mesh bind and rig rest states](./keep-the-mesh-bind-pose-separate-from-the-rig-rest-pose.md) before comparing the deformed pose. |
+| `rigid-parts` | Reopened movement is carried by named rigid nodes or by one joint influence per vertex, and fixed siblings stay fixed. The declared receiver can consume that representation. | Verify the reopened hinge at its named poses before scheduling the preview. |
+| `deforming-surface` | The receiver needs changing surface shape and the opened asset carries a deforming control through joint blends or morph deltas. | Measure the actual mesh bind and rig rest states before comparing the deformed pose. |
 
 ## Hold an IK bend plane through a near-straight pose
 
