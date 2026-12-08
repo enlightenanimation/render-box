@@ -235,6 +235,7 @@ brief → premise → story bible → script → theme and tempo → shot cards 
 | **[What's inside](docs/ml-models.md)** | Every tool and model, its licence and whether we have run it |
 | **[How fast it runs](docs/gpu-benchmark.md)** | The hosted Render Box timed on five kinds of GPU and on a CPU machine, with the cost of each job |
 | **[The index for agents](docs/index/llms.txt)** | A short page listing the docs in the order an agent needs them |
+| **[Verified methods](docs/methods-audio-video.md)** | 85 meaning-checked, permissively licensed methods across ten topical pages: [audio & video](docs/methods-audio-video.md), [color & image](docs/methods-color-image.md), [3D & camera](docs/methods-3d-camera.md), [typography & layout](docs/methods-typography-layout.md), [animation & motion](docs/methods-animation-motion.md), [geometry & meshes](docs/methods-geometry-mesh.md), [lighting & shading](docs/methods-lighting-shading.md), [compositing & depth](docs/methods-compositing-vfx.md), [simulation & physics](docs/methods-simulation-physics.md), and [pipeline & packaging](docs/methods-pipeline-packaging.md) |
 | **[Release notes](docs/release-notes.md)** | What changed, newest first |
 
 ## Security and limits
