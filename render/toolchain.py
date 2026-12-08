@@ -991,7 +991,7 @@ def _find_bash(_cache: Path) -> Found | None:
 PAGE_OPS = ("web.capture", "web.capture.join", "web.snapshot", "glsl.render", "lottie.render")
 FFMPEG_OPS = ("audio.process", "audio.transcribe", "ffmpeg.run", "media.concat", "media.evidence", "media.join",
               "media.probe", "media.transcode", "media.verify", "video.frames", "video.segment", "video.face_replace",
-              "audio.clean", *PAGE_OPS)
+              "audio.clean", "audio.measure", *PAGE_OPS)
 ML_OPS = ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert")
 #: The one step that puts Blender on the open image (images/open/blender.sh), the reason its rows are unavailable on an
 #: image whose Blender is not there yet.
@@ -1046,7 +1046,8 @@ TOOLS: tuple[Tool, ...] = (
     Tool("whisper-model", "whisper model ggml-small.bin", "5359861c", "MIT", ("audio.transcribe",), ("whisper-model",),
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
-         ("image.cutout", "svg.trace", "media.evidence", "sandbox.run", "audio.clean"), ("python.gfx",),
+         ("image.sheet", "image.edit", "image.cutout", "svg.trace", "media.evidence", "sandbox.run", "audio.clean",
+          "audio.measure"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
     Tool("python.manim", "Manim Python", "0.22.1", "MIT", ("manim.render",), ("python.manim",),

@@ -145,9 +145,14 @@ PATCH_MAX_BYTES = 64 * 1024
 MAX_INPUTS = 20000
 #: A world version lists at most this many files (``world.MAX_FILES``), and a call or a session that loads one takes at
 #: most this many inputs in all, its world's files and its own.
-WORLD_MAX_FILES = 256
+WORLD_MAX_FILES = 2048
 MAX_ITEMS = 64
 MAX_ARGV = 256
+#: ``image.sheet``: at most this many pictures and columns, and pixels a side of the sheet. A label is refused when it
+#: cannot fit its two lines at the cell's size (``worker.ops_tools.refuse_sheet_labels``).
+SHEET_PICTURES_MAX = 64
+SHEET_COLUMNS_MAX = 16
+SHEET_SIDE_MAX = 4096
 #: ``limits.hold_s``: a one-use worker kept stopped after settle for the caller to read, then auto-deleted.
 HOLD_MAX_S = 900
 #: ``limits.keep_warm_s``: how long the warm state a call of a warm row (``ops.OpSpec.warm``) runs on is kept for the
@@ -1249,6 +1254,7 @@ SESSION_FAMILIES: dict[str, dict[str, Any]] = {
     "blender.render": {"kind": "scene", "ops": {"cpu": "blender.render", "gpu": "blender.render.gpu"},
                        "idle_s": {"cpu": 300, "gpu": 180}, "input": "blend",
                        "patch": (*_SCENE_PATCH, "denoise", "format")},
+    "work": {"kind": "world", "ops": {"cpu": "sandbox.run"}, "idle_s": {"cpu": 300}, "max_s": 1800},
     **{op: {"kind": "model", "ops": {"cpu": op}, "idle_s": {"cpu": 300}}
        for op in ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.transcribe")},
 }
@@ -1412,6 +1418,13 @@ def validate_session_open(body: Any, op_table: Mapping[str, Any], tenant: Tenant
             inputs = _inputs(body.get("inputs", []), required=False, issued=issued)
             if inputs or "world" in body:
                 raise _bad(f"a {body['op_family']} session loads its models and no files; each call names its inputs")
+        elif family["kind"] == "world":
+            if world is None:
+                raise _bad("a work session opens on a world: name world: {id, version?}")
+            if world.sent.get("scene") is not None:
+                raise _bad("a work session names no world.scene")
+            inputs = _with_world(body, world, world_inputs, _inputs(body.get("inputs", []), required=False,
+                                                                    issued=issued))
         elif world is not None:
             world, world_inputs = scene_first(world, world_inputs)
             inputs = _with_world(body, world, world_inputs, _inputs(body.get("inputs", []), required=False,
@@ -1428,8 +1441,8 @@ def validate_session_open(body: Any, op_table: Mapping[str, Any], tenant: Tenant
         if memory_gib is not None and (not _whole(memory_gib)
                                        or not SESSION_MIN_MEMORY_GIB <= memory_gib <= SESSION_MAX_MEMORY_GIB):
             raise _bad(f"limits.memory_gib is a whole {SESSION_MIN_MEMORY_GIB} to {SESSION_MAX_MEMORY_GIB} GiB")
-        idle_default = family["idle_s"][compute]
-        idle_s, max_s = limits.get("idle_s", idle_default), limits.get("max_s", SESSION_MAX_S)
+        idle_default, max_default = family["idle_s"][compute], family.get("max_s", SESSION_MAX_S)
+        idle_s, max_s = limits.get("idle_s", idle_default), limits.get("max_s", max_default)
         if not _whole(idle_s) or not SESSION_MIN_IDLE_S <= idle_s <= SESSION_MAX_IDLE_S:
             raise _bad(f"limits.idle_s is {SESSION_MIN_IDLE_S} to {SESSION_MAX_IDLE_S} seconds (default {idle_default} "
                        f"on {compute})")
@@ -1461,20 +1474,40 @@ def scene_first(world: WorldLoad, files: Sequence[Input]) -> tuple[WorldLoad, tu
 
 
 def validate_session_call(body: Any, op_table: Mapping[str, Any], tenant: Tenant, session: "SessionRecord", *,
-                          staging_host: str, issued: Issued = None) -> RenderCall | RenderRefusal:
+                          staging_host: str, issued: Issued = None,
+                          world_paths: Iterable[str] = ()) -> RenderCall | RenderRefusal:
     """``render.session_call.v1``: ``{op, op_version, idempotency_key, inputs?, params, outputs?, limits?: {wall_s},
-    items?}`` against an open session, whose op it must be. A ``scene`` session's call reads the loaded scene (it
-    names no inputs) and its params are the family's patch, with ``items`` as patches; a ``model`` session's call
-    names its inputs and the op's own params, as a one-shot call, and takes no items."""
+    items?}`` against an open session, whose op it must be (or any CPU op on the session's image for a ``work``
+    session). A ``scene`` session's call reads the loaded scene (it names no inputs) and its params are the family's
+    patch, with ``items`` as patches; a ``model`` session's call names its inputs and the op's own params, as a
+    one-shot call, and takes no items; a ``work`` session's call operates on the mounted world tree."""
     try:
         _common(body, _SESSION_CALL_KEYS, SESSION_CALL_SCHEMA)
         spec = _spec(body.get("op"), body.get("op_version"), op_table, tenant)
-        if spec.name != session.op:
-            raise _bad(f"session {session.session_id} runs {session.op}, not {spec.name}")
         family = SESSION_FAMILIES[session.op_family]
+        if family["kind"] == "world":
+            session_spec = op_table.get(session.op)
+            if session_spec is None or spec.tier != session_spec.tier or spec.image != session_spec.image:
+                raise _bad(f"session {session.session_id} runs {session.op_family} CPU ops, not {spec.name}")
+        elif spec.name != session.op:
+            raise _bad(f"session {session.session_id} runs {session.op}, not {spec.name}")
         params = body.get("params", {})
         if not isinstance(params, dict):
             raise _bad("params is an object")
+        if family["kind"] == "world":
+            if body.get("inputs"):
+                raise _bad("a work session reads files from its world and names no per-call inputs")
+            if spec.installs is not None:
+                raise _bad(f"a work session does not install {spec.installs}")
+            check_params(spec, params, set(world_paths), required=True)
+            if body.get("items") is not None:
+                raise _bad("a work session runs one call at a time; send each as its own call")
+            wall_s, _ = _limits(body.get("limits"), spec, None, hold=False)
+            slots = _slots(body.get("outputs"), spec.slot_count, {staging_host, *tenant.blob_hosts}, issued)
+            return RenderCall(op=spec.name, op_version=spec.version, idempotency_key=body["idempotency_key"],
+                              inputs=(), params=dict(params), members={}, wall_s=wall_s, priority=session.priority,
+                              slots=slots, tag=session.tag, items=(), session_id=session.session_id,
+                              actor=_tag(body.get("actor"), "actor"))
         if family["kind"] == "model":
             inputs = _inputs(body.get("inputs"), required=True, issued=issued)
             check_params(spec, params, {i.name for i in inputs}, required=True)

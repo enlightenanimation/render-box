@@ -30,7 +30,7 @@ problem fails before any vote, and pixel checks combine with the slide votes (`r
   `code=kit_code_map` (`{f["name"]: f["sha256"] for f in kit.kit_inputs()}`) to `plan`, `stage_keys` and `run`:
   a changed kit threshold then reruns exactly the stages that use it. `assets-matte` needs every `previs-<shot>`.
 - Per stage, `pipeline/stages/<id>.json` (`studio.stage.v1`) and `pipeline/gates/<id>.json` (`studio.gate.v1`,
-  signed by the driver). Two records a stage: keep a world under about 220 pipeline paths (a version holds 256
+  signed by the driver). Two records a stage: keep a world under about 2000 pipeline paths (a version holds 2048
   files); split picture and sound into department worlds for long films.
 - **Stage ids** are 1 to 64 of `[a-z0-9_-]` (the driver refuses others). A per-shot stage is `<stage>-<shot>` with
   the card's id in lower case (`boards-s08` for card `S08`); files keep the card's spelling (`boards/S08.png`).

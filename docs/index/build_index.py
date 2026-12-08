@@ -4,6 +4,9 @@
     python3 docs/index/build_index.py --out DIR  # write them into DIR instead
     python3 docs/index/build_index.py --check    # exit 1 when the committed files are stale
 
+It also sets the counts the guides state (the operations and skills in ``README.md``, the operations and areas in
+``docs/ml-models.md``) from the same tree, so no count is written by hand; ``--check`` fails when one is stale.
+
 Everything comes from the source tree, so the map never says more than the files do: the documents under ``docs/``,
 the skills under ``skills/`` (their front matter, the stage line each stage skill carries, and the kit commands,
 check ids, operations and tools their text names), the engine's offered and open operations (``ops.py``, the rows
@@ -34,7 +37,7 @@ SCHEMA = "render.index.v1"
 HERE = Path(__file__).resolve().parent
 #: Engine-relative folders and files the public repository keeps at its top rather than under ``render/``.
 TOP_FOLDERS = ("docs", "skills", "examples")
-TOP_FILES = ("README.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md", "LICENSE.draft.md")
+TOP_FILES = ("README.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "SECURITY.md", "CODE_OF_CONDUCT.md")
 #: Folder and file names that are local leftovers, never part of the tree the index describes.
 SKIP_NAMES = ("__pycache__", ".DS_Store")
 INDEX_DIR = "docs/index"
@@ -696,13 +699,68 @@ def render_llms(index: Mapping[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- the counts the guides state ---------------------------------------------------------------------------------------
+
+#: Numbers as the guides write them in words.
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+                "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
+#: The table of every operation by area in ``docs/ml-models.md``: the section it sits in, and its width.
+AREA_SECTION, AREA_COLUMNS = "## Operations by area", 4
+
+
+def area_rows(text: str) -> list[list[str]]:
+    """The rows of the operations-by-area table: the first table after its heading, without the header row."""
+    if AREA_SECTION not in text:
+        raise SystemExit(f"build_index: docs/ml-models.md has no {AREA_SECTION!r} section")
+    section = text.split(AREA_SECTION, 1)[1].split("\n## ", 1)[0]
+    return table_rows(section, AREA_COLUMNS)[1:]
+
+
+def set_count(rel: str, text: str, pattern: str, values: Sequence[str]) -> str:
+    """``text`` with each group of the one match of ``pattern`` replaced by ``values``, in order. A sentence that
+    is gone or said twice stops the build, so a reworded guide cannot drop its count silently."""
+    found = list(re.finditer(pattern, text))
+    if len(found) != 1:
+        raise SystemExit(f"build_index: {rel} states {pattern!r} {len(found)} times, not once")
+    match, out, at = found[0], [], 0
+    for group, value in enumerate(values, 1):
+        out += [text[at:match.start(group)], value]
+        at = match.end(group)
+    return "".join(out) + text[at:]
+
+
+def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
+    """README.md and docs/ml-models.md with every count they state taken from the index: the operations an agent can
+    call and the skills it can read. The ml-models table must name every operation, so its row count is the number
+    of areas; an operation it leaves out stops the build."""
+    ops, skills = len(index["ops"]), len(index["skills"])
+    readme = set_count("README.md", tree.read("README.md"),
+                       r"Render Box gives an AI agent (\d+) operations and (\d+) skills", (str(ops), str(skills)))
+    models = tree.read("docs/ml-models.md")
+    rows = area_rows(models)
+    missing = [op["name"] for op in index["ops"] if not any(named(row[1], f"`{op['name']}`") for row in rows)]
+    if missing:
+        raise SystemExit(f"build_index: the operations-by-area table in docs/ml-models.md leaves out {missing}")
+    if len(rows) >= len(NUMBER_WORDS):
+        raise SystemExit(f"build_index: {len(rows)} areas is more than NUMBER_WORDS spells")
+    models = set_count("docs/ml-models.md", models, r"(\d+) operations in ([a-z]+) areas",
+                       (str(ops), NUMBER_WORDS[len(rows)]))
+    return {"README.md": readme, "docs/ml-models.md": models}
+
+
 # -- writing ----------------------------------------------------------------------------------------------------------
 
 def render_files(tree: Tree) -> dict[str, str]:
     """Both outputs as text, keyed by file name."""
+    return render_all(tree)[0]
+
+
+def render_all(tree: Tree) -> tuple[dict[str, str], dict[str, str]]:
+    """Both outputs as text, keyed by file name, and the guides whose counts the index sets, keyed by their
+    engine-relative path."""
     index = build_index(tree)
-    return {"index.json": json.dumps(index, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
-            "llms.txt": render_llms(index)}
+    return ({"index.json": json.dumps(index, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+             "llms.txt": render_llms(index)}, counted_guides(tree, index))
 
 
 def main(argv: Sequence[str]) -> int:
@@ -714,19 +772,24 @@ def main(argv: Sequence[str]) -> int:
     base, source = find_base(HERE)
     writes_bytecode = sys.dont_write_bytecode
     sys.dont_write_bytecode = True  # importing ops and the kit must leave no __pycache__ in the engine tree
+    tree = Tree(base, source, tracked_files(base))
     try:
-        files = render_files(Tree(base, source, tracked_files(base)))
+        files, guides = render_all(tree)
     finally:
         sys.dont_write_bytecode = writes_bytecode
     if args.check:
         stale = [n for n, text in files.items()
                  if not (args.out / n).is_file() or (args.out / n).read_text(encoding="utf-8") != text]
+        stale += [rel for rel, text in guides.items() if tree.read(rel) != text]
         for name in stale:
             print(f"build_index: {name} is stale; run build_index.py", file=sys.stderr)
         return 1 if stale else 0
     args.out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         (args.out / name).write_text(text, encoding="utf-8", newline="\n")
+    for rel, text in guides.items():  # the counts are set in the guides themselves, wherever --out points
+        if tree.read(rel) != text:
+            tree.file(rel).write_text(text, encoding="utf-8", newline="\n")
     return 0
 
 

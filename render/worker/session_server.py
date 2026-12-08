@@ -63,6 +63,7 @@ import argparse
 import json
 import os
 import queue
+import stat
 import shutil
 import socket
 import subprocess
@@ -377,6 +378,8 @@ class SessionServer:
         try:
             if self._model_kind():
                 self.models = self._start_models(self.session)
+            elif self._world_kind():
+                self._materialize_world(self.session)
             else:
                 blend = self.blend = self._materialize(self.session)
                 self.blender = self._start(blend, self.session.compute)
@@ -387,6 +390,11 @@ class SessionServer:
             self._line(f"{failure.code}: {failure.message}")
             self._state({"state": "failed", "error": error})
             return False
+        if self._world_kind():
+            self._state({"state": "ready", "load_s": round(time.monotonic() - started, 3),
+                         "versions": {"family": self.session.op_family, "files": len(self.session.inputs),
+                                      "compute": self.session.compute}})
+            return True
         if self.models is not None:
             hello = self.models.hello
             self._state({"state": "ready", "load_s": round(time.monotonic() - started, 3),
@@ -402,6 +410,22 @@ class SessionServer:
 
     def _model_kind(self) -> bool:
         return (protocol.SESSION_FAMILIES.get(self.session.op_family) or {}).get("kind") == "model"
+
+    def _world_kind(self) -> bool:
+        return (protocol.SESSION_FAMILIES.get(self.session.op_family) or {}).get("kind") == "world"
+
+    def _materialize_world(self, session: WorkerSession) -> None:
+        """Download every file of a ``work`` session's world into ``project`` as private writable copies."""
+        meter = rw.Meter()
+        for item in session.inputs:
+            name = item.get("name")
+            if not protocol.valid_path(name):
+                raise rw.WorkerFailure("SESSION_LOAD_FAILED", f"input {str(name)[:80]!r} is not a tree path")
+        if session.inputs:
+            rw._parallel(lambda item: rw.download(item, self.paths.project / item["name"], meter), session.inputs)
+        if rw.isolated():
+            rw._hand_tree(self.paths.project)
+        self._line(f"work world: {len(session.inputs)} inputs, {meter.bytes_in} bytes")
 
     def _resident(self) -> Blender | Models:
         return self.models if self.models is not None else self.blender
@@ -487,10 +511,11 @@ class SessionServer:
                     return self._end("max_s")
                 if now - last >= session.idle_s:
                     return self._end("idle")
-                resident = self._resident()
-                if not resident.alive():
-                    what = "the models' process" if resident is self.models else "Blender"
-                    return self._lost(f"{what} exited {resident.proc.poll()} between calls")
+                if not self._world_kind():
+                    resident = self._resident()
+                    if not resident.alive():
+                        what = "the models' process" if resident is self.models else "Blender"
+                        return self._lost(f"{what} exited {resident.proc.poll()} between calls")
                 taken = self._next_call()
                 if taken is None:
                     time.sleep(self.tick_s)
@@ -538,7 +563,7 @@ class SessionServer:
         paths = self.paths.call(call_id)
         log = rw.Log(paths.log, "wb")
         self.current = log
-        exit_code, outputs, failure, lost, verified, raised = WORKER_FAILED, [], None, None, 0, None
+        exit_code, outputs, ignored, failure, lost, verified, raised = WORKER_FAILED, [], [], None, None, 0, None
         doc = raw if isinstance(raw, dict) else {}
         try:
             try:
@@ -549,12 +574,17 @@ class SessionServer:
             log.line(f"{call.call_id} attempt {call.attempt}: {call.op} in session {session.session_id}")
             if call.call_id != call_id:
                 raise rw.WorkerFailure("BAD_REQUEST", f"the inbox file {call_id} holds call {call.call_id}")
-            if call.session_id != session.session_id or call.op != session.op:
+            if call.session_id != session.session_id or (not self._world_kind() and call.op != session.op):
                 raise rw.WorkerFailure("BAD_REQUEST", f"session {session.session_id} runs {session.op}; this call is "
                                        f"{call.op} for session {call.session_id}")
             if call.code is not None:
                 raise rw.WorkerFailure("BAD_REQUEST", "a session call installs no code bundle")
-            if self.models is not None:
+            if self._world_kind():
+                if call.inputs or call.removed:
+                    self._push(call, meter, log)
+                    verified = len(call.inputs)
+                outputs, ignored, exit_code = self._work_call(call, paths, meter, log)
+            elif self.models is not None:
                 outputs, exit_code, lost = self._model_call(call, paths, meter, log)
                 verified = len(call.inputs)
             else:
@@ -586,14 +616,45 @@ class SessionServer:
             failure = error
             log.line(f"{error.code}: {error.message}")
         self.current = None
-        rw.finish(doc, paths, meter, log, exit_code=exit_code, started_at=started, outputs=outputs, error=failure,
-                  inputs_verified=verified, exec_error=raised)
+        rw.finish(doc, paths, meter, log, exit_code=exit_code, started_at=started, outputs=outputs, ignored=ignored,
+                  error=failure, inputs_verified=verified, exec_error=raised)
         _write_atomic(self.paths.exit(call_id), f"{exit_code}\n")
         self.done.add(call_id)
         if self.report is not None:
             self.report({"event": "call", "call_id": call_id, "attempt": doc.get("attempt"), "exit_code": exit_code,
                          "at": round(self.clock(), 3)})
         return lost
+
+    @staticmethod
+    def _remove_links(tree: Path) -> int:
+        """Delete every non-regular, non-directory entry (symlinks, FIFOs, etc.) under ``tree`` by descriptor,
+        never following symlinks, before root writes or deletes paths in a kept work tree."""
+        if not tree.exists():
+            return 0
+        removed = 0
+        if rw.BY_FD:
+            for _folder, dirs, names, dir_fd in os.fwalk(tree, topdown=False, follow_symlinks=False):
+                for name in names + dirs:
+                    try:
+                        found = os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        continue
+                    if not stat.S_ISDIR(found.st_mode) and not stat.S_ISREG(found.st_mode):
+                        os.unlink(name, dir_fd=dir_fd)
+                        removed += 1
+            return removed
+        for folder, dirs, names in os.walk(tree, topdown=False, followlinks=False):
+            base = Path(folder)
+            for name in names + dirs:
+                path = base / name
+                try:
+                    found = os.lstat(path)
+                except FileNotFoundError:
+                    continue
+                if not stat.S_ISDIR(found.st_mode) and not stat.S_ISREG(found.st_mode):
+                    path.unlink(missing_ok=True)
+                    removed += 1
+        return removed
 
     def _push(self, call: WorkerCall, meter: rw.Meter, log: rw.Log) -> list[str]:
         """A world writer's exec brings the world's files the live scene does not hold (S5): every input downloaded
@@ -602,6 +663,7 @@ class SessionServer:
         itself is the session's (a change to it detaches the writer). The paths Blender reloads (a replaced or added
         file, absolute)."""
         project, blend = self.paths.project, self.blend
+        self._remove_links(project)
         names = [i.get("name") for i in call.inputs] + list(call.removed)
         for name in names:
             if not isinstance(name, str) or not protocol.valid_path(name):
@@ -616,15 +678,90 @@ class SessionServer:
             pushed = []
             for item in call.inputs:
                 target = project / item["name"]
-                target.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(incoming / item["name"], target)
+                try:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    os.replace(incoming / item["name"], target)
+                except OSError as error:
+                    raise rw.WorkerFailure("BAD_REQUEST", f"project path collision on {item['name']}: {error}") from None
                 pushed.append(str(target))
             for name in call.removed:
-                (project / name).unlink(missing_ok=True)
+                try:
+                    (project / name).unlink(missing_ok=True)
+                except OSError as error:
+                    raise rw.WorkerFailure("BAD_REQUEST", f"project path collision removing {name}: {error}") from None
         finally:
             shutil.rmtree(incoming, ignore_errors=True)
         log.line(f"{len(call.inputs)} files written into the project, {len(call.removed)} removed")
         return pushed
+
+    def _work_call(self, call: WorkerCall, paths: rw.Paths, meter: rw.Meter,
+                   log: rw.Log) -> tuple[list[dict], list[str], int]:
+        """One call in a ``work`` session, directly on the mounted world tree ``self.paths.project``."""
+        self._remove_links(self.paths.project)
+        paths.project = self.paths.project
+        paths.scratch = self.paths.project
+        # ``rw.collect`` clears ``paths.collected`` for ``declared`` ops; keep it separate from ``self.paths.project``.
+        paths.collected = self.paths.work / "collected" / call.call_id
+        prev_state: dict[str, dict[str, Any]] = getattr(self, "_work_state", {})
+        before: dict[str, dict[str, Any]] = {}
+        for rel, stream, found in rw.tree_files(self.paths.project, frozenset()):
+            with stream:
+                prior = prev_state.get(rel)
+                if prior is not None and (found.st_size, found.st_mtime_ns) == (prior["size"], prior["mtime_ns"]):
+                    before[rel] = dict(prior)
+                else:
+                    before[rel] = {"sha256": rw._stream_sha(stream, found.st_size), "size": found.st_size,
+                                   "mtime_ns": found.st_mtime_ns}
+        mounted_inputs = tuple(
+            {"name": rel, "sha256": before[rel]["sha256"], "bytes": before[rel]["size"]}
+            for rel in sorted(before)
+        )
+        mounted = WorkerCall(
+            call_id=call.call_id, attempt=call.attempt, op=call.op, op_version=call.op_version,
+            params=call.params, members=call.members, output_rule=call.output_rule,
+            declared_outputs=call.declared_outputs, wall_s=call.wall_s, deadline_unix=call.deadline_unix,
+            created_at=call.created_at, inputs=mounted_inputs,
+            code=call.code, slots=call.slots, result_slot=call.result_slot,
+            egress_expected=call.egress_expected, log_path=call.log_path, session_id=call.session_id,
+        )
+        if call.op not in rw.ops.RUNS_CALLER_CODE and call.op not in rw.ops.INPUTS_NEVER_TO_FFMPEG:
+            checked = WorkerCall(
+                call_id=call.call_id, attempt=call.attempt, op=call.op, op_version=call.op_version,
+                params=call.params, members=call.members, output_rule="tree",
+                declared_outputs=call.declared_outputs, wall_s=call.wall_s, deadline_unix=call.deadline_unix,
+                created_at=call.created_at, inputs=mounted_inputs,
+                code=call.code, slots=call.slots, result_slot=call.result_slot,
+                egress_expected=call.egress_expected, log_path=call.log_path, session_id=call.session_id,
+            )
+            rw.refuse_lists(checked, self.paths.project, paths)
+        if call.output_rule == "declared":
+            try:
+                rw.prepare_declared(self.paths.project, call.declared_outputs)
+            except OSError as error:
+                raise rw.WorkerFailure("BAD_REQUEST", f"project path collision preparing outputs: {error}") from None
+        if rw.isolated():
+            rw._hand_tree(self.paths.project)
+        env = rw.op_environment(mounted, paths)
+        deadline = min(float(call.deadline_unix), self.clock() + call.wall_s)
+        op_code = rw.run_op(mounted, self.paths.project, env, deadline, log, paths, rw.OpRun())
+        outputs, ignored = rw.collect(call, paths, before)
+        after_state = dict(before)
+        for row in outputs:
+            out_path = self.paths.project / row["path"]
+            try:
+                st = os.lstat(out_path)
+            except OSError:
+                continue
+            if stat.S_ISREG(st.st_mode):
+                after_state[row["path"]] = {"sha256": row["sha256"], "size": st.st_size, "mtime_ns": st.st_mtime_ns}
+        self._work_state = after_state
+        try:
+            rw._parallel(lambda row: rw.write_slot(call.slots[row["slot"]], row["file"], meter),
+                         [row for row in outputs if "slot" in row])
+        finally:
+            rw.close_files(outputs)
+            shutil.rmtree(paths.collected, ignore_errors=True)
+        return outputs, ignored, op_code
 
     def _model_call(self, call: WorkerCall, paths: rw.Paths, meter: rw.Meter,
                     log: rw.Log) -> tuple[list[dict], int, str | None]:

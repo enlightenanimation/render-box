@@ -27,7 +27,7 @@ from typing import Any
 from .canon import (Problem, canonical, digest, file_ref_problems, is_sha256, problem, validate_report)
 
 #: Mirrored from the engine's world rules (``world.py``), not imported: the driver never imports the engine.
-WORLD_MAX_FILES = 256
+WORLD_MAX_FILES = 2048
 INLINE_MAX_BYTES = 262144
 STAGE_SCHEMA = "studio.stage.v1"
 GATE_SCHEMA = "studio.gate.v1"

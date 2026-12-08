@@ -4,6 +4,12 @@ Thank you for helping. This page covers what you need to change the engine and t
 [under the hood](docs/self-hosting.md#under-the-hood) first: it says which file owns what, and how one call travels
 through the engine.
 
+**This repository is an export.** Its files are generated from the maintainers' source tree, and each release
+replaces the whole tree with a new export. A pull request here is still the way to propose a change: when a
+maintainer accepts it, they apply it to the source tree, and the next export carries it, so the commit that lands may
+differ from yours. A change merged here that never reaches the source tree is overwritten by the next export, which
+is why a maintainer ports every accepted change before exporting again.
+
 ## Taking part
 
 - **A question or an idea:** start a thread in [Discussions](https://github.com/enlightenanimation/render-box/discussions).
@@ -18,9 +24,11 @@ through the engine.
 
 Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-**What a pull request must pass.** The checks in [run one check](#run-one-check) that cover what you changed, and, for a
-change to `render/`, `pyproject.toml` or the workflow, the install workflow on your own fork (it does not run on pull
-requests here, so link your fork's run). Then a maintainer reviews it. The pull request template lists what to include.
+**What a pull request must pass.** The checks in [run one check](#run-one-check) that cover what you changed, and the
+install workflow, which runs on every pull request here and ends in one `doors-ok` check. A pull request from a fork
+runs the install checks only: its token cannot push the test image, so if it changes `render/`, `doors-ok` reads red
+and says how a maintainer runs the image doors; link your fork's own run of them. Then a maintainer reviews it. The
+pull request template lists what to include.
 
 There are five kinds of contribution, each with its own steps:
 
@@ -164,12 +172,13 @@ check is the install workflow, [`.github/workflows/doors.yml`](.github/workflows
 - A local engine with your change, `python3 -m render.cli ops list` to see your row listed and available, and a call of
   it from the CLI (`python3 -m render.cli call start --help` lists the arguments).
 - `render/ci/first_render.py` and any example driver that uses what you changed.
-- The install workflow on your own fork: it runs on a push to any branch that changes `render/**`, `pyproject.toml`
-  or the workflow file. On a branch push it runs the native and package jobs on Ubuntu and Windows, and the Docker
-  jobs when anything under `render/` (the image's build context) changed or the branch is new. A manual run (workflow
+- The install workflow on your own fork: it runs on every push. A branch that changes only documents, skills,
+  examples or housekeeping files plans no install job; otherwise it runs the native and package jobs on Ubuntu and
+  Windows, and the Docker jobs when anything under `render/` (the image's build context) changed. A manual run (workflow
   dispatch) includes macOS unless you switch it off, and can add the `passlist` acceptance walk, the tutorials
   (`tutorials` takes `all` or a comma-separated list of folders under `examples/`) and the identity check. The workflow
-  does not run on pull requests to this repository, so link your fork's run in the pull request.
+  also runs on every pull request to this repository; from a fork it skips the Docker jobs when `render/` changed, so
+  link your fork's run of them in the pull request.
 
 In the pull request, say which maintainers' contract tests your change will need updated (the steps below name
 them). The maintainers run and update those tests when they take the change.
@@ -389,8 +398,8 @@ These are what the existing files do; follow them so a change reads like the cod
   client for example builders". The body explains why and what was checked or measured, in plain sentences.
 - The pull request lists the evidence: commands run, the fork's workflow run, output hashes, and anything not run or not
   measured. It names the maintainers' contract tests that will need changes.
-- This repository is generated from the maintainers' source tree by an export and is not edited by hand. Open your pull
-  request here as usual; when it is accepted, a maintainer applies it to the source tree and the next export carries
-  it, so the commit that lands may differ from yours.
+- This repository is generated from the maintainers' source tree by an export (see the top of this page). Open your
+  pull request here as usual; when it is accepted, a maintainer applies it to the source tree and the next export
+  carries it, so the commit that lands may differ from yours.
 
 For security problems, do not open a public issue; see [SECURITY.md](SECURITY.md).

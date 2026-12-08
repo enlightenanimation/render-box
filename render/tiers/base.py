@@ -198,6 +198,17 @@ class TierHandle:
                 "deleted_at": self.deleted_at, "held_until": self.held_until}
 
 
+#: The GPUs of a Google machine type that carries any (the G2 family, one NVIDIA L4 or more), by the type's name.
+GOOGLE_MACHINE_GPUS = {"g2-standard-4": 1, "g2-standard-8": 1, "g2-standard-12": 1, "g2-standard-16": 1,
+                       "g2-standard-32": 1, "g2-standard-24": 2, "g2-standard-48": 4, "g2-standard-96": 8}
+
+
+def machine_gpus(sku: str) -> int:
+    """How many GPUs the machine a call's meters name has: ``g2-standard-16 spot`` has 1, a CPU machine or a
+    sandbox class 0."""
+    return GOOGLE_MACHINE_GPUS.get(sku.partition(" ")[0], 0)
+
+
 @dataclass(frozen=True)
 class Meters:
     tier: str

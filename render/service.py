@@ -97,7 +97,7 @@ retry_after_s?}``; a route with no body below reads none, whatever is sent):
 | ``session_get`` | ``GET /render/sessions/{id}?scope=`` | The session record. |
 | ``session_call`` | ``POST /render/sessions/{id}/calls?scope=&wait_s=`` | ``render.session_call.v1`` -> ``render.result.v2``. |
 | ``session_close`` | ``POST /render/sessions/{id}/close?scope=`` | Ends the session; answers its record. |
-| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, files: [{path, url, sha256, bytes} or {path, content_base64}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0. |
+| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; ``content`` is text, written as UTF-8. |
 | ``world_history`` | ``GET /render/worlds/{id}?scope=`` | ``{world, head, versions: [...]}``, each with ``actor`` and ``by``. |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&prefix=`` | ``{world, version, files: [{path, sha256, bytes}]}`` (``version`` a number or ``head``, the default). |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&path=`` | ``{world, version, path, sha256, bytes, url}``, a read link for an hour. |
@@ -319,7 +319,7 @@ class Engine:
     def session_call(self, tenant: Tenant, session_id: str, body: Any, *, scope: Any) -> RenderResult:
         record = self._own_session(tenant, session_id, scope)
         call = validate_session_call(body, self.offered, tenant, record, staging_host=self.staging.host,
-                                     issued=self.issued)
+                                     issued=self.issued, world_paths=self.dispatcher.session_world_paths(record))
         if isinstance(call, RenderRefusal):
             raise call
         self._own_links(tenant, call.inputs, scope)   # the session's scope, which ``_own_session`` matched
@@ -378,8 +378,8 @@ class Engine:
                                       actor=body.get("actor"))
         fork = body.get("fork") if keys == {"fork"} else None
         if not isinstance(fork, dict) or set(fork) != {"world", "version"} or not version_number(fork["version"]):
-            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, files: [{path, url, sha256, bytes} or "
-                                "{path, content_base64}]} or {scope?, actor?, fork: {world, version}}")
+            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, files: [{path, url, sha256, bytes}, "
+                                "{path, content_base64} or {path, content}]} or {scope?, actor?, fork: {world, version}}")
         return await store.fork(tenant.name, body.get("scope"), fork["world"], fork["version"], self.images,
                                 actor=body.get("actor"))
 
@@ -388,11 +388,14 @@ class Engine:
         store = self._world_store()
         if not isinstance(body, dict) or not set(body) <= {"scope", "if_version", "actor", "write", "move", "delete"}:
             raise RenderRefusal("BAD_REQUEST", "the body is {scope?, if_version?, actor?, write?: [{path, url, sha256, "
-                                "bytes} or {path, content_base64}], move?: [{from, to}], delete?: [path]}")
-        return await store.change(tenant.name, body.get("scope"), world_id,
+                                "bytes}, {path, content_base64} or {path, content}], move?: [{from, to}], "
+                                "delete?: [path]}")
+        head = await store.change(tenant.name, body.get("scope"), world_id,
                                   write=body.get("write"), move=body.get("move"), delete=body.get("delete"),
                                   if_version=body.get("if_version"),
                                   images=self.images, actor=body.get("actor"))
+        self.dispatcher.note_world_head(tenant.name, body.get("scope"), world_id, head.get("files") or ())
+        return head
 
     async def world_files(self, tenant: Tenant, world_id: str, *, scope: Any, version: Any,
                           prefix: Any = "") -> dict[str, Any]:
@@ -483,7 +486,7 @@ class Engine:
         rest = {k: v for k, v in body.items() if k not in ("scope", "if_version")}
         record = self.dispatcher.world_session(tenant.name, scope, world_id, rest.get("idempotency_key"))
         call = validate_session_call(rest, self.offered, tenant, record, staging_host=self.staging.host,
-                                     issued=self.issued)
+                                     issued=self.issued, world_paths=self.dispatcher.session_world_paths(record))
         if isinstance(call, RenderRefusal):
             raise call
         self._own_links(tenant, call.inputs, scope)   # the world's scope, its writing session's
@@ -561,9 +564,12 @@ _VERSION = {"type": ["integer", "string"], "description": "A version number, or 
 _LINKED = {"type": "object", "properties": {"name": _STR, "url": _STR, "sha256": _STR, "bytes": _INT},
            "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file."}
 _INPUTS = {"type": "array", "items": _LINKED}
-_WORLD_FILES = {"type": "array", "description": "Each {path, url, sha256, bytes} or {path, content_base64}.",
+_WORLD_FILES = {"type": "array",
+                "description": "Each {path, url, sha256, bytes}, {path, content_base64}, or {path, content}: text, "
+                               "written as UTF-8, for a script or a note.",
                 "items": {"type": "object", "properties": {"path": _STR, "url": _STR, "sha256": _STR, "bytes": _INT,
-                                                           "content_base64": _STR}, "required": ["path"]}}
+                                                           "content_base64": _STR, "content": _STR},
+                          "required": ["path"]}}
 _PRIORITY = {"type": "string", "enum": list(PRIORITIES)}
 _KEY = {"type": "string", "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record."}
 _TAG = {"type": "string", "description": "1-63 of [A-Za-z0-9_.-]."}
@@ -801,7 +807,7 @@ VERBS = (
                          "required": ["world", "version"]}),
          WORLD_VERSION_SCHEMA,
          "Makes a new world and answers its version 0. Send exactly one of files (at most {WORLD_MAX_FILES}, each by "
-         "link and hash or inline as content_base64) and fork ({world, version}), which copies no bytes and leaves "
+         "link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves "
          "its source alone. A world is read and changed only in the scope it was made in.",
          "write", world=True, call=_world_create),
     Verb("world_history", "GET", "/render/worlds/{world_id}", arguments(("world_id",), world_id=_STR, scope=_SCOPE),

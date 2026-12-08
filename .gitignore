@@ -42,6 +42,15 @@ __pycache__/
 /examples/the-last-train/world/film.py
 /examples/the-last-train/world/mouse.py
 /examples/the-last-train/world/shots.py
+/examples/the-last-train-nyc/world/cast.py
+/examples/the-last-train-nyc/world/dress.py
+/examples/the-last-train-nyc/world/film.py
+/examples/the-last-train-nyc/world/go.py
+/examples/the-last-train-nyc/world/lib.py
+/examples/the-last-train-nyc/world/mouse.py
+/examples/the-last-train-nyc/world/porter.py
+/examples/the-last-train-nyc/world/shots.py
+/examples/the-last-train-nyc/world/train.py
 /examples/weather-in-a-jar/world/film.py
 /examples/weather-in-a-jar/world/mouse.py
 /examples/weather-in-a-jar/world/shots.py

@@ -2440,7 +2440,8 @@ class Dispatcher:
         if not (spec.warm is not None and spec.tier == "aca" and bool(call.items) and not call.session_id
                 and not call.hold_s and call.keep_warm_s > 0 and not joined(spec, call.items)):
             return False
-        family = next((row for row in SESSION_FAMILIES.values() if row["ops"].get("cpu") == spec.name), None)
+        family = next((row for row in SESSION_FAMILIES.values()
+                       if row["kind"] != "world" and row["ops"].get("cpu") == spec.name), None)
         if family is None:
             return False
         if family["kind"] == "scene":   # as ``_state_place``: the first .blend listed is the one rendered, and no script
@@ -3133,7 +3134,7 @@ class Dispatcher:
         # a scene session's call names no inputs (it reads the loaded scene); a model session's call brings its own
         signed, minted = await self._signed_inputs(tenant.name, call.inputs, rec.result.library, call.scope,
                                                    call.world, ttl)
-        pushed, removed, held = await self._world_push(rec, ttl) if call.session_id else ((), (), None)
+        pushed, removed, held, held_version = await self._world_push(rec, ttl) if call.session_id else ((), (), None, None)
         signed, minted = (*signed, *pushed), minted | {i.name for i in pushed}
         caller = rec.scope
         inputs = await self._stage(tenant, signed, minted, ttl, scope=rec.call_id, deadline_s=call.wall_s,
@@ -3164,6 +3165,8 @@ class Dispatcher:
                       "staged": {name: blob for name, blob in staged.items() if blob and blob.startswith("in/")}}
         if held is not None:   # what the live scene holds once this exec has run (_world_saved takes it)
             rec.grants["held"] = held
+        if held_version is not None:
+            rec.grants["held_version"] = held_version
         rec.worker_call = worker_call.to_json()
         rec.dispatched_at = now
         rec.handle = None
@@ -3172,21 +3175,22 @@ class Dispatcher:
         self._record(rec, with_grants=True)
 
     async def _world_push(self, rec: _Call, ttl: int) -> tuple[tuple[Input, ...], tuple[str, ...],
-                                                                dict[str, str] | None]:
-        """A world writer's ``exec`` brings the live scene the world's files it does not hold (R5, S5): the head now
-        beside what the session holds, the scene's own path left out. Each changed and added file is an input signed
-        by its hash, each removed path is named for the worker to delete, and the third value is what the session
-        then holds. Nothing for any other session call, a detached writer, or a session that holds the head."""
+                                                                dict[str, str] | None, int | None]:
+        """A world writer's ``exec`` (or any ``work`` session call) brings the live session the world's files it does
+        not hold (R5, S5): the head now beside what the session holds, the scene's own path left out. Each changed and
+        added file is an input signed by its hash, each removed path is named for the worker to delete, the third value
+        is what the session then holds, and the fourth is the head version synced."""
         sess = self._sessions.get(rec.call.session_id)
         world = sess.rec.world if sess is not None else None
+        is_work = sess is not None and SESSION_FAMILIES.get(sess.request.op_family, {}).get("kind") == "world"
         if (world is None or not world.get("writer") or world.get("detached") or self.worlds is None
-                or set(rec.call.params) != {"exec"}):
-            return (), (), None
+                or (not is_work and set(rec.call.params) != {"exec"})):
+            return (), (), None, None
         scope, loop = sess.request.scope, asyncio.get_running_loop()
         head = await loop.run_in_executor(None, lambda: self.worlds.record(rec.tenant, scope, world["id"], None))
         stale = self._stale(sess, head["files"])
         if not stale:
-            return (), (), None
+            return (), (), None, head["version"] if is_work else None
         rows = {f["path"]: f for f in head["files"]}
         bring = [rows[p] for p in (*stale.get("changed", ()), *stale.get("added", ()))]
         pushed = await loop.run_in_executor(None, lambda: tuple(
@@ -3196,7 +3200,7 @@ class Dispatcher:
         held = {**self._scene_holds(sess), **{f["path"]: f["sha256"] for f in bring}}
         for path in removed:
             held.pop(path, None)
-        return pushed, removed, held
+        return pushed, removed, held, head["version"] if is_work else None
 
     async def _signed_inputs(self, tenant: str, inputs: tuple[Input, ...], library: Sequence[Mapping[str, Any]],
                              scope: str | None, world: WorldLoad | None,
@@ -3344,7 +3348,7 @@ class Dispatcher:
                 or call.keep_warm_s <= 0 or (rec.parent is not None and not self._on_states(rec))):
             return None
         family = next(((name, row["kind"]) for name, row in SESSION_FAMILIES.items()
-                       if row["ops"].get("cpu") == spec.name), None)
+                       if row["kind"] != "world" and row["ops"].get("cpu") == spec.name), None)
         params = spec.warm(call.params) if family is not None else None
         if params is None:
             return None
@@ -3762,8 +3766,18 @@ class Dispatcher:
                               nonce_echoed=parsed.nonce_echoed(worker_call),
                               code_sha256=parsed.code_sha256 or rec.result.code_sha256,
                               **({"exec_error": parsed.exec_error} if parsed.exec_error else {}))
-        self.ledger.append({**self._call_row(rec), "grants": rec.grants})   # the worker call is on its mint row
-        if error is None and rec.call.session_id and rec.parent is None and SCENE_ACTIONS & set(rec.call.params):
+        ledger_grants = ({k: v for k, v in rec.grants.items() if k not in ("held", "held_version")}
+                         if self._is_world_session(rec.call.session_id) else rec.grants)
+        self.ledger.append({**self._call_row(rec), "grants": ledger_grants})   # the worker call is on its mint row
+        if rec.call.session_id and rec.parent is None and self._is_world_session(rec.call.session_id):
+            if error is None:
+                world = await self._world_work_saved(rec)
+                if world is not None:
+                    rec.result = _replace(rec.result, world=world)
+            else:
+                (rec.grants or {}).pop("held", None)
+                (rec.grants or {}).pop("held_version", None)
+        elif error is None and rec.call.session_id and rec.parent is None and SCENE_ACTIONS & set(rec.call.params):
             world = await self._world_saved(rec)   # a writing session's exec or save commits before it settles
             if world is not None:
                 rec.result = _replace(rec.result, world=world)
@@ -4109,7 +4123,9 @@ class Dispatcher:
             if self._sessions[known].rec.request_sha256 != rsha:
                 raise RenderRefusal("IDEMPOTENCY_CONFLICT", f"{request.idempotency_key} already names another session", 409)
             return known
-        writer = (request.world is not None and request.world.scene is not None   # only a scene can be saved
+        family_kind = SESSION_FAMILIES[request.op_family]["kind"]
+        writer = (request.world is not None
+                  and (request.world.scene is not None or family_kind == "world")
                   and request.world.sent.get("version") is None)
         if writer:
             holder = self._world_writer(tenant.name, request.scope, request.world.id)
@@ -4563,10 +4579,18 @@ class Dispatcher:
                     raise
                 raise RenderRefusal("WORLD_MOVED", f"world {world['id']} is at version {head['version']}, not {since}",
                                     409, details={"head": head["version"], "paths": []}) from None
-            if world["scene"] in touched(base["files"], head["files"]):
+            changed = touched(base["files"], head["files"])
+            scene = world.get("scene")
+            if scene is not None:
+                if scene in changed:
+                    raise RenderRefusal("WORLD_MOVED", f"world {world['id']} is at version {head['version']}: these paths "
+                                        f"changed since version {since}: {scene}", 409,
+                                        details={"head": head["version"], "paths": [scene]})
+            elif changed:
+                listed = sorted(changed)
                 raise RenderRefusal("WORLD_MOVED", f"world {world['id']} is at version {head['version']}: these paths "
-                                    f"changed since version {since}: {world['scene']}", 409,
-                                    details={"head": head["version"], "paths": [world["scene"]]})
+                                    f"changed since version {since}: {', '.join(listed[:10])}", 409,
+                                    details={"head": head["version"], "paths": listed})
         try:
             await asyncio.get_running_loop().run_in_executor(None, check)
         except RenderRefusal:
@@ -4728,11 +4752,99 @@ class Dispatcher:
                 **({"detached": world["detached"]} if world.get("detached") else {}),
                 **({"stale": stale} if stale else {})}
 
+    def _is_world_session(self, session_id: str | None) -> bool:
+        sess = self._sessions.get(session_id) if session_id else None
+        return sess is not None and SESSION_FAMILIES.get(sess.request.op_family, {}).get("kind") == "world"
+
+    def session_world_paths(self, record: SessionRecord) -> tuple[str, ...]:
+        """Paths currently visible to a ``work`` session on its world, read from memory (no blocking store I/O)."""
+        if SESSION_FAMILIES.get(record.op_family, {}).get("kind") != "world":
+            return ()
+        sess = self._sessions.get(record.session_id)
+        if sess is None or sess.rec.world is None:
+            return ()
+        extra = getattr(sess, "known_head_paths", None)
+        if extra is not None:
+            return tuple(sorted(extra))
+        return tuple(sorted(self._scene_holds(sess)))
+
+    def note_world_head(self, tenant: str, scope: Any, world_id: str, files: Sequence[Mapping[str, Any]]) -> None:
+        """Record the latest known file paths of a world on its open writer session (in-memory only)."""
+        sess = self._world_writer(tenant, scope, world_id)
+        if sess is not None and SESSION_FAMILIES.get(sess.request.op_family, {}).get("kind") == "world":
+            sess.known_head_paths = {str(f["path"]) for f in files}
+
+    async def _world_work_saved(self, rec: _Call) -> dict[str, Any] | None:
+        """Commit staged outputs (and byte-identical ``ref`` outputs) of a succeeded ``work`` session call to the
+        world as its next version."""
+        sess = self._sessions.get(rec.call.session_id)
+        world = sess.rec.world if sess is not None else None
+        if world is None or not world.get("writer"):
+            return None
+        grants = rec.grants or {}
+        if grants.get("held") is not None:
+            sess.held = dict(grants.pop("held"))
+        held_version = grants.pop("held_version", None)
+        if held_version is not None and held_version > world["version"] and not world.get("detached"):
+            world = {**world, "version": int(held_version)}
+            sess.rec = dc_replace(sess.rec, world=world)
+            self._record_session(sess)
+        stale: dict[str, list[str]] = {}
+        if not world.get("detached"):
+            output_blobs = grants.get("output_blobs") or {}
+            log_path = rec.result.log_path
+            staged = [(output_blobs[o["path"]], o) for o in rec.result.outputs
+                      if o["path"] != log_path and o["path"] in output_blobs]
+            ref_rows = [o for o in rec.result.outputs
+                        if o["path"] != log_path and o["path"] not in output_blobs and o.get("ref") and o.get("sha256")]
+            if staged or ref_rows:
+                try:
+                    if self.worlds is None:
+                        raise RenderRefusal("RENDER_NOT_CONFIGURED", "this engine keeps no worlds", 503)
+                    links = (await self.staging.read_links({blob: WORLD_COPY_LINK_S for blob, _ in staged})
+                             if staged else {})
+                    write = [{"path": row["path"], "url": links[blob][0], "sha256": row["sha256"],
+                              "bytes": int(row["bytes"])} for blob, row in staged]
+                    if ref_rows:
+                        loop = asyncio.get_running_loop()
+                        ref_links = await loop.run_in_executor(
+                            None, lambda: [self.worlds.link(rec.tenant, sess.request.scope, r["sha256"],
+                                                            WORLD_COPY_LINK_S) for r in ref_rows])
+                        write.extend({"path": row["path"], "url": url, "sha256": row["sha256"],
+                                      "bytes": int(row["bytes"])} for row, url in zip(ref_rows, ref_links))
+                    actor = rec.call.actor or sess.request.actor
+                    by = {"session": sess.session_id, "call": rec.call_id}
+                    for last in (n == WORLD_SAVE_TRIES - 1 for n in range(WORLD_SAVE_TRIES)):
+                        try:
+                            head = await self.worlds.change(rec.tenant, sess.request.scope, world["id"], write=write,
+                                                            if_version=world["version"], images=self.images,
+                                                            actor=actor, by=by)
+                            break
+                        except RenderRefusal as refusal:
+                            if last or refusal.code != "WORLD_MOVED" or refusal.details.get("paths"):
+                                raise
+                    world = {**world, "version": head["version"]}
+                    committed_rows = [row for _, row in staged] + ref_rows
+                    sess.held = {**self._scene_holds(sess), **{row["path"]: row["sha256"] for row in committed_rows}}
+                    sess.known_head_paths = {str(f["path"]) for f in head["files"]}
+                    stale = self._stale(sess, head["files"])
+                except RenderRefusal as refusal:
+                    world = {**world, "detached": refusal.code}
+                except Exception:  # noqa: BLE001 - a storage fault detaches without losing the call's outputs
+                    world = {**world, "detached": "STAGING_UNAVAILABLE"}
+                sess.rec = dc_replace(sess.rec, world=world)
+                self._record_session(sess)
+                if world.get("detached"):
+                    self._world_woken(sess)
+        return {"id": world["id"], "version": world["version"],
+                **({"detached": world["detached"]} if world.get("detached") else {}),
+                **({"stale": stale} if stale else {})}
+
     @staticmethod
     def _scene_holds(sess: _Session) -> dict[str, str]:
-        """The world files the live scene holds, path to sha256, the scene's own path left out: what it loaded, until
-        an exec brought it the world's changes (``_world_push``)."""
-        scene = sess.rec.world["scene"]
+        """The world files the live session holds, path to sha256, the scene's own path left out when set: what it
+        loaded, until a call brought it the world's changes (``_world_push``)."""
+        scene = sess.rec.world.get("scene")
         if sess.held is not None:
             return {p: h for p, h in sess.held.items() if p != scene}
         paths = set(sess.request.world.paths)
@@ -4740,10 +4852,10 @@ class Dispatcher:
 
     @staticmethod
     def _stale(sess: _Session, head_files: Sequence[Mapping[str, Any]]) -> dict[str, list[str]]:
-        """What the hot scene does not hold: the head's files beside the copies the session holds, the scene's own
-        path left out. ``changed`` a different hash, ``added`` a path only the head has, ``removed`` a path only the
-        session has; each list left out when empty."""
-        scene, loaded = sess.rec.world["scene"], Dispatcher._scene_holds(sess)
+        """What the hot session does not hold: the head's files beside the copies the session holds, the scene's own
+        path left out when set. ``changed`` a different hash, ``added`` a path only the head has, ``removed`` a path
+        only the session has; each list left out when empty."""
+        scene, loaded = sess.rec.world.get("scene"), Dispatcher._scene_holds(sess)
         head = {f["path"]: f["sha256"] for f in head_files if f["path"] != scene}
         kinds = {"changed": sorted(p for p in loaded.keys() & head.keys() if loaded[p] != head[p]),
                  "added": sorted(head.keys() - loaded.keys()), "removed": sorted(loaded.keys() - head.keys())}

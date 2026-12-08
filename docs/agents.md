@@ -80,7 +80,7 @@ why. Never guess a parameter name. The poster from [the first-render page](first
 
 1. `ops_list {}`: find `typst.compile`, check it is available, note its `version`.
 2. `world_create {"files": [{"path": "poster.typ", "content_base64": "<base64 of poster.typ>"}]}`: answers `world`
-   and version 0.
+   and version 0. A text file may also go as it is, `{"path": "poster.typ", "content": "<the text>"}`, written as UTF-8.
 3. `call_start {"schema": "render.call.v2", "op": "typst.compile", "op_version": <version>, "world": {"id": "<world>", "version": 0}, "idempotency_key": "poster-<world>-v0", "params": {"document": "poster.typ", "format": "png", "ppi": 144}}`.
    The same key and body return the same call, so a retry is safe.
 4. `call_wait {"call_id": "<call_id>", "seconds": 45}` while the state is `queued` or `running`.
@@ -113,7 +113,7 @@ A **world** keeps named files with a version history, so several agents can read
 - A session is `session_open`, then `session_call` per step, then `session_close`. It holds a machine until closed or
   idle, so close it when you are done.
 
-The [worlds skill](../skills/render-box-worlds/SKILL.md) has the details.
+The [worlds skill](../skills/render-box-worlds/SKILL.md) has the details, and [how several agents edit one world](../skills/render-box-worlds/SKILL.md#edit-one-world-with-several-agents) walks through a coordinator merging their changes; [several agents, one box](several-agents-one-box.md) is what happened when three did.
 
 </details>
 

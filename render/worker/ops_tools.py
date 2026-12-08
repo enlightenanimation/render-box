@@ -34,10 +34,12 @@ record on a native host), by these names:
 from __future__ import annotations
 
 import json
+import math
 import os
 from typing import Any, Mapping
 
-from ..protocol import ML_SET_ABSENT, carried, default_video_codec, missing_encoder_message
+from ..protocol import ML_SET_ABSENT, SHEET_PICTURES_MAX, SHEET_SIDE_MAX, carried, default_video_codec
+from ..protocol import missing_encoder_message
 from .call_inputs import input_names, one_input, output_room, refuse, refuse_overwrite, tool
 
 #: The in-image runner: the file beside this one, wherever the package is.
@@ -190,6 +192,236 @@ def image_convert_command(call: Any) -> list[str]:
     if p.get("quality") is not None and p.get("format") not in LOSSY:
         raise refuse(f"params.quality applies to {', '.join(LOSSY)}, not {p.get('format')}")
     return _run("python", "convert", call)
+
+
+def image_sheet_command(call: Any) -> list[str]:
+    """``image.sheet`` through ``tool_run.py sheet`` on the gfx interpreter (Pillow): the pictures named in
+    ``images``, in that order, one labelled cell each. What can be known before it runs is refused here: the names, the
+    labels' count, emoji and whether each fits its two lines, pairs' even count, and the sheet's width."""
+    p = call.params
+    images = _names(call, "images", 1, SHEET_PICTURES_MAX)
+    labels = p.get("labels")
+    if labels is not None and len(labels) != len(images):
+        raise refuse(f"params.labels has one label per picture: {len(images)}, not {len(labels)}")
+    cell = int(p.get("cell", 256))
+    if labels:
+        refuse_sheet_labels(labels, cell)
+    unread = [name for name in images if not name.lower().endswith(SHEET_SUFFIXES)]
+    if unread:
+        raise refuse(f"params.images names {unread[0]}: a picture is {', '.join(SHEET_SUFFIXES)}")
+    pairs = p.get("mode") == "pairs"
+    if pairs and len(images) % 2:
+        raise refuse("mode pairs lays each pair (before, after) side by side: name an even count of images")
+    if pairs and p.get("columns") is not None and int(p["columns"]) % 2:
+        raise refuse("mode pairs keeps each pair on one row: an even params.columns")
+    columns = sheet_columns(len(images), p.get("columns"), pairs)
+    width = sheet_width(columns, cell, pairs)
+    if width > SHEET_SIDE_MAX:
+        raise refuse(f"a sheet of {columns} columns of {cell} px is {width} px wide, past the "
+                     f"{SHEET_SIDE_MAX} px a side: fewer columns or a smaller cell")
+    refuse_overwrite(call, f"out/sheet.{'jpg' if p.get('format') == 'jpeg' else 'png'}")
+    refuse_overwrite(call, "out/sheet.json")
+    return _run("python.gfx", "sheet", call, side_max=SHEET_SIDE_MAX)
+
+
+#: The pictures image.sheet reads (Pillow): a call naming another file is refused before it runs.
+SHEET_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff")
+EDIT_STEPS_MAX = 32
+EDIT_SIDE_MAX = 8192
+EDIT_OPS = frozenset({"crop", "resize", "rotate", "flip", "grade", "rect", "composite", "text"})
+
+
+def _num(step: Mapping[str, Any], key: str, *, required: bool = False, minimum: float | None = None,
+         maximum: float | None = None) -> float | None:
+    raw = step.get(key)
+    if raw is None:
+        if required:
+            raise refuse(f"edit step {step.get('op')} requires {key}")
+        return None
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)) or not math.isfinite(raw):
+        raise refuse(f"edit step {step.get('op')}.{key} must be a finite number")
+    val = float(raw)
+    if minimum is not None and val < minimum:
+        raise refuse(f"edit step {step.get('op')}.{key} must be >= {minimum}")
+    if maximum is not None and val > maximum:
+        raise refuse(f"edit step {step.get('op')}.{key} must be <= {maximum}")
+    return val
+
+
+def validate_edit_steps(raw_ops: Any, overlay_set: set[str]) -> list[dict[str, Any]]:
+    """Validate 1 to ``EDIT_STEPS_MAX`` JSON step objects for ``image.edit`` before a worker starts."""
+    if not isinstance(raw_ops, list) or not 1 <= len(raw_ops) <= EDIT_STEPS_MAX:
+        raise refuse(f"params.ops lists 1 to {EDIT_STEPS_MAX} JSON edit step objects")
+    parsed: list[dict[str, Any]] = []
+    for idx, item in enumerate(raw_ops):
+        if not isinstance(item, str):
+            raise refuse(f"params.ops[{idx}] must be a JSON string")
+        try:
+            step = json.loads(item)
+        except ValueError:
+            raise refuse(f"params.ops[{idx}] is not valid JSON") from None
+        if not isinstance(step, dict) or step.get("op") not in EDIT_OPS:
+            raise refuse(f"params.ops[{idx}].op must be one of {', '.join(sorted(EDIT_OPS))}")
+        op = step["op"]
+        if op == "crop":
+            _num(step, "x", required=True, minimum=0, maximum=EDIT_SIDE_MAX)
+            _num(step, "y", required=True, minimum=0, maximum=EDIT_SIDE_MAX)
+            _num(step, "width", required=True, minimum=1, maximum=EDIT_SIDE_MAX)
+            _num(step, "height", required=True, minimum=1, maximum=EDIT_SIDE_MAX)
+        elif op == "resize":
+            _num(step, "width", required=True, minimum=1, maximum=EDIT_SIDE_MAX)
+            _num(step, "height", required=True, minimum=1, maximum=EDIT_SIDE_MAX)
+            if step.get("fit") not in (None, "contain", "cover", "fill"):
+                raise refuse("edit step resize.fit must be contain, cover or fill")
+        elif op == "rotate":
+            _num(step, "angle", required=True, minimum=-360, maximum=360)
+        elif op == "flip":
+            if step.get("axis") not in ("horizontal", "vertical"):
+                raise refuse("edit step flip.axis must be horizontal or vertical")
+        elif op == "grade":
+            for factor in ("brightness", "contrast", "saturation", "sharpness"):
+                _num(step, factor, minimum=0.0, maximum=4.0)
+        elif op == "rect":
+            _num(step, "x", required=True, minimum=0, maximum=EDIT_SIDE_MAX)
+            _num(step, "y", required=True, minimum=0, maximum=EDIT_SIDE_MAX)
+            _num(step, "width", required=True, minimum=1, maximum=EDIT_SIDE_MAX)
+            _num(step, "height", required=True, minimum=1, maximum=EDIT_SIDE_MAX)
+            _num(step, "stroke_width", minimum=0, maximum=128)
+            _num(step, "radius", minimum=0, maximum=512)
+        elif op == "composite":
+            img = step.get("image")
+            if not isinstance(img, str) or img not in overlay_set:
+                raise refuse(f"edit step composite.image {img!r} must be listed in params.overlays")
+            _num(step, "x", required=True, minimum=-EDIT_SIDE_MAX, maximum=EDIT_SIDE_MAX)
+            _num(step, "y", required=True, minimum=-EDIT_SIDE_MAX, maximum=EDIT_SIDE_MAX)
+            _num(step, "width", minimum=1, maximum=EDIT_SIDE_MAX)
+            _num(step, "height", minimum=1, maximum=EDIT_SIDE_MAX)
+            _num(step, "opacity", minimum=0.0, maximum=1.0)
+        elif op == "text":
+            txt = step.get("text")
+            if not isinstance(txt, str) or not txt or len(txt) > 1000:
+                raise refuse("edit step text.text must be a non-empty string up to 1000 characters")
+            _num(step, "x", required=True, minimum=-EDIT_SIDE_MAX, maximum=EDIT_SIDE_MAX)
+            _num(step, "y", required=True, minimum=-EDIT_SIDE_MAX, maximum=EDIT_SIDE_MAX)
+            _num(step, "size", minimum=8, maximum=512)
+            _num(step, "stroke_width", minimum=0, maximum=32)
+            _num(step, "padding", minimum=0, maximum=256)
+            _num(step, "max_width", minimum=16, maximum=EDIT_SIDE_MAX)
+            if step.get("align") not in (None, "left", "center", "right"):
+                raise refuse("edit step text.align must be left, center or right")
+        parsed.append(step)
+    return parsed
+
+
+def image_edit_command(call: Any) -> list[str]:
+    """``image.edit`` through ``tool_run.py edit`` on the gfx interpreter (Pillow)."""
+    p = call.params
+    src = one_input(call, "image")
+    if not src.lower().endswith(SHEET_SUFFIXES):
+        raise refuse(f"params.image names {src}: a picture is {', '.join(SHEET_SUFFIXES)}")
+    overlays = _names(call, "overlays", 0, 32) if p.get("overlays") is not None else []
+    bad_ov = [name for name in overlays if not name.lower().endswith(SHEET_SUFFIXES)]
+    if bad_ov:
+        raise refuse(f"params.overlays names {bad_ov[0]}: a picture is {', '.join(SHEET_SUFFIXES)}")
+    fmt = p.get("format") or "png"
+    if p.get("quality") is not None and fmt not in LOSSY:
+        raise refuse(f"params.quality applies to {', '.join(LOSSY)}, not {fmt}")
+    validate_edit_steps(p.get("ops"), set(overlays))
+    ext = "jpg" if fmt == "jpeg" else fmt
+    refuse_overwrite(call, f"out/edited.{ext}")
+    refuse_overwrite(call, "out/edit.json")
+    return _run("python.gfx", "edit", call, side_max=EDIT_SIDE_MAX)
+
+
+DEFAULT_AUDIO_BANDS = ("sub_bass:20-80", "low:80-250", "mid:250-2000", "high:2000-8000", "air:8000-20000")
+AUDIO_BANDS_MAX = 16
+
+
+def parse_audio_bands(raw_bands: Any) -> list[dict[str, Any]]:
+    """Parse up to ``AUDIO_BANDS_MAX`` ``'name:lo-hi'`` or ``'lo-hi'`` Hz band specs."""
+    items = list(DEFAULT_AUDIO_BANDS) if raw_bands is None else raw_bands
+    if not isinstance(items, list) or not 1 <= len(items) <= AUDIO_BANDS_MAX:
+        raise refuse(f"params.bands lists 1 to {AUDIO_BANDS_MAX} band specs ('name:low-high' or 'low-high' Hz)")
+    out: list[dict[str, Any]] = []
+    for idx, item in enumerate(items):
+        if not isinstance(item, str) or not item.strip():
+            raise refuse(f"params.bands[{idx}] must be a non-empty string")
+        text = item.strip()
+        if ":" in text:
+            name, rng = text.split(":", 1)
+            name = name.strip()
+        else:
+            name, rng = f"band_{idx + 1}", text
+        if not name or "-" not in rng:
+            raise refuse(f"params.bands[{idx}] must look like 'name:low-high' or 'low-high'")
+        lo_s, hi_s = rng.split("-", 1)
+        try:
+            lo, hi = float(lo_s), float(hi_s)
+        except ValueError:
+            raise refuse(f"params.bands[{idx}] frequency bounds must be numbers") from None
+        if not (math.isfinite(lo) and math.isfinite(hi)) or lo < 0 or hi <= lo or hi > 24000:
+            raise refuse(f"params.bands[{idx}] requires 0 <= low < high <= 24000 Hz")
+        out.append({"name": name, "low_hz": lo, "high_hz": hi})
+    return out
+
+
+def audio_measure_command(call: Any) -> list[str]:
+    """``audio.measure`` through ``tool_run.py audio_measure`` on ``python.gfx`` (numpy + ffmpeg)."""
+    p = call.params
+    one_input(call, "audio")
+    start_s = float(p.get("start_s") or 0.0)
+    end_s = p.get("end_s")
+    if end_s is not None and float(end_s) <= start_s:
+        raise refuse("params.end_s must be greater than params.start_s")
+    bands = parse_audio_bands(p.get("bands"))
+    refuse_overwrite(call, "out/audio_measure.json")
+    return _run("python.gfx", "audio_measure", call, parsed_bands=bands)
+
+
+def sheet_columns(count: int, asked: Any, pairs: bool) -> int:
+    """``tool_run.sheet_columns``: as asked, else 8 (4 in pairs mode), never more than the pictures."""
+    return min(count, int(asked or (4 if pairs else 8)))
+
+
+def sheet_width(columns: int, cell: int, pairs: bool = False) -> int:
+    """The sheet's width in px: a margin and a gap of ``sheet_gap(cell)`` round and between ``columns`` cells, and in
+    pairs mode two gaps more between pairs (``tool_run.verb_sheet`` lays it out the same way)."""
+    gap = sheet_gap(cell)
+    return columns * cell + (columns + 1) * gap + ((columns // 2 - 1) * 2 * gap if pairs else 0)
+
+
+def sheet_gap(cell: int) -> int:
+    return max(4, cell // 32)
+
+
+#: The label faces as the refusals name them (``tool_run.SHEET_FACES``).
+SHEET_FACE_NAMES = {"dejavu": "DejaVu Sans Bold", "noto-cjk": "Noto Sans CJK Bold"}
+
+
+def refuse_sheet_labels(labels: Any, cell: int) -> None:
+    """Refuses a label with an emoji, which neither label font draws, and one that cannot fit its two lines: each is
+    laid out as the runner lays it out, with ``tool_run``'s own line breaking on its tables of the two fonts' advance
+    widths, in the face the runner picks (Noto Sans CJK Bold for every label once any has Chinese, Japanese or Korean).
+    Standard library only."""
+    from . import tool_run  # noqa: PLC0415 - the runner's label layout and font tables, imported only for image.sheet
+
+    low, high = tool_run.SHEET_EMOJI
+    for index, label in enumerate(labels):
+        emoji = next((ch for ch in label if low <= ord(ch) <= high), None)
+        if emoji is not None:
+            raise refuse(f"params.labels[{index}] has an emoji, {emoji} (U+{ord(emoji):04X}), which the label fonts "
+                         f"cannot draw: say it in words")
+    face, size = tool_run.sheet_label_face(labels), tool_run.sheet_label_size(cell)
+    measure = tool_run.sheet_label_measure(face, size)
+    for index, label in enumerate(labels):
+        over = tool_run.sheet_label_excess(label, cell, measure)
+        if over:
+            lowercase, cjk = tool_run.sheet_label_room(face, cell)
+            raise refuse(f"params.labels[{index}] is {over} character{'s' if over > 1 else ''} too long for its two "
+                         f"lines under a {cell} px cell: in {SHEET_FACE_NAMES[face]} at {size} px they hold about "
+                         f"{lowercase} characters of lowercase text"
+                         + (f" or {cjk} Chinese, Japanese or Korean ones" if face == "noto-cjk" else "")
+                         + ". Shorten it" + (" or raise params.cell" if cell < 192 else ""))
 
 
 def svg_trace_command(call: Any) -> list[str]:

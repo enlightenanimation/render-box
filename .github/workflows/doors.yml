@@ -261,7 +261,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - name: free disk
         # The runner lists 14 GB; the image needs about twice its final size while it builds. How much this frees is
         # unmeasured: the two df files in the artifact are the evidence.
@@ -335,7 +335,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - name: free disk
         # The pulled image is held compressed and unpacked while it is pulled. How much this frees is unmeasured: the
         # two df files in the artifact are the evidence.
@@ -425,7 +425,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -487,7 +487,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -551,7 +551,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -774,7 +774,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -927,7 +927,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

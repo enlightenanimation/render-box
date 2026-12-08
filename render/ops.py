@@ -113,7 +113,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-from .protocol import FRAME_CHUNK, FRAME_WALL_S, Param, call_pieces, default_wall_s, valid_path
+from .protocol import FRAME_CHUNK, FRAME_WALL_S, SHEET_COLUMNS_MAX, Param, call_pieces, default_wall_s, valid_path
 from .protocol import HOSTED_CARRIES, IMAGE_TOOLS, default_container, default_video_codec, image_carries, video_encoder
 from .protocol import SESSION_FAMILIES as _SESSION_FAMILY_TABLE
 
@@ -1008,8 +1008,10 @@ CORE = Pack("core", (
                     "container": Param("enum", choices=("mp4", "mov", "webm", "mkv"))},
             est=estimate(0.2, "input_second", "design estimate: one full decode at about 6x real time on 16 vCPU, plus "
                          "three seek decodes"),
-            guidance=("Verifies one produced file as a viewer would: ffprobe, a full decode of every video and audio stream, "
-                      "one decoded picture at the start, middle and end, the file's sha256 and size. Optional expectations "
+            guidance=("Probes the file and attempts a full decode of its first video and first audio streams, when present. "
+                      "Seeks at the start, middle and end on the first video stream. Records the entire file's sha256 and size. "
+                      "Use media.probe to list tracks. Check additional tracks separately if they are required for delivery. "
+                      "Optional expectations "
                       "(width, height, fps, duration_s with duration_tolerance_s, audio required/optional/silent, video_codec, "
                       "container) become pass/fail checks in out/verify.json; the call succeeds and passed is the verdict.")),
     cpu_row("media.join", cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_tools("join_command"),
@@ -1074,7 +1076,7 @@ CORE = Pack("core", (
                       "largest; a line feed starts a new line. crf defaults to 18 for H.264 "
                       "and 32 for VP9; the sound is AAC at 44.1 kHz or Opus at 48 kHz, 96 kbit/s.")),
 
-    # -- image and vector ---------------------------------------------------------------------------------------
+    # -- image and vector (image.sheet's limits: SHEET_* in protocol.py) -----------------------------------------
     # Version 2 added blur_sigma (a blurred placeholder, as the thumbnail ladder makes). Send many images as items.
     cpu_row("image.convert", cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("image_convert_command"), version=2,
             params={"image": Param("input", required=True),
@@ -1103,6 +1105,48 @@ CORE = Pack("core", (
                     "zoom": Param("float", minimum=0.1, maximum=16)},
             est=estimate(1, "image"),
             guidance="Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg."),
+    # An agent looks at many pictures at once: a script's first frames, or a rejected frame beside its redraw.
+    cpu_row("image.sheet", cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_sheet_command"),
+            params={"images": Param("argv", required=True), "labels": Param("argv"),
+                    "columns": Param("int", minimum=1, maximum=SHEET_COLUMNS_MAX),
+                    "cell": Param("int", minimum=64, maximum=1024), "mode": Param("enum", choices=("grid", "pairs")),
+                    "format": Param("enum", choices=("png", "jpeg"))},
+            est=estimate(0.1, "image", "design estimate: Pillow decodes and fits each picture, about a tenth of a second"),
+            guidance=("Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images, in that order) side "
+                      "by side as one sheet for an agent or a person to look at, to out/sheet.png (or .jpg) and "
+                      "out/sheet.json. Every cell has the same box: cell px wide (default 256) and as tall as the tallest "
+                      "picture's shape; each picture is fitted whole and centred, never cropped or stretched, with a thin "
+                      "grey edge. labels, one per picture, are drawn under the cells on two lines, the first filled before "
+                      "the second, in DejaVu Sans Bold, or in Noto Sans CJK Bold for every label once any has Chinese, "
+                      "Japanese or Korean. Before the run each label is laid out as it will be drawn, from tables of the "
+                      "two fonts' advance widths: one that cannot fit its two lines whole is refused, saying how many "
+                      "characters to cut, and so is one with an emoji. At cell 256 two lines hold about 67 characters of "
+                      "lowercase text (81 in the CJK font) or 38 Chinese, Japanese or Korean; at 64, 22 (27) or 12. A "
+                      "character beyond Latin, Latin-1, Latin Extended-A, common punctuation and CJK counts as the "
+                      "widest glyph, so a label with one can be refused though it would fit. Kerning, which the tables "
+                      "leave out, can widen a line by a pixel or two: a label that close to the edge can still be cut "
+                      "with an ellipsis, and out/sheet.json marks it label_cut true. columns defaults to min(8, "
+                      "pictures). mode pairs takes an even count in "
+                      "(before, after) order and keeps each pair on one row: columns must be even and defaults to 4 (two "
+                      "pairs a row), with a wider gap between pairs and between rows. A sheet wider than 4096 px is "
+                      "refused before it runs; one taller fails by name. out/sheet.json gives the sheet's size and each "
+                      "cell's box and picture box by its input and label.")),
+    cpu_row("image.edit", cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_edit_command"),
+            params={"image": Param("input", required=True), "ops": Param("argv", required=True),
+                    "overlays": Param("argv"), "format": Param("enum", choices=("png", "jpeg", "webp")),
+                    "quality": Param("int", minimum=1, maximum=100)},
+            est=estimate(1, "image", "design estimate: deterministic Pillow edits, about one second"),
+            guidance=("Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) "
+                      "to out/edited.<ext> and out/edit.json. Each entry of ops is a JSON object naming an op: "
+                      "crop {op:'crop', x, y, width, height}; "
+                      "resize {op:'resize', width, height, fit?:'contain'|'cover'|'fill'}; "
+                      "rotate {op:'rotate', angle}; flip {op:'flip', axis:'horizontal'|'vertical'}; "
+                      "grade {op:'grade', brightness?, contrast?, saturation?, sharpness?}; "
+                      "rect {op:'rect', x, y, width, height, fill?, stroke?, stroke_width?, radius?}; "
+                      "composite {op:'composite', image, x, y, width?, height?, opacity?}; "
+                      "text {op:'text', text, x, y, size?, color?, stroke_color?, stroke_width?, bg?, padding?, align?, max_width?}. "
+                      "Every overlay image named by composite must also be listed in overlays (each an input file). "
+                      "Uses DejaVu Sans Bold or Noto Sans CJK Bold when text contains CJK. Output is capped at 8192 px a side.")),
     cpu_row("image.cutout", cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("image_cutout_command"),
             params={"image": Param("input", required=True), "mask": Param("input", required=True),
                     "feather": Param("float", minimum=0, maximum=64), "invert": Param("bool")},
@@ -1251,6 +1295,18 @@ CORE = Pack("core", (
                       "raised the waveform SNR from 11.9 to 17.5 dB and took the hum down by about 23 dB; ffmpeg_afftdn "
                       "lowered the waveform SNR (its high-pass shifts phase) and on a phase-blind measure gained under "
                       "1 dB (FFmpeg 8.0.1, not the image's 9.0.2). For a take longer than 200 s set wallS (limits.wall_s on the engine's own API) to about 0.6 times its length in seconds.")),
+    cpu_row("audio.measure", cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+            command=_ops_tools("audio_measure_command"), declared=("out/audio_measure.json",), encodes=False,
+            params={"audio": Param("input", required=True),
+                    "start_s": Param("float", minimum=0),
+                    "end_s": Param("float", minimum=0),
+                    "bands": Param("argv")},
+            est=estimate(1, "input_second", "design estimate: FFmpeg decode + numpy FFT band energy and loudness on CPU"),
+            guidance=("Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time window [start_s, end_s] "
+                      "of any audio or video input (first audio stream) to out/audio_measure.json. start_s defaults to 0; "
+                      "end_s defaults to the full length (must exceed start_s). bands optionally lists up to 16 bands as "
+                      "'name:low-high' or 'low-high' Hz strings (default: sub_bass:20-80, low:80-250, mid:250-2000, "
+                      "high:2000-8000, air:8000-20000).")),
 
     # -- over the image's tool groups (worker/media_match.py): two measures, depth and a filled hole ---------------------
     cpu_row("video.face_match", cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,

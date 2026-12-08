@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031",
+ "commit": "7c97ed1a82ef7bb0482fa8c4cf3bda6be703e784",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -37,7 +37,7 @@
   "examples/the-last-train-nyc/world/mouse.py": "751b170fae16408a65d2a470a02b54ef018d9ba89131140b1496779c0144164b",
   "examples/the-last-train-nyc/world/porter.py": "4cf37d1d4f1a685cd423dfe7b2e7ed16ffa22c54e9293f69cdc4b4e66ebf522f",
   "examples/the-last-train-nyc/world/shots.py": "c7f20f8097817af88f797f69bf800b963606b72bb4b66bcc16538e2aef16c6cc",
-  "examples/the-last-train-nyc/world/train.py": "2cda79acb7452a4dcdf28d331814947aff80676db224f218fe4515be70b75f50",
+  "examples/the-last-train-nyc/world/train.py": "18fadf80c3a8484b8b203c18804f4b070515a6f7d2e14528de4edea8fec902a2",
   "examples/the-last-train/world/film.py": "e00094275ec2676b562ffb6923e65d83a4176e2bd83eac31739a5889270b82ba",
   "examples/the-last-train/world/mouse.py": "751b170fae16408a65d2a470a02b54ef018d9ba89131140b1496779c0144164b",
   "examples/the-last-train/world/shots.py": "5408bd7bdfbeb192e3869ff8b29594d28cf1ced6af449624cda2b033fe35e804",

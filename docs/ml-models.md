@@ -24,20 +24,20 @@ and why, and on a native install `render setup --json` reports the tools it foun
 
 ## Operations by area
 
-43 operations in thirteen areas, from FFmpeg and page capture to vision, 3D and scripts.
+46 operations in thirteen areas, from FFmpeg and page capture to vision, 3D and scripts.
 
 <details>
 <summary>Every operation by area, and what runs it in the open image and on a native install</summary>
 
 | Area | Operations | In the open Docker image | On a native install |
 | --- | --- | --- | --- |
-| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.frames`, `audio.process` | An LGPL FFmpeg; VP9 in WebM by default | Your FFmpeg; its build decides the encoders |
+| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.frames`, `audio.process`, `audio.measure` | An LGPL FFmpeg; VP9 in WebM by default; NumPy for `audio.measure` | Your FFmpeg; its build decides the encoders |
 | Media evidence | `media.evidence` | Not yet: needs FFmpeg's `blackframe` | With an FFmpeg that has it |
 | Transcription | `audio.transcribe` | whisper.cpp with `ggml-small` | Install whisper.cpp; setup fetches the model |
 | Pages and coded video | `web.capture`, `web.snapshot`, `web.pdf`, `glsl.render`, `lottie.render` | Chromium headless shell, HyperFrames, Three.js, lottie-web and more | Setup finds or fetches them |
 | Diagrams and documents | `mermaid.render`, `graphviz.render`, `typst.compile` | Mermaid, Graphviz, Typst and fonts | Setup fetches all but Graphviz |
 | Math animation | `manim.render` | Manim Community with TeX Live | Setup installs Manim |
-| Image and vector | `image.convert`, `image.cutout`, `svg.trace`, `svg.render` | libvips, Pillow, VTracer, resvg, librsvg | Some from your package manager |
+| Image and vector | `image.convert`, `image.sheet`, `image.edit`, `image.cutout`, `svg.trace`, `svg.render` | libvips, Pillow, VTracer, resvg, librsvg | Some from your package manager |
 | Vision | `image.remove_background`, `image.detect`, `image.segment`, `video.segment` | rembg, U²-Net, BiRefNet, Grounding DINO, SAM 2.1, on CPU | Docker is the packaged route |
 | Faces and voices | `video.face_replace`, `audio.voice_convert`, `audio.clean` | Yes, see [below](#faces-and-voices) | Setup fetches most parts |
 | Matching and depth | `video.face_match`, `audio.speaker_match`, `video.depth`, `image.inpaint` | YuNet, SFace, ECAPA-TDNN, Video Depth Anything Small, LaMa | Refused `NOT_IN_IMAGE` without the models |

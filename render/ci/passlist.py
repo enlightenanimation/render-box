@@ -515,7 +515,8 @@ class Walk:
             w = v0["world"]
             self.worlds["small"] = w
             ids = {"world": w}
-            _, v1 = t1.change(w, if_version=0, write=[{"path": "a.txt", "content_base64": b64(b"alpha two\n")}])
+            # Version 1 is written as text ({path, content}); head below holds its UTF-8 bytes at their hash.
+            _, v1 = t1.change(w, if_version=0, write=[{"path": "a.txt", "content": "alpha two\n"}])
             _, v2 = t1.change(w, if_version=1, move=[{"from": "b.txt", "to": "dir/b.txt"}])
             moved_status, moved = t1.change(w, if_version=0, write=[{"path": "a.txt", "content_base64": b64(b"stale\n")}])
             _, hist = t1.history(w)

@@ -126,7 +126,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-generators/SKILL.md`: Call outside generation models (MiniMax H3 video in first/last-frame or reference mode, Gemini Omni video, Gemini and MiniMax speech, image models with reference images) through their documented... Tools: hyperframes, opencolorio, thorvg-python, tone.
 - `skills/render-box-glsl/SKILL.md`: Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, fire, haze, light and procedural surface layers), with seekable time, exact loops and checks for NaNs, determinism... Tools: blender, glslang, lottie-web.
 - `skills/render-box-identity/SKILL.md`: Replace a face in a shot (video.face_replace), convert a performance to another voice (audio.voice_convert) or clean a dialogue take (audio.clean) on Render Box, with consent and with every part... Tools: deep-filter, tone.
-- `skills/render-box-image-convert-vector/SKILL.md`: Convert, resize and blur images with image.convert (libvips), rasterise or convert SVG with svg.render (resvg, librsvg), and trace a raster to vectors with svg.trace (vtracer) on Render Box. Tools: ffmpeg, librsvg, libvips, numpy, pillow, resvg, vtracer.
+- `skills/render-box-image-convert-vector/SKILL.md`: Convert, resize and blur images with image.convert (libvips), lay many pictures on one labelled sheet with image.sheet (Pillow), rasterise or convert SVG with svg.render (resvg, librsvg), and... Tools: ffmpeg, librsvg, libvips, numpy, pillow, resvg, vtracer.
 - `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: mediainfo, whisper.cpp.
 - `skills/render-box-lottie-thorvg/SKILL.md`: Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it... Tools: blender, chrome-headless-shell, lottie-web, thorvg-python.
 - `skills/render-box-manim/SKILL.md`: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and... Tools: blender, manim, manimpango, pycairo.
@@ -148,6 +148,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 Call `ops_list` for the live list and every parameter; this is the offered open set.
 
 - audio.clean: `audio.clean` (render-box, render-box-identity, render-box-speech)
+- audio.measure: `audio.measure` (no skill yet)
 - audio.process: `audio.process` (render-box-audio, render-box-sound-synthesis, render-box-speech)
 - audio.speak: `audio.speak` (render-box-speech, render-studio-animatic, render-studio-script)
 - audio.speaker_match: `audio.speaker_match` (render-box-identity, render-box-speech, render-studio-voice)
@@ -161,9 +162,11 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - image.convert: `image.convert` (render-box-image-convert-vector)
 - image.cutout: `image.cutout` (render-box-cutout-inpaint)
 - image.detect: `image.detect` (render-box-detect-track-depth, render-box-vision-measure, render-studio-look-dev)
+- image.edit: `image.edit` (no skill yet)
 - image.inpaint: `image.inpaint` (render-box-cutout-inpaint)
 - image.remove_background: `image.remove_background` (render-box-cutout-inpaint, render-studio-assets-matte, render-studio-look-dev)
 - image.segment: `image.segment` (render-box-cutout-inpaint, render-box-detect-track-depth, render-studio-assets-matte)
+- image.sheet: `image.sheet` (render-box-image-convert-vector)
 - lottie.render: `lottie.render` (render-box-lottie-thorvg)
 - manim.render: `manim.render` (render-box-manim)
 - media.concat: `media.concat` (render-studio-animatic, render-studio-frames-are-film)
@@ -268,3 +271,5 @@ Tools in the open image that no skill teaches yet:
 
 Operations no skill names yet:
 
+- `image.edit`
+- `audio.measure`

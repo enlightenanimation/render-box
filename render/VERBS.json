@@ -4,7 +4,7 @@
     "LIBRARY_REF_MAX": 460,
     "MAX_ITEMS": 64,
     "WAIT_MAX_S": 180,
-    "WORLD_MAX_FILES": 256
+    "WORLD_MAX_FILES": 2048
   },
   "verbs": [
     {
@@ -613,7 +613,7 @@
       "world": false
     },
     {
-      "description": "Makes a new world and answers its version 0. Send exactly one of files (at most 256, each by link and hash or inline as content_base64) and fork ({world, version}), which copies no bytes and leaves its source alone. A world is read and changed only in the scope it was made in.",
+      "description": "Makes a new world and answers its version 0. Send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. A world is read and changed only in the scope it was made in.",
       "destructive": false,
       "grant": "write",
       "input": {
@@ -623,11 +623,14 @@
             "type": "string"
           },
           "files": {
-            "description": "Each {path, url, sha256, bytes} or {path, content_base64}.",
+            "description": "Each {path, url, sha256, bytes}, {path, content_base64}, or {path, content}: text, written as UTF-8, for a script or a note.",
             "items": {
               "properties": {
                 "bytes": {
                   "type": "integer"
+                },
+                "content": {
+                  "type": "string"
                 },
                 "content_base64": {
                   "type": "string"
@@ -779,7 +782,7 @@
       "world": true
     },
     {
-      "description": "Makes the world's next version from file operations and answers its record: write (files as in world_create), move ([{from, to}]) and delete ([path]). A version lists at most 256 files. With if_version the change is refused WORLD_MOVED when a path it names changed after that version, and otherwise lands on the head, keeping the other changes; without it the change lands on whatever the head is.",
+      "description": "Makes the world's next version from file operations and answers its record: write (files as in world_create), move ([{from, to}]) and delete ([path]). A version lists at most 2048 files. With if_version the change is refused WORLD_MOVED when a path it names changed after that version, and otherwise lands on the head, keeping the other changes; without it the change lands on whatever the head is.",
       "destructive": false,
       "grant": "write",
       "input": {
@@ -823,11 +826,14 @@
             "type": "string"
           },
           "write": {
-            "description": "Each {path, url, sha256, bytes} or {path, content_base64}.",
+            "description": "Each {path, url, sha256, bytes}, {path, content_base64}, or {path, content}: text, written as UTF-8, for a script or a note.",
             "items": {
               "properties": {
                 "bytes": {
                   "type": "integer"
+                },
+                "content": {
+                  "type": "string"
                 },
                 "content_base64": {
                   "type": "string"

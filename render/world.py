@@ -51,9 +51,10 @@ Rules:
   (``WorldStore.source``: the engine's own storage only as the caller's own staging); a file already held at its hash
   with that size is not copied again, and a copy whose size or sha256 (``WorldStore.digest``) is not the declared one
   is dropped. A refused link, an absent or unreadable source and a copy of other bytes are one refusal with one text,
-  ``INPUT_UNREADABLE`` (``unreadable``). A small file sent as ``{path,
-  content_base64}``, at most ``INLINE_MAX_BYTES`` (256 KiB) decoded, is hashed here and written once at its hash.
-- A version lists at most ``MAX_FILES`` (256) files, because a call takes at most 256 inputs; each at most
+  ``INPUT_UNREADABLE`` (``unreadable``). A small file sent inline, as ``{path, content_base64}`` or as text in
+  ``{path, content}`` (written as UTF-8), at most ``INLINE_MAX_BYTES`` (256 KiB) of bytes, is hashed here and written
+  once at its hash.
+- A version lists at most ``MAX_FILES`` (2048) files; each at most
   ``protocol.INPUT_MAX_BYTES``, each path a tree path (``protocol.valid_path``), no path twice.
 - A listing that holds ``deleted.json`` or ``importing.json`` is not a world (``_listing``): every verb answers
   ``WORLD_NOT_FOUND`` for it, with no read beyond the listing every verb already makes. A change that read the head
@@ -310,12 +311,12 @@ def version_number(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
-def unreadable(what: str) -> RenderRefusal:
+def unreadable(what: str, *, detail: str | None = None) -> RenderRefusal:
     """The one refusal of a linked copy that did not land as declared: a link the store does not copy for this caller,
     a source that is absent or unreadable, or bytes of another size or sha256. Its text never says which, nor any
-    size."""
-    return RenderRefusal("INPUT_UNREADABLE", f"{what}: its link could not be read as the declared sha256 and bytes",
-                         400)
+    size, except an explicit redirect-hop refusal detail when provided."""
+    base = f"{what}: its link could not be read as the declared sha256 and bytes"
+    return RenderRefusal("INPUT_UNREADABLE", f"{base} ({detail})" if detail else base, 400)
 
 
 def _linked(f: Mapping[str, Any], reads: Callable[[str], bool]) -> bool:
@@ -325,7 +326,18 @@ def _linked(f: Mapping[str, Any], reads: Callable[[str], bool]) -> bool:
 
 
 def _inline(f: Mapping[str, Any]) -> bytes | None:
-    """The decoded content of ``{path, content_base64}``, or None when it is not that shape within the bound."""
+    """The bytes of ``{path, content_base64}`` decoded, or of ``{path, content}``, text written as UTF-8 (so an agent
+    writes a script or a note as it is, without encoding it); None when it is neither shape within the bound. Text
+    that is not UTF-8 (a lone surrogate from a JSON escape) is not that shape."""
+    if set(f) == {"path", "content"}:
+        text = f["content"]
+        if not isinstance(text, str) or len(text) > INLINE_MAX_BYTES:
+            return None
+        try:
+            data = text.encode("utf-8")
+        except UnicodeEncodeError:
+            return None
+        return data if len(data) <= INLINE_MAX_BYTES else None
     raw = f.get("content_base64") if set(f) == {"path", "content_base64"} else None
     if not isinstance(raw, str) or len(raw) > (INLINE_MAX_BYTES + 2) // 3 * 4:
         return None
@@ -338,8 +350,8 @@ def _inline(f: Mapping[str, Any]) -> bytes | None:
 
 def checked_files(raw: Any, field: str, reads: Callable[[str], bool]) -> list[dict[str, Any]]:
     """The files a request names, at most ``MAX_FILES`` and no path twice. Each is ``{path, url, sha256, bytes}``
-    with a link the store ``reads``, or ``{path, content_base64}``, which answers as ``{path, sha256, bytes,
-    content}`` with the bytes hashed here."""
+    with a link the store ``reads``, or ``{path, content_base64}`` or ``{path, content}`` (text), which answers as
+    ``{path, sha256, bytes, content}`` with the bytes hashed here."""
     if not isinstance(raw, list) or len(raw) > MAX_FILES:
         raise RenderRefusal("BAD_REQUEST", f"{field} lists at most {MAX_FILES} files")
     files = []
@@ -353,8 +365,9 @@ def checked_files(raw: Any, field: str, reads: Callable[[str], bool]) -> list[di
             files.append(dict(f))
         else:
             raise RenderRefusal("BAD_REQUEST", f"a file of {field} is {{path, url (a link this engine reads), sha256, "
-                                f"bytes up to {INPUT_MAX_BYTES}}} or {{path, content_base64 (up to "
-                                f"{INLINE_MAX_BYTES} bytes decoded)}}")
+                                f"bytes up to {INPUT_MAX_BYTES}}}, {{path, content_base64 (up to "
+                                f"{INLINE_MAX_BYTES} bytes decoded)}} or {{path, content (text, up to "
+                                f"{INLINE_MAX_BYTES} bytes as UTF-8)}}")
     if len({f["path"] for f in files}) != len(files):
         raise RenderRefusal("BAD_REQUEST", f"{field} names a path twice")
     return files

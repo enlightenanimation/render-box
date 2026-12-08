@@ -934,8 +934,8 @@ def verb_probe(spec: Mapping[str, Any]) -> None:
 
 
 def verb_verify(spec: Mapping[str, Any]) -> None:
-    """One produced file checked as a viewer would: ffprobe, a full decode of every stream, one decoded picture at the
-    start, middle and end, the file's sha256 and size, against the caller's optional expectations. Writes
+    """Probe one file, decode its first video and first audio streams when present, and seek at the start, middle
+    and end of its first video stream. Measure the entire file's sha256 and size. Writes
     ``out/verify.json``; a file that misses a promise is the report's verdict, never the call's own failure, so a
     caller always learns why. ``media_verify.py`` decides the verdict; this verb only measures."""
     module = media_verify()
@@ -1515,6 +1515,324 @@ def verb_cutout(spec: Mapping[str, Any]) -> None:
         mask = mask.filter(ImageFilter.GaussianBlur(float(p["feather"])))
     image.putalpha(ImageChops.multiply(image.getchannel("A"), mask))
     image.save(OUT / "cutout.png")
+
+
+# -- image.sheet ------------------------------------------------------------------------------------------------
+
+#: The sheet's ground, the edge round each picture and the label ink.
+SHEET_GROUND, SHEET_EDGE, SHEET_INK = (255, 255, 255), (200, 200, 200), (17, 17, 17)
+#: A label with a character in these ranges (CJK ideographs and symbols, kana, hangul, full- and half-width forms) sets
+#: every label of the sheet in Noto Sans CJK Bold; the caption font, DejaVu Sans Bold, has no such glyphs.
+SHEET_CJK = ((0x2E80, 0x9FFF), (0xA960, 0xA97F), (0xAC00, 0xD7FF), (0xF900, 0xFAFF), (0xFE30, 0xFE4F), (0xFF00, 0xFFEF),
+             (0x20000, 0x3FFFF))
+#: Emoji and pictographs, which neither label font draws: the builder refuses a label with one by name.
+SHEET_EMOJI = (0x1F000, 0x1FAFF)
+#: The label faces' units per em and the advance widths, in font units, of the characters labels mostly use (Basic
+#: Latin, Latin-1, Latin Extended-A, the dashes, quotes, bullet and ellipsis, the euro and trade mark signs), each run
+#: keyed by its first code point, a code point the face lacks left out. Made once with fontTools from the font files,
+#: ``TTFont(path)["hmtx"][cmap[code]][0]`` for each code point the face's cmap maps: ``dejavu`` from DejaVu Sans Bold
+#: 2.35 (matplotlib's copy; the image installs 2.37 from fonts-dejavu-core), ``noto-cjk`` from Noto Sans SC 2.004 pinned
+#: at wght 700 with ``fontTools.varLib.instancer`` (the Bold of Noto Sans CJK SC, the face fontconfig names). In
+#: ``noto-cjk`` a character in ``SHEET_CJK`` is 1 em: none of Noto Sans SC's 29492 there is wider. Any other
+#: character outside a table counts as wide as the table's widest glyph (1.17 em, 1.01 em), so a label with one can be
+#: refused though it would fit.
+SHEET_FACES: dict[str, tuple[int, dict[int, tuple[int, ...]]]] = {
+    "dejavu": (2048, {
+        0x0020: (713, 934, 1067, 1716, 1425, 2052, 1786, 627, 936, 936, 1071, 1716, 778, 850, 778, 748, 1425, 1425,
+                 1425, 1425, 1425, 1425, 1425, 1425, 1425, 1425, 819, 819, 1716, 1716, 1716, 1188, 2048, 1585, 1561,
+                 1503, 1700, 1399, 1399, 1681, 1714, 762, 762, 1587, 1305, 2038, 1714, 1741, 1501, 1741, 1577, 1475,
+                 1397, 1663, 1585, 2259, 1579, 1483, 1485, 936, 748, 936, 1716, 1024, 1024, 1382, 1466, 1214, 1466,
+                 1389, 891, 1466, 1458, 702, 702, 1362, 702, 2134, 1458, 1407, 1466, 1466, 1010, 1219, 979, 1458,
+                 1335, 1892, 1321, 1335, 1192, 1458, 748, 1458, 1716),
+        0x00A0: (713, 934, 1425, 1425, 1303, 1425, 748, 1024, 1024, 2048, 1155, 1323, 1716, 850, 2048, 1024, 1024,
+                 1716, 897, 897, 1024, 1507, 1303, 778, 1024, 897, 1155, 1323, 2120, 2120, 2120, 1188, 1585, 1585,
+                 1585, 1585, 1585, 1585, 2222, 1503, 1399, 1399, 1399, 1399, 762, 762, 762, 762, 1716, 1714, 1741,
+                 1741, 1741, 1741, 1741, 1716, 1741, 1663, 1663, 1663, 1663, 1483, 1511, 1473, 1382, 1382, 1382, 1382,
+                 1382, 1382, 2146, 1214, 1389, 1389, 1389, 1389, 702, 702, 702, 702, 1407, 1458, 1407, 1407, 1407,
+                 1407, 1407, 1716, 1407, 1458, 1458, 1458, 1458, 1335, 1466, 1335, 1585, 1382, 1585, 1382, 1585, 1382,
+                 1503, 1214, 1503, 1214, 1503, 1214, 1503, 1214, 1700, 1466, 1716, 1466, 1399, 1389, 1399, 1389, 1399,
+                 1389, 1399, 1389, 1399, 1389, 1681, 1466, 1681, 1466, 1681, 1466, 1681, 1466, 1714, 1458, 1994, 1618,
+                 762, 702, 762, 702, 762, 702, 762, 702, 762, 702, 1524, 1404, 762, 702, 1587, 1362, 1362, 1305, 702,
+                 1305, 702, 1305, 982, 1305, 1140, 1315, 760, 1714, 1458, 1714, 1458, 1714, 1458, 2013, 1714, 1458,
+                 1741, 1407, 1741, 1407, 1741, 1407, 2390, 2241, 1577, 1010, 1577, 1010, 1577, 1010, 1475, 1219, 1475,
+                 1219, 1475, 1219, 1475, 1219, 1397, 979, 1397, 979, 1397, 979, 1663, 1458, 1663, 1458, 1663, 1458,
+                 1663, 1458, 1663, 1458, 1663, 1458, 2259, 1892, 1483, 1335, 1483, 1485, 1192, 1485, 1192, 1485, 1192,
+                 891),
+        0x2010: (850, 850, 1425, 1024, 2048, 2048, 1024, 1024, 778, 778, 778, 778, 1346, 1346, 1346, 1346, 1024, 1024,
+                 1309, 1309, 682, 1366, 2048, 713),
+        0x20AC: (1425,),
+        0x2122: (2048,),
+    }),
+    "noto-cjk": (1000, {
+        0x0020: (227, 370, 574, 590, 590, 963, 740, 325, 378, 378, 507, 590, 325, 370, 325, 387, 590, 590, 590, 590,
+                 590, 590, 590, 590, 590, 590, 325, 325, 590, 590, 590, 514, 1007, 641, 681, 656, 714, 615, 585, 717,
+                 757, 330, 568, 686, 578, 853, 749, 770, 667, 770, 682, 624, 625, 748, 619, 915, 627, 580, 613, 378,
+                 387, 378, 590, 567, 626, 591, 644, 527, 644, 581, 372, 597, 640, 304, 306, 604, 315, 964, 641, 626,
+                 644, 644, 437, 495, 421, 637, 576, 863, 562, 574, 511, 378, 296, 378, 590),
+        0x00A0: (227, 370, 590, 590, 590, 590, 296, 1000, 626, 849, 403, 529, 590, 370, 513, 626, 404, 1000, 424, 424,
+                 626, 664, 1000, 1000, 626, 424, 420, 529, 909, 948, 921, 514, 641, 641, 641, 641, 641, 641, 951, 656,
+                 615, 615, 615, 615, 330, 330, 330, 330, 742, 749, 770, 770, 770, 770, 770, 1000, 770, 748, 748, 748,
+                 748, 580, 690, 700, 591, 591, 591, 591, 591, 591, 891, 527, 581, 581, 581, 581, 304, 304, 304, 304,
+                 630, 641, 626, 626, 626, 626, 626, 1000, 626, 637, 637, 637, 637, 574, 644, 574, 641, 591, 641, 591),
+        0x0110: (742, 644, 615, 581),
+        0x011A: (615, 581),
+        0x0128: (330, 304, 330, 304),
+        0x0143: (749, 641),
+        0x0147: (749, 641),
+        0x014C: (770, 626, 770, 626),
+        0x0152: (981, 938),
+        0x0168: (748, 637, 748, 637, 748, 637),
+        0x2010: (1000, 370, 544, 544, 908, 1000, 1000),
+        0x2018: (1000, 1000, 325),
+        0x201C: (1000, 1000, 574),
+        0x2020: (1000, 1000, 1000),
+        0x2025: (1000, 1000, 1000),
+        0x20AC: (590,),
+        0x2122: (760,),
+    }),
+}
+#: A lowercase label the refusal counts against: how many of its characters two lines hold is "about" a label's room.
+SHEET_SAMPLE = ("shot 12: the duck lands on the pond, looks up at the rain and sees a lighthouse far off in the fog, "
+                "then swims to the reeds at dawn")
+
+
+def sheet_label_cjk(text: str) -> bool:
+    """Whether ``text`` has a character in ``SHEET_CJK``."""
+    return any(low <= ord(ch) <= high for ch in text for low, high in SHEET_CJK)
+
+
+def sheet_label_face(labels: Sequence[str]) -> str:
+    """``noto-cjk`` when any label has a Chinese, Japanese or Korean character (every label is then set in it), else
+    ``dejavu``."""
+    return "noto-cjk" if any(sheet_label_cjk(label) for label in labels if label) else "dejavu"
+
+
+def sheet_label_size(cell: int) -> int:
+    """The labels' type size in px under a cell ``cell`` px wide."""
+    return max(10, round(cell / 19.7))
+
+
+def sheet_label_measure(face: str, size: int) -> Callable[[str], float]:
+    """Text's width in px in ``face`` at ``size`` px from ``SHEET_FACES``, at least as wide as Pillow lays it out
+    either way it may: FreeType scales each advance from font units to 1/64 px, and where it hints, rounds that to a
+    whole pixel (hinted BASIC layout rounds; RAQM, which the runner uses, and the build machine do not). Each glyph counts the larger of the two, so
+    the measure is never narrower than Pillow's and less than a pixel a glyph wider.
+    Kerning is left out: in these faces it narrows most pairs it touches and widens a few by at most 0.07 em."""
+    upem, runs = SHEET_FACES[face]
+    units = {start + k: width for start, run in runs.items() for k, width in enumerate(run)}
+    widest, cjk = max(units.values()), face == "noto-cjk"
+    scale = (size * 64 * 65536 + upem // 2) // upem             # FreeType's 16.16 scale from font units to 1/64 px
+    advances: dict[str, float] = {}
+
+    def advance(ch: str) -> float:
+        if ch not in advances:
+            scaled = (upem if cjk and sheet_label_cjk(ch) else units.get(ord(ch), widest)) * scale
+            frac = (scaled + 0x8000) >> 16                          # FreeType's 1/64-px advance (FT_MulFix rounds)
+            advances[ch] = max(frac, (frac + 32) // 64 * 64) / 64   # or that advance hinted to a whole pixel
+        return advances[ch]
+
+    return lambda text: sum(advance(ch) for ch in text)
+
+
+def sheet_label_lines(text: str, width: float, measure: Callable[[str], float], lines: int = 2) -> list[str]:
+    """``text`` in at most ``lines`` lines no wider than ``width`` as ``measure`` reads them (``sheet_label_whole``),
+    and when it cannot fit whole, the lines filled to the edge with the last one ending in an ellipsis."""
+    whole = sheet_label_whole(text, width, measure, lines)
+    if whole is not None:
+        return whole
+    out, rest = sheet_label_fill(text.split(), width, measure, lines - 1, True)
+    last = " ".join(rest)
+    return out + [last[:sheet_fit("", last, "…", width, measure)].rstrip() + "…"]
+
+
+def sheet_label_whole(text: str, width: float, measure: Callable[[str], float], lines: int = 2) -> list[str] | None:
+    """``text`` whole in at most ``lines`` lines, each filled before the next, or None when it cannot fit: wrapped at
+    spaces, and a word wider than a line (a long name) or with Chinese, Japanese or Korean in it (which may break
+    between any two characters) broken where the line is full. When that takes more lines than there are, every word
+    breaks where the line is full, so a label that fits the lines by its characters is never cut."""
+    words = text.split()
+    for anywhere in (False, True):
+        out, rest = sheet_label_fill(words, width, measure, lines - 1, anywhere)
+        last = " ".join(rest)
+        if measure(last) <= width:
+            return (out + [last]) if last else out
+    return None
+
+
+def sheet_label_excess(text: str, width: float, measure: Callable[[str], float], lines: int = 2) -> int:
+    """How many characters to cut from the end of ``text``, its spaces run together, for it to fit ``lines`` lines
+    whole: 0 when it fits."""
+    flat = " ".join(text.split())
+    if sheet_label_whole(flat, width, measure, lines) is not None:
+        return 0
+    return len(flat) - sheet_most(len(flat), lambda k: sheet_label_whole(flat[:k], width, measure, lines) is not None)
+
+
+def sheet_label_room(face: str, cell: int) -> tuple[int, int]:
+    """About how many characters a label's two lines hold under a cell ``cell`` px wide in ``face``: of lowercase text
+    (``SHEET_SAMPLE``), and Chinese, Japanese or Korean ones (each exactly the type size wide in ``noto-cjk``)."""
+    size = sheet_label_size(cell)
+    measure = sheet_label_measure(face, size)
+    flat = " ".join(SHEET_SAMPLE.split())
+    return len(flat) - sheet_label_excess(flat, cell, measure), 2 * (cell // size)
+
+
+def sheet_label_fill(words: Sequence[str], width: float, measure: Callable[[str], float], count: int,
+                     anywhere: bool) -> tuple[list[str], list[str]]:
+    """At most ``count`` lines of ``words``, each filled before the next, and the words left over. A word that does not
+    fit the rest of a line starts the next one, unless it breaks (``anywhere``, wider than a line, or with Chinese,
+    Japanese or Korean in it): then the line takes as much of it as fits."""
+    left, out = list(words), []
+    while left and len(out) < count:
+        line = ""
+        while left:
+            head, word = (f"{line} " if line else ""), left[0]
+            if measure(head + word) <= width:
+                line = head + word
+                left.pop(0)
+                continue
+            if anywhere or measure(word) > width or sheet_label_cjk(word):
+                keep = sheet_fit(head, word, "", width, measure)
+                if keep:
+                    line, left[0] = head + word[:keep], word[keep:]
+            break
+        out.append(line)
+    return out, left
+
+
+def sheet_fit(head: str, text: str, tail: str, width: float, measure: Callable[[str], float]) -> int:
+    """The most characters of ``text`` that fit ``width`` between ``head`` and ``tail``."""
+    return sheet_most(len(text), lambda k: measure(head + text[:k] + tail) <= width)
+
+
+def sheet_most(count: int, fits: Callable[[int], bool]) -> int:
+    """The largest ``k`` from 0 to ``count`` for which ``fits(k)``, ``fits`` holding up to some ``k`` and not after."""
+    low, high = 0, count
+    while low < high:
+        middle = (low + high + 1) // 2
+        if fits(middle):
+            low = middle
+        else:
+            high = middle - 1
+    return low
+
+
+def sheet_label_font(face: str, size: int) -> Any:
+    """The labels' font at ``size``: the caption font, or for ``noto-cjk`` Noto Sans CJK Bold where fontconfig names it
+    (else the caption font still: a missing glyph draws as a box, never a failed sheet)."""
+    from PIL import ImageFont  # noqa: PLC0415 - the gfx interpreter's
+
+    path, index = TOOLS.get("caption-font"), 0
+    if face == "noto-cjk":
+        try:
+            found = subprocess.run(["fc-match", "-f", "%{file}\n%{index}", "Noto Sans CJK SC:style=Bold"],
+                                   capture_output=True, text=True, timeout=20, check=True).stdout.split("\n")
+            if "NotoSansCJK" in found[0] or "NotoSerifCJK" in found[0]:
+                path, index = found[0], int(found[1] or 0)
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            pass
+    return ImageFont.truetype(path, size, index=index) if (path and Path(path).is_file()) else ImageFont.load_default(size)
+
+
+def sheet_picture(name: str, cell: int) -> Any:
+    """One picture for the sheet, upright and RGB, at most ``cell`` wide (each lands exactly ``cell`` wide, so
+    nothing larger is kept in memory): transparency, a transparent colour key included, on the sheet's ground; a
+    16-bit grey scaled to 8 bits rather than clipped, its colour key kept. A file Pillow cannot read, or one past its
+    decompression-bomb limit, fails by name."""
+    from PIL import Image, ImageChops, ImageOps, UnidentifiedImageError  # noqa: PLC0415 - the gfx interpreter's
+
+    try:
+        with Image.open(name) as opened:
+            opened.draft("RGB", (cell * 2, cell * 8))       # JPEG decodes at a smaller scale when it can
+            picture = ImageOps.exif_transpose(opened)
+            if picture.mode in ("I", "I;16", "I;16B", "I;16L", "I;16N"):
+                wide, key = picture.convert("I"), picture.info.get("transparency")
+                picture = wide.point(lambda value: value * (1 / 256)).convert("L")
+                picture.info.pop("transparency", None)      # a 16-bit key, read below: no 8-bit grey matches it
+                if isinstance(key, int):                    # clear exactly where the 16-bit grey is the key
+                    above = wide.point(lambda value: (value - key) * 255).convert("L")
+                    below = wide.point(lambda value: (key - value) * 255).convert("L")
+                    picture.putalpha(ImageChops.lighter(above, below))
+            if picture.mode in ("RGBA", "LA", "P", "PA") or "transparency" in picture.info:
+                picture = picture.convert("RGBA")
+                picture = Image.alpha_composite(Image.new("RGBA", picture.size, SHEET_GROUND + (255,)), picture)
+            picture = picture.convert("RGB")
+            if picture.width > cell:
+                picture.thumbnail((cell, max(1, round(cell * picture.height / picture.width))), Image.LANCZOS,
+                                  reducing_gap=3.0)
+            return picture
+    except Image.DecompressionBombError:
+        fail(f"params.images: {name} is past the {2 * (Image.MAX_IMAGE_PIXELS or 0)} pixels a picture this op reads: "
+             f"scale it down first (image.convert)")
+    except (UnidentifiedImageError, OSError, SyntaxError) as error:
+        fail(f"params.images: {name} is not a picture this op reads (png, jpeg, webp, bmp, gif, tiff): "
+             f"{type(error).__name__}")
+
+
+def verb_sheet(spec: Mapping[str, Any]) -> None:
+    """``image.sheet``: each picture fitted whole into one cell of the same box (the cell's width, the tallest
+    picture's shape), centred, a thin grey edge round it, its label under it; in pairs mode each pair (before, after)
+    side by side with a wider gap between pairs and rows. out/sheet.<png|jpg> and out/sheet.json with every cell's box
+    and picture box, and ``label_cut`` true for a label that did not fit its two lines. The width and a label too long
+    for its lines were refused before the run (``ops_tools.sheet_width``, ``ops_tools.refuse_sheet_labels`` laying the
+    labels out with this file's ``sheet_label_whole`` on the font tables); the height fails here by name. A label is
+    laid out here with the larger of the tables' width and the font's own, so a line never runs past its cell."""
+    from PIL import Image, ImageDraw  # noqa: PLC0415 - the gfx interpreter's
+
+    p = spec["params"]
+    names, labels = list(p["images"]), list(p.get("labels") or [])
+    pairs = p.get("mode") == "pairs"
+    cell = int(p.get("cell", 256))
+    columns = sheet_columns(len(names), p.get("columns"), pairs)
+    gap = max(4, cell // 32)
+    pair_gap = 2 * gap if pairs else 0
+    row_gap = gap * 3 if pairs else gap
+    pictures = [sheet_picture(name, cell) for name in names]
+    tallest = max(picture.height / picture.width for picture in pictures)
+    box_h = max(1, round(cell * tallest))
+    size, face = sheet_label_size(cell), sheet_label_face(labels)
+    font, tables = sheet_label_font(face, size), sheet_label_measure(face, size)
+
+    def measure(text: str) -> float:
+        return max(tables(text), font.getlength(text))
+
+    line_h = round(size * 1.3)
+    label_h = (2 * line_h + gap) if labels else 0
+    rows = -(-len(pictures) // columns)
+    width = columns * cell + (columns + 1) * gap + (columns // 2 - 1) * pair_gap
+    height = 2 * gap + rows * (box_h + label_h) + (rows - 1) * row_gap
+    if max(width, height) > int(spec["side_max"]):
+        fail(f"the sheet would be {width} x {height} px, past {spec['side_max']} px a side: fewer pictures a sheet, "
+             f"a smaller cell or more columns")
+    sheet = Image.new("RGB", (width, height), SHEET_GROUND)
+    draw = ImageDraw.Draw(sheet)
+    cells = []
+    for index, picture in enumerate(pictures):
+        row, column = divmod(index, columns)
+        x = gap + column * (cell + gap) + (column // 2) * pair_gap
+        y = gap + row * (box_h + label_h + row_gap)
+        scale = min(cell / picture.width, box_h / picture.height)
+        fitted = (max(1, round(picture.width * scale)), max(1, round(picture.height * scale)))
+        px, py = x + (cell - fitted[0]) // 2, y + (box_h - fitted[1]) // 2
+        shown = picture if fitted == picture.size else picture.resize(fitted, Image.LANCZOS, reducing_gap=3.0)
+        sheet.paste(shown, (px, py))
+        draw.rectangle((px - 1, py - 1, px + fitted[0], py + fitted[1]), outline=SHEET_EDGE)
+        label = labels[index] if labels else None
+        whole = sheet_label_whole(label, cell, measure) if label else []
+        for number, line in enumerate(whole if whole is not None else sheet_label_lines(label or "", cell, measure)):
+            draw.text((x, y + box_h + gap // 2 + number * line_h), line, font=font, fill=SHEET_INK)
+        cells.append({"index": index, "input": names[index], "label": label, "label_cut": whole is None,
+                      "box": [x, y, cell, box_h + label_h], "picture": [px, py, fitted[0], fitted[1]]})
+    jpeg = p.get("format") == "jpeg"
+    sheet.save(OUT / ("sheet.jpg" if jpeg else "sheet.png"), **({"quality": 90} if jpeg else {"compress_level": 6}))
+    (OUT / "sheet.json").write_text(json.dumps({
+        "width": width, "height": height, "columns": columns, "rows": rows,
+        "cell": {"width": cell, "height": box_h + label_h}, "cells": cells}, indent=1) + "\n")
+
+
+def sheet_columns(count: int, asked: Any, pairs: bool) -> int:
+    """The sheet's columns: as asked, else 8 (4 in pairs mode: two pairs a row), never more than the pictures."""
+    return min(count, int(asked or (4 if pairs else 8)))
 
 
 # -- frames -----------------------------------------------------------------------------------------------------
@@ -2260,9 +2578,244 @@ def note_volatile(report: Mapping[str, Any], keys: Sequence[str]) -> None:
 VOLATILE_NOTES = 6
 
 
+def _parse_rgba(raw: Any, default: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    """Parse ``#rgb``, ``#rrggbb``, ``#rrggbbaa`` or a Pillow color name into an RGBA tuple."""
+    if raw is None:
+        return default
+    from PIL import ImageColor  # noqa: PLC0415
+
+    if isinstance(raw, str):
+        try:
+            rgba = ImageColor.getcolor(raw, "RGBA")
+            return (int(rgba[0]), int(rgba[1]), int(rgba[2]), int(rgba[3]))
+        except ValueError as error:
+            raise ToolRefusal("BAD_REQUEST", f"invalid color {raw!r}: {error}") from None
+    raise ToolRefusal("BAD_REQUEST", f"color must be a string, not {type(raw).__name__}")
+
+
+def verb_edit(spec: Mapping[str, Any]) -> None:
+    """``image.edit``: apply 1 to 32 deterministic Pillow edits (crop, resize, rotate, flip, grade, rect,
+    composite, text) in order and write ``out/edited.<ext>`` and ``out/edit.json``."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageOps  # noqa: PLC0415
+
+    p = spec["params"]
+    side_max = int(spec.get("side_max", 8192))
+    steps = [json.loads(item) for item in p["ops"]]
+    with Image.open(p["image"]) as src:
+        canvas = ImageOps.exif_transpose(src).convert("RGBA")
+    for step in steps:
+        op = step["op"]
+        if op == "crop":
+            x, y, w, h = int(step["x"]), int(step["y"]), int(step["width"]), int(step["height"])
+            x1, y1 = min(canvas.width, x + w), min(canvas.height, y + h)
+            if x >= canvas.width or y >= canvas.height or x1 <= x or y1 <= y:
+                raise ToolRefusal("BAD_REQUEST", f"crop box ({x},{y},{w},{h}) is outside {canvas.width}x{canvas.height}")
+            canvas = canvas.crop((x, y, x1, y1))
+        elif op == "resize":
+            w, h, fit = int(step["width"]), int(step["height"]), step.get("fit") or "fill"
+            if fit == "contain":
+                canvas = ImageOps.contain(canvas, (w, h), method=Image.Resampling.LANCZOS)
+            elif fit == "cover":
+                canvas = ImageOps.fit(canvas, (w, h), method=Image.Resampling.LANCZOS)
+            else:
+                canvas = canvas.resize((w, h), resample=Image.Resampling.LANCZOS)
+        elif op == "rotate":
+            canvas = canvas.rotate(float(step["angle"]), resample=Image.Resampling.BICUBIC, expand=True)
+        elif op == "flip":
+            canvas = (ImageOps.mirror(canvas) if step["axis"] == "horizontal" else ImageOps.flip(canvas))
+        elif op == "grade":
+            rgb = canvas.convert("RGB")
+            alpha = canvas.getchannel("A")
+            for key, enhancer in (("brightness", ImageEnhance.Brightness), ("contrast", ImageEnhance.Contrast),
+                                  ("saturation", ImageEnhance.Color), ("sharpness", ImageEnhance.Sharpness)):
+                if step.get(key) is not None:
+                    rgb = enhancer(rgb).enhance(float(step[key]))
+            canvas = rgb.convert("RGBA")
+            canvas.putalpha(alpha)
+        elif op == "rect":
+            overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            draw = ImageDraw.Draw(overlay)
+            x, y, w, h = int(step["x"]), int(step["y"]), int(step["width"]), int(step["height"])
+            box = (x, y, x + w, y + h)
+            fill = _parse_rgba(step.get("fill"), (0, 0, 0, 0)) if step.get("fill") is not None else None
+            stroke = _parse_rgba(step.get("stroke"), (255, 255, 255, 255)) if step.get("stroke") is not None else None
+            sw = int(step.get("stroke_width", 2 if stroke else 0))
+            radius = int(step.get("radius", 0))
+            if radius > 0:
+                draw.rounded_rectangle(box, radius=radius, fill=fill, outline=stroke, width=sw)
+            else:
+                draw.rectangle(box, fill=fill, outline=stroke, width=sw)
+            canvas = Image.alpha_composite(canvas, overlay)
+        elif op == "composite":
+            with Image.open(step["image"]) as ov_src:
+                ov = ImageOps.exif_transpose(ov_src).convert("RGBA")
+            if step.get("width") is not None or step.get("height") is not None:
+                ow = int(step.get("width") or ov.width)
+                oh = int(step.get("height") or ov.height)
+                ov = ov.resize((ow, oh), resample=Image.Resampling.LANCZOS)
+            opacity = float(step.get("opacity", 1.0))
+            if opacity < 1.0:
+                a = ov.getchannel("A").point(lambda v: int(round(v * opacity)))
+                ov.putalpha(a)
+            layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            layer.paste(ov, (int(step["x"]), int(step["y"])), ov)
+            canvas = Image.alpha_composite(canvas, layer)
+        elif op == "text":
+            txt = str(step["text"])
+            size = int(step.get("size", 32))
+            face = sheet_label_face([txt])
+            font = sheet_label_font(face, size)
+            overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            draw = ImageDraw.Draw(overlay)
+            x, y = int(step["x"]), int(step["y"])
+            color = _parse_rgba(step.get("color"), (255, 255, 255, 255))
+            sw = int(step.get("stroke_width", 0))
+            stroke = _parse_rgba(step.get("stroke_color"), (0, 0, 0, 255)) if sw > 0 else None
+            align = str(step.get("align") or "left")
+            if step.get("max_width") is not None:
+                limit = float(step["max_width"])
+                wrapped: list[str] = []
+                for para in txt.split("\n"):
+                    words = para.split(" ")
+                    line = ""
+                    for word in words:
+                        candidate = f"{line} {word}".strip() if line else word
+                        if line and draw.textbbox((0, 0), candidate, font=font, stroke_width=sw)[2] > limit:
+                            wrapped.append(line)
+                            line = word
+                        else:
+                            line = candidate
+                    wrapped.append(line)
+                txt = "\n".join(wrapped)
+            if step.get("bg") is not None:
+                pad = int(step.get("padding", 8))
+                bbox = draw.multiline_textbbox((x, y), txt, font=font, align=align, stroke_width=sw)
+                draw.rectangle((bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad),
+                               fill=_parse_rgba(step["bg"], (0, 0, 0, 180)))
+            draw.multiline_text((x, y), txt, font=font, fill=color, align=align, stroke_width=sw, stroke_fill=stroke)
+            canvas = Image.alpha_composite(canvas, overlay)
+        if canvas.width > side_max or canvas.height > side_max:
+            raise ToolRefusal("BAD_REQUEST", f"edited picture {canvas.width}x{canvas.height} exceeds {side_max} px")
+    fmt = str(p.get("format") or "png")
+    ext = "jpg" if fmt == "jpeg" else fmt
+    out_path = OUT / f"edited.{ext}"
+    if fmt == "jpeg":
+        bg = Image.new("RGB", canvas.size, (255, 255, 255))
+        bg.paste(canvas, mask=canvas.getchannel("A"))
+        bg.save(out_path, format="JPEG", quality=int(p.get("quality", 90)))
+    elif fmt == "webp":
+        canvas.save(out_path, format="WEBP", quality=int(p.get("quality", 90)))
+    else:
+        canvas.save(out_path, format="PNG")
+    (OUT / "edit.json").write_text(json.dumps({
+        "width": canvas.width, "height": canvas.height, "format": fmt, "steps_applied": len(steps),
+    }, indent=2) + "\n")
+
+
+def _decode_audio_mono_48k(path: str) -> tuple[Any, int]:
+    """Decode ``path`` to mono float32 samples at 48 kHz via guarded FFmpeg, falling back to stdlib ``wave`` only
+    when FFmpeg is absent."""
+    import wave  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    ffmpeg = TOOLS.get("ffmpeg") or "ffmpeg"
+    if Path(ffmpeg).is_file() or shutil.which(ffmpeg):
+        cmd = [ffmpeg, "-nostdin", "-v", "error", *PROTOCOL_WHITELIST, "-i", path, "-map", "0:a:0",
+               "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]
+        try:
+            proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=False, timeout=180)
+        except subprocess.TimeoutExpired:
+            raise ToolFailure(f"audio decode timed out for {path}") from None
+        if proc.returncode == 0 and proc.stdout:
+            return np.frombuffer(proc.stdout, dtype="<f4"), 48000
+        err = proc.stderr.decode("utf-8", "replace").strip()[:200]
+        raise ToolRefusal("BAD_REQUEST", f"could not decode audio from {path}: {err or 'no audio stream'}")
+    try:
+        with wave.open(path, "rb") as wf:
+            sr = wf.getframerate()
+            ch = wf.getnchannels()
+            sw = wf.getsampwidth()
+            raw = wf.readframes(wf.getnframes())
+        if sw == 2:
+            arr = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+        elif sw == 4:
+            arr = np.frombuffer(raw, dtype="<i4").astype(np.float32) / 2147483648.0
+        else:
+            raise ToolRefusal("BAD_REQUEST", f"unsupported WAV sample width {sw}")
+        if ch > 1:
+            arr = arr.reshape(-1, ch).mean(axis=1)
+        return arr, sr
+    except ToolRefusal:
+        raise
+    except Exception as error:  # noqa: BLE001
+        raise ToolRefusal("BAD_REQUEST", f"could not decode audio from {path}: {error}") from None
+
+
+def verb_audio_measure(spec: dict[str, Any]) -> None:
+    """Measure loudness (RMS dBFS, peak dBFS) and FFT frequency-band energy over [start_s, end_s]."""
+    import numpy as np  # noqa: PLC0415
+
+    p = spec["params"]
+    samples, sr = _decode_audio_mono_48k(str(p["audio"]))
+    total_s = len(samples) / float(sr) if sr > 0 else 0.0
+    start_s = float(p.get("start_s") or 0.0)
+    end_s = float(p["end_s"]) if p.get("end_s") is not None else total_s
+    if start_s < 0 or end_s <= start_s:
+        raise ToolRefusal("BAD_REQUEST", "window requires 0 <= start_s < end_s")
+    i0 = min(len(samples), int(round(start_s * sr)))
+    i1 = min(len(samples), int(round(end_s * sr)))
+    seg = samples[i0:i1]
+    if len(seg) == 0:
+        raise ToolRefusal("BAD_REQUEST", f"window [{start_s}, {end_s}] is empty for {round(total_s, 3)}s audio")
+
+    def _dbfs(val: float) -> float:
+        return round(20.0 * math.log10(max(val, 1e-9)), 2)
+
+    rms = float(np.sqrt(np.mean(seg.astype(np.float64) ** 2)))
+    peak = float(np.max(np.abs(seg)))
+    win = np.hanning(len(seg))
+    spec_mag = np.fft.rfft(seg.astype(np.float64) * win)
+    power = (np.abs(spec_mag) ** 2)
+    freqs = np.fft.rfftfreq(len(seg), d=1.0 / sr)
+    total_power = float(np.sum(power)) + 1e-18
+    # Parseval normalization: band RMS relative to full-scale window power.
+    norm_factor = (rms ** 2) / total_power if total_power > 0 else 0.0
+
+    bands_spec = spec.get("parsed_bands") or [
+        {"name": "sub_bass", "low_hz": 20.0, "high_hz": 80.0},
+        {"name": "low", "low_hz": 80.0, "high_hz": 250.0},
+        {"name": "mid", "low_hz": 250.0, "high_hz": 2000.0},
+        {"name": "high", "low_hz": 2000.0, "high_hz": 8000.0},
+        {"name": "air", "low_hz": 8000.0, "high_hz": 20000.0},
+    ]
+    bands_out = []
+    for b in bands_spec:
+        lo, hi = float(b["low_hz"]), float(b["high_hz"])
+        mask = (freqs >= lo) & (freqs < hi)
+        band_power = float(np.sum(power[mask])) if np.any(mask) else 0.0
+        share = band_power / total_power
+        band_rms = math.sqrt(max(0.0, band_power * norm_factor))
+        bands_out.append({
+            "name": str(b["name"]),
+            "low_hz": lo,
+            "high_hz": hi,
+            "rms_dbfs": _dbfs(band_rms),
+            "energy_share": round(share, 4),
+        })
+    result = {
+        "duration_s": round(total_s, 4),
+        "sample_rate": int(sr),
+        "window": {"start_s": round(i0 / sr, 4), "end_s": round(i1 / sr, 4), "duration_s": round(len(seg) / sr, 4)},
+        "loudness": {"rms_dbfs": _dbfs(rms), "peak_dbfs": _dbfs(peak)},
+        "bands": bands_out,
+    }
+    (OUT / "audio_measure.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
 VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
          "manim": verb_manim, "probe": verb_probe, "join": verb_join, "transcribe": verb_transcribe,
-         "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout,
+         "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout, "sheet": verb_sheet,
+         "edit": verb_edit, "audio_measure": verb_audio_measure,
          "frames": verb_frames, "evidence": verb_evidence, "concat": verb_concat, "rembg": verb_rembg, "detect": verb_detect, "segment": verb_segment,
          "video_segment": verb_video_segment, "verify": verb_verify, "face_replace": verb_face_replace,
          "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"),

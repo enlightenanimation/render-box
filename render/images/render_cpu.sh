@@ -1131,9 +1131,12 @@ CASES = [
     *[("image.convert", {"image": "still.png", "format": f, "width": 320}, ["still.png"], [f"image.{s}"])
       for f, s in (("png", "png"), ("jpeg", "jpg"), ("webp", "webp"), ("avif", "avif"), ("tiff", "tif"), ("gif", "gif"))],
     ("image.cutout", {"image": "still.png", "mask": "mask.png", "feather": 2}, ["still.png", "mask.png"], ["cutout.png"]),
+    ("image.sheet", {"images": ["still.png", "mask.png"], "labels": ["1 the still", "2 its mask"], "mode": "pairs"}, ["still.png", "mask.png"], ["sheet.png", "sheet.json"]),
+    ("image.edit", {"image": "still.png", "overlays": ["mask.png"], "format": "png", "ops": ['{"op":"crop","x":0,"y":0,"width":32,"height":32}', '{"op":"composite","image":"mask.png","x":0,"y":0,"opacity":0.5}', '{"op":"text","text":"ok","x":2,"y":2,"size":12}']}, ["still.png", "mask.png"], ["edited.png", "edit.json"]),
     *[("media.transcode", {"input": "clip.mp4", "container": c, "video": v}, ["clip.mp4"], [f"output.{c}"])
       for c, v in (("mp4", "h264"), ("mp4", "hevc"), ("webm", "vp9"), ("mkv", "av1"), ("mov", "prores"), ("gif", "gif"))],
     ("audio.process", {"audio": "tone.wav", "format": "mp3", "sample_rate": 44100, "loudness": -16}, ["tone.wav"], ["audio.mp3"]),
+    ("audio.measure", {"audio": "tone.wav", "start_s": 0.0, "end_s": 0.5}, ["tone.wav"], ["audio_measure.json"]),
     ("video.frames", {"video": "clip.mp4", "count": 4, "sheet": True}, ["clip.mp4"], ["frame_0001.png", "sheet.png"]),
     ("video.frames", {"video": "clip.mp4", "times": [0.1, 0.5], "format": "jpeg"}, ["clip.mp4"], ["frame_0001.jpg", "frame_0002.jpg"]),
     ("image.convert", {"image": "still.png", "format": "webp", "width": 20, "height": 20, "fit": "cover", "quality": 50, "blur_sigma": 2}, ["still.png"], ["image.webp"]),

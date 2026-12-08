@@ -60,14 +60,14 @@ separate `.srt` delivered beside the film, never burned into the frame.
    substantive note or after 2 rounds with no win.
 9. **Lock vote** on the surviving draft (gate below).
 
-Run the checker from the world, so the script, sidecar, bible and takes load under their own paths; only the checker
-and the spec go in as inputs (`{path, content_base64}`, or `{path, url, sha256, bytes}` once uploaded):
+Write `script_check.py` from this folder into the world as `pipeline/checks/script_check.py` (the path the stage's
+`code` lists) and the spec as `script_spec.json` at the world's top, whose folder its paths are read from
+(`world_change {world_id, write: [{path, content}, ...]}`: text goes in as it is). Then run from the world:
 
 ```
 call_start {op: "sandbox.run", world: {id: "<world id>"},
-            params: {runtime: "python", entry: "script_check.py", argv: ["spec.json"]},
-            inputs: [{path: "script_check.py", ...}, {path: "spec.json", ...}]}
-spec.json: {"script": "script/script.fountain", "sidecar": "script/script.json",
+            params: {runtime: "python", entry: "pipeline/checks/script_check.py", argv: ["script_spec.json"]}}
+script_spec.json: {"script": "script/script.fountain", "sidecar": "script/script.json",
             "characters": ["characters/mara.json"], "props": "props.json",
             "table_read": {"l01": "script/table_read/l01.wav"}}
 ```
