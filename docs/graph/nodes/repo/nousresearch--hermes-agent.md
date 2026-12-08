@@ -1,0 +1,8 @@
+# Hermes Agent
+
+Source repository · `repo:nousresearch/hermes-agent`
+
+Open agent harness by Nous Research: memory in MEMORY.md and USER.md with optional semantic or graph memory providers, cron jobs, MCP tools including images to vision models, live steering, plugin skills in the slash menu.
+
+- Source: https://github.com/NousResearch/hermes-agent
+- Also called: hermes, hermes agent

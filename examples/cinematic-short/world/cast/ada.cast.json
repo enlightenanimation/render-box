@@ -1,0 +1,22 @@
+{
+ "schema": "render.human_cast.v1",
+ "name": "ada",
+ "body": {
+  "gender": 0.1,
+  "age": 0.55,
+  "muscle": 0.45,
+  "weight": 0.45,
+  "height": 0.45,
+  "proportions": 0.6,
+  "african": 0.2,
+  "asian": 0.6,
+  "caucasian": 0.2
+ },
+ "skin": "young_asian_female.mhmat",
+ "hair": "bob01.mhclo",
+ "clothes": [
+  "female_casualsuit01.mhclo",
+  "shoes01.mhclo"
+ ],
+ "rig": "game_engine"
+}

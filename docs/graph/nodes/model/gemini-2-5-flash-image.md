@@ -1,0 +1,13 @@
+# Gemini 2.5 Flash Image (Nano Banana)
+
+Model · `model:gemini-2-5-flash-image`
+
+Google image generation and edit model; GA added ten aspect ratios and an image-only output option.
+
+- Source: https://developers.googleblog.com/en/gemini-2-5-flash-image-now-ready-for-production-with-new-aspect-ratios/
+- Licence: proprietary
+- Also called: gemini image, nano banana
+
+## Links
+
+- part of [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`)

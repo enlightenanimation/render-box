@@ -1,0 +1,14 @@
+MPFB2 2.0.18 and the MakeHuman assets (human.build), in /opt/tools/mpfb
+
+MPFB2, the MakeHuman add-on for Blender, by Joel Palmius and the MakeHuman community.
+Source: the Blender Extensions Platform release add-on-mpfb-v2.0.18.zip (45956992 bytes, sha256
+c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad), unpacked unmodified into /opt/tools/mpfb/mpfb.
+Code: https://github.com/makehumancommunity/mpfb2. Licence: GPL-3.0-or-later for its code and CC0-1.0 for its data, as
+its blender_manifest.toml and repository declare. It runs only inside the image's Blender (GPL-3.0-or-later, whose
+licence text ships with Blender in /opt/render/blender), for human.build; no engine code links to it.
+
+The MakeHuman system assets, makehuman_system_assets_cc0.zip (280737770 bytes, sha256
+b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107), and the faceunits01 targets, faceunits01.zip (257821
+bytes, sha256 d113107bd7eb59f3af4df6fc0ec29bfcc593f496d0b336aec14f086a80ce7146), both from
+https://files.makehumancommunity.org/, unpacked unmodified into /opt/tools/mpfb/assets. Licence: CC0-1.0 (dedicated to
+the public domain by their authors, as the asset packs are published).

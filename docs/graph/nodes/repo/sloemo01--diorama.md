@@ -1,0 +1,16 @@
+# diorama
+
+Source repository · `repo:sloemo01/diorama`
+
+Playbook and code kit for agents building animated pixel-art three.js dioramas: locked three-quarter camera, 64-colour ordered dither, inked contour, jointed toy people, motion as a pure time function, QA steps.
+
+- Source: https://github.com/sloemo01/diorama
+- Pinned at: a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07
+- Licence: MIT
+- Also called: diorama playbook
+
+## Links
+
+- cites [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`)
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [three](../tool/three.md) (`tool:three`)

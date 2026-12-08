@@ -642,6 +642,25 @@ def _fetch_mermaid() -> Fetch:
         part, [f"@mermaid-js/mermaid-cli@{MERMAID_VERSION}"], {"PUPPETEER_SKIP_DOWNLOAD": "1"}), after=("node",))
 
 
+#: inkjs (MIT, no dependencies): ``story.compile``'s ink check and ``interactive.play``'s ink driver.
+INKJS_VERSION = "2.4.0"
+
+
+def _find_inkjs(cache: Path) -> Found | None:
+    package = _cached(cache, "inkjs/*/node_modules/inkjs/package.json")
+    if package is None:
+        return None
+    version = _package_version(package)
+    if version is None or not (Path(package).parent / "dist" / "ink-full.js").is_file():
+        return None
+    return Found(version, {"inkjs": str(Path(package).parents[2])})
+
+
+def _fetch_inkjs() -> Fetch:
+    return Fetch("registry.npmjs.org", 1, INKJS_VERSION, lambda part: _npm_install(part, [f"inkjs@{INKJS_VERSION}"]),
+                 after=("node",))
+
+
 #: The page libraries a page loads from ``vendor/`` (no GSAP: its licence excludes no-code animation tools), as the
 #: open image vendors them: ``{file in vendor/: (npm package@version, file in the package)}``.
 VENDOR = {"three.min.js": (f"three@{THREE_VERSION}", "three/build/three.min.js"),
@@ -796,6 +815,35 @@ WHISPER_MODEL = ("https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c7
 WHISPER_MODEL_SHA256 = "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b"
 
 
+SOUND_OPS = ("sound.cues", "music.midi", "music.render", "sound.patch", "sound.resample", "sound.measure",
+             "sound.design", "foley.events", "mix.build", "sound.spatial")
+#: Where a General MIDI soundfont usually is, after ``RENDER_SOUNDFONT``.
+SOUNDFONTS = ("/usr/share/sounds/sf3/MuseScore_General_Full.sf3", "/usr/share/sounds/sf3/MuseScore_General.sf3",
+              "/usr/share/sounds/sf2/FluidR3_GM.sf2")
+
+
+def _find_fluidsynth(_cache: Path) -> Found | None:
+    path = _which(("fluidsynth",))
+    if path is None:
+        return None
+    font = next((f for f in (os.environ.get("RENDER_SOUNDFONT", ""), *SOUNDFONTS) if f and os.path.isfile(f)), None)
+    return Found(_version([path, "--version"], r"FluidSynth runtime version (\S+)") or "unknown",
+                 {"fluidsynth": path, **({"soundfont.gm": font} if font else {})})
+
+
+def _find_sfizz(_cache: Path) -> Found | None:
+    path = _which(("sfizz_render",))
+    if path is None:
+        return None
+    folder = os.environ.get("RENDER_INSTRUMENTS", "")
+    return Found("unknown", {"sfizz_render": path, **({"instruments": folder} if os.path.isdir(folder) else {})})
+
+
+def _find_pd(_cache: Path) -> Found | None:
+    path = _which(("puredata", "pd"), ("/Applications/Pd-*.app/Contents/Resources/bin/pd",) if MACOS else ())
+    return None if path is None else Found(_version([path, "-version"], r"Pd-(\S+)") or "unknown", {"pd": path})
+
+
 def _find_whisper_model(cache: Path) -> Found | None:
     model = _cached(cache, "whisper-model/*/ggml-small.bin")
     return None if model is None else Found("ggml-small", {"whisper-model": model})
@@ -821,6 +869,9 @@ def _find_venv(name: str, key: str, probe: str) -> Callable[[Path], Found | None
 
 
 GFX_PINS = ["numpy==2.5.4", "pillow==13.0.0", "matplotlib==3.11.2", "vtracer==0.6.15"]
+#: cad.build's and model.preview's interpreter (images/render_cpu.sh's /opt/tools/cad): build123d on OCCT (its no-VTK
+#: wheel; CadQuery 2.8 pins an older OCCT, so one venv carries build123d only) and F3D's wheel, which draws offscreen.
+CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
 MANIM_PINS = ["manim==0.22.1", "manimpango==0.7.1", "pycairo==1.29.2", "av==19.0.2"]
 
 
@@ -930,6 +981,30 @@ OPENVOICE_FILES = {
 }
 
 
+#: ``human.build``'s MPFB2: the extension under ``mpfb/`` and the MakeHuman assets under ``assets/`` (the image's
+#: ``/opt/tools/mpfb``; ``mpfb/*`` in the tools cache on a native host, which ``render setup`` does not fetch).
+MPFB_VERSION = "2.0.18"
+
+
+def _find_mpfb(cache: Path) -> Found | None:
+    folder = _cached(cache, "mpfb/*")
+    if folder is None or not (Path(folder) / "mpfb" / "blender_manifest.toml").is_file() or not (
+            Path(folder) / "assets" / "targets" / "faceunits").is_dir():
+        return None
+    return Found(MPFB_VERSION, {"mpfb": folder})
+
+
+#: ``motion.match``'s library version (``images/motion_library.json``'s ``version``).
+MOTION_LIBRARY_VERSION = "1"
+
+
+def _find_motion(cache: Path) -> Found | None:
+    folder = _cached(cache, "motion/*")
+    if folder is None or not all((Path(folder) / name).is_file() for name in ("library.npz", "index.json")):
+        return None
+    return Found(MOTION_LIBRARY_VERSION, {"motion": folder})
+
+
 def _find_openvoice(cache: Path) -> Found | None:
     folder = _cached(cache, "openvoice/*")
     if folder is None or not all((Path(folder) / name).is_file() for name in OPENVOICE_FILES):
@@ -1004,12 +1079,19 @@ TOOLS: tuple[Tool, ...] = (
          "person's yes); the person's own build otherwise", FFMPEG_OPS,
          ("ffmpeg", "ffprobe", "ffmpeg.lgpl"), _find_ffmpeg, _fetch_ffmpeg,
          {"macos": "brew install ffmpeg", "linux": "sudo apt install ffmpeg", "windows": "winget install Gyan.FFmpeg"}),
-    Tool("blender", "Blender", BLENDER_VERSION, "GPL-3.0+", ("blender.preview", "blender.render"), ("blender",),
+    Tool("blender", "Blender", BLENDER_VERSION, "GPL-3.0+", ("blender.preview", "blender.render", "human.build",
+                                                          "previs.render", "matte.render", "motion.retarget",
+                                                          "blender.check"),
+         ("blender",),
          _find_blender, _fetch_blender, {"linux": "sudo apt install blender"}, first_use=BLENDER_ENABLE),
     # Our own scripts that run inside Blender: GPL-3.0-or-later, so they live in render-box-blender and are fetched
     # with Blender (``render setup --only blender`` takes this row too).
     Tool("blender-files", "Render Box's Blender scripts (render-box-blender)", "pinned", "GPL-3.0-or-later",
-         ("blender.preview", "blender.render"), ("blender-files",), _find_blender_files, _fetch_blender_files,
+         ("blender.preview", "blender.render", "human.build", "previs.render", "matte.render", "motion.retarget",
+          "blender.check"),
+         ("blender-files",),
+         _find_blender_files,
+         _fetch_blender_files,
          {OS: "fetch them with render setup --only blender, or python3 render/blender_files.py engine in a checkout"}),
     Tool("chrome", "Chrome headless shell", "any", "LicenseRef-Chrome-for-Testing", (*PAGE_OPS, "web.pdf", "mermaid.render"),
          ("chrome",), _find_chrome, _fetch_chrome,
@@ -1047,9 +1129,14 @@ TOOLS: tuple[Tool, ...] = (
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
          ("image.sheet", "image.edit", "image.cutout", "svg.trace", "media.evidence", "sandbox.run", "audio.clean",
-          "audio.measure"), ("python.gfx",),
+          "audio.measure", "motion.match", "puppet.render"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
+    Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
+         "Apache-2.0 (build123d, OCP) / LGPL-2.1 with exception (OCCT) / BSD-3-Clause (F3D, VTK)",
+         ("cad.build", "model.preview"), ("python.cad",),
+         _find_venv("cad", "python.cad", "import build123d, f3d; print(build123d.__version__)"),
+         _fetch_venv(CAD_PINS, "0.14.0", 700)),
     Tool("python.manim", "Manim Python", "0.22.1", "MIT", ("manim.render",), ("python.manim",),
          _find_venv("manim", "python.manim", "import manim; print(manim.__version__)"), _fetch_manim,
          {"macos": "brew install cairo pango pkg-config, then render setup --only python.manim",
@@ -1058,8 +1145,38 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.ml", "ML Python and its weights", "pins", "BSD-3 / Apache-2.0 / MIT", ML_OPS, ("python.ml", "models"),
          _find_ml, hint={OS: "use the Docker image, which carries PyTorch, rembg, SAM 2.1 and their weights"}),
     Tool("python.vision", "vision Python (numpy, Pillow, MediaPipe) and the Face Landmarker model", "pins",
-         "BSD-3 / HPND / Apache-2.0", ("video.face_replace",), ("python.vision", "face-landmarker"), _find_vision,
-         _fetch_vision),
+         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", *SOUND_OPS),
+         ("python.vision", "face-landmarker"),
+         _find_vision, _fetch_vision),
+    Tool("mpfb", "MPFB2 and the MakeHuman CC0 assets with the faceunits01 targets", MPFB_VERSION,
+         "GPL-3.0-or-later (MPFB2) / CC0-1.0 (assets)", ("human.build",), ("mpfb",), _find_mpfb,
+         hint={OS: "use the Docker image, which carries MPFB2 and the MakeHuman assets at /opt/tools/mpfb"}),
+    # motion.match's library: library.npz and index.json, built from the pinned CC0 and CMU clips by
+    # worker/motion_library.py (the image's /opt/tools/motion; motion/* in the tools cache on a native host). A
+    # motion.retarget from strips reads it too, and refuses NOT_IN_IMAGE without it; from a source it does not need it.
+    Tool("motion", "the open motion library (Universal Animation Library 1 and 2, CMU motion capture)", MOTION_LIBRARY_VERSION,
+         "CC0-1.0 / CMU mocap terms", ("motion.match",), ("motion",), _find_motion,
+         hint={OS: "use the Docker image, which carries the library at /opt/tools/motion, or build it with "
+                   "worker/motion_library.py build images/motion_library.json <downloads> <tools cache>/motion/1"}),
+    # No ops on either: story.compile runs without inkjs (its ink check is then not_applicable) and interactive.play
+    # plays web builds without them; a call that needs one refuses NOT_IN_IMAGE by name.
+    Tool("inkjs", "inkjs (story.compile's ink check, interactive.play's ink stories)", INKJS_VERSION, "MIT", (),
+         ("inkjs",), _find_inkjs, _fetch_inkjs),
+    Tool("godot", "Godot 4 headless (interactive.play's Godot games)", "4.7.2", "MIT", (), ("godot",),
+         _find_single("godot", "godot", r"(\d+\.\d+(?:\.\d+)?)\.stable"),
+         hint={OS: "install Godot 4.7 from godotengine.org and put godot on PATH, or use an image built with the second "
+                   "tool wave, which carries it at /opt/tools/bin/godot"}),
+    # The sound and music programs (worker/sound_music.py), each its own program. No ops on FluidSynth or sfizz:
+    # music.render needs one of them for each instrument kind a region names, and refuses the other kind by name.
+    Tool("fluidsynth", "FluidSynth and a General MIDI soundfont (music.render's gm: and sf: instruments)", "any",
+         "LGPL-2.1+ (its own program) / MuseScore General MIT", (), ("fluidsynth", "soundfont.gm"), _find_fluidsynth,
+         hint={"macos": "brew install fluid-synth, and set RENDER_SOUNDFONT to a General MIDI .sf2 or .sf3",
+               "linux": "sudo apt install fluidsynth musescore-general-soundfont"}),
+    Tool("sfizz", "sfizz_render and the open instruments (music.render's sfz: and lib: instruments)", "1.2.3",
+         "BSD-2-Clause / instruments CC0-1.0", (), ("sfizz_render", "instruments"), _find_sfizz,
+         hint={OS: "build sfizz 1.2.3 with SFIZZ_RENDER on, or use the Docker image, which carries it and the instruments"}),
+    Tool("puredata", "Pure Data vanilla (sound.patch)", "0.55", "BSD-3-Clause", ("sound.patch",), ("pd",), _find_pd,
+         hint={"macos": "brew install --cask pd", "linux": "sudo apt install --no-install-recommends puredata-core"}),
     Tool("openvoice", "OpenVoice V2 converter weights", OPENVOICE_REVISION[:8], "MIT", ("audio.voice_convert",),
          ("openvoice",), _find_openvoice, _fetch_openvoice),
     # No ops: audio.clean stays available without deep-filter, since its FFmpeg methods need only FFmpeg and
@@ -1188,7 +1305,9 @@ def unavailable(table: Mapping[str, ops.OpSpec], report: Mapping[str, Any], shm_
       tools its architecture's build does not carry (``Tool.image_arches``; deep-filter, the one such tool, names no
       op, because only one method of ``audio.clean`` needs it);
     - the rows that need a GPL-only FFmpeg filter where the record shows an FFmpeg built without ``--enable-gpl``;
-    - the ML set's rows (``ops.ML_SET_OPS``) on a record without its interpreter."""
+    - the ML set's rows (``ops.ML_SET_OPS``) on a record without its interpreter, and the GPU simulation rows
+      (``ops.GPU_SET_OPS``: ``physics.batch``, ``particles.batch``, ``chem.batch``) on one without the interpreter each
+      names."""
     out: dict[str, str] = {}
     if shm_mib is not None and shm_mib < ops.BROWSER_SHM_MIB:
         why = (f"Chrome needs a {ops.BROWSER_SHM_MIB} MiB /dev/shm and this host has {shm_mib} MiB: start the engine "
@@ -1217,6 +1336,7 @@ def unavailable(table: Mapping[str, ops.OpSpec], report: Mapping[str, Any], shm_
                           "without --enable-gpl" for name, gpl_filter in ops.GPL_FFMPEG_OPS.items() if name in table})
     if not paths.get("python.mlg"):
         out.update({name: ML_SET_ABSENT for name in ops.ML_SET_OPS if name in table})
+    out.update({name: why for name, (key, why) in ops.GPU_SET_OPS.items() if name in table and not paths.get(key)})
     return out
 
 

@@ -13,7 +13,8 @@ this file writes around a shader or a Lottie file), ``manim``, ``probe`` (ffprob
 ``transcribe`` (whisper.cpp), ``convert`` (libvips), ``trace`` (vtracer), ``cutout`` (Pillow),
 ``frames`` (FFmpeg), ``evidence`` (FFmpeg and ``media_measure.py``), ``verify`` (ffprobe, FFmpeg and ``media_verify.py``), ``concat`` (FFmpeg), ``rembg``, ``detect`` (Grounding DINO), ``segment`` (SAM 2.1 on an image), ``video_segment``
 (SAM 2.1 through a video), ``face_replace`` (MediaPipe and ``face_replace.py``), ``voice_convert`` (OpenVoice V2's
-converter and ``voice_convert.py``) and ``clean`` (DeepFilterNet or FFmpeg and ``dialogue_clean.py``). A verb that cannot finish prints ``TOOL_FAILED <reason>`` on stderr and exits 1, so the call
+converter and ``voice_convert.py``), ``clean`` (DeepFilterNet or FFmpeg and ``dialogue_clean.py``) and the four
+``measure_*`` verbs (``measure.py``: replay, motion, cuts, layout). A verb that cannot finish prints ``TOOL_FAILED <reason>`` on stderr and exits 1, so the call
 fails ``OP_FAILED`` with the reason in its log; a tool's own non-zero exit is passed on.
 
 What the image carries (``carries``: GSAP and its FFmpeg's encoders, read from ``IMAGE.json`` under ``RENDER_ROOT``,
@@ -58,6 +59,7 @@ OUT = Path("out")
 IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
+    "python.cad": "/opt/tools/cad/bin/python",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
@@ -69,12 +71,18 @@ IMAGE_TOOLS = {
     "caption-font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "python.vision": "/opt/tools/venv/bin/python", "face-landmarker": "/opt/tools/models/face_landmarker.task",
     "deep-filter": "/opt/tools/bin/deep-filter", "openvoice": "/opt/tools/models/openvoice-v2-converter",
+    "mpfb": "/opt/tools/mpfb",
+    "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
+    "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
+    "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
 }
 
 
 #: ``protocol.ML_TOOLS``, copied: what the hosted image's ML set adds.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2"}
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2",
+            "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
+            "python.mace": "/opt/tools/mace/bin/python-gpu"}
 
 
 def record_tools(report: Any) -> dict[str, str]:
@@ -897,7 +905,8 @@ def manim_argv(p: Mapping[str, Any], c: Mapping[str, Any] | None = None) -> list
         refuse_in_image("an opaque Manim mov is H.264, and " + H264_MISSING + "; or render webm or mp4 (AV1)")
     codec = (["--video-codec", encoder_for("av1", c)]
              if fmt in ("mp4", "gif") and not p.get("transparent") and not has_x264(c) else [])
-    return [sys.executable, "-m", "manim", "render", f"-q{p.get('quality', 'h')}", "--format", fmt, *codec,
+    entry = [str(Path(__file__).with_name("manim_trace.py"))] if p.get("trace") else ["-m", "manim"]
+    return [sys.executable, *entry, "render", f"-q{p.get('quality', 'h')}", "--format", fmt, *codec,
             "--media_dir", ".manim", "--disable_caching", "--progress_bar", "none",
             *(["--fps", str(p["fps"])] if p.get("fps") else []), *(["-t"] if p.get("transparent") else []),
             p["script"], p["scene"]]
@@ -915,8 +924,11 @@ def verb_manim(spec: Mapping[str, Any]) -> None:
     found = sorted(f for f in tree.rglob(f"*.{fmt}") if "partial_movie_files" not in f.parts)
     if not found:
         fail(f"manim wrote no .{fmt} for scene {p['scene']}")
-    if len(found) > spec["room"]:
-        fail(f"manim wrote {len(found)} .{fmt} files; the call has {spec['room']} slots (render an animation as video)")
+    room = spec["room"] - bool(p.get("trace"))
+    if len(found) > room:
+        fail(f"manim wrote {len(found)} .{fmt} files; the call has {room} slots (render an animation as video)")
+    if p.get("trace") and not (OUT / "trace.json").is_file():
+        fail("manim drew no frame, so it wrote no object log (out/trace.json)")
     for k, source in enumerate(found):
         name = f"{p['scene']}.{fmt}" if len(found) == 1 else f"{p['scene']}_{k:04d}.{fmt}"
         copy_new(source, OUT / name)
@@ -2469,6 +2481,201 @@ def media_match_module():
     return _beside(Path(__file__).with_name("media_match.py"))
 
 
+def voice_direction_module():
+    return _beside(Path(__file__).with_name("voice_direction.py"))
+
+
+def verb_voice(name: str) -> Callable[[Mapping[str, Any]], None]:
+    """``voice_direction.py``'s ``verb_<name>`` (``audio.line_check``, ``.dialogue_time``, ``.voice_consistency``,
+    ``.adr``): its outputs and ``out/metrics.json``, whose score and verdict go in the notes."""
+    def go(spec: Mapping[str, Any]) -> None:
+        vd = voice_direction_module()
+        if MODELS is None:
+            refuse_in_image("this image names no models folder")
+        tools = {"ffmpeg": FFMPEG, "ffprobe": FFPROBE, "whisper": WHISPER, "models": str(MODELS)}
+        try:
+            getattr(vd, f"verb_{name}")({"params": own_params(spec), "inputs": list(spec.get("inputs") or []),
+                                         "tools": tools, "codec": default_video(carries())})
+        except vd.DialogueAbsent as absent:
+            refuse_in_image(str(absent))
+        except vd.DialogueFailure as failure:
+            fail(str(failure))
+        doc = json.loads((OUT / "metrics.json").read_text())
+        NOTES["score"] = doc["score"]
+        NOTES["verdict"] = doc["verdict"]
+    return go
+
+
+def story_module():
+    return _beside(Path(__file__).with_name("story.py"))
+
+
+def play_module():
+    return _beside(Path(__file__).with_name("play.py"))
+
+
+def _story_tools() -> dict[str, Any]:
+    return {name: TOOLS.get(name) for name in ("node", "inkjs", "godot", "hyperframes")}
+
+
+def verb_story_compile(spec: Mapping[str, Any]) -> None:
+    """``story.py``'s ``story.compile``: its files under ``out/`` and ``out/metrics.json``, whose score and verdict go
+    in the notes."""
+    sm = story_module()
+    try:
+        doc = sm.verb_story_compile({"params": own_params(spec), "inputs": list(spec.get("inputs") or []),
+                                     "tools": _story_tools()})
+    except sm.StoryFailure as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+#: interactive.play's engines whose drivers only an image's own bake proves: each is refused ``NOT_IN_IMAGE`` on an
+#: image whose recipe smoke did not pass its case (``images/render_cpu.sh``, ``FIRST_RUN_ENGINES``).
+BAKE_PROVEN_ENGINES = ("web", "godot")
+
+
+def play_engines_proven(record: Any, trial: bool = False) -> set[str]:
+    """The engines of ``BAKE_PROVEN_ENGINES`` this image may run: each whose ``interactive.play`` case passed in the
+    record's ``versions.tool_ops`` (the bake's smoke report). It fails closed: no record, an unreadable one, or one
+    without that report allows none. ``trial`` (``RENDER_PLAY_TRIAL=1``, which only the bake's own smoke sets) allows
+    them all: that run is the trial the report records."""
+    if trial:
+        return set(BAKE_PROVEN_ENGINES)
+    if not isinstance(record, Mapping):
+        return set()
+    versions = record.get("versions") if isinstance(record.get("versions"), Mapping) else {}
+    rows = versions.get("tool_ops") if isinstance(versions.get("tool_ops"), list) else []
+    return {row["params"]["engine"] for row in rows
+            if isinstance(row, Mapping) and row.get("op") == "interactive.play"
+            and isinstance(row.get("params"), Mapping) and row["params"].get("engine") in BAKE_PROVEN_ENGINES
+            and row.get("exit") == 0 and not row.get("missing") and not row.get("skipped")
+            and not row.get("first_run_failed") and row.get("verdict") == "pass"}
+
+
+def verb_interactive_play(spec: Mapping[str, Any]) -> None:
+    """``play.py``'s ``interactive.play``: ``out/play.json``, ``out/play_log.jsonl`` and ``out/metrics.json``, whose
+    score and verdict go in the notes. An engine the image lacks, or a web or Godot engine its bake did not prove
+    (``play_engines_proven``), refuses the call as not in the image."""
+    pm = play_module()
+    params = own_params(spec)
+    try:
+        engine = pm.engine_of(str(params.get("project") or ""), params.get("engine"))
+    except pm.PlayFailure:
+        engine = None
+    if engine in BAKE_PROVEN_ENGINES and engine not in play_engines_proven(
+            _record(), os.environ.get("RENDER_PLAY_TRIAL") == "1"):
+        refuse_in_image(f"interactive.play's {engine} engine did not pass this image's bake: an image whose recipe "
+                        f"smoke passes its {engine} case runs it")
+    try:
+        doc = pm.verb_interactive_play({"params": own_params(spec), "inputs": list(spec.get("inputs") or []),
+                                        "tools": _story_tools()})
+    except pm.PlayAbsent as absent:
+        refuse_in_image(str(absent))
+    except (pm.PlayFailure, pm.sm.StoryFailure) as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+def measure_module():
+    return _beside(Path(__file__).with_name("measure.py"))
+
+
+#: PE-Core S16-384 (Apache-2.0, open_clip's ``timm/PE-Core-S-16-384`` files), ``measure.text_match``'s model.
+PE_CORE = "pe-core-s16-384"
+
+
+def pe_core() -> Any:
+    """PE-Core loaded once: ``(model, tokenizer, device)`` from the image's folder, offline, on the GPU when PyTorch
+    sees one (the hosted ML set's machines) and the CPU otherwise."""
+    def load() -> Any:
+        torch = offline_torch()
+        root = (MODELS or Path("/opt/tools/models")) / PE_CORE
+        if not (root / "open_clip_model.safetensors").is_file():
+            refuse_in_image(f"this image has no PE-Core weights ({PE_CORE}) for measure.text_match")
+        try:
+            import open_clip  # noqa: PLC0415 - the ml interpreter's
+        except ImportError:
+            refuse_in_image("this image has no open_clip for measure.text_match")
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        model, _, _ = open_clip.create_model_and_transforms(f"local-dir:{root}")
+        model.eval().to(device)
+        return model, open_clip.get_tokenizer(f"local-dir:{root}"), device
+    return loaded("pe-core", load)
+
+
+class PeCoreEncoder:
+    """``measure.text_match``'s encoder: unit image and text embeddings and the model's logit scale. Frames come as
+    RGB bytes already squashed to ``size`` x ``size`` (PE-Core's own preprocessing), normalised here by mean and
+    standard deviation 0.5."""
+    model = "PE-Core-S-16-384"
+    size = 384
+
+    def __init__(self) -> None:
+        self.net, self.tokenizer, self.device = pe_core()
+        self.scale = float(self.net.logit_scale.exp())
+
+    def images(self, frames: list[bytes], size: tuple[int, int]) -> list[list[float]]:
+        torch = offline_torch()
+        w, h = size
+        x = torch.frombuffer(bytearray(b"".join(frames)), dtype=torch.uint8).view(len(frames), h, w, 3)
+        x = (x.permute(0, 3, 1, 2).float() / 255.0 - 0.5) / 0.5
+        with torch.inference_mode():
+            return self.net.encode_image(x.to(self.device), normalize=True).float().cpu().tolist()
+
+    def texts(self, texts: list[str]) -> list[list[float]]:
+        torch = offline_torch()
+        with torch.inference_mode():
+            return self.net.encode_text(self.tokenizer(texts).to(self.device), normalize=True).float().cpu().tolist()
+
+
+def verb_measure(op: str) -> Callable[[Mapping[str, Any]], None]:
+    """``measure.py``'s ``op`` (``measure.replay``, ``.motion``, ``.cuts``, ``.layout``, ``.visual``, ``.text_match``):
+    ``out/metrics.json``, and its copy and step events in the op's own folder (``RENDER_OP_RUN``) for the call's run
+    record. ``measure.text_match`` also gets PE-Core (``PeCoreEncoder``)."""
+    def go(spec: Mapping[str, Any]) -> None:
+        mm = measure_module()
+        tools: dict[str, Any] = {"ffmpeg": FFMPEG, "ffprobe": FFPROBE, "caption-font": TOOLS.get("caption-font")}
+        if op == "measure.text_match":
+            tools["text_encoder"] = PeCoreEncoder()
+        try:
+            doc = mm.run(op, spec, tools, os.environ.get("RENDER_OP_RUN"))
+        except mm.MeasureFailure as failure:
+            text = str(failure)
+            if text.startswith("NOT_IN_IMAGE "):
+                refuse_in_image(text.partition(" ")[2])
+            fail(text)
+        NOTES["score"] = doc["score"]
+        NOTES["verdict"] = doc["verdict"]
+    return go
+
+
+def sound_music_module():
+    return _beside(Path(__file__).with_name("sound_music.py"))
+
+
+def verb_sound(verb: str) -> Callable[[Mapping[str, Any]], None]:
+    """``sound_music.py``'s ``verb``: cues, MIDI regions, a render, a Pd patch, a resample or a measure, with the
+    image's FFmpeg, FluidSynth, sfizz_render, Pd and instruments by their record names; a measure's score and verdict
+    go in ``NOTES``, as the ``measure.*`` ops' do."""
+    def go(spec: Mapping[str, Any]) -> None:
+        sm = sound_music_module()
+        try:
+            report = sm.run_verb(verb, spec, {k: v for k, v in TOOLS.items() if v})
+        except sm.SoundAbsent as absent:
+            refuse_in_image(str(absent))
+        except sm.SoundRefusal as refusal:
+            raise ToolRefusal("BAD_REQUEST", str(refusal)[:500]) from None
+        except (RuntimeError, subprocess.TimeoutExpired, OSError, ValueError) as failure:
+            fail(f"{type(failure).__name__}: {str(failure)[:400]}")
+        if verb in ("sound_measure", "sound_design", "foley_events", "mix_build", "sound_spatial", "score_from_cuts"):
+            NOTES["score"] = report["score"]
+            NOTES["verdict"] = report["verdict"]
+    return go
+
+
 def own_params(spec: Mapping[str, Any]) -> dict[str, Any]:
     """The call's params as the op's module reads them: ``media`` (the gemini or minimax choice every call may carry)
     means nothing to these ops, and each module refuses a key it does not know."""
@@ -2812,6 +3019,255 @@ def verb_audio_measure(spec: dict[str, Any]) -> None:
     (OUT / "audio_measure.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
+# -- human.build: an open human figure in the image's Blender (MPFB2 and the MakeHuman CC0 assets) ---------------
+
+#: Where ``mpfb`` (``IMAGE_TOOLS``) holds MPFB2's extension code and the MakeHuman assets with the faceunits01 targets.
+MOTION_ABSENT = ("this image carries no motion library yet (motion.match and strips need /opt/tools/motion: "
+                 "index.json and library.npz, built when the image is made)")
+MPFB_CODE, MPFB_ASSETS = "mpfb", "assets"
+MPFB_ABSENT = ("this image carries no MPFB2 and MakeHuman assets yet (human.build needs MPFB2's extension at "
+               "/opt/tools/mpfb/mpfb and the CC0 system assets with the faceunits01 targets at /opt/tools/mpfb/assets)")
+
+
+def verb_human_build(spec: Mapping[str, Any]) -> None:
+    """``worker/human_build.py`` in Blender, with the image's MPFB2 linked in as the call's own ``user_default``
+    extension (``BLENDER_USER_RESOURCES`` is a scratch folder, since MPFB writes its config, cache and logs there)."""
+    root = _folder("mpfb")
+    if (root is None or not (root / MPFB_CODE / "blender_manifest.toml").is_file()
+            or not (root / MPFB_ASSETS / "targets" / "faceunits").is_dir()):
+        refuse_in_image(MPFB_ABSENT)
+    script = Path(__file__).resolve().parent / "human_build.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no human_build.py (render setup --only blender fetches both)")
+    resources = Path(".blender-user").resolve()
+    extensions = resources / "extensions" / "user_default"
+    extensions.mkdir(parents=True, exist_ok=True)
+    link = extensions / "mpfb"
+    if not link.exists():
+        link.symlink_to(root / MPFB_CODE, target_is_directory=True)
+    OUT.mkdir(exist_ok=True)
+    run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+         "--", spec["params"]["cast"], str(root / MPFB_ASSETS), str(OUT)],
+        env={**os.environ, "BLENDER_USER_RESOURCES": str(resources)})
+    report = OUT / "report.json"
+    if not report.is_file():
+        fail("human_build.py wrote no out/report.json")
+
+
+# -- blender.check: a .blend's facts, judged --------------------------------------------------------------------
+
+def verb_blender_check(spec: Mapping[str, Any]) -> None:
+    """``worker/blender_facts.py`` in Blender on the call's file, then ``scene_facts.metrics`` on what it wrote:
+    ``out/facts.json`` and ``out/metrics.json`` (and its copy in the op's own folder)."""
+    script = Path(__file__).resolve().parent / "blender_facts.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no blender_facts.py (render setup --only blender fetches both)")
+    params = own_params(spec)
+    OUT.mkdir(exist_ok=True)
+    frame = ["--frame", str(int(params["frame"]))] if params.get("frame") is not None else []
+    run([TOOLS["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", str(Path(params["blend"]).resolve()),
+         "--python-exit-code", "3", "--python", str(script), "--", "--out", str(OUT.resolve()), *frame])
+    facts_file = OUT / "facts.json"
+    if not facts_file.is_file():
+        fail("blender_facts.py wrote no out/facts.json")
+    sf = _beside(Path(__file__).with_name("scene_facts.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    blend = Path(params["blend"])
+    try:
+        doc = sf.metrics("blender.check", json.loads(facts_file.read_text()), rr,
+                         inputs={params["blend"]: hashlib.sha256(blend.read_bytes()).hexdigest()},
+                         code_digest=hashlib.sha256(Path(sf.__file__).read_bytes() + script.read_bytes()).hexdigest())
+    except (sf.FactsError, ValueError) as error:
+        fail(f"the facts do not read: {error}")
+    text = json.dumps(doc, sort_keys=True, indent=1) + "\n"
+    (OUT / "metrics.json").write_text(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc["score"], doc["verdict"]
+
+
+# -- cad.build and model.preview: a build123d part measured, exported and drawn, then judged -------------------
+
+CAD_ABSENT = ("this image has no CAD interpreter (build123d on OCCT, and F3D, at /opt/tools/cad): it arrives with the "
+              "next image bake; on a native host, render setup --only python.cad fetches it")
+
+
+def _cad(verb: str, source: str, params: Mapping[str, Any]) -> None:
+    """``worker/cad_build.py <verb> <source> out`` in the CAD interpreter, refused ``NOT_IN_IMAGE`` without one."""
+    script = Path(__file__).resolve().parent / "cad_build.py"
+    python = _folder("python.cad")
+    if python is None or not python.is_file() or not script.is_file():
+        refuse_in_image(CAD_ABSENT)
+    OUT.mkdir(exist_ok=True)
+    run([str(python), "-I", str(script), verb, source, str(OUT.resolve()), "--view", params.get("view", "iso"),
+         "--size", str(int(params.get("width", 1024))), str(int(params.get("height", 768)))],
+        env={**os.environ, "EGL_PLATFORM": os.environ.get("EGL_PLATFORM", "surfaceless")})
+
+
+def verb_cad_build(spec: Mapping[str, Any]) -> None:
+    """The call's CAD script built and measured (``cad_build.py build``), then ``cad_check.metrics`` against the
+    spec in its params: ``out/metrics.json`` (and its copy in the op's own folder)."""
+    params = own_params(spec)
+    _cad("build", params["script"], params)
+    facts_file = OUT / "facts.json"
+    if not facts_file.is_file():
+        fail("cad_build.py wrote no out/facts.json")
+    cc = _beside(Path(__file__).with_name("cad_check.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    script = Path(params["script"])
+    try:
+        doc = cc.metrics("cad.build", json.loads(facts_file.read_text()), params, rr,
+                         inputs={params["script"]: hashlib.sha256(script.read_bytes()).hexdigest()},
+                         code_digest=hashlib.sha256(Path(cc.__file__).read_bytes()
+                                                    + Path(__file__).with_name("cad_build.py").read_bytes()).hexdigest())
+    except (cc.CadFactsError, ValueError) as error:
+        fail(f"the part's facts do not read: {error}")
+    text = json.dumps(doc, sort_keys=True, indent=1) + "\n"
+    (OUT / "metrics.json").write_text(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc["score"], doc["verdict"]
+    NOTES["blockers_failed"] = doc["blockers_failed"]
+
+
+def verb_model_preview(spec: Mapping[str, Any]) -> None:
+    """One model file drawn by F3D (``cad_build.py preview``) to ``out/preview.png``."""
+    params = own_params(spec)
+    _cad("preview", params["model"], params)
+    if not (OUT / "preview.png").is_file():
+        fail("F3D drew no out/preview.png")
+
+
+# -- previs.render, matte.render and board.from_previs: a scene text built in Blender, rendered and checked ---------
+
+def previs_module():
+    return _beside(Path(__file__).with_name("previs.py"))
+
+
+def board_module():
+    return _beside(Path(__file__).with_name("board.py"))
+
+
+def verb_previs(op: str) -> Callable[[Mapping[str, Any]], None]:
+    """``worker/previs_build.py`` in Blender on the call's validated scene (``previs.prepare``), then the checks on
+    what it dumped and rendered (``previs.score``): ``out/metrics.json`` and its copy in the op's own folder."""
+    def go(spec: Mapping[str, Any]) -> None:
+        pv = previs_module()
+        params = own_params(spec)
+        script = Path(__file__).resolve().parent / "previs_build.py"
+        if not script.is_file() or not TOOLS.get("blender"):
+            refuse_in_image("this engine has no Blender or no previs_build.py (render setup --only blender fetches both)")
+        try:
+            prepared = pv.prepare(op, params, spec.get("inputs") or [])
+        except pv.PrevisFailure as failure:
+            fail(str(failure))
+        work = Path(".previs")
+        work.mkdir(exist_ok=True)
+        (work / "scene.json").write_text(json.dumps(prepared["doc"], sort_keys=True))
+        OUT.mkdir(exist_ok=True)
+        run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+             "--", "matte" if op == "matte.render" else "previs", str(work / "scene.json"), str(OUT),
+             prepared["tier"], prepared["render"], str(prepared["samples"]),
+             ",".join(str(f) for f in prepared["frames"]) or "-"])
+        try:
+            doc = pv.score(op, prepared, str(OUT), params["scene"], os.environ.get("RENDER_OP_RUN"))
+        except pv.PrevisFailure as failure:
+            fail(str(failure))
+        NOTES["score"] = doc["score"]
+        NOTES["verdict"] = doc["verdict"]
+    return go
+
+
+def verb_board(spec: Mapping[str, Any]) -> None:
+    """``board.from_previs``: the panel sheet, page and animatic timeline from previs frames (``worker/board.py``)."""
+    bd = board_module()
+    try:
+        doc = bd.run(own_params(spec), spec.get("inputs") or [], TOOLS.get("caption-font"),
+                     os.environ.get("RENDER_OP_RUN"))
+    except bd.BoardFailure as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+def motion_folder() -> Path:
+    root = _folder("motion")
+    if root is None or not (root / "index.json").is_file() or not (root / "library.npz").is_file():
+        refuse_in_image(MOTION_ABSENT)
+    return root
+
+
+def verb_motion_match(spec: Mapping[str, Any]) -> None:
+    """``motion.match``: ``worker/motion_library.py`` over the image's motion library, in this process (numpy)."""
+    root = motion_folder()
+    ml = _beside(Path(__file__).with_name("motion_library.py"))
+    params = own_params(spec)
+    try:
+        report = ml.run(params, root, OUT)
+    except (ml.LibraryError, ml.mc.MotionError) as error:
+        fail(str(error))
+    NOTES["strips"] = report["strips"]
+    NOTES["point_miss_max_m"] = report["point_miss_max_m"]
+
+
+def verb_motion_retarget(spec: Mapping[str, Any]) -> None:
+    """``worker/motion_build.py`` in Blender, with the call's spec written beside it (the options file read here)."""
+    script = Path(__file__).resolve().parent / "motion_build.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no motion_build.py (render setup --only blender fetches both)")
+    params = own_params(spec)
+    options = {}
+    if params.get("options"):
+        try:
+            options = json.loads(Path(params["options"]).read_text())
+        except (OSError, ValueError) as error:
+            fail(f"options is not a JSON file: {error}")
+        if not isinstance(options, dict):
+            fail("options is a JSON object {schema?, bone_map?, cleanup?}")
+    build = {"figure": str(Path(params["figure"]).resolve()), "options": options, "name": params.get("name", "motion"),
+             "animation": params.get("animation"), "fps": params.get("fps"), "out": str(OUT.resolve())}
+    if params.get("strips"):
+        build.update(strips=str(Path(params["strips"]).resolve()), library=str(motion_folder()))
+    else:
+        build["source"] = str(Path(params["source"]).resolve())
+    Path(".motion_build.json").write_text(json.dumps(build))
+    OUT.mkdir(exist_ok=True)
+    run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+         "--", str(Path(".motion_build.json").resolve())])
+    if not (OUT / "report.json").is_file():
+        fail("motion_build.py wrote no out/report.json")
+
+
+def verb_pose_track(spec: Mapping[str, Any]) -> None:
+    """``video.pose_track``: ``worker/pose_track.py`` with the image's models folder and FFmpeg, in this process."""
+    pt = _beside(Path(__file__).with_name("pose_track.py"))
+    if MODELS is None:
+        refuse_in_image("this image names no models folder")
+    try:
+        report = pt.run({"params": own_params(spec), "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "models": str(MODELS)})
+    except pt.TrackAbsent as absent:
+        refuse_in_image(str(absent))
+    except pt.TrackFailure as failure:
+        fail(str(failure))
+    NOTES["frames"] = report["frames"]
+    NOTES["frames_with_body"] = report.get("frames_with_body")
+    NOTES["frames_with_face"] = report.get("frames_with_face")
+
+
+def verb_puppet_render(spec: Mapping[str, Any]) -> None:
+    """``puppet.render``: ``worker/puppet.py`` with the call's files and the image's FFmpeg and default codec."""
+    pu = _beside(Path(__file__).with_name("puppet.py"))
+    try:
+        report = pu.run({"params": own_params(spec), "ffmpeg": FFMPEG, "codec": default_video(carries()),
+                         "files": list(spec.get("inputs") or ())})
+    except pu.PuppetFailure as failure:
+        fail(str(failure))
+    NOTES["frames"] = report["frames"]
+    NOTES["video"] = report["video"]
+
+
 VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
          "manim": verb_manim, "probe": verb_probe, "join": verb_join, "transcribe": verb_transcribe,
          "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout, "sheet": verb_sheet,
@@ -2819,7 +3275,20 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
          "frames": verb_frames, "evidence": verb_evidence, "concat": verb_concat, "rembg": verb_rembg, "detect": verb_detect, "segment": verb_segment,
          "video_segment": verb_video_segment, "verify": verb_verify, "face_replace": verb_face_replace,
          "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"),
-         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint")}
+         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"),
+         **{f"measure_{name}": verb_measure(f"measure.{name}") for name in ("replay", "motion", "cuts", "layout", "visual",
+                                                                             "text_match", "trace")},
+         "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
+         "pose_track": verb_pose_track, "puppet_render": verb_puppet_render,
+         "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
+         **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
+                                                "sound_resample", "sound_measure", "sound_design", "foley_events",
+                                                "mix_build", "sound_spatial", "score_from_cuts")},
+         **{name: verb_voice(name) for name in ("line_check", "dialogue_time", "voice_consistency", "adr")},
+         "story_compile": verb_story_compile, "interactive_play": verb_interactive_play,
+         "previs_render": verb_previs("previs.render"), "matte_render": verb_previs("matte.render"),
+         "board_from_previs": verb_board,
+         "motion_match": verb_motion_match, "motion_retarget": verb_motion_retarget}
 
 
 #: What a model session loads before its first call, per verb: the default BiRefNet for ``rembg``, Grounding DINO

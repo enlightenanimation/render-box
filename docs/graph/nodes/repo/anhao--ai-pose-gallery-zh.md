@@ -1,0 +1,14 @@
+# ai-pose-gallery-zh
+
+Source repository · `repo:anhao/ai-pose-gallery-zh`
+
+pose reference workbench: 288 pose groups at 5 angles with depth views and prompt keywords
+
+- Source: https://github.com/anhao/ai-pose-gallery-zh
+- Pinned at: 8b6243fb8d5329f4ed12efa1b1f1137908d49c92
+- Licence: unknown
+- Also called: ai pose gallery zh
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

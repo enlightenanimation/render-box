@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# The GPU image's own set, on top of render_cpu.sh and render_ml.sh: the GPU simulation stack the G4 measurement ran
+# (8 Dec 2026, render-engine.md "Machine images"), the environment that makes it load, the MPS daemon a pooled GPU
+# machine runs, and the folders its kernel caches live in.
+#
+#   sudo bash render_gpu.sh <folder with sim.txt, openmm.txt, gpu_warm.py and models/>
+#
+# Runs once, as root, on the builder after render_ml.sh (Ubuntu 24.04, x86-64, network open). It needs no GPU: the
+# caches are filled later on a G4 by gpu_warm.py (build_gce_image.sh --kind gpu). Every package is installed by its
+# locked hash. What it lays down:
+#
+#   /opt/tools/gpusim    Warp 1.20, MuJoCo Warp 4.1, JAX 0.12.1 (cuda13) and MJX: gpu/sim.txt.
+#   /opt/tools/openmm    OpenMM 8.6.1 with its CUDA 13.0 runtime and NVRTC: gpu/openmm.txt (its own venv: its CUDA 13.0
+#                        wheels and gpusim's 13.5 ones cannot share one).
+#   bin/python-gpu       a launcher in each venv that puts that venv's nvidia/cu13/lib first on LD_LIBRARY_PATH: NVRTC
+#                        opens libnvrtc-builtins.so.13.x by name, and OpenMM failed without it (measured).
+#   /etc/render/gpu.env  the kernel caches' folders (WARP_CACHE_PATH, JAX_COMPILATION_CACHE_DIR, TRITON_CACHE_DIR,
+#                        CUDA_CACHE_PATH under /opt/render/cache), the MPS pipe and log folders, and C_INCLUDE_PATH at the
+#                        ML interpreter's own Python headers (Triton compiles a helper that includes Python.h: measured).
+#                        The pool supervisor (worker/pool_supervisor.py) reads it and gives each tenant a copy of the caches.
+#   render-mps.service   nvidia-cuda-mps-control -d as root, started at boot where a GPU is present
+#                        (ConditionPathExists=/dev/nvidia0), stopped with the machine: eight small OpenMM runs gave 3.8x the
+#                        throughput under MPS and none without it (measured).
+#   /opt/render/gpu/models  the MuJoCo scenes the caches are warmed with (MuJoCo Warp's humanoid, Apache-2.0; a two-link
+#                        pendulum of ours).
+#   /opt/render/GPU.json the set's record: packages, versions, the env, disk use.
+set -euo pipefail
+
+SET="${1:?the folder with sim.txt, openmm.txt, gpu_warm.py and models/}"
+SIM=/opt/tools/gpusim
+OMM=/opt/tools/openmm
+CACHE=/opt/render/cache
+ENVFILE=/etc/render/gpu.env
+
+gpu_fail() { echo "FAIL $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || gpu_fail "run as root"
+[ -x /opt/tools/mlg/bin/python ] || gpu_fail "render_ml.sh has not run here: the GPU image carries the ML set first"
+UV="$(command -v uv || true)"
+for c in /usr/local/bin/uv /root/.local/bin/uv; do [ -n "$UV" ] || { [ -x "$c" ] && UV="$c"; }; done
+[ -n "$UV" ] || gpu_fail "uv is not here"
+PY="$(readlink -f /usr/local/bin/python3)"
+export UV_CACHE_DIR=/var/tmp/uv-gpu UV_LINK_MODE=hardlink UV_NO_PROGRESS=1
+
+# launcher VENV: bin/python-gpu, the venv's python with its own CUDA 13 libraries first on the library path.
+launcher() {
+  local venv="$1" lib
+  lib="$(find "$venv/lib" -path '*/nvidia/cu13/lib' -type d | head -n 1)"
+  [ -n "$lib" ] || gpu_fail "$venv has no nvidia/cu13/lib"
+  ls "$lib"/libnvrtc-builtins.so* >/dev/null 2>&1 || gpu_fail "$venv's nvidia/cu13/lib has no libnvrtc-builtins"
+  printf '#!/bin/sh\nexport LD_LIBRARY_PATH="%s${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "%s" "$@"\n' \
+    "$lib" "$venv/bin/python" > "$venv/bin/python-gpu"
+  chmod 755 "$venv/bin/python-gpu"
+}
+
+echo "== the GPU simulation set"
+"$UV" venv --python "$PY" "$SIM"
+"$UV" pip install --python "$SIM/bin/python" --no-deps --require-hashes -r "$SET/sim.txt"
+launcher "$SIM"
+"$SIM/bin/python-gpu" -c 'import warp, mujoco_warp, mujoco, jax, mujoco.mjx; assert warp.__version__ == "1.20.0", warp.__version__'
+
+echo "== OpenMM"
+"$UV" venv --python "$PY" "$OMM"
+"$UV" pip install --python "$OMM/bin/python" --no-deps --require-hashes -r "$SET/openmm.txt"
+launcher "$OMM"
+"$OMM/bin/python-gpu" -c 'import openmm; assert openmm.__version__.startswith("8.6.1"), openmm.__version__'
+
+echo "== the scenes the caches are warmed with"
+mkdir -p /opt/render/gpu/models
+cp "$SET"/models/*.xml /opt/render/gpu/models/
+install -m 0755 "$SET/gpu_warm.py" /opt/render/gpu/gpu_warm.py   # the bake's cache warm runs it on a G4
+"$SIM/bin/python" -c 'import mujoco, sys; [mujoco.MjModel.from_xml_path(p) for p in sys.argv[1:]]' /opt/render/gpu/models/*.xml
+
+echo "== the environment, the cache folders and MPS"
+INCLUDE="$(/opt/tools/mlg/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["include"])')"
+[ -s "$INCLUDE/Python.h" ] || gpu_fail "the ML interpreter's Python has no headers at $INCLUDE: Triton could not build its helper"
+mkdir -p "$CACHE"/warp "$CACHE"/jax "$CACHE"/triton "$CACHE"/cuda /etc/render /var/lib/render-mps/pipe /var/lib/render-mps/log
+cat > "$ENVFILE" <<ENV
+# The GPU image's environment (render_gpu.sh). The baked caches are read-only; worker/pool_supervisor.py gives each
+# tenant its own writable copy (hard links) and points these names at it.
+WARP_CACHE_PATH=$CACHE/warp
+JAX_COMPILATION_CACHE_DIR=$CACHE/jax
+JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS=0
+TRITON_CACHE_DIR=$CACHE/triton
+CUDA_CACHE_PATH=$CACHE/cuda
+CUDA_CACHE_MAXSIZE=4294967296
+CUDA_MPS_PIPE_DIRECTORY=/var/lib/render-mps/pipe
+CUDA_MPS_LOG_DIRECTORY=/var/lib/render-mps/log
+C_INCLUDE_PATH=$INCLUDE
+RENDER_GPUSIM_PYTHON=$SIM/bin/python-gpu
+RENDER_OPENMM_PYTHON=$OMM/bin/python-gpu
+ENV
+cat > /etc/systemd/system/render-mps.service <<'UNIT'
+[Unit]
+Description=NVIDIA MPS control daemon for the render pool (render_gpu.sh)
+ConditionPathExists=/dev/nvidia0
+After=systemd-modules-load.service
+
+[Service]
+Type=forking
+EnvironmentFile=/etc/render/gpu.env
+ExecStartPre=/usr/bin/nvidia-smi -c DEFAULT
+ExecStart=/usr/bin/nvidia-cuda-mps-control -d
+ExecStop=/bin/sh -c 'echo quit | /usr/bin/nvidia-cuda-mps-control'
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+# nvidia-cuda-mps-control comes with the driver's compute utilities, which build_gce_image.sh installs after this set.
+systemctl enable render-mps.service >/dev/null
+
+python3 - "$SET" "$SIM" "$OMM" "$INCLUDE" <<'PY'
+import json, re, subprocess, sys
+folder, sim, omm, include = sys.argv[1:5]
+pins = lambda name: re.findall(r"(?m)^([a-z0-9_.-]+)==([^ \\\n]+)", open(f"{folder}/{name}").read())
+used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
+doc = {"gpusim": {"python": f"{sim}/bin/python-gpu", "packages": dict(pins("sim.txt"))},
+       "openmm": {"python": f"{omm}/bin/python-gpu", "packages": dict(pins("openmm.txt"))},
+       "python_include": include, "env": "/etc/render/gpu.env", "mps_unit": "render-mps.service",
+       "disk_used_mib": used}
+json.dump(doc, open("/opt/render/GPU.json", "w"), indent=1)
+print(json.dumps({"gpusim_packages": len(doc["gpusim"]["packages"]), "openmm_packages": len(doc["openmm"]["packages"]),
+                  "disk_used_mib": used}))
+PY
+rm -rf /var/tmp/uv-gpu

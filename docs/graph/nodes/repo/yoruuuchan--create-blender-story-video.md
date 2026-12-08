@@ -1,0 +1,15 @@
+# create-blender-story-video
+
+Source repository · `repo:yoruuuchan/create-blender-story-video`
+
+Skill running Blender from idea to edit through MCP; renders PNG frames in recorded batches so a run resumes.
+
+- Source: https://github.com/yoruuuchan/create-blender-story-video
+- Pinned at: ac5a9d56f147cf449df5028e7da1a51a6e624f2d
+- Licence: MIT
+- Also called: blender story skill
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [blender](../tool/blender.md) (`tool:blender`)

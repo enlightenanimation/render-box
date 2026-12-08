@@ -1,0 +1,15 @@
+# Artisan
+
+Source repository · `repo:physicalvision/artisan`
+
+Text to articulated 3D asset via three agents: design plans, coding writes procedural geometry, review checks joints with physics simulation.
+
+- Source: https://github.com/physicalvision/artisan
+- Pinned at: 92b00324a8e1362d09d0ffeb90be26ea30479696
+- Licence: Apache-2.0
+- Also called: artisan
+
+## Links
+
+- implements [Build articulated assets with a physics-checked review agent](../method/build-articulated-assets-with-a-physics-checked-review-agent.md) (`method:build-articulated-assets-with-a-physics-checked-review-agent`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)

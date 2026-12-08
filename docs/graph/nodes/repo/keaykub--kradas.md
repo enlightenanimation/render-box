@@ -1,0 +1,15 @@
+# kradas
+
+Source repository · `repo:keaykub/kradas`
+
+Explorable three.js paper world where houses, trees and people fold up from flat layered drawings; torn-paper captions, fold sounds and an MP4 rendering kit; no images or models.
+
+- Source: https://github.com/keaykub/kradas
+- Pinned at: 7fe86e10b254b46c6e7ca1df7ec3db65f5b686dc
+- Licence: MIT
+- Also called: paper world three.js
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [three](../tool/three.md) (`tool:three`)

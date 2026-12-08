@@ -38,6 +38,22 @@ Not installed yet: DINOv2 (look-dev and anchor similarity), RAFT, SyncNet, CLIP.
 `not_measured` with that reason; never substitute another score under its name. Depth Anything V2 Base, Large and
 Giant are non-commercial and are never used.
 
+## Object logs: measure.trace and measure.layout
+
+A program-drawn frame can be graded from what it drew, not only from its pixels. `blender.render` and `manim.render`
+with `trace: true` also write `out/trace.json` (`render.trace.v1`): per frame, every drawn object's on-screen box,
+type, colour and text, and the camera's position (Blender culls what is behind the camera or out of view, so it never
+counts). Render the golden program the same way, then call `measure.trace {trace, reference}`: text, layout, type and
+colour F1 and the share of left-right and above-below orders kept, averaged into the score (the golden log scores 1,
+an empty one 0). It blocks on teleports (a jump over a quarter of the frame where the reference does not jump) and on a
+camera under the reference's `ground` or outside its `set` (a Blender scene declares them as `scene["trace_ground"]`
+and `scene["trace_set"]`). `measure.layout` reads the same log for clipped, overlapping, small or low-contrast text.
+Anything drawn by a path the log cannot see (raw pixels, a texture's own picture, `putImageData`) escapes it, so pair
+it with `measure.visual` on the frames. **Next work:** `web.capture` writes no log yet. HyperFrames gives the worker no
+checked channel out of the page; the two routes are its console forwarded by `hyperframes render`, or a puppeteer
+pass over the plan's compiled page that reads each element's box, colour and text per frame. Until then, use
+`measure.visual` on a page's frames.
+
 ## Inputs
 
 - The clip (or still) and its shot card (`studio.shot.v1`: fps, `duration_frames`, `holds`, `exempt`, lens, move).

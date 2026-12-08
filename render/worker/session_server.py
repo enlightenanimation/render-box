@@ -35,7 +35,9 @@ In order:
    the scene actions ``exec`` and ``save``; a world writer's ``exec`` alone brings ``inputs`` and ``removed``, the
    world's files the scene does not hold: all downloaded hash-checked, then written into the project and the removed
    deleted, never the loaded ``.blend``, and Blender reloads the images and libraries whose file it wrote before the
-   Python runs; a wrong hash fails that call and touches no file), clear ``/work/scratch/<call_id>``, have Blender
+   Python runs; a wrong hash fails that call and touches no file; a render's ``script`` alone brings that one ``.py``
+   file, downloaded hash-checked into the project for the call and removed after it, and the server ends the state
+   ``recycled`` once its script changed any project file or Blender's reset says to: ``session_blender.py``, Scripts), clear ``/work/scratch/<call_id>``, have Blender
    render (or run, or save)
    it into ``out/`` there, write each file to its slot, then upload
    the log (the call's last slot) and ``result.json`` (``render_worker.finish``, the answer a one-shot worker gives,
@@ -80,7 +82,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render_worker as rw  # noqa: E402 - beside this file: /opt/render in the image, worker/ in the repository
 from render import protocol  # noqa: E402
 from render.protocol import RenderRefusal, WorkerCall, WorkerSession  # noqa: E402
-from render.worker import scene_rule  # noqa: E402
+from render.worker import scene_facts, scene_rule  # noqa: E402
 from render.worker.ops_tools import MODEL_VERBS, SERVE_PYTHON, serve_command  # noqa: E402
 
 #: The session script Blender runs (GPL-3.0-or-later, from render-box-blender, absent until ``render setup --only
@@ -333,6 +335,8 @@ class SessionServer:
         self.session_log: rw.Log | None = None
         self.current: rw.Log | None = None
         self.done: set[str] = set()
+        #: Why this state ends after its current call (a scripted call's reset; ``session_blender.py``, Scripts).
+        self.retire: str | None = None
 
     # -- reporting ---------------------------------------------------------------------------------------------
 
@@ -405,7 +409,7 @@ class SessionServer:
         self._state({"state": "ready", "load_s": round(time.monotonic() - started, 3),
                      "versions": {"blender": hello.get("blender"), "engine": hello.get("engine"),
                                   "file": blend.relative_to(self.paths.project).as_posix(),
-                                  "compute": self.session.compute}})
+                                  "compute": self.session.compute, "scripts": True}})   # a render may bring its script
         return True
 
     def _model_kind(self) -> bool:
@@ -524,6 +528,8 @@ class SessionServer:
                 last = self.clock()
                 if lost:
                     return self._lost(lost)
+                if self.retire:
+                    return self._end(f"recycled: {self.retire}")
         finally:
             for resident in (self.blender, self.models):
                 if resident is not None:
@@ -563,6 +569,7 @@ class SessionServer:
         paths = self.paths.call(call_id)
         log = rw.Log(paths.log, "wb")
         self.current = log
+        self.facts_metrics = None
         exit_code, outputs, ignored, failure, lost, verified, raised = WORKER_FAILED, [], [], None, None, 0, None
         doc = raw if isinstance(raw, dict) else {}
         try:
@@ -589,9 +596,11 @@ class SessionServer:
                 verified = len(call.inputs)
             else:
                 is_exec = set(call.params) == {"exec"} and isinstance(call.params["exec"], str)
-                if (call.inputs or call.removed) and not is_exec:
+                script = None if is_exec else call.params.get("script")
+                if (call.inputs or call.removed) and not is_exec and not self._brings_script(call, script):
                     raise rw.WorkerFailure("BAD_REQUEST", "a session call renders the loaded scene and names no inputs; "
-                                           "only a world writer's exec brings the files the world changed")
+                                           "only a world writer's exec brings the files the world changed, and a "
+                                           "render its one script")
                 if is_exec:
                     message = {"exec": call.params["exec"]}
                     if call.inputs or call.removed:
@@ -602,13 +611,24 @@ class SessionServer:
                 else:
                     # The session op's own bound on samples (16 on blender.preview), which Blender holds too.
                     max_samples = rw.OPS[session.op].params["samples"].maximum
+                    patch = {k: v for k, v in call.params.items() if k != "script"}
                     try:
-                        message = {"patch": scene_rule.validate_patch(call.params, compute=session.compute,
+                        message = {"patch": scene_rule.validate_patch(patch, compute=session.compute,
                                                                          max_samples=max_samples),
                                    "max_samples": max_samples}
                     except scene_rule.PatchError as error:
                         raise rw.WorkerFailure("OP_NOT_ALLOWED", str(error)) from None
-                outputs, exit_code, lost, raised = self._render(call, message, meter, log)
+                if script is not None:
+                    message["script"] = str(self._place_script(call, meter, log))
+                    verified, marks = 1, self._marks()
+                    try:
+                        outputs, exit_code, lost, raised = self._render(call, message, meter, log)
+                    finally:
+                        if self._marks() != marks and not self.retire:   # a later call would meet another project
+                            self.retire = "the script changed the project's files"
+                        Path(message["script"]).unlink(missing_ok=True)
+                else:
+                    outputs, exit_code, lost, raised = self._render(call, message, meter, log)
         except SessionLost as error:
             failure, lost = error, error.message
             log.line(f"{error.code}: {error.message}")
@@ -617,13 +637,48 @@ class SessionServer:
             log.line(f"{error.code}: {error.message}")
         self.current = None
         rw.finish(doc, paths, meter, log, exit_code=exit_code, started_at=started, outputs=outputs, ignored=ignored,
-                  error=failure, inputs_verified=verified, exec_error=raised)
+                  error=failure, inputs_verified=verified, exec_error=raised, metrics=self.facts_metrics)
         _write_atomic(self.paths.exit(call_id), f"{exit_code}\n")
         self.done.add(call_id)
         if self.report is not None:
             self.report({"event": "call", "call_id": call_id, "attempt": doc.get("attempt"), "exit_code": exit_code,
                          "at": round(self.clock(), 3)})
         return lost
+
+    def _brings_script(self, call: WorkerCall, script: Any) -> bool:
+        """Whether a render's one input is its ``script``: a ``.py`` file at a tree path, never a project file."""
+        return (isinstance(script, str) and script.endswith(".py") and protocol.valid_path(script) and not call.removed
+                and len(call.inputs) == 1 and call.inputs[0].get("name") == script
+                and not (self.paths.project / script).exists())
+
+    def _place_script(self, call: WorkerCall, meter: rw.Meter, log: rw.Log) -> Path:
+        """The script downloaded hash-checked into the project, where a one-shot render has it beside the scene."""
+        self._remove_links(self.paths.project)
+        item = call.inputs[0]
+        target = self.paths.project / item["name"]
+        try:
+            rw.download(item, target, meter)
+        except BaseException:
+            target.unlink(missing_ok=True)
+            raise
+        log.line(f"script {item['name']}, {target.stat().st_size} bytes")
+        return target
+
+    def _marks(self) -> dict[str, tuple[int, int]]:
+        """Every entry in the project with its size and modification time (-1, 0 for a folder or a link): what a
+        script must leave as it found it."""
+        marks = {}
+        for folder, dirs, names in os.walk(self.paths.project, followlinks=False):
+            for name in names + dirs:
+                path = Path(folder) / name
+                try:
+                    found = os.lstat(path)
+                except FileNotFoundError:
+                    continue
+                regular = stat.S_ISREG(found.st_mode)
+                marks[str(path.relative_to(self.paths.project))] = (found.st_size if regular else -1,
+                                                                     found.st_mtime_ns if regular else 0)
+        return marks
 
     @staticmethod
     def _remove_links(tree: Path) -> int:
@@ -831,6 +886,9 @@ class SessionServer:
         if outcome == "gone":
             raise SessionLost("WORKER_LOST", f"Blender exited {self.blender.exit_code()} during the render")
         self.blender.settle()
+        if answer.get("retire"):
+            self.retire = str(answer["retire"])[:300]
+            log.line(f"the state retires after this call: {self.retire}")
         if not answer.get("ok"):
             error = str(answer.get("error") or "Blender refused the call")
             log.line(error)
@@ -853,12 +911,32 @@ class SessionServer:
             outputs.append(row)
         if answer.get("reloaded"):
             log.line(f"Blender reloaded {', '.join(str(n) for n in answer['reloaded'])[:500]}")
+        self.facts_metrics = self._facts_metrics(call.op, answer.get("facts"), log)
         raised = str(answer["exec_error"])[:500] if answer.get("exec_error") else None
         if raised:
             log.line(f"the exec raised {raised}; its traceback is in out/stdout.txt")
         log.line(f"{len(outputs)} files in {answer.get('render_s')} s, engine {answer.get('engine')}, "
                  f"gpu {answer.get('gpu')}")
         return outputs, 0, None, raised
+
+    @staticmethod
+    def _facts_metrics(op: str, facts: Any, log: rw.Log) -> dict[str, Any] | None:
+        """The call's ``metrics.json`` from the scene's facts Blender sent (``scene_facts.metrics``): what is wrong
+        with the scene, named, beside the call's outputs. None when Blender sent none or they do not read (the record
+        then holds the exit's metrics, as before); never raises."""
+        if not isinstance(facts, dict):
+            return None
+        if facts.get("error"):
+            log.line(f"the scene's facts were not collected: {str(facts['error'])[:300]}")
+            return None
+        try:
+            doc = scene_facts.metrics(op, facts, rw.run_record)
+        except scene_facts.FactsError as error:
+            log.line(f"the scene's facts were refused: {error}")
+            return None
+        failed = ", ".join(doc["blockers_failed"] + [w["id"] for w in doc["warnings_raised"]])
+        log.line(f"scene facts: {doc['verdict']}{' (' + failed + ')' if failed else ''}")
+        return doc
 
 
 # -- the GPU node ------------------------------------------------------------------------------------------

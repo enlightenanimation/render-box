@@ -1,0 +1,15 @@
+# Bone Widget
+
+Source repository · `repo:waylow/bonewidget`
+
+Blender add-on creating custom bone shapes for rigs.
+
+- Source: https://github.com/waylow/boneWidget
+- Pinned at: 81c7215b77d00479921ae3d8e6b2cdd2946b5f96
+- Licence: unknown
+- Also called: rig widgets
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- uses [blender](../tool/blender.md) (`tool:blender`)

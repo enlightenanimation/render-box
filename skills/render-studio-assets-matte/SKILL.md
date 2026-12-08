@@ -10,7 +10,7 @@ description: Build the film's 3D assets (props, machines, characters, rigs, face
 Two artefacts, two gates. An **asset** is a scene of named parts with its rig and shapes, exported to GLB and
 re-imported to prove the export. A **matte** is a painted plate split into depth layers and projected onto planes
 from the previs camera, so a moving camera sees parallax instead of a flat picture. Read `render-box-blender` for
-the calls, `render-studio-previs` for `camera.json`.
+the calls, `render-studio-previs` for `camera.json`. The `matte.render` op projects painted cards from one camera with figures standing on the ground, and scores horizon, vanishing points, figure scale against camera height, feet and seams.
 
 **Owner rule: frames are film, not slides.** No cards, panels, bullet lists, captions-as-content or web-page chrome
 on a frame, asset preview or plate. Picture and sound carry the story. A sign or screen inside a plate is allowed only

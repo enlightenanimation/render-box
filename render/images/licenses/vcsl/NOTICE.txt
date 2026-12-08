@@ -1,0 +1,23 @@
+VCSL, the Versilian Community Sample Library: twelve instruments
+
+Source: https://github.com/sgossner/VCSL at commit b6e6ac82d22248edee98a0bde185eb9ef6d439ad (tag v1.2.2-RC). Every file
+is fetched by path and checked by size and sha256; FILES.tsv beside this note lists them (159 MB).
+
+Licence: CC0-1.0, as the repository declares (its README.md, carried here as /opt/tools/instruments/README.md, and
+GitHub's licence field). No credit is required.
+
+Layout: /opt/tools/instruments/<name>/<name>.sfz with its samples below it, at the relative paths the .sfz names.
+The instruments, by name (lib:<name>):
+- piano: Electrophones/TX81Z - Piano 1
+- glockenspiel, marimba: Idiophones/Struck Idiophones
+- xylophone: Xylophone - Medium Mallets
+- kalimba: Kalimba, Kenya
+- bass_drum: Bass Drum 1
+- snare: Snare Drum, Modern 2
+- tom: Tom 1
+- hihat: Hi-Hat Cymbal
+- claps
+- shaker: Shaker, Small
+- tambourine: Tambourine 1
+
+Left out on purpose: Salamander Grand Piano (CC-BY-3.0, 394 MB), Sonatina (Sampling Plus), Sonniss and any NC set.

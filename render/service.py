@@ -41,7 +41,12 @@ Public API:
   ``await world_version(tenant, world_id, version, scope)``, ``await world_history(tenant, world_id, scope)``,
   ``world_call(tenant, world_id, body)``, ``await world_events(tenant, world_id, *, scope, since, wait_s)``,
   ``await world_delete(tenant, world_id, body)``, ``await world_export(tenant, world_id, body)``, ``await
-  world_import(tenant, body)``, ``health()``. Each raises ``RenderRefusal`` (a ``CapacityRefusal`` or ``BusyRefusal`` with its retry time).
+  world_import(tenant, body)``, ``await world_diff(tenant, world_id, query)``, ``await world_perf_check(tenant, world_id, query)``, ``await world_branch(tenant, world_id,
+  body)``, ``await world_tag(tenant, world_id, body)``, ``await world_promote(tenant, world_id, body)``, ``await
+  world_merge(tenant, world_id, body)``, ``await world_wait(tenant, world_id, body)``, ``await
+  world_group_open(tenant, world_id, body)``, ``await world_group_get(tenant, world_id, group, query)``, ``await
+  world_group_members(tenant, world_id, group, body)``, ``await world_group_close(tenant, world_id, group, body)``,
+  ``health()``. Each raises ``RenderRefusal`` (a ``CapacityRefusal`` or ``BusyRefusal`` with its retry time).
 - ``VERBS``: the engine's own verbs, one row each (``verbs.Verb``); ``table()`` joins them with the render
   library's five (``library/routes.py``: search, collections, ls, get, resolve; any tenant key, unmetered).
   ``FACTS``: the constants a row's description quotes.
@@ -107,6 +112,17 @@ retry_after_s?}``; a route with no body below reads none, whatever is sent):
 | ``world_version`` | ``GET /render/worlds/{id}/versions/{n or head}?scope=`` | The whole version, each file with a read link for an hour: the download. |
 | ``world_delete`` | ``POST /render/worlds/{id}/delete`` | ``{scope?, if_version?, actor?}`` -> ``render.world_deleted.v1`` ``{world, deleted, head, versions, at, actor, already}``. |
 | ``world_export`` | ``POST /render/worlds/{id}/export`` | ``{scope?, versions?: all, head or {from, to}}`` -> ``{world, bundle, content, versions, files, bytes, url, expires_at}``. |
+| ``world_diff`` | ``GET /render/worlds/{id}/diff?scope=&version=&to_world=&to_version=&prefix=&hunks=`` | ``render.world_diff.v1`` ``{a, b, added, removed, changed, unchanged, cut}``, from the two records alone (``world.Worlds.diff``). |
+| ``world_perf_check`` | ``GET /render/worlds/{id}/perf?scope=&version=&timeline=`` | ``render.perf_check.v1`` ``{score, pass, lanes, failures, more}``, the cheap checks of one timeline (``perf.check``). |
+| ``world_branch`` | ``POST /render/worlds/{id}/branches`` | ``{scope?, version?, name, group?, actor?}`` -> the branch's version 0, carrying ``branch: {name, trunk, group?}``. |
+| ``world_tag`` | ``POST /render/worlds/{id}/tags`` | ``{scope?, version, name, checks?, actor?}`` -> ``render.world_tag.v1``; a tag never moves. |
+| ``world_promote`` | ``POST /render/worlds/{id}/promote`` | ``{scope?, branch, if_head, actor?}`` -> the base's next version, ``by: {promote}``. |
+| ``world_merge`` | ``POST /render/worlds/{id}/merge`` | ``{scope?, theirs: {world, version?}, if_head?, into?, actor?}`` -> ``render.world_merge.v1``: ``already``, ``merged`` or ``conflicted`` (a merge branch with ``conflicts/``). |
+| ``world_wait`` | ``POST /render/worlds/{id}/wait`` | ``{scope?, until, wait_s?}`` -> ``render.world_wait.v1`` ``{met, waited_s, head?, tag?, branches?}``: one held request, no session (``world.Worlds.wait``). |
+| ``world_group_open`` | ``POST /render/worlds/{id}/groups`` | ``{scope?, name, version?, parent?, target?, budget?, admission?, members?, actor?}`` -> ``render.group.v1`` with ``status``; one branch per member. |
+| ``world_group_get`` | ``GET /render/worlds/{id}/groups/{group}?scope=`` | ``render.group.v1`` with each member's state computed now. |
+| ``world_group_members`` | ``POST /render/worlds/{id}/groups/{group}/members`` | ``{scope?, add?, remove?, if_rev?, actor?}`` -> the next revision. |
+| ``world_group_close`` | ``POST /render/worlds/{id}/groups/{group}/close`` | ``{scope?, winner?, actor?}`` -> the closed revision with ``results`` and ``winner``. |
 | ``world_import`` | ``POST /render/worlds/import`` | ``{scope?, actor?, bundle: {url, bytes}}`` -> the new world's head, with ``imported: {bundle, source_world, versions, already}``. |
 | ``verb_list`` | ``GET /render/verbs`` | The manifest: ``{contract, verbs: [{name, method, path, query, input, output, description, grant, world}], facts}``, the same for every key (``VERBS.json``). |
 """
@@ -114,6 +130,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import time
 from typing import Any, Mapping, Sequence
 
 from dataclasses import replace as dc_replace
@@ -131,12 +148,18 @@ from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORI
                        RenderCall, RenderRefusal, RenderResult, SessionRecord, Tenant, WorldLoad, key_sha256,
                        request_sha256, sent_world, validate_call, validate_session_call, validate_session_open)
 from .verbs import Verb, add_verb_routes, arguments, build_verbs, manifest
+from . import measure_verbs
 from .world import KIND as WORLD_VERSION_SCHEMA
-from .world import StoreError, Worlds, unreadable, version_number
+from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, StoreError, Worlds, unreadable,
+                    version_number)
 from .protocol import output_blob, upload_scope
 
 #: A library input's link outlives the call's wall by this margin.
 LIBRARY_LINK_MARGIN_S = 600
+#: How long a group's ``admission`` read from the world store (``Worlds.admission``) answers a session open before it is
+#: read again, and the most worlds the cache keeps.
+ADMISSION_CACHE_S = 30.0
+ADMISSION_CACHE_MAX = 4096
 #: How long a staging link signed again for a world's copy lasts, and an export's read link.
 WORLD_LINK_S = 3600
 #: The HTTP status of each way a library ref is refused at acceptance.
@@ -150,7 +173,11 @@ class Engine:
                  library: Library | None = None, worlds: Worlds | None = None, host: Mapping[str, Any] | None = None,
                  unavailable: Mapping[str, str] | None = None) -> None:
         self.dispatcher, self.staging, self.mode, self.worlds = dispatcher, staging, mode, worlds
-        self.host, self.unavailable = (dict(host) if host is not None else None), dict(unavailable or {})
+        #: Each world's group admission as last read, ``(tenant, scope, world) -> (read at, answer)``
+        #: (``admission``); a monotonic clock, since it only ages entries.
+        self._admissions: dict[tuple[str, Any, str], tuple[float, Any]] = {}
+        # ``unavailable`` is kept as given: a hosted gateway's is read lazily from its image (``gce.ImageGate``)
+        self.host, self.unavailable = (dict(host) if host is not None else None), (unavailable if unavailable is not None else {})
         #: A local engine's staging says which links it issued (``local.LocalStaging.issued``), so the input and slot
         #: checks take them; the hosted staging's links are https links on its own host and it has none.
         self.issued = getattr(staging, "issued", None)
@@ -301,14 +328,37 @@ class Engine:
 
     # -- sessions ---------------------------------------------------------------------------------------------
 
-    def open_session(self, tenant: Tenant, body: Any, *, loaded: Any = None) -> SessionRecord:
+    def open_session(self, tenant: Tenant, body: Any, *, loaded: Any = None,
+                     admission: Mapping[str, Any] | None = None) -> SessionRecord:
+        """A session; ``admission`` is its world's group admission (``admission``), read off the loop by the route."""
         world, files = loaded or self._world(tenant, body, self.dispatcher.accepted_session, session=True)
         request = validate_session_open(body, self.offered, tenant, images=self.held_images, world=world,
                                         world_inputs=files, issued=self.issued)
         if isinstance(request, RenderRefusal):
             raise request
         self._own_links(tenant, request.inputs, request.scope)
-        return self.dispatcher.session(self.dispatcher.open_session(tenant, request))
+        return self.dispatcher.session(self.dispatcher.open_session(tenant, request, admission=admission))
+
+    async def admission(self, tenant: Tenant, body: Any) -> Mapping[str, Any] | None:
+        """The group admission of the world a session body opens on (``Worlds.admission``: ``{group, world, state,
+        per_minute, max_in_flight, priority, budget}``, None for a world in no group), read off the loop and kept
+        ``ADMISSION_CACHE_S`` per world, so a swarm's opens read the store once a world every 30 s. None for a body
+        that names no world or an engine that keeps none."""
+        raw = body.get("world") if isinstance(body, dict) else None
+        if self.worlds is None or not isinstance(raw, dict) or not isinstance(raw.get("id"), str):
+            return None
+        scope = body.get("scope")
+        key = (tenant.name, scope if isinstance(scope, str) else None, raw["id"])
+        now = time.monotonic()
+        cached = self._admissions.get(key)
+        if cached is not None and now - cached[0] < ADMISSION_CACHE_S:
+            return cached[1]
+        answer = await asyncio.get_running_loop().run_in_executor(
+            None, lambda: self.worlds.admission(tenant.name, key[1], key[2]))
+        if len(self._admissions) >= ADMISSION_CACHE_MAX:
+            self._admissions = {k: v for k, v in self._admissions.items() if now - v[0] < ADMISSION_CACHE_S}
+        self._admissions[key] = (now, answer)
+        return answer
 
     def session(self, tenant: Tenant, session_id: str, *, scope: Any) -> SessionRecord:
         return self._own_session(tenant, session_id, scope)
@@ -386,16 +436,154 @@ class Engine:
     async def world_change(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
         """The world's next version from file operations: ``{scope?, if_version?, actor?, write?, move?, delete?}``."""
         store = self._world_store()
-        if not isinstance(body, dict) or not set(body) <= {"scope", "if_version", "actor", "write", "move", "delete"}:
+        if not isinstance(body, dict) or not set(body) <= {"scope", "if_version", "actor", "write", "move", "delete",
+                                                           "lock", "unlock"}:
             raise RenderRefusal("BAD_REQUEST", "the body is {scope?, if_version?, actor?, write?: [{path, url, sha256, "
                                 "bytes}, {path, content_base64} or {path, content}], move?: [{from, to}], "
-                                "delete?: [path]}")
+                                "delete?: [path], lock?: [path], unlock?: [path]}")
         head = await store.change(tenant.name, body.get("scope"), world_id,
                                   write=body.get("write"), move=body.get("move"), delete=body.get("delete"),
-                                  if_version=body.get("if_version"),
+                                  if_version=body.get("if_version"), lock=body.get("lock"), unlock=body.get("unlock"),
                                   images=self.images, actor=body.get("actor"))
         self.dispatcher.note_world_head(tenant.name, body.get("scope"), world_id, head.get("files") or ())
         return head
+
+    async def world_diff(self, tenant: Tenant, world_id: str, query: Mapping[str, str]) -> dict[str, Any]:
+        """Two versions compared from their records (``world.Worlds.diff``): ``?version=`` (a) of this world against
+        ``?to_world=&to_version=`` (b; the same world and its head when absent), ``prefix``, and ``hunks=1`` for
+        line hunks of text files."""
+        if not set(query) <= {"scope", "version", "to_world", "to_version", "prefix", "hunks"}:
+            raise RenderRefusal("BAD_REQUEST", "compare by ?scope=&version=&to_world=&to_version=&prefix=&hunks=")
+        if query.get("hunks", "0") not in ("0", "1"):
+            raise RenderRefusal("BAD_REQUEST", "hunks is true or false")
+        return await self._world_store().diff(tenant.name, query.get("scope"), world_id, _version_arg(query.get("version")),
+                                              query.get("to_world"), _version_arg(query.get("to_version")),
+                                              prefix=query.get("prefix", ""), text=query.get("hunks") == "1")
+
+    async def world_perf_check(self, tenant: Tenant, world_id: str, query: Mapping[str, str]) -> dict[str, Any]:
+        """The cheap checks of one performance timeline (``world.Worlds.perf_check``): ``?timeline=&version=``."""
+        if not set(query) <= {"scope", "version", "timeline"}:
+            raise RenderRefusal("BAD_REQUEST", "check by ?scope=&version=&timeline=")
+        return await self._world_store().perf_check(tenant.name, query.get("scope"), world_id,
+                                                    _version_arg(query.get("version")), query.get("timeline"))
+
+    async def world_wait(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """Holds the request until the world's head, a tag or a set of branches reaches a state (``world.Worlds.wait``),
+        up to ``wait_s`` (at most ``WAIT_MAX_S``); no session or machine is held."""
+        body = self._body_of(body, {"scope", "until", "wait_s"}, "{scope?, until, wait_s?}")
+        wait_s = seconds_query(body.get("wait_s"))
+        return await self._world_store().wait(tenant.name, body.get("scope"), world_id, body.get("until"), wait_s)
+
+    async def world_group_open(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """A group of members, each on its own branch of this world (``world.Worlds.group_open``)."""
+        body = self._body_of(body, {"scope", "name", "version", "parent", "target", "budget", "admission", "members",
+                                    "actor"},
+                             "{scope?, name, version?, parent?, target?, budget?, admission?, members?, actor?}")
+        return await self._world_store().group_open(
+            tenant.name, body.get("scope"), world_id, body.get("name"), version=_version_arg(body.get("version")),
+            parent=body.get("parent"), target=body.get("target"), budget=body.get("budget"),
+            admission=body.get("admission"), members=body.get("members"), images=self.images, actor=body.get("actor"))
+
+    async def world_group_get(self, tenant: Tenant, world_id: str, group: str, query: Mapping[str, str]) -> dict[str, Any]:
+        """The group with each member's state (``world.Worlds.group_get``)."""
+        if not set(query) <= {"scope"}:
+            raise RenderRefusal("BAD_REQUEST", "read a group by ?scope=")
+        return await self._world_store().group_get(tenant.name, query.get("scope"), world_id, group)
+
+    async def world_group_members(self, tenant: Tenant, world_id: str, group: str, body: Any) -> dict[str, Any]:
+        """Members added (each a new branch) or removed (``world.Worlds.group_members``)."""
+        body = self._body_of(body, {"scope", "add", "remove", "if_rev", "actor"},
+                             "{scope?, add?, remove?, if_rev?, actor?}")
+        return await self._world_store().group_members(tenant.name, body.get("scope"), world_id, group,
+                                                       add=body.get("add"), remove=body.get("remove"),
+                                                       if_rev=body.get("if_rev"), images=self.images,
+                                                       actor=body.get("actor"))
+
+    async def world_group_close(self, tenant: Tenant, world_id: str, group: str, body: Any) -> dict[str, Any]:
+        """The group closed with each member's result head and the winner (``world.Worlds.group_close``)."""
+        body = self._body_of(body, {"scope", "winner", "actor"}, "{scope?, winner?, actor?}")
+        return await self._world_store().group_close(tenant.name, body.get("scope"), world_id, group,
+                                                     winner=body.get("winner"), actor=body.get("actor"))
+
+    async def world_render_diff(self, tenant: Tenant, world_id: str, body: Any) -> RenderResult:
+        """One ``measure.visual`` call between two versions' renders (``measure_verbs.render_diff_request``): the
+        reference is ``version`` of this world, the candidate ``to_world`` and ``to_version`` (this world's head when
+        absent). Both versions are read now, off the loop; a resend under the key names the same sides, so it answers
+        the same call."""
+        store = self._world_store()
+        side_a, side_b = measure_verbs.diff_sides(world_id, body)
+        scope = body.get("scope")
+
+        def read() -> tuple[dict[str, Any], WorldLoad, tuple[Input, ...]]:
+            reference = store.record(tenant.name, scope, side_a["id"], side_a["version"])
+            candidate = store.record(tenant.name, scope, side_b["id"], side_b["version"])
+            return measure_verbs.render_diff_request(world_id, body, reference, candidate)
+        call, world, files = await asyncio.get_running_loop().run_in_executor(None, read)
+        return self.submit(tenant, call, loaded=(world, files))
+
+    async def world_compare(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """``render.compare.v1``: candidate versions ranked by their ``measure.*`` reports against a declared rubric
+        (``measure_verbs.compare``), read from storage with no machine. The rubric is ``verifiers`` inline or ``env``,
+        a ``render.env.v1`` file of this world; each candidate names its version (of this world, or ``world``) and the
+        path of each verifier's ``metrics.json`` in it."""
+        store = self._world_store()
+        verifiers, env, candidates = measure_verbs.compare_request(body)
+        scope = body.get("scope")
+        if env is not None:
+            path = env["path"]
+            raw = (await store.read_files(tenant.name, scope, world_id, _version_arg(env.get("version")), [path]))[path]
+            doc = measure_verbs.json_of(raw, path)
+            verifiers = doc.get("verifiers") if isinstance(doc, dict) and doc.get("schema") == "render.env.v1" else None
+            if problems := measure_verbs.rubric_problems(verifiers):
+                raise RenderRefusal("BAD_REQUEST", f"{path} is not a render.env.v1 rubric: {problems[0]}")
+        rows = []
+        for cand in candidates:
+            where, version = cand.get("world", world_id), _version_arg(cand.get("version"))
+            paths = sorted(set(cand["reports"].values()))
+            read = await store.read_files(tenant.name, scope, where, version, paths)
+            reports = {vid: measure_verbs.json_of(read[p], p, quiet=True) for vid, p in cand["reports"].items()}
+            rows.append({**cand, "world": where, "reports": reports})
+        return {**measure_verbs.compare(verifiers, rows), "world": world_id}
+
+    @staticmethod
+    def _body_of(body: Any, keys: set[str], shape: str) -> dict[str, Any]:
+        if not isinstance(body, dict) or not set(body) <= keys:
+            raise RenderRefusal("BAD_REQUEST", f"the body is {shape}")
+        return body
+
+    async def world_branch(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """A named branch of the world (``world.Worlds.branch``)."""
+        body = self._body_of(body, {"scope", "version", "name", "group", "actor"},
+                             "{scope?, version?, name, group?, actor?}")
+        return await self._world_store().branch(tenant.name, body.get("scope"), world_id,
+                                                _version_arg(body.get("version")), body.get("name"),
+                                                group=body.get("group"), images=self.images, actor=body.get("actor"))
+
+    async def world_tag(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """An immutable name for one version (``world.Worlds.tag``)."""
+        body = self._body_of(body, {"scope", "version", "name", "checks", "actor"},
+                             "{scope?, version, name, checks?, actor?}")
+        return await self._world_store().tag(tenant.name, body.get("scope"), world_id, body.get("version"),
+                                             body.get("name"), checks=body.get("checks"), actor=body.get("actor"))
+
+    async def world_promote(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """A branch's head as the world's next version (``world.Worlds.promote``)."""
+        body = self._body_of(body, {"scope", "branch", "if_head", "actor"}, "{scope?, branch, if_head, actor?}")
+        head = await self._world_store().promote(tenant.name, body.get("scope"), world_id, body.get("branch"),
+                                                 body.get("if_head"), images=self.images, actor=body.get("actor"))
+        self.dispatcher.note_world_head(tenant.name, body.get("scope"), world_id, head.get("files") or ())
+        return head
+
+    async def world_merge(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """Another version merged into the world's head at file level (``world.Worlds.merge``)."""
+        body = self._body_of(body, {"scope", "theirs", "if_head", "into", "actor"},
+                             "{scope?, theirs: {world, version?}, if_head?, into?, actor?}")
+        answer = await self._world_store().merge(tenant.name, body.get("scope"), world_id, body.get("theirs"),
+                                                 if_head=body.get("if_head"), into=body.get("into"),
+                                                 images=self.images, actor=body.get("actor"))
+        if answer["version"] is not None:
+            self.dispatcher.note_world_head(tenant.name, body.get("scope"), world_id, answer["version"]["files"])
+        return answer
 
     async def world_files(self, tenant: Tenant, world_id: str, *, scope: Any, version: Any,
                           prefix: Any = "") -> dict[str, Any]:
@@ -555,7 +743,8 @@ def seconds_query(value: Any) -> float:
 
 #: The engine constants a verb's description quotes as ``{NAME}``; the manifest lists them under ``facts``.
 FACTS = {"MAX_ITEMS": MAX_ITEMS, "WORLD_MAX_FILES": WORLD_MAX_FILES, "LIBRARY_REF_MAX": LIBRARY_REF_MAX,
-         "WAIT_MAX_S": WAIT_MAX_S}
+         "COMPARE_MAX": measure_verbs.COMPARE_MAX, "WAIT_MAX_S": WAIT_MAX_S, "GROUP_ADD_MAX": GROUP_ADD_MAX, "GROUP_MEMBERS_MAX": GROUP_MEMBERS_MAX,
+         "GROUP_LEVELS_MAX": GROUP_LEVELS_MAX}
 
 _STR, _INT, _NUM, _BOOL, _OBJ = ({"type": "string"}, {"type": "integer"}, {"type": "number"}, {"type": "boolean"},
                                  {"type": "object"})
@@ -620,7 +809,8 @@ async def _tag_cancel(host: Any, tenant: Tenant, path: dict, query: dict, body: 
 
 
 async def _session_open(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
-    return host.open_session(tenant, body, loaded=await host.load(tenant, body, session=True)).to_json()
+    loaded = await host.load(tenant, body, session=True)
+    return host.open_session(tenant, body, loaded=loaded, admission=await host.admission(tenant, body)).to_json()
 
 
 async def _session_list(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
@@ -691,6 +881,59 @@ async def _world_import(host: Any, tenant: Tenant, path: dict, query: dict, body
     return await host.world_import(tenant, body)
 
 
+async def _world_diff(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_diff(tenant, path["world_id"], query)
+
+
+async def _world_perf_check(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_perf_check(tenant, path["world_id"], query)
+
+
+async def _world_wait(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_wait(tenant, path["world_id"], body)
+
+
+async def _world_group_open(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_group_open(tenant, path["world_id"], body)
+
+
+async def _world_group_get(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_group_get(tenant, path["world_id"], path["group"], query)
+
+
+async def _world_group_members(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_group_members(tenant, path["world_id"], path["group"], body)
+
+
+async def _world_group_close(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_group_close(tenant, path["world_id"], path["group"], body)
+
+
+async def _world_render_diff(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    result = await host.world_render_diff(tenant, path["world_id"], body)
+    return (await host.view(tenant, result.call_id, scope=body.get("scope"))).to_json()
+
+
+async def _world_compare(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_compare(tenant, path["world_id"], body)
+
+
+async def _world_branch(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_branch(tenant, path["world_id"], body)
+
+
+async def _world_tag(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_tag(tenant, path["world_id"], body)
+
+
+async def _world_promote(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_promote(tenant, path["world_id"], body)
+
+
+async def _world_merge(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_merge(tenant, path["world_id"], body)
+
+
 async def _world_call(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
     result = host.world_call(tenant, path["world_id"], body)
     return (await host.view(tenant, result.call_id, scope=body.get("scope"))).to_json()
@@ -719,7 +962,8 @@ VERBS = (
     Verb("call_start", "POST", "/render/calls",
          arguments(("schema", "op", "op_version", "idempotency_key"), schema={"const": CALL_SCHEMA}, op=_STR,
                    op_version=_INT, idempotency_key=_KEY, inputs=_INPUTS, params=_OBJ, members=_OBJ,
-                   outputs={"type": "array"}, limits={"type": "object", "properties": {"wall_s": _INT, "hold_s": _INT}},
+                   outputs={"type": "array"},
+                   limits={"type": "object", "properties": {"wall_s": _INT, "hold_s": _INT, "deadline_s": _INT}},
                    priority=_PRIORITY, image_id=_STR, tag=_TAG, items={"type": "array", "items": _OBJ}, scope=_SCOPE,
                    world={"type": "object", "properties": {"id": _STR, "version": _INT}, "required": ["id"]}),
          RESULT_SCHEMA,
@@ -729,7 +973,9 @@ VERBS = (
          "version's files as inputs under their paths, read in scope; no version means the head. items holds up to "
          "{MAX_ITEMS} variants of params, answered in one record. The same idempotency_key with the same body "
          "answers the same call; with another body it is refused IDEMPOTENCY_CONFLICT. A refusal that carries "
-         "retry_after_s started nothing: send the same body again after that many seconds.",
+         "retry_after_s started nothing: send the same body again after that many seconds. A queued call's waiting "
+         "says expected_wait_s; limits.deadline_s (1 to 3600) refuses it at once RENDER_DEADLINE_UNREACHABLE when "
+         "that wait is longer, and fails it RENDER_DEADLINE_PASSED if it is still waiting then.",
          "compute", call=_call_start),
     Verb("call_list", "GET", "/render/calls", arguments(("tag",), tag=_TAG, open=_BOOL, scope=_SCOPE),
          "render.call_list.v1",
@@ -831,12 +1077,17 @@ VERBS = (
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, if_version=_INT, actor=_ACTOR, write=_WORLD_FILES,
                    move={"type": "array", "items": {"type": "object", "properties": {"from": _STR, "to": _STR},
                                                     "required": ["from", "to"]}},
-                   delete={"type": "array", "items": _STR}),
+                   delete={"type": "array", "items": _STR}, lock={"type": "array", "items": _STR},
+                   unlock={"type": "array", "items": _STR}),
          WORLD_VERSION_SCHEMA,
          "Makes the world's next version from file operations and answers its record: write (files as in "
          "world_create), move ([{from, to}]) and delete ([path]). A version lists at most {WORLD_MAX_FILES} files. "
          "With if_version the change is refused WORLD_MOVED when a path it names changed after that version, and "
-         "otherwise lands on the head, keeping the other changes; without it the change lands on whatever the head is.",
+         "otherwise lands on the head, keeping the other changes; without it the change lands on whatever the head is. "
+         "A path owners.json marks shared (and owners.json and world.types.json themselves) needs if_version "
+         "(WORLD_IF_VERSION_REQUIRED). On a named branch a path owners.json gives another branch is PATH_NOT_OWNED: "
+         "write the request to inbox/ instead. lock takes paths for 30 minutes in actor's name and unlock releases "
+         "them; another actor's live lock is WORLD_PATH_LOCKED.",
          "write", world=True, call=_world_change),
     Verb("world_call", "POST", "/render/worlds/{world_id}/calls",
          arguments(("world_id", "schema", "op", "op_version", "idempotency_key"), world_id=_STR, scope=_SCOPE,
@@ -892,6 +1143,171 @@ VERBS = (
          "naming its origin, and every file is checked against its hash when a call loads it. The same bundle "
          "imported again in this scope answers the same world, already: true.",
          "write", world=True, call=_world_import),
+    Verb("world_diff", "GET", "/render/worlds/{world_id}/diff",
+         arguments(("world_id",), world_id=_STR, scope=_SCOPE, version=_VERSION, to_world=_STR, to_version=_VERSION,
+                   prefix=_STR, hunks=_BOOL),
+         "render.world_diff.v1",
+         "Compares two versions from storage alone, in milliseconds: version of this world (a) against to_version "
+         "of to_world (b; this world and its head when absent). Answers {a, b, added, removed, changed, unchanged, "
+         "cut}: added and removed list {path, sha256, bytes}; changed lists {path, a, b, type, derived} and, with "
+         "hunks: true, unified line hunks for each text file up to 256 KiB on both sides. A branch or fork "
+         "compares with its source the same way. A file world.types.json types as curves, cue, panels, timeline, "
+         "midi_region or json lists its changed units instead (channel and frame, note, panel or clip field).",
+         "read", world=True, call=_world_diff),
+    Verb("world_perf_check", "GET", "/render/worlds/{world_id}/perf",
+         arguments(("world_id", "timeline"), world_id=_STR, scope=_SCOPE, version=_VERSION, timeline=_STR),
+         "render.perf_check.v1",
+         "Checks one performance timeline (studio.timeline.v1: the shot's frame clock, with lanes of face, body, "
+         "voice, cue and camera clips) in milliseconds, from storage, with no machine. Answers {score, pass, lanes, "
+         "failures, more}: schema (files held, derived layers built from the current source), sync (a clip's sync "
+         "target within tolerance.sync_frames), gaps_overlaps (exclusive lanes never overlap, camera lanes cover "
+         "every frame), curves (ARKit-52 face channels within 0 to 1, body within limits, keys inside their clip) "
+         "and line_length (a voice clip matches its WAV within tolerance.line_frames). Each failure names its lane, "
+         "code and clip; a check that could not measure fails. Run it before world_promote and after a merge.",
+         "read", world=True, call=_world_perf_check),
+    Verb("world_branch", "POST", "/render/worlds/{world_id}/branches",
+         arguments(("world_id", "name"), world_id=_STR, scope=_SCOPE, version=_VERSION, name=_TAG, group=_TAG,
+                   actor=_ACTOR),
+         WORLD_VERSION_SCHEMA,
+         "Makes a named branch of the world at version (head when absent): a new world whose version 0 lists that "
+         "version's files and copies no bytes; every version of it carries branch: {name, trunk, group}. The name is "
+         "the branch's owner name in owners.json and is taken once per world (WORLD_BRANCH_EXISTS names the branch "
+         "it went to). Work on the branch with world_change by its own world id, then world_merge or world_promote.",
+         "write", world=True, call=_world_branch),
+    Verb("world_tag", "POST", "/render/worlds/{world_id}/tags",
+         arguments(("world_id", "version", "name"), world_id=_STR, scope=_SCOPE, version=_INT, name=_TAG,
+                   checks={"type": "array", "items": {"type": "object", "properties": {
+                       "id": _STR, "status": {"type": "string", "enum": ["pass", "fail", "not_measured"]},
+                       "report_sha256": _STR}, "required": ["id", "status"]}},
+                   actor=_ACTOR),
+         "render.world_tag.v1",
+         "Names one version of the world for good, with the checks that passed before it: a target children rebase "
+         "onto. A tag never moves: the same name on another version is WORLD_TAG_EXISTS, and on the same version it "
+         "answers the first tag, already: true. world_history lists the tags.",
+         "write", world=True, call=_world_tag),
+    Verb("world_promote", "POST", "/render/worlds/{world_id}/promote",
+         arguments(("world_id", "branch", "if_head"), world_id=_STR, scope=_SCOPE, branch=_STR, if_head=_INT,
+                   actor=_ACTOR),
+         WORLD_VERSION_SCHEMA,
+         "Lands a branch (its world id) as this world's next version, its files exactly the branch head's, by: "
+         "{promote}. if_head is this world's head as you read it: if the head moved, WORLD_MOVED with head, and of "
+         "two promotes on one head only one lands. A branch that does not hold that head is WORLD_MOVED with merge: "
+         "true (world_merge this world into the branch first); one that still holds conflicts/ is MERGE_CONFLICTED.",
+         "write", world=True, call=_world_promote),
+    Verb("world_merge", "POST", "/render/worlds/{world_id}/merge",
+         arguments(("world_id", "theirs"), world_id=_STR, scope=_SCOPE,
+                   theirs={"type": "object", "properties": {"world": _STR, "version": _INT}, "required": ["world"]},
+                   if_head=_INT, into=_TAG, actor=_ACTOR),
+         "render.world_merge.v1",
+         "Merges theirs ({world, version?}, head when absent) into this world's head, file by file against their "
+         "nearest common version: a change on one side is taken, text changed on both sides is merged by lines, and "
+         ".blend files, bakes, images, video, audio and world.types.json's derived paths are never merged. Answers "
+         "state already (nothing to do), merged (the next version, with two parents) or conflicted: a merge branch "
+         "(into, or merge-<world>-<version>) holding everything that merged, conflict markers in text, and one "
+         "conflicts/<n>.json per conflict {path, type, base, ours, theirs, keys, rule, suggestion, choices}. A derived "
+         "path whose sources changed is left out, to be rebuilt. Settle each with the render-box-merge skill, delete "
+         "the conflicts/ files, then world_promote the merge branch.",
+         "write", world=True, call=_world_merge),
+    Verb("world_wait", "POST", "/render/worlds/{world_id}/wait",
+         arguments(("world_id", "until"), world_id=_STR, scope=_SCOPE,
+                   until={"type": "object", "description": "Exactly one of {head_above: version}, {tag: name} or "
+                          "{branches: {worlds: [world id] or group: name, state: changed, settled or deleted, need: "
+                          "all or any}}."},
+                   wait_s={"type": "number", "description": "0 to 180 seconds to hold; absent is 180."}),
+         "render.world_wait.v1",
+         "Holds one request until the world's head passes a version, a tag appears, or a set of branches (named, or a "
+         "group's live members) reaches a state: changed (past version 0), settled (verdict.json at the branch root) "
+         "or deleted, for all of them or any. Answers {met, waited_s, head?, tag?, branches?: [{world, state, head}]} "
+         "as soon as the condition holds, or met: false when wait_s runs out. It holds no session and no machine, "
+         "so a coordinator waits on many branches with one request instead of polling each.",
+         "read", world=True, call=_world_wait),
+    Verb("world_group_open", "POST", "/render/worlds/{world_id}/groups",
+         arguments(("world_id", "name"), world_id=_STR, scope=_SCOPE, name=_TAG, version=_VERSION,
+                   parent={"type": "object", "properties": {"world": _STR, "name": _TAG},
+                           "description": "{world, name} of the open group this one nests under."},
+                   target=_STR,
+                   budget={"type": "object", "properties": {"machine_s": {"type": "number"},
+                                                            "credits": {"type": "number"}}},
+                   admission={"type": "object", "properties": {
+                       "per_minute": _INT, "max_in_flight": _INT,
+                       "priority": _PRIORITY}},
+                   members={"type": "array", "items": {"type": "object", "properties": {
+                       "name": _TAG, "brief": _STR, "env": _STR,
+                       "budget": {"type": "object", "properties": {"machine_s": {"type": "number"},
+                                                                   "credits": {"type": "number"}}}},
+                       "required": ["name"]}},
+                   actor=_ACTOR),
+         "render.group.v1",
+         "Opens a group of members on this world at version (head when absent): one record, groups/<name>, and one "
+         "branch per member (<group>.<member>, forked with no bytes copied). A member is {name, brief, budget, env}. "
+         "parent nests the group under an open group, at most {GROUP_LEVELS_MAX} levels; target is the world its "
+         "results land in (this world when absent). budget and admission ({per_minute, max_in_flight, priority}: how "
+         "fast the engine admits the members' sessions onto machines) are declared here and read by the engine. At "
+         "most {GROUP_ADD_MAX} members a call, {GROUP_MEMBERS_MAX} in all. Follow the members with world_wait.",
+         "write", world=True, call=_world_group_open),
+    Verb("world_group_get", "GET", "/render/worlds/{world_id}/groups/{group}",
+         arguments(("world_id", "group"), world_id=_STR, group=_TAG, scope=_SCOPE),
+         "render.group.v1",
+         "The group's current revision with status: each member's state read from its branch now (open, changed, "
+         "settled when its head holds verdict.json, removed or deleted), its head and verdict hash, and the count per "
+         "state.",
+         "read", world=True, call=_world_group_get),
+    Verb("world_group_members", "POST", "/render/worlds/{world_id}/groups/{group}/members",
+         arguments(("world_id", "group"), world_id=_STR, group=_TAG, scope=_SCOPE,
+                   add={"type": "array", "items": {"type": "object", "properties": {
+                       "name": _TAG, "brief": _STR, "env": _STR, "budget": {"type": "object"}},
+                       "required": ["name"]}},
+                   remove={"type": "array", "items": _TAG}, if_rev=_INT, actor=_ACTOR),
+         "render.group.v1",
+         "Adds members (each a new branch from the group's base) or removes them (marked removed; the branch stays "
+         "until world_delete). if_rev is the revision you read: GROUP_MOVED when another change landed first. A "
+         "closed group is GROUP_CLOSED.",
+         "write", world=True, call=_world_group_members),
+    Verb("world_group_close", "POST", "/render/worlds/{world_id}/groups/{group}/close",
+         arguments(("world_id", "group"), world_id=_STR, group=_TAG, scope=_SCOPE, winner=_TAG, actor=_ACTOR),
+         "render.group.v1",
+         "Closes the group: results records each member's branch head as it stands and winner names one member. The "
+         "versions it names are kept by the retention policy. Branches stay until world_delete; land the winner with "
+         "world_promote.",
+         "write", world=True, call=_world_group_close),
+    Verb("world_render_diff", "POST", "/render/worlds/{world_id}/render_diff",
+         arguments(("world_id", "frames", "idempotency_key"), world_id=_STR, scope=_SCOPE, version=_VERSION,
+                   to_world=_STR, to_version=_VERSION, frames={"type": "array", "items": _STR},
+                   to_frames={"type": "array", "items": _STR}, noise={"type": "array", "items": _STR},
+                   ids={"type": "array", "items": _STR}, edited={"type": "array", "items": _STR},
+                   lanes={"type": "array", "items": _STR}, expect={"type": "string", "enum": ["same", "changed"]},
+                   idempotency_key=_KEY, priority=_PRIORITY, tag=_TAG, width=_INT, height=_INT, fps=_NUM,
+                   pixel_threshold=_INT, noise_margin=_NUM, max_changed=_NUM, min_changed=_NUM,
+                   max_unexplained_px=_INT, min_ssim=_NUM, min_psnr=_NUM, max_l2=_NUM, max_delta_e=_NUM,
+                   max_flip=_NUM),
+         RESULT_SCHEMA,
+         "Compares two versions' renders with one measure.visual call and answers its record; follow it with "
+         "call_wait, and read out/metrics.json and out/heatmap.png. The reference is version of this world, the "
+         "candidate to_world and to_version (this world's head when absent). frames lists the render files in frame "
+         "order (one video or its pictures), the same paths in both unless to_frames names the candidate's. Render "
+         "both versions the same way first: the same op, camera, seed and machine. noise lists a second render of the "
+         "reference version (the noise floor) and ids its object-ID pass, with edited the colours of the objects the "
+         "change names: a changed pixel anywhere else is unexplained. expect same is the null test; expect changed "
+         "wants the change to show. The other keys are measure.visual's params.",
+         "compute", world=True, call=_world_render_diff),
+    Verb("world_compare", "POST", "/render/worlds/{world_id}/compare",
+         arguments(("world_id", "candidates"), world_id=_STR, scope=_SCOPE,
+                   verifiers={"type": "array", "items": _OBJ},
+                   env={"type": "object", "properties": {"version": _VERSION, "path": _STR}, "required": ["path"]},
+                   candidates={"type": "array", "items": {
+                       "type": "object", "properties": {"name": _STR, "world": _STR, "version": _VERSION,
+                                                        "reports": _OBJ, "spend_s": _NUM},
+                       "required": ["name", "reports"]}}),
+         "render.compare.v1",
+         "Ranks up to {COMPARE_MAX} candidate versions by their measure reports, from storage, with no machine. The "
+         "rubric is verifiers ([{id, op, weight, blocker}], as render.env.v1 declares them) or env, the path of a "
+         "render.env.v1 file of this world. Each candidate names its version (of this world, or world) and reports: "
+         "{verifier id: the path of that measure's metrics.json in the version}. A candidate whose blocker verifier "
+         "failed or has no valid report ranks below every one without; then the weighted total, then lower spend_s, "
+         "then the earlier candidate. A report whose score its own checks deny counts as unmeasured. Answers each "
+         "candidate's per-verifier scores, why one is unmeasured, its rank, and pairs: [better, worse] decided "
+         "verifier by verifier.",
+         "read", world=True, call=_world_compare),
     Verb("verb_list", "GET", "/render/verbs", arguments(), "render.verbs.v1",
          "This list: every verb of the engine with its route, its arguments, the name of its answer and the grant a "
          "key needs, and the engine constants the descriptions quote. It is the same for every key and names no op; "
@@ -906,7 +1322,10 @@ INSTRUCTIONS = (
     "gives a signed upload link for each file the engine does not hold yet; call_start runs one op on linked inputs "
     "or on a world version, and call_wait follows it (wait again while it is queued or running). A world is a set "
     "of versioned files kept for this key. The world verbs create one, change it, read its files and history, fork "
-    "from any version, call an op on it, read its events, delete it, and export or import it as a bundle. A "
+    "from any version, call an op on it, read its events, delete it, and export or import it as a bundle; "
+    "world_branch, world_diff, world_merge, world_promote and world_tag let many agents work on branches and join "
+    "them; world_perf_check checks a performance timeline in milliseconds; world_group_open puts many members on "
+    "branches of one world, and world_wait holds one request until a head, a tag or those branches reach a state. A "
     "session holds one warm machine for many quick calls on one scene. Its held time is metered until it is "
     "closed or reaches its idle or time limit, so close it when done. ops_list and /health report the machine "
     "size and the limits that apply. docs_list and docs_get are the engine's skills, documents and worked "

@@ -1,0 +1,13 @@
+# gkjohnson/three-mesh-bvh
+
+Source repository · `repo:gkjohnson/three-mesh-bvh`
+
+A BVH implementation to speed up raycasting and enable spatial queries against three.js meshes.
+
+- Source: https://github.com/gkjohnson/three-mesh-bvh
+- Pinned at: 0283e806c85a3fc9ad4ddc5a1a7a81ea5e6b4d4a
+- Licence: MIT
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)

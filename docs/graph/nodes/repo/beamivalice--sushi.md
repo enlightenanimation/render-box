@@ -1,0 +1,14 @@
+# sushi
+
+Source repository · `repo:beamivalice/sushi`
+
+Apple Silicon local LLM runtime with quantised model packs; validates packs by KL divergence and a tool-use eval bench, and persists an SSD prefix cache across long agent sessions.
+
+- Source: https://github.com/beamivalice/sushi
+- Pinned at: 9f3e41001f3534caf15171c711d53ff6f7199c2c
+- Licence: unknown
+- Also called: mac local llm, sushi llm
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

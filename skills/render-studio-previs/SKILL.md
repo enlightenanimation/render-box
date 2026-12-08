@@ -12,7 +12,7 @@ Previs turns a locked board and shot card into a measured 3D layout: where each 
 sees it, how the camera moves frame by frame. Its frames are never the film; its **numbers** are. `camera.json`, the
 depth grids and the clay frames become the anchors' source, the matte painter's guide lines and the reference clip
 that route B follows. Read `render-box-blender` for the Blender calls and `render-studio-frames-are-film` for the
-owner rule.
+owner rule. The `previs.render` op takes a scene text (lenses, marks, `human.build` figures, a physics trace), renders clay or lit Cycles frames (EEVEE only on a GPU machine) and scores framing, the 180-degree line, eyelines, exposure and shutter blur in its `metrics.json`; `render ops` has its guidance.
 
 **Owner rule: frames are film, not slides.** No cards, panels, bullet lists, captions-as-content or web-page chrome
 on a frame, and no text labels in previs either. A proxy's facing is shown by a geometry arrow, never a word. Picture

@@ -1,0 +1,20 @@
+# google-colab-cli
+
+Source repository · `repo:googlecolab/google-colab-cli`
+
+Official CLI to create Colab CPU/GPU/TPU sessions, run code, sync files and script setups from a terminal or agent.
+
+- Source: https://github.com/googlecolab/google-colab-cli
+- Pinned at: c30761d67321e82a1d3024c9e83fcfa6944029f5
+- Licence: unknown
+- Also called: colab cli
+
+## Links
+
+- part of [Google Colab](../project/google-colab.md) (`project:google-colab`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Google Colab](../project/google-colab.md) (`project:google-colab`) part of this
+- [Google Colab CLI](../tool/google-colab-cli.md) (`tool:google-colab-cli`) duplicate of this

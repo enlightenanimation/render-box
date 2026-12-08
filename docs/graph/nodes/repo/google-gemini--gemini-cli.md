@@ -1,0 +1,18 @@
+# gemini-cli
+
+Source repository · `repo:google-gemini/gemini-cli`
+
+Google's open terminal agent for Gemini models.
+
+- Source: https://github.com/google-gemini/gemini-cli
+- Pinned at: 47337ee168e88a99efc7a3f88fefcb539156d9e6
+- Licence: Apache-2.0
+- Also called: gemini cli
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Jules extension for Gemini CLI](gemini-cli-extensions--jules.md) (`repo:gemini-cli-extensions/jules`) part of this

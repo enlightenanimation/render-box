@@ -1,0 +1,14 @@
+# cobalt
+
+Source repository · `repo:imputnet/cobalt`
+
+Downloader for public videos from YouTube, TikTok, X, Instagram and others.
+
+- Source: https://github.com/imputnet/cobalt
+- Pinned at: a636575b09de1fc55d9b8cd98cac88f5f2f16b42
+- Licence: AGPL-3.0
+- Also called: cobalt downloader
+
+## Links
+
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)

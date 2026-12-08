@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+import functools
+import hashlib
 import importlib
 import json
 import re
@@ -35,12 +37,11 @@ from typing import Any
 
 SCHEMA = "render.index.v1"
 HERE = Path(__file__).resolve().parent
-#: Engine-relative folders and files the public repository keeps at its top rather than under ``render/``.
-TOP_FOLDERS = ("docs", "skills", "examples")
-TOP_FILES = ("README.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "SECURITY.md", "CODE_OF_CONDUCT.md")
 #: Folder and file names that are local leftovers, never part of the tree the index describes.
 SKIP_NAMES = ("__pycache__", ".DS_Store")
 INDEX_DIR = "docs/index"
+#: The knowledge graph ``build_graph.py`` writes: ``graph.json`` and a page per node, listed by the graph itself.
+GRAPH_DIR = "docs/graph"
 #: Words shaped like a check id (two capitals and two digits) that are not one: ``RT60`` is a reverb time.
 NOT_CHECK_IDS = frozenset({"RT60"})
 OUTPUTS = ("index.json", "llms.txt")
@@ -80,6 +81,9 @@ EXAMPLE_SUMMARIES: Mapping[str, str] = {
                           "York station at 1:09 in the morning, each wanting something before the last train goes; it shows "
                           "24 shots and three plot lines that cross, all on one train schedule, made by Render Box calls its "
                           "README lists.",
+    "cinematic-short": "A 10 s template, not yet a film: two people at a night bus shelter and two lines, planned as eight "
+                       "stages that a coordinator runs as a world group (figures, voice, faces, motion, previs, board, "
+                       "sound, mix); its plan.py checks the plan against the engine and prices it in machine time.",
     "courtyard-portal": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall "
                         "opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
     "hover-rally": "A 26 s photoreal film: two toy hovercraft race up a dune at sundown, and the old one's fan dies "
@@ -117,6 +121,28 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "Steady noise, hum and room tone."),
     ("time the mouth shapes of a drawn or 3D character", (), "render-box-speech", "CPU, amd64 only", True,
      "Rhubarb's mouth cues. No finished film uses them yet."),
+    ("animate a 3D face from a line (ARKit curves)", (), "render-studio-animation", "CPU, GPU", False,
+     "face.from_audio, NVIDIA Audio2Face-3D v3.0, hosted service only: 52 ARKit skin curves, tongue, jaw and eyes at 60 fps. The same steps "
+     "on a G4, 8 Dec 2026: a 10 s line's network in 0.19 s on the GPU and 2.4 to 4 s on CPU, its solve 1 s. Not yet run "
+     "as an operation on a live engine; no film uses it yet."),
+    ("build an open 3D person with an ARKit face", (), "render-box-speech", "CPU", False,
+     "human.build: MPFB2 and the MakeHuman CC0 assets in Blender, from a small cast file; a .blend, a GLB and its facts. "
+     "Waits for the image that carries MPFB2; not yet run."),
+    ("put mocap or a library walk on a 3D figure", (), "render-studio-animation", "CPU", False,
+     "motion.retarget: a BVH, FBX or glTF source, or motion.match's strips, onto a human.build figure in Blender, with "
+     "foot locking, jitter, drift and joint-limit cleanup each scored before and after. Not yet run on a live engine."),
+    ("walk a figure along a path from words", (), "render-studio-animation", "CPU", False,
+     "motion.match: clips from the open motion library (CC0 and CMU mocap) picked by intent and speed, joined along "
+     "the path, with how far it ends from each point. Waits for the image that carries the library; not yet run."),
+    ("capture a filmed person's body and face motion", (), "render-studio-animation", "CPU", False,
+     "video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget "
+     "and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine."),
+    ("animate a 2D cut-out puppet from curves, mocap or a voice", (), "render-studio-animation", "CPU", False,
+     "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that "
+     "swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine."),
+    ("check a rendered face moves with its line", (), "render-box-speech", "CPU", False,
+     "face.readback: MediaPipe's Face Landmarker reads the render back and reports the mouth's lag behind the sound. "
+     "Not yet run on a live engine."),
     ("make a filmed face say a new line (lip sync)", ("video.lip_sync",), "render-box-identity", "GPU", True,
      "Hosted service, 1 Dec 2026: 81 frames of 720p in 65 s; before the encode nothing outside the lower face changed, and the mouth "
      "followed the line at 0.62 (-0.03 before), one frame early, on an invented face that was lit and front on. On a dark "
@@ -127,6 +153,11 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in "
      "92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from "
      "run to run. Not listened to by a person yet."),
+    ("direct a line word by word and check it back", (), "render-studio-voice", "CPU, GPU", False,
+     "audio.direct speaks each phrase, then stretches, shifts and lifts each word to its direction; only pauses, pace and "
+     "the spoken direction are real controls, and pitch, energy and stress are applied afterwards. audio.line_check, "
+     "audio.dialogue_time, audio.voice_consistency and audio.adr read the result back (word error rate, word timing, "
+     "turn gaps, same voice, a replaced line's fit). Waits for the image that carries them; not yet run."),
     ("relight filmed footage", ("video.relight",), "render-studio-lighting", "CPU", True,
      "Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast "
      "shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own "
@@ -226,11 +257,18 @@ class Tree:
         self.engine = base if source else base / "render"
         self.tracked = tracked
 
+    @functools.cached_property
+    def top(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """The folders and files the public repository keeps at its top (``guides.TOP_FOLDERS``, ``TOP_FILES``)."""
+        guides = load_engine_module(self, "guides")
+        return guides.TOP_FOLDERS, guides.TOP_FILES
+
     def file(self, rel: str) -> Path:
         """The file at engine-relative ``rel``."""
-        if self.source or rel.split("/", 1)[0] in TOP_FOLDERS or rel in TOP_FILES:
+        if self.source:
             return self.base / rel
-        return self.engine / rel
+        folders, files = self.top
+        return self.base / rel if rel.split("/", 1)[0] in folders or rel in files else self.engine / rel
 
     def read(self, rel: str) -> str:
         """The text at ``rel``, or an empty string for a file that is not UTF-8 text."""
@@ -494,7 +532,7 @@ def docs_section(tree: Tree) -> list[dict[str, Any]]:
     """Every document under ``docs/`` except this index's own folder."""
     rows = []
     for rel in tree.walk("docs"):
-        if rel.startswith(INDEX_DIR + "/") or not rel.endswith(".md"):
+        if rel.startswith((INDEX_DIR + "/", GRAPH_DIR + "/")) or not rel.endswith(".md"):
             continue
         text = tree.read(rel)
         rows.append({"path": rel, "title": title_of(text), "summary": first_sentence(lead_paragraph(text)),
@@ -582,6 +620,17 @@ def ml_section(ops: Sequence[Mapping[str, Any]], skills: Sequence[str]) -> list[
     return rows
 
 
+def graph_section(tree: Tree) -> dict[str, Any] | None:
+    """Where the knowledge graph is, which version, and how many nodes and edges of each type; None without one."""
+    path = tree.file(GRAPH_DIR + "/graph.json")
+    if not path.is_file():
+        return None
+    data = path.read_bytes()
+    graph = json.loads(data)
+    return {"path": GRAPH_DIR + "/graph.json", "pages": GRAPH_DIR + "/nodes/", "sha256": hashlib.sha256(data).hexdigest(),
+            "version": graph["version"], "generator": graph["generator"], "counts": graph["counts"]}
+
+
 def build_index(tree: Tree) -> dict[str, Any]:
     """The whole index, from the tree alone."""
     ops = public_ops(tree)
@@ -614,7 +663,7 @@ def build_index(tree: Tree) -> dict[str, Any]:
         "ml": ml_section(ops, [s["name"] for s in skills]),
         "docs": docs_section(tree), "stages": stages, "routes": routes, "skills": skills,
         "kit": {"guide": "docs/agents.md", "commands": commands, "checks": checks},
-        "ops": ops, "tools": tools, "examples": examples,
+        "ops": ops, "tools": tools, "examples": examples, "graph": graph_section(tree),
     }
 
 
@@ -691,6 +740,15 @@ def render_llms(index: Mapping[str, Any]) -> str:
     out += ["", "## Other documents", ""]
     listed = {row["path"] for row in index["start_here"]}
     out += [f"- `{d['path']}`, {d['title']}: {d['summary']}" for d in index["docs"] if d["path"] not in listed]
+    if index.get("graph"):
+        graph = index["graph"]
+        kinds = ", ".join(f"{n} {t}" for t, n in graph["counts"]["by_type"].items())
+        out += ["", "## Knowledge graph", "",
+                f"`{graph['path']}` (version {graph['version']}): {graph['counts']['nodes']} nodes ({kinds}) and "
+                f"{graph['counts']['edges']} typed edges, one page per node under `{graph['pages']}`. Find a method, "
+                "tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own "
+                "words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it "
+                "uses, requires, implements or verifies, its alternatives and anything better, with the evidence."]
     out += ["", "## Gaps", "", "Tools in the open image that no skill teaches yet:", ""]
     out += [f"- {t['name']} {t['version']} ({t['licence']})" for t in index["tools"] if t["status"] == "no skill yet"]
     out += ["", "Operations no skill names yet:", ""]
@@ -703,7 +761,9 @@ def render_llms(index: Mapping[str, Any]) -> str:
 
 #: Numbers as the guides write them in words.
 NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
-                "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
+                "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+                "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven",
+                "twenty-eight", "twenty-nine", "thirty")
 #: The table of every operation by area in ``docs/ml-models.md``: the section it sits in, and its width.
 AREA_SECTION, AREA_COLUMNS = "## Operations by area", 4
 
@@ -743,7 +803,7 @@ def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
         raise SystemExit(f"build_index: the operations-by-area table in docs/ml-models.md leaves out {missing}")
     if len(rows) >= len(NUMBER_WORDS):
         raise SystemExit(f"build_index: {len(rows)} areas is more than NUMBER_WORDS spells")
-    models = set_count("docs/ml-models.md", models, r"(\d+) operations in ([a-z]+) areas",
+    models = set_count("docs/ml-models.md", models, r"(\d+) operations in ([a-z-]+) areas",
                        (str(ops), NUMBER_WORDS[len(rows)]))
     return {"README.md": readme, "docs/ml-models.md": models}
 

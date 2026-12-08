@@ -1,0 +1,12 @@
+# media.evidence
+
+Render Box operation · `op:media.evidence`
+
+Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and...
+
+- Status: offered
+- Also called: media.evidence
+
+## Linked from
+
+- [Marlin-2B](../model/nemostation--marlin-2b.md) (`model:nemostation/marlin-2b`) alternative to this

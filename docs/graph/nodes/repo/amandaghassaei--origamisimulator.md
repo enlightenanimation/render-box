@@ -1,0 +1,14 @@
+# OrigamiSimulator
+
+Source repository · `repo:amandaghassaei/origamisimulator`
+
+GPU-based origami simulator folding crease patterns in real time in the browser.
+
+- Source: https://github.com/amandaghassaei/OrigamiSimulator
+- Pinned at: 903ef27afcec7113390659935ae884798ed27188
+- Licence: MIT
+- Also called: origamisimulator
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)

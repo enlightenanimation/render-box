@@ -1,0 +1,15 @@
+# Hex
+
+Source repository · `repo:anomalyco/hex`
+
+Local push-to-talk dictation app in Rust for Mac, Windows, Linux; side-by-side speech model picker with per-language models.
+
+- Source: https://github.com/anomalyco/hex
+- Pinned at: 7736c0df33b93770abafb91aa322b92cd5975477
+- Licence: MIT
+- Also called: dictation, local asr app
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [Nemotron ASR Streaming 0.6B](../model/nvidia--nemotron-asr-streaming-0.6b.md) (`model:nvidia/nemotron-asr-streaming-0.6b`)

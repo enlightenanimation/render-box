@@ -1,0 +1,14 @@
+# ThinkUI
+
+Source repository · `repo:dionisselami/thinkui`
+
+Agent design skill steering UI generation away from generic output.
+
+- Source: https://github.com/dionisselami/thinkui
+- Pinned at: b94cbdfbdd30b872288116e4c2c68a4ed0b70e56
+- Licence: unknown
+- Also called: thinkui
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

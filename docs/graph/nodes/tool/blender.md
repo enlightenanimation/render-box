@@ -1,0 +1,105 @@
+# blender
+
+Tool or engine · `tool:blender`
+
+- Pinned at: 5.3.0
+- Licence: GPL-3.0-or-later
+- Status: in the open image
+
+## Linked from
+
+- [Bake a restyled clay-orbit video back onto the mesh UVs](../method/bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs.md) (`method:bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs`) uses this
+- [Decompose a reference image into objects, then generate and lay out each](../method/decompose-a-reference-image-into-objects-then-generate-and-lay-out-each.md) (`method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`) uses this
+- [Measure the top of a genre frame by frame and score your cut the same way](../method/measure-the-top-of-a-genre-frame-by-frame-and-score-your-cut-the-same-way.md) (`method:measure-the-top-of-a-genre-frame-by-frame-and-score-your-cut-the-same-way`) uses this
+- [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`) uses this
+- [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`) uses this
+- [Rig cloth with bone chains for follow-through](../method/rig-cloth-with-bone-chains-for-follow-through.md) (`method:rig-cloth-with-bone-chains-for-follow-through`) uses this
+- [Texture in-scene device screens with captured web pages](../method/texture-in-scene-device-screens-with-captured-web-pages.md) (`method:texture-in-scene-device-screens-with-captured-web-pages`) uses this
+- [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`) alternative to this
+- [MaPa: Text-driven Photorealistic Material Painting for 3D Shapes](../paper/arxiv--2404.17569.md) (`paper:arxiv:2404.17569`) uses this
+- [PrevisWorld paper](../paper/arxiv--2612.02018.md) (`paper:arxiv:2612.02018`) uses this
+- [BlenderFusion](../paper/blenderfusion.md) (`paper:blenderfusion`) uses this
+- [100-year decay Short prompt](../project/100-year-decay-short-prompt.md) (`project:100-year-decay-short-prompt`) uses this
+- [AutoPose](../project/autopose.md) (`project:autopose`) uses this
+- [Blender Lab MCP](../project/blender-lab-mcp.md) (`project:blender-lab-mcp`) uses this
+- [Five-look Blender render study](../project/five-look-blender-render-study.md) (`project:five-look-blender-render-study`) uses this
+- [Geometry Nodes cloth sewing automation](../project/geometry-nodes-cloth-sewing.md) (`project:geometry-nodes-cloth-sewing`) uses this
+- [Geometry Nodes garment details](../project/geometry-nodes-garment-details.md) (`project:geometry-nodes-garment-details`) uses this
+- [iCity](../project/icity.md) (`project:icity`) uses this
+- [Tesseract (Mirage)](../project/mirage-tesseract.md) (`project:mirage-tesseract`) alternative to this
+- [PLATEAU](../project/plateau.md) (`project:plateau`) uses this
+- [Rigify](../project/rigify.md) (`project:rigify`) part of this
+- [Sonic in Blender prompt workflow](../project/sonic-blender-prompt-workflow.md) (`project:sonic-blender-prompt-workflow`) uses this
+- [VirtuCamera 2](../project/virtucamera-2.md) (`project:virtucamera-2`) uses this
+- [blender-kitchen](../repo/0xmulight--blender-kitchen.md) (`repo:0xmulight/blender-kitchen`) uses this
+- [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`) uses this
+- [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`) uses this
+- [blender-mcp](../repo/ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`) uses this
+- [Code2Games](../repo/aigeeksgroup--code2games.md) (`repo:aigeeksgroup/code2games`) uses this
+- [Code2Worlds](../repo/aigeeksgroup--code2worlds.md) (`repo:aigeeksgroup/code2worlds`) uses this
+- [aimee-xus-papercraft-world](../repo/andrewwoan--aimee-xus-papercraft-world.md) (`repo:andrewwoan/aimee-xus-papercraft-world`) uses this
+- [Mr. Panda's portfolio](../repo/andrewwoan--mr-pandas-psychologically-safe-portfolio.md) (`repo:andrewwoan/mr-pandas-psychologically-safe-portfolio`) uses this
+- [PolyZamboni](../repo/antonflorey--polyzamboni.md) (`repo:antonflorey/polyzamboni`) uses this
+- [AnyMachine](../repo/apekshik--anymachine.md) (`repo:apekshik/anymachine`) uses this
+- [BlendCap](../repo/arcomade--blendcap.md) (`repo:arcomade/blendcap`) uses this
+- [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`) uses this
+- [Armory](../repo/armory3d--armory.md) (`repo:armory3d/armory`) uses this
+- [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`) uses this
+- [Blender](../repo/blender--blender.md) (`repo:blender/blender`) part of this
+- [Dream Textures](../repo/carson-katri--dream-textures.md) (`repo:carson-katri/dream-textures`) uses this
+- [BlenderSTEP](../repo/cekuhnen--blenderstep.md) (`repo:cekuhnen/blenderstep`) uses this
+- [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`) uses this
+- [nijiGPen](../repo/chsh2--nijigpen.md) (`repo:chsh2/nijigpen`) uses this
+- [CurioMesh](../repo/curiocrafter--curiomesh.md) (`repo:curiocrafter/curiomesh`) uses this
+- [Principled Baker](../repo/danielenger--principled-baker.md) (`repo:danielenger/principled-baker`) uses this
+- [claude-animation-skill](../repo/disturbedmediagroup--claude-animation-skill.md) (`repo:disturbedmediagroup/claude-animation-skill`) uses this
+- [BlenderProc](../repo/dlr-rm--blenderproc.md) (`repo:dlr-rm/blenderproc`) uses this
+- [image-to-3d-pipeline](../repo/dreamers-laboratory--image-to-3d-pipeline.md) (`repo:dreamers-laboratory/image-to-3d-pipeline`) uses this
+- [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`) uses this
+- [rust-blender-mcp](../repo/el4cteo--rust-blender-mcp.md) (`repo:el4cteo/rust-blender-mcp`) uses this
+- [BlenderTools (Epic Games)](../repo/epicgames--blendertools.md) (`repo:epicgames/blendertools`) uses this
+- [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`) uses this
+- [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`) uses this
+- [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`) uses this
+- [bpy-renderer](../repo/huanngzh--bpy-renderer.md) (`repo:huanngzh/bpy-renderer`) uses this
+- [KIRI 3DGS Render add-on for Blender](../repo/kiri-innovation--3dgs-render-blender-addon.md) (`repo:kiri-innovation/3dgs-render-blender-addon`) uses this
+- [Papercraft Pro](../repo/liatach--papercraft-pro.md) (`repo:liatach/papercraft-pro`) uses this
+- [video-to-texture](../repo/lovisdotio--video-to-texture.md) (`repo:lovisdotio/video-to-texture`) uses this
+- [MPFB2](../repo/makehumancommunity--mpfb2.md) (`repo:makehumancommunity/mpfb2`) uses this
+- [openclare](../repo/marcgardent--openclare.md) (`repo:marcgardent/openclare`) uses this
+- [mmd_tools](../repo/mmd-blender--blender_mmd_tools.md) (`repo:mmd-blender/blender_mmd_tools`) uses this
+- [MMD Tools Append](../repo/mmd-blender--blender_mmd_tools_append.md) (`repo:mmd-blender/blender_mmd_tools_append`) uses this
+- [pbrt-v4](../repo/mmp--pbrt-v4.md) (`repo:mmp/pbrt-v4`) alternative to this
+- [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`) uses this
+- [Sverchok](../repo/nortikin--sverchok.md) (`repo:nortikin/sverchok`) uses this
+- [Magic UV](../repo/nutti--magic-uv.md) (`repo:nutti/magic-uv`) uses this
+- [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`) uses this
+- [cloud-blender-skills](../repo/patch-gg--cloud-blender-skills.md) (`repo:patch-gg/cloud-blender-skills`) uses this
+- [blender-rigid-body-bones](../repo/pauan--blender-rigid-body-bones.md) (`repo:pauan/blender-rigid-body-bones`) uses this
+- [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`) uses this
+- [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`) uses this
+- [Blendify](../repo/ptrvilya--blendify.md) (`repo:ptrvilya/blendify`) uses this
+- [reference-asset-compiler](../repo/raydestar--reference-asset-compiler.md) (`repo:raydestar/reference-asset-compiler`) uses this
+- [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`) uses this
+- [hairmesh](../repo/riel-gab--hairmesh.md) (`repo:riel-gab/hairmesh`) uses this
+- [Blender-FLIP-Fluids](../repo/rlguy--blender-flip-fluids.md) (`repo:rlguy/blender-flip-fluids`) uses this
+- [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`) uses this
+- [Rokoko Studio Live for Blender](../repo/rokoko--rokoko-studio-live-blender.md) (`repo:rokoko/rokoko-studio-live-blender`) uses this
+- [MeshCoder](../repo/sage-physicalai--meshcoder.md) (`repo:sage-physicalai/meshcoder`) uses this
+- [StableGen](../repo/sakalond--stablegen.md) (`repo:sakalond/stablegen`) uses this
+- [VRM Add-on for Blender](../repo/saturday06--vrm-addon-for-blender.md) (`repo:saturday06/vrm-addon-for-blender`) uses this
+- [robust-weight-transfer](../repo/sentfromspacevr--robust-weight-transfer.md) (`repo:sentfromspacevr/robust-weight-transfer`) uses this
+- [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`) uses this
+- [LL3M](../repo/threedle--ll3m.md) (`repo:threedle/ll3m`) uses this
+- [Pallaidium](../repo/tin2tin--pallaidium.md) (`repo:tin2tin/pallaidium`) uses this
+- [ImportLDraw](../repo/tobylobster--importldraw.md) (`repo:tobylobster/importldraw`) uses this
+- [Molecular Plus](../repo/u3dreal--molecular-plus.md) (`repo:u3dreal/molecular-plus`) uses this
+- [vauss](../repo/voyager-so--vauss.md) (`repo:voyager-so/vauss`) uses this
+- [Bone Widget](../repo/waylow--bonewidget.md) (`repo:waylow/bonewidget`) uses this
+- [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`) alternative to this
+- [Jolteon](../repo/wrong-nebula--jolteon.md) (`repo:wrong-nebula/jolteon`) alternative to this
+- [BVB](../repo/yoloytang--bvb.md) (`repo:yoloytang/bvb`) uses this
+- [create-blender-story-video](../repo/yoruuuchan--create-blender-story-video.md) (`repo:yoruuuchan/create-blender-story-video`) uses this
+- [OpenHouse 3D](../repo/yunfanye--openhouse-3d.md) (`repo:yunfanye/openhouse-3d`) uses this
+- [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`) uses this
+- [Unreal Engine](unreal-engine.md) (`tool:unreal-engine`) alternative to this

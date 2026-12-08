@@ -1,0 +1,14 @@
+# RuiC-pixel-explainer
+
+Source repository · `repo:hruiccc/ruic-pixel-explainer`
+
+Narration lines to a voiced 20-second pixel-art RPG explainer MP4.
+
+- Source: https://github.com/hruiccc/ruic-pixel-explainer
+- Pinned at: 16b539a12a3e863d8f731463a21822a7e99b0613
+- Licence: unknown
+- Also called: pixel explainer
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

@@ -1,0 +1,14 @@
+# dkyj-director
+
+Source repository · `repo:wangjiake666/dkyj-director`
+
+Director desk for steering AI video from Blender clay blockouts.
+
+- Source: https://github.com/wangjiake666/dkyj-director
+- Pinned at: 092e3aad45543f36252bcf4bfa5976a5856b08ad
+- Licence: GPL-3.0
+- Also called: director tool
+
+## Links
+
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)

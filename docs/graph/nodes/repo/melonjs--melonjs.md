@@ -1,0 +1,15 @@
+# melonJS
+
+Source repository · `repo:melonjs/melonjs`
+
+JS/TS 2D-3D game engine running unchanged on WebGPU, WebGL 2 or Canvas2D, with physics, tilemaps and audio.
+
+- Source: https://github.com/melonjs/melonJS
+- Pinned at: 49b92c07d11db7c0b09e5c581250ddf4f0899982
+- Licence: MIT
+- Also called: melonjs
+
+## Links
+
+- alternative to [phaser](../tool/phaser.md) (`tool:phaser`): another browser game engine capturable by web.capture
+- requires [MIT](../licence/mit.md) (`licence:mit`)

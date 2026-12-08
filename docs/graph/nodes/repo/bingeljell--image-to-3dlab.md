@@ -1,0 +1,15 @@
+# AssetFurnace (image-to-3dlab)
+
+Source repository · `repo:bingeljell/image-to-3dlab`
+
+Local browser studio turning an image into a rigged textured GLB character with 21 motion presets, or a prop sheet into nine props.
+
+- Source: https://github.com/Bingeljell/image-to-3dlab
+- Pinned at: 019edc47351e8d0a5734517f1c286213456cfc9c
+- Licence: Apache-2.0
+- Also called: assetfurnace, image to rigged character
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)

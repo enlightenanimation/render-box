@@ -1,0 +1,15 @@
+# handcraft-3d-studio
+
+Source repository · `repo:lampooo/handcraft-3d-studio`
+
+Skill extending papercraft with watercolour card, cut-paper lightbox and clay-felt 12 fps stop motion; one scene yields an interactive page, a 3D picture book, promo videos and stills.
+
+- Source: https://github.com/lampooo/handcraft-3d-studio
+- Pinned at: 6437749534f24aef2647a256bc896c2dfcb02562
+- Licence: MIT
+- Also called: clay felt, handcraft 3d, paper cut
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [papercraft](xikhar--papercraft.md) (`repo:xikhar/papercraft`)

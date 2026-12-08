@@ -53,12 +53,28 @@ keep one owner for the final scene. Agents can make separate assets, settings or
    beside the accepted result. Keep other shared writes routed through the coordinator during this review and commit.
 4. Reopen the new version and check the joined result. Carry earlier checks whose full inputs still agree.
 
-The current engine checks only the paths named by a `world_change`, including the two endpoints of a move.
-Disjoint written paths can land from the same base if they still match that base. For `WORLD_MOVED` with named
-paths, reopen the current head and review those paths. With an empty path list, reread the head and recheck the
-inputs before retrying. Forks record the source version. The coordinator applies a reviewed patch to the target;
-there is no automatic fork merge or semantic comparison of scene contents. This workflow applies the discipline of
-a three-way merge through the existing file operations.
+`world_change` checks only the paths it names, including both ends of a move. For `WORLD_MOVED` with named paths,
+reopen the current head and review those paths; with an empty list, reread the head and recheck the inputs.
+
+## Branch, compare, merge, promote
+
+- `world_branch {world_id, version?, name, group?}` makes a named branch: a new world listing that version's files,
+  no bytes copied. `world_diff {world_id, version, to_world, to_version, hunks?}` compares any two versions from
+  storage alone. `world_tag {world_id, version, name, checks}` names a version for good.
+- `world_merge {world_id, theirs: {world, version?}}` merges at file level against the nearest common version:
+  one-sided changes land, text is merged by lines, and `.blend` files, bakes, images, video, audio and derived paths
+  are never merged. `merged` is the next version with two parents; `conflicted` is a merge branch with
+  `conflicts/<n>.json`, settled with the `render-box-merge` skill.
+- `world_promote {world_id, branch, if_head}` lands a branch whose history holds that head; else `WORLD_MOVED`.
+- `world.types.json` (`[{glob, type, derived?, derived_from?, recipe?}]`) marks derived paths, rebuilt, never merged.
+  Type a keyed text file `curves`, `cue`, `panels`, `timeline`, `midi_region` or `json` and it merges by unit
+  (channel and frame span, field, clip, note id): different units never conflict, and `world_diff` lists its units.
+- `world_perf_check {world_id, timeline}` scores a `studio.timeline.v1` (the shot's frame clock) in milliseconds:
+  sync, gaps and overlaps, curve ranges, line lengths. Run it after a merge and before a promote.
+- `world_render_diff {version, to_version, frames, ids?}` measures two renders; `world_compare` ranks versions by reports.
+  `owners.json` (`{owners: [{glob, branch}], shared: [glob]}`) gives paths to branches (`PATH_NOT_OWNED` for others;
+  requests go to `inbox/`), and a shared path needs `if_version`. `world_change {lock: [path], actor}` holds a path
+  for 30 minutes (`WORLD_PATH_LOCKED`) where nothing merges, such as a painted matte.
 
 | Two contributions | Integration decision |
 | --- | --- |
@@ -86,6 +102,15 @@ when done: it holds a machine.
 `WORLD_HELD` while a session is open on it or a call that loaded it still runs: close them first. `world_export
 {world_id, versions?}` answers a link to one bundle file; another engine's `world_import {bundle: {url, bytes}}` makes a
 new world from it with the same version numbers. Equal `content` on both sides means the move kept every version.
+
+## Many members, one wait
+
+- `world_group_open {world_id, name, members: [{name, brief, budget, env}], parent?}` forks one branch per member
+  (`<group>.<member>`). A member settles when its branch head holds `verdict.json` at the root: write it last.
+- `world_wait {world_id, until: {branches: {group, state: settled, need: all}}, wait_s: 180}` answers once they
+  settle, holding no session (`{head_above: n}` and `{tag: name}` too); while `met` is false, send it again.
+- `world_group_close {winner}` records each member's head. Tag what you will reread: an untagged version that is not a
+  head, merge, branch base or group result expires after 7 days (`WORLD_VERSION_EXPIRED`; history keeps it).
 
 ## Download a world as a file
 

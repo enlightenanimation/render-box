@@ -1,0 +1,16 @@
+# materializr
+
+Source repository · `repo:materializr-cad/materializr`
+
+Parametric CAD with constrained sketches and replayable feature history; threads, fillets, engraving; STL/STEP export.
+
+- Source: https://github.com/materializr-cad/materializr
+- Pinned at: 9a15d4ef6a923947e57d792e16ee8c41f92ff879
+- Licence: GPL-3.0
+- Also called: parametric cad
+
+## Links
+
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- uses [STL](../format/stl.md) (`format:stl`)

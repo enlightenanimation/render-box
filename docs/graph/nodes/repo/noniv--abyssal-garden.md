@@ -1,0 +1,14 @@
+# abyssal-garden
+
+Source repository · `repo:noniv/abyssal-garden`
+
+96 KB single HTML WebGPU underwater world with procedural creatures and generated soundscape, no assets.
+
+- Source: https://github.com/noniv/abyssal-garden
+- Pinned at: a596354eff400d458bc2aeb9bdf5e0a9734b2bcf
+- Licence: MIT
+- Also called: code-only scene
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)

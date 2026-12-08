@@ -1,0 +1,15 @@
+# Image2EditablePPT
+
+Source repository · `repo:arinin77/image2editable-ppt`
+
+Codex skill rebuilding a diagram screenshot or paper figure as an editable PowerPoint with a render-and-fix loop.
+
+- Source: https://github.com/arinin77/image2editable-ppt
+- Pinned at: e4165af6bb479ac1b8bb5573162108c453a751cc
+- Licence: unknown
+- Also called: image to pptx
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`)

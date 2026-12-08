@@ -1,0 +1,15 @@
+# Depth Pro 2
+
+Source repository · `repo:apple-aiml-research/ml-depth-pro-2`
+
+Metric per-pixel depth at full resolution, sharp edges and steady across frames, on CUDA, MPS or CPU.
+
+- Source: https://github.com/apple-aiml-research/ml-depth-pro-2
+- Pinned at: aa389cbb0b74341664ed663a0966c859905cd6c0
+- Licence: unknown
+- Also called: depth pro, metric depth
+
+## Links
+
+- alternative to [video.depth](../op/video.depth.md) (`op:video.depth`): metric depth in meters versus relative depth; weights reported noncommercial
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

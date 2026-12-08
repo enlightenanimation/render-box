@@ -1,0 +1,12 @@
+# OvisOCR3
+
+Model · `model:ath-maas/ovisocr3`
+
+0.8B document parsing and OCR model covering text, tables across pages and figure captions; reported 65.9 on OCRBench v2 English.
+
+- Source: https://huggingface.co/ATH-MaaS/OvisOCR3
+- Also called: OCR, document parsing
+
+## Links
+
+- alternative to [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`): single small model also rebuilds tables and captions

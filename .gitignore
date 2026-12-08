@@ -12,6 +12,11 @@ __pycache__/
 /render/worker/blender_scene.py
 /render/worker/session_blender.py
 /render/worker/blender_probe.py
+/render/worker/human_build.py
+/render/worker/previs_build.py
+/render/worker/motion_build.py
+/render/worker/blender_facts.py
+/render/worker/blender_trace.py
 /render/ci/passlist_scene.py
 /examples/the-iris/world/film.py
 /examples/the-iris/world/shots.py

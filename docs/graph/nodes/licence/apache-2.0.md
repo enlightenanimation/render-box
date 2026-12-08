@@ -1,0 +1,233 @@
+# Apache-2.0
+
+Licence · `licence:apache-2.0`
+
+## Linked from
+
+- [StoryGen-Atelier](../repo/0xsline--storygen-atelier.md) (`repo:0xsline/storygen-atelier`) requires this
+- [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`) requires this
+- [ComfyUI-PBR-Material-Generator](../repo/aimpowerment--comfyui-pbr-material-generator.md) (`repo:aimpowerment/comfyui-pbr-material-generator`) requires this
+- [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`) requires this
+- [sprite-gen](../repo/aldegad--sprite-gen.md) (`repo:aldegad/sprite-gen`) requires this
+- [Tora](../repo/alibaba--tora.md) (`repo:alibaba/tora`) requires this
+- [Lumina-Image 2.0](../repo/alpha-vllm--lumina-image-2.0.md) (`repo:alpha-vllm/lumina-image-2.0`) requires this
+- [Lumina-mGPT 2.0](../repo/alpha-vllm--lumina-mgpt-2.0.md) (`repo:alpha-vllm/lumina-mgpt-2.0`) requires this
+- [qwen-scheduler-grpo](../repo/anakin87--qwen-scheduler-grpo.md) (`repo:anakin87/qwen-scheduler-grpo`) requires this
+- [ComfyUI-Anima-Ref-Adapter](../repo/arcanima--comfyui-anima-ref-adapter.md) (`repo:arcanima/comfyui-anima-ref-adapter`) requires this
+- [D-FINE-seg](../repo/argoha--d-fine-seg.md) (`repo:argoha/d-fine-seg`) requires this
+- [Brush](../repo/arthurbrussee--brush.md) (`repo:arthurbrussee/brush`) requires this
+- [MonoScene](../repo/astra-vision--monoscene.md) (`repo:astra-vision/monoscene`) requires this
+- [Avian](../repo/avianphysics--avian.md) (`repo:avianphysics/avian`) requires this
+- [Axolotl](../repo/axolotl-ai-cloud--axolotl.md) (`repo:axolotl-ai-cloud/axolotl`) requires this
+- [Emu3.5](../repo/baaivision--emu3.5.md) (`repo:baaivision/emu3.5`) requires this
+- [Babylon.js](../repo/babylonjs--babylon.js.md) (`repo:babylonjs/babylon.js`) requires this
+- [Light-A-Video](../repo/bcmi--light-a-video.md) (`repo:bcmi/light-a-video`) requires this
+- [Bevy](../repo/bevyengine--bevy.md) (`repo:bevyengine/bevy`) requires this
+- [ChatGarment](../repo/biansy000--chatgarment.md) (`repo:biansy000/chatgarment`) requires this
+- [Index-AniSora](../repo/bilibili--index-anisora.md) (`repo:bilibili/index-anisora`) requires this
+- [AssetFurnace (image-to-3dlab)](../repo/bingeljell--image-to-3dlab.md) (`repo:bingeljell/image-to-3dlab`) requires this
+- [prompt2rig](../repo/blendi-remade--prompt2rig.md) (`repo:blendi-remade/prompt2rig`) requires this
+- [vibe-kanban](../repo/bloopai--vibe-kanban.md) (`repo:bloopai/vibe-kanban`) requires this
+- [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`) requires this
+- [BAGEL](../repo/bytedance-seed--bagel.md) (`repo:bytedance-seed/bagel`) requires this
+- [Seed1.5-VL](../repo/bytedance-seed--seed1.5-vl.md) (`repo:bytedance-seed/seed1.5-vl`) requires this
+- [cadmpeg](../repo/cadmpeg--cadmpeg.md) (`repo:cadmpeg/cadmpeg`) requires this
+- [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`) requires this
+- [Cesium for Unreal](../repo/cesiumgs--cesium-unreal.md) (`repo:cesiumgs/cesium-unreal`) requires this
+- [StreamDiffusionV2](../repo/chenfengxu714--streamdiffusionv2.md) (`repo:chenfengxu714/streamdiffusionv2`) requires this
+- [cloudflare/skills](../repo/cloudflare--skills.md) (`repo:cloudflare/skills`) requires this
+- [LongAnimation](../repo/cn-makers--longanimation.md) (`repo:cn-makers/longanimation`) requires this
+- [CVD](../repo/collaborativevideodiffusion--cvd.md) (`repo:collaborativevideodiffusion/cvd`) requires this
+- [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`) requires this
+- [The-Forge](../repo/confettifx--the-forge.md) (`repo:confettifx/the-forge`) requires this
+- [DC-Gen](../repo/dc-ai-projects--dc-gen.md) (`repo:dc-ai-projects/dc-gen`) requires this
+- [agent-sim](../repo/developing-gamer--agent-sim.md) (`repo:developing-gamer/agent-sim`) requires this
+- [Blitz](../repo/dioxuslabs--blitz.md) (`repo:dioxuslabs/blitz`) requires this
+- [ToonCrafter](../repo/doubiiu--tooncrafter.md) (`repo:doubiiu/tooncrafter`) requires this
+- [image-to-3d-pipeline](../repo/dreamers-laboratory--image-to-3d-pipeline.md) (`repo:dreamers-laboratory/image-to-3d-pipeline`) requires this
+- [DreamOmni2](../repo/dvlab-research--dreamomni2.md) (`repo:dvlab-research/dreamomni2`) requires this
+- [rust-blender-mcp](../repo/el4cteo--rust-blender-mcp.md) (`repo:el4cteo/rust-blender-mcp`) requires this
+- [isometric](../repo/elchininet--isometric.md) (`repo:elchininet/isometric`) requires this
+- [Comfyui-H3Anim](../repo/ercelcan--comfyui-h3anim.md) (`repo:ercelcan/comfyui-h3anim`) requires this
+- [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`) requires this
+- [webgpu-virtual-mesh](../repo/ericflo--webgpu-virtual-mesh.md) (`repo:ericflo/webgpu-virtual-mesh`) requires this
+- [cityengine-sdk](../repo/esri--cityengine-sdk.md) (`repo:esri/cityengine-sdk`) requires this
+- [cityengine_for_unreal](../repo/esri--cityengine_for_unreal.md) (`repo:esri/cityengine_for_unreal`) requires this
+- [MapAnything](../repo/facebookresearch--map-anything.md) (`repo:facebookresearch/map-anything`) requires this
+- [Perception Encoder / PerceptionLM](../repo/facebookresearch--perception_models.md) (`repo:facebookresearch/perception_models`) requires this
+- [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`) requires this
+- [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`) requires this
+- [ZenCtrl](../repo/fotographerai--zenctrl.md) (`repo:fotographerai/zenctrl`) requires this
+- [CosyVoice](../repo/funaudiollm--cosyvoice.md) (`repo:funaudiollm/cosyvoice`) requires this
+- [MiniMax-H3-Tiny](../repo/fuyi25--minimax-h3-tiny.md) (`repo:fuyi25/minimax-h3-tiny`) requires this
+- [OctoThinker](../repo/gair-nlp--octothinker.md) (`repo:gair-nlp/octothinker`) requires this
+- [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`) requires this
+- [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`) requires this
+- [Jules extension for Gemini CLI](../repo/gemini-cli-extensions--jules.md) (`repo:gemini-cli-extensions/jules`) requires this
+- [MediaPipe](../repo/google-ai-edge--mediapipe.md) (`repo:google-ai-edge/mediapipe`) requires this
+- [mujoco](../repo/google-deepmind--mujoco.md) (`repo:google-deepmind/mujoco`) requires this
+- [gemini-cli](../repo/google-gemini--gemini-cli.md) (`repo:google-gemini/gemini-cli`) requires this
+- [design.md](../repo/google-labs-code--design.md.md) (`repo:google-labs-code/design.md`) requires this
+- [harness2](../repo/google-research--harness2.md) (`repo:google-research/harness2`) requires this
+- [AX](../repo/google--ax.md) (`repo:google/ax`) requires this
+- [Elephant-Goldfish Model](../repo/google--elephant-goldfish-model.md) (`repo:google/elephant-goldfish-model`) requires this
+- [skills](../repo/google--skills.md) (`repo:google/skills`) requires this
+- [google-colab-cli](../repo/googlecolab--google-colab-cli.md) (`repo:googlecolab/google-colab-cli`) requires this
+- [nanoemoji](../repo/googlefonts--nanoemoji.md) (`repo:googlefonts/nanoemoji`) requires this
+- [Google Workspace CLI](../repo/googleworkspace--cli.md) (`repo:googleworkspace/cli`) requires this
+- [spx](../repo/goplus--spx.md) (`repo:goplus/spx`) requires this
+- [graphify](../repo/graphify-labs--graphify.md) (`repo:graphify-labs/graphify`) requires this
+- [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`) requires this
+- [pyJianYingDraft](../repo/guanyixuan--pyjianyingdraft.md) (`repo:guanyixuan/pyjianyingdraft`) requires this
+- [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`) requires this
+- [FastVideo](../repo/hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`) requires this
+- [ManiSkill 3](../repo/haosulab--maniskill.md) (`repo:haosulab/maniskill`) requires this
+- [Cartridges](../repo/hazyresearch--cartridges.md) (`repo:hazyresearch/cartridges`) requires this
+- [Herdr](../repo/herdrdev--herdr.md) (`repo:herdrdev/herdr`) requires this
+- [Kokoro](../repo/hexgrad--kokoro.md) (`repo:hexgrad/kokoro`) requires this
+- [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`) requires this
+- [HyperFrames Launches](../repo/heygen-com--hyperframes-launches.md) (`repo:heygen-com/hyperframes-launches`) requires this
+- [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`) requires this
+- [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`) requires this
+- [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`) requires this
+- [3D-Fixer](../repo/horizonrobotics--3d-fixer.md) (`repo:horizonrobotics/3d-fixer`) requires this
+- [silkreel](../repo/hridaya423--silkreel.md) (`repo:hridaya423/silkreel`) requires this
+- [MV-Adapter](../repo/huanngzh--mv-adapter.md) (`repo:huanngzh/mv-adapter`) requires this
+- [Diffusers](../repo/huggingface--diffusers.md) (`repo:huggingface/diffusers`) requires this
+- [ml-intern](../repo/huggingface--ml-intern.md) (`repo:huggingface/ml-intern`) requires this
+- [PyBot](../repo/huggingface--pybot.md) (`repo:huggingface/pybot`) requires this
+- [skills](../repo/huggingface--skills.md) (`repo:huggingface/skills`) requires this
+- [GaussianDreamerPro](../repo/hustvl--gaussiandreamerpro.md) (`repo:hustvl/gaussiandreamerpro`) requires this
+- [SuperMimic](../repo/hybridrobotics--supermimic.md) (`repo:hybridrobotics/supermimic`) requires this
+- [Catchlight](../repo/hyperlogue--catchlight.md) (`repo:hyperlogue/catchlight`) requires this
+- [HairDeck](../repo/hyz317--hairdeck.md) (`repo:hyz317/hairdeck`) requires this
+- [StdGEN](../repo/hyz317--stdgen.md) (`repo:hyz317/stdgen`) requires this
+- [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`) requires this
+- [OfficeCLI](../repo/iofficeai--officecli.md) (`repo:iofficeai/officecli`) requires this
+- [Godot-MCP](../repo/ivanmurzak--godot-mcp.md) (`repo:ivanmurzak/godot-mcp`) requires this
+- [Unity-MCP](../repo/ivanmurzak--unity-mcp.md) (`repo:ivanmurzak/unity-mcp`) requires this
+- [OpenCLI](../repo/jackwener--opencli.md) (`repo:jackwener/opencli`) requires this
+- [rigby2d](../repo/jaisurya-dev-art--rigby2d.md) (`repo:jaisurya-dev-art/rigby2d`) requires this
+- [make-the-film](../repo/jamesdimachkie--make-the-film.md) (`repo:jamesdimachkie/make-the-film`) requires this
+- [Lightning OPD](../repo/jet-ai-projects--lightning-opd.md) (`repo:jet-ai-projects/lightning-opd`) requires this
+- [baoyu-design](../repo/jimliu--baoyu-design.md) (`repo:jimliu/baoyu-design`) requires this
+- [ComfyUI-InstantHMR](../repo/jtydhr88--comfyui-instanthmr.md) (`repo:jtydhr88/comfyui-instanthmr`) requires this
+- [rea-video](../repo/juneyaooo--rea-video.md) (`repo:juneyaooo/rea-video`) requires this
+- [takumi](../repo/kane50613--takumi.md) (`repo:kane50613/takumi`) requires this
+- [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`) requires this
+- [3d-new-era-ai](../repo/leandrodaf--3d-new-era-ai.md) (`repo:leandrodaf/3d-new-era-ai`) requires this
+- [libgdx](../repo/libgdx--libgdx.md) (`repo:libgdx/libgdx`) requires this
+- [LTX-Video](../repo/lightricks--ltx-video.md) (`repo:lightricks/ltx-video`) requires this
+- [LivLiv Player](../repo/livliv-dev--player.md) (`repo:livliv-dev/player`) requires this
+- [LivLiv Stage](../repo/livliv-dev--stage.md) (`repo:livliv-dev/stage`) requires this
+- [Arnis](../repo/louis-e--arnis.md) (`repo:louis-e/arnis`) requires this
+- [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`) requires this
+- [InfiniteTalk](../repo/meigen-ai--infinitetalk.md) (`repo:meigen-ai/infinitetalk`) requires this
+- [Playwright](../repo/microsoft--playwright.md) (`repo:microsoft/playwright`) requires this
+- [lightflow-blockbench](../repo/midford--lightflow-blockbench.md) (`repo:midford/lightflow-blockbench`) requires this
+- [pbrt-v4](../repo/mmp--pbrt-v4.md) (`repo:mmp/pbrt-v4`) requires this
+- [frames-to-video](../repo/morphicfilms--frames-to-video.md) (`repo:morphicfilms/frames-to-video`) requires this
+- [Soullink Emotion SDK](../repo/nanlingyin--soullink-emotion-sdk.md) (`repo:nanlingyin/soullink-emotion-sdk`) requires this
+- [3DTilesRendererJS](../repo/nasa-ammos--3dtilesrendererjs.md) (`repo:nasa-ammos/3dtilesrendererjs`) requires this
+- [MMGIS](../repo/nasa-ammos--mmgis.md) (`repo:nasa-ammos/mmgis`) requires this
+- [gsplat](../repo/nerfstudio-project--gsplat.md) (`repo:nerfstudio-project/gsplat`) requires this
+- [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`) requires this
+- [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`) requires this
+- [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`) requires this
+- [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`) requires this
+- [splat-repair](../repo/nicolasdrum--splat-repair.md) (`repo:nicolasdrum/splat-repair`) requires this
+- [h3-ncnn-vulkan](../repo/nihui--h3-ncnn-vulkan.md) (`repo:nihui/h3-ncnn-vulkan`) requires this
+- [qwenimage-ncnn-vulkan](../repo/nihui--qwenimage-ncnn-vulkan.md) (`repo:nihui/qwenimage-ncnn-vulkan`) requires this
+- [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`) requires this
+- [3DGRUT](../repo/nv-tlabs--3dgrut.md) (`repo:nv-tlabs/3dgrut`) requires this
+- [ChronoEdit](../repo/nv-tlabs--chronoedit.md) (`repo:nv-tlabs/chronoedit`) requires this
+- [ViPE](../repo/nv-tlabs--vipe.md) (`repo:nv-tlabs/vipe`) requires this
+- [Cosmos Tokenizer](../repo/nvidia--cosmos-tokenizer.md) (`repo:nvidia/cosmos-tokenizer`) requires this
+- [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`) requires this
+- [Kaolin](../repo/nvidiagameworks--kaolin.md) (`repo:nvidiagameworks/kaolin`) requires this
+- [Describe Anything (DAM)](../repo/nvlabs--describe-anything.md) (`repo:nvlabs/describe-anything`) requires this
+- [ProtoMotions 3](../repo/nvlabs--protomotions.md) (`repo:nvlabs/protomotions`) requires this
+- [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`) requires this
+- [vk_gaussian_splatting](../repo/nvpro-samples--vk_gaussian_splatting.md) (`repo:nvpro-samples/vk_gaussian_splatting`) requires this
+- [OmniSVG](../repo/omnisvg--omnisvg.md) (`repo:omnisvg/omnisvg`) requires this
+- [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`) requires this
+- [Codex Security](../repo/openai--codex-security.md) (`repo:openai/codex-security`) requires this
+- [MiniCPM-V](../repo/openbmb--minicpm-v.md) (`repo:openbmb/minicpm-v`) requires this
+- [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`) requires this
+- [GeoJS](../repo/opengeoscience--geojs.md) (`repo:opengeoscience/geojs`) requires this
+- [openglobus](../repo/openglobus--openglobus.md) (`repo:openglobus/openglobus`) requires this
+- [fVDB](../repo/openvdb--fvdb-core.md) (`repo:openvdb/fvdb-core`) requires this
+- [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`) requires this
+- [trompe](../repo/patch-gg--trompe.md) (`repo:patch-gg/trompe`) requires this
+- [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`) requires this
+- [ViewNeXt](../repo/phai-lab--viewnext.md) (`repo:phai-lab/viewnext`) requires this
+- [ikpy](../repo/phylliade--ikpy.md) (`repo:phylliade/ikpy`) requires this
+- [Artisan](../repo/physicalvision--artisan.md) (`repo:physicalvision/artisan`) requires this
+- [piskel](../repo/piskelapp--piskel.md) (`repo:piskelapp/piskel`) requires this
+- [LLaVA-CoT](../repo/pku-yuangroup--llava-cot.md) (`repo:pku-yuangroup/llava-cot`) requires this
+- [YuE2 for ComfyUI](../repo/pytraveler--yue2-comfyui.md) (`repo:pytraveler/yue2-comfyui`) requires this
+- [LocalMesh Engine](../repo/quentincls--localmesh-engine.md) (`repo:quentincls/localmesh-engine`) requires this
+- [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`) requires this
+- [Qwen-Image](../repo/qwenlm--qwen-image.md) (`repo:qwenlm/qwen-image`) requires this
+- [Qwen3-TTS](../repo/qwenlm--qwen3-tts.md) (`repo:qwenlm/qwen3-tts`) requires this
+- [RAWGraphs](../repo/rawgraphs--rawgraphs-app.md) (`repo:rawgraphs/rawgraphs-app`) requires this
+- [Genfocus](../repo/rayray9999--genfocus.md) (`repo:rayray9999/genfocus`) requires this
+- [Mapgen4](../repo/redblobgames--mapgen4.md) (`repo:redblobgames/mapgen4`) requires this
+- [reearth-visualizer](../repo/reearth--reearth-visualizer.md) (`repo:reearth/reearth-visualizer`) requires this
+- [engine](../repo/renzora--engine.md) (`repo:renzora/engine`) requires this
+- [threepipe](../repo/repalash--threepipe.md) (`repo:repalash/threepipe`) requires this
+- [LingBot-Map](../repo/robbyant--lingbot-map.md) (`repo:robbyant/lingbot-map`) requires this
+- [AB-MCTS ARC-AGI-2](../repo/sakanaai--ab-mcts-arc2.md) (`repo:sakanaai/ab-mcts-arc2`) requires this
+- [TreeQuest](../repo/sakanaai--treequest.md) (`repo:sakanaai/treequest`) requires this
+- [MAGI-1](../repo/sandai-org--magi-1.md) (`repo:sandai-org/magi-1`) requires this
+- [Sand3D](../repo/sandflow-ai--sand3d.md) (`repo:sandflow-ai/sand3d`) requires this
+- [NeDO Web Sim](../repo/scottstts--nedo-web-sim.md) (`repo:scottstts/nedo-web-sim`) requires this
+- [See-through](../repo/shitagaki-lab--see-through.md) (`repo:shitagaki-lab/see-through`) requires this
+- [Show-o / Show-o2](../repo/showlab--show-o.md) (`repo:showlab/show-o`) requires this
+- [ZigZag](../repo/simpsoka--zigzag.md) (`repo:simpsoka/zigzag`) requires this
+- [SoulX-Podcast](../repo/soul-ailab--soulx-podcast.md) (`repo:soul-ailab/soulx-podcast`) requires this
+- [bevy_voxel_world](../repo/splashdust--bevy_voxel_world.md) (`repo:splashdust/bevy_voxel_world`) requires this
+- [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`) requires this
+- [AniCraft](../repo/storytold--anicraft.md) (`repo:storytold/anicraft`) requires this
+- [ArtCraft](../repo/storytold--artcraft.md) (`repo:storytold/artcraft`) requires this
+- [FilmCraft](../repo/storytold--filmcraft.md) (`repo:storytold/filmcraft`) requires this
+- [MaterialCraft](../repo/storytold--materialcraft.md) (`repo:storytold/materialcraft`) requires this
+- [photocraft](../repo/storytold--photocraft.md) (`repo:storytold/photocraft`) requires this
+- [texturecraft](../repo/storytold--texturecraft.md) (`repo:storytold/texturecraft`) requires this
+- [trellis2-cuda](../repo/suvadityamuk--trellis2-cuda.md) (`repo:suvadityamuk/trellis2-cuda`) requires this
+- [taichi](../repo/taichi-dev--taichi.md) (`repo:taichi-dev/taichi`) requires this
+- [fieldcraft](../repo/tangency-labs--fieldcraft.md) (`repo:tangency-labs/fieldcraft`) requires this
+- [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`) requires this
+- [rtmlib](../repo/tau-j--rtmlib.md) (`repo:tau-j/rtmlib`) requires this
+- [RealWorldMC](../repo/teddy563--realworldmc.md) (`repo:teddy563/realworldmc`) requires this
+- [motionmaxxing](../repo/tejashmakwana--motionmaxxing.md) (`repo:tejashmakwana/motionmaxxing`) requires this
+- [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`) requires this
+- [TerriaJS](../repo/terriajs--terriajs.md) (`repo:terriajs/terriajs`) requires this
+- [VibeGame](../repo/tettethu--vibegame.md) (`repo:tettethu/vibegame`) requires this
+- [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`) requires this
+- [CogVideo](../repo/thudm--cogvideo.md) (`repo:thudm/cogvideo`) requires this
+- [Anchor4D](../repo/tianhang-cheng--anchor4d.md) (`repo:tianhang-cheng/anchor4d`) requires this
+- [iris-3b-metal](../repo/tky-27--iris-3b-metal.md) (`repo:tky-27/iris-3b-metal`) requires this
+- [RIMKit](../repo/tmjeong1103--rimkit.md) (`repo:tmjeong1103/rimkit`) requires this
+- [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`) requires this
+- [kohi](../repo/travisvroman--kohi.md) (`repo:travisvroman/kohi`) requires this
+- [IPAdapter-Instruct](../repo/unity-research--ip-adapter-instruct.md) (`repo:unity-research/ip-adapter-instruct`) requires this
+- [agent-browser](../repo/vercel-labs--agent-browser.md) (`repo:vercel-labs/agent-browser`) requires this
+- [video-shotcraft](../repo/vincentwei1021--video-shotcraft.md) (`repo:vincentwei1021/video-shotcraft`) requires this
+- [vLLM](../repo/vllm-project--vllm.md) (`repo:vllm-project/vllm`) requires this
+- [Wan2.1](../repo/wan-video--wan2.1.md) (`repo:wan-video/wan2.1`) requires this
+- [OhMyGame](../repo/whitetowerai--ohmygame.md) (`repo:whitetowerai/ohmygame`) requires this
+- [Gaussian-Splat-Lite](../repo/williamliu-1997--gaussian-splat-lite.md) (`repo:williamliu-1997/gaussian-splat-lite`) requires this
+- [Pts](../repo/williamngan--pts.md) (`repo:williamngan/pts`) requires this
+- [leibniz-stepped-reckoner](../repo/wixette--leibniz-stepped-reckoner.md) (`repo:wixette/leibniz-stepped-reckoner`) requires this
+- [Shisei](../repo/wquguru--shisei.md) (`repo:wquguru/shisei`) requires this
+- [tinynedo](../repo/wrong-nebula--tinynedo.md) (`repo:wrong-nebula/tinynedo`) requires this
+- [EasyControl](../repo/xiaojiu-z--easycontrol.md) (`repo:xiaojiu-z/easycontrol`) requires this
+- [Xiaomi-OCR-0](../repo/xiaomi-research--xiaomi-ocr-0.md) (`repo:xiaomi-research/xiaomi-ocr-0`) requires this
+- [Switti](../repo/yandex-research--switti.md) (`repo:yandex-research/switti`) requires this
+- [MaterialFusion](../repo/yehonathanlitman--materialfusion.md) (`repo:yehonathanlitman/materialfusion`) requires this
+- [Code-as-Room](../repo/yxuanar--code-as-room.md) (`repo:yxuanar/code-as-room`) requires this
+- [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`) requires this
+- [Neural LightRig](../repo/zexinhe--neural-lightrig.md) (`repo:zexinhe/neural-lightrig`) requires this
+- [WorldGen](../repo/ziyang-xie--worldgen.md) (`repo:ziyang-xie/worldgen`) requires this
+- [bead-grid-studio](../repo/zwhy149--bead-grid-studio.md) (`repo:zwhy149/bead-grid-studio`) requires this

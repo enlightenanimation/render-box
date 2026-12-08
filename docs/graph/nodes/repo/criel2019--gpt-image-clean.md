@@ -1,0 +1,14 @@
+# GPT Image Clean
+
+Source repository · `repo:criel2019/gpt-image-clean`
+
+Local edge-following denoise with optional line restoration and a flatten pass for noisy AI illustrations; not generative.
+
+- Source: https://github.com/criel2019/gpt-image-clean
+- Pinned at: a6763f4fbc49238d138ef3376ce943f0c4e4f49e
+- Licence: unknown
+- Also called: illustration denoise
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)

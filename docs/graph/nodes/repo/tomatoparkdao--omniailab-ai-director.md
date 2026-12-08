@@ -1,0 +1,15 @@
+# OmniAiLab AI Director skill
+
+Source repository · `repo:tomatoparkdao/omniailab-ai-director`
+
+Skill that structures directing decisions before generation: style, camera and lens, movement, light and colour, performance, blocking, boards and first frames, then generation and edit.
+
+- Source: https://github.com/tomatoparkdao/omniailab-ai-director
+- Pinned at: 5b75e76a9cf5ddb450be41153b1ebb09d90108b0
+- Licence: MIT
+- Also called: ai director skill, director decisions
+
+## Links
+
+- alternative to [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`): encodes director reasoning as a prompt skill rather than numbered shot cards
+- requires [MIT](../licence/mit.md) (`licence:mit`)

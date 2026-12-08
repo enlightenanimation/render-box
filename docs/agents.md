@@ -39,14 +39,14 @@ checked with `initialize`, `tools/list` and one Typst render through `tools/call
 
 <img src="media/agents-tools.webp" width="880" alt="Claude Code's first event: the render server connected, and its 31 tools from call_cancel to world_version">
 
-What your agent then holds: Claude Code, given Render Box as its only server, receives 31 tools, one per engine verb.
+What your agent then holds: Claude Code, given Render Box as its only server, receives one tool per engine verb (`VERBS.json` lists them; the picture, from 4 Dec 2026, shows the 31 there were then).
 
 ## Give it the skills
 
 Each folder in `skills/` is one skill: a `SKILL.md` your agent reads when the task fits. Copy the whole folder into
 your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's `.claude/skills/`). One skill's Blender
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
-`python3 render/blender_files.py examples` first to put it beside its page. There are 49; these are the core ones:
+`python3 render/blender_files.py examples` first to put it beside its page. There are 51; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |
@@ -215,8 +215,10 @@ and the rules that keep frames looking like film.
 <summary>Where a pipeline keeps its state</summary>
 
 One world per department, under `pipeline/`: `graph.json` (`studio.graph.v1`, every stage with its needs, inputs,
-code and gate), `stages/<id>.json` (`studio.stage.v1`, the stage's key, outputs and receipts) and `gates/<id>.json`
-(`studio.gate.v1`, what the gate approved, its evidence, verdict and signature).
+code and gate), `targets/<id>.json` (`studio.targets.v1`, the thresholds and metrics the gate will hold the stage
+to, written before any candidate), `stages/<id>.json` (`studio.stage.v1`, the stage's key, outputs, receipts and its
+own verdict: done, partial, needs_input, refused or failed) and `gates/<id>.json` (`studio.gate.v1`, what the gate
+approved, its evidence, verdict and signature).
 
 - A stage's key digests its inputs, params, code and each need's approved record. A changed key reruns the stage.
 - The driver signs each gate with HMAC-SHA256; a world's `actor` is a label, not an identity.
@@ -234,10 +236,12 @@ most 8 at a time, and writes each record in one `world_change` with `if_version`
 
 1. **Numbers.** The gate's measuring commands run. Any failed blocker fails the gate before a vote is read.
 2. **Votes.** At least three voters of different model families, none the generator's, each admitted by a calibration
-   pack with planted flaws. A score that cites no timecode, frame or crop abstains. The kit calls no model: your
-   orchestrator sends the ballots.
+   pack with planted flaws, a shifted copy and a no-picture probe. A live vote carries a planted control from this
+   film. A score whose cite is not inside the ballot's own pack abstains, and every answer names its must-fix items
+   or says why there are none. The kit calls no model: your orchestrator sends the ballots.
 3. **Reduce.** 2 of 3 voters pass (3 of 3 at a lock), 2 of 3 fail, anything else is `no_majority`.
-4. **On fail.** The stage retries with the gate's fix note, then may bounce the work to an earlier stage. After two
+4. **On fail.** The stage retries with the gate's fix note, then may bounce the work to an earlier stage. A change
+   already tried is refused; a criterion failing twice, or a vote that barely gained, bounces at once. After two
    bounces, or two `no_majority` rounds in a row, it goes to a person. A `lock` gate can require a person's approval,
    which the driver never supplies.
 

@@ -1,0 +1,13 @@
+# BlenderGameRig
+
+Source repository · `repo:sam-tak/blendergamerig`
+
+Rigify fork for games: fit a metarig and generate rigs that keep the original bone hierarchy.
+
+- Source: https://github.com/sam-tak/blendergamerig
+- Pinned at: c624d588900a2ebfaa4742498cd5ac31078af836
+- Licence: GPL-2.0-or-later
+
+## Links
+
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)

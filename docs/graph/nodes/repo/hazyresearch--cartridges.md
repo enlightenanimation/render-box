@@ -1,0 +1,14 @@
+# Cartridges
+
+Source repository · `repo:hazyresearch/cartridges`
+
+Trains small reusable KV caches offline by self-study to stand in for long context, with large memory and throughput gains.
+
+- Source: https://github.com/HazyResearch/cartridges
+- Pinned at: ef34ba97a06049c34820506e2c283746284ae5f0
+- Licence: Apache-2.0
+- Also called: cartridges, kv cache memory
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)

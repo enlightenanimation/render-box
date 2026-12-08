@@ -1,0 +1,14 @@
+# willphan-skills
+
+Source repository · `repo:willdphan/willphan-skills`
+
+Agent skills for code-only product motion shots (wireframe to glass to metal, 60fps) without Blender or video models.
+
+- Source: https://github.com/willdphan/willphan-skills
+- Pinned at: fa7c57130a0fab13a7a0fef780f4aad4645d33df
+- Licence: MIT
+- Also called: willphan skills
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)

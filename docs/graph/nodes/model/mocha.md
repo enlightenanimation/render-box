@@ -1,0 +1,11 @@
+# MoCha (Wan 2.1)
+
+Model · `model:mocha`
+
+End-to-end video character replacement from reference images, no pose or depth maps.
+
+- Also called: mocha
+
+## Links
+
+- alternative to [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): swaps the whole character rather than only the face

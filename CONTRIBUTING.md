@@ -25,9 +25,10 @@ is why a maintainer ports every accepted change before exporting again.
 Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 **What a pull request must pass.** The checks in [run one check](#run-one-check) that cover what you changed, and the
-install workflow, which runs on every pull request here and ends in one `doors-ok` check. A pull request from a fork
-runs the install checks only: its token cannot push the test image, so if it changes `render/`, `doors-ok` reads red
-and says how a maintainer runs the image doors; link your fork's own run of them. Then a maintainer reviews it. The
+`doors-ok` check. The project's own build machine checks every pull request from a branch of this repository on Linux
+x86_64 (the native and package install routes, and the Docker image when `render/` or the workflow changes) and posts
+`doors-ok` on its head. It does not run code from forks: for a pull request from a fork, link your fork's own manual run
+of the install workflow, and a maintainer runs the doors on your head before review. Then a maintainer reviews it. The
 pull request template lists what to include.
 
 There are five kinds of contribution, each with its own steps:
@@ -172,13 +173,11 @@ check is the install workflow, [`.github/workflows/doors.yml`](.github/workflows
 - A local engine with your change, `python3 -m render.cli ops list` to see your row listed and available, and a call of
   it from the CLI (`python3 -m render.cli call start --help` lists the arguments).
 - `render/ci/first_render.py` and any example driver that uses what you changed.
-- The install workflow on your own fork: it runs on every push. A branch that changes only documents, skills,
-  examples or housekeeping files plans no install job; otherwise it runs the native and package jobs on Ubuntu and
-  Windows, and the Docker jobs when anything under `render/` (the image's build context) changed. A manual run (workflow
-  dispatch) includes macOS unless you switch it off, and can add the `passlist` acceptance walk, the tutorials
-  (`tutorials` takes `all` or a comma-separated list of folders under `examples/`) and the identity check. The workflow
-  also runs on every pull request to this repository; from a fork it skips the Docker jobs when `render/` changed, so
-  link your fork's run of them in the pull request.
+- The install workflow on your own fork, started by hand (workflow dispatch): the native and package jobs on Windows
+  and macOS (switch macOS off if you like), and the Docker job on Linux arm64. It can add the `passlist` acceptance walk,
+  the tutorials (`tutorials` takes `all` or a comma-separated list of folders under `examples/`) and the identity check.
+  It does not run on pushes or pull requests; a release tag (`v*`) runs the full matrix on every route and both
+  architectures. Link your fork's run in the pull request.
 
 In the pull request, say which maintainers' contract tests your change will need updated (the steps below name
 them). The maintainers run and update those tests when they take the change.

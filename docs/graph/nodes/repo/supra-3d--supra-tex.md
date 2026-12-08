@@ -1,0 +1,15 @@
+# SUPRA-Tex
+
+Source repository · `repo:supra-3d/supra-tex`
+
+Single photo to textured 3D asset: a 33.6M adapter predicts PBR in the reference view, a 2.1B model completes unseen surfaces; relightable GLB.
+
+- Source: https://github.com/Supra-3D/SUPRA-Tex
+- Pinned at: af4a0d0ea4f1ab647928b8f5aeefe72081a7c40a
+- Licence: MIT
+- Also called: image to textured mesh, pbr texturing
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)

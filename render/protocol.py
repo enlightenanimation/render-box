@@ -88,6 +88,14 @@ ERROR_CODES = frozenset({
     "NOT_IN_IMAGE",
     # A call that waited the engine's whole line (``LINE_MAX_S``) and never had a machine: nothing ran.
     "RENDER_CAPACITY_FULL",
+    # A call that named ``limits.deadline_s`` and was still in the line when it passed: nothing ran.
+    "RENDER_DEADLINE_PASSED",
+    # A call another gateway accepted its key for, for another request (several gateways, ``lease.Leases.reserve``):
+    # this gateway accepted it before it could know, so it settles failed by name and nothing ran.
+    "IDEMPOTENCY_CONFLICT",
+    # A physics world that overflowed its contact or constraint buffer (``worker/physics.py``): the dropped contacts make
+    # the result wrong and not reproducible, so the call returns none.
+    "PHYSICS_OVERFLOW",
     # Library refusals when accepting a call or retrying one whose input was removed.
     "LIBRARY_ADDRESS_INVALID", "LIBRARY_QUERY_INVALID", "LIBRARY_QUERY_TOO_DEEP", "LIBRARY_NOT_FOUND",
     "LIBRARY_REF_CHANGED", "LIBRARY_TAKEN_DOWN", "LIBRARY_RATE_LIMITED", "LIBRARY_LOADING",
@@ -160,6 +168,9 @@ HOLD_MAX_S = 900
 #: until the latest moment any of its calls asked for. The default is 60 s and the maximum is 900 s.
 KEEP_WARM_S = 60
 KEEP_WARM_MAX_S = 900
+#: ``limits.deadline_s``: the most seconds a call will wait in the engine's line for its machine, 1 to ``LINE_MAX_S``.
+#: A call whose measured expected wait is longer is refused at once (``RENDER_DEADLINE_UNREACHABLE``, with
+#: ``expected_wait_s``); one still waiting when it passes fails ``RENDER_DEADLINE_PASSED``.
 #: Frames per item when a frame range is split automatically.
 FRAME_CHUNK = 24
 #: A page capture (an op with a ``join`` row, ``web.capture``) whose ``seconds`` at its ``fps`` come to more than
@@ -261,6 +272,7 @@ OPENH264_MD5S = ("1859c0aaf825429cbf36f1f496c5e08c", "9394e36085a540e34fc6e5d169
 IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
+    "python.cad": "/opt/tools/cad/bin/python",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
@@ -272,13 +284,22 @@ IMAGE_TOOLS = {
     "caption-font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "python.vision": "/opt/tools/venv/bin/python", "face-landmarker": "/opt/tools/models/face_landmarker.task",
     "deep-filter": "/opt/tools/bin/deep-filter", "openvoice": "/opt/tools/models/openvoice-v2-converter",
+    "mpfb": "/opt/tools/mpfb",
+    "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
+    "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
+    "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
 }
 
 
 #: What the ML set adds to ``IMAGE_TOOLS`` (``images/render_ml.sh``: the interpreter of ``worker/ml_media.py``, PyTorch
-#: with CUDA, and SeedVR2's code). Only the hosted image (a record named ``HOSTED_IMAGE``) carries them.
+#: with CUDA, and SeedVR2's code), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
+#: MJX, ``images/render_gpu.sh``, through the ``python-gpu`` launcher that puts the venv's own CUDA 13 libraries first
+#: on the library path) that ``physics.batch`` and ``particles.batch`` run in, and ``chem.batch``'s two: OpenMM's
+#: (``python.openmm``) and MACE's (``python.mace``: PyTorch, TorchSim, MACE and cuEquivariance's Apache-2.0 layer). Only the hosted image (a record named ``HOSTED_IMAGE``) carries them.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2"}
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2",
+            "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
+            "python.mace": "/opt/tools/mace/bin/python-gpu"}
 #: What an engine whose image has no ML set says of its operations.
 ML_SET_ABSENT = ("this engine's image does not carry the ML set, and no image but the hosted Render Box's does yet "
                  "(docs/ml-models.md says what the set is)")
@@ -904,6 +925,9 @@ class RenderCall:
     #: kept after it; 0 for no state. Written into the body only when it differs from the default, so the request hash
     #: of a call that does not set it is what it was before the setting existed.
     keep_warm_s: int = KEEP_WARM_S
+    #: ``limits.deadline_s``: the most seconds the call waits in the engine's line, or None for the line's own hour
+    #: (``LINE_MAX_S``). Written into the body only when set, so no other request hashes anew.
+    deadline_s: int | None = None
     #: The world version the call loads as inputs (``WorldLoad``), whose files are among ``inputs`` under their paths;
     #: None for a call that names none, whose body then carries no ``world`` at all.
     world: WorldLoad | None = None
@@ -930,6 +954,8 @@ class RenderCall:
         limits: dict[str, Any] = {"wall_s": self.wall_s, "hold_s": self.hold_s}
         if self.keep_warm_s != KEEP_WARM_S:
             limits["keep_warm_s"] = self.keep_warm_s
+        if self.deadline_s is not None:
+            limits["deadline_s"] = self.deadline_s
         body: dict[str, Any] = {
             "schema": CALL_SCHEMA, "op": self.op, "op_version": self.op_version, "idempotency_key": self.idempotency_key,
             "inputs": [i.to_json() for i in self.inputs], "params": dict(self.params), "members": dict(self.members),
@@ -961,6 +987,7 @@ class RenderCall:
                    hold_s=int(limits.get("hold_s") or 0), image_id=doc.get("image_id"), tag=doc.get("tag"),
                    items=tuple(doc.get("items") or ()), session_id=doc.get("session_id"), scope=doc.get("scope"),
                    keep_warm_s=int(limits.get("keep_warm_s", KEEP_WARM_S)),
+                   deadline_s=None if limits.get("deadline_s") is None else int(limits["deadline_s"]),
                    world=WorldLoad.from_json(doc["world"]) if "world" in doc else None, actor=doc.get("actor"))
 
     def item_params(self, index: int) -> dict[str, Any]:
@@ -1040,9 +1067,9 @@ def _limits(raw: Any, spec: Any, pieces: Sequence[Mapping[str, Any]] | None, *, 
     call (``pieces`` None) gets the ceiling: its params need not tell how long it runs (an ``exec``, a ``save``, a
     render patch over the file's own range), and a session bills the seconds it is held, never its calls' walls."""
     raw = {} if raw is None else raw
-    allowed = {"wall_s", "hold_s", "keep_warm_s"} if hold else {"wall_s"}
+    allowed = {"wall_s", "hold_s", "keep_warm_s", "deadline_s"} if hold else {"wall_s"}
     if not isinstance(raw, dict) or set(raw) - allowed:
-        raise _bad("limits holds wall_s" + (", hold_s and keep_warm_s" if hold else ""))
+        raise _bad("limits holds wall_s" + (", hold_s, keep_warm_s and deadline_s" if hold else ""))
     wall_s = raw["wall_s"] if "wall_s" in raw else spec.wall_s_max if pieces is None else default_wall_s(spec, pieces)
     if not _whole(wall_s) or wall_s < 1:
         raise _bad("limits.wall_s is a positive whole number of seconds")
@@ -1054,6 +1081,17 @@ def _limits(raw: Any, spec: Any, pieces: Sequence[Mapping[str, Any]] | None, *, 
     if hold_s and (spec.output_rule != "declared" or spec.tier != "aca"):
         raise _bad("limits.hold_s keeps a one-use CPU worker; this op's worker is not one")
     return wall_s, hold_s
+
+
+def _deadline(raw: Any) -> int | None:
+    """``limits.deadline_s``: 1 to ``LINE_MAX_S`` whole seconds, or None when it is not set."""
+    raw = {} if raw is None else raw
+    if raw.get("deadline_s") is None:
+        return None
+    deadline = raw["deadline_s"]
+    if not _whole(deadline) or not 1 <= deadline <= LINE_MAX_S:
+        raise _bad(f"limits.deadline_s is 1 to {LINE_MAX_S} seconds of waiting in the engine's line")
+    return int(deadline)
 
 
 def _keep_warm(raw: Any, spec: Any, hold_s: int) -> int:
@@ -1202,7 +1240,7 @@ def _validate(body: Any, op_table: Mapping[str, Any], tenant: Tenant, staging_ho
                       params=dict(params), members=members, wall_s=wall_s, priority=_priority(body.get("priority"), tenant),
                       slots=slots, hold_s=hold_s, image_id=_image(body.get("image_id"), spec, images),
                       tag=_tag(body.get("tag")), items=items, scope=_tag(body.get("scope"), "scope"),
-                      keep_warm_s=keep_warm_s, world=world,
+                      keep_warm_s=keep_warm_s, deadline_s=_deadline(body.get("limits")), world=world,
                       request_wall_s=None if "wall_s" in (body.get("limits") or {}) else int(spec.wall_s_max))
 
 
@@ -1701,6 +1739,10 @@ class WorkerResult:
     #: exits 0 and its traceback is in ``out/stdout.txt``. None when nothing raised, and from a worker baked before it
     #: sent the field.
     exec_error: str | None = None
+    #: The call's run record as the worker copied it into ``result.json`` (``render/run_record.py``: ``{call, metrics,
+    #: events}``, bounded to ``run_record.INLINE_MAX_BYTES``). None when absent, from a worker baked before it, or
+    #: larger than ``RUN_RECORD_MAX_BYTES`` (``run_record_copy``).
+    run_record: Mapping[str, Any] | None = None
 
     def nonce_echoed(self, call: WorkerCall) -> bool:
         expected = call.members.get("nonce")
@@ -1779,7 +1821,24 @@ class WorkerResult:
                    image=doc.get("image"),
                    stderr_tail=doc["stderr_tail"] if isinstance(doc.get("stderr_tail"), str) else None,
                    cpu_s=_seconds(doc.get("cpu_s")), notes=op_notes(doc.get("notes")),
-                   exec_error=exec_error_text(doc.get("exec_error")))
+                   exec_error=exec_error_text(doc.get("exec_error")), run_record=run_record_copy(doc.get("run_record")))
+
+
+#: The most bytes a result's ``run_record`` keeps, as compact JSON: the worker bounds its copy to 48 KB
+#: (``run_record.INLINE_MAX_BYTES``); a larger one is not the worker's and is dropped, never cut.
+RUN_RECORD_MAX_BYTES = 48 * 1024
+
+
+def run_record_copy(raw: Any) -> dict[str, Any] | None:
+    """A worker's ``run_record`` as a result keeps it: an object of ``call``, ``metrics`` and ``events`` within
+    ``RUN_RECORD_MAX_BYTES``; anything else (absent, as from an older worker, malformed or too large) is None."""
+    if not isinstance(raw, dict) or not {"call", "metrics", "events"} <= set(raw):
+        return None
+    try:
+        size = len(json.dumps(raw, separators=(",", ":"), allow_nan=False).encode())
+    except (TypeError, ValueError):
+        return None
+    return dict(raw) if size <= RUN_RECORD_MAX_BYTES else None
 
 
 #: The most characters of a raised exec's exception a result keeps (``exec_error_text``).
@@ -1886,6 +1945,11 @@ class RenderResult:
     #: still ``succeeded`` (the scene may have changed, and a writing session saved it) and the traceback is in
     #: ``out/stdout.txt``. Left out when nothing raised, and while the worker image predates the field.
     exec_error: str | None = None
+    #: The call's run record (``WorkerResult.run_record``): what ran, its step events' head and its ``metrics.json``,
+    #: so ``render_job`` shows a call's score beside its outputs. Kept in memory only, never on the ledger
+    #: (``Dispatcher._call_row``): a restarted engine reads the call without it, and its ``run/record/`` files on the
+    #: machine are gone with the machine. Left out when absent.
+    run_record: Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         if self.state not in STATES:
@@ -1902,7 +1966,7 @@ class RenderResult:
         doc["outputs"], doc["ignored"] = [dict(o) for o in self.outputs], list(self.ignored)
         doc["items"] = [dict(i) for i in self.items]
         doc["library"] = [dict(r) for r in self.library]
-        for key in ("world", "internal", "exec_error"):
+        for key in ("world", "internal", "exec_error", "run_record"):
             if doc[key] is None:
                 del doc[key]
         return {"schema": RESULT_SCHEMA, **doc}
@@ -1955,6 +2019,10 @@ class SessionRecord:
     #: The calls sent to the world that wait for their turn behind ``busy``, in the order the engine accepted them
     #: (``dispatcher`` module docstring, Turns); left out when none waits.
     line: tuple[str, ...] = ()
+    #: Why an open session has no machine yet, computed when it is read and never stored: ``{code, message, since,
+    #: expected_wait_s}``, ``GROUP_ADMISSION`` while its group's ``admission`` holds it (with ``group`` and ``limit``)
+    #: or ``RENDER_MACHINES_BUSY`` while its host waits in the line (with ``ahead``); left out otherwise.
+    waiting: Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         if self.state not in SESSION_STATES:
@@ -1973,6 +2041,8 @@ class SessionRecord:
             doc["line"] = list(self.line)
         else:
             del doc["line"]
+        if self.waiting is None:
+            del doc["waiting"]
         return {"schema": SESSION_SCHEMA, **doc}
 
     @classmethod

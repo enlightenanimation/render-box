@@ -19,6 +19,7 @@ redone as a take, never patched with a caption or text on a frame (frames are fi
 | Format | `audio.process {audio, format: "wav", sample_rate: 48000, channels: 1, bit_depth: "24"}`: keep the original take beside it. |
 | Pitch, energy | librosa `pyin` and `rms` in `/opt/tools/ml/bin/python` from a `bash` `sandbox.run`. |
 | Mouth cues | `rhubarb` (Rhubarb Lip Sync 1.14.0), on PATH on **amd64** (the hosted image and the amd64 open image): pin dialogue gates to amd64. |
+| A whole 3D face from the line | `face.from_audio` (NVIDIA Audio2Face-3D v3.0), hosted image only: ARKit curves, tongue, jaw and eyes in `out/face.json` (step 9b). |
 | Noise and hum | `audio.clean` (DeepFilterNet 3 on amd64; `method: "ffmpeg_afftdn"` elsewhere): same length and sample count. |
 | Make a take | `audio.speak` on the hosted Render Box: a script of lines, each with a direction and a preset or described voice, several takes a line. Read every take back with `audio.transcribe`. |
 | Same speaker? | `audio.speaker_match {subject, reference}`: a cosine for the whole and for each 3 s, the same speaker from 0.25. A measure, never proof. |
@@ -72,6 +73,19 @@ it, and `render-box-speech-recognition-detail` uses it in a script. Do not claim
    with the line's text in `line.txt` (the English recogniser is far better with it). Round each cue to a frame
    (`round(t * fps)`), merge cues shorter than 2 frames into their neighbour, hold `X` (rest) through silence. Keep
    the two files as `face/<id>/mouth.json` and `face/<id>/mouth_frames.json`.
+9b. **A whole 3D face** (hosted Render Box): `face.from_audio` (NVIDIA Audio2Face-3D v3.0) with
+    `{audio: "pick.wav", identity: "Mark", fps: 60, seed: 0}` and an optional `emotion` `.json` of
+    `{"keys": [{"t": 0.0, "joy": 0.4}]}` over its ten emotions (write the mood from the shot card; no model guesses
+    it). `out/face.json` holds the 52 ARKit skin curves by name, 16 tongue curves, the jaw's 4x4 transform
+    (column-major) and each eye's rotation; frame i is at i / fps seconds of the take. Key each skin curve onto the
+    shape key of the same name at shot frame (i / fps − `lead_s`) × 24 + `line_start_frame`, the eyes onto the eye
+    bones, and keep the seed in `poses.json`. Eye-look shapes stay 0 because the eyes come as rotations; blinks
+    still come from the animation pass, and step 10 reads `jawOpen` the same way.
+9c. **Layers, a body and a read-back**: kit `face-derive` turns `face.json` (or Rhubarb's `mouth.json`, the CPU
+    fallback) into `perf/<char>/face/lipsync.curves.jsonl`; kit `face-layers` stacks it under the blink, brow, gaze
+    and hand-fix layers (set or add, in order) into `out/face_track.json` with the same checks as step 10.
+    `human.build` makes an open MPFB2 figure from a small cast `.json` that already carries the 52 ARKit keys, and
+    `face.readback` reads a render's face back (MediaPipe) and gives the mouth's lag behind the sound in frames.
 10. **Check the mouth against the words**: kit `argv: ["lipsync", "lipsync.json"]` through `studio_main.py`, with
     `lipsync.json` = `{schema: "studio.lipsync_in.v1", words: <take transcript path>, mouth: {rhubarb:
     "face/<id>/mouth.json"}, fps}` (both in take time); it writes `mouth_opens` and `bilabials_close`. The mouth

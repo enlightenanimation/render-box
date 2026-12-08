@@ -22,6 +22,7 @@ person, never shipped here.
 | glslang | tool or library | apt snapshot 20261110T230000Z | BSD-3-Clause |
 | graphviz | tool or library | apt snapshot 20261110T230000Z | EPL-1.0 |
 | hyperframes | tool or library | 0.8.206 | Apache-2.0 |
+| inkjs | tool or library | 2.4.0 | MIT |
 | librsvg | tool or library | apt snapshot 20261110T230000Z | LGPL-2.1-or-later |
 | libvips | tool or library | apt snapshot 20261110T230000Z | LGPL-2.1-or-later |
 | lottie-web | tool or library | 5.13.0 | MIT |
@@ -81,6 +82,9 @@ person, never shipped here.
 | vmaf (libvmaf's static executable) | tool or library, light set | 3.2.1 | BSD-2-Clause-Patent |
 | fluidsynth (command line only) | tool or library, light set | apt snapshot (measured 2.3.4-1build3) | LGPL-2.1-or-later AND GPL-3.0-or-later (FLAGGED) |
 | musescore-general-soundfont | tool or library, light set | apt snapshot (measured 0.2.1-1) | MIT |
+| pd (Pure Data vanilla, puredata-core only) | tool or library, light set | apt snapshot (0.55.2) | BSD-3-Clause |
+| sfizz_render (sfizz 1.2.3, built in the image) | tool or library, light set | 1.2.3 | BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL |
+| vcsl-instruments (twelve VCSL instruments) | sample data, light set | v1.2.2-RC | CC0-1.0 |
 | pyloudnorm | tool or library, wave two | 0.2.0 | MIT |
 | uharfbuzz | tool or library, wave two | 0.57.0 | Apache-2.0 AND MIT-Modern-Variant |
 | pretty-midi | tool or library, wave two | 0.2.11.post0 | MIT |
@@ -130,6 +134,11 @@ person, never shipped here.
 | libtbb12 | tool or library, wave two | apt snapshot (measured 2021.11.0-2ubuntu2) | Apache-2.0 |
 | kiln | tool or library, wave two | git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9 | MIT |
 | face_landmarker.task | model weight | float16/1 | Apache-2.0 (as a community mirror's card declares it; see below) |
+| mpfb (MPFB2, the MakeHuman add-on for Blender) | Blender add-on, human.build | 2.0.18 | GPL-3.0-or-later |
+| makehuman-system-assets (MakeHuman skins, eyes, hair, clothes, proxies) | asset pack, human.build | cc0 | CC0-1.0 |
+| faceunits01 (MakeHuman's 52 ARKit face unit targets) | asset pack, human.build | 1 | CC0-1.0 |
+| motion-library-ual1, motion-library-ual2 (Quaternius's Universal Animation Library 1 and 2, Standard) | motion clips, motion.match | standard | CC0-1.0 |
+| motion-library (those clips and 149 CMU Graphics Lab motion-capture takes, retargeted) | motion library, motion.match | 1 | CC0-1.0 AND LicenseRef-CMU-Mocap |
 | ggml-small.bin | model weight | 5359861c739e955e79d9a303bcbc70fb988958b1 | MIT |
 | rembg-u2net | model weight | v0.0.0 | Apache-2.0 |
 | rembg-isnet-general-use | model weight | v0.0.0 | Apache-2.0 |
@@ -252,6 +261,17 @@ redistributed, the licence, where the licence text ships, and what is open.
   is a separate shared library that sharp loads at run time. npm's `@img/sharp-wasm32` (libvips compiled statically into
   WebAssembly) is deleted at build time and the build fails if it remains. Every package keeps its own licence file in its folder; a
   note ships at `/opt/tools/share/licenses/gltf-transform/`.
+- **MPFB2** 2.0.18 and the **MakeHuman CC0 assets** with the **faceunits01** targets, in `/opt/tools/mpfb`: MPFB2's code
+  is GPL-3.0-or-later and runs only inside the image's Blender, for `human.build`; the assets are CC0-1.0. Sources, sizes
+  and hashes are in [`render/images/licenses/mpfb/NOTICE.txt`](render/images/licenses/mpfb/NOTICE.txt), which the image
+  puts at `/opt/tools/mpfb/NOTICE.txt`.
+- **The motion library** in `/opt/tools/motion`, for `motion.match` and `motion.retarget`'s strips: Quaternius's
+  Universal Animation Library 1 and 2 (CC0-1.0) and 149 takes from the CMU Graphics Lab Motion Capture Database (its
+  terms allow any use, ask for credit, and ask that the data not be resold), retargeted at bake time into one
+  `library.npz`. Every source file is pinned by size and SHA-256 in
+  [`render/images/motion_library.json`](render/images/motion_library.json); the notice with the credit is
+  [`render/images/licenses/motion-library/NOTICE.txt`](render/images/licenses/motion-library/NOTICE.txt), which the
+  image puts at `/opt/tools/motion/NOTICE.txt`.
 - **Rhubarb Lip Sync** 1.14.0, amd64 image only (no Linux arm64 release asset): the unmodified release tree in
   `/opt/tools/rhubarb`, with the release's `LICENSE.md` (MIT, and the permissive licences of its bundled CMU Sphinx
   models, PocketSphinx, sphinxbase, Boost, Flite and the rest) and a note.
@@ -264,6 +284,14 @@ redistributed, the licence, where the licence text ships, and what is open.
   `/opt/tools` or `/opt/render` names libfluidsynth. Note at `/opt/tools/share/licenses/fluidsynth/`.
 - **MuseScore General SoundFont** (Ubuntu's `musescore-general-soundfont`, MIT, parts public domain or CC0, per its copyright
   file): `/usr/share/sounds/sf3/MuseScore_General_Full.sf3`. TimGM6mb (GPL-2.0) is never installed; the build checks.
+- **Pure Data** vanilla (Ubuntu's `puredata-core` alone, BSD-3-Clause; never the `puredata` metapackage with its GUI):
+  `/usr/bin/puredata`, run by sound.patch as its own process. Note at `/opt/tools/share/licenses/puredata/`.
+- **sfizz** 1.2.3's `sfizz_render`, built in the image from the pinned release tarball (BSD-2-Clause; its bundled code is
+  Apache-2.0, MIT, BSL-1.0, BSD-3-Clause, Zlib and WTFPL, each text copied from the tarball). The wavpack xmms plugin in
+  the tarball (GPL-2.0) is not built. Note and texts at `/opt/tools/share/licenses/sfizz/`.
+- **VCSL** (Versilian Community Sample Library, CC0-1.0) at commit `b6e6ac82`: twelve instruments, 159 MB, every file by
+  size and sha256 (`render/images/licenses/vcsl/FILES.tsv`), at `/opt/tools/instruments/<name>/<name>.sfz` with the note
+  and the repository's README.
 - **MediaPipe pose (lite, full) and hand landmarker bundles**: unmodified, from Google's model storage. Apache-2.0, as
   Google's own model cards state ("Model Card BlazePose GHUM 3D" and "Model Card Hand Tracking (Lite/Full) with Fairness
   Oct 2021", both on https://storage.googleapis.com/mediapipe-assets/). Open: the cards name the models, not the exact
@@ -340,6 +368,73 @@ native module are not yet shipped; libjbig0 is loaded through libtiff6 (flagged 
 the LGPL and MPL parts (libmlt, GEOS in shapely, the OpenCV wheel's FFmpeg, libmms0, libheif, Eigen, resvg-js, Godot's
 MPL files) is part of the open distribution preparation below.
 
+## Components added for measure.text_match
+
+The hosted image's ML set (`render/images/render_ml.sh`) adds these to the ML interpreter, `/opt/tools/ml`, by the
+hashes in `render/images/ml/pe-core.txt` and `render/images/ml/models.txt`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| open-clip-torch | tool or library, hosted ML set | 4.2.2 | MIT |
+| timm | tool or library, hosted ML set | 1.0.31 | Apache-2.0 |
+| ftfy | tool or library, hosted ML set | 6.3.1 | Apache-2.0 |
+| wcwidth | tool or library, hosted ML set | 0.9.6 | MIT |
+| tiktoken | tool or library, hosted ML set | 0.14.0 | MIT |
+| pe-core-s16-384 (Meta Perception Encoder Core S16-384, open_clip form) | model weight, hosted ML set | 3249a38eb1c432ec19231c6fe1774acb6a4e4efe | Apache-2.0 |
+
+PE-Core's licence is declared by its model card (https://huggingface.co/timm/PE-Core-S-16-384, and Meta's
+https://huggingface.co/facebook/PE-Core-S16-384); the card goes beside the weights as `README.md`.
+
+## Components added on 8 December 2026
+
+The image recipe (`render/images/render_cpu.sh`, which the Docker image builds) adds these for the physics and CAD
+operations; each is recorded with its declared licence by `render_record_pip`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| mujoco (MuJoCo C and its Python binding, `physics.run`, `physics.measure`, `physics.fit`) | tool or library | 4.1.0 | Apache-2.0 |
+| build123d (`cad.build`, amd64 images only) | tool or library | 0.14.0 | Apache-2.0 |
+| cadquery-ocp-novtk (OCP, Python bindings to Open CASCADE Technology) | tool or library | 8.0.1.1.0 | Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0 |
+| f3d (`model.preview`, amd64 images only) | tool or library | 4.0.1 | BSD-3-Clause |
+
+F3D's wheel bundles VTK (BSD-3-Clause) and its own LGPL FFmpeg built with OpenH264 as its only H.264 encoder; their
+licence files are inside the installed package. F3D has no Linux arm64 wheel, so an arm64 image carries no CAD
+interpreter and lists `cad.build` and `model.preview` unavailable.
+
+The hosted service's GPU image (`render/images/render_gpu.sh`, by the hashes in `render/images/gpu/sim.txt` and
+`openmm.txt`) adds these for `physics.batch`, `hair.batch`, `particles.batch` and `chem.batch`. The Docker image does
+not carry them, so there those operations are unavailable:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| warp-lang (NVIDIA Warp) | tool or library, hosted GPU set | 1.20.0 | Apache-2.0 |
+| mujoco-warp, mujoco-mjx, mujoco-core | tool or library, hosted GPU set | 4.1.0 | Apache-2.0 |
+| jax, jaxlib, jax-cuda13-plugin, jax-cuda13-pjrt | tool or library, hosted GPU set | 0.12.1 | Apache-2.0 |
+| openmm, openmm-cuda-13 | tool or library, hosted GPU set | 8.6.1 | MIT AND LGPL-3.0-or-later |
+| NVIDIA CUDA runtime wheels (`nvidia-*`) | tool or library, hosted GPU set | as pinned | LicenseRef-NVIDIA-Software-License |
+
+The NVIDIA CUDA wheels come under NVIDIA's own licences, which is why they are in the hosted image only. MACE-MPA-0
+for `chem.batch` and Newton for `particles.batch`'s MPM engine are not in the GPU image's recipe yet; while an image
+lacks them, the hosted service lists those two operations unavailable.
+
+Two parts the operations name are not in any image yet: Surge XT (GPL-3.0, `music.render`'s `surge:` input, which
+would run as its own program) and NVIDIA's FLIP (`measure.visual`'s `flip` lane, which reports `not_measured` without
+it).
+
+## Hosted image only
+
+The hosted Superdirector Cloud Render Box image carries the ML set (`render/images/render_ml.sh`), which the Docker image
+above does not. This row is under a licence that is not open source, so it is listed here on its own:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| audio2face-3d-v3.0 (NVIDIA Audio2Face-3D) | model weight, hosted ML set | b74132732fd9a9d29b237bec193ded64c9745e91 | LicenseRef-NVIDIA-Open-Model-License |
+
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License. The notice, the files and their hashes are in
+[`render/images/licenses/audio2face-3d/NOTICE.txt`](render/images/licenses/audio2face-3d/NOTICE.txt); the hosted image
+puts that notice and NVIDIA's own copy of the Agreement (version of 24 October 2025) beside the weights in
+`/opt/tools/models/audio2face-3d-v3.0/`. ONNX Runtime runs it there as `onnxruntime-gpu` 1.32.0 (MIT).
+
 ## Code adapted from other projects
 
 - **rea-video** (https://github.com/JuneYaooo/rea-video, commit 78160e053d378018e970d802d7bb7fa976c649f3, Apache-2.0, by
@@ -390,7 +485,7 @@ textures, CC0 1.0; VSCO 2 Community Edition, CC0 1.0). One set asks for attribut
 - The vendored code's licences: `/opt/render/render/worker/openvoice_lite/LICENSE` (OpenVoice) and `LICENSE-VITS`.
 - OpenCV's bundled third-party licences: the `opencv_contrib_python-*.dist-info` folder in the tool venv.
 - The light set's licence texts and notes: `/opt/tools/share/licenses/` (thorvg, gltf-transform, vmaf, fluidsynth,
-  mediapipe-models), `/opt/tools/rhubarb/LICENSE.md` (amd64 image), and beside the weights in `/opt/tools/models/`
+  mediapipe-models, puredata, sfizz), `/opt/tools/instruments/` (VCSL), `/opt/tools/rhubarb/LICENSE.md` (amd64 image), and beside the weights in `/opt/tools/models/`
   (depth-anything-v2-small, opencv-zoo, beat_this).
 - Wave two's notes: `/opt/tools/share/licenses/` (uharfbuzz, web-libs, resvg-js, shaka-packager,
   supercollider-scsynth, usd-core), beside the weights in `/opt/tools/models/`, and in each tool's own folder

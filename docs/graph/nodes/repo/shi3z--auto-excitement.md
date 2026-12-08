@@ -1,0 +1,15 @@
+# auto-excitement
+
+Source repository · `repo:shi3z/auto-excitement`
+
+Uses TRIBE v2 predicted brain response as an automatic excitement or virality score for videos.
+
+- Source: https://github.com/shi3z/auto-excitement
+- Pinned at: b7888114b014556bfdb4587df0f45bc53c116fdd
+- Licence: unknown
+- Also called: excitement score
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- uses [TRIBE v2](../model/facebookresearch--tribev2.md) (`model:facebookresearch/tribev2`)

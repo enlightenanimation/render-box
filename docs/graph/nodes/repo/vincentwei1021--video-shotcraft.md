@@ -1,0 +1,14 @@
+# video-shotcraft
+
+Source repository · `repo:vincentwei1021/video-shotcraft`
+
+Agent video shot-making skill named in a list of agent video repos; read pending.
+
+- Source: https://github.com/vincentwei1021/video-shotcraft
+- Pinned at: 4f563b92a0faa6d401ed67249c369609cc304c60
+- Licence: unknown
+- Also called: shotcraft
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)

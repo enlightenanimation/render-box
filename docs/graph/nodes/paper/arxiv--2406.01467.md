@@ -1,0 +1,13 @@
+# RaDe-GS: rasterizing depth in Gaussian splatting
+
+Paper · `paper:arxiv:2406.01467`
+
+Plug-in rasterizer that computes accurate depth and normals from unchanged 3D Gaussian representations, enabling mesh extraction from splats.
+
+- Source: https://arxiv.org/abs/2406.01467
+- Also called: RaDe-GS, splat depth
+
+## Links
+
+- implements [RaDe-GS](../repo/baowenz--rade-gs.md) (`repo:baowenz/rade-gs`)
+- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)

@@ -1,0 +1,15 @@
+# Halogen
+
+Source repository · `repo:peonist-ai/halogen-flash-server`
+
+Serves small LiquidAI vision models on AMD NPUs; one pass answers up to 16 named questions with choices, scores and boxes; video at 2 fps.
+
+- Source: https://github.com/peonist-ai/halogen-flash-server
+- Pinned at: cb44c51d755f790c6048e9c77a3f2db53bba2efd
+- Licence: unknown
+- Also called: npu, vlm server
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- uses [LiquidAI d1-2B](../model/liquidai--d1-2b.md) (`model:liquidai/d1-2b`)

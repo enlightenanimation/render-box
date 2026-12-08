@@ -1,0 +1,15 @@
+# Cold Smoke
+
+Source repository · `repo:huiskylabs/cold-smoke`
+
+Endless ski game in one HTML file: procedural mountain terrain, carved snow tracks, weather, day-night cycle and reactive synthesised sound, with no asset files.
+
+- Source: https://github.com/huiskylabs/cold-smoke
+- Pinned at: 9077f2e26e82fd72a610c7e445e361a304a84713
+- Licence: MIT
+- Also called: cold smoke, single html game
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [HTML](../format/html.md) (`format:html`)

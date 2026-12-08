@@ -1,0 +1,15 @@
+# Proper Pixel Art
+
+Source repository · `repo:kennethjallen/proper-pixel-art`
+
+Converts noisy generated pixel art to its true-resolution grid; also works on video frames.
+
+- Source: https://github.com/KennethJAllen/proper-pixel-art
+- Pinned at: acc40ed0169366b2f26b58a05a7062e24e716a81
+- Licence: MIT
+- Also called: pixel art cleanup
+
+## Links
+
+- implements [Snap generated pixel art to its true grid and palette](../method/snap-ai-pixel-art-to-true-grid-and-palette.md) (`method:snap-ai-pixel-art-to-true-grid-and-palette`)
+- requires [MIT](../licence/mit.md) (`licence:mit`)

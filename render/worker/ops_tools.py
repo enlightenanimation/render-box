@@ -29,6 +29,16 @@ record on a native host), by these names:
   in ``python.gfx`` for its numpy);
 - ``python.mlg``: PyTorch with CUDA and the ML set's packages (``ml_media.py``: ``audio.speak``, ``video.lip_sync``,
   ``video.grade_match``, ``video.relight``, ``video.interpolate``, ``video.upscale`` with ``seedvr2``'s code);
+- ``python.cad``: build123d on OCCT and F3D (``worker/cad_build.py``: ``cad.build`` and ``model.preview``), started
+  by ``tool_run.py`` in ``python``, which judges the part with ``worker/cad_check.py``;
+- ``mpfb``: MPFB2's Blender extension (``mpfb/``) and the MakeHuman CC0 assets with the faceunits01 targets
+  (``assets/``), which ``human.build`` runs in ``blender``;
+- ``blender`` from ``python.gfx`` for ``previs.render`` and ``matte.render`` (``previs_build.py`` builds and renders,
+  ``previs.py`` checks with Pillow), and ``python.gfx`` alone for ``board.from_previs``;
+- ``python.gpusim``: the GPU image's simulation set (Warp, MuJoCo Warp, Newton, MJX) for ``physics.batch`` and
+  ``particles.batch``, run by ``physics.py`` and ``particles.py``; ``physics.run`` and ``physics.measure`` run
+  ``physics.py`` in ``python.gfx`` with MuJoCo C;
+- ``python.openmm`` and ``python.mace``: ``chem.batch``'s two GPU interpreters, run by ``chem.py``;
 - ``mmdc`` and ``mmdc.config``, ``dot``, ``typst`` and ``fonts``, ``resvg``, ``rsvg-convert``, ``node``, ``bash``.
 """
 from __future__ import annotations
@@ -36,6 +46,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 from typing import Any, Mapping
 
 from ..protocol import ML_SET_ABSENT, SHEET_PICTURES_MAX, SHEET_SIDE_MAX, carried, default_video_codec
@@ -108,6 +119,8 @@ def manim_command(call: Any) -> list[str]:
     default = "mp4" if "libx264" in carried(call).get("encoders", ()) else "webm"
     if call.params.get("transparent") and call.params.get("format", default) == "mp4":
         raise refuse("an mp4 has no alpha: a transparent manim render is mov, webm, gif or png")
+    if call.params.get("trace"):
+        refuse_overwrite(call, "out/trace.json")
     return _run("python.manim", "manim", call)
 
 
@@ -618,6 +631,66 @@ def clean_command(call: Any) -> list[str]:
     return _run("python.gfx", "clean", call)
 
 
+# -- the measure.* ops (worker/measure.py): a report and a score, never a render -------------------------------------
+
+def measure_command(call: Any) -> list[str]:
+    """``measure.replay``, ``measure.motion``, ``measure.cuts``, ``measure.layout``, ``measure.visual`` or ``measure.trace`` through ``tool_run.py
+    measure_<name>`` on ``python.gfx`` (the standard library, Pillow for text widths, FFmpeg to decode);
+    ``measure.text_match`` on ``python.ml``, whose PyTorch runs PE-Core."""
+    p = call.params
+    name = call.op.partition(".")[2]
+    if name == "replay":
+        one_input(call, "record")
+        one_input(call, "rerun")
+        first, second = p.get("first") or [], p.get("second") or []
+        names = input_names(call)
+        if len(first) != len(second) or any(n not in names for n in (*first, *second)):
+            raise refuse("params.first and params.second pair the call's inputs one to one")
+        if (p.get("mode") or "exact") == "tolerance" and p.get("tolerance") is None:
+            raise refuse("mode tolerance names params.tolerance")
+    elif name == "motion":
+        _suffix(call, "motion", (".json",))
+    elif name == "cuts":
+        one_input(call, "video")
+    elif name == "trace":
+        _suffix(call, "trace", (".json",))
+        _suffix(call, "reference", (".json",))
+    elif name == "visual":
+        names = input_names(call)
+        for key in ("candidate", "reference", "noise", "ids"):
+            listed = p.get(key) or []
+            if key in ("candidate", "reference") and not listed:
+                raise refuse(f"params.{key} names a video or the pictures in frame order")
+            if any(n not in names for n in listed):
+                raise refuse(f"params.{key} lists the call's inputs")
+        if p.get("edited") and not p.get("ids"):
+            raise refuse("params.edited names objects of an ID pass: give params.ids")
+        if any(not re.fullmatch(r"#?[0-9a-fA-F]{6}", c) for c in p.get("edited") or []):
+            raise refuse("params.edited lists RGB hex colours of the ID pass")
+        if any(lane not in ("ssim", "psnr", "l2", "delta_e", "flip") for lane in p.get("lanes") or []):
+            raise refuse("params.lanes are some of ssim, psnr, l2, delta_e and flip")
+        refuse_overwrite(call, "out/heatmap.png")
+    elif name == "text_match":
+        names = input_names(call)
+        listed = p.get("candidate") or []
+        if not listed or any(n not in names for n in listed):
+            raise refuse("params.candidate lists the call's inputs: a video or the pictures in frame order")
+        prompt = p.get("prompt") or []
+        if len(prompt) != 1 or not prompt[0].strip() or len(prompt[0]) > 300:
+            raise refuse("params.prompt is one text to match, at most 300 characters, as a one-item list")
+        negatives = p.get("negatives") or []
+        if len(negatives) > 16 or any(not str(x).strip() or len(str(x)) > 300 for x in negatives):
+            raise refuse("params.negatives lists at most 16 texts of at most 300 characters")
+        refuse_overwrite(call, "out/metrics.json")
+        return _run("python.ml", "measure_text_match", call)
+    else:
+        _suffix(call, "layout", (".svg", ".json"))
+        if len(p.get("expect") or []) > 64 or any(len(x) > 200 for x in p.get("expect") or []):
+            raise refuse("params.expect lists at most 64 texts of at most 200 characters")
+    refuse_overwrite(call, "out/metrics.json")
+    return _run("python.gfx", f"measure_{name}", call)
+
+
 def face_match_command(call: Any) -> list[str]:
     """A face in ``subject`` against the one in ``reference`` (``worker/media_match.py``)."""
     one_input(call, "subject")
@@ -625,10 +698,195 @@ def face_match_command(call: Any) -> list[str]:
     return _run("python.vision", "face_match", call)
 
 
+def face_readback_command(call: Any) -> list[str]:
+    """A rendered face read back with the Face Landmarker (``worker/media_match.py``)."""
+    one_input(call, "video")
+    if "audio" in call.params:
+        one_input(call, "audio")
+    if "track" in call.params:
+        _suffix(call, "track", (".json",))
+    tool(call, "face-landmarker")
+    return _run("python.vision", "face_readback", call)
+
+
+def blender_check_command(call: Any) -> list[str]:
+    """A .blend's facts read and judged in the image's Blender (``worker/blender_facts.py``, ``worker/scene_facts.py``
+    through ``tool_run.py blender_check``), with nothing rendered."""
+    _suffix(call, "blend", (".blend",))
+    tool(call, "blender")
+    refuse_overwrite(call, "out/facts.json", "out/metrics.json")
+    return _run("python", "blender_check", call)
+
+
+# -- cad.build and model.preview: parametric CAD in build123d on OCCT, drawn by F3D -----------------------------
+
+#: ``ops.MODEL_SUFFIXES``, the files F3D reads (``ops`` imports this module, so the tuple is repeated, and a contract
+#: test holds the two equal).
+MODEL_SUFFIXES = (".step", ".stp", ".iges", ".igs", ".stl", ".obj", ".ply", ".glb", ".gltf", ".3mf", ".fbx", ".dae",
+                  ".off", ".vtp")
+
+
+def cad_build_command(call: Any) -> list[str]:
+    """The call's build123d script run, measured, exported and drawn in the CAD interpreter (``worker/cad_build.py``),
+    then judged against the call's spec (``worker/cad_check.py``) by ``tool_run.py cad_build``, which refuses
+    ``NOT_IN_IMAGE`` on an image without the CAD interpreter."""
+    _suffix(call, "script", (".py",))
+    size = call.params.get("size")
+    if size is not None and len(size) != 3:
+        raise refuse("params.size is the bounding box's three extents, [x, y, z]")
+    tool(call, "python.cad")
+    refuse_overwrite(call, "out/model.step", "out/model.stl", "out/preview.png", "out/facts.json", "out/metrics.json")
+    return _run("python", "cad_build", call)
+
+
+def model_preview_command(call: Any) -> list[str]:
+    """One model file drawn by F3D in the CAD interpreter (``worker/cad_build.py preview``)."""
+    _suffix(call, "model", MODEL_SUFFIXES)
+    tool(call, "python.cad")
+    refuse_overwrite(call, "out/preview.png", "out/preview.json")
+    return _run("python", "model_preview", call)
+
+
+def human_build_command(call: Any) -> list[str]:
+    """One open human figure from the call's cast file, in the image's Blender with MPFB2 (``worker/human_build.py``
+    through ``tool_run.py human_build``, which refuses ``NOT_IN_IMAGE`` on an image without MPFB2 and its assets)."""
+    _suffix(call, "cast", (".json",))
+    tool(call, "blender")
+    tool(call, "mpfb")
+    return _run("python", "human_build", call)
+
+
+def _previs(call: Any, op: str) -> list[str]:
+    """``previs.render`` or ``matte.render``: the scene file checked as a .json input here, everything it names checked
+    by ``previs.prepare`` in the image, before Blender starts."""
+    _suffix(call, "scene", (".json",))
+    for name in call.params.get("frames") or []:
+        if not isinstance(name, (int, float)) or name != int(name) or name < 0:
+            raise refuse("params.frames lists frame numbers")
+    tool(call, "blender")
+    refuse_overwrite(call, "out/dump.json", "out/metrics.json")
+    return _run("python.gfx", "previs_render" if op == "previs.render" else "matte_render", call)
+
+
+def previs_render_command(call: Any) -> list[str]:
+    """A previs scene text built, rendered and checked in Blender (``worker/previs_build.py``, ``worker/previs.py``)."""
+    return _previs(call, "previs.render")
+
+
+def matte_render_command(call: Any) -> list[str]:
+    """A matte painting's cards and figures built, rendered and checked in Blender."""
+    return _previs(call, "matte.render")
+
+
+def board_command(call: Any) -> list[str]:
+    """``board.from_previs`` (``worker/board.py``): panels from previs frames, a sheet and an animatic timeline."""
+    for key in ("panels", "scene", "previs"):
+        _suffix(call, key, (".json",))
+    names = input_names(call)
+    frames = call.params.get("frames") or []
+    if len(frames) > 48 or any(n not in names or not n.lower().endswith(".png") for n in frames):
+        raise refuse("params.frames lists at most 48 of the call's .png inputs")
+    refuse_overwrite(call, "out/metrics.json", "out/board.png")
+    return _run("python.gfx", "board_from_previs", call)
+
+
+def motion_retarget_command(call: Any) -> list[str]:
+    """A source's motion (BVH, FBX, GLB, or library strips) on a figure, cleaned up, in the image's Blender
+    (``worker/motion_build.py`` through ``tool_run.py motion_retarget``)."""
+    _suffix(call, "figure", (".blend",))
+    if ("source" in call.params) == ("strips" in call.params):
+        raise refuse("name one of params.source (a .bvh, .fbx or .glb) or params.strips (motion.match's strips.json)")
+    if "source" in call.params:
+        _suffix(call, "source", (".bvh", ".fbx", ".glb"))
+    else:
+        _suffix(call, "strips", (".json",))
+        tool(call, "motion")
+    if "options" in call.params:
+        _suffix(call, "options", (".json",))
+    tool(call, "blender")
+    return _run("python", "motion_retarget", call)
+
+
+def motion_match_command(call: Any) -> list[str]:
+    """Library clips picked and joined along a path (``worker/motion_library.py`` through ``tool_run.py motion_match``
+    on ``python.gfx``, for numpy)."""
+    _suffix(call, "path", (".json",))
+    tool(call, "motion")
+    return _run("python.gfx", "motion_match", call)
+
+
+def pose_track_command(call: Any) -> list[str]:
+    """A filmed body and face read into a BVH clip, a motion file and face curves (``worker/pose_track.py`` through
+    ``tool_run.py pose_track`` on ``python.vision``, which carries MediaPipe)."""
+    one_input(call, "video")
+    return _run("python.vision", "pose_track", call)
+
+
+def puppet_command(call: Any) -> list[str]:
+    """A 2D cut-out puppet drawn from its rig and drivers (``worker/puppet.py`` through ``tool_run.py puppet_render``
+    on ``python.gfx``, for Pillow and numpy)."""
+    _suffix(call, "rig", (".json",))
+    if "curves" in call.params:
+        _suffix(call, "curves", (".jsonl",))
+    if "motion" in call.params:
+        _suffix(call, "motion", (".json", ".bvh"))
+    if "face" in call.params:
+        _suffix(call, "face", (".json",))
+    if "audio" in call.params:
+        one_input(call, "audio")
+    return _run("python.gfx", "puppet_render", call)
+
+
 def speaker_match_command(call: Any) -> list[str]:
     one_input(call, "subject")
     one_input(call, "reference")
     return _run("python.ml", "speaker_match", call)
+
+
+# -- directed dialogue (worker/voice_direction.py) ------------------------------------------------------------------
+
+def line_check_command(call: Any) -> list[str]:
+    """A rendered line heard back and scored against its script, on the system Python with whisper.cpp."""
+    one_input(call, "audio")
+    _suffix(call, "script", (".json",))
+    if "plan" in call.params:
+        _suffix(call, "plan", (".json",))
+    tool(call, "whisper")
+    refuse_overwrite(call, "out/check.json", "out/metrics.json")
+    return _run("python", "line_check", call)
+
+
+def dialogue_time_command(call: Any) -> list[str]:
+    """A scene's takes placed by their turn timing and read back with Silero VAD, in the ML venv."""
+    _suffix(call, "turns", (".json",))
+    if len(input_names(call)) < 3:
+        raise refuse("name the turns file and at least two takes among the call's inputs")
+    refuse_overwrite(call, "out/scene.wav", "out/timing.json", "out/metrics.json")
+    return _run("python.ml", "dialogue_time", call)
+
+
+def voice_consistency_command(call: Any) -> list[str]:
+    """Each character's takes compared by SpeechBrain's ECAPA-TDNN, in the ML venv."""
+    takes, speakers = _names(call, "takes", 2, 32), call.params.get("speakers")
+    if not isinstance(speakers, list) or len(speakers) != len(takes) \
+            or not all(isinstance(s, str) and 1 <= len(s) <= 64 for s in speakers):
+        raise refuse("params.speakers names the character of each take, in the order of params.takes")
+    refuse_overwrite(call, "out/metrics.json")
+    return _run("python.ml", "voice_consistency", call)
+
+
+def adr_command(call: Any) -> list[str]:
+    """One line replaced in a mix or a video's sound, fitted to the old line and read back on the face, in the tool
+    venv (NumPy, MediaPipe)."""
+    one_input(call, "mix")
+    one_input(call, "line")
+    for key in ("guide", "bed"):
+        if key in call.params:
+            one_input(call, key)
+    if float(call.params["end_s"]) <= float(call.params["start_s"]):
+        raise refuse("params.end_s is after params.start_s")
+    refuse_overwrite(call, "out/mix.wav", "out/adr.mp4", "out/adr.mkv", "out/report.json", "out/metrics.json")
+    return _run("python.vision", "adr", call)
 
 
 def depth_command(call: Any) -> list[str]:
@@ -642,7 +900,8 @@ def inpaint_command(call: Any) -> list[str]:
     return _run("python.ml", "inpaint", call)
 
 
-# -- the ML set: audio.speak, video.lip_sync, video.grade_match, video.relight, video.interpolate, video.upscale ----
+# -- the ML set: audio.speak, video.lip_sync, video.grade_match, video.relight, video.interpolate, video.upscale and
+# face.from_audio ---------------------------------------------------------------------------------------------------
 
 #: The in-image runner of the ML set: the file beside this one.
 ML_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ml_media.py")
@@ -663,6 +922,12 @@ def _ml(verb: str, call: Any, *more: str) -> list[str]:
 def speak_command(call: Any) -> list[str]:
     _suffix(call, "script", (".json",))
     return _ml("speak", call)
+
+
+def direct_command(call: Any) -> list[str]:
+    """A direction performed word by word on Qwen3-TTS and heard back with whisper.cpp (``ml_media.py direct``)."""
+    _suffix(call, "script", (".json",))
+    return _ml("direct", call, "whisper")
 
 
 def lip_sync_command(call: Any) -> list[str]:
@@ -694,3 +959,326 @@ def upscale_command(call: Any) -> list[str]:
     if asked is not None and asked > most or asked is None and height > 1700:
         raise refuse(f"at height {height} a call upscales at most {most} frames: name max_frames and cut the shot")
     return _ml("upscale", call, "seedvr2")
+
+
+def from_audio_command(call: Any) -> list[str]:
+    one_input(call, "audio")
+    if "emotion" in call.params:
+        _suffix(call, "emotion", (".json",))
+    return _ml("from_audio", call)
+
+
+# -- physics: physics.batch (MuJoCo Warp on a GPU), physics.run (MuJoCo C) and physics.measure ----------------------
+
+#: The in-image runner of the physics ops: the file beside this one.
+PHYSICS_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "physics.py")
+#: ``physics.py``'s ``MEASURES``, ``*_ROWS_MAX`` and ``*_WORK_MAX``, copied: that file imports NumPy, which the engine
+#: that builds a command need not have (the contract test checks each copy).
+PHYSICS_MEASURES = ("upright", "displacement", "energy", "penetration", "contacts", "strain")
+PHYSICS_BOUNDS = {"batch": (65_536, 40_000_000), "step": (256, 20_000_000)}
+
+
+def _physics(verb: str, call: Any, python: str) -> list[str]:
+    """``physics.py <verb>`` in ``python``, after the checks that need no model: the inputs' kinds, the measures'
+    names, and the rows and steps bounds (``physics.py``'s ``*_ROWS_MAX`` and ``*_WORK_MAX``)."""
+    _suffix(call, "model", (".xml",))
+    unknown = sorted(set(call.params.get("measures") or ()) - set(PHYSICS_MEASURES))
+    if unknown:
+        raise refuse(f"params.measures names {', '.join(unknown)}; the measures are {', '.join(PHYSICS_MEASURES)}")
+    if verb == "measure":
+        _suffix(call, "trace", (".npz",))
+        return [python, "-I", PHYSICS_RUN, verb, _spec(call)]
+    if "rows" in call.params:
+        _suffix(call, "rows", (".json",))
+        if "count" in call.params:
+            raise refuse("name the rows by a rows input or by count, not both")
+    if "kernel_cache" in call.params:
+        _suffix(call, "kernel_cache", (".tar",))
+    steps, stride = int(call.params["steps"]), call.params.get("stride")
+    if stride is not None and stride > steps:
+        raise refuse("params.stride is at most params.steps")
+    rows_max, work_max = PHYSICS_BOUNDS[verb]
+    count = int(call.params.get("count", 1))
+    if count > rows_max:
+        raise refuse(f"params.count is at most {rows_max} on this op")
+    if "rows" not in call.params and count * steps > work_max:
+        raise refuse(f"count x steps is at most {work_max:,} a call: split the rows over calls started together")
+    return [python, "-I", PHYSICS_RUN, verb, _spec(call)]
+
+
+def _gpu_python(call: Any, op: str, key: str | None = None) -> str:
+    """The GPU interpreter ``op`` runs in, or a refusal ``NOT_IN_IMAGE`` with ``ops.GPU_SET_OPS``'s reason."""
+    from ..ops import GPU_SET_OPS  # noqa: PLC0415 - ops imports this module lazily, so this import is not circular
+    wanted, why = GPU_SET_OPS[op]
+    python = carried(call)["tools"].get(key or wanted)
+    if not python:
+        raise refuse(why, "NOT_IN_IMAGE")
+    return python
+
+
+def physics_batch_command(call: Any) -> list[str]:
+    return _physics("batch", call, _gpu_python(call, "physics.batch"))
+
+
+def physics_run_command(call: Any) -> list[str]:
+    return _physics("step", call, tool(call, "python.gfx"))
+
+
+def physics_measure_command(call: Any) -> list[str]:
+    return _physics("measure", call, tool(call, "python.gfx"))
+
+
+# -- cinematic sound and electronic music (worker/sound_music.py) ---------------------------------------------------
+# The tool interpreter (``python.vision``) carries numpy and scipy; FluidSynth, sfizz_render and Pd run as programs of
+# their own, never loaded into it.
+
+def _inputs_ending(call: Any, key: str, suffix: str) -> None:
+    """``params[key]``, when named, lists the call's inputs, each ending ``suffix``; unnamed, every such input is read
+    and at least one must be there."""
+    named = call.params.get(key)
+    names = input_names(call)
+    if named is None:
+        if not any(n.endswith(suffix) for n in names):
+            raise refuse(f"name at least one {suffix} input (params.{key} lists them; unnamed, every {suffix} input is read)")
+        return
+    if not named or not all(isinstance(n, str) and n in names and n.endswith(suffix) for n in named):
+        raise refuse(f"params.{key} lists the call's {suffix} inputs")
+
+
+def sound_cues_command(call: Any) -> list[str]:
+    _inputs_ending(call, "cues", ".cue.json")
+    for key in ("tempo", "events"):
+        one_input(call, key, required=False)
+    return _run("python.vision", "sound_cues", call)
+
+
+def score_from_cuts_command(call: Any) -> list[str]:
+    _inputs_ending(call, "cues", ".cue.json")
+    for key in ("tempo", "previous", "events"):
+        one_input(call, key, required=False)
+    p = call.params
+    if p.get("bpm_min") is not None and p.get("bpm_max") is not None and p["bpm_min"] > p["bpm_max"]:
+        raise refuse("params.bpm_min is at most params.bpm_max")
+    if any(float(h) != int(h) for h in p.get("hits") or []):
+        raise refuse("params.hits lists whole frame numbers")
+    return _run("python.vision", "score_from_cuts", call)
+
+
+def music_midi_command(call: Any) -> list[str]:
+    _inputs_ending(call, "regions", ".region.json")
+    one_input(call, "tempo", required=False)
+    return _run("python.vision", "music_midi", call)
+
+
+def music_render_command(call: Any) -> list[str]:
+    _inputs_ending(call, "regions", ".region.json")
+    one_input(call, "tempo", required=False)
+    return _run("python.vision", "music_render", call)
+
+
+def sound_patch_command(call: Any) -> list[str]:
+    _suffix(call, "patch", (".pd",))
+    if "score" in call.params:
+        _suffix(call, "score", (".mid", ".midi"))
+    return _run("python.vision", "sound_patch", call)
+
+
+def sound_resample_command(call: Any) -> list[str]:
+    one_input(call, "audio")
+    p = call.params
+    if "end_s" in p and p["end_s"] <= p.get("start_s", 0):
+        raise refuse("params.end_s must be greater than params.start_s")
+    if p.get("slice") == "grid" and "bpm" not in p:
+        raise refuse("slice grid cuts every grid_beats at params.bpm: name the bpm")
+    if p.get("slice") != "grid" and ("grid_beats" in p or "bpm" in p):
+        raise refuse("params.grid_beats and params.bpm are read only with slice grid")
+    refuse_overwrite(call, "out/resampled.wav", "out/instrument.sfz", "out/slices.json")
+    return _run("python.vision", "sound_resample", call)
+
+
+def sound_measure_command(call: Any) -> list[str]:
+    one_input(call, "audio")
+    for key in ("cues", "reference"):
+        one_input(call, key, required=False)
+    if ("fps" in call.params or "tolerance_frames" in call.params) and "cues" not in call.params:
+        raise refuse("params.fps and params.tolerance_frames time the onsets against params.cues: name the cue sheet")
+    if "music_cue" in call.params and "cues" not in call.params:
+        raise refuse("params.music_cue names a cue of params.cues: name the cue sheet")
+    return _run("python.vision", "sound_measure", call)
+
+
+# -- chem.batch (OpenMM or MACE) and particles.batch (Newton MPM or Warp SPH) on a GPU -------------------------------
+
+#: The in-image runners, beside this file.
+CHEM_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chem.py")
+PARTICLES_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "particles.py")
+#: ``chem.py``'s ``ROWS_MAX``, ``WORK_MAX`` and ``STRUCTURES`` and ``particles.py``'s ``PARTICLES_MAX`` and
+#: ``BLOCK_MAX``, copied (those files import NumPy; the contract test checks each copy).
+CHEM_ROWS_MAX = {"openmm": 64, "mace": 64}
+CHEM_STRUCTURES = (".xyz", ".extxyz", ".cif", ".pdb", ".vasp")
+PARTICLES_MAX, PARTICLES_BLOCK_MAX = 4_000_000, 100
+
+
+def _stride(call: Any) -> None:
+    stride = call.params.get("stride")
+    if stride is not None and stride > int(call.params["steps"]):
+        raise refuse("params.stride is at most params.steps")
+    if "kernel_cache" in call.params:
+        _suffix(call, "kernel_cache", (".tar",))
+
+
+def chem_batch_command(call: Any) -> list[str]:
+    engine = call.params.get("engine", "openmm")
+    _stride(call)
+    if engine == "openmm":
+        if "system" not in call.params or "state" not in call.params:
+            raise refuse("engine openmm needs a system and a state input (OpenMM's XmlSerializer form)")
+        if "structure" in call.params:
+            raise refuse("engine openmm reads a system and a state; structure is engine mace's input")
+        _suffix(call, "system", (".xml",))
+        _suffix(call, "state", (".xml",))
+        return [_gpu_python(call, "chem.batch"), "-I", CHEM_RUN, "batch", _spec(call)]
+    if "structure" not in call.params or "system" in call.params or "state" in call.params:
+        raise refuse("engine mace reads one structure input; system and state are engine openmm's")
+    _suffix(call, "structure", CHEM_STRUCTURES)
+    return [_gpu_python(call, "chem.batch", "python.mace"), "-I", CHEM_RUN, "batch", _spec(call)]
+
+
+def particles_batch_command(call: Any) -> list[str]:
+    _stride(call)
+    block = call.params.get("block")
+    if block is not None:
+        sizes = [int(v) for v in block if float(v).is_integer()]
+        if len(block) != 3 or len(sizes) != 3 or not all(1 <= v <= PARTICLES_BLOCK_MAX for v in sizes):
+            raise refuse(f"params.block is three counts of 1 to {PARTICLES_BLOCK_MAX} particles a side")
+    else:
+        sizes = [25, 20, 20]
+    velocity = call.params.get("velocity")
+    if velocity is not None and len(velocity) != 3:
+        raise refuse("params.velocity is three numbers")
+    if int(call.params.get("count", 1)) * sizes[0] * sizes[1] * sizes[2] > PARTICLES_MAX:
+        raise refuse(f"count x the block's particles is at most {PARTICLES_MAX:,} a call: split the rows over calls")
+    return [_gpu_python(call, "particles.batch"), "-I", PARTICLES_RUN, "batch", _spec(call)]
+
+
+# -- hair.batch (Warp XPBD on a GPU), crowd.run, physics.fit and measure.trajectory (CPU) -------------------------
+
+#: The in-image runners, beside this file.
+HAIR_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hair.py")
+CROWD_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "crowd.py")
+FIT_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "physics_fit.py")
+#: ``hair.py``'s ``PARTICLES_MAX`` and ``WORK_MAX``, ``crowd.py``'s ``WORK_MAX``, copied (those files import NumPy;
+#: the contract test checks each copy).
+HAIR_PARTICLES_MAX, HAIR_WORK_MAX, CROWD_WORK_MAX = 4_000_000, 4_000_000_000, 50_000_000
+
+
+def _vector(call: Any, key: str, length: int) -> None:
+    value = call.params.get(key)
+    if value is not None and len(value) != length:
+        raise refuse(f"params.{key} is {length} numbers")
+
+
+def _export_row(call: Any, count: int) -> None:
+    row = call.params.get("export_row")
+    if row is not None and row >= count:
+        raise refuse(f"params.export_row is a row index below params.count ({count})")
+
+
+def hair_batch_command(call: Any) -> list[str]:
+    _stride(call)
+    for key, length in (("center", 3), ("gravity", 3), ("wind", 3), ("head_sway", 2)):
+        _vector(call, key, length)
+    count = int(call.params.get("count", 1))
+    _export_row(call, count)
+    particles = count * int(call.params.get("strands", 2000)) * (int(call.params.get("segments", 12)) + 1)
+    if particles > HAIR_PARTICLES_MAX or particles * int(call.params["steps"]) > HAIR_WORK_MAX:
+        raise refuse(f"count x strands x (segments + 1) is at most {HAIR_PARTICLES_MAX:,} particles and "
+                     f"{HAIR_WORK_MAX:,} particle steps a call: split the rows over calls started together")
+    return [_gpu_python(call, "hair.batch"), "-I", HAIR_RUN, "batch", _spec(call)]
+
+
+def crowd_run_command(call: Any) -> list[str]:
+    _suffix(call, "crowd", (".json",))
+    _stride(call)
+    _export_row(call, int(call.params.get("count", 1)))
+    return [tool(call, "python.gfx"), "-I", CROWD_RUN, "walk", _spec(call)]
+
+
+def _motion_input(call: Any, key: str) -> None:
+    _suffix(call, key, (".npz", ".json"))
+    if str(call.params[key]).endswith(".npz") and "model" not in call.params:
+        raise refuse(f"params.{key} is a rows.npz, which is replayed in its model: name the model")
+
+
+def physics_fit_command(call: Any) -> list[str]:
+    _suffix(call, "model", (".xml",))
+    _suffix(call, "fit", (".json",))
+    _motion_input(call, "target")
+    return [tool(call, "python.gfx"), "-I", FIT_RUN, "fit", _spec(call)]
+
+
+def trajectory_command(call: Any) -> list[str]:
+    if "model" in call.params:
+        _suffix(call, "model", (".xml",))
+    _motion_input(call, "target")
+    _motion_input(call, "candidate")
+    refuse_overwrite(call, "out/metrics.json")
+    return [tool(call, "python.gfx"), "-I", FIT_RUN, "measure", _spec(call)]
+
+
+def sound_design_command(call: Any) -> list[str]:
+    _suffix(call, "design", (".design.json",))
+    refuse_overwrite(call, "out/metrics.json")
+    return _run("python.vision", "sound_design", call)
+
+
+def foley_events_command(call: Any) -> list[str]:
+    _suffix(call, "events", (".json",))
+    _suffix(call, "map", (".foley.json",))
+    refuse_overwrite(call, "out/foley.wav", "out/hits.json", "out/metrics.json")
+    return _run("python.vision", "foley_events", call)
+
+
+def mix_build_command(call: Any) -> list[str]:
+    _suffix(call, "mix", (".mix.json",))
+    one_input(call, "reference", required=False)
+    refuse_overwrite(call, "out/mix.wav", "out/mix.json", "out/metrics.json")
+    return _run("python.vision", "mix_build", call)
+
+
+def sound_spatial_command(call: Any) -> list[str]:
+    _suffix(call, "spatial", (".spatial.json",))
+    one_input(call, "dump", required=False)
+    one_input(call, "sofa", required=False)
+    if (call.params.get("hrtf") == "sofa") != ("sofa" in call.params):
+        raise refuse("hrtf sofa and params.sofa (a .sofa input, an open HRTF set) go together")
+    refuse_overwrite(call, "out/spatial/binaural.wav", "out/spatial/foa.wav", "out/metrics.json")
+    return _run("python.vision", "sound_spatial", call)
+
+
+# -- story and interactive (worker/story.py, worker/play.py) --------------------------------------------------------
+
+def story_compile_command(call: Any) -> list[str]:
+    """One story source compiled to ink, previs, board and direction files and walked on every path, on the system
+    Python (inkjs in Node checks the ink)."""
+    _suffix(call, "story", (".json",))
+    tool(call, "node")
+    refuse_overwrite(call, "out/story.ink", "out/paths.json", "out/report.json", "out/metrics.json")
+    return _run("python", "story_compile", call)
+
+
+def interactive_play_command(call: Any) -> list[str]:
+    """An ink story, a Godot project or a web build played headless by a policy, on the system Python driving inkjs,
+    Godot or the image's Chrome."""
+    engine = call.params.get("engine")
+    project = _suffix(call, "project", (".ink", ".json", ".zip", ".pck"))
+    if engine is None and project.lower().endswith(".zip"):
+        raise refuse("params.engine names godot or web for a .zip project")
+    for key in ("input_script", "story"):
+        if key in call.params:
+            _suffix(call, key, (".json",))
+    if "story" in call.params and engine not in (None, "ink"):
+        raise refuse("params.story is read only for an ink project")
+    tool(call, "node")
+    refuse_overwrite(call, "out/play.json", "out/play_log.jsonl", "out/metrics.json")
+    return _run("python", "interactive_play", call)

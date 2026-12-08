@@ -1,0 +1,14 @@
+# OpenSplat
+
+Source repository · `repo:pierotofy/opensplat`
+
+Portable Gaussian splat trainer from COLMAP or other SfM output, CPU or GPU.
+
+- Source: AGPL-3.0
+- Pinned at: 2b90bb46088b9a7e3ca298e5ea64193f9b48c1a4
+- Licence: AGPL-3.0
+- Also called: opensplat
+
+## Links
+
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)

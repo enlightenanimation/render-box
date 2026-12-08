@@ -1,0 +1,14 @@
+# bambu-printer-mcp
+
+Source repository · `repo:dmontgomery40/bambu-printer-mcp`
+
+MCP server letting agents orient, slice and print STL on Bambu printers
+
+- Source: https://github.com/dmontgomery40/bambu-printer-mcp
+- Pinned at: 8d48dff8466b58dd7db7684f090d8e5e2023f3a5
+- Licence: GPL-2.0
+- Also called: bambu printer mcp
+
+## Links
+
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`)

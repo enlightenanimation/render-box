@@ -1,0 +1,13 @@
+# Kontext-Style-LoRAs
+
+Model · `model:owen777/kontext-style-loras`
+
+Apache-2.0 set of 10+ style adapters (Ghibli, ink, chibi) on FLUX.1 Kontext, trained on GPT-4o paired data.
+
+- Source: https://huggingface.co/Owen777/Kontext-Style-Loras
+- Licence: Apache-2.0
+- Also called: kontext style, style lora
+
+## Links
+
+- uses [FLUX.1 Kontext dev](black-forest-labs--flux.1-kontext-dev.md) (`model:black-forest-labs/flux.1-kontext-dev`)

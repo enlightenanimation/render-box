@@ -1,0 +1,16 @@
+# cinematic-skill
+
+Source repository · `repo:moh4696/cinematic-skill`
+
+Agent skill turning a documentary request into a narrated film: script, narration, Wikimedia photos with licences recorded, one continuous camera move.
+
+- Source: https://github.com/Moh4696/cinematic-skill
+- Pinned at: bf435561c6203f90f971300efe952b68b5ec3417
+- Licence: MIT
+- Also called: documentary skill, ken burns
+
+## Links
+
+- implements [Record each archival photo's licence when sourcing](../method/source-archival-photos-with-recorded-licences.md) (`method:source-archival-photos-with-recorded-licences`)
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [Skia](../tool/skia.md) (`tool:skia`)

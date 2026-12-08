@@ -1,0 +1,14 @@
+# Axolotl
+
+Source repository · `repo:axolotl-ai-cloud/axolotl`
+
+Open YAML-driven fine-tuning framework (LoRA, QLoRA, FSDP2, expert parallel for MoE) exporting to GGUF; a route to train small task models on traces the harness keeps.
+
+- Source: https://github.com/axolotl-ai-cloud/axolotl
+- Pinned at: c75dcca3f99d47167eecd3dcb315c0b46d36b3c4
+- Licence: Apache-2.0
+- Also called: axolotl fine-tuning
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)

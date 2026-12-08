@@ -1,0 +1,16 @@
+# claude-animated-shorts
+
+Source repository · `repo:mromidev/claude-animated-shorts`
+
+Claude skill for 55 to 70 second animated shorts: 2D characters in a painted 3D town with ink outlines, lens blur, gliding cameras, march score and SFX, rendered with three.js inside Remotion.
+
+- Source: https://github.com/mromidev/claude-animated-shorts
+- Pinned at: e3b817b6afc6cd413466d43f11ba31209e034bbf
+- Licence: MIT
+- Also called: animated shorts skill
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+- uses [three](../tool/three.md) (`tool:three`)

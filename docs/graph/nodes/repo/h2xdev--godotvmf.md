@@ -1,0 +1,16 @@
+# GodotVMF
+
+Source repository · `repo:h2xdev/godotvmf`
+
+Imports Valve Hammer VMF maps into Godot with brush geometry, UVs, smoothing groups, instances, entities, Input/Output logic and MDL/VMT/VTF assets.
+
+- Source: https://github.com/H2xDev/GodotVMF
+- Pinned at: 114909724569cc3baf7ada189ad9a0f66d9b2c73
+- Licence: MIT
+- Also called: hammer to godot, vmf import
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [Valve Map Format](../format/vmf.md) (`format:vmf`)
+- uses [godot](../tool/godot.md) (`tool:godot`)

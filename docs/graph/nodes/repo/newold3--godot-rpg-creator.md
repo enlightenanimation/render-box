@@ -1,0 +1,15 @@
+# Godot-RPG-Creator
+
+Source repository · `repo:newold3/godot-rpg-creator`
+
+Visual RPG tools in Godot: character parts, maps, event commands, databases.
+
+- Source: https://github.com/newold3/godot-rpg-creator
+- Pinned at: e7d2d69193022f1d000c0bf96eee0b5561e2183f
+- Licence: MIT
+- Also called: godot rpg creator
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [godot](../tool/godot.md) (`tool:godot`)

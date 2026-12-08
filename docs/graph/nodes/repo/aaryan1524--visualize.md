@@ -1,0 +1,15 @@
+# Visualize
+
+Source repository · `repo:aaryan1524/visualize`
+
+Agent skill that turns a one-line request about a machine, phenomenon or algorithm into an interactive step-through explainer web page.
+
+- Source: https://github.com/aaryan1524/visualize
+- Pinned at: 688a8640815cfe7de3264bc7b822ca398dfc6089
+- Licence: unknown
+- Also called: explainer page skill
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`)

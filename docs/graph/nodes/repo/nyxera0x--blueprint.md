@@ -1,0 +1,19 @@
+# blueprint
+
+Source repository · `repo:nyxera0x/blueprint`
+
+Claude Code skill: sketch or plan to per-part Blender house that renders, compares to references, corrects, then assembles itself with landing sounds.
+
+- Source: https://github.com/nyxera0x/blueprint
+- Pinned at: 2d3463e42de902bef64157fdfb0dc1d09790b740
+- Licence: unknown
+- Also called: sketch to 3D house
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [blender](../tool/blender.md) (`tool:blender`)
+
+## Linked from
+
+- [Render stills, compare with references and correct per part](../method/render-stills-compare-with-references-and-correct-per-part.md) (`method:render-stills-compare-with-references-and-correct-per-part`) implements this

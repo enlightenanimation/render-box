@@ -1,0 +1,137 @@
+[
+ {
+  "name": "localized-cut",
+  "brief": "Replace one spoken line and rebuild only the affected caption interval",
+  "lookup": "speech",
+  "expected": "skills/render-box-speech/SKILL.md"
+ },
+ {
+  "name": "simulation-replay",
+  "brief": "Replay a seeded chain of collisions from the same program state",
+  "lookup": "physics",
+  "expected": "skills/render-box-game-engines-physics/SKILL.md",
+  "also": [
+   "method:bind-a-rigid-body-checkpoint-to-its-replay-inputs"
+  ]
+ },
+ {
+  "name": "edit-mechanism",
+  "brief": "Give me an editable mechanism with named parts and one driven joint",
+  "lookup": "blender",
+  "expected": "skills/render-box-blender/SKILL.md",
+  "also": [
+   "method:bind-a-mechanism-joint-to-its-parent-frame"
+  ]
+ },
+ {
+  "name": "repeatable-state",
+  "brief": "Let a second agent revise a scene without changing the version already rendered",
+  "lookup": "worlds",
+  "expected": "skills/render-box-worlds/SKILL.md"
+ },
+ {
+  "name": "graphic-and-clip",
+  "brief": "Use the same chart design in a printable sheet and a timed moving sequence",
+  "lookup": "pages",
+  "expected": "skills/render-box-pages/SKILL.md",
+  "known_miss": "no guide or node ranks the pages skill above contact-sheet and timing methods"
+ },
+ {
+  "name": "audio-event",
+  "brief": "Make a soft mechanical impact land exactly on the latch movement",
+  "lookup": "sound synthesis",
+  "expected": "skills/render-box-sound-synthesis/SKILL.md",
+  "known_miss": "no guide shares two content words with the brief"
+ },
+ {
+  "name": "splat-renderer-tradeoff",
+  "brief": "Compare rasterized and ray traced rendering of the same 3D Gaussian splat scene for speed and quality",
+  "lookup": "splat ray tracing",
+  "node": "repo:nvpro-samples/vk_gaussian_splatting"
+ },
+ {
+  "name": "agent-cad-part",
+  "brief": "An agent should write a parametric CAD script for a machined bracket, export STEP and check it is manufacturable",
+  "lookup": "CAD STEP",
+  "node": "repo:earthtojake/text-to-cad"
+ },
+ {
+  "name": "playable-levels",
+  "brief": "Make sure every procedurally generated game level can actually be finished by the player",
+  "lookup": "level solver",
+  "node": "method:prove-every-generated-level-beatable-with-a-solver"
+ },
+ {
+  "name": "harness-from-failures",
+  "brief": "Our agent keeps failing tasks; let another agent read the failed runs and improve the prompts and tools",
+  "lookup": "harness failure",
+  "node": "method:let-a-meta-agent-rewrite-the-harness-from-failure-traces"
+ },
+ {
+  "name": "vlm-gate-robustness",
+  "brief": "Can I trust a vision model as a pass/fail gate if its verdict flips when the frame moves slightly?",
+  "lookup": "vision judge",
+  "node": "method:probe-a-vlm-judge-with-meaning-preserving-shifts"
+ },
+ {
+  "name": "sandbox-secrets",
+  "brief": "Model-written code runs in a sandbox that may still see our provider credentials in its environment",
+  "lookup": "sandbox keys",
+  "node": "method:keep-provider-credentials-out-of-agent-sandboxes"
+ },
+ {
+  "name": "blurry-pixel-art",
+  "brief": "Generated pixel art came out off-grid and blurry; recover the real pixel size and colours",
+  "lookup": "pixel grid",
+  "node": "method:recover-the-native-grid-of-generated-pixel-art"
+ },
+ {
+  "name": "low-detail-asset",
+  "brief": "A generated 3D asset looks low detail; improve its texture using a video of it turning around",
+  "lookup": "orbit video upscale",
+  "node": "method:upscale-a-3d-asset-through-its-orbit-video"
+ },
+ {
+  "name": "browser-cloth",
+  "brief": "Simulate cloth and soft bodies fast enough to run inside a three.js web page",
+  "lookup": "cloth soft body",
+  "node": "repo:scottstts/nedo-web-sim"
+ },
+ {
+  "name": "rig-a-machine",
+  "brief": "Rig and animate a mechanical walker in Blender from joints measured on the mesh, then check parts do not overlap",
+  "lookup": "rig machine",
+  "node": "repo:apekshik/anymachine"
+ },
+ {
+  "name": "compact-context",
+  "brief": "A long agent session is running out of context; compress older turns cheaply instead of summarising",
+  "lookup": "context compaction",
+  "node": "method:render-old-agent-context-into-png-frames-for-compaction"
+ },
+ {
+  "name": "quick-model-preview",
+  "brief": "Render a quick headless preview image of a STEP or USD file without starting Blender",
+  "lookup": "viewer gltf usd step",
+  "node": "repo:f3d-app/f3d"
+ },
+ {
+  "name": "eroded-terrain",
+  "brief": "Procedural terrain from noise looks fake; make valleys and ridges look worn by water",
+  "lookup": "terrain erosion",
+  "node": "method:erode-a-noise-heightmap-with-simulated-droplets"
+ },
+ {
+  "name": "real-city-set",
+  "brief": "Build a 3D set of a real street from map data and export it as glTF",
+  "lookup": "openstreetmap",
+  "node": "repo:tordanik/osm2world",
+  "known_miss": "the OpenStreetMap repo shares only data and glTF with the brief"
+ },
+ {
+  "name": "judge-ties",
+  "brief": "My model judge gives too many tied scores; get a finer score from the same single call",
+  "lookup": "judge score",
+  "node": "method:weight-judge-scores-by-their-logprobs"
+ }
+]
