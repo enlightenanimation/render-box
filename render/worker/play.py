@@ -16,8 +16,14 @@ analysis is the same code here and on the machine and the tests run it on synthe
   script's ``fps`` (``--fixed-fps``), and writes one line a tick: the tick and the hash of the game's state (a node in
   group ``render_state`` with ``get_state()``, else every 2D and 3D node's position).
 - **web** (``web_play.mjs``, the image's Chrome through the puppeteer in its HyperFrames install, Apache-2.0): a zip of
-  a web build whose ``index.html`` exposes ``window.__game = {step(dt), sendAction(name, down), getState(), actions}``.
-  ``Math.random`` is seeded and ``Date.now`` and ``performance.now`` follow the game clock, so only ``step`` moves time.
+  a web build. ``Math.random`` is seeded and ``Date.now`` and ``performance.now`` follow the player's clock. Drive
+  ``game`` (the default): ``index.html`` exposes ``window.__game = {step(dt), sendAction(name, down), getState(),
+  actions}`` and only ``step`` moves time. Drive ``page`` (the map's ``web.play``, which is this engine, not a second
+  op): any page, driven by ``steps`` on its DOM; its ``setTimeout``, ``setInterval`` and ``requestAnimationFrame`` run
+  on the player's clock (each tick fires what falls due in its 1/fps, then one frame), CSS transitions and animations
+  are cut to their end state, only ``file:``, ``data:`` and ``blob:`` requests load, and the state is the document's
+  hash, scroll, title and focus. In either drive, ``dom`` assertions read the DOM at their ticks and ``checkpoints``
+  take screenshots (``out/checkpoints/<name>.png``), each diffed against its ``reference`` PNG.
 
 Godot and web runs are played twice from the same seed; the two hash rows must agree, and the first tick where they do
 not is named (determinism). The input script (``studio.input_script.v1``)::
@@ -29,7 +35,18 @@ not is named (determinism). The input script (``studio.input_script.v1``)::
      "goal": "won",
      "assertions": [{"tick": 0, "key": "player.lives", "equals": 3}]}
 
-Keys are dot paths into the state ``getState()`` or ``get_state()`` returns.
+Keys are dot paths into the state ``getState()`` or ``get_state()`` returns. A web page's script adds::
+
+     "drive": "page", "viewport": [1280, 720],
+     "steps": [{"tick": 5, "do": "click", "selector": "#buy"}, {"tick": 6, "do": "type", "selector": "#q", "text": "hi"},
+               {"tick": 7, "do": "press", "key": "Enter"}, {"tick": 8, "do": "hover", "selector": "nav a"},
+               {"tick": 9, "do": "select", "selector": "#size", "value": "m"}, {"tick": 10, "do": "scroll", "dx": 0, "dy": 600}],
+     "dom": [{"tick": 30, "selector": "#cart .count", "text": "1"}, {"tick": 30, "selector": ".error", "count": 0},
+             {"tick": 30, "selector": "#buy", "visible": false}, {"tick": 30, "selector": "#q", "attr": "aria-invalid", "value": "false"},
+             {"tick": 30, "selector": "h1", "contains": "Thank"}],
+     "checkpoints": [{"tick": 30, "name": "after_buy", "reference": "after_buy.png", "max_mismatch": 0.01}]
+
+A step that cannot run (no such element) is that tick's runtime error.
 
 **Scores** (``out/metrics.json``): ink blockers ``dead_ends`` (no state that ran out of content or raised a runtime
 error), ``softlocks`` (no state from which no ending can be reached; measured only when the walk was complete),
@@ -37,6 +54,8 @@ error), ``softlocks`` (no state from which no ending can be reached; measured on
 ``continuity`` (the story's ledger replayed along every explored path by the lines' and choices' tags, with no break);
 warnings ``knot_coverage`` and ``walk_complete``. Game blockers ``determinism``, ``softlocks`` (no stretch of
 ``stall_ticks`` with inputs going in and the state unchanged), ``assertions``, and ``goal`` when the script names one;
+``dom_assertions`` (every DOM assertion holds at its tick) and ``reference_diff`` (every checkpoint with a reference
+is its size and differs in at most ``max_mismatch`` of its pixels by more than 16 of 255) when the script has them;
 warnings ``milestones`` (share reached) and ``state_coverage`` (distinct states over ticks). Writes ``out/play.json``
 (the scored summary), ``out/play_log.jsonl`` (one row per ink state or game tick) and ``out/metrics.json``.
 
@@ -47,6 +66,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -74,6 +94,21 @@ FPS, TICKS, STALL_TICKS, MAX_TICKS = 60, 600, 240, 36000
 RAN_OUT = "ran out of content"
 DRIVERS = {"ink": "ink_play.mjs", "godot": "godot_play.gd", "web": "web_play.mjs"}
 MAX_ZIP_FILES, MAX_ZIP_BYTES = 4000, 512 << 20
+#: A web build is driven as a game (``window.__game``) or as a page (``steps`` on its DOM, the page's own timers and
+#: animation frames run by the player's clock).
+DRIVES = ("game", "page")
+VIEWPORT = (1280, 720)
+MAX_PAGE_STEPS, MAX_CHECKPOINTS, MAX_TEXT = 1000, 32, 2000
+#: A page step's own fields beside ``tick`` and ``do``.
+STEP_FIELDS = {"click": ("selector",), "hover": ("selector",), "type": ("selector", "text"), "press": ("key",),
+               "select": ("selector", "value"), "scroll": ("dx", "dy")}
+#: A DOM assertion tests the first match's text (whitespace collapsed), a part of it, whether it is shown, an
+#: attribute's value, or how many elements match.
+DOM_TESTS = ("count", "text", "contains", "visible", "attr")
+#: A checkpoint fails its reference when more than this share of pixels differ by more than ``PIXEL_TOLERANCE`` (of
+#: 255) in any channel, or the sizes differ.
+MAX_MISMATCH, PIXEL_TOLERANCE = 0.01, 16
+CHECKPOINT_NAME = re.compile(r"[a-z0-9_]{1,40}")
 
 
 class PlayFailure(Exception):
@@ -96,7 +131,8 @@ def read_script(doc: Any) -> dict[str, Any]:
         doc = {"schema": SCRIPT_SCHEMA}
     if not isinstance(doc, dict) or doc.get("schema", SCRIPT_SCHEMA) != SCRIPT_SCHEMA:
         fail(f"BAD_INPUT the input script is a {SCRIPT_SCHEMA} object")
-    known = {"schema", "fps", "ticks", "stall_ticks", "choices", "inputs", "milestones", "goal", "assertions", "hold_ticks"}
+    known = {"schema", "fps", "ticks", "stall_ticks", "choices", "inputs", "milestones", "goal", "assertions", "hold_ticks",
+             "drive", "viewport", "steps", "dom", "checkpoints"}
     if set(doc) - known:
         fail(f"BAD_INPUT the input script has no field {sorted(set(doc) - known)[0]}")
     fps, ticks = doc.get("fps", FPS), doc.get("ticks", TICKS)
@@ -131,9 +167,82 @@ def read_script(doc: Any) -> dict[str, Any]:
             isinstance(a, dict) and set(a) == {"tick", "key", "equals"} and isinstance(a["tick"], int)
             and 0 <= a["tick"] < ticks and isinstance(a["key"], str) for a in assertions):
         fail("BAD_INPUT assertions is [{tick, key, equals}]")
+    page = read_page_fields(doc, ticks)
+    if page["drive"] == "page" and inputs:
+        fail("BAD_INPUT inputs press a game's actions; a page is driven by steps")
     return {"fps": fps, "ticks": ticks, "stall_ticks": stall, "hold_ticks": hold, "choices": list(choices),
             "inputs": [{"tick": r["tick"], "action": r["action"], "down": r.get("down", True)} for r in inputs],
-            "milestones": milestones, "goal": goal, "assertions": assertions}
+            "milestones": milestones, "goal": goal, "assertions": assertions, **page}
+
+
+def _tick_ok(row: Any, ticks: int) -> bool:
+    return (isinstance(row, dict) and isinstance(row.get("tick"), int) and not isinstance(row["tick"], bool)
+            and 0 <= row["tick"] < ticks)
+
+
+def _text(value: Any, limit: int) -> bool:
+    return isinstance(value, str) and 0 < len(value) <= limit
+
+
+def read_page_fields(doc: Mapping[str, Any], ticks: int) -> dict[str, Any]:
+    """The web fields of the input script: ``drive``, ``viewport``, ``steps`` (page drive only), ``dom`` assertions and
+    ``checkpoints`` (screenshots, each diffed against its ``reference`` PNG), or ``PlayFailure`` naming the field."""
+    drive = doc.get("drive", "game")
+    if drive not in DRIVES:
+        fail(f"BAD_INPUT drive is one of {', '.join(DRIVES)}")
+    viewport = doc.get("viewport", list(VIEWPORT))
+    if not (isinstance(viewport, list) and len(viewport) == 2 and all(
+            isinstance(v, int) and not isinstance(v, bool) and 16 <= v <= 4096 for v in viewport)):
+        fail("BAD_INPUT viewport is [width, height], each from 16 to 4096")
+    steps = doc.get("steps", [])
+    if not isinstance(steps, list) or len(steps) > MAX_PAGE_STEPS:
+        fail(f"BAD_INPUT steps lists at most {MAX_PAGE_STEPS} steps")
+    for n, step in enumerate(steps):
+        need = STEP_FIELDS.get(step.get("do")) if isinstance(step, dict) else None
+        if need is None or not _tick_ok(step, ticks):
+            fail(f"BAD_INPUT steps[{n}] is {{tick, do}} with do one of {', '.join(STEP_FIELDS)}, its tick within the run")
+        if set(step) - {"tick", "do", *need} or set(need) - set(step):
+            fail(f"BAD_INPUT steps[{n}] ({step['do']}) has exactly tick, do and {', '.join(need) or 'nothing else'}")
+        for key in set(need) & {"selector", "text", "key", "value"}:
+            if not _text(step[key], MAX_TEXT):
+                fail(f"BAD_INPUT steps[{n}].{key} is text of at most {MAX_TEXT} characters")
+        for key in set(need) & {"dx", "dy"}:
+            if not isinstance(step[key], int) or isinstance(step[key], bool) or abs(step[key]) > 100000:
+                fail(f"BAD_INPUT steps[{n}].{key} is a whole number of pixels")
+    if steps and drive != "page":
+        fail("BAD_INPUT steps drive a page: set drive to page")
+    dom = doc.get("dom", [])
+    if not isinstance(dom, list) or len(dom) > 256:
+        fail("BAD_INPUT dom lists at most 256 assertions")
+    for n, a in enumerate(dom):
+        if not (_tick_ok(a, ticks) and _text(a.get("selector"), MAX_TEXT)):
+            fail(f"BAD_INPUT dom[{n}] is {{tick, selector}} and one test, its tick within the run")
+        tests = set(a) & set(DOM_TESTS)
+        if len(tests) != 1 or set(a) - {"tick", "selector", "value", *DOM_TESTS} or ("value" in a) != ("attr" in a):
+            fail(f"BAD_INPUT dom[{n}] has one of {', '.join(DOM_TESTS)} (attr with its value)")
+        test = tests.pop()
+        ok = {"count": lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0,
+              "visible": lambda v: isinstance(v, bool),
+              "text": lambda v: isinstance(v, str) and len(v) <= MAX_TEXT,
+              "contains": lambda v: _text(v, MAX_TEXT), "attr": lambda v: _text(v, 64)}[test](a[test])
+        if not ok or ("value" in a and not (isinstance(a["value"], str) and len(a["value"]) <= MAX_TEXT)):
+            fail(f"BAD_INPUT dom[{n}].{test} is not a {test} value")
+    checkpoints = doc.get("checkpoints", [])
+    if not isinstance(checkpoints, list) or len(checkpoints) > MAX_CHECKPOINTS:
+        fail(f"BAD_INPUT checkpoints lists at most {MAX_CHECKPOINTS} screenshots")
+    for n, c in enumerate(checkpoints):
+        if not (_tick_ok(c, ticks) and isinstance(c.get("name"), str) and CHECKPOINT_NAME.fullmatch(c["name"])
+                and set(c) <= {"tick", "name", "reference", "max_mismatch"}):
+            fail(f"BAD_INPUT checkpoints[{n}] is {{tick, name, reference, max_mismatch}}, name of a-z, 0-9 and _")
+        if "reference" in c and not (_text(c["reference"], 200) and c["reference"].lower().endswith(".png")):
+            fail(f"BAD_INPUT checkpoints[{n}].reference names a .png among the call's inputs")
+        m = c.get("max_mismatch", MAX_MISMATCH)
+        if not isinstance(m, (int, float)) or isinstance(m, bool) or not 0 <= m <= 1:
+            fail(f"BAD_INPUT checkpoints[{n}].max_mismatch is a share from 0 to 1")
+    if len({c["name"] for c in checkpoints}) != len(checkpoints):
+        fail("BAD_INPUT two checkpoints share a name")
+    return {"drive": drive, "viewport": viewport, "steps": steps, "dom": dom,
+            "checkpoints": [{**c, "max_mismatch": c.get("max_mismatch", MAX_MISMATCH)} for c in checkpoints]}
 
 
 def lookup(state: Any, key: str) -> tuple[bool, Any]:
@@ -351,7 +460,69 @@ def game_analysis(first: Sequence[Mapping[str, Any]], second: Sequence[Mapping[s
     errors = [r for r in first if r.get("error")]
     return {"ticks": len(first), "diverged": diverged, "stalls": stalls, "milestones": hit, "assertions": failed_asserts,
             "distinct": len({r["hash"] for r in first}), "errors": errors[:10],
-            "goal": script["goal"], "goal_tick": hit.get(script["goal"]) if script["goal"] else None}
+            "goal": script["goal"], "goal_tick": hit.get(script["goal"]) if script["goal"] else None,
+            "dom": dom_failures(by_tick, script.get("dom", [])),
+            "checkpoints": checkpoint_results(by_tick, script.get("checkpoints", []))}
+
+
+def dom_test(a: Mapping[str, Any], seen: Any) -> tuple[bool, Any]:
+    """Whether the driver's reading of one DOM assertion's selector (``{count, text, visible, attrs}`` of its first
+    match) passes the assertion's one test, and the value it read."""
+    if not isinstance(seen, Mapping):
+        return False, None
+    if "count" in a:
+        return seen.get("count") == a["count"], seen.get("count")
+    if not seen.get("count"):
+        return False, None   # every other test reads the first match, and nothing matched
+    text = " ".join(str(seen.get("text") or "").split())
+    if "text" in a:
+        return text == " ".join(a["text"].split()), text
+    if "contains" in a:
+        return " ".join(a["contains"].split()) in text, text
+    if "visible" in a:
+        return seen.get("visible") is a["visible"], seen.get("visible")
+    got = (seen.get("attrs") or {}).get(a["attr"]) if isinstance(seen.get("attrs"), Mapping) else None
+    return got == a["value"], got
+
+
+def dom_failures(by_tick: Mapping[int, Mapping[str, Any]], dom: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Each DOM assertion whose tick's reading fails its test, with what was read (a tick the run never reached
+    fails, found false)."""
+    failed = []
+    for n, a in enumerate(dom):
+        row = by_tick.get(a["tick"])
+        readings = row.get("dom") if row and isinstance(row.get("dom"), Mapping) else None
+        found = readings is not None and str(n) in readings
+        ok, got = dom_test(a, readings.get(str(n))) if found else (False, None)
+        if not ok:
+            failed.append({**a, "index": n, "found": found, "got": got})
+    return failed
+
+
+def checkpoint_results(by_tick: Mapping[int, Mapping[str, Any]],
+                       checkpoints: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Each checkpoint's screenshot as the driver saw it, and against its reference: ``pass`` when the sizes match and
+    at most ``max_mismatch`` of the pixels differ by more than ``PIXEL_TOLERANCE``; a checkpoint with no reference
+    is kept, not judged."""
+    out = []
+    for c in checkpoints:
+        row = by_tick.get(c["tick"])
+        shot = (row.get("shots") or {}).get(c["name"]) if row and isinstance(row.get("shots"), Mapping) else None
+        res = {"name": c["name"], "tick": c["tick"], "reference": c.get("reference"), "max_mismatch": c["max_mismatch"],
+               "taken": isinstance(shot, Mapping) and bool(shot.get("sha256"))}
+        diff = shot.get("diff") if isinstance(shot, Mapping) else None
+        if c.get("reference"):
+            if not res["taken"] or not isinstance(diff, Mapping):
+                res.update(status="fail", why="no screenshot or no diff")
+            elif (diff.get("width"), diff.get("height")) != (diff.get("ref_width"), diff.get("ref_height")):
+                res.update(status="fail", why=f"the page is {diff.get('width')}x{diff.get('height')}, the reference "
+                           f"{diff.get('ref_width')}x{diff.get('ref_height')}")
+            else:
+                share = float(diff.get("mismatch", 1.0))
+                res.update(mismatch=round(share, 6), mean_abs=diff.get("mean_abs"),
+                           status="pass" if share <= c["max_mismatch"] else "fail")
+        out.append(res)
+    return out
 
 
 def game_checks(a: Mapping[str, Any], script: Mapping[str, Any]) -> tuple[list[dict[str, Any]], dict[str, float]]:
@@ -368,7 +539,20 @@ def game_checks(a: Mapping[str, Any], script: Mapping[str, Any]) -> tuple[list[d
               rr.check("assertions", "blocker" if script["assertions"] else "warning",
                        "fail" if a["assertions"] else ("pass" if script["assertions"] else "not_applicable"),
                        len(a["assertions"]) if script["assertions"] else None, 0, tool=TOOL,
-                       where=[span(x["tick"], x["tick"], key=x["key"]) for x in a["assertions"][:20]])]
+                       where=[span(x["tick"], x["tick"], key=x["key"]) for x in a["assertions"][:20]],
+                       reason=None if script["assertions"] else "the input script asserts no state")]
+    if script.get("dom"):
+        checks.append(rr.check("dom_assertions", "blocker", "fail" if a["dom"] else "pass", len(a["dom"]), 0, tool=TOOL,
+                               where=[span(x["tick"], x["tick"], selector=x["selector"][:120], got=x["got"])
+                                      for x in a["dom"][:20]]))
+    judged = [c for c in a.get("checkpoints", []) if c.get("reference")]
+    if judged:
+        bad = [c for c in judged if c["status"] != "pass"]
+        worst = max((c.get("mismatch", 1.0) for c in judged), default=0.0)
+        checks.append(rr.check("reference_diff", "blocker", "fail" if bad else "pass", round(worst, 6),
+                               min(c["max_mismatch"] for c in judged), tool=TOOL,
+                               where=[span(c["tick"], c["tick"], checkpoint=c["name"], why=c.get("why"),
+                                           mismatch=c.get("mismatch")) for c in bad[:20]]))
     if script["goal"]:
         checks.append(rr.check("goal", "blocker", "pass" if a["goal_tick"] is not None else "fail", a["goal_tick"], None,
                                tool=TOOL, reason=None if a["goal_tick"] is not None else
@@ -467,6 +651,13 @@ def run_game(engine: str, project: Path, params: Mapping[str, Any], script: Mapp
     spec = {"policy": params.get("policy") or ("script" if script["inputs"] else "random"), "seed": int(params.get("seed", 0)),
             "fps": script["fps"], "ticks": script["ticks"], "inputs": script["inputs"], "hold_ticks": script["hold_ticks"],
             "keys": sorted({m["key"] for m in script["milestones"]} | {a["key"] for a in script["assertions"]})}
+    if engine == "web":
+        spec.update(drive=script["drive"], viewport=script["viewport"], steps=script["steps"],
+                    dom=[{"tick": a["tick"], "selector": a["selector"], "attr": a.get("attr")} for a in script["dom"]])
+        if script["drive"] == "page" and not params.get("policy"):
+            spec["policy"] = "script"
+        if script["drive"] == "page" and spec["policy"] != "script":
+            fail("BAD_INPUT a page is played by its steps: policy script")
     if engine == "godot":
         godot = tools.get("godot")
         if not godot or not Path(godot).exists():
@@ -487,6 +678,11 @@ def run_game(engine: str, project: Path, params: Mapping[str, Any], script: Mapp
     for n in (1, 2):
         log = work / f"pass{n}.jsonl"
         job = {**spec, "log": str(log)}
+        if engine == "web":
+            job["checkpoints"] = [{"tick": c["tick"], "name": c["name"], "path": str(work / f"shots{n}" / f"{c['name']}.png"),
+                                   "reference": str(Path(c["reference"]).resolve()) if c.get("reference") else None}
+                                  for c in script["checkpoints"]]
+            (work / f"shots{n}").mkdir(exist_ok=True)
         (work / f"job{n}.json").write_text(json.dumps(job))
         if engine == "godot":
             cmd = [godot, "--headless", *where, "--fixed-fps", str(script["fps"]), "--script",
@@ -516,6 +712,11 @@ def play(params: Mapping[str, Any], inputs: Sequence[str], tools: Mapping[str, A
     if engine not in ENGINES:
         fail(f"BAD_INPUT params.engine is one of {', '.join(ENGINES)}")
     script = read_script(_json_input(params.get("input_script"), inputs, "input_script"))
+    if engine != "web" and (script["drive"] != "game" or script["dom"] or script["checkpoints"]):
+        fail("BAD_INPUT drive, steps, dom and checkpoints play a web build")
+    for c in script["checkpoints"]:
+        if c.get("reference") and c["reference"] not in inputs:
+            fail(f"BAD_INPUT checkpoint {c['name']}'s reference {c['reference'][:80]} is not among the call's inputs")
     story_doc = _json_input(params.get("story"), inputs, "story")
     story = sm.validate(story_doc) if story_doc is not None else None
     out.mkdir(parents=True, exist_ok=True)
@@ -540,7 +741,12 @@ def play(params: Mapping[str, Any], inputs: Sequence[str], tools: Mapping[str, A
         a = game_analysis(first, second, script)
         a["errors"] = [*a["errors"], *({"tick": 0, "error": e} for e in notes.get("script_errors", []))][:20]
         checks, quality = game_checks(a, script)
-        shutil.copyfile(work / "run1.jsonl", out / "play_log.jsonl")
+        shutil.copyfile(work / "pass1.jsonl", out / "play_log.jsonl")
+        for c in script["checkpoints"]:
+            shot = work / "shots1" / f"{c['name']}.png"
+            if shot.is_file():
+                (out / "checkpoints").mkdir(exist_ok=True)
+                shutil.copyfile(shot, out / "checkpoints" / shot.name)
         summary = {**a, "driver": notes}
     summary = {"schema": "studio.play.v1", "engine": engine, **summary}
     (out / "play.json").write_text(json.dumps(summary, indent=1, sort_keys=True, default=str) + "\n")

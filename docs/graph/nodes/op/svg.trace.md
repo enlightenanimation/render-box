@@ -5,6 +5,7 @@ Render Box operation · `op:svg.trace`
 Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths.
 
 - Status: offered
+- State: files
 - Also called: svg.trace
 
 ## Linked from

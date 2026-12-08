@@ -272,7 +272,7 @@ OPENH264_MD5S = ("1859c0aaf825429cbf36f1f496c5e08c", "9394e36085a540e34fc6e5d169
 IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
-    "python.cad": "/opt/tools/cad/bin/python",
+    "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",

@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "14ac98c84d34c360aaa703b90d245bb34e4bbbd5",
+ "commit": "81d836cb78968f676464d53b0f6dce80660f637d",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -52,6 +52,7 @@
   "render/worker/blender_trace.py": "6d2a13f5737d1f2bf80afbcb87f6a83299d59fd6c39dd750587fcdbf804f82b0",
   "render/worker/human_build.py": "4cb8647e4b7e4dbee10d47f062dd33c52e3b18f20ff44ef725803c9e476f7828",
   "render/worker/motion_build.py": "6fe501dbf8fdc459ab8addc8973cc5021e2801e533229fa2bbb95403ea0ac51b",
+  "render/worker/pb_material.py": "d7dcf38df804d5b8203ce5bb60c80807b24fdbac042eb07f7bcd53aad452036b",
   "render/worker/previs_build.py": "8bcbbe1a0d9816f78c3735db1b50c9b042a4f2ff9eea0e608c1495bdbf9dc352",
   "render/worker/session_blender.py": "13c809f923d711e3b28f3f1460ccdc2027b60eddaf75609218025097f555eb08",
   "skills/render-box-procedural/gn_seed.py": "6a3a6c736c266c3e8ed5f3bbd46a299000897807029c6c0a837683e7ddc159bd"

@@ -872,6 +872,10 @@ GFX_PINS = ["numpy==2.5.4", "pillow==13.0.0", "matplotlib==3.11.2", "vtracer==0.
 #: cad.build's and model.preview's interpreter (images/render_cpu.sh's /opt/tools/cad): build123d on OCCT (its no-VTK
 #: wheel; CadQuery 2.8 pins an older OCCT, so one venv carries build123d only) and F3D's wheel, which draws offscreen.
 CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
+#: The chemistry interpreter (chem.run, chem.measure); render_cpu.sh's chem rows. tblite (GFN2-xTB) has Linux x86_64
+#: wheels only, so a native host elsewhere has no engine xtb.
+CHEM_PINS = ["rdkit==2026.9.3", "selfies==2.2.0", "ase==3.30.0", "pyscf==2.15.1", "cantera==3.2.0",
+             "pymatgen==2026.10.24", "posebusters==0.6.5", "spyrmsd==0.9.0", "mdanalysis==2.11.0"]
 MANIM_PINS = ["manim==0.22.1", "manimpango==0.7.1", "pycairo==1.29.2", "av==19.0.2"]
 
 
@@ -901,6 +905,32 @@ def _fetch_manim() -> Fetch | None:
     if _lacks_pango_cairo():
         return None
     return Fetch("pypi.org", 200, "0.22.1", lambda part: _venv(part, MANIM_PINS), licence=MANIM_LICENCE)
+
+
+#: F3D 4.0.1's Linux wheel (``CAD_PINS``) is x86_64 only and links the system's libssl.so.3 at OPENSSL_3.2.0: on
+#: Ubuntu 24.04 (OpenSSL 3.0.13) the venv installs and ``import f3d`` fails, which left ``render setup`` with a fetched
+#: tool still missing (exit 1, render-box's native door on 8 Dec 2026).
+CAD_OPENSSL_MIN = 0x30200000
+
+
+def _system_openssl() -> int | None:
+    """``OpenSSL_version_num()`` of the system's libssl.so.3, or None where it cannot be loaded."""
+    import ctypes  # noqa: PLC0415
+
+    try:
+        lib = ctypes.CDLL("libssl.so.3")
+        lib.OpenSSL_version_num.restype = ctypes.c_ulong
+        return int(lib.OpenSSL_version_num())
+    except (OSError, AttributeError):
+        return None
+
+
+def _fetch_cad() -> Fetch | None:
+    """The CAD venv, or None (not fetchable here, the row names why) on a Linux host F3D's wheel cannot load on: not
+    x86_64, or a system OpenSSL older than 3.2."""
+    if OS == "linux" and (ARCH != "x64" or (_system_openssl() or 0) < CAD_OPENSSL_MIN):
+        return None
+    return Fetch("pypi.org", 700, "0.14.0", lambda part: _venv(part, CAD_PINS))
 
 
 def _fetch_venv(pins: list[str], version: str, size: int) -> Callable[[], Fetch]:
@@ -1135,8 +1165,15 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
          "Apache-2.0 (build123d, OCP) / LGPL-2.1 with exception (OCCT) / BSD-3-Clause (F3D, VTK)",
          ("cad.build", "model.preview"), ("python.cad",),
-         _find_venv("cad", "python.cad", "import build123d, f3d; print(build123d.__version__)"),
-         _fetch_venv(CAD_PINS, "0.14.0", 700)),
+         _find_venv("cad", "python.cad", "import build123d, f3d; print(build123d.__version__)"), _fetch_cad,
+         {"linux": "F3D's wheel needs Linux x86_64 with OpenSSL 3.2 or later (Ubuntu 24.04 has 3.0): use the Docker "
+                   "image, which carries the CAD Python at /opt/tools/cad"}),
+    Tool("python.chem", "chemistry Python (RDKit, ASE, PySCF, Cantera, pymatgen, PoseBusters)", "2026.9.3",
+         "BSD-3-Clause (RDKit, Cantera, PoseBusters) / Apache-2.0 (PySCF, SELFIES) / MIT (pymatgen, spyrmsd) / "
+         "LGPL (ASE, MDAnalysis, tblite)",
+         ("chem.run", "chem.measure"), ("python.chem",),
+         _find_venv("chem", "python.chem", "import rdkit, ase, pyscf, cantera; print(rdkit.__version__)"),
+         _fetch_venv(CHEM_PINS, "2026.9.3", 900)),
     Tool("python.manim", "Manim Python", "0.22.1", "MIT", ("manim.render",), ("python.manim",),
          _find_venv("manim", "python.manim", "import manim; print(manim.__version__)"), _fetch_manim,
          {"macos": "brew install cairo pango pkg-config, then render setup --only python.manim",

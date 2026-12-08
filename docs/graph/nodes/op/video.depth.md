@@ -5,6 +5,7 @@ Render Box operation · `op:video.depth`
 Estimates relative depth for each frame of a clip with Video Depth Anything Small (Apache-2.0), steady over time, on CPU.
 
 - Status: offered
+- State: files
 - Also called: video.depth
 
 ## Linked from

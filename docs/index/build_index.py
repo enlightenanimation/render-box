@@ -409,7 +409,7 @@ def public_ops(tree: Tree) -> list[dict[str, Any]]:
         spec = ops.OPS[name]
         if not spec.offered or spec.compute != "cpu":
             continue
-        rows.append({"name": name, "version": spec.version, "family": spec.family,
+        rows.append({"name": name, "version": spec.version, "family": spec.family, "state": spec.state,
                      "summary": first_sentence(spec.guidance), "params": sorted(spec.params)})
     return rows
 
@@ -789,6 +789,37 @@ def set_count(rel: str, text: str, pattern: str, values: Sequence[str]) -> str:
     return "".join(out) + text[at:]
 
 
+#: The page of every tool's state (linked from the worlds skill), which ``state_page`` writes whole.
+STATE_PAGE = "docs/tool-state.md"
+STATE_HEAD = """# What each tool does to state
+
+Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are
+derived from it, only read it, or are plain files. `GET /render/ops` lists an op's class as `state`, `verb_list` a
+verb's. Keep an op's outputs in a world by its class: `world_source` as source paths (typed in `world.types.json` when
+they merge by unit), `world_derived` under `derived/`, rebuilt after its source changes, `reads` reports beside the
+version they read, and `files` as assets taken whole. A merge then acts by path: it merges source, rebuilds derived
+paths and never blends an asset. `docs/index/build_index.py` writes this page from the rows; edit the rows, never it.
+
+"""
+
+
+def state_page(tree: Tree, index: Mapping[str, Any]) -> str:
+    """The worlds skill's state page, written from the rows: every operation by its state class (``ops.STATES``, as
+    the index lists them) and every verb by what it does to state (``verbs.STATES``, from ``VERBS.json``), each class
+    with the meaning its own module gives it. One place says a tool's state; this page only shows it."""
+    ops = load_engine_module(tree, "ops")
+    verb_states = load_engine_module(tree, "verbs")
+    verbs_doc = json.loads(tree.read("VERBS.json"))
+    lines = ["| State | What it means | Tools |", "| --- | --- | --- |"]
+    for state in ops.STATES:
+        names = [f"`{op['name']}`" for op in index["ops"] if op["state"] == state]
+        lines.append(f"| `{state}` (op) | {ops.STATE_NOTES[state].split('. ', 1)[1].strip()} | {', '.join(names)} |")
+    for state in verb_states.STATES:
+        names = [f"`{row['name']}`" for row in verbs_doc["verbs"] if row["state"] == state]
+        lines.append(f"| `{state}` (verb) | {verb_states.STATE_NOTES[state]} | {', '.join(names)} |")
+    return STATE_HEAD + "\n".join(lines) + "\n"
+
+
 def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
     """README.md and docs/ml-models.md with every count they state taken from the index: the operations an agent can
     call and the skills it can read. The ml-models table must name every operation, so its row count is the number
@@ -805,7 +836,7 @@ def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
         raise SystemExit(f"build_index: {len(rows)} areas is more than NUMBER_WORDS spells")
     models = set_count("docs/ml-models.md", models, r"(\d+) operations in ([a-z-]+) areas",
                        (str(ops), NUMBER_WORDS[len(rows)]))
-    return {"README.md": readme, "docs/ml-models.md": models}
+    return {"README.md": readme, "docs/ml-models.md": models, STATE_PAGE: state_page(tree, index)}
 
 
 # -- writing ----------------------------------------------------------------------------------------------------------

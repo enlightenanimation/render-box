@@ -59,7 +59,7 @@ OUT = Path("out")
 IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
-    "python.cad": "/opt/tools/cad/bin/python",
+    "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
@@ -2547,11 +2547,30 @@ def play_engines_proven(record: Any, trial: bool = False) -> set[str]:
         return set()
     versions = record.get("versions") if isinstance(record.get("versions"), Mapping) else {}
     rows = versions.get("tool_ops") if isinstance(versions.get("tool_ops"), list) else []
-    return {row["params"]["engine"] for row in rows
-            if isinstance(row, Mapping) and row.get("op") == "interactive.play"
-            and isinstance(row.get("params"), Mapping) and row["params"].get("engine") in BAKE_PROVEN_ENGINES
-            and row.get("exit") == 0 and not row.get("missing") and not row.get("skipped")
-            and not row.get("first_run_failed") and row.get("verdict") == "pass"}
+    cases = [row for row in rows if isinstance(row, Mapping) and row.get("op") == "interactive.play"
+             and isinstance(row.get("params"), Mapping) and row["params"].get("engine") in BAKE_PROVEN_ENGINES
+             and not row.get("skipped")]
+    ok = [row.get("exit") == 0 and not row.get("missing") and not row.get("first_run_failed")
+          and row.get("verdict") == "pass" for row in cases]
+    # An engine with several cases (the web game and the web page) is proven only when every one of them passed.
+    return ({row["params"]["engine"] for row, good in zip(cases, ok) if good}
+            - {row["params"]["engine"] for row, good in zip(cases, ok) if not good})
+
+
+def material_module():
+    return _beside(Path(__file__).with_name("material.py"))
+
+
+def verb_material_synth(spec: Mapping[str, Any]) -> None:
+    """``material.py``'s ``material.synth``: the maps, ``material.json``, the Blender helper and ``out/metrics.json``,
+    whose score and verdict go in the notes."""
+    mm = material_module()
+    try:
+        doc = mm.verb_material_synth({"params": own_params(spec), "inputs": list(spec.get("inputs") or [])})
+    except mm.MaterialFailure as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
 
 
 def verb_interactive_play(spec: Mapping[str, Any]) -> None:
@@ -3140,6 +3159,47 @@ def verb_model_preview(spec: Mapping[str, Any]) -> None:
         fail("F3D drew no out/preview.png")
 
 
+# -- chem.run and chem.measure: RDKit, ASE, tblite, PySCF, Cantera and pymatgen in the chemistry interpreter ----------
+
+CHEM_ABSENT = ("this image has no chemistry interpreter (RDKit, ASE, tblite, PySCF, Cantera, pymatgen, PoseBusters, "
+               "spyrmsd and MDAnalysis at /opt/tools/chem): it arrives with the next image bake")
+
+
+def _chem(verb: str, spec: Mapping[str, Any]) -> None:
+    """``worker/chem_run.py <verb> <spec>`` in the chemistry interpreter, refused ``NOT_IN_IMAGE`` without one."""
+    script = Path(__file__).resolve().parent / "chem_run.py"
+    python = _folder("python.chem")
+    if python is None or not python.is_file() or not script.is_file():
+        refuse_in_image(CHEM_ABSENT)
+    OUT.mkdir(exist_ok=True)
+    run([str(python), "-I", str(script), verb, json.dumps({**spec, "params": own_params(spec)}, sort_keys=True)],
+        env={**os.environ, "MPLBACKEND": "Agg"})
+
+
+def verb_chem_run(spec: Mapping[str, Any]) -> None:
+    """``chem.run``: molecules built, relaxed and moved, or the call's script: ``out/result.json`` and
+    ``out/report.json``."""
+    _chem("make", spec)
+    for name in ("result.json", "report.json"):
+        if not (OUT / name).is_file():
+            fail(f"chem_run.py wrote no out/{name}")
+
+
+def verb_chem_measure(spec: Mapping[str, Any]) -> None:
+    """``chem.measure``: the run graded, ``out/metrics.json`` and its copy in the op's own folder."""
+    _chem("measure", spec)
+    metrics = OUT / "metrics.json"
+    if not metrics.is_file():
+        fail("chem_run.py wrote no out/metrics.json")
+    text = metrics.read_text()
+    doc = json.loads(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc.get("score"), doc.get("verdict")
+    NOTES["blockers_failed"] = doc.get("blockers_failed")
+
+
 # -- previs.render, matte.render and board.from_previs: a scene text built in Blender, rendered and checked ---------
 
 def previs_module():
@@ -3281,11 +3341,13 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
          "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
          "pose_track": verb_pose_track, "puppet_render": verb_puppet_render,
          "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
+         "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
                                                 "sound_resample", "sound_measure", "sound_design", "foley_events",
                                                 "mix_build", "sound_spatial", "score_from_cuts")},
          **{name: verb_voice(name) for name in ("line_check", "dialogue_time", "voice_consistency", "adr")},
          "story_compile": verb_story_compile, "interactive_play": verb_interactive_play,
+         "material_synth": verb_material_synth,
          "previs_render": verb_previs("previs.render"), "matte_render": verb_previs("matte.render"),
          "board_from_previs": verb_board,
          "motion_match": verb_motion_match, "motion_retarget": verb_motion_retarget}

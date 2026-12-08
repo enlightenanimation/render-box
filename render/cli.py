@@ -70,7 +70,7 @@ def _send(url: str, key: str, method: str, path: str, query: Mapping[str, str], 
 
 def _row(entry: Mapping[str, Any]) -> Verb:
     return Verb(entry["name"], entry["method"], entry["path"], entry["input"], entry["output"], entry["description"],
-                entry["grant"], world=entry["world"], query=tuple(entry["query"]))
+                entry["grant"], entry["state"], query=tuple(entry["query"]))
 
 
 def _command(name: str) -> str:

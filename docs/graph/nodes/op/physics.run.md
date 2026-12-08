@@ -5,6 +5,7 @@ Render Box operation · `op:physics.run`
 Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000.
 
 - Status: offered
+- State: world_derived
 - Also called: physics.run
 
 ## Linked from

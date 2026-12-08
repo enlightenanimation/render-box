@@ -39,6 +39,8 @@ record on a native host), by these names:
   ``particles.batch``, run by ``physics.py`` and ``particles.py``; ``physics.run`` and ``physics.measure`` run
   ``physics.py`` in ``python.gfx`` with MuJoCo C;
 - ``python.openmm`` and ``python.mace``: ``chem.batch``'s two GPU interpreters, run by ``chem.py``;
+- ``python.chem``: RDKit, ASE, tblite, PySCF, Cantera, pymatgen, PoseBusters, spyrmsd and MDAnalysis
+  (``worker/chem_run.py``: ``chem.run`` and ``chem.measure``), started by ``tool_run.py`` in ``python``;
 - ``mmdc`` and ``mmdc.config``, ``dot``, ``typst`` and ``fonts``, ``resvg``, ``rsvg-convert``, ``node``, ``bash``.
 """
 from __future__ import annotations
@@ -1028,6 +1030,65 @@ def physics_measure_command(call: Any) -> list[str]:
     return _physics("measure", call, tool(call, "python.gfx"))
 
 
+# -- chemistry on CPU: chem.run and chem.measure (worker/chem_run.py in python.chem) --------------------------------
+
+#: ``chem_run.py``'s ``ROWS_MAX``, ``STRUCTURES`` and ``TRAJECTORIES``, copied: that file runs in the chemistry
+#: interpreter (the contract test checks each copy).
+CHEM_CPU_ROWS_MAX = 16
+CHEM_CPU_MOLECULE_FILES = (".sdf", ".mol", ".xyz", ".extxyz", ".pdb")
+CHEM_CPU_STRUCTURES = (".sdf", ".mol", ".xyz", ".extxyz", ".pdb", ".cif", ".vasp")
+CHEM_CPU_TRAJECTORIES = (".extxyz", ".xyz", ".dcd")
+#: A SMILES or SELFIES string: printable ASCII with no space, at most 500 characters.
+CHEM_CPU_STRING = re.compile(r"[!-~]{1,500}")
+CHEM_CPU_FORMS = ("smiles", "selfies", "structure", "script")
+CHEM_CPU_MOLECULE_ONLY = ("engine", "charge", "conformers", "optimize", "fmax", "max_steps", "md_steps", "stride",
+                      "timestep_fs", "temperature_k", "friction_per_ps")
+
+
+def chem_run_command(call: Any) -> list[str]:
+    """Molecules (SMILES, SELFIES or a structure file) built, relaxed and moved, or the call's chemistry script, in the
+    chemistry interpreter (``worker/chem_run.py make`` through ``tool_run.py chem_run``, which refuses
+    ``NOT_IN_IMAGE`` on an image without it)."""
+    named = [k for k in CHEM_CPU_FORMS if k in call.params]
+    if len(named) != 1:
+        raise refuse("name one of params.smiles, params.selfies, params.structure or params.script")
+    form = named[0]
+    if form in ("smiles", "selfies"):
+        values = call.params[form]
+        if not 1 <= len(values) <= CHEM_CPU_ROWS_MAX or not all(CHEM_CPU_STRING.fullmatch(v) for v in values):
+            raise refuse(f"params.{form} lists 1 to {CHEM_CPU_ROWS_MAX} strings of printable characters with no space, "
+                         "at most 500 each")
+    elif form == "structure":
+        _suffix(call, "structure", CHEM_CPU_MOLECULE_FILES)
+    else:
+        _suffix(call, "script", (".py",))
+        extra = sorted(set(call.params) & set(CHEM_CPU_MOLECULE_ONLY))
+        if extra:
+            raise refuse(f"params.{extra[0]} sets the built-in molecule run; a script sets its own")
+    steps, stride = call.params.get("md_steps", 0), call.params.get("stride")
+    if stride is not None and stride > max(steps, 1):
+        raise refuse("params.stride is at most params.md_steps")
+    tool(call, "python.chem")
+    refuse_overwrite(call, "out/result.json", "out/report.json")
+    return _run("python", "chem_run", call)
+
+
+def chem_measure_command(call: Any) -> list[str]:
+    """A run graded in the chemistry interpreter (``worker/chem_run.py measure`` through ``tool_run.py
+    chem_measure``): ``out/metrics.json``."""
+    if "structure" not in call.params and "trajectory" not in call.params:
+        raise refuse("name params.structure or params.trajectory (or both)")
+    for key, suffixes in (("structure", CHEM_CPU_STRUCTURES), ("reference", CHEM_CPU_STRUCTURES),
+                          ("trajectory", CHEM_CPU_TRAJECTORIES), ("topology", (".pdb",)), ("result", (".json",))):
+        if key in call.params:
+            _suffix(call, key, suffixes)
+    if str(call.params.get("trajectory", "")).lower().endswith(".dcd") and "topology" not in call.params:
+        raise refuse("a .dcd trajectory needs params.topology, its .pdb")
+    tool(call, "python.chem")
+    refuse_overwrite(call, "out/metrics.json")
+    return _run("python", "chem_measure", call)
+
+
 # -- cinematic sound and electronic music (worker/sound_music.py) ---------------------------------------------------
 # The tool interpreter (``python.vision``) carries numpy and scipy; FluidSynth, sfizz_render and Pd run as programs of
 # their own, never loaded into it.
@@ -1265,6 +1326,19 @@ def story_compile_command(call: Any) -> list[str]:
     tool(call, "node")
     refuse_overwrite(call, "out/story.ink", "out/paths.json", "out/report.json", "out/metrics.json")
     return _run("python", "story_compile", call)
+
+
+def material_synth_command(call: Any) -> list[str]:
+    """A material graph drawn into tileable maps and checked against the measured table (``worker/material.py``), in
+    ``python.gfx`` (NumPy and Pillow)."""
+    _suffix(call, "graph", (".json",))
+    refuse_overwrite(call, *(f"out/{name}" for name in MATERIAL_OUTPUTS))
+    return _run("python.gfx", "material_synth", call)
+
+
+#: ``material.synth``'s outputs (``worker/material.py``).
+MATERIAL_OUTPUTS = ("albedo.png", "normal.png", "roughness.png", "metallic.png", "height.png", "preview.png",
+                    "material.json", "pb_material.py", "pb_materials.json", "metrics.json")
 
 
 def interactive_play_command(call: Any) -> list[str]:

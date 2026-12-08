@@ -5,6 +5,7 @@ Render Box operation · `op:puppet.render`
 A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's docstring).
 
 - Status: offered
+- State: world_derived
 - Also called: puppet.render
 
 ## Linked from

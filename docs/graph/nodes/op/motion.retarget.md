@@ -5,6 +5,7 @@ Render Box operation · `op:motion.retarget`
 Puts motion on a figure (figure: a .blend with one armature, such as human.build's) and cleans it up, in the image's Blender.
 
 - Status: offered
+- State: world_derived
 - Also called: motion.retarget
 
 ## Linked from

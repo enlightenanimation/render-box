@@ -5,6 +5,7 @@ Render Box operation · `op:image.remove_background`
 Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net or U2-Net.
 
 - Status: offered
+- State: files
 - Also called: image.remove_background
 
 ## Linked from

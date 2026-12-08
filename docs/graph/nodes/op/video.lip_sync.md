@@ -5,6 +5,7 @@ Render Box operation · `op:video.lip_sync`
 Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine (a G4, then an L4).
 
 - Status: offered
+- State: files
 - Also called: video.lip_sync
 
 ## Linked from

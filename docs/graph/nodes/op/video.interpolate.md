@@ -5,6 +5,7 @@ Render Box operation · `op:video.interpolate`
 Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise.
 
 - Status: offered
+- State: files
 - Also called: video.interpolate
 
 ## Linked from

@@ -5,6 +5,7 @@ Render Box operation · `op:measure.motion`
 Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (default z), ground (default 0), joints: {name: [[x, y, z] per frame]}, feet: [joint names], curves: {name: [value per frame]}, limits: {curve: [low,...
 
 - Status: offered
+- State: reads
 - Also called: measure.motion
 
 ## Linked from

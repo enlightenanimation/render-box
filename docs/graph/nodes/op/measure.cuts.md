@@ -5,6 +5,7 @@ Render Box operation · `op:measure.cuts`
 Checks a video's hard cuts against its planned cut list: cuts lists the planned cut times in seconds (none for one continuous shot).
 
 - Status: offered
+- State: reads
 - Also called: measure.cuts
 
 ## Linked from

@@ -5,6 +5,7 @@ Render Box operation · `op:blender.check`
 Reads a .blend's facts without rendering it, in the image's Blender (worker/blender_facts.py), and judges them (worker/scene_facts.py).
 
 - Status: offered
+- State: reads
 - Also called: blender.check
 
 ## Linked from

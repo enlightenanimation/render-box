@@ -5,6 +5,7 @@ Render Box operation · `op:video.pose_track`
 Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe's Pose Landmarker (model full, or lite) and Face Landmarker, open Apache-2.0 models on CPU, one person; no SMPL or InsightFace model.
 
 - Status: offered
+- State: world_source
 - Also called: video.pose_track
 
 ## Linked from

@@ -130,7 +130,7 @@ To hand a world to a person, compress the export on your own machine; the engine
 ## Habits
 
 - Read the selected version and include `if_version`. If the World moves, check the named paths and the inputs before retrying.
-- One world per project; fork to try a variant without touching the original.
+- One world per project, forks for variants. Keep each tool's outputs by its state class (`docs/tool-state.md`).
 - Check `verb_list` for whether this engine can delete a world; if not, a world stays until the operator removes the data. Put no secrets in one.
 
 ## A staged pipeline in a world

@@ -129,6 +129,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-3d-assets/SKILL.md`: Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE... Tools: assimp, blender, draco3dgltf, gltf-transform, gltf-validator, gltfpack, kiln, libtbb12, meshoptimizer, mve, mvs-texturing, numpy, three, trimesh, usd-core.
 - `skills/render-box-audio/SKILL.md`: Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with... Tools: beat-this, beat_this-final0, beat_this-small0, ffmpeg, fluidsynth, librosa, mido, musescore-general-soundfont, numpy, opentimelineio, pyloudnorm, tone.
 - `skills/render-box-blender/SKILL.md`: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Tools: blender.
+- `skills/render-box-chemistry/SKILL.md`: Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with... Tools: blender, numpy, python, torch, transformers.
 - `skills/render-box-cinematic-short/SKILL.md`: Coordinate a short scene with people in it as a swarm on one world. Tools: ffmpeg, python.
 - `skills/render-box-cutout-inpaint/SKILL.md`: Cut a subject out of a picture with image.cutout from a mask (made by image.remove_background or image.segment), and fill a masked hole with the lama-fp32 inpainting model in sandbox.run on Render... Tools: birefnet-general, birefnet-general-lite, lama-fp32, numpy, onnxruntime, pillow, rembg-isnet-general-use, rembg-u2net, sam2.1-hiera-small.
 - `skills/render-box-detect-track-depth/SKILL.md`: Find objects, follow one through a clip and measure relative depth on Render Box with sandbox.run (RF-DETR Small and Seg Small, the VitTrack tracker in OpenCV, Video Depth Anything Small,... Tools: av, depth-anything-v2-small, ffmpeg, grounding-dino-tiny, opencv-contrib-python, opencv-python-headless, rf-detr-seg-small, rf-detr-small, rfdetr, supervision, torch, torchvision, video-depth-anything-code, video-depth-anything-small, vittrack-2023sep.
@@ -141,6 +142,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: mediainfo, whisper.cpp.
 - `skills/render-box-lottie-thorvg/SKILL.md`: Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it... Tools: blender, chrome-headless-shell, lottie-web, thorvg-python.
 - `skills/render-box-manim/SKILL.md`: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and... Tools: blender, manim, manimpango, pycairo.
+- `skills/render-box-materials/SKILL.md`: Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0... Tools: blender.
 - `skills/render-box-merge/SKILL.md`: Settle a Render Box merge that world_merge could not finish (conflicts/ records, a derived file to rebuild, a .blend or generated media changed on both sides), recording every decision with its... Tools: blender.
 - `skills/render-box-pages/SKILL.md`: Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Tools: babylonjs, chrome-headless-shell, d3, hyperframes, lottie-web, p5, three.
 - `skills/render-box-procedural/SKILL.md`: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader,... Tools: blender, numpy, pillow, python, three.
@@ -153,6 +155,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-timefunc/SKILL.md`: Animate a shot as a pure, seeded render-at-time function in a HyperFrames page and capture it frame by frame on Render Box; load it before writing any canvas, WebGL or page animation, and before... Tools: hyperframes, lottie-web, opencolorio, three.
 - `skills/render-box-vision-measure/SKILL.md`: Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf,... Tools: av, blender, depth-anything-v2-small, face_landmarker.task, ffmpeg, hand_landmarker.task, hyperframes, librosa, mediapipe, numpy, opencv-contrib-python, opentimelineio, pillow, pose_landmarker_full.task, pose_landmarker_lite.task, scenedetect, sface-2021dec, tesseract-ocr, trackers, transformers, vmaf, yunet-2023mar.
 - `skills/render-box-web-motion-libraries/SKILL.md`: Drive Anime.js, Theatre.js, React Three Fiber, postprocessing effects and three-mesh-bvh from a frame number so a HyperFrames page seeks to any frame on Render Box. Tools: animejs, chrome-headless-shell, d3, ffmpeg, hyperframes, postprocessing, react-postprocessing, react-three-fiber, theatre-core, three, three-0.187.0, three-mesh-bvh.
+- `skills/render-box-web-play/SKILL.md`: Test a web page by playing it on Render Box with interactive.play's page drive - a JSON script of clicks, typing, key presses and scrolls on a seeded clock, DOM assertions at set ticks, and... Tools: chrome-headless-shell.
 - `skills/render-box-worlds/SKILL.md`: Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Tools: blender.
 
 ## Operations, by family
@@ -173,10 +176,12 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - audio.voice_convert: `audio.voice_convert` (render-box, render-box-identity, render-box-speech)
 - blender: `blender.preview` (render-box-blender, render-box-manim, render-box-procedural)
 - blender.check: `blender.check` (render-box-blender)
-- blender.render: `blender.render` (render-box-blender, render-box-manim, render-box-procedural)
+- blender.render: `blender.render` (render-box-blender, render-box-manim, render-box-materials)
 - board.from_previs: `board.from_previs` (render-box-cinematic-short, render-studio-storyboard)
 - cad.build: `cad.build` (render-box-3d-assets)
-- chem.batch: `chem.batch` (no skill yet)
+- chem.batch: `chem.batch` (render-box-chemistry)
+- chem.measure: `chem.measure` (render-box-chemistry)
+- chem.run: `chem.run` (render-box-chemistry)
 - crowd.run: `crowd.run` (no skill yet)
 - face.from_audio: `face.from_audio` (render-box-speech, render-studio-animation)
 - face.readback: `face.readback` (render-box-speech)
@@ -194,9 +199,10 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - image.remove_background: `image.remove_background` (render-box-cutout-inpaint, render-studio-assets-matte, render-studio-look-dev)
 - image.segment: `image.segment` (render-box-cutout-inpaint, render-box-detect-track-depth, render-studio-assets-matte)
 - image.sheet: `image.sheet` (render-box-image-convert-vector)
-- interactive.play: `interactive.play` (no skill yet)
+- interactive.play: `interactive.play` (render-box-web-play)
 - lottie.render: `lottie.render` (render-box-lottie-thorvg)
 - manim.render: `manim.render` (render-box-manim, render-box-vision-measure)
+- material.synth: `material.synth` (render-box-materials)
 - matte.render: `matte.render` (render-studio-assets-matte)
 - measure.cuts: `measure.cuts` (no skill yet)
 - measure.layout: `measure.layout` (render-box-vision-measure)
@@ -249,7 +255,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - video.relight: `video.relight` (render-studio-lighting)
 - video.segment: `video.segment` (render-box-detect-track-depth, render-box-identity, render-box-vision-measure)
 - video.upscale: `video.upscale` (render-studio-grade-deliver)
-- web.capture: `web.capture` (render-box-3d-assets, render-box-game-engines-physics, render-box-lottie-thorvg)
+- web.capture: `web.capture` (render-box-3d-assets, render-box-chemistry, render-box-game-engines-physics)
 - web.pdf: `web.pdf` (render-box-pages)
 - web.snapshot: `web.snapshot` (render-box-game-engines-physics, render-box-pages, render-box-threejs)
 
@@ -293,10 +299,11 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 - `docs/self-hosting.md`, Run it for yourself or a team: Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.
 - `docs/several-agents-one-box.md`, Several agents, one box: Three agents made the three footage tutorials at the same time, on one Render Box and one world, and coordinated only through the world's versions.
 - `docs/talking-to-camera.md`, A person talking to the camera: You make a 12-second film of a woman on a rooftop telling the camera, in three sentences, why she blocks a scene in grey boxes before she films it.
+- `docs/tool-state.md`, What each tool does to state: Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are derived from it, only read it, or are plain files.
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version 27287bd4180b987f): 2497 nodes (61 format, 16 licence, 165 method, 198 model, 93 op, 162 paper, 238 project, 1300 repo, 51 skill, 192 tool, 21 verifier) and 2275 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version 2202710e12a42aa6): 2503 nodes (61 format, 16 licence, 165 method, 198 model, 96 op, 162 paper, 238 project, 1300 repo, 54 skill, 192 tool, 21 verifier) and 2275 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 
@@ -346,7 +353,6 @@ Operations no skill names yet:
 - `audio.voice_consistency`
 - `audio.adr`
 - `story.compile`
-- `interactive.play`
 - `measure.replay`
 - `measure.cuts`
 - `measure.text_match`
@@ -359,7 +365,6 @@ Operations no skill names yet:
 - `measure.trajectory`
 - `music.render` (example: cinematic-short)
 - `sound.resample`
-- `chem.batch`
 - `particles.batch`
 - `sound.design`
 - `foley.events`

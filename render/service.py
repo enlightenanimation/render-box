@@ -948,7 +948,7 @@ VERBS = (
          "Lists the ops this key may call: each op's name, version, params, limits and guidance, its output slot "
          "count, and whether a machine tier for it is available now. Read it before call_start, which names an op by "
          "the name and version listed here.",
-         "read", call=_ops_list),
+         "read", "none", call=_ops_list),
     Verb("upload_slots", "POST", "/render/uploads",
          arguments(("files",), files={"type": "array", "items": {
              "type": "object", "properties": {"name": _STR, "sha256": _STR, "bytes": _INT},
@@ -958,7 +958,7 @@ VERBS = (
          "to name as that input, and, unless present is true (the engine already holds those bytes), an upload_url "
          "to PUT the bytes to with the header x-ms-blob-type: BlockBlob before expires_at. Uploads are kept under "
          "scope: a call, session or world write names them only with the same scope.",
-         "write", call=_upload_slots),
+         "write", "files", call=_upload_slots),
     Verb("call_start", "POST", "/render/calls",
          arguments(("schema", "op", "op_version", "idempotency_key"), schema={"const": CALL_SCHEMA}, op=_STR,
                    op_version=_INT, idempotency_key=_KEY, inputs=_INPUTS, params=_OBJ, members=_OBJ,
@@ -976,33 +976,33 @@ VERBS = (
          "retry_after_s started nothing: send the same body again after that many seconds. A queued call's waiting "
          "says expected_wait_s; limits.deadline_s (1 to 3600) refuses it at once RENDER_DEADLINE_UNREACHABLE when "
          "that wait is longer, and fails it RENDER_DEADLINE_PASSED if it is still waiting then.",
-         "compute", call=_call_start),
+         "compute", "files", call=_call_start),
     Verb("call_list", "GET", "/render/calls", arguments(("tag",), tag=_TAG, open=_BOOL, scope=_SCOPE),
          "render.call_list.v1",
          "Lists this key's calls in scope that carry tag, as {calls: [record]}. open: true lists only the calls that "
          "have not settled.",
-         "read", call=_call_list),
+         "read", "files", call=_call_list),
     Verb("call_get", "GET", "/render/calls/{call_id}", arguments(("call_id",), call_id=_STR, scope=_SCOPE),
          RESULT_SCHEMA,
          "One call's record now, with fresh links to its outputs. It does not wait; call_wait does. Name the scope "
          "the call was started in: in any other the call is not found.",
-         "read", call=_call_get),
+         "read", "files", call=_call_get),
     Verb("call_wait", "POST", "/render/calls/{call_id}/wait",
          arguments(("call_id",), call_id=_STR, seconds=_NUM, scope=_SCOPE), RESULT_SCHEMA,
          "Holds until the call settles or seconds pass, then answers its record. seconds is 0 to {WAIT_MAX_S}; absent "
          "means {WAIT_MAX_S}. An agent should name 45 and wait again while the state is queued or running. Name the "
          "scope the call was started in.",
-         "read", query=("seconds", "scope"), call=_call_wait),
+         "read", "files", query=("seconds", "scope"), call=_call_wait),
     Verb("call_cancel", "POST", "/render/calls/{call_id}/cancel", arguments(("call_id",), call_id=_STR, scope=_SCOPE),
          RESULT_SCHEMA,
          "Cancels an open call and answers its record. For a settled call that kept its worker (limits.hold_s), "
          "deletes the worker now and leaves the state as it was. Safe to repeat. Name the scope the call was started "
          "in.",
-         "compute", query=("scope",), call=_call_cancel),
+         "compute", "files", query=("scope",), call=_call_cancel),
     Verb("tag_cancel", "POST", "/render/cancel", arguments(("tag",), tag=_TAG, scope=_SCOPE), "render.tag_cancel.v1",
          "Cancels every open call of this key in scope that carries tag, closes its sessions there and deletes their "
          "workers; answers {calls_cancelled, workers_deleted, batch_jobs, sessions_closed}. Safe to repeat.",
-         "compute", query=("scope",), call=_tag_cancel),
+         "compute", "files", query=("scope",), call=_tag_cancel),
     Verb("session_open", "POST", "/render/sessions",
          arguments(("schema", "op_family", "compute", "idempotency_key"), schema={"const": SESSION_OPEN_SCHEMA},
                    op_family=_STR, compute=_STR, idempotency_key=_KEY, inputs=_INPUTS,
@@ -1018,15 +1018,15 @@ VERBS = (
          "saves the scene into the world after each call, and a second one is refused WORLD_HELD. limits.memory_gib "
          "(4 to the host's budget) reserves that much of a shared machine; a blender session that sends none "
          "reserves 6 GiB, so up to four of one scope share a machine, and any other family takes a machine alone.",
-         "compute", call=_session_open),
+         "compute", "files", call=_session_open),
     Verb("session_list", "GET", "/render/sessions", arguments(tag=_TAG, scope=_SCOPE), "render.session_list.v1",
          "Lists this key's sessions opened in scope as {sessions: [record]}; with tag, only those that carry it.",
-         "read", call=_session_list),
+         "read", "files", call=_session_list),
     Verb("session_get", "GET", "/render/sessions/{session_id}",
          arguments(("session_id",), session_id=_STR, scope=_SCOPE), SESSION_SCHEMA,
          "One session's record: its state, the time it has held its machine, when it expires and whether it is busy. "
          "Name the scope the session was opened in: in any other it is not found.",
-         "read", call=_session_get),
+         "read", "files", call=_session_get),
     Verb("session_call", "POST", "/render/sessions/{session_id}/calls",
          arguments(("session_id", "schema", "op", "op_version", "idempotency_key"), session_id=_STR,
                    schema={"const": SESSION_CALL_SCHEMA}, op=_STR, op_version=_INT, idempotency_key=_KEY,
@@ -1041,12 +1041,12 @@ VERBS = (
          "call_wait. op is the session's own op. A scene session's call reads the loaded scene, names no inputs, and its "
          "params are a patch to the scene; a model session's call names its own inputs. A session that is busy with "
          "another call refuses with retry_after_s. Name the scope the session was opened in.",
-         "compute", query=("scope", "wait_s"), call=_session_call),
+         "compute", "files", query=("scope", "wait_s"), call=_session_call),
     Verb("session_close", "POST", "/render/sessions/{session_id}/close",
          arguments(("session_id",), session_id=_STR, scope=_SCOPE), SESSION_SCHEMA,
          "Ends the session now, deletes its worker and answers its record. Safe to repeat. Name the scope the session "
          "was opened in.",
-         "compute", query=("scope",), call=_session_close),
+         "compute", "files", query=("scope",), call=_session_close),
     Verb("world_create", "POST", "/render/worlds",
          arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES,
                    fork={"type": "object", "properties": {"world": _STR, "version": _INT},
@@ -1055,24 +1055,24 @@ VERBS = (
          "Makes a new world and answers its version 0. Send exactly one of files (at most {WORLD_MAX_FILES}, each by "
          "link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves "
          "its source alone. A world is read and changed only in the scope it was made in.",
-         "write", world=True, call=_world_create),
+         "write", "world_write", call=_world_create),
     Verb("world_history", "GET", "/render/worlds/{world_id}", arguments(("world_id",), world_id=_STR, scope=_SCOPE),
          "render.world_history.v1",
          "The world's head and the list of its versions, as {world, head, versions}; each version says who made it "
          "(actor, the label its maker sent) and how (by: file, session and call, fork or create).",
-         "read", world=True, call=_world_history),
+         "read", "world_read", call=_world_history),
     Verb("world_version", "GET", "/render/worlds/{world_id}/versions/{version}",
          arguments(("world_id", "version"), world_id=_STR, version=_VERSION, scope=_SCOPE), WORLD_VERSION_SCHEMA,
          "One whole version of the world, each file with a read link that lasts an hour: the download of any "
          "version. version is a number or head.",
-         "read", world=True, call=_world_version),
+         "read", "world_read", call=_world_version),
     Verb("world_files", "GET", "/render/worlds/{world_id}/files",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, version=_VERSION, prefix=_STR, path=_STR),
          "render.world_files.v1",
          "Lists a version's files as {world, version, files: [{path, sha256, bytes}]}, all of them or those under "
          "prefix; or, with path, reads one file as {world, version, path, sha256, bytes, url}, a read link that "
          "lasts an hour. Send prefix or path, never both. version is a number or head, the default.",
-         "read", world=True, call=_world_files),
+         "read", "world_read", call=_world_files),
     Verb("world_change", "POST", "/render/worlds/{world_id}/files",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, if_version=_INT, actor=_ACTOR, write=_WORLD_FILES,
                    move={"type": "array", "items": {"type": "object", "properties": {"from": _STR, "to": _STR},
@@ -1088,7 +1088,7 @@ VERBS = (
          "(WORLD_IF_VERSION_REQUIRED). On a named branch a path owners.json gives another branch is PATH_NOT_OWNED: "
          "write the request to inbox/ instead. lock takes paths for 30 minutes in actor's name and unlock releases "
          "them; another actor's live lock is WORLD_PATH_LOCKED.",
-         "write", world=True, call=_world_change),
+         "write", "world_write", call=_world_change),
     Verb("world_call", "POST", "/render/worlds/{world_id}/calls",
          arguments(("world_id", "schema", "op", "op_version", "idempotency_key"), world_id=_STR, scope=_SCOPE,
                    if_version=_INT, schema={"const": SESSION_CALL_SCHEMA}, op=_STR, op_version=_INT,
@@ -1102,7 +1102,7 @@ VERBS = (
          "call's record; follow it with call_wait. With no writing session open the answer is WORLD_NOT_OPEN: open "
          "one with session_open on the world, then send again. With if_version, the call runs nothing and ends "
          "WORLD_MOVED when the scene changed after that version.",
-         "compute", world=True, call=_world_call),
+         "compute", "world_write", call=_world_call),
     Verb("world_events", "GET", "/render/worlds/{world_id}/events",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, since=_VERSION,
                    wait_s={"type": "number", "description": "0 to 180 seconds to hold when nothing is new."}),
@@ -1114,7 +1114,7 @@ VERBS = (
          "opens, closes or detaches, but only while a session is open on the world; with none it answers at once with "
          "waited: false, so poll at your own pace. present.writer names its running call (busy) and the calls "
          "waiting their turn (line), each with its actor.",
-         "read", world=True, call=_world_events),
+         "read", "world_read", call=_world_events),
     Verb("world_delete", "POST", "/render/worlds/{world_id}/delete",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, if_version=_INT, actor=_ACTOR),
          "render.world_deleted.v1",
@@ -1122,7 +1122,7 @@ VERBS = (
          "scope still lists (a fork, its source) stay; the rest are removed within a day. Refused WORLD_HELD while "
          "a session is open on the world or a call that loaded it is still running. With if_version, only while "
          "the head is that version. Safe to repeat: a deleted world answers its deletion again, already: true.",
-         "write", world=True, call=_world_delete, destructive=True),
+         "write", "world_write", call=_world_delete, destructive=True),
     Verb("world_export", "POST", "/render/worlds/{world_id}/export",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE,
                    versions={"type": ["string", "object"], "description": "all (the default), head, or {from, to}: "
@@ -1132,7 +1132,7 @@ VERBS = (
          "world_import, and answers {world, bundle, content, versions, files, bytes, url, expires_at}: url reads the "
          "file for an hour. bundle names the file's exact bytes; content names its versions, parents and files, and "
          "is the same on every engine the world moves to. The same versions export to the same file.",
-         "read", world=True, call=_world_export),
+         "read", "world_read", call=_world_export),
     Verb("world_import", "POST", "/render/worlds/import",
          arguments(("bundle",), scope=_SCOPE, actor=_ACTOR,
                    bundle={"type": "object", "properties": {"url": _STR, "bytes": _INT}, "required": ["url", "bytes"]}),
@@ -1142,7 +1142,7 @@ VERBS = (
          "an upload slot the file was put to. The new world has its own id and the same version numbers, each "
          "naming its origin, and every file is checked against its hash when a call loads it. The same bundle "
          "imported again in this scope answers the same world, already: true.",
-         "write", world=True, call=_world_import),
+         "write", "world_write", call=_world_import),
     Verb("world_diff", "GET", "/render/worlds/{world_id}/diff",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, version=_VERSION, to_world=_STR, to_version=_VERSION,
                    prefix=_STR, hunks=_BOOL),
@@ -1153,7 +1153,7 @@ VERBS = (
          "hunks: true, unified line hunks for each text file up to 256 KiB on both sides. A branch or fork "
          "compares with its source the same way. A file world.types.json types as curves, cue, panels, timeline, "
          "midi_region or json lists its changed units instead (channel and frame, note, panel or clip field).",
-         "read", world=True, call=_world_diff),
+         "read", "world_read", call=_world_diff),
     Verb("world_perf_check", "GET", "/render/worlds/{world_id}/perf",
          arguments(("world_id", "timeline"), world_id=_STR, scope=_SCOPE, version=_VERSION, timeline=_STR),
          "render.perf_check.v1",
@@ -1164,7 +1164,7 @@ VERBS = (
          "every frame), curves (ARKit-52 face channels within 0 to 1, body within limits, keys inside their clip) "
          "and line_length (a voice clip matches its WAV within tolerance.line_frames). Each failure names its lane, "
          "code and clip; a check that could not measure fails. Run it before world_promote and after a merge.",
-         "read", world=True, call=_world_perf_check),
+         "read", "world_read", call=_world_perf_check),
     Verb("world_branch", "POST", "/render/worlds/{world_id}/branches",
          arguments(("world_id", "name"), world_id=_STR, scope=_SCOPE, version=_VERSION, name=_TAG, group=_TAG,
                    actor=_ACTOR),
@@ -1173,7 +1173,7 @@ VERBS = (
          "version's files and copies no bytes; every version of it carries branch: {name, trunk, group}. The name is "
          "the branch's owner name in owners.json and is taken once per world (WORLD_BRANCH_EXISTS names the branch "
          "it went to). Work on the branch with world_change by its own world id, then world_merge or world_promote.",
-         "write", world=True, call=_world_branch),
+         "write", "world_write", call=_world_branch),
     Verb("world_tag", "POST", "/render/worlds/{world_id}/tags",
          arguments(("world_id", "version", "name"), world_id=_STR, scope=_SCOPE, version=_INT, name=_TAG,
                    checks={"type": "array", "items": {"type": "object", "properties": {
@@ -1184,7 +1184,7 @@ VERBS = (
          "Names one version of the world for good, with the checks that passed before it: a target children rebase "
          "onto. A tag never moves: the same name on another version is WORLD_TAG_EXISTS, and on the same version it "
          "answers the first tag, already: true. world_history lists the tags.",
-         "write", world=True, call=_world_tag),
+         "write", "world_write", call=_world_tag),
     Verb("world_promote", "POST", "/render/worlds/{world_id}/promote",
          arguments(("world_id", "branch", "if_head"), world_id=_STR, scope=_SCOPE, branch=_STR, if_head=_INT,
                    actor=_ACTOR),
@@ -1193,7 +1193,7 @@ VERBS = (
          "{promote}. if_head is this world's head as you read it: if the head moved, WORLD_MOVED with head, and of "
          "two promotes on one head only one lands. A branch that does not hold that head is WORLD_MOVED with merge: "
          "true (world_merge this world into the branch first); one that still holds conflicts/ is MERGE_CONFLICTED.",
-         "write", world=True, call=_world_promote),
+         "write", "world_write", call=_world_promote),
     Verb("world_merge", "POST", "/render/worlds/{world_id}/merge",
          arguments(("world_id", "theirs"), world_id=_STR, scope=_SCOPE,
                    theirs={"type": "object", "properties": {"world": _STR, "version": _INT}, "required": ["world"]},
@@ -1207,7 +1207,7 @@ VERBS = (
          "conflicts/<n>.json per conflict {path, type, base, ours, theirs, keys, rule, suggestion, choices}. A derived "
          "path whose sources changed is left out, to be rebuilt. Settle each with the render-box-merge skill, delete "
          "the conflicts/ files, then world_promote the merge branch.",
-         "write", world=True, call=_world_merge),
+         "write", "world_write", call=_world_merge),
     Verb("world_wait", "POST", "/render/worlds/{world_id}/wait",
          arguments(("world_id", "until"), world_id=_STR, scope=_SCOPE,
                    until={"type": "object", "description": "Exactly one of {head_above: version}, {tag: name} or "
@@ -1220,7 +1220,7 @@ VERBS = (
          "or deleted, for all of them or any. Answers {met, waited_s, head?, tag?, branches?: [{world, state, head}]} "
          "as soon as the condition holds, or met: false when wait_s runs out. It holds no session and no machine, "
          "so a coordinator waits on many branches with one request instead of polling each.",
-         "read", world=True, call=_world_wait),
+         "read", "world_read", call=_world_wait),
     Verb("world_group_open", "POST", "/render/worlds/{world_id}/groups",
          arguments(("world_id", "name"), world_id=_STR, scope=_SCOPE, name=_TAG, version=_VERSION,
                    parent={"type": "object", "properties": {"world": _STR, "name": _TAG},
@@ -1244,14 +1244,14 @@ VERBS = (
          "results land in (this world when absent). budget and admission ({per_minute, max_in_flight, priority}: how "
          "fast the engine admits the members' sessions onto machines) are declared here and read by the engine. At "
          "most {GROUP_ADD_MAX} members a call, {GROUP_MEMBERS_MAX} in all. Follow the members with world_wait.",
-         "write", world=True, call=_world_group_open),
+         "write", "world_write", call=_world_group_open),
     Verb("world_group_get", "GET", "/render/worlds/{world_id}/groups/{group}",
          arguments(("world_id", "group"), world_id=_STR, group=_TAG, scope=_SCOPE),
          "render.group.v1",
          "The group's current revision with status: each member's state read from its branch now (open, changed, "
          "settled when its head holds verdict.json, removed or deleted), its head and verdict hash, and the count per "
          "state.",
-         "read", world=True, call=_world_group_get),
+         "read", "world_read", call=_world_group_get),
     Verb("world_group_members", "POST", "/render/worlds/{world_id}/groups/{group}/members",
          arguments(("world_id", "group"), world_id=_STR, group=_TAG, scope=_SCOPE,
                    add={"type": "array", "items": {"type": "object", "properties": {
@@ -1262,14 +1262,14 @@ VERBS = (
          "Adds members (each a new branch from the group's base) or removes them (marked removed; the branch stays "
          "until world_delete). if_rev is the revision you read: GROUP_MOVED when another change landed first. A "
          "closed group is GROUP_CLOSED.",
-         "write", world=True, call=_world_group_members),
+         "write", "world_write", call=_world_group_members),
     Verb("world_group_close", "POST", "/render/worlds/{world_id}/groups/{group}/close",
          arguments(("world_id", "group"), world_id=_STR, group=_TAG, scope=_SCOPE, winner=_TAG, actor=_ACTOR),
          "render.group.v1",
          "Closes the group: results records each member's branch head as it stands and winner names one member. The "
          "versions it names are kept by the retention policy. Branches stay until world_delete; land the winner with "
          "world_promote.",
-         "write", world=True, call=_world_group_close),
+         "write", "world_write", call=_world_group_close),
     Verb("world_render_diff", "POST", "/render/worlds/{world_id}/render_diff",
          arguments(("world_id", "frames", "idempotency_key"), world_id=_STR, scope=_SCOPE, version=_VERSION,
                    to_world=_STR, to_version=_VERSION, frames={"type": "array", "items": _STR},
@@ -1289,7 +1289,7 @@ VERBS = (
          "reference version (the noise floor) and ids its object-ID pass, with edited the colours of the objects the "
          "change names: a changed pixel anywhere else is unexplained. expect same is the null test; expect changed "
          "wants the change to show. The other keys are measure.visual's params.",
-         "compute", world=True, call=_world_render_diff),
+         "compute", "world_read", call=_world_render_diff),
     Verb("world_compare", "POST", "/render/worlds/{world_id}/compare",
          arguments(("world_id", "candidates"), world_id=_STR, scope=_SCOPE,
                    verifiers={"type": "array", "items": _OBJ},
@@ -1307,12 +1307,12 @@ VERBS = (
          "then the earlier candidate. A report whose score its own checks deny counts as unmeasured. Answers each "
          "candidate's per-verifier scores, why one is unmeasured, its rank, and pairs: [better, worse] decided "
          "verifier by verifier.",
-         "read", world=True, call=_world_compare),
+         "read", "world_read", call=_world_compare),
     Verb("verb_list", "GET", "/render/verbs", arguments(), "render.verbs.v1",
          "This list: every verb of the engine with its route, its arguments, the name of its answer and the grant a "
          "key needs, and the engine constants the descriptions quote. It is the same for every key and names no op; "
          "ops_list does that. input is what a client is told, and the engine's refusal is the rule.",
-         "read", call=_verb_list),
+         "read", "none", call=_verb_list),
 )
 
 

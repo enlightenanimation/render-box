@@ -24,7 +24,7 @@ and why, and on a native install `render setup --json` reports the tools it foun
 
 ## Operations by area
 
-93 operations in twenty-six areas, from FFmpeg and page capture to vision, 3D and scripts.
+96 operations in twenty-eight areas, from FFmpeg and page capture to vision, 3D and scripts.
 
 <details>
 <summary>Every operation by area, and what runs it in the open image and on a native install</summary>
@@ -47,10 +47,12 @@ and why, and on a native install `render setup --json` reports the tools it foun
 | Sound and music | `sound.cues`, `score.from_cuts`, `music.midi`, `music.render`, `sound.patch`, `sound.resample`, `sound.measure`, `sound.design`, `foley.events`, `mix.build`, `sound.spatial` | NumPy and SciPy for cues, MIDI, designed sounds, foley, the mix and the measures, which synthesise their own sounds and rooms; rendering waits for sfizz, Pure Data and the open instruments in a later image | `music.render` with FluidSynth and a soundfont you install; the rest need only Python with NumPy |
 | The ML set | `audio.speak`, `audio.direct`, `video.lip_sync`, `video.grade_match`, `video.relight`, `video.interpolate`, `video.upscale`, `face.from_audio` | Not carried | Not available; see [the ML set](#the-ml-set) |
 | 3D | `blender.preview`, `blender.render`, `blender.check` and Blender sessions (each session call reports its scene's facts) | Installed on first use | Setup offers the upstream build |
-| CAD parts | `cad.build`, `model.preview` | build123d on OCCT and F3D, from the next image bake (amd64 images only); `cad.build` writes a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.cad` fetches them on a native host |
+| Materials | `material.synth` | NumPy and Pillow with Physically Based's measured table (CC0), from the next image bake; a scored `out/metrics.json` (seamless, physical range) and a Blender helper | Python with NumPy and Pillow |
+| CAD parts | `cad.build`, `model.preview` | build123d on OCCT and F3D, from the next image bake (amd64 images only); `cad.build` writes a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.cad` fetches them on macOS, Windows and Linux x86_64 with OpenSSL 3.2 or later (not Ubuntu 24.04, whose OpenSSL is 3.0) |
+| Chemistry on the CPU | `chem.run`, `chem.measure` | RDKit (MMFF94, UFF), tblite GFN2-xTB (amd64), ASE dynamics, PySCF, Cantera and pymatgen in a script, from the next image bake; `chem.measure` grades with PoseBusters, spyrmsd and pymatgen into a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.chem` fetches them on a native host |
 | 3D people | `human.build` | MPFB2 and the MakeHuman CC0 assets, from the next image bake | Refused `NOT_IN_IMAGE` without them |
 | Previs and boards | `previs.render`, `matte.render`, `board.from_previs` | Blender for the first two (clay and lit Cycles; EEVEE where the machine can start it), Pillow for the board; each writes a scored `out/metrics.json` | Blender from setup; Pillow |
-| Story and interactive | `story.compile`, `interactive.play` | inkjs in Node for ink; the image's Chrome through puppeteer-core for web builds; Godot 4.7 where the image carries the second tool wave; each writes a scored `out/metrics.json` | `story.compile` needs only Python (Node and inkjs add the ink check); `interactive.play` needs Node with inkjs, Godot or Chrome |
+| Story and interactive | `story.compile`, `interactive.play` | inkjs in Node for ink; the image's Chrome through puppeteer-core for web builds and pages (DOM steps, DOM assertions, reference screenshots); Godot 4.7 where the image carries the second tool wave; each writes a scored `out/metrics.json` | `story.compile` needs only Python (Node and inkjs add the ink check); `interactive.play` needs Node with inkjs, Godot or Chrome |
 | 3D motion | `motion.retarget`, `motion.match` | Blender and NumPy; the open motion library (CC0 and CMU mocap) from the next image bake | `motion.retarget` from a file you give it needs only Blender; `motion.match` is refused `NOT_IN_IMAGE` without the library |
 | Motion capture and 2D puppets | `video.pose_track`, `puppet.render` | MediaPipe's Pose and Face Landmarkers (Apache-2.0, CPU) and NumPy; Pillow and FFmpeg draw the puppet | `video.pose_track` needs the image's pose models; `puppet.render` needs Pillow, NumPy and FFmpeg |
 | Physics | `physics.run`, `physics.measure`, `physics.batch` | MuJoCo C once the image carries it; `physics.batch` (MuJoCo Warp on a GPU) on the hosted service only | Refused `NOT_IN_IMAGE` without MuJoCo |

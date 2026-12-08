@@ -133,6 +133,22 @@ BUILD123D_VERSION=0.14.0
 CAD_PIN_TIME=2026-12-05T00:00:00Z
 OCP_NOVTK_VERSION=8.0.1.1.0
 F3D_VERSION=4.0.1
+# chem.run and chem.measure (/opt/tools/chem): RDKit (BSD-3-Clause), SELFIES (Apache-2.0), ASE (LGPL-2.1-or-later),
+# PySCF (Apache-2.0), Cantera (BSD-3-Clause), pymatgen (MIT), PoseBusters (BSD-3-Clause), spyrmsd (MIT) and MDAnalysis
+# (LGPL-3.0-or-later), each imported as a library, and tblite (LGPL-3.0-or-later, GFN2-xTB), which has no Linux arm64
+# wheel, so an arm64 image's chem.run has no engine xtb. RDKit 2026.9.3 (30 Nov) and ASE 3.30.0 (27 Nov) were
+# published after RENDER_PIN_TIME, so the venv resolves under its own cutoff.
+RDKIT_VERSION=2026.9.3
+SELFIES_VERSION=2.2.0
+ASE_VERSION=3.30.0
+TBLITE_VERSION=0.8.0
+PYSCF_VERSION=2.15.1
+CANTERA_VERSION=3.2.0
+PYMATGEN_VERSION=2026.10.24
+POSEBUSTERS_VERSION=0.6.5
+SPYRMSD_VERSION=0.9.0
+MDANALYSIS_VERSION=2.11.0
+CHEM_PIN_TIME=2026-12-01T00:00:00Z
 TRANSFORMERS_VERSION=5.22.2
 REMBG_VERSION=2.0.87
 ONNXRUNTIME_VERSION=1.31.1
@@ -580,6 +596,25 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   render_record_pip /opt/tools/cad/bin/python cadquery-ocp-novtk "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0"
   render_record_pip /opt/tools/cad/bin/python f3d BSD-3-Clause
 fi
+
+echo "== the chem venv: RDKit, ASE, tblite, PySCF, Cantera, pymatgen and the graders (chem.run, chem.measure)"
+uv venv --python "$RENDER_PYTHON" /opt/tools/chem
+UV_EXCLUDE_NEWER="$CHEM_PIN_TIME" uv pip install --python /opt/tools/chem/bin/python "numpy==${NUMPY_VERSION}" "rdkit==${RDKIT_VERSION}" "selfies==${SELFIES_VERSION}" "ase==${ASE_VERSION}" "pyscf==${PYSCF_VERSION}" "cantera==${CANTERA_VERSION}" "pymatgen==${PYMATGEN_VERSION}" "posebusters==${POSEBUSTERS_VERSION}" "spyrmsd==${SPYRMSD_VERSION}" "mdanalysis==${MDANALYSIS_VERSION}"
+if [ "$RENDER_ARCH" = amd64 ]; then
+  UV_EXCLUDE_NEWER="$CHEM_PIN_TIME" uv pip install --python /opt/tools/chem/bin/python "tblite==${TBLITE_VERSION}"
+  render_record_pip /opt/tools/chem/bin/python tblite LGPL-3.0-or-later
+fi
+/opt/tools/chem/bin/python -I -c 'import rdkit, selfies, ase, pyscf, cantera, pymatgen.core, posebusters, spyrmsd, MDAnalysis; print("chem", rdkit.__version__, ase.__version__, pyscf.__version__, cantera.__version__)' \
+  || render_fail "the chem venv does not import RDKit, SELFIES, ASE, PySCF, Cantera, pymatgen, PoseBusters, spyrmsd and MDAnalysis"
+render_record_pip /opt/tools/chem/bin/python rdkit BSD-3-Clause
+render_record_pip /opt/tools/chem/bin/python selfies Apache-2.0
+render_record_pip /opt/tools/chem/bin/python ase LGPL-2.1-or-later
+render_record_pip /opt/tools/chem/bin/python pyscf Apache-2.0
+render_record_pip /opt/tools/chem/bin/python cantera BSD-3-Clause
+render_record_pip /opt/tools/chem/bin/python pymatgen MIT
+render_record_pip /opt/tools/chem/bin/python posebusters BSD-3-Clause
+render_record_pip /opt/tools/chem/bin/python spyrmsd MIT
+render_record_pip /opt/tools/chem/bin/python mdanalysis LGPL-3.0-or-later
 
 echo "== the ml venv: PyTorch on CPU, transformers, rembg, ONNX Runtime"
 uv venv --python "$RENDER_PYTHON" /opt/tools/ml
@@ -1511,6 +1546,10 @@ def fixture(folder):
     (f / "doc.typ").write_text("= Render\nOne page of Typst.")
     (f / "probe.sh").write_text("ffmpeg -version | head -n 1 > out/v.txt\n")
     (f / "plot.py").write_text("import matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [1, 4, 9])\nplt.savefig('out/plot.png')\n")
+    # chem.run's script: the build-time probes of the chemistry interpreter (benzene sanitises, H2's SCF converges,
+    # GRI-Mech 3.0's equilibrium keeps every element, NaCl is space group 225, and, where tblite is, water's GFN2-xTB
+    # energy), written to out/result.json with NaCl as out/nacl.cif for chem.measure.
+    (f / "chem_probe.py").write_text('import json, os\nfrom pathlib import Path\nout = Path("out")\nprobes = {}\nfrom rdkit import Chem\nprobes["benzene_sanitises"] = Chem.MolFromSmiles("c1ccccc1") is not None\nfrom pyscf import gto, scf\nmf = scf.RHF(gto.M(atom="H 0 0 0; H 0 0 0.74", basis="sto-3g", verbose=0))\nenergy = mf.kernel()\nprobes["h2_scf_converged"] = bool(mf.converged)\nimport cantera as ct\ngas = ct.Solution("gri30.yaml")\ngas.TPX = 1500.0, ct.one_atm, "CH4:1, O2:2, N2:7.52"\nbefore = [gas.elemental_mass_fraction(e) for e in gas.element_names]\ngas.equilibrate("HP")\nafter = [gas.elemental_mass_fraction(e) for e in gas.element_names]\nprobes["gri30_elements_conserved"] = max(abs(a - b) for a, b in zip(before, after)) < 1e-9\nfrom pymatgen.core import Lattice, Structure\nfrom pymatgen.symmetry.analyzer import SpacegroupAnalyzer\nnacl = Structure.from_spacegroup("Fm-3m", Lattice.cubic(5.64), ["Na", "Cl"], [[0, 0, 0], [0.5, 0.5, 0.5]])\nprobes["nacl_spacegroup_225"] = SpacegroupAnalyzer(nacl).get_space_group_number() == 225\nnacl.to(filename=str(out / "nacl.cif"))\ntry:\n    from tblite.ase import TBLite\nexcept ImportError:\n    TBLite = None\nif TBLite is not None:\n    from ase.build import molecule\n    water = molecule("H2O")\n    water.calc = TBLite(method="GFN2-xTB", verbosity=0)\n    probes["water_gfn2_energy_ev"] = float(water.get_potential_energy())\n(out / "result.json").write_text(json.dumps({"converged": all(v is True for k, v in probes.items() if isinstance(v, bool)),\n                                             "scf_converged": bool(mf.converged), "energy_ev": float(energy) * 27.211386,\n                                             "seed": int(os.environ["RENDER_SEED"]), "probes": probes}, indent=1))\n')
     # cad.build's part: a 40 x 20 x 10 mm plate with a 4 mm hole and 2 mm vertical fillets (one solid, 7840 cubic
     # mm, measured), checked against its spec below; model.preview draws the STEP that case writes.
     (f / "plate.py").write_text("from build123d import *\nwith BuildPart() as p:\n    Box(40, 20, 10)\n"
@@ -1627,6 +1666,31 @@ def fixture(folder):
                    "window.__game = {actions: ['right'], sendAction(n, d) { d ? held.add(n) : held.delete(n); },\n"
                    "  step(dt) { if (held.has('right')) s.x += 1; s.won = s.x >= 10; }, getState() { return s; }};\n"
                    "</script></body></html>\n")
+    # The same engine driving a page (the map's web.play): a click whose 100 ms timer runs on the player's clock turns
+    # the page red and hides the button; four DOM assertions and a red reference frame must hold.
+    with zipfile.ZipFile(f / "smoke_page.zip", "w") as z:
+        z.writestr("index.html", "<!doctype html><html><head><style>body{margin:0;background:#22aa66}</style></head>"
+                   "<body><button id='go' style='position:absolute;left:4px;top:4px'>Go</button>"
+                   "<p id='msg' style='display:none'></p><script>\n"
+                   "document.getElementById('go').addEventListener('click', () => setTimeout(() => {\n"
+                   "  document.body.style.background = '#cc3333'; document.body.dataset.state = 'done';\n"
+                   "  document.getElementById('go').style.display = 'none';\n"
+                   "  document.getElementById('msg').textContent = 'done ' + performance.now(); }, 100));\n"
+                   "</script></body></html>\n")
+    (f / "smoke_page_input.json").write_text(json.dumps({
+        "schema": "studio.input_script.v1", "fps": 10, "ticks": 5, "stall_ticks": 4, "drive": "page",
+        "viewport": [64, 48], "steps": [{"tick": 1, "do": "click", "selector": "#go"}],
+        "dom": [{"tick": 0, "selector": "#go", "visible": True}, {"tick": 2, "selector": "#go", "visible": False},
+                {"tick": 2, "selector": "#msg", "text": "done 200"},
+                {"tick": 2, "selector": "body", "attr": "data-state", "value": "done"}],
+        "checkpoints": [{"tick": 3, "name": "after", "reference": "smoke_page_ref.png"}]}))
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=0xcc3333:s=64x48,format=rgb24", "-frames:v", "1",
+       str(f / "smoke_page_ref.png"))
+    # material.synth (worker/material.py): a small brick wall with concrete joints must tile and stay measured.
+    (f / "smoke_material.json").write_text(json.dumps({
+        "schema": "studio.material_graph.v1", "name": "smoke_wall", "size": 256, "seed": 3, "tile_m": 1.0,
+        "base": "Brick", "pattern": "bricks", "second": "Concrete", "rows": 8, "cols": 4, "joint": 0.1,
+        "variation": 0.15, "relief_mm": 5, "dirt": 0.2, "objects": ["Wall"]}))
     with zipfile.ZipFile(f / "smoke_godot.zip", "w") as z:
         z.writestr("project.godot", 'config_version=5\n\n[application]\nconfig/name="smoke"\n'
                    'run/main_scene="res://main.tscn"\n\n[input]\nright={"deadzone": 0.5, "events": []}\n')
@@ -1767,8 +1831,14 @@ CASES = [
     ("interactive.play", {"project": "smoke.ink"}, ["smoke.ink"], ["play.json", "play_log.jsonl", "metrics.json"]),
     ("interactive.play", {"project": "smoke_web.zip", "engine": "web", "input_script": "smoke_input.json"},
      ["smoke_web.zip", "smoke_input.json"], ["play.json", "play_log.jsonl", "metrics.json"]),
+    ("interactive.play", {"project": "smoke_page.zip", "engine": "web", "input_script": "smoke_page_input.json"},
+     ["smoke_page.zip", "smoke_page_input.json", "smoke_page_ref.png"],
+     ["play.json", "play_log.jsonl", "metrics.json", "checkpoints/after.png"]),
     ("interactive.play", {"project": "smoke_godot.zip", "engine": "godot", "input_script": "smoke_input.json"},
      ["smoke_godot.zip", "smoke_input.json"], ["play.json", "play_log.jsonl", "metrics.json"]),
+    ("material.synth", {"graph": "smoke_material.json"}, ["smoke_material.json"],
+     ["albedo.png", "normal.png", "roughness.png", "metallic.png", "height.png", "preview.png", "material.json",
+      "pb_material.py", "pb_materials.json", "metrics.json"]),
     # motion.match picks library clips along the path; motion.retarget puts the BVH on the figure human.build just made
     # (its smoke.blend, copied into the shared fixtures when that case passes).
     ("motion.match", {"path": "walk_path.json"}, ["walk_path.json"], ["strips.json", "motion.json", "report.json"]),
@@ -1792,6 +1862,17 @@ CASES = [
        ("model.preview", {"model": "plate.step", "view": "top", "width": 320, "height": 240}, ["plate.step"],
         ["preview.png", "preview.json"])]
       if os.access("/opt/tools/cad/bin/python", os.X_OK) else []),
+    # chem.run: ethanol and benzene from SMILES, MMFF94-relaxed and moved 2000 Langevin steps at 10/ps (every row converged,
+    # read back below), then the interpreter's own probes as a script; chem.measure grades ethanol's run (its
+    # molecule against itself as reference: every blocker passes) and the probe's NaCl (space group 225).
+    ("chem.run", {"smiles": ["CCO", "c1ccccc1"], "md_steps": 2000, "stride": 20, "friction_per_ps": 10, "seed": 1}, [],
+     ["result.json", "report.json", "r0/molecule.sdf", "r0/relax.extxyz", "r0/traj.extxyz", "r1/molecule.sdf"]),
+    ("chem.run", {"script": "chem_probe.py", "seed": 1}, ["chem_probe.py"], ["result.json", "report.json", "nacl.cif"]),
+    ("chem.measure", {"structure": "chem_mol.sdf", "trajectory": "chem_traj.extxyz", "reference": "chem_mol.sdf",
+                      "result": "chem_result.json", "row": "r0"},
+     ["chem_mol.sdf", "chem_traj.extxyz", "chem_result.json"], ["metrics.json"]),
+    ("chem.measure", {"structure": "nacl.cif", "reference": "nacl.cif", "spacegroup": 225}, ["nacl.cif"],
+     ["metrics.json"]),
     ("audio.voice_convert", {"source": "voice.wav", "target": "voice.wav", "seed": 1}, ["voice.wav"],
      ["converted.wav", "source_se.json", "target_se.json", "timing.json", "report.json"]),
     ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn"}, ["tone.wav"], ["cleaned.wav", "report.json"]),
@@ -1828,7 +1909,7 @@ def main():
     for k, (op, params, names, wanted) in enumerate(CASES):
         # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
         # (web.pdf:index.html), so an op keeps every case the image can run.
-        if {op, f"{op}:{params.get('video')}", f"{op}:{names[0]}"} & set(FLAVOUR["skip"]):
+        if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
             report.append({"op": op, "params": params, "skipped": "not in this image"})
             continue
         if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
@@ -1922,6 +2003,30 @@ def main():
                                  "build_s": facts.get("build_s"), "measure_s": facts.get("measure_s")}
             if metrics.get("verdict") != "pass" or metrics.get("schema") != "studio.report.v1":
                 missing.append(f"cad: {report[-1]['cad']}")
+        if op == "chem.run" and done.returncode == 0 and not missing:
+            result = json.loads((work / "out" / "result.json").read_text())
+            if "smiles" in params:
+                # Both molecules relaxed to fmax; ethanol's files become chem.measure's inputs.
+                rows = result.get("rows") or []
+                report[-1]["chem"] = [{k: (r.get("relax") or {}).get(k) for k in ("converged", "steps", "fmax")}
+                                      for r in rows]
+                for name, made in (("chem_mol.sdf", "r0/molecule.sdf"), ("chem_traj.extxyz", "r0/traj.extxyz")):
+                    shutil.copyfile(work / "out" / made, shared / name)
+                shutil.copyfile(work / "out" / "result.json", shared / "chem_result.json")
+                if len(rows) != 2 or not all((r.get("relax") or {}).get("converged") for r in rows):
+                    missing.append(f"chem.run rows: {report[-1]['chem']}")
+            else:
+                # Every build-time probe holds; NaCl's CIF becomes chem.measure's crystal.
+                report[-1]["chem"] = result.get("probes")
+                shutil.copyfile(work / "out" / "nacl.cif", shared / "nacl.cif")
+                if not result.get("converged"):
+                    missing.append(f"chem.run probes: {result.get('probes')}")
+        if op == "chem.measure" and done.returncode == 0 and not missing:
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["chem"] = {"verdict": metrics.get("verdict"), "blockers": metrics.get("blockers_failed"),
+                                  "measured": sum(1 for c in metrics.get("checks", []) if c.get("status") != "not_applicable")}
+            if metrics.get("verdict") != "pass" or metrics.get("schema") != "studio.report.v1":
+                missing.append(f"chem.measure: {report[-1]['chem']}")
         if op == "web.capture" and done.returncode == 0 and not missing:
             # The capture is opened, not matched by name: its first frame must show the page's body colour (#22aa66),
             # which an alpha capture that clears the page's backdrop turns black.
@@ -1974,9 +2079,10 @@ def main():
             report[-1]["wer"] = heard["wer"]
             if heard["wer"]["wer"] > 0.1:
                 missing.append(f"line_check heard {heard['wer']} on whisper's own sample")
-        if op in ("story.compile", "interactive.play") and done.returncode == 0 and not missing:
-            # The smoke story is clean on every path, the ink reaches both endings, and each game wins the same way
-            # twice: every blocker passes.
+        if op in ("story.compile", "interactive.play", "material.synth") and done.returncode == 0 and not missing:
+            # The smoke story is clean on every path, the ink reaches both endings, each game wins the same way
+            # twice, the page holds its assertions and its reference, and the brick wall tiles within its measured
+            # values: every blocker passes.
             facts = json.loads((work / "out" / "metrics.json").read_text())
             report[-1]["verdict"] = facts.get("verdict")
             report[-1]["failed"] = facts.get("blockers_failed")

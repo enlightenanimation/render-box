@@ -6,18 +6,22 @@ imports ``protocol`` only, so it knows no engine, no dispatcher and no tenant st
 
 Public API:
 
-- ``Verb(name, method, path, input, output, description, grant, world=False, query=(), call=None,
+- ``Verb(name, method, path, input, output, description, grant, state, query=(), call=None,
   destructive=False)``: ``name`` is the
   verb; ``method`` and ``path`` its route (``GET`` or ``POST``, placeholders as ``{world_id}``); ``input`` the JSON
   Schema of every argument, whichever way it travels; ``output`` the name of the answer's schema; ``description`` one
   paragraph a model reads, with ``{FACT}`` names the manifest fills in; ``grant`` what a key needs (``GRANTS``:
   ``read`` changes and starts nothing, ``write`` changes stored state, ``compute`` starts, holds or stops machine
-  time); ``world`` says its subject is one world; ``query`` names the arguments a POST carries in its query string;
+  time); ``state`` (required, ``STATES``) what it does to state: ``world_write`` writes a world's records (a version,
+  a branch, a tag, a group, a tombstone, a new world), ``world_read`` only reads one, ``files`` works on calls,
+  sessions and uploads (file state, no world), ``none`` keeps no state of the caller's (the catalogues: ops, verbs,
+  docs, library); ``world`` (a property, in the manifest beside ``state``) says its subject is one world; ``query`` names the arguments a POST carries in its query string;
   ``call`` is ``async (host, tenant, path_args, query_args, body) -> answer``, the one binding to the code;
   ``destructive`` says the verb removes what a caller kept (``world_delete``), so a client can mark it from the table.
 - ``arguments(required=(), **properties) -> dict``: an ``input`` schema, for the rows to write theirs with.
 - ``build_verbs(groups) -> tuple[Verb, ...]``: the groups joined in order; ``ValueError`` on a repeated name, a
-  repeated ``(method, path)``, a method that is neither GET nor POST, an unknown grant, a path placeholder that is
+  repeated ``(method, path)``, a method that is neither GET nor POST, an unknown grant or state, a world write
+  that only reads or a world read that writes (by its grant), a path placeholder that is
   not a required ``input`` property, or a ``query`` name that is not an ``input`` property.
 - ``add_verb_routes(router, table, tenant_of, host, refusal_parts)``: one route per row.
 - ``split_args(row, flat) -> (path_args, query_args, body)``: one flat object of arguments, as an MCP tool or a CLI
@@ -51,6 +55,16 @@ from .protocol import CONTRACT, RenderRefusal
 
 METHODS = ("GET", "POST")
 GRANTS = ("read", "write", "compute")
+#: What a verb does to state (``Verb.state``), the verbs' half of the one state model (``ops.STATES`` is the ops').
+WORLD_WRITE, WORLD_READ, FILES, NONE = "world_write", "world_read", "files", "none"
+STATES = (WORLD_WRITE, WORLD_READ, FILES, NONE)
+#: What each verb state means, as the worlds skill's state section shows it (``docs/index/build_index.py``).
+STATE_NOTES = {
+    WORLD_WRITE: "Writes a world's records: a version, a new world, a branch, a tag, a group, a tombstone.",
+    WORLD_READ: "Reads a world and changes nothing in it (a render diff runs machines on two of its versions).",
+    FILES: "Works on calls, sessions and uploads: file state with no world, except what a session on a world commits.",
+    NONE: "Keeps nothing of the caller's: the engine's own catalogues of ops, verbs, docs and library.",
+}
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 _FACT = re.compile(r"\{([A-Z][A-Z0-9_]*)\}")
 
@@ -66,10 +80,15 @@ class Verb:
     output: str
     description: str
     grant: str
-    world: bool = False
+    state: str
     query: tuple[str, ...] = ()
     call: Call | None = None
     destructive: bool = False
+
+    @property
+    def world(self) -> bool:
+        """Its subject is one world: computed from ``state``, never declared beside it."""
+        return self.state in (WORLD_WRITE, WORLD_READ)
 
     @property
     def path_names(self) -> tuple[str, ...]:
@@ -103,6 +122,10 @@ def build_verbs(groups: Iterable[Sequence[Verb]]) -> tuple[Verb, ...]:
                 raise ValueError(f"{row.name}: {row.method} {row.path} is another verb's route")
             if row.grant not in GRANTS:
                 raise ValueError(f"{row.name}: the grant is one of {', '.join(GRANTS)}, not {row.grant}")
+            if row.state not in STATES:
+                raise ValueError(f"{row.name}: the state is one of {', '.join(STATES)}, not {row.state}")
+            if (row.state, row.grant) in ((WORLD_WRITE, "read"), (WORLD_READ, "write")):
+                raise ValueError(f"{row.name}: a {row.state} verb's grant cannot be {row.grant}")
             properties, required = row.input.get("properties") or {}, row.input.get("required") or ()
             for name in row.path_names:
                 if name not in properties or name not in required:
@@ -199,7 +222,8 @@ def manifest(table: Sequence[Verb], facts: Mapping[str, Any]) -> dict[str, Any]:
     return {"contract": CONTRACT,
             "verbs": [{"name": row.name, "method": row.method, "path": row.path, "query": list(row.query),
                        "input": row.input, "output": row.output, "description": _filled(row.description, facts),
-                       "grant": row.grant, "world": row.world, "destructive": row.destructive} for row in table],
+                       "grant": row.grant, "state": row.state, "world": row.world, "destructive": row.destructive}
+                      for row in table],
             "facts": dict(facts)}
 
 

@@ -5,6 +5,7 @@ Render Box operation · `op:image.inpaint`
 Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.0), on CPU.
 
 - Status: offered
+- State: files
 - Also called: image.inpaint
 
 ## Linked from

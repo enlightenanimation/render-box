@@ -5,6 +5,7 @@ Render Box operation · `op:audio.transcribe`
 Speech to text with whisper.cpp (the small multilingual model) from any audio or video input: out/transcript.json (language, text, and every word with its start, end and probability), and captions as out/transcript.srt, .vtt and .ass.
 
 - Status: offered
+- State: world_source
 - Also called: audio.transcribe
 
 ## Linked from

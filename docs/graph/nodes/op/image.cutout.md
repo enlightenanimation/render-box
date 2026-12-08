@@ -5,6 +5,7 @@ Render Box operation · `op:image.cutout`
 A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by a blur radius in pixels, to out/cutout.png.
 
 - Status: offered
+- State: files
 - Also called: image.cutout
 
 ## Linked from

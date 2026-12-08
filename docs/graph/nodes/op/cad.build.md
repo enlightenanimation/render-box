@@ -5,6 +5,7 @@ Render Box operation · `op:cad.build`
 A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres.
 
 - Status: offered
+- State: world_derived
 - Also called: cad.build
 
 ## Linked from

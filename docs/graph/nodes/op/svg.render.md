@@ -5,6 +5,7 @@ Render Box operation · `op:svg.render`
 Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg.
 
 - Status: offered
+- State: world_derived
 - Also called: svg.render
 
 ## Linked from

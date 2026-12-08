@@ -5,6 +5,7 @@ Render Box operation · `op:audio.speak`
 Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a GPU machine (a G4, then an L4).
 
 - Status: offered
+- State: world_derived
 - Also called: audio.speak
 
 ## Linked from

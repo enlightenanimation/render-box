@@ -5,6 +5,7 @@ Render Box operation · `op:particles.batch`
 Steps many copies (rows) of a block of fluid particles at once on a GPU and samples their positions: splashes, pours and dam breaks to choose from or to drive a render.
 
 - Status: offered
+- State: world_derived
 - Also called: particles.batch
 
 ## Linked from

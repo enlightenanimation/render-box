@@ -5,6 +5,7 @@ Render Box operation · `op:blender.render`
 Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you...
 
 - Status: offered
+- State: world_derived
 - Also called: blender.render
 
 ## Linked from

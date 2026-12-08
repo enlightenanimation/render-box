@@ -5,6 +5,7 @@ Render Box operation · `op:glsl.render`
 A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution).
 
 - Status: offered
+- State: world_derived
 - Also called: glsl.render
 
 ## Linked from

@@ -202,12 +202,12 @@ VERBS = (
          "format, model, source or verifier, with its typed links). Nodes are listed when asked for by kind or by words. "
          "Describe the task in your own words: when no guide holds every word, candidates ranks the closest. "
          "start_here is the reading order for an agent that is new here. Read any listed path with docs_get. Any key may read, and nothing is metered.",
-         "read", call=_list),
+         "read", "none", call=_list),
     Verb("docs_get", "GET", "/render/docs/get",
          arguments(path={"type": "string", "description": f"A path docs_list names; {MAP}, the short map, when absent."}),
          "render.docs_get.v1",
          "One file of the engine's guides as {path, media_type, bytes, sha256, text, files}: a document, a skill's "
          "SKILL.md or another of its files, or a file of a worked example; files names the rest of a guide's files when "
          "the path is the guide's own page. Without a path it answers the short map of them all.",
-         "read", call=_get),
+         "read", "none", call=_get),
 )

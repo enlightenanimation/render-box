@@ -5,6 +5,7 @@ Render Box operation · `op:music.render`
 Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then the stems summed.
 
 - Status: offered
+- State: world_derived
 - Also called: music.render
 
 ## Linked from

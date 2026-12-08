@@ -5,6 +5,7 @@ Render Box operation · `op:web.snapshot`
 One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image with the same page and vendor/ libraries as web.capture.
 
 - Status: offered
+- State: world_derived
 - Also called: web.snapshot
 
 ## Linked from

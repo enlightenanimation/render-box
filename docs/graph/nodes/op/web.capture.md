@@ -5,6 +5,7 @@ Render Box operation · `op:web.capture`
 Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as...
 
 - Status: offered
+- State: world_derived
 - Also called: web.capture
 
 ## Linked from

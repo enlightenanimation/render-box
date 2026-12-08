@@ -40,7 +40,7 @@ EDGE_TYPES = ("cites", "implements", "uses", "requires", "verifies", "part_of", 
               "duplicate_of", "supersedes", "contradicts")
 NEEDS_EVIDENCE = frozenset({"better_than", "alternative_to", "contradicts"})
 METHOD_FIELDS = ("trigger", "decision", "inputs", "method", "expected_artifact", "check", "failure_clue", "provenance")
-NODE_FIELDS = ("name", "summary", "locator", "licence", "pin", "weights_gb", "status", "aliases", "source")
+NODE_FIELDS = ("name", "summary", "locator", "licence", "pin", "weights_gb", "status", "state", "aliases", "source")
 TYPE_LABEL = {"method": "Method", "op": "Render Box operation", "skill": "Render Box skill", "tool": "Tool or engine",
               "format": "Format", "model": "Model", "verifier": "Verifier", "licence": "Licence",
               "repo": "Source repository", "paper": "Paper", "project": "Project", "post": "Post",
@@ -145,7 +145,7 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
     nodes = []
     for op in ops:
         nodes.append({"id": f"op:{op['name']}", "type": "op", "name": op["name"],
-                      "summary": clean(op.get("summary") or op.get("description")), "status": "offered",
+                      "summary": clean(op.get("summary") or op.get("description")), "status": "offered", "state": op["state"],
                       "aliases": [op.get("family") or ""]})
     for tool in tools:
         nodes.append({"id": f"tool:{slug(tool['name'])}", "type": "tool", "name": tool["name"],
@@ -233,7 +233,7 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
         lines += [node["summary"], ""]
     facts = [(label, node.get(field)) for label, field in (("Source", "locator"), ("Pinned at", "pin"),
                                                            ("Licence", "licence"), ("Weights (GB)", "weights_gb"),
-                                                           ("Status", "status"))]
+                                                           ("Status", "status"), ("State", "state"))]
     lines += [f"- {label}: {value}" for label, value in facts if value not in (None, "")]
     if node.get("aliases"):
         lines.append("- Also called: " + ", ".join(node["aliases"]))

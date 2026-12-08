@@ -17,6 +17,7 @@ __pycache__/
 /render/worker/motion_build.py
 /render/worker/blender_facts.py
 /render/worker/blender_trace.py
+/render/worker/pb_material.py
 /render/ci/passlist_scene.py
 /examples/the-iris/world/film.py
 /examples/the-iris/world/shots.py

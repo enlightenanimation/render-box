@@ -196,6 +196,11 @@ client reads, so most of the work is in the row and its builder.
      The engine validates every call against these before anything runs.
    - `declared`: the outputs the worker collects, under `out/` (for example `("out/report.json",)`; an entry ending
      in `/` takes every file under it). `max_files` is the number of output files; the engine adds a slot for the log.
+   - `state` (required): what the outputs are to a world, one of `ops.STATES`. `SOURCE` (`world_source`) when they
+     are text people go on editing and a merge merges; `DERIVED` (`world_derived`) when they are built from source a
+     world keeps (a scene, program, spec or cue sheet) and are rebuilt, never merged; `READS` (`reads`) when the op
+     only measures or checks and writes reports; `FILES` (`files`) for file in, file out with no recipe in a world.
+     The meaning of each is beside `STATES` in `render/ops.py`.
    - `wall` (the ceiling in seconds) and, if the op is quick, `default_wall` (at least 120 s).
    - `est`: use `estimate(seconds, unit, "design estimate: ...")` until you have a measurement; use `measured(...)`
      only with the run it came from named in its `basis`.

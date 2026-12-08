@@ -316,6 +316,12 @@
    ],
    "summary": "You make a 12-second film of a woman on a rooftop telling the camera, in three sentences, why she blocks a scene in grey boxes before she films it.",
    "title": "A person talking to the camera"
+  },
+  {
+   "path": "docs/tool-state.md",
+   "sections": [],
+   "summary": "Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are derived from it, only read it, or are plain files.",
+   "title": "What each tool does to state"
   }
  ],
  "examples": [
@@ -880,22 +886,22 @@
     "licence": 16,
     "method": 165,
     "model": 198,
-    "op": 93,
+    "op": 96,
     "paper": 162,
     "project": 238,
     "repo": 1300,
-    "skill": 51,
+    "skill": 54,
     "tool": 192,
     "verifier": 21
    },
    "edges": 2275,
-   "nodes": 2497
+   "nodes": 2503
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "4272cbe2cb7284ee7c618ab85ab00d2f243ca4f40ac312f2bc8adf22134e3a81",
-  "version": "27287bd4180b987f"
+  "sha256": "488028b75bd1361ede80e9cf34981d76b0a56cd7ada74786b3809ed137495239",
+  "version": "2202710e12a42aa6"
  },
  "kit": {
   "checks": [
@@ -2375,6 +2381,7 @@
    ],
    "skills": [
     "render-box-3d-assets",
+    "render-box-chemistry",
     "render-box-game-engines-physics",
     "render-box-lottie-thorvg",
     "render-box-pages",
@@ -2387,6 +2394,7 @@
     "render-studio-brief",
     "render-studio-shots"
    ],
+   "state": "world_derived",
    "summary": "Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as...",
    "version": 3
   },
@@ -2404,6 +2412,7 @@
     "render-box-timefunc",
     "render-box-web-motion-libraries"
    ],
+   "state": "world_derived",
    "summary": "One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image with the same page and vendor/ libraries as web.capture.",
    "version": 1
   },
@@ -2417,6 +2426,7 @@
    "skills": [
     "render-box-pages"
    ],
+   "state": "world_derived",
    "summary": "Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to out/page.pdf with the image's Chrome, with the report print settings: no header or footer, 15 s of virtual time for scripts and fonts to settle; page size and...",
    "version": 1
   },
@@ -2436,6 +2446,7 @@
     "render-box-glsl",
     "render-box-procedural"
    ],
+   "state": "world_derived",
    "summary": "A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution).",
    "version": 1
   },
@@ -2453,6 +2464,7 @@
    "skills": [
     "render-box-lottie-thorvg"
    ],
+   "state": "world_derived",
    "summary": "A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to out/lottie.mp4 at the file's own size, frame rate and length unless set; still_frame writes out/frame.png instead.",
    "version": 1
   },
@@ -2473,6 +2485,7 @@
     "render-box-manim",
     "render-box-vision-measure"
    ],
+   "state": "world_derived",
    "summary": "Manim Community: renders one Scene class of a Python script to out/<scene>.<format>. Quality l 480p15, m 720p30, h 1080p60 (default), p 1440p60, k 2160p60.",
    "version": 1
   },
@@ -2491,6 +2504,7 @@
    "skills": [
     "render-box-documents-diagrams"
    ],
+   "state": "world_derived",
    "summary": "A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome.",
    "version": 1
   },
@@ -2507,6 +2521,7 @@
    "skills": [
     "render-box-documents-diagrams"
    ],
+   "state": "world_derived",
    "summary": "A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks.",
    "version": 1
   },
@@ -2523,6 +2538,7 @@
     "render-box-documents-diagrams",
     "render-box-read-text"
    ],
+   "state": "world_derived",
    "summary": "A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages).",
    "version": 1
   },
@@ -2593,6 +2609,7 @@
     "render-studio-storyboard",
     "render-studio-voice"
    ],
+   "state": "world_source",
    "summary": "Runs your own script over the call's inputs: runtime python (numpy, Pillow, matplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is...",
    "version": 1
   },
@@ -2620,6 +2637,7 @@
     "render-studio-previs",
     "render-studio-shots"
    ],
+   "state": "world_derived",
    "summary": "Blender Cycles (on a GPU where the machine has one: the hosted engine asks for an NVIDIA L4 and falls back to 16 vCPU), at most 16 samples, one out/frame_NNNN.png a frame: a scene from a .blend input, from a Python script run on...",
    "version": 2
   },
@@ -2657,6 +2675,7 @@
    "skills": [
     "render-box-blender",
     "render-box-manim",
+    "render-box-materials",
     "render-box-procedural",
     "render-box-vision-measure",
     "render-studio",
@@ -2665,6 +2684,7 @@
     "render-studio-shot-cards",
     "render-studio-shots"
    ],
+   "state": "world_derived",
    "summary": "Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you...",
    "version": 3
   },
@@ -2700,6 +2720,7 @@
     "render-studio-shots",
     "render-studio-voice"
    ],
+   "state": "files",
    "summary": "Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL encoder or filter); inputs are the call's, outputs go under out/. A drawtext that names no font file draws in DejaVu Sans Bold; for...",
    "version": 2
   },
@@ -2733,6 +2754,7 @@
     "render-studio-grade-deliver",
     "render-studio-previs"
    ],
+   "state": "files",
    "summary": "Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, ProRes or GIF, each where the image has its encoder; AAC, Opus, MP3, FLAC, PCM, Vorbis; optional scale (width or height, aspect kept), fps, CRF, speed,...",
    "version": 1
   },
@@ -2763,6 +2785,7 @@
     "render-studio-grade-deliver",
     "render-studio-shots"
    ],
+   "state": "files",
    "summary": "Samples frames from a video: every_s seconds, count frames spread evenly, or one frame at each second in times, in the order given (at most 120), as out/frame_NNNN.<png|jpeg>, optionally scaled to width; sheet adds out/sheet.<format>, a...",
    "version": 2
   },
@@ -2788,6 +2811,7 @@
     "render-box-speech-recognition-detail",
     "render-studio-mix"
    ],
+   "state": "files",
    "summary": "Audio from any audio or video input: resample (SoX resampler), channels, trim (start, duration), EBU R128 loudness to a LUFS target, bit depth, format.",
    "version": 1
   },
@@ -2810,6 +2834,7 @@
     "render-studio-script",
     "render-studio-shots"
    ],
+   "state": "reads",
    "summary": "ffprobe's JSON of each input named in files (format, streams, chapters: duration, codecs, sizes, frame rates, rotation) in out/probe.json, keyed by input name.",
    "version": 1
   },
@@ -2837,6 +2862,7 @@
     "render-studio-grade-deliver",
     "render-studio-shots"
    ],
+   "state": "reads",
    "summary": "Probes the file and attempts a full decode of its first video and first audio streams, when present.",
    "version": 1
   },
@@ -2855,6 +2881,7 @@
    "skills": [
     "render-box-join-subtitles-package"
    ],
+   "state": "files",
    "summary": "Joins 2 to 64 inputs in order into out/join.<container> (default mp4).",
    "version": 1
   },
@@ -2877,6 +2904,7 @@
     "render-studio-shots",
     "render-studio-voice"
    ],
+   "state": "world_source",
    "summary": "Speech to text with whisper.cpp (the small multilingual model) from any audio or video input: out/transcript.json (language, text, and every word with its start, end and probability), and captions as out/transcript.srt, .vtt and .ass.",
    "version": 1
   },
@@ -2896,6 +2924,7 @@
    "skills": [
     "render-box-audio"
    ],
+   "state": "reads",
    "summary": "Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and...",
    "version": 1
   },
@@ -2914,6 +2943,7 @@
     "render-studio-animatic",
     "render-studio-frames-are-film"
    ],
+   "state": "files",
    "summary": "Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, out_s} (seconds; out_s absent runs to the clip's end), scaled only down and padded with black to width x height (default 1080x1920, even), optional fps, its...",
    "version": 2
   },
@@ -2933,6 +2963,7 @@
    "skills": [
     "render-box-image-convert-vector"
    ],
+   "state": "files",
    "summary": "Converts and resamples one image with libvips: format, a width and/or height box with fit contain (default, inside the box), cover (fills it, cropped to the most interesting part) or fill (stretched), quality, and blur_sigma, a Gaussian...",
    "version": 2
   },
@@ -2955,6 +2986,7 @@
    "skills": [
     "render-box-image-convert-vector"
    ],
+   "state": "files",
    "summary": "Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths.",
    "version": 1
   },
@@ -2973,6 +3005,7 @@
     "render-box-documents-diagrams",
     "render-box-image-convert-vector"
    ],
+   "state": "world_derived",
    "summary": "Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg.",
    "version": 1
   },
@@ -2991,6 +3024,7 @@
    "skills": [
     "render-box-image-convert-vector"
    ],
+   "state": "reads",
    "summary": "Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images, in that order) side by side as one sheet for an agent or a person to look at, to out/sheet.png (or .jpg) and out/sheet.json.",
    "version": 1
   },
@@ -3006,6 +3040,7 @@
     "quality"
    ],
    "skills": [],
+   "state": "files",
    "summary": "Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) to out/edited.<ext> and out/edit.json.",
    "version": 1
   },
@@ -3022,6 +3057,7 @@
    "skills": [
     "render-box-cutout-inpaint"
    ],
+   "state": "files",
    "summary": "A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by a blur radius in pixels, to out/cutout.png.",
    "version": 1
   },
@@ -3039,6 +3075,7 @@
     "render-studio-assets-matte",
     "render-studio-look-dev"
    ],
+   "state": "files",
    "summary": "Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net or U2-Net.",
    "version": 1
   },
@@ -3060,6 +3097,7 @@
     "render-studio-look-dev",
     "render-studio-storyboard"
    ],
+   "state": "reads",
    "summary": "Text-prompted object detection with Grounding DINO tiny: labels are short phrases (\"a red car\"); writes out/detections.json (boxes in pixels, scores, labels) and out/annotated.png.",
    "version": 1
   },
@@ -3080,6 +3118,7 @@
     "render-box-detect-track-depth",
     "render-studio-assets-matte"
    ],
+   "state": "files",
    "summary": "Object segmentation and separation with SAM 2.1 small: prompt by labels (Grounding DINO finds the boxes) or by a prompts JSON input ({\"objects\": [{\"box\": [x1,y1,x2,y2]} or {\"points\": [[x,y]], \"point_labels\": [1]}]}, or a box and points...",
    "version": 1
   },
@@ -3102,6 +3141,7 @@
     "render-box-identity",
     "render-box-vision-measure"
    ],
+   "state": "files",
    "summary": "Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) by labels or a prompts JSON as image.segment (a label can bring back only the head of someone half hidden, where a box round all of them, or a point on each...",
    "version": 1
   },
@@ -3138,6 +3178,7 @@
     "render-box",
     "render-box-identity"
    ],
+   "state": "files",
    "summary": "Replaces one person's face in one shot with an approved donor plate, on CPU.",
    "version": 1
   },
@@ -3156,6 +3197,7 @@
     "render-box-identity",
     "render-box-speech"
    ],
+   "state": "files",
    "summary": "Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's tone colour converter, on CPU.",
    "version": 1
   },
@@ -3181,6 +3223,7 @@
     "render-box-speech-recognition-detail",
     "render-studio-mix"
    ],
+   "state": "files",
    "summary": "Takes steady noise, hum and room tone out of a speech recording and gives back a take with the same length, sample rate and channel count, with the same number of samples, so it lines up with the original: out/cleaned.wav has the...",
    "version": 1
   },
@@ -3195,6 +3238,7 @@
     "start_s"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time window [start_s, end_s] of any audio or video input (first audio stream) to out/audio_measure.json.",
    "version": 1
   },
@@ -3212,6 +3256,7 @@
     "render-box-identity",
     "render-studio-shots"
    ],
+   "state": "reads",
    "summary": "Measures whether a clip or picture (subject) shows the face of a reference clip or picture: YuNet (MIT) and SFace (Apache-2.0), on CPU.",
    "version": 1
   },
@@ -3229,6 +3274,7 @@
    "skills": [
     "render-box-speech"
    ],
+   "state": "reads",
    "summary": "Reads a rendered face back, the cheap check that a 3D or drawn face moves with its line: MediaPipe's Face Landmarker (Apache-2.0), on CPU, one face.",
    "version": 1
   },
@@ -3243,6 +3289,7 @@
    "skills": [
     "render-box-blender"
    ],
+   "state": "reads",
    "summary": "Reads a .blend's facts without rendering it, in the image's Blender (worker/blender_facts.py), and judges them (worker/scene_facts.py).",
    "version": 1
   },
@@ -3264,6 +3311,7 @@
    "skills": [
     "render-box-3d-assets"
    ],
+   "state": "world_derived",
    "summary": "A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres.",
    "version": 1
   },
@@ -3280,6 +3328,7 @@
    "skills": [
     "render-box-3d-assets"
    ],
+   "state": "reads",
    "summary": "One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, the camera fitted to the whole model from view (iso by default, front, side or top; Z up), and out/preview.json (the view, size and backend).",
    "version": 1
   },
@@ -3297,6 +3346,7 @@
     "render-studio-animation",
     "render-studio-previs"
    ],
+   "state": "world_derived",
    "summary": "Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later) from the MakeHuman CC0 assets.",
    "version": 1
   },
@@ -3318,6 +3368,7 @@
     "render-studio-animation",
     "render-studio-previs"
    ],
+   "state": "world_derived",
    "summary": "Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's docstring): set pieces (plane, box, cylinder, sphere, card), figures (human.build's .blend, keyed by marks and facing, with body curve layers {bone, ch, f,...",
    "version": 1
   },
@@ -3334,6 +3385,7 @@
    "skills": [
     "render-studio-assets-matte"
    ],
+   "state": "world_derived",
    "summary": "A matte painting with people in it (render.matte.v1, worker/previs.py's docstring): one projection camera (location, look_at, focal_mm, sensor_mm), painted layers as cards filling its view at depth_m (each picture projected from that...",
    "version": 1
   },
@@ -3355,6 +3407,7 @@
     "render-box-cinematic-short",
     "render-studio-storyboard"
    ],
+   "state": "world_derived",
    "summary": "A storyboard from previs (worker/board.py's docstring): panels is a studio.panels.v1 file, panels in story order, each {id, camera_ref: {shot, frame}, duration_frames, action, dialogue: [{id, speaker, text, audio?, start?, end?}], cues:...",
    "version": 1
   },
@@ -3377,6 +3430,7 @@
     "render-box-cinematic-short",
     "render-studio-animation"
    ],
+   "state": "world_derived",
    "summary": "Puts motion on a figure (figure: a .blend with one armature, such as human.build's) and cleans it up, in the image's Blender.",
    "version": 1
   },
@@ -3393,6 +3447,7 @@
     "render-box-cinematic-short",
     "render-studio-animation"
    ],
+   "state": "world_derived",
    "summary": "Picks and joins clips from the image's open motion library along a path.",
    "version": 1
   },
@@ -3414,6 +3469,7 @@
    "skills": [
     "render-studio-animation"
    ],
+   "state": "world_source",
    "summary": "Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe's Pose Landmarker (model full, or lite) and Face Landmarker, open Apache-2.0 models on CPU, one person; no SMPL or InsightFace model.",
    "version": 1
   },
@@ -3435,6 +3491,7 @@
    "skills": [
     "render-studio-animation"
    ],
+   "state": "world_derived",
    "summary": "A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's docstring).",
    "version": 1
   },
@@ -3451,6 +3508,7 @@
     "render-box-speech",
     "render-studio-voice"
    ],
+   "state": "reads",
    "summary": "Measures whether a recording (subject) sounds like the speaker of a reference: SpeechBrain's ECAPA-TDNN (Apache-2.0), on CPU.",
    "version": 1
   },
@@ -3473,6 +3531,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "reads",
    "summary": "Checks a rendered line: it is heard back with whisper.cpp (the image's transcriber) and scored against its script.",
    "version": 1
   },
@@ -3488,6 +3547,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "world_derived",
    "summary": "Places a scene's lines on one clock by their turn timing and reads it back.",
    "version": 1
   },
@@ -3501,6 +3561,7 @@
     "takes"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-TDNN (Apache-2.0, 83 MB), on CPU.",
    "version": 1
   },
@@ -3519,6 +3580,7 @@
     "start_s"
    ],
    "skills": [],
+   "state": "files",
    "summary": "Replaces one line inside a finished mix or a video's sound with a new take and matches it to the old line and to the lips.",
    "version": 1
   },
@@ -3530,6 +3592,7 @@
     "story"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Compiles one story source into the forms the other ops take, and checks it on every path.",
    "version": 1
   },
@@ -3548,8 +3611,26 @@
     "story",
     "timeout_s"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-web-play"
+   ],
+   "state": "reads",
    "summary": "Plays an interactive piece headless and reports what a player can reach.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "material.synth",
+   "name": "material.synth",
+   "params": [
+    "graph",
+    "seed"
+   ],
+   "skills": [
+    "render-box-materials"
+   ],
+   "state": "world_derived",
+   "summary": "Draws a tileable physically based material from a graph of real material names and checks it.",
    "version": 1
   },
   {
@@ -3564,6 +3645,7 @@
    "skills": [
     "render-box-detect-track-depth"
    ],
+   "state": "files",
    "summary": "Estimates relative depth for each frame of a clip with Video Depth Anything Small (Apache-2.0), steady over time, on CPU.",
    "version": 1
   },
@@ -3579,6 +3661,7 @@
    "skills": [
     "render-box-cutout-inpaint"
    ],
+   "state": "files",
    "summary": "Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.0), on CPU.",
    "version": 1
   },
@@ -3600,6 +3683,7 @@
     "render-studio-script",
     "render-studio-voice"
    ],
+   "state": "world_derived",
    "summary": "Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a GPU machine (a G4, then an L4).",
    "version": 1
   },
@@ -3617,6 +3701,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "world_derived",
    "summary": "Performs written lines to a direction word by word, with Qwen3-TTS 1.7B (Apache-2.0, audio.speak's engine), on a GPU machine when one is free and on CPU otherwise.",
    "version": 1
   },
@@ -3633,6 +3718,7 @@
    "skills": [
     "render-box-identity"
    ],
+   "state": "files",
    "summary": "Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine (a G4, then an L4).",
    "version": 1
   },
@@ -3648,6 +3734,7 @@
    "skills": [
     "render-studio-grade-deliver"
    ],
+   "state": "world_source",
    "summary": "Grades a clip or a picture to a reference picture or clip with a learned colour model (ModFlows, MIT), on CPU, and gives the grade back as a LUT so it stays editable.",
    "version": 1
   },
@@ -3670,6 +3757,7 @@
    "skills": [
     "render-studio-lighting"
    ],
+   "state": "files",
    "summary": "Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on CPU.",
    "version": 1
   },
@@ -3685,6 +3773,7 @@
    "skills": [
     "render-studio-grade-deliver"
    ],
+   "state": "files",
    "summary": "Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise.",
    "version": 1
   },
@@ -3701,6 +3790,7 @@
    "skills": [
     "render-studio-grade-deliver"
    ],
+   "state": "files",
    "summary": "Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only: the call waits in line until one is free.",
    "version": 1
   },
@@ -3721,6 +3811,7 @@
     "render-box-speech",
     "render-studio-animation"
    ],
+   "state": "world_source",
    "summary": "Animates a 3D face from a spoken line with NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License), on a GPU machine (a G4, then an L4).",
    "version": 1
   },
@@ -3738,6 +3829,7 @@
     "tolerance_db"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Checks that a call replays: record and rerun are two records of the same call, the first and a second run of it with nothing cached (each a run.json, render.run.v1, or a call record, render.result.v2, saved as a file).",
    "version": 1
   },
@@ -3756,6 +3848,7 @@
    "skills": [
     "render-studio-animation"
    ],
+   "state": "reads",
    "summary": "Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (default z), ground (default 0), joints: {name: [[x, y, z] per frame]}, feet: [joint names], curves: {name: [value per frame]}, limits: {curve: [low,...",
    "version": 1
   },
@@ -3770,6 +3863,7 @@
     "video"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Checks a video's hard cuts against its planned cut list: cuts lists the planned cut times in seconds (none for one continuous shot).",
    "version": 1
   },
@@ -3789,6 +3883,7 @@
    "skills": [
     "render-box-vision-measure"
    ],
+   "state": "reads",
    "summary": "Checks the text layout of a frame: layout is an .svg frame (its rect and text elements; groups' translate and opacity are applied, other transforms are listed as unread), a render's own object log (render.trace.v1, out/trace.json of a...",
    "version": 1
   },
@@ -3809,6 +3904,7 @@
    "skills": [
     "render-box-vision-measure"
    ],
+   "state": "reads",
    "summary": "Scores what a program drew against what the golden program drew, from their object logs, not their pixels: trace is the run's out/trace.json and reference the golden run's, each a render.trace.v1 log that blender.render, manim.render...",
    "version": 1
   },
@@ -3843,6 +3939,7 @@
    "skills": [
     "render-box-vision-measure"
    ],
+   "state": "reads",
    "summary": "Compares a candidate render with a reference: each of candidate and reference lists one video or the pictures in frame order, decoded at width x height (default 256 x 144).",
    "version": 1
   },
@@ -3860,6 +3957,7 @@
     "prompt"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Scores how well pictures, or a video's frames, match a text prompt (one text, as a one-item list) with PE-Core S16-384 (Apache-2.0), an image-text embedding model, on a GPU machine.",
    "version": 1
   },
@@ -3888,6 +3986,7 @@
     "stride"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU with MuJoCo Warp (Apache-2.0), every row a world of one batch: for sweeps, fall tests and training data.",
    "version": 1
   },
@@ -3916,6 +4015,7 @@
     "stride"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000.",
    "version": 1
   },
@@ -3932,6 +4032,7 @@
     "trace"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same model) without stepping it: other measures, or another body.",
    "version": 1
   },
@@ -3964,6 +4065,7 @@
     "wind"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.0), as strands under XPBD: stretch, bending (bend_compliance, default 1e-6; higher is softer), roots pinned to the head, the head and the floor pushed out.",
    "version": 1
   },
@@ -3982,6 +4084,7 @@
     "variant_reach"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Walks many simple agents to their goals around each other and around obstacles (a social-force rule with a position correction, NumPy, no learned policy): the people in a street, a hall or a stadium.",
    "version": 1
   },
@@ -3998,6 +4101,7 @@
     "tolerance_m"
    ],
    "skills": [],
+   "state": "world_source",
    "summary": "Move like this: finds the values of a MuJoCo model's parameters, within bounds, that make its own run match a target motion, by bounded least squares (MuJoCo's minimize, Levenberg-Marquardt), on CPU.",
    "version": 1
   },
@@ -4014,6 +4118,7 @@
     "tolerance_m"
    ],
    "skills": [],
+   "state": "reads",
    "summary": "Measures how far a candidate motion is from a target motion, as a run record (out/metrics.json, studio.report.v1) world_compare can rank by and a training run can read as its reward.",
    "version": 1
   },
@@ -4032,6 +4137,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "world_derived",
    "summary": "Resolves a cue sheet on the shared timeline: each cue is a small text file, sound/cues/<id>.cue.json, {\"schema\": \"studio.cue.v2\", \"id\", \"kind\": \"music\" | \"ambience\" | \"hit\", \"at\": {\"t_s\"} or {\"bar\", \"beat\"} or {\"event\", \"offset_s\"},...",
    "version": 1
   },
@@ -4056,6 +4162,7 @@
    "skills": [
     "render-studio-score-sound"
    ],
+   "state": "world_derived",
    "summary": "Solves the music's tempo from the cut, so the score follows the edit: hits lists the cut's hard-hit frames (cuts and impacts the music must land on) at fps, and the cue inputs (studio.cue.v2, as for sound.cues; default every .cue.json)...",
    "version": 1
   },
@@ -4072,6 +4179,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "world_derived",
    "summary": "Compiles MIDI regions to one Standard MIDI File and checks them, with no audio.",
    "version": 1
   },
@@ -4089,6 +4197,7 @@
     "tempo"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then the stems summed.",
    "version": 1
   },
@@ -4107,6 +4216,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "world_derived",
    "summary": "Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster than real time and with no sound card, for synthesis as text: oscillators, envelopes, noise, granular and FM voices.",
    "version": 1
   },
@@ -4131,6 +4241,7 @@
     "stretch"
    ],
    "skills": [],
+   "state": "files",
    "summary": "The electronic-music resampling loop on one bounce (a music.render or sound.patch output, or any audio): trim [start_s, end_s]; varispeed it as a sampler does, pitch and time together, by rate (2 is an octave up and half as long) or...",
    "version": 1
   },
@@ -4167,7 +4278,65 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "reads",
    "summary": "Checks one render (any audio or video input; WAV read directly) and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops': checks with an id, blocker or warning, status, value, limit and where (time spans), a...",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "chem.run",
+   "name": "chem.run",
+   "params": [
+    "charge",
+    "conformers",
+    "engine",
+    "fmax",
+    "friction_per_ps",
+    "max_steps",
+    "md_steps",
+    "optimize",
+    "script",
+    "seed",
+    "selfies",
+    "smiles",
+    "stride",
+    "structure",
+    "temperature_k",
+    "timestep_fs"
+   ],
+   "skills": [
+    "render-box-chemistry"
+   ],
+   "state": "world_derived",
+   "summary": "Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, Cantera and pymatgen.",
+   "version": 1
+  },
+  {
+   "examples": [],
+   "family": "chem.measure",
+   "name": "chem.measure",
+   "params": [
+    "charge",
+    "energy_rise_ev",
+    "fmax",
+    "max_drift_ev_per_atom",
+    "max_frame_rmsd_a",
+    "max_rmsd_a",
+    "min_distance_a",
+    "reference",
+    "result",
+    "row",
+    "spacegroup",
+    "structure",
+    "temperature_tolerance_k",
+    "topology",
+    "trajectory"
+   ],
+   "skills": [
+    "render-box-chemistry"
+   ],
+   "state": "reads",
+   "summary": "Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops', each failed check carrying a named code.",
    "version": 1
   },
   {
@@ -4192,7 +4361,10 @@
     "temperature_k",
     "timestep_fs"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-chemistry"
+   ],
+   "state": "world_derived",
    "summary": "Runs many replicas (rows) of one molecular system at once on a GPU and samples their energies and positions.",
    "version": 1
   },
@@ -4218,6 +4390,7 @@
     "voxel_size"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Steps many copies (rows) of a block of fluid particles at once on a GPU and samples their positions: splashes, pours and dam breaks to choose from or to drive a render.",
    "version": 1
   },
@@ -4230,6 +4403,7 @@
     "rate"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Designed sounds made by code, with no samples: a .design.json input {sounds: [{id, kind, ...}]}, at most 64.",
    "version": 1
   },
@@ -4247,6 +4421,7 @@
     "tolerance_frames"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Foley hits timed by contact events: events is physics.measure's (or physics.run's) out/measures.json measured with contacts (row names the row, default the first; sample with stride 1 for sound), or {events: [{t, a, b, impulse_ns}]}....",
    "version": 1
   },
@@ -4264,6 +4439,7 @@
    "skills": [
     "render-box-cinematic-short"
    ],
+   "state": "world_derived",
    "summary": "Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, foley, ambience: {gain_db, clips: [{src, at_s, in_s, dur_s, gain_db, pan, fade_in_s, fade_out_s}]}}, duck, room, masking, duration_s, rate}. Each src is one...",
    "version": 1
   },
@@ -4280,6 +4456,7 @@
     "spatial"
    ],
    "skills": [],
+   "state": "world_derived",
    "summary": "Places sounds around a listener and renders them for headphones (binaural) and as first-order ambisonics (foa: AmbiX, ACN order W Y Z X, SN3D).",
    "version": 1
   }
@@ -4461,6 +4638,33 @@
    "stages": [],
    "tools": [
     "blender"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with named checks (chem.measure). Load it before any chemistry work, before you trust a molecule's geometry in a shot, and before you reach for the GPU's chem.batch.",
+   "files": [
+    "skills/render-box-chemistry/SKILL.md",
+    "skills/render-box-chemistry/SOURCES.md",
+    "skills/render-box-chemistry/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-chemistry",
+   "ops": [
+    "chem.batch",
+    "chem.measure",
+    "chem.run",
+    "web.capture"
+   ],
+   "path": "skills/render-box-chemistry/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "numpy",
+    "python",
+    "torch",
+    "transformers"
    ]
   },
   {
@@ -4857,6 +5061,27 @@
     "manim",
     "manimpango",
     "pycairo"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0 table) and a pattern, drawn into albedo, normal, roughness, metallic and height maps that are checked to tile and to stay within measured values, with a Blender helper that puts them on objects. Load it before you texture a Blender scene, pick a material's colour or roughness by hand, or make a texture that must repeat.",
+   "files": [
+    "skills/render-box-materials/SKILL.md",
+    "skills/render-box-materials/SOURCES.md",
+    "skills/render-box-materials/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-materials",
+   "ops": [
+    "blender.render",
+    "material.synth"
+   ],
+   "path": "skills/render-box-materials/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender"
    ]
   },
   {
@@ -5290,6 +5515,26 @@
     "three",
     "three-0.187.0",
     "three-mesh-bvh"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Test a web page by playing it on Render Box with interactive.play's page drive - a JSON script of clicks, typing, key presses and scrolls on a seeded clock, DOM assertions at set ticks, and screenshots diffed against reference images. Load it when you have built or changed a site, a form, an app screen or a web game and want proof that it behaves, before you call a page done.",
+   "files": [
+    "skills/render-box-web-play/SKILL.md",
+    "skills/render-box-web-play/SOURCES.md",
+    "skills/render-box-web-play/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-web-play",
+   "ops": [
+    "interactive.play"
+   ],
+   "path": "skills/render-box-web-play/SKILL.md",
+   "stages": [],
+   "tools": [
+    "chrome-headless-shell"
    ]
   },
   {
@@ -6547,9 +6792,11 @@
     "render-box",
     "render-box-3d-assets",
     "render-box-blender",
+    "render-box-chemistry",
     "render-box-glsl",
     "render-box-lottie-thorvg",
     "render-box-manim",
+    "render-box-materials",
     "render-box-merge",
     "render-box-procedural",
     "render-box-threejs",
@@ -6577,7 +6824,8 @@
     "render-box-documents-diagrams",
     "render-box-lottie-thorvg",
     "render-box-pages",
-    "render-box-web-motion-libraries"
+    "render-box-web-motion-libraries",
+    "render-box-web-play"
    ],
    "version": "Debian 13 chromium-headless-shell, as the build day's archive holds it"
   },
@@ -6850,6 +7098,7 @@
    "taught_by": [
     "render-box-3d-assets",
     "render-box-audio",
+    "render-box-chemistry",
     "render-box-cutout-inpaint",
     "render-box-image-convert-vector",
     "render-box-procedural",
@@ -6964,6 +7213,7 @@
    "source": "https://github.com/astral-sh/python-build-standalone",
    "status": "taught",
    "taught_by": [
+    "render-box-chemistry",
     "render-box-cinematic-short",
     "render-box-procedural",
     "render-box-read-text",
@@ -7055,6 +7305,7 @@
    "source": "https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
    "status": "taught",
    "taught_by": [
+    "render-box-chemistry",
     "render-box-detect-track-depth"
    ],
    "version": "2.14.1+cpu"
@@ -7083,6 +7334,7 @@
    "source": "pypi:transformers==5.22.2",
    "status": "taught",
    "taught_by": [
+    "render-box-chemistry",
     "render-box-vision-measure"
    ],
    "version": "5.22.2"

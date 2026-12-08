@@ -5,6 +5,7 @@ Render Box operation · `op:video.face_replace`
 Replaces one person's face in one shot with an approved donor plate, on CPU.
 
 - Status: offered
+- State: files
 - Also called: video.face_replace
 
 ## Linked from

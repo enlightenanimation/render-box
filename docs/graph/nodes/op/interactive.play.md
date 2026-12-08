@@ -5,6 +5,7 @@ Render Box operation · `op:interactive.play`
 Plays an interactive piece headless and reports what a player can reach.
 
 - Status: offered
+- State: reads
 - Also called: interactive.play
 
 ## Linked from

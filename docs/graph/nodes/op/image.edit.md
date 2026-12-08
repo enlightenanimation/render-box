@@ -5,6 +5,7 @@ Render Box operation · `op:image.edit`
 Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) to out/edited.<ext> and out/edit.json.
 
 - Status: offered
+- State: files
 - Also called: image.edit
 
 ## Linked from

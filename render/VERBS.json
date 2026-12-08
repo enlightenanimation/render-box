@@ -25,6 +25,7 @@
       "output": "render.ops.v1",
       "path": "/render/ops",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -70,6 +71,7 @@
       "output": "render.uploads.v1",
       "path": "/render/uploads",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -188,6 +190,7 @@
       "output": "render.result.v2",
       "path": "/render/calls",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -218,6 +221,7 @@
       "output": "render.call_list.v1",
       "path": "/render/calls",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -244,6 +248,7 @@
       "output": "render.result.v2",
       "path": "/render/calls/{call_id}",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -276,6 +281,7 @@
         "seconds",
         "scope"
       ],
+      "state": "files",
       "world": false
     },
     {
@@ -304,6 +310,7 @@
       "query": [
         "scope"
       ],
+      "state": "files",
       "world": false
     },
     {
@@ -333,6 +340,7 @@
       "query": [
         "scope"
       ],
+      "state": "files",
       "world": false
     },
     {
@@ -443,6 +451,7 @@
       "output": "render.session.v1",
       "path": "/render/sessions",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -468,6 +477,7 @@
       "output": "render.session_list.v1",
       "path": "/render/sessions",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -494,6 +504,7 @@
       "output": "render.session.v1",
       "path": "/render/sessions/{session_id}",
       "query": [],
+      "state": "files",
       "world": false
     },
     {
@@ -589,6 +600,7 @@
         "scope",
         "wait_s"
       ],
+      "state": "files",
       "world": false
     },
     {
@@ -617,6 +629,7 @@
       "query": [
         "scope"
       ],
+      "state": "files",
       "world": false
     },
     {
@@ -687,6 +700,7 @@
       "output": "render.world_version.v1",
       "path": "/render/worlds",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -713,6 +727,7 @@
       "output": "render.world_history.v1",
       "path": "/render/worlds/{world_id}",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -747,6 +762,7 @@
       "output": "render.world_version.v1",
       "path": "/render/worlds/{world_id}/versions/{version}",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -786,6 +802,7 @@
       "output": "render.world_files.v1",
       "path": "/render/worlds/{world_id}/files",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -885,6 +902,7 @@
       "output": "render.world_version.v1",
       "path": "/render/worlds/{world_id}/files",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -955,6 +973,7 @@
       "output": "render.result.v2",
       "path": "/render/worlds/{world_id}/calls",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -992,6 +1011,7 @@
       "output": "render.world_events.v1",
       "path": "/render/worlds/{world_id}/events",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1025,6 +1045,7 @@
       "output": "render.world_deleted.v1",
       "path": "/render/worlds/{world_id}/delete",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1058,6 +1079,7 @@
       "output": "render.world_bundle_link.v1",
       "path": "/render/worlds/{world_id}/export",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1100,6 +1122,7 @@
       "output": "render.world_version.v1",
       "path": "/render/worlds/import",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1149,6 +1172,7 @@
       "output": "render.world_diff.v1",
       "path": "/render/worlds/{world_id}/diff",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1186,6 +1210,7 @@
       "output": "render.perf_check.v1",
       "path": "/render/worlds/{world_id}/perf",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1232,6 +1257,7 @@
       "output": "render.world_version.v1",
       "path": "/render/worlds/{world_id}/branches",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1297,6 +1323,7 @@
       "output": "render.world_tag.v1",
       "path": "/render/worlds/{world_id}/tags",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1335,6 +1362,7 @@
       "output": "render.world_version.v1",
       "path": "/render/worlds/{world_id}/promote",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1387,6 +1415,7 @@
       "output": "render.world_merge.v1",
       "path": "/render/worlds/{world_id}/merge",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1422,6 +1451,7 @@
       "output": "render.world_wait.v1",
       "path": "/render/worlds/{world_id}/wait",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1542,6 +1572,7 @@
       "output": "render.group.v1",
       "path": "/render/worlds/{world_id}/groups",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1573,6 +1604,7 @@
       "output": "render.group.v1",
       "path": "/render/worlds/{world_id}/groups/{group}",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1642,6 +1674,7 @@
       "output": "render.group.v1",
       "path": "/render/worlds/{world_id}/groups/{group}/members",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1681,6 +1714,7 @@
       "output": "render.group.v1",
       "path": "/render/worlds/{world_id}/groups/{group}/close",
       "query": [],
+      "state": "world_write",
       "world": true
     },
     {
@@ -1824,6 +1858,7 @@
       "output": "render.result.v2",
       "path": "/render/worlds/{world_id}/render_diff",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1906,6 +1941,7 @@
       "output": "render.compare.v1",
       "path": "/render/worlds/{world_id}/compare",
       "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -1922,6 +1958,7 @@
       "output": "render.verbs.v1",
       "path": "/render/verbs",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2044,6 +2081,7 @@
       "output": "render.library_search.v1",
       "path": "/render/library/search",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2064,6 +2102,7 @@
       "output": "render.library_collections.v1",
       "path": "/render/library/collections",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2092,6 +2131,7 @@
       "output": "render.library_ls.v1",
       "path": "/render/library/ls",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2115,6 +2155,7 @@
       "output": "render.library_get.v1",
       "path": "/render/library/get",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2143,6 +2184,7 @@
       "output": "render.library_resolve.v1",
       "path": "/render/library/resolve",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2173,6 +2215,7 @@
       "output": "render.docs_list.v1",
       "path": "/render/docs",
       "query": [],
+      "state": "none",
       "world": false
     },
     {
@@ -2194,6 +2237,7 @@
       "output": "render.docs_get.v1",
       "path": "/render/docs/get",
       "query": [],
+      "state": "none",
       "world": false
     }
   ]

@@ -5,6 +5,7 @@ Render Box operation · `op:video.relight`
 Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on CPU.
 
 - Status: offered
+- State: files
 - Also called: video.relight
 
 ## Linked from

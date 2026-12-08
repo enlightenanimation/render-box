@@ -5,6 +5,7 @@ Render Box operation · `op:video.upscale`
 Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only: the call waits in line until one is free.
 
 - Status: offered
+- State: files
 - Also called: video.upscale
 
 ## Linked from

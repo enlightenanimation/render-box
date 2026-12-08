@@ -17,16 +17,16 @@
    "licence": 16,
    "method": 165,
    "model": 198,
-   "op": 93,
+   "op": 96,
    "paper": 162,
    "project": 238,
    "repo": 1300,
-   "skill": 51,
+   "skill": 54,
    "tool": 192,
    "verifier": 21
   },
   "edges": 2275,
-  "nodes": 2497
+  "nodes": 2503
  },
  "edge_types": [
   "cites",
@@ -19994,6 +19994,7 @@
    "id": "op:audio.adr",
    "name": "audio.adr",
    "page": "docs/graph/nodes/op/audio.adr.md",
+   "state": "files",
    "status": "offered",
    "summary": "Replaces one line inside a finished mix or a video's sound with a new take and matches it to the old line and to the lips.",
    "type": "op"
@@ -20005,6 +20006,7 @@
    "id": "op:audio.clean",
    "name": "audio.clean",
    "page": "docs/graph/nodes/op/audio.clean.md",
+   "state": "files",
    "status": "offered",
    "summary": "Takes steady noise, hum and room tone out of a speech recording and gives back a take with the same length, sample rate and channel count, with the same number of samples, so it lines up with the original: out/cleaned.wav has the...",
    "type": "op"
@@ -20016,6 +20018,7 @@
    "id": "op:audio.dialogue_time",
    "name": "audio.dialogue_time",
    "page": "docs/graph/nodes/op/audio.dialogue_time.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Places a scene's lines on one clock by their turn timing and reads it back.",
    "type": "op"
@@ -20027,6 +20030,7 @@
    "id": "op:audio.direct",
    "name": "audio.direct",
    "page": "docs/graph/nodes/op/audio.direct.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Performs written lines to a direction word by word, with Qwen3-TTS 1.7B (Apache-2.0, audio.speak's engine), on a GPU machine when one is free and on CPU otherwise.",
    "type": "op"
@@ -20038,6 +20042,7 @@
    "id": "op:audio.line_check",
    "name": "audio.line_check",
    "page": "docs/graph/nodes/op/audio.line_check.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Checks a rendered line: it is heard back with whisper.cpp (the image's transcriber) and scored against its script.",
    "type": "op"
@@ -20049,6 +20054,7 @@
    "id": "op:audio.measure",
    "name": "audio.measure",
    "page": "docs/graph/nodes/op/audio.measure.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time window [start_s, end_s] of any audio or video input (first audio stream) to out/audio_measure.json.",
    "type": "op"
@@ -20060,6 +20066,7 @@
    "id": "op:audio.process",
    "name": "audio.process",
    "page": "docs/graph/nodes/op/audio.process.md",
+   "state": "files",
    "status": "offered",
    "summary": "Audio from any audio or video input: resample (SoX resampler), channels, trim (start, duration), EBU R128 loudness to a LUFS target, bit depth, format.",
    "type": "op"
@@ -20072,6 +20079,7 @@
    "name": "audio.speak",
    "page": "docs/graph/nodes/op/audio.speak.md",
    "source": "graph-records.jsonl:356",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a GPU machine (a G4, then an L4).",
    "type": "op"
@@ -20083,6 +20091,7 @@
    "id": "op:audio.speaker_match",
    "name": "audio.speaker_match",
    "page": "docs/graph/nodes/op/audio.speaker_match.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Measures whether a recording (subject) sounds like the speaker of a reference: SpeechBrain's ECAPA-TDNN (Apache-2.0), on CPU.",
    "type": "op"
@@ -20095,6 +20104,7 @@
    "name": "audio.transcribe",
    "page": "docs/graph/nodes/op/audio.transcribe.md",
    "source": "graph-records.jsonl:357",
+   "state": "world_source",
    "status": "offered",
    "summary": "Speech to text with whisper.cpp (the small multilingual model) from any audio or video input: out/transcript.json (language, text, and every word with its start, end and probability), and captions as out/transcript.srt, .vtt and .ass.",
    "type": "op"
@@ -20106,6 +20116,7 @@
    "id": "op:audio.voice_consistency",
    "name": "audio.voice_consistency",
    "page": "docs/graph/nodes/op/audio.voice_consistency.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-TDNN (Apache-2.0, 83 MB), on CPU.",
    "type": "op"
@@ -20118,6 +20129,7 @@
    "name": "audio.voice_convert",
    "page": "docs/graph/nodes/op/audio.voice_convert.md",
    "source": "graph-records.jsonl:358",
+   "state": "files",
    "status": "offered",
    "summary": "Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's tone colour converter, on CPU.",
    "type": "op"
@@ -20130,6 +20142,7 @@
    "name": "blender.check",
    "page": "docs/graph/nodes/op/blender.check.md",
    "source": "graph-records.jsonl:359",
+   "state": "reads",
    "status": "offered",
    "summary": "Reads a .blend's facts without rendering it, in the image's Blender (worker/blender_facts.py), and judges them (worker/scene_facts.py).",
    "type": "op"
@@ -20141,6 +20154,7 @@
    "id": "op:blender.preview",
    "name": "blender.preview",
    "page": "docs/graph/nodes/op/blender.preview.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Blender Cycles (on a GPU where the machine has one: the hosted engine asks for an NVIDIA L4 and falls back to 16 vCPU), at most 16 samples, one out/frame_NNNN.png a frame: a scene from a .blend input, from a Python script run on...",
    "type": "op"
@@ -20153,6 +20167,7 @@
    "name": "blender.render",
    "page": "docs/graph/nodes/op/blender.render.md",
    "source": "graph-records.jsonl:360",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you...",
    "type": "op"
@@ -20164,6 +20179,7 @@
    "id": "op:board.from_previs",
    "name": "board.from_previs",
    "page": "docs/graph/nodes/op/board.from_previs.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A storyboard from previs (worker/board.py's docstring): panels is a studio.panels.v1 file, panels in story order, each {id, camera_ref: {shot, frame}, duration_frames, action, dialogue: [{id, speaker, text, audio?, start?, end?}], cues:...",
    "type": "op"
@@ -20176,6 +20192,7 @@
    "name": "cad.build",
    "page": "docs/graph/nodes/op/cad.build.md",
    "source": "graph-records.jsonl:361",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres.",
    "type": "op"
@@ -20187,8 +20204,33 @@
    "id": "op:chem.batch",
    "name": "chem.batch",
    "page": "docs/graph/nodes/op/chem.batch.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Runs many replicas (rows) of one molecular system at once on a GPU and samples their energies and positions.",
+   "type": "op"
+  },
+  {
+   "aliases": [
+    "chem.measure"
+   ],
+   "id": "op:chem.measure",
+   "name": "chem.measure",
+   "page": "docs/graph/nodes/op/chem.measure.md",
+   "state": "reads",
+   "status": "offered",
+   "summary": "Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops', each failed check carrying a named code.",
+   "type": "op"
+  },
+  {
+   "aliases": [
+    "chem.run"
+   ],
+   "id": "op:chem.run",
+   "name": "chem.run",
+   "page": "docs/graph/nodes/op/chem.run.md",
+   "state": "world_derived",
+   "status": "offered",
+   "summary": "Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, Cantera and pymatgen.",
    "type": "op"
   },
   {
@@ -20198,6 +20240,7 @@
    "id": "op:crowd.run",
    "name": "crowd.run",
    "page": "docs/graph/nodes/op/crowd.run.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Walks many simple agents to their goals around each other and around obstacles (a social-force rule with a position correction, NumPy, no learned policy): the people in a street, a hall or a stadium.",
    "type": "op"
@@ -20210,6 +20253,7 @@
    "name": "face.from_audio",
    "page": "docs/graph/nodes/op/face.from_audio.md",
    "source": "graph-records.jsonl:362",
+   "state": "world_source",
    "status": "offered",
    "summary": "Animates a 3D face from a spoken line with NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License), on a GPU machine (a G4, then an L4).",
    "type": "op"
@@ -20221,6 +20265,7 @@
    "id": "op:face.readback",
    "name": "face.readback",
    "page": "docs/graph/nodes/op/face.readback.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Reads a rendered face back, the cheap check that a 3D or drawn face moves with its line: MediaPipe's Face Landmarker (Apache-2.0), on CPU, one face.",
    "type": "op"
@@ -20233,6 +20278,7 @@
    "name": "ffmpeg.run",
    "page": "docs/graph/nodes/op/ffmpeg.run.md",
    "source": "graph-records.jsonl:363",
+   "state": "files",
    "status": "offered",
    "summary": "Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL encoder or filter); inputs are the call's, outputs go under out/. A drawtext that names no font file draws in DejaVu Sans Bold; for...",
    "type": "op"
@@ -20245,6 +20291,7 @@
    "name": "foley.events",
    "page": "docs/graph/nodes/op/foley.events.md",
    "source": "graph-records.jsonl:364",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Foley hits timed by contact events: events is physics.measure's (or physics.run's) out/measures.json measured with contacts (row names the row, default the first; sample with stride 1 for sound), or {events: [{t, a, b, impulse_ns}]}....",
    "type": "op"
@@ -20257,6 +20304,7 @@
    "name": "glsl.render",
    "page": "docs/graph/nodes/op/glsl.render.md",
    "source": "graph-records.jsonl:365",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution).",
    "type": "op"
@@ -20268,6 +20316,7 @@
    "id": "op:graphviz.render",
    "name": "graphviz.render",
    "page": "docs/graph/nodes/op/graphviz.render.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks.",
    "type": "op"
@@ -20279,6 +20328,7 @@
    "id": "op:hair.batch",
    "name": "hair.batch",
    "page": "docs/graph/nodes/op/hair.batch.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.0), as strands under XPBD: stretch, bending (bend_compliance, default 1e-6; higher is softer), roots pinned to the head, the head and the floor pushed out.",
    "type": "op"
@@ -20291,6 +20341,7 @@
    "name": "human.build",
    "page": "docs/graph/nodes/op/human.build.md",
    "source": "graph-records.jsonl:366",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later) from the MakeHuman CC0 assets.",
    "type": "op"
@@ -20302,6 +20353,7 @@
    "id": "op:image.convert",
    "name": "image.convert",
    "page": "docs/graph/nodes/op/image.convert.md",
+   "state": "files",
    "status": "offered",
    "summary": "Converts and resamples one image with libvips: format, a width and/or height box with fit contain (default, inside the box), cover (fills it, cropped to the most interesting part) or fill (stretched), quality, and blur_sigma, a Gaussian...",
    "type": "op"
@@ -20314,6 +20366,7 @@
    "name": "image.cutout",
    "page": "docs/graph/nodes/op/image.cutout.md",
    "source": "graph-records.jsonl:367",
+   "state": "files",
    "status": "offered",
    "summary": "A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by a blur radius in pixels, to out/cutout.png.",
    "type": "op"
@@ -20326,6 +20379,7 @@
    "name": "image.detect",
    "page": "docs/graph/nodes/op/image.detect.md",
    "source": "graph-records.jsonl:368",
+   "state": "reads",
    "status": "offered",
    "summary": "Text-prompted object detection with Grounding DINO tiny: labels are short phrases (\"a red car\"); writes out/detections.json (boxes in pixels, scores, labels) and out/annotated.png.",
    "type": "op"
@@ -20338,6 +20392,7 @@
    "name": "image.edit",
    "page": "docs/graph/nodes/op/image.edit.md",
    "source": "graph-records.jsonl:369",
+   "state": "files",
    "status": "offered",
    "summary": "Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) to out/edited.<ext> and out/edit.json.",
    "type": "op"
@@ -20350,6 +20405,7 @@
    "name": "image.inpaint",
    "page": "docs/graph/nodes/op/image.inpaint.md",
    "source": "graph-records.jsonl:370",
+   "state": "files",
    "status": "offered",
    "summary": "Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.0), on CPU.",
    "type": "op"
@@ -20362,6 +20418,7 @@
    "name": "image.remove_background",
    "page": "docs/graph/nodes/op/image.remove_background.md",
    "source": "graph-records.jsonl:371",
+   "state": "files",
    "status": "offered",
    "summary": "Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net or U2-Net.",
    "type": "op"
@@ -20373,6 +20430,7 @@
    "id": "op:image.segment",
    "name": "image.segment",
    "page": "docs/graph/nodes/op/image.segment.md",
+   "state": "files",
    "status": "offered",
    "summary": "Object segmentation and separation with SAM 2.1 small: prompt by labels (Grounding DINO finds the boxes) or by a prompts JSON input ({\"objects\": [{\"box\": [x1,y1,x2,y2]} or {\"points\": [[x,y]], \"point_labels\": [1]}]}, or a box and points...",
    "type": "op"
@@ -20385,6 +20443,7 @@
    "name": "image.sheet",
    "page": "docs/graph/nodes/op/image.sheet.md",
    "source": "graph-records.jsonl:372",
+   "state": "reads",
    "status": "offered",
    "summary": "Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images, in that order) side by side as one sheet for an agent or a person to look at, to out/sheet.png (or .jpg) and out/sheet.json.",
    "type": "op"
@@ -20397,6 +20456,7 @@
    "name": "interactive.play",
    "page": "docs/graph/nodes/op/interactive.play.md",
    "source": "graph-records.jsonl:373",
+   "state": "reads",
    "status": "offered",
    "summary": "Plays an interactive piece headless and reports what a player can reach.",
    "type": "op"
@@ -20408,6 +20468,7 @@
    "id": "op:lottie.render",
    "name": "lottie.render",
    "page": "docs/graph/nodes/op/lottie.render.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to out/lottie.mp4 at the file's own size, frame rate and length unless set; still_frame writes out/frame.png instead.",
    "type": "op"
@@ -20419,8 +20480,21 @@
    "id": "op:manim.render",
    "name": "manim.render",
    "page": "docs/graph/nodes/op/manim.render.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Manim Community: renders one Scene class of a Python script to out/<scene>.<format>. Quality l 480p15, m 720p30, h 1080p60 (default), p 1440p60, k 2160p60.",
+   "type": "op"
+  },
+  {
+   "aliases": [
+    "material.synth"
+   ],
+   "id": "op:material.synth",
+   "name": "material.synth",
+   "page": "docs/graph/nodes/op/material.synth.md",
+   "state": "world_derived",
+   "status": "offered",
+   "summary": "Draws a tileable physically based material from a graph of real material names and checks it.",
    "type": "op"
   },
   {
@@ -20430,6 +20504,7 @@
    "id": "op:matte.render",
    "name": "matte.render",
    "page": "docs/graph/nodes/op/matte.render.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A matte painting with people in it (render.matte.v1, worker/previs.py's docstring): one projection camera (location, look_at, focal_mm, sensor_mm), painted layers as cards filling its view at depth_m (each picture projected from that...",
    "type": "op"
@@ -20442,6 +20517,7 @@
    "name": "measure.cuts",
    "page": "docs/graph/nodes/op/measure.cuts.md",
    "source": "graph-records.jsonl:374",
+   "state": "reads",
    "status": "offered",
    "summary": "Checks a video's hard cuts against its planned cut list: cuts lists the planned cut times in seconds (none for one continuous shot).",
    "type": "op"
@@ -20454,6 +20530,7 @@
    "name": "measure.layout",
    "page": "docs/graph/nodes/op/measure.layout.md",
    "source": "graph-records.jsonl:375",
+   "state": "reads",
    "status": "offered",
    "summary": "Checks the text layout of a frame: layout is an .svg frame (its rect and text elements; groups' translate and opacity are applied, other transforms are listed as unread), a render's own object log (render.trace.v1, out/trace.json of a...",
    "type": "op"
@@ -20466,6 +20543,7 @@
    "name": "measure.motion",
    "page": "docs/graph/nodes/op/measure.motion.md",
    "source": "graph-records.jsonl:376",
+   "state": "reads",
    "status": "offered",
    "summary": "Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (default z), ground (default 0), joints: {name: [[x, y, z] per frame]}, feet: [joint names], curves: {name: [value per frame]}, limits: {curve: [low,...",
    "type": "op"
@@ -20477,6 +20555,7 @@
    "id": "op:measure.replay",
    "name": "measure.replay",
    "page": "docs/graph/nodes/op/measure.replay.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Checks that a call replays: record and rerun are two records of the same call, the first and a second run of it with nothing cached (each a run.json, render.run.v1, or a call record, render.result.v2, saved as a file).",
    "type": "op"
@@ -20489,6 +20568,7 @@
    "name": "measure.text_match",
    "page": "docs/graph/nodes/op/measure.text_match.md",
    "source": "graph-records.jsonl:377",
+   "state": "reads",
    "status": "offered",
    "summary": "Scores how well pictures, or a video's frames, match a text prompt (one text, as a one-item list) with PE-Core S16-384 (Apache-2.0), an image-text embedding model, on a GPU machine.",
    "type": "op"
@@ -20500,6 +20580,7 @@
    "id": "op:measure.trace",
    "name": "measure.trace",
    "page": "docs/graph/nodes/op/measure.trace.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Scores what a program drew against what the golden program drew, from their object logs, not their pixels: trace is the run's out/trace.json and reference the golden run's, each a render.trace.v1 log that blender.render, manim.render...",
    "type": "op"
@@ -20511,6 +20592,7 @@
    "id": "op:measure.trajectory",
    "name": "measure.trajectory",
    "page": "docs/graph/nodes/op/measure.trajectory.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Measures how far a candidate motion is from a target motion, as a run record (out/metrics.json, studio.report.v1) world_compare can rank by and a training run can read as its reward.",
    "type": "op"
@@ -20523,6 +20605,7 @@
    "name": "measure.visual",
    "page": "docs/graph/nodes/op/measure.visual.md",
    "source": "graph-records.jsonl:378",
+   "state": "reads",
    "status": "offered",
    "summary": "Compares a candidate render with a reference: each of candidate and reference lists one video or the pictures in frame order, decoded at width x height (default 256 x 144).",
    "type": "op"
@@ -20534,6 +20617,7 @@
    "id": "op:media.concat",
    "name": "media.concat",
    "page": "docs/graph/nodes/op/media.concat.md",
+   "state": "files",
    "status": "offered",
    "summary": "Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, out_s} (seconds; out_s absent runs to the clip's end), scaled only down and padded with black to width x height (default 1080x1920, even), optional fps, its...",
    "type": "op"
@@ -20546,6 +20630,7 @@
    "name": "media.evidence",
    "page": "docs/graph/nodes/op/media.evidence.md",
    "source": "graph-records.jsonl:379",
+   "state": "reads",
    "status": "offered",
    "summary": "Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and...",
    "type": "op"
@@ -20557,6 +20642,7 @@
    "id": "op:media.join",
    "name": "media.join",
    "page": "docs/graph/nodes/op/media.join.md",
+   "state": "files",
    "status": "offered",
    "summary": "Joins 2 to 64 inputs in order into out/join.<container> (default mp4).",
    "type": "op"
@@ -20568,6 +20654,7 @@
    "id": "op:media.probe",
    "name": "media.probe",
    "page": "docs/graph/nodes/op/media.probe.md",
+   "state": "reads",
    "status": "offered",
    "summary": "ffprobe's JSON of each input named in files (format, streams, chapters: duration, codecs, sizes, frame rates, rotation) in out/probe.json, keyed by input name.",
    "type": "op"
@@ -20579,6 +20666,7 @@
    "id": "op:media.transcode",
    "name": "media.transcode",
    "page": "docs/graph/nodes/op/media.transcode.md",
+   "state": "files",
    "status": "offered",
    "summary": "Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, ProRes or GIF, each where the image has its encoder; AAC, Opus, MP3, FLAC, PCM, Vorbis; optional scale (width or height, aspect kept), fps, CRF, speed,...",
    "type": "op"
@@ -20591,6 +20679,7 @@
    "name": "media.verify",
    "page": "docs/graph/nodes/op/media.verify.md",
    "source": "graph-records.jsonl:380",
+   "state": "reads",
    "status": "offered",
    "summary": "Probes the file and attempts a full decode of its first video and first audio streams, when present.",
    "type": "op"
@@ -20603,6 +20692,7 @@
    "name": "mermaid.render",
    "page": "docs/graph/nodes/op/mermaid.render.md",
    "source": "graph-records.jsonl:381",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome.",
    "type": "op"
@@ -20615,6 +20705,7 @@
    "name": "mix.build",
    "page": "docs/graph/nodes/op/mix.build.md",
    "source": "graph-records.jsonl:382",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, foley, ambience: {gain_db, clips: [{src, at_s, in_s, dur_s, gain_db, pan, fade_in_s, fade_out_s}]}}, duck, room, masking, duration_s, rate}. Each src is one...",
    "type": "op"
@@ -20627,6 +20718,7 @@
    "name": "model.preview",
    "page": "docs/graph/nodes/op/model.preview.md",
    "source": "graph-records.jsonl:383",
+   "state": "reads",
    "status": "offered",
    "summary": "One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, the camera fitted to the whole model from view (iso by default, front, side or top; Z up), and out/preview.json (the view, size and backend).",
    "type": "op"
@@ -20638,6 +20730,7 @@
    "id": "op:motion.match",
    "name": "motion.match",
    "page": "docs/graph/nodes/op/motion.match.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Picks and joins clips from the image's open motion library along a path.",
    "type": "op"
@@ -20650,6 +20743,7 @@
    "name": "motion.retarget",
    "page": "docs/graph/nodes/op/motion.retarget.md",
    "source": "graph-records.jsonl:384",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Puts motion on a figure (figure: a .blend with one armature, such as human.build's) and cleans it up, in the image's Blender.",
    "type": "op"
@@ -20662,6 +20756,7 @@
    "name": "music.midi",
    "page": "docs/graph/nodes/op/music.midi.md",
    "source": "graph-records.jsonl:385",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Compiles MIDI regions to one Standard MIDI File and checks them, with no audio.",
    "type": "op"
@@ -20674,6 +20769,7 @@
    "name": "music.render",
    "page": "docs/graph/nodes/op/music.render.md",
    "source": "graph-records.jsonl:386",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then the stems summed.",
    "type": "op"
@@ -20686,6 +20782,7 @@
    "name": "particles.batch",
    "page": "docs/graph/nodes/op/particles.batch.md",
    "source": "graph-records.jsonl:387",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Steps many copies (rows) of a block of fluid particles at once on a GPU and samples their positions: splashes, pours and dam breaks to choose from or to drive a render.",
    "type": "op"
@@ -20697,6 +20794,7 @@
    "id": "op:physics.batch",
    "name": "physics.batch",
    "page": "docs/graph/nodes/op/physics.batch.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU with MuJoCo Warp (Apache-2.0), every row a world of one batch: for sweeps, fall tests and training data.",
    "type": "op"
@@ -20708,6 +20806,7 @@
    "id": "op:physics.fit",
    "name": "physics.fit",
    "page": "docs/graph/nodes/op/physics.fit.md",
+   "state": "world_source",
    "status": "offered",
    "summary": "Move like this: finds the values of a MuJoCo model's parameters, within bounds, that make its own run match a target motion, by bounded least squares (MuJoCo's minimize, Levenberg-Marquardt), on CPU.",
    "type": "op"
@@ -20719,6 +20818,7 @@
    "id": "op:physics.measure",
    "name": "physics.measure",
    "page": "docs/graph/nodes/op/physics.measure.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same model) without stepping it: other measures, or another body.",
    "type": "op"
@@ -20731,6 +20831,7 @@
    "name": "physics.run",
    "page": "docs/graph/nodes/op/physics.run.md",
    "source": "graph-records.jsonl:388",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000.",
    "type": "op"
@@ -20743,6 +20844,7 @@
    "name": "previs.render",
    "page": "docs/graph/nodes/op/previs.render.md",
    "source": "graph-records.jsonl:389",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's docstring): set pieces (plane, box, cylinder, sphere, card), figures (human.build's .blend, keyed by marks and facing, with body curve layers {bone, ch, f,...",
    "type": "op"
@@ -20755,6 +20857,7 @@
    "name": "puppet.render",
    "page": "docs/graph/nodes/op/puppet.render.md",
    "source": "graph-records.jsonl:390",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's docstring).",
    "type": "op"
@@ -20767,6 +20870,7 @@
    "name": "sandbox.run",
    "page": "docs/graph/nodes/op/sandbox.run.md",
    "source": "graph-records.jsonl:391",
+   "state": "world_source",
    "status": "offered",
    "summary": "Runs your own script over the call's inputs: runtime python (numpy, Pillow, matplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is...",
    "type": "op"
@@ -20778,6 +20882,7 @@
    "id": "op:score.from_cuts",
    "name": "score.from_cuts",
    "page": "docs/graph/nodes/op/score.from_cuts.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Solves the music's tempo from the cut, so the score follows the edit: hits lists the cut's hard-hit frames (cuts and impacts the music must land on) at fps, and the cue inputs (studio.cue.v2, as for sound.cues; default every .cue.json)...",
    "type": "op"
@@ -20789,6 +20894,7 @@
    "id": "op:sound.cues",
    "name": "sound.cues",
    "page": "docs/graph/nodes/op/sound.cues.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Resolves a cue sheet on the shared timeline: each cue is a small text file, sound/cues/<id>.cue.json, {\"schema\": \"studio.cue.v2\", \"id\", \"kind\": \"music\" | \"ambience\" | \"hit\", \"at\": {\"t_s\"} or {\"bar\", \"beat\"} or {\"event\", \"offset_s\"},...",
    "type": "op"
@@ -20800,6 +20906,7 @@
    "id": "op:sound.design",
    "name": "sound.design",
    "page": "docs/graph/nodes/op/sound.design.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Designed sounds made by code, with no samples: a .design.json input {sounds: [{id, kind, ...}]}, at most 64.",
    "type": "op"
@@ -20811,6 +20918,7 @@
    "id": "op:sound.measure",
    "name": "sound.measure",
    "page": "docs/graph/nodes/op/sound.measure.md",
+   "state": "reads",
    "status": "offered",
    "summary": "Checks one render (any audio or video input; WAV read directly) and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops': checks with an id, blocker or warning, status, value, limit and where (time spans), a...",
    "type": "op"
@@ -20822,6 +20930,7 @@
    "id": "op:sound.patch",
    "name": "sound.patch",
    "page": "docs/graph/nodes/op/sound.patch.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster than real time and with no sound card, for synthesis as text: oscillators, envelopes, noise, granular and FM voices.",
    "type": "op"
@@ -20833,6 +20942,7 @@
    "id": "op:sound.resample",
    "name": "sound.resample",
    "page": "docs/graph/nodes/op/sound.resample.md",
+   "state": "files",
    "status": "offered",
    "summary": "The electronic-music resampling loop on one bounce (a music.render or sound.patch output, or any audio): trim [start_s, end_s]; varispeed it as a sampler does, pitch and time together, by rate (2 is an octave up and half as long) or...",
    "type": "op"
@@ -20845,6 +20955,7 @@
    "name": "sound.spatial",
    "page": "docs/graph/nodes/op/sound.spatial.md",
    "source": "graph-records.jsonl:392",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Places sounds around a listener and renders them for headphones (binaural) and as first-order ambisonics (foa: AmbiX, ACN order W Y Z X, SN3D).",
    "type": "op"
@@ -20856,6 +20967,7 @@
    "id": "op:story.compile",
    "name": "story.compile",
    "page": "docs/graph/nodes/op/story.compile.md",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Compiles one story source into the forms the other ops take, and checks it on every path.",
    "type": "op"
@@ -20868,6 +20980,7 @@
    "name": "svg.render",
    "page": "docs/graph/nodes/op/svg.render.md",
    "source": "graph-records.jsonl:393",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg.",
    "type": "op"
@@ -20880,6 +20993,7 @@
    "name": "svg.trace",
    "page": "docs/graph/nodes/op/svg.trace.md",
    "source": "graph-records.jsonl:394",
+   "state": "files",
    "status": "offered",
    "summary": "Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths.",
    "type": "op"
@@ -20892,6 +21006,7 @@
    "name": "typst.compile",
    "page": "docs/graph/nodes/op/typst.compile.md",
    "source": "graph-records.jsonl:395",
+   "state": "world_derived",
    "status": "offered",
    "summary": "A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages).",
    "type": "op"
@@ -20904,6 +21019,7 @@
    "name": "video.depth",
    "page": "docs/graph/nodes/op/video.depth.md",
    "source": "graph-records.jsonl:396",
+   "state": "files",
    "status": "offered",
    "summary": "Estimates relative depth for each frame of a clip with Video Depth Anything Small (Apache-2.0), steady over time, on CPU.",
    "type": "op"
@@ -20916,6 +21032,7 @@
    "name": "video.face_match",
    "page": "docs/graph/nodes/op/video.face_match.md",
    "source": "graph-records.jsonl:397",
+   "state": "reads",
    "status": "offered",
    "summary": "Measures whether a clip or picture (subject) shows the face of a reference clip or picture: YuNet (MIT) and SFace (Apache-2.0), on CPU.",
    "type": "op"
@@ -20928,6 +21045,7 @@
    "name": "video.face_replace",
    "page": "docs/graph/nodes/op/video.face_replace.md",
    "source": "graph-records.jsonl:398",
+   "state": "files",
    "status": "offered",
    "summary": "Replaces one person's face in one shot with an approved donor plate, on CPU.",
    "type": "op"
@@ -20939,6 +21057,7 @@
    "id": "op:video.frames",
    "name": "video.frames",
    "page": "docs/graph/nodes/op/video.frames.md",
+   "state": "files",
    "status": "offered",
    "summary": "Samples frames from a video: every_s seconds, count frames spread evenly, or one frame at each second in times, in the order given (at most 120), as out/frame_NNNN.<png|jpeg>, optionally scaled to width; sheet adds out/sheet.<format>, a...",
    "type": "op"
@@ -20950,6 +21069,7 @@
    "id": "op:video.grade_match",
    "name": "video.grade_match",
    "page": "docs/graph/nodes/op/video.grade_match.md",
+   "state": "world_source",
    "status": "offered",
    "summary": "Grades a clip or a picture to a reference picture or clip with a learned colour model (ModFlows, MIT), on CPU, and gives the grade back as a LUT so it stays editable.",
    "type": "op"
@@ -20962,6 +21082,7 @@
    "name": "video.interpolate",
    "page": "docs/graph/nodes/op/video.interpolate.md",
    "source": "graph-records.jsonl:399",
+   "state": "files",
    "status": "offered",
    "summary": "Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise.",
    "type": "op"
@@ -20974,6 +21095,7 @@
    "name": "video.lip_sync",
    "page": "docs/graph/nodes/op/video.lip_sync.md",
    "source": "graph-records.jsonl:400",
+   "state": "files",
    "status": "offered",
    "summary": "Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine (a G4, then an L4).",
    "type": "op"
@@ -20986,6 +21108,7 @@
    "name": "video.pose_track",
    "page": "docs/graph/nodes/op/video.pose_track.md",
    "source": "graph-records.jsonl:401",
+   "state": "world_source",
    "status": "offered",
    "summary": "Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe's Pose Landmarker (model full, or lite) and Face Landmarker, open Apache-2.0 models on CPU, one person; no SMPL or InsightFace model.",
    "type": "op"
@@ -20998,6 +21121,7 @@
    "name": "video.relight",
    "page": "docs/graph/nodes/op/video.relight.md",
    "source": "graph-records.jsonl:402",
+   "state": "files",
    "status": "offered",
    "summary": "Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on CPU.",
    "type": "op"
@@ -21009,6 +21133,7 @@
    "id": "op:video.segment",
    "name": "video.segment",
    "page": "docs/graph/nodes/op/video.segment.md",
+   "state": "files",
    "status": "offered",
    "summary": "Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) by labels or a prompts JSON as image.segment (a label can bring back only the head of someone half hidden, where a box round all of them, or a point on each...",
    "type": "op"
@@ -21021,6 +21146,7 @@
    "name": "video.upscale",
    "page": "docs/graph/nodes/op/video.upscale.md",
    "source": "graph-records.jsonl:403",
+   "state": "files",
    "status": "offered",
    "summary": "Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only: the call waits in line until one is free.",
    "type": "op"
@@ -21033,6 +21159,7 @@
    "name": "web.capture",
    "page": "docs/graph/nodes/op/web.capture.md",
    "source": "graph-records.jsonl:404",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as...",
    "type": "op"
@@ -21045,6 +21172,7 @@
    "name": "web.pdf",
    "page": "docs/graph/nodes/op/web.pdf.md",
    "source": "graph-records.jsonl:405",
+   "state": "world_derived",
    "status": "offered",
    "summary": "Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to out/page.pdf with the image's Chrome, with the report print settings: no header or footer, 15 s of virtual time for scripts and fonts to settle; page size and...",
    "type": "op"
@@ -21057,6 +21185,7 @@
    "name": "web.snapshot",
    "page": "docs/graph/nodes/op/web.snapshot.md",
    "source": "graph-records.jsonl:406",
+   "state": "world_derived",
    "status": "offered",
    "summary": "One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image with the same page and vendor/ libraries as web.capture.",
    "type": "op"
@@ -44011,6 +44140,15 @@
   },
   {
    "aliases": [],
+   "id": "skill:render-box-chemistry",
+   "locator": "skills/render-box-chemistry/SKILL.md",
+   "name": "render-box-chemistry",
+   "page": "docs/graph/nodes/skill/render-box-chemistry.md",
+   "summary": "Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with named checks (chem.measure). Load it before any chemistry work, before you trust a molecule's geometry in a shot, and before you reach for the GPU's chem.batch.",
+   "type": "skill"
+  },
+  {
+   "aliases": [],
    "id": "skill:render-box-cinematic-short",
    "locator": "skills/render-box-cinematic-short/SKILL.md",
    "name": "render-box-cinematic-short",
@@ -44119,6 +44257,15 @@
   },
   {
    "aliases": [],
+   "id": "skill:render-box-materials",
+   "locator": "skills/render-box-materials/SKILL.md",
+   "name": "render-box-materials",
+   "page": "docs/graph/nodes/skill/render-box-materials.md",
+   "summary": "Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0 table) and a pattern, drawn into albedo, normal, roughness, metallic and height maps that are checked to tile and to stay within measured values, with a Blender helper that puts them on objects. Load it before you texture a Blender scene, pick a material's colour or roughness by hand, or make a texture that must repeat.",
+   "type": "skill"
+  },
+  {
+   "aliases": [],
    "id": "skill:render-box-merge",
    "locator": "skills/render-box-merge/SKILL.md",
    "name": "render-box-merge",
@@ -44223,6 +44370,15 @@
    "name": "render-box-web-motion-libraries",
    "page": "docs/graph/nodes/skill/render-box-web-motion-libraries.md",
    "summary": "Drive Anime.js, Theatre.js, React Three Fiber, postprocessing effects and three-mesh-bvh from a frame number so a HyperFrames page seeks to any frame on Render Box. Load it when a person asks for animated web graphics with timelines, keyframe sheets, React scenes or bloom and vignette effects, after render-box-timefunc and render-box-threejs and before you write the page.",
+   "type": "skill"
+  },
+  {
+   "aliases": [],
+   "id": "skill:render-box-web-play",
+   "locator": "skills/render-box-web-play/SKILL.md",
+   "name": "render-box-web-play",
+   "page": "docs/graph/nodes/skill/render-box-web-play.md",
+   "summary": "Test a web page by playing it on Render Box with interactive.play's page drive - a JSON script of clicks, typing, key presses and scrolls on a seeded clock, DOM assertions at set ticks, and screenshots diffed against reference images. Load it when you have built or changed a site, a form, an app screen or a web game and want proof that it behaves, before you call a page done.",
    "type": "skill"
   },
   {
@@ -46786,5 +46942,5 @@
  ],
  "public": true,
  "schema": "render.graph.v1",
- "version": "27287bd4180b987f"
+ "version": "2202710e12a42aa6"
 }

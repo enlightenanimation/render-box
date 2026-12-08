@@ -5,6 +5,7 @@ Render Box operation · `op:mermaid.render`
 A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome.
 
 - Status: offered
+- State: world_derived
 - Also called: mermaid.render
 
 ## Linked from
