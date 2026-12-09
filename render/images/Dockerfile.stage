@@ -1,0 +1,24 @@
+# One row of the open image's recipe built alone, once per key: FFmpeg, whisper.cpp, or MVE with texrecon (common.sh's
+# render_stage_build). It runs the same function render_cpu.sh calls, on the same Ubuntu, and keeps in /stage only a tar
+# of the files that row installs and <row>.key, .os, .built and .apt. images/Dockerfile copies such an image in by its
+# build arg; the recipe unpacks it only when its key is the one the recipe computes:
+#
+#   docker build -f images/Dockerfile.stage --build-arg STAGE=ffmpeg -t <name>:ffmpeg-<key> .
+#   docker build -f images/Dockerfile --build-arg RENDER_STAGE_FFMPEG=<name>:ffmpeg-<key> -t <image> .
+#
+# <key> is what `. images/common.sh; . images/carries/open.env; RENDER_ARCH=amd64; render_stage_key ffmpeg` prints.
+# Written for BuildKit and the classic builder alike, like images/Dockerfile.
+
+ARG UBUNTU=ubuntu:24.04
+
+FROM ${UBUNTU} AS build
+ARG TARGETARCH
+ARG STAGE
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+COPY images/common.sh /root/common.sh
+COPY images/carries/open.env /root/carries.env
+RUN RENDER_ARCH="${TARGETARCH}" bash -c 'set -Eeuo pipefail; . /root/common.sh; . /root/carries.env; render_stage_build "$0"' \
+      "${STAGE:?STAGE names the row: ffmpeg, whisper or mve}"
+
+FROM scratch
+COPY --from=build /stage/ /stage/

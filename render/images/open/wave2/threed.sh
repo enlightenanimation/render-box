@@ -8,7 +8,6 @@
 wave2_threed_install() {
   echo "== wave two, 3D: gltfpack, usd-core, MVE and texrecon, Kiln"
   local gltfpack_version=1.3.0 kiln_commit=48a65ab0b4bbfb956efb916e955be9d79c63b8a9
-  local mve_commit=bf2279f161ba962072ecac85224c15e82bc5f52e tex_commit=f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1
   local usd_wheel usd_bytes usd_sha usd_url src=/tmp/threed
   case "$RENDER_ARCH" in
     amd64) usd_wheel=usd_core-26.11-cp312-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl usd_bytes=28776103
@@ -29,27 +28,17 @@ wave2_threed_install() {
   light_held /opt/tools/gfx/bin/python /tmp/light/gfx-threed.held
   render_record_pip /opt/tools/gfx/bin/python usd-core LicenseRef-TOST-1.0
 
-  # Source trees at a 40-hex commit (git checks every object against it): Kiln, MVE, and mvs-texturing with the three
-  # libraries its elibs/CMakeLists.txt would otherwise clone unpinned at build time.
-  # Three tries each, as web_libs fetches Bone-2D: one network hiccup should not end the build.
-  local dir url commit try
-  while read -r dir url commit; do
-    git init -q "$src/$dir"
-    for try in 1 2 3; do
-      git -C "$src/$dir" fetch -q --depth 1 "$url" "$commit" && break
-      [ "$try" = 3 ] && render_fail "could not fetch $url at $commit"
-      sleep 20
-    done
-    git -C "$src/$dir" -c advice.detachedHead=false checkout -q FETCH_HEAD
-    [ "$(git -C "$src/$dir" rev-parse HEAD)" = "$commit" ] || render_fail "$url is not at $commit"
-  done <<EOF
-kiln https://github.com/uilianks/kiln.git $kiln_commit
-mve https://github.com/simonfuhrmann/mve.git $mve_commit
-tex https://github.com/nmoehrle/mvs-texturing.git $tex_commit
-tex/elibs/mve https://github.com/nmoehrle/mve.git 91c0f3fde0781399b2fe872d8e52e4899274a84a
-tex/elibs/rayint https://github.com/nmoehrle/rayint.git b62c8905f6dd11a179128517e814e0e00f9bb809
-tex/elibs/mapmap https://github.com/dthuerck/mapmap_cpu.git fa526e0963ca3e431a02aa7b9e87b85ba8a8e304
-EOF
+  # Kiln's source tree at a 40-hex commit (git checks every object against it). Three tries, as web_libs fetches
+  # Bone-2D: one network hiccup should not end the build.
+  local try
+  git init -q "$src/kiln"
+  for try in 1 2 3; do
+    git -C "$src/kiln" fetch -q --depth 1 https://github.com/uilianks/kiln.git "$kiln_commit" && break
+    [ "$try" = 3 ] && render_fail "could not fetch Kiln at $kiln_commit"
+    sleep 20
+  done
+  git -C "$src/kiln" -c advice.detachedHead=false checkout -q FETCH_HEAD
+  [ "$(git -C "$src/kiln" rev-parse HEAD)" = "$kiln_commit" ] || render_fail "Kiln is not at $kiln_commit"
 
   # Two Node tools with the image's Node: gltfpack (meshoptimizer's WASM build, both architectures) in its own prefix,
   # and Kiln (assets as code: GLB and preview PNG) with its one dependency from its own package-lock.json.
@@ -88,47 +77,21 @@ PY
   render_record_binary kiln "git ${kiln_commit}" MIT "git+https://github.com/uilianks/kiln@${kiln_commit}" /opt/tools/kiln/package.json
   # resvg-js 2.6.2 is recorded once, by web_libs (the same version from Vex's and Chirp's lockfiles).
 
-  # MVE's programs and texrecon, built from source. The -dev packages are build-only and unpinned: each depends on its
-  # runtime library at the version this image already holds, and Updates-pocket pins vanish from the archive. What they
-  # add is purged after the build; libtbb12, the one runtime library the image lacked, stays.
-  dpkg-query -W -f='${Package}\n' | LC_ALL=C sort > /tmp/light/apt-before-threed.txt
-  apt_install libpng-dev libjpeg-dev libtiff-dev libtbb-dev libeigen3-dev
-  dpkg-query -W -f='${Package}\n' | LC_ALL=C sort | comm -13 /tmp/light/apt-before-threed.txt - > /tmp/light/apt-threed.txt
-  mkdir -p /opt/tools/mve/bin /opt/tools/mve/share/licenses
-  xargs -r dpkg-query -W -f='${Package}=${Version}\n' < /tmp/light/apt-threed.txt > /opt/tools/mve/share/build-apt.txt
-  # Eigen's headers are compiled into texrecon (MPL-2.0): keep the package's copyright file before the purge.
-  cp /usr/share/doc/libeigen3-dev/copyright /opt/tools/mve/share/licenses/eigen-copyright.txt
-  cp /usr/share/doc/libtbb12/copyright /opt/tools/mve/share/licenses/libtbb12-copyright.txt
-  ( cd "$src"
-    # Eigen from noble's 3.4 headers instead of the MD5-only 3.3.2 download, and no ExternalProject clone at build.
-    ln -s /usr/include/eigen3 tex/elibs/eigen
-    printf 'add_custom_target(ext_mve)\nadd_custom_target(ext_rayint)\nadd_custom_target(ext_eigen)\nadd_custom_target(ext_mapmap)\n' > tex/elibs/CMakeLists.txt
-    # sfmrecon asks for SIFT and SURF; SURF carries a patent notice in libs/sfm, so SIFT only.
-    grep -q 'feature_types = sfm::FeatureSet::FEATURE_ALL' mve/apps/sfmrecon/sfmrecon.cc || render_fail "sfmrecon.cc has no FEATURE_ALL line to patch"
-    sed -i 's/feature_types = sfm::FeatureSet::FEATURE_ALL/feature_types = sfm::FeatureSet::FEATURE_SIFT/' mve/apps/sfmrecon/sfmrecon.cc
-    # A portable build on both architectures: no -march=native, -msse* or -mfpmath=sse (the intrinsics are #if-guarded).
-    export CXXINTRINSICS=""
-    sed -i 's/ -march=native//; s/ -mfpmath=sse//' tex/CMakeLists.txt
-    ! grep -n -E -- '-march=native|-mfpmath=sse' tex/CMakeLists.txt || render_fail "x86 flags left in mvs-texturing's CMakeLists.txt"
-    for l in math util mve sfm dmrecon fssr; do make -C "mve/libs/$l" -j"$(nproc)"; done
-    for a in makescene sfmrecon dmrecon scene2pset fssrecon meshclean; do make -C "mve/apps/$a" -j"$(nproc)"; done
-    make -C tex/elibs/mve/libs/mve -j"$(nproc)"
-    make -C tex/elibs/mve/libs/util -j"$(nproc)"
-    cmake -S tex -B tex/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-    cmake --build tex/build -j"$(nproc)" --target texrecon
-    for a in makescene sfmrecon dmrecon scene2pset fssrecon meshclean; do install -m 755 "mve/apps/$a/$a" /opt/tools/mve/bin/; done
-    install -m 755 tex/build/apps/texrecon/texrecon /opt/tools/mve/bin/
-    # Licence texts from the pinned trees themselves; nmoehrle/mve is a fork under MVE's own licence.
-    cmp -s mve/LICENSE.txt tex/elibs/mve/LICENSE.txt || render_fail "nmoehrle/mve's LICENSE.txt is not MVE's"
-    for pair in mve/LICENSE.txt:mve.txt tex/LICENSE.txt:mvs-texturing.txt tex/elibs/rayint/LICENSE.txt:rayint.txt \
-                tex/elibs/mapmap/LICENSE.txt:mapmap_cpu.txt tex/elibs/mapmap/ext/dset/LICENSE.txt:dset-zlib.txt; do
-      install -m 644 "${pair%%:*}" "/opt/tools/mve/share/licenses/${pair#*:}"
-    done
-    # easyexif's BSD-2-Clause notice is the header comment of libs/mve/image_exif.cc, which both MVE trees build.
-    sed -n '1,/\*\//p' mve/libs/mve/image_exif.cc > /opt/tools/mve/share/licenses/easyexif.txt
-    grep -q 'Redistributions in binary form' /opt/tools/mve/share/licenses/easyexif.txt || render_fail "image_exif.cc has no easyexif licence header" )
-  apt-mark manual libtbb12 > /dev/null
-  grep -- '-dev$' /tmp/light/apt-threed.txt | xargs -r apt-get purge -y > /dev/null
+  # MVE's programs and texrecon, built from source by common.sh's render_stage_mve, or taken prebuilt at its key
+  # (render_stage_take). The -dev packages are build-only and unpinned: each depends on its runtime library at the
+  # version this image already holds, and Updates-pocket pins vanish from the archive. What they add is purged after the
+  # build; libtbb12, the one runtime library the image lacked, stays. A taken stage brings the runtime packages its
+  # build added (render_stage_runtime), which is libtbb12 and what this image already holds.
+  if render_stage_take mve; then
+    apt_install $(render_stage_runtime mve)
+  else
+    dpkg-query -W -f='${Package}\n' | LC_ALL=C sort > /tmp/light/apt-before-threed.txt
+    apt_install $RENDER_STAGE_APT_mve
+    dpkg-query -W -f='${Package}\n' | LC_ALL=C sort | comm -13 /tmp/light/apt-before-threed.txt - > /tmp/light/apt-threed.txt
+    render_stage_mve
+    apt-mark manual libtbb12 > /dev/null
+    grep -- '-dev$' /tmp/light/apt-threed.txt | xargs -r apt-get purge -y > /dev/null
+  fi
   dpkg-query -W -f='${Status}' libtbb12 | grep -q 'install ok installed' || render_fail "the purge of the MVE build packages removed libtbb12"
   local prog missing
   for prog in /opt/tools/mve/bin/*; do
@@ -136,8 +99,8 @@ PY
     [ -z "$missing" ] || render_fail "$prog misses a library: $(head -n 3 <<<"$missing")"
     ln -s "$prog" "/opt/tools/bin/${prog##*/}"
   done
-  render_record_binary mve "git ${mve_commit}" "BSD-3-Clause AND BSD-2-Clause" "git+https://github.com/simonfuhrmann/mve@${mve_commit}" /opt/tools/mve/bin/sfmrecon
-  render_record_binary mvs-texturing "git ${tex_commit}" "BSD-3-Clause AND BSD-2-Clause AND Zlib AND MPL-2.0" "git+https://github.com/nmoehrle/mvs-texturing@${tex_commit}" /opt/tools/mve/bin/texrecon
+  render_record_binary mve "git ${MVE_COMMIT}" "BSD-3-Clause AND BSD-2-Clause" "git+https://github.com/simonfuhrmann/mve@${MVE_COMMIT}" /opt/tools/mve/bin/sfmrecon
+  render_record_binary mvs-texturing "git ${MVS_TEXTURING_COMMIT}" "BSD-3-Clause AND BSD-2-Clause AND Zlib AND MPL-2.0" "git+https://github.com/nmoehrle/mvs-texturing@${MVS_TEXTURING_COMMIT}" /opt/tools/mve/bin/texrecon
   render_record_binary libtbb12 "$(dpkg-query -W -f='${Version}' libtbb12)" Apache-2.0 "apt:libtbb12" "$(dpkg -L libtbb12 | grep -m 1 'libtbb\.so\.12')"
   rm -rf "$src"
 

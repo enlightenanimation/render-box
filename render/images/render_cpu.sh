@@ -16,7 +16,6 @@ NODE_VERSION=22.23.2
 HF_VERSION=0.8.206
 GSAP_VERSION=3.14.2
 THREE_VERSION=0.147.0
-WHISPER_TAG=v1.9.5
 MODEL_REVISION=5359861c739e955e79d9a303bcbc70fb988958b1  # HyperFrames' own pin of the model file
 MODEL_BYTES=487601967
 MODEL_SHA256=1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b
@@ -222,9 +221,7 @@ BUILD="cmake g++ make pkg-config libcairo2-dev libpango1.0-dev"
 # The kernel's and the media ops' FFmpeg: the distribution's (hosted), or what the LGPL source build links (open).
 case "$RENDER_FFMPEG" in
   apt) FFMPEG_APT="ffmpeg" ;;
-  source) FFMPEG_APT="nasm zlib1g-dev libbz2-dev liblzma-dev libvpx-dev libsvtav1enc-dev libdav1d-dev libopus-dev libvorbis-dev
-                      libmp3lame-dev libwebp-dev libzimg-dev libsoxr-dev libass-dev libfreetype-dev libfontconfig-dev
-                      libfribidi-dev libharfbuzz-dev" ;;
+  source) FFMPEG_APT="$RENDER_STAGE_APT_ffmpeg" ;;  # common.sh: what the LGPL source build links
   *) render_fail "RENDER_FFMPEG is '$RENDER_FFMPEG', not apt or source" ;;
 esac
 apt_install $CORE $FFMPEG_APT $TOOLS_APT $BUILD
@@ -250,46 +247,13 @@ if [ "$RENDER_FFMPEG" = source ]; then
   # encoders of other patent-pool formats: E-AC-3, MPEG-4 Part 2, MS-MPEG4 and H.263. Installed shared into
   # /opt/ffmpeg (bin, lib, include, lib/pkgconfig, which Manim's PyAV builds against), and the one FFmpeg at every
   # path the worker names: /usr/bin for the kernel, the media ops and HyperFrames, /opt/render/bin for the tool ops.
-  curl -fsSL --retry 5 --retry-all-errors -o /tmp/ffmpeg.tar.xz "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz"
-  echo "$FFMPEG_SHA256  /tmp/ffmpeg.tar.xz" | sha256sum -c --strict --quiet - || render_fail "ffmpeg-${FFMPEG_VERSION} is not the pinned tarball"
-  tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
-  # The configure flags both builds share: the default build below and the opt-in OpenH264 build after it.
-  FF_FLAGS=(--disable-debug --disable-doc --disable-ffplay --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib
-      --enable-lzma --enable-iconv --enable-libfreetype --enable-libfontconfig --enable-libfribidi --enable-libharfbuzz
-      --enable-libass --enable-libvpx --enable-libsvtav1 --enable-libdav1d --enable-libopus --enable-libvorbis
-      --enable-libmp3lame --enable-libwebp --enable-libzimg --enable-libsoxr)
-  ( cd "/tmp/ffmpeg-${FFMPEG_VERSION}" && ./configure --prefix=/opt/ffmpeg --enable-shared --disable-static "${FF_FLAGS[@]}" \
-      '--disable-encoder=h264*,hevc*,libx264*,libx265*,libkvazaar,libopenh264,eac3,mpeg4,msmpeg4*,h263*' \
-      --extra-ldflags="-Wl,--disable-new-dtags -Wl,-rpath,/opt/ffmpeg/lib" \
-    && make -j"$(nproc)" && make install )
+  render_stage_take ffmpeg || render_stage_ffmpeg  # common.sh: built here, or taken prebuilt at its key
   [ -f /opt/ffmpeg/lib/pkgconfig/libavcodec.pc ] || render_fail "make install left no pkg-config file in /opt/ffmpeg"
-  mkdir -p /opt/ffmpeg/share/licenses/ffmpeg /opt/render/bin
-  cp "/tmp/ffmpeg-${FFMPEG_VERSION}"/{LICENSE.md,COPYING.LGPLv2.1,COPYING.LGPLv3} /opt/ffmpeg/share/licenses/ffmpeg/
-  # The opt-in OpenH264 build (codecs.sh enable-openh264). Only Cisco's headers and a link-time library are used, and
-  # neither is copied into the image. It is a second, static-libav FFmpeg of the same configuration plus
-  # --enable-libopenh264, installed as ffmpeg-openh264 beside ffmpeg. It names libopenh264.so.8 by rpath in the data
-  # volume, so it starts only after the person has put Cisco's own binary there; ffmpeg-select picks it then.
-  [ -n "${OPENH264_SHA256:-}" ] || render_fail "carries.env pins no OPENH264_SHA256 for the openh264-${OPENH264_VERSION} tarball"
-  curl -fsSL --retry 5 --retry-all-errors -o /tmp/openh264.tar.gz \
-    "https://github.com/cisco/openh264/archive/refs/tags/v${OPENH264_VERSION}.tar.gz"
-  echo "$OPENH264_SHA256  /tmp/openh264.tar.gz" | sha256sum -c --strict --quiet - || render_fail "openh264-${OPENH264_VERSION} is not the pinned tarball"
-  tar -xzf /tmp/openh264.tar.gz -C /tmp
-  make -C "/tmp/openh264-${OPENH264_VERSION}" -j"$(nproc)" OS=linux ARCH="$(uname -m | sed 's/aarch64/arm64/')" PREFIX=/tmp/oh264 install-shared >/dev/null
-  tar -xJf /tmp/ffmpeg.tar.xz -C /tmp --transform "s#^ffmpeg-${FFMPEG_VERSION}#ffmpeg-oh264#"
-  ( cd /tmp/ffmpeg-oh264 && PKG_CONFIG_PATH=/tmp/oh264/lib/pkgconfig ./configure --prefix=/tmp/ff-oh264 --disable-shared --enable-static \
-      "${FF_FLAGS[@]}" --enable-libopenh264 '--disable-encoder=hevc*,libx264*,libx265*,libkvazaar,h264_*,eac3,mpeg4,msmpeg4*,h263*' \
-      --extra-cflags="-I/tmp/oh264/include" \
-      --extra-ldflags="-L/tmp/oh264/lib -Wl,--disable-new-dtags -Wl,-rpath,/data/.engine/codecs:/opt/ffmpeg/lib" \
-    && make -j"$(nproc)" ffmpeg )
-  install -m 755 /tmp/ffmpeg-oh264/ffmpeg /opt/ffmpeg/bin/ffmpeg-openh264
   readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8' >/dev/null || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
   ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8 => not found' >/dev/null || render_fail "an OpenH264 library is already in the image"
-  mkdir -p /opt/ffmpeg/share/licenses/openh264-headers
-  cp "/tmp/openh264-${OPENH264_VERSION}/LICENSE" /opt/ffmpeg/share/licenses/openh264-headers/
-  rm -rf /tmp/ffmpeg.tar.xz "/tmp/ffmpeg-${FFMPEG_VERSION}" /tmp/ffmpeg-oh264 /tmp/ff-oh264 /tmp/openh264.tar.gz "/tmp/openh264-${OPENH264_VERSION}" /tmp/oh264
   # ffmpeg-select, the switch; codecs.sh, the person's command (docker exec <container> enable-openh264).
   install -m 755 /root/ffmpeg-select /opt/ffmpeg/bin/ffmpeg-select
-  mkdir -p /opt/render
+  mkdir -p /opt/render/bin
   install -m 755 /root/codecs.sh /opt/render/codecs.sh
   printf '#!/bin/sh\nexec /opt/render/codecs.sh enable-openh264 "$@"\n' > /usr/local/bin/enable-openh264
   printf '#!/bin/sh\nexec /opt/render/codecs.sh disable-openh264 "$@"\n' > /usr/local/bin/disable-openh264
@@ -416,24 +380,10 @@ chmod -R a+rX /opt/tools/inkjs
 render_record_binary inkjs "$INKJS_VERSION" MIT "npm:inkjs@${INKJS_VERSION}" /opt/tools/inkjs/node_modules/inkjs/package.json
 
 echo "== whisper.cpp"
-# Built here and pinned: on Linux with no binary HyperFrames tries `git clone`, which a closed worker refuses.
-# GGML_NATIVE off, so the binary still runs if the worker lands on another CPU model: on amd64 with the vector sets named,
-# on arm64 with the compiler's NEON default (the AVX options do not exist there).
-git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp.git /tmp/whisper.cpp
-# whisper-server is built in the same tree, so both link the same static libwhisper and ggml: audio.transcribe's warm
-# state holds one server with the model loaded, and its answers must be whisper-cli's (tool_run.verb_transcribe).
-if [ "$RENDER_ARCH" = amd64 ]; then GGML_VECTORS=(-DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON); else GGML_VECTORS=(); fi
-cmake -S /tmp/whisper.cpp -B /tmp/whisper.cpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
-      -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON -DWHISPER_BUILD_SERVER=ON \
-      -DGGML_NATIVE=OFF "${GGML_VECTORS[@]}"
-cmake --build /tmp/whisper.cpp/build -j"$(nproc)" --target whisper-cli whisper-server
-install -m 755 /tmp/whisper.cpp/build/bin/whisper-cli /opt/tools/bin/whisper-cli
-install -m 755 /tmp/whisper.cpp/build/bin/whisper-server /opt/tools/bin/whisper-server
-# The tag's own speech sample (samples/jfk.wav, 11 s of a 1961 public address, a US government work) is the served
-# check's speech fixture below: segments of words, split tokens and probabilities, which a tone never gives.
-[ -s /tmp/whisper.cpp/samples/jfk.wav ] || render_fail "whisper.cpp $WHISPER_TAG has no samples/jfk.wav for the served check"
-install -m 644 /tmp/whisper.cpp/samples/jfk.wav /tmp/whisper-speech.wav
-rm -rf /tmp/whisper.cpp
+# Built from source and pinned (common.sh's render_stage_whisper: whisper-cli and whisper-server from one tree, and the
+# tag's speech sample at /tmp/whisper-speech.wav), or taken prebuilt at its key; the served check below runs on either.
+render_stage_take whisper || render_stage_whisper
+[ -s /tmp/whisper-speech.wav ] || render_fail "the whisper.cpp row left no /tmp/whisper-speech.wav for the served check"
 curl -fsSL -o /opt/tools/models/ggml-small.bin \
   "https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_REVISION}/ggml-small.bin"
 GOT="$(stat -c %s /opt/tools/models/ggml-small.bin)"

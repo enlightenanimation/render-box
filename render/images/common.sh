@@ -234,3 +234,203 @@ render_write_image_json() {
   chmod 644 /opt/render/IMAGE.json
   cat /opt/render/IMAGE.json
 }
+
+# ---- three rows built once, then reused: staged rows -----------------------------------------------------------------
+# The open image's three compile-heavy rows (FFmpeg from source, whisper.cpp, and MVE with mvs-texturing's texrecon) are
+# built by the functions below. render_cpu.sh and wave two's threed.sh call each one in its row. images/Dockerfile.stage
+# calls the same function on the same Ubuntu to build that row alone into a stage: a tar of the files it installs, and
+# <row>.key, .os, .built and .apt beside it. images/Dockerfile copies stages into /root/stages by its RENDER_STAGE_<ROW>
+# build args; the render-box door keeps them in its registry by key. A row unpacks its stage only when the stage's key is
+# render_stage_key's here (the hash of the row's function as written in this file, the pins and build packages it
+# names, the stage build's tools, the apt instant and the architecture) and it was built on this Ubuntu release;
+# otherwise it builds the row. Every check of the row runs on what it unpacked, as on a fresh build.
+# The hosted bake carries no stage, so it builds each row as before.
+RENDER_COMMON="${BASH_SOURCE[0]}"
+RENDER_STAGES="ffmpeg whisper mve"
+# What a stage build installs before its row: the fetchers and compilers every row uses (render_cpu.sh's apt row
+# installs the same, in CORE and BUILD).
+RENDER_STAGE_TOOLS="ca-certificates curl xz-utils git cmake g++ make pkg-config"
+# The open FFmpeg's build packages: the libraries the LGPL source build links (the open flavour's apt row installs these).
+RENDER_STAGE_APT_ffmpeg="nasm zlib1g-dev libbz2-dev liblzma-dev libvpx-dev libsvtav1enc-dev libdav1d-dev libopus-dev libvorbis-dev libmp3lame-dev libwebp-dev libzimg-dev libsoxr-dev libass-dev libfreetype-dev libfontconfig-dev libfribidi-dev libharfbuzz-dev"
+RENDER_STAGE_INPUTS_ffmpeg="FFMPEG_VERSION FFMPEG_SHA256 OPENH264_VERSION OPENH264_SHA256 RENDER_STAGE_APT_ffmpeg"
+RENDER_STAGE_OUT_ffmpeg="/opt/ffmpeg"
+WHISPER_TAG=v1.9.5
+RENDER_STAGE_APT_whisper=""
+RENDER_STAGE_INPUTS_whisper="WHISPER_TAG"
+RENDER_STAGE_OUT_whisper="/opt/tools/bin/whisper-cli /opt/tools/bin/whisper-server /tmp/whisper-speech.wav"
+MVE_COMMIT=bf2279f161ba962072ecac85224c15e82bc5f52e
+MVS_TEXTURING_COMMIT=f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1
+RENDER_STAGE_APT_mve="libpng-dev libjpeg-dev libtiff-dev libtbb-dev libeigen3-dev"
+RENDER_STAGE_INPUTS_mve="MVE_COMMIT MVS_TEXTURING_COMMIT RENDER_STAGE_APT_mve"
+RENDER_STAGE_OUT_mve="/opt/tools/mve"
+
+# render_stage_key ROW: sixteen hex digits that name the row's stage. Written so the door can compute it from the
+# exported files with no image: sourcing this file and the flavour, with RENDER_ARCH set.
+render_stage_key() {
+  local text inputs="RENDER_STAGE_INPUTS_$1" v
+  text="$(sed -n "/^render_stage_$1() {\$/,/^}\$/p" "$RENDER_COMMON")"
+  [ -n "$text" ] || render_fail "common.sh has no render_stage_$1"
+  { printf '%s\n' "$text"
+    for v in ${!inputs}; do printf '%s=%s\n' "$v" "${!v:-}"; done
+    printf '%s\n' "$RENDER_STAGE_TOOLS" "$RENDER_PIN_TIME" "$RENDER_ARCH"
+  } | sha256sum | cut -c1-16
+}
+
+render_stage_os() { ( . /etc/os-release && echo "$ID $VERSION_ID" ); }
+
+# render_stage_take ROW: true once the row's stage, at its own key and from this Ubuntu release, is unpacked in place.
+# Existing folders keep their owner and mode (--no-overwrite-dir): the stage brings files, never /tmp's or /opt's mode.
+render_stage_take() {
+  local meta="/root/stages/$1" key had os
+  [ -f "$meta.tar" ] || return 1
+  key="$(render_stage_key "$1")" had="$(cat "$meta.key" 2>/dev/null || true)" os="$(cat "$meta.os" 2>/dev/null || true)"
+  if [ "$had" != "$key" ] || [ "$os" != "$(render_stage_os)" ]; then
+    echo "stage $1 is ${had:-unkeyed} on ${os:-?}, not $key on $(render_stage_os): the row builds" >&2
+    return 1
+  fi
+  tar -xpf "$meta.tar" --no-overwrite-dir -C / || render_fail "could not unpack the $1 stage"
+  echo "stage $1 $key: taken, built $(cat "$meta.built" 2>/dev/null || echo '?')"
+}
+
+# render_stage_runtime ROW: the runtime packages the stage's build packages brought (none are -dev), for apt to install.
+render_stage_runtime() { cat "/root/stages/$1.apt"; }
+
+# render_stage_build ROW: images/Dockerfile.stage's step, as root on a bare Ubuntu: the stage tools and the row's build
+# packages, the row's function, then /stage/ROW.tar (exactly the row's paths) beside ROW.key, .os, .built and .apt.
+render_stage_build() {
+  local row="$1" apt="RENDER_STAGE_APT_$1" out="RENDER_STAGE_OUT_$1" p paths=()
+  render_begin "$RENDER_COMMON"
+  apt-get update -y
+  apt-get install -y --no-install-recommends $RENDER_STAGE_TOOLS
+  dpkg-query -W -f='${Package}\n' | LC_ALL=C sort > /tmp/stage-before.txt
+  [ -z "${!apt}" ] || apt-get install -y --no-install-recommends ${!apt}
+  mkdir -p /opt/tools/bin /stage
+  "render_stage_$row"
+  for p in ${!out}; do [ -e "$p" ] || render_fail "render_stage_$row left no $p"; paths+=("${p#/}"); done
+  tar -cpf "/stage/$row.tar" -C / "${paths[@]}"
+  { dpkg-query -W -f='${Package}\n' | LC_ALL=C sort | comm -13 /tmp/stage-before.txt - | grep -v -- '-dev$' || true; } \
+    > "/stage/$row.apt"
+  render_stage_key "$row" > "/stage/$row.key"
+  render_stage_os > "/stage/$row.os"
+  date -u +%Y-%m-%dT%H:%M:%SZ > "/stage/$row.built"
+}
+
+# FFmpeg from ffmpeg.org source into /opt/ffmpeg (render_cpu.sh's open row says what it carries and leaves out).
+render_stage_ffmpeg() {
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/ffmpeg.tar.xz "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz"
+  echo "$FFMPEG_SHA256  /tmp/ffmpeg.tar.xz" | sha256sum -c --strict --quiet - || render_fail "ffmpeg-${FFMPEG_VERSION} is not the pinned tarball"
+  tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
+  local FF_FLAGS
+  # The configure flags both builds share: the default build below and the opt-in OpenH264 build after it.
+  FF_FLAGS=(--disable-debug --disable-doc --disable-ffplay --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib
+      --enable-lzma --enable-iconv --enable-libfreetype --enable-libfontconfig --enable-libfribidi --enable-libharfbuzz
+      --enable-libass --enable-libvpx --enable-libsvtav1 --enable-libdav1d --enable-libopus --enable-libvorbis
+      --enable-libmp3lame --enable-libwebp --enable-libzimg --enable-libsoxr)
+  ( cd "/tmp/ffmpeg-${FFMPEG_VERSION}" && ./configure --prefix=/opt/ffmpeg --enable-shared --disable-static "${FF_FLAGS[@]}" \
+      '--disable-encoder=h264*,hevc*,libx264*,libx265*,libkvazaar,libopenh264,eac3,mpeg4,msmpeg4*,h263*' \
+      --extra-ldflags="-Wl,--disable-new-dtags -Wl,-rpath,/opt/ffmpeg/lib" \
+    && make -j"$(nproc)" && make install )
+  mkdir -p /opt/ffmpeg/share/licenses/ffmpeg
+  cp "/tmp/ffmpeg-${FFMPEG_VERSION}"/{LICENSE.md,COPYING.LGPLv2.1,COPYING.LGPLv3} /opt/ffmpeg/share/licenses/ffmpeg/
+  # The opt-in OpenH264 build (codecs.sh enable-openh264). Only Cisco's headers and a link-time library are used, and
+  # neither is copied into the image. It is a second, static-libav FFmpeg of the same configuration plus
+  # --enable-libopenh264, installed as ffmpeg-openh264 beside ffmpeg. It names libopenh264.so.8 by rpath in the data
+  # volume, so it starts only after the person has put Cisco's own binary there; ffmpeg-select picks it then.
+  [ -n "${OPENH264_SHA256:-}" ] || render_fail "carries.env pins no OPENH264_SHA256 for the openh264-${OPENH264_VERSION} tarball"
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/openh264.tar.gz \
+    "https://github.com/cisco/openh264/archive/refs/tags/v${OPENH264_VERSION}.tar.gz"
+  echo "$OPENH264_SHA256  /tmp/openh264.tar.gz" | sha256sum -c --strict --quiet - || render_fail "openh264-${OPENH264_VERSION} is not the pinned tarball"
+  tar -xzf /tmp/openh264.tar.gz -C /tmp
+  make -C "/tmp/openh264-${OPENH264_VERSION}" -j"$(nproc)" OS=linux ARCH="$(uname -m | sed 's/aarch64/arm64/')" PREFIX=/tmp/oh264 install-shared >/dev/null
+  tar -xJf /tmp/ffmpeg.tar.xz -C /tmp --transform "s#^ffmpeg-${FFMPEG_VERSION}#ffmpeg-oh264#"
+  ( cd /tmp/ffmpeg-oh264 && PKG_CONFIG_PATH=/tmp/oh264/lib/pkgconfig ./configure --prefix=/tmp/ff-oh264 --disable-shared --enable-static \
+      "${FF_FLAGS[@]}" --enable-libopenh264 '--disable-encoder=hevc*,libx264*,libx265*,libkvazaar,h264_*,eac3,mpeg4,msmpeg4*,h263*' \
+      --extra-cflags="-I/tmp/oh264/include" \
+      --extra-ldflags="-L/tmp/oh264/lib -Wl,--disable-new-dtags -Wl,-rpath,/data/.engine/codecs:/opt/ffmpeg/lib" \
+    && make -j"$(nproc)" ffmpeg )
+  install -m 755 /tmp/ffmpeg-oh264/ffmpeg /opt/ffmpeg/bin/ffmpeg-openh264
+  mkdir -p /opt/ffmpeg/share/licenses/openh264-headers
+  cp "/tmp/openh264-${OPENH264_VERSION}/LICENSE" /opt/ffmpeg/share/licenses/openh264-headers/
+  rm -rf /tmp/ffmpeg.tar.xz "/tmp/ffmpeg-${FFMPEG_VERSION}" /tmp/ffmpeg-oh264 /tmp/ff-oh264 /tmp/openh264.tar.gz "/tmp/openh264-${OPENH264_VERSION}" /tmp/oh264
+}
+
+# whisper.cpp's whisper-cli and whisper-server into /opt/tools/bin, and the tag's speech sample at /tmp/whisper-speech.wav.
+render_stage_whisper() {
+  # Built here and pinned: on Linux with no binary HyperFrames tries `git clone`, which a closed worker refuses.
+  # GGML_NATIVE off, so the binary still runs if the worker lands on another CPU model: on amd64 with the vector sets named,
+  # on arm64 with the compiler's NEON default (the AVX options do not exist there).
+  git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp.git /tmp/whisper.cpp
+  # whisper-server is built in the same tree, so both link the same static libwhisper and ggml: audio.transcribe's warm
+  # state holds one server with the model loaded, and its answers must be whisper-cli's (tool_run.verb_transcribe).
+  local GGML_VECTORS
+  if [ "$RENDER_ARCH" = amd64 ]; then GGML_VECTORS=(-DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON); else GGML_VECTORS=(); fi
+  cmake -S /tmp/whisper.cpp -B /tmp/whisper.cpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+        -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON -DWHISPER_BUILD_SERVER=ON \
+        -DGGML_NATIVE=OFF "${GGML_VECTORS[@]}"
+  cmake --build /tmp/whisper.cpp/build -j"$(nproc)" --target whisper-cli whisper-server
+  install -m 755 /tmp/whisper.cpp/build/bin/whisper-cli /opt/tools/bin/whisper-cli
+  install -m 755 /tmp/whisper.cpp/build/bin/whisper-server /opt/tools/bin/whisper-server
+  # The tag's own speech sample (samples/jfk.wav, 11 s of a 1961 public address, a US government work) is the served
+  # check's speech fixture below: segments of words, split tokens and probabilities, which a tone never gives.
+  [ -s /tmp/whisper.cpp/samples/jfk.wav ] || render_fail "whisper.cpp $WHISPER_TAG has no samples/jfk.wav for the served check"
+  install -m 644 /tmp/whisper.cpp/samples/jfk.wav /tmp/whisper-speech.wav
+  rm -rf /tmp/whisper.cpp
+}
+
+# MVE's programs and mvs-texturing's texrecon into /opt/tools/mve, with their licence texts and the build packages used.
+render_stage_mve() {
+  local src=/tmp/mve-src dir url commit try
+  # Source trees at a 40-hex commit (git checks every object against it): MVE, and mvs-texturing with the three
+  # libraries its elibs/CMakeLists.txt would otherwise clone unpinned at build time. Three tries each.
+  while read -r dir url commit; do
+    git init -q "$src/$dir"
+    for try in 1 2 3; do
+      git -C "$src/$dir" fetch -q --depth 1 "$url" "$commit" && break
+      [ "$try" = 3 ] && render_fail "could not fetch $url at $commit"
+      sleep 20
+    done
+    git -C "$src/$dir" -c advice.detachedHead=false checkout -q FETCH_HEAD
+    [ "$(git -C "$src/$dir" rev-parse HEAD)" = "$commit" ] || render_fail "$url is not at $commit"
+  done <<EOF
+mve https://github.com/simonfuhrmann/mve.git $MVE_COMMIT
+tex https://github.com/nmoehrle/mvs-texturing.git $MVS_TEXTURING_COMMIT
+tex/elibs/mve https://github.com/nmoehrle/mve.git 91c0f3fde0781399b2fe872d8e52e4899274a84a
+tex/elibs/rayint https://github.com/nmoehrle/rayint.git b62c8905f6dd11a179128517e814e0e00f9bb809
+tex/elibs/mapmap https://github.com/dthuerck/mapmap_cpu.git fa526e0963ca3e431a02aa7b9e87b85ba8a8e304
+EOF
+  mkdir -p /opt/tools/mve/bin /opt/tools/mve/share/licenses
+  # shellcheck disable=SC2086
+  dpkg-query -W -f='${Package}=${Version}\n' $RENDER_STAGE_APT_mve libtbb12 > /opt/tools/mve/share/build-apt.txt
+  # Eigen's headers are compiled into texrecon (MPL-2.0): keep the package's copyright file before the purge.
+  cp /usr/share/doc/libeigen3-dev/copyright /opt/tools/mve/share/licenses/eigen-copyright.txt
+  cp /usr/share/doc/libtbb12/copyright /opt/tools/mve/share/licenses/libtbb12-copyright.txt
+  ( cd "$src"
+    # Eigen from noble's 3.4 headers instead of the MD5-only 3.3.2 download, and no ExternalProject clone at build.
+    ln -s /usr/include/eigen3 tex/elibs/eigen
+    printf 'add_custom_target(ext_mve)\nadd_custom_target(ext_rayint)\nadd_custom_target(ext_eigen)\nadd_custom_target(ext_mapmap)\n' > tex/elibs/CMakeLists.txt
+    # sfmrecon asks for SIFT and SURF; SURF carries a patent notice in libs/sfm, so SIFT only.
+    grep -q 'feature_types = sfm::FeatureSet::FEATURE_ALL' mve/apps/sfmrecon/sfmrecon.cc || render_fail "sfmrecon.cc has no FEATURE_ALL line to patch"
+    sed -i 's/feature_types = sfm::FeatureSet::FEATURE_ALL/feature_types = sfm::FeatureSet::FEATURE_SIFT/' mve/apps/sfmrecon/sfmrecon.cc
+    # A portable build on both architectures: no -march=native, -msse* or -mfpmath=sse (the intrinsics are #if-guarded).
+    export CXXINTRINSICS=""
+    sed -i 's/ -march=native//; s/ -mfpmath=sse//' tex/CMakeLists.txt
+    ! grep -n -E -- '-march=native|-mfpmath=sse' tex/CMakeLists.txt || render_fail "x86 flags left in mvs-texturing's CMakeLists.txt"
+    for l in math util mve sfm dmrecon fssr; do make -C "mve/libs/$l" -j"$(nproc)"; done
+    for a in makescene sfmrecon dmrecon scene2pset fssrecon meshclean; do make -C "mve/apps/$a" -j"$(nproc)"; done
+    make -C tex/elibs/mve/libs/mve -j"$(nproc)"
+    make -C tex/elibs/mve/libs/util -j"$(nproc)"
+    cmake -S tex -B tex/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    cmake --build tex/build -j"$(nproc)" --target texrecon
+    for a in makescene sfmrecon dmrecon scene2pset fssrecon meshclean; do install -m 755 "mve/apps/$a/$a" /opt/tools/mve/bin/; done
+    install -m 755 tex/build/apps/texrecon/texrecon /opt/tools/mve/bin/
+    # Licence texts from the pinned trees themselves; nmoehrle/mve is a fork under MVE's own licence.
+    cmp -s mve/LICENSE.txt tex/elibs/mve/LICENSE.txt || render_fail "nmoehrle/mve's LICENSE.txt is not MVE's"
+    for pair in mve/LICENSE.txt:mve.txt tex/LICENSE.txt:mvs-texturing.txt tex/elibs/rayint/LICENSE.txt:rayint.txt \
+                tex/elibs/mapmap/LICENSE.txt:mapmap_cpu.txt tex/elibs/mapmap/ext/dset/LICENSE.txt:dset-zlib.txt; do
+      install -m 644 "${pair%%:*}" "/opt/tools/mve/share/licenses/${pair#*:}"
+    done
+    # easyexif's BSD-2-Clause notice is the header comment of libs/mve/image_exif.cc, which both MVE trees build.
+    sed -n '1,/\*\//p' mve/libs/mve/image_exif.cc > /opt/tools/mve/share/licenses/easyexif.txt
+    grep -q 'Redistributions in binary form' /opt/tools/mve/share/licenses/easyexif.txt || render_fail "image_exif.cc has no easyexif licence header" )
+  rm -rf "$src"
+}
