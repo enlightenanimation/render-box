@@ -1,6 +1,6 @@
 {
  "kind": "cpu",
- "image": "render-gce-cpu-20261209-3a27003",
+ "image": "render-gce-cpu-20261209-7e1d3c4",
  "labels": {
   "cad": "v1",
   "chem": "v1",
@@ -385,7 +385,7 @@
   "render/images/open/wave2/web_libs-vendor.txt": "73145f4f1af898cc6c5f78a79dbf60bb6f7a3d1fe9e267e150fdc37d5606d926",
   "render/images/open/wave2/web_libs.sh": "c6163105d396b20f92153b37fccc8f4e7d08a604dcf52c1fc14d1c802ac32301",
   "render/images/pb_materials.json": "13a244225e532d1fe44f07f184a9f2ed0cfd3b410bea47dc499013eddd2f1197",
-  "render/ops.py": "8e67186ced3aebf9341cc894b1f78c52df5b380c803bdbc6700da8864a2074cd",
+  "render/ops.py": "9b3fbd9ce4ba2c06fdd62f5646d72ac2e251e4e4ebf81b1a2ea9eee1d47ee40f",
   "render/perf.py": "c74e1e20d5e5b6083c744938aa8863e9ce9800f633ac51a2844d424fa28071c5",
   "render/processes.py": "bb1935fad5c3747ff43e78f21c9891d460b266eb8483c1117257de3bf26090d2",
   "render/protocol.py": "1ff73ee3e980e821c802032101c2473f041d5db65bea2290b75d4e89df7d9623",

@@ -17,6 +17,7 @@ Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU 
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.batch: writes out/measures.json
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row physics.batch: its guidance names Blender
+- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.batch: its guidance runs MuJoCo: "Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU with MuJoCo Warp (Apache-2.0), every row a world of one batch: for sweeps, fall tests and training data."
 
 ## Linked from
 

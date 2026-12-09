@@ -1,6 +1,6 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "cc62cd36e4f2e261",
+ "graph_version": "21b99770f8a10dc7",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "a68f4272903e6c376216d0d02709ad288e3ce4b43181f5c5891017103cd50b89",
@@ -126,9 +126,9 @@
   },
   "bm25": {
    "all": {
-    "mrr@10": 0.589,
+    "mrr@10": 0.5928,
     "n": 149,
-    "recall@1": 0.5235,
+    "recall@1": 0.5302,
     "recall@5": 0.6711
    },
    "by_stratum": {
@@ -181,9 +181,9 @@
      "recall@5": 0.0
     },
     "op": {
-     "mrr@10": 0.8037,
+     "mrr@10": 0.821,
      "n": 29,
-     "recall@1": 0.7241,
+     "recall@1": 0.7586,
      "recall@5": 0.931
     },
     "paper": {
@@ -205,7 +205,7 @@
      "recall@5": 0.75
     },
     "skill": {
-     "mrr@10": 0.667,
+     "mrr@10": 0.6686,
      "n": 40,
      "recall@1": 0.55,
      "recall@5": 0.825

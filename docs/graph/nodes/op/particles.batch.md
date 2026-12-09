@@ -16,3 +16,4 @@ Steps many copies (rows) of a block of fluid particles at once on a GPU and samp
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row particles.batch: writes out/measures.json
+- uses [Newton](../tool/newton-physics.md) (`tool:newton-physics`): ops.py row particles.batch: its guidance runs Newton: "…engine mpm (default): Newton's implicit MPM (Apache-2.0), water, metres and seconds, z up, a ground plane, e…"

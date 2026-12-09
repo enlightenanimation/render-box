@@ -19,6 +19,7 @@ A parametric CAD part from code: the call's Python script runs build123d (Apache
 - uses [PNG](../format/png.md) (`format:png`): ops.py row cad.build: writes out/preview.png
 - uses [STEP (ISO 10303)](../format/step.md) (`format:step`): ops.py row cad.build: writes out/model.step
 - uses [STL](../format/stl.md) (`format:stl`): ops.py row cad.build: writes out/model.stl
+- uses [build123d](../tool/build123d.md) (`tool:build123d`): ops.py row cad.build: its guidance runs build123d: "…A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid…"
 
 ## Linked from
 

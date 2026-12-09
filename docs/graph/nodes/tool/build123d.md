@@ -17,3 +17,4 @@ Python parametric CAD library on the OCCT kernel; parts and assemblies as code.
 
 - [Generate DXF cut profiles from build123d sources](../method/generate-dxf-cut-profiles-from-build123d-sources.md) (`method:generate-dxf-cut-profiles-from-build123d-sources`) uses this
 - [Project an engineering drawing from the 3D part](../method/project-an-engineering-drawing-from-the-3d-part.md) (`method:project-an-engineering-drawing-from-the-3d-part`) requires this
+- [cad.build](../op/cad.build.md) (`op:cad.build`) uses this

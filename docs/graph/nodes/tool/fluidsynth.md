@@ -17,6 +17,7 @@ Software synthesiser that renders MIDI notes to audio using SoundFont instrument
 ## Linked from
 
 - [music.render](../op/music.render.md) (`op:music.render`) uses this
+- [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
 - [render-studio-animatic](../skill/render-studio-animatic.md) (`skill:render-studio-animatic`) uses this
 - [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this

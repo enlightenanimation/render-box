@@ -1,0 +1,350 @@
+[
+ {
+  "name": "multihop-indoor-clip-rebuild-scoring",
+  "stratum": "multihop",
+  "brief": "We're comparing coding agents that recreate real indoor phone clips as editable animated 3D scene programs. Inside that benchmark project, where is the scoring side that renders each attempt from the camera and compares learned video features, plus the form for people to rank results?",
+  "expected": [
+   "verifier:bvb-video-to-blender-benchmark"
+  ],
+  "path": [
+   "verifier:bvb-video-to-blender-benchmark",
+   "repo:yoloytang/bvb"
+  ]
+ },
+ {
+  "name": "multihop-one-browser-script-three-outputs",
+  "stratum": "multihop",
+  "brief": "Each front-end change in my pull requests needs a recorded walkthrough clip, a regression test and screenshots for the docs. Can one headless browser automation script driven against fixtures produce all three?",
+  "expected": [
+   "method:one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media"
+  ],
+  "path": [
+   "method:one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media",
+   "tool:playwright"
+  ]
+ },
+ {
+  "name": "multihop-test-compiled-video-prompts-offline",
+  "stratum": "multihop",
+  "brief": "Our LLM fills in a tiny strict JSON schema and code turns it into the final text-to-video prompt, refusing bad input. How do I regression-test that compiler (round-trip into form fields, continuity lines, reference-image prompts) without calling the video model?",
+  "expected": [
+   "verifier:h3-prompt-compile-fixture-tests"
+  ],
+  "path": [
+   "verifier:h3-prompt-compile-fixture-tests",
+   "method:compile-video-prompts-from-semantic-json-through-a-fail-closed-validator"
+  ]
+ },
+ {
+  "name": "multihop-agent-edited-2d-browser-game-layout",
+  "stratum": "multihop",
+  "brief": "My prototype on a popular 2D HTML5 sprite-and-physics framework is turning into a real browser game that agents keep changing. How should I lay out the project so rules get unit tests without the DOM and an automated browser test can drive the bundled html file straight from disk?",
+  "expected": [
+   "method:web-game-scaffold-with-pure-rules-and-state-hook"
+  ],
+  "path": [
+   "method:web-game-scaffold-with-pure-rules-and-state-hook",
+   "tool:phaser"
+  ]
+ },
+ {
+  "name": "multihop-boolean-kernel-speed-shootout",
+  "stratum": "multihop",
+  "brief": "Before picking a geometry kernel for solid unions and differences, I want timing and checksum-stability numbers from the same scenarios run against the exact-predicate C++ computational geometry library, OpenCascade and a Rust CSG crate.",
+  "expected": [
+   "verifier:cross-kernel-cad-boolean-benchmark"
+  ],
+  "path": [
+   "verifier:cross-kernel-cad-boolean-benchmark",
+   "tool:cgal"
+  ]
+ },
+ {
+  "name": "multihop-review-generated-prop-after-routing",
+  "stratum": "multihop",
+  "brief": "We decided this game prop can't be built from code or a kit, so it came out of a photo-to-mesh generator. What's the visual acceptance check for that model: is it the right thing, does it have a back, is it upright, no fake ground slab, under the poly budget?",
+  "expected": [
+   "verifier:five-view-generated-mesh-review"
+  ],
+  "path": [
+   "verifier:five-view-generated-mesh-review",
+   "method:route-a-3d-asset-by-how-its-parts-assemble"
+  ]
+ },
+ {
+  "name": "multihop-robot-sim-on-python-kernel-compiler",
+  "stratum": "multihop",
+  "brief": "I want a robot-learning physics engine that runs on the graphics card and is built on top of NVIDIA's Python JIT kernel framework, so I can keep gradients available later. What is it?",
+  "expected": [
+   "tool:newton-physics"
+  ],
+  "path": [
+   "tool:newton-physics",
+   "tool:nvidia-warp"
+  ]
+ },
+ {
+  "name": "multihop-traced-logo-quality-gate",
+  "stratum": "multihop",
+  "brief": "An agent skill is redrawing our raster brand mark as vector shapes so each piece can be animated. What gate checks the traced paths are smooth and still line up with the original image before any animation starts?",
+  "expected": [
+   "verifier:logo-edge-smoothness-and-overlap"
+  ],
+  "path": [
+   "verifier:logo-edge-smoothness-and-overlap",
+   "repo:nolangz/pixel2motion"
+  ]
+ },
+ {
+  "name": "multihop-scan-file-to-editable-floorplan",
+  "stratum": "multihop",
+  "brief": "I have a Stanford-style polygon file from scanning an apartment. I want a model to read it and give me walls, doors, windows and furniture boxes as parametric commands I can edit, not a mesh.",
+  "expected": [
+   "method:read-a-room-layout-as-structured-language-from-a-point-cloud"
+  ],
+  "path": [
+   "method:read-a-room-layout-as-structured-language-from-a-point-cloud",
+   "format:ply"
+  ]
+ },
+ {
+  "name": "multihop-tutoring-board-drawing-score",
+  "stratum": "multihop",
+  "brief": "In that Tsinghua AI teaching project where agents lecture and sketch on a board, how do they automatically score whether the drawn diagrams overlap, run off the edge, and keep shapes in proportion?",
+  "expected": [
+   "verifier:whiteboard-layout-and-shape-geometry-eval"
+  ],
+  "path": [
+   "verifier:whiteboard-layout-and-shape-geometry-eval",
+   "repo:thu-maic/openmaic"
+  ]
+ },
+ {
+  "name": "multihop-warehouse-clip-labels-parseable",
+  "stratum": "multihop",
+  "brief": "I'm auto-labelling fixed warehouse camera clips with a vision-language model and my ingester keeps choking on chatty answers. How should the prompt force exactly two machine-readable objects, clip info first and then the list of incidents?",
+  "expected": [
+   "method:extract-video-events-as-a-metadata-object-then-an-events-object"
+  ],
+  "path": [
+   "method:extract-video-events-as-a-metadata-object-then-an-events-object",
+   "format:json"
+  ]
+ },
+ {
+  "name": "multihop-street-address-to-cad-test-site",
+  "stratum": "multihop",
+  "brief": "With the agent skills that ship in a package manager for modular hardware, I'd like to turn a real street address into a CAD site with fitted terrain and mapped roads and buildings, so I can drop my robot there and test it.",
+  "expected": [
+   "method:generate-a-test-landscape-scene-from-elevation-and-openstreetmap"
+  ],
+  "path": [
+   "method:generate-a-test-landscape-scene-from-elevation-and-openstreetmap",
+   "repo:partcad/partcad"
+  ]
+ },
+ {
+  "name": "multihop-pause-llm-server-for-final-renders",
+  "stratum": "multihop",
+  "brief": "A local LLM server holds both my GPUs. I want to queue the final animation renders, stop the server until VRAM frees up, split frames across the cards, mux the soundtrack into MP4 with the usual command-line encoder, then restart the server.",
+  "expected": [
+   "method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it"
+  ],
+  "path": [
+   "method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it",
+   "tool:ffmpeg"
+  ]
+ },
+ {
+  "name": "multihop-film-shot-face-identity-gate",
+  "stratum": "multihop",
+  "brief": "For each shot of my staged short film, made in-engine or with a video model, I need the checks that decide if it ships, including detecting faces with the small OpenCV face detector and matching them against the cast's identity pack.",
+  "expected": [
+   "skill:render-studio-shots"
+  ],
+  "path": [
+   "skill:render-studio-shots",
+   "tool:yunet-2023mar"
+  ]
+ },
+ {
+  "name": "multihop-swarm-scene-body-motion-stage",
+  "stratum": "multihop",
+  "brief": "I'm coordinating a short scene with several people as parallel branches on one shared world. At the body-motion step, how do I map the matched capture onto each character's armature and gate on foot skating and limb errors before merging?",
+  "expected": [
+   "skill:render-box-cinematic-short"
+  ],
+  "path": [
+   "skill:render-box-cinematic-short",
+   "op:motion.retarget"
+  ]
+ },
+ {
+  "name": "multihop-rigged-prop-into-csharp-engine",
+  "stratum": "multihop",
+  "brief": "I modelled a rigged, animated prop in the free open-source 3D suite and now need it placed in my C# game engine project at the right size, without the materials arriving flat grey. What's the export-then-import route?",
+  "expected": [
+   "method:hand-off-a-blender-model-to-unity-through-a-file-seam"
+  ],
+  "path": [
+   "method:hand-off-a-blender-model-to-unity-through-a-file-seam",
+   "tool:unity"
+  ]
+ },
+ {
+  "name": "multihop-clay-shots-before-paid-video",
+  "stratum": "multihop",
+  "brief": "Before paying for any video-model generations, I want to rough out several shots that share one room in a headless grey clay scene, get framing and occlusion numbers, have a person sign off on a review render, then encode the flat pass into a video with the standard command-line encoder to drive the generation.",
+  "expected": [
+   "method:block-shots-in-headless-blender-greybox-before-paying-for-generation"
+  ],
+  "path": [
+   "method:block-shots-in-headless-blender-greybox-before-paying-for-generation",
+   "tool:ffmpeg"
+  ]
+ },
+ {
+  "name": "multihop-same-face-score-per-second",
+  "stratum": "multihop",
+  "brief": "For a casting continuity check, give me a similarity score per second for whether the actor in this generated clip has the same face as my reference photo, using a small CPU face detector to find the face in each still before comparing.",
+  "expected": [
+   "op:video.face_match"
+  ],
+  "path": [
+   "op:video.face_match",
+   "tool:yunet-2023mar"
+  ]
+ },
+ {
+  "name": "multihop-hammer-autorouter-on-public-boards",
+  "stratum": "multihop",
+  "brief": "My circuit board autorouting plan is checked before it runs, but I want to hammer it on real public board designs: rip out their traces, re-route each through the plan, and tally per board how many connections complete and how many design-rule violations appear.",
+  "expected": [
+   "verifier:pcb-router-stress-test-on-stripped-open-boards"
+  ],
+  "path": [
+   "verifier:pcb-router-stress-test-on-stripped-open-boards",
+   "method:prove-a-pcb-routing-plan-before-running-it"
+  ]
+ },
+ {
+  "name": "multihop-llm-lower-third-markup",
+  "stratum": "multihop",
+  "brief": "I want a language model to write an animated lower-third for my edit as plain web markup and one scoped style block, moved only by a paused tweening timeline the renderer scrubs frame by frame, so every render gives identical pixels.",
+  "expected": [
+   "method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline"
+  ],
+  "path": [
+   "method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline",
+   "format:html"
+  ]
+ },
+ {
+  "name": "multihop-film-score-midi-soundfont",
+  "stratum": "multihop",
+  "brief": "Once picture is locked on my short film, I need to write the score as MIDI cues on the tempo map, render them to audio with the free General MIDI soundfont bundled with the open notation app, and add effects and ambience from a cue sheet.",
+  "expected": [
+   "skill:render-studio-score-sound"
+  ],
+  "path": [
+   "skill:render-studio-score-sound",
+   "tool:musescore-general-soundfont"
+  ]
+ },
+ {
+  "name": "multihop-agent-printer-refuses-unsafe",
+  "stratum": "multihop",
+  "brief": "Our agent can send jobs to a desktop filament printer. I want tests showing it refuses to start when the printer has a hidden error, catches slicer failures by exit code, and that the zipped print project it hands over has well-formed XML inside.",
+  "expected": [
+   "verifier:printer-safety-and-slicer-profile-gates"
+  ],
+  "path": [
+   "verifier:printer-safety-and-slicer-profile-gates",
+   "format:3mf"
+  ]
+ },
+ {
+  "name": "multihop-webgl-shot-checked-by-screenshots",
+  "stratum": "multihop",
+  "brief": "I'm coding a camera move as a browser WebGL scene for the cloud renderer and want to check it with headless page screenshots at the first frame, the thirds and the last frame for a level horizon, subject size and a clean loop.",
+  "expected": [
+   "skill:render-box-threejs"
+  ],
+  "path": [
+   "skill:render-box-threejs",
+   "op:web.snapshot"
+  ]
+ },
+ {
+  "name": "multihop-flipped-faces-no-regression",
+  "stratum": "multihop",
+  "brief": "After retopology my character has flipped normals, folds and thin slivers. I want a script in the open-source 3D suite that repairs one problem at a time and throws away any change that makes some other count go up.",
+  "expected": [
+   "method:fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-worsens"
+  ],
+  "path": [
+   "method:fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-worsens",
+   "tool:blender"
+  ]
+ },
+ {
+  "name": "multihop-eight-way-sprites-regression",
+  "stratum": "multihop",
+  "brief": "I generate eight-way top-down pixel characters from signed-distance shape specs written in YAML. After each change I want reference pose images compared and proof that the exported sheet still loads in Godot, Unity and MonoGame.",
+  "expected": [
+   "verifier:spritekiln-golden-renders-and-engine-import-checks"
+  ],
+  "path": [
+   "verifier:spritekiln-golden-renders-and-engine-import-checks",
+   "method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec"
+  ]
+ },
+ {
+  "name": "multihop-product-photo-to-pbr-glb",
+  "stratum": "multihop",
+  "brief": "One product photo in, a textured GLB with PBR maps out, run headless as a node-graph workflow on Microsoft's newer structured-latent mesh generator with a resolution preset I can choose.",
+  "expected": [
+   "method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui"
+  ],
+  "path": [
+   "method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui",
+   "model:microsoft/trellis.2"
+  ]
+ },
+ {
+  "name": "multihop-anime-on-twos-smoother",
+  "stratum": "multihop",
+  "brief": "I want to raise the frame rate of an anime clip drawn on twos and threes with an open-source in-between frame generator, but the held drawings keep getting smeared.",
+  "expected": [
+   "method:detect-held-drawings-before-interpolating-animation"
+  ],
+  "path": [
+   "method:detect-held-drawings-before-interpolating-animation",
+   "repo:monzikwastaken/framegen"
+  ]
+ },
+ {
+  "name": "multihop-tamper-proof-agent-log",
+  "stratum": "multihop",
+  "brief": "My agent's tool calls already pass through stacked pre-checks that block risky actions and admit what they could not see. I also need to prove afterwards that the record of what it did was never edited and no entry was removed.",
+  "expected": [
+   "verifier:hash-chained-agent-action-ledger"
+  ],
+  "path": [
+   "verifier:hash-chained-agent-action-ledger",
+   "method:preflight-agent-tool-calls-through-a-layered-guard-chain-with-blind-spots"
+  ]
+ },
+ {
+  "name": "multihop-montage-draft-for-bytedance-editor",
+  "stratum": "multihop",
+  "brief": "From a folder of clips and a song, cut a montage on every second or fourth beat straight into a draft for ByteDance's video editor, with the editor's own beat marks on the music track so I can nudge them by hand.",
+  "expected": [
+   "method:cut-clips-on-detected-beats-with-editor-beat-markers"
+  ],
+  "path": [
+   "method:cut-clips-on-detected-beats-with-editor-beat-markers",
+   "tool:jianying-capcut"
+  ]
+ }
+]

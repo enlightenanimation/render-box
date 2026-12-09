@@ -888,36 +888,37 @@ def resample_slice(src: Path, out: Path, params: Mapping[str, Any], ffmpeg: str 
 
 # -- sound.measure -------------------------------------------------------------------------------------------
 
-def _biquad(x, b, a):
-    """A direct-form-I biquad along axis 0 (numpy only, sample by sample in blocks of channels)."""
+def _iir_impulse(b, a, n: int):
+    """The first ``n`` samples of the impulse response of the IIR filter ``b``/``a`` of any orders (``a[0]`` scales
+    both), by its difference equation: numpy only."""
     import numpy as np  # noqa: PLC0415
 
-    y = np.zeros_like(x)
-    x1 = x2 = y1 = y2 = np.zeros(x.shape[1])
-    b0, b1, b2 = b
-    _, a1, a2 = a
-    for i in range(len(x)):
-        xi = x[i]
-        yi = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
-        y[i] = yi
-        x2, x1, y2, y1 = x1, xi, y1, yi
-    return y
+    b = np.asarray(b, dtype=np.float64) / float(a[0])
+    a = np.asarray(a, dtype=np.float64) / float(a[0])
+    h = np.zeros(n)
+    for i in range(n):
+        acc = b[i] if i < len(b) else 0.0
+        for k in range(1, min(len(a), i + 1)):
+            acc -= a[k] * h[i - k]
+        h[i] = acc
+    return h
 
 
 def _lfilter(x, b, a):
-    """The biquad through scipy where it is (the tool interpreter carries it); otherwise its impulse response, 2**16
-    samples long (the K-weighting filters decay below 1e-12 well inside it), convolved by FFT."""
+    """``scipy.signal.lfilter(b, a, x, axis=0)`` where scipy is (the tool interpreter carries it); otherwise the filter's
+    impulse response, 2**16 samples long (the K-weighting, ear and one-pole filters decay below 1e-12 well inside it),
+    convolved by FFT. Any orders of ``b`` and ``a``, and ``x`` one channel (1-D) or several (2-D, time first)."""
     import numpy as np  # noqa: PLC0415
 
     try:
         from scipy.signal import lfilter  # noqa: PLC0415
     except ImportError:
+        x = np.asarray(x, dtype=np.float64)
         n = 1 << 16
-        impulse = np.zeros((n, 1))
-        impulse[0] = 1.0
-        h = _biquad(impulse, b, a)[:, 0]
+        h = _iir_impulse(b, a, n)
         size = 1 << int(math.ceil(math.log2(len(x) + n)))
-        y = np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.fft.rfft(h, size)[:, None], size, axis=0)
+        spectrum = np.fft.rfft(h, size)
+        y = np.fft.irfft(np.fft.rfft(x, size, axis=0) * (spectrum if x.ndim == 1 else spectrum[:, None]), size, axis=0)
         return y[:len(x)]
     return lfilter(b, a, x, axis=0)
 

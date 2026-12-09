@@ -39,11 +39,11 @@ Cases (scripts given to the interpreters ``gpu.env`` names, ``CASES``):
   the ML interpreter, which must write its metrics;
 - ``particles_batch``: the image's own ``particles.batch`` (``worker/particles.py batch``), Newton's implicit MPM, 2
   rows of a 10^3 block for 20 steps, which must report Newton's solver;
-- ``chem_mace``: the image's own ``chem.batch`` engine ``mace`` (``worker/chem.py batch``, MACE-MPA-0 medium in the
-  MACE interpreter) on 2 rows of 32 copper atoms for 20 steps, which must report ``mace`` on this GPU. It then sizes the
-  op on this GPU without judging it: 8 rows of 1,008 copper atoms for 50 steps, its seconds and the GPU memory in use at
-  its peak (``nvidia-smi``, less what was in use before), or the overflow, said in the report, so ``chem.batch``'s row
-  (``vram_gib``, its machines) rests on a reading of each type.
+- ``chem.batch`` has no case, so no ``mace=mpa-0`` label: on the L4 (9 Dec 2026) MACE 0.3.17's TorchSim model, asked
+  for cuEquivariance, fuses its convolution, which MACE-MPA-0's irreps refuse without NVIDIA's proprietary kernels, and
+  its fallback needs OpenEquivariance, which the image does not carry ("openequivariance is required for hybrid
+  conversion"). Every default call would fail, so the op stays unavailable until chem.py converts on the non-fused
+  Apache path and a case runs that conversion again.
 
 A case's last ``OK`` line after the word is kept in the report as ``said``.
 
@@ -63,7 +63,6 @@ import time
 MODELS = "/opt/render/gpu/models"
 ML_PYTHON = "/opt/tools/mlg/bin/python"
 GPUSIM_PYTHON = "/opt/tools/gpusim/bin/python-gpu"
-MACE_PYTHON = "/opt/tools/mace/bin/python-gpu"
 
 _MJWARP = """
 import sys, mujoco, warp as wp, mujoco_warp as mjw
@@ -189,46 +188,6 @@ assert report.get("engine") == "newton.SolverImplicitMPM", report.get("engine")
 print("OK", report.get("state_hash"))
 """
 
-_CHEM_MACE = """
-import json, os, subprocess, sys, tempfile, threading, time
-from ase.build import bulk
-
-def used_mib():
-    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
-                         capture_output=True, text=True).stdout.split()
-    return int(out[0]) if out and out[0].isdigit() else 0
-
-def call(work, atoms, rows, steps):
-    bulk("Cu", "fcc", a=3.61, cubic=True).repeat(atoms).write(os.path.join(work, "cu.extxyz"))
-    spec = {"params": {"engine": "mace", "structure": "cu.extxyz", "count": rows, "steps": steps, "seed": 7},
-            "inputs": ["cu.extxyz"], "room": 8}
-    return subprocess.run([sys.executable, "-I", "/opt/render/render/worker/chem.py", "batch", json.dumps(spec)],
-                          cwd=work, capture_output=True, text=True, timeout=900)
-
-work = tempfile.mkdtemp()
-done = call(work, (2, 2, 2), 2, 20)
-assert done.returncode == 0, done.stderr[-600:]
-report = json.load(open(os.path.join(work, "out", "report.json")))
-assert report.get("engine") == "mace" and (report.get("device") or {}).get("arch", "").startswith("sm_"), report.get("device")
-
-# Sizing, not judged: the row's vram_gib and machines rest on this reading of each GPU type.
-work, base, peak, running = tempfile.mkdtemp(), used_mib(), [0], [True]
-def watch():
-    while running[0]:
-        peak[0] = max(peak[0], used_mib())
-        time.sleep(0.2)
-watcher = threading.Thread(target=watch, daemon=True)
-watcher.start()
-began = time.monotonic()
-big = call(work, (6, 6, 7), 8, 50)
-running[0] = False
-watcher.join()
-size = {"rows": 8, "atoms": 1008, "steps": 50, "s": round(time.monotonic() - began, 1),
-        "peak_mib": max(0, peak[0] - base), "exit": big.returncode,
-        "overflow": "PHYSICS_OVERFLOW" in (big.stderr + big.stdout)}
-print("OK", json.dumps({"device": report.get("device"), "sizing": size}))
-"""
-
 #: name -> (interpreter env name or path, script, argv)
 CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "mjwarp_humanoid": ("RENDER_GPUSIM_PYTHON", _MJWARP, (f"{MODELS}/humanoid.xml", "1024", "96", "384")),
@@ -244,15 +203,14 @@ CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     # frame in the ML interpreter, on the GPU): the only bake runs of either op, so their image labels rest on them.
     "hair_batch": (GPUSIM_PYTHON, _HAIR, ()),
     "text_match": ("/opt/tools/ml/bin/python", _TEXT_MATCH, ()),
-    # Newton's MPM in the simulation interpreter (protocol.ML_TOOLS["python.gpusim"]), and MACE in its own
-    # (["python.mace"]), as calls run them: the only bake runs of either op, so their labels rest on them.
+    # Newton's MPM in the simulation interpreter (protocol.ML_TOOLS["python.gpusim"]), as a call runs it: the only bake
+    # run of the op, so its label rests on it.
     "particles_batch": (GPUSIM_PYTHON, _PARTICLES, ()),
-    "chem_mace": (MACE_PYTHON, _CHEM_MACE, ()),
 }
 #: The op each case runs as a call does: a case that passes on every architecture the op's row names
 #: (``ops.OpSpec.machines``) proves that op for the image's labels (``image_labels.py``).
 PROVES = {"physics_batch": "physics.batch", "a2f_cuda": "face.from_audio", "hair_batch": "hair.batch",
-          "text_match": "measure.text_match", "particles_batch": "particles.batch", "chem_mace": "chem.batch"}
+          "text_match": "measure.text_match", "particles_batch": "particles.batch"}
 #: Cases whose warm run must be faster than the cold one (OpenMM keeps no compile cache, it proves NVRTC loads; A2F
 #: proves ONNX Runtime's CUDA provider loads).
 CACHED = ("mjwarp_humanoid", "mjwarp_two_link", "mjx_humanoid", "triton_add", "physics_batch")

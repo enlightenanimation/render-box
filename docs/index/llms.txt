@@ -303,7 +303,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version cc62cd36e4f2e261): 4671 nodes (103 format, 35 licence, 1723 method, 191 model, 96 op, 159 paper, 238 project, 1317 repo, 54 skill, 233 tool, 522 verifier) and 6901 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version 21b99770f8a10dc7): 4671 nodes (103 format, 35 licence, 1723 method, 191 model, 96 op, 159 paper, 238 project, 1317 repo, 54 skill, 233 tool, 522 verifier) and 6913 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 

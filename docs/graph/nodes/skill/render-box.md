@@ -8,11 +8,11 @@ Render video, images, 3D, documents and diagrams with Render Box (MCP at /render
 
 ## Links
 
-- uses [audio.clean](../op/audio.clean.md) (`op:audio.clean`): skills/render-box/SKILL.md:19 names audio.clean
-- uses [audio.voice_convert](../op/audio.voice_convert.md) (`op:audio.voice_convert`): skills/render-box/SKILL.md:19 names audio.voice_convert
-- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box/SKILL.md:88 names ffmpeg.run
-- uses [media.transcode](../op/media.transcode.md) (`op:media.transcode`): skills/render-box/SKILL.md:86 names media.transcode
-- uses [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): skills/render-box/SKILL.md:19 names video.face_replace
+- uses [audio.clean](../op/audio.clean.md) (`op:audio.clean`): skills/render-box/SKILL.md:23 names audio.clean
+- uses [audio.voice_convert](../op/audio.voice_convert.md) (`op:audio.voice_convert`): skills/render-box/SKILL.md:23 names audio.voice_convert
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box/SKILL.md:92 names ffmpeg.run
+- uses [media.transcode](../op/media.transcode.md) (`op:media.transcode`): skills/render-box/SKILL.md:90 names media.transcode
+- uses [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): skills/render-box/SKILL.md:23 names video.face_replace
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box/SKILL.md:3 names Blender
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-box/SKILL.md:3 names ffmpeg
 - uses [graphviz](../tool/graphviz.md) (`tool:graphviz`): skills/render-box/SKILL.md:3 names Graphviz

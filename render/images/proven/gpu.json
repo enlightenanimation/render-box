@@ -1,13 +1,14 @@
 {
  "kind": "gpu",
- "image": "render-gce-20261209-121318",
+ "image": "render-gce-20261209-161337",
  "labels": {
   "audio2face": "v3-0",
   "dialogue": "v1",
   "mujoco-warp": "4-1-0",
+  "newton": "1-8-0",
   "pe-core": "s16-384",
   "simlayers": "v1",
-  "grown-from": "render-gce-cpu-20261209-22a272f",
+  "warm-script": "d38187f164ec3c28",
   "gpu-l4": "proved"
  },
  "rows": {
@@ -35,7 +36,7 @@
   "fonts": "1fda9e4c4702512dbd1225062bae947fcac0dfb9ffa5a49fb0f6c62704928c2c",
   "the-scorecard-s-two-outside-tools": "5ed677d55904b21d5e0eb1ad4b3e9349ef9e0deabd46b49395d1af343aeb2f72",
   "the-worker": "666f51b76ac6375047d5e43aecfe9d5d57f3f44d71be3a43bd77a431942d9d46",
-  "motion-match-the-motion-library-opt-tool": "cab1cb8595a5df112e9bdadd976220988ee26b39c933b46c7ed6ef98808150fa",
+  "motion-match-the-motion-library-opt-tool": "2efcec39db4af78bacdecc2661fe66b1931d1167a10dfc5553d0160cd8462640",
   "ownership": "283176c9d779b8c7db07445f90b293e0e75a053e1fbb958bfe322a0d3e4dd62c",
   "check-as-uid-1000-with-the-worker-s-home": "ac87f93db2126bfc1350557e8d1a1b2103a7f5a7bd72e2a055ee7174387b203e",
   "the-tool-ops-on-fixtures": "c7a12f2ab7f9b0ae48d4a0ca692f9c1038ce0c0505c853324e004f7070b620de",
@@ -368,7 +369,8 @@
   "render/images/open/ffmpeg-select": "45bd2cfc6f52793f36b738287285fd1a249465888d0350d7c7114d3d3a3697aa",
   "render/images/open/gltf-transform-tree.txt": "1ee74642b5414df5b1a143d6c1eaf16bf2c3067ae7b5ebc8b2e2d592fa360be7",
   "render/images/open/noopenh264.c": "c0f4a2768913d102e1980f860f0ec119baa161d133b77409fd40f48cfa6cdf48",
-  "render/images/open/wave2/cli_tools.sh": "42f467a971b514d188c641d86e22bdf7daa20b7c3db71cae33807b8981b1434d",
+  "render/images/open/wave2/cli_tools.sh": "17d2dd0e14506ffe412a4b2038bea751ac19f31fba4256e27e3832b8059757f5",
+  "render/images/open/wave2/godot.sh": "580e3bc1c804ce61fede54d3ccc39e8a95c000cf155bff3ed9a9e931e03303df",
   "render/images/open/wave2/python_media.sh": "f6b2ed16b7a9e7dcfe75b7188ac4372637a177e8634a14de58583396b8dcf990",
   "render/images/open/wave2/threed-npm-tree.txt": "aed5605731ee255860a329df2e8999c4da9b6d0dba65a204c971e1ffdbbe8f06",
   "render/images/open/wave2/threed.sh": "69e5f04c8e14fe0970ffdb6fdbfeddc370ca5e795ec5f12348015ba9e647e7ff",
@@ -376,7 +378,7 @@
   "render/images/open/wave2/web_libs-vendor.txt": "73145f4f1af898cc6c5f78a79dbf60bb6f7a3d1fe9e267e150fdc37d5606d926",
   "render/images/open/wave2/web_libs.sh": "c6163105d396b20f92153b37fccc8f4e7d08a604dcf52c1fc14d1c802ac32301",
   "render/images/pb_materials.json": "13a244225e532d1fe44f07f184a9f2ed0cfd3b410bea47dc499013eddd2f1197",
-  "render/ops.py": "8e67186ced3aebf9341cc894b1f78c52df5b380c803bdbc6700da8864a2074cd",
+  "render/ops.py": "9b3fbd9ce4ba2c06fdd62f5646d72ac2e251e4e4ebf81b1a2ea9eee1d47ee40f",
   "render/perf.py": "c74e1e20d5e5b6083c744938aa8863e9ce9800f633ac51a2844d424fa28071c5",
   "render/processes.py": "bb1935fad5c3747ff43e78f21c9891d460b266eb8483c1117257de3bf26090d2",
   "render/protocol.py": "1ff73ee3e980e821c802032101c2473f041d5db65bea2290b75d4e89df7d9623",
@@ -438,7 +440,7 @@
   "render/worker/sound_music.py": "c18ce39777c18d5b2c75796e41aa01d0886b9eece395299317b03a69d8473a07",
   "render/worker/story.py": "31d684d5f1de0d7545fd3ede8f9787889d330405367bbdd0d1fe67bf59736632",
   "render/worker/surge_xt_render.py": "c41cdffb9e030dc936f02f44a597ae2073f1c046a4728adccd630c55806801a9",
-  "render/worker/tool_run.py": "0de8ca88bc6ddadddaf01cca27ad753c5f8fadc613d4aba738b51a178f5da624",
+  "render/worker/tool_run.py": "958849e955128d807ffb5005586c1cd8f44b46e9596c9ea0168d410d7d1af765",
   "render/worker/voice_convert.py": "a08de699b9f22139ce81903738112189b61be01a53953bdfb8db7c9e0934e42a",
   "render/worker/voice_direction.py": "7f1206efe8def6279dab18b367ed3570cf92e64f4a15c60e5f717a7ae072ef7e",
   "render/worker/web_play.mjs": "7729e65ed19c4afeaa04ea7578c4f4d52566efbca45f4c346709199aa9bae11f",
@@ -446,7 +448,7 @@
  },
  "steps": {
   "ml": "265c088da978840d94a1ae6a0d900262daedcebb08b3509666fb6bec9d4d8fe1",
-  "gpu": "6a67bdf1f51c74da81e0d8a389e01278ea90ee627bf0d980458917ed1aace5df"
+  "gpu": "d7a46d255ae50512baa95b90be2f42244b958781637cc25652bc5e918f932076"
  },
  "warm": {
   "mjwarp_humanoid": "13cd6b3ef84563bd008448f48f63e156b55c9b7288956a7a9dfdc87098431a57",
@@ -457,6 +459,7 @@
   "a2f_cuda": "630c7510b349889ef065c4a42ab5563838cce6f58f1f367075dd56c0a0ac9d6e",
   "physics_batch": "d0af09ba86330ce46475e0ffe1d565f9c64283fe3089cc2685e2939072067a8a",
   "hair_batch": "ecd4dfdaeffd4adf4517dc3123222ae9318a029ce5ce3bf65fd8e2eeb48a4017",
-  "text_match": "9ad14a59b438c4e910e5b2af32c678264bf715fd187dba1feb7b840cf11f0656"
+  "text_match": "9ad14a59b438c4e910e5b2af32c678264bf715fd187dba1feb7b840cf11f0656",
+  "particles_batch": "44e7e0351b37b418badababc71c400ade99725b71ca5cb5b71639bb47854f848"
  }
 }
