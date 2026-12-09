@@ -42,7 +42,10 @@ COPY images/carries/open.env /root/carries.env
 COPY images/open/MANIFEST.json /root/MANIFEST.json
 COPY worker/worker_launch.sh worker/render_worker.py worker/session_server.py /root/
 COPY . /root/render
-RUN RENDER_ARCH="${TARGETARCH}" bash /root/render_cpu.sh && rm -rf /root/*
+# Each line the recipe prints carries the build's clock (UTC), so a slow build shows which rows took the time; pipefail
+# (the SHELL above) keeps the recipe's own exit status.
+RUN RENDER_ARCH="${TARGETARCH}" bash /root/render_cpu.sh 2>&1 | while IFS= read -r line; do printf '%(%H:%M:%S)T %s\n' -1 "$line"; done \
+    && rm -rf /root/*
 # The data volume is the engine's (root's) alone: passable so each op reaches its own machine folder and the tools
 # installed under /data/.engine by name, never listable; the engine keeps its key, keys file, staging, worlds and
 # ledger private inside it (local.py). A new named volume takes this mode.

@@ -18,6 +18,7 @@ Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB),
 - uses [JSON](../format/json.md) (`format:json`): ops.py row chem.run: writes out/result.json
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row chem.run: its guidance names Blender
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): ops.py row chem.run: its guidance names numpy
+- uses [RDKit](../tool/rdkit.md) (`tool:rdkit`): ops.py row chem.run: its guidance runs RDKit: "Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, Cantera and pymatgen."
 
 ## Linked from
 

@@ -16,6 +16,10 @@ guidance, and whether it is available now. An op the host cannot run says why an
 op you will use before you build params. Never guess a param name; send only what the list gives. Use the
 `op_version` it lists.
 
+To find how to do something, ask `docs_list` with the task in your own words and read the top page with `docs_get`.
+A question with two parts (a job and the check or tool it needs) takes two calls: read the top page, then the pages
+its Links and Linked from sections list. On a sealed set of such questions that found the answer 83% of the time, against 66% for the top page alone.
+
 For `video.face_replace`, `audio.voice_convert` or `audio.clean`, read `render-box-identity` first: face and voice
 replacement need the documented consent of everyone whose face or voice is used or replaced.
 

@@ -16,6 +16,7 @@ Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope 
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row chem.measure: writes out/metrics.json
+- uses [RDKit](../tool/rdkit.md) (`tool:rdkit`): ops.py row chem.measure: its guidance runs RDKit: "…Blockers: sanitize (VALENCE_INVALID; RDKit, bonds found from the geometry at charge when the file has none), posebusters.<…"
 
 ## Linked from
 

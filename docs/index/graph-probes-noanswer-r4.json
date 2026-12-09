@@ -1,0 +1,22 @@
+[
+{"name":"no_answer-digital-cinema-package","stratum":"no_answer","brief":"Our short got into a festival and they want a DCP for theatrical projection: JPEG 2000 frames in XYZ colour, wrapped in MXF with a composition playlist. Can the box make that?","expected":[]},
+{"name":"no_answer-dolby-vision-master","stratum":"no_answer","brief":"The streaming platform wants an HDR master with Dolby Vision dynamic metadata alongside the PQ encode. How do I grade and export that?","expected":[]},
+{"name":"no_answer-line21-broadcast-captions","stratum":"no_answer","brief":"A TV station needs our captions as CEA-608 line-21 data in an SCC file, not a sidecar SRT. How do I produce that from the transcript?","expected":[]},
+{"name":"no_answer-holographic-display-quilt","stratum":"no_answer","brief":"I want to show my Blender product model on a Looking Glass holographic display; it needs a multi-view quilt image of 48 camera angles. How do I render one?","expected":[]},
+{"name":"no_answer-braille-embosser-output","stratum":"no_answer","brief":"Convert our Typst brochure into a braille file an embosser can print, with contracted English braille.","expected":[]},
+{"name":"no_answer-fill-existing-pdf-form","stratum":"no_answer","brief":"I have a government PDF form with fillable fields. Fill the name, date and checkbox fields from a JSON record and flatten it so it can't be edited.","expected":[]},
+{"name":"no_answer-crossword-puzzle-book","stratum":"no_answer","brief":"Generate a printable book of 30 themed crossword puzzles with numbered grids, clues and an answer key at the back.","expected":[]},
+{"name":"no_answer-midi-to-guitar-tab","stratum":"no_answer","brief":"I composed a melody as MIDI on the box. Can it give me guitar tablature with fret numbers per string so a player can read it?","expected":[]},
+{"name":"no_answer-knitting-chart-from-image","stratum":"no_answer","brief":"Turn a small pixel picture of a fox into a colourwork knitting chart with stitch counts per row and a yarn colour key.","expected":[]},
+{"name":"no_answer-ct-scan-volume-render","stratum":"no_answer","brief":"A hospital sent a DICOM CT series of a skull. I'd like a rotating volume rendering of the bone with a transfer function, as an explainer video.","expected":[]},
+{"name":"no_answer-bluray-disc-authoring","stratum":"no_answer","brief":"After the final export, author a Blu-ray disc image with a menu, chapter stops and a second audio language so the client can burn discs.","expected":[]},
+{"name":"no_answer-xdcam-mxf-delivery","stratum":"no_answer","brief":"The broadcaster's delivery spec is XDCAM HD422 in an MXF OP1a wrapper with eight mono audio tracks and bars and tone at the head. Which call makes that file?","expected":[]},
+{"name":"no_answer-vision-pro-spatial-video","stratum":"no_answer","brief":"Render our Blender scene from two eye cameras and package it as MV-HEVC spatial video that plays in 3D on Apple Vision Pro.","expected":[]},
+{"name":"no_answer-scannable-qr-end-card","stratum":"no_answer","brief":"Put a scannable QR code linking to our signup page on the last five seconds of the promo, and check that phones can actually read it after compression.","expected":[]},
+{"name":"no_answer-teleprompter-scroll","stratum":"no_answer","brief":"Make a mirrored teleprompter scroll of my script that our presenter can read from the glass while we film, with adjustable speed.","expected":[]},
+{"name":"no_answer-e-invoice-pdf","stratum":"no_answer","brief":"Our invoices must be ZUGFeRD / Factur-X: a PDF/A-3 with the structured invoice XML embedded. Can the document compiler produce that?","expected":[]},
+{"name":"no_answer-sign-language-avatar","stratum":"no_answer","brief":"For accessibility, I want a 3D avatar in the corner of the explainer signing the narration in American Sign Language, generated from the script text.","expected":[]},
+{"name":"no_answer-dmx-light-show","stratum":"no_answer","brief":"We're staging a live event: program a DMX lighting cue list synced to the music track and output it over Art-Net to the venue's fixtures.","expected":[]},
+{"name":"no_answer-star-chart-for-date","stratum":"no_answer","brief":"Draw an accurate star chart of the night sky over Lisbon on 14 March 1998 at 22:00, with constellation lines, for a wedding gift print.","expected":[]},
+{"name":"no_answer-weather-radar-loop","stratum":"no_answer","brief":"Pull last night's NEXRAD weather radar scans for Texas and render an animated reflectivity loop over a basemap for a news segment.","expected":[]}
+]

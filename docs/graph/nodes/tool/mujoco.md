@@ -19,6 +19,10 @@ Open physics engine for articulated bodies and contact, headless, used for robot
 - [Record MuJoCo rollouts as qpos for a live browser simulator](../method/record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator.md) (`method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`) uses this
 - [Solve IK, motion plans and calibration as batched GPU optimisation](../method/solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisation.md) (`method:solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisation`) uses this
 - [Turn an expected behaviour into a physics simulation check](../method/turn-an-expected-behaviour-into-a-physics-simulation-check.md) (`method:turn-an-expected-behaviour-into-a-physics-simulation-check`) uses this
+- [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
+- [physics.fit](../op/physics.fit.md) (`op:physics.fit`) uses this
+- [physics.measure](../op/physics.measure.md) (`op:physics.measure`) uses this
+- [physics.run](../op/physics.run.md) (`op:physics.run`) uses this
 - [ManiSkill 3](../repo/haosulab--maniskill.md) (`repo:haosulab/maniskill`) alternative to this
 - [ProtoMotions 3](../repo/nvlabs--protomotions.md) (`repo:nvlabs/protomotions`) uses this
 - [Newton](newton-physics.md) (`tool:newton-physics`) alternative to this

@@ -878,7 +878,7 @@
     "part_of": 2144,
     "requires": 1870,
     "supersedes": 3,
-    "uses": 2068,
+    "uses": 2080,
     "verifies": 427
    },
    "by_type": {
@@ -894,7 +894,7 @@
     "tool": 233,
     "verifier": 522
    },
-   "edges": 6901,
+   "edges": 6913,
    "isolated": 423,
    "nodes": 4671,
    "shared_aliases": 588
@@ -902,8 +902,8 @@
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "af4ea58c28660658a231f54bc9f888fc5e9dcc3301f629f9a24ad454f2729628",
-  "version": "cc62cd36e4f2e261"
+  "sha256": "9a660ab0aa8a04fa134d2f7cc157a32c66f0ae6001c82b62fa5edec332ffbfb7",
+  "version": "21b99770f8a10dc7"
  },
  "kit": {
   "checks": [
@@ -4462,7 +4462,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "particles.batch",
    "name": "particles.batch",

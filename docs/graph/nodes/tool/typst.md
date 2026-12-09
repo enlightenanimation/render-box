@@ -16,6 +16,7 @@ Modern typesetting system that compiles markup to PDF and images, an alternative
 ## Linked from
 
 - [Render Manim CE API scenes fast with ManimGX and inspect before export](../method/render-manim-ce-api-scenes-fast-with-manimgx.md) (`method:render-manim-ce-api-scenes-fast-with-manimgx`) uses this
+- [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [typst.compile](../op/typst.compile.md) (`op:typst.compile`) uses this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

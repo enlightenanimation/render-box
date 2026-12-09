@@ -60,6 +60,11 @@ script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in ren
 | `render-box-detect-track-depth` | What is in a shot, where it goes and how far away it is. |
 | `render-box-studio` | A film made in stages, each approved by a gate. |
 
+**Search, then follow one link.** `docs_list` with the task in the agent's own words ranks guides and graph nodes
+together, and answers nothing when no page is about it. Every node page lists its Links and Linked from: for a
+question with two parts (a job and the check or tool it needs), read the top hit with `docs_get`, then the pages it
+links. On a sealed set of 29 such questions that found the answer 83% of the time, against 66% for the top hit alone.
+
 **Give it the map first.** [`index/llms.txt`](index/llms.txt) is one short page in the order an agent looks things
 up, and [`index/index.json`](index/index.json) is the same map with every field.
 

@@ -1974,7 +1974,9 @@
 {"edges": [], "id": "op:blender.check", "name": "blender.check", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:blender.preview", "name": "blender.preview", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:blender.render", "name": "blender.render", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:cad.build", "name": "cad.build", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row cad.build: its guidance runs build123d: \"…A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid…\"", "to": "tool:build123d", "type": "uses"}], "id": "op:cad.build", "name": "cad.build", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row chem.measure: its guidance runs RDKit: \"…Blockers: sanitize (VALENCE_INVALID; RDKit, bonds found from the geometry at charge when the file has none), posebusters.<…\"", "to": "tool:rdkit", "type": "uses"}], "id": "op:chem.measure", "name": "chem.measure", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row chem.run: its guidance runs RDKit: \"Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, Cantera and pymatgen.\"", "to": "tool:rdkit", "type": "uses"}], "id": "op:chem.run", "name": "chem.run", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:face.from_audio", "name": "face.from_audio", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:ffmpeg.run", "name": "ffmpeg.run", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:foley.events", "name": "foley.events", "status": "proposed", "type": "op"}
@@ -2008,14 +2010,14 @@
 {"edges": [], "id": "op:motion.retarget", "name": "motion.retarget", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:music.midi", "name": "music.midi", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:music.render", "name": "music.render", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:particles.batch", "name": "particles.batch", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:physics.batch", "name": "physics.batch", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:physics.fit", "name": "physics.fit", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:physics.measure", "name": "physics.measure", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:physics.run", "name": "physics.run", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row particles.batch: its guidance runs Newton: \"…engine mpm (default): Newton's implicit MPM (Apache-2.0), water, metres and seconds, z up, a ground plane, e…\"", "to": "tool:newton-physics", "type": "uses"}], "id": "op:particles.batch", "name": "particles.batch", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row physics.batch: its guidance runs MuJoCo: \"Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU with MuJoCo Warp (Apache-2.0), every row a world of one batch: for sweeps, fall tests and training data.\"", "to": "tool:mujoco", "type": "uses"}], "id": "op:physics.batch", "name": "physics.batch", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row physics.fit: its guidance runs MuJoCo: \"Move like this: finds the values of a MuJoCo model's parameters, within bounds, that make its own run match a target motion, by bounded least squares (MuJoCo's minimize, Levenberg-Marquardt), on CPU.\"", "to": "tool:mujoco", "type": "uses"}], "id": "op:physics.fit", "name": "physics.fit", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row physics.measure: its guidance runs MuJoCo: \"Each sampled state is replayed in MuJoCo C.\"", "to": "tool:mujoco", "type": "uses"}], "id": "op:physics.measure", "name": "physics.measure", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row physics.run: its guidance runs MuJoCo: \"Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000.\"", "to": "tool:mujoco", "type": "uses"}], "id": "op:physics.run", "name": "physics.run", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:previs.render", "name": "previs.render", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:puppet.render", "name": "puppet.render", "status": "proposed", "type": "op"}
-{"edges": [], "id": "op:sandbox.run", "name": "sandbox.run", "status": "proposed", "type": "op"}
+{"edges": [{"evidence": "ops.py row sandbox.run: its guidance runs fluidsynth: \"…depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted and the open image both c…\"", "to": "tool:fluidsynth", "type": "uses"}, {"evidence": "ops.py row sandbox.run: its guidance runs rhubarb: \"…at /opt/tools/models/depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted…\"", "to": "tool:rhubarb", "type": "uses"}, {"evidence": "ops.py row sandbox.run: its guidance runs trackers: \"…The light set adds, by venv: PySceneDetect, mido, pysubs2, OpenTimelineIO, trackers and scipy in /opt/tools/venv, whose MediaPipe reads the face, pose and hand bun…\"", "to": "tool:trackers", "type": "uses"}, {"evidence": "ops.py row sandbox.run: its guidance runs typst: \"…atplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is /opt/render/blender/bl…\"", "to": "tool:typst", "type": "uses"}], "id": "op:sandbox.run", "name": "sandbox.run", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:sound.cues", "name": "sound.cues", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:sound.design", "name": "sound.design", "status": "proposed", "type": "op"}
 {"edges": [], "id": "op:sound.spatial", "name": "sound.spatial", "status": "proposed", "type": "op"}

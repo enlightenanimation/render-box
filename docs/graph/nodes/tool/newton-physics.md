@@ -23,4 +23,5 @@ GPU physics simulation engine built on Warp for robotics and Physical AI, with s
 - [Choose physics engine, solver, integration and learning framework as separate decisions](../method/choose-physics-engine-solver-integration-and-learning-framework-separately.md) (`method:choose-physics-engine-solver-integration-and-learning-framework-separately`) uses this
 - [Simulate meshes and Gaussian splats with Simplicits](../method/simulate-meshes-and-gaussian-splats-with-simplicits.md) (`method:simulate-meshes-and-gaussian-splats-with-simplicits`) uses this
 - [Transfer a policy between physics backends with one joint order](../method/transfer-a-policy-between-physics-backends-with-one-joint-order.md) (`method:transfer-a-policy-between-physics-backends-with-one-joint-order`) uses this
+- [particles.batch](../op/particles.batch.md) (`op:particles.batch`) uses this
 - [Isaac Lab asset, sensor and render benchmark suites](../verifier/isaaclab-asset-sensor-and-render-benchmark-suites.md) (`verifier:isaaclab-asset-sensor-and-render-benchmark-suites`) verifies this

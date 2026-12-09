@@ -15,5 +15,6 @@ Rhubarb Lip Sync, a tool that turns recorded speech into mouth-shape timings for
 
 ## Linked from
 
+- [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

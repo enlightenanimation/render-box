@@ -21,6 +21,7 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row sandbox.run: its guidance names Blender
 - uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row sandbox.run: its guidance names Depth Anything
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row sandbox.run: its guidance names ffmpeg
+- uses [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`): ops.py row sandbox.run: its guidance runs fluidsynth: "…depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted and the open image both c…"
 - uses [librosa](../tool/librosa.md) (`tool:librosa`): ops.py row sandbox.run: its guidance names librosa
 - uses [matplotlib](../tool/matplotlib.md) (`tool:matplotlib`): ops.py row sandbox.run: its guidance names matplotlib
 - uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): ops.py row sandbox.run: its guidance names MediaPipe
@@ -33,10 +34,13 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - uses [pysubs2](../tool/pysubs2.md) (`tool:pysubs2`): ops.py row sandbox.run: its guidance names pysubs2
 - uses [rembg](../tool/rembg.md) (`tool:rembg`): ops.py row sandbox.run: its guidance names rembg
 - uses [resvg](../tool/resvg.md) (`tool:resvg`): ops.py row sandbox.run: its guidance names resvg
+- uses [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`): ops.py row sandbox.run: its guidance runs rhubarb: "…at /opt/tools/models/depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted…"
 - uses [scenedetect](../tool/scenedetect.md) (`tool:scenedetect`): ops.py row sandbox.run: its guidance names PySceneDetect
 - uses [soundfile](../tool/soundfile.md) (`tool:soundfile`): ops.py row sandbox.run: its guidance names soundfile
 - uses [torchaudio](../tool/torchaudio.md) (`tool:torchaudio`): ops.py row sandbox.run: its guidance names torchaudio
+- uses [trackers](../tool/trackers.md) (`tool:trackers`): ops.py row sandbox.run: its guidance runs trackers: "…The light set adds, by venv: PySceneDetect, mido, pysubs2, OpenTimelineIO, trackers and scipy in /opt/tools/venv, whose MediaPipe reads the face, pose and hand bun…"
 - uses [transformers](../tool/transformers.md) (`tool:transformers`): ops.py row sandbox.run: its guidance names transformers
+- uses [typst](../tool/typst.md) (`tool:typst`): ops.py row sandbox.run: its guidance runs typst: "…atplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is /opt/render/blender/bl…"
 - uses [vmaf](../tool/vmaf.md) (`tool:vmaf`): ops.py row sandbox.run: its guidance names vmaf
 
 ## Linked from

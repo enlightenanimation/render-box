@@ -11,3 +11,5 @@ Open-source cheminformatics toolkit: SMILES, SMARTS, descriptors, conformers.
 ## Linked from
 
 - [Design molecule series with named parents and property checks](../method/design-molecule-series-with-named-parents-and-property-checks.md) (`method:design-molecule-series-with-named-parents-and-property-checks`) uses this
+- [chem.measure](../op/chem.measure.md) (`op:chem.measure`) uses this
+- [chem.run](../op/chem.run.md) (`op:chem.run`) uses this

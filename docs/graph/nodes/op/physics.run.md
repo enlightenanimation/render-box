@@ -16,6 +16,7 @@ Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C 
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.run: writes out/measures.json
+- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.run: its guidance runs MuJoCo: "Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000."
 
 ## Linked from
 
