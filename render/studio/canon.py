@@ -115,12 +115,17 @@ def running_code_digest() -> str:
 # -- the report envelope ---------------------------------------------------------------------------------------------
 
 def check(id: str, kind: str, status: str, value: Any, limit: Any, *, tool: str,
-          where: Sequence[Mapping[str, Any]] = (), reason: str | None = None) -> dict[str, Any]:
-    """One row of a report's ``checks``. ``where`` holds the spans it is about, each ``{t0, t1, cue?}`` in seconds."""
+          where: Sequence[Mapping[str, Any]] = (), reason: str | None = None,
+          coverage: float | None = None) -> dict[str, Any]:
+    """One row of a report's ``checks``. ``where`` holds the spans it is about, each ``{t0, t1, cue?}`` in seconds.
+    ``coverage`` (0 to 1) states how much of what the check is about it actually measured (frames, seconds, stems):
+    a pass on little of the work escalates at the gate instead of passing."""
     row: dict[str, Any] = {"id": id, "kind": kind, "status": status, "value": value, "limit": limit,
                            "where": [dict(w) for w in where], "tool": tool}
     if reason is not None:
         row["reason"] = reason
+    if coverage is not None:
+        row["coverage"] = coverage
     return row
 
 
@@ -170,9 +175,29 @@ def _check_problems(row: Any, where: str) -> list[Problem]:
     has_reason = isinstance(row.get("reason"), str) and bool(row["reason"])
     if row.get("status") == "not_applicable" and not has_reason:
         found.append(problem("check_reason", "not_applicable needs a reason", f"{where}.reason"))
+    cover = row.get("coverage")
+    if "coverage" in row and not (isinstance(cover, (int, float)) and not isinstance(cover, bool) and 0 <= cover <= 1):
+        found.append(problem("coverage", "coverage is a number from 0 to 1", f"{where}.coverage"))
     if row.get("value") == NOT_MEASURED and row.get("status") != "fail":
         found.append(problem("not_measured", "an unmeasured check is a fail", f"{where}.status"))
     return found
+
+
+def report_score(doc: Mapping[str, Any]) -> float | None:
+    """The score a ``metrics.json`` (``studio.report.v1`` with ``score``) must carry, recomputed from its checks and
+    ``quality``: 0 when a blocker failed; else the mean of each measured check's quality (0 to 1, a pass with no
+    quality counts 1, a fail 0); None when nothing was measured. The same rule as the engine's
+    ``run_record.score_of``, kept here so the kit needs no engine module; a test holds the two equal."""
+    checks = [c for c in doc.get("checks") or [] if isinstance(c, Mapping)]
+    if blockers_failed(checks):
+        return 0.0
+    measured = [c for c in checks if c.get("status") in ("pass", "fail") and c.get("value") != NOT_MEASURED]
+    if not measured:
+        return None
+    quality = doc.get("quality") or {}
+    values = [min(1.0, max(0.0, float(quality.get(c["id"], 1.0)))) if c.get("status") == "pass" else 0.0
+              for c in measured]
+    return round(sum(values) / len(values), 4)
 
 
 def validate_report(doc: Any) -> list[Problem]:

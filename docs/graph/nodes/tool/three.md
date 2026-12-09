@@ -1,0 +1,217 @@
+# three
+
+Tool or engine · `tool:three`
+
+Three.js, a JavaScript library for building and rendering 3D scenes in the browser with WebGL.
+
+- Source: npm:three@0.147.0
+- Pinned at: 0.147.0
+- Licence: MIT
+- Status: in the open image
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
+## Linked from
+
+- [Woven cloth material in three.js without texture stretch](../method/3d-cloth-material.md) (`method:3d-cloth-material`) uses this
+- [Assemble a 3D structure piece by piece from wireframe to solid](../method/3d-construction-sequence.md) (`method:3d-construction-sequence`) uses this
+- [Tumbling 3D falling leaves with shared wind and recycling](../method/3d-falling-leaves.md) (`method:3d-falling-leaves`) uses this
+- [Lit 3D feature objects inside HTML cards that turn on hover](../method/3d-feature-objects.md) (`method:3d-feature-objects`) requires this
+- [Harbour water with depth-aware reflections, rain rings and boat wakes](../method/3d-harbour-water.md) (`method:3d-harbour-water`) requires this
+- [High-poly model detail by scale, with runtime LODs](../method/3d-high-poly-models.md) (`method:3d-high-poly-models`) uses this
+- [Choose texture resolution from projected pixel coverage](../method/3d-high-resolution-textures.md) (`method:3d-high-resolution-textures`) uses this
+- [Painterly ultra-realism for walkable three.js environments](../method/3d-kasumidera-ultra-realism.md) (`method:3d-kasumidera-ultra-realism`) uses this
+- [Hyperreal PBR metal lit by a dark studio of bright cards](../method/3d-metal-material.md) (`method:3d-metal-material`) uses this
+- [Model modular buildings from function and circulation first](../method/3d-modular-buildings.md) (`method:3d-modular-buildings`) uses this
+- [Hover lean plus click-to-inspect for a 3D object](../method/3d-orbit-inspect-demo.md) (`method:3d-orbit-inspect-demo`) uses this
+- [Macro-ready paper sheet material in three.js](../method/3d-paper-material.md) (`method:3d-paper-material`) uses this
+- [Render WebGL sharply at 200 percent and on HiDPI displays](../method/3d-retina-resolution.md) (`method:3d-retina-resolution`) uses this
+- [Camera-correct sky with coherent sun and environment light](../method/3d-sky-background.md) (`method:3d-sky-background`) uses this
+- [Occlusion-aware screen-space sun shafts](../method/3d-sky-rays.md) (`method:3d-sky-rays`) uses this
+- [World-space survey scan pulse over an existing scene](../method/3d-survey-scan.md) (`method:3d-survey-scan`) uses this
+- [Open ocean with Gerstner spectrum, glitter, foam and wake](../method/3d-ultra-realistic-water.md) (`method:3d-ultra-realistic-water`) requires this
+- [Volumetric underwater god rays by marching one swell field](../method/3d-underwater-god-rays.md) (`method:3d-underwater-god-rays`) uses this
+- [Guided and interactive 3D virtual tours](../method/3d-virtual-tour.md) (`method:3d-virtual-tour`) uses this
+- [Light wood in a dark room and score it with a headless ablation scorecard](../method/3d-wood-lighting-scorecard.md) (`method:3d-wood-lighting-scorecard`) requires this
+- [Procedural wood as one MeshPhysicalMaterial from a single grain field](../method/3d-wood-material.md) (`method:3d-wood-material`) uses this
+- [Accelerate raycasts and shape queries with a mesh BVH](../method/accelerate-raycasts-and-shapecasts-with-a-mesh-bvh.md) (`method:accelerate-raycasts-and-shapecasts-with-a-mesh-bvh`) uses this
+- [Add damped mouse-driven orbit and parallax to a three.js hero](../method/add-mouse-driven-orbit.md) (`method:add-mouse-driven-orbit`) requires this
+- [Anchor weather particle volumes to the camera frustum](../method/anchor-weather-particle-volumes-to-the-camera-frustum.md) (`method:anchor-weather-particle-volumes-to-the-camera-frustum`) uses this
+- [Animate believable first-person human and robot hands](../method/animate-human-and-robot-hands.md) (`method:animate-human-and-robot-hands`) uses this
+- [Rig and animate a procedural bird in three.js](../method/animate-procedural-birds.md) (`method:animate-procedural-birds`) uses this
+- [Author readable flat-world game levels with asserted data](../method/author-game-levels.md) (`method:author-game-levels`) uses this
+- [Author real-time VFX in five beats with depth-softened particles](../method/author-realtime-vfx-in-five-beats-with-depth-softened-particles.md) (`method:author-realtime-vfx-in-five-beats-with-depth-softened-particles`) uses this
+- [Batch repeated three.js meshes into InstancedMesh by measured draw calls](../method/batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls.md) (`method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`) uses this
+- [Block a first-person camera move onto a real prop target](../method/block-first-person-camera-motion.md) (`method:block-first-person-camera-motion`) uses this
+- [Build a code-only three.js world to match reference images with a still-approval gate](../method/build-a-code-only-threejs-world-to-match-reference-images-with-still-approval.md) (`method:build-a-code-only-threejs-world-to-match-reference-images-with-still-approval`) uses this
+- [Build a coded cutaway from one reference with a graded still loop](../method/build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop.md) (`method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`) uses this
+- [Build a playable game from visual references with evidence](../method/build-a-playable-game-from-visual-references-with-evidence.md) (`method:build-a-playable-game-from-visual-references-with-evidence`) requires this
+- [Build a pop-up papercraft scrollytelling diorama](../method/build-a-pop-up-papercraft-scrollytelling-diorama.md) (`method:build-a-pop-up-papercraft-scrollytelling-diorama`) uses this
+- [Build a product Short as fixes to a crude first try](../method/build-a-product-short-as-fixes-to-a-crude-first-try.md) (`method:build-a-product-short-as-fixes-to-a-crude-first-try`) uses this
+- [Build a rotatable Three.js diorama behind look and sourcing gates](../method/build-a-rotatable-threejs-diorama-behind-look-and-sourcing-gates.md) (`method:build-a-rotatable-threejs-diorama-behind-look-and-sourcing-gates`) uses this
+- [Build an interactive mechanism explainer from one mechanism file](../method/build-an-interactive-mechanism-explainer-from-one-mechanism-file.md) (`method:build-an-interactive-mechanism-explainer-from-one-mechanism-file`) uses this
+- [In-game car garage with real-time customisation and save round trip](../method/build-custom-car-garages.md) (`method:build-custom-car-garages`) uses this
+- [Resolve elemental spell casts so impact, damage and obstacles agree](../method/build-elemental-spells.md) (`method:build-elemental-spells`) uses this
+- [First-person sword and spell controls with stable grip and parry](../method/build-first-person-spellblade.md) (`method:build-first-person-spellblade`) uses this
+- [Readable three.js game cameras with bounds, occlusion and tests](../method/build-game-camera-controls.md) (`method:build-game-camera-controls`) uses this
+- [Production-linked browser map editor with an explicit authority boundary](../method/build-game-map-editor.md) (`method:build-game-map-editor`) uses this
+- [Shared monster asset contract for web action games](../method/build-game-monster-system.md) (`method:build-game-monster-system`) uses this
+- [Choose asset representation per game need in a hybrid pipeline](../method/build-hybrid-game-assets.md) (`method:build-hybrid-game-assets`) uses this
+- [Emit a pointer particle trail by distance travelled](../method/build-interactive-particle-trail.md) (`method:build-interactive-particle-trail`) uses this
+- [Build one complete isometric ARPG loop before expanding](../method/build-isometric-arpg.md) (`method:build-isometric-arpg`) uses this
+- [Lay out a driveable town readable from the car](../method/build-japanese-driving-towns.md) (`method:build-japanese-driving-towns`) uses this
+- [Host a three.js engine inside a native SwiftUI Mac app](../method/build-mac-app-with-threejs.md) (`method:build-mac-app-with-threejs`) uses this
+- [Mobile-first three.js game controls, HUD and budgets](../method/build-mobile-threejs-games.md) (`method:build-mobile-threejs-games`) uses this
+- [Build photoreal scenes from material systems, not hand-placed meshes](../method/build-photoreal-scenes-from-material-systems-not-hand-placed-meshes.md) (`method:build-photoreal-scenes-from-material-systems-not-hand-placed-meshes`) uses this
+- [Point-cloud and wireframe scan driven by one signed distance](../method/build-point-cloud-scan.md) (`method:build-point-cloud-scan`) uses this
+- [Realistic retrofuturistic district from code](../method/build-retrofuturistic-3d-worlds.md) (`method:build-retrofuturistic-3d-worlds`) uses this
+- [Build the screenshot loop first, then gate module waves with critics](../method/build-the-screenshot-loop-first-then-gate-module-waves-with-critics.md) (`method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`) uses this
+- [Data-driven enemy archetypes and movesets](../method/build-threejs-enemy-systems.md) (`method:build-threejs-enemy-systems`) uses this
+- [Build a scroll-conducted persistent three.js world](../method/build-threejs-scroll-worlds.md) (`method:build-threejs-scroll-worlds`) uses this
+- [Photoreal walkable interiors judged from the player eye while moving](../method/build-ultra-realistic-game-interiors.md) (`method:build-ultra-realistic-game-interiors`) uses this
+- [Build up a tile mosaic that resolves into the final ad frame](../method/build-up-a-tile-mosaic-that-resolves-into-the-final-ad-frame.md) (`method:build-up-a-tile-mosaic-that-resolves-into-the-final-ad-frame`) uses this
+- [Card-plus-inspector asset review pairs with provenance](../method/build-vesperfall-review-assets.md) (`method:build-vesperfall-review-assets`) uses this
+- [Responsive fantasy HUD laid out on real gameplay frames](../method/build-wayfinder-hud.md) (`method:build-wayfinder-hud`) requires this
+- [Reveal geometry with a world-space wireframe scan wavefront](../method/build-wireframe-scan-reveal.md) (`method:build-wireframe-scan-reveal`) uses this
+- [Burn transition from signed distance to a noisy front](../method/burn-transition-from-signed-distance-to-a-noisy-front.md) (`method:burn-transition-from-signed-distance-to-a-noisy-front`) uses this
+- [Choose a game engine by how the user watches](../method/choose-a-game-engine-by-how-the-user-watches.md) (`method:choose-a-game-engine-by-how-the-user-watches`) uses this
+- [Choose relay or server-authoritative multiplayer for a web game](../method/choose-relay-or-server-authoritative-multiplayer-for-a-web-game.md) (`method:choose-relay-or-server-authoritative-multiplayer-for-a-web-game`) uses this
+- [Photographic lenses, sensor fit and depth-aware focus in three.js](../method/control-camera-lenses.md) (`method:control-camera-lenses`) uses this
+- [Specify readable, budgeted game VFX before spectacle](../method/create-game-vfx.md) (`method:create-game-vfx`) uses this
+- [Write the treatment before opening the style's demo](../method/direct-a-code-made-film-treatment-before-the-demo.md) (`method:direct-a-code-made-film-treatment-before-the-demo`) uses this
+- [Direct a Three.js game build through routed specialist skills](../method/direct-a-threejs-game-build-through-routed-specialist-skills.md) (`method:direct-a-threejs-game-build-through-routed-specialist-skills`) uses this
+- [Drive a mechanism simulator from one real-dimensioned input](../method/drive-a-mechanism-simulator-from-one-real-dimensioned-input.md) (`method:drive-a-mechanism-simulator-from-one-real-dimensioned-input`) uses this
+- [Make falling leaves read as leaves](../method/falling-leaves.md) (`method:falling-leaves`) uses this
+- [Film a pop-up paper map in one continuous camera move](../method/film-a-pop-up-paper-map-in-one-continuous-camera-move.md) (`method:film-a-pop-up-paper-map-in-one-continuous-camera-move`) uses this
+- [Fire and smoke skill VFX as one visual language](../method/fire-smoke-skill-vfx.md) (`method:fire-smoke-skill-vfx`) requires this
+- [Fit the directional shadow camera to the casters, then tune bias](../method/fit-the-directional-shadow-camera-to-caster-bounds-then-tune-bias.md) (`method:fit-the-directional-shadow-camera-to-caster-bounds-then-tune-bias`) uses this
+- [Fix a wrong-looking three.js PBR model in a fixed order of four settings](../method/fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-exposure.md) (`method:fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-exposure`) uses this
+- [Fold applied identity morphs into base positions at bake](../method/fold-applied-identity-morphs-into-base-positions-at-bake.md) (`method:fold-applied-identity-morphs-into-base-positions-at-bake`) uses this
+- [Procedural fern and moss forest-floor specimen](../method/forest-floor-specimen.md) (`method:forest-floor-specimen`) uses this
+- [AAA-looking game character GLB from concept to lit viewer in an hour](../method/game-dev-character-model.md) (`method:game-dev-character-model`) uses this
+- [Make a short film in code through gated steps with stills before long renders](../method/gated-code-short-film-with-stills-before-render.md) (`method:gated-code-short-film-with-stills-before-render`) uses this
+- [Generate architecture from a parametric part vocabulary](../method/generate-architecture-from-a-parametric-part-vocabulary.md) (`method:generate-architecture-from-a-parametric-part-vocabulary`) uses this
+- [Render a particle globe with core and orbital ring](../method/globe-particles.md) (`method:globe-particles`) requires this
+- [Grow a turntable miniature world as the needle first sweeps it](../method/grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it.md) (`method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it`) requires this
+- [Hold a three.js scene to a mobile budget by its measured limiting resource](../method/hold-a-three-js-mobile-frame-budget-by-the-measured-limit.md) (`method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`) requires this
+- [Hover particle dissolve around the pointer hit](../method/hover-particle-dissolve.md) (`method:hover-particle-dissolve`) uses this
+- [Ice and frost skill VFX: grown dendritic frost and traced convex ice](../method/ice-frost-skill-vfx.md) (`method:ice-frost-skill-vfx`) requires this
+- [Approved image to multiview reference, textured master and rigged game character](../method/image-to-3d-character.md) (`method:image-to-3d-character`) uses this
+- [Choose an image-to-3D route and rig to idle, walk and run in three.js](../method/image-to-rigged-character.md) (`method:image-to-rigged-character`) uses this
+- [Wall-aware fog of war with a shared perception system](../method/implement-fog-of-war.md) (`method:implement-fog-of-war`) uses this
+- [Light a scene from three viewer decisions](../method/light-a-scene-from-three-viewer-decisions.md) (`method:light-a-scene-from-three-viewer-decisions`) requires this
+- [Light a procedural desk interior with coupled window and blinds](../method/light-a-threejs-workspace.md) (`method:light-a-threejs-workspace`) uses this
+- [Bring a three.js film set toward photographic realism](../method/light-photorealistic-threejs-sets.md) (`method:light-photorealistic-threejs-sets`) uses this
+- [Build a readable three.js background with directional light and depth](../method/light-threejs-backgrounds.md) (`method:light-threejs-backgrounds`) requires this
+- [Lightning energy skill VFX: stepped leaders, storm orb, shared composite](../method/lightning-energy-skill-vfx.md) (`method:lightning-energy-skill-vfx`) requires this
+- [Lock palette and add water depth before judging a code-built 3D game](../method/lock-palette-and-add-water-depth-before-judging-a-code-built-3d-game.md) (`method:lock-palette-and-add-water-depth-before-judging-a-code-built-3d-game`) uses this
+- [Loop a telephoto flat-to-3D dolly zoom with hidden depth swaps](../method/loop-a-telephoto-flat-to-3d-dolly-zoom-with-hidden-depth-swaps.md) (`method:loop-a-telephoto-flat-to-3d-dolly-zoom-with-hidden-depth-swaps`) uses this
+- [Make a cartoon 3D story short with three.js inside Remotion](../method/make-a-cartoon-3d-story-short-with-threejs-inside-remotion.md) (`method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion`) uses this
+- [Make an educational film in a named template, checked against golden stills](../method/make-an-educational-film-in-a-named-template-checked-against-golden-stills.md) (`method:make-an-educational-film-in-a-named-template-checked-against-golden-stills`) uses this
+- [Map bone names after the loader sanitizes them](../method/map-bone-names-after-loader-name-sanitization.md) (`method:map-bone-names-after-loader-name-sanitization`) uses this
+- [Model a playable car fleet procedurally on one measured chassis](../method/model-procedural-3d-cars.md) (`method:model-procedural-3d-cars`) uses this
+- [Model and light miniature three.js control icons](../method/model-threejs-control-icons.md) (`method:model-threejs-control-icons`) uses this
+- [Build a playable browser game from a one-page brief, then change or grow it](../method/one-shot-browser-game-from-a-brief.md) (`method:one-shot-browser-game-from-a-brief`) uses this
+- [Optimize a glTF, load it with one all-decoder loader, then measure](../method/optimize-gltf-then-load-with-every-decoder-and-measure.md) (`method:optimize-gltf-then-load-with-every-decoder-and-measure`) requires this
+- [Profile and optimise three.js games on a repeatable encounter](../method/optimize-threejs-games.md) (`method:optimize-threejs-games`) uses this
+- [Order a three.js post-processing chain around the output pass](../method/order-a-three-js-post-processing-chain-around-the-output-pass.md) (`method:order-a-three-js-post-processing-chain-around-the-output-pass`) uses this
+- [Build a pop-up papercraft world in the browser](../method/papercraft-pop-up-diorama-style.md) (`method:papercraft-pop-up-diorama-style`) uses this
+- [Parallax the iris under a refractive cornea](../method/parallax-the-iris-under-a-refractive-cornea.md) (`method:parallax-the-iris-under-a-refractive-cornea`) uses this
+- [Perching butterfly that lands on a real plant surface](../method/perching-butterfly.md) (`method:perching-butterfly`) uses this
+- [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`) uses this
+- [Project a de-lit reference crop as the surface finish](../method/project-a-de-lit-reference-crop-as-the-surface-finish.md) (`method:project-a-de-lit-reference-crop-as-the-surface-finish`) uses this
+- [Project perspective-correct dot grids onto surfaces](../method/project-surface-dot-grids.md) (`method:project-surface-dot-grids`) uses this
+- [Rebuild a generated gameplay video as a playable browser game](../method/rebuild-a-generated-gameplay-video-as-a-playable-browser-game.md) (`method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game`) uses this
+- [Rebuild a reference-image object as code-built Three.js mesh](../method/rebuild-a-reference-image-object-as-code-built-threejs-mesh.md) (`method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`) uses this
+- [Rebuild a web effect from captured WebGL runtime evidence](../method/rebuild-a-web-effect-from-captured-webgl-runtime-evidence.md) (`method:rebuild-a-web-effect-from-captured-webgl-runtime-evidence`) uses this
+- [Rebuild an editable Three.js room from a RoomPlan scan](../method/rebuild-an-editable-threejs-room-from-a-roomplan-scan.md) (`method:rebuild-an-editable-threejs-room-from-a-roomplan-scan`) uses this
+- [Reconstruct a reference image as a primitive-only three.js scene](../method/reconstruct-a-reference-image-as-a-primitive-only-threejs-scene.md) (`method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene`) uses this
+- [Relight a flat painting with depth, normal and roughness maps](../method/relight-painted-surfaces.md) (`method:relight-painted-surfaces`) uses this
+- [Remake a GIF as a three.js homage matched by overlay](../method/remake-a-gif-as-a-three-js-homage-matched-by-overlay.md) (`method:remake-a-gif-as-a-three-js-homage-matched-by-overlay`) requires this
+- [Render a style-locked reel shot from a small JSON spec](../method/render-a-style-locked-reel-shot-from-a-small-json-spec.md) (`method:render-a-style-locked-reel-shot-from-a-small-json-spec`) uses this
+- [Build a modular rigged 3D character from a design sheet](../method/rig-modular-characters.md) (`method:rig-modular-characters`) uses this
+- [Ring the camera with a polar-grid heightfield landscape](../method/ring-the-camera-with-a-polar-grid-heightfield-landscape.md) (`method:ring-the-camera-with-a-polar-grid-heightfield-landscape`) uses this
+- [Build a landing page whose 3D scene carries the whole page](../method/scroll-driven-3d-brand-world-page.md) (`method:scroll-driven-3d-brand-world-page`) uses this
+- [Sculpt a reference image into procedural Three.js pass by pass](../method/sculpt-a-reference-image-into-procedural-threejs-pass-by-pass.md) (`method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`) uses this
+- [Simulate a machine as one HTML page with solver-driven parts](../method/simulate-a-machine-as-one-html-page-with-solver-driven-parts.md) (`method:simulate-a-machine-as-one-html-page-with-solver-driven-parts`) uses this
+- [Key a painterly post-pass to the sun height](../method/sun-driven-painterly-post-pass.md) (`method:sun-driven-painterly-post-pass`) uses this
+- [Texture landscapes from physical reasons at three detail scales](../method/texture-3d-game-landscapes.md) (`method:texture-3d-game-landscapes`) uses this
+- [Triage a blank or broken WebGL canvas in order](../method/triage-a-blank-or-broken-webgl-canvas-in-order.md) (`method:triage-a-blank-or-broken-webgl-canvas-in-order`) uses this
+- [Water and crystal skill VFX: ray-marched orb, beaded streams, real pools](../method/water-crystal-skill-vfx.md) (`method:water-crystal-skill-vfx`) requires this
+- [Split a web game into pure rules, a page loop and a check hook](../method/web-game-scaffold-with-pure-rules-and-state-hook.md) (`method:web-game-scaffold-with-pure-rules-and-state-hook`) uses this
+- [Scroll-chapter cameras over one seeded valley](../method/woodland-chapter-cameras.md) (`method:woodland-chapter-cameras`) uses this
+- [Write seekable animation as a pure function of time](../method/write-seekable-animation-as-a-pure-function-of-time.md) (`method:write-seekable-animation-as-a-pure-function-of-time`) uses this
+- [Qwen3.5-4B-3D-Coder](../model/ccore--qwen3.5-4b-3d-coder.md) (`model:ccore/qwen3.5-4b-3d-coder`) uses this
+- [Qwen3.5-4B-GLB-3D-Coder](../model/ccore--qwen3.5-4b-glb-3d-coder.md) (`model:ccore/qwen3.5-4b-glb-3d-coder`) uses this
+- [web.capture](../op/web.capture.md) (`op:web.capture`) uses this
+- [AA-3D Showcase](../project/aa-3d-showcase.md) (`project:aa-3d-showcase`) uses this
+- [Daniil's pixel farm](../project/daniildesigns-farm-demo.md) (`project:daniildesigns-farm-demo`) uses this
+- [Fish Kit (three.js)](../project/fish-kit.md) (`project:fish-kit`) uses this
+- [Polyfork](../project/polyfork.md) (`project:polyfork`) uses this
+- [Film camera models in three.js (trond.ai)](../project/trond-ai-film-camera-threejs.md) (`project:trond-ai-film-camera-threejs`) uses this
+- [codevember-2026](../repo/acher249--codevember-2026.md) (`repo:acher249/codevember-2026`) uses this
+- [Machine Skill](../repo/airsuphq--machine-skill.md) (`repo:airsuphq/machine-skill`) uses this
+- [three.quarks](../repo/alchemist0823--three.quarks.md) (`repo:alchemist0823/three.quarks`) uses this
+- [aimee-xus-papercraft-world](../repo/andrewwoan--aimee-xus-papercraft-world.md) (`repo:andrewwoan/aimee-xus-papercraft-world`) uses this
+- [Mr Panda's portfolio](../repo/andrewwoan--mr-pandas-psychologically-safe-portfolio.md) (`repo:andrewwoan/mr-pandas-psychologically-safe-portfolio`) uses this
+- [Dioramas](../repo/blendi-remade--dioramas.md) (`repo:blendi-remade/dioramas`) uses this
+- [threejs-sims-house-builder](../repo/ch-bas--threejs-sims-house-builder.md) (`repo:ch-bas/threejs-sims-house-builder`) uses this
+- [gorilla-to-world](../repo/chetaslua--gorilla-to-world.md) (`repo:chetaslua/gorilla-to-world`) uses this
+- [threejs-skills](../repo/cloudai-x--threejs-skills.md) (`repo:cloudai-x/threejs-skills`) uses this
+- [teardown](../repo/elvarofficial--teardown.md) (`repo:elvarofficial/teardown`) uses this
+- [claude-shorts-skills](../repo/fahniazz--claude-shorts-skills.md) (`repo:fahniazz/claude-shorts-skills`) uses this
+- [GlobeStream3D](../repo/hululuuuuu--globestream3d.md) (`repo:hululuuuuu/globestream3d`) uses this
+- [The Ninth Vigil](../repo/iamlukethedev--the-ninth-vigil.md) (`repo:iamlukethedev/the-ninth-vigil`) uses this
+- [img2threejs-showcase](../repo/img2threejs--img2threejs-showcase.md) (`repo:img2threejs/img2threejs-showcase`) uses this
+- [kradas](../repo/keaykub--kradas.md) (`repo:keaykub/kradas`) uses this
+- [golden-temple](../repo/leonxlnx--golden-temple.md) (`repo:leonxlnx/golden-temple`) uses this
+- [Walking Block](../repo/leonxlnx--walking-block.md) (`repo:leonxlnx/walking-block`) uses this
+- [LUME](../repo/lume--lume.md) (`repo:lume/lume`) uses this
+- [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`) uses this
+- [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`) uses this
+- [pdoom-video](../repo/mexicat--pdoom-video.md) (`repo:mexicat/pdoom-video`) uses this
+- [Qgis2threejs](../repo/minorua--qgis2threejs.md) (`repo:minorua/qgis2threejs`) uses this
+- [Inkworks](../repo/moh4696--inkworks-skill.md) (`repo:moh4696/inkworks-skill`) uses this
+- [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`) uses this
+- [Three.js](../repo/mrdoob--three.js.md) (`repo:mrdoob/three.js`) part of this
+- [claude-animated-shorts](../repo/mromidev--claude-animated-shorts.md) (`repo:mromidev/claude-animated-shorts`) uses this
+- [viser](../repo/nerfstudio-project--viser.md) (`repo:nerfstudio-project/viser`) uses this
+- [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`) uses this
+- [cutaway](../repo/nyxera0x--cutaway.md) (`repo:nyxera0x/cutaway`) uses this
+- [three-vrm](../repo/pixiv--three-vrm.md) (`repo:pixiv/three-vrm`) uses this
+- [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`) uses this
+- [drei](../repo/pmndrs--drei.md) (`repo:pmndrs/drei`) uses this
+- [Potree](../repo/potree--potree.md) (`repo:potree/potree`) uses this
+- [threejs-journey](../repo/rajput-hemant--threejs-journey.md) (`repo:rajput-hemant/threejs-journey`) uses this
+- [fable-cities](../repo/rawprogress--fable-cities.md) (`repo:rawprogress/fable-cities`) uses this
+- [papercraft-scrollytelling](../repo/raymondbuilt--papercraft-scrollytelling.md) (`repo:raymondbuilt/papercraft-scrollytelling`) uses this
+- [threepipe](../repo/repalash--threepipe.md) (`repo:repalash/threepipe`) uses this
+- [Elemental Serenity](../repo/sahilk-027--elemental-serenity.md) (`repo:sahilk-027/elemental-serenity`) uses this
+- [BakedVoxelLighting](../repo/samg-coder--bakedvoxellighting.md) (`repo:samg-coder/bakedvoxellighting`) uses this
+- [NeDO Web Sim](../repo/scottstts--nedo-web-sim.md) (`repo:scottstts/nedo-web-sim`) uses this
+- [mobicats-jewels](../repo/shaarmander--mobicats-jewels.md) (`repo:shaarmander/mobicats-jewels`) uses this
+- [diorama](../repo/sloemo01--diorama.md) (`repo:sloemo01/diorama`) uses this
+- [Spark](../repo/sparkjsdev--spark.md) (`repo:sparkjsdev/spark`) uses this
+- [three-globe](../repo/vasturiano--three-globe.md) (`repo:vasturiano/three-globe`) uses this
+- [3D Model Anything](../repo/wesbos--3d-model-anything.md) (`repo:wesbos/3d-model-anything`) uses this
+- [globes](../repo/willwaltz--globes.md) (`repo:willwaltz/globes`) uses this
+- [papercraft](../repo/xikhar--papercraft.md) (`repo:xikhar/papercraft`) uses this
+- [webgis-demo](../repo/zhengjie9510--webgis-demo.md) (`repo:zhengjie9510/webgis-demo`) uses this
+- [ProceduralTerrains](../repo/zyfou--proceduralterrains.md) (`repo:zyfou/proceduralterrains`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-pages](../skill/render-box-pages.md) (`skill:render-box-pages`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
+- [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
+- [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this
+- [8-World Voxel Art benchmark run](../verifier/8-world-voxel-art-benchmark-run.md) (`verifier:8-world-voxel-art-benchmark-run`) requires this
+- [Deterministic canonical shot capture with frame stats and pixel diff](../verifier/deterministic-canonical-shot-capture-with-frame-stats-and-pixel-diff.md) (`verifier:deterministic-canonical-shot-capture-with-frame-stats-and-pixel-diff`) uses this
+- [LLM-written three.js compatibility corpus](../verifier/llm-written-three-js-compat-corpus.md) (`verifier:llm-written-three-js-compat-corpus`) verifies this
+- [Render examples against checked-in screenshot baselines](../verifier/render-examples-against-checked-in-screenshot-baselines.md) (`verifier:render-examples-against-checked-in-screenshot-baselines`) uses this
+- [Scripted bot playtest progression](../verifier/scripted-bot-playtest-progression.md) (`verifier:scripted-bot-playtest-progression`) verifies this
+- [Single-file Three.js benchmark prompts](../verifier/single-file-threejs-benchmark-prompts.md) (`verifier:single-file-threejs-benchmark-prompts`) uses this
+- [Single-file Three.js scene prompt](../verifier/single-file-threejs-scene-prompt.md) (`verifier:single-file-threejs-scene-prompt`) uses this
+- [Three.js active-play visual scorecard](../verifier/threejs-active-play-visual-scorecard.md) (`verifier:threejs-active-play-visual-scorecard`) verifies this
+- [Three.js canvas inspector with render budgets](../verifier/threejs-canvas-inspector-render-budgets.md) (`verifier:threejs-canvas-inspector-render-budgets`) verifies this

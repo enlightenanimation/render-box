@@ -1,11 +1,10 @@
-# Run a first render using Docker on Linux amd64 and arm64, or using a checkout or pipx on Ubuntu, macOS, and Windows.
-# Branch pushes and pull requests run the Ubuntu and Windows install checks, unless they change only documents,
-# skills, examples or repository housekeeping files, plus Docker checks when anything under render/ (the image's
-# build context: engine, worker and image files) changes. What a branch or a pull request needs
-# is read from everything it changes since it left the default branch (a pull request: and since it left its base
-# branch), never from its latest push alone.
-# Release tags run the full matrix, the tutorials (examples/) and the identity check. A manual run can select an install
-# route and include the acceptance walk, the tutorials (all, or a comma-separated list) or the identity check.
+# Run a first render using Docker on Linux arm64 (and amd64 on release tags), or using a checkout or pipx on macOS and
+# Windows (plus Ubuntu on release tags).
+# Routine branch pushes and pull requests are checked on Linux x86_64 by the project's Azure build lane (vm-studio-ci),
+# which posts the `doors-ok` commit status directly. This GitHub Actions workflow is limited to:
+#   - hand-started (`workflow_dispatch`) macOS, Windows, and Linux arm64 door runs (plus optional passlist, tutorials,
+#     or identity checks);
+#   - release tags (`v*`), which run the full matrix, the tutorials (examples/), and the identity check.
 # Jobs attach reports and synthetic render outputs. Tenant keys stay in the runner's temporary directory.
 #
 # The image is built once per run and architecture, by the image job (image-amd64, image-arm64), from source with the
@@ -66,25 +65,15 @@ on:
         description: "Optional: the amd64 image digest an earlier run printed (sha256:...). Skips the build; only safe when render/ is unchanged since that run (checked)"
         default: ""
         type: string
-  # Every push runs, so doors-ok (the last job) reports on every commit and main's protection can require it. A
-  # branch that changes only documents, skills, examples or housekeeping files plans no door (the plan job holds the
-  # list), and doors-ok is green at once.
+  # Release tags run the full matrix, tutorials, and identity check. Branch pushes and pull requests are checked on
+  # Linux x86_64 by vm-studio-ci (which posts the `doors-ok` commit status).
   push:
-    branches: ["**"]
     tags: ["v*"]
-  # A pull request runs too, so one from a fork gets doors-ok. It plans from
-  # everything it changes against the default branch and against its base branch. A fork's run cannot write this
-  # repository's registry, so it runs the install checks only; if it changes render/, doors-ok reads red and says
-  # how a maintainer runs the image doors.
-  pull_request:
 
-# A newer push replaces an older run on the same branch, tag or pull request: the newer run plans every door the
-# branch still needs, so nothing is lost. A push to the default branch and a manual run each have a group of their
-# own (the run id), so neither is cancelled or left waiting behind another run: every commit of the default branch
-# keeps its own verdict, and a manual run is not cancelled by a push or by another manual run with other inputs.
+# Every manual run and every release tag keeps its own concurrency group so neither cancels another run.
 concurrency:
-  group: doors-${{ (github.event_name == 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && github.run_id || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != format('refs/heads/{0}', github.event.repository.default_branch)) }}
+  group: doors-${{ github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -118,75 +107,22 @@ jobs:
           TUTORIAL: ${{ inputs.tutorial }}
           IDENTITY: ${{ inputs.identity }}
           IMAGE_REF: ${{ inputs.image_ref }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
-          MAIN: ${{ github.event.repository.default_branch }}
-          REF_NAME: ${{ github.ref_name }}
-          BASE_REF: ${{ github.base_ref }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
           set -euo pipefail
-          select=all; macos=false; images=false; fork_image=false
+          select=all; macos=false; ubuntu=false; amd64_docker=false; images=false; fork_image=false
           passlist=false; tutorial=false; identity=false
           if [ "$EVENT" = workflow_dispatch ]; then
+            # Manual runs cover the non-Linux-x86_64 doors (macOS, Windows, Linux arm64) plus optional amd64 image jobs.
             select="${DOORS:-all}"; macos="${MACOS:-true}"; images=true
             [ "${PASSLIST:-}" = true ] && passlist=true
             [ "${TUTORIAL:-}" = true ] && tutorial=true
             [ "${IDENTITY:-}" = true ] && identity=true
           elif [ "$REF_TYPE" = tag ]; then
-            macos=true; images=true; tutorial=true; identity=true
+            # Release tags run the full matrix across Ubuntu, macOS, Windows, amd64 and arm64.
+            macos=true; ubuntu=true; amd64_docker=true; images=true; tutorial=true; identity=true
           else
-            # A branch or a pull request needs a door unless every file it changes is one no door reads (docs/,
-            # skills/, examples/, .github/ other than this workflow, three policy pages, .gitignore): any other
-            # path, known or new, plans the install checks. Counted
-            # from where it left the default branch (a pull request: its base branch too), not from the push before: a
-            # documentation push after a failed engine push still plans every door. Only the default branch, which
-            # moves by reviewed merges, is compared with its own earlier commit. Nothing to compare with: every door.
-            bases=""; known=true
-            if [ "$EVENT" = pull_request ]; then
-              # both where it left its base branch and where it left the default branch: a pull request into a
-              # branch that itself holds an unproven change under render/ still plans every door
-              for from in "refs/remotes/origin/$BASE_REF" "refs/remotes/origin/$MAIN"; do
-                one="$(git merge-base "$from" "$AFTER" 2>/dev/null || true)"
-                if [ -n "$one" ]; then bases="$bases $one"; else known=false; fi
-              done
-            elif [ "$REF_NAME" = "$MAIN" ]; then
-              if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then bases="$BEFORE"; else known=false; fi
-            else
-              bases="$(git merge-base "refs/remotes/origin/$MAIN" "$AFTER" 2>/dev/null || true)"
-              [ -n "$bases" ] || known=false
-            fi
-            if [ "$known" != true ]; then
-              images=true
-            else
-              # git answers by path, with renames off and every submodule counted: a file moved out of render/, or
-              # one whose name git would print in quotes, still counts as a change under render/.
-              needed=false
-              for base in $bases; do
-                if ! git diff --quiet --no-renames --ignore-submodules=none "$base" "$AFTER" -- render/; then
-                  images=true   # the build context
-                fi
-                if ! git diff --quiet --no-renames --ignore-submodules=none "$base" "$AFTER" -- . \
-                    ':(exclude)docs' ':(exclude)skills' ':(exclude)examples' ':(exclude).github' \
-                    ':(exclude)CONTRIBUTING.md' ':(exclude)SECURITY.md' ':(exclude)CODE_OF_CONDUCT.md' \
-                    ':(exclude).gitignore'; then
-                  needed=true
-                fi
-                # a change to this workflow can change any door, the Docker ones included
-                if ! git diff --quiet --no-renames "$base" "$AFTER" -- .github/workflows/doors.yml; then
-                  needed=true; images=true
-                fi
-              done
-              if [ "$needed" != true ]; then
-                select=none; images=false
-                echo "::notice::no door needed: only documents, skills, examples or housekeeping files change here"
-              fi
-            fi
-            # A fork's run has a read-only token: it cannot push the image, so the image doors cannot run in it.
-            if [ "$EVENT" = pull_request ] && [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ] && [ "$images" = true ]; then
-              images=false; fork_image=true
-              echo "::warning::this pull request comes from a fork and changes render/: the image doors are not run here"
-            fi
+            echo "::error::doors.yml only runs on workflow_dispatch or release tags (v*), not $EVENT ($REF_TYPE)"
+            exit 1
           fi
           # image_ref: a digest of this repository's image, as an earlier run's image-amd64 job printed it
           base="ghcr.io/${GITHUB_REPOSITORY,,}/render-box-test"
@@ -203,25 +139,43 @@ jobs:
           if [ "$images" = true ] && { [ "$select" = all ] || [ "$select" = docker ]; }; then
             if [ -n "$ref" ]; then
               echo "::notice::image_ref is set: the Docker door, which proves the image builds from source, is not run"
-            else
+            elif [ "$amd64_docker" = true ]; then
               docker='[{"name":"docker-amd64","os":"ubuntu-24.04","arch":"x86_64","key":"amd64","timeout":90,"blender":false},
                        {"name":"docker-arm64","os":"ubuntu-24.04-arm","arch":"aarch64","key":"arm64","timeout":90,"blender":true}]'
+            else
+              docker='[{"name":"docker-arm64","os":"ubuntu-24.04-arm","arch":"aarch64","key":"arm64","timeout":90,"blender":true}]'
             fi
           fi
-          # What the image job builds: both architectures for the Docker door, amd64 for every other job that runs the
-          # image, nothing when image_ref names an earlier one.
+          # What the image job builds: arm64 for manual Docker door (plus amd64 when release tag or amd64-only jobs run),
+          # nothing when image_ref names an earlier one.
           image='[]'
           if [ -z "$ref" ]; then
+            need_amd64=false; need_arm64=false
             if [ "$docker" != '[]' ]; then
+              need_arm64=true
+              [ "$amd64_docker" = true ] && need_amd64=true
+            fi
+            if [ "$passlist" = true ] || [ "$tutorial" = true ] || [ "$identity" = true ]; then
+              need_amd64=true
+            fi
+            if [ "$need_amd64" = true ] && [ "$need_arm64" = true ]; then
               image='[{"key":"amd64","os":"ubuntu-24.04"},{"key":"arm64","os":"ubuntu-24.04-arm"}]'
-            elif [ "$passlist" = true ] || [ "$tutorial" = true ] || [ "$identity" = true ]; then
+            elif [ "$need_amd64" = true ]; then
               image='[{"key":"amd64","os":"ubuntu-24.04"}]'
+            elif [ "$need_arm64" = true ]; then
+              image='[{"key":"arm64","os":"ubuntu-24.04-arm"}]'
             fi
           fi
           mk() {   # mk <native|package> <timeout ubuntu> <timeout macos> <timeout windows>
-            local out='[{"name":"'"$1"'-ubuntu","os":"ubuntu-24.04","bin":"bin","timeout":'"$2"'}'
-            [ "$macos" = true ] && out="$out"',{"name":"'"$1"'-macos","os":"macos-latest","bin":"bin","timeout":'"$3"'}'
-            echo "$out"',{"name":"'"$1"'-windows","os":"windows-latest","bin":"Scripts","timeout":'"$4"'}]'
+            local out='[' sep=''
+            if [ "$ubuntu" = true ]; then
+              out="${out}${sep}{\"name\":\"$1-ubuntu\",\"os\":\"ubuntu-24.04\",\"bin\":\"bin\",\"timeout\":$2}"; sep=','
+            fi
+            if [ "$macos" = true ]; then
+              out="${out}${sep}{\"name\":\"$1-macos\",\"os\":\"macos-latest\",\"bin\":\"bin\",\"timeout\":$3}"; sep=','
+            fi
+            out="${out}${sep}{\"name\":\"$1-windows\",\"os\":\"windows-latest\",\"bin\":\"Scripts\",\"timeout\":$4}]"
+            echo "$out"
           }
           if [ "$select" = all ] || [ "$select" = native ]; then native="$(mk native 25 30 35)"; fi
           if [ "$select" = all ] || [ "$select" = package ]; then package="$(mk package 20 25 30)"; fi
@@ -231,7 +185,7 @@ jobs:
             echo "image_ref=$ref"; echo "passlist=$passlist"; echo "tutorial=$tutorial"; echo "identity=$identity"
             echo "fork_image=$fork_image"
           } >> "$GITHUB_OUTPUT"
-          echo "plan: select=$select macos=$macos images=$images fork_image=$fork_image build=$(echo "$image" | jq -r '[.[].key] | join(",")') image_ref=${ref:-none} passlist=$passlist tutorial=$tutorial identity=$identity" >> "$GITHUB_STEP_SUMMARY"
+          echo "plan: select=$select ubuntu=$ubuntu macos=$macos amd64_docker=$amd64_docker images=$images build=$(echo "$image" | jq -r '[.[].key] | join(",")') image_ref=${ref:-none} passlist=$passlist tutorial=$tutorial identity=$identity" >> "$GITHUB_STEP_SUMMARY"
 
   # The image, built once per architecture for every job of this run that runs it. Part of the Docker door's proof:
   # this job builds it from source with the documented line and starts it with the documented line before pushing it;
@@ -261,7 +215,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - name: free disk
         # The runner lists 14 GB; the image needs about twice its final size while it builds. How much this frees is
         # unmeasured: the two df files in the artifact are the evidence.
@@ -335,7 +289,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - name: free disk
         # The pulled image is held compressed and unpacked while it is pulled. How much this frees is unmeasured: the
         # two df files in the artifact are the evidence.
@@ -425,7 +379,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -487,7 +441,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -551,7 +505,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -774,7 +728,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -927,7 +881,7 @@ jobs:
         # Our scripts that run inside Blender live in their own repository. Its action copies them into this checkout,
         # each one checked against render/blender_files.json, and leaves the copy render setup reads instead of
         # downloading (RENDER_BLENDER_FILES_FROM). export_repository.sh writes the pinned commit here.
-        uses: enlightenanimation/render-box-blender@922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031
+        uses: enlightenanimation/render-box-blender@81d836cb78968f676464d53b0f6dce80660f637d
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

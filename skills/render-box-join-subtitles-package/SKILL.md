@@ -47,9 +47,9 @@ file next to the picture; they are never drawn onto a frame.
 
 ## How to prove it
 
-- **The file as a viewer sees it.** `media.verify {file: "join.mp4", duration_s: <sum>, duration_tolerance_s: 0.1,
-  width: 1080, height: 1920, fps: 30, audio: "required"}`. It decodes every stream and writes `out/verify.json` with a
-  verdict and a check per expectation. The call succeeds either way: read `passed`.
+- **The first video and audio streams.** `media.verify {file: "join.mp4", duration_s: <sum>, duration_tolerance_s: 0.1,
+  width: 1080, height: 1920, fps: 30, audio: "required"}`. Read the verdict from `passed` in `out/verify.json`.
+  Run a separate check for any additional tracks the delivery requires.
 - **The duration.** Set `duration_s` to the sum of the parts' lengths from `media.probe`. A stream copy can differ
   from that sum at each seam, so take your tolerance from a measured join, not a guess.
 - **The tracks.** `media.probe` of the final file lists a stream whose `codec_type` is `subtitle`. In `sandbox.run`

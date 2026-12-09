@@ -1,0 +1,232 @@
+# blender
+
+Tool or engine · `tool:blender`
+
+Open-source 3D suite for modelling, rigging, animation, simulation and rendering, driven here through Python scripts.
+
+- Source: https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+- Pinned at: 5.3.0
+- Licence: GPL-3.0-or-later
+- Status: in the open image
+- 'blender' also names, in rank order: `repo:blender/blender`, `op:blender.preview`
+
+## Links
+
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-or-later
+
+## Linked from
+
+- [Approximate PS1-era rendering in Blender](../method/approximate-ps1-era-rendering-in-blender.md) (`method:approximate-ps1-era-rendering-in-blender`) uses this
+- [Author engine collision proxies by recipe and naming convention](../method/author-engine-collision-proxies-by-recipe-and-naming-convention.md) (`method:author-engine-collision-proxies-by-recipe-and-naming-convention`) uses this
+- [Bake a PBR texture contract from high to low in Cycles](../method/bake-a-pbr-texture-contract-from-high-to-low-in-cycles.md) (`method:bake-a-pbr-texture-contract-from-high-to-low-in-cycles`) uses this
+- [Bake a restyled clay-orbit video back onto the mesh UVs](../method/bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs.md) (`method:bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs`) uses this
+- [Block shots in a headless Blender greybox before paying for generation](../method/block-shots-in-headless-blender-greybox-before-paying-for-generation.md) (`method:block-shots-in-headless-blender-greybox-before-paying-for-generation`) uses this
+- [Budget assets per target platform](../method/budget-assets-per-target-platform.md) (`method:budget-assets-per-target-platform`) uses this
+- [Budget game-asset triangles, textures and LOD ratios by tier](../method/budget-game-asset-triangles-textures-and-lod-ratios-by-tier.md) (`method:budget-game-asset-triangles-textures-and-lod-ratios-by-tier`) uses this
+- [Build a house from a plan as coded Blender parts and an assembly film](../method/build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film.md) (`method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film`) uses this
+- [Build a house from a plan, checked by overlay on the drawing](../method/build-a-house-from-a-plan-checked-by-overlay-on-the-drawing.md) (`method:build-a-house-from-a-plan-checked-by-overlay-on-the-drawing`) requires this
+- [Build a room interior in headless Blender in five staged prompts](../method/build-a-room-interior-in-headless-blender-in-five-staged-prompts.md) (`method:build-a-room-interior-in-headless-blender-in-five-staged-prompts`) requires this
+- [Build an unambiguous Blender blockout as the guide clip for a video-to-video pass](../method/build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pass.md) (`method:build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pass`) uses this
+- [Build bpy scenes headless and export glTF before rendering](../method/build-bpy-scenes-headless-and-export-gltf-before-rendering.md) (`method:build-bpy-scenes-headless-and-export-gltf-before-rendering`) uses this
+- [Calibrate a Blender look to a reference by image statistics](../method/calibrate-a-blender-look-to-a-reference-by-image-statistics.md) (`method:calibrate-a-blender-look-to-a-reference-by-image-statistics`) uses this
+- [Check a 3D build from a 2D plan by overlaying it on the drawing](../method/check-a-plan-built-3d-model-by-overlaying-it-on-the-drawing.md) (`method:check-a-plan-built-3d-model-by-overlaying-it-on-the-drawing`) uses this
+- [Write a clay-bound V2V prompt per video model](../method/clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) uses this
+- [Compare renderer tiers at equal error, separating noise from bias](../method/compare-renderer-tiers-at-equal-error-separating-noise-from-bias.md) (`method:compare-renderer-tiers-at-equal-error-separating-noise-from-bias`) uses this
+- [Compile a reference image into a game asset through a receipt ledger](../method/compile-a-reference-image-into-a-game-asset-through-a-receipt-ledger.md) (`method:compile-a-reference-image-into-a-game-asset-through-a-receipt-ledger`) uses this
+- [Cut several camera shots over one shared blocking timeline](../method/cut-several-camera-shots-over-one-shared-blocking-timeline.md) (`method:cut-several-camera-shots-over-one-shared-blocking-timeline`) uses this
+- [Decompose a reference image into objects, then generate and lay out each](../method/decompose-a-reference-image-into-objects-then-generate-and-lay-out-each.md) (`method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`) uses this
+- [Direct a Blender camera move from a hero frame with sensor-first lens math](../method/direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math.md) (`method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`) uses this
+- [Direct Blender asset work through a routed specialist skill pack over MCP](../method/direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp.md) (`method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp`) requires this
+- [Drive a live Blender over a local bridge and render headless](../method/drive-a-live-blender-over-a-local-bridge-and-render-headless.md) (`method:drive-a-live-blender-over-a-local-bridge-and-render-headless`) requires this
+- [Edit a live Blender scene through MCP in small verified steps](../method/edit-a-live-blender-scene-through-mcp-in-small-verified-steps.md) (`method:edit-a-live-blender-scene-through-mcp-in-small-verified-steps`) requires this
+- [Export Blender assets with verified engine presets](../method/export-blender-assets-with-engine-presets.md) (`method:export-blender-assets-with-engine-presets`) uses this
+- [Feed the video model a flat grey greybox, not the colourful review render](../method/feed-the-video-model-a-flat-grey-greybox-not-the-review-render.md) (`method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render`) uses this
+- [Fit texture atlas regions to per-part UVs and mesh](../method/fit-texture-atlas-regions-to-per-part-uvs-and-mesh.md) (`method:fit-texture-atlas-regions-to-per-part-uvs-and-mesh`) uses this
+- [Fix a Mixamo armature rotation and unit scale in headless Blender](../method/fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender.md) (`method:fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender`) uses this
+- [Fix bad mesh faces in a measure-fix-remeasure loop that never worsens](../method/fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-worsens.md) (`method:fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-worsens`) uses this
+- [Follow a long tutorial as the build spec](../method/follow-a-long-tutorial-as-the-build-spec.md) (`method:follow-a-long-tutorial-as-the-build-spec`) uses this
+- [Forge a game-ready Blender asset under measured rules](../method/forge-a-game-ready-blender-asset-under-measured-rules.md) (`method:forge-a-game-ready-blender-asset-under-measured-rules`) uses this
+- [Free the GPUs from a model server to batch-render, then restore it](../method/free-the-gpus-from-a-model-server-to-batch-render-then-restore-it.md) (`method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it`) uses this
+- [Gate every Blender asset with numbers, then pictures](../method/gate-every-blender-asset-with-numbers-then-pictures.md) (`method:gate-every-blender-asset-with-numbers-then-pictures`) uses this
+- [Generate a matched prop kit from one scene idea](../method/generate-a-matched-prop-kit-from-one-scene-idea.md) (`method:generate-a-matched-prop-kit-from-one-scene-idea`) requires this
+- [Generate procedural SDFormat model datasets with Blender Geometry Nodes](../method/generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes.md) (`method:generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes`) requires this
+- [Hand off a Blender model to Unity through a file seam](../method/hand-off-a-blender-model-to-unity-through-a-file-seam.md) (`method:hand-off-a-blender-model-to-unity-through-a-file-seam`) uses this
+- [Light a scene from three viewer decisions](../method/light-a-scene-from-three-viewer-decisions.md) (`method:light-a-scene-from-three-viewer-decisions`) requires this
+- [Make a grey blockout photoreal by a target image and UV back-projection](../method/make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection.md) (`method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`) uses this
+- [Make game-ready assets as versioned library jobs on one GPU](../method/make-game-ready-assets-as-versioned-library-jobs.md) (`method:make-game-ready-assets-as-versioned-library-jobs`) requires this
+- [Map each rig need to a capability and an observable test](../method/map-each-rig-need-to-a-capability-and-an-observable-test.md) (`method:map-each-rig-need-to-a-capability-and-an-observable-test`) uses this
+- [Match a reference image in Blender by written analysis and screenshot convergence](../method/match-a-reference-image-in-blender-by-written-analysis-and-screenshot-convergence.md) (`method:match-a-reference-image-in-blender-by-written-analysis-and-screenshot-convergence`) uses this
+- [Measure the top of a genre frame by frame and score your cut the same way](../method/measure-the-top-of-a-genre-frame-by-frame-and-score-your-cut-the-same-way.md) (`method:measure-the-top-of-a-genre-frame-by-frame-and-score-your-cut-the-same-way`) uses this
+- [Measure, then repair an imported mesh](../method/measure-then-repair-an-imported-mesh.md) (`method:measure-then-repair-an-imported-mesh`) uses this
+- [Normalize a generated GLB item against measured existing assets](../method/normalize-a-generated-glb-item-against-measured-existing-assets.md) (`method:normalize-a-generated-glb-item-against-measured-existing-assets`) uses this
+- [Pack ORM maps and match texel density for engine export](../method/pack-orm-and-match-texel-density-for-engine-export.md) (`method:pack-orm-and-match-texel-density-for-engine-export`) uses this
+- [Photograph a clay set once in Blender and move its pieces on the page](../method/photograph-a-clay-set-once-in-blender-and-move-its-pieces-on-the-page.md) (`method:photograph-a-clay-set-once-in-blender-and-move-its-pieces-on-the-page`) requires this
+- [Pick a code modelling construction per part](../method/pick-a-code-modelling-construction-per-part.md) (`method:pick-a-code-modelling-construction-per-part`) uses this
+- [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`) uses this
+- [Port an animated Blitz3D model to Roblox through headless Blender](../method/port-an-animated-blitz3d-model-to-roblox-through-headless-blender.md) (`method:port-an-animated-blitz3d-model-to-roblox-through-headless-blender`) requires this
+- [Port bpy scripts across the Blender 5 API breaks](../method/port-bpy-scripts-across-the-blender-5-api-breaks.md) (`method:port-bpy-scripts-across-the-blender-5-api-breaks`) requires this
+- [Prompt top-down orthographic room images for code reconstruction](../method/prompt-top-down-orthographic-room-images-for-reconstruction.md) (`method:prompt-top-down-orthographic-room-images-for-reconstruction`) uses this
+- [Rebuild a 3D sketch from a sketch brief with gated rounds](../method/rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds.md) (`method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds`) uses this
+- [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`) uses this
+- [Rebuild a reference in native Blender with per-feature verdicts](../method/rebuild-a-reference-in-native-blender-with-per-feature-verdicts.md) (`method:rebuild-a-reference-in-native-blender-with-per-feature-verdicts`) uses this
+- [Reconstruct a listed house in Blender from its photos](../method/reconstruct-a-listed-house-in-blender-from-photos.md) (`method:reconstruct-a-listed-house-in-blender-from-photos`) uses this
+- [Reconstruct a logo or mascot in Blender locked to orthographic templates](../method/reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic-templates.md) (`method:reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic-templates`) uses this
+- [Render a multibody simulation through a Blender postprocess export](../method/render-a-multibody-simulation-through-a-blender-postprocess-export.md) (`method:render-a-multibody-simulation-through-a-blender-postprocess-export`) requires this
+- [Render a walkthrough film from scene bounds in five beats](../method/render-a-walkthrough-film-from-scene-bounds-in-five-beats.md) (`method:render-a-walkthrough-film-from-scene-bounds-in-five-beats`) uses this
+- [Render annotated synthetic training images with BlenderProc](../method/render-annotated-synthetic-training-images-with-blenderproc.md) (`method:render-annotated-synthetic-training-images-with-blenderproc`) uses this
+- [Re-runnable owner-tagged Blender phase scripts](../method/rerunnable-owner-tagged-blender-phase-scripts.md) (`method:rerunnable-owner-tagged-blender-phase-scripts`) uses this
+- [Retopologize headless with CurioMesh under a detail-loss guard](../method/retopologize-headless-with-curiomesh-under-a-detail-loss-guard.md) (`method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard`) uses this
+- [Rig cloth with bone chains for follow-through](../method/rig-cloth-with-bone-chains-for-follow-through.md) (`method:rig-cloth-with-bone-chains-for-follow-through`) uses this
+- [Build a modular rigged 3D character from a design sheet](../method/rig-modular-characters.md) (`method:rig-modular-characters`) requires this
+- [Make a 9:16 short set in the creator's 3D room](../method/room-short-9x16.md) (`method:room-short-9x16`) requires this
+- [Route a 3D asset by how its parts assemble](../method/route-a-3d-asset-by-how-its-parts-assemble.md) (`method:route-a-3d-asset-by-how-its-parts-assemble`) uses this
+- [Route Blender work through one core skill](../method/route-blender-work-through-a-core-skill.md) (`method:route-blender-work-through-a-core-skill`) requires this
+- [Route each shot to a video model, Blender or code by its physics](../method/route-shots-by-physics-to-video-model-blender-or-code.md) (`method:route-shots-by-physics-to-video-model-blender-or-code`) uses this
+- [Run a 3D production as owned specialist roles with gates](../method/run-a-3d-production-as-owned-specialist-roles-with-gates.md) (`method:run-a-3d-production-as-owned-specialist-roles-with-gates`) uses this
+- [Run bpy passes under an OK/FAIL sentinel with a numbers-first verify ladder](../method/run-bpy-passes-under-an-ok-fail-sentinel-with-a-numbers-first-verify-ladder.md) (`method:run-bpy-passes-under-an-ok-fail-sentinel-with-a-numbers-first-verify-ladder`) uses this
+- [Screenshot and critique after each structural Blender change](../method/screenshot-and-critique-after-each-structural-blender-change.md) (`method:screenshot-and-critique-after-each-structural-blender-change`) uses this
+- [Script a contact simulation with the ppf Python frontend](../method/script-a-contact-simulation-with-the-ppf-python-frontend.md) (`method:script-a-contact-simulation-with-the-ppf-python-frontend`) uses this
+- [Sculpt a mesh measured against one image](../method/sculpt-a-mesh-measured-against-one-image.md) (`method:sculpt-a-mesh-measured-against-one-image`) uses this
+- [Serve workflow prompt templates over MCP](../method/serve-workflow-prompt-templates-over-mcp.md) (`method:serve-workflow-prompt-templates-over-mcp`) uses this
+- [Ship a deform skeleton apart from the control rig](../method/ship-a-deform-skeleton-apart-from-the-control-rig.md) (`method:ship-a-deform-skeleton-apart-from-the-control-rig`) uses this
+- [Simulate a hero path and search anchors to fit the storyboard](../method/simulate-a-hero-path-and-search-anchors-to-fit-the-storyboard.md) (`method:simulate-a-hero-path-and-search-anchors-to-fit-the-storyboard`) uses this
+- [Stage an assembly film from a dependency graph and swept-path checks](../method/stage-an-assembly-film-from-a-dependency-graph-and-swept-path-checks.md) (`method:stage-an-assembly-film-from-a-dependency-graph-and-swept-path-checks`) uses this
+- [Produce a Blender story video in cost-increasing stages with verified delivery](../method/staged-blender-story-video-with-verified-delivery.md) (`method:staged-blender-story-video-with-verified-delivery`) uses this
+- [Test an asset exporter with a seeded faulty asset](../method/test-an-asset-exporter-with-a-seeded-faulty-asset.md) (`method:test-an-asset-exporter-with-a-seeded-faulty-asset`) requires this
+- [Test prompt wording one layer at a time on a ladder](../method/test-prompt-wording-one-layer-at-a-time-on-a-ladder.md) (`method:test-prompt-wording-one-layer-at-a-time-on-a-ladder`) uses this
+- [Texture a mesh from ordered cameras with per-view prompts](../method/texture-a-mesh-from-ordered-cameras-with-per-view-prompts.md) (`method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts`) uses this
+- [Texture in-scene device screens with captured web pages](../method/texture-in-scene-device-screens-with-captured-web-pages.md) (`method:texture-in-scene-device-screens-with-captured-web-pages`) uses this
+- [Time game animation phases and locomotion cycles in frames](../method/time-game-animation-phases-and-locomotion-cycles-in-frames.md) (`method:time-game-animation-phases-and-locomotion-cycles-in-frames`) uses this
+- [Verify each 3D export opens in its target tool](../method/verify-each-3d-export-opens-in-its-target-tool.md) (`method:verify-each-3d-export-opens-in-its-target-tool`) requires this
+- [Wrap a GUI application as an agent-native CLI harness](../method/wrap-a-gui-app-as-an-agent-native-cli-harness.md) (`method:wrap-a-gui-app-as-an-agent-native-cli-harness`) uses this
+- [blender.check](../op/blender.check.md) (`op:blender.check`) uses this
+- [blender.preview](../op/blender.preview.md) (`op:blender.preview`) uses this
+- [blender.render](../op/blender.render.md) (`op:blender.render`) uses this
+- [chem.run](../op/chem.run.md) (`op:chem.run`) uses this
+- [hair.batch](../op/hair.batch.md) (`op:hair.batch`) uses this
+- [human.build](../op/human.build.md) (`op:human.build`) uses this
+- [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
+- [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`) uses this
+- [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
+- [previs.render](../op/previs.render.md) (`op:previs.render`) uses this
+- [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
+- [MaPa: Text-driven Photorealistic Material Painting for 3D Shapes](../paper/arxiv--2404.17569.md) (`paper:arxiv:2404.17569`) uses this
+- [PrevisWorld paper](../paper/arxiv--2612.02018.md) (`paper:arxiv:2612.02018`) uses this
+- [BlenderFusion](../paper/blenderfusion.md) (`paper:blenderfusion`) uses this
+- [100-year decay Short prompt](../project/100-year-decay-short-prompt.md) (`project:100-year-decay-short-prompt`) uses this
+- [AutoPose](../project/autopose.md) (`project:autopose`) uses this
+- [Blender Lab MCP](../project/blender-lab-mcp.md) (`project:blender-lab-mcp`) uses this
+- [Five-look Blender render study](../project/five-look-blender-render-study.md) (`project:five-look-blender-render-study`) uses this
+- [Geometry Nodes cloth sewing automation](../project/geometry-nodes-cloth-sewing.md) (`project:geometry-nodes-cloth-sewing`) uses this
+- [Geometry Nodes garment details](../project/geometry-nodes-garment-details.md) (`project:geometry-nodes-garment-details`) uses this
+- [iCity](../project/icity.md) (`project:icity`) uses this
+- [Tesseract (Mirage)](../project/mirage-tesseract.md) (`project:mirage-tesseract`) alternative to this
+- [PLATEAU](../project/plateau.md) (`project:plateau`) uses this
+- [Rigify](../project/rigify.md) (`project:rigify`) part of this
+- [Sonic in Blender prompt workflow](../project/sonic-blender-prompt-workflow.md) (`project:sonic-blender-prompt-workflow`) uses this
+- [VirtuCamera 2](../project/virtucamera-2.md) (`project:virtucamera-2`) uses this
+- [blender-kitchen](../repo/0xmulight--blender-kitchen.md) (`repo:0xmulight/blender-kitchen`) uses this
+- [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`) uses this
+- [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`) uses this
+- [blender-mcp](../repo/ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`) uses this
+- [Code2Games](../repo/aigeeksgroup--code2games.md) (`repo:aigeeksgroup/code2games`) uses this
+- [Code2Worlds](../repo/aigeeksgroup--code2worlds.md) (`repo:aigeeksgroup/code2worlds`) uses this
+- [aimee-xus-papercraft-world](../repo/andrewwoan--aimee-xus-papercraft-world.md) (`repo:andrewwoan/aimee-xus-papercraft-world`) uses this
+- [Mr Panda's portfolio](../repo/andrewwoan--mr-pandas-psychologically-safe-portfolio.md) (`repo:andrewwoan/mr-pandas-psychologically-safe-portfolio`) uses this
+- [PolyZamboni](../repo/antonflorey--polyzamboni.md) (`repo:antonflorey/polyzamboni`) uses this
+- [AnyMachine](../repo/apekshik--anymachine.md) (`repo:apekshik/anymachine`) uses this
+- [BlendCap](../repo/arcomade--blendcap.md) (`repo:arcomade/blendcap`) uses this
+- [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`) uses this
+- [Armory](../repo/armory3d--armory.md) (`repo:armory3d/armory`) uses this
+- [Blender](../repo/blender--blender.md) (`repo:blender/blender`) part of this
+- [Dream Textures](../repo/carson-katri--dream-textures.md) (`repo:carson-katri/dream-textures`) uses this
+- [BlenderSTEP](../repo/cekuhnen--blenderstep.md) (`repo:cekuhnen/blenderstep`) uses this
+- [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`) uses this
+- [nijiGPen](../repo/chsh2--nijigpen.md) (`repo:chsh2/nijigpen`) uses this
+- [CurioMesh](../repo/curiocrafter--curiomesh.md) (`repo:curiocrafter/curiomesh`) uses this
+- [Principled Baker](../repo/danielenger--principled-baker.md) (`repo:danielenger/principled-baker`) uses this
+- [claude-animation-skill](../repo/disturbedmediagroup--claude-animation-skill.md) (`repo:disturbedmediagroup/claude-animation-skill`) uses this
+- [BlenderProc](../repo/dlr-rm--blenderproc.md) (`repo:dlr-rm/blenderproc`) uses this
+- [image-to-3d-pipeline](../repo/dreamers-laboratory--image-to-3d-pipeline.md) (`repo:dreamers-laboratory/image-to-3d-pipeline`) uses this
+- [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`) uses this
+- [rust-blender-mcp](../repo/el4cteo--rust-blender-mcp.md) (`repo:el4cteo/rust-blender-mcp`) uses this
+- [BlenderTools (Epic Games)](../repo/epicgames--blendertools.md) (`repo:epicgames/blendertools`) uses this
+- [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`) uses this
+- [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`) uses this
+- [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`) uses this
+- [bpy-renderer](../repo/huanngzh--bpy-renderer.md) (`repo:huanngzh/bpy-renderer`) uses this
+- [KIRI 3DGS Render add-on for Blender](../repo/kiri-innovation--3dgs-render-blender-addon.md) (`repo:kiri-innovation/3dgs-render-blender-addon`) uses this
+- [Papercraft Pro](../repo/liatach--papercraft-pro.md) (`repo:liatach/papercraft-pro`) uses this
+- [video-to-texture](../repo/lovisdotio--video-to-texture.md) (`repo:lovisdotio/video-to-texture`) uses this
+- [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`) uses this
+- [MPFB2](../repo/makehumancommunity--mpfb2.md) (`repo:makehumancommunity/mpfb2`) uses this
+- [openclare](../repo/marcgardent--openclare.md) (`repo:marcgardent/openclare`) uses this
+- [mmd_tools](../repo/mmd-blender--blender_mmd_tools.md) (`repo:mmd-blender/blender_mmd_tools`) uses this
+- [MMD Tools Append](../repo/mmd-blender--blender_mmd_tools_append.md) (`repo:mmd-blender/blender_mmd_tools_append`) uses this
+- [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`) uses this
+- [Sverchok](../repo/nortikin--sverchok.md) (`repo:nortikin/sverchok`) uses this
+- [Magic UV](../repo/nutti--magic-uv.md) (`repo:nutti/magic-uv`) uses this
+- [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`) uses this
+- [cloud-blender-skills](../repo/patch-gg--cloud-blender-skills.md) (`repo:patch-gg/cloud-blender-skills`) uses this
+- [blender-rigid-body-bones](../repo/pauan--blender-rigid-body-bones.md) (`repo:pauan/blender-rigid-body-bones`) uses this
+- [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`) uses this
+- [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`) uses this
+- [Blendify](../repo/ptrvilya--blendify.md) (`repo:ptrvilya/blendify`) uses this
+- [reference-asset-compiler](../repo/raydestar--reference-asset-compiler.md) (`repo:raydestar/reference-asset-compiler`) uses this
+- [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`) uses this
+- [hairmesh](../repo/riel-gab--hairmesh.md) (`repo:riel-gab/hairmesh`) uses this
+- [Blender-FLIP-Fluids](../repo/rlguy--blender-flip-fluids.md) (`repo:rlguy/blender-flip-fluids`) uses this
+- [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`) uses this
+- [Rokoko Studio Live for Blender](../repo/rokoko--rokoko-studio-live-blender.md) (`repo:rokoko/rokoko-studio-live-blender`) uses this
+- [MeshCoder](../repo/sage-physicalai--meshcoder.md) (`repo:sage-physicalai/meshcoder`) uses this
+- [StableGen](../repo/sakalond--stablegen.md) (`repo:sakalond/stablegen`) uses this
+- [VRM Add-on for Blender](../repo/saturday06--vrm-addon-for-blender.md) (`repo:saturday06/vrm-addon-for-blender`) uses this
+- [robust-weight-transfer](../repo/sentfromspacevr--robust-weight-transfer.md) (`repo:sentfromspacevr/robust-weight-transfer`) uses this
+- [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`) uses this
+- [LL3M](../repo/threedle--ll3m.md) (`repo:threedle/ll3m`) uses this
+- [Pallaidium](../repo/tin2tin--pallaidium.md) (`repo:tin2tin/pallaidium`) uses this
+- [ImportLDraw](../repo/tobylobster--importldraw.md) (`repo:tobylobster/importldraw`) uses this
+- [Molecular Plus](../repo/u3dreal--molecular-plus.md) (`repo:u3dreal/molecular-plus`) uses this
+- [vauss](../repo/voyager-so--vauss.md) (`repo:voyager-so/vauss`) uses this
+- [Bone Widget](../repo/waylow--bonewidget.md) (`repo:waylow/bonewidget`) uses this
+- [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`) alternative to this
+- [BVB](../repo/yoloytang--bvb.md) (`repo:yoloytang/bvb`) uses this
+- [create-blender-story-video](../repo/yoruuuchan--create-blender-story-video.md) (`repo:yoruuuchan/create-blender-story-video`) uses this
+- [OpenHouse 3D](../repo/yunfanye--openhouse-3d.md) (`repo:yunfanye/openhouse-3d`) uses this
+- [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`) uses this
+- [render-box](../skill/render-box.md) (`skill:render-box`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`) uses this
+- [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-lottie-thorvg](../skill/render-box-lottie-thorvg.md) (`skill:render-box-lottie-thorvg`) uses this
+- [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
+- [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+- [render-box-worlds](../skill/render-box-worlds.md) (`skill:render-box-worlds`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+- [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
+- [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this
+- [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
+- [render-studio-lighting](../skill/render-studio-lighting.md) (`skill:render-studio-lighting`) uses this
+- [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
+- [Unreal Engine](unreal-engine.md) (`tool:unreal-engine`) alternative to this
+- [Blender asset QA gate](../verifier/blender-asset-qa-gate.md) (`verifier:blender-asset-qa-gate`) uses this
+- [Blender delivery mesh validation](../verifier/blender-delivery-mesh-validate.md) (`verifier:blender-delivery-mesh-validate`) uses this
+- [Blender performance benchmark with revision bisect](../verifier/blender-performance-benchmark-with-revision-bisect.md) (`verifier:blender-performance-benchmark-with-revision-bisect`) verifies this
+- [Blender production gate: topology, dimensions and export coverage](../verifier/blender-production-gate-topology-dimension-report.md) (`verifier:blender-production-gate-topology-dimension-report`) uses this
+- [Blender Python and render regression suite](../verifier/blender-python-and-render-regression-suite.md) (`verifier:blender-python-and-render-regression-suite`) verifies this
+- [Blender build determinism digest with golden files per bpy version](../verifier/bpy-determinism-digest-harness.md) (`verifier:bpy-determinism-digest-harness`) requires this
+- [Check a greybox prompt against its scene file](../verifier/check-greybox-prompt-against-the-scene-file.md) (`verifier:check-greybox-prompt-against-the-scene-file`) requires this
+- [Export round-trip re-import report](../verifier/export-round-trip-reimport-report.md) (`verifier:export-round-trip-reimport-report`) requires this
+- [FLIP score of renders against Blender Cycles reference scenes](../verifier/flip-score-renders-against-blender-cycles-reference-scenes.md) (`verifier:flip-score-renders-against-blender-cycles-reference-scenes`) uses this
+- [Mean RGB error against Cycles reference renders](../verifier/mean-rgb-error-against-cycles-reference-renders.md) (`verifier:mean-rgb-error-against-cycles-reference-renders`) requires this
+- [PrevisWorld clay checkpoint evaluation](../verifier/previsworld-clay-checkpoint-eval.md) (`verifier:previsworld-clay-checkpoint-eval`) uses this
+- [Quad remesh bench against QuadriFlow](../verifier/quad-remesh-bench-against-quadriflow.md) (`verifier:quad-remesh-bench-against-quadriflow`) requires this
+- [Render engine wall-time benchmark on shared scenes](../verifier/render-engine-wall-time-benchmark-on-shared-scenes.md) (`verifier:render-engine-wall-time-benchmark-on-shared-scenes`) uses this
+- [Script-built model surface fault review](../verifier/script-built-model-surface-fault-review.md) (`verifier:script-built-model-surface-fault-review`) verifies this
+- [Render benchmarks against Eevee, Remotion and 2D engines](../verifier/vork-render-benchmarks-against-eevee-remotion-and-2d-engines.md) (`verifier:vork-render-benchmarks-against-eevee-remotion-and-2d-engines`) uses this
+- [World-registered silhouette IoU](../verifier/world-registered-silhouette-iou.md) (`verifier:world-registered-silhouette-iou`) uses this

@@ -1,0 +1,72 @@
+{
+ "schema": "studio.midi_region.v1",
+ "id": "pad",
+ "track": "pad",
+ "channel": 0,
+ "start_beat": 0,
+ "length_beats": 12,
+ "instrument": "gm:89",
+ "program": 89,
+ "notes": {
+  "n1": {
+   "pitch": 50,
+   "start": 0,
+   "dur": 6,
+   "vel": 52
+  },
+  "n2": {
+   "pitch": 57,
+   "start": 0,
+   "dur": 6,
+   "vel": 44
+  },
+  "n3": {
+   "pitch": 62,
+   "start": 0,
+   "dur": 6,
+   "vel": 40
+  },
+  "n4": {
+   "pitch": 48,
+   "start": 6,
+   "dur": 6,
+   "vel": 50
+  },
+  "n5": {
+   "pitch": 55,
+   "start": 6,
+   "dur": 6,
+   "vel": 42
+  },
+  "n6": {
+   "pitch": 64,
+   "start": 6,
+   "dur": 6,
+   "vel": 38
+  }
+ },
+ "cc": {
+  "swell": {
+   "cc": 11,
+   "points": [
+    [
+     0,
+     40
+    ],
+    [
+     4,
+     80
+    ],
+    [
+     10,
+     70
+    ],
+    [
+     12,
+     30
+    ]
+   ],
+   "step": "ramp"
+  }
+ }
+}

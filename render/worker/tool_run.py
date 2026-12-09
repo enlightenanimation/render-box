@@ -13,7 +13,8 @@ this file writes around a shader or a Lottie file), ``manim``, ``probe`` (ffprob
 ``transcribe`` (whisper.cpp), ``convert`` (libvips), ``trace`` (vtracer), ``cutout`` (Pillow),
 ``frames`` (FFmpeg), ``evidence`` (FFmpeg and ``media_measure.py``), ``verify`` (ffprobe, FFmpeg and ``media_verify.py``), ``concat`` (FFmpeg), ``rembg``, ``detect`` (Grounding DINO), ``segment`` (SAM 2.1 on an image), ``video_segment``
 (SAM 2.1 through a video), ``face_replace`` (MediaPipe and ``face_replace.py``), ``voice_convert`` (OpenVoice V2's
-converter and ``voice_convert.py``) and ``clean`` (DeepFilterNet or FFmpeg and ``dialogue_clean.py``). A verb that cannot finish prints ``TOOL_FAILED <reason>`` on stderr and exits 1, so the call
+converter and ``voice_convert.py``), ``clean`` (DeepFilterNet or FFmpeg and ``dialogue_clean.py``) and the four
+``measure_*`` verbs (``measure.py``: replay, motion, cuts, layout). A verb that cannot finish prints ``TOOL_FAILED <reason>`` on stderr and exits 1, so the call
 fails ``OP_FAILED`` with the reason in its log; a tool's own non-zero exit is passed on.
 
 What the image carries (``carries``: GSAP and its FFmpeg's encoders, read from ``IMAGE.json`` under ``RENDER_ROOT``,
@@ -58,6 +59,7 @@ OUT = Path("out")
 IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
+    "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
@@ -69,12 +71,18 @@ IMAGE_TOOLS = {
     "caption-font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "python.vision": "/opt/tools/venv/bin/python", "face-landmarker": "/opt/tools/models/face_landmarker.task",
     "deep-filter": "/opt/tools/bin/deep-filter", "openvoice": "/opt/tools/models/openvoice-v2-converter",
+    "mpfb": "/opt/tools/mpfb",
+    "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
+    "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
+    "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
 }
 
 
 #: ``protocol.ML_TOOLS``, copied: what the hosted image's ML set adds.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2"}
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2",
+            "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
+            "python.mace": "/opt/tools/mace/bin/python-gpu"}
 
 
 def record_tools(report: Any) -> dict[str, str]:
@@ -773,12 +781,20 @@ void main() {
 VERTEX_SHADER = "#version 300 es\nin vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n"
 
 
+GLSL_VERSION_LINE = re.compile(r"\A\s*#[ \t]*version[ \t]+([^\r\n]*?)[ \t]*(?:\r?\n|\Z)")
+
+
 def glsl_source(text: str) -> str:
     """The fragment shader to compile: a Shadertoy ``mainImage`` gets its prelude and ``main``; anything else must
-    already be GLSL ES 3.00."""
+    already be GLSL ES 3.00. A leading ``#version 300 es`` is the version compiled and is accepted in either form (the
+    prelude carries its own, so a ``mainImage`` loses the shader's); any other declared version is refused by name."""
+    declared = GLSL_VERSION_LINE.match(text)
+    if declared and declared.group(1).split() != ["300", "es"]:
+        fail(f"the shader declares #version {declared.group(1)}, and glsl.render compiles GLSL ES 3.00 only "
+             "(#version 300 es)")
     if re.search(r"\bmainImage\s*\(", text) and not re.search(r"\bvoid\s+main\s*\(", text):
-        return SHADERTOY_PRELUDE + text + SHADERTOY_MAIN
-    if not text.lstrip().startswith("#version 300 es"):
+        return SHADERTOY_PRELUDE + (text[declared.end():] if declared else text) + SHADERTOY_MAIN
+    if not declared:
         fail("the shader is neither a Shadertoy mainImage nor GLSL ES 3.00 (it must start with #version 300 es)")
     return text
 
@@ -897,7 +913,8 @@ def manim_argv(p: Mapping[str, Any], c: Mapping[str, Any] | None = None) -> list
         refuse_in_image("an opaque Manim mov is H.264, and " + H264_MISSING + "; or render webm or mp4 (AV1)")
     codec = (["--video-codec", encoder_for("av1", c)]
              if fmt in ("mp4", "gif") and not p.get("transparent") and not has_x264(c) else [])
-    return [sys.executable, "-m", "manim", "render", f"-q{p.get('quality', 'h')}", "--format", fmt, *codec,
+    entry = [str(Path(__file__).with_name("manim_trace.py"))] if p.get("trace") else ["-m", "manim"]
+    return [sys.executable, *entry, "render", f"-q{p.get('quality', 'h')}", "--format", fmt, *codec,
             "--media_dir", ".manim", "--disable_caching", "--progress_bar", "none",
             *(["--fps", str(p["fps"])] if p.get("fps") else []), *(["-t"] if p.get("transparent") else []),
             p["script"], p["scene"]]
@@ -915,8 +932,11 @@ def verb_manim(spec: Mapping[str, Any]) -> None:
     found = sorted(f for f in tree.rglob(f"*.{fmt}") if "partial_movie_files" not in f.parts)
     if not found:
         fail(f"manim wrote no .{fmt} for scene {p['scene']}")
-    if len(found) > spec["room"]:
-        fail(f"manim wrote {len(found)} .{fmt} files; the call has {spec['room']} slots (render an animation as video)")
+    room = spec["room"] - bool(p.get("trace"))
+    if len(found) > room:
+        fail(f"manim wrote {len(found)} .{fmt} files; the call has {room} slots (render an animation as video)")
+    if p.get("trace") and not (OUT / "trace.json").is_file():
+        fail("manim drew no frame, so it wrote no object log (out/trace.json)")
     for k, source in enumerate(found):
         name = f"{p['scene']}.{fmt}" if len(found) == 1 else f"{p['scene']}_{k:04d}.{fmt}"
         copy_new(source, OUT / name)
@@ -934,8 +954,8 @@ def verb_probe(spec: Mapping[str, Any]) -> None:
 
 
 def verb_verify(spec: Mapping[str, Any]) -> None:
-    """One produced file checked as a viewer would: ffprobe, a full decode of every stream, one decoded picture at the
-    start, middle and end, the file's sha256 and size, against the caller's optional expectations. Writes
+    """Probe one file, decode its first video and first audio streams when present, and seek at the start, middle
+    and end of its first video stream. Measure the entire file's sha256 and size. Writes
     ``out/verify.json``; a file that misses a promise is the report's verdict, never the call's own failure, so a
     caller always learns why. ``media_verify.py`` decides the verdict; this verb only measures."""
     module = media_verify()
@@ -1515,6 +1535,324 @@ def verb_cutout(spec: Mapping[str, Any]) -> None:
         mask = mask.filter(ImageFilter.GaussianBlur(float(p["feather"])))
     image.putalpha(ImageChops.multiply(image.getchannel("A"), mask))
     image.save(OUT / "cutout.png")
+
+
+# -- image.sheet ------------------------------------------------------------------------------------------------
+
+#: The sheet's ground, the edge round each picture and the label ink.
+SHEET_GROUND, SHEET_EDGE, SHEET_INK = (255, 255, 255), (200, 200, 200), (17, 17, 17)
+#: A label with a character in these ranges (CJK ideographs and symbols, kana, hangul, full- and half-width forms) sets
+#: every label of the sheet in Noto Sans CJK Bold; the caption font, DejaVu Sans Bold, has no such glyphs.
+SHEET_CJK = ((0x2E80, 0x9FFF), (0xA960, 0xA97F), (0xAC00, 0xD7FF), (0xF900, 0xFAFF), (0xFE30, 0xFE4F), (0xFF00, 0xFFEF),
+             (0x20000, 0x3FFFF))
+#: Emoji and pictographs, which neither label font draws: the builder refuses a label with one by name.
+SHEET_EMOJI = (0x1F000, 0x1FAFF)
+#: The label faces' units per em and the advance widths, in font units, of the characters labels mostly use (Basic
+#: Latin, Latin-1, Latin Extended-A, the dashes, quotes, bullet and ellipsis, the euro and trade mark signs), each run
+#: keyed by its first code point, a code point the face lacks left out. Made once with fontTools from the font files,
+#: ``TTFont(path)["hmtx"][cmap[code]][0]`` for each code point the face's cmap maps: ``dejavu`` from DejaVu Sans Bold
+#: 2.35 (matplotlib's copy; the image installs 2.37 from fonts-dejavu-core), ``noto-cjk`` from Noto Sans SC 2.004 pinned
+#: at wght 700 with ``fontTools.varLib.instancer`` (the Bold of Noto Sans CJK SC, the face fontconfig names). In
+#: ``noto-cjk`` a character in ``SHEET_CJK`` is 1 em: none of Noto Sans SC's 29492 there is wider. Any other
+#: character outside a table counts as wide as the table's widest glyph (1.17 em, 1.01 em), so a label with one can be
+#: refused though it would fit.
+SHEET_FACES: dict[str, tuple[int, dict[int, tuple[int, ...]]]] = {
+    "dejavu": (2048, {
+        0x0020: (713, 934, 1067, 1716, 1425, 2052, 1786, 627, 936, 936, 1071, 1716, 778, 850, 778, 748, 1425, 1425,
+                 1425, 1425, 1425, 1425, 1425, 1425, 1425, 1425, 819, 819, 1716, 1716, 1716, 1188, 2048, 1585, 1561,
+                 1503, 1700, 1399, 1399, 1681, 1714, 762, 762, 1587, 1305, 2038, 1714, 1741, 1501, 1741, 1577, 1475,
+                 1397, 1663, 1585, 2259, 1579, 1483, 1485, 936, 748, 936, 1716, 1024, 1024, 1382, 1466, 1214, 1466,
+                 1389, 891, 1466, 1458, 702, 702, 1362, 702, 2134, 1458, 1407, 1466, 1466, 1010, 1219, 979, 1458,
+                 1335, 1892, 1321, 1335, 1192, 1458, 748, 1458, 1716),
+        0x00A0: (713, 934, 1425, 1425, 1303, 1425, 748, 1024, 1024, 2048, 1155, 1323, 1716, 850, 2048, 1024, 1024,
+                 1716, 897, 897, 1024, 1507, 1303, 778, 1024, 897, 1155, 1323, 2120, 2120, 2120, 1188, 1585, 1585,
+                 1585, 1585, 1585, 1585, 2222, 1503, 1399, 1399, 1399, 1399, 762, 762, 762, 762, 1716, 1714, 1741,
+                 1741, 1741, 1741, 1741, 1716, 1741, 1663, 1663, 1663, 1663, 1483, 1511, 1473, 1382, 1382, 1382, 1382,
+                 1382, 1382, 2146, 1214, 1389, 1389, 1389, 1389, 702, 702, 702, 702, 1407, 1458, 1407, 1407, 1407,
+                 1407, 1407, 1716, 1407, 1458, 1458, 1458, 1458, 1335, 1466, 1335, 1585, 1382, 1585, 1382, 1585, 1382,
+                 1503, 1214, 1503, 1214, 1503, 1214, 1503, 1214, 1700, 1466, 1716, 1466, 1399, 1389, 1399, 1389, 1399,
+                 1389, 1399, 1389, 1399, 1389, 1681, 1466, 1681, 1466, 1681, 1466, 1681, 1466, 1714, 1458, 1994, 1618,
+                 762, 702, 762, 702, 762, 702, 762, 702, 762, 702, 1524, 1404, 762, 702, 1587, 1362, 1362, 1305, 702,
+                 1305, 702, 1305, 982, 1305, 1140, 1315, 760, 1714, 1458, 1714, 1458, 1714, 1458, 2013, 1714, 1458,
+                 1741, 1407, 1741, 1407, 1741, 1407, 2390, 2241, 1577, 1010, 1577, 1010, 1577, 1010, 1475, 1219, 1475,
+                 1219, 1475, 1219, 1475, 1219, 1397, 979, 1397, 979, 1397, 979, 1663, 1458, 1663, 1458, 1663, 1458,
+                 1663, 1458, 1663, 1458, 1663, 1458, 2259, 1892, 1483, 1335, 1483, 1485, 1192, 1485, 1192, 1485, 1192,
+                 891),
+        0x2010: (850, 850, 1425, 1024, 2048, 2048, 1024, 1024, 778, 778, 778, 778, 1346, 1346, 1346, 1346, 1024, 1024,
+                 1309, 1309, 682, 1366, 2048, 713),
+        0x20AC: (1425,),
+        0x2122: (2048,),
+    }),
+    "noto-cjk": (1000, {
+        0x0020: (227, 370, 574, 590, 590, 963, 740, 325, 378, 378, 507, 590, 325, 370, 325, 387, 590, 590, 590, 590,
+                 590, 590, 590, 590, 590, 590, 325, 325, 590, 590, 590, 514, 1007, 641, 681, 656, 714, 615, 585, 717,
+                 757, 330, 568, 686, 578, 853, 749, 770, 667, 770, 682, 624, 625, 748, 619, 915, 627, 580, 613, 378,
+                 387, 378, 590, 567, 626, 591, 644, 527, 644, 581, 372, 597, 640, 304, 306, 604, 315, 964, 641, 626,
+                 644, 644, 437, 495, 421, 637, 576, 863, 562, 574, 511, 378, 296, 378, 590),
+        0x00A0: (227, 370, 590, 590, 590, 590, 296, 1000, 626, 849, 403, 529, 590, 370, 513, 626, 404, 1000, 424, 424,
+                 626, 664, 1000, 1000, 626, 424, 420, 529, 909, 948, 921, 514, 641, 641, 641, 641, 641, 641, 951, 656,
+                 615, 615, 615, 615, 330, 330, 330, 330, 742, 749, 770, 770, 770, 770, 770, 1000, 770, 748, 748, 748,
+                 748, 580, 690, 700, 591, 591, 591, 591, 591, 591, 891, 527, 581, 581, 581, 581, 304, 304, 304, 304,
+                 630, 641, 626, 626, 626, 626, 626, 1000, 626, 637, 637, 637, 637, 574, 644, 574, 641, 591, 641, 591),
+        0x0110: (742, 644, 615, 581),
+        0x011A: (615, 581),
+        0x0128: (330, 304, 330, 304),
+        0x0143: (749, 641),
+        0x0147: (749, 641),
+        0x014C: (770, 626, 770, 626),
+        0x0152: (981, 938),
+        0x0168: (748, 637, 748, 637, 748, 637),
+        0x2010: (1000, 370, 544, 544, 908, 1000, 1000),
+        0x2018: (1000, 1000, 325),
+        0x201C: (1000, 1000, 574),
+        0x2020: (1000, 1000, 1000),
+        0x2025: (1000, 1000, 1000),
+        0x20AC: (590,),
+        0x2122: (760,),
+    }),
+}
+#: A lowercase label the refusal counts against: how many of its characters two lines hold is "about" a label's room.
+SHEET_SAMPLE = ("shot 12: the duck lands on the pond, looks up at the rain and sees a lighthouse far off in the fog, "
+                "then swims to the reeds at dawn")
+
+
+def sheet_label_cjk(text: str) -> bool:
+    """Whether ``text`` has a character in ``SHEET_CJK``."""
+    return any(low <= ord(ch) <= high for ch in text for low, high in SHEET_CJK)
+
+
+def sheet_label_face(labels: Sequence[str]) -> str:
+    """``noto-cjk`` when any label has a Chinese, Japanese or Korean character (every label is then set in it), else
+    ``dejavu``."""
+    return "noto-cjk" if any(sheet_label_cjk(label) for label in labels if label) else "dejavu"
+
+
+def sheet_label_size(cell: int) -> int:
+    """The labels' type size in px under a cell ``cell`` px wide."""
+    return max(10, round(cell / 19.7))
+
+
+def sheet_label_measure(face: str, size: int) -> Callable[[str], float]:
+    """Text's width in px in ``face`` at ``size`` px from ``SHEET_FACES``, at least as wide as Pillow lays it out
+    either way it may: FreeType scales each advance from font units to 1/64 px, and where it hints, rounds that to a
+    whole pixel (hinted BASIC layout rounds; RAQM, which the runner uses, and the build machine do not). Each glyph counts the larger of the two, so
+    the measure is never narrower than Pillow's and less than a pixel a glyph wider.
+    Kerning is left out: in these faces it narrows most pairs it touches and widens a few by at most 0.07 em."""
+    upem, runs = SHEET_FACES[face]
+    units = {start + k: width for start, run in runs.items() for k, width in enumerate(run)}
+    widest, cjk = max(units.values()), face == "noto-cjk"
+    scale = (size * 64 * 65536 + upem // 2) // upem             # FreeType's 16.16 scale from font units to 1/64 px
+    advances: dict[str, float] = {}
+
+    def advance(ch: str) -> float:
+        if ch not in advances:
+            scaled = (upem if cjk and sheet_label_cjk(ch) else units.get(ord(ch), widest)) * scale
+            frac = (scaled + 0x8000) >> 16                          # FreeType's 1/64-px advance (FT_MulFix rounds)
+            advances[ch] = max(frac, (frac + 32) // 64 * 64) / 64   # or that advance hinted to a whole pixel
+        return advances[ch]
+
+    return lambda text: sum(advance(ch) for ch in text)
+
+
+def sheet_label_lines(text: str, width: float, measure: Callable[[str], float], lines: int = 2) -> list[str]:
+    """``text`` in at most ``lines`` lines no wider than ``width`` as ``measure`` reads them (``sheet_label_whole``),
+    and when it cannot fit whole, the lines filled to the edge with the last one ending in an ellipsis."""
+    whole = sheet_label_whole(text, width, measure, lines)
+    if whole is not None:
+        return whole
+    out, rest = sheet_label_fill(text.split(), width, measure, lines - 1, True)
+    last = " ".join(rest)
+    return out + [last[:sheet_fit("", last, "…", width, measure)].rstrip() + "…"]
+
+
+def sheet_label_whole(text: str, width: float, measure: Callable[[str], float], lines: int = 2) -> list[str] | None:
+    """``text`` whole in at most ``lines`` lines, each filled before the next, or None when it cannot fit: wrapped at
+    spaces, and a word wider than a line (a long name) or with Chinese, Japanese or Korean in it (which may break
+    between any two characters) broken where the line is full. When that takes more lines than there are, every word
+    breaks where the line is full, so a label that fits the lines by its characters is never cut."""
+    words = text.split()
+    for anywhere in (False, True):
+        out, rest = sheet_label_fill(words, width, measure, lines - 1, anywhere)
+        last = " ".join(rest)
+        if measure(last) <= width:
+            return (out + [last]) if last else out
+    return None
+
+
+def sheet_label_excess(text: str, width: float, measure: Callable[[str], float], lines: int = 2) -> int:
+    """How many characters to cut from the end of ``text``, its spaces run together, for it to fit ``lines`` lines
+    whole: 0 when it fits."""
+    flat = " ".join(text.split())
+    if sheet_label_whole(flat, width, measure, lines) is not None:
+        return 0
+    return len(flat) - sheet_most(len(flat), lambda k: sheet_label_whole(flat[:k], width, measure, lines) is not None)
+
+
+def sheet_label_room(face: str, cell: int) -> tuple[int, int]:
+    """About how many characters a label's two lines hold under a cell ``cell`` px wide in ``face``: of lowercase text
+    (``SHEET_SAMPLE``), and Chinese, Japanese or Korean ones (each exactly the type size wide in ``noto-cjk``)."""
+    size = sheet_label_size(cell)
+    measure = sheet_label_measure(face, size)
+    flat = " ".join(SHEET_SAMPLE.split())
+    return len(flat) - sheet_label_excess(flat, cell, measure), 2 * (cell // size)
+
+
+def sheet_label_fill(words: Sequence[str], width: float, measure: Callable[[str], float], count: int,
+                     anywhere: bool) -> tuple[list[str], list[str]]:
+    """At most ``count`` lines of ``words``, each filled before the next, and the words left over. A word that does not
+    fit the rest of a line starts the next one, unless it breaks (``anywhere``, wider than a line, or with Chinese,
+    Japanese or Korean in it): then the line takes as much of it as fits."""
+    left, out = list(words), []
+    while left and len(out) < count:
+        line = ""
+        while left:
+            head, word = (f"{line} " if line else ""), left[0]
+            if measure(head + word) <= width:
+                line = head + word
+                left.pop(0)
+                continue
+            if anywhere or measure(word) > width or sheet_label_cjk(word):
+                keep = sheet_fit(head, word, "", width, measure)
+                if keep:
+                    line, left[0] = head + word[:keep], word[keep:]
+            break
+        out.append(line)
+    return out, left
+
+
+def sheet_fit(head: str, text: str, tail: str, width: float, measure: Callable[[str], float]) -> int:
+    """The most characters of ``text`` that fit ``width`` between ``head`` and ``tail``."""
+    return sheet_most(len(text), lambda k: measure(head + text[:k] + tail) <= width)
+
+
+def sheet_most(count: int, fits: Callable[[int], bool]) -> int:
+    """The largest ``k`` from 0 to ``count`` for which ``fits(k)``, ``fits`` holding up to some ``k`` and not after."""
+    low, high = 0, count
+    while low < high:
+        middle = (low + high + 1) // 2
+        if fits(middle):
+            low = middle
+        else:
+            high = middle - 1
+    return low
+
+
+def sheet_label_font(face: str, size: int) -> Any:
+    """The labels' font at ``size``: the caption font, or for ``noto-cjk`` Noto Sans CJK Bold where fontconfig names it
+    (else the caption font still: a missing glyph draws as a box, never a failed sheet)."""
+    from PIL import ImageFont  # noqa: PLC0415 - the gfx interpreter's
+
+    path, index = TOOLS.get("caption-font"), 0
+    if face == "noto-cjk":
+        try:
+            found = subprocess.run(["fc-match", "-f", "%{file}\n%{index}", "Noto Sans CJK SC:style=Bold"],
+                                   capture_output=True, text=True, timeout=20, check=True).stdout.split("\n")
+            if "NotoSansCJK" in found[0] or "NotoSerifCJK" in found[0]:
+                path, index = found[0], int(found[1] or 0)
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            pass
+    return ImageFont.truetype(path, size, index=index) if (path and Path(path).is_file()) else ImageFont.load_default(size)
+
+
+def sheet_picture(name: str, cell: int) -> Any:
+    """One picture for the sheet, upright and RGB, at most ``cell`` wide (each lands exactly ``cell`` wide, so
+    nothing larger is kept in memory): transparency, a transparent colour key included, on the sheet's ground; a
+    16-bit grey scaled to 8 bits rather than clipped, its colour key kept. A file Pillow cannot read, or one past its
+    decompression-bomb limit, fails by name."""
+    from PIL import Image, ImageChops, ImageOps, UnidentifiedImageError  # noqa: PLC0415 - the gfx interpreter's
+
+    try:
+        with Image.open(name) as opened:
+            opened.draft("RGB", (cell * 2, cell * 8))       # JPEG decodes at a smaller scale when it can
+            picture = ImageOps.exif_transpose(opened)
+            if picture.mode in ("I", "I;16", "I;16B", "I;16L", "I;16N"):
+                wide, key = picture.convert("I"), picture.info.get("transparency")
+                picture = wide.point(lambda value: value * (1 / 256)).convert("L")
+                picture.info.pop("transparency", None)      # a 16-bit key, read below: no 8-bit grey matches it
+                if isinstance(key, int):                    # clear exactly where the 16-bit grey is the key
+                    above = wide.point(lambda value: (value - key) * 255).convert("L")
+                    below = wide.point(lambda value: (key - value) * 255).convert("L")
+                    picture.putalpha(ImageChops.lighter(above, below))
+            if picture.mode in ("RGBA", "LA", "P", "PA") or "transparency" in picture.info:
+                picture = picture.convert("RGBA")
+                picture = Image.alpha_composite(Image.new("RGBA", picture.size, SHEET_GROUND + (255,)), picture)
+            picture = picture.convert("RGB")
+            if picture.width > cell:
+                picture.thumbnail((cell, max(1, round(cell * picture.height / picture.width))), Image.LANCZOS,
+                                  reducing_gap=3.0)
+            return picture
+    except Image.DecompressionBombError:
+        fail(f"params.images: {name} is past the {2 * (Image.MAX_IMAGE_PIXELS or 0)} pixels a picture this op reads: "
+             f"scale it down first (image.convert)")
+    except (UnidentifiedImageError, OSError, SyntaxError) as error:
+        fail(f"params.images: {name} is not a picture this op reads (png, jpeg, webp, bmp, gif, tiff): "
+             f"{type(error).__name__}")
+
+
+def verb_sheet(spec: Mapping[str, Any]) -> None:
+    """``image.sheet``: each picture fitted whole into one cell of the same box (the cell's width, the tallest
+    picture's shape), centred, a thin grey edge round it, its label under it; in pairs mode each pair (before, after)
+    side by side with a wider gap between pairs and rows. out/sheet.<png|jpg> and out/sheet.json with every cell's box
+    and picture box, and ``label_cut`` true for a label that did not fit its two lines. The width and a label too long
+    for its lines were refused before the run (``ops_tools.sheet_width``, ``ops_tools.refuse_sheet_labels`` laying the
+    labels out with this file's ``sheet_label_whole`` on the font tables); the height fails here by name. A label is
+    laid out here with the larger of the tables' width and the font's own, so a line never runs past its cell."""
+    from PIL import Image, ImageDraw  # noqa: PLC0415 - the gfx interpreter's
+
+    p = spec["params"]
+    names, labels = list(p["images"]), list(p.get("labels") or [])
+    pairs = p.get("mode") == "pairs"
+    cell = int(p.get("cell", 256))
+    columns = sheet_columns(len(names), p.get("columns"), pairs)
+    gap = max(4, cell // 32)
+    pair_gap = 2 * gap if pairs else 0
+    row_gap = gap * 3 if pairs else gap
+    pictures = [sheet_picture(name, cell) for name in names]
+    tallest = max(picture.height / picture.width for picture in pictures)
+    box_h = max(1, round(cell * tallest))
+    size, face = sheet_label_size(cell), sheet_label_face(labels)
+    font, tables = sheet_label_font(face, size), sheet_label_measure(face, size)
+
+    def measure(text: str) -> float:
+        return max(tables(text), font.getlength(text))
+
+    line_h = round(size * 1.3)
+    label_h = (2 * line_h + gap) if labels else 0
+    rows = -(-len(pictures) // columns)
+    width = columns * cell + (columns + 1) * gap + (columns // 2 - 1) * pair_gap
+    height = 2 * gap + rows * (box_h + label_h) + (rows - 1) * row_gap
+    if max(width, height) > int(spec["side_max"]):
+        fail(f"the sheet would be {width} x {height} px, past {spec['side_max']} px a side: fewer pictures a sheet, "
+             f"a smaller cell or more columns")
+    sheet = Image.new("RGB", (width, height), SHEET_GROUND)
+    draw = ImageDraw.Draw(sheet)
+    cells = []
+    for index, picture in enumerate(pictures):
+        row, column = divmod(index, columns)
+        x = gap + column * (cell + gap) + (column // 2) * pair_gap
+        y = gap + row * (box_h + label_h + row_gap)
+        scale = min(cell / picture.width, box_h / picture.height)
+        fitted = (max(1, round(picture.width * scale)), max(1, round(picture.height * scale)))
+        px, py = x + (cell - fitted[0]) // 2, y + (box_h - fitted[1]) // 2
+        shown = picture if fitted == picture.size else picture.resize(fitted, Image.LANCZOS, reducing_gap=3.0)
+        sheet.paste(shown, (px, py))
+        draw.rectangle((px - 1, py - 1, px + fitted[0], py + fitted[1]), outline=SHEET_EDGE)
+        label = labels[index] if labels else None
+        whole = sheet_label_whole(label, cell, measure) if label else []
+        for number, line in enumerate(whole if whole is not None else sheet_label_lines(label or "", cell, measure)):
+            draw.text((x, y + box_h + gap // 2 + number * line_h), line, font=font, fill=SHEET_INK)
+        cells.append({"index": index, "input": names[index], "label": label, "label_cut": whole is None,
+                      "box": [x, y, cell, box_h + label_h], "picture": [px, py, fitted[0], fitted[1]]})
+    jpeg = p.get("format") == "jpeg"
+    sheet.save(OUT / ("sheet.jpg" if jpeg else "sheet.png"), **({"quality": 90} if jpeg else {"compress_level": 6}))
+    (OUT / "sheet.json").write_text(json.dumps({
+        "width": width, "height": height, "columns": columns, "rows": rows,
+        "cell": {"width": cell, "height": box_h + label_h}, "cells": cells}, indent=1) + "\n")
+
+
+def sheet_columns(count: int, asked: Any, pairs: bool) -> int:
+    """The sheet's columns: as asked, else 8 (4 in pairs mode: two pairs a row), never more than the pictures."""
+    return min(count, int(asked or (4 if pairs else 8)))
 
 
 # -- frames -----------------------------------------------------------------------------------------------------
@@ -2151,6 +2489,220 @@ def media_match_module():
     return _beside(Path(__file__).with_name("media_match.py"))
 
 
+def voice_direction_module():
+    return _beside(Path(__file__).with_name("voice_direction.py"))
+
+
+def verb_voice(name: str) -> Callable[[Mapping[str, Any]], None]:
+    """``voice_direction.py``'s ``verb_<name>`` (``audio.line_check``, ``.dialogue_time``, ``.voice_consistency``,
+    ``.adr``): its outputs and ``out/metrics.json``, whose score and verdict go in the notes."""
+    def go(spec: Mapping[str, Any]) -> None:
+        vd = voice_direction_module()
+        if MODELS is None:
+            refuse_in_image("this image names no models folder")
+        tools = {"ffmpeg": FFMPEG, "ffprobe": FFPROBE, "whisper": WHISPER, "models": str(MODELS)}
+        try:
+            getattr(vd, f"verb_{name}")({"params": own_params(spec), "inputs": list(spec.get("inputs") or []),
+                                         "tools": tools, "codec": default_video(carries())})
+        except vd.DialogueAbsent as absent:
+            refuse_in_image(str(absent))
+        except vd.DialogueFailure as failure:
+            fail(str(failure))
+        doc = json.loads((OUT / "metrics.json").read_text())
+        NOTES["score"] = doc["score"]
+        NOTES["verdict"] = doc["verdict"]
+    return go
+
+
+def story_module():
+    return _beside(Path(__file__).with_name("story.py"))
+
+
+def play_module():
+    return _beside(Path(__file__).with_name("play.py"))
+
+
+def _story_tools() -> dict[str, Any]:
+    return {name: TOOLS.get(name) for name in ("node", "inkjs", "godot", "hyperframes")}
+
+
+def verb_story_compile(spec: Mapping[str, Any]) -> None:
+    """``story.py``'s ``story.compile``: its files under ``out/`` and ``out/metrics.json``, whose score and verdict go
+    in the notes."""
+    sm = story_module()
+    try:
+        doc = sm.verb_story_compile({"params": own_params(spec), "inputs": list(spec.get("inputs") or []),
+                                     "tools": _story_tools()})
+    except sm.StoryFailure as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+#: interactive.play's engines whose drivers only an image's own bake proves: each is refused ``NOT_IN_IMAGE`` on an
+#: image whose recipe smoke did not pass its case (``images/render_cpu.sh``, ``FIRST_RUN_ENGINES``).
+BAKE_PROVEN_ENGINES = ("web", "godot")
+
+
+def play_engines_proven(record: Any, trial: bool = False) -> set[str]:
+    """The engines of ``BAKE_PROVEN_ENGINES`` this image may run: each whose ``interactive.play`` case passed in the
+    record's ``versions.tool_ops`` (the bake's smoke report). It fails closed: no record, an unreadable one, or one
+    without that report allows none. ``trial`` (``RENDER_PLAY_TRIAL=1``, which only the bake's own smoke sets) allows
+    them all: that run is the trial the report records."""
+    if trial:
+        return set(BAKE_PROVEN_ENGINES)
+    if not isinstance(record, Mapping):
+        return set()
+    versions = record.get("versions") if isinstance(record.get("versions"), Mapping) else {}
+    rows = versions.get("tool_ops") if isinstance(versions.get("tool_ops"), list) else []
+    cases = [row for row in rows if isinstance(row, Mapping) and row.get("op") == "interactive.play"
+             and isinstance(row.get("params"), Mapping) and row["params"].get("engine") in BAKE_PROVEN_ENGINES
+             and not row.get("skipped")]
+    ok = [row.get("exit") == 0 and not row.get("missing") and not row.get("first_run_failed")
+          and row.get("verdict") == "pass" for row in cases]
+    # An engine with several cases (the web game and the web page) is proven only when every one of them passed.
+    return ({row["params"]["engine"] for row, good in zip(cases, ok) if good}
+            - {row["params"]["engine"] for row, good in zip(cases, ok) if not good})
+
+
+def material_module():
+    return _beside(Path(__file__).with_name("material.py"))
+
+
+def verb_material_synth(spec: Mapping[str, Any]) -> None:
+    """``material.py``'s ``material.synth``: the maps, ``material.json``, the Blender helper and ``out/metrics.json``,
+    whose score and verdict go in the notes."""
+    mm = material_module()
+    try:
+        doc = mm.verb_material_synth({"params": own_params(spec), "inputs": list(spec.get("inputs") or [])})
+    except mm.MaterialFailure as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+def verb_interactive_play(spec: Mapping[str, Any]) -> None:
+    """``play.py``'s ``interactive.play``: ``out/play.json``, ``out/play_log.jsonl`` and ``out/metrics.json``, whose
+    score and verdict go in the notes. An engine the image lacks, or a web or Godot engine its bake did not prove
+    (``play_engines_proven``), refuses the call as not in the image."""
+    pm = play_module()
+    params = own_params(spec)
+    try:
+        engine = pm.engine_of(str(params.get("project") or ""), params.get("engine"))
+    except pm.PlayFailure:
+        engine = None
+    if engine in BAKE_PROVEN_ENGINES and engine not in play_engines_proven(
+            _record(), os.environ.get("RENDER_PLAY_TRIAL") == "1"):
+        refuse_in_image(f"interactive.play's {engine} engine did not pass this image's bake: an image whose recipe "
+                        f"smoke passes its {engine} case runs it")
+    try:
+        doc = pm.verb_interactive_play({"params": own_params(spec), "inputs": list(spec.get("inputs") or []),
+                                        "tools": _story_tools()})
+    except pm.PlayAbsent as absent:
+        refuse_in_image(str(absent))
+    except (pm.PlayFailure, pm.sm.StoryFailure) as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+def measure_module():
+    return _beside(Path(__file__).with_name("measure.py"))
+
+
+#: PE-Core S16-384 (Apache-2.0, open_clip's ``timm/PE-Core-S-16-384`` files), ``measure.text_match``'s model.
+PE_CORE = "pe-core-s16-384"
+
+
+def pe_core() -> Any:
+    """PE-Core loaded once: ``(model, tokenizer, device)`` from the image's folder, offline, on the GPU when PyTorch
+    sees one (the hosted ML set's machines) and the CPU otherwise."""
+    def load() -> Any:
+        torch = offline_torch()
+        root = (MODELS or Path("/opt/tools/models")) / PE_CORE
+        if not (root / "open_clip_model.safetensors").is_file():
+            refuse_in_image(f"this image has no PE-Core weights ({PE_CORE}) for measure.text_match")
+        try:
+            import open_clip  # noqa: PLC0415 - the ml interpreter's
+        except ImportError:
+            refuse_in_image("this image has no open_clip for measure.text_match")
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        model, _, _ = open_clip.create_model_and_transforms(f"local-dir:{root}")
+        model.eval().to(device)
+        return model, open_clip.get_tokenizer(f"local-dir:{root}"), device
+    return loaded("pe-core", load)
+
+
+class PeCoreEncoder:
+    """``measure.text_match``'s encoder: unit image and text embeddings and the model's logit scale. Frames come as
+    RGB bytes already squashed to ``size`` x ``size`` (PE-Core's own preprocessing), normalised here by mean and
+    standard deviation 0.5."""
+    model = "PE-Core-S-16-384"
+    size = 384
+
+    def __init__(self) -> None:
+        self.net, self.tokenizer, self.device = pe_core()
+        self.scale = float(self.net.logit_scale.exp())
+
+    def images(self, frames: list[bytes], size: tuple[int, int]) -> list[list[float]]:
+        torch = offline_torch()
+        w, h = size
+        x = torch.frombuffer(bytearray(b"".join(frames)), dtype=torch.uint8).view(len(frames), h, w, 3)
+        x = (x.permute(0, 3, 1, 2).float() / 255.0 - 0.5) / 0.5
+        with torch.inference_mode():
+            return self.net.encode_image(x.to(self.device), normalize=True).float().cpu().tolist()
+
+    def texts(self, texts: list[str]) -> list[list[float]]:
+        torch = offline_torch()
+        with torch.inference_mode():
+            return self.net.encode_text(self.tokenizer(texts).to(self.device), normalize=True).float().cpu().tolist()
+
+
+def verb_measure(op: str) -> Callable[[Mapping[str, Any]], None]:
+    """``measure.py``'s ``op`` (``measure.replay``, ``.motion``, ``.cuts``, ``.layout``, ``.visual``, ``.text_match``):
+    ``out/metrics.json``, and its copy and step events in the op's own folder (``RENDER_OP_RUN``) for the call's run
+    record. ``measure.text_match`` also gets PE-Core (``PeCoreEncoder``)."""
+    def go(spec: Mapping[str, Any]) -> None:
+        mm = measure_module()
+        tools: dict[str, Any] = {"ffmpeg": FFMPEG, "ffprobe": FFPROBE, "caption-font": TOOLS.get("caption-font")}
+        if op == "measure.text_match":
+            tools["text_encoder"] = PeCoreEncoder()
+        try:
+            doc = mm.run(op, spec, tools, os.environ.get("RENDER_OP_RUN"))
+        except mm.MeasureFailure as failure:
+            text = str(failure)
+            if text.startswith("NOT_IN_IMAGE "):
+                refuse_in_image(text.partition(" ")[2])
+            fail(text)
+        NOTES["score"] = doc["score"]
+        NOTES["verdict"] = doc["verdict"]
+    return go
+
+
+def sound_music_module():
+    return _beside(Path(__file__).with_name("sound_music.py"))
+
+
+def verb_sound(verb: str) -> Callable[[Mapping[str, Any]], None]:
+    """``sound_music.py``'s ``verb``: cues, MIDI regions, a render, a Pd patch, a resample or a measure, with the
+    image's FFmpeg, FluidSynth, sfizz_render, Pd and instruments by their record names; a measure's score and verdict
+    go in ``NOTES``, as the ``measure.*`` ops' do."""
+    def go(spec: Mapping[str, Any]) -> None:
+        sm = sound_music_module()
+        try:
+            report = sm.run_verb(verb, spec, {k: v for k, v in TOOLS.items() if v})
+        except sm.SoundAbsent as absent:
+            refuse_in_image(str(absent))
+        except sm.SoundRefusal as refusal:
+            raise ToolRefusal("BAD_REQUEST", str(refusal)[:500]) from None
+        except (RuntimeError, subprocess.TimeoutExpired, OSError, ValueError) as failure:
+            fail(f"{type(failure).__name__}: {str(failure)[:400]}")
+        if verb in ("sound_measure", "sound_design", "foley_events", "mix_build", "sound_spatial", "score_from_cuts"):
+            NOTES["score"] = report["score"]
+            NOTES["verdict"] = report["verdict"]
+    return go
+
+
 def own_params(spec: Mapping[str, Any]) -> dict[str, Any]:
     """The call's params as the op's module reads them: ``media`` (the gemini or minimax choice every call may carry)
     means nothing to these ops, and each module refuses a key it does not know."""
@@ -2260,13 +2812,553 @@ def note_volatile(report: Mapping[str, Any], keys: Sequence[str]) -> None:
 VOLATILE_NOTES = 6
 
 
+def _parse_rgba(raw: Any, default: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    """Parse ``#rgb``, ``#rrggbb``, ``#rrggbbaa`` or a Pillow color name into an RGBA tuple."""
+    if raw is None:
+        return default
+    from PIL import ImageColor  # noqa: PLC0415
+
+    if isinstance(raw, str):
+        try:
+            rgba = ImageColor.getcolor(raw, "RGBA")
+            return (int(rgba[0]), int(rgba[1]), int(rgba[2]), int(rgba[3]))
+        except ValueError as error:
+            raise ToolRefusal("BAD_REQUEST", f"invalid color {raw!r}: {error}") from None
+    raise ToolRefusal("BAD_REQUEST", f"color must be a string, not {type(raw).__name__}")
+
+
+def verb_edit(spec: Mapping[str, Any]) -> None:
+    """``image.edit``: apply 1 to 32 deterministic Pillow edits (crop, resize, rotate, flip, grade, rect,
+    composite, text) in order and write ``out/edited.<ext>`` and ``out/edit.json``."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageOps  # noqa: PLC0415
+
+    p = spec["params"]
+    side_max = int(spec.get("side_max", 8192))
+    steps = [json.loads(item) for item in p["ops"]]
+    with Image.open(p["image"]) as src:
+        canvas = ImageOps.exif_transpose(src).convert("RGBA")
+    for step in steps:
+        op = step["op"]
+        if op == "crop":
+            x, y, w, h = int(step["x"]), int(step["y"]), int(step["width"]), int(step["height"])
+            x1, y1 = min(canvas.width, x + w), min(canvas.height, y + h)
+            if x >= canvas.width or y >= canvas.height or x1 <= x or y1 <= y:
+                raise ToolRefusal("BAD_REQUEST", f"crop box ({x},{y},{w},{h}) is outside {canvas.width}x{canvas.height}")
+            canvas = canvas.crop((x, y, x1, y1))
+        elif op == "resize":
+            w, h, fit = int(step["width"]), int(step["height"]), step.get("fit") or "fill"
+            if fit == "contain":
+                canvas = ImageOps.contain(canvas, (w, h), method=Image.Resampling.LANCZOS)
+            elif fit == "cover":
+                canvas = ImageOps.fit(canvas, (w, h), method=Image.Resampling.LANCZOS)
+            else:
+                canvas = canvas.resize((w, h), resample=Image.Resampling.LANCZOS)
+        elif op == "rotate":
+            canvas = canvas.rotate(float(step["angle"]), resample=Image.Resampling.BICUBIC, expand=True)
+        elif op == "flip":
+            canvas = (ImageOps.mirror(canvas) if step["axis"] == "horizontal" else ImageOps.flip(canvas))
+        elif op == "grade":
+            rgb = canvas.convert("RGB")
+            alpha = canvas.getchannel("A")
+            for key, enhancer in (("brightness", ImageEnhance.Brightness), ("contrast", ImageEnhance.Contrast),
+                                  ("saturation", ImageEnhance.Color), ("sharpness", ImageEnhance.Sharpness)):
+                if step.get(key) is not None:
+                    rgb = enhancer(rgb).enhance(float(step[key]))
+            canvas = rgb.convert("RGBA")
+            canvas.putalpha(alpha)
+        elif op == "rect":
+            overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            draw = ImageDraw.Draw(overlay)
+            x, y, w, h = int(step["x"]), int(step["y"]), int(step["width"]), int(step["height"])
+            box = (x, y, x + w, y + h)
+            fill = _parse_rgba(step.get("fill"), (0, 0, 0, 0)) if step.get("fill") is not None else None
+            stroke = _parse_rgba(step.get("stroke"), (255, 255, 255, 255)) if step.get("stroke") is not None else None
+            sw = int(step.get("stroke_width", 2 if stroke else 0))
+            radius = int(step.get("radius", 0))
+            if radius > 0:
+                draw.rounded_rectangle(box, radius=radius, fill=fill, outline=stroke, width=sw)
+            else:
+                draw.rectangle(box, fill=fill, outline=stroke, width=sw)
+            canvas = Image.alpha_composite(canvas, overlay)
+        elif op == "composite":
+            with Image.open(step["image"]) as ov_src:
+                ov = ImageOps.exif_transpose(ov_src).convert("RGBA")
+            if step.get("width") is not None or step.get("height") is not None:
+                ow = int(step.get("width") or ov.width)
+                oh = int(step.get("height") or ov.height)
+                ov = ov.resize((ow, oh), resample=Image.Resampling.LANCZOS)
+            opacity = float(step.get("opacity", 1.0))
+            if opacity < 1.0:
+                a = ov.getchannel("A").point(lambda v: int(round(v * opacity)))
+                ov.putalpha(a)
+            layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            layer.paste(ov, (int(step["x"]), int(step["y"])), ov)
+            canvas = Image.alpha_composite(canvas, layer)
+        elif op == "text":
+            txt = str(step["text"])
+            size = int(step.get("size", 32))
+            face = sheet_label_face([txt])
+            font = sheet_label_font(face, size)
+            overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            draw = ImageDraw.Draw(overlay)
+            x, y = int(step["x"]), int(step["y"])
+            color = _parse_rgba(step.get("color"), (255, 255, 255, 255))
+            sw = int(step.get("stroke_width", 0))
+            stroke = _parse_rgba(step.get("stroke_color"), (0, 0, 0, 255)) if sw > 0 else None
+            align = str(step.get("align") or "left")
+            if step.get("max_width") is not None:
+                limit = float(step["max_width"])
+                wrapped: list[str] = []
+                for para in txt.split("\n"):
+                    words = para.split(" ")
+                    line = ""
+                    for word in words:
+                        candidate = f"{line} {word}".strip() if line else word
+                        if line and draw.textbbox((0, 0), candidate, font=font, stroke_width=sw)[2] > limit:
+                            wrapped.append(line)
+                            line = word
+                        else:
+                            line = candidate
+                    wrapped.append(line)
+                txt = "\n".join(wrapped)
+            if step.get("bg") is not None:
+                pad = int(step.get("padding", 8))
+                bbox = draw.multiline_textbbox((x, y), txt, font=font, align=align, stroke_width=sw)
+                draw.rectangle((bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad),
+                               fill=_parse_rgba(step["bg"], (0, 0, 0, 180)))
+            draw.multiline_text((x, y), txt, font=font, fill=color, align=align, stroke_width=sw, stroke_fill=stroke)
+            canvas = Image.alpha_composite(canvas, overlay)
+        if canvas.width > side_max or canvas.height > side_max:
+            raise ToolRefusal("BAD_REQUEST", f"edited picture {canvas.width}x{canvas.height} exceeds {side_max} px")
+    fmt = str(p.get("format") or "png")
+    ext = "jpg" if fmt == "jpeg" else fmt
+    out_path = OUT / f"edited.{ext}"
+    if fmt == "jpeg":
+        bg = Image.new("RGB", canvas.size, (255, 255, 255))
+        bg.paste(canvas, mask=canvas.getchannel("A"))
+        bg.save(out_path, format="JPEG", quality=int(p.get("quality", 90)))
+    elif fmt == "webp":
+        canvas.save(out_path, format="WEBP", quality=int(p.get("quality", 90)))
+    else:
+        canvas.save(out_path, format="PNG")
+    (OUT / "edit.json").write_text(json.dumps({
+        "width": canvas.width, "height": canvas.height, "format": fmt, "steps_applied": len(steps),
+    }, indent=2) + "\n")
+
+
+def _decode_audio_mono_48k(path: str) -> tuple[Any, int]:
+    """Decode ``path`` to mono float32 samples at 48 kHz via guarded FFmpeg, falling back to stdlib ``wave`` only
+    when FFmpeg is absent."""
+    import wave  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    ffmpeg = TOOLS.get("ffmpeg") or "ffmpeg"
+    if Path(ffmpeg).is_file() or shutil.which(ffmpeg):
+        cmd = [ffmpeg, "-nostdin", "-v", "error", *PROTOCOL_WHITELIST, "-i", path, "-map", "0:a:0",
+               "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]
+        try:
+            proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=False, timeout=180)
+        except subprocess.TimeoutExpired:
+            raise ToolFailure(f"audio decode timed out for {path}") from None
+        if proc.returncode == 0 and proc.stdout:
+            return np.frombuffer(proc.stdout, dtype="<f4"), 48000
+        err = proc.stderr.decode("utf-8", "replace").strip()[:200]
+        raise ToolRefusal("BAD_REQUEST", f"could not decode audio from {path}: {err or 'no audio stream'}")
+    try:
+        with wave.open(path, "rb") as wf:
+            sr = wf.getframerate()
+            ch = wf.getnchannels()
+            sw = wf.getsampwidth()
+            raw = wf.readframes(wf.getnframes())
+        if sw == 2:
+            arr = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+        elif sw == 4:
+            arr = np.frombuffer(raw, dtype="<i4").astype(np.float32) / 2147483648.0
+        else:
+            raise ToolRefusal("BAD_REQUEST", f"unsupported WAV sample width {sw}")
+        if ch > 1:
+            arr = arr.reshape(-1, ch).mean(axis=1)
+        return arr, sr
+    except ToolRefusal:
+        raise
+    except Exception as error:  # noqa: BLE001
+        raise ToolRefusal("BAD_REQUEST", f"could not decode audio from {path}: {error}") from None
+
+
+def verb_audio_measure(spec: dict[str, Any]) -> None:
+    """Measure loudness (RMS dBFS, peak dBFS) and FFT frequency-band energy over [start_s, end_s]."""
+    import numpy as np  # noqa: PLC0415
+
+    p = spec["params"]
+    samples, sr = _decode_audio_mono_48k(str(p["audio"]))
+    total_s = len(samples) / float(sr) if sr > 0 else 0.0
+    start_s = float(p.get("start_s") or 0.0)
+    end_s = float(p["end_s"]) if p.get("end_s") is not None else total_s
+    if start_s < 0 or end_s <= start_s:
+        raise ToolRefusal("BAD_REQUEST", "window requires 0 <= start_s < end_s")
+    i0 = min(len(samples), int(round(start_s * sr)))
+    i1 = min(len(samples), int(round(end_s * sr)))
+    seg = samples[i0:i1]
+    if len(seg) == 0:
+        raise ToolRefusal("BAD_REQUEST", f"window [{start_s}, {end_s}] is empty for {round(total_s, 3)}s audio")
+
+    def _dbfs(val: float) -> float:
+        return round(20.0 * math.log10(max(val, 1e-9)), 2)
+
+    rms = float(np.sqrt(np.mean(seg.astype(np.float64) ** 2)))
+    peak = float(np.max(np.abs(seg)))
+    win = np.hanning(len(seg))
+    spec_mag = np.fft.rfft(seg.astype(np.float64) * win)
+    power = (np.abs(spec_mag) ** 2)
+    freqs = np.fft.rfftfreq(len(seg), d=1.0 / sr)
+    total_power = float(np.sum(power)) + 1e-18
+    # Parseval normalization: band RMS relative to full-scale window power.
+    norm_factor = (rms ** 2) / total_power if total_power > 0 else 0.0
+
+    bands_spec = spec.get("parsed_bands") or [
+        {"name": "sub_bass", "low_hz": 20.0, "high_hz": 80.0},
+        {"name": "low", "low_hz": 80.0, "high_hz": 250.0},
+        {"name": "mid", "low_hz": 250.0, "high_hz": 2000.0},
+        {"name": "high", "low_hz": 2000.0, "high_hz": 8000.0},
+        {"name": "air", "low_hz": 8000.0, "high_hz": 20000.0},
+    ]
+    bands_out = []
+    for b in bands_spec:
+        lo, hi = float(b["low_hz"]), float(b["high_hz"])
+        mask = (freqs >= lo) & (freqs < hi)
+        band_power = float(np.sum(power[mask])) if np.any(mask) else 0.0
+        share = band_power / total_power
+        band_rms = math.sqrt(max(0.0, band_power * norm_factor))
+        bands_out.append({
+            "name": str(b["name"]),
+            "low_hz": lo,
+            "high_hz": hi,
+            "rms_dbfs": _dbfs(band_rms),
+            "energy_share": round(share, 4),
+        })
+    result = {
+        "duration_s": round(total_s, 4),
+        "sample_rate": int(sr),
+        "window": {"start_s": round(i0 / sr, 4), "end_s": round(i1 / sr, 4), "duration_s": round(len(seg) / sr, 4)},
+        "loudness": {"rms_dbfs": _dbfs(rms), "peak_dbfs": _dbfs(peak)},
+        "bands": bands_out,
+    }
+    (OUT / "audio_measure.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+# -- human.build: an open human figure in the image's Blender (MPFB2 and the MakeHuman CC0 assets) ---------------
+
+#: Where ``mpfb`` (``IMAGE_TOOLS``) holds MPFB2's extension code and the MakeHuman assets with the faceunits01 targets.
+MOTION_ABSENT = ("this image carries no motion library yet (motion.match and strips need /opt/tools/motion: "
+                 "index.json and library.npz, built when the image is made)")
+MPFB_CODE, MPFB_ASSETS = "mpfb", "assets"
+MPFB_ABSENT = ("this image carries no MPFB2 and MakeHuman assets yet (human.build needs MPFB2's extension at "
+               "/opt/tools/mpfb/mpfb and the CC0 system assets with the faceunits01 targets at /opt/tools/mpfb/assets)")
+
+
+def verb_human_build(spec: Mapping[str, Any]) -> None:
+    """``worker/human_build.py`` in Blender, with the image's MPFB2 linked in as the call's own ``user_default``
+    extension (``BLENDER_USER_RESOURCES`` is a scratch folder, since MPFB writes its config, cache and logs there)."""
+    root = _folder("mpfb")
+    if (root is None or not (root / MPFB_CODE / "blender_manifest.toml").is_file()
+            or not (root / MPFB_ASSETS / "targets" / "faceunits").is_dir()):
+        refuse_in_image(MPFB_ABSENT)
+    script = Path(__file__).resolve().parent / "human_build.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no human_build.py (render setup --only blender fetches both)")
+    resources = Path(".blender-user").resolve()
+    extensions = resources / "extensions" / "user_default"
+    extensions.mkdir(parents=True, exist_ok=True)
+    link = extensions / "mpfb"
+    if not link.exists():
+        link.symlink_to(root / MPFB_CODE, target_is_directory=True)
+    OUT.mkdir(exist_ok=True)
+    run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+         "--", spec["params"]["cast"], str(root / MPFB_ASSETS), str(OUT)],
+        env={**os.environ, "BLENDER_USER_RESOURCES": str(resources)})
+    report = OUT / "report.json"
+    if not report.is_file():
+        fail("human_build.py wrote no out/report.json")
+
+
+# -- blender.check: a .blend's facts, judged --------------------------------------------------------------------
+
+def verb_blender_check(spec: Mapping[str, Any]) -> None:
+    """``worker/blender_facts.py`` in Blender on the call's file, then ``scene_facts.metrics`` on what it wrote:
+    ``out/facts.json`` and ``out/metrics.json`` (and its copy in the op's own folder)."""
+    script = Path(__file__).resolve().parent / "blender_facts.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no blender_facts.py (render setup --only blender fetches both)")
+    params = own_params(spec)
+    OUT.mkdir(exist_ok=True)
+    frame = ["--frame", str(int(params["frame"]))] if params.get("frame") is not None else []
+    run([TOOLS["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", str(Path(params["blend"]).resolve()),
+         "--python-exit-code", "3", "--python", str(script), "--", "--out", str(OUT.resolve()), *frame])
+    facts_file = OUT / "facts.json"
+    if not facts_file.is_file():
+        fail("blender_facts.py wrote no out/facts.json")
+    sf = _beside(Path(__file__).with_name("scene_facts.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    blend = Path(params["blend"])
+    try:
+        doc = sf.metrics("blender.check", json.loads(facts_file.read_text()), rr,
+                         inputs={params["blend"]: hashlib.sha256(blend.read_bytes()).hexdigest()},
+                         code_digest=hashlib.sha256(Path(sf.__file__).read_bytes() + script.read_bytes()).hexdigest())
+    except (sf.FactsError, ValueError) as error:
+        fail(f"the facts do not read: {error}")
+    text = json.dumps(doc, sort_keys=True, indent=1) + "\n"
+    (OUT / "metrics.json").write_text(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc["score"], doc["verdict"]
+
+
+# -- cad.build and model.preview: a build123d part measured, exported and drawn, then judged -------------------
+
+CAD_ABSENT = ("this image has no CAD interpreter (build123d on OCCT, and F3D, at /opt/tools/cad): it arrives with the "
+              "next image bake; on a native host, render setup --only python.cad fetches it")
+
+
+def _cad(verb: str, source: str, params: Mapping[str, Any]) -> None:
+    """``worker/cad_build.py <verb> <source> out`` in the CAD interpreter, refused ``NOT_IN_IMAGE`` without one."""
+    script = Path(__file__).resolve().parent / "cad_build.py"
+    python = _folder("python.cad")
+    if python is None or not python.is_file() or not script.is_file():
+        refuse_in_image(CAD_ABSENT)
+    OUT.mkdir(exist_ok=True)
+    run([str(python), "-I", str(script), verb, source, str(OUT.resolve()), "--view", params.get("view", "iso"),
+         "--size", str(int(params.get("width", 1024))), str(int(params.get("height", 768)))],
+        env={**os.environ, "EGL_PLATFORM": os.environ.get("EGL_PLATFORM", "surfaceless")})
+
+
+def verb_cad_build(spec: Mapping[str, Any]) -> None:
+    """The call's CAD script built and measured (``cad_build.py build``), then ``cad_check.metrics`` against the
+    spec in its params: ``out/metrics.json`` (and its copy in the op's own folder)."""
+    params = own_params(spec)
+    _cad("build", params["script"], params)
+    facts_file = OUT / "facts.json"
+    if not facts_file.is_file():
+        fail("cad_build.py wrote no out/facts.json")
+    cc = _beside(Path(__file__).with_name("cad_check.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    script = Path(params["script"])
+    try:
+        doc = cc.metrics("cad.build", json.loads(facts_file.read_text()), params, rr,
+                         inputs={params["script"]: hashlib.sha256(script.read_bytes()).hexdigest()},
+                         code_digest=hashlib.sha256(Path(cc.__file__).read_bytes()
+                                                    + Path(__file__).with_name("cad_build.py").read_bytes()).hexdigest())
+    except (cc.CadFactsError, ValueError) as error:
+        fail(f"the part's facts do not read: {error}")
+    text = json.dumps(doc, sort_keys=True, indent=1) + "\n"
+    (OUT / "metrics.json").write_text(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc["score"], doc["verdict"]
+    NOTES["blockers_failed"] = doc["blockers_failed"]
+
+
+def verb_model_preview(spec: Mapping[str, Any]) -> None:
+    """One model file drawn by F3D (``cad_build.py preview``) to ``out/preview.png``."""
+    params = own_params(spec)
+    _cad("preview", params["model"], params)
+    if not (OUT / "preview.png").is_file():
+        fail("F3D drew no out/preview.png")
+
+
+# -- chem.run and chem.measure: RDKit, ASE, tblite, PySCF, Cantera and pymatgen in the chemistry interpreter ----------
+
+CHEM_ABSENT = ("this image has no chemistry interpreter (RDKit, ASE, tblite, PySCF, Cantera, pymatgen, PoseBusters, "
+               "spyrmsd and MDAnalysis at /opt/tools/chem): it arrives with the next image bake")
+
+
+def _chem(verb: str, spec: Mapping[str, Any]) -> None:
+    """``worker/chem_run.py <verb> <spec>`` in the chemistry interpreter, refused ``NOT_IN_IMAGE`` without one."""
+    script = Path(__file__).resolve().parent / "chem_run.py"
+    python = _folder("python.chem")
+    if python is None or not python.is_file() or not script.is_file():
+        refuse_in_image(CHEM_ABSENT)
+    OUT.mkdir(exist_ok=True)
+    run([str(python), "-I", str(script), verb, json.dumps({**spec, "params": own_params(spec)}, sort_keys=True)],
+        env={**os.environ, "MPLBACKEND": "Agg"})
+
+
+def verb_chem_run(spec: Mapping[str, Any]) -> None:
+    """``chem.run``: molecules built, relaxed and moved, or the call's script: ``out/result.json`` and
+    ``out/report.json``."""
+    _chem("make", spec)
+    for name in ("result.json", "report.json"):
+        if not (OUT / name).is_file():
+            fail(f"chem_run.py wrote no out/{name}")
+
+
+def verb_chem_measure(spec: Mapping[str, Any]) -> None:
+    """``chem.measure``: the run graded, ``out/metrics.json`` and its copy in the op's own folder."""
+    _chem("measure", spec)
+    metrics = OUT / "metrics.json"
+    if not metrics.is_file():
+        fail("chem_run.py wrote no out/metrics.json")
+    text = metrics.read_text()
+    doc = json.loads(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc.get("score"), doc.get("verdict")
+    NOTES["blockers_failed"] = doc.get("blockers_failed")
+
+
+# -- previs.render, matte.render and board.from_previs: a scene text built in Blender, rendered and checked ---------
+
+def previs_module():
+    return _beside(Path(__file__).with_name("previs.py"))
+
+
+def board_module():
+    return _beside(Path(__file__).with_name("board.py"))
+
+
+def verb_previs(op: str) -> Callable[[Mapping[str, Any]], None]:
+    """``worker/previs_build.py`` in Blender on the call's validated scene (``previs.prepare``), then the checks on
+    what it dumped and rendered (``previs.score``): ``out/metrics.json`` and its copy in the op's own folder."""
+    def go(spec: Mapping[str, Any]) -> None:
+        pv = previs_module()
+        params = own_params(spec)
+        script = Path(__file__).resolve().parent / "previs_build.py"
+        if not script.is_file() or not TOOLS.get("blender"):
+            refuse_in_image("this engine has no Blender or no previs_build.py (render setup --only blender fetches both)")
+        try:
+            prepared = pv.prepare(op, params, spec.get("inputs") or [])
+        except pv.PrevisFailure as failure:
+            fail(str(failure))
+        work = Path(".previs")
+        work.mkdir(exist_ok=True)
+        (work / "scene.json").write_text(json.dumps(prepared["doc"], sort_keys=True))
+        OUT.mkdir(exist_ok=True)
+        run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+             "--", "matte" if op == "matte.render" else "previs", str(work / "scene.json"), str(OUT),
+             prepared["tier"], prepared["render"], str(prepared["samples"]),
+             ",".join(str(f) for f in prepared["frames"]) or "-"])
+        try:
+            doc = pv.score(op, prepared, str(OUT), params["scene"], os.environ.get("RENDER_OP_RUN"))
+        except pv.PrevisFailure as failure:
+            fail(str(failure))
+        NOTES["score"] = doc["score"]
+        NOTES["verdict"] = doc["verdict"]
+    return go
+
+
+def verb_board(spec: Mapping[str, Any]) -> None:
+    """``board.from_previs``: the panel sheet, page and animatic timeline from previs frames (``worker/board.py``)."""
+    bd = board_module()
+    try:
+        doc = bd.run(own_params(spec), spec.get("inputs") or [], TOOLS.get("caption-font"),
+                     os.environ.get("RENDER_OP_RUN"))
+    except bd.BoardFailure as failure:
+        fail(str(failure))
+    NOTES["score"] = doc["score"]
+    NOTES["verdict"] = doc["verdict"]
+
+
+def motion_folder() -> Path:
+    root = _folder("motion")
+    if root is None or not (root / "index.json").is_file() or not (root / "library.npz").is_file():
+        refuse_in_image(MOTION_ABSENT)
+    return root
+
+
+def verb_motion_match(spec: Mapping[str, Any]) -> None:
+    """``motion.match``: ``worker/motion_library.py`` over the image's motion library, in this process (numpy)."""
+    root = motion_folder()
+    ml = _beside(Path(__file__).with_name("motion_library.py"))
+    params = own_params(spec)
+    try:
+        report = ml.run(params, root, OUT)
+    except (ml.LibraryError, ml.mc.MotionError) as error:
+        fail(str(error))
+    NOTES["strips"] = report["strips"]
+    NOTES["point_miss_max_m"] = report["point_miss_max_m"]
+
+
+def verb_motion_retarget(spec: Mapping[str, Any]) -> None:
+    """``worker/motion_build.py`` in Blender, with the call's spec written beside it (the options file read here)."""
+    script = Path(__file__).resolve().parent / "motion_build.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no motion_build.py (render setup --only blender fetches both)")
+    params = own_params(spec)
+    options = {}
+    if params.get("options"):
+        try:
+            options = json.loads(Path(params["options"]).read_text())
+        except (OSError, ValueError) as error:
+            fail(f"options is not a JSON file: {error}")
+        if not isinstance(options, dict):
+            fail("options is a JSON object {schema?, bone_map?, cleanup?}")
+    build = {"figure": str(Path(params["figure"]).resolve()), "options": options, "name": params.get("name", "motion"),
+             "animation": params.get("animation"), "fps": params.get("fps"), "out": str(OUT.resolve())}
+    if params.get("strips"):
+        build.update(strips=str(Path(params["strips"]).resolve()), library=str(motion_folder()))
+    else:
+        build["source"] = str(Path(params["source"]).resolve())
+    Path(".motion_build.json").write_text(json.dumps(build))
+    OUT.mkdir(exist_ok=True)
+    run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+         "--", str(Path(".motion_build.json").resolve())])
+    if not (OUT / "report.json").is_file():
+        fail("motion_build.py wrote no out/report.json")
+
+
+def verb_pose_track(spec: Mapping[str, Any]) -> None:
+    """``video.pose_track``: ``worker/pose_track.py`` with the image's models folder and FFmpeg, in this process."""
+    pt = _beside(Path(__file__).with_name("pose_track.py"))
+    if MODELS is None:
+        refuse_in_image("this image names no models folder")
+    try:
+        report = pt.run({"params": own_params(spec), "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "models": str(MODELS)})
+    except pt.TrackAbsent as absent:
+        refuse_in_image(str(absent))
+    except pt.TrackFailure as failure:
+        fail(str(failure))
+    NOTES["frames"] = report["frames"]
+    NOTES["frames_with_body"] = report.get("frames_with_body")
+    NOTES["frames_with_face"] = report.get("frames_with_face")
+
+
+def verb_puppet_render(spec: Mapping[str, Any]) -> None:
+    """``puppet.render``: ``worker/puppet.py`` with the call's files and the image's FFmpeg and default codec."""
+    pu = _beside(Path(__file__).with_name("puppet.py"))
+    try:
+        report = pu.run({"params": own_params(spec), "ffmpeg": FFMPEG, "codec": default_video(carries()),
+                         "files": list(spec.get("inputs") or ())})
+    except pu.PuppetFailure as failure:
+        fail(str(failure))
+    NOTES["frames"] = report["frames"]
+    NOTES["video"] = report["video"]
+
+
 VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
          "manim": verb_manim, "probe": verb_probe, "join": verb_join, "transcribe": verb_transcribe,
-         "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout,
+         "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout, "sheet": verb_sheet,
+         "edit": verb_edit, "audio_measure": verb_audio_measure,
          "frames": verb_frames, "evidence": verb_evidence, "concat": verb_concat, "rembg": verb_rembg, "detect": verb_detect, "segment": verb_segment,
          "video_segment": verb_video_segment, "verify": verb_verify, "face_replace": verb_face_replace,
          "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"),
-         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint")}
+         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"),
+         **{f"measure_{name}": verb_measure(f"measure.{name}") for name in ("replay", "motion", "cuts", "layout", "visual",
+                                                                             "text_match", "trace")},
+         "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
+         "pose_track": verb_pose_track, "puppet_render": verb_puppet_render,
+         "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
+         "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
+         **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
+                                                "sound_resample", "sound_measure", "sound_design", "foley_events",
+                                                "mix_build", "sound_spatial", "score_from_cuts")},
+         **{name: verb_voice(name) for name in ("line_check", "dialogue_time", "voice_consistency", "adr")},
+         "story_compile": verb_story_compile, "interactive_play": verb_interactive_play,
+         "material_synth": verb_material_synth,
+         "previs_render": verb_previs("previs.render"), "matte_render": verb_previs("matte.render"),
+         "board_from_previs": verb_board,
+         "motion_match": verb_motion_match, "motion_retarget": verb_motion_retarget}
 
 
 #: What a model session loads before its first call, per verb: the default BiRefNet for ``rembg``, Grounding DINO

@@ -1,0 +1,47 @@
+{
+ "schema": "studio.direction.v1",
+ "fps": 24,
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "ada",
+   "text": "Did we miss the last one?",
+   "design": "a woman in her thirties, low and tired, warm, close to the microphone",
+   "direction": "quiet, half hoping, the question lifts only at the end",
+   "curve": [
+    {
+     "t": 0,
+     "pace_wps": 2.6,
+     "energy_db": -3
+    },
+    {
+     "t": 4,
+     "pitch_st": 2,
+     "emphasis": 0.4
+    }
+   ],
+   "slot_s": 1.833,
+   "seed": 11
+  },
+  {
+   "id": "L02",
+   "speaker": "ben",
+   "text": "No. It's late, like us.",
+   "design": "a man in his forties, soft baritone, unhurried",
+   "direction": "a small smile in it; a beat after No",
+   "curve": [
+    {
+     "t": 0,
+     "pace_wps": 2.2,
+     "pause_s": 0.35
+    },
+    {
+     "t": 4,
+     "pitch_st": -1
+    }
+   ],
+   "slot_s": 1.75,
+   "seed": 12
+  }
+ ]
+}

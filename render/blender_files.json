@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "922d44fc6ee1e80e1ffecec38c1ab4b9bd6ad031",
+ "commit": "81d836cb78968f676464d53b0f6dce80660f637d",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -37,7 +37,7 @@
   "examples/the-last-train-nyc/world/mouse.py": "751b170fae16408a65d2a470a02b54ef018d9ba89131140b1496779c0144164b",
   "examples/the-last-train-nyc/world/porter.py": "4cf37d1d4f1a685cd423dfe7b2e7ed16ffa22c54e9293f69cdc4b4e66ebf522f",
   "examples/the-last-train-nyc/world/shots.py": "c7f20f8097817af88f797f69bf800b963606b72bb4b66bcc16538e2aef16c6cc",
-  "examples/the-last-train-nyc/world/train.py": "2cda79acb7452a4dcdf28d331814947aff80676db224f218fe4515be70b75f50",
+  "examples/the-last-train-nyc/world/train.py": "18fadf80c3a8484b8b203c18804f4b070515a6f7d2e14528de4edea8fec902a2",
   "examples/the-last-train/world/film.py": "e00094275ec2676b562ffb6923e65d83a4176e2bd83eac31739a5889270b82ba",
   "examples/the-last-train/world/mouse.py": "751b170fae16408a65d2a470a02b54ef018d9ba89131140b1496779c0144164b",
   "examples/the-last-train/world/shots.py": "5408bd7bdfbeb192e3869ff8b29594d28cf1ced6af449624cda2b033fe35e804",
@@ -46,9 +46,15 @@
   "examples/weather-in-a-jar/world/shots.py": "139a2728856a3fb84e5938f54005637669123a30cec195995349450f47a95db8",
   "render/ci/passlist_exec.json": "7160e5a71fe9e1204746cf91b140cab42ad746e2888bc50b6ae744089e5e21db",
   "render/ci/passlist_scene.py": "6539955e67f9945d8c1f8ee5bc976354ea8750f0709f920d22878528f5b7d740",
+  "render/worker/blender_facts.py": "088cfcc4a4b610bc25d2ee8d3166659e52e4711f5bf713a79c004bf273c594fb",
   "render/worker/blender_probe.py": "01c906dcc213f70a6ed8fb4e02500cc432d7380ab99e5f9c5e87087ae3e105d8",
   "render/worker/blender_scene.py": "37a06b870b3082a9962677c862bc0facf2c84f0f708dcd600efe7be362e1e166",
-  "render/worker/session_blender.py": "d506cd4055bf5090d6dc6f63f11c362d0cb330707a7cacf99337f93e7a06e771",
+  "render/worker/blender_trace.py": "6d2a13f5737d1f2bf80afbcb87f6a83299d59fd6c39dd750587fcdbf804f82b0",
+  "render/worker/human_build.py": "4cb8647e4b7e4dbee10d47f062dd33c52e3b18f20ff44ef725803c9e476f7828",
+  "render/worker/motion_build.py": "6fe501dbf8fdc459ab8addc8973cc5021e2801e533229fa2bbb95403ea0ac51b",
+  "render/worker/pb_material.py": "d7dcf38df804d5b8203ce5bb60c80807b24fdbac042eb07f7bcd53aad452036b",
+  "render/worker/previs_build.py": "8bcbbe1a0d9816f78c3735db1b50c9b042a4f2ff9eea0e608c1495bdbf9dc352",
+  "render/worker/session_blender.py": "13c809f923d711e3b28f3f1460ccdc2027b60eddaf75609218025097f555eb08",
   "skills/render-box-procedural/gn_seed.py": "6a3a6c736c266c3e8ed5f3bbd46a299000897807029c6c0a837683e7ddc159bd"
  }
 }

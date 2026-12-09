@@ -7,7 +7,7 @@ description: Convert, shrink, validate and build 3D models on Render Box with sa
 
 Read `render-box` first for the call flow. These tools handle model files; they never draw a shot. A model becomes
 picture through `render-box-blender`: send the uncompressed `out/model.glb` (never `out/packed.glb`) and import it in the script with `bpy.ops.import_scene.gltf` (not run here). A `web.capture` page cannot load a GLB, because no GLTFLoader is vendored. And frames are film, not slides: no label, panel or
-caption goes on a frame. No op of its own: every tool here runs inside `sandbox.run` with a `bash` entry, on the **open
+caption goes on a frame. Apart from `cad.build` and `model.preview` (below), every tool here runs inside `sandbox.run` with a `bash` entry, on the **open
 image only**. They come from the image's second tool group, and `docs/ml-models.md` says both open images were built with that
 group (28 November 2026) and each tool's check passed; those checks ran one small task per tool, so the commands below were not run as written. Probe first: `ls /opt/tools/bin /usr/bin/assimp /opt/tools/gfx/bin/python`.
 
@@ -42,6 +42,19 @@ MVE and `texrecon` link libtbb12, which the image carries.
    --delete-scale --delete-conf surface.ply clean.ply`, `texrecon scene::undistorted clean.ply textured`. `<focal>` is
    the focal length in pixels over the longer image side. The image build ran this chain on 12 synthetic views and
    needed 10 or more registered; the cost it measured was 8 CPU seconds per input view on amd64.
+
+## A part made to measure: `cad.build`, `model.preview`
+
+For a part with real dimensions (a bracket, an enclosure, a fitting), write build123d code and call `cad.build
+{script, size?, volume?, solids?, view?}` with the script as input. It runs on OCCT, binds `result` to what the
+script made (millimetres), and writes `out/model.step` (exact), `out/model.stl`, an F3D `out/preview.png`,
+`out/facts.json` (validity, solid count, open shells, volume, area, bounds and size, the STL's open edges) and
+`out/metrics.json`: `valid`, `solid`, `watertight`, `volume` (within `volume_tolerance`, default 1%), `bounds`
+(each extent within `size_tolerance`, default 0.1 mm) and `preview`, each a blocker. Read `blockers_failed`, fix
+the code and call again; a script that raises fails the call with its traceback in the log. Look at the preview
+before you say the part is right, and draw it from another side with `model.preview {model, view}` (`iso`,
+`front`, `side`, `top`), which also draws any STEP, STL, OBJ, PLY, glTF or 3MF you were given. Both arrive with the
+next image bake, on amd64 images only; until then they are refused `NOT_IN_IMAGE`.
 
 ## Mistakes people make
 

@@ -6,9 +6,13 @@
   "paid_approved": false,
   "generator_family": "family-g",
   "candidates": [
-    {"id": "c1", "evidence": ["evidence/boards-s07/c1_sheet.png", "evidence/boards-s07/c1_sheet.json", "shots/S07.json"]},
-    {"id": "c2", "evidence": ["evidence/boards-s07/c2_sheet.png", "evidence/boards-s07/c2_sheet.json", "shots/S07.json"]},
-    {"id": "c3", "evidence": ["evidence/boards-s07/c3_sheet.png", "evidence/boards-s07/c3_sheet.json", "shots/S07.json"]}
+    {"id": "c1", "frames": [0, 12, 24, 31, 40, 48], "evidence": ["evidence/boards-s07/c1_sheet.png", "evidence/boards-s07/c1_sheet.json", "shots/S07.json"]},
+    {"id": "c2", "frames": [0, 12, 24, 31, 40, 48], "evidence": ["evidence/boards-s07/c2_sheet.png", "evidence/boards-s07/c2_sheet.json", "shots/S07.json"]},
+    {"id": "c3", "frames": [0, 12, 24, 31, 40, 48], "evidence": ["evidence/boards-s07/c3_sheet.png", "evidence/boards-s07/c3_sheet.json", "shots/S07.json"]}
+  ],
+  "controls": [
+    {"id": "c4", "frames": [0, 12, 24, 31, 40, 48], "evidence": ["evidence/boards-s07/c4_sheet.png", "evidence/boards-s07/c4_sheet.json", "shots/S07.json"],
+     "flaw": {"criterion": "identity", "frames": [24, 31]}, "_note": "c2 with the cardigan from b5 painted in at f24-f31; the voters never learn which subject is the control"}
   ],
   "criteria": [
     {"id": "carries_beat", "question": "Does the frame alone, with no words, show the beat named on the card?",
@@ -21,8 +25,8 @@
      "anchors": {"1": "slide, web page or UI", "3": "a scene with a flat, card-like region", "5": "a scene with depth"}}
   ],
   "voters": [
-    {"id": "v1", "family": "family-a", "model": "model-a", "paid": false, "admitted": true},
-    {"id": "v2", "family": "family-b", "model": "model-b", "paid": false, "admitted": true},
-    {"id": "v3", "family": "family-c", "model": "model-c", "paid": false, "admitted": true}
+    {"id": "v1", "family": "family-a", "model": "model-a", "paid": false, "admitted": true, "temperature": 0.0, "barred": []},
+    {"id": "v2", "family": "family-b", "model": "model-b", "paid": false, "admitted": true, "temperature": 0.0, "barred": []},
+    {"id": "v3", "family": "family-c", "model": "model-c", "paid": false, "admitted": true, "temperature": 0.0, "barred": []}
   ]
 }

@@ -1,0 +1,8 @@
+# ouroboros3d
+
+Paper · `paper:ouroboros3d`
+
+Ouroboros3D: image-to-3D with 3D-aware recursive diffusion coupling views and reconstruction
+
+- Source: https://arxiv.org/html/2406.03184v2
+- Also called: ouroboros3d

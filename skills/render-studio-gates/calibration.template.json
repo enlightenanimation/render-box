@@ -2,7 +2,7 @@
   "schema": "studio.calibration.v1",
   "gate": "boards",
   "made_from": "frames made for this pack; ground truth known by construction",
-  "_note": "at least 3 good, 3 bad and 1 planted flaw; scene_good and slide_positive items are extras",
+  "_note": "at least 3 good, 3 bad, 1 planted flaw with its place, 1 shifted copy and 1 blind probe; scene_good and slide_positive items are extras",
   "items": [
     {"id": "g1", "kind": "good", "evidence": ["calibration/boards/g1.png"], "expect": "pass"},
     {"id": "g2", "kind": "good", "evidence": ["calibration/boards/g2.png"], "expect": "pass"},
@@ -12,11 +12,13 @@
     {"id": "x2", "kind": "bad", "evidence": ["calibration/boards/x2.png"], "expect": "fail"},
     {"id": "x3", "kind": "bad", "evidence": ["calibration/boards/x3.png"], "expect": "fail"},
     {"id": "x4", "kind": "slide_positive", "evidence": ["calibration/boards/x4_html_card.png"], "expect": "fail"},
-    {"id": "f1", "kind": "planted_flaw", "evidence": ["calibration/boards/f1_wrong_cardigan.png"], "expect": "fail", "flaw": "identity: costume from another scene"},
+    {"id": "f1", "kind": "planted_flaw", "evidence": ["calibration/boards/f1_wrong_cardigan.png"], "expect": "fail", "flaw": {"criterion": "identity", "frames": [3, 5]}, "note": "costume from another scene in tiles f3-f5"},
     {"id": "h1", "kind": "hard_negative", "evidence": ["calibration/boards/h1_key_macro.png"], "expect": "pass", "note": "piano keys: flat rectangles that are not a slide"},
     {"id": "h2", "kind": "hard_negative", "evidence": ["calibration/boards/h2_dark_room.png"], "expect": "pass", "note": "power-cut frame, near black by design"},
     {"id": "h3", "kind": "hard_negative", "evidence": ["calibration/boards/h3_flat_2d_sky.png"], "expect": "pass", "variant": "2d", "note": "flat-shaded 2D background: large flat regions that are not a slide; 2D variant only"},
     {"id": "s1", "kind": "shuffled", "evidence": ["calibration/boards/s1_sheet.png"], "expect": "fail", "note": "temporal criteria only"},
-    {"id": "r1", "kind": "reversed", "evidence": ["calibration/boards/r1_sheet.png"], "expect": "fail", "note": "temporal criteria only"}
+    {"id": "r1", "kind": "reversed", "evidence": ["calibration/boards/r1_sheet.png"], "expect": "fail", "note": "temporal criteria only"},
+    {"id": "p1", "kind": "shifted", "of": "g1", "evidence": ["calibration/boards/g1_shift2px.png"], "expect": "pass", "note": "g1 moved 2 px right; a voter that judges a criterion differently is barred from it"},
+    {"id": "n1", "kind": "blind", "of": "x1", "evidence": ["calibration/boards/x1_card_only.json"], "expect": "fail", "note": "x1's ballot with the picture removed; a criterion passed blind is reworded or made numeric"}
   ]
 }

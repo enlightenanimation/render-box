@@ -1,0 +1,785 @@
+"""The bake's pre-flight: the faults that cost three bakes on 8 Dec 2026, checked on the operator's machine before any
+builder is made (render-engine.md, Machine images).
+
+    python3 preflight.py            offline: every pinned install row in
+                                    render_cpu.sh has a publish date in pin_dates.json at or before the cutoff it runs under;
+                                    `bash -n` (bash 4+) on every recipe script, the bake script and its here-documents, and on
+                                    each recipe row alone; every Python file the recipes and warm cases run compiles; each
+                                    warm case's interpreter is in gpu.env and its worker and model files go up; each GPU
+                                    step uploads every "$SET/file" it reads
+    python3 preflight.py --online   also reads each pin's publish date from PyPI and npm and checks pin_dates.json against
+                                    it, and resolves each uv row with `uv pip compile` under its own cutoff (linux x86_64 glibc 2.39, the builder's Ubuntu 24.04,
+                                    CPython 3.12), so a transitive pin newer than the cutoff fails here, not on a builder;
+                                    asks every pinned download and Hugging Face file for its size (one-byte ranged GET);
+                                    and finds every apt name, the NVIDIA 580 server-open GCP modules and their kernel in
+                                    Ubuntu 24.04's archive index (about 2-4 min on the Mac)
+    python3 preflight.py --warm-imports   the builder's CPU-only check that every warm case's imports load (the bake
+                                    runs it after render_gpu.sh, before the cold image)
+    python3 preflight.py --dates    prints pin_dates.json as PyPI and npm give it today (to add a new row's date)
+    python3 preflight.py --risk KIND   the rows, smoke ops, GPU steps and warm cases no proven image of KIND ran, against
+                                    images/proven/KIND.json (the GCE bake runs those smoke ops' cases first)
+    python3 preflight.py --proven KIND IMAGE [LABELS]   the record a proven bake writes to images/proven/KIND.json
+
+The three faults: render.tgz without the runners the smoke cases call (human_build, previs_build, physics: render.tgz now
+takes every worker file but the launch side by folder, bake.worker_files); a pin
+published after the uv cutoff its row resolves under (MuJoCo 4.1.0, 1 Dec, under the 10 Nov RENDER_PIN_TIME). A row
+pins its version; its cutoff is RENDER_PIN_TIME (common.sh) unless the row sets UV_EXCLUDE_NEWER or npm_config_before.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+IMAGES = Path(__file__).resolve().parent
+RENDER = IMAGES.parent
+WORKER = RENDER / "worker"
+RECIPE = IMAGES / "render_cpu.sh"
+DATES = IMAGES / "pin_dates.json"
+
+_ASSIGN = re.compile(r'^([A-Z][A-Z0-9_]*)=("?)([^"$\s]*)\2\s*(?:#.*)?$')
+_UV_PIN = re.compile(r'"([A-Za-z0-9_.\-]+)(?:\[[a-z,]+\])?==([^"]+)"')
+_NPM_PIN = re.compile(r'"((?:@[a-z0-9\-]+/)?[a-z0-9.\-]+)@([^"]+)"')
+
+
+def variables() -> dict[str, str]:
+    """The recipe's plain assignments (common.sh first): versions, pin times."""
+    out: dict[str, str] = {}
+    for path in (IMAGES / "common.sh", *sorted((IMAGES / "carries").glob("*.env")), RECIPE):
+        for line in path.read_text().splitlines():
+            m = _ASSIGN.match(line.strip())
+            if m:
+                out[m.group(1)] = m.group(3)
+    return out
+
+
+def _expand(text: str, env: dict[str, str]) -> str:
+    return re.sub(r"\$\{?([A-Z][A-Z0-9_]*)\}?", lambda m: env.get(m.group(1), m.group(0)), text)
+
+
+def install_rows(env: dict[str, str] | None = None) -> list[dict]:
+    """Every pinned uv and npm install row: line, manager, cutoff, no_deps and its (name, version) pins."""
+    env = env if env is not None else variables()
+    rows = []
+    for number, line in enumerate(RECIPE.read_text().splitlines(), 1):
+        text = line.strip()
+        if text.startswith("#"):
+            continue
+        if "uv pip install" in text:
+            m = re.search(r'UV_EXCLUDE_NEWER="\$\{?([A-Z_]+)\}?"', text)
+            cutoff = env[m.group(1)] if m else env["RENDER_PIN_TIME"]
+            pins = [(n.lower().replace("_", "-"), v) for n, v in _UV_PIN.findall(_expand(text, env))]
+            rows.append({"line": number, "manager": "pypi", "cutoff": cutoff, "no_deps": "--no-deps" in text,
+                         "pins": pins})
+        elif re.search(r"\bnpm install\b", text):
+            m = re.search(r'npm_config_before="\$\{?([A-Z_]+)\}?"', text)
+            cutoff = env[m.group(1)] if m else env["RENDER_PIN_TIME"]
+            rows.append({"line": number, "manager": "npm", "cutoff": cutoff, "no_deps": False,
+                         "pins": _NPM_PIN.findall(_expand(text, env))})
+    return [r for r in rows if r["pins"]]
+
+
+def date_faults(dates: dict[str, str] | None = None) -> list[str]:
+    """Rows whose pin has no recorded publish date, or one after the cutoff its row runs under."""
+    dates = dates if dates is not None else json.loads(DATES.read_text())
+    faults = []
+    for row in install_rows():
+        for name, version in row["pins"]:
+            key = f"{row['manager']}:{name}=={version}"
+            when = dates.get(key)
+            if not when:
+                faults.append(f"line {row['line']}: {key} has no publish date in pin_dates.json "
+                              "(python3 preflight.py --dates prints it)")
+            elif when > row["cutoff"]:
+                faults.append(f"line {row['line']}: {key} was published {when}, after its cutoff {row['cutoff']}; "
+                              "give the row its own cutoff (UV_EXCLUDE_NEWER or npm_config_before)")
+    return faults
+
+
+def _read_json(url: str, tries: int = 3, pause: float = 5.0) -> dict:
+    """A registry's JSON answer, read again on a timeout or a dropped connection (9 Dec 2026: one PyPI read through the
+    Mac's proxy timed out and failed the whole pre-flight); an HTTP error answer is the registry's own and is not."""
+    import time
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError:
+            raise
+        except (OSError, ValueError):   # TimeoutError, URLError and a cut body are OSError or ValueError
+            if attempt == tries - 1:
+                raise
+            time.sleep(pause)
+
+
+def _published(manager: str, name: str, version: str) -> str:
+    if manager == "pypi":
+        files = _read_json(f"https://pypi.org/pypi/{name}/{version}/json")["urls"]
+        return min(f["upload_time_iso_8601"] for f in files)[:19] + "Z"
+    return _read_json(f"https://registry.npmjs.org/{name.replace('/', '%2F')}")["time"][version][:19] + "Z"
+
+
+def published_dates() -> dict[str, str]:
+    out = {}
+    for row in install_rows():
+        for name, version in row["pins"]:
+            key = f"{row['manager']}:{name}=={version}"
+            if key not in out:
+                out[key] = _published(row["manager"], name, version)
+    return dict(sorted(out.items()))
+
+
+def resolve_faults() -> list[str]:
+    """Each uv row resolved with `uv pip compile` under its own cutoff, for the builder's platform and Python."""
+    uv = shutil.which("uv")
+    if not uv:
+        return ["uv is not on PATH: the online pre-flight resolves every uv row with it"]
+    faults = []
+    for row in install_rows():
+        if row["manager"] != "pypi":
+            continue
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("\n".join(f"{n}=={v}" for n, v in row["pins"]) + "\n")
+        cmd = [uv, "pip", "compile", f.name, "--python-version", "3.12", "--python-platform", "x86_64-manylinux_2_39",
+               "-q", "--exclude-newer", row["cutoff"]] + (["--no-deps"] if row["no_deps"] else [])
+        done = subprocess.run(cmd, capture_output=True, text=True)
+        Path(f.name).unlink()
+        if done.returncode:
+            faults.append(f"line {row['line']}: uv cannot resolve under {row['cutoff']}: "
+                          + " ".join(done.stderr.split())[:300])
+    return faults
+
+
+def smoke_scope() -> dict:
+    """The recipe's tool smoke (smoke.py) up to its main(), run here as the hosted flavour (no carries, nothing
+    skipped): its CASES, ops and protocol."""
+    import types
+    lines = RECIPE.read_text().splitlines()
+    start = lines.index("cat > /tmp/toolsmoke/smoke.py <<'PY'") + 1
+    end = lines.index("PY", start)
+    src = "\n".join(lines[start:end])
+    head = src[: src.index("\ndef main(")].replace(
+        'json.loads((ROOT / "flavour.json").read_text())',
+        '{"skip": [], "fixture_video": %r, "carries": None}' % _assigned(IMAGES / "carries" / "hosted.env")["RENDER_FIXTURE_VIDEO"])
+    if "render" not in sys.modules:  # smoke.py imports the package as `render`, as the image's /opt/render does
+        package = types.ModuleType("render")
+        package.__path__ = [str(RENDER)]
+        sys.modules["render"] = package
+    scope: dict = {"__name__": "preflight_smoke", "__source__": src}
+    exec(compile(head, "smoke.py", "exec"), scope)
+    return scope
+
+
+def smoke_command_faults() -> list[str]:
+    """Every case of the recipe's tool smoke (smoke.py's CASES) has its parameters checked and its command built here,
+    the way smoke.py's main() does on the builder (8 Dec 2026: the call lacked ``op``, which measure_command reads, and
+    the bake failed 25 minutes in). The hosted flavour: no carries, nothing skipped."""
+    import types
+    scope = smoke_scope()
+    ops, protocol = scope["ops"], scope["protocol"]
+    faults = []
+    for op, params, names, _ in scope["CASES"]:
+        spec = ops.OPS[op]
+        names = ["index.html" if (op == "web.capture" and n == "plain.html") else n for n in names]
+        call = types.SimpleNamespace(op=op, params=params, inputs=[{"name": n} for n in names],
+                                     slots=[{}] * spec.slot_count)
+        try:
+            protocol.check_params(spec, params, set(names))
+            spec.command(call)
+        except Exception as error:  # the builder would stop the bake on this case
+            faults.append(f"smoke case {op}: its command does not build: {type(error).__name__}: {error}"[:300])
+    if "types.SimpleNamespace(op=op," not in scope["__source__"]:
+        faults.append("smoke.py's main() builds a call without op; every real call carries it")
+    return faults
+
+
+def _fingerprint(value) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def case_fingerprints() -> dict[str, list[str]]:
+    """Each smoke op's cases, as fingerprints of (op, params, inputs, outputs)."""
+    out: dict[str, set[str]] = {}
+    for case in smoke_scope()["CASES"]:
+        out.setdefault(case[0], set()).add(_fingerprint(list(case)))
+    return {op: sorted(f) for op, f in out.items()}
+
+
+def warm_fingerprints() -> dict[str, str]:
+    """Each GPU cache-warm case (gpu_warm.CASES) as a fingerprint of its interpreter, script and argv."""
+    sys.path.insert(0, str(IMAGES))
+    import gpu_warm
+    return {name: _fingerprint(list(case)) for name, case in gpu_warm.CASES.items()}
+
+
+def image_labels(text: str) -> dict[str, str]:
+    """``{key: value}`` from the ``,key=value,...`` image_labels.py prints (empty when the bake proved none)."""
+    return dict(part.split("=", 1) for part in text.split(",") if "=" in part)
+
+
+def proven_record(kind: str, image: str = "", labels: str = "") -> dict:
+    """What this checkout bakes, in the form images/proven/KIND.json keeps for the last proven image, with the model
+    labels its bake wrote (image_labels.py): the gateway lists an op with an image_label only where its image carries
+    that label, and docs/index/build_index.py counts the operations an agent can call from the same labels."""
+    sys.path.insert(0, str(IMAGES))
+    import gce_bake
+    doc = {"kind": kind, "image": image, "labels": image_labels(labels),
+           "rows": gce_bake.row_fingerprints(RECIPE.read_text()), "cases": case_fingerprints(), "package": package_hashes()}
+    if kind == "gpu":
+        doc["steps"] = gce_bake.step_fingerprints(IMAGES)
+        doc["warm"] = warm_fingerprints()
+    return doc
+
+
+def package_hashes(tar: bytes | None = None) -> dict[str, str]:
+    """{arcname: sha256} of render.tgz's files (bake.render_tar of render-cpu), as the image unpacks them in /opt/render."""
+    if tar is None:
+        sys.path.insert(0, str(IMAGES))
+        import bake
+        tar = bake.render_tar(bake.KINDS["render-cpu"])
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+        return {m.name: hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t.getmembers() if m.isfile()}
+
+
+#: The canary's payload goes in the machine's metadata, which holds at most 512 KB in all (256 KB a value).
+# smoke.py's fixtures made from /tmp/whisper-speech.wav, which only the build has (render_cpu.sh removes it).
+BUILD_ONLY_FIXTURES = {"speech.wav", "speech_a.wav", "speech_b.wav"}
+CANARY_PAYLOAD_MAX = 440_000
+CANARY_VALUE = 200_000
+
+
+def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | None = None) -> dict:
+    """What the canary smoke runs on the last proven CPU image with this checkout's render package: ``new`` ops (no
+    case on the proven image: their tools may not be there) are not run; when any package file changed, every other op
+    runs its fixture (nearly every op goes through the shared worker/tool_run.py), else only the ops whose cases
+    changed. ``image`` is None (with ``why``) when there is no proven record to compare with."""
+    if not proven or not proven.get("image") or "package" not in proven:
+        return {"image": None, "why": "no proven CPU record with its package (images/proven/cpu.json)", "smoke": [],
+                "new": [], "files": [], "build_only": []}
+    cases = cases if cases is not None else case_fingerprints()
+    package = package if package is not None else package_hashes()
+    old_cases, old_package = proven.get("cases") or {}, proven["package"]
+    files = sorted(n for n, h in package.items() if old_package.get(n) != h)
+    new = sorted(op for op in cases if op not in old_cases)
+    run = {op for op in cases if op in old_cases and (files or set(cases[op]) != set(old_cases[op]))}
+    # A case whose input another op writes into the fixtures (smoke.blend from human.build) runs only with that op.
+    made_by = smoke_producers()
+    changed = True
+    while changed:
+        changed = False
+        for op, _params, names, _wanted in smoke_scope()["CASES"]:
+            if op in run and any(made_by.get(n, op) not in run for n in names):
+                run.discard(op)
+                changed = True
+    # The speech fixtures come from the build's whisper.cpp sample, which the image does not keep: their ops run only on
+    # the builder (8 Dec 2026: fixture() died on the missing sample and the canary passed with nothing run).
+    build_only = sorted(op for op, _params, names, _wanted in smoke_scope()["CASES"]
+                        if op in run and set(names) & BUILD_ONLY_FIXTURES)
+    run -= set(build_only)
+    return {"image": proven["image"], "smoke": sorted(run), "new": new, "files": files, "build_only": sorted(set(build_only))}
+
+
+def smoke_producers() -> dict[str, str]:
+    """{fixture name: op} for the fixtures a passing case writes for a later one (``if op == "human.build" ...``
+    followed by ``shutil.copyfile(work / "out" / ..., shared / "smoke.blend")`` in smoke.py)."""
+    made, op = {}, None
+    for line in smoke_source().splitlines():
+        m = re.search(r'if op == "([a-z_.]+)"', line)
+        if m:
+            op = m.group(1)
+        m = re.search(r'shutil\.copyfile\(work / "out" / "[^"]+", shared / "([^"]+)"\)', line)
+        if m and op:
+            made[m.group(1)] = op
+    return made
+
+
+def smoke_source() -> str:
+    """The recipe's tool smoke, smoke.py, as render_cpu.sh writes it."""
+    lines = RECIPE.read_text().splitlines()
+    start = lines.index("cat > /tmp/toolsmoke/smoke.py <<'PY'") + 1
+    return "\n".join(lines[start: lines.index("PY", start)]) + "\n"
+
+
+def canary_payload(plan: dict, folder: Path, tar: bytes | None = None) -> list[str]:
+    """Writes the canary's metadata values into ``folder`` (smoke.py, its flavour and the changed package files, each
+    xz and base64, the package split into values the metadata takes) and returns their metadata keys in order. Raises
+    ValueError when the payload is more than the metadata holds."""
+    import base64
+    import lzma
+    if tar is None:
+        sys.path.insert(0, str(IMAGES))
+        import bake
+        tar = bake.render_tar(bake.KINDS["render-cpu"])
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    wanted = set(plan["files"])
+    out = io.BytesIO()
+    with tarfile.open(fileobj=io.BytesIO(tar)) as src, tarfile.open(fileobj=out, mode="w") as dst:
+        for m in src.getmembers():
+            if m.name in wanted:
+                dst.addfile(m, src.extractfile(m) if m.isfile() else None)
+    every = sorted({c[0] for c in smoke_scope()["CASES"]})
+    # The proven image's own flavour, as render_cpu.sh writes it from carries/hosted.env (the GCE CPU image's): its
+    # fixture clip's encoder and its skips. Only the apt-FFmpeg flavour runs as the hosted image (carries None).
+    hosted = _assigned(IMAGES / "carries" / "hosted.env")
+    if hosted.get("RENDER_FFMPEG") != "apt":
+        raise ValueError("the canary runs only the apt-FFmpeg flavour (carries/hosted.env RENDER_FFMPEG)")
+    flavour = {"skip": sorted({op for op in every if op not in plan["smoke"]} | set(hosted.get("RENDER_SMOKE_SKIP", "").split())),
+               "fixture_video": hosted["RENDER_FIXTURE_VIDEO"], "carries": None, "first": []}
+    pack = lambda data: base64.b64encode(lzma.compress(data, preset=9)).decode()
+    values = {"canary-smoke": pack(smoke_source().encode()), "canary-flavour": json.dumps(flavour)}
+    package = pack(out.getvalue())
+    for k in range(0, max(len(package), 1), CANARY_VALUE):
+        values[f"canary-pkg-{k // CANARY_VALUE}"] = package[k: k + CANARY_VALUE]
+    total = sum(len(v) for v in values.values())
+    if total > CANARY_PAYLOAD_MAX:
+        raise ValueError(f"the canary's payload is {total} bytes; the machine's metadata holds {CANARY_PAYLOAD_MAX}")
+    for key, value in values.items():
+        (folder / key).write_text(value)
+    return list(values)
+
+
+def risk(kind: str, proven: dict | None = None) -> dict:
+    """The rows, smoke ops, builder steps and warm cases no proven image of the kind ran (new, or changed since).
+    ``smoke_first`` is what the GCE bake runs first in the tool smoke."""
+    sys.path.insert(0, str(IMAGES))
+    import gce_bake
+    if proven is None:
+        try:
+            proven = json.loads(gce_bake.proven_path(kind, IMAGES).read_text())
+        except (OSError, ValueError):
+            proven = {}
+    now = proven_record(kind)
+    cases = proven.get("cases") or {}
+    out = {"proven": proven.get("image") or None,
+           "rows": [k for k, v in now["rows"].items() if (proven.get("rows") or {}).get(k) != v],
+           # With no proven record every case is new: the smoke keeps its own order.
+           "smoke_first": [op for op, f in now["cases"].items() if proven and set(f) - set(cases.get(op) or [])]}
+    if kind == "gpu":
+        out["steps"] = [k for k, v in now["steps"].items() if (proven.get("steps") or {}).get(k) != v]
+        out["warm"] = [k for k, v in now["warm"].items() if (proven.get("warm") or {}).get(k) != v]
+    return out
+
+
+#: Every shell script a bake runs (images/), and the bake script whose here-documents run on the builder and the warm
+#: and verify machines.
+SCRIPTS = ("common.sh", "render_cpu.sh", "render_ml.sh", "render_gpu.sh", "gpu_start.sh", "gpu_tools.sh", "agent.sh")
+BUILD = RENDER / "live" / "build_gce_image.sh"
+_HEREDOC = re.compile(r"<<(-?)'([A-Za-z_]+)'")
+
+
+def heredocs(text: str) -> list[tuple[str, int, str]]:
+    """(delimiter, line of the opener, body) of every quoted here-document in a shell text, nested ones too."""
+    lines, out = text.split("\n"), []
+    for number, line in enumerate(lines):
+        for m in _HEREDOC.finditer(line):
+            dash, delim = m.groups()
+            for end in range(number + 1, len(lines)):
+                if (lines[end].lstrip("\t") if dash else lines[end]) == delim:
+                    out.append((delim, number + 1, "\n".join(lines[number + 1: end])))
+                    break
+    return out
+
+
+def bash_faults() -> list[str]:
+    """``bash -n`` (bash 4 or later, as the builder's) on every recipe script, the bake script, its builder, warm and
+    verify scripts, and every row of render_cpu.sh on its own (a row that does not parse alone runs the recipe whole)."""
+    sys.path.insert(0, str(IMAGES))
+    import gce_bake
+    bash = gce_bake.modern_bash()
+    if not bash:
+        return []  # macOS's bash 3.2 misreads bash 5 text: the VM's local_check runs this
+    texts = [(name, (IMAGES / name).read_text()) for name in SCRIPTS if (IMAGES / name).exists()]
+    build = BUILD.read_text()
+    texts.append(("live/build_gce_image.sh", build))
+    texts += [(f"build_gce_image.sh {d} (line {n})", body) for d, n, body in heredocs(build) if d != "PY"]
+    faults = [f"bash -n: {name} does not parse" for name, text in texts if not gce_bake.parses(text + "\n", bash)]
+    recipe = RECIPE.read_text()
+    if len(gce_bake.recipe_rows(recipe, bash)) == 1 and recipe.count('\necho "== ') > 1:
+        faults.append("render_cpu.sh does not split into rows: a row does not parse alone, so a resume reruns the recipe whole")
+    return faults
+
+
+#: `set -o pipefail` in any spelling: set -euo pipefail, set -Eeuo pipefail, set -o pipefail.
+_PIPEFAIL = re.compile(r"^\s*set\s+(?:-\w*o\s+pipefail\b|.*\s-o\s+pipefail\b)")
+#: A pipe into a reader that can stop before its input ends: grep -q, -m or -l (or their long names) and head.
+_EARLY_STOP = re.compile(r"(?<!\|)\|(?!\|)\s*(grep(?:\s+-[A-Za-z]+)*?\s+-[A-Za-z]*[qml][A-Za-z]*\b"
+                         r"|grep\b[^|]*\s--(?:quiet|silent|max-count|files-with-matches)\b|head\b)")
+#: Where a pipeline's first command begins on a line.
+_COMMAND_START = re.compile(r"\$\(|`|&&|\|\||;|\bif\b|\bthen\b|!\s")
+
+
+def shell_scopes(name: str, text: str) -> list[tuple[str, int, str]]:
+    """(name, first line, text) of a shell text and of each of its quoted here-documents but Python's: each is its own
+    script, so a ``set -o pipefail`` holds only where it is written. The outer text keeps its line numbers, each
+    here-document's lines left blank in it."""
+    lines, docs = text.split("\n"), heredocs(text)
+    inner = {n + k for _d, n, body in docs for k in range(body.count("\n") + 1)}
+    outer = "\n".join("" if i in inner else line for i, line in enumerate(lines))
+    return [(name, 1, outer)] + [(f"{name} {d}", n + 1, body) for d, n, body in docs if d != "PY"]
+
+
+def pipe_faults(texts: list[tuple[str, str]] | None = None) -> list[str]:
+    """No reader that stops early takes a producer's output under pipefail. ``grep -q`` (or -m, -l) and ``head`` exit
+    at their answer; the producer's next write then dies of SIGPIPE, and pipefail fails a pipeline whose answer was
+    yes (8 Dec 2026: ``ldconfig -p | grep -q libnvoptix`` failed a present library once the ML and GPU sets made the
+    list long, and killed a GPU bake's driver step). Read the whole stream: ``grep PATTERN >/dev/null``, ``sed -n 1p``.
+    A pipeline that starts with echo or printf writes once and is left alone."""
+    if texts is None:
+        sys.path.insert(0, str(IMAGES))
+        import gce_bake
+        texts = [(name, (IMAGES / name).read_text()) for name in SCRIPTS if (IMAGES / name).exists()]
+        texts += [("live/build_gce_image.sh", BUILD.read_text()), ("gce_bake.RUNNER", gce_bake.RUNNER)]
+    faults = []
+    for name, text in texts:
+        for scope, first, body in shell_scopes(name, text):
+            on = False
+            for number, line in enumerate(body.split("\n"), first):
+                if line.lstrip().startswith("#"):
+                    continue
+                on = on or bool(_PIPEFAIL.match(line))
+                if not on:
+                    continue
+                for stop in _EARLY_STOP.finditer(line):
+                    producer = _COMMAND_START.split(line[:stop.start()])[-1].strip()
+                    if not re.match(r"(?:echo|printf)\b", producer):
+                        faults.append(f"{scope} line {number}: `{stop.group(1).strip()}` stops reading before its producer "
+                                      "ends, and under pipefail the producer's SIGPIPE fails the pipeline; read the whole "
+                                      "stream (grep PATTERN >/dev/null, sed -n 1p)")
+    return faults
+
+
+def serial_faults(build: str | None = None) -> list[str]:
+    """A machine's answer is read whole from its serial port. The port has other writers (the startup-script runner's
+    copy of each line, the journal's console records), and a record can land inside a line (8 Dec 2026: a verify's
+    VERIFY_DONE cut by "kernel: fbcon: Taking over console"). So every startup script the bake writes lowers the
+    kernel's console level (``dmesg -n 1``) before its first line, and the Mac reads a JSON answer only through
+    verify_report (``last_json``, ``--json``), never with a regex or sed of its own."""
+    build = build if build is not None else BUILD.read_text()
+    faults = []
+    started = {m.group(1) for m in re.finditer(r'startup-script=([^,"\s]+)', build)}
+    for delim, number, body in heredocs(build):
+        written = re.search(r'cat\s*>\s*"?([^"\s]+)"?\s*<<-?\'' + re.escape(delim) + "'", build)
+        if not written or written.group(1) not in started:
+            continue
+        if not re.search(r"^\s*dmesg -n 1\b", body, re.M):
+            faults.append(f"build_gce_image.sh {delim} (line {number}): a startup script without `dmesg -n 1`: a console "
+                          "record can land inside its answer on the serial port")
+    readers = re.findall(r"sed -n 's/\.\*[A-Z_]+ //p'", build)
+    readers += [line.strip() for line in build.split("\n") if r"(\{.*\})" in line]
+    faults += [f"build_gce_image.sh: `{r[:80]}` reads a JSON answer off the serial port itself; read it with "
+               "verify_report.last_json (python3 verify_report.py --json MARKER FILE)" for r in readers]
+    return faults
+
+
+def compile_faults() -> list[str]:
+    """Every Python file the recipes and the warm run: the worker package render.tgz carries, the images' own scripts,
+    each quoted Python here-document in the recipes and the bake script, and each warm case's script."""
+    faults = []
+    sources = [(str(p.relative_to(RENDER)), p.read_text()) for p in sorted(WORKER.glob("*.py"))]
+    sources += [(p.name, p.read_text()) for p in sorted(IMAGES.glob("*.py"))]
+    for name in (*SCRIPTS, "../live/build_gce_image.sh"):
+        path = IMAGES / name
+        if path.exists():
+            sources += [(f"{path.name} PY at line {n}", body) for d, n, body in heredocs(path.read_text()) if d == "PY"]
+    sys.path.insert(0, str(IMAGES))
+    import gpu_warm
+    sources += [(f"gpu_warm case {name}", case[1]) for name, case in gpu_warm.CASES.items()]
+    for name, text in sources:
+        try:
+            compile(text, name, "exec")
+        except SyntaxError as error:
+            faults.append(f"python: {name} does not compile: {error.msg} (line {error.lineno})")
+    return faults
+
+
+def warm_faults() -> list[str]:
+    """Each warm case's interpreter is a name gpu.env defines (render_gpu.sh writes it) or a path, every worker file its
+    script runs is in render.tgz, and every model file it names is in images/gpu/models."""
+    sys.path.insert(0, str(IMAGES))
+    import bake
+    import gpu_warm
+    names = set(tarfile.open(fileobj=io.BytesIO(bake.render_tar(bake.KINDS["render-cpu"]))).getnames())
+    gpu_set = (IMAGES / "render_gpu.sh").read_text()
+    faults = []
+    for case, (python, script, argv) in gpu_warm.CASES.items():
+        if not python.startswith("/") and not re.search(rf"^\s*{re.escape(python)}=", gpu_set, re.M):
+            faults.append(f"warm case {case}: its interpreter {python} is not in gpu.env (render_gpu.sh)")
+        for worker in re.findall(r"worker/([a-z_0-9]+\.py)", script):
+            if f"render/worker/{worker}" not in names:
+                faults.append(f"warm case {case}: render.tgz lacks worker/{worker}")
+        for arg in argv:
+            if arg.startswith(gpu_warm.MODELS) and not (IMAGES / "gpu" / "models" / Path(arg).name).exists():
+                faults.append(f"warm case {case}: images/gpu/models has no {Path(arg).name}")
+    return faults
+
+
+def step_input_faults(images: Path = IMAGES) -> list[str]:
+    """Each file render_ml.sh and render_gpu.sh read from their folder ("$SET/name") is one the bake uploads beside
+    them (gce_bake.step_files): the 8 Dec GPU bake needed a hand copy of ml/pe-core.txt."""
+    sys.path.insert(0, str(IMAGES))   # this checkout's gce_bake, whichever images folder is checked
+    import gce_bake
+    faults = []
+    for step in gce_bake.STEP_EXTRA:
+        script = images / f"render_{step}.sh"
+        sent = {p.name if p.parent == images else p.relative_to(images / step).as_posix() for p in gce_bake.step_files(step, images)}
+        for name in sorted(set(re.findall(r'\$SET"?/([A-Za-z0-9_./-]+)', script.read_text()))):
+            folder = name.endswith("/")   # "$SET"/models/*.xml: the folder must go up with a file in it
+            if not (any(n.startswith(name) for n in sent) if folder else name in sent):
+                faults.append(f"{script.name} reads $SET/{name}, which the bake does not upload (images/{step}/ or STEP_EXTRA)")
+    return faults
+
+
+def warm_import_script() -> str:
+    """The builder's CPU-only check, right after render_gpu.sh: every module each warm case imports loads in that
+    case's interpreter (gpu.env's names resolved), with no GPU, so a missing package fails before the cold image."""
+    sys.path.insert(0, str(IMAGES))
+    import gpu_warm
+    out = ["#!/usr/bin/env bash", "set -uo pipefail", "set -a; . /etc/render/gpu.env; set +a", "export CUDA_VISIBLE_DEVICES=", "fail=0"]
+    for case, (python, script, _argv) in gpu_warm.CASES.items():
+        imports = [line for line in script.split("\n") if re.match(r"(import|from) [A-Za-z_]", line)]
+        if not imports:
+            continue
+        py = python if python.startswith("/") else f"${{{python}}}"
+        out += [f'if "{py}" - <<\'IMPORTS\'', *imports, "IMPORTS", f"then echo \"WARM_IMPORT_OK {case}\"",
+                f"else echo \"WARM_IMPORT_FAIL {case} ({py})\"; fail=1; fi"]
+    out.append('exit "$fail"')
+    return "\n".join(out) + "\n"
+
+
+def _assigned(path: Path) -> dict[str, str]:
+    """NAME=value and NAME="value with spaces" lines, expanded against the recipe's plain variables."""
+    env, out = variables(), {}
+    for line in path.read_text().splitlines():
+        m = re.match(r'^([A-Z][A-Z0-9_]*)=(?:"([^"]*)"|(\S+))', line.strip())
+        if m:
+            out[m.group(1)] = _expand(m.group(2) if m.group(2) is not None else m.group(3), env)
+    return out
+
+
+def downloads() -> list[tuple[str, int | None]]:
+    """(url, bytes or None) of every pinned download: the recipe's *_URL rows (with their *_BYTES), each Hugging Face
+    file of a *_REPO / *_REVISION / *_FILES row, and every weight of the ML set (ml/models.txt)."""
+    v, text = _assigned(RECIPE), RECIPE.read_text()
+    out = []
+    for name, url in v.items():
+        if name.endswith("_URL") and url.startswith("https://") and "$" not in url:
+            size = v.get(name[: -len("_URL")] + "_BYTES", "")
+            out.append((url, int(size) if size.isdigit() else None))
+    for name, repo in v.items():
+        if name.endswith("_REPO"):
+            stem = name[: -len("_REPO")]
+            revision, files = v.get(stem + "_REVISION"), v.get(stem + "_FILES", "")
+            # The folder inside the repo is the one the recipe's own resolve URL names (OpenVoice: converter/).
+            where = re.search(rf"\$\{{?{stem}_REPO\}}?/resolve/\$\{{?{stem}_REVISION\}}?/([^\"$\s]*)\$", text)
+            folder = where.group(1) if where else ""
+            for entry in files.split() if revision else []:
+                file, size, _sha = entry.split(":")
+                out.append((f"https://huggingface.co/{repo}/resolve/{revision}/{folder}{file}", int(size)))
+    models = IMAGES / "ml" / "models.txt"
+    for line in models.read_text().splitlines() if models.exists() else []:
+        fields = line.split()
+        if len(fields) >= 6 and not line.startswith("#") and fields[-1].startswith("https://"):
+            out.append((fields[-1], int(fields[2])))
+    return sorted(set(out))
+
+
+def _probe(url: str) -> tuple[int, int | None]:
+    """(status, total bytes) of a one-byte ranged GET (some hosts refuse HEAD), following redirects."""
+    request = urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "render-bake-preflight"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as r:
+            total = (r.headers.get("Content-Range") or "").rpartition("/")[2]
+            size = int(total) if total.isdigit() else (int(r.headers["Content-Length"]) if r.status == 200 and r.headers.get("Content-Length") else None)
+            return r.status, size
+    except urllib.error.HTTPError as error:
+        return error.code, None
+
+
+def download_faults(probe=_probe, pause: float = 3.0) -> list[str]:
+    from concurrent.futures import ThreadPoolExecutor
+    rows = downloads()
+    with ThreadPoolExecutor(8) as pool:
+        answers = list(pool.map(lambda row: _safe(probe, row[0], pause), rows))
+    faults = []
+    for (url, size), (status, got) in zip(rows, answers):
+        if status not in (200, 206):
+            faults.append(f"download {url} answers {status}")
+        elif size is not None and got is not None and got != size:
+            faults.append(f"download {url} is {got} bytes; the recipe pins {size}")
+    return faults
+
+
+def _safe(probe, url, pause: float = 3.0, tries: int = 3):
+    """The probe's answer; a host that does not answer (TLS or socket error, not an HTTP status) is asked three times,
+    since the Mac's proxy drops a handshake now and then, and is a named fault only when all three fail."""
+    import time
+    for attempt in range(tries):
+        try:
+            return probe(url)
+        except Exception as error:
+            if attempt == tries - 1:
+                return f"{type(error).__name__}: {error}"[:120], None
+            time.sleep(pause * (attempt + 1))
+
+
+#: The archive the builder's Ubuntu reads: 24.04 (noble), amd64, every pocket and component.
+UBUNTU = "http://archive.ubuntu.com/ubuntu/dists/{suite}/{component}/binary-amd64/Packages.gz"
+SUITES = ("noble", "noble-updates", "noble-security")
+COMPONENTS = ("main", "restricted", "universe", "multiverse")
+
+
+def apt_index(cache: Path | None = None, max_age_s: int = 86400) -> dict[str, dict]:
+    """{package: {"version", "depends", "provides"}} from noble's Packages indexes (cached a day in images/out/apt-index)."""
+    import gzip
+    import time
+    cache = cache or IMAGES / "out" / "apt-index"
+    cache.mkdir(parents=True, exist_ok=True)
+    out: dict[str, dict] = {}
+    for suite in SUITES:
+        for component in COMPONENTS:
+            path = cache / f"{suite}-{component}.gz"
+            if not path.exists() or time.time() - path.stat().st_mtime > max_age_s:
+                with urllib.request.urlopen(UBUNTU.format(suite=suite, component=component), timeout=120) as r:
+                    path.write_bytes(r.read())
+            for stanza in gzip.decompress(path.read_bytes()).decode(errors="replace").split("\n\n"):
+                fields = dict(re.findall(r"^([A-Za-z-]+): (.*)$", stanza, re.M))
+                if "Package" in fields:
+                    row = out.setdefault(fields["Package"], {"version": "", "depends": "", "provides": ""})
+                    row.update({"depends": fields.get("Depends", row["depends"]), "provides": fields.get("Provides", row["provides"])})
+                    row["version"] = max(row["version"], fields.get("Version", ""))
+    return out
+
+
+def apt_names() -> list[str]:
+    """The packages the hosted recipe must install: its CORE, TOOLS_APT and BUILD lists, its FFmpeg (the hosted flavour's
+    apt build) and every literal apt_install word. The t64 pairs it picks between at run time are left out."""
+    v = _assigned(RECIPE)
+    names = set((v.get("CORE", "") + " " + v.get("TOOLS_APT", "") + " " + v.get("BUILD", "")).split())
+    if _assigned(IMAGES / "carries" / "hosted.env").get("RENDER_FFMPEG") == "apt":
+        names.add("ffmpeg")
+    for line in RECIPE.read_text().splitlines():
+        m = re.match(r"\s*(?:if .*then )?apt_install ((?:[a-z0-9][a-z0-9.+\-]+ ?)+)(?:;|$)", line)
+        if m:
+            names |= set(m.group(1).split())
+    return sorted(names)
+
+
+def driver_packages(branch: str = "580-server-open:580-server") -> list[str]:
+    """The GPU image's NVIDIA packages (build_gce_image.sh's bake_gpu_and_trim.sh): the GCP kernel modules and the user space."""
+    mods, user = branch.split(":")
+    return [f"linux-modules-nvidia-{mods}-gcp", f"nvidia-utils-{user}", f"nvidia-compute-utils-{user}",
+            f"libnvidia-compute-{user}", f"libnvidia-gl-{user}"]
+
+
+def apt_faults(index: dict[str, dict] | None = None, kind: str = "gpu") -> list[str]:
+    """Every package name the recipe and the driver step install, against the archive's index; and the driver's module
+    package for the GCP kernel the image would boot (the meta package's dependency) is there with that kernel."""
+    index = index if index is not None else apt_index()
+    provided = {p.split()[0] for row in index.values() for p in row["provides"].split(",") if p.strip()}
+    wanted = apt_names() + (driver_packages() if kind == "gpu" else [])
+    faults = [f"apt: noble has no package {name}" for name in wanted if name not in index and name not in provided]
+    if kind == "gpu":
+        meta = index.get(driver_packages()[0], {})
+        abi = re.findall(r"linux-modules-nvidia-580-server-open-(\d[\w.\-]*-gcp)", meta.get("depends", ""))
+        if not abi:
+            faults.append("apt: linux-modules-nvidia-580-server-open-gcp names no kernel's module package")
+        for kernel in abi[:1]:
+            for name in (f"linux-modules-nvidia-580-server-open-{kernel}", f"linux-image-{kernel}"):
+                if name not in index:
+                    faults.append(f"apt: noble has no {name}, which the driver's module package needs")
+    return faults
+
+
+#: How long a passed online pre-flight stands for the same pins, downloads and apt names (images/out/preflight-online/).
+#: The registries' dates and the resolves do not change for the same pins; a download or the apt archive can, so a pass
+#: is reused for half a day at most.
+ONLINE_FRESH_S = 12 * 3600
+ONLINE_MARKS = IMAGES / "out" / "preflight-online"
+
+
+def online_key() -> str:
+    """What the online pre-flight reads, hashed: every pinned install row with its cutoff, every pinned download, every
+    apt name (the driver's too), pin_dates.json and this file. The same key answers the same, while fresh."""
+    doc = {"rows": install_rows(), "downloads": downloads(), "apt": apt_names() + driver_packages(),
+           "dates": DATES.read_text(), "preflight": Path(__file__).read_text()}
+    return hashlib.sha256(json.dumps(doc, sort_keys=True, default=list).encode()).hexdigest()
+
+
+def online_cached(key: str, now: float | None = None) -> float | None:
+    """The age in seconds of a passed online pre-flight with this key, or None when there is no fresh one."""
+    import time
+    mark = ONLINE_MARKS / key
+    try:
+        age = (now if now is not None else time.time()) - mark.stat().st_mtime
+    except OSError:
+        return None
+    return age if 0 <= age < ONLINE_FRESH_S else None
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["--dates"]:
+        print(json.dumps(published_dates(), indent=1))
+        return 0
+    if argv[:1] == ["--risk"] and len(argv) == 2:
+        print(json.dumps(risk(argv[1])))
+        return 0
+    if argv[:1] == ["--warm-imports"]:
+        sys.stdout.write(warm_import_script())
+        return 0
+    if argv[:1] == ["--canary"] and len(argv) == 2:
+        # The plan against images/proven/cpu.json, and its payload's metadata files in the folder named.
+        try:
+            proven = json.loads((IMAGES / "proven" / "cpu.json").read_text())
+        except (OSError, ValueError):
+            proven = {}
+        plan = canary_plan(proven)
+        if plan["image"] and plan["smoke"]:
+            try:
+                plan["keys"] = canary_payload(plan, Path(argv[1]))
+            except ValueError as error:
+                plan.update(image=None, why=str(error))
+        print(json.dumps(plan))
+        return 0
+    if argv[:1] == ["--proven"] and len(argv) in (3, 4):
+        print(json.dumps(proven_record(argv[1], argv[2], argv[3] if len(argv) == 4 else ""), indent=1))
+        return 0
+    faults = (date_faults() + smoke_command_faults() + bash_faults() + pipe_faults() + serial_faults()
+              + compile_faults() + warm_faults() + step_input_faults())
+    cached = None
+    if argv[:1] == ["--online"]:
+        # A pass with the same pins, downloads and apt names, under half a day old, stands (9 Dec 2026: the online part
+        # is most of the bake's 5-6 minutes before its first machine).
+        key = online_key()
+        cached = online_cached(key)
+        if cached is None:
+            online: list[str] = []
+            recorded = json.loads(DATES.read_text())
+            for pin, when in published_dates().items():
+                if recorded.get(pin) and recorded[pin] != when:
+                    online.append(f"pin_dates.json says {pin} was published {recorded[pin]}; its registry says {when}")
+            online += resolve_faults() + download_faults() + apt_faults()
+            faults += online
+            if not online:
+                mark = ONLINE_MARKS / key
+                mark.parent.mkdir(parents=True, exist_ok=True)
+                mark.write_text("pass\n")
+    for fault in faults:
+        print(f"preflight: {fault}", file=sys.stderr)
+    print(json.dumps({"preflight": "fail" if faults else "pass", "faults": len(faults),
+                      "rows": len(install_rows()), "online": argv[:1] == ["--online"],
+                      **({"online_cached_s": int(cached)} if cached is not None else {})}))
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

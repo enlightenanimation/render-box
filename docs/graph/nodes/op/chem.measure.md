@@ -1,0 +1,22 @@
+# chem.measure
+
+Render Box operation · `op:chem.measure`
+
+Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops', each failed check carrying a named code.
+
+- Source: ops.py (OPS['chem.measure'])
+- Status: offered
+- State: reads
+- Also called: chem.measure
+
+## Guidance
+
+Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops', each failed check carrying a named code. Inputs: structure (.sdf, .mol, .xyz, .extxyz, .pdb, .cif or .vasp), trajectory (.extxyz or .xyz, or .dcd with topology, its .pdb; at most 2,000 frames are read, evenly spaced), reference (a structure to compare with), result (chem.run's or a script's out/result.json; row names the row of a molecules run). Blockers: sanitize (VALENCE_INVALID; RDKit, bonds found from the geometry at charge when the file has none), posebusters.<test> (GEOMETRY_IMPLAUSIBLE; PoseBusters' mol checks: bond lengths and angles, ring and double-bond flatness, internal clash, internal energy), elements_conserved (ELEMENTS_NOT_CONSERVED, every frame), charge_conserved (CHARGE_NOT_CONSERVED), finite (DIVERGED), no_atom_clash (ATOM_CLASH: no two atoms closer than min_distance_a, default 0.5), converged (NOT_CONVERGED: the result's flags and the last optimiser frame's fmax at most fmax, default 0.05), energy_drift (ENERGY_DRIFT: NVE frames' total energy within max_drift_ev_per_atom, default 0.01), reference_rmsd (REFERENCE_RMSD_HIGH: spyrmsd's symmetry-corrected heavy-atom RMSD at most max_rmsd_a, default 2), frame_rmsd (RMSD_HIGH, given max_frame_rmsd_a: MDAnalysis' superposed RMSD of each frame to the first), and for crystals structure_match (STRUCTURE_MISMATCH, pymatgen's StructureMatcher against reference) and spacegroup (SPACEGROUP_MISMATCH, given spacegroup). Warnings: inchi_roundtrip, bonds_kept (BONDS_CHANGED between the first and last frame), energy_monotonic (ENERGY_ROSE: an optimiser step rose more than energy_rise_ev, default 0.01), temperature (TEMPERATURE_OFF: the MD mean after the first fifth within temperature_tolerance_k, default 50, of its target) and oxidation_balanced (CHARGE_UNBALANCED). A check with nothing to read is not_applicable with its reason. readings holds the formula, the closest approach, the energies, the RMSD series and the space group. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: reads. It writes only reports and metrics, never world source; a report kept in a world belongs to the version it read. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row chem.measure: writes out/metrics.json
+
+## Linked from
+
+- [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this

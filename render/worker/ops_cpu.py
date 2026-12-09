@@ -41,7 +41,7 @@ from typing import Any
 
 from ..protocol import RenderRefusal
 from . import ops_gpu, scene_rule
-from .call_inputs import guard_inputs, input_names, output_room, tool
+from .call_inputs import guard_inputs, input_names, output_room, refuse_overwrite, tool
 
 BLENDER_OUTPUT = ops_gpu.BLENDER_OUTPUT
 MAX_PREVIEW_SAMPLES = 16
@@ -153,7 +153,11 @@ def blender_render_command(call: Any) -> list[str]:
         patch = scene_rule.validate_patch(patch, compute="cpu", max_samples=RENDER_SAMPLES)
     except scene_rule.PatchError as error:
         raise _refuse(str(error)) from None
+    trace = bool(p.get("trace"))
     frames, room = patch["frame_end"] - patch["frame_start"] + 1, output_room(call)
-    if frames > room:
-        raise _refuse(f"{frames} frames do not fit the call's {room} output slots", "OUTPUT_SLOTS_EXCEEDED")
-    return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script)
+    if frames + trace > room:
+        raise _refuse(f"{frames} frames{' and the trace' if trace else ''} do not fit the call's {room} output slots",
+                      "OUTPUT_SLOTS_EXCEEDED")
+    if trace:
+        refuse_overwrite(call, "out/trace.json")
+    return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script, trace=trace)

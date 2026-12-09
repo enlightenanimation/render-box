@@ -1,0 +1,18 @@
+# motion.match
+
+Render Box operation · `op:motion.match`
+
+Picks and joins clips from the image's open motion library along a path.
+
+- Source: ops.py (OPS['motion.match'])
+- Status: offered
+- State: world_derived
+- Also called: motion.match
+
+## Guidance
+
+Picks and joins clips from the image's open motion library along a path. path is a JSON file (render.motion_path.v1): points [{at: [x, y] in metres on the ground, intent: what the figure does from there in words (walk briskly, run, sneak, wave, sit, idle), pace_mps?, hold_s? (stand there doing the intent first), go? (how it travels on, when that differs from the hold's intent), face_deg? (heading for a hold: 0 is +Y, 90 is -X, 180 is -Y, a figure's front at rest)}], fps (24, 25, 30, 48, 50, 60; default 30), blend (crossfade frames, 6 to 30, default 8), start_deg. Each stretch takes the travelling clip whose words and speed best fit its intent, entered at its frame nearest the last pose, aimed at the next point from where the figure is, re-aimed at least every 4 s; a hold takes a standing clip. Writes out/strips.json (render.motion_strips.v1: clip, in, out source frames, start timeline frame from 1, blend, heading_deg, at), out/motion.json (render.motion.v1 on the library skeleton, for measure.motion) and out/report.json (each choice's text and speed fit, how far the figure ends from each point, the worst seam's acceleration over the motion's own 95th percentile, jerk, skate, penetration, the clips' licences). Give strips.json to motion.retarget to put it on a figure. An image without the library refuses NOT_IN_IMAGE. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Linked from
+
+- [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this

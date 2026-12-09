@@ -12,8 +12,9 @@ wave2_cli_tools_install() {
   echo "== wave two, cli_tools: Godot, Xvfb, Assimp, Shaka Packager, MediaInfo, Csound, scsynth, MLT, ImageMagick"
   # light_fetch and apt_install are the recipe's own (the light set's pinned download, apt with retries).
   declare -F light_fetch apt_install >/dev/null || render_fail "wave2 cli_tools needs render_cpu.sh's light_fetch and apt_install (RENDER_LIGHT_SET=1)"
+  declare -F wave2_godot_install >/dev/null || . "$(dirname "${BASH_SOURCE[0]}")/godot.sh"
   local w=/tmp/wave2-cli jobs pkg ver exe entry lib before added keep purge
-  local godot_url godot_bytes godot_sha shaka_url shaka_bytes shaka_sha ma_arch name repo commit file bytes sha bad
+  local shaka_url shaka_bytes shaka_sha ma_arch name repo commit file bytes sha bad
   local ma_pool=https://mediaarea.net/repo/deb/ubuntu/pool/noble/main
   local mlt_url=https://github.com/mltframework/mlt/releases/download/v7.42.0/mlt-7.42.0.tar.gz
   local im_commit=dcec873ede2912a1b045a50fd54cd138ee5f3fa4
@@ -21,8 +22,6 @@ wave2_cli_tools_install() {
   rm -rf "$w" && mkdir -p "$w"
   case "$RENDER_ARCH" in
     amd64)
-      godot_url=https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
-      godot_bytes=77860424 godot_sha=cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
       shaka_url=https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-x64
       shaka_bytes=10289600 shaka_sha=7a3cf35ad146fd7810b4ededab363c8a3e6121d1b2c8391f53863126186f9ee6
       # MediaArea's own noble debs (name:bytes:sha256, from its apt index's Packages file)
@@ -30,8 +29,6 @@ wave2_cli_tools_install() {
                libm/libmediainfo/libmediainfo0v5_26.10-1_amd64.deb:3139682:457705ed9c0e4384150fce2271ed01c49fb6e4b35a27071f0f0a1c30c497560c
                m/mediainfo/mediainfo_26.10-1_amd64.deb:76966:bbd2228ef9d0288c0050954b2045dd4e5ee6382db8d3be03c2b5c4c518ac987a" ;;
     arm64)
-      godot_url=https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.arm64.zip
-      godot_bytes=77008699 godot_sha=5dd0d86405cf7e8adf79fb6377b38ba682a2846cb378ffe5364f38c01ad29b9d
       shaka_url=https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-arm64
       shaka_bytes=9741480 shaka_sha=d3a50cecc139b54435be1bbbfba5c0ea822d9e1e7edc3531f7821fba65ceebb0
       ma_arch="libz/libzen/libzen0v5_0.4.41-1_arm64.deb:104232:4cd5942ada281ab1b1c63fb97ac8fe9655175c13e38c2be3d8f83784d4a450f0
@@ -40,22 +37,8 @@ wave2_cli_tools_install() {
     *) render_fail "wave2 cli_tools has no pins for $RENDER_ARCH" ;;
   esac
 
-  # Godot 4.7.2 (the editor binary, which also runs projects and --script headless). The zip holds the one executable.
-  # Each version is read into a variable before grep: under pipefail a grep -q that stops early fails the pipe.
-  light_fetch "$godot_url" "$w/godot.zip" "$godot_bytes" "$godot_sha"
-  rm -rf /opt/tools/godot && mkdir -p /opt/tools/godot
-  python3 -I -m zipfile -e "$w/godot.zip" /opt/tools/godot
-  exe="/opt/tools/godot/$(basename "${godot_url%.zip}")"
-  [ -f "$exe" ] || render_fail "the Godot zip holds no $(basename "$exe")"
-  chmod 755 "$exe" && ln -sfn "$exe" /opt/tools/bin/godot
-  ver="$(/opt/tools/bin/godot --headless --version 2>&1 | tail -n 1)"
-  grep -q '^4\.7\.2\.stable' <<<"$ver" || render_fail "godot reports $ver"
-  # Godot's COPYRIGHT.txt (every third-party component compiled in) is fetched at the tag by its size and sha256, not
-  # committed: it carries contributors' email addresses, which the public export refuses.
-  light_fetch https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/COPYRIGHT.txt /opt/tools/godot/COPYRIGHT.txt \
-    100108 cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d
-  chmod 644 /opt/tools/godot/COPYRIGHT.txt
-  render_record_binary godot 4.7.2-stable MIT "$godot_url" /opt/tools/bin/godot
+  # Godot 4.7.2: its own group's install (open/wave2/godot.sh), which the hosted image takes alone.
+  wave2_godot_install
 
   # Godot's Movie Maker draws only with a display: Xvfb (xvfb-run) and the two X libraries Godot's X11 backend loads.
   # xvfb is in noble-updates (a floor); the others are noble's release pocket (exact).

@@ -1,0 +1,2655 @@
+{
+ "about": "A reader's verdict on every alternative_to edge (10 Dec 2026, five reader agents judging both ends' summaries, a source where unclear): same_job names the job both do; different_job and unclear edges were removed from graph-records.jsonl. build_graph.py keeps an alternative_to edge only with a same_job verdict here. Add a verdict when adding an edge.",
+ "edges": {
+  "format:abc alternative_to op:music.midi": {
+   "job": "writing a symbolic music score",
+   "note": "Both are model-written symbolic scores without audio; ABC is an alternative notation to MIDI.",
+   "verdict": "same_job"
+  },
+  "format:drawio alternative_to op:mermaid.render": {
+   "job": null,
+   "note": "A file format for hand-placed diagrams is not a renderer of Mermaid text.",
+   "verdict": "different_job"
+  },
+  "format:spx alternative_to format:gaussian-ply": {
+   "job": "store and stream Gaussian splats",
+   "note": "Both are files for Gaussian splat scenes; SPX is a smaller streamable encoding.",
+   "verdict": "same_job"
+  },
+  "format:tiled-json alternative_to format:tmx": {
+   "job": "tile map file format",
+   "note": "Same Tiled map model in JSON vs XML.",
+   "verdict": "same_job"
+  },
+  "method:anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit alternative_to method:plan-animated-inserts-from-a-word-timed-transcript": {
+   "job": null,
+   "note": "One authors a live anchored timeline, the other only plans scenes from a transcript.",
+   "verdict": "different_job"
+  },
+  "method:animate-a-pixel-attack-between-two-painted-key-poses alternative_to method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master": {
+   "job": "animating a sprite character's action",
+   "note": "Both produce a sprite action animation, from painted key poses vs an image-to-video clip.",
+   "verdict": "same_job"
+  },
+  "method:apply-disney-principles-to-procedural-motion-from-event-poses alternative_to method:block-body-animation-from-beats-with-support-and-reading-criteria": {
+   "job": "planning readable animation from key poses",
+   "note": "Both block key poses then refine motion with explicit reading criteria.",
+   "verdict": "same_job"
+  },
+  "method:apply-motion-craft-rules-to-generated-remotion-compositions alternative_to method:drive-remotion-animation-from-the-current-frame": {
+   "job": null,
+   "note": "Craft style rules layered on top of the frame-driven mechanics, not a replacement for them.",
+   "verdict": "different_job"
+  },
+  "method:attack-a-proposal-with-independent-seats-then-distill alternative_to method:draft-with-full-context-then-review-with-fresh-subagents": {
+   "job": "independent review of a drafted plan",
+   "note": "Both get unanchored reviewers to attack a draft; one uses several angled seats.",
+   "verdict": "same_job"
+  },
+  "method:audit-long-command-and-long-session-handling alternative_to method:file-backed-session-state-for-agent-context": {
+   "job": null,
+   "note": "An audit checklist versus one state-keeping pattern.",
+   "verdict": "different_job"
+  },
+  "method:audit-per-request-context-tax-and-tool-budget alternative_to method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching": {
+   "job": null,
+   "note": "One audits all injected context; the other only orders prompt layers for caching.",
+   "verdict": "different_job"
+  },
+  "method:author-a-floor-plan-file-from-a-description-for-a-web-editor alternative_to method:trace-a-scanned-floor-plan-at-calibrated-scale": {
+   "job": null,
+   "note": "One writes a plan from a description, the other needs a scanned plan to trace; inputs and jobs differ.",
+   "verdict": "different_job"
+  },
+  "method:author-a-machine-cutaway-as-a-validated-parts-motion-spec alternative_to method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop": {
+   "job": "build a coded 3D machine cutaway",
+   "note": "Both produce a coded 3D cutaway that explains a machine, by spec versus by reference picture.",
+   "verdict": "same_job"
+  },
+  "method:author-a-multi-agent-workflow-script-with-fresh-eyes-and-command-gates alternative_to method:loop-fresh-agents-until-a-round-reports-the-goal-met": {
+   "job": "running a large agent job to completion",
+   "note": "Compiled workflow topology vs repeated fresh-agent rounds for the same long job.",
+   "verdict": "same_job"
+  },
+  "method:author-a-slide-deck-as-one-svg-per-slide-in-a-canvas-bundle alternative_to method:hand-write-svg-slides-then-convert-to-native-pptx": {
+   "job": "author a slide deck as SVG slides",
+   "note": "Both build a whole deck from SVG slides; output format differs.",
+   "verdict": "same_job"
+  },
+  "method:author-exact-vector-art-in-a-headless-nurbs-dsl alternative_to op:svg.render": {
+   "job": null,
+   "note": "One authors vector art; the other rasterises an existing SVG.",
+   "verdict": "different_job"
+  },
+  "method:author-office-documents-through-a-routed-skill-and-render-pages-to-check alternative_to method:hand-write-svg-slides-then-convert-to-native-pptx": {
+   "job": "authoring an editable PPTX deck",
+   "note": "Both produce native PowerPoint files from agent-written code and check renders.",
+   "verdict": "same_job"
+  },
+  "method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas alternative_to method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts": {
+   "job": "author game pixel art as text compiled by scripts",
+   "note": "Both have the model write sprites as text that tools compile and check.",
+   "verdict": "same_job"
+  },
+  "method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets alternative_to method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background": {
+   "job": "making pixel-art VFX sprite sheets",
+   "note": "Procedural JSON spec vs generated frames, both yield effect sprite sheets.",
+   "verdict": "same_job"
+  },
+  "method:author-procedural-materials-as-typed-image-graphs-with-baked-previews alternative_to tool:blender": {
+   "job": null,
+   "note": "A material-authoring method and a whole 3D suite are not alternatives.",
+   "verdict": "different_job"
+  },
+  "method:benchmark-a-skill-package-with-paired-blind-agent-runs alternative_to verifier:skill-with-without-lift": {
+   "job": "measuring whether a skill package improves agent output",
+   "note": "Both run fresh agents with and without/versions of a package on fixed tasks and score them.",
+   "verdict": "same_job"
+  },
+  "method:block-body-animation-from-beats-with-support-and-reading-criteria alternative_to skill:render-studio-animation": {
+   "job": "animating rigged character bodies in passes",
+   "note": "Both block, break down and spline body animation with checks.",
+   "verdict": "same_job"
+  },
+  "method:block-shots-in-headless-blender-greybox-before-paying-for-generation alternative_to skill:render-studio-previs": {
+   "job": "block shots in headless Blender greybox before costly generation",
+   "note": "Both block and prove a shot in grey clay in headless Blender first.",
+   "verdict": "same_job"
+  },
+  "method:bound-a-storyboard-prompt-by-the-assets-you-can-build alternative_to skill:render-studio-storyboard": {
+   "job": "drawing a film storyboard",
+   "note": "Both produce shot boards for a film before animatic.",
+   "verdict": "same_job"
+  },
+  "method:build-a-cursor-following-head-from-a-pose-grid alternative_to method:dress-a-fixed-base-body-for-a-sprite-set": {
+   "job": null,
+   "note": "Interactive head rig versus a character sprite set.",
+   "verdict": "different_job"
+  },
+  "method:build-a-documentary-from-traced-facts-and-public-domain-pictures alternative_to method:one-camera-over-one-board-word-timed-film": {
+   "job": "making a narrated documentary film from photos, maps and figures",
+   "note": "Both time pictures and maps to narration; one per-beat, one on a single board.",
+   "verdict": "same_job"
+  },
+  "method:build-a-house-from-a-plan-checked-by-overlay-on-the-drawing alternative_to method:trace-a-scanned-floor-plan-at-calibrated-scale": {
+   "job": null,
+   "note": "A whole plan-to-Blender-house pipeline versus one tracing step.",
+   "verdict": "different_job"
+  },
+  "method:build-a-playable-game-from-visual-references-with-evidence alternative_to method:one-shot-browser-game-from-a-brief": {
+   "job": "build a playable game prototype",
+   "note": "Both build a playable game; inputs differ (references versus a brief).",
+   "verdict": "same_job"
+  },
+  "method:build-a-reference-atlas-from-id-labelled-contact-sheet-prompts alternative_to method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image": {
+   "job": null,
+   "note": "A catalogue atlas of distinct entries vs shot-type variants of one scene.",
+   "verdict": "different_job"
+  },
+  "method:build-a-sourced-interactive-biology-figure alternative_to method:build-a-sourced-visual-explainer-with-proposal-and-independent-review": {
+   "job": "build a sourced interactive explainer figure",
+   "note": "Biology-specific version of the same sourced explainer job.",
+   "verdict": "same_job"
+  },
+  "method:build-a-specified-scene-ground-first-then-place-objects alternative_to method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each": {
+   "job": null,
+   "note": "One picks a scene-building route; the other reconstructs a scene from a reference image.",
+   "verdict": "different_job"
+  },
+  "method:build-an-autorater-from-trajectory-grounded-criteria alternative_to method:validate-a-judge-metric-against-labelled-examples": {
+   "job": null,
+   "note": "Building an autorater includes validating it against labels; whole versus step.",
+   "verdict": "different_job"
+  },
+  "method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents alternative_to method:paint-an-isometric-city-map-from-registered-source-windows-by-context-infill": {
+   "job": "make an isometric map of a real city",
+   "note": "Both produce an isometric city map checked against real sources.",
+   "verdict": "same_job"
+  },
+  "method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view alternative_to method:serve-an-interactive-ui-view-from-an-mcp-tool": {
+   "job": null,
+   "note": "A full build-and-verify procedure vs the one serving primitive it uses.",
+   "verdict": "different_job"
+  },
+  "method:build-bpy-scenes-headless-and-export-gltf-before-rendering alternative_to skill:render-box-blender": {
+   "job": "render a scripted Blender scene to stills/animation",
+   "note": "Both turn a Blender Python scene into rendered images headless.",
+   "verdict": "same_job"
+  },
+  "method:check-a-score-gap-is-comparable-and-beyond-noise-before-explaining-it alternative_to method:match-reference-preprocessing-before-comparing-model-quality": {
+   "job": null,
+   "note": "One validates eval score gaps generally; the other is a narrow preprocessing check for ported models.",
+   "verdict": "different_job"
+  },
+  "method:choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render alternative_to skill:render-studio-shots": {
+   "job": null,
+   "note": "A route-choice guide versus the procedure that makes each shot.",
+   "verdict": "different_job"
+  },
+  "method:choose-physics-engine-solver-integration-and-learning-framework-separately alternative_to tool:mujoco": {
+   "job": null,
+   "note": "A decision method for choosing engines is not an engine.",
+   "verdict": "different_job"
+  },
+  "method:clay-previs-to-photoreal-video-prompt alternative_to method:choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render": {
+   "job": null,
+   "note": "Choosing a route vs writing the prompt for one chosen route.",
+   "verdict": "different_job"
+  },
+  "method:clay-previs-to-photoreal-video-prompt alternative_to skill:render-studio-anchors": {
+   "job": null,
+   "note": "Anchors make key frames; the other writes the video-generation prompt.",
+   "verdict": "different_job"
+  },
+  "method:clean-a-plate-with-ltx-video-inpainting-in-comfyui alternative_to op:image.inpaint": {
+   "job": null,
+   "note": "Temporal video plate cleanup vs single-still inpainting.",
+   "verdict": "different_job"
+  },
+  "method:clean-room-skill-validation-run alternative_to verifier:skill-with-and-without-ablation": {
+   "job": null,
+   "note": "A friction report from one clean-room run versus a lift measurement against a no-skill baseline.",
+   "verdict": "different_job"
+  },
+  "method:clone-a-reference-clip-style-into-a-validated-render-template alternative_to method:reverse-prompt-a-reference-video-into-a-recreation-prompt": {
+   "job": "recreate a reference clip's style",
+   "note": "Both reverse a reference clip into something that recreates it: a code template versus a generation prompt.",
+   "verdict": "same_job"
+  },
+  "method:code-drawn-music-video-timed-to-lyrics-and-beats alternative_to skill:render-box-timefunc": {
+   "job": null,
+   "note": "A whole music-video pipeline vs the general time-function animation skill it builds on.",
+   "verdict": "different_job"
+  },
+  "method:compare-agent-harnesses-in-clean-room-workspaces alternative_to method:score-reconstruction-models-under-one-fixed-render-protocol": {
+   "job": null,
+   "note": "Comparing agent harnesses versus scoring 3D reconstruction models.",
+   "verdict": "different_job"
+  },
+  "method:compile-multimodal-references-into-one-seedance-prompt alternative_to method:write-seedance-2-prompts-with-at-reference-roles": {
+   "job": "writing a multimodal Seedance prompt that binds references to roles",
+   "note": "Both turn references into one Seedance prompt with named roles.",
+   "verdict": "same_job"
+  },
+  "method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels alternative_to method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas": {
+   "job": "LLM-authored pixel-art sprites",
+   "note": "Both have the model write text that compiles to pixel sprites instead of drawing pixels.",
+   "verdict": "same_job"
+  },
+  "method:compile-sprite-animation-prompts-and-qa-from-one-versioned-motion-recipe alternative_to method:write-a-sprite-master-still-prompt-in-fixed-clause-order": {
+   "job": null,
+   "note": "Motion animation recipe with QA versus a prompt for one still master frame.",
+   "verdict": "different_job"
+  },
+  "method:compile-text-to-motion-through-a-schema-bound-motion-score alternative_to op:motion.retarget": {
+   "job": null,
+   "note": "Generating new motion from text vs moving existing motion onto a figure.",
+   "verdict": "different_job"
+  },
+  "method:compile-video-prompts-from-semantic-json-through-a-fail-closed-validator alternative_to method:compile-multimodal-references-into-one-seedance-prompt": {
+   "job": "write a provider-ready video prompt",
+   "note": "Both compile inputs into a video model's prompt.",
+   "verdict": "same_job"
+  },
+  "method:complete-a-sprite-direction-by-masked-side-panel-inpainting alternative_to method:dress-a-fixed-base-body-for-a-sprite-set": {
+   "job": null,
+   "note": "Drawing a new facing direction vs dressing a shared base body.",
+   "verdict": "different_job"
+  },
+  "method:compose-a-diffusion-pipeline-from-single-verb-stages alternative_to tool:diffusers": {
+   "job": null,
+   "note": "An architecture pattern for a runtime versus a library that runs models.",
+   "verdict": "different_job"
+  },
+  "method:compose-music-as-an-editable-session-file-with-stem-delivery alternative_to op:music.midi": {
+   "job": null,
+   "note": "Whole compose-render-stem workflow versus one MIDI-compile step.",
+   "verdict": "different_job"
+  },
+  "method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent alternative_to method:keep-agent-session-memory-on-disk-for-resumption": {
+   "job": "agent session memory for resumption",
+   "note": "Both keep session state so a later agent can resume.",
+   "verdict": "same_job"
+  },
+  "method:consolidate-agent-memory-in-a-scheduled-dream-pass alternative_to method:file-backed-session-state-for-agent-context": {
+   "job": null,
+   "note": "Periodic long-term memory consolidation versus live session state.",
+   "verdict": "different_job"
+  },
+  "method:consolidate-agent-memory-with-line-numbered-evidence-cited-edits alternative_to method:keep-agent-session-memory-on-disk-for-resumption": {
+   "job": null,
+   "note": "Curating durable memory facts vs a per-session resume log.",
+   "verdict": "different_job"
+  },
+  "method:coordinate-many-agents-on-one-kernel-through-claimed-reported-failures alternative_to method:self-contained-agent-work-order-with-step-zero-remeasure": {
+   "job": null,
+   "note": "Standing coordination rules for many agents versus one work order.",
+   "verdict": "different_job"
+  },
+  "method:coordinate-read-only-workers-with-one-pinned-writer alternative_to method:coordinate-role-specialist-agents-through-one-owner-with-a-handoff-contract": {
+   "job": "coordinate a small agent team under one owner",
+   "note": "Both run multi-agent work with a single owning coordinator.",
+   "verdict": "same_job"
+  },
+  "method:critic-agent-that-judges-against-owner-standards-but-never-authorises alternative_to method:draft-with-full-context-then-review-with-fresh-subagents": {
+   "job": null,
+   "note": "Both are separate reviewers, but a standing standards critic gating changes vs fresh-context plan review may not substitute.",
+   "verdict": "unclear"
+  },
+  "method:critique-a-ui-with-isolated-design-review-and-detector-passes alternative_to verifier:weighted-design-jury-panel": {
+   "job": "critique a generated UI design",
+   "note": "Both are multi-view design critiques of a UI.",
+   "verdict": "same_job"
+  },
+  "method:cycle-generated-variants-of-a-selected-element-in-the-live-page alternative_to method:build-genuinely-different-ui-variants-behind-a-picker": {
+   "job": "generating UI variants for the user to flip through and pick",
+   "note": "Both show several variants live and promote the chosen one.",
+   "verdict": "same_job"
+  },
+  "method:decide-whether-work-goes-to-a-subagent-by-context-need alternative_to method:split-orchestrator-routing-from-worker-implementation": {
+   "job": null,
+   "note": "A go/no-go test for splitting versus a role split for a team.",
+   "verdict": "different_job"
+  },
+  "method:derive-a-personal-skill-from-the-users-own-history alternative_to method:extract-and-consolidate-durable-agent-memories": {
+   "job": "turn past sessions into durable guidance for later agents",
+   "note": "A skill file and a memory bank both persist learned preferences from history.",
+   "verdict": "same_job"
+  },
+  "method:describe-a-visual-identity-to-agents-as-design-md alternative_to method:crosswalk-extracted-tokens-onto-a-design-system": {
+   "job": null,
+   "note": "Authoring a design-system file vs mapping extracted tokens onto an existing system.",
+   "verdict": "different_job"
+  },
+  "method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery alternative_to method:drive-godot-through-mcp-with-typed-tools": {
+   "job": null,
+   "note": "Designing an engine toolset versus using one.",
+   "verdict": "different_job"
+  },
+  "method:deterministic-prompt-injection-defense-by-information-flow-labels alternative_to verifier:prompt-injection-attack-defense-matrix": {
+   "job": null,
+   "note": "A defense design vs an attack test matrix.",
+   "verdict": "different_job"
+  },
+  "method:digest-a-long-history-serially-with-carry-forward-blocks alternative_to method:write-a-structured-handoff-before-resetting-agent-context": {
+   "job": null,
+   "note": "Summarising a dated corpus into chapters versus handing one session to a fresh context.",
+   "verdict": "different_job"
+  },
+  "method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math alternative_to method:specify-a-camera-move-by-start-path-stop-and-invariants": {
+   "job": null,
+   "note": "Blender lens and rig craft versus a four-part instruction format for a move.",
+   "verdict": "different_job"
+  },
+  "method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid alternative_to method:build-browser-motion-graphics-that-move-like-video-not-slides": {
+   "job": "HTML motion-graphics promo film",
+   "note": "Both write a promo film as one HTML page and export video.",
+   "verdict": "same_job"
+  },
+  "method:direct-a-ten-second-code-motion-film-from-a-style-signature-prompt alternative_to method:pick-an-animation-style-from-an-indexed-prompt-library": {
+   "job": "make a styled code motion animation",
+   "note": "Both direct an agent to build a styled code animation.",
+   "verdict": "same_job"
+  },
+  "method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp alternative_to method:direct-a-threejs-game-build-through-routed-specialist-skills": {
+   "job": null,
+   "note": "Same routing pattern but different deliverables: Blender assets vs a Three.js game.",
+   "verdict": "different_job"
+  },
+  "method:direct-shots-with-explicit-camera-instructions-not-adjectives alternative_to method:rewrite-short-video-prompts-general-to-specific-with-standard-camera-terms": {
+   "job": "writing camera-specific video prompts",
+   "note": "Both turn vague prompts into explicit camera direction.",
+   "verdict": "same_job"
+  },
+  "method:director-review-rounds-on-contact-sheets-then-on-the-exported-video alternative_to method:review-renders-as-contact-sheets-at-timeline-beats": {
+   "job": "review a rendered video on contact sheets",
+   "note": "Both review renders as beat contact sheets and loop fixes.",
+   "verdict": "same_job"
+  },
+  "method:distill-a-generation-prompt-library-from-logged-calls alternative_to method:quote-and-plan-generated-assets-before-spending": {
+   "job": null,
+   "note": "Learning prompt templates from logs vs planning and pricing assets before spending.",
+   "verdict": "different_job"
+  },
+  "method:dogfood-an-editor-by-finishing-a-real-video-each-loop alternative_to method:exploratory-dogfood-qa-with-evidence": {
+   "job": "dogfood a product to find issues",
+   "note": "Both explore a product and record issues with evidence.",
+   "verdict": "same_job"
+  },
+  "method:draft-render-look-refine-a-code-drawn-pixel-effect alternative_to method:grade-agent-built-vfx-from-filmstrips": {
+   "job": "building a code-drawn visual effect with a rendered-frame review loop",
+   "note": "Both write effects as code, render frames and refine by review.",
+   "verdict": "same_job"
+  },
+  "method:draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-layer alternative_to method:draft-render-look-refine-a-code-drawn-pixel-effect": {
+   "job": "code-drawn pixel-art effects",
+   "note": "Both draw a pixel VFX as code with colour and additive light layers and check renders.",
+   "verdict": "same_job"
+  },
+  "method:draw-a-scroll-story-as-a-pure-function-of-scroll-position alternative_to method:write-seekable-animation-as-a-pure-function-of-time": {
+   "job": null,
+   "note": "Interactive scroll-driven page versus time-driven seekable animation.",
+   "verdict": "different_job"
+  },
+  "method:draw-bead-pattern-pixel-art-through-palette-locked-batched-ops alternative_to method:design-with-an-image-model-then-interpret-into-pixels": {
+   "job": "making pixel art",
+   "note": "Direct palette-locked drawing vs image model then pixel interpretation.",
+   "verdict": "same_job"
+  },
+  "method:draw-excalidraw-diagrams-from-a-bound-scene-script alternative_to op:mermaid.render": {
+   "job": "diagram from text",
+   "note": "Both turn text into a rendered diagram.",
+   "verdict": "same_job"
+  },
+  "method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts alternative_to method:write-a-sprite-master-still-prompt-in-fixed-clause-order": {
+   "job": "producing game character art",
+   "note": "Code-drawn specs vs an image-model prompt recipe; both yield the character art.",
+   "verdict": "same_job"
+  },
+  "method:draw-seeded-svg-art-from-named-random-streams alternative_to skill:render-box-procedural": {
+   "job": null,
+   "note": "Generative SVG artwork versus cross-renderer procedural scene elements.",
+   "verdict": "different_job"
+  },
+  "method:drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render alternative_to method:drive-an-engine-editor-by-scripted-input-and-screenshots": {
+   "job": null,
+   "note": "Authoring a 3D scene versus testing an engine editor.",
+   "verdict": "different_job"
+  },
+  "method:drive-a-browser-by-writing-python-in-a-persistent-repl-over-cdp alternative_to tool:playwright": {
+   "job": "browser automation",
+   "note": "Raw CDP Python REPL can drive a browser instead of Playwright.",
+   "verdict": "same_job"
+  },
+  "method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks alternative_to op:cad.build": {
+   "job": "build a CAD part",
+   "note": "Both produce CAD parts in millimetres.",
+   "verdict": "same_job"
+  },
+  "method:drive-remotion-animation-from-the-current-frame alternative_to skill:render-box-timefunc": {
+   "job": "code-driven animation rendered frame by frame from time",
+   "note": "Remotion frame-driven values vs a HyperFrames render-at-time function.",
+   "verdict": "same_job"
+  },
+  "method:edit-a-live-blender-scene-through-mcp-in-small-verified-steps alternative_to method:drive-godot-through-mcp-with-typed-tools": {
+   "job": null,
+   "note": "Editing a Blender scene versus building a Godot game; different engines and outputs.",
+   "verdict": "different_job"
+  },
+  "method:edit-video-by-patching-a-project-file-with-live-preview alternative_to method:hand-off-a-code-made-cut-as-an-editable-nle-draft": {
+   "job": null,
+   "note": "Agent live editing of a timeline versus handing a code cut to a human editor.",
+   "verdict": "different_job"
+  },
+  "method:evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates alternative_to verifier:kernelbench-correctness": {
+   "job": null,
+   "note": "A whole evaluation procedure vs a single correctness-and-speed verifier.",
+   "verdict": "different_job"
+  },
+  "method:evolutionary-prompt-search-with-an-inferred-output-style alternative_to method:hierarchical-reflective-prompt-optimization": {
+   "job": "optimise a prompt against an eval",
+   "note": "Both search for a better-scoring prompt.",
+   "verdict": "same_job"
+  },
+  "method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools alternative_to method:drive-godot-through-mcp-with-typed-tools": {
+   "job": null,
+   "note": "Designing an MCP tool surface vs an agent using a Godot MCP.",
+   "verdict": "different_job"
+  },
+  "method:fan-out-bounded-reviewers-and-reconcile-structured-findings alternative_to method:draft-with-full-context-then-review-with-fresh-subagents": {
+   "job": null,
+   "note": "Reviewing code by scope versus reviewing a plan with fresh eyes.",
+   "verdict": "different_job"
+  },
+  "method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render alternative_to skill:render-studio-lighting": {
+   "job": null,
+   "note": "An unlit model-input pass versus a deliberate lighting stage.",
+   "verdict": "different_job"
+  },
+  "method:fit-3d-geometry-by-differentiable-rendering-against-target-views alternative_to method:debug-differentiable-simulation-gradients-by-finite-differences-first": {
+   "job": null,
+   "note": "Fitting geometry vs debugging simulation gradients.",
+   "verdict": "different_job"
+  },
+  "method:five-lens-read-only-soundtrack-critics-with-one-fixer alternative_to method:fan-out-bounded-reviewers-and-reconcile-structured-findings": {
+   "job": null,
+   "note": "Soundtrack critics versus code/security review.",
+   "verdict": "different_job"
+  },
+  "method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference alternative_to op:video.interpolate": {
+   "job": null,
+   "note": "A port parity gate vs a frame interpolation op.",
+   "verdict": "different_job"
+  },
+  "method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image alternative_to skill:render-studio-storyboard": {
+   "job": "drawing storyboard frames before video",
+   "note": "Both make shot-type stills from approved look references to pick keyframes.",
+   "verdict": "same_job"
+  },
+  "method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets alternative_to method:lock-a-turnaround-sheet-before-generating-3d": {
+   "job": "lock a consistent turnaround reference before 3D or video",
+   "note": "Both generate a turnaround first so later views keep one design.",
+   "verdict": "same_job"
+  },
+  "method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review alternative_to method:plan-a-manim-explainer-by-narrative-and-opacity-layers": {
+   "job": null,
+   "note": "A full generate-render-repair pipeline vs planning principles for one stage.",
+   "verdict": "different_job"
+  },
+  "method:generate-an-icon-set-from-one-approved-style-reference-image alternative_to method:prepend-a-style-anchor-and-fill-per-slot-image-prompts": {
+   "job": "generate a style-consistent image set",
+   "note": "Both hold one style across a set of generated images.",
+   "verdict": "same_job"
+  },
+  "method:generate-and-convert-voxel-models-headless-with-vengi-lua alternative_to tool:blender": {
+   "job": null,
+   "note": "A narrow headless voxel tool vs a full 3D suite.",
+   "verdict": "different_job"
+  },
+  "method:generate-engine-code-from-a-task-packet-then-repair-from-structured-failures alternative_to method:check-build-runtime-and-visuals-after-every-game-edit": {
+   "job": "agent game-code edits gated by build and runtime checks",
+   "note": "Both loop agent code changes against build/test failures and repair.",
+   "verdict": "same_job"
+  },
+  "method:generate-game-music-from-a-typed-score-or-composition-definition alternative_to op:music.render": {
+   "job": "render a symbolic score to music audio",
+   "note": "Both turn a written score definition into audio, from different source formats.",
+   "verdict": "same_job"
+  },
+  "method:generate-proofs-and-keep-only-checker-accepted-candidates alternative_to verifier:lean-proof-check": {
+   "job": null,
+   "note": "A proof generator pipeline vs a proof checker.",
+   "verdict": "different_job"
+  },
+  "method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still alternative_to method:compile-a-multi-view-character-sheet-prompt-from-a-view-state": {
+   "job": null,
+   "note": "A whole reference-anchor set versus a single character-turnaround prompt compiler.",
+   "verdict": "different_job"
+  },
+  "method:generate-then-review-a-sprite-sheet-against-a-grid-checklist alternative_to verifier:sprite-sheet-scale-and-baseline-qc": {
+   "job": null,
+   "note": "A generates and reviews sheets; B only measures and gates a sheet.",
+   "verdict": "different_job"
+  },
+  "method:generate-ui-concepts-and-cutout-assets-before-frontend-code alternative_to method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor": {
+   "job": "designing and building a frontend from a brief",
+   "note": "Both settle visual direction then implement against quality gates.",
+   "verdict": "same_job"
+  },
+  "method:grade-footage-with-code-baked-into-a-cube-lut alternative_to op:video.grade_match": {
+   "job": "colour-grade footage as a LUT",
+   "note": "Both grade footage and return a LUT; hand-written maths versus learned match.",
+   "verdict": "same_job"
+  },
+  "method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time alternative_to method:write-parametric-openscad-with-customizer-ranges": {
+   "job": "generating parametric OpenSCAD models",
+   "note": "Both produce parametric OpenSCAD from a prompt.",
+   "verdict": "same_job"
+  },
+  "method:harden-a-ui-against-extreme-content-errors-and-locales alternative_to method:stress-a-ui-with-worst-case-data-behind-a-toggle": {
+   "job": "stress-test a UI with extreme content",
+   "note": "Both test a UI with worst-case data and fix breaks.",
+   "verdict": "same_job"
+  },
+  "method:hierarchical-reflective-prompt-optimization alternative_to method:optimize-an-agent-system-prompt-against-an-eval-set": {
+   "job": "improving a prompt from eval failures",
+   "note": "Both rewrite a prompt in a loop scored on eval tasks.",
+   "verdict": "same_job"
+  },
+  "method:improve-an-mcp-tool-surface-from-agent-run-flaws-with-held-out-task-families alternative_to method:optimize-tool-descriptions-against-a-tool-use-eval": {
+   "job": "improving an agent's tool surface against an eval",
+   "note": "Both change tool descriptions and score on tasks needing the tools.",
+   "verdict": "same_job"
+  },
+  "method:issue-an-independent-review-sheet-with-severity-evidence-and-owner alternative_to method:fan-out-bounded-reviewers-and-reconcile-structured-findings": {
+   "job": null,
+   "note": "A per-issue review sheet format versus a fan-out code-review process.",
+   "verdict": "different_job"
+  },
+  "method:keep-a-skills-stated-facts-true-with-tests-run-after-each-upgrade alternative_to method:measure-skill-text-against-need-and-no-need-scenarios": {
+   "job": null,
+   "note": "Testing a skill's factual claims vs tuning when agents trigger it.",
+   "verdict": "different_job"
+  },
+  "method:keep-agent-session-memory-on-disk-for-resumption alternative_to method:advance-a-task-list-only-on-independent-verification": {
+   "job": null,
+   "note": "Resumable session memory versus verified task advancement.",
+   "verdict": "different_job"
+  },
+  "method:keep-gameplay-state-apart-from-per-frame-scene-easing alternative_to tool:unreal-engine": {
+   "job": null,
+   "note": "A state/scene separation pattern vs a whole engine.",
+   "verdict": "different_job"
+  },
+  "method:keep-measured-requirements-apart-from-the-parametric-model alternative_to op:cad.build": {
+   "job": null,
+   "note": "A requirements-keeping discipline versus a CAD kernel operation.",
+   "verdict": "different_job"
+  },
+  "method:launch-into-the-touched-scene-capture-and-read-the-screenshot alternative_to method:check-build-runtime-and-visuals-after-every-game-edit": {
+   "job": "verify a visible game change by screenshot",
+   "note": "Both run the game and check a screenshot before accepting a change.",
+   "verdict": "same_job"
+  },
+  "method:lora-finetune-trellis2-geometry-on-your-own-meshes alternative_to method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui": {
+   "job": null,
+   "note": "Fine-tuning the model vs running its base image-to-mesh pipeline.",
+   "verdict": "different_job"
+  },
+  "method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection alternative_to method:clay-previs-to-photoreal-video-prompt": {
+   "job": "make a grey previs photoreal",
+   "note": "Both turn a grey blockout into a photoreal look, by textures or by video.",
+   "verdict": "same_job"
+  },
+  "method:make-a-short-film-by-looking-at-each-step alternative_to method:build-a-product-short-as-fixes-to-a-crude-first-try": {
+   "job": null,
+   "note": "A general look-as-you-go working method vs a product-video narrative structure.",
+   "verdict": "different_job"
+  },
+  "method:make-a-style-film-around-the-materials-own-motion alternative_to method:teach-a-design-style-through-its-own-motion": {
+   "job": "a design-style film that moves the way the style moves",
+   "note": "Same idea; A adds staged review.",
+   "verdict": "same_job"
+  },
+  "method:make-a-word-timed-explainer-video-from-script-and-scene-code alternative_to method:html-explainer-video": {
+   "job": "make a voice-timed code-drawn explainer video",
+   "note": "Both draw scenes timed to the voice's word timestamps and render to video.",
+   "verdict": "same_job"
+  },
+  "method:make-an-educational-film-in-a-named-template-checked-against-golden-stills alternative_to method:render-a-film-as-a-deterministic-page-function-of-time": {
+   "job": null,
+   "note": "A templated explainer production method vs the render architecture beneath it.",
+   "verdict": "different_job"
+  },
+  "method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette alternative_to method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas": {
+   "job": "author pixel sprites from text sources",
+   "note": "Both compile text descriptions into palette sprites.",
+   "verdict": "same_job"
+  },
+  "method:measure-first-try-tool-use-with-a-blind-agent alternative_to verifier:skill-trigger-evals": {
+   "job": null,
+   "note": "Tests argument guessing after routing vs whether the skill is chosen.",
+   "verdict": "different_job"
+  },
+  "method:measure-skill-text-against-need-and-no-need-scenarios alternative_to method:optimize-an-agent-system-prompt-against-an-eval-set": {
+   "job": null,
+   "note": "Tuning a skill's trigger description versus optimising a system prompt's behaviour.",
+   "verdict": "different_job"
+  },
+  "method:measured-sound-pass-for-a-motion-graphics-video alternative_to method:score-a-picture-edit-with-device-consistent-sfx": {
+   "job": "add sound effects to a picture edit without hearing",
+   "note": "Both place SFX against visible events and check the mix by measurement.",
+   "verdict": "same_job"
+  },
+  "method:microbenchmark-a-gpu-kernel-correctness-first-with-isolated-timing alternative_to method:hill-climb-kernels-behind-a-parity-gate": {
+   "job": null,
+   "note": "Measuring one kernel vs an optimisation loop.",
+   "verdict": "different_job"
+  },
+  "method:model-cad-parts-numbers-first-in-few-batches-checked-against-own-values alternative_to method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification": {
+   "job": "agent builds a CAD part",
+   "note": "Both are agent CAD-building procedures with checks.",
+   "verdict": "same_job"
+  },
+  "method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification alternative_to method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks": {
+   "job": "an agent building CAD parts through MCP with per-step checks",
+   "note": "Desktop parametric vs browser CAD, same job.",
+   "verdict": "same_job"
+  },
+  "method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec alternative_to method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages": {
+   "job": "making pixel-art character sprites",
+   "note": "Both produce pixel character sprites, by 3D SDF render or staged index painting.",
+   "verdict": "same_job"
+  },
+  "method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-acceptance alternative_to skill:render-box-read-text": {
+   "job": "read text from scans and images",
+   "note": "Both OCR images and PDFs with checks on the reading.",
+   "verdict": "same_job"
+  },
+  "method:one-shot-autonomous-build-with-headless-self-check alternative_to verifier:single-file-threejs-benchmark-prompts": {
+   "job": null,
+   "note": "A build method vs a benchmark prompt set.",
+   "verdict": "different_job"
+  },
+  "method:one-take-explainer-with-a-hero-element-through-workflow-stations alternative_to method:write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line": {
+   "job": null,
+   "note": "A code-rendered product workflow explainer versus prompting a generated long shot.",
+   "verdict": "different_job"
+  },
+  "method:orchestrate-subagents-with-a-deterministic-workflow-script alternative_to method:run-a-dag-of-agent-nodes-with-a-separate-verify-node": {
+   "job": "orchestrating multi-agent work with verification",
+   "note": "Scripted stages vs a validated node graph, both with verify steps.",
+   "verdict": "same_job"
+  },
+  "method:order-greybox-v2v-prompt-sections-with-falsifiable-lines alternative_to method:clay-previs-to-photoreal-video-prompt": {
+   "job": "writing a clay/greybox-bound V2V prompt",
+   "note": "Both make the greybox own layout and timing while text supplies appearance.",
+   "verdict": "same_job"
+  },
+  "method:path-scope-agent-rules-to-the-files-they-govern alternative_to method:place-agent-guidance-as-rule-skill-agent-or-mcp": {
+   "job": null,
+   "note": "One rule-scoping technique versus deciding which kind of guidance to add.",
+   "verdict": "different_job"
+  },
+  "method:pick-a-video-production-route-per-asset-with-real-ui-capture alternative_to method:route-shots-by-physics-to-video-model-blender-or-code": {
+   "job": "choosing a production route per video piece",
+   "note": "Both route video pieces to recording, model, 3D or code.",
+   "verdict": "same_job"
+  },
+  "method:pick-an-animation-style-from-an-indexed-prompt-library alternative_to skill:render-box-timefunc": {
+   "job": null,
+   "note": "A style-selection layer on top of the time-function capture, not a substitute for it.",
+   "verdict": "different_job"
+  },
+  "method:pick-the-source-picture-for-image-to-3d-by-single-variable-tests alternative_to method:write-a-3d-ready-subject-prompt-for-image-to-3d": {
+   "job": "prompting the source image for image-to-3D",
+   "note": "Both specify the 2D source so reconstruction succeeds.",
+   "verdict": "same_job"
+  },
+  "method:pin-the-deliverable-findings-first-in-context-compaction alternative_to method:render-old-agent-context-into-png-frames-for-compaction": {
+   "job": "compacting a long agent context",
+   "note": "Both compact history, by ranked text summary or rendered images.",
+   "verdict": "same_job"
+  },
+  "method:pixelate-a-reference-then-rig-and-animate-with-a-check-per-step alternative_to method:design-with-an-image-model-then-interpret-into-pixels": {
+   "job": "make pixel sprites from a reference image",
+   "note": "Both turn a reference picture into pixel sprites by different routes.",
+   "verdict": "same_job"
+  },
+  "method:place-pptx-blocks-on-a-footer-rail-with-a-flow-cursor alternative_to method:hand-write-svg-slides-then-convert-to-native-pptx": {
+   "job": null,
+   "note": "A layout fix inside an HTML-to-PPTX export vs a whole SVG deck workflow.",
+   "verdict": "different_job"
+  },
+  "method:plan-a-manim-explainer-by-narrative-and-opacity-layers alternative_to skill:render-box-manim": {
+   "job": null,
+   "note": "Explainer planning rules versus running Manim on Render Box.",
+   "verdict": "different_job"
+  },
+  "method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback alternative_to method:build-articulated-assets-with-a-physics-checked-review-agent": {
+   "job": "building articulated assets with joints checked by simulation",
+   "note": "Both author joints and revise from physics feedback.",
+   "verdict": "same_job"
+  },
+  "method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversion alternative_to skill:render-box-glsl": {
+   "job": null,
+   "note": "Porting an existing demo to engine units versus authoring a new GLSL shader.",
+   "verdict": "different_job"
+  },
+  "method:port-a-terminal-ui-with-cell-grid-parity-fixtures-and-written-deviations alternative_to method:port-a-model-with-layer-by-layer-parity-fixtures": {
+   "job": null,
+   "note": "Same parity idea, but porting a TUI and porting a model are different jobs.",
+   "verdict": "different_job"
+  },
+  "method:prompt-an-image-model-for-a-registered-sprite-animation-sheet alternative_to method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master": {
+   "job": "making sprite animation sets from an approved character",
+   "note": "Image-model sheet vs per-action I2V clips.",
+   "verdict": "same_job"
+  },
+  "method:pull-library-assets-with-their-licence-and-provenance alternative_to method:search-a-cc0-asset-catalog-before-generating-a-3d-model": {
+   "job": "find a licensed asset before generating",
+   "note": "Both search asset libraries with licence checks.",
+   "verdict": "same_job"
+  },
+  "method:qc-generated-images-with-contact-sheets-and-focused-subagent-passes alternative_to method:review-renders-as-contact-sheets-at-timeline-beats": {
+   "job": null,
+   "note": "QC of generated image batches vs reviewing a film draft at timeline beats.",
+   "verdict": "different_job"
+  },
+  "method:reconcile-parallel-worktrees-through-a-facilitated-agent-chat alternative_to method:split-an-accepted-plan-into-disjoint-verified-lanes": {
+   "job": null,
+   "note": "Reconciling diverged worktrees versus splitting a plan before work.",
+   "verdict": "different_job"
+  },
+  "method:record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison alternative_to op:web.capture": {
+   "job": "record a web page to video frame-exactly",
+   "note": "Both capture a page on a stepped clock to video; A adds A/B stacking.",
+   "verdict": "same_job"
+  },
+  "method:record-deterministic-simulation-video-by-frame-index-offscreen alternative_to op:web.capture": {
+   "job": null,
+   "note": "Recording a native simulator vs capturing a web page; not interchangeable inputs.",
+   "verdict": "different_job"
+  },
+  "method:record-intentional-odd-behaviour-as-decision-files-with-pinning-tests alternative_to method:keep-one-agent-rulebook-and-point-other-agent-files-at-it": {
+   "job": null,
+   "note": "Decision records for apparent bugs versus a working rulebook layout.",
+   "verdict": "different_job"
+  },
+  "method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator alternative_to op:physics.run": {
+   "job": "simulating a MuJoCo model and recording its states",
+   "note": "Both step MuJoCo; A keeps qpos for live replay.",
+   "verdict": "same_job"
+  },
+  "method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table alternative_to method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline": {
+   "job": null,
+   "note": "A reference-recreation workflow versus the authoring contract it would build on.",
+   "verdict": "different_job"
+  },
+  "method:recursively-aggregate-sampled-solutions alternative_to method:render-several-candidates-and-keep-the-one-that-passes-a-check": {
+   "job": null,
+   "note": "Merging reasoning solutions versus selecting a rendered variant by a check.",
+   "verdict": "different_job"
+  },
+  "method:refine-an-agent-harness-by-propose-probe-compose alternative_to method:evolve-agent-skills-under-constraint-gates": {
+   "job": "improving an agent harness or skills",
+   "note": "Both iterate harness/skill edits by probing runs.",
+   "verdict": "same_job"
+  },
+  "method:relight-and-hdr-match-an-insert-before-compositing-on-a-plate alternative_to op:video.relight": {
+   "job": null,
+   "note": "A whole compositing pipeline versus one relight step.",
+   "verdict": "different_job"
+  },
+  "method:render-a-component-in-every-reachable-state-on-a-scratch-page alternative_to method:stress-a-ui-with-worst-case-data-behind-a-toggle": {
+   "job": "stress-testing a UI component across states and data",
+   "note": "Both render worst cases and report breaks.",
+   "verdict": "same_job"
+  },
+  "method:render-a-film-as-a-deterministic-page-function-of-time alternative_to tool:hyperframes": {
+   "job": null,
+   "note": "A page contract versus the framework that captures such pages.",
+   "verdict": "different_job"
+  },
+  "method:render-a-large-poster-as-exact-tiles-under-one-camera alternative_to method:anchor-each-upscale-tile-to-its-own-conditioning": {
+   "job": null,
+   "note": "Exact tiled path-tracing of a plate versus generative tiled upscaling.",
+   "verdict": "different_job"
+  },
+  "method:render-a-seekable-html-motion-film-frame-by-frame alternative_to tool:hyperframes": {
+   "job": "rendering an HTML page to video frame by frame",
+   "note": "Hand-built seek(t) engine vs the HyperFrames framework.",
+   "verdict": "same_job"
+  },
+  "method:render-agent-media-as-immutable-snapshot-jobs-draft-first alternative_to op:blender.render": {
+   "job": null,
+   "note": "A render-job handling procedure versus a Blender renderer.",
+   "verdict": "different_job"
+  },
+  "method:render-exact-text-deterministically-and-composite-it alternative_to method:format-in-image-text-as-glyph-prompts-with-colour-and-font-tokens": {
+   "job": "putting exact text into a generated image",
+   "note": "Deterministic compositing vs glyph-encoder prompting.",
+   "verdict": "same_job"
+  },
+  "method:render-html-headless-to-png-with-blitz-and-gate-on-wpt alternative_to tool:chrome-headless-shell": {
+   "job": "rendering HTML to images headless",
+   "note": "Both render pages to images without a display.",
+   "verdict": "same_job"
+  },
+  "method:render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer alternative_to method:render-pseudo-3d-objects-by-sprite-stacking": {
+   "job": "render sprite-stacked pseudo-3D objects",
+   "note": "A is a scaled-up implementation of the same sprite-stacking render.",
+   "verdict": "same_job"
+  },
+  "method:replay-recorded-agent-sessions-as-keyless-regression-tests alternative_to op:measure.replay": {
+   "job": null,
+   "note": "Regression-testing agent sessions vs checking a render call replays.",
+   "verdict": "different_job"
+  },
+  "method:retarget-human-or-hand-motion-to-a-robot-with-batched-optimisation alternative_to verifier:rigged-result-skeleton-weights-retarget-check": {
+   "job": null,
+   "note": "One retargets motion, the other checks a rig.",
+   "verdict": "different_job"
+  },
+  "method:reverse-engineer-a-reference-video-hook-and-style-from-frames alternative_to method:reverse-engineer-a-brand-motion-into-a-seekable-study": {
+   "job": null,
+   "note": "An edit recipe of a social hook vs a redrawn renderable brand-film study.",
+   "verdict": "different_job"
+  },
+  "method:review-a-diff-intent-blind-in-a-fresh-context alternative_to method:fan-out-bounded-reviewers-and-reconcile-structured-findings": {
+   "job": "reviewing a code diff for defects",
+   "note": "Both are agent code review, single blind reviewer versus fan-out.",
+   "verdict": "same_job"
+  },
+  "method:review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model alternative_to method:fan-out-bounded-reviewers-and-reconcile-structured-findings": {
+   "job": "review code with multiple reviewers and validated findings",
+   "note": "Both fan reviewers out and validate findings before publishing.",
+   "verdict": "same_job"
+  },
+  "method:review-an-agent-trajectory-into-harness-fixes alternative_to method:prune-an-agent-harness-from-its-failures": {
+   "job": "turning agent runs into harness fixes",
+   "note": "Both convert observed runs into harness rules or changes.",
+   "verdict": "same_job"
+  },
+  "method:review-renders-as-contact-sheets-at-timeline-beats alternative_to method:grade-agent-built-vfx-from-filmstrips": {
+   "job": "review renders by frame strips",
+   "note": "Both review rendered frames before accepting.",
+   "verdict": "same_job"
+  },
+  "method:rewrite-short-video-prompts-general-to-specific-with-standard-camera-terms alternative_to model:lightx2v/minimax-h3-prompt-rewriter-qwen3.8-27b-ref2va": {
+   "job": "expanding a terse video prompt into a full prompt",
+   "note": "A system prompt for any LLM vs a fine-tuned rewriter.",
+   "verdict": "same_job"
+  },
+  "method:rig-a-2d-character-from-one-illustration-via-layer-split alternative_to method:rig-a-sprite-on-depth-ordered-named-layers": {
+   "job": "rigging a 2D cut-out character on named layers",
+   "note": "Both split a character into named layers to animate parts.",
+   "verdict": "same_job"
+  },
+  "method:route-a-game-request-by-engine-fingerprint-to-a-minimal-skill-set alternative_to method:direct-a-threejs-game-build-through-routed-specialist-skills": {
+   "job": null,
+   "note": "Routing a request to skills versus directing one engine's build.",
+   "verdict": "different_job"
+  },
+  "method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim alternative_to method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw": {
+   "job": "routing a visual explanation request to a renderer",
+   "note": "Both pick an output renderer by use and emit one file.",
+   "verdict": "same_job"
+  },
+  "method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer alternative_to method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master": {
+   "job": "animate a character sprite set",
+   "note": "Both produce animated sprite sets from one master.",
+   "verdict": "same_job"
+  },
+  "method:route-subagent-tasks-up-a-cost-ladder-with-an-outcome-ledger alternative_to method:fall-through-a-generation-provider-ladder-with-breakers": {
+   "job": null,
+   "note": "Difficulty-based model routing vs failure-driven provider fallback.",
+   "verdict": "different_job"
+  },
+  "method:run-a-3d-production-as-owned-specialist-roles-with-gates alternative_to skill:render-studio": {
+   "job": "running a gated 3D animated film production",
+   "note": "Both drive a whole staged film with gates.",
+   "verdict": "same_job"
+  },
+  "method:run-a-data-centric-improvement-loop-as-a-disk-state-machine alternative_to method:clean-agent-trajectories-with-a-verifier-before-training": {
+   "job": null,
+   "note": "Whole data-centric training loop versus one trajectory-cleaning step.",
+   "verdict": "different_job"
+  },
+  "method:run-a-game-building-agent-from-an-append-only-event-log alternative_to method:keep-a-capped-incident-log-that-agents-probe-for-repeats": {
+   "job": null,
+   "note": "Agent state as an event log vs an incident log for probing repeats.",
+   "verdict": "different_job"
+  },
+  "method:run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards alternative_to method:render-old-agent-context-into-png-frames-for-compaction": {
+   "job": null,
+   "note": "Running a staged workflow versus compacting a session.",
+   "verdict": "different_job"
+  },
+  "method:run-an-ebitengine-game-headless-as-a-vmhost-guest alternative_to method:drive-an-engine-editor-by-scripted-input-and-screenshots": {
+   "job": null,
+   "note": "Engine-specific harnesses (Ebitengine host vs an editor driven by OS input), not substitutable.",
+   "verdict": "different_job"
+  },
+  "method:run-an-issue-to-release-agent-factory-with-one-human-approver alternative_to repo:bloopai/vibe-kanban": {
+   "job": null,
+   "note": "A whole release process with a human approver versus a board tool for agents.",
+   "verdict": "different_job"
+  },
+  "method:run-bpy-passes-under-an-ok-fail-sentinel-with-a-numbers-first-verify-ladder alternative_to method:gate-every-blender-asset-with-numbers-then-pictures": {
+   "job": "verify Blender output numbers-first then pictures",
+   "note": "Both gate Blender work by scripted numeric checks before review images.",
+   "verdict": "same_job"
+  },
+  "method:run-godot-gdscript-tests-headless-with-a-failure-counting-runner alternative_to verifier:godot-ai-live-editor-verification": {
+   "job": null,
+   "note": "A headless test runner vs a pre-commit gate with live-editor smoke of MCP tools.",
+   "verdict": "different_job"
+  },
+  "method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify alternative_to method:approve-style-frames-then-split-chapters-to-subagents-with-seam-checks": {
+   "job": null,
+   "note": "Parallel code fixes versus film chapter production.",
+   "verdict": "different_job"
+  },
+  "method:sanitize-mermaid-source-before-calling-a-diagram-renderer alternative_to method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw": {
+   "job": null,
+   "note": "A Mermaid sanitising step vs whole diagram-output routing.",
+   "verdict": "different_job"
+  },
+  "method:scan-a-repository-for-vulnerabilities-through-threat-model-discovery-and-validation alternative_to method:audit-security-findings-against-a-concrete-trust-boundary": {
+   "job": "security review of a code repository",
+   "note": "Both find and validate vulnerabilities with calibrated reporting.",
+   "verdict": "same_job"
+  },
+  "method:score-a-picture-edit-with-device-consistent-sfx alternative_to skill:render-box-audio": {
+   "job": null,
+   "note": "SFX scoring for a demo edit versus music composition and mix gating.",
+   "verdict": "different_job"
+  },
+  "method:score-against-an-anchored-rubric-and-improve-to-a-target alternative_to method:freeze-a-rubric-then-bulk-classify-with-a-judge": {
+   "job": null,
+   "note": "Improving work to a score target vs bulk-classifying items.",
+   "verdict": "different_job"
+  },
+  "method:score-video-music-with-cc0-sampled-instruments alternative_to skill:render-box-sound-synthesis": {
+   "job": "render music from a code score",
+   "note": "Both make music from a written score; sampled versus synthesised.",
+   "verdict": "same_job"
+  },
+  "method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass alternative_to method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene": {
+   "job": "rebuilding a reference image as a three.js scene",
+   "note": "Pass-gated procedural vs primitive-only reconstruction.",
+   "verdict": "same_job"
+  },
+  "method:search-solver-strategies-in-an-autonomous-research-loop alternative_to method:let-a-meta-agent-rewrite-the-harness-from-failure-traces": {
+   "job": null,
+   "note": "Tuning a solver for one problem family versus rewriting an agent harness.",
+   "verdict": "different_job"
+  },
+  "method:separate-human-typed-prompts-from-agent-written-prompts-by-transcript-labels alternative_to method:turn-session-corrections-into-written-taste-rules": {
+   "job": null,
+   "note": "Filtering prompts by author versus writing taste rules from corrections.",
+   "verdict": "different_job"
+  },
+  "method:ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl alternative_to method:web-game-scaffold-with-pure-rules-and-state-hook": {
+   "job": null,
+   "note": "A shared kernel for RL environments vs a web game project layout.",
+   "verdict": "different_job"
+  },
+  "method:simulate-a-machine-as-one-html-page-with-solver-driven-parts alternative_to method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop": {
+   "job": "build a coded 3D machine model",
+   "note": "Both build a three.js machine in code.",
+   "verdict": "same_job"
+  },
+  "method:simulate-cloth-and-rods-headless-with-pypbd alternative_to op:hair.batch": {
+   "job": null,
+   "note": "A general PBD scene library vs a batched head-of-hair op.",
+   "verdict": "different_job"
+  },
+  "method:simulate-folding-with-bar-and-hinge-constraints alternative_to repo:amandaghassaei/origamisimulator": {
+   "job": "simulating origami folding",
+   "note": "A numpy reimplementation of the bar-and-hinge model OrigamiSimulator runs.",
+   "verdict": "same_job"
+  },
+  "method:size-slide-text-boxes-from-a-line-height-table alternative_to method:hand-write-svg-slides-then-convert-to-native-pptx": {
+   "job": null,
+   "note": "A text-box sizing rule versus a whole SVG-to-PPTX deck workflow.",
+   "verdict": "different_job"
+  },
+  "method:speed-up-raymarched-sdf-shaders-only-on-measured-wins alternative_to method:hill-climb-kernels-behind-a-parity-gate": {
+   "job": null,
+   "note": "Shader-specific speedups vs an agent hill-climb on geometry kernels.",
+   "verdict": "different_job"
+  },
+  "method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase alternative_to method:cut-clips-on-detected-beats-with-editor-beat-markers": {
+   "job": "sync music and cuts on the beat",
+   "note": "One fits music to cuts, the other cuts to music; same aim.",
+   "verdict": "same_job"
+  },
+  "method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines alternative_to method:write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line": {
+   "job": null,
+   "note": "Multi-cut storyboard paragraphs vs a single continuous shot.",
+   "verdict": "different_job"
+  },
+  "method:split-bug-hunts-into-read-only-hunters-and-test-first-fixers alternative_to method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify": {
+   "job": null,
+   "note": "Hunting plus fixing versus batching fixes for findings already in hand.",
+   "verdict": "different_job"
+  },
+  "method:state-ordered-priorities-and-measurable-budgets-in-a-build-prompt alternative_to verifier:single-file-threejs-scene-prompt": {
+   "job": null,
+   "note": "A prompt-writing method versus a benchmark probe of models.",
+   "verdict": "different_job"
+  },
+  "method:stitch-stills-dialogue-music-and-video-into-one-sequence alternative_to op:media.concat": {
+   "job": "assembling clips into one exported video",
+   "note": "Both join clips into one MP4; A adds stills and audio rules.",
+   "verdict": "same_job"
+  },
+  "method:subordinate-a-vlm-judge-to-deterministic-hard-gates alternative_to method:let-a-generation-quality-judge-fail-open-with-one-retry": {
+   "job": "gate generated output with a model judge",
+   "note": "Both place a model judge after deterministic checks.",
+   "verdict": "same_job"
+  },
+  "method:test-a-feature-at-the-widest-stable-boundary alternative_to repo:isaac-sim/isaaclab": {
+   "job": null,
+   "note": "A testing principle vs a robot-learning framework.",
+   "verdict": "different_job"
+  },
+  "method:test-a-mod-by-driving-the-real-game-windowed-with-screenshots alternative_to method:drive-an-engine-editor-by-scripted-input-and-screenshots": {
+   "job": null,
+   "note": "Testing a shipped game mod versus testing an engine editor.",
+   "verdict": "different_job"
+  },
+  "method:test-a-skill-red-green-with-pressure-scenarios-on-subagents alternative_to method:skill-static-lint-and-behavioral-spec-test": {
+   "job": "test agent skills",
+   "note": "Both test whether a skill makes an agent behave, by different harnesses.",
+   "verdict": "same_job"
+  },
+  "method:time-animation-actions-to-narration-word-marks alternative_to method:one-camera-over-one-board-word-timed-film": {
+   "job": null,
+   "note": "A word-mark timing mechanism vs a whole single-board film format.",
+   "verdict": "different_job"
+  },
+  "method:trace-a-defects-chain-of-cause-before-patching alternative_to method:expand-a-bug-into-its-violated-principle-and-every-violation": {
+   "job": "root-cause a bug before fixing",
+   "note": "Both trace a defect to its broken rule first.",
+   "verdict": "same_job"
+  },
+  "method:trace-a-reported-bug-to-its-shared-helper-before-fixing alternative_to method:check-the-blast-radius-before-shipping": {
+   "job": null,
+   "note": "Bug-impact tracing from a symptom vs pre-ship blast-radius check.",
+   "verdict": "different_job"
+  },
+  "method:track-mattes-from-vlm-named-objects-with-sam3 alternative_to op:video.segment": {
+   "job": "tracking object mattes through video",
+   "note": "Both segment and track named objects through a clip.",
+   "verdict": "same_job"
+  },
+  "method:transcribe-a-song-to-word-timed-lrc alternative_to op:audio.transcribe": {
+   "job": "transcribe audio with word timestamps",
+   "note": "Both give word-timed transcripts and subtitle files.",
+   "verdict": "same_job"
+  },
+  "method:triage-pull-requests-from-deterministically-collected-untrusted-inputs alternative_to method:fence-untrusted-public-text-in-agent-stage-prompts": {
+   "job": null,
+   "note": "A PR triage pipeline vs one prompt-fencing technique it may use.",
+   "verdict": "different_job"
+  },
+  "method:turn-a-video-prompt-into-3d-blocking-by-ask-infer-omit alternative_to skill:render-studio-previs": {
+   "job": "block a shot as 3D clay previs",
+   "note": "Both produce 3D blocking for a shot.",
+   "verdict": "same_job"
+  },
+  "method:turn-session-corrections-into-written-taste-rules alternative_to method:let-a-meta-agent-rewrite-the-harness-from-failure-traces": {
+   "job": "improving an agent's instructions from its mistakes",
+   "note": "Human corrections to rules vs a meta-agent editing the harness.",
+   "verdict": "same_job"
+  },
+  "method:upscale-a-plate-in-temporal-windows-then-join alternative_to op:video.upscale": {
+   "job": "upscaling video",
+   "note": "Both restore and enlarge footage with a video model.",
+   "verdict": "same_job"
+  },
+  "method:validate-a-distilled-generator-against-its-reference-at-widening-scope alternative_to method:match-reference-preprocessing-before-comparing-model-quality": {
+   "job": null,
+   "note": "Matching preprocessing is one check inside step-by-step port validation.",
+   "verdict": "different_job"
+  },
+  "method:validate-a-judge-metric-against-labelled-examples alternative_to method:probe-a-vlm-judge-with-meaning-preserving-shifts": {
+   "job": null,
+   "note": "Agreement with labels vs stability under perturbation; complementary checks.",
+   "verdict": "different_job"
+  },
+  "method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts alternative_to op:web.snapshot": {
+   "job": "render HTML/JSX to a still image",
+   "note": "Both produce a still from page code; one without a browser.",
+   "verdict": "same_job"
+  },
+  "method:write-a-film-as-an-html-timeline-of-clip-tracks alternative_to method:render-a-film-as-a-deterministic-page-function-of-time": {
+   "job": null,
+   "note": "A timeline document wraps per-shot pure-of-t pages; whole vs part.",
+   "verdict": "different_job"
+  },
+  "method:write-a-goal-with-binary-done-when-checks alternative_to method:audit-deliverables-against-evidence-before-declaring-a-goal-done": {
+   "job": null,
+   "note": "Writing done-checks up front versus auditing deliverables at the end.",
+   "verdict": "different_job"
+  },
+  "method:write-a-motion-thesis-before-animating-an-interface alternative_to method:decide-an-animation-in-order-from-purpose-to-exit": {
+   "job": "plan UI motion purpose-first",
+   "note": "Both decide whether and why to animate before implementing.",
+   "verdict": "same_job"
+  },
+  "method:write-a-narrated-remotion-lesson-as-a-frozen-scene-array alternative_to method:drive-remotion-animation-from-the-current-frame": {
+   "job": null,
+   "note": "A lesson authoring contract vs a frame-driven animation technique.",
+   "verdict": "different_job"
+  },
+  "method:write-a-product-film-brief-with-role-references-and-banned-moves alternative_to method:aida-launch-video-structure": {
+   "job": null,
+   "note": "Beat order versus taste bounds: complementary parts of a brief.",
+   "verdict": "different_job"
+  },
+  "method:write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis alternative_to method:label-each-reference-by-modality-in-a-ref2va-prompt": {
+   "job": "writing a reference-to-video prompt",
+   "note": "Both structure ref2va prompts around labelled references.",
+   "verdict": "same_job"
+  },
+  "method:write-a-sandboxed-work-order-for-a-local-coding-model alternative_to method:self-contained-agent-work-order-with-step-zero-remeasure": {
+   "job": "writing a work order for a coding agent",
+   "note": "Both write a scoped, self-contained order for an unattended agent.",
+   "verdict": "same_job"
+  },
+  "method:write-a-tagged-brief-for-a-code-rendered-motion-video alternative_to method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline": {
+   "job": null,
+   "note": "A request brief template versus the authoring format and runtime the model writes in.",
+   "verdict": "different_job"
+  },
+  "method:write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides alternative_to method:clay-previs-to-photoreal-video-prompt": {
+   "job": "writing a V2V prompt from previs",
+   "note": "Both write a previs-bound V2V prompt; one telegraphic.",
+   "verdict": "same_job"
+  },
+  "method:write-an-eight-part-motion-prompt-brief-plus-scene alternative_to method:structure-a-motion-prompt-as-inputs-then-direction": {
+   "job": "write a reusable motion-design prompt",
+   "note": "Both structure a reusable motion prompt.",
+   "verdict": "same_job"
+  },
+  "method:write-system-prompts-with-literal-tags-and-rfc-2119-keywords alternative_to method:prompt-small-models-with-examples-and-code-enforced-format": {
+   "job": null,
+   "note": "Frontier-model prompting style vs small-model prompting, which inverts its rules.",
+   "verdict": "different_job"
+  },
+  "model:akatz-ai/minimax-h3-character-swap-lora alternative_to op:video.face_replace": {
+   "job": "replacing a person in a shot",
+   "note": "Swaps the whole character instead of only the face; trade-off, same purpose.",
+   "verdict": "same_job"
+  },
+  "model:akatz-ai/minimax-h3-person-remover-lora alternative_to op:image.inpaint": {
+   "job": null,
+   "note": "Video person removal cannot serve a single-picture masked inpaint.",
+   "verdict": "different_job"
+  },
+  "model:akhaliq/fibo-2.0-edit-idm-2steps alternative_to op:image.edit": {
+   "job": null,
+   "note": "A generative instruction-edit model vs deterministic ordered edits.",
+   "verdict": "different_job"
+  },
+  "model:ath-maas/ovisocr3 alternative_to skill:render-box-read-text": {
+   "job": "read text from images/PDFs",
+   "note": "Both perform OCR.",
+   "verdict": "same_job"
+  },
+  "model:baidu/unlimited-ocr-2 alternative_to skill:render-box-read-text": {
+   "job": "reading text from documents and images",
+   "note": "A large OCR model vs the Render Box OCR skill.",
+   "verdict": "same_job"
+  },
+  "model:black-forest-labs/flux.1-kontext-dev alternative_to op:image.edit": {
+   "job": null,
+   "note": "Generative instruction editing versus deterministic Pillow edits (crop, resize, rotate).",
+   "verdict": "different_job"
+  },
+  "model:briaai/fibo-2.0-edit-turbo alternative_to op:image.edit": {
+   "job": null,
+   "note": "Generative edit model versus deterministic picture operations.",
+   "verdict": "different_job"
+  },
+  "model:ccore/qwen3.5-4b-3d-coder alternative_to skill:render-box-threejs": {
+   "job": null,
+   "note": "A code-writing model vs a how-to the agent follows; not substitutes.",
+   "verdict": "different_job"
+  },
+  "model:claude-opus-5-5 alternative_to model:gpt-6-astra": {
+   "job": "write 3D scene code",
+   "note": "Both are frontier models compared on 3D scene writing.",
+   "verdict": "same_job"
+  },
+  "model:datalab-to/surya-ocr-2.5 alternative_to tool:rapidocr": {
+   "job": "OCR of images and documents",
+   "note": "A VLM OCR vs a lightweight OCR toolkit.",
+   "verdict": "same_job"
+  },
+  "model:deepseek-v4-1-flash alternative_to model:claude-opus-5-5": {
+   "job": "LLM writing render code",
+   "note": "Both are language models used to write 2D/3D render code.",
+   "verdict": "same_job"
+  },
+  "model:dx8152/fusion_lora alternative_to model:ltx-2-5-compositing": {
+   "job": null,
+   "note": "Still-image product compositing versus relighting renders into live footage.",
+   "verdict": "different_job"
+  },
+  "model:edge0/audio8-tts-realistic-0.6b alternative_to op:audio.speak": {
+   "job": "text-to-speech",
+   "note": "Both speak written lines with a TTS model.",
+   "verdict": "same_job"
+  },
+  "model:empero-ai/pivo-1.4m alternative_to op:audio.speak": {
+   "job": "text to speech",
+   "note": "Both speak written lines; this one lacks direction.",
+   "verdict": "same_job"
+  },
+  "model:ernie-unlimited-svg alternative_to op:svg.trace": {
+   "job": "vectorising a raster image to SVG",
+   "note": "Semantic redraw vs pixel-boundary tracing.",
+   "verdict": "same_job"
+  },
+  "model:fasth3-omni alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "A video model versus a how-to for calling generators with provenance and spend ledger.",
+   "verdict": "different_job"
+  },
+  "model:fishaudio/drama-3 alternative_to op:audio.speak": {
+   "job": "speak written lines with a synthetic voice",
+   "note": "Both are TTS models.",
+   "verdict": "same_job"
+  },
+  "model:freepik/f-lite alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "One generator model vs the how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:gemini-4-neon alternative_to model:claude-opus-5-5": {
+   "job": "write 3D/motion code",
+   "note": "Both are LLMs writing Three.js scenes.",
+   "verdict": "same_job"
+  },
+  "model:gpt-image-2 alternative_to model:nano-banana-pro": {
+   "job": "generating design-grade image stills",
+   "note": "Two closed image models.",
+   "verdict": "same_job"
+  },
+  "model:gpt-image-2-6 alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "An image model versus a how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:gradium/phonon alternative_to op:audio.speak": {
+   "job": "speak written lines with a synthetic voice",
+   "note": "Both are TTS; Phonon is a tiny CPU alternative.",
+   "verdict": "same_job"
+  },
+  "model:grok-imagine alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "One generator model vs the how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:happywan alternative_to skill:render-studio-shots": {
+   "job": null,
+   "note": "A video model versus a whole shot-making procedure.",
+   "verdict": "different_job"
+  },
+  "model:hexgrad/kokoro-82m alternative_to op:audio.speak": {
+   "job": "text-to-speech",
+   "note": "Small CPU TTS vs the op's GPU TTS.",
+   "verdict": "same_job"
+  },
+  "model:juice-1 alternative_to op:measure.layout": {
+   "job": null,
+   "note": "Model taste judgement versus numeric layout measurement.",
+   "verdict": "different_job"
+  },
+  "model:kimi-k3-1-pro alternative_to model:claude-opus-5-5": {
+   "job": "write 3D scene code",
+   "note": "Both are frontier LLMs compared on writing 3D scene code.",
+   "verdict": "same_job"
+  },
+  "model:kling-3-0 alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "One generator model vs the how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:kling-o1 alternative_to op:image.inpaint": {
+   "job": null,
+   "note": "Video inpainting versus still-image inpainting.",
+   "verdict": "different_job"
+  },
+  "model:kontext-community/relighting-kontext-dev-lora-v3 alternative_to op:video.relight": {
+   "job": null,
+   "note": "Generative relighting of stills vs relighting clips.",
+   "verdict": "different_job"
+  },
+  "model:lakonik/pi-h3 alternative_to model:minimax-h3": {
+   "job": "MiniMax H3 video generation",
+   "note": "A step-distilled version of the same model.",
+   "verdict": "same_job"
+  },
+  "model:lllyasviel/ic-light alternative_to op:video.relight": {
+   "job": null,
+   "note": "Image relighting model versus a clip relight op.",
+   "verdict": "different_job"
+  },
+  "model:ltx-2-5-compositing alternative_to op:video.relight": {
+   "job": null,
+   "note": "Matching an inserted render to plate lighting vs adding one directional light.",
+   "verdict": "different_job"
+  },
+  "model:midjourney-video alternative_to skill:render-studio-anchors": {
+   "job": null,
+   "note": "Anchors make frames; the model animates between them.",
+   "verdict": "different_job"
+  },
+  "model:mlx-community/indextts-2-fp16 alternative_to op:audio.speak": {
+   "job": "text-to-speech",
+   "note": "Local expressive TTS vs the op's TTS.",
+   "verdict": "same_job"
+  },
+  "model:mocha alternative_to op:video.face_replace": {
+   "job": "replacing a person in a shot",
+   "note": "Whole-character replacement versus face-only; same purpose.",
+   "verdict": "same_job"
+  },
+  "model:mureka-v7 alternative_to skill:render-box-audio": {
+   "job": null,
+   "note": "Song generation versus a skill for composing, mixing and gating film sound.",
+   "verdict": "different_job"
+  },
+  "model:nano-banana alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "One generator model vs the how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:nemostation/marlin-2b alternative_to op:media.evidence": {
+   "job": null,
+   "note": "Semantic event grounding versus measured probe/cut evidence.",
+   "verdict": "different_job"
+  },
+  "model:normal-map-lora-flux-kontext alternative_to op:video.depth": {
+   "job": null,
+   "note": "Normal maps vs depth maps.",
+   "verdict": "different_job"
+  },
+  "model:nvidia/chronoedit-14b-diffusers alternative_to op:image.edit": {
+   "job": null,
+   "note": "Generative physics-aware editing versus deterministic Pillow edits.",
+   "verdict": "different_job"
+  },
+  "model:nvidia/nemotron-asr-streaming-0.6b alternative_to op:audio.transcribe": {
+   "job": "speech to text",
+   "note": "Both are ASR models.",
+   "verdict": "same_job"
+  },
+  "model:omnihuman-1 alternative_to op:video.lip_sync": {
+   "job": null,
+   "note": "Full-body video from one image vs re-mouthing a filmed face.",
+   "verdict": "different_job"
+  },
+  "model:openbmb/voxcpm2 alternative_to op:audio.speak": {
+   "job": "text to speech",
+   "note": "Both are TTS voices.",
+   "verdict": "same_job"
+  },
+  "model:qwen/qwen-image-2.1 alternative_to model:nano-banana": {
+   "job": "image generation and editing",
+   "note": "Open vs closed image models.",
+   "verdict": "same_job"
+  },
+  "model:qwen/qwen-image-edit-2509 alternative_to op:image.edit": {
+   "job": null,
+   "note": "Generative editing model versus deterministic Pillow edits.",
+   "verdict": "different_job"
+  },
+  "model:recavsr alternative_to op:video.upscale": {
+   "job": "upscale video",
+   "note": "Both are video super-resolution models.",
+   "verdict": "same_job"
+  },
+  "model:rtmpose alternative_to tool:pose-landmarker-full-task": {
+   "job": "body pose keypoint detection",
+   "note": "Both find body keypoints in images.",
+   "verdict": "same_job"
+  },
+  "model:seedance alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "A model versus a procedure for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:seedance alternative_to tool:blender": {
+   "job": null,
+   "note": "A video generation model vs a 3D suite; it polishes previs rather than replacing it.",
+   "verdict": "different_job"
+  },
+  "model:seedance-2-0 alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "A video model versus a how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:seedream alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "An image model versus the procedure for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:sora-2 alternative_to repo:wan-video/wan2.1": {
+   "job": "video generation",
+   "note": "Closed hosted vs open video generator.",
+   "verdict": "same_job"
+  },
+  "model:sync-lipsync-2-pro alternative_to op:video.lip_sync": {
+   "job": "lip-sync a filmed face",
+   "note": "Both edit a mouth to a new line.",
+   "verdict": "same_job"
+  },
+  "model:tencent/wevisone-vl-4b alternative_to op:image.detect": {
+   "job": "text-prompted object detection",
+   "note": "A multi-task VLM including detection vs Grounding DINO.",
+   "verdict": "same_job"
+  },
+  "model:tripo-h3-1 alternative_to repo:microsoft/trellis": {
+   "job": "image-to-3D mesh generation",
+   "note": "Both turn images into 3D assets.",
+   "verdict": "same_job"
+  },
+  "model:tripo-h3-5 alternative_to skill:render-studio-assets-matte": {
+   "job": null,
+   "note": "An image-to-3D model versus a whole asset-building stage skill.",
+   "verdict": "different_job"
+  },
+  "model:veo-3-1 alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "One generator model vs the how-to for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:vidu alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "A model versus a procedure for calling generators.",
+   "verdict": "different_job"
+  },
+  "model:wan-ai/wan2.2-animate-14b alternative_to op:video.face_replace": {
+   "job": null,
+   "note": "Whole-character replacement vs face-only replacement.",
+   "verdict": "different_job"
+  },
+  "paper:arxiv:2404.19702 alternative_to paper:arxiv:2403.14621": {
+   "job": "sparse-view 3D Gaussian reconstruction",
+   "note": "Both feed-forward predict Gaussians from a few views.",
+   "verdict": "same_job"
+  },
+  "paper:arxiv:2405.18426 alternative_to repo:vye16/shape-of-motion": {
+   "job": "reconstruct 4D Gaussian scenes from monocular video",
+   "note": "Both fit dynamic Gaussians to one video.",
+   "verdict": "same_job"
+  },
+  "paper:arxiv:2410.01804 alternative_to format:gaussian-ply": {
+   "job": null,
+   "note": "A rendering method vs a file format.",
+   "verdict": "different_job"
+  },
+  "paper:codev-tencent alternative_to op:previs.render": {
+   "job": null,
+   "note": "Diffusion-rendered final video versus a lit previs render.",
+   "verdict": "different_job"
+  },
+  "paper:computational-design-of-mechanical-characters alternative_to op:cad.build": {
+   "job": null,
+   "note": "Mechanism synthesis research vs a scripted CAD op.",
+   "verdict": "different_job"
+  },
+  "paper:nedo alternative_to op:physics.run": {
+   "job": null,
+   "note": "A learned cloth/soft-body solver versus rigid-body MuJoCo stepping.",
+   "verdict": "different_job"
+  },
+  "paper:smf-animation-transfer alternative_to op:motion.retarget": {
+   "job": "transfer motion onto a figure",
+   "note": "Both put motion on a body mesh; SMF needs no rig.",
+   "verdict": "same_job"
+  },
+  "project:adobe-project-light-touch alternative_to op:video.relight": {
+   "job": null,
+   "note": "A photo-relight demo, not a usable tool, vs a video relight op.",
+   "verdict": "different_job"
+  },
+  "project:beeble alternative_to op:video.relight": {
+   "job": "relight a video",
+   "note": "Both relight footage.",
+   "verdict": "same_job"
+  },
+  "project:clawvault alternative_to skill:render-box-worlds": {
+   "job": null,
+   "note": "Agent memory vault vs versioned render world files.",
+   "verdict": "different_job"
+  },
+  "project:clay-makeup-color-card-workflow alternative_to skill:render-studio-anchors": {
+   "job": null,
+   "note": "Both lock look on clay, but whether the article makes anchor frames is unclear.",
+   "verdict": "unclear"
+  },
+  "project:crystal-upscaler alternative_to op:video.upscale": {
+   "job": null,
+   "note": "Closed image upscaler versus clip restoration and upscaling.",
+   "verdict": "different_job"
+  },
+  "project:dx8152-qwen-image-edit-loras alternative_to model:fal/qwen-image-edit-2511-multiple-angles-lora": {
+   "job": "camera-angle re-render of a still",
+   "note": "Both are Qwen-Image-Edit multiple-angle LoRAs.",
+   "verdict": "same_job"
+  },
+  "project:elevenlabs alternative_to op:audio.speak": {
+   "job": "text to speech",
+   "note": "Both speak lines in a synthetic voice.",
+   "verdict": "same_job"
+  },
+  "project:extract-taste alternative_to skill:render-studio-look-dev": {
+   "job": null,
+   "note": "Extracting and recoding a look from footage vs authoring a measured style preset with sheets.",
+   "verdict": "different_job"
+  },
+  "project:five-look-blender-render-study alternative_to skill:render-studio-look-dev": {
+   "job": null,
+   "note": "One example look study versus a gated look-development stage.",
+   "verdict": "different_job"
+  },
+  "project:flora alternative_to repo:shrimbly/node-banana": {
+   "job": "node-graph canvas for image and video generation",
+   "note": "Both are node canvases chaining generations; paid hosted versus free local.",
+   "verdict": "same_job"
+  },
+  "project:heygen-mcp alternative_to skill:render-studio-shots": {
+   "job": "turning a previs blockout into a finished shot",
+   "note": "Both produce final shots from previs camera.",
+   "verdict": "same_job"
+  },
+  "project:krea-nodes alternative_to tool:comfyui": {
+   "job": "run generative models as a node graph",
+   "note": "Both are node-graph generation interfaces.",
+   "verdict": "same_job"
+  },
+  "project:magnific-precision alternative_to op:video.upscale": {
+   "job": null,
+   "note": "Still image upscaling vs video clip restoration.",
+   "verdict": "different_job"
+  },
+  "project:mirage-tesseract alternative_to tool:blender": {
+   "job": "agent-driven 3D rendering of code-built shots",
+   "note": "Renders path-traced shots without Blender, for the rendering part of Blender's job.",
+   "verdict": "same_job"
+  },
+  "project:montage-harness alternative_to skill:render-studio-look-dev": {
+   "job": null,
+   "note": "A whole animation harness versus one look-development stage.",
+   "verdict": "different_job"
+  },
+  "project:mtioon alternative_to tool:hyperframes": {
+   "job": "code-rendered motion-graphics video",
+   "note": "Hosted prompt tool vs open HTML-to-video framework.",
+   "verdict": "same_job"
+  },
+  "project:patch-cloud-blender alternative_to op:blender.render": {
+   "job": "render Blender frames",
+   "note": "Both render Blender on hosted GPUs.",
+   "verdict": "same_job"
+  },
+  "project:raea alternative_to op:web.capture": {
+   "job": null,
+   "note": "Not stated whether raea renders pages to video frames like web.capture.",
+   "verdict": "unclear"
+  },
+  "project:reffusion alternative_to repo:ali-vilab/infusion": {
+   "job": "inpainting 3D Gaussian scenes",
+   "note": "Both inpaint 3DGS scenes with a diffusion prior.",
+   "verdict": "same_job"
+  },
+  "project:sdf-rendering-engine-ty-kra-lab alternative_to op:glsl.render": {
+   "job": null,
+   "note": "A private interactive renderer versus a headless shader render op.",
+   "verdict": "different_job"
+  },
+  "project:skyreels-agent alternative_to skill:render-studio": {
+   "job": "making a narrative short film from a brief",
+   "note": "Closed end-to-end agent vs staged studio.",
+   "verdict": "same_job"
+  },
+  "project:stickstyle-kit alternative_to skill:render-box-timefunc": {
+   "job": null,
+   "note": "A narrow style kit versus a general time-function capture method.",
+   "verdict": "different_job"
+  },
+  "project:suno-mcp alternative_to op:music.render": {
+   "job": null,
+   "note": "Generating songs vs rendering given MIDI to audio.",
+   "verdict": "different_job"
+  },
+  "project:text-mesh-refinement alternative_to repo:vast-ai-research/detailgen3d": {
+   "job": "adding detail to coarse meshes",
+   "note": "Both refine coarse 3D geometry.",
+   "verdict": "same_job"
+  },
+  "project:unrender alternative_to op:previs.render": {
+   "job": null,
+   "note": "Deriving clay from footage versus rendering previs from a scene description.",
+   "verdict": "different_job"
+  },
+  "project:weavy alternative_to repo:shrimbly/node-banana": {
+   "job": "node-graph canvas for chaining generators",
+   "note": "Paid hosted vs free local.",
+   "verdict": "same_job"
+  },
+  "repo:0x0funky/agent-sprite-forge alternative_to repo:aldegad/sprite-gen": {
+   "job": "turn a character into sprite sheets",
+   "note": "Both build game sprite sets from one image.",
+   "verdict": "same_job"
+  },
+  "repo:10291124jcjc-dotcom/ai-anime-series alternative_to skill:render-studio": {
+   "job": "making a narrative animated short end to end",
+   "note": "Both are staged episode/film workflows from premise to assembly.",
+   "verdict": "same_job"
+  },
+  "repo:3b1b/manim alternative_to tool:manim": {
+   "job": "programmatic math explainer animation",
+   "note": "Original engine and its community fork.",
+   "verdict": "same_job"
+  },
+  "repo:7ohnson/vlm-generation-harness alternative_to skill:render-studio-previs": {
+   "job": "block and gate clay previs before generated shots",
+   "note": "Both gate Blender clay previs before a video model.",
+   "verdict": "same_job"
+  },
+  "repo:academa-labs/manimgx alternative_to tool:manim": {
+   "job": "rendering Manim scene code",
+   "note": "Same API, faster renderer.",
+   "verdict": "same_job"
+  },
+  "repo:ace-music/ace-step-1.5 alternative_to op:music.render": {
+   "job": null,
+   "note": "Generative song model versus rendering a given MIDI score.",
+   "verdict": "different_job"
+  },
+  "repo:ad-si/luacad alternative_to op:cad.build": {
+   "job": "parametric CAD from code",
+   "note": "Lua CAD vs build123d.",
+   "verdict": "same_job"
+  },
+  "repo:adam-cad/cadam alternative_to op:cad.build": {
+   "job": null,
+   "note": "A browser authoring app versus a headless CAD op.",
+   "verdict": "different_job"
+  },
+  "repo:adithya-s-k/manim_skill alternative_to skill:render-box-manim": {
+   "job": null,
+   "note": "Full-frame 3b1b explainers versus diegetic Manim inserts only.",
+   "verdict": "different_job"
+  },
+  "repo:ahujasid/mcp-for-blender alternative_to op:blender.render": {
+   "job": null,
+   "note": "Interactive scene building in a live Blender vs headless final rendering.",
+   "verdict": "different_job"
+  },
+  "repo:ahujasid/mcp-for-blender alternative_to project:blender-lab-mcp": {
+   "job": "drive Blender from an agent via MCP",
+   "note": "Both are Blender MCP servers.",
+   "verdict": "same_job"
+  },
+  "repo:alicevision/alicevision alternative_to tool:mve": {
+   "job": "photogrammetry reconstruction from photo sets",
+   "note": "Both are multi-view reconstruction pipelines.",
+   "verdict": "same_job"
+  },
+  "repo:apekshik/anymachine alternative_to skill:render-studio-assets-matte": {
+   "job": "building rigged machine assets in Blender",
+   "note": "Both build named-part Blender machine rigs with measured checks.",
+   "verdict": "same_job"
+  },
+  "repo:apple-aiml-research/ml-depth-pro-2 alternative_to op:video.depth": {
+   "job": "estimate per-frame depth",
+   "note": "Both estimate depth per frame; metric versus relative.",
+   "verdict": "same_job"
+  },
+  "repo:arcomade/blendcap alternative_to op:video.pose_track": {
+   "job": "markerless motion capture from video",
+   "note": "Both capture body motion from ordinary video.",
+   "verdict": "same_job"
+  },
+  "repo:argoha/d-fine-seg alternative_to tool:rf-detr-seg-small": {
+   "job": "real-time instance segmentation",
+   "note": "Both are DETR-style segmenters.",
+   "verdict": "same_job"
+  },
+  "repo:arthurbrussee/brush alternative_to tool:mve": {
+   "job": null,
+   "note": "A splat trainer needing COLMAP poses vs a full mesh photogrammetry pipeline.",
+   "verdict": "different_job"
+  },
+  "repo:automate-animation/synctoon alternative_to op:puppet.render": {
+   "job": "2D cut-out puppet animation video",
+   "note": "Both render cut-out puppet animation.",
+   "verdict": "same_job"
+  },
+  "repo:avianphysics/avian alternative_to tool:rapier3d-compat": {
+   "job": "rigid-body physics simulation",
+   "note": "Both are rigid-body engines; Rust/Bevy versus JS/WASM.",
+   "verdict": "same_job"
+  },
+  "repo:bangtutorial/bang-motion alternative_to skill:render-box-web-motion-libraries": {
+   "job": null,
+   "note": "Motion-design rules vs driving libraries from a frame number.",
+   "verdict": "different_job"
+  },
+  "repo:bulletphysics/bullet3 alternative_to tool:jolt-physics": {
+   "job": "headless rigid-body physics",
+   "note": "Both are physics engines.",
+   "verdict": "same_job"
+  },
+  "repo:cdcseacave/openmvs alternative_to tool:mve": {
+   "job": "dense multi-view reconstruction to mesh",
+   "note": "OpenMVS covers MVE's dense and meshing stages, given SfM poses.",
+   "verdict": "same_job"
+  },
+  "repo:cloudai-x/threejs-skills alternative_to skill:render-box-threejs": {
+   "job": "teaching agents to build three.js scenes",
+   "note": "Both are agent skills for three.js.",
+   "verdict": "same_job"
+  },
+  "repo:codepawl/67.js alternative_to op:web.capture": {
+   "job": null,
+   "note": "A stateful scene-authoring MCP app versus headless page capture.",
+   "verdict": "different_job"
+  },
+  "repo:createjs/tweenjs alternative_to tool:animejs": {
+   "job": "JavaScript property tweening",
+   "note": "Both tween object and CSS properties.",
+   "verdict": "same_job"
+  },
+  "repo:csu-jpg/vcode alternative_to op:svg.trace": {
+   "job": "convert an image to SVG",
+   "note": "Both produce SVG from a raster image.",
+   "verdict": "same_job"
+  },
+  "repo:d3voz/openjutsu alternative_to op:video.face_replace": {
+   "job": null,
+   "note": "Whole-person recast vs face-only replacement.",
+   "verdict": "different_job"
+  },
+  "repo:dacnay816y62-hub/cinema-dna-21x9x3 alternative_to skill:render-studio-storyboard": {
+   "job": "storyboarding shots before video",
+   "note": "Both turn scenes and references into storyboard stills.",
+   "verdict": "same_job"
+  },
+  "repo:danburzo/culori alternative_to tool:colour-science": {
+   "job": "colour space conversion",
+   "note": "Both convert colour spaces; JS versus Python.",
+   "verdict": "same_job"
+  },
+  "repo:davidhdev/react-bits alternative_to tool:hyperframes": {
+   "job": null,
+   "note": "A React component library vs an HTML-to-video renderer.",
+   "verdict": "different_job"
+  },
+  "repo:debpalash/voicestudio alternative_to op:audio.voice_convert": {
+   "job": null,
+   "note": "Cloning/dubbing app versus converting one performance's voice; overlap unclear.",
+   "verdict": "unclear"
+  },
+  "repo:dexhunter/seedance2-skill alternative_to skill:render-box-generators": {
+   "job": null,
+   "note": "Prompt-writing for one model vs calling generators with provenance and spend controls.",
+   "verdict": "different_job"
+  },
+  "repo:dmtrkovalenko/fframes alternative_to tool:hyperframes": {
+   "job": "rendering video from code",
+   "note": "Both render frames from code; SVG trees versus HTML pages.",
+   "verdict": "same_job"
+  },
+  "repo:donchitos/claude-code-game-studios alternative_to skill:render-studio": {
+   "job": null,
+   "note": "Game production studio versus film production studio.",
+   "verdict": "different_job"
+  },
+  "repo:doubiiu/tooncrafter alternative_to op:video.interpolate": {
+   "job": "drawing in-between frames",
+   "note": "Generative cartoon in-betweens vs flow interpolation.",
+   "verdict": "same_job"
+  },
+  "repo:earthtojake/text-to-cad alternative_to op:cad.build": {
+   "job": "build a CAD part from code",
+   "note": "Both script CAD parts and export them.",
+   "verdict": "same_job"
+  },
+  "repo:el4cteo/blender-skills alternative_to skill:render-box-blender": {
+   "job": null,
+   "note": "Blender scripting skills vs rendering scenes on Render Box.",
+   "verdict": "different_job"
+  },
+  "repo:electronicarts/perf-gs alternative_to repo:arthurbrussee/brush": {
+   "job": "training Gaussian splats without CUDA",
+   "note": "Both are CUDA-free splat trainers.",
+   "verdict": "same_job"
+  },
+  "repo:emprcl/signls alternative_to tool:mido": {
+   "job": null,
+   "note": "A generative sequencer app versus a MIDI file library.",
+   "verdict": "different_job"
+  },
+  "repo:ericflo/webgpu-virtual-mesh alternative_to tool:meshoptimizer": {
+   "job": null,
+   "note": "View-time cluster LOD streaming vs offline mesh simplification and compression.",
+   "verdict": "different_job"
+  },
+  "repo:erincatto/box3d alternative_to tool:jolt-physics": {
+   "job": "3D rigid-body physics",
+   "note": "Both are physics engines.",
+   "verdict": "same_job"
+  },
+  "repo:excaliburjs/excalibur alternative_to tool:phaser": {
+   "job": "2D web game engine",
+   "note": "Both are HTML5 2D engines.",
+   "verdict": "same_job"
+  },
+  "repo:f3d-app/f3d alternative_to op:model.preview": {
+   "job": null,
+   "note": "model.preview runs F3D; the tool and the op that runs it.",
+   "verdict": "different_job"
+  },
+  "repo:facebookresearch/perception_models alternative_to op:measure.text_match": {
+   "job": null,
+   "note": "The model family versus the op that runs PE-Core.",
+   "verdict": "different_job"
+  },
+  "repo:facebookresearch/scenescript alternative_to repo:manycore-research/spatiallm": {
+   "job": "point cloud to structured room layout",
+   "note": "Both write walls, openings and object boxes from point clouds.",
+   "verdict": "same_job"
+  },
+  "repo:fedesanchez0/shader-lab alternative_to op:glsl.render": {
+   "job": null,
+   "note": "A Metal wallpaper app versus a headless GLSL renderer.",
+   "verdict": "different_job"
+  },
+  "repo:flowful-ai/cad-skill alternative_to op:cad.build": {
+   "job": "scripted parametric CAD on OCCT",
+   "note": "CadQuery skill vs build123d op.",
+   "verdict": "same_job"
+  },
+  "repo:freemocap/freemocap alternative_to op:video.pose_track": {
+   "job": "markerless motion capture from video",
+   "note": "Multi-camera 3D versus single-view; same purpose.",
+   "verdict": "same_job"
+  },
+  "repo:funaudiollm/cosyvoice alternative_to op:audio.speak": {
+   "job": "speak written lines with a synthetic voice",
+   "note": "Both are TTS models.",
+   "verdict": "same_job"
+  },
+  "repo:fuxiao0719/geowizard alternative_to op:video.depth": {
+   "job": "depth estimation",
+   "note": "Both predict depth; GeoWizard per image plus normals.",
+   "verdict": "same_job"
+  },
+  "repo:fuyi25/minimax-h3-tiny alternative_to model:minimax-h3": {
+   "job": "generate video with audio (H3)",
+   "note": "Pruned version of the same model.",
+   "verdict": "same_job"
+  },
+  "repo:gamedev-skills/awesome-gamedev-agent-skills alternative_to skill:render-box-game-engines-physics": {
+   "job": null,
+   "note": "Game-development skills vs capturing engine scenes as film frames.",
+   "verdict": "different_job"
+  },
+  "repo:gazebosim/gz-sim alternative_to op:physics.run": {
+   "job": "physics simulation of articulated models",
+   "note": "Both step physics worlds for robots and models.",
+   "verdict": "same_job"
+  },
+  "repo:gen-verse/mmada alternative_to repo:bytedance-seed/bagel": {
+   "job": "unified image-text understanding and generation",
+   "note": "Both are unified multimodal models of similar size.",
+   "verdict": "same_job"
+  },
+  "repo:greensock/gsap alternative_to tool:animejs": {
+   "job": "JavaScript animation timelines",
+   "note": "Both animate DOM and SVG properties.",
+   "verdict": "same_job"
+  },
+  "repo:gridsound/daw alternative_to tool:tone": {
+   "job": null,
+   "note": "A DAW application versus a Web Audio library.",
+   "verdict": "different_job"
+  },
+  "repo:hajimehoshi/ebiten alternative_to tool:phaser": {
+   "job": "2D game engine",
+   "note": "Go engine vs JS framework.",
+   "verdict": "same_job"
+  },
+  "repo:hakihakii/bibibobo alternative_to op:audio.speak": {
+   "job": null,
+   "note": "Non-verbal babble versus performed intelligible speech.",
+   "verdict": "different_job"
+  },
+  "repo:haosulab/maniskill alternative_to tool:mujoco": {
+   "job": "robot and articulated-body simulation",
+   "note": "Both are headless robot simulators.",
+   "verdict": "same_job"
+  },
+  "repo:hashu786/comfyui-tessera alternative_to op:video.upscale": {
+   "job": "video upscaling",
+   "note": "Both enlarge and restore video.",
+   "verdict": "same_job"
+  },
+  "repo:hexgrad/kokoro alternative_to op:audio.speak": {
+   "job": "text to speech",
+   "note": "Both are TTS models.",
+   "verdict": "same_job"
+  },
+  "repo:hi-godot/godot-ai alternative_to op:interactive.play": {
+   "job": null,
+   "note": "Live editor control vs headless play reachability check.",
+   "verdict": "different_job"
+  },
+  "repo:hkchengrex/mmaudio alternative_to op:foley.events": {
+   "job": "generating synchronised sound for video",
+   "note": "Learned foley versus event-placed foley.",
+   "verdict": "same_job"
+  },
+  "repo:holdmybeer-gg/blenderwright alternative_to repo:ahujasid/mcp-for-blender": {
+   "job": "connect an agent to Blender over MCP",
+   "note": "Both are Blender MCP servers.",
+   "verdict": "same_job"
+  },
+  "repo:hyant4/roblox-blender-animation-skill alternative_to skill:render-studio": {
+   "job": null,
+   "note": "A pre-production role-split plan vs the whole staged studio.",
+   "verdict": "different_job"
+  },
+  "repo:index-tts/index-tts alternative_to op:audio.speak": {
+   "job": "text to speech",
+   "note": "Both are TTS models.",
+   "verdict": "same_job"
+  },
+  "repo:inochi2d/inochi2d alternative_to op:puppet.render": {
+   "job": "2D puppet animation",
+   "note": "An open puppet framework vs a cut-out puppet op.",
+   "verdict": "same_job"
+  },
+  "repo:islandmed/sculptforge alternative_to tool:zbrush": {
+   "job": "digital sculpting",
+   "note": "Open versus proprietary sculpting app.",
+   "verdict": "same_job"
+  },
+  "repo:iterative-computer/powermove alternative_to tool:hyperframes": {
+   "job": null,
+   "note": "An NLE for editing versus an HTML-to-video renderer.",
+   "verdict": "different_job"
+  },
+  "repo:iveevi/ngf alternative_to tool:draco3dgltf": {
+   "job": "mesh compression",
+   "note": "Learned vs Draco quantised coding.",
+   "verdict": "same_job"
+  },
+  "repo:jayspiffy/gameassetstudio alternative_to repo:aldegad/sprite-gen": {
+   "job": "turn a character into sprite sheets",
+   "note": "Both make animated sprite sets; one adds more.",
+   "verdict": "same_job"
+  },
+  "repo:jstzwj/mikudancestudio alternative_to repo:noname0310/babylon-mmd": {
+   "job": "animating MMD models with VMD motion",
+   "note": "Desktop studio vs Babylon.js playback.",
+   "verdict": "same_job"
+  },
+  "repo:jtydhr88/comfyui-instanthmr alternative_to op:video.pose_track": {
+   "job": "markerless motion capture from video",
+   "note": "Body mesh recovery versus landmarks; same purpose.",
+   "verdict": "same_job"
+  },
+  "repo:juneyaooo/rea-video alternative_to project:hyperframes-reverse-any-video": {
+   "job": "reverse a reference clip into a code video",
+   "note": "Both study a reference animation and reproduce it in code.",
+   "verdict": "same_job"
+  },
+  "repo:kajisho5/ffmpeg-skill alternative_to op:ffmpeg.run": {
+   "job": "editing video with ffmpeg",
+   "note": "Both run ffmpeg to inspect and edit video.",
+   "verdict": "same_job"
+  },
+  "repo:kane50613/takumi alternative_to op:web.snapshot": {
+   "job": "render HTML/CSS to a still image",
+   "note": "Both render page code to images.",
+   "verdict": "same_job"
+  },
+  "repo:killedbyapixel/littlejs alternative_to tool:phaser": {
+   "job": "2D web game engine",
+   "note": "Both are HTML5 game engines.",
+   "verdict": "same_job"
+  },
+  "repo:klingairesearch/liveportrait alternative_to op:face.from_audio": {
+   "job": null,
+   "note": "Video-driven 2D portrait versus audio-driven 3D face.",
+   "verdict": "different_job"
+  },
+  "repo:leonxlnx/earshot alternative_to skill:render-box-audio": {
+   "job": null,
+   "note": "SFX search and sync QA versus music composition and mix gating.",
+   "verdict": "different_job"
+  },
+  "repo:libretro/slang-shaders alternative_to op:glsl.render": {
+   "job": null,
+   "note": "A shader library vs a shader renderer.",
+   "verdict": "different_job"
+  },
+  "repo:lightricks/ltx-video alternative_to repo:wan-video/wan2.1": {
+   "job": "open video generation",
+   "note": "Both are open video models.",
+   "verdict": "same_job"
+  },
+  "repo:luminabench/lumina-sfx alternative_to op:sound.spatial": {
+   "job": null,
+   "note": "A library-picking SFX skill vs a spatial renderer for given sounds.",
+   "verdict": "different_job"
+  },
+  "repo:majidmanzarpour/threejs-game-skills alternative_to skill:render-box-threejs": {
+   "job": null,
+   "note": "Three.js game building versus rendering three.js film shots.",
+   "verdict": "different_job"
+  },
+  "repo:makehumancommunity/mpfb2 alternative_to op:human.build": {
+   "job": null,
+   "note": "human.build runs MPFB2; a tool and the op that runs it.",
+   "verdict": "different_job"
+  },
+  "repo:meigen-ai/infinitetalk alternative_to op:video.lip_sync": {
+   "job": null,
+   "note": "Summary says talking-video generation; unclear if it re-mouths filmed footage like lip_sync.",
+   "verdict": "unclear"
+  },
+  "repo:melonjs/melonjs alternative_to tool:phaser": {
+   "job": "browser game engine",
+   "note": "Both are HTML5 game frameworks.",
+   "verdict": "same_job"
+  },
+  "repo:microsoft/playwright alternative_to tool:chrome-headless-shell": {
+   "job": null,
+   "note": "An automation library vs the browser binary it drives.",
+   "verdict": "different_job"
+  },
+  "repo:microsoft/sanddance alternative_to tool:d3": {
+   "job": null,
+   "note": "A unit-visualisation app versus a general charting library.",
+   "verdict": "different_job"
+  },
+  "repo:mitcad/mitcad alternative_to op:cad.build": {
+   "job": null,
+   "note": "Interactive CAD editor versus headless code-built CAD.",
+   "verdict": "different_job"
+  },
+  "repo:mmp/pbrt-v4 alternative_to tool:blender": {
+   "job": null,
+   "note": "A reference ray tracer vs a full 3D modelling and animation suite.",
+   "verdict": "different_job"
+  },
+  "repo:monzikwastaken/framegen alternative_to op:video.interpolate": {
+   "job": null,
+   "note": "Live playback interpolation in a browser versus producing a file.",
+   "verdict": "different_job"
+  },
+  "repo:motion-canvas/motion-canvas alternative_to tool:hyperframes": {
+   "job": "rendering code-defined animation to video",
+   "note": "Generator scenes vs HTML pages.",
+   "verdict": "same_job"
+  },
+  "repo:mxgmn/markovjunior alternative_to skill:render-box-procedural": {
+   "job": null,
+   "note": "A rewrite-rule tool versus a how-to for coordinate-function procedural elements.",
+   "verdict": "different_job"
+  },
+  "repo:mxgmn/wavefunctioncollapse alternative_to skill:render-box-procedural": {
+   "job": null,
+   "note": "A synthesis algorithm versus a skill for deterministic procedural work.",
+   "verdict": "different_job"
+  },
+  "repo:nexu-io/openmotion alternative_to tool:hyperframes": {
+   "job": "rendering HTML motion pages to video",
+   "note": "Both write scenes in HTML and export video.",
+   "verdict": "same_job"
+  },
+  "repo:nicklockwood/shapescript alternative_to op:cad.build": {
+   "job": "script solid parts",
+   "note": "Both define solids by code.",
+   "verdict": "same_job"
+  },
+  "repo:nihui/qwenimage-ncnn-vulkan alternative_to tool:torch": {
+   "job": null,
+   "note": "A single-model runtime vs a general deep-learning framework.",
+   "verdict": "different_job"
+  },
+  "repo:noizai/worldsonus alternative_to op:foley.events": {
+   "job": "generating synchronised sound for video",
+   "note": "Generated motion-matched audio versus event-placed foley.",
+   "verdict": "same_job"
+  },
+  "repo:noniv/atlantis alternative_to skill:render-box-procedural": {
+   "job": null,
+   "note": "A worked example demo versus a procedural method skill.",
+   "verdict": "different_job"
+  },
+  "repo:noniv/web-ocean alternative_to repo:directed-games/directed-ocean": {
+   "job": "real-time web ocean rendering",
+   "note": "Both render ocean water on the web.",
+   "verdict": "same_job"
+  },
+  "repo:nv-tlabs/unirelight alternative_to op:video.relight": {
+   "job": "relight a video",
+   "note": "Both relight footage.",
+   "verdict": "same_job"
+  },
+  "repo:nv-tlabs/vipe alternative_to op:video.depth": {
+   "job": "per-frame depth estimation for video",
+   "note": "ViPE adds poses and metric depth.",
+   "verdict": "same_job"
+  },
+  "repo:omnichar/omnichar alternative_to op:video.face_match": {
+   "job": null,
+   "note": "A generative pipeline studio versus a face identity measurement.",
+   "verdict": "different_job"
+  },
+  "repo:omnichar/omnichar alternative_to tool:comfyui": {
+   "job": "run generative node graphs",
+   "note": "Its engine states it replaces ComfyUI as the render backend.",
+   "verdict": "same_job"
+  },
+  "repo:omnisvg/omnisvg alternative_to op:svg.trace": {
+   "job": "raster to SVG vectors",
+   "note": "Both turn a bitmap into SVG paths.",
+   "verdict": "same_job"
+  },
+  "repo:opendronemap/odm alternative_to tool:mve": {
+   "job": "photogrammetry reconstruction",
+   "note": "Both reconstruct 3D from photos.",
+   "verdict": "same_job"
+  },
+  "repo:openfilm/openfilm alternative_to op:web.capture": {
+   "job": null,
+   "note": "A whole video agent vs the page-capture step.",
+   "verdict": "different_job"
+  },
+  "repo:openglobus/openglobus alternative_to repo:cesiumgs/cesium": {
+   "job": "web globe and map rendering",
+   "note": "Both are WebGL globe libraries.",
+   "verdict": "same_job"
+  },
+  "repo:openstory-so/openstory alternative_to skill:render-studio": {
+   "job": "make a narrative short film from a script",
+   "note": "Both run a staged script-to-film pipeline.",
+   "verdict": "same_job"
+  },
+  "repo:phongdaot/mocapanything alternative_to op:video.pose_track": {
+   "job": "monocular motion capture",
+   "note": "Both turn video into 3D motion.",
+   "verdict": "same_job"
+  },
+  "repo:playcanvas/react alternative_to tool:react-three-fiber": {
+   "job": "declarative 3D scenes in React",
+   "note": "Both are React 3D scene renderers.",
+   "verdict": "same_job"
+  },
+  "repo:plotly/plotly.js alternative_to tool:d3": {
+   "job": "drawing charts from data",
+   "note": "Declarative JSON figures vs hand-built D3.",
+   "verdict": "same_job"
+  },
+  "repo:previsworld/previsworld alternative_to skill:render-studio-previs": {
+   "job": "agent-built Blender previs",
+   "note": "Both block shots in Blender before generation.",
+   "verdict": "same_job"
+  },
+  "repo:pytraveler/yue2-comfyui alternative_to op:music.render": {
+   "job": null,
+   "note": "Lyrics-to-song generation versus rendering given MIDI to audio.",
+   "verdict": "different_job"
+  },
+  "repo:qwenaudio/thinksound alternative_to repo:hkchengrex/mmaudio": {
+   "job": "video-to-audio generation",
+   "note": "Both generate synced sound for silent video.",
+   "verdict": "same_job"
+  },
+  "repo:qwenlm/qwen3-tts alternative_to op:audio.speak": {
+   "job": "text to speech",
+   "note": "The same model family as the op.",
+   "verdict": "same_job"
+  },
+  "repo:raydestar/reference-asset-compiler alternative_to skill:render-studio-assets-matte": {
+   "job": "building gated, rigged character 3D assets",
+   "note": "Overlaps on characters; B also covers props and mattes.",
+   "verdict": "same_job"
+  },
+  "repo:remi-kailli/blender-procedural-animation-skill alternative_to skill:render-box-blender": {
+   "job": null,
+   "note": "Building Blender shots versus rendering given scenes on Render Box.",
+   "verdict": "different_job"
+  },
+  "repo:remotion-dev/remotion alternative_to tool:hyperframes": {
+   "job": "render code-defined frames to video",
+   "note": "Both render scripted web/React frames to MP4.",
+   "verdict": "same_job"
+  },
+  "repo:resemble-ai/chatterbox alternative_to op:audio.speak": {
+   "job": "text-to-speech",
+   "note": "Both voice written lines.",
+   "verdict": "same_job"
+  },
+  "repo:ronak-create/fablecut alternative_to tool:opentimelineio": {
+   "job": null,
+   "note": "A browser editor versus an interchange format.",
+   "verdict": "different_job"
+  },
+  "repo:samg-coder/solstice alternative_to repo:ericflo/webgpu-virtual-mesh": {
+   "job": "streaming virtualised geometry in WebGPU",
+   "note": "Solstice adds GI and atmosphere.",
+   "verdict": "same_job"
+  },
+  "repo:sbharadwajj/genlit alternative_to op:video.relight": {
+   "job": null,
+   "note": "Relighting a single image versus relighting a video clip.",
+   "verdict": "different_job"
+  },
+  "repo:sfumato-ai/tela alternative_to tool:comfyui": {
+   "job": "run diffusion video model inference locally",
+   "note": "For running H3 locally tela replaces ComfyUI.",
+   "verdict": "same_job"
+  },
+  "repo:sgenoud/replicad alternative_to op:cad.build": {
+   "job": "code-built CAD parts",
+   "note": "Both build OCCT parts from code.",
+   "verdict": "same_job"
+  },
+  "repo:shpigford/nurb alternative_to op:cad.build": {
+   "job": "make a CAD part",
+   "note": "Both produce exportable parts.",
+   "verdict": "same_job"
+  },
+  "repo:soul-ailab/soulx-podcast alternative_to op:audio.speak": {
+   "job": "text-to-speech",
+   "note": "Two-voice dialogue TTS vs the op's TTS.",
+   "verdict": "same_job"
+  },
+  "repo:spatiaos/procedura alternative_to op:cad.build": {
+   "job": null,
+   "note": "A whole agent modelling pipeline versus a CAD kernel op.",
+   "verdict": "different_job"
+  },
+  "repo:st-tech/ppf-contact-solver alternative_to op:physics.run": {
+   "job": null,
+   "note": "Cloth and soft contact solver versus stepping MuJoCo articulated models.",
+   "verdict": "different_job"
+  },
+  "repo:systran/faster-whisper alternative_to tool:whisper-cpp": {
+   "job": "Whisper speech recognition",
+   "note": "Both transcribe with Whisper weights.",
+   "verdict": "same_job"
+  },
+  "repo:taruntomar122/deltasr alternative_to op:video.upscale": {
+   "job": "upscale video",
+   "note": "Both are video super-resolution.",
+   "verdict": "same_job"
+  },
+  "repo:tencent-hunyuan/hunyuan3d-2 alternative_to repo:microsoft/trellis": {
+   "job": "image-to-3D generation",
+   "note": "Two open image-to-3D models.",
+   "verdict": "same_job"
+  },
+  "repo:tencent-hunyuan/hunyuanvideo alternative_to repo:wan-video/wan2.1": {
+   "job": "open video generation",
+   "note": "Both are open video generation models.",
+   "verdict": "same_job"
+  },
+  "repo:threedle/ll3m alternative_to skill:render-box-blender": {
+   "job": null,
+   "note": "Authoring 3D assets with agents versus rendering Blender scenes.",
+   "verdict": "different_job"
+  },
+  "repo:timschmidt/csgrs alternative_to op:cad.build": {
+   "job": "code-built CAD solids",
+   "note": "Rust CSG/B-rep kernel vs build123d.",
+   "verdict": "same_job"
+  },
+  "repo:tmjeong1103/rimkit alternative_to op:motion.retarget": {
+   "job": null,
+   "note": "Robot retargeting versus retargeting onto a Blender figure.",
+   "verdict": "different_job"
+  },
+  "repo:tomatoparkdao/omniailab-ai-director alternative_to skill:render-studio-shot-cards": {
+   "job": "planning shot directing decisions before generating prompts",
+   "note": "Prompt skill vs linted shot cards.",
+   "verdict": "same_job"
+  },
+  "repo:toyxyz/toyxyz_rgbmocap alternative_to op:motion.retarget": {
+   "job": null,
+   "note": "Video-to-motion capture plus retarget versus the retarget step alone.",
+   "verdict": "different_job"
+  },
+  "repo:tradingview/lightweight-charts alternative_to tool:d3": {
+   "job": "draw data charts",
+   "note": "Both draw interactive charts; specialised time-series versus general.",
+   "verdict": "same_job"
+  },
+  "repo:tsunehimatoi/psd2live alternative_to op:puppet.render": {
+   "job": "2D cut-out puppet animation",
+   "note": "Both rig and render 2D puppets, with different inputs.",
+   "verdict": "same_job"
+  },
+  "repo:tugcantopaloglu/godot-mcp alternative_to repo:hi-godot/godot-ai": {
+   "job": "drive Godot via MCP",
+   "note": "Both are Godot MCP servers.",
+   "verdict": "same_job"
+  },
+  "repo:u3dreal/molecular-plus alternative_to op:particles.batch": {
+   "job": null,
+   "note": "Bonded/soft particles in Blender vs batched fluid particles.",
+   "verdict": "different_job"
+  },
+  "repo:ukr8b3g-cmyk/h3-character-sheet-designer alternative_to skill:render-studio-look-dev": {
+   "job": null,
+   "note": "A character-sheet node versus the whole look-development stage.",
+   "verdict": "different_job"
+  },
+  "repo:vincentsch/explainroo alternative_to tool:hyperframes": {
+   "job": "render code-drawn scenes to video",
+   "note": "Both turn scripted JS/HTML scenes into video.",
+   "verdict": "same_job"
+  },
+  "repo:webodm/webodm alternative_to tool:mve": {
+   "job": "photogrammetry reconstruction",
+   "note": "Both reconstruct 3D from photo sets.",
+   "verdict": "same_job"
+  },
+  "repo:williamngan/pts alternative_to tool:p5": {
+   "job": "creative-coding canvas drawing",
+   "note": "Both are creative-coding libraries.",
+   "verdict": "same_job"
+  },
+  "repo:wqyin/smplest-x alternative_to op:video.pose_track": {
+   "job": "markerless body capture from video",
+   "note": "SMPL-X output vs landmarks.",
+   "verdict": "same_job"
+  },
+  "repo:wrong-nebula/forma alternative_to tool:blender": {
+   "job": "agent-scripted 3D modelling to GLB",
+   "note": "Declarative modelling engine instead of headless Blender scripts.",
+   "verdict": "same_job"
+  },
+  "repo:wrong-nebula/jolteon alternative_to tool:blender": {
+   "job": null,
+   "note": "A renderer only versus a full 3D suite.",
+   "verdict": "different_job"
+  },
+  "repo:xberg-io/xberg alternative_to skill:render-box-read-text": {
+   "job": null,
+   "note": "A general extraction engine vs a proven-OCR how-to; tool vs method.",
+   "verdict": "different_job"
+  },
+  "repo:xiaomi-research/xiaomi-ocr-0 alternative_to tool:rapidocr": {
+   "job": "OCR",
+   "note": "Both read text from images.",
+   "verdict": "same_job"
+  },
+  "repo:yebisu0529-ship-it/comfyui-ben3 alternative_to op:image.remove_background": {
+   "job": "background removal",
+   "note": "BEN3 vs rembg models.",
+   "verdict": "same_job"
+  },
+  "repo:yfde/anymate alternative_to op:motion.retarget": {
+   "job": null,
+   "note": "Auto-rigging a mesh versus retargeting motion onto an existing rig.",
+   "verdict": "different_job"
+  },
+  "repo:zexinhe/neural-lightrig alternative_to op:video.relight": {
+   "job": null,
+   "note": "Single-image material estimation versus a clip relight op.",
+   "verdict": "different_job"
+  },
+  "repo:zimengxiong/modelr alternative_to model:microsoft/trellis": {
+   "job": null,
+   "note": "Modelr may be a local runtime of a model like TRELLIS rather than an alternative.",
+   "verdict": "unclear"
+  },
+  "repo:zuiho-kai/h3-metal alternative_to repo:antirez/h3.c": {
+   "job": "run H3 on Apple silicon",
+   "note": "Both are Metal H3 engines.",
+   "verdict": "same_job"
+  },
+  "tool:build123d alternative_to tool:cadquery": {
+   "job": "parametric CAD in Python on OCCT",
+   "note": "Two equivalent libraries.",
+   "verdict": "same_job"
+  },
+  "tool:cadquery alternative_to op:cad.build": {
+   "job": "parametric CAD from Python on OCCT",
+   "note": "CadQuery and build123d do the same job.",
+   "verdict": "same_job"
+  },
+  "tool:dragonbones alternative_to tool:spine": {
+   "job": "2D skeletal animation",
+   "note": "Open versus proprietary skeletal animation editor.",
+   "verdict": "same_job"
+  },
+  "tool:faster-whisper alternative_to tool:whisper-cpp": {
+   "job": "local Whisper transcription with word timestamps",
+   "note": "Both run Whisper locally.",
+   "verdict": "same_job"
+  },
+  "tool:freecad alternative_to op:cad.build": {
+   "job": "make a parametric CAD part by script",
+   "note": "Both script parametric CAD.",
+   "verdict": "same_job"
+  },
+  "tool:kokoro alternative_to op:audio.speak": {
+   "job": "text-to-speech",
+   "note": "Small CPU TTS vs the op's TTS.",
+   "verdict": "same_job"
+  },
+  "tool:mlx-whisper alternative_to tool:whisper-cpp": {
+   "job": "local speech recognition with word timings",
+   "note": "Same Whisper model on a different runtime.",
+   "verdict": "same_job"
+  },
+  "tool:mujoco alternative_to op:physics.run": {
+   "job": null,
+   "note": "physics.run runs MuJoCo; a tool and the op that runs it.",
+   "verdict": "different_job"
+  },
+  "tool:newton-physics alternative_to tool:mujoco": {
+   "job": "articulated physics simulation",
+   "note": "Both simulate robots and contact.",
+   "verdict": "same_job"
+  },
+  "tool:physx alternative_to tool:jolt-physics": {
+   "job": "rigid-body physics",
+   "note": "Both are physics engines.",
+   "verdict": "same_job"
+  },
+  "tool:remotion alternative_to tool:hyperframes": {
+   "job": "rendering code-defined video frame by frame",
+   "note": "React components vs HTML pages.",
+   "verdict": "same_job"
+  },
+  "tool:unity alternative_to tool:godot": {
+   "job": "game engine",
+   "note": "Closed versus open game engine.",
+   "verdict": "same_job"
+  },
+  "tool:unreal-engine alternative_to tool:blender": {
+   "job": "3D scene building and cinematic rendering",
+   "note": "Both are full 3D environments that render cinematics.",
+   "verdict": "same_job"
+  },
+  "tool:webcodecs alternative_to op:web.capture": {
+   "job": null,
+   "note": "An in-page encoding API vs a page-to-video capture op.",
+   "verdict": "different_job"
+  },
+  "verifier:agent-modeling-bench-by-measured-geometry alternative_to method:benchmark-an-agent-driving-a-sculpting-app-over-mcp": {
+   "job": "benchmark agent 3D modelling by output geometry",
+   "note": "Both score agent-made meshes numerically.",
+   "verdict": "same_job"
+  },
+  "verifier:blender-reference-visual-match-checklist alternative_to op:measure.visual": {
+   "job": "judging how closely a render matches a reference",
+   "note": "Rated rubric vs computed metric.",
+   "verdict": "same_job"
+  },
+  "verifier:blind-five-dimension-rubric-for-agent-built-models alternative_to method:benchmark-a-skill-package-with-paired-blind-agent-runs": {
+   "job": "blind evaluation of a skill or toolkit change",
+   "note": "Both compare baseline and candidate agent runs scored blind.",
+   "verdict": "same_job"
+  },
+  "verifier:bpy-determinism-digest-harness alternative_to op:measure.replay": {
+   "job": "prove a build replays deterministically",
+   "note": "Both check that rerunning a build gives identical results.",
+   "verdict": "same_job"
+  },
+  "verifier:browser-game-invariants-visual-and-fps-suite alternative_to method:protect-chosen-game-states-with-screenshot-baselines": {
+   "job": null,
+   "note": "A whole game test suite vs the screenshot-baseline part it contains.",
+   "verdict": "different_job"
+  },
+  "verifier:code-video-prompt-set alternative_to verifier:single-file-threejs-scene-prompt": {
+   "job": "eval agents that render code-made visuals",
+   "note": "Both are prompt sets probing code-to-visual ability.",
+   "verdict": "same_job"
+  },
+  "verifier:exact-deterministic-physics-checkpoint-reference alternative_to method:bind-a-rigid-body-checkpoint-to-its-replay-inputs": {
+   "job": null,
+   "note": "An exact-match verifier vs a note on what a snapshot stores.",
+   "verdict": "different_job"
+  },
+  "verifier:exact-deterministic-physics-checkpoint-reference alternative_to op:measure.replay": {
+   "job": "verifying deterministic replay",
+   "note": "Stored exact reference versus rerun-and-compare.",
+   "verdict": "same_job"
+  },
+  "verifier:face-feature-comparison-against-a-reference-picture alternative_to verifier:identity-shape-error-for-face-reconstruction": {
+   "job": "score a 3D head's likeness to a reference photo",
+   "note": "Both compare a rendered head with a photo by face landmarks.",
+   "verdict": "same_job"
+  },
+  "verifier:flat-motion-stretch-detector alternative_to op:measure.motion": {
+   "job": null,
+   "note": "Frame-difference flatness of video vs measuring pose curve files.",
+   "verdict": "different_job"
+  },
+  "verifier:fvd alternative_to op:measure.visual": {
+   "job": null,
+   "note": "A distribution metric versus a candidate-reference comparison.",
+   "verdict": "different_job"
+  },
+  "verifier:geneval alternative_to verifier:clip-score": {
+   "job": "scoring text-image agreement of generated images",
+   "note": "Detection-based benchmark vs embedding similarity.",
+   "verdict": "same_job"
+  },
+  "verifier:graded-relevance-regression-gate-for-a-design-catalogue-search alternative_to verifier:golden-retrieval-regression-set": {
+   "job": "retrieval regression gate",
+   "note": "Both fix query cases and assert retrieval results.",
+   "verdict": "same_job"
+  },
+  "verifier:harbor-sandboxed-agent-task alternative_to verifier:agent-skill-task-evals": {
+   "job": "grade an agent on a task",
+   "note": "Both package agent tasks with automated grading.",
+   "verdict": "same_job"
+  },
+  "verifier:held-frame-loop-pixel-compare alternative_to op:measure.visual": {
+   "job": "comparing a render with a reference",
+   "note": "Both diff candidate pictures against a reference.",
+   "verdict": "same_job"
+  },
+  "verifier:impeccable-design-anti-pattern-detector alternative_to verifier:sloplint-design-floor-gates": {
+   "job": "lint generated UI for design tells",
+   "note": "Both are design rule gates for generated pages.",
+   "verdict": "same_job"
+  },
+  "verifier:independent-fresh-session-build-review-against-frozen-requirements alternative_to verifier:independent-3d-quality-review": {
+   "job": null,
+   "note": "Same maker/judge split but different deliverables (games vs 3D).",
+   "verdict": "different_job"
+  },
+  "verifier:isolated-blind-pairwise-skill-arm-eval alternative_to verifier:agent-skill-task-evals": {
+   "job": "evaluating agent skills",
+   "note": "Pairwise blind arms versus per-task assertions.",
+   "verdict": "same_job"
+  },
+  "verifier:llm-written-three-js-compat-corpus alternative_to verifier:single-file-threejs-benchmark-prompts": {
+   "job": null,
+   "note": "Testing a renderer's compatibility versus benchmarking model output.",
+   "verdict": "different_job"
+  },
+  "verifier:mean-rgb-error-against-cycles-reference-renders alternative_to verifier:golden-image-psnr-and-percentile-tolerance": {
+   "job": "image error against a reference",
+   "note": "Both score renders against reference images.",
+   "verdict": "same_job"
+  },
+  "verifier:one-shot-small-check alternative_to verifier:one-shot-game-prompt": {
+   "job": "judge an agent-built browser game",
+   "note": "Both assess one-shot browser games.",
+   "verdict": "same_job"
+  },
+  "verifier:per-backend-golden-image-pixel-diff-and-ssim alternative_to verifier:golden-image-psnr-and-percentile-tolerance": {
+   "job": "golden-image regression checks for renders",
+   "note": "SSIM/pixel percent vs PSNR/percentile.",
+   "verdict": "same_job"
+  },
+  "verifier:pixel-art-render-contract-flags alternative_to method:report-changed-pixels-to-prove-a-scoped-sprite-edit": {
+   "job": null,
+   "note": "Checking a new asset's render contract versus proving an edit's scope.",
+   "verdict": "different_job"
+  },
+  "verifier:port-parity-corpus-captured-from-the-legacy-engine alternative_to verifier:backend-op-parity-against-cpu-reference": {
+   "job": null,
+   "note": "Whole-engine legacy parity versus per-op backend parity.",
+   "verdict": "different_job"
+  },
+  "verifier:psnr alternative_to op:measure.visual": {
+   "job": null,
+   "note": "measure.visual computes PSNR among its metrics (min_psnr); one metric inside the op, not a substitute for it (independent check, 10 Dec).",
+   "verdict": "different_job"
+  },
+  "verifier:render-gm-cases-and-triage-against-gold-baselines alternative_to op:measure.visual": {
+   "job": null,
+   "note": "A per-backend hash baseline system versus a visual similarity measure.",
+   "verdict": "different_job"
+  },
+  "verifier:single-answer-rubric-score-judge alternative_to method:judge-two-answers-pairwise-after-the-judge-writes-its-own": {
+   "job": "LLM-judging answer quality",
+   "note": "Absolute rubric scores vs pairwise verdicts.",
+   "verdict": "same_job"
+  },
+  "verifier:skill-with-without-lift alternative_to method:optimize-an-agent-system-prompt-against-an-eval-set": {
+   "job": null,
+   "note": "Measuring one skill's lift versus optimising a system prompt.",
+   "verdict": "different_job"
+  },
+  "verifier:sprite-sheet-scale-and-baseline-qc alternative_to repo:0x0funky/agent-sprite-forge": {
+   "job": null,
+   "note": "A QC verifier versus a sprite-making toolset.",
+   "verdict": "different_job"
+  },
+  "verifier:ssim alternative_to op:measure.visual": {
+   "job": "comparing a render with a reference",
+   "note": "SSIM scores candidate against reference frames.",
+   "verdict": "same_job"
+  },
+  "verifier:t3bench-and-gpteval3d-text-to-3d-prompt-suites alternative_to verifier:frozen-text-to-3d-prompt-bench": {
+   "job": "text-to-3D prompt suite",
+   "note": "Both are fixed text-to-3D prompt sets.",
+   "verdict": "same_job"
+  }
+ }
+}

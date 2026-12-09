@@ -1,0 +1,44 @@
+# Dark blue contrasting clean design system
+
+Method · `method:dark-blue-contrasting-clean`
+
+Design-system preset: dark-blue base, strong contrast, cobalt gradient feature blocks, crisp framed structure, restrained premium glow
+
+- Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md
+- Also called: dark blue ui
+
+## When to use
+
+A page or app should adopt this specific visual language as a whole system.
+
+## Decide
+
+Apply as a full system (surfaces, type, structure, accent, motion) rather than borrowing one effect.
+
+## Inputs
+
+Page content and sections, brand accent colour.
+
+## Method
+
+Set tokens first (background, surfaces, borders, type, accent); build structure; add the signature atmosphere last; keep motion slow. Rules: dark-blue base, strong contrast, cobalt gradient feature blocks, crisp framed structure, restrained premium glow
+
+## Expected artifact
+
+A page or component set in this visual system.
+
+## Check
+
+Text contrast holds over the atmosphere; structure aligns to one grid; the signature effect stays secondary to content.
+
+## Failure clue
+
+Typical failures: overexposed glow, low-contrast dividers.
+
+## Provenance
+
+https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md
+
+## Links
+
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:dark-blue-contrasting-clean provenance names 'mengto skills'

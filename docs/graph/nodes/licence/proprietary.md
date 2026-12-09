@@ -1,0 +1,150 @@
+# proprietary
+
+Licence · `licence:proprietary`
+
+Closed terms set by the vendor: usable only as a hosted service or under its own agreement, never inside the open image.
+
+## Linked from
+
+- [Claude](../model/claude.md) (`model:claude`) requires this
+- [Claude Fable 5.2](../model/claude-fable-5-2.md) (`model:claude-fable-5-2`) requires this
+- [Claude Opus 5.5](../model/claude-opus-5-5.md) (`model:claude-opus-5-5`) requires this
+- [Gemini 2.5 Flash Image (Nano Banana)](../model/gemini-2-5-flash-image.md) (`model:gemini-2-5-flash-image`) requires this
+- [Gemini 4 Argon](../model/gemini-4-argon.md) (`model:gemini-4-argon`) requires this
+- [Gemini 4 Hydrogen](../model/gemini-4-hydrogen.md) (`model:gemini-4-hydrogen`) requires this
+- [Gemini 4 Neon](../model/gemini-4-neon.md) (`model:gemini-4-neon`) requires this
+- [Gemini Omni](../model/gemini-omni.md) (`model:gemini-omni`) requires this
+- [GPT-4o image generation](../model/gpt-4o-image.md) (`model:gpt-4o-image`) requires this
+- [GPT-6 Astra](../model/gpt-6-astra.md) (`model:gpt-6-astra`) requires this
+- [GPT Image](../model/gpt-image.md) (`model:gpt-image`) requires this
+- [GPT Image 2](../model/gpt-image-2.md) (`model:gpt-image-2`) requires this
+- [GPT Image 2.6](../model/gpt-image-2-6.md) (`model:gpt-image-2-6`) requires this
+- [GPT Images 2.5](../model/gpt-images-2-5.md) (`model:gpt-images-2-5`) requires this
+- [Grok Imagine](../model/grok-imagine.md) (`model:grok-imagine`) requires this
+- [Hunyuan 3D 3.6](../model/hunyuan-3d-3-6.md) (`model:hunyuan-3d-3-6`) requires this
+- [Imagen 4 Ultra](../model/imagen-4-ultra.md) (`model:imagen-4-ultra`) requires this
+- [Juice-1](../model/juice-1.md) (`model:juice-1`) requires this
+- [Kling 3.0](../model/kling-3-0.md) (`model:kling-3-0`) requires this
+- [Kling O1](../model/kling-o1.md) (`model:kling-o1`) requires this
+- [Midjourney Video](../model/midjourney-video.md) (`model:midjourney-video`) requires this
+- [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`) requires this
+- [MiniMax M4](../model/minimax-m4.md) (`model:minimax-m4`) requires this
+- [Mureka V7](../model/mureka-v7.md) (`model:mureka-v7`) requires this
+- [Nano Banana](../model/nano-banana.md) (`model:nano-banana`) requires this
+- [Nano Banana 2](../model/nano-banana-2.md) (`model:nano-banana-2`) requires this
+- [Nano Banana Pro](../model/nano-banana-pro.md) (`model:nano-banana-pro`) requires this
+- [OmniHuman-1](../model/omnihuman-1.md) (`model:omnihuman-1`) requires this
+- [Qwen3.8 Omni Flash](../model/qwen3-8-omni-flash.md) (`model:qwen3-8-omni-flash`) requires this
+- [Runway Aleph](../model/runway-aleph.md) (`model:runway-aleph`) requires this
+- [Sage (Levanto Labs)](../model/sage-levanto-labs.md) (`model:sage-levanto-labs`) requires this
+- [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`) requires this
+- [Seedance 1.0](../model/seedance-1-0.md) (`model:seedance-1-0`) requires this
+- [Seedance 1.0 Lite reference-to-video](../model/seedance-1-0-lite.md) (`model:seedance-1-0-lite`) requires this
+- [Seedance 2.0](../model/seedance-2-0.md) (`model:seedance-2-0`) requires this
+- [Seedream](../model/seedream.md) (`model:seedream`) requires this
+- [Sora 2](../model/sora-2.md) (`model:sora-2`) requires this
+- [Sync lipsync-2-pro](../model/sync-lipsync-2-pro.md) (`model:sync-lipsync-2-pro`) requires this
+- [Tripo H3.1](../model/tripo-h3-1.md) (`model:tripo-h3-1`) requires this
+- [Tripo H3.5](../model/tripo-h3-5.md) (`model:tripo-h3-5`) requires this
+- [Veo 3](../model/veo-3.md) (`model:veo-3`) requires this
+- [Veo 3.1](../model/veo-3-1.md) (`model:veo-3-1`) requires this
+- [Veo 3 fast](../model/veo-3-fast.md) (`model:veo-3-fast`) requires this
+- [Vidu](../model/vidu.md) (`model:vidu`) requires this
+- [Wan 2.5 Preview](../model/wan-2-5-preview.md) (`model:wan-2-5-preview`) requires this
+- [AA-3D Showcase](../project/aa-3d-showcase.md) (`project:aa-3d-showcase`) requires this
+- [Adobe MCP support](../project/adobe-mcp.md) (`project:adobe-mcp`) requires this
+- [Adobe Project Light Touch](../project/adobe-project-light-touch.md) (`project:adobe-project-light-touch`) requires this
+- [Google Antigravity](../project/antigravity.md) (`project:antigravity`) requires this
+- [Arcads](../project/arcads-ai.md) (`project:arcads-ai`) requires this
+- [AutoPose](../project/autopose.md) (`project:autopose`) requires this
+- [AutoSprite](../project/autosprite.md) (`project:autosprite`) requires this
+- [BeamNG.drive](../project/beamng-drive.md) (`project:beamng-drive`) requires this
+- [Beeble](../project/beeble.md) (`project:beeble`) requires this
+- [Claude Code](../project/claude-code.md) (`project:claude-code`) requires this
+- [Claude interactive connectors (MCP Apps)](../project/claude-mcp-apps.md) (`project:claude-mcp-apps`) requires this
+- [Crystal Upscaler](../project/crystal-upscaler.md) (`project:crystal-upscaler`) requires this
+- [2.5D animated story skill (darlan)](../project/darlan-2-5d-story-skill.md) (`project:darlan-2-5d-story-skill`) requires this
+- [Devin CLI](../project/devin-cli.md) (`project:devin-cli`) requires this
+- [Doubao](../project/doubao.md) (`project:doubao`) requires this
+- [Draw Things](../project/draw-things.md) (`project:draw-things`) requires this
+- [NVIDIA Edify 3D](../project/edify-3d.md) (`project:edify-3d`) requires this
+- [ElevenLabs](../project/elevenlabs.md) (`project:elevenlabs`) requires this
+- [Fab](../project/fab.md) (`project:fab`) requires this
+- [fal](../project/fal-ai.md) (`project:fal-ai`) requires this
+- [Flora](../project/flora.md) (`project:flora`) requires this
+- [GAMEABLE (Avataros)](../project/gameable.md) (`project:gameable`) requires this
+- [Gemini Decisions API](../project/gemini-decisions-api.md) (`project:gemini-decisions-api`) requires this
+- [Gemini Neon](../project/gemini-neon.md) (`project:gemini-neon`) requires this
+- [Genex game platform](../project/genex-games.md) (`project:genex-games`) requires this
+- [Glif](../project/glif.md) (`project:glif`) requires this
+- [Google Colab](../project/google-colab.md) (`project:google-colab`) requires this
+- [Google Colab Remote MCP](../project/google-colab-remote-mcp.md) (`project:google-colab-remote-mcp`) requires this
+- [Google Earth](../project/google-earth.md) (`project:google-earth`) requires this
+- [Google Flow](../project/google-flow.md) (`project:google-flow`) requires this
+- [Google Photorealistic 3D Tiles](../project/google-photorealistic-3d-tiles.md) (`project:google-photorealistic-3d-tiles`) requires this
+- [Gorg.ai](../project/gorg-ai.md) (`project:gorg-ai`) requires this
+- [HeyGen](../project/heygen.md) (`project:heygen`) requires this
+- [HeyGen MCP](../project/heygen-mcp.md) (`project:heygen-mcp`) requires this
+- [Higgsfield](../project/higgsfield.md) (`project:higgsfield`) requires this
+- [HyperFrames Studio](../project/hyperframes-studio.md) (`project:hyperframes-studio`) requires this
+- [iCity](../project/icity.md) (`project:icity`) requires this
+- [Ideogram Character API](../project/ideogram-character-api.md) (`project:ideogram-character-api`) requires this
+- [Jasper image editing model](../project/jasper-image-editing-model.md) (`project:jasper-image-editing-model`) requires this
+- [Jimeng CLI](../project/jimeng-cli.md) (`project:jimeng-cli`) requires this
+- [Krea Nodes](../project/krea-nodes.md) (`project:krea-nodes`) requires this
+- [Lovart](../project/lovart.md) (`project:lovart`) requires this
+- [Lucy Motion](../project/lucy-motion.md) (`project:lucy-motion`) requires this
+- [Lux3D](../project/lux3d.md) (`project:lux3d`) requires this
+- [Magnific Precision](../project/magnific-precision.md) (`project:magnific-precision`) requires this
+- [MAGOS](../project/magos-fluid-spell-duels.md) (`project:magos-fluid-spell-duels`) requires this
+- [Meshy](../project/meshy.md) (`project:meshy`) requires this
+- [Mixamo](../project/mixamo.md) (`project:mixamo`) requires this
+- [mtioon](../project/mtioon.md) (`project:mtioon`) requires this
+- [Okara launch library](../project/okara-launch-library.md) (`project:okara-launch-library`) requires this
+- [OpenAI o1](../project/openai-o1.md) (`project:openai-o1`) requires this
+- [OpenAI reinforcement fine-tuning](../project/openai-reinforcement-fine-tuning.md) (`project:openai-reinforcement-fine-tuning`) requires this
+- [Oversight Supply sections](../project/oversight-supply-sections.md) (`project:oversight-supply-sections`) requires this
+- [patch cloud Blender](../project/patch-cloud-blender.md) (`project:patch-cloud-blender`) requires this
+- [PixelLab](../project/pixellab.md) (`project:pixellab`) requires this
+- [Quixel Megascans](../project/quixel-megascans.md) (`project:quixel-megascans`) requires this
+- [Rhino and Grasshopper](../project/rhino-grasshopper.md) (`project:rhino-grasshopper`) requires this
+- [Rodin Gen-1](../project/rodin-gen-1.md) (`project:rodin-gen-1`) requires this
+- [RunPod](../project/runpod.md) (`project:runpod`) requires this
+- [Scenario](../project/scenario.md) (`project:scenario`) requires this
+- [Screen Studio](../project/screen-studio.md) (`project:screen-studio`) requires this
+- [SDF rendering engine (ty_kra_lab)](../project/sdf-rendering-engine-ty-kra-lab.md) (`project:sdf-rendering-engine-ty-kra-lab`) requires this
+- [Sketchfab](../project/sketchfab.md) (`project:sketchfab`) requires this
+- [SkyReels text-to-film agent](../project/skyreels-agent.md) (`project:skyreels-agent`) requires this
+- [SpAItial Echo-3 Mesh](../project/spaitial-echo-3-mesh.md) (`project:spaitial-echo-3-mesh`) requires this
+- [Sume Remix](../project/sume-remix.md) (`project:sume-remix`) requires this
+- [Suno](../project/suno.md) (`project:suno`) requires this
+- [Suno MCP](../project/suno-mcp.md) (`project:suno-mcp`) requires this
+- [Sync Labs](../project/sync-labs.md) (`project:sync-labs`) requires this
+- [Tapkit](../project/tapkit.md) (`project:tapkit`) requires this
+- [tldraw computer](../project/tldraw-computer.md) (`project:tldraw-computer`) requires this
+- [Tripo](../project/tripo.md) (`project:tripo`) requires this
+- [Unrender](../project/unrender.md) (`project:unrender`) requires this
+- [UVPackmaster 3](../project/uvpackmaster-3.md) (`project:uvpackmaster-3`) requires this
+- [VirtuCamera 2](../project/virtucamera-2.md) (`project:virtucamera-2`) requires this
+- [WavePrompt](../project/waveprompt.md) (`project:waveprompt`) requires this
+- [Weavy](../project/weavy.md) (`project:weavy`) requires this
+- [X hosted MCP](../project/x-mcp.md) (`project:x-mcp`) requires this
+- [cityengine-sdk](../repo/esri--cityengine-sdk.md) (`repo:esri/cityengine-sdk`) requires this
+- [Mapbox GL JS](../repo/mapbox--mapbox-gl-js.md) (`repo:mapbox/mapbox-gl-js`) requires this
+- [LL3M](../repo/threedle--ll3m.md) (`repo:threedle/ll3m`) requires this
+- [Aseprite](../tool/aseprite.md) (`tool:aseprite`) requires this
+- [EmberGen](../tool/embergen.md) (`tool:embergen`) requires this
+- [Figma](../tool/figma.md) (`tool:figma`) requires this
+- [Houdini](../tool/houdini.md) (`tool:houdini`) requires this
+- [NVIDIA Isaac Sim](../tool/isaac-sim.md) (`tool:isaac-sim`) requires this
+- [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`) requires this
+- [Live2D](../tool/live2d.md) (`tool:live2d`) requires this
+- [Live2D Cubism](../tool/live2d-cubism.md) (`tool:live2d-cubism`) requires this
+- [Photopea](../tool/photopea.md) (`tool:photopea`) requires this
+- [Spine (Esoteric Software)](../tool/spine.md) (`tool:spine`) requires this
+- [Substance Painter](../tool/substance-painter.md) (`tool:substance-painter`) requires this
+- [TouchDesigner](../tool/touchdesigner.md) (`tool:touchdesigner`) requires this
+- [Unity](../tool/unity.md) (`tool:unity`) requires this
+- [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`) requires this
+- [ZBrush](../tool/zbrush.md) (`tool:zbrush`) requires this
+- [SynthID Detector](../verifier/synthid-detector.md) (`verifier:synthid-detector`) requires this

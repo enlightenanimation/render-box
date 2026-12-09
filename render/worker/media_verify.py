@@ -198,7 +198,8 @@ def evaluate(expectations: Mapping[str, Any], summary: Mapping[str, Any], *, fil
     if decode is None:
         _check(checks, failures, "decode", "skip", None, None, "the worker was not asked to decode")
     elif decode.get("error"):
-        _check(checks, failures, "decode", "fail", "every stream decodes", None, str(decode["error"])[:400])
+        _check(checks, failures, "decode", "fail", "first video and first audio streams decode when present",
+               None, str(decode["error"])[:400])
     else:
         _check(checks, failures, "decode", "pass",
                {"video_frames_above": 0} if video else None,

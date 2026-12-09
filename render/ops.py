@@ -23,8 +23,9 @@ Public API:
   table, the default ``ops`` of a new tenant key (the gateway passes its own to ``protocol.parse_tenants``).
 - ``SESSION_FAMILIES``: the families a session (a held worker with its scene or models loaded) may host.
 - ``OpSpec(name, version, family, image, tier, cls, egress, wall_s_max, output_rule, declared_outputs,
-  max_output_files, command, estimate, guidance, params, members, installs, frames)``:
-  ``tier`` ``aca`` | ``batch``; ``egress`` ``blob`` (Deny plus the storage hosts the call may reach) | ``vm`` (a Batch
+  max_output_files, command, estimate, guidance, state, params, members, installs, frames)``:
+  ``state`` is the row's state class, required (``STATES``: ``world_source``, ``world_derived``, ``reads``,
+  ``files``; their meaning is beside ``STATES``); ``tier`` ``aca`` | ``batch``; ``egress`` ``blob`` (Deny plus the storage hosts the call may reach) | ``vm`` (a Batch
   VM); ``output_rule`` ``tree`` (an op that changes one working tree on a warm worker: every changed file outside the
   frozen layer and ``verified/``; no core row is one) |
   ``declared`` (one-use ops, run in ``/work/scratch``; the worker collects each declared path from the scratch folder,
@@ -52,12 +53,16 @@ Public API:
   Never a row that runs the caller's code or a page (``sandbox.run``, ``ffmpeg.run``'s raw argv, Blender with a
   script, Manim, web, GLSL and Lottie pages, which can read ``Date`` or ``Math.random``), Typst (``datetime.today()``),
   Mermaid (a gitGraph draws random commit ids) or a film row.
-- ``OpSpec.seats``: how many of one call's items one machine may run at once (default 1). A row with more than one
-  seat is shared (``shares(spec, hold_s)``): a call's items share the machines Azure gives the call, a machine that
-  finishes an item takes the next, and after the call its machines stay idle a short while for the tenant's next call
-  of the same scope (``dispatcher``, Batching and Machines). Only fixed tools that read nothing but their inputs, run
-  no caller code, open no browser and whose memory the row bounds get more than one seat; the reason is written
-  beside each row. Every other row keeps one seat and runs each item on a machine of its own, deleted after it.
+- ``OpSpec.seats``: how many of one call's items one machine may run at once (default 1). Every one-use ACA row runs
+  on reusable machines (``shares(spec, hold_s)``): a call's items share the machines Azure gives the call, a machine
+  that finishes an item takes the next, and after the call its machines stay idle a short while for the tenant's next
+  call of the same scope (``dispatcher``, Batching and Machines). Only fixed tools that read nothing but their inputs,
+  run no caller code, open no browser and whose memory the row bounds get more than one seat; the reason is written
+  beside each row. A row of one seat runs each item on a machine of its own, deleted after it; a plain call of such a
+  row (no items) runs alone on a machine its scope may use again (``reuses``): the machine's shared folders (the input
+  store, HOME, TMPDIR, ``/dev/shm``) are emptied before the call reports its end (``tiers.aca.launch_script``), and the
+  next plain call of the scope, image and class takes it within ``MACHINE_IDLE_S``, as clean as a new one, without the
+  new machine's start (8 Dec 2026; before, every such call made and deleted a machine of its own).
 - ``OpSpec.warm``: the row keeps a warm state between calls (``dispatcher``, Warm states), a function from a call's
   params to the params it sends the state (None for a call that cannot run on one). Default None. Set on
   ``blender.render`` (the scene: Blender's start, the file, its textures and BVH; a one-shot render and a session render
@@ -113,7 +118,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-from .protocol import FRAME_CHUNK, FRAME_WALL_S, Param, call_pieces, default_wall_s, valid_path
+from .protocol import FRAME_CHUNK, FRAME_WALL_S, SHEET_COLUMNS_MAX, Param, call_pieces, default_wall_s, valid_path
 from .protocol import HOSTED_CARRIES, IMAGE_TOOLS, default_container, default_video_codec, image_carries, video_encoder
 from .protocol import SESSION_FAMILIES as _SESSION_FAMILY_TABLE
 
@@ -121,6 +126,105 @@ BLOB, VM = "blob", "vm"
 ACA, BATCH = "aca", "batch"
 CPU, GPU = "cpu", "gpu"
 CPU_IMAGE, GPU_IMAGE = "render-cpu-film", "render-gpu"
+
+#: Every op's state class (``OpSpec.state``, required): what its outputs are to a world (``world``), the one place
+#: this is said. ``GET /render/ops``, the tool descriptions, the docs index, the knowledge graph and the
+#: ``render-box-worlds`` skill all read it from the row. A world holds three kinds of path, and ``worldmerge`` treats
+#: each by its own rule; an op's class says which kind its outputs become when they are kept:
+#:
+#: - ``world_source``: text a person or agent goes on editing (a script, curves, a grade, fitted values, a transcript):
+#:   kept as source and merged by unit or line. A ``tree`` row (one working tree it changes in place) is always one.
+#: - ``world_derived``: built from source the world keeps (a scene, a program, a spec, a cue sheet): rebuilt from that
+#:   source, never merged; keep it under ``derived/`` or type it ``derived`` in ``world.types.json``.
+#: - ``reads``: measures, checks and probes: only reports and metrics, never source. A report kept in a world is
+#:   derived from the version it read.
+#: - ``files``: file in, file out (convert, cut, encode, clean, restore): no recipe in a world; a kept output is an
+#:   asset taken whole by one side, never merged.
+#:
+#: A held machine (``warm``, a session of ``protocol.SESSION_FAMILIES``) is not a state: it is a cache of loaded work,
+#: lost when it ends. What a session leaves in a world follows its op's class: a ``scene`` session saves its scene (a
+#: ``world_derived`` .blend), a ``world`` session commits its ``world_source`` outputs, a ``model`` session commits
+#: nothing (``SESSION_KEEPS``, held by ``build_table``).
+SOURCE, DERIVED, READS, FILES = "world_source", "world_derived", "reads", "files"
+STATES = (SOURCE, DERIVED, READS, FILES)
+#: What the tool descriptions say of each class, appended to every row's guidance (``cpu_row``).
+STATE_NOTES = {
+    SOURCE: " State: world source. Kept in a world, its outputs are source that people and agents go on editing; a "
+            "merge merges them by unit or by line.",
+    DERIVED: " State: world derived. Its outputs are built from source a world keeps: rebuild them after the source "
+             "changes, keep them under derived/ in a world, never merge or hand-edit them.",
+    READS: " State: reads. It writes only reports and metrics, never world source; a report kept in a world belongs to "
+           "the version it read.",
+    FILES: " State: files. File in, file out, with no recipe in a world: a kept output is taken whole, never merged.",
+}
+
+
+@dataclass(frozen=True)
+class MachineType:
+    """One machine type of the Google tier and how many items it holds at once. ``MACHINE_TYPES`` is the one
+    concurrency table (Bell, 8 Dec 2026: CPU, L4 and G4; an L4 takes fewer GPU items than a G4): the tier makes its
+    kinds from it, the pool supervisor packs to it, an op's ``machines`` names its rows, and the pooled test plans with
+    it. CPU seats follow the vCPUs (one core kept for the machine, ``SEAT_CORES`` a seat); GPU slots share the card
+    under MPS, each with ``slot_vram_gib`` (``GPU_RESERVE_GIB`` kept for the driver and MPS)."""
+    name: str
+    machine: str
+    vcpus: int
+    ram_gib: int
+    gpu: str | None = None
+    #: The CUDA architecture the kernel caches are built for (``sm_89`` an L4, ``sm_120`` an RTX PRO 6000).
+    arch: str | None = None
+    vram_gib: int = 0
+    gpu_slots: int = 0
+    mps: bool = False
+    #: What the numbers rest on: a measurement, or "unmeasured" until the pooled test.
+    basis: str = ""
+
+    @property
+    def cpu_seats(self) -> int:
+        return (self.vcpus - 1) // SEAT_CORES
+
+    @property
+    def slot_vram_gib(self) -> float:
+        # Rounded down, so the slots together never ask for more than the card has.
+        return math.floor((self.vram_gib - GPU_RESERVE_GIB) / self.gpu_slots * 10) / 10 if self.gpu_slots else 0.0
+
+    def slots_for(self, vram_gib: float) -> int:
+        """The GPU slots an item needing ``vram_gib`` takes on this type (0 on a CPU machine or for no VRAM)."""
+        return math.ceil(vram_gib / self.slot_vram_gib) if self.gpu_slots and vram_gib > 0 else 0
+
+    def need(self, vram_gib: float) -> dict[str, Any]:
+        """What an item needing ``vram_gib`` declares to this type's pool supervisor (``worker/pool_supervisor.py``
+        ``Need``): one CPU seat, its RAM share, and on a GPU type its slots as GPU memory and MPS share."""
+        seats = max(1, self.cpu_seats)
+        doc: dict[str, Any] = {"cpus": SEAT_CORES, "ram_mib": (self.ram_gib - 4) * 1024 // seats}
+        slots = self.slots_for(vram_gib)
+        if slots:
+            doc["gpu_mem_mib"] = int(slots * self.slot_vram_gib * 1024)
+            doc["gpu_share"] = round(slots / self.gpu_slots, 3)
+        return doc
+
+    def public(self) -> dict[str, Any]:
+        return {"name": self.name, "machine": self.machine, "vcpus": self.vcpus, "ram_gib": self.ram_gib, "gpu": self.gpu,
+                "arch": self.arch, "vram_gib": self.vram_gib, "gpu_slots": self.gpu_slots,
+                "slot_vram_gib": self.slot_vram_gib, "cpu_seats": self.cpu_seats, "mps": self.mps, "basis": self.basis}
+
+
+#: Cores in one CPU seat, and the GPU memory kept back from the slots (driver, MPS server, CUDA contexts).
+SEAT_CORES, GPU_RESERVE_GIB = 4, 2
+#: Above this an op runs only on a G4 (an L4 has 24 GB); so does an op that misses 30 s on an L4.
+G4_ONLY_VRAM_GIB = 20
+MACHINE_TYPES: dict[str, MachineType] = {
+    "g4": MachineType("g4", "g4-standard-48", 48, 180, "NVIDIA RTX PRO 6000", "sm_120", 96, 8, True,
+                      "8 Dec 2026, us-east5: eight packed OpenMM runs gave 3.8x the throughput under MPS"),
+    "l4": MachineType("l4", "g2-standard-16", 16, 64, "NVIDIA L4", "sm_89", 24, 2, True,
+                      "unmeasured: two slots until the pooled test reads an L4"),
+    "cpu": MachineType("cpu", "t2d-standard-16", 16, 64, basis="16 vCPU: three 4-core seats beside the machine's own core"),
+}
+#: The order a row's ``machines`` are tried in: a G4 slot costs least (8 slots at $1.74/h against 2 at $0.69/h), then
+#: an L4, then a CPU machine where the op has a CPU way.
+MACHINE_ORDER = ("g4", "l4", "cpu")
+GPU_MACHINES = ("g4", "l4")
+CPU_ONLY = ("cpu",)
 GPU_VM = "Standard_NC4as_T4_v3"
 #: What every ML op's guidance adds: its session keeps the models loaded.
 _ML_SESSION = (" For several images or clips, open a session of this op (op_family = the op's name): it loads the models "
@@ -348,6 +452,8 @@ class OpSpec:
     command: Callable[[Any], list[str]]
     estimate: Estimate
     guidance: str
+    #: The row's state class, one of ``STATES`` (module constants): required, so a new row cannot leave it out.
+    state: str
     params: Mapping[str, Param] = field(default_factory=dict)
     members: tuple[str, ...] = ()
     #: The input the worker installs before the op runs (it reaches the worker apart from the files, as ``code``);
@@ -368,8 +474,8 @@ class OpSpec:
     #: its family (``protocol.SESSION_FAMILIES``) holds it. The function turns a call's params into the params the call
     #: sends to the state, or None when this call cannot run on one. Default None: no state.
     warm: Callable[[Mapping[str, Any]], dict[str, Any] | None] | None = None
-    #: How many of one call's items one machine may run at once (module docstring, ``OpSpec.seats``). Default 1: the
-    #: item runs on a machine of its own, deleted after it.
+    #: How many of one call's items one machine may run at once (module docstring, ``OpSpec.seats``). Default 1: an
+    #: item runs on a machine of its own; a plain call runs alone on a machine emptied after it (``reuses``).
     seats: int = 1
     #: The wall a call gets when it names none (module docstring, Default walls), at least 120 s and at most
     #: ``wall_s_max``; None keeps the ceiling. A frame op's is for a piece of one frame (``protocol.frames_wall_s``).
@@ -381,8 +487,32 @@ class OpSpec:
     encoders: str | None = None
     #: The row draws a page whose timeline is GSAP or the plain one, by what its image carries (``image_note``).
     timeline: bool = False
+    #: The machine types the row may run on, in ``MACHINE_ORDER``: a GPU type means the GPU image, ``cpu`` the lean CPU
+    #: image. The Google tier tries them in order (``machine_routes``); a row without ``cpu`` has no CPU way.
+    machines: tuple[str, ...] = CPU_ONLY
+    #: The GPU memory one call needs (GiB): its MPS share on each GPU type (``MachineType.slots_for``).
+    vram_gib: float = 0.0
+    #: The label a Google image carries when its bake proved this row (``key``, ``value``): ops whose models, assets or
+    #: runners only some images hold. The gateway lists the op unavailable on an image without it (``gce.ImageGate``);
+    #: None for a row every image runs.
+    image_label: tuple[str, str] | None = None
 
     def __post_init__(self) -> None:
+        if self.state not in STATES:
+            raise ValueError(f"{self.name}: state is one of {', '.join(STATES)}")
+        if self.output_rule == "tree" and self.state != SOURCE:
+            raise ValueError(f"{self.name}: a tree row changes its working tree in place, so its state is {SOURCE}")
+        if not self.machines or tuple(m for m in MACHINE_ORDER if m in self.machines) != tuple(self.machines):
+            raise ValueError(f"{self.name}: machines is a non-empty subset of {', '.join(MACHINE_ORDER)}, in that order")
+        on_gpu = any(m in GPU_MACHINES for m in self.machines)
+        if on_gpu != (self.vram_gib > 0):
+            raise ValueError(f"{self.name}: a row on a GPU type declares its vram_gib, and only such a row")
+        if self.vram_gib > G4_ONLY_VRAM_GIB and "l4" in self.machines:
+            raise ValueError(f"{self.name}: needs {self.vram_gib} GiB: more than an L4 runs ({G4_ONLY_VRAM_GIB}), so G4 only")
+        if self.vram_gib > MACHINE_TYPES["g4"].vram_gib - GPU_RESERVE_GIB:
+            raise ValueError(f"{self.name}: needs more GPU memory than a G4 has")
+        if self.tier == BATCH and "cpu" in self.machines:
+            raise ValueError(f"{self.name}: a Batch GPU row has no CPU way")
         if self.default_wall_s is not None and not 120 <= self.default_wall_s <= self.wall_s_max:
             raise ValueError(f"{self.name}: default_wall_s is 120 s to its wall_s_max")
 
@@ -489,13 +619,20 @@ class OpSpec:
         """The fields ``GET /render/ops`` lists and the MCP and REST descriptions are generated from."""
         return {"name": self.name, "version": self.version, "family": self.family, "compute": self.compute,
                 "tier": self.tier, "class": self.cls, "rate_key": self.rate_key, "wall_s_max": self.wall_s_max,
-                "output_rule": self.output_rule, "declared_outputs": list(self.declared_outputs),
+                "state": self.state, "output_rule": self.output_rule, "declared_outputs": list(self.declared_outputs),
                 "max_output_files": self.max_output_files, "needs_code": self.installs is not None,
                 "frames": list(self.frames),
                 "user_sized": self.user_sized, "cacheable": self.cacheable, "warm": self.warm is not None,
-                "seats": self.seats, "params": {k: _param_doc(p) for k, p in self.params.items()}, "members": list(self.members),
+                "seats": self.seats, "machines": list(self.machines), "vram_gib": self.vram_gib, "params": {k: _param_doc(p) for k, p in self.params.items()}, "members": list(self.members),
                 "default_wall_s": self.default_wall({key: 0 for key in self.frames}), "join": self.join,
                 "estimate": self.estimate.public(), "guidance": self.guidance + self.wall_guidance()}
+
+
+def machine_routes(table: Mapping[str, Any]) -> dict[str, tuple[str, ...]]:
+    """Every row of ``table`` that may run on a GPU type, by name: its ``machines`` in order (``OpSpec.machines``). A
+    host's tier routes on this alone; a row it does not name runs on a CPU machine."""
+    return {name: tuple(spec.machines) for name, spec in table.items()
+            if any(m in GPU_MACHINES for m in getattr(spec, "machines", CPU_ONLY))}
 
 
 def _minutes(seconds: float) -> str:
@@ -506,6 +643,15 @@ def shares(spec: Any, hold_s: int = 0) -> bool:
     """Whether a call of this row runs on a shared machine (``OpSpec.seats``): a one-use row on ACA with more than one
     seat, for a call that asks no hold (a held worker is kept stopped for that call alone)."""
     return spec.tier == ACA and spec.output_rule == "declared" and spec.seats > 1 and not hold_s
+
+
+def reuses(spec: Any, hold_s: int = 0) -> bool:
+    """Whether a plain call (no items) of this row runs on a machine its tenant and scope may use again: a shared row's
+    (``shares``), or a one-use row of one seat on ACA with no hold (8 Dec 2026). A one-seat call is alone on its
+    machine, which is emptied after it before it reports its end (``WorkerSpec.alone``), then kept idle
+    ``MACHINE_IDLE_S`` for the scope's next plain call of the same image and class, which skips a new machine's start.
+    Items of a one-seat row still run each on a machine of its own."""
+    return spec.tier == ACA and spec.output_rule == "declared" and not hold_s
 
 
 def _param_doc(rule: Param) -> dict[str, Any]:
@@ -560,16 +706,22 @@ def _ops_tools(builder: str) -> Callable[[Any], list[str]]:
 # -- the table ---------------------------------------------------------------------------------------------
 
 def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance: str, est: Estimate,
-            declared: tuple[str, ...] = ("out/",), rule: str = "declared", family: str | None = None,
+            state: str | None = None, declared: tuple[str, ...] = ("out/",), rule: str = "declared", family: str | None = None,
             params: Mapping[str, Param] | None = None, members: tuple[str, ...] = (), installs: str | None = None,
             frames: tuple[str, ...] = (), version: int = 1, user_sized: bool = False,
             declares: Callable[[Mapping[str, Any]], tuple[str, ...]] | None = None, join: str | None = None,
             offered: bool = True, cacheable: bool = False,
             warm: Callable[[Mapping[str, Any]], dict[str, Any] | None] | None = None, seats: int = 1,
             default_wall: int | None = None, encodes: bool = False, timeline: bool = False,
-            encoders: str | None = None) -> OpSpec:
+            encoders: str | None = None, machines: tuple[str, ...] = CPU_ONLY, vram_gib: float = 0.0,
+            image_label: tuple[str, str] | None = None) -> OpSpec:
     """A CPU row on ``CLASS`` and ``CPU_IMAGE``, on ACA behind blob egress: the one constructor every pack's CPU rows
-    use, which also writes the tail of the guidance (the image note, a warm state, shared seats, the cache)."""
+    use, which also writes the tail of the guidance (the image note, a warm state, shared seats, the cache, the state
+    class). ``state`` is required, one of ``STATES``, except on a ``tree`` row, whose state is always ``world_source``."""
+    if state is None:
+        if rule != "tree":
+            raise ValueError(f"{name}: a row names its state, one of {', '.join(STATES)}")
+        state = SOURCE
     return OpSpec(name=name, version=version, family=family or name, image=CPU_IMAGE, tier=ACA, cls=CLASS,
                   egress=BLOB, wall_s_max=wall, output_rule=rule, declared_outputs=declared if rule == "declared" else (),
                   max_output_files=max_files, command=command, estimate=est,
@@ -577,20 +729,24 @@ def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance
                             + (_SHARED.format(seats=seats, lead=("With keep_warm_s 0, nothing is kept warm and a "
                                                                   "call's items") if warm else "A call's items")
                                if seats > 1 and rule == "declared" else "")
-                            + (_CACHED if cacheable else "")), params=params or {},
+                            + STATE_NOTES.get(state, "") + (_CACHED if cacheable else "")), state=state,
+                  params=params or {},
                   members=members, installs=installs, frames=frames, user_sized=user_sized, declares=declares,
                   join=join, offered=offered, cacheable=cacheable, warm=warm, seats=seats, default_wall_s=default_wall,
-                  encodes=encodes, timeline=timeline, encoders=encoders)
+                  encodes=encodes, timeline=timeline, encoders=encoders, machines=machines, vram_gib=vram_gib,
+                  image_label=image_label)
 
 
 def _scene_state(params: Mapping[str, Any]) -> dict[str, Any] | None:
     """A ``blender.render`` call on a warm scene: the patch its one-shot builder renders (``ops_cpu.render_patch``),
-    which the session's Blender applies to the loaded file and undoes after; None for a call with a script, whose
-    Python is no patch, or with no ``.blend``."""
-    if "script" in params or "blend" not in params:
+    which the session's Blender applies to the loaded file and undoes after, and the call's ``script`` when it names
+    one: the session's Blender runs it on the loaded scene before the patch, as the one-shot render does, then loads
+    the file again (``worker/session_blender.py``, Scripts). None for a call with no ``.blend``, or one that asks for
+    its object log (``trace``), which only the one-shot render writes."""
+    if "blend" not in params or params.get("trace"):
         return None
     from .worker import ops_cpu  # noqa: PLC0415 - imported only when such a call is placed
-    return ops_cpu.render_patch(params)
+    return {**ops_cpu.render_patch(params), **({"script": params["script"]} if "script" in params else {})}
 
 
 def _model_state(params: Mapping[str, Any]) -> dict[str, Any]:
@@ -599,13 +755,14 @@ def _model_state(params: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _gpu(name: str, *, wall: int, max_files: int, command: Callable, guidance: str, est: Estimate, family: str,
-         params: Mapping[str, Param], frames: tuple[str, ...] = (), version: int = 1,
+         state: str, params: Mapping[str, Param], frames: tuple[str, ...] = (), version: int = 1,
          user_sized: bool = False) -> OpSpec:
     """A Batch GPU row: kept for a future warm GPU node, never offered (the module docstring, One class)."""
     return OpSpec(name=name, version=version, family=family, image=GPU_IMAGE, tier=BATCH, cls=GPU_VM, egress=VM,
                   wall_s_max=wall, output_rule="declared", declared_outputs=("out/",), max_output_files=max_files,
-                  command=command, estimate=est, guidance=guidance, params=params, frames=frames,
-                  user_sized=user_sized, offered=False)
+                  command=command, estimate=est, guidance=guidance + STATE_NOTES.get(state, ""), state=state,
+                  params=params, frames=frames,
+                  user_sized=user_sized, offered=False, machines=GPU_MACHINES, vram_gib=8.0)
 
 
 #: ``sandbox.run`` may name at most this many declared outputs, and write at most this many files.
@@ -667,15 +824,98 @@ def _face_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
     return (*sorted(paths), "out/")
 
 
+#: ``physics.batch`` and ``physics.run``'s params (``worker/physics.py``) and the files they write.
+_PHYSICS_RUN = {"model": Param("input", required=True), "rows": Param("input"), "kernel_cache": Param("input"),
+                "steps": Param("int", required=True, minimum=1, maximum=100_000),
+                "stride": Param("int", minimum=1, maximum=100_000), "count": Param("int", minimum=1, maximum=65_536),
+                "seed": Param("int", minimum=0, maximum=2 ** 31 - 1), "keyframe": Param("int", minimum=0, maximum=10_000),
+                "qpos_noise": Param("float", minimum=0, maximum=10), "qvel_noise": Param("float", minimum=0, maximum=100),
+                "determinism": Param("enum", choices=("ALL", "NONE")), "buffer_margin": Param("float", minimum=1, maximum=16),
+                "nconmax": Param("int", minimum=1, maximum=100_000), "njmax": Param("int", minimum=1, maximum=1_000_000),
+                "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
+                "export_row": Param("int", minimum=0, maximum=65_535)}
+_PHYSICS_OUTPUTS = ("out/rows.npz", "out/measures.json", "out/report.json", "out/")
+_CHEM_BATCH = {"engine": Param("enum", choices=("openmm", "mace")), "system": Param("input"), "state": Param("input"),
+               "structure": Param("input"), "kernel_cache": Param("input"),
+               "steps": Param("int", required=True, minimum=1, maximum=1_000_000),
+               "stride": Param("int", minimum=1, maximum=1_000_000), "count": Param("int", minimum=1, maximum=64),
+               "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
+               "temperature_k": Param("float", minimum=0, maximum=10_000),
+               "timestep_fs": Param("float", minimum=0.01, maximum=10),
+               "friction_per_ps": Param("float", minimum=0, maximum=1000),
+               "precision": Param("enum", choices=("single", "mixed", "double")), "deterministic": Param("bool"),
+               "dtype": Param("enum", choices=("float32", "float64")), "cueq": Param("bool")}
+#: ``chem.run``'s and ``chem.measure``'s params (``worker/chem_run.py``) and what ``chem.run`` always writes.
+_CHEM_RUN = {"smiles": Param("argv"), "selfies": Param("argv"), "structure": Param("input"), "script": Param("input"),
+             "engine": Param("enum", choices=("mmff", "uff", "xtb")), "charge": Param("int", minimum=-10, maximum=10),
+             "conformers": Param("int", minimum=1, maximum=50), "optimize": Param("bool"),
+             "fmax": Param("float", minimum=0.001, maximum=10), "max_steps": Param("int", minimum=1, maximum=10_000),
+             "md_steps": Param("int", minimum=0, maximum=100_000), "stride": Param("int", minimum=1, maximum=100_000),
+             "timestep_fs": Param("float", minimum=0.05, maximum=5),
+             "temperature_k": Param("float", minimum=0, maximum=5000),
+             "friction_per_ps": Param("float", minimum=0, maximum=1000),
+             "seed": Param("int", minimum=0, maximum=2 ** 31 - 1)}
+_CHEM_MEASURE = {"structure": Param("input"), "trajectory": Param("input"), "topology": Param("input"),
+                 "reference": Param("input"), "result": Param("input"), "row": Param("id"),
+                 "charge": Param("int", minimum=-10, maximum=10), "spacegroup": Param("int", minimum=1, maximum=230),
+                 "min_distance_a": Param("float", minimum=0, maximum=5), "fmax": Param("float", minimum=0.0001, maximum=10),
+                 "max_drift_ev_per_atom": Param("float", minimum=0, maximum=10),
+                 "max_rmsd_a": Param("float", minimum=0, maximum=100),
+                 "max_frame_rmsd_a": Param("float", minimum=0, maximum=100),
+                 "temperature_tolerance_k": Param("float", minimum=0, maximum=5000),
+                 "energy_rise_ev": Param("float", minimum=0, maximum=100)}
+_PARTICLES_BATCH = {"engine": Param("enum", choices=("mpm", "sph")), "kernel_cache": Param("input"),
+                    "steps": Param("int", required=True, minimum=1, maximum=20_000),
+                    "stride": Param("int", minimum=1, maximum=20_000), "count": Param("int", minimum=1, maximum=256),
+                    "seed": Param("int", minimum=0, maximum=2 ** 31 - 1), "block": Param("numbers", minimum=1, maximum=100, max_items=3),
+                    "spacing": Param("float", minimum=0.0001, maximum=100), "height": Param("float", minimum=0, maximum=1000),
+                    "velocity": Param("numbers", minimum=-1000, maximum=1000, max_items=3), "jitter": Param("float", minimum=0, maximum=1),
+                    "dt": Param("float", minimum=0.000001, maximum=1), "viscosity": Param("float", minimum=0, maximum=1000),
+                    "voxel_size": Param("float", minimum=0.0001, maximum=100),
+                    "max_iterations": Param("int", minimum=1, maximum=1000)}
+_SIM_OUTPUTS = ("out/rows.npz", "out/measures.json", "out/report.json", "out/")
+#: ``hair.batch``'s params (``worker/hair.py``; its ``DEFAULTS`` hold the defaults).
+_HAIR_BATCH = {"kernel_cache": Param("input"), "steps": Param("int", required=True, minimum=1, maximum=20_000),
+               "stride": Param("int", minimum=1, maximum=20_000), "count": Param("int", minimum=1, maximum=256),
+               "seed": Param("int", minimum=0, maximum=2 ** 31 - 1), "export_row": Param("int", minimum=0, maximum=255),
+               "strands": Param("int", minimum=1, maximum=20_000), "segments": Param("int", minimum=2, maximum=32),
+               "length": Param("float", minimum=0.005, maximum=3), "radius": Param("float", minimum=0.01, maximum=2),
+               "center": Param("numbers", minimum=-1000, maximum=1000, max_items=3),
+               "cap_deg": Param("float", minimum=1, maximum=180), "dt": Param("float", minimum=0.00001, maximum=0.1),
+               "iterations": Param("int", minimum=1, maximum=32), "bend_compliance": Param("float", minimum=0, maximum=1),
+               "damping": Param("float", minimum=0, maximum=1),
+               "gravity": Param("numbers", minimum=-100, maximum=100, max_items=3),
+               "wind": Param("numbers", minimum=-100, maximum=100, max_items=3),
+               "gust": Param("float", minimum=0, maximum=100),
+               "head_sway": Param("numbers", minimum=0, maximum=100, max_items=2),
+               "jitter": Param("float", minimum=0, maximum=1), "margin": Param("float", minimum=0, maximum=0.1)}
+#: ``crowd.run``'s params (``worker/crowd.py``).
+_CROWD_RUN = {"crowd": Param("input", required=True), "steps": Param("int", required=True, minimum=1, maximum=20_000),
+              "stride": Param("int", minimum=1, maximum=20_000), "count": Param("int", minimum=1, maximum=64),
+              "seed": Param("int", minimum=0, maximum=2 ** 31 - 1), "dt": Param("float", minimum=0.001, maximum=1),
+              "variant_reach": Param("float", minimum=0, maximum=1000), "export_row": Param("int", minimum=0, maximum=63)}
+#: ``physics.fit``'s and ``measure.trajectory``'s params (``worker/physics_fit.py``).
+_PHYSICS_FIT = {"model": Param("input", required=True), "target": Param("input", required=True),
+                "fit": Param("input", required=True), "target_row": Param("int", minimum=0, maximum=65_535),
+                "tolerance_m": Param("float", minimum=0.000001, maximum=100),
+                "max_evals": Param("int", minimum=1, maximum=2000)}
+_TRAJECTORY = {"model": Param("input"), "target": Param("input", required=True),
+               "candidate": Param("input", required=True), "target_row": Param("int", minimum=0, maximum=65_535),
+               "candidate_row": Param("int", minimum=0, maximum=65_535),
+               "tolerance_m": Param("float", minimum=0.000001, maximum=100)}
+
+
 #: The rows that open Chrome. Chrome needs a 2 GiB ``/dev/shm`` (``BROWSER_SHM_MIB``); Docker gives 64 MiB unless run
 #: with ``--shm-size=2g``, so a local engine on less lists these rows unavailable (``serve.py``).
 BROWSER_OPS = frozenset({"web.capture", "web.snapshot", "web.pdf", "glsl.render", "lottie.render", "mermaid.render"})
 #: The rows that run a program the call brings, as the op's user: ``sandbox.run``'s entry (Python, Node or bash),
 #: ``blender.preview`` and ``blender.render``'s ``params.script`` (Blender's Python) and ``manim.render``'s scene
-#: (Python). That code reads whatever the op's user can, so the worker's input rules for FFmpeg do not apply to them
+#: (Python), ``sound.patch``'s Pure Data patch, ``cad.build``'s build123d script and ``chem.run``'s chemistry script.
+#: That code reads whatever the op's user can, so the worker's input rules for FFmpeg do not apply to them
 #: (``render_worker.refuse_lists``). Blender sessions' ``exec`` runs Python too; ``BROWSER_OPS`` run the call's own
 #: pages in Chrome. ``docs/self-hosting.md`` lists them all.
-RUNS_CALLER_CODE = frozenset({"sandbox.run", "blender.preview", "blender.render", "manim.render"})
+RUNS_CALLER_CODE = frozenset({"sandbox.run", "blender.preview", "blender.render", "manim.render", "sound.patch",
+                              "cad.build", "chem.run"})
 #: The session families whose calls run code the call brings: a Blender scene session's ``exec`` (``protocol.SCENE_ACTIONS``)
 #: runs its Python against the live scene. A model session's calls run the engine's own verbs only.
 SESSIONS_RUN_CALLER_CODE = frozenset(family for family, row in _SESSION_FAMILY_TABLE.items()
@@ -703,7 +943,22 @@ BROWSER_SHM_MIB = 2048
 GPL_FFMPEG_OPS = {"media.evidence": "blackframe"}
 #: The rows that run in the ML set's interpreter (``protocol.ML_TOOLS``), which an image without the set lists
 #: unavailable (``toolchain.unavailable``) and their builders refuse (``protocol.ML_SET_ABSENT``).
-ML_SET_OPS = ("audio.speak", "video.lip_sync", "video.grade_match", "video.relight", "video.interpolate", "video.upscale")
+ML_SET_OPS = ("audio.speak", "audio.direct", "video.lip_sync", "video.grade_match", "video.relight", "video.interpolate", "video.upscale",
+              "face.from_audio")
+
+
+#: Rows that run in one of the GPU image's interpreters, each with the tool key it needs and what an engine whose image
+#: lacks it says (``toolchain.unavailable``): ``python.gpusim`` (Warp, MuJoCo Warp, Newton, MJX) and ``python.openmm``
+#: (OpenMM; ``chem.batch``'s MACE engine needs ``python.mace`` as well, which its builder refuses by name without).
+GPU_SET_OPS = {
+    "physics.batch": ("python.gpusim", "physics.batch runs MuJoCo Warp in the GPU image's simulation interpreter, which "
+                                       "this engine's image does not carry; physics.run steps the same rows on CPU"),
+    "particles.batch": ("python.gpusim", "particles.batch runs Newton and Warp in the GPU image's simulation "
+                                         "interpreter, which this engine's image does not carry"),
+    "hair.batch": ("python.gpusim", "hair.batch runs Warp in the GPU image's simulation interpreter, which this "
+                                    "engine's image does not carry"),
+    "chem.batch": ("python.openmm", "chem.batch runs OpenMM (or MACE) in the GPU image's own interpreters, which this "
+                                    "engine's image does not carry")}
 
 
 def lacks_gpl_ffmpeg(report: Mapping[str, Any]) -> bool:
@@ -712,7 +967,8 @@ def lacks_gpl_ffmpeg(report: Mapping[str, Any]) -> bool:
     config = versions.get("ffmpeg_config") if isinstance(versions, Mapping) else None
     return isinstance(config, str) and "--enable-gpl" not in config.split()
 
-#: Seats (``OpSpec.seats``). One seat, the default, for every row that needs isolation or the whole machine: a row
+#: Seats (``OpSpec.seats``). One seat, the default, for every row that needs isolation or the whole machine (one call at
+#: a time on its machine, the machine emptied after it, ``reuses``): a row
 #: that installs an input or changes one tree, anything that runs code it is sent (``sandbox.run``,
 #: ``manim.render``, Blender with a script), opens a browser on a page it is sent (``web.*``, ``glsl``, ``lottie``,
 #: ``mermaid``), or whose memory and disk a call's own params decide (``user_sized``: ``ffmpeg.run``, Blender),
@@ -720,6 +976,12 @@ def lacks_gpl_ffmpeg(report: Mapping[str, Any]) -> bool:
 SEATS_FFMPEG = 4      # FFmpeg's structured ops: one encode or read uses a few GiB at most and x264 runs well 4 to 16 cores
 SEATS_LIGHT = 4       # libvips, resvg, librsvg, vtracer, Graphviz and Typst: single-threaded or nearly, small memory
 SEATS_HEAVY = 2       # whole-core tools with GiB-sized memory (whisper.cpp, the CPU models, the evidence decode): 2 fit
+
+#: Where ``cad.build`` and ``model.preview`` look from (``worker/cad_build.py``'s ``VIEWS``), and the model files
+#: ``model.preview`` reads (F3D's readers: OCCT for STEP and IGES, its own for meshes and scenes).
+CAD_VIEWS = ("iso", "front", "side", "top")
+MODEL_SUFFIXES = (".step", ".stp", ".iges", ".igs", ".stl", ".obj", ".ply", ".glb", ".gltf", ".3mf", ".fbx", ".dae",
+                  ".off", ".vtp")
 
 @dataclass(frozen=True)
 class Pack:
@@ -746,22 +1008,40 @@ class Pack:
             raise ValueError(f"pack {self.name}: install and installed are named exactly when a row installs something")
 
 
+#: The state a session of each kind that writes a world (``protocol.SESSION_FAMILIES``) leaves there, which its ops'
+#: state must be: a ``scene`` session saves its scene, built from the scripts and files that make it; a ``world``
+#: session commits its outputs as the world's next version, source. A ``model`` session commits nothing, so its ops
+#: may be of any state. ``build_table`` holds every family's ops to it.
+SESSION_KEEPS = {"scene": DERIVED, "world": SOURCE}
+
+
 def build_table(packs: Sequence[Pack]) -> dict[str, OpSpec]:
     """The op table of ``packs``, keyed by op name, in the order the packs and their rows are given. Two rows with one
-    name are refused, because a dict would silently keep the later row and a request would run an op its sender never saw."""
+    name are refused, because a dict would silently keep the later row and a request would run an op its sender never saw.
+    A session family's op whose state its session kind cannot leave in a world (``SESSION_KEEPS``) is refused too."""
     table: dict[str, OpSpec] = {}
     for pack in packs:
         for spec in pack.rows:
             if spec.name in table:
                 raise ValueError(f"op {spec.name} is in pack {pack.name} and in an earlier pack or row")
             table[spec.name] = spec
+    for family, row in _SESSION_FAMILY_TABLE.items():
+        for op in row["ops"].values():
+            spec = table.get(op)
+            keeps = SESSION_KEEPS.get(row["kind"])
+            if spec is not None and keeps is not None and spec.state != keeps:
+                raise ValueError(f"{op}: a {row['kind']} session ({family}) leaves {keeps} in a world, not {spec.state}")
     return table
 
 
 #: The core pack: the general tools any tenant may be offered, and the engine's internal and kept rows.
+#: ``sound.measure``'s keys, as ``worker/sound_music.py`` writes them (the contract test checks the copy).
+_MUSIC_KEYS = tuple(f"{p} {m}" for m in ("major", "minor")
+                    for p in ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"))
+
 CORE = Pack("core", (
     # -- code to video and code to image ----------------------------------------------------------------------
-    cpu_row("web.capture", wall=1800, default_wall=300, max_files=room(1), command=_ops_tools("web_capture_command"), version=3,
+    cpu_row("web.capture", state=DERIVED, wall=1800, default_wall=300, max_files=room(1), command=_ops_tools("web_capture_command"), version=3,
             encodes=True, timeline=True,
             params={"fps": Param("int", minimum=1, maximum=60), "seconds": Param("float", minimum=0.04, maximum=3600)},
             join="web.capture.join",
@@ -783,13 +1063,13 @@ CORE = Pack("core", (
                       "the USD (measured 11-13). The op takes no start time: to compare versions of a page, capture each "
                       "whole as separate calls started together in one message, each on its own machine at once, never "
                       "one after another.")),
-    cpu_row("web.capture.join", wall=600, max_files=room(1), command=_ops_tools("web_capture_join_command"),
+    cpu_row("web.capture.join", state=DERIVED, wall=600, max_files=room(1), command=_ops_tools("web_capture_join_command"),
             offered=False,
             est=estimate(10, "call", "design estimate: HyperFrames' plan of the page (2.9 to 5.2 s, bench 11-12) and its "
                          "assemble of the parts (0.4 to 0.5 s)"),
             guidance=("Internal: joins a split web.capture's parts (parts/000.mp4 on) into out/capture.mp4 with the page's "
                       "audio, from the same page planned again; only the engine runs it, after the parts.")),
-    cpu_row("web.snapshot", wall=600, default_wall=120, max_files=1, command=_ops_tools("web_snapshot_command"), timeline=True,
+    cpu_row("web.snapshot", state=DERIVED, wall=600, default_wall=120, max_files=1, command=_ops_tools("web_snapshot_command"), timeline=True,
             params={"at": Param("float", minimum=0, maximum=3600)},
             est=estimate(8, "call", "design estimate: scene.frame's measured 6.3 s for one HyperFrames snapshot"),
             guidance=("One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image "
@@ -797,14 +1077,14 @@ CORE = Pack("core", (
                       "For several moments or looks, send one call with items, one {at} each, never a call per frame: six "
                       "frames of a 60 s page as one 6-item call took 2 min 15 s end to end, against 9 min 33 s as six "
                       "separate calls (measured 11-13).")),
-    cpu_row("web.pdf", wall=600, max_files=1, command=_ops_tools("web_pdf_command"), declared=("out/page.pdf",),
+    cpu_row("web.pdf", state=DERIVED, wall=600, max_files=1, command=_ops_tools("web_pdf_command"), declared=("out/page.pdf",),
             params={"page": Param("input", required=True)},
             est=estimate(4, "call", "design estimate: web.snapshot's measured page load plus Chrome's print"),
             guidance=("Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to out/page.pdf with "
                       "the image's Chrome, with the report print settings: no header or footer, 15 s of virtual time for scripts "
                       "and fonts to settle; page size and margins come from the page's own @page CSS. No internet. Noto "
                       "CJK is installed, so Simplified Chinese, Japanese and Korean text prints without an embedded font.")),
-    cpu_row("glsl.render", wall=1800, max_files=1, command=_ops_tools("glsl_command"), encodes=True, timeline=True,
+    cpu_row("glsl.render", state=DERIVED, wall=1800, max_files=1, command=_ops_tools("glsl_command"), encodes=True, timeline=True,
             params={"shader": Param("input", required=True), "seconds": Param("float", minimum=0.04, maximum=120),
                     "width": Param("int", minimum=16, maximum=3840), "height": Param("int", minimum=16, maximum=3840),
                     "fps": Param("int", minimum=1, maximum=60), "still": Param("bool")},
@@ -812,7 +1092,7 @@ CORE = Pack("core", (
             guidance=("A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style "
                       "(mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution). Writes "
                       "out/shader.mp4, or out/frame.png at t=0 with still. Defaults 1080x1920, 4 s, 30 fps.")),
-    cpu_row("lottie.render", wall=1800, max_files=1, command=_ops_tools("lottie_command"), encodes=True, timeline=True,
+    cpu_row("lottie.render", state=DERIVED, wall=1800, max_files=1, command=_ops_tools("lottie_command"), encodes=True, timeline=True,
             params={"animation": Param("input", required=True), "width": Param("int", minimum=16, maximum=3840),
                     "height": Param("int", minimum=16, maximum=3840), "fps": Param("int", minimum=1, maximum=60),
                     "still_frame": Param("int", minimum=0, maximum=100_000)},
@@ -820,36 +1100,40 @@ CORE = Pack("core", (
             guidance=("A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to out/lottie.mp4 at "
                       "the file's own size, frame rate and length unless set; still_frame writes out/frame.png instead. "
                       "Images the animation embeds must be inlined as data URIs.")),
-    cpu_row("manim.render", wall=1800, max_files=8, command=_ops_tools("manim_command"), encodes=True,
+    cpu_row("manim.render", state=DERIVED, wall=1800, max_files=8, command=_ops_tools("manim_command"), encodes=True,
             params={"script": Param("input", required=True), "scene": Param("id", required=True),
                     "quality": Param("enum", choices=("l", "m", "h", "p", "k")),
                     "format": Param("enum", choices=("mp4", "mov", "webm", "gif", "png")),
-                    "fps": Param("int", minimum=1, maximum=120), "transparent": Param("bool")},
+                    "fps": Param("int", minimum=1, maximum=120), "transparent": Param("bool"), "trace": Param("bool")},
             est=estimate(7, "output_second", "design estimate for quality h (1080p60) on 16 vCPU"),
             guidance=("Manim Community: renders one Scene class of a Python script to out/<scene>.<format>. Quality l 480p15, "
                       "m 720p30, h 1080p60 (default), p 1440p60, k 2160p60. LaTeX (Tex, MathTex) is installed. png is for a "
-                      "still scene; render animations as video and sample them with video.frames.")),
-    cpu_row("mermaid.render", wall=300, max_files=1, command=_ops_tools("mermaid_command"),
+                      "still scene; render animations as video and sample them with video.frames. trace: true also "
+                      "writes out/trace.json, the object log (render.trace.v1) of every frame Manim draws: each text "
+                      "(Text, MarkupText, Tex, MathTex) and each other mobject (groups opened) with its box in pixels, "
+                      "class, colour, opacity and text; it takes one output slot. measure.trace scores it against a "
+                      "golden script's log, and measure.layout reads it for text cut off, overlap and contrast.")),
+    cpu_row("mermaid.render", state=DERIVED, wall=300, max_files=1, command=_ops_tools("mermaid_command"),
             params={"diagram": Param("input", required=True), "format": Param("enum", choices=("svg", "png", "pdf")),
                     "theme": Param("enum", choices=("default", "dark", "forest", "neutral")),
                     "background": Param("enum", choices=("white", "transparent")),
                     "width": Param("int", minimum=100, maximum=8192), "scale": Param("int", minimum=1, maximum=4)},
             est=estimate(6, "call"),
             guidance="A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome."),
-    cpu_row("graphviz.render", cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("graphviz_command"),
+    cpu_row("graphviz.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("graphviz_command"),
             params={"graph": Param("input", required=True),
                     "layout": Param("enum", choices=("dot", "neato", "fdp", "sfdp", "circo", "twopi", "osage", "patchwork")),
                     "format": Param("enum", choices=("svg", "png", "pdf")), "dpi": Param("int", minimum=36, maximum=600)},
             est=estimate(2, "call"),
             guidance="A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks."),
-    cpu_row("typst.compile", seats=SEATS_LIGHT, wall=600, max_files=64, command=_ops_tools("typst_command"),
+    cpu_row("typst.compile", state=DERIVED, seats=SEATS_LIGHT, wall=600, max_files=64, command=_ops_tools("typst_command"),
             params={"document": Param("input", required=True), "format": Param("enum", choices=("pdf", "png", "svg")),
                     "ppi": Param("int", minimum=36, maximum=600)},
             est=estimate(2, "call"),
             guidance=("A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages). "
                       "Every file it imports must be an input; the image's bundled fonts are on the font path.")),
     # Run a script using the worker image's toolchain.
-    cpu_row("sandbox.run", wall=3600, max_files=SANDBOX_FILES, command=_ops_tools("sandbox_command"), user_sized=True,
+    cpu_row("sandbox.run", state=SOURCE, wall=3600, max_files=SANDBOX_FILES, command=_ops_tools("sandbox_command"), user_sized=True,
             declared=(), declares=_sandbox_outputs,
             params={"runtime": Param("enum", required=True, choices=("python", "node", "bash")),
                     "entry": Param("input", required=True), "argv": Param("argv"),
@@ -877,7 +1161,7 @@ CORE = Pack("core", (
     # -- 3D -----------------------------------------------------------------------------------------------------
     # CPU Cycles at no more than 16 samples, one frame an output: a range over 24 frames splits into items of 24
     # (protocol.FRAME_CHUNK), each on its own 3XL worker, at most 48 frames an item.
-    cpu_row("blender.preview", wall=1800, default_wall=1020, max_files=48, user_sized=True, command=_ops_cpu("blender_preview_command"), family="blender",
+    cpu_row("blender.preview", state=DERIVED, machines=MACHINE_ORDER, vram_gib=6, wall=1800, default_wall=1020, max_files=48, user_sized=True, command=_ops_cpu("blender_preview_command"), family="blender",
             version=2, frames=_FRAMES,
             params={"blend": Param("input"), "script": Param("input"), **_FRAME,
                     "samples": Param("int", required=True, minimum=1, maximum=16)},
@@ -891,14 +1175,14 @@ CORE = Pack("core", (
     # Final frames from the same inputs with CPU Cycles through the
     # scene rule sessions share (worker/blender_scene.py), split like the preview, at most 48 frames an item. Version 3:
     # the name was the Batch GPU row's (version 2), now blender.render.gpu, so a call pinned to it is refused.
-    cpu_row("blender.render", wall=3600, default_wall=660, max_files=48, user_sized=True, command=_ops_cpu("blender_render_command"), version=3,
+    cpu_row("blender.render", state=DERIVED, machines=MACHINE_ORDER, vram_gib=8, wall=3600, default_wall=660, max_files=48, user_sized=True, command=_ops_cpu("blender_render_command"), version=3,
             frames=_FRAMES, warm=_scene_state,
             params={"blend": Param("input"), "script": Param("input"), **_FRAME,
                     "samples": Param("int", required=True, minimum=1, maximum=4096), "denoise": Param("bool"),
                     "format": Param("enum", choices=("PNG", "OPEN_EXR")),
                     "resolution_x": Param("int", minimum=16, maximum=16384),
                     "resolution_y": Param("int", minimum=16, maximum=16384),
-                    "resolution_percentage": Param("int", minimum=1, maximum=100)},
+                    "resolution_percentage": Param("int", minimum=1, maximum=100), "trace": Param("bool")},
             est=estimate(60, "frame", "live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an "
                          "L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 and a low one on 16 vCPU"),
             guidance=("Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and "
@@ -915,11 +1199,16 @@ CORE = Pack("core", (
                       "saved with EEVEE or Workbench needs engine CYCLES in each call. To compare looks (samples, cameras, "
                       "lights), send them as one call with items or as calls started together, not one after another. "
                       "To make a video, encode the frames "
-                      "with ffmpeg.run (the frames as inputs, an image sequence pattern such as frame_%04d.png).")),
+                      "with ffmpeg.run (the frames as inputs, an image sequence pattern such as frame_%04d.png). trace: true "
+                      "also writes out/trace.json, the object log (render.trace.v1) of what each frame draws: every "
+                      "rendering object's on-screen box through the scene camera (culled when behind it or out of "
+                      "view), type, base colour, text and world position, and the camera's position; it takes one "
+                      "output slot of its own and runs the render one-shot, never on a warm scene. measure.trace scores "
+                      "it against a golden scene's log.")),
     # Unoffered (the module docstring, One class). 240 frames (10 s at 24 fps) a call: its 240 output slots, the log's
     # and the result's are 242 grants. Cycles renders with OptiX on the node's T4 and refuses to fall back to the CPU
     # (ops_gpu.blender_command). The family's GPU row for a future warm GPU node.
-    _gpu("blender.render.gpu", wall=3600, max_files=240, user_sized=True, command=_ops_gpu("blender_command"),
+    _gpu("blender.render.gpu", state=DERIVED, wall=3600, max_files=240, user_sized=True, command=_ops_gpu("blender_command"),
          family="blender.render", version=2, frames=_FRAMES,
          params={"blend": Param("input", required=True),
                  "engine": Param("enum", choices=("CYCLES", "BLENDER_EEVEE", "BLENDER_WORKBENCH")), **_FRAME,
@@ -931,7 +1220,7 @@ CORE = Pack("core", (
 
     # -- media --------------------------------------------------------------------------------------------------
     # The LGPL FFmpeg on render-cpu-film (the GPU node's own binary), raw argv behind the allowlist. Not measured on CPU.
-    cpu_row("ffmpeg.run", wall=1800, default_wall=120, max_files=16, user_sized=True, command=_ops_cpu("ffmpeg_command"), family="ffmpeg", version=2,
+    cpu_row("ffmpeg.run", state=FILES, wall=1800, default_wall=120, max_files=16, user_sized=True, command=_ops_cpu("ffmpeg_command"), family="ffmpeg", version=2,
             encoders="ffmpeg.run",
             params={"args": Param("argv", required=True)},
             est=estimate(0.4, "input_second", "design estimate for a 1080p libopenh264 encode on 16 vCPU"),
@@ -942,13 +1231,13 @@ CORE = Pack("core", (
                       "video.frames or audio.process. To compare encodes, send one call with items, one args each, so "
                       "each runs on its own machine at once.")),
     # Unoffered. NVENC on the Batch GPU node (live A4, 11-10: h264_nvenc at 265 fps on a Spot T4).
-    _gpu("ffmpeg.nvenc", wall=1800, max_files=16, user_sized=True, command=_ops_gpu("ffmpeg_command"), family="ffmpeg", version=2,
+    _gpu("ffmpeg.nvenc", state=FILES, wall=1800, max_files=16, user_sized=True, command=_ops_gpu("ffmpeg_command"), family="ffmpeg", version=2,
          params={"args": Param("argv", required=True)},
          est=measured(0.11, "output_second", "live A4, 11-10: h264_nvenc at 265 fps, so 30 fps output at 0.11 s a second",
                       gpu=True),
          guidance=("Raw ffmpeg arguments on the GPU node's NVENC (h264_nvenc, hevc_nvenc) behind the LGPL allowlist. "
                    "The node takes about five minutes to start; worth it only for long or many encodes.")),
-    cpu_row("media.transcode", cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=180, max_files=1, command=_ops_media("transcode_command"),
+    cpu_row("media.transcode", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=180, max_files=1, command=_ops_media("transcode_command"),
             encodes=True, encoders="media.transcode",
             params={**_TRANSCODE, "container": Param("enum", required=True, choices=(
                         "mp4", "mov", "webm", "mkv", "gif", "mp3", "m4a", "wav", "flac", "ogg", "opus")),
@@ -958,7 +1247,7 @@ CORE = Pack("core", (
             guidance=("Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, ProRes or GIF, each where the "
                       "image has its encoder; AAC, Opus, MP3, FLAC, PCM, Vorbis; optional scale (width or height, aspect kept), fps, CRF, speed, bitrates, trim. One output, out/output.<container>. To compare encodes (codecs, "
                       "CRF, sizes) or transcode many files, send one call with items, one params overlay each.")),
-    _gpu("media.transcode.gpu", wall=3600, max_files=1, command=_ops_media("transcode_gpu_command"),
+    _gpu("media.transcode.gpu", state=FILES, wall=3600, max_files=1, command=_ops_media("transcode_gpu_command"),
          family="media.transcode",
          params={**_TRANSCODE, "container": Param("enum", required=True, choices=("mp4", "mov", "mkv")),
                  "video": Param("enum", choices=("h264", "hevc", "copy", "none")),
@@ -967,7 +1256,7 @@ CORE = Pack("core", (
          guidance=("media.transcode on the GPU node's NVENC (H.264, HEVC). The node takes about five minutes to start; "
                    "use it for long files, where NVENC's 265 fps beats the CPU.")),
     # Version 2 added times: one frame at each named second, so one call serves one video's timestamps.
-    cpu_row("video.frames", cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=121, command=_ops_media("frames_command"), version=2,
+    cpu_row("video.frames", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=121, command=_ops_media("frames_command"), version=2,
             params={"video": Param("input", required=True), "every_s": Param("float", minimum=0.01, maximum=3600),
                     "count": Param("int", minimum=1, maximum=120),
                     "times": Param("numbers", minimum=0, maximum=86_400, max_items=120),
@@ -980,7 +1269,7 @@ CORE = Pack("core", (
                       "second in times, in the order given (at most 120), as out/frame_NNNN.<png|jpeg>, optionally "
                       "scaled to width; sheet adds out/sheet.<format>, a contact sheet of them in columns. A time at or "
                       "past the video's end fails the call by name.")),
-    cpu_row("audio.process", cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=1, command=_ops_media("audio_command"),
+    cpu_row("audio.process", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=1, command=_ops_media("audio_command"),
             params={"audio": Param("input", required=True),
                     "format": Param("enum", required=True, choices=("wav", "flac", "mp3", "opus", "aac", "ogg")),
                     "sample_rate": Param("int", minimum=8000, maximum=192_000), "channels": Param("int", minimum=1, maximum=8),
@@ -991,12 +1280,12 @@ CORE = Pack("core", (
             guidance=("Audio from any audio or video input: resample (SoX resampler), channels, trim (start, duration), EBU "
                       "R128 loudness to a LUFS target, bit depth, format. One output, out/audio.<format>.")),
 
-    cpu_row("media.probe", cacheable=True, seats=SEATS_FFMPEG, wall=300, max_files=1, command=_ops_tools("probe_command"), declared=("out/probe.json",),
+    cpu_row("media.probe", state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=300, max_files=1, command=_ops_tools("probe_command"), declared=("out/probe.json",),
             params={"files": Param("argv", required=True)},
             est=estimate(2, "call", "design estimate: one ffprobe read per file, about a second each"),
             guidance=("ffprobe's JSON of each input named in files (format, streams, chapters: duration, codecs, sizes, frame "
                       "rates, rotation) in out/probe.json, keyed by input name. Cheap: read it before you cut or encode.")),
-    cpu_row("media.verify", cacheable=True, seats=SEATS_FFMPEG, wall=1800, max_files=1,
+    cpu_row("media.verify", state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, max_files=1,
             command=_ops_tools("verify_media_command"), declared=("out/verify.json",),
             params={"file": Param("input", required=True),
                     "width": Param("int", minimum=1, maximum=8192), "height": Param("int", minimum=1, maximum=8192),
@@ -1008,11 +1297,13 @@ CORE = Pack("core", (
                     "container": Param("enum", choices=("mp4", "mov", "webm", "mkv"))},
             est=estimate(0.2, "input_second", "design estimate: one full decode at about 6x real time on 16 vCPU, plus "
                          "three seek decodes"),
-            guidance=("Verifies one produced file as a viewer would: ffprobe, a full decode of every video and audio stream, "
-                      "one decoded picture at the start, middle and end, the file's sha256 and size. Optional expectations "
+            guidance=("Probes the file and attempts a full decode of its first video and first audio streams, when present. "
+                      "Seeks at the start, middle and end on the first video stream. Records the entire file's sha256 and size. "
+                      "Use media.probe to list tracks. Check additional tracks separately if they are required for delivery. "
+                      "Optional expectations "
                       "(width, height, fps, duration_s with duration_tolerance_s, audio required/optional/silent, video_codec, "
                       "container) become pass/fail checks in out/verify.json; the call succeeds and passed is the verdict.")),
-    cpu_row("media.join", cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_tools("join_command"),
+    cpu_row("media.join", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_tools("join_command"),
             encodes=True,
             params={"parts": Param("argv", required=True), "container": Param("enum", choices=("mp4", "mov", "mkv", "webm")),
                     "reencode": Param("bool"), "width": Param("int", minimum=16, maximum=8192),
@@ -1026,7 +1317,7 @@ CORE = Pack("core", (
                       "outputs.")),
     # Warm: a state (or a session of the op) holds one whisper-server with the model loaded, whose answer is rebuilt
     # into whisper-cli's own files, byte for byte (tool_run.verb_transcribe); anything it cannot match runs whisper-cli.
-    cpu_row("audio.transcribe", cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=4,
+    cpu_row("audio.transcribe", state=SOURCE, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=4,
             command=_ops_tools("transcribe_command"),
             warm=_model_state, declared=("out/transcript.json", "out/transcript.srt", "out/transcript.vtt", "out/transcript.ass"),
             params={"audio": Param("input", required=True), "language": Param("id")},
@@ -1043,7 +1334,7 @@ CORE = Pack("core", (
                       "and the words and captions are the same as a one-shot call's; close it when done, since a session "
                       "bills each second it is held.")),
     # Measure and extract evidence from a media file within one worker call.
-    cpu_row("media.evidence", cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=120, max_files=5 + 19, command=_ops_media("evidence_command"),
+    cpu_row("media.evidence", state=READS, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=120, max_files=5 + 19, command=_ops_media("evidence_command"),
             params={"source": Param("input", required=True), "mode": Param("enum", choices=("video", "audio", "dense")),
                     "start": Param("float", minimum=0, maximum=86_400), "end": Param("float", minimum=0.01, maximum=86_400),
                     "dense": Param("windows", minimum=0, maximum=86_400, max_items=64),
@@ -1061,7 +1352,7 @@ CORE = Pack("core", (
 
     # The concatenation preset uses x264 at CRF 18 and AAC 96 kbps at 44.1 kHz. Version 2: version 1
     # was the plain join, now media.join.
-    cpu_row("media.concat", cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_media("concat_command"), version=2,
+    cpu_row("media.concat", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_media("concat_command"), version=2,
             encodes=True,
             params={"clips": Param("clips", required=True, minimum=0, maximum=86_400, max_items=64),
                     "width": Param("int", minimum=16, maximum=4096), "height": Param("int", minimum=16, maximum=4096),
@@ -1074,9 +1365,9 @@ CORE = Pack("core", (
                       "largest; a line feed starts a new line. crf defaults to 18 for H.264 "
                       "and 32 for VP9; the sound is AAC at 44.1 kHz or Opus at 48 kHz, 96 kbit/s.")),
 
-    # -- image and vector ---------------------------------------------------------------------------------------
+    # -- image and vector (image.sheet's limits: SHEET_* in protocol.py) -----------------------------------------
     # Version 2 added blur_sigma (a blurred placeholder, as the thumbnail ladder makes). Send many images as items.
-    cpu_row("image.convert", cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("image_convert_command"), version=2,
+    cpu_row("image.convert", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("image_convert_command"), version=2,
             params={"image": Param("input", required=True),
                     "format": Param("enum", required=True, choices=("png", "jpeg", "webp", "avif", "tiff", "gif")),
                     "width": Param("int", minimum=1, maximum=16384), "height": Param("int", minimum=1, maximum=16384),
@@ -1087,7 +1378,7 @@ CORE = Pack("core", (
                       "(default, inside the box), cover (fills it, cropped to the most interesting part) or fill "
                       "(stretched), quality, and blur_sigma, a Gaussian blur in output pixels after the resample. One "
                       "output, out/image.<format>; send many images as items, one image each.")),
-    cpu_row("svg.trace", cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("svg_trace_command"),
+    cpu_row("svg.trace", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("svg_trace_command"),
             params={"image": Param("input", required=True), "colormode": Param("enum", choices=("color", "binary")),
                     "mode": Param("enum", choices=("spline", "polygon", "pixel")),
                     "filter_speckle": Param("int", minimum=0, maximum=128), "color_precision": Param("int", minimum=1, maximum=8),
@@ -1097,13 +1388,55 @@ CORE = Pack("core", (
                     "splice_threshold": Param("int", minimum=0, maximum=180), "path_precision": Param("int", minimum=0, maximum=8)},
             est=estimate(3, "image"),
             guidance="Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths."),
-    cpu_row("svg.render", cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("svg_render_command"),
+    cpu_row("svg.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("svg_render_command"),
             params={"svg": Param("input", required=True), "format": Param("enum", choices=("png", "pdf")),
                     "width": Param("int", minimum=1, maximum=16384), "height": Param("int", minimum=1, maximum=16384),
                     "zoom": Param("float", minimum=0.1, maximum=16)},
             est=estimate(1, "image"),
             guidance="Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg."),
-    cpu_row("image.cutout", cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("image_cutout_command"),
+    # An agent looks at many pictures at once: a script's first frames, or a rejected frame beside its redraw.
+    cpu_row("image.sheet", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_sheet_command"),
+            params={"images": Param("argv", required=True), "labels": Param("argv"),
+                    "columns": Param("int", minimum=1, maximum=SHEET_COLUMNS_MAX),
+                    "cell": Param("int", minimum=64, maximum=1024), "mode": Param("enum", choices=("grid", "pairs")),
+                    "format": Param("enum", choices=("png", "jpeg"))},
+            est=estimate(0.1, "image", "design estimate: Pillow decodes and fits each picture, about a tenth of a second"),
+            guidance=("Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images, in that order) side "
+                      "by side as one sheet for an agent or a person to look at, to out/sheet.png (or .jpg) and "
+                      "out/sheet.json. Every cell has the same box: cell px wide (default 256) and as tall as the tallest "
+                      "picture's shape; each picture is fitted whole and centred, never cropped or stretched, with a thin "
+                      "grey edge. labels, one per picture, are drawn under the cells on two lines, the first filled before "
+                      "the second, in DejaVu Sans Bold, or in Noto Sans CJK Bold for every label once any has Chinese, "
+                      "Japanese or Korean. Before the run each label is laid out as it will be drawn, from tables of the "
+                      "two fonts' advance widths: one that cannot fit its two lines whole is refused, saying how many "
+                      "characters to cut, and so is one with an emoji. At cell 256 two lines hold about 67 characters of "
+                      "lowercase text (81 in the CJK font) or 38 Chinese, Japanese or Korean; at 64, 22 (27) or 12. A "
+                      "character beyond Latin, Latin-1, Latin Extended-A, common punctuation and CJK counts as the "
+                      "widest glyph, so a label with one can be refused though it would fit. Kerning, which the tables "
+                      "leave out, can widen a line by a pixel or two: a label that close to the edge can still be cut "
+                      "with an ellipsis, and out/sheet.json marks it label_cut true. columns defaults to min(8, "
+                      "pictures). mode pairs takes an even count in "
+                      "(before, after) order and keeps each pair on one row: columns must be even and defaults to 4 (two "
+                      "pairs a row), with a wider gap between pairs and between rows. A sheet wider than 4096 px is "
+                      "refused before it runs; one taller fails by name. out/sheet.json gives the sheet's size and each "
+                      "cell's box and picture box by its input and label.")),
+    cpu_row("image.edit", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_edit_command"),
+            params={"image": Param("input", required=True), "ops": Param("argv", required=True),
+                    "overlays": Param("argv"), "format": Param("enum", choices=("png", "jpeg", "webp")),
+                    "quality": Param("int", minimum=1, maximum=100)},
+            est=estimate(1, "image", "design estimate: deterministic Pillow edits, about one second"),
+            guidance=("Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) "
+                      "to out/edited.<ext> and out/edit.json. Each entry of ops is a JSON object naming an op: "
+                      "crop {op:'crop', x, y, width, height}; "
+                      "resize {op:'resize', width, height, fit?:'contain'|'cover'|'fill'}; "
+                      "rotate {op:'rotate', angle}; flip {op:'flip', axis:'horizontal'|'vertical'}; "
+                      "grade {op:'grade', brightness?, contrast?, saturation?, sharpness?}; "
+                      "rect {op:'rect', x, y, width, height, fill?, stroke?, stroke_width?, radius?}; "
+                      "composite {op:'composite', image, x, y, width?, height?, opacity?}; "
+                      "text {op:'text', text, x, y, size?, color?, stroke_color?, stroke_width?, bg?, padding?, align?, max_width?}. "
+                      "Every overlay image named by composite must also be listed in overlays (each an input file). "
+                      "Uses DejaVu Sans Bold or Noto Sans CJK Bold when text contains CJK. Output is capped at 8192 px a side.")),
+    cpu_row("image.cutout", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("image_cutout_command"),
             params={"image": Param("input", required=True), "mask": Param("input", required=True),
                     "feather": Param("float", minimum=0, maximum=64), "invert": Param("bool")},
             est=estimate(1, "image"),
@@ -1111,7 +1444,7 @@ CORE = Pack("core", (
                       "pixels, to out/cutout.png. Masks come from image.remove_background or image.segment.")),
 
     # -- ML, on CPU at 32 GiB (BiRefNet general ran out of memory at 7.8 GiB on XL; 3XL carries it) ---------------
-    cpu_row("image.remove_background", cacheable=True, seats=SEATS_HEAVY, wall=900, max_files=2, command=_ops_tools("remove_background_command"),
+    cpu_row("image.remove_background", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=900, max_files=2, command=_ops_tools("remove_background_command"),
             warm=_model_state, params={"image": Param("input", required=True),
                     "model": Param("enum", choices=("birefnet-general", "birefnet-general-lite", "isnet-general-use", "u2net")),
                     "alpha_matting": Param("bool")},
@@ -1119,14 +1452,14 @@ CORE = Pack("core", (
                          "one-class study); lite and isnet are faster"),
             guidance=("Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net "
                       "or U2-Net. Writes out/cutout.png (RGBA) and out/mask.png; alpha_matting refines hair and fur edges." + _ML_SESSION)),
-    cpu_row("image.detect", cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=120, max_files=2, command=_ops_tools("detect_command"),
+    cpu_row("image.detect", state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=120, max_files=2, command=_ops_tools("detect_command"),
             warm=_model_state, params={"image": Param("input", required=True), "labels": Param("argv", required=True),
                     "box_threshold": Param("float", minimum=0.01, maximum=1),
                     "text_threshold": Param("float", minimum=0.01, maximum=1)},
             est=estimate(6, "image", "design estimate for Grounding DINO tiny on 16 vCPU"),
             guidance=("Text-prompted object detection with Grounding DINO tiny: labels are short phrases (\"a red car\"); "
                       "writes out/detections.json (boxes in pixels, scores, labels) and out/annotated.png." + _ML_SESSION)),
-    cpu_row("image.segment", cacheable=True, seats=SEATS_HEAVY, wall=1200, max_files=33, command=_ops_tools("segment_command"),
+    cpu_row("image.segment", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1200, max_files=33, command=_ops_tools("segment_command"),
             warm=_model_state, params={"image": Param("input", required=True), **_PROMPTED, "max_objects": Param("int", minimum=1, maximum=16)},
             est=estimate(12, "image", "design estimate for Grounding DINO tiny plus SAM 2.1 small on 16 vCPU"),
             guidance=("Object segmentation and separation with SAM 2.1 small: prompt by labels (Grounding DINO finds the "
@@ -1137,7 +1470,7 @@ CORE = Pack("core", (
                       "the head alone. Writes out/mask_NN.png and out/object_NN.png (the cut-out) per object, "
                       "and out/objects.json." + _ML_SESSION)),
     # One seat: SAM 2.1's video propagation holds every frame's features in memory, so it takes the whole machine.
-    cpu_row("video.segment", cacheable=True, wall=3600, max_files=17, command=_ops_tools("video_segment_command"), encodes=True,
+    cpu_row("video.segment", state=FILES, machines=MACHINE_ORDER, vram_gib=6, cacheable=True, wall=3600, max_files=17, command=_ops_tools("video_segment_command"), encodes=True,
             warm=_model_state, params={"video": Param("input", required=True), **_PROMPTED, "frame": Param("int", minimum=0, maximum=100_000),
                     "max_objects": Param("int", minimum=1, maximum=8), "max_frames": Param("int", minimum=1, maximum=240)},
             est=measured(2.4, "frame", "live 12-01 on 3XL's 16 vCPU (a t2d-standard-16): 96 frames of 720p, two objects, about "
@@ -1156,7 +1489,7 @@ CORE = Pack("core", (
     # call's own max_frames and max_side bound it, and face_replace.RAW_BUDGET_BYTES (64 GiB) bounds the raw frames
     # one call decodes to disk, so two calls fit the machine's disk. The report holds no clock or memory figure (they
     # go to the call's notes), so the row stays cacheable.
-    cpu_row("video.face_replace", cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=600, max_files=7,
+    cpu_row("video.face_replace", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=600, max_files=7,
             command=_ops_tools("face_replace_command"), encodes=True,
             declared=FACE_OUTPUTS, declares=_face_outputs, params=_FACE,
             est=measured(4.9, "input_second", "live 11-26 on 3XL (16 vCPU), the prototype module through sandbox.run: "
@@ -1188,7 +1521,7 @@ CORE = Pack("core", (
                       "(default 300); a call whose raw frames would need over 64 GiB of scratch disk is refused, so "
                       "lower max_frames or max_side for long 4K shots.")),
     # One seat: the converter holds the whole take in memory (1.5 GiB for 45 s), and 300 s is extrapolated.
-    cpu_row("audio.voice_convert", cacheable=True, seats=1, wall=900, default_wall=300, max_files=5,
+    cpu_row("audio.voice_convert", state=FILES, cacheable=True, seats=1, wall=900, default_wall=300, max_files=5,
             command=_ops_tools("voice_convert_command"),
             declared=("out/converted.wav", "out/source_se.json", "out/target_se.json", "out/timing.json",
                       "out/report.json"),
@@ -1222,7 +1555,7 @@ CORE = Pack("core", (
     # 2**21 samples, and refuses a take over ten minutes of stereo at 48 kHz (dialogue_clean.MAX_TOTAL_SAMPLES), so a
     # call stays near 2 GiB at most. Without deep-filter (arm64, most native hosts) the row stays listed: only method
     # deepfilternet3 is refused, NOT_IN_IMAGE.
-    cpu_row("audio.clean", cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=120, max_files=2,
+    cpu_row("audio.clean", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=120, max_files=2,
             command=_ops_tools("clean_command"), declared=("out/cleaned.wav", "out/report.json"),
             params={"audio": Param("input", required=True),
                     "method": Param("enum", choices=("deepfilternet3", "ffmpeg_afftdn")),
@@ -1251,9 +1584,21 @@ CORE = Pack("core", (
                       "raised the waveform SNR from 11.9 to 17.5 dB and took the hum down by about 23 dB; ffmpeg_afftdn "
                       "lowered the waveform SNR (its high-pass shifts phase) and on a phase-blind measure gained under "
                       "1 dB (FFmpeg 8.0.1, not the image's 9.0.2). For a take longer than 200 s set wallS (limits.wall_s on the engine's own API) to about 0.6 times its length in seconds.")),
+    cpu_row("audio.measure", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+            command=_ops_tools("audio_measure_command"), declared=("out/audio_measure.json",), encodes=False,
+            params={"audio": Param("input", required=True),
+                    "start_s": Param("float", minimum=0),
+                    "end_s": Param("float", minimum=0),
+                    "bands": Param("argv")},
+            est=estimate(1, "input_second", "design estimate: FFmpeg decode + numpy FFT band energy and loudness on CPU"),
+            guidance=("Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time window [start_s, end_s] "
+                      "of any audio or video input (first audio stream) to out/audio_measure.json. start_s defaults to 0; "
+                      "end_s defaults to the full length (must exceed start_s). bands optionally lists up to 16 bands as "
+                      "'name:low-high' or 'low-high' Hz strings (default: sub_bass:20-80, low:80-250, mid:250-2000, "
+                      "high:2000-8000, air:8000-20000).")),
 
     # -- over the image's tool groups (worker/media_match.py): two measures, depth and a filled hole ---------------------
-    cpu_row("video.face_match", cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
+    cpu_row("video.face_match", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
             command=_ops_tools("face_match_command"), encodes=False,
             params={"subject": Param("input", required=True), "reference": Param("input", required=True),
                     "every_s": Param("float", minimum=0.04, maximum=60), "max_stills": Param("int", minimum=1, maximum=240)},
@@ -1264,7 +1609,276 @@ CORE = Pack("core", (
                       "0.363 and above by SFace's own figure. The largest face of each still is read. A measure for a "
                       "casting or a continuity check, never proof of who a person is; read the render-box-identity skill "
                       "before using a real person's face.")),
-    cpu_row("audio.speaker_match", cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
+    cpu_row("face.readback", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=300, max_files=2,
+            command=_ops_tools("face_readback_command"), encodes=False,
+            params={"video": Param("input", required=True), "audio": Param("input"), "track": Param("input"),
+                    "track_offset": Param("int", minimum=-100_000, maximum=100_000),
+                    "max_frames": Param("int", minimum=24, maximum=1800)},
+            est=estimate(0.6, "input_second", "design estimate: MediaPipe's Face Landmarker about 15 ms a frame on CPU, "
+                         "24 frames a second of clip, plus the decode"),
+            guidance=("Reads a rendered face back, the cheap check that a 3D or drawn face moves with its line: MediaPipe's "
+                      "Face Landmarker (Apache-2.0), on CPU, one face. video is the render with the line's sound (or name "
+                      "the line as audio); at most max_frames frames (default 600). Writes out/readback.json (the mouth's "
+                      "opening, the sound's loudness and the landmarker's 52 ARKit-named blendshape scores, each frame) "
+                      "and out/report.json: lip_sync {lag_frames, correlation}, where a positive lag means the mouth opens "
+                      "after the sound and within 1 frame is the aim; and, given track (face-layers' out/face_track.json; "
+                      "track_offset is the track frame index of the video's first frame, default 0), r for each channel "
+                      "the track moves, against its read-back score. A measure, not a verdict: the landmarker's scores "
+                      "are its own estimate, so read r and the lag, not the values; a whisper measures low on any face. A "
+                      "clip with no face is not refused: its report says no_face and gives no lag.")),
+    cpu_row("blender.check", image_label=("scenefacts", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+            command=_ops_tools("blender_check_command"), encodes=False,
+            declared=("out/facts.json", "out/metrics.json"),
+            params={"blend": Param("input", required=True), "frame": Param("int", minimum=0, maximum=1_000_000)},
+            est=estimate(4, "call", "design estimate: Blender's start, the file and its textures read, every mesh's "
+                         "edges and triangles counted in numpy up to 3 million vertices; not yet measured"),
+            guidance=("Reads a .blend's facts without rendering it, in the image's Blender (worker/blender_facts.py), "
+                      "and judges them (worker/scene_facts.py). Writes out/facts.json (render.scene_facts.v1: the "
+                      "scene, frame range, fps and engine; objects by type; each mesh's vertices, faces, scale, "
+                      "dimensions, material slots, whether it is closed and the volume its faces enclose; materials, "
+                      "the unused ones and the meshes with none; every image and linked library and whether its file "
+                      "is there; the renderable meshes' world bounds; each camera's lens, sensor and clip; each "
+                      "light's type and watts; the world's light) and out/metrics.json (studio.report.v1). Blockers: "
+                      "missing_textures (an image neither packed nor on disk), missing_libraries, active_camera, "
+                      "bounds (a vertex not finite or past 1e7 units). Warnings: unapplied_scale (any axis not 1, a "
+                      "negative one named mirrored), flipped_normals (a closed mesh whose own faces enclose a negative volume), "
+                      "no_material, lighting (no lights and a dark world). frame sets the scene's frame first. A "
+                      "mesh's own data is read, without modifiers; meshes past 500,000 vertices, or past 3 million in "
+                      "all, are listed unchecked. Every Blender session call carries the same facts in its run "
+                      "record's metrics, so a scene edited by exec reports what it broke.")),
+    cpu_row("cad.build", image_label=("cad", "v1"), state=DERIVED, wall=900, default_wall=180, max_files=5,
+            command=_ops_tools("cad_build_command"), encodes=False,
+            declared=("out/model.step", "out/model.stl", "out/preview.png", "out/facts.json", "out/metrics.json"),
+            params={"script": Param("input", required=True),
+                    "volume": Param("float", minimum=1e-9, maximum=1e18),
+                    "volume_tolerance": Param("float", minimum=0, maximum=1),
+                    "size": Param("numbers", minimum=0, maximum=1e9, max_items=3),
+                    "size_tolerance": Param("float", minimum=0, maximum=1e6),
+                    "solids": Param("int", minimum=1, maximum=100_000),
+                    "view": Param("enum", choices=CAD_VIEWS),
+                    "width": Param("int", minimum=64, maximum=4096), "height": Param("int", minimum=64, maximum=4096)},
+            est=estimate(15, "call", "design estimate: the CAD interpreter's start (OCCT and VTK load in a few seconds), "
+                         "the script's own build, the STEP and STL written and an F3D software render; not yet measured"),
+            guidance=("A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the "
+                      "OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a "
+                      "list of shapes); units are millimetres. Writes out/model.step (the exact B-rep), out/model.stl "
+                      "(its tessellation), out/preview.png (F3D, BSD-3-Clause, looking from view: iso by default, "
+                      "front, side or top) and out/facts.json (render.cad_facts.v1: validity, solid, shell, face and "
+                      "edge counts, open shells, volume, area, centre of mass, bounds and size, and the STL's "
+                      "boundary and non-manifold edges). out/metrics.json judges them against the spec in the call's "
+                      "params, every check a blocker: valid (OCCT's BRepCheck), solid (at least one, or exactly "
+                      "solids), watertight (every shell closed and the STL a closed surface), volume (positive, and "
+                      "within volume_tolerance, a fraction, default 0.01, of volume), bounds (finite, and each X, Y, "
+                      "Z extent within size_tolerance, default 0.1 mm, of size) and preview. A script that raises, or "
+                      "binds no result, fails the call with its traceback in the log; a part that misses its spec "
+                      "still exits 0 with the failing checks named. The script runs with its inputs beside it and no "
+                      "network.")),
+    cpu_row("model.preview", image_label=("cad", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+            command=_ops_tools("model_preview_command"), encodes=False,
+            declared=("out/preview.png", "out/preview.json"),
+            params={"model": Param("input", required=True), "view": Param("enum", choices=CAD_VIEWS),
+                    "width": Param("int", minimum=64, maximum=4096), "height": Param("int", minimum=64, maximum=4096)},
+            est=estimate(6, "call", "design estimate: the F3D interpreter's start, the file read and one software "
+                         "render; not yet measured"),
+            guidance=("One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, the camera "
+                      "fitted to the whole model from view (iso by default, front, side or top; Z up), and "
+                      "out/preview.json (the view, size and backend). Reads " + ", ".join(MODEL_SUFFIXES) + ". "
+                      "Use it to look at a cad.build part from another side, or at any mesh before it goes into a "
+                      "scene.")),
+    cpu_row("human.build", image_label=("mpfb", "2-0-18"), state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
+            command=_ops_tools("human_build_command"), encodes=False,
+            params={"cast": Param("input", required=True)},
+            est=estimate(40, "call", "design estimate: Blender's start, MPFB2's base mesh, rig and assets, the 52 "
+                         "ARKit targets carried onto each piece, a .blend and a GLB; not yet measured"),
+            guidance=("Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later) from the "
+                      "MakeHuman CC0 assets. cast is a small JSON file (render.human_cast.v1, worker/human_cast.py): "
+                      "name; body, MakeHuman's macros from 0 to 1 (gender 0 female to 1 male, age 0.5 is 25 years, "
+                      "muscle, weight, height, proportions, and african, asian, caucasian together or not at all); "
+                      "skin (a .mhmat from the pack's skins, required); hair, proxy, eyes, eyebrows, eyelashes, teeth, "
+                      "tongue (file names from the pack; the face parts default to its plain ones); clothes (up to 8 "
+                      ".mhclo); rig, one of game_engine (default), default, default_no_toes, mixamo. The body always "
+                      "carries the 52 ARKit face shape keys under face.from_audio's names, so its face.json, or "
+                      "face-layers' track, keys straight on. Writes out/<name>.blend, out/<name>.glb (skinned, helpers "
+                      "baked away, 52 morph targets) and out/report.json (render.human_facts.v1: height_m, joints, "
+                      "which ARKit keys the body and the GLB carry, seconds); a body missing any key fails the call "
+                      "FACE_KEYS_MISSING. An image without MPFB2 refuses NOT_IN_IMAGE.")),
+    # -- previs, matte paintings and storyboards (worker/previs.py, previs_build.py, board.py) ---------------------
+    cpu_row("previs.render", state=DERIVED, wall=1800, default_wall=600, max_files=72,
+            command=_ops_tools("previs_render_command"), encodes=False,
+            params={"scene": Param("input", required=True), "tier": Param("enum", choices=("clay", "fast", "lit")),
+                    "render": Param("enum", choices=("keys", "all", "none")),
+                    "samples": Param("int", minimum=1, maximum=256),
+                    "frames": Param("numbers", minimum=0, maximum=1_000_000, max_items=64)},
+            est=estimate(60, "call", "design estimate: Blender's start, the build, every frame read back, and the three "
+                         "key frames of a shot at 960x540 (Cycles 16 to 32 samples about 0.5 to 1.5 s a frame on a G4, "
+                         "unmeasured; on 16 vCPU slower)"),
+            guidance=("Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's docstring): set "
+                      "pieces (plane, box, cylinder, sphere, card), figures (human.build's .blend, keyed by marks and "
+                      "facing, with body curve layers {bone, ch, f, v} and a face (face-layers' face_track.json keyed onto its "
+                      "52 ARKit shape keys); a 1.7 m proxy without one), an optional physics "
+                      "trace (physics.run's rows.npz driving set pieces by their free joints), lights (sun, area, point, "
+                      "spot in watts and kelvin), and shots, each a camera in lens language: focal_mm, sensor_mm, f_stop, "
+                      "focus_m or focus_on, shutter_deg, position keys looking at points (the height is z), lens and "
+                      "focus keys, a seeded shake. Every file the scene names is one of the call's inputs. tier clay "
+                      "(grey, Cycles 8 samples, the default), fast (EEVEE; a machine whose EEVEE cannot start fails "
+                      "EEVEE_UNAVAILABLE) or lit (Cycles with OpenImageDenoise, 24 samples unless samples says). render "
+                      "keys (each shot's first, middle and last frame, the default), all or none, plus frames (more frame "
+                      "numbers, a storyboard panel's); at most 64 frames a call, else RENDER_LIMIT. Every frame of every "
+                      "shot is read back from Blender whether rendered or not. Writes out/frames/<shot>_<frame>.png, "
+                      "out/dump.json (render.previs_dump.v1: each frame's camera, and each subject's boxes, eyes, head, "
+                      "facing, speed and distance), out/previs.blend and out/metrics.json, the run record's score: P01 lens "
+                      "within 1%, P02 subjects in frame, P03 headroom for the shot's size, P05 camera on its side of the "
+                      "line of action within a shot and across cuts, P06 eyelines (a look runs toward its target, a "
+                      "reverse shot runs the other way), P07 exposure range of each rendered frame, P08 motion blur equal "
+                      "to the shutter, P09 figures on the floor, P10 camera outside the set, P14 screen direction across "
+                      "cuts, and warnings P04 rule of thirds, P11 focus blur over 1 px, P12 camera jerk, P13 blur streak. "
+                      "Feed its frames and dump to board.from_previs. Thresholds are design figures, not yet calibrated.")),
+    cpu_row("matte.render", state=DERIVED, wall=1200, default_wall=300, max_files=4,
+            command=_ops_tools("matte_render_command"), encodes=False,
+            declared=("out/matte.png", "out/dump.json", "out/matte.blend", "out/metrics.json"),
+            params={"scene": Param("input", required=True), "tier": Param("enum", choices=("clay", "fast", "lit")),
+                    "render": Param("enum", choices=("keys", "all", "none")),
+                    "samples": Param("int", minimum=1, maximum=256)},
+            est=estimate(40, "call", "design estimate: Blender's start, the cards and figures, one Cycles frame with a "
+                         "shadow catcher; not yet measured"),
+            guidance=("A matte painting with people in it (render.matte.v1, worker/previs.py's docstring): one projection "
+                      "camera (location, look_at, focal_mm, sensor_mm), painted layers as cards filling its view at "
+                      "depth_m (each picture projected from that camera, hazed by the atmosphere's density), figures "
+                      "(human.build's .blend, or a proxy) standing on the ground plane with a shadow catcher, and a sun "
+                      "key by azimuth and elevation. A layer may say what the painting shows: horizon_y (pixels, or "
+                      "[left, right]), vanishing_points ({px, direction?}), seams (the card sides that must blend into "
+                      "the layer behind) and key_azimuth_deg. Renders one frame (lit Cycles by default; render none "
+                      "skips it) and writes out/matte.png, out/dump.json, out/matte.blend and out/metrics.json: X01 the "
+                      "painted horizon within 2 px of the camera's, X02 each vanishing point within 1% of the width of "
+                      "the camera's for its direction (or on its horizon), X03 each figure's scale against the camera "
+                      "height (the horizon crosses a standing figure at camera height over figure height, against the "
+                      "painted horizon of the layer it stands on), X04 feet on the ground within 3% of height, X05 "
+                      "each declared seam's delta E under 6, and the warning X06 key light within 15 degrees of the "
+                      "painting's sun. Vanishing points and horizons are the painter's declared figures; reading them "
+                      "from the pixels is not built yet.")),
+    cpu_row("board.from_previs", state=DERIVED, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=56,
+            command=_ops_tools("board_command"), encodes=False,
+            params={"panels": Param("input", required=True), "scene": Param("input", required=True),
+                    "previs": Param("input", required=True), "frames": Param("argv"), "root": Param("id"),
+                    "thumb_px": Param("int", minimum=80, maximum=960)},
+            est=estimate(3, "call", "design estimate: Pillow pastes up to 48 frames and draws their captions; the checks "
+                         "are arithmetic over the previs dump"),
+            guidance=("A storyboard from previs (worker/board.py's docstring): panels is a studio.panels.v1 file, panels in "
+                      "story order, each {id, camera_ref: {shot, frame}, duration_frames, action, dialogue: [{id, "
+                      "speaker, text, audio?, start?, end?}], cues: [{id, text?, src?, start?, end?}]}; its panel ids "
+                      "are the keys the typed merge (panels) works on. scene is the previs scene, previs its "
+                      "out/dump.json, frames the previs PNGs the panels show (<shot>_<frame>.png, matched by name; ask "
+                      "previs.render for a panel's frame with its frames param). Writes out/board.png (the sheet, four "
+                      "panels a row with captions), out/board.svg (the same page; svg.render makes a PDF), "
+                      "out/panels/<id>.png, out/script.json, out/animatic.timeline.json (studio.timeline.v1: the panels "
+                      "on a camera lane, each speaker's recorded lines on a voice lane timed by their WAVs, script lines "
+                      "and cues on cue lanes, paths under root, default board, where you save out/) and "
+                      "out/metrics.json: B00 every panel resolves to a previs frame and its picture, B01 every previs "
+                      "shot has a panel, B02 the 180-degree line, B03 screen direction and B04 eyelines across "
+                      "consecutive panels of one scene, B08 the animatic passes the checks world_perf_check runs, B09 "
+                      "every line and cue fits its panel, and warnings B05 headroom, B06 rule of thirds, B07 the subject "
+                      "readable on a 160 px thumbnail. Save out/ under root in the world and run world_perf_check on "
+                      "root/animatic.timeline.json to check it there.")),
+    cpu_row("motion.retarget", state=DERIVED, cacheable=True, wall=900, default_wall=240, max_files=5,
+            command=_ops_tools("motion_retarget_command"), encodes=False,
+            params={"figure": Param("input", required=True), "source": Param("input"), "strips": Param("input"),
+                    "options": Param("input"), "animation": Param("id"), "name": Param("id"),
+                    "fps": Param("int", minimum=1, maximum=120)},
+            est=estimate(30, "call", "design estimate: Blender's start, the figure's file, numpy retarget and "
+                         "cleanup, every bone keyed each frame of a 10 s clip, a .blend and a GLB; not yet measured"),
+            guidance=("Puts motion on a figure (figure: a .blend with one armature, such as human.build's) and cleans "
+                      "it up, in the image's Blender. The motion is source (a .bvh, .fbx or .glb: mocap or any "
+                      "animated skeleton; animation names one of several; fps resamples it) or strips (motion.match's "
+                      "strips.json, read from the image's motion library). Bones are matched by name, with prefixes "
+                      "and case ignored, from presets (cmu, mixamo_names, game_engine, rigify) or the one naming the "
+                      "most source joints; each figure bone turns as its source bone turns from rest, whatever either "
+                      "rest pose, and the hips travel scaled by the two hip heights. options is a JSON file "
+                      "(render.motion_retarget.v1): bone_map (a preset or {figure bone: source joint}) and cleanup: "
+                      "jitter_hz (zero-phase low-pass, 0 off), drift (keep, in_place, detrend), ground (true), "
+                      "foot_lock (true: a ball within plant_height 0.08 m and slower than plant_speed 0.6 m/s is held "
+                      "where it plants by two-bone leg IK, eased over lock_blend 3 frames), limits ({bone: {x|y|z: "
+                      "[low, high]}} in degrees on the bone's pose, clamped). Writes out/<name>.blend (the action "
+                      "<name> on the armature, frames from 1), out/<name>.glb (modifiers applied, skinned, that one "
+                      "animation, no shape keys), out/<name>.curves.jsonl (previs.render's body layer for the same "
+                      "figure: {bone, ch, f, v} rows, each bone's rot.w|x|y|z and the root's loc.x|y|z, frames from "
+                      "0; the root's loc carries the travel, so give previs one mark or use drift in_place), "
+                      "out/motion.json (render.motion.v1 for measure.motion: every bone's "
+                      "head, the balls as feet, limited bones as curves) and out/report.json (render.motion_facts.v1: "
+                      "bone map, scale, each limb's end-effector error over its length, the largest bone-direction "
+                      "error, and each cleanup pass's jerk, skate and penetration before and after).")),
+    cpu_row("motion.match", image_label=("motionlib", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=3,
+            command=_ops_tools("motion_match_command"), encodes=False,
+            params={"path": Param("input", required=True)},
+            est=estimate(3, "call", "design estimate: the library's index and features read, one nearest-pose "
+                         "search per strip, a join; not yet measured"),
+            guidance=("Picks and joins clips from the image's open motion library along a path. path is a JSON file "
+                      "(render.motion_path.v1): points [{at: [x, y] in metres on the ground, intent: what the figure "
+                      "does from there in words (walk briskly, run, sneak, wave, sit, idle), pace_mps?, hold_s? "
+                      "(stand there doing the intent first), go? (how it travels on, when that differs from the hold's intent), face_deg? (heading for a hold: 0 is +Y, 90 is -X, 180 is "
+                      "-Y, a figure's front at rest)}], fps (24, 25, 30, 48, 50, 60; default 30), blend (crossfade "
+                      "frames, 6 to 30, default 8), start_deg. Each stretch takes the travelling clip whose words and "
+                      "speed best fit its intent, entered at its frame nearest the last pose, aimed at the next point "
+                      "from where the figure is, re-aimed at least every 4 s; a hold takes a standing clip. Writes "
+                      "out/strips.json (render.motion_strips.v1: clip, in, out source frames, start timeline frame "
+                      "from 1, blend, heading_deg, at), out/motion.json (render.motion.v1 on the library skeleton, for "
+                      "measure.motion) and out/report.json (each choice's text and speed fit, how far the figure ends "
+                      "from each point, the worst seam's acceleration over the motion's own 95th percentile, jerk, skate, "
+                      "penetration, the clips' licences). Give strips.json to motion.retarget to put it on a figure. "
+                      "An image without the library refuses NOT_IN_IMAGE.")),
+    cpu_row("video.pose_track", image_label=("posetrack", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=1,
+            command=_ops_tools("pose_track_command"), encodes=False,
+            params={"video": Param("input", required=True), "track": Param("enum", choices=("both", "body", "face")),
+                    "model": Param("enum", choices=("full", "lite")), "name": Param("id"),
+                    "fps": Param("int", minimum=1, maximum=60), "max_seconds": Param("float", minimum=1, maximum=300),
+                    "smooth_hz": Param("float", minimum=0, maximum=15),
+                    "travel": Param("enum", choices=("image", "in_place")),
+                    "hfov_deg": Param("float", minimum=20, maximum=120)},
+            est=estimate(1.5, "input_second", "design estimate: MediaPipe's Pose Landmarker (full) and Face "
+                         "Landmarker about 40 ms a frame together on CPU, 30 frames a second of clip, plus the decode"),
+            guidance=("Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe's Pose "
+                      "Landmarker (model full, or lite) and Face Landmarker, open Apache-2.0 models on CPU, one person; "
+                      "no SMPL or InsightFace model. track is both (default), body or face; at most max_seconds "
+                      "(default 60) at the clip's rate or fps. Body: the 33 landmarks, low-passed at smooth_hz "
+                      "(default 6, 0 off), become a CMU-named skeleton (Hips, LowerBack, Spine, Spine1, Neck, Head, "
+                      "shoulders, arms, forearms, hands, legs, feet, toes) whose bones turn as the person's do, twist "
+                      "included, from a T pose of the clip's own bone lengths; the root stands on its lowest foot, and "
+                      "travel image (default) moves it across and into the picture from the body's size and place in "
+                      "the frame (a still camera of horizontal field of view hfov_deg, default 60; in_place keeps it "
+                      "still). Writes out/<name>.bvh (name default track; motion.retarget's source, its cmu bone map "
+                      "found by itself), out/motion.json (render.motion.v1: score it with measure.motion), "
+                      "out/landmarks.json (render.pose_track.v1, every frame as read). Face: the 52 ARKit blendshape "
+                      "scores each frame as out/face.json (render.face_curves.v1, face.from_audio's schema: face-derive "
+                      "and puppet.render read it). out/report.json gives the frames with a body and a face, the bone "
+                      "lengths, the travel and jerk, skate and penetration. Fingers are not tracked; a jump is not "
+                      "lifted. A clip where nobody is found writes only the report, saying so. An image without the pose "
+                      "models refuses NOT_IN_IMAGE.")),
+    cpu_row("puppet.render", image_label=("puppet", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=96,
+            command=_ops_tools("puppet_command"), encodes=True,
+            params={"rig": Param("input", required=True), "curves": Param("input"), "motion": Param("input"),
+                    "face": Param("input"), "audio": Param("input"), "frames": Param("int", minimum=1, maximum=7200),
+                    "view": Param("enum", choices=("front", "side")),
+                    "face_start": Param("int", minimum=0, maximum=7200), "name": Param("id")},
+            est=estimate(0.03, "frame", "design estimate: Pillow draws a dozen parts on a 1080p frame and FFmpeg "
+                         "encodes it"),
+            guidance=("A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's docstring). rig "
+                      "is render.puppet_rig.v1: size, fps, background (#rrggbb or a picture), px_per_m, ground_y and "
+                      "parts [{id, image, pivot (in its picture), at (in its parent's picture, or the frame), parent?, "
+                      "z?, rot?, scale?, sprites? {name: picture}, joint?, toward?, aim?, contact?, limits?}], with "
+                      "mouth {part, channel? (jawOpen), sprites [[sprite, from_value]]}, blink {part, sprite, "
+                      "channels?, above?} and follow (a motion joint the root part travels with). Every picture is one "
+                      "of the call's inputs. Drivers, each optional: curves (.curves.jsonl rows {part, ch: rot|x|y|"
+                      "scale|sprite, f, v}, linear between keys), motion (video.pose_track's, motion.match's or "
+                      "motion.retarget's motion.json, or a .bvh, seen from view front or side: a part with joint, "
+                      "toward and aim lies along that bone on screen) and face (a render.face_curves.v1 face.json from "
+                      "face.from_audio, so a voice moves the mouth, or from video.pose_track; face_start is the frame "
+                      "its first frame is on). audio is muxed in; frames defaults to the longest driver. Writes "
+                      "out/<name>.mp4 (name default puppet; .webm without H.264), out/motion.json (render.motion.v1: "
+                      "every pivot and contact point in metres, the parts' screen angles with their limits, for "
+                      "measure.motion) and out/report.json (what drove each part, the mouth sprite each frame, the "
+                      "first, middle and last frames' pixel SHA-256: the same inputs draw the same pixels). Save out/ "
+                      "in a world after each rig or curve edit and run world_render_diff on the clip to measure what "
+                      "the edit changed on screen.")),
+    cpu_row("audio.speaker_match", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
             command=_ops_tools("speaker_match_command"), encodes=False,
             params={"subject": Param("input", required=True), "reference": Param("input", required=True)},
             est=measured(5.0, "input_second", "live 12-01 on 3XL's 16 vCPU: 3.4 s of speech in 16 s on a machine just made, "
@@ -1274,7 +1888,188 @@ CORE = Pack("core", (
                       "the worst. The same speaker is 0.25 and above by SpeechBrain's own figure; a match well above it on "
                       "every window is a good take. Reads the first ten minutes. Music and noise lower it: clean the take "
                       "first with audio.clean. Never proof of who a person is.")),
-    cpu_row("video.depth", cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=3,
+    # -- directed dialogue (worker/voice_direction.py): every row writes out/metrics.json, a studio.report.v1 envelope
+    # whose score a failed blocker makes 0 -------------------------------------------------------------------------
+    cpu_row("audio.line_check", image_label=("dialogue", "v1"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=2,
+            command=_ops_tools("line_check_command"), declared=("out/check.json", "out/metrics.json"),
+            params={"audio": Param("input", required=True), "script": Param("input", required=True),
+                    "plan": Param("input"), "line": Param("id"), "offset_s": Param("float", minimum=0, maximum=3600),
+                    "length_s": Param("float", minimum=0.1, maximum=600), "fps": Param("int", minimum=1, maximum=240),
+                    "language": Param("id"), "max_wer": Param("float", minimum=0, maximum=1),
+                    "max_onset_frames": Param("float", minimum=0, maximum=48)},
+            est=estimate(1.0, "input_second", "design estimate: whisper.cpp's small model on CPU, as audio.transcribe"),
+            guidance=("Checks a rendered line: it is heard back with whisper.cpp (the image's transcriber) and scored "
+                      "against its script. audio is the take, a mix or a video (its first audio stream; offset_s and "
+                      "length_s pick the line's window in a longer file). script is the line's studio.direction.v1 "
+                      ".json (or a studio.timeline.v1 whose voice clips carry lines), line its id when the script holds "
+                      "more than one. Blockers: wer, the word error rate after case and punctuation are dropped, at most "
+                      "max_wer (default 0.1); onset, given plan (audio.direct's out/plan.json), the 90th percentile of "
+                      "each heard word's onset error against its planned onset, at most max_onset_frames (default 3) "
+                      "at fps (the script's, default 24); and slot, given a plan and a line with slot_s, the take's "
+                      "length within a frame of its slot. Without a plan the onset lane is not_applicable. Writes "
+                      "out/check.json (the heard words with their times, each word's error) and out/metrics.json. "
+                      "whisper.cpp's word times are good to about 50 ms, so a frame or two of error is the reader's; "
+                      "the limits are starting points to calibrate on live renders.")),
+    cpu_row("audio.dialogue_time", image_label=("dialogue", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=180, max_files=3,
+            command=_ops_tools("dialogue_time_command"), declared=("out/scene.wav", "out/timing.json", "out/metrics.json"),
+            params={"turns": Param("input", required=True)},
+            est=estimate(0.3, "input_second", "design estimate: Silero VAD (about 1 ms a 32 ms window on one core) "
+                         "twice over each take, and NumPy"),
+            guidance=("Places a scene's lines on one clock by their turn timing and reads it back. turns is a .json "
+                      "input, studio.turns.v1: {fps (default 24), turns: [{take, speaker, gap_s or at_s, interrupt, "
+                      "id}]}, 2 to 32 turns in order, each take one of the call's inputs. gap_s is the time from the "
+                      "previous turn's speech end to this turn's speech start (default 0; negative overlaps); at_s "
+                      "puts this turn's speech start on the scene's clock; interrupt true cuts the previous speaker 0.15 "
+                      "s after this one starts, with a 30 ms fade. Speech in each take is found with Silero VAD (MIT), "
+                      "so silence at a take's head or tail does not shift it. Writes out/scene.wav (48 kHz mono, "
+                      "the turns summed, lowered only if it would clip), out/timing.json (studio.timing.v1: each "
+                      "turn's start, speech on and off in seconds and frames, and the overlaps) and out/metrics.json. "
+                      "Blockers: gaps, every turn's speech heard within a frame of where it was planned; interrupts, "
+                      "each cut speaker silent within a frame of the cut. A warning: gap_band, the scene's median gap "
+                      "between -0.1 and 0.5 s (people answer in about 0.2 s). It measures speech activity; it predicts "
+                      "no turn-taking (VAP is not in the image).")),
+    cpu_row("audio.voice_consistency", image_label=("dialogue", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
+            command=_ops_tools("voice_consistency_command"), declared=("out/metrics.json",),
+            params={"takes": Param("argv", required=True), "speakers": Param("argv", required=True),
+                    "min_cosine": Param("float", minimum=0, maximum=1)},
+            est=estimate(1.5, "input_second", "estimate from audio.speaker_match's measurement (live 12-01 on 3XL's 16 "
+                         "vCPU, 3.4 s of speech in 16 s, nearly all the model's first read) for one embedding a take"),
+            guidance=("Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-TDNN (Apache-2.0, "
+                      "83 MB), on CPU. takes lists 2 to 32 of the call's inputs (any audio or video, the first ten "
+                      "minutes of each), and speakers the character of each, in the same order. Each take is compared "
+                      "with the mean of its character's other takes. Blocker: same_character, every take at least "
+                      "min_cosine (default 0.25, SpeechBrain's own same-speaker figure). Warnings: consistent, every "
+                      "take at least 0.5; distinct_characters, no two characters' means at 0.5 or above. Writes "
+                      "out/metrics.json with each take's cosine and each character's worst. A designed voice drifts a "
+                      "little from line to line: bring a low take to its character with audio.voice_convert. A "
+                      "measure, never proof of who speaks.")),
+    cpu_row("audio.adr", image_label=("dialogue", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=4,
+            command=_ops_tools("adr_command"),
+            params={"mix": Param("input", required=True), "line": Param("input", required=True),
+                    "start_s": Param("float", required=True, minimum=0, maximum=3600),
+                    "end_s": Param("float", required=True, minimum=0.1, maximum=3600),
+                    "guide": Param("input"), "bed": Param("input"), "fps": Param("int", minimum=1, maximum=240),
+                    "max_frames": Param("int", minimum=24, maximum=1800)},
+            est=estimate(0.8, "input_second", "design estimate: FFmpeg's atempo and NumPy on the window, and on a video "
+                         "Face Landmarker twice, about 15 ms a frame on CPU"),
+            guidance=("Replaces one line inside a finished mix or a video's sound with a new take and matches it to the "
+                      "old line and to the lips. mix is the audio or video; start_s and end_s the window the old line "
+                      "fills; line the new take. guide (optional) is the dialogue stem on the mix's clock, which the old "
+                      "line is measured on (else the mix's own window); bed (optional) the music and effects stem on "
+                      "the same clock, laid back under the new line (without it the window is silent but for the new "
+                      "line, faded over 20 ms at each edge). The new speech is stretched to the old line's length "
+                      "(FFmpeg's atempo, at most 0.8 to 1.25 times), put on the old line's onset and moved by the "
+                      "best match of the two loudness envelopes (within 0.5 s). On a video, Face Landmarker "
+                      "(face.readback) reads the mouth against the new sound, the line is moved once by the lag found, "
+                      "and the mouth is read again. Writes out/mix.wav (48 kHz mono), out/adr.mp4 on a video (the "
+                      "picture copied, out/adr.mkv where the image has no H.264), out/report.json and "
+                      "out/metrics.json. Blockers: onset, the new speech within 2 frames of the old at fps (default "
+                      "24); lips, on a video with a face, the lag within a frame after the move. A warning: length, "
+                      "within a frame and not clamped. Read the words back with audio.line_check. For a drawn or 3D "
+                      "face, make its curves from the new take with face.from_audio instead.")),
+    # -- story and interactive (worker/story.py, worker/play.py): every row writes out/metrics.json, a studio.report.v1
+    # envelope whose score a failed blocker makes 0 ------------------------------------------------------------------
+    cpu_row("story.compile", image_label=("story", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=80,
+            command=_ops_tools("story_compile_command"),
+            declared=("out/story.ink", "out/paths.json", "out/report.json", "out/metrics.json", "out/previs/",
+                      "out/direction/"),
+            params={"story": Param("input", required=True)},
+            est=estimate(5, "call", "design estimate: a state walk of at most 5000 states in Python and one inkjs "
+                         "compile in Node; not yet measured"),
+            guidance=("Compiles one story source into the forms the other ops take, and checks it on every path. "
+                      "story is a .json input, studio.story.v1: title, fps, cast {id: {name, voice (an audio.direct "
+                      "voice) or design, height_m}}, places {id: {marks {character: [x, y]}}}, props [ids], facts "
+                      "[ids], start {scene, at {character: place}, holds {character: [props]}, knows {character: "
+                      "[facts]}}, and scenes [{id, place, enter [characters], beats, then choices [{text, to, needs, "
+                      "effects, canonical}] or next or end (an ending's id)}]. A beat {id, ...} is a line {speaker, "
+                      "to, text, direction, curve} or an action with who, plus needs ({character: {at, holds, "
+                      "knows}}), uses (props in hand), effects (move, take, give, drop, learn), tells (facts passed "
+                      "to everyone present) and shot {size, focal_mm}. Ids are letters, digits and _ (at most 40). "
+                      "Writes out/story.ink (ink, MIT, for branching dialogue: one knot a scene, tags #line #scene "
+                      "#speaker #shot #choice #ending, variables for where everyone is, who holds what and who knows "
+                      "what), out/previs/scene_NN.json and panels_NN.json for previs.render and board.from_previs (the "
+                      "first path to an ending, at most 16 shots a file, the camera kept on one side of the line), "
+                      "out/direction/NN.json for audio.direct (at most 12 lines a file), out/paths.json "
+                      "(studio.story_paths.v1: every path to an ending, each break with the path that reaches it), "
+                      "out/report.json and out/metrics.json. Blockers: continuity (on every path, nobody speaks to "
+                      "someone absent, uses a prop they do not hold, says what they do not know, or acts away from "
+                      "their place; each break names its code, beat and path), dead_ends (no scene without a way on "
+                      "that is not an ending), endings (at least one reachable) and ink_compiles (inkjs compiles the "
+                      "ink). Warnings: beat_coverage (every beat reached), endings_reached (every declared ending) and "
+                      "walk_complete (the walk was not cut at 5000 states). Play the ink with interactive.play.")),
+    cpu_row("interactive.play", image_label=("story", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=35,
+            command=_ops_tools("interactive_play_command"),
+            declared=("out/play.json", "out/play_log.jsonl", "out/metrics.json", "out/checkpoints/"),
+            params={"project": Param("input", required=True), "engine": Param("enum", choices=("ink", "godot", "web")),
+                    "policy": Param("enum", choices=("explore", "script", "random")), "input_script": Param("input"),
+                    "story": Param("input"), "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
+                    "runs": Param("int", minimum=1, maximum=64), "max_states": Param("int", minimum=1, maximum=5000),
+                    "timeout_s": Param("int", minimum=10, maximum=1700)},
+            est=estimate(30, "call", "design estimate: an ink walk in Node, or two headless runs of a small game at "
+                         "fixed steps; not yet measured"),
+            guidance=("Plays an interactive piece headless and reports what a player can reach. project is one of the "
+                      "call's inputs: an ink story (.ink or compiled .json, from story.compile), a Godot 4 project "
+                      "(.zip holding project.godot, or an exported .pck), or a web build (.zip holding index.html); "
+                      "engine is read from the name unless given. ink: policy explore (default) walks every state "
+                      "breadth first from saved states up to max_states (default 2000), script follows input_script's "
+                      "choices (indexes or choice texts), random plays runs (default 8) seeded playthroughs. Blockers: "
+                      "dead_ends (a state with no choice that is not an ending), softlocks (states from which no "
+                      "ending can be reached, on a complete walk), endings (at least one) and, given story (the "
+                      "studio.story.v1 the ink was compiled from), continuity (the ledger replayed along every path "
+                      "by the ink's tags). Godot and web: two runs from the same seed at fixed steps, by "
+                      "input_script (studio.input_script.v1: fps 60, ticks 600, stall_ticks 240, hold_ticks 12, "
+                      "inputs [{tick, action, down}], milestones [{name, key, equals or at_least}] with keys as dot "
+                      "paths into the game's state, goal (a milestone's name), assertions [{tick, key, equals}]) or "
+                      "seeded random actions every hold_ticks from the game's own input map. "
+                      "Blockers: determinism (both runs' state hashes agree tick by tick), softlocks (no state change "
+                      "for stall_ticks while input is given), runtime_errors, assertions and goal. A Godot game puts "
+                      "its state in get_state() on a node in group render_state (else every node's position is read); "
+                      "a web page exposes window.__game {step(dt), sendAction(name, down), getState(), actions}, and "
+                      "its clock and Math.random are driven by the player. A web page that is not a game (a site, a "
+                      "form, an app screen) is played with the script's drive page: steps [{tick, do: click, hover, "
+                      "type (selector, text), press (key), select (selector, value) or scroll (dx, dy)}] act on its "
+                      "DOM, its setTimeout, setInterval and requestAnimationFrame run on the player's clock, CSS "
+                      "transitions and animations are cut to their end state, and only file:, data: and blob: "
+                      "requests load. In either drive, viewport [w, h] (default 1280x720) sizes the page, dom "
+                      "[{tick, selector, and one of count, text, contains, visible, or attr with value}] reads the "
+                      "first match at its tick (blocker dom_assertions), and checkpoints [{tick, name, reference, "
+                      "max_mismatch}] (at most 32) save out/checkpoints/<name>.png, each diffed against its "
+                      "reference (a .png among the call's inputs): blocker reference_diff fails a size change or more "
+                      "than max_mismatch (default 0.01) of the pixels off by more than 16 of 255. A step that cannot "
+                      "run is a runtime error. Web builds run in the image's Chrome through puppeteer-core (the "
+                      "HyperFrames install), not Playwright, which the image lacks. Writes "
+                      "out/play.json (studio.play.v1), out/play_log.jsonl (each state or tick) and out/metrics.json. "
+                      "Godot is in images built with the second tool wave. A web or Godot call is refused NOT_IN_IMAGE "
+                      "on an image whose bake did not pass that engine's case.")),
+    cpu_row("material.synth", image_label=("material", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=10,
+            machines=CPU_ONLY, command=_ops_tools("material_synth_command"), encodes=False,
+            declared=tuple(f"out/{name}" for name in ("albedo.png", "normal.png", "roughness.png", "metallic.png",
+                                                       "height.png", "preview.png", "material.json", "pb_material.py",
+                                                       "pb_materials.json", "metrics.json")),
+            params={"graph": Param("input", required=True), "seed": Param("int", minimum=0, maximum=2 ** 31 - 1)},
+            est=estimate(3, "call", "design estimate: NumPy fields at 1024 px (five octaves of noise, a 3x3 cell "
+                         "search) and five PNGs written; not yet measured"),
+            guidance=("Draws a tileable physically based material from a graph of real material names and checks it. "
+                      "graph is a .json input, studio.material_graph.v1: name, size (128 to 2048, a power of 2, "
+                      "default 1024), seed, tile_m (metres one tile spans), base (a measured material by name, from "
+                      "Physically Based's CC0 table of 122: Brick, Concrete, Rust, Iron, Stainless Steel, Gold, "
+                      "Marble, Office Paper, Plastic (PVC), Skin III...), pattern (none, noise: patches of second "
+                      "where noise passes amount; bricks: rows (even) x cols, every other row offset, joint the "
+                      "joint's share of a brick's height, second the joint; tiles: the same unoffset; cells: about "
+                      "cells stones with second between), second, scale (noise period), variation and "
+                      "roughness_variation (0 to 0.3), relief_mm, dirt (0 to 0.4, darkens hollows) and objects "
+                      "(Blender object names). Every field is exactly periodic, so the maps tile by construction. "
+                      "Writes out/albedo.png (sRGB), normal.png (OpenGL), roughness.png, metallic.png, height.png "
+                      "(16-bit), preview.png (2x2 tiled), material.json (studio.material.v1: each material's measured "
+                      "values and Principled BSDF inputs), pb_material.py with pb_materials.json (the Blender helper: "
+                      "run as blender.render's script beside the maps it builds the material and puts it on the "
+                      "graph's objects; imported, pb_material(base='Gold') is a Principled BSDF from the measured "
+                      "values) and out/metrics.json. Blockers: seamless (every map's wrap edge steps no more than "
+                      "1.25x its largest inner step between neighbouring rows or columns) and physical_range (albedo within 0.3x to 1.5x "
+                      "of the named materials' measured span, its mean within 25% of their measured mean, metalness "
+                      "and roughness as measured). Warning: normals_unit. An unknown name is refused with the "
+                      "nearest names.")),
+    cpu_row("video.depth", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=3,
             command=_ops_tools("depth_command"), encodes=True,
             params={"video": Param("input", required=True), "max_frames": Param("int", minimum=1, maximum=480),
                     "side": Param("int", minimum=160, maximum=1280)},
@@ -1284,7 +2079,7 @@ CORE = Pack("core", (
                       "white; out/depth.webm on an image without x264) and out/report.json. Depth is relative over the whole "
                       "clip, never metres. At most max_frames frames (default 120) and side pixels on the long side (default "
                       "1280).")),
-    cpu_row("image.inpaint", cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+    cpu_row("image.inpaint", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
             command=_ops_tools("inpaint_command"), encodes=False,
             params={"image": Param("input", required=True), "mask": Param("input", required=True),
                     "grow": Param("int", minimum=0, maximum=32)},
@@ -1297,7 +2092,7 @@ CORE = Pack("core", (
 
     # -- the ML set (worker/ml_media.py; images/render_ml.sh): consent rules as above for a face or a voice ------------
     # One seat each: the speech models take 5 to 9 GiB, MuseTalk and SeedVR2 most of an L4's 24 GB.
-    cpu_row("audio.speak", cacheable=True, seats=1, wall=1800, default_wall=600, max_files=64,
+    cpu_row("audio.speak", state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=1800, default_wall=600, max_files=64,
             command=_ops_tools("speak_command"), encodes=False,
             params={"script": Param("input", required=True), "takes": Param("int", minimum=1, maximum=8),
                     "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
@@ -1306,7 +2101,7 @@ CORE = Pack("core", (
             est=measured(10.0, "output_second", "live 12-01 on one L4 (with 3XL's 16 vCPU): two lines in two voices, 9.5 s of speech "
                          "in 92 s, most of it the two models' first load; a CPU machine took 152 s for the same script"),
             guidance=("Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a "
-                      "GPU machine when one is free and on CPU otherwise. script is a .json input: {\"lines\": [{\"text\", \"direction\", \"voice\" or \"design\", "
+                      "GPU machine (a G4, then an L4). script is a .json input: {\"lines\": [{\"text\", \"direction\", \"voice\" or \"design\", "
                       "\"seed\"}]}, 1 to 20 lines of up to 1,000 characters. direction says how the line is played "
                       "(\"furious, barely holding it together\"); voice is a preset (aiden, dylan, eric, ono_anna, ryan, "
                       "serena, sohee, uncle_fu, vivian); design describes a new voice in words (\"an old sea captain, low "
@@ -1316,14 +2111,39 @@ CORE = Pack("core", (
                       "fix one line send only that line. A designed voice differs a little from line to line; "
                       "audio.voice_convert brings lines to one reference. Nothing checks the words: read each take back "
                       "with audio.transcribe. No real person's voice is copied.")),
-    cpu_row("video.lip_sync", cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=3,
+    cpu_row("audio.direct", image_label=("dialogue", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=15,
+            command=_ops_tools("direct_command"), encodes=False,
+            params={"script": Param("input", required=True), "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
+                    "language": Param("enum", choices=("Auto", "English", "Chinese", "Japanese", "Korean", "German", "French",
+                                                       "Russian", "Portuguese", "Spanish", "Italian"))},
+            est=estimate(25.0, "output_second", "design estimate: audio.speak's measurement (live 12-01, 10 s an output "
+                         "second on an L4, 16 on 3XL's CPU) phrase by phrase, plus whisper.cpp twice and librosa per word"),
+            guidance=("Performs written lines to a direction word by word, with Qwen3-TTS 1.7B (Apache-2.0, audio.speak's "
+                      "engine), on a GPU machine when one is free and on CPU otherwise. script is a .json input: a "
+                      "studio.direction.v1, {fps, lines: [{id, speaker, text, voice or design, direction, curve, slot_s, "
+                      "seed}]}, 1 to 12 lines of up to 80 words, or a studio.timeline.v1 whose voice clips carry "
+                      "\"line\": {text, voice or design, direction, curve} (the clip's window is the slot). curve keys "
+                      "are {t: word index, pace_wps, pitch_st, energy_db, emphasis, pause_s}: pace (0.5 to 8 words a "
+                      "second), pitch (-6 to 6 semitones) and energy (-12 to 9 dB) run linearly between keys; emphasis "
+                      "(0 to 1) and pause_s (0 to 3 s of silence after the word) belong to their word. What is real: "
+                      "pauses (each phrase is generated on its own and the silence is exact), pace (each word is "
+                      "time-stretched to its planned length; the model has no speed control) and the direction in "
+                      "words. What is approximated: pitch, energy and emphasis are a pitch shift, a gain and a "
+                      "lengthening of the word after synthesis, with a word of instruction to the model. The line is "
+                      "scaled to slot_s by at most 0.8 to 1.25. Writes out/line_NN.wav (48 kHz mono 24-bit), "
+                      "out/plan.json (each word's planned onset and end, for audio.line_check and the timeline), "
+                      "out/report.json (the instruction and word bounds of each phrase, what was heard, the pitch "
+                      "moved) and out/metrics.json: each line heard back with whisper.cpp, its word error rate and "
+                      "onset error (blockers, as audio.line_check), its slot, and the pitch shift read back (a "
+                      "warning). Kokoro is not in the image. No real person's voice is copied.")),
+    cpu_row("video.lip_sync", state=FILES, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=3,
             command=_ops_tools("lip_sync_command"), encodes=True,
             params={"video": Param("input", required=True), "audio": Param("input", required=True),
                     "max_frames": Param("int", minimum=1, maximum=1800), "trim": Param("bool")},
             est=measured(32.0, "input_second", "live 12-01 on 3XL's 16 vCPU (a t2d-standard-16): a 4 s shot of 720p took 129 s of "
                          "work; on one L4 46 s of work, 66 s in all on a machine just made"),
             guidance=("Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, "
-                      "on a GPU machine when one is free and on CPU otherwise. Use it only with the documented consent of "
+                      "on a GPU machine (a G4, then an L4). Use it only with the documented consent of "
                       "the person shown and of the voice; read the render-box-identity skill first. video is one shot "
                       "where the speaker faces the camera (cut at shot changes first), audio the new line. The largest "
                       "face is followed. Writes out/lip_sync.mp4 (the shot with the new mouth and the line as its sound, "
@@ -1337,7 +2157,7 @@ CORE = Pack("core", (
                       "spoken one gave 0.62 on a lit face (-0.03 before) and 0.73 on a dark one, whose own mouth scored 0.79 three "
                       "frames early, so there only the timing improved; a whispered one 0.26 and 0.32, where the "
                       "lag means little, so watch such a take with its sound. At most max_frames frames (default 600).")),
-    cpu_row("video.grade_match", cacheable=True, seats=SEATS_LIGHT, wall=1200, default_wall=300, max_files=3,
+    cpu_row("video.grade_match", state=SOURCE, machines=GPU_MACHINES, vram_gib=4, cacheable=True, seats=SEATS_LIGHT, wall=1200, default_wall=300, max_files=3,
             command=_ops_tools("grade_match_command"), encodes=True,
             params={"video": Param("input", required=True), "reference": Param("input", required=True),
                     "strength": Param("float", minimum=0, maximum=1)},
@@ -1352,7 +2172,7 @@ CORE = Pack("core", (
                       "Send 0.5 and 1 as items and compare by eye. One grade is fitted to the whole shot (nine frames over its length), "
                       "so it does not flicker; grade one shot a call, and reuse the .cube on the same setup. Limits: it moves colour only, so it cannot relight; a far brighter reference "
                       "lifts noise; check skin.")),
-    cpu_row("video.relight", cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=4,
+    cpu_row("video.relight", state=FILES, machines=GPU_MACHINES, vram_gib=10, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=4,
             command=_ops_tools("relight_command"), encodes=True,
             params={"video": Param("input", required=True), "azimuth": Param("float", minimum=-180, maximum=180),
                     "elevation": Param("float", minimum=-90, maximum=90), "kelvin": Param("int", minimum=1000, maximum=20_000),
@@ -1368,7 +2188,7 @@ CORE = Pack("core", (
                       "out/report.json. Limits: no cast shadows, and the light already in the picture stays, so it shapes "
                       "and tints a shot rather than replacing its lighting; a flat wall gets no shape. For a scene you "
                       "built in 3D, change its lamps and render again instead. At most max_frames frames (default 600).")),
-    cpu_row("video.interpolate", cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=2,
+    cpu_row("video.interpolate", state=FILES, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=2,
             command=_ops_tools("interpolate_command"), encodes=True,
             params={"video": Param("input", required=True), "factor": Param("enum", choices=(2, 4)),
                     "max_frames": Param("int", minimum=2, maximum=1200)},
@@ -1379,7 +2199,7 @@ CORE = Pack("core", (
                       "and the sound stay. Writes out/interpolated.mp4 and out/report.json. For slow motion, then retime "
                       "with ffmpeg.run. Cut at shot changes first: it would blend the two shots. Very fast motion and "
                       "spinning wheels can smear. At most max_frames input frames (default 300).")),
-    cpu_row("video.upscale", cacheable=True, seats=1, wall=3600, default_wall=1800, max_files=2,
+    cpu_row("video.upscale", state=FILES, machines=GPU_MACHINES, vram_gib=16, cacheable=True, seats=1, wall=3600, default_wall=1800, max_files=2,
             command=_ops_tools("upscale_command"), encodes=True,
             params={"video": Param("input", required=True), "height": Param("int", minimum=480, maximum=2160),
                     "seed": Param("int", minimum=0, maximum=2 ** 31 - 1), "max_frames": Param("int", minimum=1, maximum=600)},
@@ -1390,6 +2210,686 @@ CORE = Pack("core", (
                       "(the sound is kept) and out/report.json. It invents detail, so never use the result as evidence "
                       "of what a camera saw, and compare faces and lettering with the source. About 5 s a 1080p frame, so "
                       "send short shots. At most max_frames frames (default 240; 600 at 1080, 150 at 2160).")),
+    cpu_row("face.from_audio", image_label=("audio2face", "v3-0"), state=SOURCE, cacheable=True, seats=SEATS_HEAVY, wall=1200, default_wall=300, max_files=2,
+            machines=GPU_MACHINES, vram_gib=4.0,
+            command=_ops_tools("from_audio_command"), encodes=False,
+            params={"audio": Param("input", required=True), "identity": Param("enum", choices=("Claire", "James", "Mark")),
+                    "emotion": Param("input"), "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
+                    "fps": Param("enum", choices=(60, 30))},
+            est=estimate(1.0, "input_second", "estimate from a G4 measurement of the same steps, 8 Dec 2026: a 10 s line's "
+                         "network in 0.19 s on the GPU and 2.4 to 4 s on 48 CPU threads, its blendshape solve 1 s on CPU"),
+            guidance=("Animates a 3D face from a spoken line with NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License), on "
+                      "a GPU machine (a G4, then an L4). audio is the line (any sound file; read at 16 kHz "
+                      "mono, at most 120 s). identity is the model's speaking style: Claire, James or Mark (default). "
+                      "emotion is an optional .json input, {\"keys\": [{\"t\": seconds, \"joy\": 0.6, ...}]}, over the "
+                      "model's ten emotions (amazement, anger, cheekiness, disgust, fear, grief, joy, outofbreath, pain, "
+                      "sadness), each 0 to 1, linear between keys and held past the ends; without it the face is neutral in "
+                      "mood. seed (default 0) draws the model's noise: the same line, identity, emotion and seed give the "
+                      "same curves. Writes out/face.json: at fps (60, the model's rate, or 30) the 52 ARKit blendshape "
+                      "curves (jawOpen, mouthClose, eyeBlinkLeft and the rest, by name), 16 tongue curves, the lower jaw's "
+                      "4x4 transform (column-major) and each eye's rotation, frame i at i / fps seconds of the line; and "
+                      "out/report.json with the model's revision, the seed and the solve's fit. The curves are solved as "
+                      "the Audio2Face-3D SDK solves them; eye-look shapes stay 0 because the eyes come as rotations. Key "
+                      "the curves onto shape keys of the same names (render-studio-animation). Nobody's face or voice is "
+                      "copied: the identities are the model's own.")),
+
+    # -- the measure.* ops (worker/measure.py): each writes out/metrics.json, a studio.report.v1 envelope with a score
+    # from 0 to 1 that a failed blocker makes 0, and every one has a blocker a no-op fails ---------------------------
+    cpu_row("measure.replay", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=1,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"record": Param("input", required=True), "rerun": Param("input", required=True),
+                    "mode": Param("enum", choices=("exact", "tolerance")), "tolerance": Param("float", minimum=0, maximum=1),
+                    "tolerance_db": Param("float", minimum=0, maximum=200), "first": Param("argv"), "second": Param("argv")},
+            est=estimate(2, "call", "design estimate: two JSON records compared by hash; tolerance mode decodes each pair"),
+            guidance=("Checks that a call replays: record and rerun are two records of the same call, the first and a "
+                      "second run of it with nothing cached (each a run.json, render.run.v1, or a call record, "
+                      "render.result.v2, saved as a file). Blockers: the same op, version and inputs (and params, when "
+                      "both are run.json); two distinct calls that each ran (a cached answer is the same call, never a "
+                      "rerun); at least one output; and the outputs equal by sha256 (mode exact, the default) or, with "
+                      "mode tolerance, each output that differs passed as a pair, first[i] from the record and second[i] "
+                      "from the rerun, within tolerance: pictures and video by mean absolute difference per frame (0 to 1), "
+                      "naming the first divergent frame; sound by the difference's level, under -tolerance_db dBFS "
+                      "(default 120); JSON by its largest numeric difference; anything else byte for byte. Writes "
+                      "out/metrics.json: the checks, replay.match and replay.first_divergence, and score 1 or 0 (a "
+                      "replay is a blocker, never a reward). Engines that are exact by hash: 2D raster, FFmpeg with a "
+                      "pinned build, Cycles on CPU with a fixed seed; browsers, GLSL and GPU solvers by tolerance.")),
+    cpu_row("measure.motion", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"motion": Param("input", required=True), "min_motion": Param("float", minimum=0),
+                    "max_jerk": Param("float", minimum=0), "max_skate": Param("float", minimum=0),
+                    "max_penetration": Param("float", minimum=0), "contact_height": Param("float", minimum=0)},
+            est=estimate(1, "call", "design estimate: plain arithmetic over the samples of one file"),
+            guidance=("Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (default z), "
+                      "ground (default 0), joints: {name: [[x, y, z] per frame]}, feet: [joint names], curves: {name: "
+                      "[value per frame]}, limits: {curve: [low, high]}}, in metres and seconds). Blockers: motion "
+                      "present (joint path length plus curve range at least min_motion, default 0.05: a still pose "
+                      "scores 0); jerk, the 99th percentile of the joints' third difference, under max_jerk (default "
+                      "1000 m/s^3; a teleport fails it); foot skate, a foot's horizontal speed while within "
+                      "contact_height (default 0.05 m) of the ground and rising or falling under 0.1 m/s, under max_skate (default 0.15 m/s); ground "
+                      "penetration, the deepest joint under the ground, under max_penetration (default 0.02 m); and no "
+                      "curve sample outside its limits. A lane with nothing to read (no feet, no limits) is "
+                      "not_applicable. Writes out/metrics.json with the worst frame of each lane and a score from 0 to "
+                      "1. The defaults are design figures, not yet calibrated on filmed motion.")),
+    cpu_row("measure.cuts", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=1,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"video": Param("input", required=True), "cuts": Param("numbers", minimum=0, max_items=500),
+                    "tolerance_frames": Param("int", minimum=0, maximum=24), "threshold": Param("float", minimum=0.01, maximum=1)},
+            est=estimate(0.2, "input_second", "design estimate: FFmpeg decodes to 64x36 grey, then one pass of frame differences"),
+            guidance=("Checks a video's hard cuts against its planned cut list: cuts lists the planned cut times in "
+                      "seconds (none for one continuous shot). The picture is decoded to small grey frames; a frame "
+                      "whose mean absolute difference from the one before reaches threshold (default 0.25, 0 to 1) and "
+                      "peaks there is a cut. A change that comes back to the earlier picture within two frames is a "
+                      "flash and counts as a spurious cut. Blockers: the picture changes at all; every planned cut "
+                      "found within tolerance_frames (default 2); no spurious cut. A warning: the mean offset over half "
+                      "the tolerance. Dissolves are not detected, so a plan lists hard cuts only. Writes "
+                      "out/metrics.json with each missed and spurious cut's time and frame and a score from 0 to 1.")),
+    cpu_row("measure.layout", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"layout": Param("input", required=True), "expect": Param("argv"),
+                    "min_font_px": Param("float", minimum=1), "min_contrast": Param("float", minimum=1, maximum=21),
+                    "safe_margin": Param("float", minimum=0, maximum=0.4), "max_overlap_px2": Param("float", minimum=0),
+                    "background": Param("id")},
+            est=estimate(1, "call", "design estimate: one SVG or trace read, text widths with Pillow"),
+            guidance=("Checks the text layout of a frame: layout is an .svg frame (its rect and text elements; groups' "
+                      "translate and opacity are applied, other transforms are listed as unread), a render's own "
+                      "object log (render.trace.v1, out/trace.json of a render with trace: true; see measure.trace) or "
+                      "a render.layout.v1 .json trace, {frames: [{t, width, height, background, safe?, elements: [{id, kind: text|box, "
+                      "text, font_px, box: [x, y, w, h], ink?: [x, y, w, h], color, opacity, background?}]}]}, where "
+                      "ink is the text's drawn extent and box its container. Blockers: some text is drawn; every "
+                      "expect text is present; no text past its box or the frame; no two texts overlapping (more than "
+                      "max_overlap_px2, default 0); none outside the safe area (safe_margin of each side, default 0.05); "
+                      "none under min_font_px (default 2% of the height, at least 12); WCAG contrast of each text's "
+                      "colour with its opacity over what lies under it at least min_contrast (default 4.5; 3 for text "
+                      "of 24 px and more). background is the frame's colour under an SVG: a name (white, black) or six "
+                      "hex digits without the # (default ffffff). Writes out/metrics.json with each problem's frame and text and a score "
+                      "from 0 to 1.")),
+    cpu_row("measure.trace", image_label=("measure-trace", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
+            machines=CPU_ONLY, command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"trace": Param("input", required=True), "reference": Param("input", required=True),
+                    "min_iou": Param("float", minimum=0.05, maximum=1), "max_delta_e": Param("float", minimum=0, maximum=100),
+                    "min_f1": Param("float", minimum=0, maximum=1), "max_jump": Param("float", minimum=0.01, maximum=2),
+                    "min_motion": Param("float", minimum=0, maximum=2), "min_frames": Param("float", minimum=0.1, maximum=1)},
+            est=estimate(1, "call", "design estimate: two JSON object logs compared frame by frame in plain Python"),
+            guidance=("Scores what a program drew against what the golden program drew, from their object logs, not "
+                      "their pixels: trace is the run's out/trace.json and reference the golden run's, each a "
+                      "render.trace.v1 log that blender.render, manim.render and web.capture write with trace: true "
+                      "({width, height, fps, up?, ground?, set?: {min, max}, frames: [{t, frame, camera?: {pos}, "
+                      "elements: [{id, kind: text|box, type, text?, font_px?, box: [x, y, w, h] in pixels, color, "
+                      "opacity?, world?, culled?}]}]}). Frames pair by time (min_frames of the reference's, default "
+                      "0.9, must pair: a blocker); elements pair by likeness (box IoU, same text, same type). Lanes, each "
+                      "an F1 over all frames: text (the drawn strings), layout (pairs whose boxes overlap at IoU min_iou, "
+                      "default 0.5), type, colour (same type and CIE76 within max_delta_e, default 10) and spatial (the "
+                      "share of the reference's left-right and above-below orders its elements' partners keep). The score "
+                      "is the mean of those F1s, so the golden program's own log scores 1. Blockers: something drawn "
+                      "(an empty log scores 0); no element jumping more than max_jump (default 0.25 of the frame) in one "
+                      "frame where its reference partner does not; the camera above the reference's ground and inside "
+                      "its set bounds, when declared. Warnings: an element frozen where its partner moves (min_motion, "
+                      "default 0.02 of the frame) and elements wholly off frame. Culled elements (behind the camera or "
+                      "outside its view) are not counted. min_f1 (default none) makes a low lane a failed warning. "
+                      "Anything drawn by a path the log does not see (raw pixels, putImageData, a texture's own "
+                      "picture) escapes it: pair this with measure.visual. measure.layout reads the same log for text "
+                      "cut off, overlap, safe area, size and contrast. Writes out/metrics.json with each lane's precision, "
+                      "recall and F1 and where each problem is.")),
+    cpu_row("measure.visual", image_label=("measure-visual", "v2"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=300, max_files=2,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json", "out/heatmap.png"),
+            params={"candidate": Param("argv", required=True), "reference": Param("argv", required=True),
+                    "noise": Param("argv"), "ids": Param("argv"), "edited": Param("argv"), "lanes": Param("argv"),
+                    "expect": Param("enum", choices=("same", "changed", "match")),
+                    "width": Param("int", minimum=16, maximum=640), "height": Param("int", minimum=16, maximum=640),
+                    "fps": Param("float", minimum=1, maximum=240),
+                    "pixel_threshold": Param("int", minimum=0, maximum=255), "noise_margin": Param("float", minimum=1, maximum=10),
+                    "max_changed": Param("float", minimum=0, maximum=1), "min_changed": Param("float", minimum=0, maximum=1),
+                    "max_unexplained_px": Param("int", minimum=0),
+                    "min_ssim": Param("float", minimum=-1, maximum=1), "min_psnr": Param("float", minimum=0, maximum=100),
+                    "max_l2": Param("float", minimum=0, maximum=1), "max_delta_e": Param("float", minimum=0, maximum=100),
+                    "max_flip": Param("float", minimum=0, maximum=1)},
+            est=estimate(1.5, "input_second", "design estimate: FFmpeg decodes both renders to 256x144 RGB, then one "
+                         "pure-Python pass a frame per lane"),
+            guidance=("Compares a candidate render with a reference: each of candidate and reference lists one video or "
+                      "the pictures in frame order, decoded at width x height (default 256 x 144). noise lists a second "
+                      "render of the reference version: the double-render noise floor, so a pixel counts as changed "
+                      "only above pixel_threshold (default 10 of 255) and noise_margin (default 1.5) times that floor. "
+                      "expect same (the default) is the null test: no frame may change more than max_changed (default "
+                      "0) of its pixels, and SSIM, PSNR and colour difference default to 0.99, 35 dB and 2. expect "
+                      "changed wants an edit to show (some frame changes more than min_changed, default 0.001), so a "
+                      "no-op scores 0. expect match grades likeness for inverse rendering: the score is the mean over "
+                      "frames of SSIM times one minus the colour difference over 30, so the reference itself scores 1. "
+                      "ids lists the reference's object-ID pass (flat colours) and edited the colours of "
+                      "the objects the edit names: a changed pixel on any other object is unexplained, and more than "
+                      "max_unexplained_px (default 0) in a frame fails. A candidate frame that is one flat colour where "
+                      "the reference has a picture fails. lanes picks per-frame readings from ssim, psnr, l2, delta_e "
+                      "(the default four) and flip (NVIDIA FLIP, measured only where the image carries it); each is a "
+                      "warning against its declared limit, else a reading. Writes out/metrics.json with per-frame "
+                      "stats, the noise floor and changed pixels by object, and out/heatmap.png of the worst frame "
+                      "(changed red, unexplained magenta).")),
+    cpu_row("measure.text_match", image_label=("pe-core", "s16-384"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
+            machines=GPU_MACHINES, vram_gib=2.0,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"candidate": Param("argv", required=True), "prompt": Param("argv", required=True),
+                    "negatives": Param("argv"), "max_frames": Param("int", minimum=1, maximum=64),
+                    "min_match": Param("float", minimum=0, maximum=1), "allow_text": Param("bool"),
+                    "fps": Param("float", minimum=1, maximum=240)},
+            est=estimate(8, "call", "design estimate: PE-Core S16-384 (0.35 GB) loaded on a GPU machine, then 8 "
+                         "frames and a few texts encoded"),
+            guidance=("Scores how well pictures, or a video's frames, match a text prompt (one text, as a one-item list) with PE-Core S16-384 "
+                      "(Apache-2.0), an image-text embedding model, on a GPU machine. candidate lists one video or the pictures in "
+                      "frame order; at most max_frames (default 8) are sampled evenly. Each frame is compared with the "
+                      "prompt, with your negatives (at most 16 texts the picture must not be: other subjects, the "
+                      "wrong style) and with fixed foils (a blank image, random noise, an unrelated photograph, a plain "
+                      "background); the score is the prompt's mean share of that softmax, 0 to 1, so a picture of "
+                      "something else scores near 0. Blockers: some frame; no frame one flat colour; and the "
+                      "typographic probe: a frame nearer to the prompt's words written as text than to what they "
+                      "describe is the caption hack of such models, and fails unless allow_text is true. min_match "
+                      "(default none) makes a low share a failed warning. Writes out/metrics.json with each frame's "
+                      "cosine, share, typographic share and nearest text. A learned similarity is a weak judge: use it "
+                      "as a minor reward term beside measured checks, never alone.")),
+    # -- physics: rows of start states stepped through one MJCF model, sampled, measured (worker/physics.py) ------
+    cpu_row("physics.batch", image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1),
+            machines=GPU_MACHINES, vram_gib=6.0,
+            command=_ops_tools("physics_batch_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
+            est=estimate(3.4, "call", "estimate from a G4 measurement of the same steps, 8 Dec 2026: MuJoCo Warp 4.1 in "
+                         "deterministic mode, 1,024 humanoid rows x 1,000 steps in 3.1 to 3.4 s in process with a warm "
+                         "kernel cache, 650 KB out; a cold compile adds 16 s (humanoid) to 87 s (cloth)"),
+            guidance=("Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU with MuJoCo Warp "
+                      "(Apache-2.0), every row a world of one batch: for sweeps, fall tests and training data. steps "
+                      "is how many timesteps (the model's own timestep); stride samples every row's state every stride "
+                      "steps (default steps/100). Rows come from a rows .json input, {\"rows\": [{\"id\", \"qpos\", "
+                      "\"qvel\", \"ctrl\"}]} (a missing field keeps the start state), or from count rows of the start "
+                      "state (keyframe, default the model's first) with seeded noise (qpos_noise on hinge and slide "
+                      "joints, qvel_noise on every velocity, seed); row 0 has none; ctrl is held for the whole run. At "
+                      "most 65,536 rows and count x steps 40,000,000 a call (about 30 s for a humanoid on a G4). "
+                      "determinism ALL (default) gives the same bits for the same call every time, about 6.7 times "
+                      "slower than NONE. Contact and constraint buffers are sized from the model (a CPU probe, times "
+                      "buffer_margin, default 2) or named (nconmax, njmax a world); a world that overflows them fails "
+                      "the call PHYSICS_OVERFLOW, never a result with dropped contacts. measures: upright (default), "
+                      "displacement (default), energy, penetration, contacts (one event a contact pair begins: time, "
+                      "bodies, force, impulse; at the stride's resolution), of the body named by body (default the "
+                      "first free-jointed one); fallen is a final height under fallen_below metres, or half the start; "
+                      "strain, for a model with flex (cloth, rope: MJCF flexcomp), each edge's length over its rest "
+                      "length (strain_max, strain_final_p95). export_row (a row index) writes that row as caches previs "
+                      "and matte load: out/cache/<flex>.obj and <flex>.pc2 (Blender's Mesh Cache PC2, every sample) for "
+                      "each flex, and out/cache/tracks.json (render.tracks.v1) of the free bodies. "
+                      "Writes out/rows.npz (row_id, t, qpos and qvel as [row, sample, coordinate], final_qpos, "
+                      "final_qvel, diverged), out/measures.json and out/report.json (buffers, device, versions, "
+                      "state_hash, output_hash, cache). The first call of a model's structure on a GPU compiles its "
+                      "kernels (16 to 90 s) and writes out/kernel_cache.tar: keep it and name it as kernel_cache next "
+                      "time (report.json's cache.key says what it is for: the model's structure, the GPU, the versions "
+                      "and the determinism mode; a mass or size change keeps it, an added body does not), and the call "
+                      "starts in under a second. physics.run steps the same rows on CPU.")),
+    cpu_row("physics.run", state=DERIVED, wall=1800, default_wall=300, max_files=room(1), user_sized=True,
+            command=_ops_tools("physics_run_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
+            est=estimate(10.0, "call", "design estimate: MuJoCo C steps a humanoid at tens of thousands of steps a "
+                         "second a core, one row a thread on 16 vCPU"),
+            guidance=("Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a "
+                      "single world, or up to 256 rows, one a thread, count x steps at most 20,000,000. Rows, steps, "
+                      "stride, measures and outputs are physics.batch's, in float64; it needs no GPU, no kernel cache and "
+                      "no determinism switch (each row steps alone, so the same call gives the same bits). A row whose "
+                      "contacts or constraints fill MuJoCo's arena fails the call PHYSICS_OVERFLOW. Use it to try a "
+                      "model before a sweep, and physics.batch for many rows.")),
+    cpu_row("physics.measure", state=READS, wall=900, default_wall=120, max_files=2,
+            command=_ops_tools("physics_measure_command"), declared=("out/measures.json", "out/report.json"),
+            params={"model": Param("input", required=True), "trace": Param("input", required=True),
+                    "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
+                    "export_row": Param("int", minimum=0, maximum=65_535)},
+            est=estimate(5.0, "call", "design estimate: MuJoCo C's kinematics, or its forward pass for energy, "
+                         "penetration and contacts, at each sampled state"),
+            guidance=("Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same "
+                      "model) without stepping it: other measures, or another body. Each sampled state is replayed in "
+                      "MuJoCo C. measures: upright (start, final and lowest centre-of-mass height, final tilt, fallen, "
+                      "upright), displacement (end minus start, horizontal distance, path length), energy (potential "
+                      "plus kinetic, drift and largest deviation as a share of the start), penetration (deepest "
+                      "contact and its time), contacts (one event a contact pair begins: time, the two bodies and "
+                      "geoms, normal force, impulse over one step, point; at most 64 a row; for sound, sample with "
+                      "stride 1), strain (a flex model's cloth or rope: each edge's length over its rest length, "
+                      "largest and 95th percentile). export_row writes that row's caches, as physics.run does. Writes "
+                      "out/measures.json and out/report.json.")),
+    # -- cloth, hair and crowds as caches previs and matte load; fitting a model to a motion (worker/hair.py,
+    # worker/crowd.py, worker/physics_fit.py; the caches' forms are worker/sim_cache.py's) ---------------------------
+    cpu_row("hair.batch", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=2.0,
+            command=_ops_tools("hair_batch_command"), declared=_SIM_OUTPUTS, params=_HAIR_BATCH,
+            est=estimate(5.0, "call", "design estimate: one Warp thread a strand, 2,000 strands of 13 particles x 6 "
+                         "iterations a step is well under a millisecond a step on a G4 or L4; the CPU fallback ran 3 "
+                         "rows of 200 strands x 240 steps in about a second on a Mac; first use compiles the kernel"),
+            guidance=("Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.0), as strands "
+                      "under XPBD: stretch, bending (bend_compliance, default 1e-6; higher is softer), roots pinned to "
+                      "the head, the head and the floor pushed out. The head is a sphere of radius (0.1 m) at center "
+                      "(0 0 1.6, z up), the roots spread over its top cap_deg (75) degrees; strands (2,000, at most "
+                      "20,000), segments (12, at most 32) and length (0.25 m) shape it. gravity, wind (three numbers), "
+                      "gust (wind's sway, 0 to 1 of it), damping (0.02) and head_sway (amplitude m and frequency Hz "
+                      "along x) move it; dt (1/240 s), iterations (6) and steps (up to 20,000) run it; stride samples "
+                      "(default steps/20). Rows differ by seed (roots and gust phase); count up to 256, at most "
+                      "4,000,000 particles a call. Measures a row: stretch_max (a segment's largest stretch over its "
+                      "rest length; under 0.1 is good, raise iterations if not), head_penetration_max_m, "
+                      "root_drift_max_m, tip_sway_m, below_floor_share, diverged. export_row writes that row's "
+                      "out/cache/hair.obj (the strands as polylines) and out/cache/hair.pc2 (every sample, Blender's "
+                      "Mesh Cache PC2), which previs and matte load as a curve object. Writes out/rows.npz (positions "
+                      "[row, sample, particle, xyz]), out/measures.json, out/report.json and, after a compile, "
+                      "out/kernel_cache.tar to name as kernel_cache next time. Rows that do not fit in GPU memory fail "
+                      "the call PHYSICS_OVERFLOW.")),
+    cpu_row("crowd.run", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+            command=_ops_tools("crowd_run_command"), declared=_SIM_OUTPUTS, params=_CROWD_RUN,
+            est=estimate(10.0, "call", "estimate from a Mac run, 8 Dec 2026: 600 agents x 300 steps in about 2 s in NumPy; a "
+                         "step costs about the agent count (a uniform grid finds the neighbours)"),
+            guidance=("Walks many simple agents to their goals around each other and around obstacles (a social-force "
+                      "rule with a position correction, NumPy, no learned policy): the people in a street, a hall or a "
+                      "stadium. crowd is a render.crowd.v1 .json: {\"schema\": \"render.crowd.v1\", \"area\": [x0, y0, "
+                      "x1, y1], \"obstacles\": [{\"center\": [x, y], \"radius\": r}], \"groups\": [{\"id\", "
+                      "\"count\", \"spawn\": [x0, y0, x1, y1], \"goal\": [x0, y0, x1, y1], \"speed\": [mean, sd] "
+                      "m/s, \"radius\" m, \"variants\": [the looks the group wears]}]}, metres, z up, at most 20,000 "
+                      "agents. dt (0.1 s) and steps (up to 20,000) run it, stride samples (default steps/100). Rows "
+                      "differ by seed (spawn and goal points, speeds and looks); count up to 64, at most 50,000,000 "
+                      "agent steps a call. Variants are dealt so neighbours within variant_reach metres at the start "
+                      "wear different ones when the group has enough. Measures a row: collisions (pairs overlapping by "
+                      "more than 10 % of their radii, counted each sample), clearance_min_m, "
+                      "obstacle_penetration_max_m, reached_share, stuck_share, speed_mean, variant_repeats. "
+                      "export_row writes that row's out/cache/tracks.json (render.tracks.v1: each agent's position "
+                      "and yaw a sample, group, variant and radius) for previs and matte to place a figure along each "
+                      "track. Writes out/rows.npz, out/measures.json and out/report.json. Repeats to the bit.")),
+    cpu_row("physics.fit", image_label=("simlayers", "v1"), state=SOURCE, wall=1800, default_wall=600, max_files=room(1), user_sized=True,
+            command=_ops_tools("physics_fit_command"),
+            declared=("out/fit.json", "out/model_fit.xml", "out/rows.npz", "out/metrics.json", "out/report.json"),
+            params=_PHYSICS_FIT,
+            est=estimate(30.0, "call", "estimate from a Mac run, 8 Dec 2026: two parameters of a pendulum recovered in 23 "
+                         "evaluations in under a second; an evaluation costs one physics.run of the target's length"),
+            guidance=("Move like this: finds the values of a MuJoCo model's parameters, within bounds, that make its "
+                      "own run match a target motion, by bounded least squares (MuJoCo's minimize, Levenberg-Marquardt), "
+                      "on CPU. model is the MJCF .xml; target is a physics.run or physics.batch out/rows.npz (target_row, "
+                      "default 0: every body's centre of mass a sample) or a render.tracks.v1 .json (crowd.run's or a "
+                      "tracked clip's points, each matched to the model's site, else body, of that name); fit is a "
+                      ".json listing [{\"name\", \"lo\", \"hi\", \"init\"}], at most 16, a name one of "
+                      "body_mass:<body>, geom_friction:<geom>, joint_damping:<joint>, joint_stiffness:<joint>, "
+                      "joint_armature:<joint>, joint_frictionloss:<joint>, gravity_z and qvel0:<joint> (a throw's "
+                      "start speed). The run starts from the target's first state (rows.npz) or the model's keyframe "
+                      "0 and samples at the target's times, which must fall on the model's timestep. max_evals (300, "
+                      "at most 2,000) bounds the runs. Writes out/fit.json (each value, the evaluations, the cost each "
+                      "iteration), out/model_fit.xml (the model with the fitted values: run it with physics.run), "
+                      "out/rows.npz (the fitted run, physics.run's form), out/report.json, and out/metrics.json, "
+                      "measure.trajectory's report of the fitted run: the residual a sample is the mean distance "
+                      "between matched points, rms_m within tolerance_m (0.01 m) is the blocker, and the score (1 at "
+                      "no residual, 0 at the tolerance) is a reward a training run reads. A check rides with it: the "
+                      "fitted run at half the timestep must stay near the fitted run (dt_half_m), so a fit that only "
+                      "matches through too large a step is warned. Serial, so the same call repeats to the bit.")),
+    cpu_row("measure.trajectory", image_label=("simlayers", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+            command=_ops_tools("trajectory_command"), declared=("out/metrics.json",), params=_TRAJECTORY,
+            est=estimate(2.0, "call", "design estimate: one replay of each rows.npz in MuJoCo C's kinematics, then "
+                         "arithmetic over the samples"),
+            guidance=("Measures how far a candidate motion is from a target motion, as a run record (out/metrics.json, "
+                      "studio.report.v1) world_compare can rank by and a training run can read as its reward. target "
+                      "and candidate are each a physics.run or physics.batch out/rows.npz (needs model, the MJCF .xml, "
+                      "to replay; target_row and candidate_row, default 0) or a render.tracks.v1 .json; points are "
+                      "matched by name (bodies, or tracks), and the candidate is read at the target's times. Blockers: "
+                      "finite (every position a number), matched (at least one point in both) and rms_m, the "
+                      "root-mean-square of the mean matched distance a sample, at most tolerance_m (default 0.01 m); "
+                      "warning: max_m at most three times that. The score is 1 at no residual, falling to 0 at the "
+                      "tolerance. physics.fit writes the same report of its fitted run.")),
+
+    # -- cinematic sound and electronic music (worker/sound_music.py, in the tool interpreter with numpy and scipy;
+    # FluidSynth, sfizz_render and Pd run as programs of their own). Light seats: each reads text or one bounce, holds
+    # it in float64 once or twice (a 10 min stereo bounce is about 0.5 GB), and the samplers are single-threaded.
+    # Not cacheable for sound.patch, which runs the patch it is sent (Pd can read the clock with [realtime]).
+    cpu_row("sound.cues", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
+            command=_ops_tools("sound_cues_command"), declared=("out/cues.json",),
+            params={"cues": Param("argv"), "tempo": Param("input"), "events": Param("input"),
+                    "duration_s": Param("float", minimum=0.1, maximum=36000)},
+            est=estimate(0.5, "call", "design estimate: a few hundred JSON files read in Python"),
+            guidance=("Resolves a cue sheet on the shared timeline: each cue is a small text file, "
+                      "sound/cues/<id>.cue.json, {\"schema\": \"studio.cue.v2\", \"id\", \"kind\": \"music\" | "
+                      "\"ambience\" | \"hit\", \"at\": {\"t_s\"} or {\"bar\", \"beat\"} or {\"event\", \"offset_s\"}, "
+                      "\"length_s\", \"intent\" (what the sound is for, in words), \"level_db\" (-96 to 12), \"track\", "
+                      "\"exclusive\" (default true for music), \"source\" (a region id or an audio path), \"onset\" "
+                      "(whether sound.measure should find an onset at its start; default true for hits)}. cues lists the "
+                      "cue inputs (default: every input ending .cue.json); tempo is music/tempo.json "
+                      "({\"schema\": \"studio.tempo_map.v1\", \"bpm\": [[beat, bpm]], \"meter\": [[beat, \"4/4\"]], \"key\": "
+                      "[[beat, \"C major\"]]}, beats as quarter-note beats written \"7/2\"), which places bar and beat "
+                      "anchors (bars and beats count from 1; default 120 bpm in 4/4); events is an events.jsonl ({id or "
+                      "kind and subject, t_s} a line) that event anchors name. Writes out/cues.json: every cue's start "
+                      "and end in seconds, and problems: an anchor that resolves to nothing, two cues with one id, a cue "
+                      "outside duration_s, and two cues on one track that overlap when either is exclusive (a conflict to "
+                      "settle by a 200 to 500 ms crossfade or a hard cut, never silently). pass is true when there are "
+                      "none. One cue a file is the merge unit, so two sessions add cues without touching each other's.")),
+    cpu_row("score.from_cuts", image_label=("scorecuts", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=3,
+            machines=CPU_ONLY, command=_ops_tools("score_from_cuts_command"),
+            declared=("out/tempo.json", "out/score.json", "out/metrics.json"),
+            params={"cues": Param("argv"), "hits": Param("numbers", required=True, minimum=0, maximum=10_000_000,
+                                                         max_items=500),
+                    "fps": Param("float", required=True, minimum=1, maximum=240), "tempo": Param("input"),
+                    "previous": Param("input"), "events": Param("input"), "bpm": Param("float", minimum=20, maximum=300),
+                    "bpm_min": Param("float", minimum=20, maximum=300), "bpm_max": Param("float", minimum=20, maximum=300),
+                    "grid": Param("enum", choices=("1", "1/2", "1/4")),
+                    "tolerance_frames": Param("float", minimum=0.05, maximum=4),
+                    "max_change_pct": Param("float", minimum=0, maximum=100)},
+            est=estimate(1, "call", "design estimate: arithmetic over at most 500 hits and a few hundred cue files, "
+                         "with a base-tempo search of 600 steps"),
+            guidance=("Solves the music's tempo from the cut, so the score follows the edit: hits lists the cut's hard-hit "
+                      "frames (cuts and impacts the music must land on) at fps, and the cue inputs (studio.cue.v2, as "
+                      "for sound.cues; default every .cue.json) are placed on the result. The tempo holds one base bpm "
+                      "(params.bpm; else the previous solution's; else the one from bpm_min to bpm_max, default 80 to "
+                      "140, that needs the fewest corrections) and changes only in a segment whose hit would otherwise "
+                      "miss its beat by more than tolerance_frames (default 0.5): that segment alone takes the tempo that "
+                      "lands the hit exactly on a whole number of grid steps (grid 1, 1/2 or 1/4 of a beat), and the "
+                      "base resumes after it. Hit k (1 first, in time order) is the event hit:k a cue can anchor to "
+                      "({\"at\": {\"event\": \"hit:3\"}}); tempo keeps its meter and key. After a re-cut, send the "
+                      "earlier out/score.json as previous: the base stays, segments the edit did not touch keep their "
+                      "tempo, and each cue is marked render (new, its text changed, or, for a music cue, the tempo under "
+                      "its span changed), shift (only its start moved: move the existing render) or keep. Writes "
+                      "out/tempo.json (studio.tempo_map.v1, for sound.cues, music.midi and music.render), out/score.json "
+                      "(studio.score_from_cuts.v1: each hit's beat and its error in frames, the segments, every cue's "
+                      "start, end and change, and both cut hashes) and out/metrics.json: blockers every hit within "
+                      "tolerance of its beat and every cue anchor resolved; a warning when a segment's tempo moves "
+                      "more than max_change_pct (default 8) from the base. Arithmetic only, on a CPU.")),
+    cpu_row("music.midi", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=2,
+            command=_ops_tools("music_midi_command"), declared=("out/score.mid", "out/regions.json"),
+            params={"regions": Param("argv"), "tempo": Param("input")},
+            est=estimate(0.5, "call", "design estimate: a few hundred regions compiled in Python"),
+            guidance=("Compiles MIDI regions to one Standard MIDI File and checks them, with no audio. A region is "
+                      "music/regions/<id>.region.json: {\"schema\": \"studio.midi_region.v1\", \"id\", \"track\", "
+                      "\"channel\" (0 to 15), \"start_beat\", \"length_beats\", \"instrument\" (gm:<program>, "
+                      "sf:<.sf2 or .sf3 input>, sfz:<.sfz input> or lib:<an image instrument>), \"program\", "
+                      "\"notes\": {note_id: {\"pitch\", \"start\", \"dur\", \"vel\"}}, \"cc\": {lane_id: {\"cc\", "
+                      "\"points\": [[beat, value]], \"step\": \"ramp\" | \"hold\"}}, \"bend\": {lane_id: {\"points\"}}}. "
+                      "Beats are quarter-note beats as integers or rational strings (\"1/3\", \"7/2\"); a note's and a "
+                      "lane's beats count from the region's start. Notes and lanes are keyed by ids that never change: "
+                      "give each new note a new id and keep an edited note's id, so two sessions editing different "
+                      "notes merge without a conflict (a note edited on both sides, or new notes from both sides in one "
+                      "bar, goes to a merge session). regions lists the region inputs (default: every input ending "
+                      ".region.json); tempo is music/tempo.json as sound.cues reads it. Writes out/score.mid (format 1, "
+                      "960 ticks a beat, a tempo track then a track per region in id order, CC ramps written every 64th "
+                      "note where the value changes) and out/regions.json: each region's time in seconds, notes and "
+                      "pitch range, its lanes' largest CC step, and problems (a note or lane outside its region, a CC "
+                      "step above 16, a zipper). The .mid is derived: rebuild it, never merge or edit it.")),
+    cpu_row("music.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
+            command=_ops_tools("music_render_command"),
+            declared=("out/render.wav", "out/score.mid", "out/report.json", "out/stems/"),
+            params={"regions": Param("argv"), "tempo": Param("input"),
+                    "rate": Param("enum", choices=(44100, 48000, 96000)),
+                    "tail_s": Param("float", minimum=0, maximum=30), "gain_db": Param("float", minimum=-48, maximum=12)},
+            est=estimate(0.5, "output_second", "design estimate: sfizz and FluidSynth render many times faster than "
+                         "real time on one core"),
+            guidance=("Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then the stems "
+                      "summed. instrument gm:<program> plays General MIDI with FluidSynth (LGPL-2.1, its own program) "
+                      "and MuseScore General (MIT: audio made with it carries that soundfont's licence notice in its "
+                      "credits); sf:<input> plays a .sf2 or .sf3 input with FluidSynth at the region's program; "
+                      "sfz:<input> plays an SFZ input with sfizz (BSD-2), its samples sent as inputs at the "
+                      "paths the SFZ names; surge:<input>.surge.json plays Surge XT (GPL-3.0, its own program) from "
+                      "a patch you write as {params: {\"scene/0/osc/0/type\": 2, ...}}: paths through Surge's patch "
+                      "tree from the init patch, values in each parameter's own units and range (a bad path or value "
+                      "is refused by name); lib:<name> plays one of the image's open instruments with sfizz (CC0, from "
+                      "the Versilian Community Sample Library; an unknown name is refused with the list). Stems are dry: "
+                      "FluidSynth's reverb and chorus are off, and space is the mix's work. rate 48000 (default), 44100 "
+                      "or 96000; tail_s (default 2) of release after the last region; gain_db on the sum. Writes "
+                      "out/render.wav (32-bit float stereo), out/stems/<instrument>.wav, out/score.mid and "
+                      "out/report.json with each stem's engine, regions and sha256 and the compile report. At most 16 "
+                      "instruments a call. Check the render with sound.measure, and render twice and compare (its "
+                      "reference) when a result must be reproducible.")),
+    cpu_row("sound.patch", state=DERIVED, seats=1, wall=1800, default_wall=300, max_files=2,
+            command=_ops_tools("sound_patch_command"), declared=("out/patch.wav", "out/report.json"),
+            params={"patch": Param("input", required=True), "score": Param("input"),
+                    "seconds": Param("float", minimum=0.1, maximum=1200),
+                    "rate": Param("enum", choices=(44100, 48000, 96000))},
+            est=estimate(0.2, "output_second", "design estimate: Pd in batch mode runs faster than real time"),
+            guidance=("Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster than real time and "
+                      "with no sound card, for synthesis as text: oscillators, envelopes, noise, granular and FM voices. "
+                      "patch is the .pd input. Before its first tick the patch receives [r render-out] (the file to "
+                      "write, out/patch.wav), [r render-seconds] (seconds, default 10), [r render-rate] (rate, default "
+                      "48000) and, when score names a .mid input, [r render-midi] (its path, for [seq]). The patch must "
+                      "send \"; pd dsp 1\", write the file with [writesf~] (open, start, then stop after the length) and "
+                      "end the run with [; pd quit(; one that never quits runs to the wall. Writes out/patch.wav and "
+                      "out/report.json (rate, seconds, channels, sha256). Pd vanilla only: no externals. A patch that "
+                      "uses [random] gives the same sound each run; one that reads [realtime] does not, so this op is "
+                      "never answered from the cache.")),
+    cpu_row("sound.resample", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=67,
+            command=_ops_tools("sound_resample_command"),
+            declared=("out/resampled.wav", "out/instrument.sfz", "out/slices.json", "out/slices/"),
+            params={"audio": Param("input", required=True), "start_s": Param("float", minimum=0),
+                    "end_s": Param("float", minimum=0), "rate": Param("float", minimum=0.25, maximum=4),
+                    "semitones": Param("float", minimum=-24, maximum=24),
+                    "stretch": Param("float", minimum=0.25, maximum=4), "reverse": Param("bool"),
+                    "gain_db": Param("float", minimum=-48, maximum=24),
+                    "slice": Param("enum", choices=("transients", "grid", "none")),
+                    "sensitivity": Param("float", minimum=1, maximum=10),
+                    "grid_beats": Param("enum", choices=("1/4", "1/3", "1/2", "1", "2", "4")),
+                    "bpm": Param("float", minimum=20, maximum=400),
+                    "slices_max": Param("int", minimum=1, maximum=64), "root_key": Param("int", minimum=0, maximum=127)},
+            est=estimate(0.1, "input_second", "design estimate: FFmpeg's resampler and a numpy spectral-flux pass"),
+            guidance=("The electronic-music resampling loop on one bounce (a music.render or sound.patch output, or "
+                      "any audio): trim [start_s, end_s]; varispeed it as a sampler does, pitch and time together, by "
+                      "rate (2 is an octave up and half as long) or semitones; stretch its time alone (FFmpeg's atempo, "
+                      "2 is twice as long); reverse; gain_db. Then slice it: transients (default; spectral flux, "
+                      "sensitivity 1.5, higher finds fewer), grid (every grid_beats at bpm) or none. Each cut moves to "
+                      "the nearest zero crossing within 2 ms and each slice fades out over its last 2 ms, so slices "
+                      "play without clicks. Writes out/resampled.wav, out/slices/000.wav on (at most slices_max, "
+                      "default 64), out/instrument.sfz (slice k on key root_key + k, default 36, one-shot) and "
+                      "out/slices.json: the steps, the expected and actual length (duration_error_ms) and each slice's "
+                      "times, key and sha256. Send instrument.sfz with its slices to music.render as sfz:<path> to "
+                      "play the chops from a region.")),
+    cpu_row("sound.measure", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+            command=_ops_tools("sound_measure_command"), declared=("out/metrics.json",),
+            params={"audio": Param("input", required=True), "cues": Param("input"), "reference": Param("input"),
+                    "fps": Param("float", minimum=1, maximum=240), "tolerance_frames": Param("float", minimum=0, maximum=48),
+                    "target_lufs": Param("float", minimum=-70, maximum=0), "tolerance_lu": Param("float", minimum=0, maximum=20),
+                    "max_true_peak_dbtp": Param("float", minimum=-20, maximum=3),
+                    "silence_dbfs": Param("float", minimum=-120, maximum=-20), "max_gap_s": Param("float", minimum=0, maximum=600),
+                    "sensitivity": Param("float", minimum=1, maximum=10), "null_dbfs": Param("float", minimum=-200, maximum=0),
+                    "bpm": Param("float", minimum=20, maximum=400), "key": Param("enum", choices=_MUSIC_KEYS),
+                    "beat_offset_s": Param("float", minimum=0), "grid_division": Param("enum", choices=(1, 2, 3, 4, 6, 8)),
+                    "beat_tolerance_ms": Param("float", minimum=1, maximum=200),
+                    "min_on_grid": Param("float", minimum=0, maximum=1),
+                    "tempo_tolerance_pct": Param("float", minimum=0.1, maximum=20),
+                    "balance": Param("enum", choices=("music", "bed", "dialogue", "ambience")),
+                    "max_repetition": Param("float", minimum=0, maximum=1), "music_cue": Param("id")},
+            est=estimate(0.05, "input_second", "design estimate: a K-weighting filter, a 4x oversampled peak and one "
+                         "spectral-flux pass in numpy and scipy"),
+            guidance=("Checks one render (any audio or video input; WAV read directly) and writes out/metrics.json, a "
+                      "studio.report.v1 envelope like the measure.* ops': checks with an id, blocker or warning, "
+                      "status, value, limit and where (time spans), a verdict that fails when any blocker fails, and a "
+                      "score from 0 to 1. Blockers: true_peak_dbtp, the 4x oversampled true peak at or below "
+                      "max_true_peak_dbtp (default -1); clipping_samples, none at or above 0.999 full scale; "
+                      "silent_throughout, something above silence_dbfs (default -60); cue_onsets_on_time, given cues "
+                      "(sound.cues's out/cues.json), a detected onset within tolerance_frames (default 1) at fps "
+                      "(default 24) of each cue with onset true, each miss located at its frame; determinism_null_dbfs, "
+                      "given reference (the same render made again), the largest sample difference at or below "
+                      "null_dbfs (default -120). Warnings: loudness_integrated_lufs, ITU-R BS.1770-4 gated, within "
+                      "tolerance_lu (default 1) of target_lufs; longest_gap_s at or below max_gap_s. A check with "
+                      "nothing to compare is not_applicable. readings holds sample peak, lead and tail silence, and "
+                      "the rest; onsets_s and cues list the onsets found and each cue's offset in frames. Music lanes, "
+                      "asked for by music_cue (a cue of the sheet, whose bpm and key it reads) or by any of their "
+                      "params: blockers tempo_bpm (the beat heard, autocorrelated from the onsets, within "
+                      "tempo_tolerance_pct, default 2, of bpm; half or double time passes with a reason) and key "
+                      "(Krumhansl-Kessler profiles over the chroma, one of the 24 keys written like \"A minor\"; the "
+                      "relative key passes with a reason); warnings onsets_on_beat_grid (the share of onsets within "
+                      "beat_tolerance_ms, default 35, of the 1/grid_division beat grid, default 4, from the cue's start, "
+                      "beat_offset_s or the best phase; at least min_on_grid, default 0.8, misses located), "
+                      "spectral_balance_db (each of six bands' share of the energy against the balance profile's "
+                      "range: music, bed for music under dialogue, dialogue or ambience; starting ranges, to be tuned "
+                      "by ear) and repetition_share (the share of the piece that copies an earlier stretch at least 4 s "
+                      "back, at most max_repetition, default 0.8 with a music cue). readings.music holds the estimates.")),
+    # -- chemistry on CPU: molecules built, relaxed and moved, or a chemistry script, then graded (worker/chem_run.py) --
+    cpu_row("chem.run", image_label=("chem", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=56, user_sized=True,
+            command=_ops_tools("chem_run_command"), declared=("out/result.json", "out/report.json", "out/"),
+            params=_CHEM_RUN,
+            est=estimate(30.0, "call", "design estimate: ETKDG and MMFF94 take milliseconds for a small molecule; "
+                         "GFN2-xTB takes about a second a step for a few hundred atoms on 16 vCPU"),
+            guidance=("Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, "
+                      "Cantera and pymatgen. Molecules by name: smiles or selfies (a list of 1 to 16 strings, one row "
+                      "each, ids r0, r1...) or structure (.sdf, .mol, .xyz, .extxyz or .pdb). RDKit builds each with "
+                      "hydrogens, ETKDGv3 embeds conformers (default 1) from seed (default 0) and MMFF94 keeps the "
+                      "lowest; then engine mmff (default, RDKit's MMFF94), uff or xtb (GFN2-xTB through tblite; amd64 "
+                      "images only) relaxes it with ASE's BFGS to fmax (eV/Angstrom, default 0.05) in at most "
+                      "max_steps (default 500), unless optimize is false; md_steps (default 0) of molecular dynamics "
+                      "follow at temperature_k (default 300) and timestep_fs (default 0.5): Langevin with "
+                      "friction_per_ps (default 1), or NVE velocity Verlet when it is 0, a frame every stride steps "
+                      "(default md_steps/100). charge overrides the molecule's formal charge. At most 2,000 atoms a "
+                      "row (500 on xtb). Each row writes out/<id>/molecule.sdf (the final geometry), "
+                      "out/<id>/relax.extxyz (every optimiser step: step, e_pot_ev, fmax, charge) and "
+                      "out/<id>/traj.extxyz (frame n is MD step n x stride: t_fs, e_pot_ev, e_kin_ev, temperature_k, "
+                      "target_k, ensemble, charge); Angstrom and eV. Or script: a .py the call brings, run in the same "
+                      "interpreter beside the call's inputs, with random and NumPy seeded from seed and RENDER_SEED "
+                      "set, for PySCF, Cantera, pymatgen or any ASE calculator above; it must write out/result.json, a "
+                      "JSON object (chem.measure reads converged, scf_converged, fmax, energy_ev and charge from it), "
+                      "and may write out/traj.extxyz and other files under out/. Both write out/result.json and "
+                      "out/report.json (mode, engine, seed, library versions, each output's sha256, each trajectory's "
+                      "frames and atoms). Grade the run with chem.measure; render a traj.extxyz as frames with "
+                      "Blender or a 3Dmol.js page (render-box-chemistry).")),
+    cpu_row("chem.measure", image_label=("chem", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=2,
+            command=_ops_tools("chem_measure_command"), declared=("out/metrics.json",), params=_CHEM_MEASURE,
+            est=estimate(5.0, "call", "design estimate: RDKit's bond perception and sanitising, PoseBusters' mol "
+                         "checks and a distance pass over at most 2,000 frames"),
+            guidance=("Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope like the "
+                      "measure.* ops', each failed check carrying a named code. Inputs: structure (.sdf, .mol, .xyz, "
+                      ".extxyz, .pdb, .cif or .vasp), trajectory (.extxyz or .xyz, or .dcd with topology, its .pdb; "
+                      "at most 2,000 frames are read, evenly spaced), reference (a structure to compare with), "
+                      "result (chem.run's or a script's out/result.json; row names the row of a molecules run). "
+                      "Blockers: sanitize (VALENCE_INVALID; RDKit, bonds found from the geometry at charge when the "
+                      "file has none), posebusters.<test> (GEOMETRY_IMPLAUSIBLE; PoseBusters' mol checks: bond lengths "
+                      "and angles, ring and double-bond flatness, internal clash, internal energy), "
+                      "elements_conserved (ELEMENTS_NOT_CONSERVED, every frame), charge_conserved "
+                      "(CHARGE_NOT_CONSERVED), finite (DIVERGED), no_atom_clash (ATOM_CLASH: no two atoms closer than "
+                      "min_distance_a, default 0.5), converged (NOT_CONVERGED: the result's flags and the last "
+                      "optimiser frame's fmax at most fmax, default 0.05), energy_drift (ENERGY_DRIFT: NVE frames' "
+                      "total energy within max_drift_ev_per_atom, default 0.01), reference_rmsd "
+                      "(REFERENCE_RMSD_HIGH: spyrmsd's symmetry-corrected heavy-atom RMSD at most max_rmsd_a, default "
+                      "2), frame_rmsd (RMSD_HIGH, given max_frame_rmsd_a: MDAnalysis' superposed RMSD of each frame "
+                      "to the first), and for crystals structure_match (STRUCTURE_MISMATCH, pymatgen's "
+                      "StructureMatcher against reference) and spacegroup (SPACEGROUP_MISMATCH, given spacegroup). "
+                      "Warnings: inchi_roundtrip, bonds_kept (BONDS_CHANGED between the first and last frame), "
+                      "energy_monotonic (ENERGY_ROSE: an optimiser step rose more than energy_rise_ev, default "
+                      "0.01), temperature (TEMPERATURE_OFF: the MD mean after the first fifth within "
+                      "temperature_tolerance_k, default 50, of its target) and oxidation_balanced "
+                      "(CHARGE_UNBALANCED). A check with nothing to read is not_applicable with its reason. readings "
+                      "holds the formula, the closest approach, the energies, the RMSD series and the space group.")),
+    # -- molecules and fluids: rows of one system stepped at once on a GPU (worker/chem.py, worker/particles.py) ------
+    # MACE with cuEquivariance's Apache layer fit 32 rows of 1,000 atoms in 30 GiB on a G4 (8 Dec 2026), under 1 GiB a
+    # row, so one L4 slot (10 GiB) holds a call of about eight; a larger one fails PHYSICS_OVERFLOW by name. The GPU
+    # bake's chem_mace case reads the peak of 8 rows x 1,008 atoms on each type it warms (CACHES.json, its "said").
+    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=10.0,
+            command=_ops_tools("chem_batch_command"), declared=_SIM_OUTPUTS, params=_CHEM_BATCH,
+            est=estimate(10.0, "call", "estimate from G4 measurements of the same engines, 8 Dec 2026: OpenMM 8.6.1 "
+                         "ran a 1,000-atom system at about 4,000 ns/day alone and eight at 15,633 together under MPS; "
+                         "MACE-MPA-0 with cuEquivariance's Apache layer stepped eight 1,000-atom systems 24 times a "
+                         "second; first use compiles kernels"),
+            guidance=("Runs many replicas (rows) of one molecular system at once on a GPU and samples their energies "
+                      "and positions. engine openmm (default): OpenMM 8.6.1 on CUDA from a system and a state input, an "
+                      "OpenMM System and State saved with openmm.XmlSerializer (build the force field, solvent and box "
+                      "first, for example in sandbox.run), a Langevin integrator at temperature_k (300), "
+                      "friction_per_ps (1) and timestep_fs (2); each row is its own process, eight at once, which a "
+                      "GPU's MPS runs about 3.8 times faster than one after another. deterministic (default true) "
+                      "makes the same seed give the same bits; precision single (default), mixed or double. engine "
+                      "mace: the MACE-MPA-0 machine-learned potential (MIT) on a structure input ASE reads (.xyz, "
+                      ".extxyz, .cif, .pdb, .vasp), NVE at timestep_fs (1) from velocities at temperature_k, every row a "
+                      "system of one batch; cueq (default true) uses cuEquivariance's Apache-2.0 layer, 2 to 9 times "
+                      "faster; MACE on a GPU does not repeat to the bit. count rows (up to 64); on openmm each row's "
+                      "starting velocities use its own seed (seed + row), on mace one generator seeded by seed draws "
+                      "them all; steps, and stride samples every stride steps (default "
+                      "steps/100). At most 400,000,000 atom steps a call on openmm and 5,000,000 on mace; rows that do "
+                      "not fit in GPU memory fail the call PHYSICS_OVERFLOW; a row whose coordinates go to NaN stops "
+                      "and is reported diverged. Writes out/rows.npz (row_id, t in ps, potential and kinetic energy as "
+                      "[row, sample], positions as [row, sample, atom, xyz], final_positions, final_velocities, "
+                      "diverged; kJ/mol and nm for openmm, eV and Angstrom for mace), out/measures.json (energy drift, "
+                      "temperature, displacement a row) and out/report.json (state_hash, output_hash, cache). A call "
+                      "that compiled kernels writes out/kernel_cache.tar: name it as kernel_cache next time.")),
+    cpu_row("particles.batch", image_label=("newton", "1-8-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=8.0,
+            command=_ops_tools("particles_batch_command"), declared=_SIM_OUTPUTS, params=_PARTICLES_BATCH,
+            est=estimate(10.0, "call", "estimate from G4 measurements of the same engines, 8 Dec 2026, 10,000 "
+                         "particles a row: Newton's implicit MPM 2.1 / 2.9 / 6.6 s a simulated second at 1 / 10 / 100 "
+                         "rows; Warp SPH 0.02 / 0.04 / 0.33 s a unit of example time; first use compiles kernels"),
+            guidance=("Steps many copies (rows) of a block of fluid particles at once on a GPU and samples their "
+                      "positions: splashes, pours and dam breaks to choose from or to drive a render. engine mpm "
+                      "(default): Newton's implicit MPM (Apache-2.0), water, metres and seconds, z up, a ground plane, "
+                      "every row a separate world, dt default 1/120 s, spacing default 0.025 m, voxel_size default "
+                      "twice the spacing, viscosity default 0. engine sph: Warp's SPH example kernels (Apache-2.0) in "
+                      "the example's own units, y up, in a box, spacing default 0.8. block is the particles a side (three "
+                      "counts, default 25 20 20 = 10,000), height lifts the block, velocity (three numbers) starts it "
+                      "moving, jitter (0 to 1 of the spacing, default 0.25) and seed shake each row's start so rows "
+                      "differ. count rows (up to 256), steps (up to 20,000) and stride (default steps/20). At most "
+                      "4,000,000 particles a call. Writes out/rows.npz (row_id, t, positions as [row, sample, particle, "
+                      "xyz] float32, final_velocities, diverged), out/measures.json (centre of mass, highest particle, "
+                      "spread, share below the floor a row) and out/report.json (state_hash, output_hash, cache). A "
+                      "call that compiled kernels writes out/kernel_cache.tar: name it as kernel_cache next time.")),
+    # -- designed sounds, foley from contacts and the mix (worker/sound_music.py). Every sound they make is synthesised
+    # in code, so it carries no sample licence; a mix's room is an IR the call sends or a synthetic one. Each writes
+    # out/metrics.json, the run record's studio.report.v1, with its own blockers.
+    cpu_row("sound.design", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=65,
+            command=_ops_tools("sound_design_command"), declared=("out/design/", "out/metrics.json"),
+            params={"design": Param("input", required=True), "rate": Param("int", minimum=8000, maximum=192000)},
+            est=estimate(0.5, "call", "design estimate: modal sums and a 1024-point STFT over a few seconds of noise "
+                         "a sound, in numpy"),
+            guidance=("Designed sounds made by code, with no samples: a .design.json input {sounds: [{id, kind, ...}]}, "
+                      "at most 64. kind impact: a modal hit of a material (wood, metal, glass, stone, plastic, cloth, "
+                      "flesh, dirt), with brightness 0 to 1 and pitch_hz to retune it; whoosh: noise in a band that "
+                      "sweeps from low_hz up to high_hz and back, loudest at peak_at; riser: a noise band and a sine "
+                      "sweeping up from low_hz to high_hz, swelling to the end; boom: a sub that falls from high_hz to "
+                      "low_hz over decay_s with a click. Every kind takes length_s and seed (the same seed makes the "
+                      "same bytes; another seed, a variation) and peak_dbfs (default -3). Writes out/design/<id>.wav "
+                      "(24-bit, rate default 48000) and out/metrics.json: each sound is audible, reaches its peak "
+                      "within 0.1 dB and is its length.")),
+    cpu_row("foley.events", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=3,
+            command=_ops_tools("foley_events_command"), declared=("out/foley.wav", "out/hits.json", "out/metrics.json"),
+            params={"events": Param("input", required=True), "map": Param("input", required=True), "row": Param("id"),
+                    "rate": Param("int", minimum=8000, maximum=192000),
+                    "duration_s": Param("float", minimum=0.1, maximum=900),
+                    "fps": Param("float", minimum=1, maximum=240), "tolerance_frames": Param("float", minimum=0, maximum=48)},
+            est=estimate(2.0, "call", "design estimate: one designed impact a hit, about 10 ms of numpy each, and one "
+                         "spectral-flux pass over the track"),
+            guidance=("Foley hits timed by contact events: events is physics.measure's (or physics.run's) "
+                      "out/measures.json measured with contacts (row names the row, default the first; sample with "
+                      "stride 1 for sound), or {events: [{t, a, b, impulse_ns}]}. map is a .foley.json: materials maps "
+                      "a body or geom name, or a glob, to a material (* for the rest); pairs maps a material pair "
+                      "\"a+b\" (alphabetical; * wildcards) to {samples: [audio inputs]}, one picked a hit, or "
+                      "{design: material}; a pair with no entry gets a designed impact of its two materials. The "
+                      "impulse sets the level: gain_db (default -6) + db_per_decade (default 20) x log10(impulse / "
+                      "ref_impulse_ns, default 1), at most max_db (default 0); under floor_db (default -45) a contact "
+                      "makes no sound, and hits of one pair within min_gap_s (default 0.03) keep the stronger. "
+                      "pan_width_m pans by the contact's x. Writes out/foley.wav (24-bit stereo, for mix.build's foley "
+                      "lane), out/hits.json and out/metrics.json: every hit that stands out lands within "
+                      "tolerance_frames (default 1) at fps (default 24), no clipping, every event mapped, and none "
+                      "dropped by the physics run.")),
+    cpu_row("mix.build", state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=8,
+            command=_ops_tools("mix_build_command"),
+            declared=("out/mix.wav", "out/mix.json", "out/metrics.json", "out/stems/"),
+            params={"mix": Param("input", required=True), "reference": Param("input"),
+                    "bits": Param("enum", choices=(24, 32))},
+            est=estimate(0.02, "input_second", "design estimate: decoding, placing and summing in float32, one FFT "
+                         "convolution for the room, a block limiter and an STFT for the masking check"),
+            guidance=("Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, foley, "
+                      "ambience: {gain_db, clips: [{src, at_s, in_s, dur_s, gain_db, pan, fade_in_s, fade_out_s}]}}, "
+                      "duck, room, masking, duration_s, rate}. Each src is one of the call's audio inputs. profile: "
+                      "film (-27 LUFS +-2, -2 dBTP), broadcast (-23 +-1, -1), streaming (-16 +-1, -1), social (-14 "
+                      "+-1, -1), or {lufs, tolerance_lu, true_peak_dbtp}; loudness is the whole programme's, "
+                      "BS.1770-4. duck {lanes (default music and ambience), depth_db 9, attack_ms 30, release_ms 300, "
+                      "threshold_dbfs -45, hold_ms 150} lowers those lanes while dialogue speaks, through gaps up to hold_ms. room {ir: an IR audio input or "
+                      "{rt60_s, predelay_ms, seed} for a synthetic room, sends: {lane: dB}} adds a room stem. One "
+                      "master gain meets the profile, and a look-ahead peak limiter holds the ceiling; its gain "
+                      "applies to every stem. Writes out/stems/<lane>.wav (float, summing to the mix), out/mix.wav "
+                      "(bits 24, default, or 32), out/mix.json (the gains and per-band dialogue ratios) and "
+                      "out/metrics.json. Blockers: loudness in the profile's window, true peak, clipping, the stems "
+                      "nulling against the mix, dialogue_band_index (dialogue above the rest in the 250 Hz to 4 kHz "
+                      "octaves, importance-weighted, at least masking.min_index, default 0.7; misses located by time) "
+                      "and, given reference (an earlier mix.wav), the re-render nulling against it. Warning: the "
+                      "limiter taking more than 6 dB.")),
+    cpu_row("sound.spatial", state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
+            command=_ops_tools("sound_spatial_command"), declared=("out/spatial/", "out/metrics.json"),
+            params={"spatial": Param("input", required=True), "dump": Param("input"),
+                    "format": Param("enum", choices=("binaural", "foa", "both")),
+                    "hrtf": Param("enum", choices=("model", "sadie_kemar", "sofa")), "sofa": Param("input"),
+                    "rate": Param("enum", choices=(44100, 48000, 96000))},
+            est=estimate(0.05, "input_second", "design estimate: per source, fractional-delay reads and two fixed "
+                         "first-order filters a sample, or a block convolution with a measured pair"),
+            guidance=("Places sounds around a listener and renders them for headphones (binaural) and as first-order "
+                      "ambisonics (foa: AmbiX, ACN order W Y Z X, SN3D). spatial is a .spatial.json: {sources: [{id, "
+                      "audio (an input), start_s, gain_db, subject | keys: [{t, location: [x, y, z]}], offset}], "
+                      "listener: {keys: [{t, location, look_at}]}, shot, fps (default 24), duration_s}. dump is "
+                      "previs.render's out/dump.json: with it the shot's camera is the listener (unless listener is "
+                      "given) and a source's subject follows that figure's head; t counts from the shot's first frame. "
+                      "Distance delays (so Doppler follows) and attenuates (1/d past 1 m). hrtf model (default): a "
+                      "spherical head, Woodworth's interaural delay and Brown and Duda's head shadow, no front-back "
+                      "cue; sadie_kemar: the image's SADIE II KEMAR set (Apache-2.0, University of York), nearest "
+                      "measured pair a block, crossfaded; sofa: an open HRTF set you send as params.sofa (check its "
+                      "licence: CC0, MIT, Apache or CC-BY with credit). format binaural (default), foa or both. "
+                      "Writes out/spatial/binaural.wav and/or out/spatial/foa.wav (24-bit, trimmed to -1 dBFS if the sum is over) and "
+                      "out/metrics.json, each source checked on its own render: blockers ild_direction (the louder "
+                      "ear is the source's side, 90% of its lateral blocks), foa_direction_deg (the ambisonic "
+                      "intensity points within 15 degrees of the path), sample peak; warnings itd_direction, a trim "
+                      "over 6 dB, a path faster than 60 m/s (a jump or a cut), a source held past its last key.")),
 ))
 
 #: The core pack's table. A host can add operation packs with ``build_table``.

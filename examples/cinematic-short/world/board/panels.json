@@ -1,0 +1,66 @@
+{
+ "schema": "studio.panels.v1",
+ "panels": [
+  {
+   "id": "p01",
+   "camera_ref": {
+    "shot": "S01",
+    "frame": 40
+   },
+   "duration_frames": 80,
+   "action": "Night. Two people under a bus shelter; the road is empty and wet.",
+   "dialogue": [],
+   "cues": [
+    {
+     "id": "rain",
+     "text": "rain on the shelter roof",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "camera_ref": {
+    "shot": "S02",
+    "frame": 120
+   },
+   "duration_frames": 80,
+   "action": "Ada looks to Ben.",
+   "dialogue": [
+    {
+     "id": "L01",
+     "speaker": "ada",
+     "text": "Did we miss the last one?",
+     "audio": "voice/takes/L01.wav",
+     "start": 12
+    }
+   ],
+   "cues": []
+  },
+  {
+   "id": "p03",
+   "camera_ref": {
+    "shot": "S03",
+    "frame": 200
+   },
+   "duration_frames": 80,
+   "action": "Ben, a small smile.",
+   "dialogue": [
+    {
+     "id": "L02",
+     "speaker": "ben",
+     "text": "No. It's late, like us.",
+     "audio": "voice/takes/L02.wav",
+     "start": 12
+    }
+   ],
+   "cues": [
+    {
+     "id": "bus",
+     "text": "far off, a bus",
+     "start": 50
+    }
+   ]
+  }
+ ]
+}

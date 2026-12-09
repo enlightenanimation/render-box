@@ -1,0 +1,26 @@
+{
+  "schema": "studio.targets.v1",
+  "stage": "boards-s07",
+  "_note": "written before any candidate exists, at pipeline/targets/<stage>.json and named by the graph's gate.targets; the stage's report must apply exactly these thresholds and measure every metric",
+  "thresholds": {
+    "lint.card": 0,
+    "pixel.rectangle": 0.1,
+    "pixel.depth": 3,
+    "pixel.static": 24
+  },
+  "metrics": [
+    "lint.card",
+    "pixel.ocr",
+    "pixel.rectangle",
+    "pixel.depth",
+    "pixel.static"
+  ],
+  "expected": {
+    "cards": [
+      "S07"
+    ],
+    "characters": [
+      "mara"
+    ]
+  }
+}

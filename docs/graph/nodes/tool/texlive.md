@@ -1,0 +1,18 @@
+# texlive
+
+Tool or engine · `tool:texlive`
+
+The TeX Live distribution of LaTeX and TeX, used to typeset documents and mathematical formulas.
+
+- Source: apt:texlive-latex-base
+- Pinned at: apt snapshot 20261110T230000Z
+- Licence: LPPL-1.3c
+- Status: in the open image
+
+## Links
+
+- requires [LPPL-1.3c](../licence/lppl-1.3c.md) (`licence:lppl-1.3c`): licence field: LPPL-1.3c
+
+## Linked from
+
+- [manim.render](../op/manim.render.md) (`op:manim.render`) uses this

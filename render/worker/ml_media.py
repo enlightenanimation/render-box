@@ -9,12 +9,16 @@ sees one and the CPU otherwise; ``upscale`` needs the GPU. A verb that cannot fi
 exits 1. No verb uses the network: the weights are in the image at pinned revisions (``images/ml/models.txt``).
 
 - ``speak``: Qwen3-TTS 1.7B (Apache-2.0), CustomVoice (nine preset voices) or VoiceDesign (a voice in words).
+- ``direct``: the same model performing a ``studio.direction.v1`` phrase by phrase, each word shaped to its plan with
+  librosa and heard back with whisper.cpp (``voice_direction.py``).
 - ``lip_sync``: MuseTalk 1.5 (MIT) with sd-vae-ft-mse (MIT) and Whisper tiny (Apache-2.0) on MediaPipe's face
   landmarks. The published MuseTalk crop and blend use a face finder and a face parser this image does not carry, so
   the crop and the matte here come from the landmarks.
 - ``grade_match``: ModFlows (MIT), its colour flow sampled into a 33-point LUT, so the grade stays editable.
 - ``relight``: Depth Anything V2 Small (Apache-2.0), normals from its depth, one directional light.
 - ``interpolate``: FILM (Apache-2.0). ``upscale``: SeedVR2 3B (Apache-2.0).
+- ``from_audio``: NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License) on ONNX Runtime, with the SDK's pre and post
+  processing and blendshape solve re-implemented in NumPy from the MIT-licensed Audio2Face-3D SDK. It uses no PyTorch.
 """
 from __future__ import annotations
 
@@ -190,10 +194,11 @@ def model(spec: Mapping[str, Any], name: str) -> str:
     return str(path)
 
 
-def report(doc: Mapping[str, Any], started: float) -> None:
-    """``out/report.json`` without a clock (the call stays cacheable); the seconds go to the log."""
+def report(doc: Mapping[str, Any], started: float, ran_on: str | None = None) -> None:
+    """``out/report.json`` without a clock (the call stays cacheable); the seconds go to the log. A verb that does not
+    use PyTorch names the device it ran on, so reporting it loads no PyTorch."""
     (OUT / "report.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({"device": device(), "work_s": round(time.time() - started, 2)}), flush=True)
+    print(json.dumps({"device": ran_on or device(), "work_s": round(time.time() - started, 2)}), flush=True)
 
 
 # -- speak -----------------------------------------------------------------------------------------------------------
@@ -232,8 +237,50 @@ def most_steps(text: str) -> int:
     return math.ceil(STEPS_A_SECOND * ((len(text) - wide) / SLOWEST_CHARS_A_SECOND + wide / 3 + SPARE_S))
 
 
-def speak(spec: Mapping[str, Any]) -> None:
+class Voices:
+    """Qwen3-TTS's two models, each loaded on first use: CustomVoice for a preset voice, VoiceDesign for one in words."""
+
+    def __init__(self, spec: Mapping[str, Any], language: str) -> None:
+        import torch  # noqa: PLC0415
+
+        if device() == "cpu":
+            torch.set_num_threads(os.cpu_count() or 8)
+        self.spec, self.language, self.held = spec, language, {}
+        # A CPU without its own bfloat16 arithmetic (the t2d machines) takes 45 s a second of speech in it.
+        self.precision = torch.bfloat16 if device() == "cuda" else torch.float32
+
+    def say(self, line: Mapping[str, Any], text: str, direction: str) -> tuple[Any, int, str, int]:
+        """One performance of ``text`` by ``line``'s voice to ``direction``: (samples, rate, model name, step cap)."""
+        from qwen_tts import Qwen3TTSModel  # noqa: PLC0415
+
+        design = (line.get("design") or "").strip()
+        name = "qwen3-tts-voicedesign" if design else "qwen3-tts-customvoice"
+        if name not in self.held:
+            self.held[name] = Qwen3TTSModel.from_pretrained(model(self.spec, name), device_map=device(),
+                                                            dtype=self.precision, attn_implementation="sdpa")
+        most = most_steps(text)
+        if design:
+            wavs, rate = self.held[name].generate_voice_design(text=text, language=self.language, max_new_tokens=most,
+                                                               instruct=f"{design} {direction}".strip())
+        else:
+            wavs, rate = self.held[name].generate_custom_voice(
+                text=text, language=self.language, speaker=line.get("voice", "ryan"), max_new_tokens=most,
+                **({"instruct": direction} if direction else {}))
+        return wavs[0], rate, name, most
+
+
+def to_take(spec: Mapping[str, Any], samples: Any, rate: int, raw: Path, wav: Path) -> None:
+    """The model's samples as a 48 kHz mono 24-bit WAV."""
     import soundfile  # noqa: PLC0415
+
+    soundfile.write(raw, samples, rate, subtype="FLOAT")
+    done = subprocess.run([spec["tools"]["ffmpeg"], "-nostdin", "-v", "error", "-n", "-i", str(raw), "-ac", "1",
+                           "-ar", "48000", "-c:a", "pcm_s24le", str(wav)], capture_output=True, text=True)
+    if done.returncode:
+        fail(f"a take could not be written: {done.stderr.strip()[:200]}")
+
+
+def speak(spec: Mapping[str, Any]) -> None:
     import torch  # noqa: PLC0415
 
     p, started = spec["params"], time.time()
@@ -241,44 +288,165 @@ def speak(spec: Mapping[str, Any]) -> None:
     takes, seed, language = int(p.get("takes", 1)), int(p.get("seed", 0)), str(p.get("language", "English"))
     if len(lines) * takes > int(spec["room"]) - 1:
         fail(f"{len(lines)} lines of {takes} takes are more files than one call writes: send fewer lines or takes")
-    if device() == "cpu":
-        torch.set_num_threads(os.cpu_count() or 8)
-    from qwen_tts import Qwen3TTSModel  # noqa: PLC0415
-    # A CPU without its own bfloat16 arithmetic (the t2d machines) takes 45 s a second of speech in it.
-    precision = torch.bfloat16 if device() == "cuda" else torch.float32
-
-    voices: dict[str, Any] = {}
+    voices = Voices(spec, language)
     rows = []
     for k, line in enumerate(lines, start=1):
         design, direction = line.get("design", "").strip(), line.get("direction", "").strip()
-        name = "qwen3-tts-voicedesign" if design else "qwen3-tts-customvoice"
-        if name not in voices:
-            voices[name] = Qwen3TTSModel.from_pretrained(model(spec, name), device_map=device(), dtype=precision,
-                                                         attn_implementation="sdpa")
         for take in range(1, takes + 1):
             drawn = int(line.get("seed", seed + k - 1)) + take - 1
             torch.manual_seed(drawn)
-            most = most_steps(line["text"])
-            if design:
-                wavs, rate = voices[name].generate_voice_design(text=line["text"], language=language, max_new_tokens=most,
-                                                                instruct=f"{design} {direction}".strip())
-            else:
-                wavs, rate = voices[name].generate_custom_voice(
-                    text=line["text"], language=language, speaker=line.get("voice", "ryan"), max_new_tokens=most,
-                    **({"instruct": direction} if direction else {}))
-            raw, wav = Path(f"raw_{k:02d}_{take:02d}.wav"), OUT / f"line_{k:02d}_take_{take:02d}.wav"
-            soundfile.write(raw, wavs[0], rate, subtype="FLOAT")
-            done = subprocess.run([spec["tools"]["ffmpeg"], "-nostdin", "-v", "error", "-n", "-i", str(raw), "-ac", "1",
-                                   "-ar", "48000", "-c:a", "pcm_s24le", str(wav)], capture_output=True, text=True)
-            if done.returncode:
-                fail(f"a take could not be written: {done.stderr.strip()[:200]}")
-            rows.append({"line": k, "take": take, "file": str(wav), "seed": drawn, "seconds": round(len(wavs[0]) / rate, 3),
-                         "ran_on": len(wavs[0]) / rate >= 0.98 * most / STEPS_A_SECOND,
+            samples, rate, name, most = voices.say(line, line["text"], direction)
+            wav = OUT / f"line_{k:02d}_take_{take:02d}.wav"
+            to_take(spec, samples, rate, Path(f"raw_{k:02d}_{take:02d}.wav"), wav)
+            rows.append({"line": k, "take": take, "file": str(wav), "seed": drawn, "seconds": round(len(samples) / rate, 3),
+                         "ran_on": len(samples) / rate >= 0.98 * most / STEPS_A_SECOND,
                          "voice": None if design else line.get("voice", "ryan"), "design": design, "direction": direction,
                          "text": line["text"], "model": name})
     report({"op": "audio.speak", "takes": rows, "sample_rate": 48000, "model_rate": rate, "language": language,
             "note": "a synthetic voice; nothing checks the words: read each take back with audio.transcribe. A take that "
                     "ran_on never ended by itself: take another seed"}, started)
+
+
+# -- direct: a direction performed word by word ---------------------------------------------------------------------
+
+def voice_direction() -> Any:
+    """``voice_direction.py`` beside this file, loaded by path (``-I`` keeps this folder off ``sys.path``)."""
+    import importlib.util  # noqa: PLC0415
+
+    found = importlib.util.spec_from_file_location("voice_direction", Path(__file__).with_name("voice_direction.py"))
+    module = importlib.util.module_from_spec(found)
+    sys.modules[found.name] = module
+    found.loader.exec_module(module)
+    return module
+
+
+def median_f0(samples: Any, rate: int) -> float | None:
+    """A word's median pitch in Hz over its voiced frames (librosa's YIN), None when too little of it is voiced."""
+    import librosa  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    if len(samples) < 2048:
+        return None
+    f0 = librosa.yin(np.asarray(samples, np.float32), fmin=60, fmax=500, sr=rate, frame_length=2048)
+    loud = librosa.feature.rms(y=np.asarray(samples, np.float32), frame_length=2048, hop_length=512)[0][: len(f0)]
+    voiced = f0[: len(loud)][(loud > 0.3 * float(loud.max())) & (f0[: len(loud)] < 490)] if loud.size else []
+    return float(np.median(voiced)) if len(voiced) >= 3 else None
+
+
+def direct(spec: Mapping[str, Any]) -> None:
+    """A direction (``studio.direction.v1``, or a timeline's voice clips) performed on Qwen3-TTS, phrase by phrase, each
+    word stretched, shifted and lifted to its plan, then heard back (``voice_direction.py``)."""
+    import numpy as np  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+
+    vd = voice_direction()
+    try:
+        _direct(spec, vd, np, torch)
+    except vd.DialogueFailure as failure:
+        fail(str(failure))
+
+
+def _direct(spec: Mapping[str, Any], vd: Any, np: Any, torch: Any) -> None:
+    p, started, tools, rate = spec["params"], time.time(), spec["tools"], vd.RATE
+    lines, fps = vd.read_direction(json.loads(Path(p["script"]).read_text("utf-8")))
+    if len(lines) + 3 > int(spec["room"]):
+        fail(f"{len(lines)} lines and their plan, report and metrics are more files than one call writes")
+    language, seed = str(p.get("language", "English")), int(p.get("seed", 0))
+    voices, join = Voices(spec, language), int(vd.JOIN_S * rate)
+    lead, tail = int(vd.LEAD_S * rate), int(vd.TAIL_S * rate)
+    planned_lines, report_lines, checks, quality, events = [], [], [], {}, []
+    for k, line in enumerate(lines, start=1):
+        plan, drawn = vd.word_plan(line), line["seed"] if line["seed"] is not None else seed + k - 1
+        groups = vd.phrases(plan)
+        phrase_of = [g for g, idx in enumerate(groups) for _ in idx]
+        pieces, raw_lengths, said = [], [], []
+        for g, idx in enumerate(groups):
+            rows = [plan[i] for i in idx]
+            words = [r["word"] for r in rows]
+            told = vd.instruction(line, rows)
+            torch.manual_seed(drawn + g)
+            samples, model_rate, name, most = voices.say(line, " ".join(words), told)
+            phrase = Path(f"phrase_{k:02d}_{g:02d}.wav")
+            to_take(spec, samples, model_rate, Path(f"raw_{k:02d}_{g:02d}.wav"), phrase)
+            audio = vd.read_mono(tools, phrase)
+            span = vd.env_span(vd.envelope(audio))
+            if span is None:
+                fail(f"line {line['id']}'s phrase {g + 1} came out silent: take another seed")
+            starts, source = vd.word_bounds(vd.transcribe(tools, phrase), words, span)
+            ends = [*starts[1:], span[1]]
+            raw_lengths += [e - s for s, e in zip(starts, ends)]
+            pieces.append((audio, starts, ends))
+            said.append({"words": words, "instruction": told, "bounds_from": source, "model": name,
+                         "ran_on": len(samples) / model_rate >= 0.98 * most / STEPS_A_SECOND})
+        targets = vd.word_targets(plan, raw_lengths)
+        pauses = [r["pause_s"] for r in plan]
+        fixed = len(groups) * (vd.LEAD_S + vd.TAIL_S)
+        scale, _ = vd.slot_scale(sum(targets) + sum(pauses), (line["slot_s"] - fixed) if line["slot_s"] else None)
+        targets, pauses = [t * scale for t in targets], [x * scale for x in pauses]
+        onsets = vd.placed_onsets(targets, pauses, phrase_of)
+        out, shifts = [], []
+        for g, idx in enumerate(groups):
+            audio, starts, ends = pieces[g]
+            first = int(starts[0] * rate)
+            # The lead and one join before the first word: the first crossfade spends the join, so the word starts
+            # exactly LEAD_S into its phrase, as the plan says.
+            body = audio[max(0, first - lead - join): first].astype(np.float32)
+            body = np.pad(body, (lead + join - len(body), 0))
+            gain_of = lambda r: (r["energy_db"] or 0.0) + vd.EMPHASIS_DB * r["emphasis"]
+            for j, i in enumerate(idx):
+                r = plan[i]
+                a, b = int(starts[j] * rate), int(ends[j] * rate)
+                size = int(round(targets[i] * rate))
+                shift = (r["pitch_st"] or 0.0) + vd.EMPHASIS_ST * r["emphasis"]
+                shaped = vd.shape_word(audio[a: b + join], rate, size + join, shift, gain_of(r))
+                shifts.append({"i": i, "asked_st": round(shift, 3), "raw_hz": median_f0(audio[a:b], rate),
+                               "made_hz": median_f0(shaped[:size], rate)})
+                if join and len(body) >= join:   # a crossfade across the join, so no word starts with a click
+                    ramp = np.linspace(0, 1, join, dtype=np.float32)
+                    body[-join:] = body[-join:] * (1 - ramp) + shaped[:join] * ramp
+                    body = np.concatenate([body, shaped[join: size + join]])
+                else:
+                    body = np.concatenate([body, shaped[:size]])
+            last = plan[idx[-1]]
+            end = int(ends[-1] * rate)
+            after = audio[end + join: end + join + tail] * 10 ** (gain_of(last) / 20)
+            body = np.concatenate([body[: len(body) - join] if join else body, np.pad(after, (0, tail - len(after)))])
+            out.append(body)
+            out.append(np.zeros(int(round(pauses[idx[-1]] * rate)), np.float32))
+        voice = np.concatenate(out)
+        peak = float(np.max(np.abs(voice))) if voice.size else 0.0
+        if peak > 0.99:
+            voice *= 0.99 / peak
+        wav = OUT / f"line_{k:02d}.wav"
+        vd.write_wav(wav, voice)
+        length = round(len(voice) / rate, 4)
+        heard = vd.transcribe(tools, wav, "auto")
+        got, got_quality, facts = vd.line_checks(line["text"], heard, fps, planned=[o for o, _ in onsets],
+                                                 slot=(length, float(line["slot_s"])) if line["slot_s"] else None)
+        measured = [abs(12 * math.log2(s["made_hz"] / s["raw_hz"]) - s["asked_st"]) for s in shifts
+                    if s["raw_hz"] and s["made_hz"]]
+        worst = round(max(measured), 3) if measured else None
+        got.append(vd.rr.check("pitch_shift", "warning", "pass" if worst is not None and worst <= vd.SHIFT_WITHIN_ST else "fail",
+                               worst if worst is not None else vd.rr.NOT_MEASURED, vd.SHIFT_WITHIN_ST, tool="librosa.yin",
+                               reason=None if worst is not None else "no word was voiced enough to read its pitch"))
+        for check in got:
+            checks.append({**check, "id": f"{check['id']}:{line['id']}"})
+        quality.update({f"{key}:{line['id']}": value for key, value in got_quality.items()})
+        events.append(vd.rr.event(0, "line.checked", line["id"], {"wer": facts["wer"]["wer"],
+                                                                  "onset_p90_frames": (facts.get("onsets") or {}).get("p90_frames")}))
+        planned_lines.append({"id": line["id"], "speaker": line["speaker"], "file": str(wav), "length_s": length,
+                              "words": line["words"], "onsets_s": [o for o, _ in onsets], "ends_s": [e for _, e in onsets],
+                              "scale": round(scale, 4), "slot_s": line["slot_s"], "plan": plan})
+        report_lines.append({"id": line["id"], "file": str(wav), "seed": drawn, "seconds": length, "phrases": said,
+                             "heard": " ".join(h["word"] for h in heard), **facts, "pitch": shifts})
+    (OUT / "plan.json").write_text(json.dumps({"kind": "studio.direction_plan.v1", "fps": fps, "lines": planned_lines},
+                                              indent=1) + "\n")
+    vd.write_metrics("audio.direct", inputs={p["script"]: vd.sha256_file(p["script"])},
+                     thresholds={"max_wer": vd.MAX_WER, "max_onset_frames": vd.MAX_ONSET_FRAMES, "fps": fps,
+                                 "pitch_within_st": vd.SHIFT_WITHIN_ST, "slot_frames": 1},
+                     checks=checks, quality=quality, events=events)
+    report({"op": "audio.direct", "lines": report_lines, "controls": vd.CONTROLS, "sample_rate": rate,
+            "language": language, "note": "a synthetic voice to a direction; read the checks in out/metrics.json"}, started)
 
 
 # -- lip sync --------------------------------------------------------------------------------------------------------
@@ -794,9 +962,432 @@ def upscale(spec: Mapping[str, Any]) -> None:
             "note": "detail is invented by the model: do not use it as evidence of what a camera saw"}, started)
 
 
+# -- face from audio -----------------------------------------------------------------------------------------------------
+# NVIDIA Audio2Face-3D v3.0 turns a line into face geometry; the steps around the network follow the MIT-licensed
+# Audio2Face-3D SDK at commit 1ca0f02535ed774f5dbcd724a31cd486368dc783. Paths in the comments are relative to its
+# audio2face-sdk/source/audio2face-core/, or to audio2x-common/source/audio2x/ where they say audio2x/.
+
+#: The weights' folder under the models folder, and what a call's record names: the model at its pinned revision.
+A2F = "audio2face-3d-v3.0"
+A2F_MODEL = {"repo": "nvidia/Audio2Face-3D-v3.0", "revision": "b74132732fd9a9d29b237bec193ded64c9745e91",
+             "licence": "NVIDIA Open Model License", "sdk": "NVIDIA/Audio2Face-3D-SDK@1ca0f02535ed774f5dbcd724a31cd486368dc783"}
+A2F_IDENTITIES = ("Claire", "James", "Mark")
+A2F_EMOTIONS = ("amazement", "anger", "cheekiness", "disgust", "fear", "grief", "joy", "outofbreath", "pain", "sadness")
+#: Apple's 52 ARKit face blendshapes, in the order each identity's skin blendshape data names them.
+ARKIT52 = (
+    "eyeBlinkLeft", "eyeLookDownLeft", "eyeLookInLeft", "eyeLookOutLeft", "eyeLookUpLeft", "eyeSquintLeft", "eyeWideLeft",
+    "eyeBlinkRight", "eyeLookDownRight", "eyeLookInRight", "eyeLookOutRight", "eyeLookUpRight", "eyeSquintRight",
+    "eyeWideRight", "jawForward", "jawLeft", "jawRight", "jawOpen", "mouthClose", "mouthFunnel", "mouthPucker",
+    "mouthLeft", "mouthRight", "mouthSmileLeft", "mouthSmileRight", "mouthFrownLeft", "mouthFrownRight",
+    "mouthDimpleLeft", "mouthDimpleRight", "mouthStretchLeft", "mouthStretchRight", "mouthRollLower", "mouthRollUpper",
+    "mouthShrugLower", "mouthShrugUpper", "mouthPressLeft", "mouthPressRight", "mouthLowerDownLeft",
+    "mouthLowerDownRight", "mouthUpperUpLeft", "mouthUpperUpRight", "browDownLeft", "browDownRight", "browInnerUp",
+    "browOuterUpLeft", "browOuterUpRight", "cheekPuff", "cheekSquintLeft", "cheekSquintRight", "noseSneerLeft",
+    "noseSneerRight", "tongueOut")
+#: The longest line a call animates (a minute of speech is about 7 s of work on 16 vCPU), and the most emotion keys.
+MOST_FACE_S, MOST_EMOTION_KEYS = 120.0, 20_000
+
+
+class FaceNet:
+    """The network's constants (``network_info.json``) and the SDK's integer frame arithmetic."""
+
+    def __init__(self, info: Mapping[str, Any]) -> None:
+        p, a = info["params"], info["audio_params"]
+        self.buf, self.padl, self.sr = int(a["buffer_len"]), int(a["padding_left"]), int(a["samplerate"])
+        self.L, self.R, self.C = (int(p["num_frames_left_truncate"]), int(p["num_frames_right_truncate"]),
+                                  int(p["num_frames_center"]))
+        self.F = self.L + self.R + self.C                    # 60 frames an inference
+        self.sizes = (int(p["skin_size"]), int(p["tongue_size"]), int(p["jaw_size"]), int(p["eyes_size"]))
+        self.dim = sum(self.sizes)                           # model_shared.cpp:51-57: skin, tongue, jaw, eyes
+        self.steps, self.gru = int(p["num_diffusion_steps"]), (int(p["num_gru_layers"]), int(p["gru_latent_dim"]))
+        self.identities, self.emotions = tuple(p["identities"]), tuple(p["emotions"])
+        self.default_emotion = [float(v) for v in p["default_emotion"]]
+        self.target_offset = (self.buf * self.L) // self.F    # executor_diffusion_core.cpp:220-221
+        self.fps = self.F * self.sr / self.buf                # executor_diffusion_core.cpp:238-240: 60
+
+    def window_start(self, k: int) -> int:
+        """The first sample of window ``k`` (audio2x/audio_accumulator.cpp:399-403): a stride of buf*C/F."""
+        return (k * self.buf * self.C) // self.F - self.padl
+
+    def frame_target(self, f: int) -> int:
+        """The sample centre frame ``f`` stands for (audio2x/audio_accumulator.cpp:406-413)."""
+        return (f * self.buf * self.C) // (self.F * self.C) - self.padl + self.target_offset
+
+    def plan(self, samples: int) -> tuple[int, int, int]:
+        """(windows, first kept centre frame, last kept centre frame): frames before the line or past its end are
+        dropped (executor_diffusion.cpp:179-188)."""
+        first = last = None
+        f = 0
+        while (target := self.frame_target(f)) < samples:
+            if target >= 0:
+                first = f if first is None else first
+                last = f
+            f += 1
+        if first is None or last is None:
+            fail("the line is too short to animate one frame")
+        return last // self.C + 1, first, last
+
+
+def face_windows(net: FaceNet, samples: Any, strength: float) -> Any:
+    """Each window's 16 kHz samples, zero outside the line, times the input strength
+    (executor_diffusion_core.cpp:213-227)."""
+    import numpy as np  # noqa: PLC0415
+
+    count = net.plan(len(samples))[0]
+    windows = np.zeros((count, net.buf), np.float32)
+    for k in range(count):
+        s = net.window_start(k)
+        a, b = max(s, 0), min(s + net.buf, len(samples))
+        if b > a:
+            windows[k, a - s:b - s] = samples[a:b]
+    return windows * np.float32(strength)
+
+
+def emotion_keys(path: str) -> list[dict[str, float]]:
+    """The emotion curve: ``{"keys": [{"t": seconds, "<emotion>": 0 to 1, ...}]}``, keys in time order, an emotion a key
+    leaves out at 0."""
+    try:
+        doc = json.loads(Path(path).read_text("utf-8"))
+    except (OSError, ValueError) as error:
+        fail(f"the emotion curve is not JSON: {str(error)[:120]}")
+    keys = doc.get("keys") if isinstance(doc, dict) else None
+    if not isinstance(keys, list) or not 1 <= len(keys) <= MOST_EMOTION_KEYS:
+        fail(f'the emotion curve is {{"keys": [...]}} with 1 to {MOST_EMOTION_KEYS} keys')
+    before = -math.inf
+    for n, key in enumerate(keys, start=1):
+        if not isinstance(key, dict) or set(key) - {"t", *A2F_EMOTIONS}:
+            fail(f"emotion key {n} holds t and any of {', '.join(A2F_EMOTIONS)}")
+        values = list(key.values())
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in values):
+            fail(f"emotion key {n} holds numbers only")
+        if "t" not in key or key["t"] < 0 or key["t"] <= before:
+            fail(f"emotion key {n} needs a time t in seconds, after the key before it")
+        if any(not 0 <= key[e] <= 1 for e in A2F_EMOTIONS if e in key):
+            fail(f"emotion key {n}'s emotions are from 0 to 1")
+        before = key["t"]
+    return keys
+
+
+def emotion_frames(net: FaceNet, keys: list[Mapping[str, float]] | None, windows: int) -> Any:
+    """The network's emotion input, (windows, C, emotions): each centre frame reads the curve at the sample it stands for
+    (executor_diffusion.cpp:93-101), linear between keys and held before the first and after the last
+    (audio2x/animated_tensor.cpp:313-345). No curve is the network's default emotion."""
+    import numpy as np  # noqa: PLC0415
+
+    frames = np.arange(windows * net.C)
+    if not keys:
+        return np.broadcast_to(np.asarray(net.default_emotion, np.float32), (windows, net.C, len(net.emotions))).copy()
+    seconds = np.asarray([net.frame_target(int(f)) for f in frames], np.float64) / net.sr
+    times = np.asarray([k["t"] for k in keys], np.float64)
+    curve = np.stack([np.interp(seconds, times, [float(k.get(e, 0.0)) for k in keys]) for e in net.emotions], axis=1)
+    return curve.astype(np.float32).reshape(windows, net.C, len(net.emotions))
+
+
+def face_skin(net: FaceNet, raw: Any, cfg: Mapping[str, float], data: Mapping[str, Any]) -> Any:
+    """Skin geometry, (frames, skin): the network's delta with the eyelid and lip offsets, a two-pole smoothing for the
+    upper and for the lower face, blended by a soft mask on the neutral face's height (parse_helper.cpp:1407-1408,
+    multitrack_animator.cpp:399-407, multitrack_animator_cuda.cu:60-112). The blink offset is 0."""
+    import numpy as np  # noqa: PLC0415
+
+    dt = 1.0 / net.fps
+    neutral = data["neutral_skin"].reshape(-1).astype(np.float32)
+    y = data["neutral_skin"][:, 1].astype(np.float64)
+    height = (y - y.min()) / (y.max() - y.min())
+    lower = np.repeat(1.0 / (1.0 + np.exp(-(cfg["face_mask_level"] - height) / cfg["face_mask_softness"])), 3).astype(np.float32)
+    alpha = lambda s: 1.0 - 0.5 ** (dt / s) if s > 0 else -1.0  # noqa: E731
+    a_low, a_up = alpha(cfg["lower_face_smoothing"]), alpha(cfg["upper_face_smoothing"])
+    offset = (data["eye_close_pose_delta"].reshape(-1) * (-cfg["eyelid_open_offset"] + 0.0 * cfg["blink_strength"])
+              + data["lip_open_pose_delta"].reshape(-1) * cfg["lip_open_offset"])
+    skin = np.empty((len(raw), neutral.size), np.float32)
+    l1 = l2 = u1 = u2 = None
+    for i in range(len(raw)):
+        d = cfg["skin_strength"] * raw[i] + offset
+        if i and a_low > 0:
+            l1 = l1 + (d - l1) * a_low
+            l2 = l2 + (l1 - l2) * a_low
+        else:
+            l1 = l2 = d
+        if i and a_up > 0:
+            u1 = u1 + (d - u1) * a_up
+            u2 = u2 + (u1 - u2) * a_up
+        else:
+            u1 = u2 = d
+        skin[i] = neutral + u2 * cfg["upper_face_strength"] * (1 - lower) + l2 * cfg["lower_face_strength"] * lower
+    return skin
+
+
+def face_tongue(raw: Any, cfg: Mapping[str, float], neutral: Any) -> Any:
+    """Tongue geometry, (frames, tongue): neutral plus the delta times its strength, raised and pushed back by its
+    offsets (multitrack_animator_cuda.cu:231-262)."""
+    import numpy as np  # noqa: PLC0415
+
+    tongue = (neutral.reshape(-1)[None, :] + raw * cfg["tongue_strength"]).reshape(len(raw), -1, 3)
+    tongue[:, :, 1] += cfg["tongue_height_offset"]
+    tongue[:, :, 2] += cfg["tongue_depth_offset"]
+    return tongue.reshape(len(raw), -1).astype(np.float32)
+
+
+def jaw_transforms(raw: Any, cfg: Mapping[str, float], neutral: Any) -> Any:
+    """The lower jaw's rigid transform for each frame, (frames, 16), a 4x4 matrix in the SDK's column-major order
+    (translation in elements 12 to 14): the rotation and move that take the neutral jaw points nearest the frame's
+    (Kabsch, by SVD, without a reflection), as the SDK's CPU path does (animator.cpp:579-609, math_utils.cpp:29-73)."""
+    import numpy as np  # noqa: PLC0415
+
+    source = neutral.reshape(-1, 3).astype(np.float64)
+    shift = np.asarray([0.0, cfg["lower_teeth_height_offset"], cfg["lower_teeth_depth_offset"]])
+    out = np.zeros((len(raw), 16), np.float32)
+    for i, delta in enumerate(raw):
+        target = source + delta.reshape(-1, 3).astype(np.float64) * cfg["lower_teeth_strength"] + shift
+        h = (source - source.mean(0)).T @ (target - target.mean(0))
+        u, _, vt = np.linalg.svd(h)
+        rotation = vt.T @ np.diag([1.0, 1.0, np.linalg.det(vt.T @ u.T)]) @ u.T
+        move = target.mean(0) - rotation @ source.mean(0)
+        out[i, :12] = np.concatenate([rotation[:, 0], [0], rotation[:, 1], [0], rotation[:, 2], [0]])
+        out[i, 12:] = [*move, 1.0]
+    return out
+
+
+def eye_rotations(raw: Any, cfg: Mapping[str, float], saccade: Any, dt: float) -> Any:
+    """Each eye's rotation for each frame, (frames, 2, 2), right then left, x then y: an offset, the network's rotation
+    times the eyeballs' strength and a saccade read from the identity's table at 30 rows a second from the seed's row
+    (multitrack_animator_cuda.cu:386-466)."""
+    import numpy as np  # noqa: PLC0415
+
+    rows = len(saccade)
+    offsets = np.asarray([[cfg["right_eye_rot_x_offset"], cfg["right_eye_rot_y_offset"]],
+                          [cfg["left_eye_rot_x_offset"], cfg["left_eye_rot_y_offset"]]], np.float32)
+    out = np.empty((len(raw), 2, 2), np.float32)
+    live = 0.0
+    for i, eyes in enumerate(raw):
+        row = int(math.fmod(math.fmod(cfg["eye_saccade_seed"] + live, rows) + rows, rows))
+        out[i] = offsets + eyes.reshape(2, 2) * cfg["eyeballs_strength"] + cfg["saccade_strength"] * saccade[row]
+        live = math.fmod(live + dt * 30.0, rows)
+    return out
+
+
+def _pose_pairs(ids: list[int], active: list[int]) -> list[tuple[int, int]]:
+    """blendshape_solver_base.cpp getPairs: the active poses grouped by id, groups of exactly two."""
+    groups: dict[int, list[int]] = {}
+    for j, i in enumerate(active):
+        groups.setdefault(ids[i], []).append(j)
+    return [(g[0], g[1]) for key, g in groups.items() if key >= 0 and len(g) == 2]
+
+
+class PoseSolver:
+    """Geometry to blendshape weights, one frame at a time as the SDK solves them: a bounded least squares in [0, 1]
+    with L1, L2, temporal and symmetry terms scaled by the face's size (blendshape_solver_base.cpp:620-651,
+    blendshape_solver.cpp:225-266, bvls.cpp), cancelling pairs solved again, then multipliers and offsets. Only the
+    frontal mask's vertices count (parse_helper.cpp:991-994). Float64 here; the SDK solves in float32."""
+
+    def __init__(self, data: Mapping[str, Any], params: Mapping[str, Any]) -> None:
+        import numpy as np  # noqa: PLC0415
+
+        names = [n.decode() if isinstance(n, bytes) else str(n) for n in data["poseNames"]]
+        if not names or names[0] != "neutral":
+            fail("the blendshape data does not start with its neutral pose")
+        self.poses = names[1:]
+        neutral = np.asarray(data["neutral"]).reshape(-1).astype(np.float64)
+        deltas = np.stack([np.asarray(data[n]).reshape(-1) for n in self.poses], axis=1).astype(np.float64)
+        rows = np.arange(len(neutral))
+        if "frontalMask" in data:
+            mask = np.asarray(data["frontalMask"]).astype(np.int64).reshape(-1)
+            rows = (3 * mask[:, None] + np.arange(3)[None]).reshape(-1)
+        self.rows = rows
+        self.active = [i for i, a in enumerate(params["bsSolveActivePoses"]) if a]
+        self.deltas, self.neutral = deltas[rows][:, self.active], neutral[rows]
+        self.cancel = _pose_pairs(list(params["bsSolveCancelPoses"]), self.active)
+        symmetric = _pose_pairs(list(params["bsSolveSymmetryPoses"]), self.active)
+        sym = np.zeros((len(symmetric), len(self.active)))
+        for r, (a, b) in enumerate(symmetric):
+            sym[r, a], sym[r, b] = 1.0, -1.0
+        points = neutral.reshape(-1, 3)
+        s = float((np.linalg.norm(points.max(0) - points.min(0)) / params["templateBBSize"]) ** 2)
+        n = len(self.active)
+        self.a = (self.deltas.T @ self.deltas + params["strengthL1regularization"] ** 2 * 0.25 * s * np.ones((n, n))
+                  + params["strengthL2regularization"] * 10 * s * np.eye(n)
+                  + params["strengthTemporalSmoothing"] * 100 * s * np.eye(n)
+                  + params["strengthSymmetry"] * 10 * s * sym.T @ sym)
+        self.temporal = params["strengthTemporalSmoothing"] * s
+        self.multipliers = np.asarray(params["bsWeightMultipliers"], np.float64)
+        self.offsets = np.asarray(params["bsWeightOffsets"], np.float64)
+
+    def solve(self, frames: Any) -> tuple[Any, Any]:
+        """(weights after multipliers and offsets, (frames, poses); the solved active weights before them)."""
+        import numpy as np  # noqa: PLC0415
+        from scipy.optimize import lsq_linear  # noqa: PLC0415
+
+        b_all = (np.asarray(frames)[:, self.rows].astype(np.float64) - self.neutral) @ self.deltas
+        low, high = np.zeros(len(self.active)), np.ones(len(self.active))
+        before = np.zeros(len(self.active))
+        solved = np.empty((len(b_all), len(self.active)))
+        for i, b in enumerate(b_all):
+            b = b + self.temporal * before
+            x = lsq_linear(self.a, b, bounds=(low, high), method="bvls", tol=1e-10).x
+            if self.cancel:
+                top = high.copy()
+                for a, c in self.cancel:
+                    top[c if x[a] >= x[c] else a] = 1e-10
+                x = lsq_linear(self.a, b, bounds=(low, top), method="bvls", tol=1e-10).x
+            solved[i] = before = x
+        weights = np.zeros((len(b_all), len(self.poses)))
+        weights[:, self.active] = solved
+        return weights * self.multipliers + self.offsets, solved
+
+
+def face_infer(model_path: str) -> tuple[Callable[[Mapping[str, Any]], tuple[Any, Any]], str]:
+    """The network on ONNX Runtime: the CUDA provider when this machine has an NVIDIA GPU, the CPU otherwise. On the GPU
+    the constant noise goes up once and stays (executor_diffusion_core.cpp:178-188)."""
+    import numpy as np  # noqa: PLC0415
+    import onnxruntime as ort  # noqa: PLC0415
+
+    options = ort.SessionOptions()
+    options.log_severity_level = 3
+    gpu = os.path.exists("/dev/nvidiactl") and "CUDAExecutionProvider" in ort.get_available_providers()
+    session = None
+    if gpu:
+        try:
+            ort.preload_dlls(cuda=True, cudnn=True, msvc=False)   # the CUDA and cuDNN wheels PyTorch's lock pins
+            session = ort.InferenceSession(model_path, sess_options=options,
+                                           providers=[("CUDAExecutionProvider", {"device_id": 0}), "CPUExecutionProvider"])
+        except Exception:  # noqa: BLE001 - a GPU the runtime cannot use leaves the CPU, which gives the same frames
+            session = None
+    if session is None or session.get_providers()[0] != "CUDAExecutionProvider":
+        session = ort.InferenceSession(model_path, sess_options=options, providers=["CPUExecutionProvider"])
+        return (lambda feeds: tuple(session.run(["prediction", "output_latents"], dict(feeds)))), "cpu"
+    held: dict[str, Any] = {}
+
+    def infer(feeds: Mapping[str, Any]) -> tuple[Any, Any]:
+        bound = session.io_binding()
+        for name, value in feeds.items():
+            if name == "noise":
+                if held.get("from") is not value:
+                    held.update({"from": value, "on": ort.OrtValue.ortvalue_from_numpy(np.ascontiguousarray(value), "cuda", 0)})
+                bound.bind_ortvalue_input(name, held["on"])
+            else:
+                bound.bind_cpu_input(name, np.ascontiguousarray(value))
+        bound.bind_output("prediction", "cpu")
+        bound.bind_output("output_latents", "cpu")
+        session.run_with_iobinding(bound)
+        prediction, latents = bound.copy_outputs_to_cpu()
+        return prediction, latents
+    return infer, "cuda"
+
+
+def face_frames(net: FaceNet, infer: Callable[[Mapping[str, Any]], tuple[Any, Any]], windows: Any, identity: str,
+                emotion: Any, seed: int) -> Any:
+    """The network's centre frames, (windows * C, dim): the windows in order, the GRU state carried from each to the
+    next from zeros (model_diffusion.cpp:317-320, executor_diffusion_core.cpp:149-151), one-hot identity, and one N(0, 1)
+    noise tensor drawn once from ``seed`` and used for every window (executor_diffusion.h:64). The SDK draws its noise
+    with cuRAND; this draws the same distribution with NumPy, so a seed here is not the SDK's seed."""
+    import numpy as np  # noqa: PLC0415
+
+    who = np.zeros((1, len(net.identities)), np.float32)
+    who[0, net.identities.index(identity)] = 1.0
+    noise = np.random.default_rng(seed).standard_normal((1, net.steps + 1, net.F, net.dim), dtype=np.float32)
+    latents = np.zeros((net.gru[0], 2, 1, net.gru[1]), np.float32)
+    out = np.empty((len(windows) * net.C, net.dim), np.float32)
+    for k, window in enumerate(windows):
+        prediction, latents = infer({"window": window[None], "identity": who, "emotion": emotion[k:k + 1],
+                                     "input_latents": latents, "noise": noise})
+        out[k * net.C:(k + 1) * net.C] = np.asarray(prediction).reshape(net.F, net.dim)[net.L:net.L + net.C]
+    return out
+
+
+def face_audio(tools: Mapping[str, str], path: str) -> Any:
+    """The line as 16 kHz mono float samples."""
+    import numpy as np  # noqa: PLC0415
+
+    done = subprocess.run([tools["ffmpeg"], "-nostdin", "-v", "error", *LOCAL, "-i", path, "-map", "0:a:0", "-ac", "1",
+                           "-ar", "16000", "-f", "f32le", "-"], capture_output=True)
+    if done.returncode:
+        fail(f"{path} has no readable sound: {done.stderr.decode(errors='replace').strip()[:200]}")
+    samples = np.frombuffer(done.stdout, np.float32)
+    if not len(samples):
+        fail(f"{path} has no sound")
+    if len(samples) > MOST_FACE_S * 16000:
+        fail(f"{path} is {len(samples) / 16000:.1f} s: a call animates at most {MOST_FACE_S:.0f} s; cut the line")
+    return samples
+
+
+def face_curves(net: FaceNet, raw: Any, identity: str, folder: Path) -> dict[str, Any]:
+    """Every curve of the kept frames ``raw`` (frames, dim) at the network's 60 a second: ARKit-52 skin weights, tongue
+    weights, the jaw's transform and the eyes' rotations, and the solve's measures."""
+    import numpy as np  # noqa: PLC0415
+
+    def load(name: str) -> Any:
+        return json.loads((folder / name).read_text())
+
+    cfg = load(f"model_config_{identity}.json")["config"]
+    with np.load(folder / f"model_data_{identity}.npz") as z:
+        data = {k: z[k] for k in z.files}
+    skin_n, tongue_n, jaw_n, _ = net.sizes
+    parts = np.cumsum([0, *net.sizes])
+    skin = face_skin(net, raw[:, :skin_n], cfg, data)
+    tongue = face_tongue(raw[:, parts[1]:parts[2]], cfg, data["neutral_tongue"])
+    curves: dict[str, Any] = {"jaw": jaw_transforms(raw[:, parts[2]:parts[3]], cfg, data["neutral_jaw"]),
+                              "eyes": eye_rotations(raw[:, parts[3]:parts[4]], cfg, data["saccade_rot_matrix"], 1.0 / net.fps)}
+    measures = {}
+    for part, frames in (("skin", skin), ("tongue", tongue)):
+        with np.load(folder / f"bs_{part}_{identity}.npz") as z:
+            solver = PoseSolver({k: z[k] for k in z.files}, load(f"bs_{part}_config_{identity}.json")["blendshape_params"])
+        if part == "skin" and tuple(solver.poses) != ARKIT52:
+            fail(f"{identity}'s skin blendshapes are not ARKit's 52 in order")
+        weights, solved = solver.solve(frames)
+        back = solver.neutral + solved @ solver.deltas.T
+        miss = np.linalg.norm((frames[:, solver.rows] - back).reshape(len(frames), -1, 3), axis=2)
+        curves[part] = (solver.poses, weights)
+        measures[part] = {"poses": len(solver.poses), "solved_poses": len(solver.active),
+                          "share_at_a_bound": round(float(((solved <= 1e-6) | (solved >= 1 - 1e-6)).mean()), 4),
+                          "fit_error_mean": round(float(miss.mean()), 5), "fit_error_p99": round(float(np.percentile(miss, 99)), 5)}
+    curves["measures"] = measures
+    return curves
+
+
+def from_audio(spec: Mapping[str, Any]) -> None:
+    p, started = spec["params"], time.time()
+    identity, seed, fps = str(p.get("identity", "Mark")), int(p.get("seed", 0)), int(p.get("fps", 60))
+    if identity not in A2F_IDENTITIES:
+        fail(f"identity is one of {', '.join(A2F_IDENTITIES)}")
+    keys = emotion_keys(p["emotion"]) if p.get("emotion") else None
+    folder = Path(model(spec, A2F))
+    net = FaceNet(json.loads((folder / "network_info.json").read_text()))
+    if net.identities != A2F_IDENTITIES or net.emotions != A2F_EMOTIONS:
+        fail("the image's Audio2Face-3D is not the pinned v3.0")
+    samples = face_audio(spec["tools"], p["audio"])
+    cfg = json.loads((folder / f"model_config_{identity}.json").read_text())["config"]
+    windows = face_windows(net, samples, cfg["input_strength"])
+    _, first, last = net.plan(len(samples))
+    infer, ran_on = face_infer(str(folder / "network.onnx"))
+    raw = face_frames(net, infer, windows, identity, emotion_frames(net, keys, len(windows)), seed)[first:last + 1]
+    curves = face_curves(net, raw, identity, folder)
+    step = round(net.fps) // fps
+
+    def channels(names: Iterable[str], weights: Any) -> dict[str, list[float]]:
+        return {n: [round(float(v), 4) for v in weights[::step, j]] for j, n in enumerate(names)}
+
+    eyes = curves["eyes"][::step]
+    record = {"model": A2F_MODEL, "seed": seed, "identity": identity, "fps": fps}
+    doc = {"schema": "render.face_curves.v1", **record, "frames": len(eyes), "seconds": round(len(samples) / 16000, 4),
+           "frame_time": "frame i is at i / fps seconds of the line",
+           "skin": channels(*curves["skin"]), "tongue": channels(*curves["tongue"]),
+           "jaw": [[round(float(v), 6) for v in m] for m in curves["jaw"][::step]],
+           "eyes": {"right": [[round(float(v), 4) for v in e[0]] for e in eyes],
+                    "left": [[round(float(v), 4) for v in e[1]] for e in eyes]}}
+    (OUT / "face.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+    import numpy as np  # noqa: PLC0415
+
+    jaw_open = np.asarray(doc["skin"]["jawOpen"])
+    report({"op": "face.from_audio", **record, "frames": len(eyes), "seconds": doc["seconds"], "windows": len(windows),
+            "emotion": {"keys": len(keys)} if keys else "the network's default: none",
+            "jaw_open": {"mean": round(float(jaw_open.mean()), 4), "max": round(float(jaw_open.max()), 4)},
+            "solve": curves["measures"],
+            "note": "skin, tongue, jaw and eyes as the Audio2Face-3D SDK solves them; the noise is drawn by NumPy from the "
+                    "seed, so the same seed repeats a call here but does not match the SDK's own"}, started, ran_on)
+
+
 VERBS: dict[str, Callable[[Mapping[str, Any]], None]] = {
-    "speak": speak, "lip_sync": lip_sync, "grade_match": grade_match, "relight": relight, "interpolate": interpolate,
-    "upscale": upscale}
+    "speak": speak, "direct": direct, "lip_sync": lip_sync, "grade_match": grade_match, "relight": relight, "interpolate": interpolate,
+    "upscale": upscale, "from_audio": from_audio}
 
 
 def main(argv: list[str]) -> int:

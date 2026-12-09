@@ -24,25 +24,40 @@ and why, and on a native install `render setup --json` reports the tools it foun
 
 ## Operations by area
 
-43 operations in thirteen areas, from FFmpeg and page capture to vision, 3D and scripts.
+96 operations in twenty-eight areas, from FFmpeg and page capture to vision, 3D and scripts.
 
 <details>
 <summary>Every operation by area, and what runs it in the open image and on a native install</summary>
 
 | Area | Operations | In the open Docker image | On a native install |
 | --- | --- | --- | --- |
-| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.frames`, `audio.process` | An LGPL FFmpeg; VP9 in WebM by default | Your FFmpeg; its build decides the encoders |
+| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.frames`, `audio.process`, `audio.measure` | An LGPL FFmpeg; VP9 in WebM by default; NumPy for `audio.measure` | Your FFmpeg; its build decides the encoders |
 | Media evidence | `media.evidence` | Not yet: needs FFmpeg's `blackframe` | With an FFmpeg that has it |
 | Transcription | `audio.transcribe` | whisper.cpp with `ggml-small` | Install whisper.cpp; setup fetches the model |
 | Pages and coded video | `web.capture`, `web.snapshot`, `web.pdf`, `glsl.render`, `lottie.render` | Chromium headless shell, HyperFrames, Three.js, lottie-web and more | Setup finds or fetches them |
 | Diagrams and documents | `mermaid.render`, `graphviz.render`, `typst.compile` | Mermaid, Graphviz, Typst and fonts | Setup fetches all but Graphviz |
 | Math animation | `manim.render` | Manim Community with TeX Live | Setup installs Manim |
-| Image and vector | `image.convert`, `image.cutout`, `svg.trace`, `svg.render` | libvips, Pillow, VTracer, resvg, librsvg | Some from your package manager |
+| Image and vector | `image.convert`, `image.sheet`, `image.edit`, `image.cutout`, `svg.trace`, `svg.render` | libvips, Pillow, VTracer, resvg, librsvg | Some from your package manager |
 | Vision | `image.remove_background`, `image.detect`, `image.segment`, `video.segment` | rembg, U²-Net, BiRefNet, Grounding DINO, SAM 2.1, on CPU | Docker is the packaged route |
-| Faces and voices | `video.face_replace`, `audio.voice_convert`, `audio.clean` | Yes, see [below](#faces-and-voices) | Setup fetches most parts |
+| Faces and voices | `video.face_replace`, `face.readback`, `audio.voice_convert`, `audio.clean` | Yes, see [below](#faces-and-voices) | Setup fetches most parts |
 | Matching and depth | `video.face_match`, `audio.speaker_match`, `video.depth`, `image.inpaint` | YuNet, SFace, ECAPA-TDNN, Video Depth Anything Small, LaMa | Refused `NOT_IN_IMAGE` without the models |
-| The ML set | `audio.speak`, `video.lip_sync`, `video.grade_match`, `video.relight`, `video.interpolate`, `video.upscale` | Not carried | Not available; see [the ML set](#the-ml-set) |
-| 3D | `blender.preview`, `blender.render` and Blender sessions | Installed on first use | Setup offers the upstream build |
+| Directed dialogue | `audio.line_check`, `audio.dialogue_time`, `audio.voice_consistency`, `audio.adr` | whisper.cpp, Silero VAD, ECAPA-TDNN and MediaPipe, from the next image bake; each writes a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them |
+| Measures | `measure.replay`, `measure.motion`, `measure.cuts`, `measure.layout`, `measure.visual`, `measure.trace` | Python's standard library, FFmpeg to decode and Pillow for text widths (NVIDIA FLIP, BSD-3, read only where the image carries it); each writes a scored `out/metrics.json` | Python and your FFmpeg |
+| Text likeness | `measure.text_match` | Not carried: the hosted image's ML set runs PE-Core S16-384 (Apache-2.0, 0.35 GB) through open_clip (MIT) on a GPU machine, from the next bake; a scored `out/metrics.json` with a typographic probe | Refused `NOT_IN_IMAGE` without open_clip and the weights |
+| Sound and music | `sound.cues`, `score.from_cuts`, `music.midi`, `music.render`, `sound.patch`, `sound.resample`, `sound.measure`, `sound.design`, `foley.events`, `mix.build`, `sound.spatial` | NumPy and SciPy for cues, MIDI, designed sounds, foley, the mix and the measures, which synthesise their own sounds and rooms; rendering waits for sfizz, Pure Data and the open instruments in a later image | `music.render` with FluidSynth and a soundfont you install; the rest need only Python with NumPy |
+| The ML set | `audio.speak`, `audio.direct`, `video.lip_sync`, `video.grade_match`, `video.relight`, `video.interpolate`, `video.upscale`, `face.from_audio` | Not carried | Not available; see [the ML set](#the-ml-set) |
+| 3D | `blender.preview`, `blender.render`, `blender.check` and Blender sessions (each session call reports its scene's facts) | Installed on first use | Setup offers the upstream build |
+| Materials | `material.synth` | NumPy and Pillow with Physically Based's measured table (CC0), from the next image bake; a scored `out/metrics.json` (seamless, physical range) and a Blender helper | Python with NumPy and Pillow |
+| CAD parts | `cad.build`, `model.preview` | build123d on OCCT and F3D, from the next image bake (amd64 images only); `cad.build` writes a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.cad` fetches them on macOS, Windows and Linux x86_64 with OpenSSL 3.2 or later (not Ubuntu 24.04, whose OpenSSL is 3.0) |
+| Chemistry on the CPU | `chem.run`, `chem.measure` | RDKit (MMFF94, UFF), tblite GFN2-xTB (amd64), ASE dynamics, PySCF, Cantera and pymatgen in a script, from the next image bake; `chem.measure` grades with PoseBusters, spyrmsd and pymatgen into a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.chem` fetches them on a native host |
+| 3D people | `human.build` | MPFB2 and the MakeHuman CC0 assets, from the next image bake | Refused `NOT_IN_IMAGE` without them |
+| Previs and boards | `previs.render`, `matte.render`, `board.from_previs` | Blender for the first two (clay and lit Cycles; EEVEE where the machine can start it), Pillow for the board; each writes a scored `out/metrics.json` | Blender from setup; Pillow |
+| Story and interactive | `story.compile`, `interactive.play` | inkjs in Node for ink; the image's Chrome through puppeteer-core for web builds and pages (DOM steps, DOM assertions, reference screenshots); Godot 4.7 where the image carries the second tool wave; each writes a scored `out/metrics.json` | `story.compile` needs only Python (Node and inkjs add the ink check); `interactive.play` needs Node with inkjs, Godot or Chrome |
+| 3D motion | `motion.retarget`, `motion.match` | Blender and NumPy; the open motion library (CC0 and CMU mocap) from the next image bake | `motion.retarget` from a file you give it needs only Blender; `motion.match` is refused `NOT_IN_IMAGE` without the library |
+| Motion capture and 2D puppets | `video.pose_track`, `puppet.render` | MediaPipe's Pose and Face Landmarkers (Apache-2.0, CPU) and NumPy; Pillow and FFmpeg draw the puppet | `video.pose_track` needs the image's pose models; `puppet.render` needs Pillow, NumPy and FFmpeg |
+| Physics | `physics.run`, `physics.measure`, `physics.batch` | MuJoCo C once the image carries it; `physics.batch` (MuJoCo Warp on a GPU) on the hosted service only | Refused `NOT_IN_IMAGE` without MuJoCo |
+| Molecules and fluids | `chem.batch`, `particles.batch` | On the hosted service's GPU machines only: OpenMM or MACE-MPA-0, Newton's MPM or Warp's SPH | Refused `NOT_IN_IMAGE` |
+| Cloth, hair, crowds and fitting | `hair.batch`, `crowd.run`, `physics.fit`, `measure.trajectory` | `hair.batch` (Warp strands on a GPU) on the hosted service only; the crowd (NumPy) and the fit and its measure (MuJoCo C) on CPU once the image carries their runners. Cloth is `physics.run` or `physics.batch` on a flex model | Refused `NOT_IN_IMAGE` |
 | Scripts | `sandbox.run` with Python, Node.js or Bash | Plus the [supporting tools](#supporting-tools-for-your-scripts) | Python 3.12+; Git Bash on Windows |
 
 </details>
@@ -74,7 +89,7 @@ visible part, brought back head and coat.
 
 ## The ML set
 
-Six operations need learned models and a GPU build of PyTorch. The hosted Render Box carries them. The open image does
+Seven operations need learned models and a GPU build of PyTorch or ONNX Runtime. The hosted Render Box carries them. The open image does
 not, so there `ops_list` shows each one unavailable, with the reason.
 
 | You want | Operation | Model | Measured, 1 December 2026 |
@@ -85,6 +100,7 @@ not, so there `ops_list` shows each one unavailable, with the reason.
 | One light added to a shot | `video.relight` | Depth Anything V2 Small | 48 frames of 720p in 43 s on CPU |
 | A higher frame rate | `video.interpolate` | FILM | 47 new 720p frames in 38 s on an L4 |
 | More pixels | `video.upscale` | SeedVR2 3B, L4 only | 30 frames of 360p to 1080p in 208 s on an L4 |
+| A 3D face that speaks a line, as ARKit curves | `face.from_audio` | NVIDIA Audio2Face-3D v3.0 | The same steps on a G4, 8 December 2026: a 10 s line's network in 0.19 s on the GPU, 2.4 to 4 s on 48 CPU threads, and its solve in 1 s |
 
 <img src="media/ml-interpolate.webp" width="880" alt="The duck's head in two frames of Rain and in the frame made between them, its eye circled in each">
 
@@ -100,6 +116,36 @@ machine). It invents detail. Never use it as evidence of what a camera saw.
 
 A line spoken by `audio.speak` in a preset voice (65 s on the L4 machine), read back by `audio.transcribe` word for
 word, each word at its time (6 s on 16 vCPU).
+
+`face.from_audio` turns a line into the 52 ARKit blendshape curves (`jawOpen`, `mouthClose`, `eyeBlinkLeft` and the
+rest), 16 tongue curves, the lower jaw's transform and each eye's rotation, at 60 or 30 frames a second, in
+`out/face.json`. Pick one of the model's three speaking styles (`Claire`, `James`, `Mark`) and, if you want a mood, send
+an emotion curve over its ten emotions as `.json` keys. The same line, style, curve and `seed` give the same curves.
+The weights are under the NVIDIA Open Model License; the emotion model that would guess the mood from the voice is not
+carried, so you write the mood. Key the curves onto shape keys of the same names (`render-studio-animation`).
+
+`human.build` makes an open human figure in Blender with MPFB2 (GPL-3.0-or-later) from the MakeHuman CC0 assets: a
+small cast `.json` names the body's proportions, skin, hair, clothes and skeleton, and the figure always carries the 52
+ARKit shape keys under `face.from_audio`'s names. It writes a `.blend`, a GLB and a report of its height, joints and
+face keys. `face.readback` reads a rendered face back with MediaPipe's Face Landmarker and reports how many frames the
+mouth lags the sound. Both wait for the image that carries their parts, and neither is measured yet.
+
+`motion.retarget` puts motion on a figure: a `.bvh`, `.fbx` or `.glb` (mocap or any animated skeleton), or the strips
+`motion.match` chose. Bones are matched by name, and each figure bone turns as its source bone turns from rest, so the
+two rest poses need not agree. The cleanup passes (a low-pass for jitter, root drift, grounding, foot locking by
+two-bone leg IK, joint clamps) are each scored with `measure.motion`'s jerk, skate and penetration before and after.
+`motion.match` walks a path of points and intents through the image's motion library: 236 clips from Quaternius's
+Universal Animation Libraries (CC0-1.0) and 149 CMU motion-capture takes, retargeted once onto one skeleton (about 14
+MB). Sets under non-commercial terms, such as AMASS, and Mixamo's animations are not in it. Neither op has been run on
+a live engine yet.
+
+`video.pose_track` is markerless capture from a filmed person: MediaPipe's Pose and Face Landmarkers (Apache-2.0, on
+CPU) read each frame, and the body becomes a BVH clip with CMU bone names that `motion.retarget` puts on any figure,
+twist included; the face becomes the 52 ARKit curves in `face.from_audio`'s `face.json` schema. Models that need
+SMPL, SMPL-X or InsightFace are non-commercial and are not used. Fingers are not tracked. `puppet.render` draws a 2D
+cut-out puppet (picture layers with pivots) from the same files: keyed curves, a motion file or BVH seen from the front
+or side, and a face file that swaps the mouth, so a drawn film reuses the voice, face and motion steps. Both write a
+`render.motion.v1` file for `measure.motion`; neither has been run on a live engine yet.
 
 `audio.speak` makes synthetic voices only, from nine presets or a voice you describe. It copies no one. Send
 `takes: 3` to hear each line three ways, pick by ear, and read the pick back with `audio.transcribe`.
@@ -128,7 +174,7 @@ objects took 83 s on an L4.
   one in between. Check skin either way.
 - `video.relight` makes no cast shadows. `out/light.mp4` and `out/depth.mp4` let you composite it yourself.
 
-The set installs with `render/images/render_ml.sh render/images/ml`: about 21 GB of weights at pinned hashes, and a GPU
+The set installs with `render/images/render_ml.sh render/images/ml`: about 22 GB of weights at pinned hashes, and a GPU
 build of PyTorch whose CUDA runtime and cuDNN come under NVIDIA's own licences. That is why the open image does not
 carry it, and the script does not work on the open image yet.
 

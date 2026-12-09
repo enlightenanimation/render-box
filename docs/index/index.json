@@ -257,6 +257,7 @@
   {
    "path": "docs/release-notes.md",
    "sections": [
+    "Worlds that branch, and 47 new operations, 8 December 2026",
     "Since the first public day, 5 December 2026",
     "How fast the hosted machines are, 4 December 2026",
     "The Blender files move to their own repository, 4 December 2026",
@@ -315,6 +316,12 @@
    ],
    "summary": "You make a 12-second film of a woman on a rooftop telling the camera, in three sentences, why she blocks a scene in grey boxes before she films it.",
    "title": "A person talking to the camera"
+  },
+  {
+   "path": "docs/tool-state.md",
+   "sections": [],
+   "summary": "Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are derived from it, only read it, or are plain files.",
+   "title": "What each tool does to state"
   }
  ],
  "examples": [
@@ -325,14 +332,18 @@
     "examples/the-iris/build.py",
     "examples/the-iris/expected.json",
     "examples/the-iris/world/assets.json",
+    "examples/the-iris/world/film.py",
     "examples/the-iris/world/mix.py",
     "examples/the-iris/world/params.json",
     "examples/the-iris/world/samples.json",
+    "examples/the-iris/world/shots.py",
     "examples/the-iris/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "the-iris",
-   "ops": [],
+   "ops": [
+    "blender.render"
+   ],
    "path": "examples/the-iris/README.md",
    "stages": [],
    "summary": "A 26.7 s photoreal film: an old camera on a market stall wants somebody to look at it, and a lost balloon finally does; it teaches one mechanism driven by one number, the frame the iris closes.",
@@ -354,14 +365,17 @@
     "examples/one-day-of-tides/world/bake.sh",
     "examples/one-day-of-tides/world/data/PROVENANCE.md",
     "examples/one-day-of-tides/world/data/water_level.csv",
+    "examples/one-day-of-tides/world/film.py",
     "examples/one-day-of-tides/world/mix.py",
     "examples/one-day-of-tides/world/params.json",
     "examples/one-day-of-tides/world/samples.json",
+    "examples/one-day-of-tides/world/shots.py",
     "examples/one-day-of-tides/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "one-day-of-tides",
    "ops": [
+    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/one-day-of-tides/README.md",
@@ -381,14 +395,19 @@
     "examples/weather-in-a-jar/build.py",
     "examples/weather-in-a-jar/expected.json",
     "examples/weather-in-a-jar/world/assets.json",
+    "examples/weather-in-a-jar/world/film.py",
     "examples/weather-in-a-jar/world/mix.py",
+    "examples/weather-in-a-jar/world/mouse.py",
     "examples/weather-in-a-jar/world/params.json",
     "examples/weather-in-a-jar/world/samples.json",
+    "examples/weather-in-a-jar/world/shots.py",
     "examples/weather-in-a-jar/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "weather-in-a-jar",
-   "ops": [],
+   "ops": [
+    "blender.render"
+   ],
    "path": "examples/weather-in-a-jar/README.md",
    "stages": [],
    "summary": "A 25 s photoreal film: a mouse on a hot windowsill wants a drink, and the only water is a storm shut in a jar; it teaches one angle that decides where the rain falls, the way the glass cracks.",
@@ -408,14 +427,18 @@
     "examples/the-last-train/world/assets.json",
     "examples/the-last-train/world/bake.py",
     "examples/the-last-train/world/bake.sh",
+    "examples/the-last-train/world/film.py",
     "examples/the-last-train/world/mix.py",
+    "examples/the-last-train/world/mouse.py",
     "examples/the-last-train/world/params.json",
     "examples/the-last-train/world/samples.json",
+    "examples/the-last-train/world/shots.py",
     "examples/the-last-train/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "the-last-train",
    "ops": [
+    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/the-last-train/README.md",
@@ -436,14 +459,18 @@
     "examples/courtyard-portal/build.py",
     "examples/courtyard-portal/expected.json",
     "examples/courtyard-portal/world/assets.json",
+    "examples/courtyard-portal/world/film.py",
     "examples/courtyard-portal/world/mix.py",
     "examples/courtyard-portal/world/params.json",
     "examples/courtyard-portal/world/samples.json",
+    "examples/courtyard-portal/world/shots.py",
     "examples/courtyard-portal/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "courtyard-portal",
-   "ops": [],
+   "ops": [
+    "blender.render"
+   ],
    "path": "examples/courtyard-portal/README.md",
    "stages": [],
    "summary": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
@@ -463,14 +490,17 @@
     "examples/hover-rally/world/assets.json",
     "examples/hover-rally/world/bake.py",
     "examples/hover-rally/world/bake.sh",
+    "examples/hover-rally/world/film.py",
     "examples/hover-rally/world/mix.py",
     "examples/hover-rally/world/params.json",
     "examples/hover-rally/world/samples.json",
+    "examples/hover-rally/world/shots.py",
     "examples/hover-rally/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "hover-rally",
    "ops": [
+    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/hover-rally/README.md",
@@ -490,9 +520,12 @@
     "examples/smoke-and-silk/build.py",
     "examples/smoke-and-silk/expected.json",
     "examples/smoke-and-silk/world/assets.json",
+    "examples/smoke-and-silk/world/film.py",
     "examples/smoke-and-silk/world/mix.py",
+    "examples/smoke-and-silk/world/moth.py",
     "examples/smoke-and-silk/world/params.json",
     "examples/smoke-and-silk/world/samples.json",
+    "examples/smoke-and-silk/world/shots.py",
     "examples/smoke-and-silk/world/timeline.json"
    ],
    "kind": "tutorial",
@@ -520,10 +553,14 @@
     "examples/chain-reaction/build.py",
     "examples/chain-reaction/expected.json",
     "examples/chain-reaction/world/assets.json",
+    "examples/chain-reaction/world/bake.py",
     "examples/chain-reaction/world/bake.sh",
+    "examples/chain-reaction/world/film.py",
     "examples/chain-reaction/world/mix.py",
+    "examples/chain-reaction/world/mouse.py",
     "examples/chain-reaction/world/params.json",
     "examples/chain-reaction/world/samples.json",
+    "examples/chain-reaction/world/shots.py",
     "examples/chain-reaction/world/timeline.json"
    ],
    "kind": "tutorial",
@@ -541,7 +578,10 @@
    "tools": [
     "blender",
     "d3",
-    "python"
+    "ffmpeg",
+    "numpy",
+    "python",
+    "tone"
    ]
   },
   {
@@ -551,6 +591,7 @@
     "examples/rain/build.py",
     "examples/rain/expected.json",
     "examples/rain/world/assets.json",
+    "examples/rain/world/film.py",
     "examples/rain/world/mix.py",
     "examples/rain/world/params.json",
     "examples/rain/world/samples.json",
@@ -558,7 +599,9 @@
    ],
    "kind": "tutorial",
    "name": "rain",
-   "ops": [],
+   "ops": [
+    "blender.render"
+   ],
    "path": "examples/rain/README.md",
    "stages": [],
    "summary": "A 25 s photoreal film: a rubber duck wants rain, the storm carries it to a drain, and two yellow boots land first; it teaches one frame number that decides the ending, with the water and the splash made by code.",
@@ -566,6 +609,7 @@
    "title": "Rain",
    "tools": [
     "d3",
+    "ffmpeg",
     "numpy",
     "python",
     "tone"
@@ -580,14 +624,17 @@
     "examples/seed-world/world/assets.json",
     "examples/seed-world/world/bake.py",
     "examples/seed-world/world/bake.sh",
+    "examples/seed-world/world/film.py",
     "examples/seed-world/world/mix.py",
     "examples/seed-world/world/params.json",
     "examples/seed-world/world/samples.json",
+    "examples/seed-world/world/shots.py",
     "examples/seed-world/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "seed-world",
    "ops": [
+    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/seed-world/README.md",
@@ -610,14 +657,17 @@
     "examples/storm-front/world/assets.json",
     "examples/storm-front/world/bake.py",
     "examples/storm-front/world/bake.sh",
+    "examples/storm-front/world/film.py",
     "examples/storm-front/world/mix.py",
     "examples/storm-front/world/params.json",
     "examples/storm-front/world/samples.json",
+    "examples/storm-front/world/shots.py",
     "examples/storm-front/world/timeline.json"
    ],
    "kind": "tutorial",
    "name": "storm-front",
    "ops": [
+    "blender.render",
     "sandbox.run"
    ],
    "path": "examples/storm-front/README.md",
@@ -633,10 +683,77 @@
   },
   {
    "files": [
+    "examples/cinematic-short/CREDITS.md",
+    "examples/cinematic-short/README.md",
+    "examples/cinematic-short/plan.py",
+    "examples/cinematic-short/world/board/panels.json",
+    "examples/cinematic-short/world/cast/ada.cast.json",
+    "examples/cinematic-short/world/cast/ben.cast.json",
+    "examples/cinematic-short/world/face/ada.emotion.json",
+    "examples/cinematic-short/world/face/ben.emotion.json",
+    "examples/cinematic-short/world/face_derive.ada.json",
+    "examples/cinematic-short/world/face_derive.ben.json",
+    "examples/cinematic-short/world/face_layers.ada.json",
+    "examples/cinematic-short/world/face_layers.ben.json",
+    "examples/cinematic-short/world/motion/ada.path.json",
+    "examples/cinematic-short/world/motion/ben.path.json",
+    "examples/cinematic-short/world/music/regions/pad.region.json",
+    "examples/cinematic-short/world/music/tempo.json",
+    "examples/cinematic-short/world/owners.json",
+    "examples/cinematic-short/world/perf/ada/face/eyes.curves.jsonl",
+    "examples/cinematic-short/world/perf/ben/face/eyes.curves.jsonl",
+    "examples/cinematic-short/world/perf/short/timeline.json",
+    "examples/cinematic-short/world/plan.json",
+    "examples/cinematic-short/world/previs/scene.json",
+    "examples/cinematic-short/world/sound/bus.pd",
+    "examples/cinematic-short/world/sound/cues/bus.cue.json",
+    "examples/cinematic-short/world/sound/cues/pad.cue.json",
+    "examples/cinematic-short/world/sound/cues/rain.cue.json",
+    "examples/cinematic-short/world/sound/rain.pd",
+    "examples/cinematic-short/world/sound/short.mix.json",
+    "examples/cinematic-short/world/voice/direction.json",
+    "examples/cinematic-short/world/voice/turns.json",
+    "examples/cinematic-short/world/world.types.json"
+   ],
+   "kind": "helpers",
+   "name": "cinematic-short",
+   "ops": [
+    "audio.dialogue_time",
+    "audio.direct",
+    "board.from_previs",
+    "face.from_audio",
+    "ffmpeg.run",
+    "human.build",
+    "measure.visual",
+    "mix.build",
+    "motion.match",
+    "motion.retarget",
+    "music.midi",
+    "music.render",
+    "previs.render",
+    "sandbox.run",
+    "sound.cues",
+    "sound.measure",
+    "sound.patch"
+   ],
+   "path": "examples/cinematic-short/README.md",
+   "stages": [],
+   "summary": "A 10 s template, not yet a film: two people at a night bus shelter and two lines, planned as eight stages that a coordinator runs as a world group (figures, voice, faces, motion, previs, board, sound, mix); its plan.py checks the plan against the engine and prices it in machine time.",
+   "teaches": "A 10 s scene (16:9, 240 frames at 24 fps, 960x540) with two people and two lines.",
+   "title": "A Cinematic Short, as a Swarm",
+   "tools": [
+    "musescore-general-soundfont",
+    "python"
+   ]
+  },
+  {
+   "files": [
     "examples/common/README.md",
     "examples/common/__init__.py",
     "examples/common/client.py",
     "examples/common/film/finish.sh",
+    "examples/common/film/kit.py",
+    "examples/common/film/lib.py",
     "examples/common/film/sampler.py",
     "examples/common/film/sound.sh",
     "examples/common/scanfilm.py",
@@ -645,6 +762,7 @@
     "examples/common/tutorials/performance/encode_clay.sh",
     "examples/common/tutorials/performance/measure.py",
     "examples/common/tutorials/performance/measure.sh",
+    "examples/common/tutorials/performance/perform.bpy.py",
     "examples/common/tutorials/performance/prompt_driven.txt",
     "examples/common/tutorials/performance/prompt_full_body.txt",
     "examples/common/tutorials/performance/prompt_words.txt",
@@ -654,15 +772,18 @@
     "examples/common/tutorials/previs-to-footage/conform.py",
     "examples/common/tutorials/previs-to-footage/conform.sh",
     "examples/common/tutorials/previs-to-footage/encode.sh",
+    "examples/common/tutorials/previs-to-footage/look_a.bpy.py",
     "examples/common/tutorials/previs-to-footage/measure.py",
     "examples/common/tutorials/previs-to-footage/measure.sh",
     "examples/common/tutorials/previs-to-footage/previs.sh",
+    "examples/common/tutorials/previs-to-footage/previs_shot.bpy.py",
     "examples/common/tutorials/previs-to-footage/route_b.txt",
     "examples/common/tutorials/previs-to-footage/route_c_clay_ends.txt",
     "examples/common/tutorials/previs-to-footage/route_c_frame_1.txt",
     "examples/common/tutorials/previs-to-footage/route_c_frame_2.txt",
     "examples/common/tutorials/previs-to-footage/route_c_repainted.txt",
     "examples/common/tutorials/previs-to-footage/shot.json",
+    "examples/common/tutorials/roof-set/build_set.bpy.py",
     "examples/common/tutorials/roof-set/run.sh",
     "examples/common/tutorials/talking-to-camera/edit.json",
     "examples/common/tutorials/talking-to-camera/face_prompt.txt",
@@ -674,6 +795,7 @@
    "name": "common",
    "ops": [
     "audio.speak",
+    "blender.preview",
     "blender.render",
     "ffmpeg.run",
     "image.detect",
@@ -709,10 +831,19 @@
     "examples/the-last-train-nyc/finish/finish_all.sh",
     "examples/the-last-train-nyc/finish/post_video.py",
     "examples/the-last-train-nyc/world/assets.json",
+    "examples/the-last-train-nyc/world/cast.py",
+    "examples/the-last-train-nyc/world/dress.py",
+    "examples/the-last-train-nyc/world/film.py",
+    "examples/the-last-train-nyc/world/go.py",
     "examples/the-last-train-nyc/world/kit.json",
+    "examples/the-last-train-nyc/world/lib.py",
     "examples/the-last-train-nyc/world/mix.py",
+    "examples/the-last-train-nyc/world/mouse.py",
+    "examples/the-last-train-nyc/world/porter.py",
     "examples/the-last-train-nyc/world/samples.json",
-    "examples/the-last-train-nyc/world/timeline.json"
+    "examples/the-last-train-nyc/world/shots.py",
+    "examples/the-last-train-nyc/world/timeline.json",
+    "examples/the-last-train-nyc/world/train.py"
    ],
    "kind": "helpers",
    "name": "the-last-train-nyc",
@@ -736,6 +867,44 @@
   }
  ],
  "generator": "docs/index/build_index.py",
+ "graph": {
+  "counts": {
+   "by_edge": {
+    "alternative_to": 285,
+    "better_than": 3,
+    "cites": 9,
+    "duplicate_of": 2,
+    "implements": 90,
+    "part_of": 2144,
+    "requires": 1870,
+    "supersedes": 3,
+    "uses": 2068,
+    "verifies": 427
+   },
+   "by_type": {
+    "format": 103,
+    "licence": 35,
+    "method": 1723,
+    "model": 191,
+    "op": 96,
+    "paper": 159,
+    "project": 238,
+    "repo": 1317,
+    "skill": 54,
+    "tool": 233,
+    "verifier": 522
+   },
+   "edges": 6901,
+   "isolated": 423,
+   "nodes": 4671,
+   "shared_aliases": 588
+  },
+  "generator": "docs/index/build_graph.py",
+  "pages": "docs/graph/nodes/",
+  "path": "docs/graph/graph.json",
+  "sha256": "af4ea58c28660658a231f54bc9f888fc5e9dcc3301f629f9a24ad454f2729628",
+  "version": "cc62cd36e4f2e261"
+ },
  "kit": {
   "checks": [
    {
@@ -1760,8 +1929,26 @@
     "summary": "The audio sheet: a film's sound drawn as pictures and written as numbers, so a model that cannot hear can judge it."
    },
    {
+    "name": "face-derive",
+    "named_by": [
+     "render-box-speech",
+     "render-studio-animation"
+    ],
+    "path": "studio/face_derive.py",
+    "summary": "A derived face layer: ``face.from_audio``'s curves or Rhubarb's mouth cues as keys at the shot's frame rate."
+   },
+   {
+    "name": "face-layers",
+    "named_by": [
+     "render-box-speech"
+    ],
+    "path": "studio/face_layers.py",
+    "summary": "A character's face as layers of ARKit-52 curves, composited into one per-frame track and checked without a render."
+   },
+   {
     "name": "lipsync",
     "named_by": [
+     "render-box-cinematic-short",
      "render-box-speech",
      "render-studio",
      "render-studio-animation",
@@ -1819,6 +2006,7 @@
     "name": "picture",
     "named_by": [
      "render-box-glsl",
+     "render-box-image-convert-vector",
      "render-box-lottie-thorvg",
      "render-box-manim",
      "render-box-procedural",
@@ -1920,6 +2108,69 @@
   },
   {
    "examples": [],
+   "needs": "CPU, GPU",
+   "note": "face.from_audio, NVIDIA Audio2Face-3D v3.0, hosted service only: 52 ARKit skin curves, tongue, jaw and eyes at 60 fps. The same steps on a G4, 8 Dec 2026: a 10 s line's network in 0.19 s on the GPU and 2.4 to 4 s on CPU, its solve 1 s. Not yet run as an operation on a live engine; no film uses it yet.",
+   "ops": [],
+   "skill": "render-studio-animation",
+   "state": "not run yet",
+   "want": "animate a 3D face from a line (ARKit curves)"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "human.build: MPFB2 and the MakeHuman CC0 assets in Blender, from a small cast file; a .blend, a GLB and its facts. Waits for the image that carries MPFB2; not yet run.",
+   "ops": [],
+   "skill": "render-box-speech",
+   "state": "not run yet",
+   "want": "build an open 3D person with an ARKit face"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "motion.retarget: a BVH, FBX or glTF source, or motion.match's strips, onto a human.build figure in Blender, with foot locking, jitter, drift and joint-limit cleanup each scored before and after. Not yet run on a live engine.",
+   "ops": [],
+   "skill": "render-studio-animation",
+   "state": "not run yet",
+   "want": "put mocap or a library walk on a 3D figure"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "motion.match: clips from the open motion library (CC0 and CMU mocap) picked by intent and speed, joined along the path, with how far it ends from each point. Waits for the image that carries the library; not yet run.",
+   "ops": [],
+   "skill": "render-studio-animation",
+   "state": "not run yet",
+   "want": "walk a figure along a path from words"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine.",
+   "ops": [],
+   "skill": "render-studio-animation",
+   "state": "not run yet",
+   "want": "capture a filmed person's body and face motion"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine.",
+   "ops": [],
+   "skill": "render-studio-animation",
+   "state": "not run yet",
+   "want": "animate a 2D cut-out puppet from curves, mocap or a voice"
+  },
+  {
+   "examples": [],
+   "needs": "CPU",
+   "note": "face.readback: MediaPipe's Face Landmarker reads the render back and reports the mouth's lag behind the sound. Not yet run on a live engine.",
+   "ops": [],
+   "skill": "render-box-speech",
+   "state": "not run yet",
+   "want": "check a rendered face moves with its line"
+  },
+  {
+   "examples": [],
    "needs": "GPU",
    "note": "Hosted service, 1 Dec 2026: 81 frames of 720p in 65 s; before the encode nothing outside the lower face changed, and the mouth followed the line at 0.62 (-0.03 before), one frame early, on an invented face that was lit and front on. On a dark face in three-quarter view a spoken line gave 0.73 at no lag, where its own mouth already scored 0.79 three frames early, and its teeth were soft. A whispered line gave 0.26 on the lit face and 0.32 on the dark one: the whisper measured low, not the face. Not judged by a person yet.",
    "ops": [
@@ -1939,6 +2190,15 @@
    "skill": "render-studio-voice",
    "state": "has run",
    "want": "perform a line to a direction (voice acting)"
+  },
+  {
+   "examples": [],
+   "needs": "CPU, GPU",
+   "note": "audio.direct speaks each phrase, then stretches, shifts and lifts each word to its direction; only pauses, pace and the spoken direction are real controls, and pitch, energy and stress are applied afterwards. audio.line_check, audio.dialogue_time, audio.voice_consistency and audio.adr read the result back (word error rate, word timing, turn gaps, same voice, a replaced line's fit). Waits for the image that carries them; not yet run.",
+   "ops": [],
+   "skill": "render-studio-voice",
+   "state": "not run yet",
+   "want": "direct a line word by word and check it back"
   },
   {
    "examples": [],
@@ -2112,6 +2372,7 @@
  ],
  "ops": [
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -2123,21 +2384,25 @@
    ],
    "skills": [
     "render-box-3d-assets",
+    "render-box-chemistry",
     "render-box-game-engines-physics",
     "render-box-lottie-thorvg",
     "render-box-pages",
     "render-box-threejs",
     "render-box-timefunc",
+    "render-box-vision-measure",
     "render-box-web-motion-libraries",
     "render-studio",
     "render-studio-animation",
     "render-studio-brief",
     "render-studio-shots"
    ],
+   "state": "world_derived",
    "summary": "Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as...",
    "version": 3
   },
   {
+   "carried": true,
    "examples": [],
    "family": "web.snapshot",
    "name": "web.snapshot",
@@ -2151,10 +2416,12 @@
     "render-box-timefunc",
     "render-box-web-motion-libraries"
    ],
+   "state": "world_derived",
    "summary": "One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image with the same page and vendor/ libraries as web.capture.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "web.pdf",
    "name": "web.pdf",
@@ -2164,10 +2431,12 @@
    "skills": [
     "render-box-pages"
    ],
+   "state": "world_derived",
    "summary": "Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to out/page.pdf with the image's Chrome, with the report print settings: no header or footer, 15 s of virtual time for scripts and fonts to settle; page size and...",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "glsl.render",
    "name": "glsl.render",
@@ -2183,10 +2452,12 @@
     "render-box-glsl",
     "render-box-procedural"
    ],
+   "state": "world_derived",
    "summary": "A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution).",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "lottie.render",
    "name": "lottie.render",
@@ -2200,10 +2471,12 @@
    "skills": [
     "render-box-lottie-thorvg"
    ],
+   "state": "world_derived",
    "summary": "A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to out/lottie.mp4 at the file's own size, frame rate and length unless set; still_frame writes out/frame.png instead.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "manim.render",
    "name": "manim.render",
@@ -2213,15 +2486,19 @@
     "quality",
     "scene",
     "script",
+    "trace",
     "transparent"
    ],
    "skills": [
-    "render-box-manim"
+    "render-box-manim",
+    "render-box-vision-measure"
    ],
+   "state": "world_derived",
    "summary": "Manim Community: renders one Scene class of a Python script to out/<scene>.<format>. Quality l 480p15, m 720p30, h 1080p60 (default), p 1440p60, k 2160p60.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "mermaid.render",
    "name": "mermaid.render",
@@ -2236,10 +2513,12 @@
    "skills": [
     "render-box-documents-diagrams"
    ],
+   "state": "world_derived",
    "summary": "A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "graphviz.render",
    "name": "graphviz.render",
@@ -2252,10 +2531,12 @@
    "skills": [
     "render-box-documents-diagrams"
    ],
+   "state": "world_derived",
    "summary": "A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "typst.compile",
    "name": "typst.compile",
@@ -2268,10 +2549,12 @@
     "render-box-documents-diagrams",
     "render-box-read-text"
    ],
+   "state": "world_derived",
    "summary": "A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages).",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "one-day-of-tides",
     "the-last-train",
@@ -2280,6 +2563,7 @@
     "chain-reaction",
     "seed-world",
     "storm-front",
+    "cinematic-short",
     "common",
     "the-last-train-nyc"
    ],
@@ -2337,11 +2621,15 @@
     "render-studio-storyboard",
     "render-studio-voice"
    ],
+   "state": "world_source",
    "summary": "Runs your own script over the call's inputs: runtime python (numpy, Pillow, matplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is...",
    "version": 1
   },
   {
-   "examples": [],
+   "carried": true,
+   "examples": [
+    "common"
+   ],
    "family": "blender",
    "name": "blender.preview",
    "params": [
@@ -2362,13 +2650,24 @@
     "render-studio-previs",
     "render-studio-shots"
    ],
+   "state": "world_derived",
    "summary": "Blender Cycles (on a GPU where the machine has one: the hosted engine asks for an NVIDIA L4 and falls back to 16 vCPU), at most 16 samples, one out/frame_NNNN.png a frame: a scene from a .blend input, from a Python script run on...",
    "version": 2
   },
   {
+   "carried": true,
    "examples": [
+    "the-iris",
+    "one-day-of-tides",
+    "weather-in-a-jar",
+    "the-last-train",
+    "courtyard-portal",
+    "hover-rally",
     "smoke-and-silk",
     "chain-reaction",
+    "rain",
+    "seed-world",
+    "storm-front",
     "common",
     "the-last-train-nyc"
    ],
@@ -2384,23 +2683,29 @@
     "resolution_x",
     "resolution_y",
     "samples",
-    "script"
+    "script",
+    "trace"
    ],
    "skills": [
     "render-box-blender",
     "render-box-manim",
+    "render-box-materials",
     "render-box-procedural",
+    "render-box-vision-measure",
     "render-studio",
     "render-studio-lighting",
     "render-studio-look-dev",
     "render-studio-shot-cards",
     "render-studio-shots"
    ],
+   "state": "world_derived",
    "summary": "Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you...",
    "version": 3
   },
   {
+   "carried": true,
    "examples": [
+    "cinematic-short",
     "common"
    ],
    "family": "ffmpeg",
@@ -2412,11 +2717,13 @@
     "render-box",
     "render-box-audio",
     "render-box-blender",
+    "render-box-cinematic-short",
     "render-box-generators",
     "render-box-glsl",
     "render-box-join-subtitles-package",
     "render-box-lottie-thorvg",
     "render-box-manim",
+    "render-box-merge",
     "render-box-studio",
     "render-box-timefunc",
     "render-studio-edit",
@@ -2428,10 +2735,12 @@
     "render-studio-shots",
     "render-studio-voice"
    ],
+   "state": "files",
    "summary": "Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters and formats (no GPL encoder or filter); inputs are the call's, outputs go under out/. A drawtext that names no font file draws in DejaVu Sans Bold; for...",
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.transcode",
    "name": "media.transcode",
@@ -2461,10 +2770,12 @@
     "render-studio-grade-deliver",
     "render-studio-previs"
    ],
+   "state": "files",
    "summary": "Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, ProRes or GIF, each where the image has its encoder; AAC, Opus, MP3, FLAC, PCM, Vorbis; optional scale (width or height, aspect kept), fps, CRF, speed,...",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.frames",
    "name": "video.frames",
@@ -2491,10 +2802,12 @@
     "render-studio-grade-deliver",
     "render-studio-shots"
    ],
+   "state": "files",
    "summary": "Samples frames from a video: every_s seconds, count frames spread evenly, or one frame at each second in times, in the order given (at most 120), as out/frame_NNNN.<png|jpeg>, optionally scaled to width; sheet adds out/sheet.<format>, a...",
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.process",
    "name": "audio.process",
@@ -2516,10 +2829,12 @@
     "render-box-speech-recognition-detail",
     "render-studio-mix"
    ],
+   "state": "files",
    "summary": "Audio from any audio or video input: resample (SoX resampler), channels, trim (start, duration), EBU R128 loudness to a LUFS target, bit depth, format.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.probe",
    "name": "media.probe",
@@ -2538,10 +2853,12 @@
     "render-studio-script",
     "render-studio-shots"
    ],
+   "state": "reads",
    "summary": "ffprobe's JSON of each input named in files (format, streams, chapters: duration, codecs, sizes, frame rates, rotation) in out/probe.json, keyed by input name.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "smoke-and-silk",
     "chain-reaction",
@@ -2565,10 +2882,12 @@
     "render-studio-grade-deliver",
     "render-studio-shots"
    ],
-   "summary": "Verifies one produced file as a viewer would: ffprobe, a full decode of every video and audio stream, one decoded picture at the start, middle and end, the file's sha256 and size.",
+   "state": "reads",
+   "summary": "Probes the file and attempts a full decode of its first video and first audio streams, when present.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.join",
    "name": "media.join",
@@ -2583,10 +2902,12 @@
    "skills": [
     "render-box-join-subtitles-package"
    ],
+   "state": "files",
    "summary": "Joins 2 to 64 inputs in order into out/join.<container> (default mp4).",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.transcribe",
    "name": "audio.transcribe",
@@ -2605,10 +2926,12 @@
     "render-studio-shots",
     "render-studio-voice"
    ],
+   "state": "world_source",
    "summary": "Speech to text with whisper.cpp (the small multilingual model) from any audio or video input: out/transcript.json (language, text, and every word with its start, end and probability), and captions as out/transcript.srt, .vtt and .ass.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.evidence",
    "name": "media.evidence",
@@ -2624,10 +2947,12 @@
    "skills": [
     "render-box-audio"
    ],
+   "state": "reads",
    "summary": "Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and...",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.concat",
    "name": "media.concat",
@@ -2642,10 +2967,12 @@
     "render-studio-animatic",
     "render-studio-frames-are-film"
    ],
+   "state": "files",
    "summary": "Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, out_s} (seconds; out_s absent runs to the clip's end), scaled only down and padded with black to width x height (default 1080x1920, even), optional fps, its...",
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.convert",
    "name": "image.convert",
@@ -2661,10 +2988,12 @@
    "skills": [
     "render-box-image-convert-vector"
    ],
+   "state": "files",
    "summary": "Converts and resamples one image with libvips: format, a width and/or height box with fit contain (default, inside the box), cover (fills it, cropped to the most interesting part) or fill (stretched), quality, and blur_sigma, a Gaussian...",
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "svg.trace",
    "name": "svg.trace",
@@ -2683,10 +3012,12 @@
    "skills": [
     "render-box-image-convert-vector"
    ],
+   "state": "files",
    "summary": "Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "svg.render",
    "name": "svg.render",
@@ -2701,10 +3032,49 @@
     "render-box-documents-diagrams",
     "render-box-image-convert-vector"
    ],
+   "state": "world_derived",
    "summary": "Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg.",
    "version": 1
   },
   {
+   "carried": true,
+   "examples": [],
+   "family": "image.sheet",
+   "name": "image.sheet",
+   "params": [
+    "cell",
+    "columns",
+    "format",
+    "images",
+    "labels",
+    "mode"
+   ],
+   "skills": [
+    "render-box-image-convert-vector"
+   ],
+   "state": "reads",
+   "summary": "Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images, in that order) side by side as one sheet for an agent or a person to look at, to out/sheet.png (or .jpg) and out/sheet.json.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "image.edit",
+   "name": "image.edit",
+   "params": [
+    "format",
+    "image",
+    "ops",
+    "overlays",
+    "quality"
+   ],
+   "skills": [],
+   "state": "files",
+   "summary": "Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) to out/edited.<ext> and out/edit.json.",
+   "version": 1
+  },
+  {
+   "carried": true,
    "examples": [],
    "family": "image.cutout",
    "name": "image.cutout",
@@ -2717,10 +3087,12 @@
    "skills": [
     "render-box-cutout-inpaint"
    ],
+   "state": "files",
    "summary": "A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by a blur radius in pixels, to out/cutout.png.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.remove_background",
    "name": "image.remove_background",
@@ -2734,10 +3106,12 @@
     "render-studio-assets-matte",
     "render-studio-look-dev"
    ],
+   "state": "files",
    "summary": "Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net or U2-Net.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -2755,10 +3129,12 @@
     "render-studio-look-dev",
     "render-studio-storyboard"
    ],
+   "state": "reads",
    "summary": "Text-prompted object detection with Grounding DINO tiny: labels are short phrases (\"a red car\"); writes out/detections.json (boxes in pixels, scores, labels) and out/annotated.png.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.segment",
    "name": "image.segment",
@@ -2775,10 +3151,12 @@
     "render-box-detect-track-depth",
     "render-studio-assets-matte"
    ],
+   "state": "files",
    "summary": "Object segmentation and separation with SAM 2.1 small: prompt by labels (Grounding DINO finds the boxes) or by a prompts JSON input ({\"objects\": [{\"box\": [x1,y1,x2,y2]} or {\"points\": [[x,y]], \"point_labels\": [1]}]}, or a box and points...",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.segment",
    "name": "video.segment",
@@ -2797,10 +3175,12 @@
     "render-box-identity",
     "render-box-vision-measure"
    ],
+   "state": "files",
    "summary": "Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) by labels or a prompts JSON as image.segment (a label can bring back only the head of someone half hidden, where a box round all of them, or a point on each...",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -2833,10 +3213,12 @@
     "render-box",
     "render-box-identity"
    ],
+   "state": "files",
    "summary": "Replaces one person's face in one shot with an approved donor plate, on CPU.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.voice_convert",
    "name": "audio.voice_convert",
@@ -2851,10 +3233,12 @@
     "render-box-identity",
     "render-box-speech"
    ],
+   "state": "files",
    "summary": "Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's tone colour converter, on CPU.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.clean",
    "name": "audio.clean",
@@ -2876,10 +3260,28 @@
     "render-box-speech-recognition-detail",
     "render-studio-mix"
    ],
+   "state": "files",
    "summary": "Takes steady noise, hum and room tone out of a speech recording and gives back a take with the same length, sample rate and channel count, with the same number of samples, so it lines up with the original: out/cleaned.wav has the...",
    "version": 1
   },
   {
+   "carried": true,
+   "examples": [],
+   "family": "audio.measure",
+   "name": "audio.measure",
+   "params": [
+    "audio",
+    "bands",
+    "end_s",
+    "start_s"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time window [start_s, end_s] of any audio or video input (first audio stream) to out/audio_measure.json.",
+   "version": 1
+  },
+  {
+   "carried": true,
    "examples": [],
    "family": "video.face_match",
    "name": "video.face_match",
@@ -2893,10 +3295,259 @@
     "render-box-identity",
     "render-studio-shots"
    ],
+   "state": "reads",
    "summary": "Measures whether a clip or picture (subject) shows the face of a reference clip or picture: YuNet (MIT) and SFace (Apache-2.0), on CPU.",
    "version": 1
   },
   {
+   "carried": true,
+   "examples": [],
+   "family": "face.readback",
+   "name": "face.readback",
+   "params": [
+    "audio",
+    "max_frames",
+    "track",
+    "track_offset",
+    "video"
+   ],
+   "skills": [
+    "render-box-speech"
+   ],
+   "state": "reads",
+   "summary": "Reads a rendered face back, the cheap check that a 3D or drawn face moves with its line: MediaPipe's Face Landmarker (Apache-2.0), on CPU, one face.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "blender.check",
+   "name": "blender.check",
+   "params": [
+    "blend",
+    "frame"
+   ],
+   "skills": [
+    "render-box-blender"
+   ],
+   "state": "reads",
+   "summary": "Reads a .blend's facts without rendering it, in the image's Blender (worker/blender_facts.py), and judges them (worker/scene_facts.py).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "cad.build",
+   "name": "cad.build",
+   "params": [
+    "height",
+    "script",
+    "size",
+    "size_tolerance",
+    "solids",
+    "view",
+    "volume",
+    "volume_tolerance",
+    "width"
+   ],
+   "skills": [
+    "render-box-3d-assets"
+   ],
+   "state": "world_derived",
+   "summary": "A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "model.preview",
+   "name": "model.preview",
+   "params": [
+    "height",
+    "model",
+    "view",
+    "width"
+   ],
+   "skills": [
+    "render-box-3d-assets"
+   ],
+   "state": "reads",
+   "summary": "One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, the camera fitted to the whole model from view (iso by default, front, side or top; Z up), and out/preview.json (the view, size and backend).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "human.build",
+   "name": "human.build",
+   "params": [
+    "cast"
+   ],
+   "skills": [
+    "render-box-speech",
+    "render-studio-animation",
+    "render-studio-previs"
+   ],
+   "state": "world_derived",
+   "summary": "Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later) from the MakeHuman CC0 assets.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "previs.render",
+   "name": "previs.render",
+   "params": [
+    "frames",
+    "render",
+    "samples",
+    "scene",
+    "tier"
+   ],
+   "skills": [
+    "render-box-cinematic-short",
+    "render-studio-animation",
+    "render-studio-previs"
+   ],
+   "state": "world_derived",
+   "summary": "Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's docstring): set pieces (plane, box, cylinder, sphere, card), figures (human.build's .blend, keyed by marks and facing, with body curve layers {bone, ch, f,...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "matte.render",
+   "name": "matte.render",
+   "params": [
+    "render",
+    "samples",
+    "scene",
+    "tier"
+   ],
+   "skills": [
+    "render-studio-assets-matte"
+   ],
+   "state": "world_derived",
+   "summary": "A matte painting with people in it (render.matte.v1, worker/previs.py's docstring): one projection camera (location, look_at, focal_mm, sensor_mm), painted layers as cards filling its view at depth_m (each picture projected from that...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "board.from_previs",
+   "name": "board.from_previs",
+   "params": [
+    "frames",
+    "panels",
+    "previs",
+    "root",
+    "scene",
+    "thumb_px"
+   ],
+   "skills": [
+    "render-box-cinematic-short",
+    "render-studio-storyboard"
+   ],
+   "state": "world_derived",
+   "summary": "A storyboard from previs (worker/board.py's docstring): panels is a studio.panels.v1 file, panels in story order, each {id, camera_ref: {shot, frame}, duration_frames, action, dialogue: [{id, speaker, text, audio?, start?, end?}], cues:...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "motion.retarget",
+   "name": "motion.retarget",
+   "params": [
+    "animation",
+    "figure",
+    "fps",
+    "name",
+    "options",
+    "source",
+    "strips"
+   ],
+   "skills": [
+    "render-box-cinematic-short",
+    "render-studio-animation"
+   ],
+   "state": "world_derived",
+   "summary": "Puts motion on a figure (figure: a .blend with one armature, such as human.build's) and cleans it up, in the image's Blender.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "motion.match",
+   "name": "motion.match",
+   "params": [
+    "path"
+   ],
+   "skills": [
+    "render-box-cinematic-short",
+    "render-studio-animation"
+   ],
+   "state": "world_derived",
+   "summary": "Picks and joins clips from the image's open motion library along a path.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "video.pose_track",
+   "name": "video.pose_track",
+   "params": [
+    "fps",
+    "hfov_deg",
+    "max_seconds",
+    "model",
+    "name",
+    "smooth_hz",
+    "track",
+    "travel",
+    "video"
+   ],
+   "skills": [
+    "render-studio-animation"
+   ],
+   "state": "world_source",
+   "summary": "Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe's Pose Landmarker (model full, or lite) and Face Landmarker, open Apache-2.0 models on CPU, one person; no SMPL or InsightFace model.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "puppet.render",
+   "name": "puppet.render",
+   "params": [
+    "audio",
+    "curves",
+    "face",
+    "face_start",
+    "frames",
+    "motion",
+    "name",
+    "rig",
+    "view"
+   ],
+   "skills": [
+    "render-studio-animation"
+   ],
+   "state": "world_derived",
+   "summary": "A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's docstring).",
+   "version": 1
+  },
+  {
+   "carried": true,
    "examples": [],
    "family": "audio.speaker_match",
    "name": "audio.speaker_match",
@@ -2909,10 +3560,140 @@
     "render-box-speech",
     "render-studio-voice"
    ],
+   "state": "reads",
    "summary": "Measures whether a recording (subject) sounds like the speaker of a reference: SpeechBrain's ECAPA-TDNN (Apache-2.0), on CPU.",
    "version": 1
   },
   {
+   "carried": true,
+   "examples": [],
+   "family": "audio.line_check",
+   "name": "audio.line_check",
+   "params": [
+    "audio",
+    "fps",
+    "language",
+    "length_s",
+    "line",
+    "max_onset_frames",
+    "max_wer",
+    "offset_s",
+    "plan",
+    "script"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "reads",
+   "summary": "Checks a rendered line: it is heard back with whisper.cpp (the image's transcriber) and scored against its script.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "audio.dialogue_time",
+   "name": "audio.dialogue_time",
+   "params": [
+    "turns"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "world_derived",
+   "summary": "Places a scene's lines on one clock by their turn timing and reads it back.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "audio.voice_consistency",
+   "name": "audio.voice_consistency",
+   "params": [
+    "min_cosine",
+    "speakers",
+    "takes"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-TDNN (Apache-2.0, 83 MB), on CPU.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "audio.adr",
+   "name": "audio.adr",
+   "params": [
+    "bed",
+    "end_s",
+    "fps",
+    "guide",
+    "line",
+    "max_frames",
+    "mix",
+    "start_s"
+   ],
+   "skills": [],
+   "state": "files",
+   "summary": "Replaces one line inside a finished mix or a video's sound with a new take and matches it to the old line and to the lips.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "story.compile",
+   "name": "story.compile",
+   "params": [
+    "story"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Compiles one story source into the forms the other ops take, and checks it on every path.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "interactive.play",
+   "name": "interactive.play",
+   "params": [
+    "engine",
+    "input_script",
+    "max_states",
+    "policy",
+    "project",
+    "runs",
+    "seed",
+    "story",
+    "timeout_s"
+   ],
+   "skills": [
+    "render-box-web-play"
+   ],
+   "state": "reads",
+   "summary": "Plays an interactive piece headless and reports what a player can reach.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "material.synth",
+   "name": "material.synth",
+   "params": [
+    "graph",
+    "seed"
+   ],
+   "skills": [
+    "render-box-materials"
+   ],
+   "state": "world_derived",
+   "summary": "Draws a tileable physically based material from a graph of real material names and checks it.",
+   "version": 1
+  },
+  {
+   "carried": true,
    "examples": [],
    "family": "video.depth",
    "name": "video.depth",
@@ -2924,10 +3705,12 @@
    "skills": [
     "render-box-detect-track-depth"
    ],
+   "state": "files",
    "summary": "Estimates relative depth for each frame of a clip with Video Depth Anything Small (Apache-2.0), steady over time, on CPU.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.inpaint",
    "name": "image.inpaint",
@@ -2939,10 +3722,12 @@
    "skills": [
     "render-box-cutout-inpaint"
    ],
+   "state": "files",
    "summary": "Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.0), on CPU.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -2960,10 +3745,31 @@
     "render-studio-script",
     "render-studio-voice"
    ],
-   "summary": "Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a GPU machine when one is free and on CPU otherwise.",
+   "state": "world_derived",
+   "summary": "Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B (Apache-2.0), on a GPU machine (a G4, then an L4).",
    "version": 1
   },
   {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "audio.direct",
+   "name": "audio.direct",
+   "params": [
+    "language",
+    "script",
+    "seed"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "world_derived",
+   "summary": "Performs written lines to a direction word by word, with Qwen3-TTS 1.7B (Apache-2.0, audio.speak's engine), on a GPU machine when one is free and on CPU otherwise.",
+   "version": 1
+  },
+  {
+   "carried": true,
    "examples": [],
    "family": "video.lip_sync",
    "name": "video.lip_sync",
@@ -2976,10 +3782,12 @@
    "skills": [
     "render-box-identity"
    ],
-   "summary": "Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine when one is free and on CPU otherwise.",
+   "state": "files",
+   "summary": "Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine (a G4, then an L4).",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.grade_match",
    "name": "video.grade_match",
@@ -2991,10 +3799,12 @@
    "skills": [
     "render-studio-grade-deliver"
    ],
+   "state": "world_source",
    "summary": "Grades a clip or a picture to a reference picture or clip with a learned colour model (ModFlows, MIT), on CPU, and gives the grade back as a LUT so it stays editable.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.relight",
    "name": "video.relight",
@@ -3013,10 +3823,12 @@
    "skills": [
     "render-studio-lighting"
    ],
+   "state": "files",
    "summary": "Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on CPU.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.interpolate",
    "name": "video.interpolate",
@@ -3028,10 +3840,12 @@
    "skills": [
     "render-studio-grade-deliver"
    ],
+   "state": "files",
    "summary": "Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise.",
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.upscale",
    "name": "video.upscale",
@@ -3044,7 +3858,704 @@
    "skills": [
     "render-studio-grade-deliver"
    ],
+   "state": "files",
    "summary": "Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only: the call waits in line until one is free.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "face.from_audio",
+   "name": "face.from_audio",
+   "params": [
+    "audio",
+    "emotion",
+    "fps",
+    "identity",
+    "seed"
+   ],
+   "skills": [
+    "render-box-speech",
+    "render-studio-animation"
+   ],
+   "state": "world_source",
+   "summary": "Animates a 3D face from a spoken line with NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License), on a GPU machine (a G4, then an L4).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.replay",
+   "name": "measure.replay",
+   "params": [
+    "first",
+    "mode",
+    "record",
+    "rerun",
+    "second",
+    "tolerance",
+    "tolerance_db"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Checks that a call replays: record and rerun are two records of the same call, the first and a second run of it with nothing cached (each a run.json, render.run.v1, or a call record, render.result.v2, saved as a file).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.motion",
+   "name": "measure.motion",
+   "params": [
+    "contact_height",
+    "max_jerk",
+    "max_penetration",
+    "max_skate",
+    "min_motion",
+    "motion"
+   ],
+   "skills": [
+    "render-studio-animation"
+   ],
+   "state": "reads",
+   "summary": "Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (default z), ground (default 0), joints: {name: [[x, y, z] per frame]}, feet: [joint names], curves: {name: [value per frame]}, limits: {curve: [low,...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.cuts",
+   "name": "measure.cuts",
+   "params": [
+    "cuts",
+    "threshold",
+    "tolerance_frames",
+    "video"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Checks a video's hard cuts against its planned cut list: cuts lists the planned cut times in seconds (none for one continuous shot).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.layout",
+   "name": "measure.layout",
+   "params": [
+    "background",
+    "expect",
+    "layout",
+    "max_overlap_px2",
+    "min_contrast",
+    "min_font_px",
+    "safe_margin"
+   ],
+   "skills": [
+    "render-box-vision-measure"
+   ],
+   "state": "reads",
+   "summary": "Checks the text layout of a frame: layout is an .svg frame (its rect and text elements; groups' translate and opacity are applied, other transforms are listed as unread), a render's own object log (render.trace.v1, out/trace.json of a...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.trace",
+   "name": "measure.trace",
+   "params": [
+    "max_delta_e",
+    "max_jump",
+    "min_f1",
+    "min_frames",
+    "min_iou",
+    "min_motion",
+    "reference",
+    "trace"
+   ],
+   "skills": [
+    "render-box-vision-measure"
+   ],
+   "state": "reads",
+   "summary": "Scores what a program drew against what the golden program drew, from their object logs, not their pixels: trace is the run's out/trace.json and reference the golden run's, each a render.trace.v1 log that blender.render, manim.render...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "measure.visual",
+   "name": "measure.visual",
+   "params": [
+    "candidate",
+    "edited",
+    "expect",
+    "fps",
+    "height",
+    "ids",
+    "lanes",
+    "max_changed",
+    "max_delta_e",
+    "max_flip",
+    "max_l2",
+    "max_unexplained_px",
+    "min_changed",
+    "min_psnr",
+    "min_ssim",
+    "noise",
+    "noise_margin",
+    "pixel_threshold",
+    "reference",
+    "width"
+   ],
+   "skills": [
+    "render-box-vision-measure"
+   ],
+   "state": "reads",
+   "summary": "Compares a candidate render with a reference: each of candidate and reference lists one video or the pictures in frame order, decoded at width x height (default 256 x 144).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.text_match",
+   "name": "measure.text_match",
+   "params": [
+    "allow_text",
+    "candidate",
+    "fps",
+    "max_frames",
+    "min_match",
+    "negatives",
+    "prompt"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Scores how well pictures, or a video's frames, match a text prompt (one text, as a one-item list) with PE-Core S16-384 (Apache-2.0), an image-text embedding model, on a GPU machine.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "physics.batch",
+   "name": "physics.batch",
+   "params": [
+    "body",
+    "buffer_margin",
+    "count",
+    "determinism",
+    "export_row",
+    "fallen_below",
+    "kernel_cache",
+    "keyframe",
+    "measures",
+    "model",
+    "nconmax",
+    "njmax",
+    "qpos_noise",
+    "qvel_noise",
+    "rows",
+    "seed",
+    "steps",
+    "stride"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU with MuJoCo Warp (Apache-2.0), every row a world of one batch: for sweeps, fall tests and training data.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "physics.run",
+   "name": "physics.run",
+   "params": [
+    "body",
+    "buffer_margin",
+    "count",
+    "determinism",
+    "export_row",
+    "fallen_below",
+    "kernel_cache",
+    "keyframe",
+    "measures",
+    "model",
+    "nconmax",
+    "njmax",
+    "qpos_noise",
+    "qvel_noise",
+    "rows",
+    "seed",
+    "steps",
+    "stride"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "physics.measure",
+   "name": "physics.measure",
+   "params": [
+    "body",
+    "export_row",
+    "fallen_below",
+    "measures",
+    "model",
+    "trace"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same model) without stepping it: other measures, or another body.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "hair.batch",
+   "name": "hair.batch",
+   "params": [
+    "bend_compliance",
+    "cap_deg",
+    "center",
+    "count",
+    "damping",
+    "dt",
+    "export_row",
+    "gravity",
+    "gust",
+    "head_sway",
+    "iterations",
+    "jitter",
+    "kernel_cache",
+    "length",
+    "margin",
+    "radius",
+    "seed",
+    "segments",
+    "steps",
+    "strands",
+    "stride",
+    "wind"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.0), as strands under XPBD: stretch, bending (bend_compliance, default 1e-6; higher is softer), roots pinned to the head, the head and the floor pushed out.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "crowd.run",
+   "name": "crowd.run",
+   "params": [
+    "count",
+    "crowd",
+    "dt",
+    "export_row",
+    "seed",
+    "steps",
+    "stride",
+    "variant_reach"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Walks many simple agents to their goals around each other and around obstacles (a social-force rule with a position correction, NumPy, no learned policy): the people in a street, a hall or a stadium.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "physics.fit",
+   "name": "physics.fit",
+   "params": [
+    "fit",
+    "max_evals",
+    "model",
+    "target",
+    "target_row",
+    "tolerance_m"
+   ],
+   "skills": [],
+   "state": "world_source",
+   "summary": "Move like this: finds the values of a MuJoCo model's parameters, within bounds, that make its own run match a target motion, by bounded least squares (MuJoCo's minimize, Levenberg-Marquardt), on CPU.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.trajectory",
+   "name": "measure.trajectory",
+   "params": [
+    "candidate",
+    "candidate_row",
+    "model",
+    "target",
+    "target_row",
+    "tolerance_m"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Measures how far a candidate motion is from a target motion, as a run record (out/metrics.json, studio.report.v1) world_compare can rank by and a training run can read as its reward.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "sound.cues",
+   "name": "sound.cues",
+   "params": [
+    "cues",
+    "duration_s",
+    "events",
+    "tempo"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "world_derived",
+   "summary": "Resolves a cue sheet on the shared timeline: each cue is a small text file, sound/cues/<id>.cue.json, {\"schema\": \"studio.cue.v2\", \"id\", \"kind\": \"music\" | \"ambience\" | \"hit\", \"at\": {\"t_s\"} or {\"bar\", \"beat\"} or {\"event\", \"offset_s\"},...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "score.from_cuts",
+   "name": "score.from_cuts",
+   "params": [
+    "bpm",
+    "bpm_max",
+    "bpm_min",
+    "cues",
+    "events",
+    "fps",
+    "grid",
+    "hits",
+    "max_change_pct",
+    "previous",
+    "tempo",
+    "tolerance_frames"
+   ],
+   "skills": [
+    "render-studio-score-sound"
+   ],
+   "state": "world_derived",
+   "summary": "Solves the music's tempo from the cut, so the score follows the edit: hits lists the cut's hard-hit frames (cuts and impacts the music must land on) at fps, and the cue inputs (studio.cue.v2, as for sound.cues; default every .cue.json)...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "music.midi",
+   "name": "music.midi",
+   "params": [
+    "regions",
+    "tempo"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "world_derived",
+   "summary": "Compiles MIDI regions to one Standard MIDI File and checks them, with no audio.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "music.render",
+   "name": "music.render",
+   "params": [
+    "gain_db",
+    "rate",
+    "regions",
+    "tail_s",
+    "tempo"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then the stems summed.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "sound.patch",
+   "name": "sound.patch",
+   "params": [
+    "patch",
+    "rate",
+    "score",
+    "seconds"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "world_derived",
+   "summary": "Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster than real time and with no sound card, for synthesis as text: oscillators, envelopes, noise, granular and FM voices.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "sound.resample",
+   "name": "sound.resample",
+   "params": [
+    "audio",
+    "bpm",
+    "end_s",
+    "gain_db",
+    "grid_beats",
+    "rate",
+    "reverse",
+    "root_key",
+    "semitones",
+    "sensitivity",
+    "slice",
+    "slices_max",
+    "start_s",
+    "stretch"
+   ],
+   "skills": [],
+   "state": "files",
+   "summary": "The electronic-music resampling loop on one bounce (a music.render or sound.patch output, or any audio): trim [start_s, end_s]; varispeed it as a sampler does, pitch and time together, by rate (2 is an octave up and half as long) or...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "sound.measure",
+   "name": "sound.measure",
+   "params": [
+    "audio",
+    "balance",
+    "beat_offset_s",
+    "beat_tolerance_ms",
+    "bpm",
+    "cues",
+    "fps",
+    "grid_division",
+    "key",
+    "max_gap_s",
+    "max_repetition",
+    "max_true_peak_dbtp",
+    "min_on_grid",
+    "music_cue",
+    "null_dbfs",
+    "reference",
+    "sensitivity",
+    "silence_dbfs",
+    "target_lufs",
+    "tempo_tolerance_pct",
+    "tolerance_frames",
+    "tolerance_lu"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "reads",
+   "summary": "Checks one render (any audio or video input; WAV read directly) and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops': checks with an id, blocker or warning, status, value, limit and where (time spans), a...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "chem.run",
+   "name": "chem.run",
+   "params": [
+    "charge",
+    "conformers",
+    "engine",
+    "fmax",
+    "friction_per_ps",
+    "max_steps",
+    "md_steps",
+    "optimize",
+    "script",
+    "seed",
+    "selfies",
+    "smiles",
+    "stride",
+    "structure",
+    "temperature_k",
+    "timestep_fs"
+   ],
+   "skills": [
+    "render-box-chemistry"
+   ],
+   "state": "world_derived",
+   "summary": "Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, Cantera and pymatgen.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "chem.measure",
+   "name": "chem.measure",
+   "params": [
+    "charge",
+    "energy_rise_ev",
+    "fmax",
+    "max_drift_ev_per_atom",
+    "max_frame_rmsd_a",
+    "max_rmsd_a",
+    "min_distance_a",
+    "reference",
+    "result",
+    "row",
+    "spacegroup",
+    "structure",
+    "temperature_tolerance_k",
+    "topology",
+    "trajectory"
+   ],
+   "skills": [
+    "render-box-chemistry"
+   ],
+   "state": "reads",
+   "summary": "Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope like the measure.* ops', each failed check carrying a named code.",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "chem.batch",
+   "name": "chem.batch",
+   "params": [
+    "count",
+    "cueq",
+    "deterministic",
+    "dtype",
+    "engine",
+    "friction_per_ps",
+    "kernel_cache",
+    "precision",
+    "seed",
+    "state",
+    "steps",
+    "stride",
+    "structure",
+    "system",
+    "temperature_k",
+    "timestep_fs"
+   ],
+   "skills": [
+    "render-box-chemistry"
+   ],
+   "state": "world_derived",
+   "summary": "Runs many replicas (rows) of one molecular system at once on a GPU and samples their energies and positions.",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "particles.batch",
+   "name": "particles.batch",
+   "params": [
+    "block",
+    "count",
+    "dt",
+    "engine",
+    "height",
+    "jitter",
+    "kernel_cache",
+    "max_iterations",
+    "seed",
+    "spacing",
+    "steps",
+    "stride",
+    "velocity",
+    "viscosity",
+    "voxel_size"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Steps many copies (rows) of a block of fluid particles at once on a GPU and samples their positions: splashes, pours and dam breaks to choose from or to drive a render.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "sound.design",
+   "name": "sound.design",
+   "params": [
+    "design",
+    "rate"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Designed sounds made by code, with no samples: a .design.json input {sounds: [{id, kind, ...}]}, at most 64.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "foley.events",
+   "name": "foley.events",
+   "params": [
+    "duration_s",
+    "events",
+    "fps",
+    "map",
+    "rate",
+    "row",
+    "tolerance_frames"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Foley hits timed by contact events: events is physics.measure's (or physics.run's) out/measures.json measured with contacts (row names the row, default the first; sample with stride 1 for sound), or {events: [{t, a, b, impulse_ns}]}....",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [
+    "cinematic-short"
+   ],
+   "family": "mix.build",
+   "name": "mix.build",
+   "params": [
+    "bits",
+    "mix",
+    "reference"
+   ],
+   "skills": [
+    "render-box-cinematic-short"
+   ],
+   "state": "world_derived",
+   "summary": "Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, foley, ambience: {gain_db, clips: [{src, at_s, in_s, dur_s, gain_db, pan, fade_in_s, fade_out_s}]}}, duck, room, masking, duration_s, rate}. Each src is one...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "sound.spatial",
+   "name": "sound.spatial",
+   "params": [
+    "dump",
+    "format",
+    "hrtf",
+    "rate",
+    "sofa",
+    "spatial"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Places sounds around a listener and renders them for headphones (binaural) and as first-order ambisonics (foa: AmbiX, ACN order W Y Z X, SN3D).",
    "version": 1
   }
  ],
@@ -3123,6 +4634,8 @@
    "kit_commands": [],
    "name": "render-box-3d-assets",
    "ops": [
+    "cad.build",
+    "model.preview",
     "sandbox.run",
     "web.capture"
    ],
@@ -3213,6 +4726,7 @@
    "kit_commands": [],
    "name": "render-box-blender",
    "ops": [
+    "blender.check",
     "blender.preview",
     "blender.render",
     "ffmpeg.run",
@@ -3222,6 +4736,68 @@
    "stages": [],
    "tools": [
     "blender"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with named checks (chem.measure). Load it before any chemistry work, before you trust a molecule's geometry in a shot, and before you reach for the GPU's chem.batch.",
+   "files": [
+    "skills/render-box-chemistry/SKILL.md",
+    "skills/render-box-chemistry/SOURCES.md",
+    "skills/render-box-chemistry/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-chemistry",
+   "ops": [
+    "chem.batch",
+    "chem.measure",
+    "chem.run",
+    "web.capture"
+   ],
+   "path": "skills/render-box-chemistry/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "numpy",
+    "python",
+    "torch",
+    "transformers"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Coordinate a short scene with people in it as a swarm on one world. Each stage is a branch of a world group (figures, directed voice, faces, motion, lit previs, board and animatic, sound, mix), gated by its ops' metrics and world_perf_check, merged with the typed merges and checked with world_render_diff. Start from the cinematic-short template and its plan. Use it when a scene of characters, dialogue and sound should come out of one consistent world.",
+   "files": [
+    "skills/render-box-cinematic-short/SKILL.md",
+    "skills/render-box-cinematic-short/SOURCES.md",
+    "skills/render-box-cinematic-short/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [
+    "lipsync"
+   ],
+   "name": "render-box-cinematic-short",
+   "ops": [
+    "audio.dialogue_time",
+    "audio.direct",
+    "audio.line_check",
+    "board.from_previs",
+    "ffmpeg.run",
+    "mix.build",
+    "motion.match",
+    "motion.retarget",
+    "music.midi",
+    "previs.render",
+    "sound.cues",
+    "sound.measure",
+    "sound.patch"
+   ],
+   "path": "skills/render-box-cinematic-short/SKILL.md",
+   "stages": [],
+   "tools": [
+    "ffmpeg",
+    "python"
    ]
   },
   {
@@ -3459,7 +5035,7 @@
   },
   {
    "checks": [],
-   "description": "Convert, resize and blur images with image.convert (libvips), rasterise or convert SVG with svg.render (resvg, librsvg), and trace a raster to vectors with svg.trace (vtracer) on Render Box. Load it before you change an image format or size, make a thumbnail ladder, turn an SVG into PNG or PDF, or vectorise flat artwork.",
+   "description": "Convert, resize and blur images with image.convert (libvips), lay many pictures on one labelled sheet with image.sheet (Pillow), rasterise or convert SVG with svg.render (resvg, librsvg), and trace a raster to vectors with svg.trace (vtracer) on Render Box. Load it before you change an image format or size, make a thumbnail ladder, look at many frames at once, turn an SVG into PNG or PDF, or vectorise flat artwork.",
    "files": [
     "skills/render-box-image-convert-vector/SKILL.md",
     "skills/render-box-image-convert-vector/SOURCES.md",
@@ -3467,10 +5043,13 @@
     "skills/render-box-image-convert-vector/recipes.md"
    ],
    "kind": "package",
-   "kit_commands": [],
+   "kit_commands": [
+    "picture"
+   ],
    "name": "render-box-image-convert-vector",
    "ops": [
     "image.convert",
+    "image.sheet",
     "media.probe",
     "sandbox.run",
     "svg.render",
@@ -3584,6 +5163,47 @@
   },
   {
    "checks": [],
+   "description": "Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0 table) and a pattern, drawn into albedo, normal, roughness, metallic and height maps that are checked to tile and to stay within measured values, with a Blender helper that puts them on objects. Load it before you texture a Blender scene, pick a material's colour or roughness by hand, or make a texture that must repeat.",
+   "files": [
+    "skills/render-box-materials/SKILL.md",
+    "skills/render-box-materials/SOURCES.md",
+    "skills/render-box-materials/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-materials",
+   "ops": [
+    "blender.render",
+    "material.synth"
+   ],
+   "path": "skills/render-box-materials/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Settle a Render Box merge that world_merge could not finish (conflicts/ records, a derived file to rebuild, a .blend or generated media changed on both sides), recording every decision with its reason and evidence before world_promote. Use when world_merge answers conflicted or a coordinator hands you a merge branch.",
+   "files": [
+    "skills/render-box-merge/SKILL.md",
+    "skills/render-box-merge/SOURCES.md",
+    "skills/render-box-merge/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-merge",
+   "ops": [
+    "ffmpeg.run"
+   ],
+   "path": "skills/render-box-merge/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender"
+   ]
+  },
+  {
+   "checks": [],
    "description": "Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Use for motion graphics, code-to-image and printed reports.",
    "files": [
     "skills/render-box-pages/SKILL.md"
@@ -3615,6 +5235,7 @@
     "skills/render-box-procedural/SKILL.md",
     "skills/render-box-procedural/SOURCES.md",
     "skills/render-box-procedural/geometry_nodes.md",
+    "skills/render-box-procedural/gn_seed.py",
     "skills/render-box-procedural/lessons.md",
     "skills/render-box-procedural/noise/noise.glsl",
     "skills/render-box-procedural/noise/noise.js",
@@ -3725,6 +5346,8 @@
    ],
    "kind": "package",
    "kit_commands": [
+    "face-derive",
+    "face-layers",
     "lipsync"
    ],
    "name": "render-box-speech",
@@ -3735,6 +5358,9 @@
     "audio.speaker_match",
     "audio.transcribe",
     "audio.voice_convert",
+    "face.from_audio",
+    "face.readback",
+    "human.build",
     "sandbox.run"
    ],
    "path": "skills/render-box-speech/SKILL.md",
@@ -3742,6 +5368,7 @@
    "tools": [
     "deep-filter",
     "librosa",
+    "mediapipe",
     "numpy",
     "pillow",
     "python",
@@ -3915,19 +5542,27 @@
    ],
    "name": "render-box-vision-measure",
    "ops": [
+    "blender.render",
     "image.detect",
+    "manim.render",
+    "measure.layout",
+    "measure.trace",
+    "measure.visual",
     "sandbox.run",
     "video.frames",
-    "video.segment"
+    "video.segment",
+    "web.capture"
    ],
    "path": "skills/render-box-vision-measure/SKILL.md",
    "stages": [],
    "tools": [
     "av",
+    "blender",
     "depth-anything-v2-small",
     "face_landmarker.task",
     "ffmpeg",
     "hand_landmarker.task",
+    "hyperframes",
     "librosa",
     "mediapipe",
     "numpy",
@@ -3978,6 +5613,26 @@
     "three",
     "three-0.187.0",
     "three-mesh-bvh"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Test a web page by playing it on Render Box with interactive.play's page drive - a JSON script of clicks, typing, key presses and scrolls on a seeded clock, DOM assertions at set ticks, and screenshots diffed against reference images. Load it when you have built or changed a site, a form, an app screen or a web game and want proof that it behaves, before you call a page done.",
+   "files": [
+    "skills/render-box-web-play/SKILL.md",
+    "skills/render-box-web-play/SOURCES.md",
+    "skills/render-box-web-play/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-web-play",
+   "ops": [
+    "interactive.play"
+   ],
+   "path": "skills/render-box-web-play/SKILL.md",
+   "stages": [],
+   "tools": [
+    "chrome-headless-shell"
    ]
   },
   {
@@ -4122,6 +5777,7 @@
    "files": [
     "skills/render-studio-animation/SKILL.md",
     "skills/render-studio-animation/SOURCES.md",
+    "skills/render-studio-animation/body_motion.md",
     "skills/render-studio-animation/lessons.md",
     "skills/render-studio-animation/motion_check.py",
     "skills/render-studio-animation/motion_spec.template.json",
@@ -4130,6 +5786,7 @@
    ],
    "kind": "stage",
    "kit_commands": [
+    "face-derive",
     "lipsync",
     "not-slide",
     "sheets"
@@ -4137,7 +5794,15 @@
    "name": "render-studio-animation",
    "ops": [
     "blender.preview",
+    "face.from_audio",
+    "human.build",
+    "measure.motion",
+    "motion.match",
+    "motion.retarget",
+    "previs.render",
+    "puppet.render",
     "sandbox.run",
+    "video.pose_track",
     "web.capture"
    ],
    "path": "skills/render-studio-animation/SKILL.md",
@@ -4150,6 +5815,7 @@
    "tools": [
     "blender",
     "bone-2d",
+    "mediapipe",
     "rhubarb"
    ]
   },
@@ -4178,6 +5844,7 @@
     "blender.preview",
     "image.remove_background",
     "image.segment",
+    "matte.render",
     "sandbox.run"
    ],
    "path": "skills/render-studio-assets-matte/SKILL.md",
@@ -4346,7 +6013,9 @@
     "skills/render-studio-gates/SOURCES.md",
     "skills/render-studio-gates/ballot-spec.template.json",
     "skills/render-studio-gates/calibration.template.json",
-    "skills/render-studio-gates/lessons.md"
+    "skills/render-studio-gates/gate-rules.md",
+    "skills/render-studio-gates/lessons.md",
+    "skills/render-studio-gates/targets.template.json"
    ],
    "kind": "stage",
    "kit_commands": [
@@ -4633,8 +6302,10 @@
    "ops": [
     "blender.preview",
     "ffmpeg.run",
+    "human.build",
     "media.probe",
     "media.transcode",
+    "previs.render",
     "sandbox.run"
    ],
    "path": "skills/render-studio-previs/SKILL.md",
@@ -4690,7 +6361,8 @@
    "name": "render-studio-score-sound",
    "ops": [
     "ffmpeg.run",
-    "sandbox.run"
+    "sandbox.run",
+    "score.from_cuts"
    ],
    "path": "skills/render-studio-score-sound/SKILL.md",
    "stages": [
@@ -4928,6 +6600,7 @@
    ],
    "name": "render-studio-storyboard",
    "ops": [
+    "board.from_previs",
     "image.detect",
     "sandbox.run"
    ],
@@ -5217,11 +6890,15 @@
     "render-box",
     "render-box-3d-assets",
     "render-box-blender",
+    "render-box-chemistry",
     "render-box-glsl",
     "render-box-lottie-thorvg",
     "render-box-manim",
+    "render-box-materials",
+    "render-box-merge",
     "render-box-procedural",
     "render-box-threejs",
+    "render-box-vision-measure",
     "render-box-worlds",
     "render-studio-animation",
     "render-studio-assets-matte",
@@ -5245,7 +6922,8 @@
     "render-box-documents-diagrams",
     "render-box-lottie-thorvg",
     "render-box-pages",
-    "render-box-web-motion-libraries"
+    "render-box-web-motion-libraries",
+    "render-box-web-play"
    ],
    "version": "Debian 13 chromium-headless-shell, as the build day's archive holds it"
   },
@@ -5304,6 +6982,7 @@
    "taught_by": [
     "render-box",
     "render-box-audio",
+    "render-box-cinematic-short",
     "render-box-detect-track-depth",
     "render-box-game-engines-physics",
     "render-box-image-convert-vector",
@@ -5363,6 +7042,7 @@
     "render-box-generators",
     "render-box-pages",
     "render-box-timefunc",
+    "render-box-vision-measure",
     "render-box-web-motion-libraries",
     "render-studio",
     "render-studio-assets-matte",
@@ -5468,7 +7148,9 @@
    "source": "pypi:mediapipe==1.2.0",
    "status": "taught",
    "taught_by": [
+    "render-box-speech",
     "render-box-vision-measure",
+    "render-studio-animation",
     "render-studio-shots"
    ],
    "version": "1.2.0"
@@ -5514,6 +7196,7 @@
    "taught_by": [
     "render-box-3d-assets",
     "render-box-audio",
+    "render-box-chemistry",
     "render-box-cutout-inpaint",
     "render-box-image-convert-vector",
     "render-box-procedural",
@@ -5628,6 +7311,8 @@
    "source": "https://github.com/astral-sh/python-build-standalone",
    "status": "taught",
    "taught_by": [
+    "render-box-chemistry",
+    "render-box-cinematic-short",
     "render-box-procedural",
     "render-box-read-text",
     "render-box-speech",
@@ -5718,6 +7403,7 @@
    "source": "https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
    "status": "taught",
    "taught_by": [
+    "render-box-chemistry",
     "render-box-detect-track-depth"
    ],
    "version": "2.14.1+cpu"
@@ -5746,6 +7432,7 @@
    "source": "pypi:transformers==5.22.2",
    "status": "taught",
    "taught_by": [
+    "render-box-chemistry",
     "render-box-vision-measure"
    ],
    "version": "5.22.2"
@@ -6897,6 +8584,18 @@
    "images": [
     "render-box"
    ],
+   "kind": "binary",
+   "licence": "GPL-3.0-or-later",
+   "name": "mpfb",
+   "source": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "2.0.18"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
    "kind": "weights",
    "licence": "Apache-2.0",
    "name": "face_landmarker.task",
@@ -7322,6 +9021,66 @@
     "render-box-speech-recognition-detail"
    ],
    "version": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC0-1.0",
+   "name": "makehuman-system-assets",
+   "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "cc0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC0-1.0",
+   "name": "faceunits01",
+   "source": "https://files.makehumancommunity.org/functional/faceunits01.zip",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC0-1.0",
+   "name": "motion-library-ual1",
+   "source": "https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "standard"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC0-1.0",
+   "name": "motion-library-ual2",
+   "source": "https://opengameart.org/sites/default/files/universal_animation_library_2standard.zip",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "standard"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC0-1.0 AND LicenseRef-CMU-Mocap",
+   "name": "motion-library",
+   "source": "images/motion_library.json",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1"
   }
  ]
 }

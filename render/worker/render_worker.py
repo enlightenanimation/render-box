@@ -18,6 +18,11 @@ Two steps, each started by ``worker_launch.sh``:
   rule; write each to its slot (``put``: one PUT of the whole file; ``azure_append``: blocks appended to a pre-created
   blob, never creating one); upload the log to the last slot; upload ``result.json`` last.
 
+Every call leaves a run record (``render/run_record.py``): ``run.json`` (op, version, engine, image, machine, seed,
+params, inputs and outputs by sha256, times), ``events.jsonl`` (the driver's steps and any the op writes into its
+``op/events.jsonl``) and ``metrics.json`` (the op's ``op/metrics.json`` when it keeps the record's rules, else the
+driver's one exit check) in the call's ``run/record/``, with a bounded copy in ``result.json`` as ``run_record``.
+
 ``--dir`` names the call's own folder under ``work/`` (the ACA launcher passes ``calls/<call_id>``; without it the
 folder is ``work/`` itself, the one-call layout of a Batch node and of a session's calls). It holds the call file, the
 run files (log, exit, op markers, the bundle's sha) and a one-use op's scratch tree and collected outputs, so several
@@ -45,7 +50,8 @@ What the image carries (``protocol.image_carries`` of ``IMAGE.json``, with the p
 reaches each builder as the call's ``carries`` (``protocol.CarriedCall``), so an image without GSAP or libx264 gets its own
 defaults and refusals. An op may leave notes on how it ran in ``op/notes.json`` (the runner writes the timeline and
 the video encoder): the worker keeps them, bounded (``protocol.op_notes``), in ``result.json``'s ``notes``, and a
-note ``refused`` naming ``NOT_IN_IMAGE`` with its ``message`` makes a failed op that code.
+note ``refused`` naming ``NOT_IN_IMAGE`` or ``PHYSICS_OVERFLOW`` (``OP_REFUSALS``) with its ``message`` makes a failed op
+that code.
 
 ``--root`` (default ``/``) is where the worker's ``work/`` and ``opt/`` folders are; the op's environment carries
 it as ``RENDER_ROOT``. In the image this file is ``/opt/render/render_worker.py`` beside the ``render`` package
@@ -86,7 +92,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
-from render import ops, processes, protocol
+from render import ops, processes, protocol, run_record
 from render.protocol import RenderRefusal, WorkerCall
 
 #: Where the image keeps its packs: beside this file, ``/opt/render/packs`` in the image. The repository has no such
@@ -1318,7 +1324,7 @@ def image_carries(paths: Paths) -> dict[str, Any]:
 
 
 #: The codes an op may answer with through its notes' ``refused`` (``read_op_notes``): a refusal by name, not a crash.
-OP_REFUSALS = frozenset({"NOT_IN_IMAGE"})
+OP_REFUSALS = frozenset({"NOT_IN_IMAGE", "PHYSICS_OVERFLOW"})
 #: The largest ``op/notes.json`` the worker reads.
 NOTES_MAX_BYTES = 16384
 
@@ -1332,6 +1338,97 @@ def read_op_notes(paths: Paths) -> dict[str, Any] | None:
                 return None
             return protocol.op_notes(json.loads(stream.read(NOTES_MAX_BYTES + 1)))
     except (OSError, ValueError):
+        return None
+
+
+#: The largest ``op/events.jsonl`` and ``op/metrics.json`` the worker reads into the run record.
+OP_EVENTS_MAX_BYTES = 4 * 1024 * 1024
+OP_METRICS_MAX_BYTES = 256 * 1024
+
+
+def _op_leaf(paths: Paths, name: str, limit: int) -> bytes | None:
+    """One file the op left in ``op/``, opened through no link and judged by its descriptor (``read_op_notes``)."""
+    try:
+        with os.fdopen(os.open(Path(paths.op_run) / name, LEAF_FLAGS), "rb") as stream:
+            found = os.fstat(stream.fileno())
+            if not stat.S_ISREG(found.st_mode) or found.st_size > limit or borrowed(found):
+                return None
+            return stream.read(limit + 1)
+    except OSError:
+        return None
+
+
+def read_op_record(paths: Paths) -> tuple[str | None, Any]:
+    """The op's own part of its run record: the text of ``op/events.jsonl`` and the parsed ``op/metrics.json``,
+    each None when absent, too large or unreadable (``run_record``)."""
+    events = _op_leaf(paths, "events.jsonl", OP_EVENTS_MAX_BYTES)
+    metrics = _op_leaf(paths, "metrics.json", OP_METRICS_MAX_BYTES)
+    try:
+        parsed = json.loads(metrics) if metrics is not None else None
+    except ValueError:
+        parsed = None
+    return (events.decode("utf-8", "replace") if events is not None else None), parsed
+
+
+class Steps:
+    """The worker's step events for ``events.jsonl``, timed from the driver's start (``run_record.event``)."""
+
+    def __init__(self) -> None:
+        self.began = time.monotonic()
+        self.rows: list[dict[str, Any]] = []
+
+    def add(self, kind: str, subject: str | None = None, **data: Any) -> None:
+        self.rows.append(run_record.event(time.monotonic() - self.began, kind, subject, data))
+
+
+def write_run_record(raw: Mapping[str, Any], paths: Paths, *, reported: list[dict], image: Any, exit_code: int,
+                     started_at: str, finished_at: str, error: WorkerFailure | None, op_run: OpRun | None,
+                     steps: Steps | None, metrics: Mapping[str, Any] | None = None) -> dict[str, Any] | None:
+    """The call's run record (``render/run_record.py``): ``run.json``, ``events.jsonl`` and ``metrics.json`` in the
+    call's ``run/record/`` beside its collected outputs, and the bounded copy ``result.json`` carries. The op's own
+    events and metrics are kept only when they pass the record's rules; a refused part is named in an event. A call
+    with no op process (a Blender session call) may bring its own ``metrics`` (its scene's facts), under the same rules.
+    Never raises: a call's answer never waits on its record."""
+    try:
+        call_id = raw.get("call_id") if isinstance(raw.get("call_id"), str) else ""
+        op = raw.get("op") if isinstance(raw.get("op"), str) else ""
+        inputs = [i for i in (raw.get("inputs") or []) if isinstance(i, dict) and isinstance(i.get("name"), str)
+                  and run_record.is_sha256(i.get("sha256"))]
+        spec = OPS.get(op)
+        err = {"code": error.code, "message": error.message[:500]} if error is not None else None
+        times = {"started_at": started_at, "op_started_at": op_run.started_at if op_run else None,
+                 "op_finished_at": op_run.finished_at if op_run else None, "finished_at": finished_at,
+                 "op_s": op_run.op_s if op_run else None, "cpu_s": op_run.cpu_s if op_run else None,
+                 "wall_s": round(time.monotonic() - steps.began, 3) if steps else None}
+        machine = run_record.machine_of(spec.cls if spec else None, _lscpu(), os.environ.get("RENDER_MACHINE_TYPE"))
+        run = run_record.run_doc(call_id=call_id, attempt=raw.get("attempt"), op=op, op_version=raw.get("op_version"),
+                                 family=spec.family if spec else None, params=raw.get("params") or {}, inputs=inputs,
+                                 outputs=[o for o in reported if run_record.is_sha256(o.get("sha256"))], image=image,
+                                 machine=machine, times=times, exit_code=exit_code, error=err,
+                                 session_id=raw.get("session_id"))
+        rows = list(steps.rows) if steps else []
+        if op_run is not None and op_run.events_text:
+            own, problems, over = run_record.read_events(op_run.events_text, run_record.EVENTS_MAX - len(rows) - 2)
+            rows.extend(own)
+            if problems or over:
+                rows.append(run_record.event(rows[-1]["t_s"] if rows else 0.0, "events.refused", op,
+                                             {"problems": problems[:20], "refused": len(problems), "over_limit": over}))
+        named = {i["name"]: i["sha256"] for i in inputs}
+        metrics = op_run.metrics if op_run is not None else metrics
+        problems = run_record.metrics_problems(metrics) if metrics is not None else []
+        if metrics is None or problems:
+            if metrics is not None:
+                rows.append(run_record.event(rows[-1]["t_s"] if rows else 0.0, "metrics.refused", op,
+                                             {"problems": problems[:20]}))
+            metrics = run_record.exit_metrics(op, exit_code, err, named, run_record.digest(run))
+        folder = paths.run / "record"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "run.json").write_text(json.dumps(run, sort_keys=True, indent=1) + "\n")
+        (folder / "events.jsonl").write_text(run_record.events_text(rows))
+        (folder / "metrics.json").write_text(json.dumps(metrics, sort_keys=True, indent=1) + "\n")
+        return run_record.bounded(run, rows, metrics)
+    except Exception as failure:  # noqa: BLE001 - the record is evidence beside the answer, never the answer
+        print(f"render_worker: the run record was not written: {type(failure).__name__}: {failure}", file=sys.stderr)
         return None
 
 
@@ -1543,6 +1640,9 @@ class OpRun:
         self.disk_free_bytes: int | None = None
         self.cpu_s: float | None = None
         self.notes: dict[str, Any] | None = None
+        #: The op's own part of the run record (``run_record``): its ``op/events.jsonl`` text and ``op/metrics.json``.
+        self.events_text: str | None = None
+        self.metrics: Any = None
 
     def keep(self, chunk: bytes) -> None:
         self.tail += chunk
@@ -1642,6 +1742,7 @@ def run_op(call: WorkerCall, tree: Path, env: Mapping[str, str], deadline: float
         record.finished_at, record.exit_code = now_iso(), code
         record.oom_after = _oom_kills()
         record.notes = read_op_notes(paths)
+        record.events_text, record.metrics = read_op_record(paths)
         try:
             record.disk_free_bytes = shutil.disk_usage(tree).free
         except OSError:
@@ -1684,7 +1785,8 @@ def finish(raw: Mapping[str, Any], paths: Paths, meter: Meter, log: Log | None, 
            started_at: str, outputs: list[dict] | None = None, ignored: list[str] | None = None,
            error: WorkerFailure | None = None, code_sha256: str | None = None, clock_skew_s: float | None = None,
            inputs_verified: int | None = None, op_run: OpRun | None = None,
-           exec_error: str | None = None) -> bool:
+           exec_error: str | None = None, steps: Steps | None = None,
+           metrics: Mapping[str, Any] | None = None) -> bool:
     """Upload the log to the last slot, then ``result.json`` to the result slot, the last network act.
     ``raw`` is the call as read, so a refused call still answers where it can. True when the result landed."""
     slots, result_slot = raw.get("slots"), raw.get("result_slot")
@@ -1708,11 +1810,18 @@ def finish(raw: Mapping[str, Any], paths: Paths, meter: Meter, log: Log | None, 
         pass
     members = raw.get("members") if isinstance(raw.get("members"), dict) else {}
     ignored = sorted(ignored or [])
+    finished_at = now_iso()
+    if steps is not None and error is not None:
+        steps.add("call.failed", error.code, message=error.message[:300])
+    record = write_run_record(raw, paths, reported=reported, image=image, exit_code=exit_code, started_at=started_at,
+                              finished_at=finished_at, error=error, op_run=op_run, steps=steps, metrics=metrics)
     doc = {"schema": protocol.WORKER_RESULT_SCHEMA, "call_id": call_id, "attempt": raw.get("attempt"),
            "exit_code": exit_code, "code_sha256": code_sha256, "clock_skew_s": clock_skew_s,
            "inputs_verified": inputs_verified, "outputs": reported, "ignored": ignored[:IGNORED_MAX],
            "ignored_total": len(ignored), "transfer_in_bytes": meter.bytes_in, "transfer_out_bytes": meter.bytes_out,
-           "started_at": started_at, "finished_at": now_iso(), "lscpu": _lscpu(), "image": image}
+           "started_at": started_at, "finished_at": finished_at, "lscpu": _lscpu(), "image": image}
+    if record is not None:
+        doc["run_record"] = record
     if isinstance(members.get("nonce"), str):
         doc["nonce"] = members["nonce"]
     if op_run is not None:
@@ -1858,7 +1967,7 @@ def _disk_full_ends_the_call(call: WorkerCall, doing: str):
 
 def run_call(paths: Paths) -> int:
     """The contract's steps; ``/work/run/call.exit`` is written however they end."""
-    started, meter = now_iso(), Meter()
+    started, meter, steps = now_iso(), Meter(), Steps()
     raw = _read_raw(paths)
     op_code: int | None = None
     try:
@@ -1868,7 +1977,7 @@ def run_call(paths: Paths) -> int:
             log = Log(paths.log, "ab")
             log.line(f"{refusal.code}: {refusal.message}")
             finish(raw if isinstance(raw, dict) else {}, paths, meter, log, exit_code=WORKER_FAILED,
-                   started_at=started, error=WorkerFailure(refusal.code, refusal.message))
+                   started_at=started, error=WorkerFailure(refusal.code, refusal.message), steps=steps)
             return WORKER_FAILED
         deadline = min(float(call.deadline_unix), time.time() + call.wall_s)
         random.seed(os.urandom(32))
@@ -1901,7 +2010,13 @@ def run_call(paths: Paths) -> int:
             if call.output_rule == "declared":
                 prepare_declared(tree, call.declared_outputs)
             verified = len(call.inputs)
-            op_code = run_op(call, tree, env, deadline, log, paths, op_run)
+            steps.add("inputs.placed", None, count=verified, bytes_in=meter.bytes_in)
+            steps.add("op.started", call.op, version=call.op_version)
+            try:
+                op_code = run_op(call, tree, env, deadline, log, paths, op_run)
+            finally:
+                if op_run.exit_code is not None:
+                    steps.add("op.exited", call.op, exit_code=op_run.exit_code, op_s=op_run.op_s, cpu_s=op_run.cpu_s)
             filed = time.monotonic()
             with _disk_full_ends_the_call(call, "copying its outputs"):
                 outputs, ignored = collect(call, paths, before)
@@ -1912,13 +2027,14 @@ def run_call(paths: Paths) -> int:
                 close_files(outputs)
             log.line(f"{len(outputs)} outputs ({sum('slot' in r for r in outputs)} uploaded), {len(ignored)} ignored "
                      f"in {time.monotonic() - filed:.3f} s")
+            steps.add("outputs.filed", None, count=len(outputs), ignored=len(ignored), bytes_out=meter.bytes_out)
         except WorkerFailure as error:
             failure = error
             outputs, ignored = [], []
             log.line(f"{error.code}: {error.message}")
         finish(call.to_json(), paths, meter, log, exit_code=WORKER_FAILED if op_code is None else op_code,
                started_at=started, outputs=outputs, ignored=ignored, error=failure, code_sha256=code_sha,
-               clock_skew_s=clock_skew_s, inputs_verified=verified, op_run=op_run)
+               clock_skew_s=clock_skew_s, inputs_verified=verified, op_run=op_run, steps=steps)
         return _process_exit(op_code, failure is not None)
     finally:
         paths.run.mkdir(parents=True, exist_ok=True)

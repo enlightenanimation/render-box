@@ -1,0 +1,18 @@
+# birefnet-general-lite
+
+Tool or engine · `tool:birefnet-general-lite`
+
+Smaller, faster BiRefNet model for general foreground masks.
+
+- Source: https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx
+- Pinned at: epoch_232
+- Licence: MIT
+- Status: in the open image
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
+## Linked from
+
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this

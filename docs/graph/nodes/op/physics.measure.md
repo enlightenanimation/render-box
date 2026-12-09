@@ -1,0 +1,18 @@
+# physics.measure
+
+Render Box operation · `op:physics.measure`
+
+Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same model) without stepping it: other measures, or another body.
+
+- Source: ops.py (OPS['physics.measure'])
+- Status: offered
+- State: reads
+- Also called: physics.measure
+
+## Guidance
+
+Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same model) without stepping it: other measures, or another body. Each sampled state is replayed in MuJoCo C. measures: upright (start, final and lowest centre-of-mass height, final tilt, fallen, upright), displacement (end minus start, horizontal distance, path length), energy (potential plus kinetic, drift and largest deviation as a share of the start), penetration (deepest contact and its time), contacts (one event a contact pair begins: time, the two bodies and geoms, normal force, impulse over one step, point; at most 64 a row; for sound, sample with stride 1), strain (a flex model's cloth or rope: each edge's length over its rest length, largest and 95th percentile). export_row writes that row's caches, as physics.run does. Writes out/measures.json and out/report.json. State: reads. It writes only reports and metrics, never world source; a report kept in a world belongs to the version it read.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row physics.measure: writes out/measures.json

@@ -190,26 +190,26 @@ VERBS = (
          "results, facets, next_cursor}, each result an entry with its address, its licence verdict and a preview "
          "link. Name a result in a call as an input {name, ref: address}. limit is 1 to 100, 20 when absent. Any key "
          "may search, and nothing is metered.",
-         "read", call=_search),
+         "read", "none", call=_search),
     Verb("library_collections", "GET", "/render/library/collections", arguments(kind=_STR),
          "render.library_collections.v1",
          "Lists the library's collections as {catalogue_version, collections}; with kind, only the collections that "
          "hold that kind of file.",
-         "read", call=_collections),
+         "read", "none", call=_collections),
     Verb("library_ls", "GET", "/render/library/ls", arguments(address=_ADDRESS, limit=_INT, cursor=_CURSOR),
          "render.library_ls.v1",
          "Lists one folder of the library as {dirs, entries, next_cursor}. address is a folder address ending in /; "
          "absent, or lib://, lists the collections. limit is 1 to 100, 20 when absent.",
-         "read", call=_ls),
+         "read", "none", call=_ls),
     Verb("library_get", "GET", "/render/library/get", arguments(("address",), address=_ADDRESS),
          "render.library_get.v1",
          "One library file by its address: {entry, url, preview_url, expires_at}, where url is a read link to the "
          "file's bytes. To use the file in a call, name its address as the input's ref instead of this link.",
-         "read", call=_get),
+         "read", "none", call=_get),
     Verb("library_resolve", "POST", "/render/library/resolve",
          arguments(("refs",), refs={"type": "array", "items": _STR}, ttl_s=_INT), "render.library_resolve.v1",
          "Turns up to 100 library addresses into read links: {resolved: [{ref, sha256, bytes, media_type, url, "
          "expires_at, spdx, verdict, attribution}], refused: [{ref, code}]}. ttl_s is how long each link lasts, 60 "
          "to 3600 seconds, 900 when absent.",
-         "read", call=_resolve),
+         "read", "none", call=_resolve),
 )

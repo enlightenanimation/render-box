@@ -1,0 +1,24 @@
+# material.synth
+
+Render Box operation · `op:material.synth`
+
+Draws a tileable physically based material from a graph of real material names and checks it.
+
+- Source: ops.py (OPS['material.synth'])
+- Status: offered
+- State: world_derived
+- Also called: material.synth
+
+## Guidance
+
+Draws a tileable physically based material from a graph of real material names and checks it. graph is a .json input, studio.material_graph.v1: name, size (128 to 2048, a power of 2, default 1024), seed, tile_m (metres one tile spans), base (a measured material by name, from Physically Based's CC0 table of 122: Brick, Concrete, Rust, Iron, Stainless Steel, Gold, Marble, Office Paper, Plastic (PVC), Skin III...), pattern (none, noise: patches of second where noise passes amount; bricks: rows (even) x cols, every other row offset, joint the joint's share of a brick's height, second the joint; tiles: the same unoffset; cells: about cells stones with second between), second, scale (noise period), variation and roughness_variation (0 to 0.3), relief_mm, dirt (0 to 0.4, darkens hollows) and objects (Blender object names). Every field is exactly periodic, so the maps tile by construction. Writes out/albedo.png (sRGB), normal.png (OpenGL), roughness.png, metallic.png, height.png (16-bit), preview.png (2x2 tiled), material.json (studio.material.v1: each material's measured values and Principled BSDF inputs), pb_material.py with pb_materials.json (the Blender helper: run as blender.render's script beside the maps it builds the material and puts it on the graph's objects; imported, pb_material(base='Gold') is a Principled BSDF from the measured values) and out/metrics.json. Blockers: seamless (every map's wrap edge steps no more than 1.25x its largest inner step between neighbouring rows or columns) and physical_range (albedo within 0.3x to 1.5x of the named materials' measured span, its mean within 25% of their measured mean, metalness and roughness as measured). Warning: normals_unit. An unknown name is refused with the nearest names. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row material.synth: writes out/material.json
+- uses [PNG](../format/png.md) (`format:png`): ops.py row material.synth: writes out/albedo.png
+- uses [blender](../tool/blender.md) (`tool:blender`): ops.py row material.synth: its guidance names Blender
+
+## Linked from
+
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this

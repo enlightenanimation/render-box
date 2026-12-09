@@ -1,0 +1,19 @@
+# board.from_previs
+
+Render Box operation · `op:board.from_previs`
+
+A storyboard from previs (worker/board.py's docstring): panels is a studio.panels.v1 file, panels in story order, each {id, camera_ref: {shot, frame}, duration_frames, action, dialogue: [{id, speaker, text, audio?, start?, end?}], cues:...
+
+- Source: ops.py (OPS['board.from_previs'])
+- Status: offered
+- State: world_derived
+- Also called: board.from_previs
+
+## Guidance
+
+A storyboard from previs (worker/board.py's docstring): panels is a studio.panels.v1 file, panels in story order, each {id, camera_ref: {shot, frame}, duration_frames, action, dialogue: [{id, speaker, text, audio?, start?, end?}], cues: [{id, text?, src?, start?, end?}]}; its panel ids are the keys the typed merge (panels) works on. scene is the previs scene, previs its out/dump.json, frames the previs PNGs the panels show (<shot>_<frame>.png, matched by name; ask previs.render for a panel's frame with its frames param). Writes out/board.png (the sheet, four panels a row with captions), out/board.svg (the same page; svg.render makes a PDF), out/panels/<id>.png, out/script.json, out/animatic.timeline.json (studio.timeline.v1: the panels on a camera lane, each speaker's recorded lines on a voice lane timed by their WAVs, script lines and cues on cue lanes, paths under root, default board, where you save out/) and out/metrics.json: B00 every panel resolves to a previs frame and its picture, B01 every previs shot has a panel, B02 the 180-degree line, B03 screen direction and B04 eyelines across consecutive panels of one scene, B08 the animatic passes the checks world_perf_check runs, B09 every line and cue fits its panel, and warnings B05 headroom, B06 rule of thirds, B07 the subject readable on a 160 px thumbnail. Save out/ under root in the world and run world_perf_check on root/animatic.timeline.json to check it there. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them.
+
+## Linked from
+
+- [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this

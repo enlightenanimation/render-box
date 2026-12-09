@@ -1,0 +1,16 @@
+{
+ "schema": "render.human_cast.v1",
+ "name": "ben",
+ "body": {
+  "gender": 0.9,
+  "age": 0.6,
+  "muscle": 0.55,
+  "weight": 0.55,
+  "height": 0.6
+ },
+ "skin": "young_caucasian_male.mhmat",
+ "clothes": [
+  "shoes01.mhclo"
+ ],
+ "rig": "game_engine"
+}

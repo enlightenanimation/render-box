@@ -1,0 +1,28 @@
+# audio.voice_convert
+
+Render Box operation · `op:audio.voice_convert`
+
+Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's tone colour converter, on CPU.
+
+- Source: ops.py (OPS['audio.voice_convert'])
+- Status: offered
+- State: files
+- Also called: audio.voice_convert
+
+## Guidance
+
+Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's tone colour converter, on CPU. Use it only with the documented consent of the person whose voice is the target and of the performer; read the render-box-identity skill first. source is one voice with no music, a .wav of 0.75 to 300 s (at least 0.75 s of it speech) at a common rate (8, 11.025, 16, 22.05, 24, 32, 44.1, 48, 88.2 or 96 kHz); target is a .wav with at least 3 s of speech (10 s or more is better). Convert other audio with audio.process first, and cut a longer take at its pauses. The words, timing and delivery stay the source's; the timbre becomes the target's. Each output is separately editable: out/converted.wav (mono, 24-bit, at the source's rate and exactly its sample count, nothing time-stretched), out/source_se.json and out/target_se.json (the two speaker embeddings), out/timing.json (the take's lag against the source overall and for each stretch of speech, and its pauses matched to the source's) and out/report.json (pins, sha256s, levels and a weak same-model identity score). tau (0 to 1, default 0.3) is how much of the model's spread is sampled and seed (default 0) fixes the draw; torch always runs 16 threads, and on the machine where it was checked the same inputs, tau and seed gave the same take (other machines were not checked, so keep approved takes rather than regenerating them); to fix one line, convert only that take again. Limits: the model works at 22,050 Hz, so by design the take carries nothing above about 11 kHz (not measured); noisy, music-bed and multi-voice sources were not tested, expect poor results; no watermark is added; the measured take has had no listening test, so listen before you use one. State: files. File in, file out, with no recipe in a world: a kept output is taken whole, never merged. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row audio.voice_convert: writes out/source_se.json
+- uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row audio.voice_convert: writes out/converted.wav
+- uses [openvoice-lite](../tool/openvoice-lite.md) (`tool:openvoice-lite`): ops.py row audio.voice_convert: its guidance names OpenVoice
+- uses [openvoice-v2-converter](../tool/openvoice-v2-converter.md) (`tool:openvoice-v2-converter`): ops.py row audio.voice_convert: its guidance names OpenVoice V2
+- uses [tone](../tool/tone.md) (`tool:tone`): ops.py row audio.voice_convert: its guidance names tone
+
+## Linked from
+
+- [render-box](../skill/render-box.md) (`skill:render-box`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this

@@ -5,6 +5,12 @@ digests what decides a rerun: the inputs, the params, the code and the approved 
 record (``pipeline/gates/<id>.json``, ``studio.gate.v1``) approves one stage record by its ``record_digest``, which
 includes the outputs, so a retry that makes new outputs under the same key still reruns everything downstream.
 
+A stage record also names its targets (``pipeline/targets/<id>.json``, ``studio.targets.v1``): the thresholds and the
+metrics its gate will hold it to, written before any candidate exists. The targets file is one of the stage's inputs,
+so moving a target after seeing the output reruns the stage, and a report measured against other thresholds, or
+missing a declared metric, fails the gate. The stage states its own outcome (``verdict``: done, partial, needs_input,
+refused or failed) with the defects it knows remain.
+
 Gates are signed with HMAC-SHA256 by the driver. The keyring lives only in the orchestrator: never in a world, an
 input or a sandbox. A world's ``actor`` is a label anyone can write, so the signature is what makes a gate the
 driver's. Every verification is logged.
@@ -27,13 +33,20 @@ from typing import Any
 from .canon import (Problem, canonical, digest, file_ref_problems, is_sha256, problem, validate_report)
 
 #: Mirrored from the engine's world rules (``world.py``), not imported: the driver never imports the engine.
-WORLD_MAX_FILES = 256
+WORLD_MAX_FILES = 2048
 INLINE_MAX_BYTES = 262144
 STAGE_SCHEMA = "studio.stage.v1"
 GATE_SCHEMA = "studio.gate.v1"
 KEYRING_SCHEMA = "studio.keyring.v1"
 KEYRING_ENV = "STUDIO_KEYRING"
+TARGETS_SCHEMA = "studio.targets.v1"
 GATE_VERDICTS = ("pass", "fail", "escalate")
+#: What a stage says of its own attempt. Only ``done`` and ``partial`` go to the gate; a partial pass escalates.
+STAGE_VERDICTS = ("done", "partial", "needs_input", "refused", "failed")
+#: Why a fix's change is expected to work. ``crash`` repairs count apart from the no-repeat rule.
+FIX_CAUSES = ("contradiction", "backend_ignored", "stale_reference", "missing_tool", "crash")
+#: Gate limits the records apply: a passing check that measured less than this share of its subject escalates.
+GATE_RULES: dict[str, Any] = {"min_coverage": 0.8}
 _RECEIPT_FIELDS = ("op", "op_version", "call_id")
 
 log = logging.getLogger(__name__)
@@ -85,12 +98,34 @@ def record_digest(record: Mapping[str, Any]) -> str:
 def make_stage_record(stage: str, *, inputs: Sequence[Mapping[str, Any]], params: Mapping[str, Any],
                       code: Sequence[Mapping[str, Any]], upstream: Mapping[str, str],
                       outputs: Sequence[Mapping[str, Any]], receipts: Sequence[Mapping[str, Any]],
+                      targets: Mapping[str, Any], verdict: str = "done", remaining_defects: Sequence[str] = (),
                       attempt: int = 0, made_at: str | None = None) -> dict[str, Any]:
-    """A ``studio.stage.v1`` record of one attempt of ``stage``."""
+    """A ``studio.stage.v1`` record of one attempt of ``stage``. ``targets`` is the ``FileRef`` of its targets file,
+    which must also be one of ``inputs`` so that it enters the key."""
     parts = stage_parts(inputs, params, code, upstream)
     return {"schema": STAGE_SCHEMA, "stage": stage, "key": key_of_parts(stage, parts), "parts": parts,
-            "outputs": [dict(r) for r in outputs], "receipts": [dict(r) for r in receipts], "attempt": attempt,
+            "targets": {"path": targets["path"], "sha256": targets["sha256"]},
+            "outputs": [dict(r) for r in outputs], "receipts": [dict(r) for r in receipts],
+            "verdict": verdict, "remaining_defects": [str(d) for d in remaining_defects], "attempt": attempt,
             "made_at": made_at or now()}
+
+
+def targets_problems(doc: Any, stage: str | None = None) -> list[Problem]:
+    """Problems of a ``studio.targets.v1`` file: ``{schema, stage, thresholds:{...}, metrics:[check ids],
+    expected?:{...}}``, with at least one threshold and one metric."""
+    if not isinstance(doc, Mapping) or doc.get("schema") != TARGETS_SCHEMA:
+        return [problem("targets", f"targets are a {TARGETS_SCHEMA} object", "targets")]
+    found: list[Problem] = []
+    if not isinstance(doc.get("stage"), str) or (stage is not None and doc["stage"] != stage):
+        found.append(problem("targets", f"targets name their stage{f' ({stage})' if stage else ''}", "targets.stage"))
+    if not isinstance(doc.get("thresholds"), Mapping) or not doc["thresholds"]:
+        found.append(problem("targets", "thresholds is a non-empty object", "targets.thresholds"))
+    metrics = doc.get("metrics")
+    if not isinstance(metrics, list) or not metrics or not all(isinstance(m, str) and m for m in metrics):
+        found.append(problem("targets", "metrics is a non-empty list of check ids", "targets.metrics"))
+    if "expected" in doc and not isinstance(doc["expected"], Mapping):
+        found.append(problem("targets", "expected is an object", "targets.expected"))
+    return found
 
 
 def _refs_problems(refs: Any, where: str) -> list[Problem]:
@@ -137,6 +172,21 @@ def validate_stage(doc: Any) -> list[Problem]:
     if not isinstance(upstream, Mapping) or not all(is_sha256(v) for v in upstream.values()):
         found.append(problem("parts", "upstream maps each need to its record digest", "parts.upstream"))
     found += _refs_problems(doc.get("outputs"), "outputs") + _receipts_problems(doc.get("receipts"), "receipts")
+    targets = doc.get("targets")
+    found += file_ref_problems(targets, "targets")
+    if isinstance(targets, Mapping) and isinstance(parts.get("inputs"), list) and not any(
+            isinstance(r, Mapping) and r.get("path") == targets.get("path") and r.get("sha256") == targets.get("sha256")
+            for r in parts["inputs"]):
+        found.append(problem("targets", "the targets file is one of the stage's inputs, so it enters the key",
+                             "targets"))
+    verdict, defects = doc.get("verdict"), doc.get("remaining_defects")
+    if verdict not in STAGE_VERDICTS:
+        found.append(problem("stage_verdict", f"verdict is one of {STAGE_VERDICTS}", "verdict"))
+    if not isinstance(defects, list) or not all(isinstance(d, str) and d.strip() for d in defects):
+        found.append(problem("stage_verdict", "remaining_defects is a list of descriptions", "remaining_defects"))
+    elif (verdict == "done") == bool(defects):
+        found.append(problem("stage_verdict", "done lists no remaining defects; any other verdict lists them",
+                             "remaining_defects"))
     if not _whole(doc.get("attempt")):
         found.append(problem("stage", "attempt is a whole number", "attempt"))
     if not isinstance(doc.get("made_at"), str):
@@ -225,16 +275,23 @@ def validate_gate(doc: Any) -> list[Problem]:
     if fix is not None and not (isinstance(fix, Mapping) and isinstance(fix.get("earliest_stage"), str)
                                 and isinstance(fix.get("note"), str)):
         found.append(problem("fix", "fix names earliest_stage and a note", "fix"))
+    elif isinstance(fix, Mapping) and fix.get("cause") is not None and fix["cause"] not in FIX_CAUSES:
+        found.append(problem("fix", f"a fix's cause is one of {FIX_CAUSES}", "fix.cause"))
     if not isinstance(doc.get("history"), list) or not isinstance(doc.get("voter_models"), list):
         found.append(problem("gate", "history and voter_models are lists", "history"))
     return found
 
 
-def report_problems(gate: Mapping[str, Any], report: Any, record: Mapping[str, Any]) -> list[Problem]:
+def report_problems(gate: Mapping[str, Any], report: Any, record: Mapping[str, Any],
+                    targets: Any) -> list[Problem]:
     """Problems of a gate's numbers against the report it names, re-read by the driver: the report must come from
     one of the gate's own receipts, be a valid envelope, have measured an output of ``record`` (the stage record the
     gate approves, so an old passing report cannot be replayed for new work), and its recomputed
-    ``blockers_failed`` must match."""
+    ``blockers_failed`` must match.
+
+    ``targets`` is the stage's targets file, frozen before the record was made: the report must apply exactly its
+    thresholds (``targets_moved``) and measure every metric it declares (``metric_missing``; a ``not_applicable`` row
+    never ran)."""
     numbers = gate["numbers"]
     ref = numbers["report"]
     made = [o for r in gate["receipts"] for o in r.get("outputs") or []]
@@ -246,6 +303,17 @@ def report_problems(gate: Mapping[str, Any], report: Any, record: Mapping[str, A
     measured = set(report["inputs"].values())
     if not any(o.get("sha256") in measured for o in record.get("outputs") or []):
         return [problem("report_stale", "numbers.report measured none of this record's outputs", "numbers.report")]
+    found += targets_problems(targets, record.get("stage"))
+    if found:
+        return found
+    if report["thresholds_sha256"] != digest(dict(targets["thresholds"])):
+        found.append(problem("targets_moved", "the report's thresholds are not the stage's frozen targets",
+                             "numbers.report"))
+    ran = {c["id"] for c in report["checks"] if c.get("status") in ("pass", "fail")}
+    missing = [m for m in targets["metrics"] if m not in ran]
+    if missing:
+        found.append(problem("metric_missing", f"declared metrics never measured: {', '.join(missing)}",
+                             "numbers.report"))
     if report["blockers_failed"] != numbers["blockers_failed"]:
         found.append(problem("blockers_failed", f"the report's failed blockers are {report['blockers_failed']}",
                              "numbers.blockers_failed"))
@@ -256,6 +324,13 @@ def report_problems(gate: Mapping[str, Any], report: Any, record: Mapping[str, A
                 found.append(problem("unjustified_warning", f"warning {w['id']} is neither exempted nor justified",
                                      "numbers.warnings"))
     return found
+
+
+def low_coverage(report: Mapping[str, Any]) -> list[str]:
+    """The checks that passed while measuring less than ``GATE_RULES['min_coverage']`` of their subject."""
+    least = GATE_RULES["min_coverage"]
+    return [c["id"] for c in report.get("checks") or [] if isinstance(c, Mapping) and c.get("status") == "pass"
+            and isinstance(c.get("coverage"), (int, float)) and c["coverage"] < least]
 
 
 # -- the keyring and signatures --------------------------------------------------------------------------------------

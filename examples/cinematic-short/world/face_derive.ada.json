@@ -1,0 +1,10 @@
+{
+ "schema": "studio.face_derive_in.v1",
+ "fps": 24,
+ "layer": "lipsync",
+ "source": {
+  "face": "face/takes/L01.face.json"
+ },
+ "lead_s": 0.0,
+ "line_start_frame": 92
+}

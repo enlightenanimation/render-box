@@ -20,6 +20,8 @@ carrier is `light` and a story beat rides on it. Reason: a pattern alone reads a
 - **Shadertoy form:** a `mainImage(out vec4 fragColor, in vec2 fragCoord)` and no `main`. The engine adds
   `#version 300 es`, `precision highp float` and the uniforms `iResolution`, `iTime`, `iTimeDelta` (1/fps),
   `iFrame` (`round(t * fps)`) and `iMouse` (always zero). Alpha is forced to 1.
+  The file may lead with `#version 300 es`, which the engine drops because its prelude already carries it; any
+  other `#version` line is refused with an error that names it.
 - **Plain form:** a file starting `#version 300 es`, with `main`, its own `out vec4`, and the uniforms `u_time` and
   `u_resolution` if it declares them.
 

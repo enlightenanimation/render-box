@@ -220,6 +220,9 @@ of them.
 | `blender.preview`, `blender.render` | The `.blend` file and, with `params.script`, the caller's Python inside Blender. |
 | Blender sessions | Each session call's `exec` Python on the loaded scene. |
 | `manim.render` | The caller's Manim scene, which is Python. |
+| `sound.patch` | The caller's Pure Data patch, which can read and write files the op's user can. |
+| `cad.build` | The caller's build123d script, which is Python. |
+| `chem.run` | With `script`, the caller's Python in the chemistry interpreter (ASE, PySCF, Cantera, pymatgen). |
 | `web.capture`, `web.snapshot`, `web.pdf` | The caller's page and its scripts in Chrome, which in the image runs without its own sandbox. |
 | `glsl.render`, `lottie.render`, `mermaid.render` | The caller's shader, animation or diagram, drawn by a page in Chrome. |
 | `typst.compile`, `graphviz.render`, `svg.render` | The caller's document, interpreted by Typst, Graphviz or the SVG renderer. |

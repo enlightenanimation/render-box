@@ -1,0 +1,270 @@
+# MengTo Skills
+
+Source repository · `repo:mengto/skills`
+
+Open agent skills for three.js scenes, including scroll fisheye dolly zoom, endless riding parallax, and particles and clouds for a sky.
+
+- Source: https://github.com/MengTo/Skills
+- Pinned at: 6f5ed48224e2ae56f5f9b18cbbd804dbfc233076
+- Licence: MIT
+- Also called: mengto skills, three.js agent skills
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:mengto/skills summary names 'three'
+
+## Linked from
+
+- [Woven cloth material in three.js without texture stretch](../method/3d-cloth-material.md) (`method:3d-cloth-material`) part of this
+- [Assemble a 3D structure piece by piece from wireframe to solid](../method/3d-construction-sequence.md) (`method:3d-construction-sequence`) part of this
+- [Tumbling 3D falling leaves with shared wind and recycling](../method/3d-falling-leaves.md) (`method:3d-falling-leaves`) part of this
+- [Lit 3D feature objects inside HTML cards that turn on hover](../method/3d-feature-objects.md) (`method:3d-feature-objects`) part of this
+- [Four-season states for one 3D scene without rebuilding it](../method/3d-four-seasons.md) (`method:3d-four-seasons`) part of this
+- [Harbour water with depth-aware reflections, rain rings and boat wakes](../method/3d-harbour-water.md) (`method:3d-harbour-water`) part of this
+- [High-poly model detail by scale, with runtime LODs](../method/3d-high-poly-models.md) (`method:3d-high-poly-models`) part of this
+- [Choose texture resolution from projected pixel coverage](../method/3d-high-resolution-textures.md) (`method:3d-high-resolution-textures`) part of this
+- [Painterly ultra-realism for walkable three.js environments](../method/3d-kasumidera-ultra-realism.md) (`method:3d-kasumidera-ultra-realism`) part of this
+- [Hyperreal PBR metal lit by a dark studio of bright cards](../method/3d-metal-material.md) (`method:3d-metal-material`) part of this
+- [Model modular buildings from function and circulation first](../method/3d-modular-buildings.md) (`method:3d-modular-buildings`) part of this
+- [Hover lean plus click-to-inspect for a 3D object](../method/3d-orbit-inspect-demo.md) (`method:3d-orbit-inspect-demo`) part of this
+- [Macro-ready paper sheet material in three.js](../method/3d-paper-material.md) (`method:3d-paper-material`) part of this
+- [Raise a three.js scene to a realism target with a scored loop](../method/3d-realism-with-dream-loop.md) (`method:3d-realism-with-dream-loop`) part of this
+- [Render WebGL sharply at 200 percent and on HiDPI displays](../method/3d-retina-resolution.md) (`method:3d-retina-resolution`) part of this
+- [Camera-correct sky with coherent sun and environment light](../method/3d-sky-background.md) (`method:3d-sky-background`) part of this
+- [Occlusion-aware screen-space sun shafts](../method/3d-sky-rays.md) (`method:3d-sky-rays`) part of this
+- [World-space survey scan pulse over an existing scene](../method/3d-survey-scan.md) (`method:3d-survey-scan`) part of this
+- [Open ocean with Gerstner spectrum, glitter, foam and wake](../method/3d-ultra-realistic-water.md) (`method:3d-ultra-realistic-water`) part of this
+- [Volumetric underwater god rays by marching one swell field](../method/3d-underwater-god-rays.md) (`method:3d-underwater-god-rays`) part of this
+- [Guided and interactive 3D virtual tours](../method/3d-virtual-tour.md) (`method:3d-virtual-tour`) part of this
+- [Light wood in a dark room and score it with a headless ablation scorecard](../method/3d-wood-lighting-scorecard.md) (`method:3d-wood-lighting-scorecard`) part of this
+- [Procedural wood as one MeshPhysicalMaterial from a single grain field](../method/3d-wood-material.md) (`method:3d-wood-material`) part of this
+- [Add damped mouse-driven orbit and parallax to a three.js hero](../method/add-mouse-driven-orbit.md) (`method:add-mouse-driven-orbit`) part of this
+- [Add a WebGPU halftone shader cursor trail as progressive enhancement](../method/add-shader-cursor-trail.md) (`method:add-shader-cursor-trail`) part of this
+- [Minimal agency grid design system](../method/agency-grid-layout-minimal.md) (`method:agency-grid-layout-minimal`) part of this
+- [Align diagonal guides to responsive content edges](../method/align-diagonal-guides.md) (`method:align-diagonal-guides`) part of this
+- [Add a bounded ambient particle atmosphere to one section](../method/ambient-section-particles.md) (`method:ambient-section-particles`) part of this
+- [Anchor weather particle volumes to the camera frustum](../method/anchor-weather-particle-volumes-to-the-camera-frustum.md) (`method:anchor-weather-particle-volumes-to-the-camera-frustum`) part of this
+- [Animate game construction that ends in the exact playable state](../method/animate-3d-construction.md) (`method:animate-3d-construction`) part of this
+- [Animate a liquid-chrome wordmark with shaders](../method/animate-chrome-wordmarks.md) (`method:animate-chrome-wordmarks`) part of this
+- [Animate believable first-person human and robot hands](../method/animate-human-and-robot-hands.md) (`method:animate-human-and-robot-hands`) part of this
+- [Reveal a landscape drawing in brush passes on scroll](../method/animate-ink-landscapes.md) (`method:animate-ink-landscapes`) part of this
+- [Rig and animate a procedural bird in three.js](../method/animate-procedural-birds.md) (`method:animate-procedural-birds`) part of this
+- [Trigger on-scroll animations with IntersectionObserver](../method/animation-on-scroll.md) (`method:animation-on-scroll`) part of this
+- [Design product-grade web motion](../method/animation-systems.md) (`method:animation-systems`) part of this
+- [Convert an article or prompt pack into focused agent skills](../method/article-prompts-to-skills.md) (`method:article-prompts-to-skills`) part of this
+- [Dark atmosphere background with light folds](../method/atmosphere-background.md) (`method:atmosphere-background`) part of this
+- [Audit a UI for AI-design slop with evidence](../method/audit-ai-design-slop.md) (`method:audit-ai-design-slop`) part of this
+- [Audit a site against its references for originality risk](../method/audit-reference-originality.md) (`method:audit-reference-originality`) part of this
+- [Audit, verify with evidence, explain simply](../method/audit-verify-explain-grade-5.md) (`method:audit-verify-explain-grade-5`) part of this
+- [Pick stock-style images from the Aura asset library](../method/aura-asset-images.md) (`method:aura-asset-images`) part of this
+- [Author synchronized game foley cue families](../method/author-game-foley.md) (`method:author-game-foley`) part of this
+- [Author readable flat-world game levels with asserted data](../method/author-game-levels.md) (`method:author-game-levels`) part of this
+- [Perspective WebGL grid background](../method/background-grid-webgl.md) (`method:background-grid-webgl`) part of this
+- [Wire border-beam glow to real UI states](../method/beam-glow-states.md) (`method:beam-glow-states`) part of this
+- [Apply layered neutral elevation shadows in Tailwind](../method/beautiful-shadows.md) (`method:beautiful-shadows`) part of this
+- [Block a first-person camera move onto a real prop target](../method/block-first-person-camera-motion.md) (`method:block-first-person-camera-motion`) part of this
+- [Blue cloudy clean modern design system](../method/blue-cloudy-clean-modern.md) (`method:blue-cloudy-clean-modern`) part of this
+- [Blue laser clean glass layout system](../method/blue-laser-clean-glass-layout.md) (`method:blue-laser-clean-glass-layout`) part of this
+- [Book serif index design system](../method/book-serif-index.md) (`method:book-serif-index`) part of this
+- [Bright green tech WebGL design system](../method/bright-green-tech-system-webgl.md) (`method:bright-green-tech-system-webgl`) part of this
+- [Polished browser screen-recording videos from screenshots](../method/browser-video-recording.md) (`method:browser-video-recording`) part of this
+- [Generate an original 3D cast and a full-body character selector](../method/build-3d-character-selector.md) (`method:build-3d-character-selector`) part of this
+- [Art-direct and build an award-level marketing site](../method/build-awwwards-quality-sites.md) (`method:build-awwwards-quality-sites`) part of this
+- [In-game car garage with real-time customisation and save round trip](../method/build-custom-car-garages.md) (`method:build-custom-car-garages`) part of this
+- [Fan out one original site build per inspiration item, one task each](../method/build-daily-inspiration-sites.md) (`method:build-daily-inspiration-sites`) part of this
+- [Resolve elemental spell casts so impact, damage and obstacles agree](../method/build-elemental-spells.md) (`method:build-elemental-spells`) part of this
+- [First-person sword and spell controls with stable grip and parry](../method/build-first-person-spellblade.md) (`method:build-first-person-spellblade`) part of this
+- [Responsive game audio feedback map](../method/build-game-audio-feedback.md) (`method:build-game-audio-feedback`) part of this
+- [Readable three.js game cameras with bounds, occlusion and tests](../method/build-game-camera-controls.md) (`method:build-game-camera-controls`) part of this
+- [In-game changelog as a release ledger tied to production history](../method/build-game-changelog.md) (`method:build-game-changelog`) part of this
+- [Data-driven cooking system with timed batches and bonuses](../method/build-game-cooking.md) (`method:build-game-cooking`) part of this
+- [Farming loop from crop choice to harvest and meal](../method/build-game-farming.md) (`method:build-game-farming`) part of this
+- [Fishing system with believable bites and a tested catch transaction](../method/build-game-fishing.md) (`method:build-game-fishing`) part of this
+- [Atomic typed game inventory with no-loss tests](../method/build-game-inventory.md) (`method:build-game-inventory`) part of this
+- [Production-linked browser map editor with an explicit authority boundary](../method/build-game-map-editor.md) (`method:build-game-map-editor`) part of this
+- [Shared monster asset contract for web action games](../method/build-game-monster-system.md) (`method:build-game-monster-system`) part of this
+- [Choose asset representation per game need in a hybrid pipeline](../method/build-hybrid-game-assets.md) (`method:build-hybrid-game-assets`) part of this
+- [Emit a pointer particle trail by distance travelled](../method/build-interactive-particle-trail.md) (`method:build-interactive-particle-trail`) part of this
+- [Build one complete isometric ARPG loop before expanding](../method/build-isometric-arpg.md) (`method:build-isometric-arpg`) part of this
+- [Lay out a driveable town readable from the car](../method/build-japanese-driving-towns.md) (`method:build-japanese-driving-towns`) part of this
+- [Camera-space raindrops that refract the live scene](../method/build-lens-raindrops.md) (`method:build-lens-raindrops`) part of this
+- [Host a three.js engine inside a native SwiftUI Mac app](../method/build-mac-app-with-threejs.md) (`method:build-mac-app-with-threejs`) part of this
+- [Mobile-first three.js game controls, HUD and budgets](../method/build-mobile-threejs-games.md) (`method:build-mobile-threejs-games`) part of this
+- [Point-cloud and wireframe scan driven by one signed distance](../method/build-point-cloud-scan.md) (`method:build-point-cloud-scan`) part of this
+- [Realistic retrofuturistic district from code](../method/build-retrofuturistic-3d-worlds.md) (`method:build-retrofuturistic-3d-worlds`) part of this
+- [Truthful rigged actor packages with a validated manifest](../method/build-rigged-game-assets.md) (`method:build-rigged-game-assets`) part of this
+- [Data-driven enemy archetypes and movesets](../method/build-threejs-enemy-systems.md) (`method:build-threejs-enemy-systems`) part of this
+- [Build a scroll-conducted persistent three.js world](../method/build-threejs-scroll-worlds.md) (`method:build-threejs-scroll-worlds`) part of this
+- [Photoreal walkable interiors judged from the player eye while moving](../method/build-ultra-realistic-game-interiors.md) (`method:build-ultra-realistic-game-interiors`) part of this
+- [Card-plus-inspector asset review pairs with provenance](../method/build-vesperfall-review-assets.md) (`method:build-vesperfall-review-assets`) part of this
+- [Responsive fantasy HUD laid out on real gameplay frames](../method/build-wayfinder-hud.md) (`method:build-wayfinder-hud`) part of this
+- [Reveal geometry with a world-space wireframe scan wavefront](../method/build-wireframe-scan-reveal.md) (`method:build-wireframe-scan-reveal`) part of this
+- [Burn transition from signed distance to a noisy front](../method/burn-transition-from-signed-distance-to-a-noisy-front.md) (`method:burn-transition-from-signed-distance-to-a-noisy-front`) part of this
+- [Character turnaround sheet before any image-to-3D spend](../method/character-turnaround-sheet.md) (`method:character-turnaround-sheet`) part of this
+- [Build a cinematic GSAP, ScrollTrigger and Lenis motion system](../method/cinematic-gsap-lenis-motion-system.md) (`method:cinematic-gsap-lenis-motion-system`) part of this
+- [Build cinematic scroll storytelling pages](../method/cinematic-scroll-storytelling.md) (`method:cinematic-scroll-storytelling`) part of this
+- [Clean minimal beige light-mode design system](../method/clean-minimal-beige-light-mode.md) (`method:clean-minimal-beige-light-mode`) part of this
+- [Add a lightweight interactive globe with cobe](../method/cobejs.md) (`method:cobejs`) part of this
+- [Transparent PNG asset generation with alpha verification](../method/codex-gpt-image-2-5-flare.md) (`method:codex-gpt-image-2-5-flare`) part of this
+- [Compose a botanical landing page as a six-chapter field guide](../method/compose-a-woodland-landing-page.md) (`method:compose-a-woodland-landing-page`) part of this
+- [Add vertical container lines with corner squares](../method/container-lines.md) (`method:container-lines`) part of this
+- [Photographic lenses, sensor fit and depth-aware focus in three.js](../method/control-camera-lenses.md) (`method:control-camera-lenses`) part of this
+- [Apply diagonal-cut corners to controls and panels](../method/corner-diagonals.md) (`method:corner-diagonals`) part of this
+- [Corner laser composition](../method/corner-lasers.md) (`method:corner-lasers`) part of this
+- [Make a lip-synced AI avatar of yourself](../method/create-ai-avatar.md) (`method:create-ai-avatar`) part of this
+- [Specify readable, budgeted game VFX before spectacle](../method/create-game-vfx.md) (`method:create-game-vfx`) part of this
+- [Give a flat photo 3D ripples with a depth-warped grid](../method/create-photo-grid-ripples.md) (`method:create-photo-grid-ripples`) part of this
+- [Fade element edges with CSS alpha masks](../method/css-alpha-masking.md) (`method:css-alpha-masking`) part of this
+- [Add subtle gradient borders to premium surfaces](../method/css-border-gradient.md) (`method:css-border-gradient`) part of this
+- [Recurring dated UI inspiration capture bundle](../method/daily-ui-inspiration-capture.md) (`method:daily-ui-inspiration-capture`) part of this
+- [Dark blue contrasting clean design system](../method/dark-blue-contrasting-clean.md) (`method:dark-blue-contrasting-clean`) part of this
+- [Dark glass clean layout system](../method/dark-glass-clean-layout.md) (`method:dark-glass-clean-layout`) part of this
+- [Tactical action combat as explicit, testable state machines](../method/design-action-combat.md) (`method:design-action-combat`) part of this
+- [Prompt UI generation like a design system](../method/design-first-ui-prompting.md) (`method:design-first-ui-prompting`) part of this
+- [Design encounters as decisions, not actor counts](../method/design-game-encounters.md) (`method:design-game-encounters`) part of this
+- [Glass game UI tuned over worst-case moving backgrounds](../method/design-glass-game-hud.md) (`method:design-glass-game-hud`) part of this
+- [Motivate shot transitions with a prop, reflection or gesture](../method/design-motion-for-shot-transitions.md) (`method:design-motion-for-shot-transitions`) part of this
+- [Translate painted references into neoclassical landing pages](../method/design-neoclassical-pages.md) (`method:design-neoclassical-pages`) part of this
+- [Design legible spatial AR readouts for moving footage](../method/design-spatial-ar-readouts.md) (`method:design-spatial-ar-readouts`) part of this
+- [Build a photoreal digital twin that people who know you accept](../method/digital-twin.md) (`method:digital-twin`) part of this
+- [Direct a code-rendered short film around character intent](../method/direct-procedural-short-films.md) (`method:direct-procedural-short-films`) part of this
+- [Reveal dither and ASCII ink under the pointer](../method/dither-ascii-ink-hover.md) (`method:dither-ascii-ink-hover`) part of this
+- [Render a dark ordered-dither procedural background](../method/dither-background.md) (`method:dither-background`) part of this
+- [Dither laser dark-mode design system](../method/dither-laser-dark-mode.md) (`method:dither-laser-dark-mode`) part of this
+- [Design a documentary brutalist agency site](../method/documentary-brutalist-agency.md) (`method:documentary-brutalist-agency`) part of this
+- [Build an editorial portfolio as project-led chapters](../method/editorial-portfolio-chapters.md) (`method:editorial-portfolio-chapters`) part of this
+- [Design an editorial service-booking site](../method/editorial-service-booking.md) (`method:editorial-service-booking`) part of this
+- [Editorial tech design system](../method/editorial-tech.md) (`method:editorial-tech`) part of this
+- [Text-to-speech generation with config kept out of the skill](../method/elevenlabs-tts.md) (`method:elevenlabs-tts`) part of this
+- [Emit pointer-trail particles by distance, not time](../method/emit-pointer-trail-particles-by-distance-not-time.md) (`method:emit-pointer-trail-particles-by-distance-not-time`) part of this
+- [Endless riding landscape with correct parallax](../method/endless-riding-parallax.md) (`method:endless-riding-parallax`) part of this
+- [Make falling leaves read as leaves](../method/falling-leaves.md) (`method:falling-leaves`) part of this
+- [Keep a loader animating while the main thread is blocked](../method/fire-paper-loader.md) (`method:fire-paper-loader`) part of this
+- [Fire and smoke skill VFX as one visual language](../method/fire-smoke-skill-vfx.md) (`method:fire-smoke-skill-vfx`) part of this
+- [Procedural fern and moss forest-floor specimen](../method/forest-floor-specimen.md) (`method:forest-floor-specimen`) part of this
+- [Build minimal framed grid layouts](../method/framed-grid-layout.md) (`method:framed-grid-layout`) part of this
+- [Framed tech dark border-gradient system](../method/framed-tech-dark-border-gradient.md) (`method:framed-tech-dark-border-gradient`) part of this
+- [Funky purple container tech system](../method/funky-purple-container-tech.md) (`method:funky-purple-container-tech`) part of this
+- [AAA-looking game character GLB from concept to lit viewer in an hour](../method/game-dev-character-model.md) (`method:game-dev-character-model`) part of this
+- [Combat animation standard with per-frame arm tests and blind critics](../method/game-dev-combat-animation.md) (`method:game-dev-combat-animation`) part of this
+- [Score and polish combat skills with blind two-judge rounds](../method/game-dev-combat-skill-polish.md) (`method:game-dev-combat-skill-polish`) part of this
+- [Generate architecture from a parametric part vocabulary](../method/generate-architecture-from-a-parametric-part-vocabulary.md) (`method:generate-architecture-from-a-parametric-part-vocabulary`) part of this
+- [Generate a fictional logo family on one sheet and extract it](../method/generate-ledger-logo-register.md) (`method:generate-ledger-logo-register`) part of this
+- [Reference-inspired brand worlds without copying signatures](../method/generate-reference-inspired-brand-worlds.md) (`method:generate-reference-inspired-brand-worlds`) part of this
+- [Place a person's talking twin inside a game, three.js or Blender world](../method/genjutsu-scene.md) (`method:genjutsu-scene`) part of this
+- [Glass dark-mode clock design system](../method/glass-dark-mode-clock.md) (`method:glass-dark-mode-clock`) part of this
+- [Build dark glassmorphism with masked gradient borders](../method/glass-dark-ui.md) (`method:glass-dark-ui`) part of this
+- [Visualise data on a 3D globe with globe.gl](../method/globe-gl.md) (`method:globe-gl`) part of this
+- [Render a particle globe with core and orbital ring](../method/globe-particles.md) (`method:globe-particles`) part of this
+- [Make gooey merging blobs with SVG filters](../method/gooey-blob-system.md) (`method:gooey-blob-system`) part of this
+- [Light card groups and borders with one pointer flashlight](../method/gradient-border-flashlight.md) (`method:gradient-border-flashlight`) part of this
+- [GSAP ScrollTrigger sticky product storytelling](../method/gsap-scrolltrigger-storytelling.md) (`method:gsap-scrolltrigger-storytelling`) part of this
+- [High-contrast skeuomorphic clean system](../method/high-contrast-skeuomorphic-clean.md) (`method:high-contrast-skeuomorphic-clean`) part of this
+- [Drive horizontal scroll scenes from scroll position alone](../method/horizontal-scroll-scenes.md) (`method:horizontal-scroll-scenes`) part of this
+- [Hover particle dissolve around the pointer hit](../method/hover-particle-dissolve.md) (`method:hover-particle-dissolve`) part of this
+- [Show an app working with a live HTML demo instead of a recording](../method/html-demo.md) (`method:html-demo`) part of this
+- [Make a one-minute HTML explainer video clocked by the voice](../method/html-explainer-video.md) (`method:html-explainer-video`) part of this
+- [Turn a tweet, page or video into a word-cut 9:16 reel](../method/html-reel.md) (`method:html-reel`) part of this
+- [Turn an HTML reference into a screenshot-backed interaction prompt pack](../method/html-to-interaction-prompts.md) (`method:html-to-interaction-prompts`) part of this
+- [Ice and frost skill VFX: grown dendritic frost and traced convex ice](../method/ice-frost-skill-vfx.md) (`method:ice-frost-skill-vfx`) part of this
+- [SVG spot illustration in the bold pop style](../method/illustration-bold-pop.md) (`method:illustration-bold-pop`) part of this
+- [SVG spot illustration in the flat style](../method/illustration-flat.md) (`method:illustration-flat`) part of this
+- [SVG spot illustration in the flat with black style](../method/illustration-flat-with-black.md) (`method:illustration-flat-with-black`) part of this
+- [SVG spot illustration in the framed panel style](../method/illustration-framed-panel.md) (`method:illustration-framed-panel`) part of this
+- [SVG spot illustration in the grainy gouache style](../method/illustration-grainy-gouache.md) (`method:illustration-grainy-gouache`) part of this
+- [SVG spot illustration in the halftone line style](../method/illustration-halftone-line.md) (`method:illustration-halftone-line`) part of this
+- [SVG spot illustration in the ink sketch style](../method/illustration-ink-sketch.md) (`method:illustration-ink-sketch`) part of this
+- [SVG spot illustration in the isometric mono style](../method/illustration-isometric-mono.md) (`method:illustration-isometric-mono`) part of this
+- [SVG spot illustration in the line interior style](../method/illustration-line-interior.md) (`method:illustration-line-interior`) part of this
+- [SVG spot illustration in the one-line style](../method/illustration-one-line.md) (`method:illustration-one-line`) part of this
+- [SVG spot illustration in the outlined cartoon style](../method/illustration-outlined-cartoon.md) (`method:illustration-outlined-cartoon`) part of this
+- [Draw a teal spot illustration as an SVG card](../method/illustration-teal-spot.md) (`method:illustration-teal-spot`) part of this
+- [Draw a two-colour brush-marker SVG scene](../method/illustration-two-colour-brush.md) (`method:illustration-two-colour-brush`) part of this
+- [Draw a vintage screen-print emblem as SVG](../method/illustration-vintage-emblem.md) (`method:illustration-vintage-emblem`) part of this
+- [Image-first grid design system](../method/image-first-grid-layout.md) (`method:image-first-grid-layout`) part of this
+- [Approved image to multiview reference, textured master and rigged game character](../method/image-to-3d-character.md) (`method:image-to-3d-character`) part of this
+- [Generate the design image first, then code the site to match it](../method/image-to-code.md) (`method:image-to-code`) part of this
+- [Choose an image-to-3D route and rig to idle, walk and run in three.js](../method/image-to-rigged-character.md) (`method:image-to-rigged-character`) part of this
+- [Wall-aware fog of war with a shared perception system](../method/implement-fog-of-war.md) (`method:implement-fog-of-war`) part of this
+- [Contour map and raised relief from one height field](../method/interactive-topography.md) (`method:interactive-topography`) part of this
+- [Iterate until verified: lock the task, turn ambition into gates, blind review](../method/iterate-until-verified.md) (`method:iterate-until-verified`) part of this
+- [Structure a high-conversion landing page](../method/landing-page.md) (`method:landing-page`) part of this
+- [Write a landing-page hero prompt in a fixed seven-part order](../method/landing-page-hero-prompt-in-seven-parts.md) (`method:landing-page-hero-prompt-in-seven-parts`) part of this
+- [Run a landing-page build all the way to a released long tutorial](../method/landing-page-to-tutorial.md) (`method:landing-page-to-tutorial`) part of this
+- [Light a procedural desk interior with coupled window and blinds](../method/light-a-threejs-workspace.md) (`method:light-a-threejs-workspace`) part of this
+- [Light-mode paper technical system](../method/light-mode-paper-technical.md) (`method:light-mode-paper-technical`) part of this
+- [Bring a three.js film set toward photographic realism](../method/light-photorealistic-threejs-sets.md) (`method:light-photorealistic-threejs-sets`) part of this
+- [Build a readable three.js background with directional light and depth](../method/light-threejs-backgrounds.md) (`method:light-threejs-backgrounds`) part of this
+- [Lightning energy skill VFX: stepped leaders, storm orb, shared composite](../method/lightning-energy-skill-vfx.md) (`method:lightning-energy-skill-vfx`) part of this
+- [Add animated liquid-metal WebGL borders with metal-fx](../method/liquid-metal-border.md) (`method:liquid-metal-border`) part of this
+- [Cut a long video into a 60-second vertical short with a twin](../method/long-video-to-short.md) (`method:long-video-to-short`) part of this
+- [Make a 4-5 minute making-of film that is a demo, not a presentation](../method/making-of-film.md) (`method:making-of-film`) part of this
+- [Reveal headings word by word through a mask with ScrollTrigger](../method/masked-reveal.md) (`method:masked-reveal`) part of this
+- [Set up 2D physics interactions with Matter.js](../method/matterjs.md) (`method:matterjs`) part of this
+- [Build a dark-blue procedural mesh-gradient design system](../method/mesh-gradient-dark-blue-clean.md) (`method:mesh-gradient-dark-blue-clean`) part of this
+- [Ship every skill demo with a minimal, a recreate and a remix prompt](../method/minimal-recreate-remix-prompt-set.md) (`method:minimal-recreate-remix-prompt-set`) part of this
+- [Model a playable car fleet procedurally on one measured chassis](../method/model-procedural-3d-cars.md) (`method:model-procedural-3d-cars`) part of this
+- [Model and light miniature three.js control icons](../method/model-threejs-control-icons.md) (`method:model-threejs-control-icons`) part of this
+- [Build dark moss-glass action pills and cards](../method/moss-glass-controls.md) (`method:moss-glass-controls`) part of this
+- [Design neoclassical ledger interfaces](../method/neoclassical-ledger-ui.md) (`method:neoclassical-ledger-ui`) part of this
+- [Nested container clean agency system](../method/nested-container-clean-agency.md) (`method:nested-container-clean-agency`) part of this
+- [Build container-in-container frame layouts](../method/nested-container-frames.md) (`method:nested-container-frames`) part of this
+- [Keep generic AI design defaults out while building UI](../method/no-ai-design-slop.md) (`method:no-ai-design-slop`) part of this
+- [Design credible enterprise AI operations product pages](../method/operational-enterprise-ai.md) (`method:operational-enterprise-ai`) part of this
+- [Profile and optimise three.js games on a repeatable encounter](../method/optimize-threejs-games.md) (`method:optimize-threejs-games`) part of this
+- [Optimise web animations: pause offscreen work and release resources](../method/optimize-web-animations.md) (`method:optimize-web-animations`) part of this
+- [Orange clean paper SaaS system](../method/orange-clean-paper-saas.md) (`method:orange-clean-paper-saas`) part of this
+- [Paint ink on a drawing as it scrolls into view](../method/paint-ink-on-scroll.md) (`method:paint-ink-on-scroll`) part of this
+- [Perching butterfly that lands on a real plant surface](../method/perching-butterfly.md) (`method:perching-butterfly`) part of this
+- [Apple app performance profiling by decision tree](../method/performance-profiling.md) (`method:performance-profiling`) part of this
+- [Project perspective-correct dot grids onto surfaces](../method/project-surface-dot-grids.md) (`method:project-surface-dot-grids`) part of this
+- [Turn a project's history into a 20-30 minute tutorial film](../method/project-to-tutorial-film.md) (`method:project-to-tutorial-film`) part of this
+- [Publish a local project to GitHub with separate visibility and deploy gates](../method/publish-project-to-github.md) (`method:publish-project-to-github`) part of this
+- [Refract a live backdrop through a liquid-glass panel](../method/refract-liquid-glass.md) (`method:refract-liquid-glass`) part of this
+- [Relight a flat painting with depth, normal and roughness maps](../method/relight-painted-surfaces.md) (`method:relight-painted-surfaces`) part of this
+- [Render eyewear and lens distortion in first person](../method/render-eyewear-and-lens-distortion.md) (`method:render-eyewear-and-lens-distortion`) part of this
+- [Find out how a device or app talks before integrating it](../method/reverse-engineer-devices-and-apps.md) (`method:reverse-engineer-devices-and-apps`) part of this
+- [Windborne particles and 3D clouds tied to terrain and travel](../method/ride-particles-and-clouds.md) (`method:ride-particles-and-clouds`) part of this
+- [Build a modular rigged 3D character from a design sheet](../method/rig-modular-characters.md) (`method:rig-modular-characters`) part of this
+- [Ring the camera with a polar-grid heightfield landscape](../method/ring-the-camera-with-a-polar-grid-heightfield-landscape.md) (`method:ring-the-camera-with-a-polar-grid-heightfield-landscape`) part of this
+- [Make a 9:16 short set in the creator's 3D room](../method/room-short-9x16.md) (`method:room-short-9x16`) part of this
+- [Score against an anchored rubric and improve to a target](../method/score-against-an-anchored-rubric-and-improve-to-a-target.md) (`method:score-against-an-anchored-rubric-and-improve-to-a-target`) part of this
+- [Scroll-driven fisheye dolly zoom that keeps the subject framed](../method/scroll-fisheye-dolly-zoom.md) (`method:scroll-fisheye-dolly-zoom`) part of this
+- [Build a segmented field navigation dock](../method/segmented-field-menu.md) (`method:segmented-field-menu`) part of this
+- [Shade a glass button press with a release wave](../method/shade-glass-button-press.md) (`method:shade-glass-button-press`) part of this
+- [Ship a verified web game commit and prove the deployment](../method/ship-web-games.md) (`method:ship-web-games`) part of this
+- [Release a short on every platform and close it out](../method/short-release.md) (`method:short-release`) part of this
+- [Recut a vertical short with the avatar twin as camera](../method/short-twin-camera.md) (`method:short-twin-camera`) part of this
+- [Placeable game structures whose footprint matches walkable space](../method/site-3d-game-structures.md) (`method:site-3d-game-structures`) part of this
+- [Make a long sponsored tutorial film drawn in HTML from the voice clock](../method/sponsored-tutorial-film.md) (`method:sponsored-tutorial-film`) part of this
+- [Stitched full-page capture of lazy and scroll-animated pages](../method/stitched-full-page-capture.md) (`method:stitched-full-page-capture`) part of this
+- [Make a 'how I made this' techniques short](../method/techniques-short.md) (`method:techniques-short`) part of this
+- [Test playable web games with a journey matrix and real browser evidence](../method/test-playable-web-games.md) (`method:test-playable-web-games`) part of this
+- [Texture landscapes from physical reasons at three detail scales](../method/texture-3d-game-landscapes.md) (`method:texture-3d-game-landscapes`) part of this
+- [Post to TikTok through TikTok Studio while the API app is unapproved](../method/tiktok-post.md) (`method:tiktok-post`) part of this
+- [Legible, bounded, reproducible enemy AI](../method/tune-enemy-ai.md) (`method:tune-enemy-ai`) part of this
+- [Turn a long story into a scroll-driven page with one renderer](../method/turn-a-long-story-into-a-scroll-driven-page-with-one-renderer.md) (`method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`) part of this
+- [Pick Unsplash images at the right ratio](../method/unsplash-asset-images.md) (`method:unsplash-asset-images`) part of this
+- [Rebuild an admired film's motion shots as original HTML motion scenes](../method/url-to-motion-design.md) (`method:url-to-motion-design`) part of this
+- [Turn a reference video into a builder-ready superprompt](../method/video-to-superprompt.md) (`method:video-to-superprompt`) part of this
+- [Water and crystal skill VFX: ray-marched orb, beaded streams, real pools](../method/water-crystal-skill-vfx.md) (`method:water-crystal-skill-vfx`) part of this
+- [Package a working web technique as a skill with mechanism and fidelity demo](../method/web-technique-to-skill.md) (`method:web-technique-to-skill`) part of this
+- [Assemble a weekly 2x2 project roundup video and post](../method/weekly-project-roundup.md) (`method:weekly-project-roundup`) part of this
+- [Scroll-chapter cameras over one seeded valley](../method/woodland-chapter-cameras.md) (`method:woodland-chapter-cameras`) part of this
+- [Write in one person's voice from a deduplicated post corpus](../method/write-like-meng-on-x.md) (`method:write-like-meng-on-x`) part of this
+- [Bookmarks to source-backed quote-post drafts calibrated on recent posts](../method/x-bookmark-quote-posts.md) (`method:x-bookmark-quote-posts`) part of this
+- [Analytic assertions for camera and parallax invariants](../verifier/analytic-camera-invariant-assertions.md) (`verifier:analytic-camera-invariant-assertions`) part of this
+- [Anchored 0-10 rubric scored by a fresh critic](../verifier/anchored-rubric-fresh-critic.md) (`verifier:anchored-rubric-fresh-critic`) part of this
+- [Blind A/B against the last release](../verifier/blind-ab-against-last-release.md) (`verifier:blind-ab-against-last-release`) part of this
+- [Blind two-judge scoring of contact strips](../verifier/blind-two-judge-contact-strip-scoring.md) (`verifier:blind-two-judge-contact-strip-scoring`) part of this
+- [Fixed-standard critic for attack animation sheets](../verifier/fixed-standard-attack-animation-critic.md) (`verifier:fixed-standard-attack-animation-critic`) part of this
+- [Game asset manifest validator](../verifier/game-asset-manifest-validator.md) (`verifier:game-asset-manifest-validator`) part of this
+- [Gate table checked by independent blind verifiers](../verifier/gate-table-independent-verifier.md) (`verifier:gate-table-independent-verifier`) part of this
+- [Headless render scorecard with baseline and per-layer ablation](../verifier/headless-render-scorecard-with-layer-ablation.md) (`verifier:headless-render-scorecard-with-layer-ablation`) part of this
+- [Level data consistency assertions](../verifier/level-data-consistency-assertions.md) (`verifier:level-data-consistency-assertions`) part of this
+- [Monster asset conformance check](../verifier/monster-asset-conformance-check.md) (`verifier:monster-asset-conformance-check`) part of this
+- [Playable game journey matrix](../verifier/playable-game-journey-matrix.md) (`verifier:playable-game-journey-matrix`) part of this
+- [PNG alpha transparency check](../verifier/png-alpha-transparency-check.md) (`verifier:png-alpha-transparency-check`) part of this
+- [Reference originality audit](../verifier/reference-originality-audit.md) (`verifier:reference-originality-audit`) part of this
+- [Zoomed render and five-criteria critique for SVG spot illustrations](../verifier/svg-spot-illustration-zoom-and-critique.md) (`verifier:svg-spot-illustration-zoom-and-critique`) part of this

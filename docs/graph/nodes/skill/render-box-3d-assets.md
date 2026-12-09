@@ -1,0 +1,29 @@
+# render-box-3d-assets
+
+Render Box skill · `skill:render-box-3d-assets`
+
+Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE with mvs-texturing for models built from photos). Load it when a person gives you an OBJ, glTF, GLB or USD file to convert, make smaller or check, or asks for a model made from photographs.
+
+- Source: skills/render-box-3d-assets/SKILL.md
+
+## Links
+
+- uses [cad.build](../op/cad.build.md) (`op:cad.build`): skills/render-box-3d-assets/SKILL.md:10 names cad.build
+- uses [model.preview](../op/model.preview.md) (`op:model.preview`): skills/render-box-3d-assets/SKILL.md:10 names model.preview
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-3d-assets/SKILL.md:3 names sandbox.run
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-3d-assets/SKILL.md:9 names web.capture
+- uses [assimp](../tool/assimp.md) (`tool:assimp`): skills/render-box-3d-assets/SKILL.md:3 names assimp
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-3d-assets/SKILL.md:23 names Blender
+- uses [draco3dgltf](../tool/draco3dgltf.md) (`tool:draco3dgltf`): skills/render-box-3d-assets/SKILL.md:3 names draco3dgltf
+- uses [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`): skills/render-box-3d-assets/SKILL.md:3 names glTF Transform
+- uses [gltf-validator](../tool/gltf-validator.md) (`tool:gltf-validator`): skills/render-box-3d-assets/SKILL.md:3 names gltf-validator
+- uses [gltfpack](../tool/gltfpack.md) (`tool:gltfpack`): skills/render-box-3d-assets/SKILL.md:3 names gltfpack
+- uses [kiln](../tool/kiln.md) (`tool:kiln`): skills/render-box-3d-assets/SKILL.md:3 names kiln
+- uses [libtbb12](../tool/libtbb12.md) (`tool:libtbb12`): skills/render-box-3d-assets/SKILL.md:26 names libtbb12
+- uses [meshoptimizer](../tool/meshoptimizer.md) (`tool:meshoptimizer`): skills/render-box-3d-assets/SKILL.md:3 names meshoptimizer
+- uses [mve](../tool/mve.md) (`tool:mve`): skills/render-box-3d-assets/SKILL.md:3 names mve
+- uses [mvs-texturing](../tool/mvs-texturing.md) (`tool:mvs-texturing`): skills/render-box-3d-assets/SKILL.md:3 names mvs-texturing
+- uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-box-3d-assets/SKILL.md:19 names numpy
+- uses [three](../tool/three.md) (`tool:three`): skills/render-box-3d-assets/SKILL.md:83 names three.js
+- uses [trimesh](../tool/trimesh.md) (`tool:trimesh`): skills/render-box-3d-assets/SKILL.md:3 names trimesh
+- uses [usd-core](../tool/usd-core.md) (`tool:usd-core`): skills/render-box-3d-assets/SKILL.md:3 names usd-core

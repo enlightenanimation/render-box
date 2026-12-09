@@ -26,6 +26,19 @@ PILLOW_VERSION=13.0.0
 LANDMARKER_URL=https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 LANDMARKER_BYTES=3758596
 LANDMARKER_SHA256=64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+# human.build's figures (/opt/tools/mpfb): MPFB2, the MakeHuman add-on for Blender (GPL-3.0-or-later, runs only inside
+# Blender), the MakeHuman system assets and the faceunits01 targets (the 52 ARKit face units), both CC0-1.0. The
+# community site's forum closed on 21 Oct 2026; its two zips are pinned here by size and sha256.
+MPFB_VERSION=2.0.18
+MPFB_URL=https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip
+MPFB_BYTES=45956992
+MPFB_SHA256=c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad
+MH_ASSETS_URL=https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+MH_ASSETS_BYTES=280737770
+MH_ASSETS_SHA256=b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107
+FACEUNITS_URL=https://files.makehumancommunity.org/functional/faceunits01.zip
+FACEUNITS_BYTES=257821
+FACEUNITS_SHA256=d113107bd7eb59f3af4df6fc0ec29bfcc593f496d0b336aec14f086a80ce7146
 # MediaPipe's own dependency, named so the vision venv video.face_replace runs in is the measured one (11-26).
 OPENCV_CONTRIB_VERSION=5.0.0.93
 # audio.clean's default method: DeepFilterNet's release executable, the DeepFilterNet 3 model inside it. The release
@@ -77,6 +90,13 @@ VMAF_VERSION=3.2.1
 VMAF_URL=https://github.com/Netflix/vmaf/releases/download/v3.2.1/vmaf-linux-x86_64-clang.zip
 VMAF_BYTES=550079
 VMAF_SHA256=7469083046f30fc97ebca01b06f4e4df572142e62f56fd65833c010653c5240f
+# sfizz's SFZ renderer (sound and music ops), built from its release tarball, which carries its submodules (BSD-2-Clause).
+SFIZZ_VERSION=1.2.3
+SFIZZ_URL=https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3.tar.gz
+SFIZZ_BYTES=19102967
+SFIZZ_SHA256=a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822
+# VCSL (CC0-1.0) at the v1.2.2-RC commit: twelve instruments, each file by size and sha256 in images/licenses/vcsl/FILES.tsv.
+VCSL_COMMIT=b6e6ac82d22248edee98a0bde185eb9ef6d439ad
 # MediaPipe task bundles, path:bytes:sha256 under https://storage.googleapis.com/mediapipe-models/.
 MEDIAPIPE_TASKS="pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task:5777746:59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task:9398198:5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1 hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task:7819105:fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
 # Depth Anything V2 Small only (Apache-2.0; Base, Large and Giant are CC-BY-NC-4.0), file:bytes:sha256 at the revision.
@@ -99,10 +119,36 @@ TOOLS=/opt/render
 BLENDER_VERSION=5.3.0
 # The catalogue's tools (licences in MANIFEST.json, at the surface).
 MATPLOTLIB_VERSION=3.11.2
+# physics.run and physics.measure: MuJoCo C's Python bindings (Apache-2.0) in the gfx venv, the version the G4 measured.
+MUJOCO_VERSION=4.1.0
+MUJOCO_PIN_TIME=2026-12-02T00:00:00Z
 VTRACER_VERSION=0.6.15
 MANIM_VERSION=0.22.1
 MANIMPANGO_VERSION=0.7.1
 PYCAIRO_VERSION=1.29.2
+# cad.build and model.preview (/opt/tools/cad): build123d (Apache-2.0) on OCCT through OCP's no-VTK wheel (Apache-2.0
+# bindings, OCCT LGPL-2.1 with its exception), and F3D's wheel (BSD-3-Clause; it bundles VTK and an LGPL FFmpeg with
+# OpenH264 only). F3D has no Linux arm64 wheel, so an arm64 image carries no CAD interpreter (as deep-filter).
+BUILD123D_VERSION=0.14.0
+CAD_PIN_TIME=2026-12-05T00:00:00Z
+OCP_NOVTK_VERSION=8.0.1.1.0
+F3D_VERSION=4.0.1
+# chem.run and chem.measure (/opt/tools/chem): RDKit (BSD-3-Clause), SELFIES (Apache-2.0), ASE (LGPL-2.1-or-later),
+# PySCF (Apache-2.0), Cantera (BSD-3-Clause), pymatgen (MIT), PoseBusters (BSD-3-Clause), spyrmsd (MIT) and MDAnalysis
+# (LGPL-3.0-or-later), each imported as a library, and tblite (LGPL-3.0-or-later, GFN2-xTB), which has no Linux arm64
+# wheel, so an arm64 image's chem.run has no engine xtb. RDKit 2026.9.3 (30 Nov) and ASE 3.30.0 (27 Nov) were
+# published after RENDER_PIN_TIME, so the venv resolves under its own cutoff.
+RDKIT_VERSION=2026.9.3
+SELFIES_VERSION=2.2.0
+ASE_VERSION=3.30.0
+TBLITE_VERSION=0.8.0
+PYSCF_VERSION=2.15.1
+CANTERA_VERSION=3.2.0
+PYMATGEN_VERSION=2026.10.24
+POSEBUSTERS_VERSION=0.6.5
+SPYRMSD_VERSION=0.9.0
+MDANALYSIS_VERSION=2.11.0
+CHEM_PIN_TIME=2026-12-01T00:00:00Z
 TRANSFORMERS_VERSION=5.22.2
 REMBG_VERSION=2.0.87
 ONNXRUNTIME_VERSION=1.31.1
@@ -113,6 +159,7 @@ TORCHVISION_VERSION=0.29.1
 TORCHVISION_WHEEL=torchvision-0.29.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl
 TORCHVISION_SHA256=ef220d4b21878c58947851beb7337382897159105f012f0c9c07bf7e84174d7e
 MERMAID_CLI_VERSION=12.2.0
+INKJS_VERSION=2.4.0
 LOTTIE_VERSION=5.13.0
 P5_VERSION=2.3.4
 D3_VERSION=7.9.2
@@ -235,8 +282,8 @@ if [ "$RENDER_FFMPEG" = source ]; then
       --extra-ldflags="-L/tmp/oh264/lib -Wl,--disable-new-dtags -Wl,-rpath,/data/.engine/codecs:/opt/ffmpeg/lib" \
     && make -j"$(nproc)" ffmpeg )
   install -m 755 /tmp/ffmpeg-oh264/ffmpeg /opt/ffmpeg/bin/ffmpeg-openh264
-  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8' || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
-  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8 => not found' || render_fail "an OpenH264 library is already in the image"
+  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8' >/dev/null || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
+  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8 => not found' >/dev/null || render_fail "an OpenH264 library is already in the image"
   mkdir -p /opt/ffmpeg/share/licenses/openh264-headers
   cp "/tmp/openh264-${OPENH264_VERSION}/LICENSE" /opt/ffmpeg/share/licenses/openh264-headers/
   rm -rf /tmp/ffmpeg.tar.xz "/tmp/ffmpeg-${FFMPEG_VERSION}" /tmp/ffmpeg-oh264 /tmp/ff-oh264 /tmp/openh264.tar.gz "/tmp/openh264-${OPENH264_VERSION}" /tmp/oh264
@@ -279,6 +326,29 @@ GOT="$(stat -c %s /opt/tools/models/face_landmarker.task)"
 [ "$GOT" = "$LANDMARKER_BYTES" ] || { echo "face_landmarker.task is $GOT bytes, wanted $LANDMARKER_BYTES" >&2; exit 1; }
 echo "$LANDMARKER_SHA256  /opt/tools/models/face_landmarker.task" | sha256sum -c -
 render_record_weight face_landmarker.task float16/1 Apache-2.0 "$LANDMARKER_URL" /opt/tools/models/face_landmarker.task
+
+echo "== human.build: MPFB2 ${MPFB_VERSION} and the MakeHuman CC0 assets with the faceunits01 targets (/opt/tools/mpfb)"
+# mpfb_fetch URL FILE BYTES SHA256: one pinned download; a wrong size or sha256 stops the bake and names the URL.
+mpfb_fetch() {
+  curl -fsSL --retry 5 --retry-all-errors -o "$2" "$1" || render_fail "could not fetch $1 (curl exit $?)"
+  [ "$(stat -c %s "$2")" = "$3" ] || render_fail "$1 is $(stat -c %s "$2") bytes, pinned $3"
+  echo "$4  $2" | sha256sum -c --strict --quiet - || render_fail "$1 is not the pinned file (sha256 $4)"
+}
+mpfb_fetch "$MPFB_URL" /tmp/mpfb.zip "$MPFB_BYTES" "$MPFB_SHA256"
+mpfb_fetch "$MH_ASSETS_URL" /tmp/mh_assets.zip "$MH_ASSETS_BYTES" "$MH_ASSETS_SHA256"
+mpfb_fetch "$FACEUNITS_URL" /tmp/faceunits.zip "$FACEUNITS_BYTES" "$FACEUNITS_SHA256"
+rm -rf /opt/tools/mpfb && mkdir -p /opt/tools/mpfb/mpfb /opt/tools/mpfb/assets
+python3 -I -m zipfile -e /tmp/mpfb.zip /opt/tools/mpfb/mpfb
+python3 -I -m zipfile -e /tmp/mh_assets.zip /opt/tools/mpfb/assets
+python3 -I -m zipfile -e /tmp/faceunits.zip /opt/tools/mpfb/assets
+[ -f /opt/tools/mpfb/mpfb/blender_manifest.toml ] && [ -d /opt/tools/mpfb/assets/skins ] \
+  && [ "$(find /opt/tools/mpfb/assets/targets/faceunits -name '*.target' | wc -l)" = 52 ] \
+  || render_fail "the MPFB2 or MakeHuman zips did not unpack to mpfb/blender_manifest.toml, assets/skins and 52 faceunits targets"
+chmod -R a+rX /opt/tools/mpfb
+render_record_binary mpfb "$MPFB_VERSION" GPL-3.0-or-later "$MPFB_URL" /opt/tools/mpfb/mpfb/blender_manifest.toml
+render_record_weight makehuman-system-assets cc0 CC0-1.0 "$MH_ASSETS_URL" /tmp/mh_assets.zip
+render_record_weight faceunits01 1 CC0-1.0 "$FACEUNITS_URL" /tmp/faceunits.zip
+rm -f /tmp/mpfb.zip /tmp/mh_assets.zip /tmp/faceunits.zip
 
 echo "== node"
 render_node "$NODE_VERSION"
@@ -338,6 +408,12 @@ PUPPETEER_SKIP_DOWNLOAD=1 npm install --prefix /opt/tools/mermaid "@mermaid-js/m
 [ -x /opt/tools/mermaid/node_modules/.bin/mmdc ] || render_fail "mermaid-cli installed no mmdc"
 jq -n --arg chrome "$CHROME" '{executablePath: $chrome, headless: "shell", args: ["--no-sandbox", "--disable-gpu"]}' > /opt/tools/mermaid/puppeteer.json
 render_record_binary mermaid-cli "$MERMAID_CLI_VERSION" MIT "npm:@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}" /opt/tools/mermaid/node_modules/@mermaid-js/mermaid-cli/package.json
+# inkjs (MIT, no dependencies) compiles and plays ink for story.compile and interactive.play (worker/ink_play.mjs).
+npm install --prefix /opt/tools/inkjs "inkjs@${INKJS_VERSION}" --omit=dev --no-audit --no-fund
+[ -s /opt/tools/inkjs/node_modules/inkjs/dist/ink-full.js ] || render_fail "inkjs installed no dist/ink-full.js"
+[ "$(jq -r .version /opt/tools/inkjs/node_modules/inkjs/package.json)" = "$INKJS_VERSION" ] || render_fail "inkjs is not $INKJS_VERSION"
+chmod -R a+rX /opt/tools/inkjs
+render_record_binary inkjs "$INKJS_VERSION" MIT "npm:inkjs@${INKJS_VERSION}" /opt/tools/inkjs/node_modules/inkjs/package.json
 
 echo "== whisper.cpp"
 # Built here and pinned: on Linux with no binary HyperFrames tries `git clone`, which a closed worker refuses.
@@ -368,7 +444,7 @@ render_record_binary whisper.cpp-server "$WHISPER_TAG" MIT "git+https://github.c
 render_record_weight ggml-small.bin "$MODEL_REVISION" MIT "https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_REVISION}/ggml-small.bin" /opt/tools/models/ggml-small.bin
 # HyperFrames looks under $HOME, and the worker's HOME is /work/home.
 ln -sf /opt/tools/models/ggml-small.bin /work/home/.cache/hyperframes/whisper/models/ggml-small.bin
-WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | head -n 1 | cut -c1-60 || true)"
+WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | sed -n 1p | cut -c1-60 || true)"
 
 cat > /opt/tools/env.sh <<EOF
 # Sourced by anything that renders. Absolute paths only, so nothing reaches npm or a HOME cache.
@@ -462,16 +538,21 @@ echo "$TYPST_SHA256  /tmp/typst.txz" | sha256sum -c --strict --quiet - || render
 tar -xJf /tmp/typst.txz -C /tmp --no-same-owner
 install -m 755 /tmp/typst-${RENDER_UNAME}-unknown-linux-musl/typst /opt/tools/bin/typst
 rm -rf /tmp/resvg.tgz /tmp/typst.txz /tmp/typst-${RENDER_UNAME}-unknown-linux-musl
-/opt/tools/bin/resvg --version | grep -q "$RESVG_VERSION" || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
-/opt/tools/bin/typst --version | grep -q "$TYPST_VERSION" || render_fail "typst reports $(/opt/tools/bin/typst --version)"
+/opt/tools/bin/resvg --version | grep "$RESVG_VERSION" >/dev/null || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
+/opt/tools/bin/typst --version | grep "$TYPST_VERSION" >/dev/null || render_fail "typst reports $(/opt/tools/bin/typst --version)"
 render_record_binary resvg "$RESVG_VERSION" "Apache-2.0 OR MIT" "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-${RENDER_UNAME}.tar.gz" /opt/tools/bin/resvg
 render_record_binary typst "$TYPST_VERSION" Apache-2.0 "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${RENDER_UNAME}-unknown-linux-musl.tar.xz" /opt/tools/bin/typst
 
-echo "== the gfx venv: matplotlib and vtracer"
+echo "== the gfx venv: matplotlib, vtracer and MuJoCo"
 uv venv --python "$RENDER_PYTHON" /opt/tools/gfx
 uv pip install --python /opt/tools/gfx/bin/python "numpy==${NUMPY_VERSION}" "pillow==${PILLOW_VERSION}" "matplotlib==${MATPLOTLIB_VERSION}" "vtracer==${VTRACER_VERSION}"
+# MuJoCo 4.1.0 was published on 1 Dec 2026, after RENDER_PIN_TIME (10 Nov), so under that cutoff uv finds no version of it
+# (the 8 Dec bake failed here). It resolves under its own cutoff: mujoco-core, mujoco-studio, glfw and pyopengl at
+# their versions of that day, the venv's numpy already installed.
+UV_EXCLUDE_NEWER="$MUJOCO_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python "mujoco==${MUJOCO_VERSION}"
 render_record_pip /opt/tools/gfx/bin/python matplotlib LicenseRef-Matplotlib
 render_record_pip /opt/tools/gfx/bin/python vtracer MIT
+render_record_pip /opt/tools/gfx/bin/python mujoco Apache-2.0
 
 echo "== the manim venv"
 uv venv --python "$RENDER_PYTHON" /opt/tools/manim
@@ -494,7 +575,7 @@ for need in ("libsvtav1", "libvpx-vp9", "qtrle"):
     if need not in av.codecs_available: sys.exit(f"av lacks {need}, which Manim needs")
 print("av", av.__version__, "on", {k: ".".join(map(str, v)) for k, v in av.library_versions.items()})
 PY
-  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | head -n 1)"
+  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | sed -n 1p)"
   [ -n "$AV_EXT" ] || render_fail "no av extension module links libavcodec"
   case "$(ldd "$AV_EXT" | awk '/libavcodec/ {print $3}')" in /opt/ffmpeg/lib/libavcodec.so.*) ;;
     *) render_fail "av's libavcodec is not /opt/ffmpeg/lib's" ;; esac
@@ -503,6 +584,37 @@ fi
 render_record_pip /opt/tools/manim/bin/python manim MIT
 render_record_pip /opt/tools/manim/bin/python manimpango MIT
 render_record_pip /opt/tools/manim/bin/python pycairo "LGPL-2.1-only OR MPL-1.1"
+
+echo "== the cad venv: build123d on OCCT, and F3D (cad.build, model.preview; amd64 only)"
+if [ "$RENDER_ARCH" = amd64 ]; then
+  uv venv --python "$RENDER_PYTHON" /opt/tools/cad
+  # build123d 0.14.0 was published on 4 Dec 2026, after RENDER_PIN_TIME, so the venv resolves under its own cutoff.
+  UV_EXCLUDE_NEWER="$CAD_PIN_TIME" uv pip install --python /opt/tools/cad/bin/python "build123d==${BUILD123D_VERSION}" "cadquery-ocp-novtk==${OCP_NOVTK_VERSION}" "f3d==${F3D_VERSION}"
+  /opt/tools/cad/bin/python -I -c 'import build123d, f3d, OCP; print("cad", build123d.__version__, f3d.__version__)' \
+    || render_fail "the cad venv does not import build123d, OCP and f3d"
+  render_record_pip /opt/tools/cad/bin/python build123d Apache-2.0
+  render_record_pip /opt/tools/cad/bin/python cadquery-ocp-novtk "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0"
+  render_record_pip /opt/tools/cad/bin/python f3d BSD-3-Clause
+fi
+
+echo "== the chem venv: RDKit, ASE, tblite, PySCF, Cantera, pymatgen and the graders (chem.run, chem.measure)"
+uv venv --python "$RENDER_PYTHON" /opt/tools/chem
+UV_EXCLUDE_NEWER="$CHEM_PIN_TIME" uv pip install --python /opt/tools/chem/bin/python "numpy==${NUMPY_VERSION}" "rdkit==${RDKIT_VERSION}" "selfies==${SELFIES_VERSION}" "ase==${ASE_VERSION}" "pyscf==${PYSCF_VERSION}" "cantera==${CANTERA_VERSION}" "pymatgen==${PYMATGEN_VERSION}" "posebusters==${POSEBUSTERS_VERSION}" "spyrmsd==${SPYRMSD_VERSION}" "mdanalysis==${MDANALYSIS_VERSION}"
+if [ "$RENDER_ARCH" = amd64 ]; then
+  UV_EXCLUDE_NEWER="$CHEM_PIN_TIME" uv pip install --python /opt/tools/chem/bin/python "tblite==${TBLITE_VERSION}"
+  render_record_pip /opt/tools/chem/bin/python tblite LGPL-3.0-or-later
+fi
+/opt/tools/chem/bin/python -I -c 'import rdkit, selfies, ase, pyscf, cantera, pymatgen.core, posebusters, spyrmsd, MDAnalysis; print("chem", rdkit.__version__, ase.__version__, pyscf.__version__, cantera.__version__)' \
+  || render_fail "the chem venv does not import RDKit, SELFIES, ASE, PySCF, Cantera, pymatgen, PoseBusters, spyrmsd and MDAnalysis"
+render_record_pip /opt/tools/chem/bin/python rdkit BSD-3-Clause
+render_record_pip /opt/tools/chem/bin/python selfies Apache-2.0
+render_record_pip /opt/tools/chem/bin/python ase LGPL-2.1-or-later
+render_record_pip /opt/tools/chem/bin/python pyscf Apache-2.0
+render_record_pip /opt/tools/chem/bin/python cantera BSD-3-Clause
+render_record_pip /opt/tools/chem/bin/python pymatgen MIT
+render_record_pip /opt/tools/chem/bin/python posebusters BSD-3-Clause
+render_record_pip /opt/tools/chem/bin/python spyrmsd MIT
+render_record_pip /opt/tools/chem/bin/python mdanalysis LGPL-3.0-or-later
 
 echo "== the ml venv: PyTorch on CPU, transformers, rembg, ONNX Runtime"
 uv venv --python "$RENDER_PYTHON" /opt/tools/ml
@@ -570,7 +682,7 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   echo "$DEEPFILTER_SHA256  /tmp/deep-filter" | sha256sum -c --strict --quiet - || render_fail "deep-filter ${DEEPFILTER_VERSION} is not the pinned executable"
   install -m 755 /tmp/deep-filter /opt/tools/bin/deep-filter
   rm -f /tmp/deep-filter
-  /opt/tools/bin/deep-filter --version 2>&1 | grep -q "$DEEPFILTER_VERSION" || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | head -n 1)"
+  /opt/tools/bin/deep-filter --version 2>&1 | grep "$DEEPFILTER_VERSION" >/dev/null || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | sed -n 1p)"
   render_record_binary deep-filter "$DEEPFILTER_VERSION" "MIT OR Apache-2.0" "$DEEPFILTER_URL" /opt/tools/bin/deep-filter
 else
   echo "no deep-filter on $RENDER_ARCH: the release's aarch64 build is not pinned, so audio.clean runs only its FFmpeg methods here"
@@ -690,6 +802,8 @@ if [ -d "$LICENCE_SRC" ]; then
       install -m 644 "$LICENCE_SRC/deep-filter/$f" "/opt/tools/share/licenses/deep-filter/$f"
     done
   fi
+  [ -s "$LICENCE_SRC/mpfb/NOTICE.txt" ] || render_fail "images/licenses/mpfb/NOTICE.txt is missing"
+  install -m 644 "$LICENCE_SRC/mpfb/NOTICE.txt" /opt/tools/mpfb/NOTICE.txt
   for f in LICENSE LICENSE-STATEMENT.txt; do
     [ -s "$LICENCE_SRC/openvoice-v2/$f" ] || render_fail "images/licenses/openvoice-v2/$f is missing"
     install -m 644 "$LICENCE_SRC/openvoice-v2/$f" "/opt/tools/models/openvoice-v2-converter/$f"
@@ -733,12 +847,51 @@ render_record_binary util-linux-setpriv "$(dpkg-query -W -f='${Version}' util-li
 tool_rc=0; python3 -I /opt/render/render/worker/tool_run.py 2>/dev/null || tool_rc=$?
 [ "$tool_rc" = 2 ] || render_fail "tool_run.py does not start (exit $tool_rc, usage is 2)"
 
+# motion.match's library (/opt/tools/motion): the clips images/motion_library.json pins (the Universal Animation
+# Library 1 and 2, CC0-1.0, and 149 CMU motion-capture takes, free for any use), retargeted once onto one skeleton by
+# worker/motion_library.py and saved as library.npz and index.json, about 14 MB. Every file is pinned by size and
+# sha256 (the builder checks them again) and the downloads, about 120 MB, are deleted after the build.
+echo "== motion.match: the motion library (/opt/tools/motion)"
+MOTION_SPEC=/opt/render/render/images/motion_library.json
+[ -s "$MOTION_SPEC" ] || render_fail "images/motion_library.json is not in the render package"
+rm -rf /tmp/motion_dl /opt/tools/motion && mkdir -p /tmp/motion_dl
+# opengameart.org refuses a client that names no browser
+jq -r '.downloads[] | [.url, .file, (.bytes|tostring), .sha256] | @tsv' "$MOTION_SPEC" | while IFS=$'\t' read -r url file bytes sha; do
+  curl -fsSL --retry 5 --retry-all-errors -A "Mozilla/5.0 (X11; Linux x86_64)" -o "/tmp/motion_dl/$file" "$url" \
+    || render_fail "could not fetch $url (curl exit $?)"
+  [ "$(stat -c %s "/tmp/motion_dl/$file")" = "$bytes" ] || render_fail "$url is $(stat -c %s "/tmp/motion_dl/$file") bytes, pinned $bytes"
+  echo "$sha  /tmp/motion_dl/$file" | sha256sum -c --strict --quiet - || render_fail "$url is not the pinned file (sha256 $sha)"
+done
+jq -r '.extract[] | [.zip, .member, .file] | @tsv' "$MOTION_SPEC" | while IFS=$'\t' read -r zip member file; do
+  python3 -I - "/tmp/motion_dl/$zip" "$member" "/tmp/motion_dl/$file" <<'PY_EXTRACT' || render_fail "$zip has no $member"
+import shutil, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z, z.open(sys.argv[2]) as src, open(sys.argv[3], "wb") as dst:
+    shutil.copyfileobj(src, dst)
+PY_EXTRACT
+done
+/opt/tools/gfx/bin/python -I /opt/render/render/worker/motion_library.py build "$MOTION_SPEC" /tmp/motion_dl /opt/tools/motion \
+  || render_fail "the motion library did not build"
+motion_clips="$(jq '.clips | length' /opt/tools/motion/index.json)"
+[ "$motion_clips" -ge 200 ] && [ -s /opt/tools/motion/library.npz ] || render_fail "the motion library has $motion_clips clips, fewer than 200"
+LICENCE_MOTION=/opt/render/render/images/licenses/motion-library/NOTICE.txt
+[ -s "$LICENCE_MOTION" ] || render_fail "images/licenses/motion-library/NOTICE.txt is missing"
+install -m 644 "$LICENCE_MOTION" /opt/tools/motion/NOTICE.txt
+# The two CC0 sources as the GLBs the zips hold, and the built library (its CMU takes are pinned one by one in
+# images/motion_library.json, from the BVH conversion at commit 09a07f54).
+render_record_weight motion-library-ual1 standard CC0-1.0 "$(jq -r '.sources.ual1.from' "$MOTION_SPEC")" /tmp/motion_dl/ual1.glb
+render_record_weight motion-library-ual2 standard CC0-1.0 "$(jq -r '.sources.ual2.from' "$MOTION_SPEC")" /tmp/motion_dl/ual2.glb
+render_record_weight motion-library 1 "CC0-1.0 AND LicenseRef-CMU-Mocap" images/motion_library.json /opt/tools/motion/library.npz
+chmod -R a+rX /opt/tools/motion
+rm -rf /tmp/motion_dl
+echo "the motion library: $motion_clips clips, $(du -sh /opt/tools/motion | cut -f1)"
+
 case "${RENDER_LIGHT_SET:-}" in 0|1) ;; *) render_fail "RENDER_LIGHT_SET is '${RENDER_LIGHT_SET:-}', not 0 or 1 (carries.env)" ;; esac
 # Wave two (RENDER_WAVE2=1): more tools of the same kind, one include file per group in images/open/wave2/, each defining
 # wave2_<group>_install and wave2_<group>_check. They use the light set's helpers, so wave two needs the light set.
 case "${RENDER_WAVE2:-}" in 0|1) ;; *) render_fail "RENDER_WAVE2 is '${RENDER_WAVE2:-}', not 0 or 1 (carries.env)" ;; esac
 [ "$RENDER_WAVE2" = 0 ] || [ "$RENDER_LIGHT_SET" = 1 ] || render_fail "RENDER_WAVE2=1 needs RENDER_LIGHT_SET=1 (carries.env)"
 # A carry may name fewer groups (RENDER_WAVE2_GROUPS): cli_tools builds MLT against the recipe's own LGPL FFmpeg.
+# godot is the Godot binary alone (cli_tools installs it too, through open/wave2/godot.sh): the hosted image's choice.
 WAVE2_GROUPS="${RENDER_WAVE2_GROUPS:-python_media web_libs cli_tools threed}"
 if [ "$RENDER_LIGHT_SET" = 1 ]; then
   echo "== the light set: supporting tools for sandbox.run, no engine operation of their own (open)"
@@ -758,18 +911,24 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
     [ "$(stat -c %s "$2")" = "$3" ] || render_fail "$1 is $(stat -c %s "$2") bytes, pinned $3"
     echo "$4  $2" | sha256sum -c --strict --quiet - || render_fail "$1 is not the pinned file (sha256 $4)"
   }
-  # light_hold PYTHON FILE: what the venv holds before the set. light_held PYTHON FILE [PACKAGE>REQUIREMENT...]: nothing it
-  # held changed, and uv pip check names no unmet requirement but the ones given (each left out on purpose).
-  light_hold() { uv pip freeze --python "$1" | LC_ALL=C sort > "$2"; }
+  # light_hold PYTHON FILE: what the venv holds before the set, and the requirements it already left unmet (FILE.unmet).
+  # light_held PYTHON FILE [PACKAGE>REQUIREMENT...]: nothing it held changed, and uv pip check names no unmet requirement
+  # the set brought but the ones given (each left out on purpose). An unmet requirement the venv had before the set is
+  # not the set's: 9 Dec 2026, a builder resumed after the ML set had added supervision and python-doctr to the ml venv,
+  # and their own unmet requirements failed this row on a rerun.
+  light_unmet() {
+    uv pip check --python "$1" > /tmp/light-pip-check.txt 2>&1 || true
+    grep -Eq '^Checked [0-9]+ package' /tmp/light-pip-check.txt || render_fail "uv pip check did not run on $1: $(head -c 300 /tmp/light-pip-check.txt)"
+    grep '^The package ' /tmp/light-pip-check.txt | sed -E 's/^The package `([^`]+)` requires `([^`]+)`, but it.s not installed$/\1>\2/' \
+      | LC_ALL=C sort -u || true
+  }
+  light_hold() { uv pip freeze --python "$1" | LC_ALL=C sort > "$2"; light_unmet "$1" > "$2.unmet"; }
   light_held() {
     local python="$1" held="$2" moved unmet
     shift 2
     moved="$(uv pip freeze --python "$python" | LC_ALL=C sort | comm -23 "$held" - | tr '\n' ' ')"
     [ -z "${moved// /}" ] || render_fail "the light set changed what $python held: $moved"
-    uv pip check --python "$python" > /tmp/light-pip-check.txt 2>&1 || true
-    grep -Eq '^Checked [0-9]+ package' /tmp/light-pip-check.txt || render_fail "uv pip check did not run on $python: $(head -c 300 /tmp/light-pip-check.txt)"
-    unmet="$(grep '^The package ' /tmp/light-pip-check.txt | sed -E 's/^The package `([^`]+)` requires `([^`]+)`, but it.s not installed$/\1>\2/' \
-      | grep -vxF -f <(printf '%s\n' "$@") | tr '\n' ' ' || true)"
+    unmet="$(light_unmet "$python" | comm -23 - "$held.unmet" | grep -vxF -f <(printf '%s\n' "$@") | tr '\n' ' ' || true)"
     [ -z "${unmet// /}" ] || render_fail "$python: requirements the light set does not meet: $unmet"
   }
   mkdir -p /tmp/light
@@ -808,7 +967,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   [ "$(/opt/tools/ml/bin/python -c 'import torch; print(torch.__version__)')" = "${TORCH_VERSION}+cpu" ] || render_fail "the light set moved the ml venv's torch"
   [ "$(/opt/tools/ml/bin/python -c 'import importlib.metadata as m; print(m.version("torchaudio"))')" = "${TORCHAUDIO_VERSION}+cpu" ] || render_fail "the ml venv's torchaudio is not ${TORCHAUDIO_VERSION}+cpu"
   for py in /opt/tools/venv/bin/python /opt/tools/gfx/bin/python /opt/tools/ml/bin/python /opt/tools/manim/bin/python; do
-    ! uv pip freeze --python "$py" | grep -Eiq '^(pyfluidsynth|pretty[-_]midi|madmom)==' || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
+    ! uv pip freeze --python "$py" | grep -Ei '^(pyfluidsynth|pretty[-_]midi|madmom)==' >/dev/null || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
   done
   render_record_pip /opt/tools/ml/bin/python librosa ISC
   render_record_pip /opt/tools/ml/bin/python scikit-learn BSD-3-Clause
@@ -884,7 +1043,7 @@ PY
   # soundfont dependency (timgm6mb-soundfont | sf3-soundfont-gm), so apt never picks TimGM6mb (GPL-2.0).
   apt_install musescore-general-soundfont
   apt_install fluidsynth
-  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep -q 'install ok installed'; then
+  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep 'install ok installed' >/dev/null; then
     render_fail "timgm6mb-soundfont (GPL-2.0) is installed: the light set carries MuseScore General only"
   fi
   [ -s "$LIGHT_SOUNDFONT" ] || render_fail "musescore-general-soundfont installed no $LIGHT_SOUNDFONT"
@@ -892,6 +1051,56 @@ PY
   # The program as shipped is linked with libreadline8t64 through libfluidsynth3, so its licence is recorded with GPL-3.0.
   render_record_binary fluidsynth "$(dpkg-query -W -f='${Version}' fluidsynth)" "LGPL-2.1-or-later AND GPL-3.0-or-later" "apt:fluidsynth" /usr/bin/fluidsynth
   render_record_binary musescore-general-soundfont "$(dpkg-query -W -f='${Version}' musescore-general-soundfont)" MIT "apt:musescore-general-soundfont" "$LIGHT_SOUNDFONT"
+
+  # Pure Data vanilla (BSD-3-Clause) for sound.patch: puredata-core alone, never the puredata metapackage (its GUI, Tcl
+  # and extras). /usr/bin/puredata is the launcher of /usr/lib/puredata/bin/pd.
+  apt_install puredata-core
+  [ -x /usr/bin/puredata ] || render_fail "puredata-core installed no /usr/bin/puredata"
+  /usr/bin/puredata -version > /tmp/light/pd-version.txt 2>&1 || true
+  grep -q 'Pd-' /tmp/light/pd-version.txt || render_fail "puredata does not report a version: $(head -c 300 /tmp/light/pd-version.txt)"
+  render_record_binary pd "$(dpkg-query -W -f='${Version}' puredata-core)" BSD-3-Clause "apt:puredata-core" /usr/lib/puredata/bin/pd
+
+  # sfizz_render for music.render's lib: instruments, static, with JACK, LV2, VST, Pd, sndfile, tests and demos off. The
+  # tarball's bundled code is permissive (licenses/sfizz/NOTICE.txt); its wavpack xmms plugin (GPL-2.0) is not built.
+  light_fetch "$SFIZZ_URL" /tmp/sfizz.tgz "$SFIZZ_BYTES" "$SFIZZ_SHA256"
+  tar -xzf /tmp/sfizz.tgz -C /tmp
+  cmake -S "/tmp/sfizz-$SFIZZ_VERSION" -B /tmp/sfizz-build -DCMAKE_BUILD_TYPE=Release -DSFIZZ_JACK=OFF -DSFIZZ_RENDER=ON \
+        -DSFIZZ_LV2=OFF -DSFIZZ_LV2_UI=OFF -DSFIZZ_VST=OFF -DSFIZZ_AU=OFF -DSFIZZ_PUREDATA=OFF -DSFIZZ_USE_SNDFILE=OFF \
+        -DSFIZZ_TESTS=OFF -DSFIZZ_DEMOS=OFF -DSFIZZ_DEVTOOLS=OFF -DSFIZZ_BENCHMARKS=OFF -DSFIZZ_SHARED=OFF -DENABLE_LTO=OFF \
+    > /tmp/light/sfizz-cmake.log 2>&1 || render_fail "sfizz's cmake failed: $(tail -c 600 /tmp/light/sfizz-cmake.log)"
+  cmake --build /tmp/sfizz-build -j"$(nproc)" --target sfizz_render > /tmp/light/sfizz-build.log 2>&1 \
+    || render_fail "sfizz_render did not build: $(tail -c 600 /tmp/light/sfizz-build.log)"
+  SFIZZ_BIN="$(find /tmp/sfizz-build -type f -name sfizz_render -perm -u+x | sed -n 1p)"
+  [ -n "$SFIZZ_BIN" ] || render_fail "the sfizz build made no sfizz_render"
+  install -m 755 "$SFIZZ_BIN" /opt/tools/bin/sfizz_render
+  /opt/tools/bin/sfizz_render --help > /tmp/light/sfizz-help.txt 2>&1 || true
+  grep -qi -- '--sfz' /tmp/light/sfizz-help.txt || render_fail "sfizz_render does not start: $(head -c 300 /tmp/light/sfizz-help.txt)"
+  mkdir -p /opt/tools/share/licenses/sfizz/bundled
+  ( cd "/tmp/sfizz-$SFIZZ_VERSION" && find . -path ./external/st_audiofile/thirdparty/wavpack/xmms -prune -o -type f \
+      \( -iname 'LICENSE*' -o -iname 'COPYING*' \) -print | while read -r f; do
+        dest="/opt/tools/share/licenses/sfizz/bundled/$(echo "${f#./}" | tr / _)"; install -m 644 "$f" "$dest"; done )
+  rm -rf /tmp/sfizz.tgz "/tmp/sfizz-$SFIZZ_VERSION" /tmp/sfizz-build
+  render_record_binary sfizz_render "$SFIZZ_VERSION" "BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL" \
+    "$SFIZZ_URL" /opt/tools/bin/sfizz_render
+
+  # VCSL's twelve instruments for lib:<name>: /opt/tools/instruments/<name>/<name>.sfz with its samples below it, at the
+  # paths the .sfz names, so they resolve unchanged. Each file by size and sha256 (licenses/vcsl/FILES.tsv).
+  mkdir -p /opt/tools/instruments
+  python3 -I - "$LIGHT/licenses/vcsl/FILES.tsv" "$VCSL_COMMIT" > /tmp/vcsl.fetch <<'VCSL'
+import sys, urllib.parse
+for line in open(sys.argv[1], encoding="utf-8"):
+    if line.startswith("#") or not line.strip():
+        continue
+    dest, size, sha, src = line.rstrip("\n").split("\t")
+    print("\t".join((f"https://raw.githubusercontent.com/sgossner/VCSL/{sys.argv[2]}/{urllib.parse.quote(src)}", dest, size, sha)))
+VCSL
+  while IFS=$'\t' read -r url dest size sha; do
+    mkdir -p "$(dirname "/opt/tools/instruments/$dest")"
+    light_fetch "$url" "/opt/tools/instruments/$dest" "$size" "$sha"
+  done < /tmp/vcsl.fetch
+  [ "$(find /opt/tools/instruments -name '*.sfz' | wc -l)" = 12 ] || render_fail "VCSL: not twelve instruments under /opt/tools/instruments"
+  rm -f /tmp/vcsl.fetch
+  render_record_weight vcsl-instruments "v1.2.2-RC" CC0-1.0 "https://github.com/sgossner/VCSL/tree/$VCSL_COMMIT" "$LIGHT/licenses/vcsl/FILES.tsv"
 
   # The weights: MediaPipe's pose and hand bundles beside the face landmarker, Depth Anything V2 Small, YuNet and SFace,
   # and beat_this's two checkpoints (also where beat_this looks for them by short name, in the worker's HOME).
@@ -930,6 +1139,7 @@ PY
   # library keeps its configure line as a string. An image with Ubuntu's own FFmpeg carries x264 on purpose.
   if [ "$RENDER_FFMPEG" = source ]; then
   ENC_ROOTS="/opt/tools/venv /opt/tools/gfx /opt/tools/ml /opt/tools/manim /opt/tools/gltf"
+  [ ! -d /opt/tools/cad ] || ENC_ROOTS+=" /opt/tools/cad"
   [ "$RENDER_WAVE2" = 0 ] || ENC_ROOTS+=" /opt/tools/vendor /opt/tools/svgo /opt/tools/vex /opt/tools/chirp /opt/tools/mlt /opt/tools/imagemagick /opt/tools/gltfpack /opt/tools/kiln /opt/tools/mve"
   # shellcheck disable=SC2086  # one folder per word
   ENC="$(find $ENC_ROOTS -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.node' \) \
@@ -951,6 +1161,7 @@ PY
           video-depth-anything-small:/opt/tools/models/video-depth-anything-small spkrec-ecapa-voxceleb:/opt/tools/models/spkrec-ecapa-voxceleb
           parakeet-tdt-0.6b-v3:/opt/tools/models/parakeet-tdt-0.6b-v3 uharfbuzz:/opt/tools/share/licenses/uharfbuzz" ;;
         web_libs) WAVE2_LICENCES+=" web-libs:/opt/tools/share/licenses/web-libs resvg-js:/opt/tools/share/licenses/resvg-js" ;;
+        godot) WAVE2_LICENCES+=" godot:/opt/tools/godot" ;;
         cli_tools) WAVE2_LICENCES+=" godot:/opt/tools/godot shaka-packager:/opt/tools/share/licenses/shaka-packager mlt:/opt/tools/mlt/share/licenses/mlt
           imagemagick:/opt/tools/imagemagick/share/licenses/imagemagick supercollider-scsynth:/opt/tools/share/licenses/supercollider-scsynth" ;;
         threed) WAVE2_LICENCES+=" gltfpack:/opt/tools/gltfpack usd-core:/opt/tools/share/licenses/usd-core mve-texrecon:/opt/tools/mve/share/licenses
@@ -961,6 +1172,7 @@ PY
   fi
   for pair in thorvg:/opt/tools/share/licenses/thorvg gltf-transform:/opt/tools/share/licenses/gltf-transform \
               vmaf:/opt/tools/share/licenses/vmaf fluidsynth:/opt/tools/share/licenses/fluidsynth \
+              puredata:/opt/tools/share/licenses/puredata sfizz:/opt/tools/share/licenses/sfizz vcsl:/opt/tools/instruments \
               mediapipe-models:/opt/tools/share/licenses/mediapipe-models \
               depth-anything-v2-small:/opt/tools/models/depth-anything-v2-small opencv-zoo:/opt/tools/models/opencv-zoo \
               beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb \
@@ -1052,21 +1264,217 @@ echo "== the tool ops on fixtures"
 # in a scratch folder with out/, the image's environment, HOME=/work/home. One that fails stops the bake.
 mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke
 # The flavour's cases: the open image builds each command for what it carries (no GSAP, its own encoders), names its
-# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP).
+# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP). RENDER_SMOKE_FIRST (the GCE
+# bake's risk list: ops whose cases no proven image ran) names the ops whose cases run first, so a new one fails early.
 jq -n --arg skip "$RENDER_SMOKE_SKIP" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
-  --argjson encoders "$FF_ENCODERS" \
-  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video,
+  --argjson encoders "$FF_ENCODERS" --arg first "${RENDER_SMOKE_FIRST:-}" \
+  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video, first: ($first | split(",") | map(select(length > 0))),
     carries: (if $ffmpeg == "apt" then null else {gsap: ($gsap == "1"), encoders: $encoders, openh264: false} end)}' \
   > /tmp/toolsmoke/flavour.json
 chmod a+r /tmp/toolsmoke/flavour.json
 cat > /tmp/toolsmoke/smoke.py <<'PY'
-import json, os, pathlib, shutil, subprocess, sys, time, types
+import json, math, os, pathlib, shutil, subprocess, sys, time, types, zipfile
 sys.path.insert(0, "/opt/render")
 from render import ops, protocol
 
 ROOT = pathlib.Path("/tmp/toolsmoke")
 FFMPEG = "/usr/bin/ffmpeg"
 FLAVOUR = json.loads((ROOT / "flavour.json").read_text())
+# physics.run's model: MuJoCo's humanoid (Copyright 2021 DeepMind Technologies Limited, Apache-2.0), changed only by
+# leaving out its comments and its visual, asset and material lines, which the physics never reads.
+HUMANOID = """<mujoco model="Humanoid">
+  <option timestep="0.005">
+    <flag eulerdamp="disable"/>
+  </option>
+  <default>
+    <motor ctrlrange="-1 1" ctrllimited="true"/>
+    <default class="body">
+      <geom type="capsule" condim="1" friction=".7" solimp=".9 .99 .003" solref=".015 1"/>
+      <default class="thigh">
+        <geom size=".06"/>
+      </default>
+      <default class="shin">
+        <geom fromto="0 0 0 0 0 -.3"  size=".049"/>
+      </default>
+      <default class="foot">
+        <geom size=".027"/>
+        <default class="foot1">
+          <geom fromto="-.07 -.01 0 .14 -.03 0"/>
+        </default>
+        <default class="foot2">
+          <geom fromto="-.07 .01 0 .14  .03 0"/>
+        </default>
+      </default>
+      <default class="arm_upper">
+        <geom size=".04"/>
+      </default>
+      <default class="arm_lower">
+        <geom size=".031"/>
+      </default>
+      <default class="hand">
+        <geom type="sphere" size=".04"/>
+      </default>
+      <joint type="hinge" damping=".2" stiffness="1" armature=".01" limited="true" solimplimit="0 .99 .01"/>
+      <default class="joint_big">
+        <joint damping="5" stiffness="10"/>
+        <default class="hip_x">
+          <joint range="-30 10"/>
+        </default>
+        <default class="hip_z">
+          <joint range="-60 35"/>
+        </default>
+        <default class="hip_y">
+          <joint axis="0 1 0" range="-150 20"/>
+        </default>
+        <default class="joint_big_stiff">
+          <joint stiffness="20"/>
+        </default>
+      </default>
+      <default class="knee">
+        <joint pos="0 0 .02" axis="0 -1 0" range="-160 2"/>
+      </default>
+      <default class="ankle">
+        <joint range="-50 50"/>
+        <default class="ankle_y">
+          <joint pos="0 0 .08" axis="0 1 0" stiffness="6"/>
+        </default>
+        <default class="ankle_x">
+          <joint pos="0 0 .04" stiffness="3"/>
+        </default>
+      </default>
+      <default class="shoulder">
+        <joint range="-85 60"/>
+      </default>
+      <default class="elbow">
+        <joint range="-100 50" stiffness="0"/>
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <geom name="floor" size="0 0 .05" type="plane" condim="3"/>
+    <light name="spotlight" mode="targetbodycom" target="torso" diffuse=".8 .8 .8" specular="0.3 0.3 0.3" pos="0 -6 4" cutoff="30"/>
+    <body name="torso" pos="0 0 1.282" childclass="body">
+      <light name="top" pos="0 0 2" mode="trackcom"/>
+      <camera name="back" pos="-3 0 1" xyaxes="0 -1 0 1 0 2" mode="trackcom"/>
+      <camera name="side" pos="0 -3 1" xyaxes="1 0 0 0 1 2" mode="trackcom"/>
+      <freejoint name="root"/>
+      <geom name="torso" fromto="0 -.07 0 0 .07 0" size=".07"/>
+      <geom name="waist_upper" fromto="-.01 -.06 -.12 -.01 .06 -.12" size=".06"/>
+      <body name="head" pos="0 0 .19">
+        <geom name="head" type="sphere" size=".09"/>
+        <camera name="egocentric" pos=".09 0 0" xyaxes="0 -1 0 .1 0 1" fovy="80"/>
+      </body>
+      <body name="waist_lower" pos="-.01 0 -.26">
+        <geom name="waist_lower" fromto="0 -.06 0 0 .06 0" size=".06"/>
+        <joint name="abdomen_z" pos="0 0 .065" axis="0 0 1" range="-45 45" class="joint_big_stiff"/>
+        <joint name="abdomen_y" pos="0 0 .065" axis="0 1 0" range="-75 30" class="joint_big"/>
+        <body name="pelvis" pos="0 0 -.165">
+          <joint name="abdomen_x" pos="0 0 .1" axis="1 0 0" range="-35 35" class="joint_big"/>
+          <geom name="butt" fromto="-.02 -.07 0 -.02 .07 0" size=".09"/>
+          <body name="thigh_right" pos="0 -.1 -.04">
+            <joint name="hip_x_right" axis="1 0 0" class="hip_x"/>
+            <joint name="hip_z_right" axis="0 0 1" class="hip_z"/>
+            <joint name="hip_y_right" class="hip_y"/>
+            <geom name="thigh_right" fromto="0 0 0 0 .01 -.34" class="thigh"/>
+            <body name="shin_right" pos="0 .01 -.4">
+              <joint name="knee_right" class="knee"/>
+              <geom name="shin_right" class="shin"/>
+              <body name="foot_right" pos="0 0 -.39">
+                <joint name="ankle_y_right" class="ankle_y"/>
+                <joint name="ankle_x_right" class="ankle_x" axis="1 0 .5"/>
+                <geom name="foot1_right" class="foot1"/>
+                <geom name="foot2_right" class="foot2"/>
+              </body>
+            </body>
+          </body>
+          <body name="thigh_left" pos="0 .1 -.04">
+            <joint name="hip_x_left" axis="-1 0 0" class="hip_x"/>
+            <joint name="hip_z_left" axis="0 0 -1" class="hip_z"/>
+            <joint name="hip_y_left" class="hip_y"/>
+            <geom name="thigh_left" fromto="0 0 0 0 -.01 -.34" class="thigh"/>
+            <body name="shin_left" pos="0 -.01 -.4">
+              <joint name="knee_left" class="knee"/>
+              <geom name="shin_left" fromto="0 0 0 0 0 -.3" class="shin"/>
+              <body name="foot_left" pos="0 0 -.39">
+                <joint name="ankle_y_left" class="ankle_y"/>
+                <joint name="ankle_x_left" class="ankle_x" axis="-1 0 -.5"/>
+                <geom name="foot1_left" class="foot1"/>
+                <geom name="foot2_left" class="foot2"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="upper_arm_right" pos="0 -.17 .06">
+        <joint name="shoulder1_right" axis="2 1 1"  class="shoulder"/>
+        <joint name="shoulder2_right" axis="0 -1 1" class="shoulder"/>
+        <geom name="upper_arm_right" fromto="0 0 0 .16 -.16 -.16" class="arm_upper"/>
+        <body name="lower_arm_right" pos=".18 -.18 -.18">
+          <joint name="elbow_right" axis="0 -1 1" class="elbow"/>
+          <geom name="lower_arm_right" fromto=".01 .01 .01 .17 .17 .17" class="arm_lower"/>
+          <body name="hand_right" pos=".18 .18 .18">
+            <geom name="hand_right" zaxis="1 1 1" class="hand"/>
+          </body>
+        </body>
+      </body>
+      <body name="upper_arm_left" pos="0 .17 .06">
+        <joint name="shoulder1_left" axis="-2 1 -1" class="shoulder"/>
+        <joint name="shoulder2_left" axis="0 -1 -1"  class="shoulder"/>
+        <geom name="upper_arm_left" fromto="0 0 0 .16 .16 -.16" class="arm_upper"/>
+        <body name="lower_arm_left" pos=".18 .18 -.18">
+          <joint name="elbow_left" axis="0 -1 -1" class="elbow"/>
+          <geom name="lower_arm_left" fromto=".01 -.01 .01 .17 -.17 .17" class="arm_lower"/>
+          <body name="hand_left" pos=".18 -.18 .18">
+            <geom name="hand_left" zaxis="1 -1 1" class="hand"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="abdomen_y"       gear="40"  joint="abdomen_y"/>
+    <motor name="abdomen_z"       gear="40"  joint="abdomen_z"/>
+    <motor name="abdomen_x"       gear="40"  joint="abdomen_x"/>
+    <motor name="hip_x_right"     gear="40"  joint="hip_x_right"/>
+    <motor name="hip_z_right"     gear="40"  joint="hip_z_right"/>
+    <motor name="hip_y_right"     gear="120" joint="hip_y_right"/>
+    <motor name="knee_right"      gear="80"  joint="knee_right"/>
+    <motor name="ankle_x_right"   gear="20"  joint="ankle_x_right"/>
+    <motor name="ankle_y_right"   gear="20"  joint="ankle_y_right"/>
+    <motor name="hip_x_left"      gear="40"  joint="hip_x_left"/>
+    <motor name="hip_z_left"      gear="40"  joint="hip_z_left"/>
+    <motor name="hip_y_left"      gear="120" joint="hip_y_left"/>
+    <motor name="knee_left"       gear="80"  joint="knee_left"/>
+    <motor name="ankle_x_left"    gear="20"  joint="ankle_x_left"/>
+    <motor name="ankle_y_left"    gear="20"  joint="ankle_y_left"/>
+    <motor name="shoulder1_right" gear="20"  joint="shoulder1_right"/>
+    <motor name="shoulder2_right" gear="20"  joint="shoulder2_right"/>
+    <motor name="elbow_right"     gear="40"  joint="elbow_right"/>
+    <motor name="shoulder1_left"  gear="20"  joint="shoulder1_left"/>
+    <motor name="shoulder2_left"  gear="20"  joint="shoulder2_left"/>
+    <motor name="elbow_left"      gear="40"  joint="elbow_left"/>
+  </actuator>
+  <keyframe>
+    <key name="squat" qpos="0 0 0.596
+                            0.988015 0 0.154359 0
+                            0 0.4 0
+                            -0.25 -0.5 -2.5 -2.65 -0.8 0.56
+                            -0.25 -0.5 -2.5 -2.65 -0.8 0.56
+                            0 0 0 0 0 0"/>
+    <key name="stand_on_left_leg" qpos="0 0 1.21948
+                                        0.971588 -0.179973 0.135318 -0.0729076
+                                        -0.0516 -0.202 0.23
+                                        -0.24 -0.007 -0.34 -1.76 -0.466 -0.0415
+                                        -0.08 -0.01 -0.37 -0.685 -0.35 -0.09
+                                        0.109 -0.067 -0.7 -0.05 0.12 0.16"/>
+    <key name="no_efc" qpos="0 0 2
+                             1 0 0 0
+                             0 0 0
+                             0 0 0 0 0 0
+                             0 0 0 0 0 0
+                             0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>"""
 
 
 def fixture(folder):
@@ -1089,15 +1497,217 @@ def fixture(folder):
     (f / "wave.frag").write_text("void mainImage(out vec4 c, in vec2 p){ vec2 uv = p / iResolution.xy; c = vec4(uv, 0.5 + 0.5 * sin(iTime), 1.0); }")
     (f / "blank.json").write_text(json.dumps({"v": "5.7.4", "fr": 10, "ip": 0, "op": 10, "w": 64, "h": 64, "layers": []}))
     (f / "graph.dot").write_text("digraph { a -> b; b -> c; }")
+    # Directed dialogue: whisper.cpp's own speech sample (installed above for the served check) as a line to check, two
+    # halves of it as two turns of one speaker, and its script.
+    shutil.copyfile("/tmp/whisper-speech.wav", f / "speech.wav")
+    sh(FFMPEG, "-y", "-v", "error", "-i", str(f / "speech.wav"), "-t", "3.5", "-ar", "48000", "-ac", "1", str(f / "speech_a.wav"))
+    sh(FFMPEG, "-y", "-v", "error", "-ss", "4", "-i", str(f / "speech.wav"), "-t", "3.5", "-ar", "48000", "-ac", "1", str(f / "speech_b.wav"))
+    (f / "jfk.json").write_text(json.dumps({"kind": "studio.direction.v1", "lines": [{"id": "l1", "text":
+        "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."}]}))
+    (f / "turns.json").write_text(json.dumps({"kind": "studio.turns.v1", "fps": 24, "turns": [
+        {"take": "speech_a.wav", "speaker": "a", "at_s": 0.5}, {"take": "speech_b.wav", "speaker": "b", "gap_s": -0.4, "interrupt": True}]}))
+    (f / "humanoid.xml").write_text(HUMANOID)
+    # physics.fit's parameter (gravity, which physics.run's humanoid trace fell under) and crowd.run's two groups
+    # crossing around a pillar (physics-batch session's cases, 8 Dec 2026)
+    (f / "fit_gravity.json").write_text(json.dumps([{"name": "gravity_z", "lo": -12, "hi": -8, "init": -9}]))
+    (f / "crowd.json").write_text(json.dumps({"schema": "render.crowd.v1", "area": [-10, -10, 10, 10],
+        "obstacles": [{"center": [0, 0], "radius": 1}],
+        "groups": [{"id": g, "count": 20, "spawn": a, "goal": b, "speed": [1.3, 0.2], "radius": 0.25,
+                    "variants": ["red", "blue", "grey"]}
+                   for g, a, b in (("a", [-9, -3, -7, 3], [7, -3, 9, 3]), ("b", [7, -3, 9, 3], [-9, -3, -7, 3]))]}))
+    # the measures' inputs: a moving joint trace and a run record (replayed against itself)
+    (f / "motion.json").write_text(json.dumps({"fps": 10, "up": "z", "joints": {"hips": [[0.1 * i, 0, 0.9] for i in range(10)]}}))
+    # measure.trace's object log (scored against itself) and score.from_cuts' cut of three hard hits under a.cue.json
+    (f / "a.trace.json").write_text(json.dumps({"schema": "render.trace.v1", "width": 64, "height": 64, "frames": [
+        {"t": k / 10, "frame": k, "elements": [{"id": "t", "kind": "text", "type": "Text", "text": "ok", "box": [8, 4, 40, 12], "color": "#000000"},
+                                               {"id": "c", "kind": "box", "type": "Circle", "box": [8 + 2 * k, 30, 16, 16], "color": "#e0533d"}]}
+        for k in range(5)]}))
+    (f / "record.json").write_text(json.dumps({"schema": "render.run.v1", "op": "svg.render", "op_version": 1, "inputs": [{"name": "shape.svg", "sha256": "1" * 64}], "params_sha256": "2" * 64, "outputs": [], "times": {"op_started_at": "t1"}, "exit_code": 0}))
+    # Sound and music as text: one hit cue, one region on General MIDI piano, and a Pd patch writing half a second of
+    # a 440 Hz sine with writesf~ before it quits (sound.patch's contract: [r render-out] names the file).
+    (f / "a.cue.json").write_text(json.dumps({"id": "a", "kind": "hit", "at": {"t_s": 0.1}, "length_s": 0.2}))
+    (f / "a.region.json").write_text(json.dumps({"schema": "studio.midi_region.v1", "id": "a", "start_beat": "0",
+                                                 "length_beats": "4", "instrument": "gm:0",
+                                                 "notes": {"n1": {"pitch": 60, "start": "0", "dur": "1", "vel": 96}}}))
+    (f / "osc.pd").write_text("#N canvas 0 0 450 300 12;\n#X obj 10 10 loadbang;\n#X msg 10 40 \\; pd dsp 1;\n"
+                              "#X obj 10 70 r render-out;\n#X msg 10 100 open -bytes 4 \\$1 \\, start;\n"
+                              "#X obj 200 70 osc~ 440;\n#X obj 200 100 *~ 0.2;\n#X obj 10 160 writesf~ 1;\n"
+                              "#X obj 10 130 delay 500;\n#X msg 120 160 stop;\n#X obj 120 190 delay 50;\n"
+                              "#X msg 120 220 \\; pd quit;\n#X connect 0 0 1 0;\n#X connect 2 0 3 0;\n"
+                              "#X connect 3 0 6 0;\n#X connect 4 0 5 0;\n#X connect 5 0 6 0;\n#X connect 0 0 7 0;\n"
+                              "#X connect 7 0 8 0;\n#X connect 8 0 6 0;\n#X connect 7 0 9 0;\n#X connect 9 0 10 0;\n")
+    # Designed sounds, foley and a mix, all made by code: one wood hit, one contact event, a mix of the tone in a
+    # synthetic room.
+    (f / "a.design.json").write_text(json.dumps({"sounds": [{"id": "hit", "kind": "impact", "material": "wood",
+                                                             "length_s": 0.3}]}))
+    (f / "contacts.json").write_text(json.dumps({"rows": [{"id": 0, "contact_events_dropped": 0, "contact_events": [
+        {"t": 0.2, "body1": "box", "body2": "world", "geom1": "box", "geom2": "floor", "force_n": 500,
+         "impulse_ns": 1.0, "pos": [0, 0, 0]}]}]}))
+    (f / "a.foley.json").write_text(json.dumps({"materials": {"*": "wood"}}))
+    (f / "a.mix.json").write_text(json.dumps({"profile": "streaming", "lanes": {"dialogue": {"clips": [
+        {"src": "tone.wav", "at_s": 0}]}}, "room": {"ir": {"rt60_s": 0.3}, "sends": {"dialogue": -20}}}))
+    # A spatial render: the tone passing the listener from left to right, binaural and ambisonic.
+    (f / "a.spatial.json").write_text(json.dumps({"listener": {"keys": [{"t": 0, "location": [0, 0, 1.6],
+                                                                        "look_at": [0, 5, 1.6]}]},
+                                                 "sources": [{"id": "tone", "audio": "tone.wav", "keys": [
+                                                     {"t": 0, "location": [-3, 2, 1.6]}, {"t": 2, "location": [3, 2, 1.6]}]}]}))
     (f / "flow.mmd").write_text("graph TD; A-->B; B-->C;")
     (f / "doc.typ").write_text("= Render\nOne page of Typst.")
     (f / "probe.sh").write_text("ffmpeg -version | head -n 1 > out/v.txt\n")
     (f / "plot.py").write_text("import matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [1, 4, 9])\nplt.savefig('out/plot.png')\n")
+    # chem.run's script: the build-time probes of the chemistry interpreter (benzene sanitises, H2's SCF converges,
+    # GRI-Mech 3.0's equilibrium keeps every element, NaCl is space group 225, and, where tblite is, water's GFN2-xTB
+    # energy), written to out/result.json with NaCl as out/nacl.cif for chem.measure.
+    (f / "chem_probe.py").write_text('import json, os\nos.environ["OMP_NUM_THREADS"] = "1"  # PySCF and tblite each bring an OpenMP runtime\nfrom pathlib import Path\nout = Path("out")\nprobes = {}\nfrom rdkit import Chem\nprobes["benzene_sanitises"] = Chem.MolFromSmiles("c1ccccc1") is not None\nfrom pyscf import gto, scf\nmf = scf.RHF(gto.M(atom="H 0 0 0; H 0 0 0.74", basis="sto-3g", verbose=0))\nenergy = mf.kernel()\nprobes["h2_scf_converged"] = bool(mf.converged)\nimport cantera as ct\ngas = ct.Solution("gri30.yaml")\ngas.TPX = 1500.0, ct.one_atm, "CH4:1, O2:2, N2:7.52"\nbefore = [gas.elemental_mass_fraction(e) for e in gas.element_names]\ngas.equilibrate("HP")\nafter = [gas.elemental_mass_fraction(e) for e in gas.element_names]\nprobes["gri30_elements_conserved"] = max(abs(a - b) for a, b in zip(before, after)) < 1e-7\nfrom pymatgen.core import Lattice, Structure\nfrom pymatgen.symmetry.analyzer import SpacegroupAnalyzer\nnacl = Structure.from_spacegroup("Fm-3m", Lattice.cubic(5.64), ["Na", "Cl"], [[0, 0, 0], [0.5, 0.5, 0.5]])\nprobes["nacl_spacegroup_225"] = SpacegroupAnalyzer(nacl).get_space_group_number() == 225\nnacl.to(filename=str(out / "nacl.cif"))\ntry:\n    from tblite.ase import TBLite\nexcept ImportError:\n    TBLite = None\nif TBLite is not None:\n    from ase.build import molecule\n    water = molecule("H2O")\n    water.calc = TBLite(method="GFN2-xTB", verbosity=0)\n    probes["water_gfn2_energy_ev"] = float(water.get_potential_energy())\n(out / "result.json").write_text(json.dumps({"converged": all(v is True for k, v in probes.items() if isinstance(v, bool)),\n                                             "scf_converged": bool(mf.converged), "energy_ev": float(energy) * 27.211386,\n                                             "seed": int(os.environ["RENDER_SEED"]), "probes": probes}, indent=1))\n')
+    # cad.build's part: a 40 x 20 x 10 mm plate with a 4 mm hole and 2 mm vertical fillets (one solid, 7840 cubic
+    # mm, measured), checked against its spec below; model.preview draws the STEP that case writes.
+    (f / "plate.py").write_text("from build123d import *\nwith BuildPart() as p:\n    Box(40, 20, 10)\n"
+                                "    with Locations((10, 0, 0)):\n        Hole(2)\n"
+                                "    fillet(p.edges().filter_by(Axis.Z), 2)\nresult = p\n")
     (f / "scene.py").write_text("from manim import *\nclass Dot1(Scene):\n    def construct(self):\n        self.add(Dot())\n")
     # No Blender API here: an empty scene script renders Blender's factory startup scene as it is.
     (f / "startup.py").write_text("# Blender's startup scene, rendered as it is\n")
     (f / "box.json").write_text(json.dumps({"objects": [{"box": [200, 140, 440, 340], "label": "red box"}]}))
     (f / "clipbox.json").write_text(json.dumps({"objects": [{"box": [60, 40, 260, 200]}]}))
+    # motion.match's path (a 3 m walk, then a second's stand) and motion.retarget's source: a three-frame BVH with the CMU skeleton's
+    # names (hips, spine, neck, head, arms, legs), rising and bending the knees a little; the figure is human.build's.
+    (f / "walk_path.json").write_text(json.dumps({"schema": "render.motion_path.v1", "fps": 30, "points": [
+        {"at": [0, 0], "intent": "walk"}, {"at": [0, -3], "intent": "walk", "hold_s": 1}]}))
+    joints = [("Hips", None, (0, 0, 0)), ("LowerBack", "Hips", (0, 1, 0)), ("Spine", "LowerBack", (0, 2, 0)),
+              ("Spine1", "Spine", (0, 2, 0)), ("Neck", "Spine1", (0, 2, 0)), ("Head", "Neck", (0, 1.5, 0))]
+    for side, x in (("Left", 1), ("Right", -1)):
+        joints += [(f"{side}Shoulder", "Spine1", (x, 1.5, 0)), (f"{side}Arm", f"{side}Shoulder", (x * 1.5, 0, 0)),
+                   (f"{side}ForeArm", f"{side}Arm", (x * 3, 0, 0)), (f"{side}Hand", f"{side}ForeArm", (x * 3, 0, 0)),
+                   (f"{side}UpLeg", "Hips", (x * 1.5, -0.5, 0)), (f"{side}Leg", f"{side}UpLeg", (0, -7, 0)),
+                   (f"{side}Foot", f"{side}Leg", (0, -7, 0)), (f"{side}ToeBase", f"{side}Foot", (0, -0.5, 2))]
+    order = []
+    def bvh_joint(name, depth):
+        order.append(name)
+        offset = next(o for n, _, o in joints if n == name)
+        kids = [n for n, parent, _ in joints if parent == name]
+        head = "ROOT" if depth == 0 else "JOINT"
+        channels = "6 Xposition Yposition Zposition" if depth == 0 else "3"
+        text = f"{head} {name}\n{{\nOFFSET {offset[0]} {offset[1]} {offset[2]}\nCHANNELS {channels} Zrotation Xrotation Yrotation\n"
+        text += "".join(bvh_joint(k, depth + 1) for k in kids) or "End Site\n{\nOFFSET 0 1 0\n}\n"
+        return text + "}\n"
+    hierarchy = bvh_joint("Hips", 0)
+    def frame(k):
+        values = {n: [0.0, 0.0, 0.0] for n in order}
+        values["LeftLeg"][1] = values["RightLeg"][1] = 10.0 * k   # knees bend (X rotation)
+        return " ".join(f"{v:g}" for v in [0, 15 - 0.2 * k, k] + [x for n in order for x in values[n]])
+    (f / "step.bvh").write_text("HIERARCHY\n" + hierarchy + "MOTION\nFrames: 3\nFrame Time: 0.0333333\n"
+                                + "".join(frame(k) + "\n" for k in range(3)))
+    # puppet.render: a four-part puppet (torso, an arm the BVH's left arm turns, a head and a mouth with an open sprite)
+    # drawn 10 frames at 10 fps over curves, step.bvh and a face whose jawOpen rises and falls.
+    for name, size, colour in (("p_torso", "60x120", "0xc05030"), ("p_arm", "20x90", "0x3050c0"),
+                               ("p_head", "50x50", "0xf0c8a0"), ("p_mouth", "20x4", "0x5a1414"),
+                               ("p_mouth_open", "20x12", "0x5a1414")):
+        sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c={colour}:s={size}", "-frames:v", "1",
+           str(f / f"{name}.png"))
+    (f / "puppet_rig.json").write_text(json.dumps({
+        "schema": "render.puppet_rig.v1", "size": [320, 240], "fps": 10, "background": "#e8e4d8", "px_per_m": 100,
+        "ground_y": 230, "parts": [
+            {"id": "torso", "image": "p_torso.png", "pivot": [30, 120], "at": [160, 200], "contact": [30, 120]},
+            {"id": "arm", "image": "p_arm.png", "pivot": [10, 5], "at": [55, 10], "parent": "torso", "z": 1,
+             "joint": "LeftArm", "toward": "LeftForeArm", "aim": [10, 85], "limits": [-180, 180]},
+            {"id": "head", "image": "p_head.png", "pivot": [25, 50], "at": [30, 0], "parent": "torso"},
+            {"id": "mouth", "image": "p_mouth.png", "sprites": {"open": "p_mouth_open.png"}, "pivot": [10, 2],
+             "at": [25, 38], "parent": "head", "z": 2}],
+        "mouth": {"part": "mouth", "sprites": [["image", 0], ["open", 0.3]]}}))
+    (f / "puppet.curves.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (
+        {"part": "head", "ch": "rot", "f": 0, "v": 0}, {"part": "head", "ch": "rot", "f": 9, "v": 12})))
+    (f / "puppet_face.json").write_text(json.dumps({"schema": "render.face_curves.v1", "fps": 30, "skin": {
+        "jawOpen": [round(0.5 + 0.5 * math.sin(k / 3), 4) for k in range(30)]}}))
+    # human.build's cast: the smallest figure (the pack's plain face parts, the game skeleton, the 52 ARKit keys).
+    (f / "smoke_cast.json").write_text(json.dumps({"schema": "render.human_cast.v1", "name": "smoke",
+                                                   "skin": "young_caucasian_male.mhmat"}))
+    # previs.render, matte.render and board.from_previs (worker/previs.py, worker/board.py): one proxy figure on a floor
+    # in one 10-frame shot at 160x90 (clay, its three key frames), a matte of one painted card with the figure on the
+    # ground, and a one-panel board over a stand-in dump (resolution and one shot, no frames: B00 fails, the op exits 0).
+    previs_scene = {"schema": "render.previs_scene.v1", "fps": 10, "resolution": [160, 90],
+                    "set": [{"id": "floor", "kind": "plane", "location": [0, 0, 0], "size": [6, 6, 0]}],
+                    "figures": [{"id": "a", "keys": [{"f": 0, "location": [0, 0, 0], "facing_deg": 0}]}],
+                    "lights": [{"id": "sun", "kind": "sun", "location": [2, -2, 4], "aim": [0, 0, 0], "energy": 3}],
+                    "shots": [{"id": "S01", "frame_in": 0, "frame_out": 9, "size": "MS", "subjects": ["a"],
+                               "camera": {"focal_mm": 35, "keys": [{"f": 0, "location": [0, -4, 1.4],
+                                                                    "look_at": [0, 0, 1.2]}]}}]}
+    (f / "smoke_previs.json").write_text(json.dumps(previs_scene))
+    (f / "smoke_matte.json").write_text(json.dumps({
+        "schema": "render.matte.v1", "resolution": [160, 90],
+        "camera": {"location": [0, -20, 1.6], "look_at": [0, 0, 1.6], "focal_mm": 35},
+        "layers": [{"id": "plate", "image": "still.png", "depth_m": 60}],
+        "figures": [{"id": "walker", "height_m": 1.75, "location": [1, 4, 0]}], "key": {"azimuth_deg": 225}}))
+    (f / "smoke_dump.json").write_text(json.dumps({"schema": "render.previs_dump.v1", "mode": "previs",
+                                                   "resolution": [160, 90], "shots": [{"id": "S01", "frames": []}]}))
+    (f / "smoke_panels.json").write_text(json.dumps({"schema": "studio.panels.v1", "panels": [
+        {"id": "p01", "camera_ref": {"shot": "S01", "frame": 0}, "duration_frames": 10, "action": "A stands",
+         "dialogue": [{"id": "l1", "speaker": "a", "text": "Hello."}]}]}))
+    shutil.copyfile(f / "still.png", f / "S01_0000.png")
+    # story.compile and interactive.play (worker/story.py, worker/play.py): a two-ending story with a told fact and a
+    # handed prop (clean on every path), a two-choice ink, a web game that wins when it walks right ten ticks, and,
+    # where the image carries Godot (the second tool wave), the same game as a Godot project.
+    (f / "smoke_story.json").write_text(json.dumps({
+        "schema": "studio.story.v1", "title": "Smoke", "fps": 24,
+        "cast": {"mara": {"name": "Mara", "voice": "vivian"}, "ben": {"name": "Ben", "voice": "ryan"}},
+        "places": {"kitchen": {"marks": {"mara": [0, 0], "ben": [1.6, 0.4]}}}, "props": ["key"], "facts": ["code"],
+        "start": {"scene": "s1", "at": {"mara": "kitchen", "ben": "kitchen"}, "holds": {"mara": ["key"]},
+                  "knows": {"mara": ["code"]}},
+        "scenes": [
+            {"id": "s1", "place": "kitchen", "beats": [
+                {"id": "b1", "line": {"speaker": "mara", "to": "ben", "text": "The code is four ones."}, "tells": ["code"]},
+                {"id": "b2", "action": "Mara slides the key across.", "who": "mara",
+                 "effects": {"give": [{"from": "mara", "to": "ben", "prop": "key"}]}}],
+             "choices": [{"text": "Open the door", "to": "s2"}, {"text": "Wait", "to": "s3"}]},
+            {"id": "s2", "place": "kitchen", "beats": [{"id": "b3", "line": {"speaker": "ben", "to": "mara",
+                                                                             "text": "Four ones. It opens."}, "uses": ["key"]}],
+             "end": "inside"},
+            {"id": "s3", "place": "kitchen", "beats": [{"id": "b4", "line": {"speaker": "ben", "text": "Later, then."}}],
+             "end": "outside"}]}))
+    (f / "smoke.ink").write_text("Mara waits by the door.\n* [Knock] -> knock\n* [Leave] -> leave\n=== knock ===\n"
+                                 "Ben opens it.\n-> END\n=== leave ===\nThe hall is quiet.\n-> END\n")
+    (f / "smoke_input.json").write_text(json.dumps({
+        "schema": "studio.input_script.v1", "fps": 30, "ticks": 30, "stall_ticks": 20,
+        "inputs": [{"tick": 0, "action": "right", "down": True}],
+        "milestones": [{"name": "won", "key": "won", "equals": True}], "goal": "won"}))
+    with zipfile.ZipFile(f / "smoke_web.zip", "w") as z:
+        z.writestr("index.html", "<!doctype html><html><body><script>\n"
+                   "const s = {x: 0, won: false, r: Math.random()}; const held = new Set();\n"
+                   "window.__game = {actions: ['right'], sendAction(n, d) { d ? held.add(n) : held.delete(n); },\n"
+                   "  step(dt) { if (held.has('right')) s.x += 1; s.won = s.x >= 10; }, getState() { return s; }};\n"
+                   "</script></body></html>\n")
+    # The same engine driving a page (the map's web.play): a click whose 100 ms timer runs on the player's clock turns
+    # the page red and hides the button; four DOM assertions and a red reference frame must hold.
+    with zipfile.ZipFile(f / "smoke_page.zip", "w") as z:
+        z.writestr("index.html", "<!doctype html><html><head><style>body{margin:0;background:#22aa66}</style></head>"
+                   "<body><button id='go' style='position:absolute;left:4px;top:4px'>Go</button>"
+                   "<p id='msg' style='display:none'></p><script>\n"
+                   "document.getElementById('go').addEventListener('click', () => setTimeout(() => {\n"
+                   "  document.body.style.background = '#cc3333'; document.body.dataset.state = 'done';\n"
+                   "  document.getElementById('go').style.display = 'none';\n"
+                   "  document.getElementById('msg').textContent = 'done ' + performance.now(); }, 100));\n"
+                   "</script></body></html>\n")
+    (f / "smoke_page_input.json").write_text(json.dumps({
+        "schema": "studio.input_script.v1", "fps": 10, "ticks": 5, "stall_ticks": 4, "drive": "page",
+        "viewport": [64, 48], "steps": [{"tick": 1, "do": "click", "selector": "#go"}],
+        "dom": [{"tick": 0, "selector": "#go", "visible": True}, {"tick": 2, "selector": "#go", "visible": False},
+                {"tick": 2, "selector": "#msg", "text": "done 200"},
+                {"tick": 2, "selector": "body", "attr": "data-state", "value": "done"}],
+        "checkpoints": [{"tick": 3, "name": "after", "reference": "smoke_page_ref.png"}]}))
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=0xcc3333:s=64x48,format=rgb24", "-frames:v", "1",
+       str(f / "smoke_page_ref.png"))
+    # material.synth (worker/material.py): a small brick wall with concrete joints must tile and stay measured.
+    (f / "smoke_material.json").write_text(json.dumps({
+        "schema": "studio.material_graph.v1", "name": "smoke_wall", "size": 256, "seed": 3, "tile_m": 1.0,
+        "base": "Brick", "pattern": "bricks", "second": "Concrete", "rows": 8, "cols": 4, "joint": 0.1,
+        "variation": 0.15, "relief_mm": 5, "dirt": 0.2, "objects": ["Wall"]}))
+    with zipfile.ZipFile(f / "smoke_godot.zip", "w") as z:
+        z.writestr("project.godot", 'config_version=5\n\n[application]\nconfig/name="smoke"\n'
+                   'run/main_scene="res://main.tscn"\n\n[input]\nright={"deadzone": 0.5, "events": []}\n')
+        z.writestr("main.tscn", '[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="res://main.gd" '
+                   'id="1"]\n\n[node name="Main" type="Node2D" groups=["render_state"]]\nscript = ExtResource("1")\n')
+        z.writestr("main.gd", "extends Node2D\n\nvar x := 0\n\n\nfunc _physics_process(_delta: float) -> void:\n"
+                   "\tif Input.is_action_pressed(\"right\"):\n\t\tx += 1\n\n\nfunc get_state() -> Dictionary:\n"
+                   "\treturn {\"x\": x, \"won\": x >= 10}\n")
     # Two objects, a box and a point: every object after the first is prompted by a later call into the session, which
     # a one-object case never exercises (the "maskmem_features ... cannot be empty" stop of 2026-11-26).
     (f / "clipboxes.json").write_text(json.dumps({"objects": [{"box": [60, 40, 260, 200]},
@@ -1108,6 +1718,11 @@ def fixture(folder):
     (f / "index.html").write_text('<!doctype html><html><head><meta charset="UTF-8"><script src="vendor/gsap.min.js"></script></head><body><div id="root" data-composition-id="main" data-width="64" data-height="64" data-duration="1" style="background:#123"></div><script>window.__timelines={main:gsap.timeline({paused:true})};</script></body></html>')
 
 
+#: interactive.play's web and Godot drivers have never run on a machine (8 Dec 2026): a failing case is reported, with
+#: its log tail, and does not fail the bake. The image's IMAGE.json keeps this report (versions.tool_ops), and the
+#: worker refuses an engine whose case did not pass here, and on any image with no such report
+#: (tool_run.play_engines_proven). Remove an engine from this once a bake has run it green.
+FIRST_RUN_ENGINES = ("web", "godot")
 CASES = [
     ("web.snapshot", {"at": 0}, ["index.html"], ["frame.png"]),
     ("web.capture", {"fps": 1}, ["plain.html"], ["capture.mp4"]),
@@ -1116,6 +1731,29 @@ CASES = [
     ("manim.render", {"script": "scene.py", "scene": "Dot1", "quality": "l", "format": "png"}, ["scene.py"], ["Dot1.png"]),
     ("mermaid.render", {"diagram": "flow.mmd", "format": "png"}, ["flow.mmd"], ["diagram.png"]),
     ("graphviz.render", {"graph": "graph.dot", "format": "png"}, ["graph.dot"], ["graph.png"]),
+    # the measures write their report whatever its verdict
+    ("measure.replay", {"record": "record.json", "rerun": "record.json"}, ["record.json"], ["metrics.json"]),
+    ("measure.motion", {"motion": "motion.json"}, ["motion.json"], ["metrics.json"]),
+    ("measure.cuts", {"video": "clip.mp4"}, ["clip.mp4"], ["metrics.json"]),
+    ("measure.layout", {"layout": "shape.svg"}, ["shape.svg"], ["metrics.json"]),
+    ("measure.visual", {"candidate": ["clip.mp4"], "reference": ["clip.mp4"]}, ["clip.mp4"], ["metrics.json", "heatmap.png"]),
+    ("measure.trace", {"trace": "a.trace.json", "reference": "a.trace.json"}, ["a.trace.json"], ["metrics.json"]),
+    # MuJoCo C: 16 humanoid rows x 1,000 steps with every measure, then the same measures again from its rows.npz
+    # (copied in as trace.npz below), which must give the same measures.json byte for byte.
+    ("physics.run", {"model": "humanoid.xml", "steps": 1000, "stride": 10, "count": 16, "seed": 1,
+                     "measures": ["upright", "displacement", "energy", "penetration", "contacts"]},
+     ["humanoid.xml"], ["rows.npz", "measures.json", "report.json"]),
+    ("physics.measure", {"model": "humanoid.xml", "trace": "trace.npz",
+                         "measures": ["upright", "displacement", "energy", "penetration", "contacts"]},
+     ["humanoid.xml", "trace.npz"], ["measures.json", "report.json"]),
+    # physics.fit finds the gravity the humanoid trace fell under from -9; measure.trajectory scores the trace
+    # against itself (a pass at zero residual); crowd.run walks two groups through each other and exports row 0
+    ("physics.fit", {"model": "humanoid.xml", "target": "trace.npz", "fit": "fit_gravity.json", "max_evals": 40},
+     ["humanoid.xml", "trace.npz", "fit_gravity.json"], ["fit.json", "model_fit.xml", "rows.npz", "metrics.json", "report.json"]),
+    ("measure.trajectory", {"model": "humanoid.xml", "target": "trace.npz", "candidate": "trace.npz"},
+     ["humanoid.xml", "trace.npz"], ["metrics.json"]),
+    ("crowd.run", {"crowd": "crowd.json", "steps": 100, "count": 2, "export_row": 0},
+     ["crowd.json"], ["rows.npz", "measures.json", "report.json", "cache/tracks.json"]),
     ("typst.compile", {"document": "doc.typ"}, ["doc.typ"], ["document.pdf"]),
     ("sandbox.run", {"runtime": "python", "entry": "plot.py"}, ["plot.py"], ["plot.png"]),
     ("sandbox.run", {"runtime": "bash", "entry": "probe.sh", "outputs": "declared", "paths": ["out/v.txt"]}, ["probe.sh"], ["v.txt"]),
@@ -1131,9 +1769,26 @@ CASES = [
     *[("image.convert", {"image": "still.png", "format": f, "width": 320}, ["still.png"], [f"image.{s}"])
       for f, s in (("png", "png"), ("jpeg", "jpg"), ("webp", "webp"), ("avif", "avif"), ("tiff", "tif"), ("gif", "gif"))],
     ("image.cutout", {"image": "still.png", "mask": "mask.png", "feather": 2}, ["still.png", "mask.png"], ["cutout.png"]),
+    ("image.sheet", {"images": ["still.png", "mask.png"], "labels": ["1 the still", "2 its mask"], "mode": "pairs"}, ["still.png", "mask.png"], ["sheet.png", "sheet.json"]),
+    ("image.edit", {"image": "still.png", "overlays": ["mask.png"], "format": "png", "ops": ['{"op":"crop","x":0,"y":0,"width":32,"height":32}', '{"op":"composite","image":"mask.png","x":0,"y":0,"opacity":0.5}', '{"op":"text","text":"ok","x":2,"y":2,"size":12}']}, ["still.png", "mask.png"], ["edited.png", "edit.json"]),
     *[("media.transcode", {"input": "clip.mp4", "container": c, "video": v}, ["clip.mp4"], [f"output.{c}"])
       for c, v in (("mp4", "h264"), ("mp4", "hevc"), ("webm", "vp9"), ("mkv", "av1"), ("mov", "prores"), ("gif", "gif"))],
     ("audio.process", {"audio": "tone.wav", "format": "mp3", "sample_rate": 44100, "loudness": -16}, ["tone.wav"], ["audio.mp3"]),
+    ("audio.measure", {"audio": "tone.wav", "start_s": 0.0, "end_s": 0.5}, ["tone.wav"], ["audio_measure.json"]),
+    ("sound.cues", {}, ["a.cue.json"], ["cues.json"]),
+    ("score.from_cuts", {"hits": [12, 36, 60], "fps": 24}, ["a.cue.json"], ["tempo.json", "score.json", "metrics.json"]),
+    ("music.midi", {}, ["a.region.json"], ["score.mid", "regions.json"]),
+    ("music.render", {}, ["a.region.json"], ["render.wav", "score.mid", "report.json"]),
+    ("sound.resample", {"audio": "tone.wav", "semitones": 12, "slice": "grid", "bpm": 120, "grid_beats": "1/4"}, ["tone.wav"],
+     ["resampled.wav", "instrument.sfz", "slices.json"]),
+    ("sound.measure", {"audio": "tone.wav", "target_lufs": -16, "tolerance_lu": 20}, ["tone.wav"], ["metrics.json"]),
+    ("sound.patch", {"patch": "osc.pd", "seconds": 0.5}, ["osc.pd"], ["patch.wav", "report.json"]),
+    ("sound.design", {"design": "a.design.json"}, ["a.design.json"], ["design/hit.wav", "metrics.json"]),
+    ("foley.events", {"events": "contacts.json", "map": "a.foley.json"}, ["contacts.json", "a.foley.json"],
+     ["foley.wav", "hits.json", "metrics.json"]),
+    ("mix.build", {"mix": "a.mix.json"}, ["a.mix.json", "tone.wav"], ["mix.wav", "mix.json", "metrics.json"]),
+    ("sound.spatial", {"spatial": "a.spatial.json", "format": "both"}, ["a.spatial.json", "tone.wav"],
+     ["spatial/binaural.wav", "spatial/foa.wav", "metrics.json"]),
     ("video.frames", {"video": "clip.mp4", "count": 4, "sheet": True}, ["clip.mp4"], ["frame_0001.png", "sheet.png"]),
     ("video.frames", {"video": "clip.mp4", "times": [0.1, 0.5], "format": "jpeg"}, ["clip.mp4"], ["frame_0001.jpg", "frame_0002.jpg"]),
     ("image.convert", {"image": "still.png", "format": "webp", "width": 20, "height": 20, "fit": "cover", "quality": 50, "blur_sigma": 2}, ["still.png"], ["image.webp"]),
@@ -1155,6 +1810,78 @@ CASES = [
     # 24-bit without it) and, where the image carries deep-filter (amd64), the default.
     ("video.face_replace", {"video": "clip.mp4", "edited_matte": "matte_in.webm", "replacement": "plate.webm", "lossless": True},
      ["clip.mp4", "matte_in.webm", "plate.webm"], ["matte.mp4", "composite.mp4", "composite.mkv", "matte.json", "report.json"]),
+    # face.readback on a clip with no face: it is measured, not refused (its report says no_face).
+    ("face.readback", {"video": "clip.mp4", "max_frames": 24}, ["clip.mp4"], ["readback.json", "report.json"]),
+    # human.build: MPFB2 and the MakeHuman assets at /opt/tools/mpfb; a figure without all 52 ARKit keys exits 3.
+    ("human.build", {"cast": "smoke_cast.json"}, ["smoke_cast.json"], ["smoke.blend", "smoke.glb", "report.json"]),
+    # Directed dialogue: a line heard back (its word error rate is checked below), two turns placed with an
+    # interruption, one voice across two takes, and a line replaced in a clip with no face (lips not applicable).
+    ("audio.line_check", {"audio": "speech.wav", "script": "jfk.json"}, ["speech.wav", "jfk.json"], ["check.json", "metrics.json"]),
+    ("audio.dialogue_time", {"turns": "turns.json"}, ["turns.json", "speech_a.wav", "speech_b.wav"],
+     ["scene.wav", "timing.json", "metrics.json"]),
+    ("audio.voice_consistency", {"takes": ["speech_a.wav", "speech_b.wav"], "speakers": ["jfk", "jfk"]},
+     ["speech_a.wav", "speech_b.wav"], ["metrics.json"]),
+    ("audio.adr", {"mix": "clip.mp4", "line": "speech_a.wav", "start_s": 0.0, "end_s": 1.0}, ["clip.mp4", "speech_a.wav"],
+     ["mix.wav", "adr.mp4", "report.json", "metrics.json"]),
+    # previs, matte and board (their scores are in metrics.json; a failing check still exits 0)
+    ("previs.render", {"scene": "smoke_previs.json", "tier": "clay"}, ["smoke_previs.json"],
+     ["dump.json", "previs.blend", "metrics.json"]),
+    ("matte.render", {"scene": "smoke_matte.json", "samples": 4}, ["smoke_matte.json", "still.png"],
+     ["matte.png", "dump.json", "matte.blend", "metrics.json"]),
+    ("board.from_previs", {"panels": "smoke_panels.json", "scene": "smoke_previs.json", "previs": "smoke_dump.json",
+                           "frames": ["S01_0000.png"]},
+     ["smoke_panels.json", "smoke_previs.json", "smoke_dump.json", "S01_0000.png"],
+     ["board.png", "board.svg", "script.json", "animatic.timeline.json", "metrics.json"]),
+    # story and interactive: a story compiled (its verdict is checked below), an ink explored, a web game and a Godot
+    # game played by a script twice (Godot only where the image carries it).
+    ("story.compile", {"story": "smoke_story.json"}, ["smoke_story.json"],
+     ["story.ink", "paths.json", "report.json", "metrics.json", "previs/scene_01.json", "previs/panels_01.json",
+      "direction/01.json"]),
+    ("interactive.play", {"project": "smoke.ink"}, ["smoke.ink"], ["play.json", "play_log.jsonl", "metrics.json"]),
+    ("interactive.play", {"project": "smoke_web.zip", "engine": "web", "input_script": "smoke_input.json"},
+     ["smoke_web.zip", "smoke_input.json"], ["play.json", "play_log.jsonl", "metrics.json"]),
+    ("interactive.play", {"project": "smoke_page.zip", "engine": "web", "input_script": "smoke_page_input.json"},
+     ["smoke_page.zip", "smoke_page_input.json", "smoke_page_ref.png"],
+     ["play.json", "play_log.jsonl", "metrics.json", "checkpoints/after.png"]),
+    ("interactive.play", {"project": "smoke_godot.zip", "engine": "godot", "input_script": "smoke_input.json"},
+     ["smoke_godot.zip", "smoke_input.json"], ["play.json", "play_log.jsonl", "metrics.json"]),
+    ("material.synth", {"graph": "smoke_material.json"}, ["smoke_material.json"],
+     ["albedo.png", "normal.png", "roughness.png", "metallic.png", "height.png", "preview.png", "material.json",
+      "pb_material.py", "pb_materials.json", "metrics.json"]),
+    # motion.match picks library clips along the path; motion.retarget puts the BVH on the figure human.build just made
+    # (its smoke.blend, copied into the shared fixtures when that case passes).
+    ("motion.match", {"path": "walk_path.json"}, ["walk_path.json"], ["strips.json", "motion.json", "report.json"]),
+    ("motion.retarget", {"figure": "smoke.blend", "source": "step.bvh", "name": "step"}, ["smoke.blend", "step.bvh"],
+     ["step.blend", "step.glb", "step.curves.jsonl", "motion.json", "report.json"]),
+    # video.pose_track on a clip with nobody in it: both models load and read every frame; its report says no_body and
+    # no_face (checked below). puppet.render draws the puppet over curves, the BVH and the face (checked below).
+    ("video.pose_track", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["report.json"]),
+    ("puppet.render", {"rig": "puppet_rig.json", "curves": "puppet.curves.jsonl", "motion": "step.bvh",
+                       "face": "puppet_face.json"},
+     ["puppet_rig.json", "puppet.curves.jsonl", "step.bvh", "puppet_face.json", "p_torso.png", "p_arm.png",
+      "p_head.png", "p_mouth.png", "p_mouth_open.png"], ["puppet.mp4", "motion.json", "report.json"]),
+    # blender.check reads the same figure's facts without rendering: meshes counted and closed-checked, and its camera.
+    ("blender.check", {"blend": "smoke.blend"}, ["smoke.blend"], ["facts.json", "metrics.json"]),
+    # cad.build: the plate built, measured, exported and drawn on Mesa's EGL device, judged against its own spec (every
+    # check passes, read back below); model.preview draws the STEP it wrote (copied into the shared fixtures). amd64
+    # only, as the CAD interpreter.
+    *([("cad.build", {"script": "plate.py", "size": [40, 20, 10], "solids": 1, "volume": 7840.0,
+                      "volume_tolerance": 0.01, "width": 320, "height": 240}, ["plate.py"],
+        ["model.step", "model.stl", "preview.png", "facts.json", "metrics.json"]),
+       ("model.preview", {"model": "plate.step", "view": "top", "width": 320, "height": 240}, ["plate.step"],
+        ["preview.png", "preview.json"])]
+      if os.access("/opt/tools/cad/bin/python", os.X_OK) else []),
+    # chem.run: ethanol and benzene from SMILES, MMFF94-relaxed and moved 2000 Langevin steps at 10/ps (every row converged,
+    # read back below), then the interpreter's own probes as a script; chem.measure grades ethanol's run (its
+    # molecule against itself as reference: every blocker passes) and the probe's NaCl (space group 225).
+    ("chem.run", {"smiles": ["CCO", "c1ccccc1"], "md_steps": 2000, "stride": 20, "friction_per_ps": 10, "seed": 1}, [],
+     ["result.json", "report.json", "r0/molecule.sdf", "r0/relax.extxyz", "r0/traj.extxyz", "r1/molecule.sdf"]),
+    ("chem.run", {"script": "chem_probe.py", "seed": 1}, ["chem_probe.py"], ["result.json", "report.json", "nacl.cif"]),
+    ("chem.measure", {"structure": "chem_mol.sdf", "trajectory": "chem_traj.extxyz", "reference": "chem_mol.sdf",
+                      "result": "chem_result.json", "row": "r0"},
+     ["chem_mol.sdf", "chem_traj.extxyz", "chem_result.json"], ["metrics.json"]),
+    ("chem.measure", {"structure": "nacl.cif", "reference": "nacl.cif", "spacegroup": 225}, ["nacl.cif"],
+     ["metrics.json"]),
     ("audio.voice_convert", {"source": "voice.wav", "target": "voice.wav", "seed": 1}, ["voice.wav"],
      ["converted.wav", "source_se.json", "target_se.json", "timing.json", "report.json"]),
     ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn"}, ["tone.wav"], ["cleaned.wav", "report.json"]),
@@ -1174,7 +1901,12 @@ def main():
     shared = ROOT / "fixtures"
     shared.mkdir()
     fixture(shared)
-    report = []
+    report, failed = [], []
+    # Every case runs and every failure is printed before the smoke exits non-zero, so one bake trial shows every
+    # faulty case, not only the first (8 Dec 2026: a stop at audio.adr hid every case after it).
+    # This run is interactive.play's web and Godot trial: the worker refuses them on an image whose IMAGE.json lacks
+    # a passing case (tool_run.play_engines_proven), so only the smoke runs them unproven, by name.
+    os.environ["RENDER_PLAY_TRIAL"] = "1"
     carries = FLAVOUR["carries"]
     if carries is not None:
         carries = {**carries, "tools": protocol.IMAGE_TOOLS}   # what protocol.image_carries gives a record with no tools
@@ -1183,11 +1915,22 @@ def main():
         (ROOT / "root" / "opt" / "render").mkdir(parents=True)
         (ROOT / "root" / "opt" / "render" / "IMAGE.json").write_text(json.dumps({"carries": carries}))
         os.environ["RENDER_ROOT"] = str(ROOT / "root")
-    for k, (op, params, names, wanted) in enumerate(CASES):
+    # The risk list's cases first, each only when every input it names is a fixture already there (a case another
+    # case's output feeds keeps its place after it).
+    first, ready = set(FLAVOUR.get("first") or []), {p.name for p in shared.iterdir()} | {"index.html"}
+    early = [c for c in CASES if c[0] in first and set(c[2]) <= ready]
+    for k, (op, params, names, wanted) in enumerate(early + [c for c in CASES if not any(c is e for e in early)]):
         # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
         # (web.pdf:index.html), so an op keeps every case the image can run.
-        if {op, f"{op}:{params.get('video')}", f"{op}:{names[0]}"} & set(FLAVOUR["skip"]):
+        if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
             report.append({"op": op, "params": params, "skipped": "not in this image"})
+            continue
+        if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
+            report.append({"op": op, "params": params, "skipped": "no Godot: the second tool wave is not in this image"})
+            continue
+        if params.get("engine") == "web" and not (os.environ.get("CHROME")
+                                                  and os.path.isdir(protocol.IMAGE_TOOLS["hyperframes"])):
+            report.append({"op": op, "params": params, "skipped": "no Chrome or HyperFrames puppeteer in this image"})
             continue
         spec = ops.OPS[op]
         work = ROOT / f"{k:02d}-{op}"
@@ -1197,16 +1940,42 @@ def main():
         if op == "web.capture":   # the op reads the page named index.html; its fixture is the page without GSAP
             names = ["index.html"]
             shutil.copyfile(shared / "plain.html", work / "index.html")
+        elif op == "model.preview" and not (shared / "plate.step").is_file():
+            report.append({"op": op, "params": params, "exit": None, "missing": ["cad.build made no model.step"]})
+            failed.append(report[-1])
+            print(json.dumps(report[-1]), file=sys.stderr)
+            continue
+        elif op in ("motion.retarget", "blender.check") and not (shared / "smoke.blend").is_file():
+            # human.build was skipped or failed: the retarget has no figure, so this smoke fails here too.
+            report.append({"op": op, "params": params, "exit": None, "missing": ["human.build made no smoke.blend"]})
+            failed.append(report[-1])
+            print(json.dumps(report[-1]), file=sys.stderr)
+            continue
+        elif [n for n in names if not (shared / n).is_file()]:
+            # An input an earlier case makes (chem.run's nacl.cif, its molecule and trajectory) is missing because
+            # that case failed: this case fails as missing its input, and the cases after it still run.
+            report.append({"op": op, "params": params, "exit": None,
+                           "missing": [f"no {n}: the case that makes it failed" for n in names
+                                       if not (shared / n).is_file()]})
+            failed.append(report[-1])
+            print(json.dumps(report[-1]), file=sys.stderr)
+            continue
         else:
             for n in names:
                 shutil.copyfile(shared / n, work / n)
-        call = types.SimpleNamespace(params=params, inputs=[{"name": n} for n in names],
+        call = types.SimpleNamespace(op=op, params=params, inputs=[{"name": n} for n in names],
                                      slots=[{}] * spec.slot_count)
-        protocol.check_params(spec, params, set(names))  # the check every real call passes before its command is built
-        argv = spec.command(call if carries is None else protocol.CarriedCall(call, carries))
         started = time.monotonic()
-        done = subprocess.run(["/usr/bin/time", "-f", "%M", "-o", str(work / "rss"), *argv], cwd=work,
-                              capture_output=True, text=True, timeout=900)
+        try:
+            protocol.check_params(spec, params, set(names))  # the check every real call passes before its command is built
+            argv = spec.command(call if carries is None else protocol.CarriedCall(call, carries))
+            done = subprocess.run(["/usr/bin/time", "-f", "%M", "-o", str(work / "rss"), *argv], cwd=work,
+                                  capture_output=True, text=True, timeout=900)
+        except Exception as error:  # a refused call, an unbuildable command or a timeout fails this case only
+            report.append({"op": op, "params": params, "exit": None, "error": f"{type(error).__name__}: {error}"[:600]})
+            failed.append(report[-1])
+            print(json.dumps(report[-1]), file=sys.stderr)
+            continue
         seconds = round(time.monotonic() - started, 1)
         # Without H.264 an op names its container by the image's default codec (output.webm for output.mp4).
         missing = [w for w in wanted if not (work / "out" / w).is_file()
@@ -1214,6 +1983,74 @@ def main():
         rss = int((work / "rss").read_text().split()[-1]) // 1024 if (work / "rss").exists() else 0
         report.append({"op": op, "params": params, "exit": done.returncode, "seconds": seconds, "rss_mib": rss,
                        "missing": missing})
+        if op == "human.build" and done.returncode == 0 and not missing:
+            shutil.copyfile(work / "out" / "smoke.blend", shared / "smoke.blend")   # motion.retarget's figure
+        if op == "motion.retarget" and done.returncode == 0 and not missing:
+            # The facts are read back: every frame keyed, the hips and both legs carried over.
+            facts = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["retarget"] = {"frames": facts.get("frames"), "mapped": len(facts.get("bone_map") or {})}
+            if facts.get("frames") != 3 or len(facts.get("bone_map") or {}) < 7:
+                missing.append(f"retarget: {facts.get('frames')} frames, {len(facts.get('bone_map') or {})} bones mapped")
+        if op == "video.pose_track" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["pose_track"] = {k: facts.get(k) for k in ("frames", "frames_with_body", "frames_with_face")}
+            if facts.get("frames") != 10 or facts.get("frames_with_body") != 0 or "no_body" not in facts \
+                    or facts.get("frames_with_face") != 0:
+                missing.append(f"pose_track: {report[-1]['pose_track']}, not 10 frames with nobody found")
+        if op == "puppet.render" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["puppet"] = {"frames": facts.get("frames"), "mouth_changes": facts.get("mouth_changes"),
+                                    "drivers": facts.get("drivers")}
+            if facts.get("frames") != 10 or not facts.get("mouth_changes") \
+                    or "motion" not in (facts.get("drivers") or {}).get("arm", []):
+                missing.append(f"puppet: {report[-1]['puppet']}, not 10 frames with the mouth and arm driven")
+        if op == "blender.check" and done.returncode == 0 and not missing:
+            # The facts are read back: the figure's meshes are listed and checked, and active_camera fails exactly
+            # when the facts name no camera (a blocker in metrics.json; the call still exits 0). human.build starts
+            # from Blender's factory scene, whose camera it keeps (8 Dec 2026: the first bake to reach this case).
+            facts = json.loads((work / "out" / "facts.json").read_text())
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            meshes = facts.get("meshes") or []
+            report[-1]["check"] = {"meshes": len(meshes), "checked": sum(1 for m in meshes if m.get("checked")),
+                                   "camera": facts.get("camera"), "blockers": metrics.get("blockers_failed"),
+                                   "collect_s": facts.get("collect_s")}
+            if not meshes or not any(m.get("checked") for m in meshes) or ("active_camera" in metrics.get(
+                    "blockers_failed", [])) == bool(facts.get("camera")) or metrics.get("schema") != "studio.report.v1":
+                missing.append(f"check: {report[-1]['check']}")
+        if op == "cad.build" and done.returncode == 0 and not missing:
+            # The part is read back: one valid, watertight solid within its spec, and a preview F3D drew offscreen.
+            shutil.copyfile(work / "out" / "model.step", shared / "plate.step")   # model.preview's model
+            facts = json.loads((work / "out" / "facts.json").read_text())
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["cad"] = {"verdict": metrics.get("verdict"), "blockers": metrics.get("blockers_failed"),
+                                 "volume": facts.get("volume"), "backend": (facts.get("preview") or {}).get("backend"),
+                                 "build_s": facts.get("build_s"), "measure_s": facts.get("measure_s")}
+            if metrics.get("verdict") != "pass" or metrics.get("schema") != "studio.report.v1":
+                missing.append(f"cad: {report[-1]['cad']}")
+        if op == "chem.run" and done.returncode == 0 and not missing:
+            result = json.loads((work / "out" / "result.json").read_text())
+            if "smiles" in params:
+                # Both molecules relaxed to fmax; ethanol's files become chem.measure's inputs.
+                rows = result.get("rows") or []
+                report[-1]["chem"] = [{k: (r.get("relax") or {}).get(k) for k in ("converged", "steps", "fmax")}
+                                      for r in rows]
+                for name, made in (("chem_mol.sdf", "r0/molecule.sdf"), ("chem_traj.extxyz", "r0/traj.extxyz")):
+                    shutil.copyfile(work / "out" / made, shared / name)
+                shutil.copyfile(work / "out" / "result.json", shared / "chem_result.json")
+                if len(rows) != 2 or not all((r.get("relax") or {}).get("converged") for r in rows):
+                    missing.append(f"chem.run rows: {report[-1]['chem']}")
+            else:
+                # Every build-time probe holds; NaCl's CIF becomes chem.measure's crystal.
+                report[-1]["chem"] = result.get("probes")
+                shutil.copyfile(work / "out" / "nacl.cif", shared / "nacl.cif")
+                if not result.get("converged"):
+                    missing.append(f"chem.run probes: {result.get('probes')}")
+        if op == "chem.measure" and done.returncode == 0 and not missing:
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["chem"] = {"verdict": metrics.get("verdict"), "blockers": metrics.get("blockers_failed"),
+                                  "measured": sum(1 for c in metrics.get("checks", []) if c.get("status") != "not_applicable")}
+            if metrics.get("verdict") != "pass" or metrics.get("schema") != "studio.report.v1":
+                missing.append(f"chem.measure: {report[-1]['chem']}")
         if op == "web.capture" and done.returncode == 0 and not missing:
             # The capture is opened, not matched by name: its first frame must show the page's body colour (#22aa66),
             # which an alpha capture that clears the page's backdrop turns black.
@@ -1260,18 +2097,80 @@ def main():
                 report[-1]["first_try"] = done.stderr.strip()[-600:]
             if before is None or before != after:
                 missing.append(f"clean: {before} in, {after} out (rate, channels, samples)")
+        if op == "audio.line_check" and done.returncode == 0 and not missing:
+            # The sample read back as its own words: the check's word error rate must pass on real speech.
+            heard = json.loads((work / "out" / "check.json").read_text())
+            report[-1]["wer"] = heard["wer"]
+            if heard["wer"]["wer"] > 0.1:
+                missing.append(f"line_check heard {heard['wer']} on whisper's own sample")
+        if op in ("story.compile", "interactive.play", "material.synth") and done.returncode == 0 and not missing:
+            # The smoke story is clean on every path, the ink reaches both endings, each game wins the same way
+            # twice, the page holds its assertions and its reference, and the brick wall tiles within its measured
+            # values: every blocker passes.
+            facts = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["verdict"] = facts.get("verdict")
+            report[-1]["failed"] = facts.get("blockers_failed")
+            if facts.get("verdict") != "pass":
+                missing.append(f"{op} {params.get('engine') or ''} scored {facts.get('verdict')}: {facts.get('blockers_failed')}")
+        if op == "audio.voice_consistency" and done.returncode == 0 and not missing:
+            # Two halves of one speech are one speaker by the model's own figure.
+            facts = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["takes"] = facts.get("takes")
+            if facts.get("verdict") != "pass":
+                missing.append(f"one speaker read as two: {facts.get('takes')}")
+        if op == "physics.run" and done.returncode == 0 and not missing:
+            # physics.measure's input is this run's own trace; its report must name 16 rows and both hashes.
+            shutil.copyfile(work / "out" / "rows.npz", shared / "trace.npz")
+            facts = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["physics"] = {k: facts.get(k) for k in ("rows", "steps", "buffers", "state_hash", "output_hash")}
+            if facts.get("rows") != 16 or not facts.get("state_hash") or not facts.get("output_hash"):
+                missing.append(f"physics.run report: {report[-1]['physics']}")
+        if op == "physics.measure" and done.returncode == 0 and not missing:
+            ran = sorted(ROOT.glob("*-physics.run/out/measures.json"))
+            if not ran or (work / "out" / "measures.json").read_bytes() != ran[-1].read_bytes():
+                missing.append("physics.measure's measures.json differs from physics.run's on the same trace")
+        if op == "physics.fit" and done.returncode == 0 and not missing:
+            # The fitted gravity is the one the trace fell under, and its own run passes measure.trajectory.
+            fitted = json.loads((work / "out" / "fit.json").read_text())
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["fit"] = {"value": fitted["params"][0]["value"], "evals": fitted.get("evals"),
+                                 "verdict": scored.get("verdict")}
+            if abs(fitted["params"][0]["value"] + 9.81) > 0.05 or scored.get("verdict") != "pass":
+                missing.append(f"physics.fit: {report[-1]['fit']}, not gravity -9.81 with a passing run")
+        if op == "measure.trajectory" and done.returncode == 0 and not missing:
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            if scored.get("op") != "measure.trajectory" or scored.get("verdict") != "pass":
+                missing.append(f"measure.trajectory of a trace against itself: {scored.get('verdict')}")
+        if op == "crowd.run" and done.returncode == 0 and not missing:
+            # Every agent is a track of the export, and no row diverged.
+            tracks = json.loads((work / "out" / "cache" / "tracks.json").read_text())
+            rows = json.loads((work / "out" / "measures.json").read_text())["rows"]
+            report[-1]["crowd"] = {"tracks": len(tracks.get("tracks") or {}), "collisions": [r["collisions"] for r in rows]}
+            if len(tracks.get("tracks") or {}) != 40 or any(r["diverged"] for r in rows):
+                missing.append(f"crowd.run: {report[-1]['crowd']}")
         if op == "video.segment" and done.returncode == 0 and not missing and params["prompts"] == "clipboxes.json":
             # Both objects tracked over all six frames, each with some area: forward from frame 2 and back to 0.
             rows = json.loads((work / "out" / "objects.json").read_text()).get("objects") or []
             report[-1]["mean_area_px"] = [r.get("mean_area_px") for r in rows]
             if len(rows) != 2 or any(r.get("frames") != 6 or not r.get("mean_area_px") for r in rows):
                 missing.append(f"two-object segment: {report[-1]['mean_area_px']} mean px over {len(rows)} objects")
-        if done.returncode != 0 or missing:
-            print(done.stdout[-3000:], done.stderr[-3000:], file=sys.stderr)
+        if params.get("engine") in FIRST_RUN_ENGINES and (done.returncode != 0 or missing):
+            # The web and Godot drivers' first run on a machine: the log shows what failed, the image is kept.
+            report[-1]["first_run_failed"] = True
+            report[-1]["tail"] = (done.stderr or done.stdout)[-1500:]
             print(json.dumps(report[-1]), file=sys.stderr)
-            print(json.dumps(report))
-            return 1
+            continue
+        if done.returncode != 0 or missing:
+            print(done.stdout[-1500:], done.stderr[-1500:], file=sys.stderr)
+            print(json.dumps(report[-1]), file=sys.stderr)
+            failed.append(report[-1])
     print(json.dumps(report))
+    if failed:
+        # The recipe's log shows this file's tail and names its last line: every failed case, in one line.
+        print("FAILED CASES (each above with its output): "
+              + json.dumps([{k: f.get(k) for k in ("op", "params", "exit", "missing", "error")} for f in failed]),
+              file=sys.stderr)
+        return 1
     return 0
 
 
@@ -1280,7 +2179,7 @@ PY
 chmod a+r /tmp/toolsmoke/smoke.py
 # The op's environment is env.sh's with the worker's HOME and TMPDIR, as IMAGE.json gives it.
 TOOL_SMOKE="$(su agent -s /bin/bash -c '. /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp; cd /tmp/toolsmoke && python3 /tmp/toolsmoke/smoke.py' 2>/tmp/toolsmoke.err | tail -n 1)" \
-  || { tail -c 4000 /tmp/toolsmoke.err >&2; render_fail "a tool op failed on its fixture: $(tail -n 1 /tmp/toolsmoke.err)"; }
+  || { tail -c 30000 /tmp/toolsmoke.err >&2; render_fail "a tool op failed on its fixture: $(tail -n 1 /tmp/toolsmoke.err)"; }
 jq -e 'type == "array" and length > 0' >/dev/null <<<"$TOOL_SMOKE" || render_fail "the tool ops' smoke printed no report"
 echo "tool ops: $TOOL_SMOKE"
 
@@ -1637,7 +2536,7 @@ spec = ops.OPS["audio.transcribe"]
 
 
 def argv_for(params):
-    return spec.command(types.SimpleNamespace(params=params, inputs=[{"name": params["audio"]}],
+    return spec.command(types.SimpleNamespace(op="audio.transcribe", params=params, inputs=[{"name": params["audio"]}],
                                               slots=[{}] * spec.slot_count))
 
 
@@ -1761,9 +2660,9 @@ echo "WebGPU probe: $WEBGPU"
 echo "== versions and image report"
 CHROME_VERSION="$("$CHROME" --version 2>/dev/null || echo unreadable)"
 VERSIONS="$(jq -n --arg node "$(node --version)" --arg hf "$(tail -n 1 /tmp/hf_agent_version)" \
-  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | head -n 1)" \
+  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | sed -n 1p)" \
   --arg ffmpeg_config "$(ffmpeg -hide_banner -version | sed -n 's/^configuration: //p')" \
-  --arg tesseract "$(tesseract --version 2>&1 | head -n 1)" \
+  --arg tesseract "$(tesseract --version 2>&1 | sed -n 1p)" \
   --arg whisper "$WHISPER_TAG" --arg whisper_help "$WHISPER" --arg mediapipe "$(tail -n 1 /tmp/mp_version)" \
   --arg fonts "$FONT_COUNT" --arg python "$(python3 --version)" \
   --arg tool_ffmpeg "$(head -n 1 /tmp/tool_ffversion.txt)" --arg tool_ffmpeg_spdx "$TOOL_FF_SPDX" \

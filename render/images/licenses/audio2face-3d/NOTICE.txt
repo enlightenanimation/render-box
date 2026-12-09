@@ -1,0 +1,34 @@
+NVIDIA Audio2Face-3D v3.0
+
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+
+Files, unmodified, in /opt/tools/models/audio2face-3d-v3.0/ of the hosted Render Box image only (the open image does not
+carry them), from https://huggingface.co/nvidia/Audio2Face-3D-v3.0 at revision
+b74132732fd9a9d29b237bec193ded64c9745e91: 25 files, 777,138,567 bytes, each checked by its size and sha256 at the
+bake (images/ml/models.txt lists every file). The weights are network.onnx (724,844,664 bytes, sha256
+db47c2701ca849de443c9e9f25657210f829a74fc458ee6fed603a8a501253a8), and each of the three identities (Claire, James,
+Mark) has its model data, model config and skin and tongue blendshape data and configs beside it.
+
+Licence: the NVIDIA Open Model License Agreement, version released October 24, 2025
+(https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). The model card at the pinned
+revision declares license: other, license_name: nvidia-open-model-license, and says the model's use is governed by that
+licence. A copy of the Agreement, as NVIDIA publishes it, is in the same folder:
+LICENSE-NVIDIA-Open-Model-License-2025-10-24.pdf, 79,005 bytes, sha256
+4d2fb590aa9b30c47f2058bff17291df7fa2aa0c1bd775a20703da9bb267cfab, from
+https://www.nvidia.com/content/dam/en-zz/Solutions/license-agreements/enterprise-software/nvidia-open-model-license-agreements-24-10-2025.pdf
+The bake checks it by the same size and sha256 as the weights. Section 3 of the Agreement asks that anyone who
+receives the Model also receives that copy and this notice. Section 2.3 asks that use stays consistent with NVIDIA's
+Trustworthy AI terms (https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/).
+
+Not included: Audio2Emotion, which has a different licence. The caller writes the emotion curve instead.
+
+The code that runs the model is Render Box's own (worker/ml_media.py, Apache-2.0). Its steps before and after the
+network re-implement those of NVIDIA's Audio2Face-3D SDK (https://github.com/NVIDIA/Audio2Face-3D-SDK at commit
+1ca0f02535ed774f5dbcd724a31cd486368dc783, MIT, Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES); no SDK file is
+copied. ONNX Runtime (onnxruntime-gpu 1.32.0, MIT) runs the network, on the CUDA and cuDNN wheels the image's PyTorch
+lock already carries under NVIDIA's own licences.
+
+Open: the model card describes the training data (recorded human speech with 3D facial motion) but states no terms
+for it.
+
+Used by the operation face.from_audio.
