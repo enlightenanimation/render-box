@@ -20,7 +20,10 @@ own seed (``seed`` + row index), so rows are independent samples of the same sta
 - ``mace``: MACE-MPA-0 medium (MIT weights, ``MACE_WEIGHTS`` in the image) through TorchSim's NVE integrator, every row
   a system of one batched state, from a ``structure`` ASE reads (.xyz, .extxyz, .cif, .pdb, .vasp). cuEquivariance's
   Apache-2.0 layer is on by default (``cueq``): measured 1.8x for one 1,000-atom system and 9.3x for eight, and 32 fit
-  in 30 GiB where 8 used 44 GiB without it. NVIDIA's proprietary cuEquivariance kernels are not in the image. MACE on
+  in 30 GiB where 8 used 44 GiB without it. NVIDIA's proprietary cuEquivariance kernels are not in the image, so the
+  model is converted here with ``conv_fusion=False`` (``Mace.module``) and handed to TorchSim with its own conversion
+  off: asked for cuEquivariance, mace-torch 0.3.16+ fuses the convolution, which MACE-MPA-0's irreps refuse without
+  those kernels, and falls back to OpenEquivariance, which the image does not carry (the 9 Dec 2026 L4 warm). MACE on
   the GPU is not bit-identical between runs (0.003 eV apart after 100 steps, measured): its report says so and its
   hashes name this run's bytes only. Rows that do not fit in GPU memory fail the call ``PHYSICS_OVERFLOW``.
 
@@ -293,6 +296,15 @@ class Mace:
                 "structure": P.hashlib.sha256(json.dumps([counts, [bool(p) for p in atoms.pbc]]).encode()).hexdigest(),
                 "periodic": bool(atoms.pbc.any()), "elements": counts}
 
+    def module(self, device: Any, cueq: bool) -> Any:
+        """The MACE-MPA-0 module TorchSim runs: with ``cueq``, converted to cuEquivariance's non-fused Apache layer."""
+        model = self.torch.load(str(MACE_WEIGHTS), map_location=device, weights_only=False)
+        if not cueq:
+            return model
+        from mace.cli.convert_e3nn_cueq import run as to_cueq  # noqa: PLC0415
+
+        return to_cueq(model, device=device.type, conv_fusion=False)
+
     def run_rows(self, params: Mapping[str, Any], rows: Sequence[Mapping[str, Any]], steps: int, stride: int,
                  facts: Mapping[str, Any]) -> dict[str, Any]:
         torch, ts = self.torch, self.ts
@@ -303,8 +315,8 @@ class Mace:
         device = torch.device(self.device)
         t0 = time.perf_counter()
         try:
-            model = self.MaceModel(model=str(MACE_WEIGHTS), device=device, dtype=dtype, compute_forces=True,
-                                   compute_stress=False, enable_cueq=bool(params.get("cueq", True)))
+            model = self.MaceModel(model=self.module(device, bool(params.get("cueq", True))), device=device,
+                                   dtype=dtype, compute_forces=True, compute_stress=False, enable_cueq=False)
             s_model = time.perf_counter() - t0
             state = ts.io.atoms_to_state([facts["ase_atoms"]] * n, device=device, dtype=dtype)
             state.rng = int(rows[0]["seed"])

@@ -85,6 +85,11 @@ def warmed_of(labels: dict[str, str] | None) -> list[str]:
     return [t for t in GPU_TYPES if t in found] + sorted(found - set(GPU_TYPES))
 
 
+def grown_from(labels: dict[str, str] | None) -> str:
+    """The CPU image a GPU builder, cold, mid or finished image says it grew from (its ``grown-from`` label), or ""."""
+    return str((labels or {}).get("grown-from") or "")
+
+
 def modern_bash() -> str | None:
     """A bash of version 4 or later (the builder's is 5; macOS's /bin/bash is 3.2), or None."""
     for candidate in ("/opt/homebrew/bin/bash", "/usr/local/bin/bash", shutil.which("bash"), "/usr/bin/bash", "/bin/bash"):
