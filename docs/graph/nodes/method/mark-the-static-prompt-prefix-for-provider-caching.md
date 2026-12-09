@@ -6,6 +6,7 @@ When relaying Anthropic-style requests that carry no cache markers, mark the las
 
 - Source: https://github.com/PrimeIntellect-ai/verifiers/blob/c3d7642acaa0b76adc3ed2c0f7ed08990183b35d/verifiers/v1/clients/prompt_cache.py
 - Also called: cache_control, prompt cache, rollout cost
+- 'prompt cache' also names, in rank order: `method:keep-a-byte-stable-prompt-head-for-cache-reuse`, `method:name-a-late-tool-conditionally-in-a-stable-system-prompt`
 
 ## When to use
 
@@ -41,4 +42,4 @@ PrimeIntellect-ai/verifiers verifiers/v1/clients/prompt_cache.py @c3d7642
 
 ## Links
 
-- part of [verifiers](../repo/willccbb--verifiers.md) (`repo:willccbb/verifiers`)
+- part of [verifiers](../repo/willccbb--verifiers.md) (`repo:willccbb/verifiers`): method:mark-the-static-prompt-prefix-for-provider-caching provenance names 'verifiers'

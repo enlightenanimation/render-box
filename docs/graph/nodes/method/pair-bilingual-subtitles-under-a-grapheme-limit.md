@@ -41,5 +41,5 @@ https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced
 
 ## Links
 
-- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`)
-- requires [SubRip subtitles (.srt)](../format/srt.md) (`format:srt`)
+- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`): method:pair-bilingual-subtitles-under-a-grapheme-limit provenance names 'krillinai opencreator'
+- uses [SubRip subtitles (.srt)](../format/srt.md) (`format:srt`): method:pair-bilingual-subtitles-under-a-grapheme-limit expected_artifact names 'srt'

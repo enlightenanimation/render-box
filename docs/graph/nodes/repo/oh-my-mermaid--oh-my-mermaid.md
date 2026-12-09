@@ -8,12 +8,13 @@ Agent tool that scans a codebase and writes multi-level architecture documents w
 - Pinned at: 8ea4fba9bdb8d8e3b90ac92b2246225cfd755a2e
 - Licence: MIT
 - Also called: architecture diagrams, codebase to mermaid
+- 'architecture diagrams' also names, in rank order: `method:perspective-recursive-architecture-diagrams`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Mermaid](../format/mermaid.md) (`format:mermaid`)
-- uses [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Mermaid](../format/mermaid.md) (`format:mermaid`): repo:oh-my-mermaid/oh-my-mermaid summary names 'mermaid'
+- uses [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`): read in oh-my-mermaid/oh-my-mermaid at 8ea4fba9bdb8: PLAN.md names 'mermaid cli', which op:mermaid.render runs (tool:mermaid-cli)
 
 ## Linked from
 

@@ -11,7 +11,7 @@ Claude Code skill making short procedural canvas animation videos in seven style
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

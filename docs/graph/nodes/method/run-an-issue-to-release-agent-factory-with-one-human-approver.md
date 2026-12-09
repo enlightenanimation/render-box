@@ -41,8 +41,7 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- alternative to [vibe-kanban](../repo/bloopai--vibe-kanban.md) (`repo:bloopai/vibe-kanban`): both run coding agents per kanban card; ROAM adds stage prompts, checkpoints and a committee approval loop
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:run-an-issue-to-release-agent-factory-with-one-human-approver provenance names 'roam game org road machiners'
 
 ## Linked from
 

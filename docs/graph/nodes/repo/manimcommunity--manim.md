@@ -8,11 +8,12 @@ Python engine for programmatic math animation; in the image.
 - Pinned at: 637c86fd63af247eee6adde55fb9280a8e2ac422
 - Licence: MIT
 - Also called: manim
+- 'manim' also names, in rank order: `tool:manim`, `method:render-manim-ce-api-scenes-fast-with-manimgx`
 
 ## Links
 
-- part of [manim](../tool/manim.md) (`tool:manim`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- part of [manim](../tool/manim.md) (`tool:manim`): repo:manimcommunity/manim locator names 'manim'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

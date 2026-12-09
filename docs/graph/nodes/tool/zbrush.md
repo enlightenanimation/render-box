@@ -8,6 +8,10 @@ Maxon digital sculpting application.
 - Licence: proprietary
 - Also called: zbrush, zremesher
 
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+
 ## Linked from
 
 - [SculptForge](../repo/islandmed--sculptforge.md) (`repo:islandmed/sculptforge`) alternative to this

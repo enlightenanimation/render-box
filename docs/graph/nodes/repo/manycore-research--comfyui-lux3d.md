@@ -10,4 +10,4 @@ Source repository · `repo:manycore-research/comfyui-lux3d`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

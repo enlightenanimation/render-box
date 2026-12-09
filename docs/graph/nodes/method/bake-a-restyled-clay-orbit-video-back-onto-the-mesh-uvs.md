@@ -4,8 +4,10 @@ Method · `method:bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs`
 
 Use a video model only to restyle a known-camera clay orbit, then fit the frames back into one UV texture on the original mesh.
 
+- Source: https://github.com/lovisdotio/video-to-texture/blob/b3e7d1112a53ca0b1e3cea1b862c34e59c286eb9/README.md
 - Status: proposed
 - Also called: AI texture from video, orbit projection texturing, video to texture
+- 'video to texture' also names, in rank order: `repo:lovisdotio/video-to-texture`
 
 ## When to use
 
@@ -41,5 +43,5 @@ github.com/lovisdotio/video-to-texture; post:2118871058363343263
 
 ## Links
 
-- implements [video-to-texture](../repo/lovisdotio--video-to-texture.md) (`repo:lovisdotio/video-to-texture`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- implements [video-to-texture](../repo/lovisdotio--video-to-texture.md) (`repo:lovisdotio/video-to-texture`): method:bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs provenance names 'lovisdotio video to texture'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs inputs names 'blender'

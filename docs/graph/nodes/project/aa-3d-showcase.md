@@ -10,4 +10,5 @@ Artificial Analysis page of 12 complex Three.js briefs (flight over a city, shat
 
 ## Links
 
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [three](../tool/three.md) (`tool:three`): project:aa-3d-showcase summary names 'three'

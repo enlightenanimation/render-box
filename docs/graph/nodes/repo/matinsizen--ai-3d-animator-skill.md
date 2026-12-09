@@ -11,4 +11,4 @@ agent skill guide for 3D character easing, camera blocking and sound for Three.j
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

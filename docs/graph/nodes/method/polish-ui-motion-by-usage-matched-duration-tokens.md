@@ -4,6 +4,7 @@ Method · `method:polish-ui-motion-by-usage-matched-duration-tokens`
 
 Audit existing UI motion against a token scale (duration, distance, scale, blur, easing) matched to what each motion does, with open/close asymmetry, hover in/out, stagger totals and intent delays.
 
+- Source: https://github.com/jakubantalik/transitions.dev/blob/9f8db05e4df868e45392defb0e5a4a1cf75693c7/skills/transitions-polish/SKILL.md
 - Also called: UI animation polish, motion tokens, transition durations
 
 ## When to use
@@ -40,5 +41,5 @@ jakubantalik/transitions.dev skills/transitions-polish/SKILL.md
 
 ## Links
 
-- part of [transitions.dev](../repo/jakubantalik--transitions.dev.md) (`repo:jakubantalik/transitions.dev`)
-- verifies [CSS](../format/css.md) (`format:css`)
+- part of [transitions.dev](../repo/jakubantalik--transitions.dev.md) (`repo:jakubantalik/transitions.dev`): method:polish-ui-motion-by-usage-matched-duration-tokens provenance names 'jakubantalik transitions dev'
+- verifies [CSS](../format/css.md) (`format:css`): method:polish-ui-motion-by-usage-matched-duration-tokens inputs names 'css'

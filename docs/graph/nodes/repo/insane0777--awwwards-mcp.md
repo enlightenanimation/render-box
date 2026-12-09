@@ -10,4 +10,4 @@ MCP server for coding agents to search award-winning websites by language and sc
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

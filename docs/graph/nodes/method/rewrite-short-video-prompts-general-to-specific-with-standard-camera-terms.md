@@ -4,7 +4,7 @@ Method · `method:rewrite-short-video-prompts-general-to-specific-with-standard-
 
 Expand a terse video prompt into an objective description ordered subject and scene first, then details, with camera moves mapped to a fixed vocabulary and none invented.
 
-- Source: repo:tencent-hunyuan/hy-worldplay hyvideo/utils/rewrite/t2v_prompt.py
+- Source: https://github.com/tencent-hunyuan/hy-worldplay/blob/033ec318b275c5db8130459a964a1d6206f0bcab/hyvideo/utils/rewrite/t2v_prompt.py
 - Also called: hunyuan video rewriter, prompt expansion video
 
 ## When to use
@@ -42,7 +42,7 @@ repo:tencent-hunyuan/hy-worldplay hyvideo/utils/rewrite/t2v_prompt.py; i2v_promp
 ## Links
 
 - alternative to [MiniMax-H3 Prompt Rewriter](../model/lightx2v--minimax-h3-prompt-rewriter-qwen3.8-27b-ref2va.md) (`model:lightx2v/minimax-h3-prompt-rewriter-qwen3.8-27b-ref2va`): A system prompt for any LLM instead of a fine-tuned rewriter model
-- part of [HY-WorldPlay](../repo/tencent-hunyuan--hy-worldplay.md) (`repo:tencent-hunyuan/hy-worldplay`)
+- part of [HY-WorldPlay](../repo/tencent-hunyuan--hy-worldplay.md) (`repo:tencent-hunyuan/hy-worldplay`): method:rewrite-short-video-prompts-general-to-specific-with-standard-camera-terms provenance names 'tencent hunyuan hy worldplay'
 
 ## Linked from
 

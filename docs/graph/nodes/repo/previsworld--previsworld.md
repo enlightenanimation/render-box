@@ -12,8 +12,8 @@ Agentic previs benchmark and workflow: a coding agent builds editable Blender pr
 ## Links
 
 - alternative to [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`): both block shots in Blender before generation; PrevisWorld adds a public benchmark
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:previsworld/previsworld summary names 'blender'
 
 ## Linked from
 

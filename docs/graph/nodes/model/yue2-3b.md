@@ -4,11 +4,13 @@ Model · `model:yue2-3b`
 
 Lyrics-to-song model that first plans the tune as an ABC score then renders 48 kHz stereo; 75 s song in about 40 s on RTX 5090, ~4.4 GiB VRAM.
 
-- Also called: song generation, yue2
+- Source: https://huggingface.co/m-a-p/YuE2-3B
+- Also called: song generation, yue song model
+- Formerly: `model:yue2`
 
 ## Links
 
-- uses [ABC music notation](../format/abc.md) (`format:abc`)
+- uses [ABC music notation](../format/abc.md) (`format:abc`): model:yue2-3b summary names 'abc score'
 
 ## Linked from
 

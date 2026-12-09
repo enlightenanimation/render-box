@@ -8,10 +8,12 @@ TypeScript/React framework for MCP Apps that run in Claude, ChatGPT and VS Code,
 - Pinned at: da8d88d2c43a268a2132fdc9cf9d77509c174ad6
 - Licence: MIT
 - Also called: mcp apps, skybridge
+- 'mcp apps' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `project:claude-mcp-apps`, `method:serve-an-interactive-ui-view-from-an-mcp-tool`
+- 'skybridge' also names, in rank order: `method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

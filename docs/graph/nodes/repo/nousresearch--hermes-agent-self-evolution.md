@@ -11,8 +11,8 @@ Nous Research code letting an agent evolve its own prompts and skills with GEPA.
 
 ## Links
 
-- implements [GEPA: reflective prompt evolution](../paper/arxiv--2507.19457.md) (`paper:arxiv:2507.19457`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [GEPA: reflective prompt evolution](../paper/arxiv--2507.19457.md) (`paper:arxiv:2507.19457`): repo:nousresearch/hermes-agent-self-evolution summary names 'gepa'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

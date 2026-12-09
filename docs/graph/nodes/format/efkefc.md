@@ -9,4 +9,4 @@ Effekseer particle effect files: editable project (.efkproj) and packed runtime 
 
 ## Links
 
-- part of [Effekseer](../repo/effekseer--effekseer.md) (`repo:effekseer/effekseer`)
+- part of [Effekseer](../repo/effekseer--effekseer.md) (`repo:effekseer/effekseer`): format:efkefc summary names 'effekseer'

@@ -4,7 +4,11 @@ Method · `method:author-and-validate-robot-description-files-before-simulator-h
 
 Write URDF, SDFormat and MoveIt SRDF with explicit frames, limits, inertials and mesh references, validate each, and only then hand them to a simulator or planner.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/text-to-cad/skills/sdf/SKILL.md
 - Also called: gazebo, moveit, sdformat, srdf, urdf
+- 'gazebo' also names, in rank order: `repo:gazebosim/gz-sim`
+- 'srdf' also names, in rank order: `format:srdf`
+- 'urdf' also names, in rank order: `format:urdf`
 
 ## When to use
 
@@ -40,7 +44,7 @@ github.com/autonomous-ai/openharness store/agents/text-to-cad/skills/urdf, srdf,
 
 ## Links
 
-- implements [SDFormat (Simulation Description Format)](../format/sdformat.md) (`format:sdformat`)
-- implements [SRDF](../format/srdf.md) (`format:srdf`)
-- implements [urdf](../format/urdf.md) (`format:urdf`)
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
+- implements [SDFormat (Simulation Description Format)](../format/sdformat.md) (`format:sdformat`): method:author-and-validate-robot-description-files-before-simulator-handoff summary names 'sdformat'
+- implements [SRDF](../format/srdf.md) (`format:srdf`): method:author-and-validate-robot-description-files-before-simulator-handoff summary names 'srdf'
+- implements [urdf](../format/urdf.md) (`format:urdf`): method:author-and-validate-robot-description-files-before-simulator-handoff summary names 'urdf'
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:author-and-validate-robot-description-files-before-simulator-handoff provenance names 'text to cad'

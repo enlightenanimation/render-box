@@ -11,4 +11,4 @@ Usagi: Rust engine for Lua pixel-art games with hot reload keeping state
 
 ## Links
 
-- requires [Unlicense](../licence/unlicense.md) (`licence:unlicense`)
+- requires [Unlicense](../licence/unlicense.md) (`licence:unlicense`): licence field: Unlicense

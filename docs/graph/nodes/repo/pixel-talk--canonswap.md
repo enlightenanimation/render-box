@@ -10,4 +10,4 @@ Face swapping via canonical space that also works on stylised targets.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

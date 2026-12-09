@@ -10,5 +10,5 @@ ComfyUI nodes: MiniMax H3 character animation to background-removed, stabilised,
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:ercelcan/comfyui-h3anim summary names 'minimax h3'

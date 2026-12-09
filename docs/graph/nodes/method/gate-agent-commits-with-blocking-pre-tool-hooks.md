@@ -4,6 +4,7 @@ Method · `method:gate-agent-commits-with-blocking-pre-tool-hooks`
 
 Shell hooks read the agent's tool call JSON; on a git commit or PR command they scan staged changes for project-specific defects (unchecked results, non-exhaustive unions, unjustified suppressions, unsafe patterns, a11y) and exit 2 to block, while post-edit hooks only inform.
 
+- Source: https://github.com/andymai/gridfinity-layout-tool/blob/804cda0c5e6a218125f66e640fa76365502598d6/.claude/skills/quality-gates/SKILL.md
 - Also called: claude hooks, commit gate, post edit test, pretooluse exit 2
 
 ## When to use
@@ -40,4 +41,4 @@ andymai/gridfinity-layout-tool .claude/hooks/; .claude/settings.json
 
 ## Links
 
-- part of [gridfinity-layout-tool](../repo/andymai--gridfinity-layout-tool.md) (`repo:andymai/gridfinity-layout-tool`)
+- part of [gridfinity-layout-tool](../repo/andymai--gridfinity-layout-tool.md) (`repo:andymai/gridfinity-layout-tool`): method:gate-agent-commits-with-blocking-pre-tool-hooks provenance names 'andymai gridfinity layout tool'

@@ -4,7 +4,7 @@ Method · `method:compare-agent-tool-surfaces-on-one-cad-task-set`
 
 Run the same model on the same CAD tasks through different tool surfaces (plain MCP, a scripting DSL, a Python package with a change report) in clean folders, and score only the final design with one checker.
 
-- Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/python/bench/
+- Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/python/bench/run.py
 - Also called: cad agent benchmark, mcp vs python api benchmark, tool surface ablation
 
 ## When to use
@@ -41,8 +41,8 @@ tangency-labs/solidcraft@3ccfe251c9 python/bench/; tangency-labs/solidcraft@3ccf
 
 ## Links
 
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
-- verifies [Model CAD parts numbers-first in a few batches, checked against your own values](model-cad-parts-numbers-first-in-few-batches-checked-against-own-values.md) (`method:model-cad-parts-numbers-first-in-few-batches-checked-against-own-values`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:compare-agent-tool-surfaces-on-one-cad-task-set provenance names 'tangency labs solidcraft'
+- verifies [Model CAD parts numbers-first in a few batches, checked against your own values](model-cad-parts-numbers-first-in-few-batches-checked-against-own-values.md) (`method:model-cad-parts-numbers-first-in-few-batches-checked-against-own-values`): read in tangency-labs/solidcraft at 3ccfe251c946: docs/scx-hybrid/CHANGELOG.md, docs/scx-hybrid/README.md
 
 ## Linked from
 

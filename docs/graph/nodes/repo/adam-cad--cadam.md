@@ -7,13 +7,12 @@ Browser app that turns text and images into OpenSCAD models through Claude, with
 - Source: https://github.com/Adam-CAD/CADAM
 - Pinned at: 03323af4a2b7bad6cd460fd4193a4ce5a8654ffd
 - Licence: GPL-3.0
-- Also called: ai cad, openscad llm, text to cad
+- Also called: ai cad, openscad llm
 
 ## Links
 
-- alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): LLM-written parametric CAD, OpenSCAD instead of build123d
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [OpenSCAD](../format/scad.md) (`format:scad`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [OpenSCAD](../format/scad.md) (`format:scad`): repo:adam-cad/cadam summary names 'openscad'
 
 ## Linked from
 

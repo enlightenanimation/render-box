@@ -11,5 +11,5 @@ Cog/ComfyUI workflow turning a face photo into a sticker with identity adapters.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:fofr/cog-face-to-sticker summary names 'comfyui'

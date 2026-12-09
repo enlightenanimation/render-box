@@ -41,6 +41,6 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [blender.render](../op/blender.render.md) (`op:blender.render`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:approximate-ps1-era-rendering-in-blender provenance names 'arjun988 blender skills'
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): read in arjun988/blender-skills at 904f095d8f36: .claude/skills/lowpoly-style/references/ps1-aesthetic.md names 'blender', which op:blender.render runs (tool:blender)
+- uses [blender](../tool/blender.md) (`tool:blender`): method:approximate-ps1-era-rendering-in-blender provenance names 'blender'

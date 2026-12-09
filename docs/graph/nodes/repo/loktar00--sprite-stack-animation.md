@@ -11,7 +11,7 @@ Starter kit and agent skill drawing sprite-stacked characters on 2D canvas with 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -41,6 +41,6 @@ boxwrench/qwen4-35b-a3b-wrench@62dcedf019 prompts/LADDER.md; boxwrench/qwen4-35b
 
 ## Links
 
-- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`): method:test-prompt-wording-one-layer-at-a-time-on-a-ladder provenance names 'boxwrench qwen4 35b a3b wrench'
+- uses [blender](../tool/blender.md) (`tool:blender`): read in boxwrench/qwen4-35b-a3b-wrench at 62dcedf0194c: ember/prompt-prompt-library.md names 'blender'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:test-prompt-wording-one-layer-at-a-time-on-a-ladder provenance names 'godot'

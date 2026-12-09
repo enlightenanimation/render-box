@@ -4,11 +4,8 @@ Format · `format:drawio`
 
 diagrams.net file format: compressed or plain XML describing shapes and edges, diffable in Git and editable by agents.
 
+- Source: https://github.com/jgraph/drawio
 - Also called: .drawio, diagrams.net
-
-## Links
-
-- alternative to [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`): hand-placed diagram XML versus text-laid-out Mermaid
 
 ## Linked from
 

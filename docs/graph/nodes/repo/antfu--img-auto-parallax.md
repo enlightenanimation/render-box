@@ -11,4 +11,4 @@ Web component that estimates photo depth on device with WebGPU and renders paral
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

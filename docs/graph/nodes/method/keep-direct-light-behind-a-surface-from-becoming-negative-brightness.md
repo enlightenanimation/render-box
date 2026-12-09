@@ -4,6 +4,8 @@ Method · `method:keep-direct-light-behind-a-surface-from-becoming-negative-brig
 
 A signed incidence cosine describes orientation and becomes negative on the back side. Direct incident power on one face is nonnegative.
 
+- Source: docs/methods-lighting-shading.md#keep-direct-light-behind-a-surface-from-becoming-negative-brightness
+
 ## Decide
 
 Retain signed orientation as geometry and clamp only the one-sided direct beam. Keep diffuse sky input separate.

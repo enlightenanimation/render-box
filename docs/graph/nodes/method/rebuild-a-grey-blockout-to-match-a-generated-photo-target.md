@@ -4,7 +4,9 @@ Method · `method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`
 
 Turn a grey Blender layout into a finished scene by generating a photo target, projecting estimated surface maps into each object's UVs and fitting light strengths to the target.
 
+- Source: https://github.com/gokayfem/blockout-to-real/blob/ac82c32b00b56d6221a08796176cd8036694e123/README.md
 - Also called: blockout to real, look-dev from target image
+- 'blockout to real' also names, in rank order: `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`, `repo:gokayfem/blockout-to-real`
 
 ## When to use
 
@@ -40,11 +42,8 @@ repo:gokayfem/blockout-to-real; post:2120512426047373694
 
 ## Links
 
-- uses [MoGe-3](../model/moge-3.md) (`model:moge-3`)
-- uses [Nano Banana 2](../model/nano-banana-2.md) (`model:nano-banana-2`)
-- uses [Marigold](../model/prs-eth--marigold.md) (`model:prs-eth/marigold`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- verifies [LPIPS](../verifier/lpips.md) (`verifier:lpips`)
+- uses [blender](../tool/blender.md) (`tool:blender`): method:rebuild-a-grey-blockout-to-match-a-generated-photo-target summary names 'blender'
+- verifies [LPIPS](../verifier/lpips.md) (`verifier:lpips`): method:rebuild-a-grey-blockout-to-match-a-generated-photo-target check names 'lpips'
 
 ## Linked from
 

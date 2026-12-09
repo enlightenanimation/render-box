@@ -9,10 +9,9 @@ Agent skill in the HyperFrames skill pack that studies a short reference video t
 
 ## Links
 
-- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`): project:hyperframes-reverse-any-video summary names 'hyperframes'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): project:hyperframes-reverse-any-video summary names 'hyperframes'
 
 ## Linked from
 
-- [Learn pacing from a reference clip and pin fonts before generating](../method/learn-pacing-from-a-reference-clip-and-pin-fonts-before-generating.md) (`method:learn-pacing-from-a-reference-clip-and-pin-fonts-before-generating`) uses this
 - [rea-video](../repo/juneyaooo--rea-video.md) (`repo:juneyaooo/rea-video`) alternative to this

@@ -4,7 +4,7 @@ Method · `method:write-a-ref2va-prompt-with-subject-definitions-and-retention-a
 
 Structure a reference-to-video prompt as subject definitions bound to picture labels, a reference video used only for motion and camera, a one-line summary, a per-subject retention analysis and shot blocks.
 
-- Source: https://github.com/kiteretsu77/codecopsd
+- Source: https://github.com/kiteretsu77/codecopsd/blob/9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad/README.md
 - Also called: motion reference, ref2va prompt, retention analysis, subject definitions
 
 ## When to use
@@ -42,5 +42,5 @@ kiteretsu77/codecopsd assets/examples/minimax_h3_ref2va/*/prompt.txt
 ## Links
 
 - alternative to [Label each reference by modality in a ref2va prompt](label-each-reference-by-modality-in-a-ref2va-prompt.md) (`method:label-each-reference-by-modality-in-a-ref2va-prompt`): adds explicit retention status per subject and states which parts of a reference video are excluded
-- part of [CodecOPSD](../repo/kiteretsu77--codecopsd.md) (`repo:kiteretsu77/codecopsd`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- part of [CodecOPSD](../repo/kiteretsu77--codecopsd.md) (`repo:kiteretsu77/codecopsd`): method:write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis provenance names 'kiteretsu77 codecopsd'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): method:write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis provenance names 'minimax h3'

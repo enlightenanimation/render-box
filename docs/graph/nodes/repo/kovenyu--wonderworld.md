@@ -11,4 +11,4 @@ Interactive 3D scene generation from one image, extending the scene as the user 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -41,5 +41,5 @@ storytold/materialcraft docs/control-protocol.md and docs/file-format-parity.md 
 
 ## Links
 
-- part of [MaterialCraft](../repo/storytold--materialcraft.md) (`repo:storytold/materialcraft`)
-- verifies [Substance designer package (.sbs)](../format/sbs.md) (`format:sbs`)
+- part of [MaterialCraft](../repo/storytold--materialcraft.md) (`repo:storytold/materialcraft`): method:let-agents-drive-a-material-graph-app-headless-within-file-roots provenance names 'storytold materialcraft'
+- verifies [Substance designer package (.sbs)](../format/sbs.md) (`format:sbs`): read in storytold/materialcraft at 66d9cd293a48: AGENTS.md names 'sbs'

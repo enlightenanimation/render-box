@@ -11,9 +11,7 @@ RetroArch shader library in Slang with CRT, scanline and bezel presets; paramete
 
 ## Links
 
-- alternative to [glsl.render](../op/glsl.render.md) (`op:glsl.render`): ready shader library that could be ported as glsl.render post layers
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

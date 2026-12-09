@@ -4,8 +4,10 @@ Method · `method:search-diffusion-samples-toward-a-measured-objective`
 
 Treat the denoising chain as a tree and spend extra compute on tree search guided by a measured objective, instead of rerolling whole samples and voting.
 
+- Source: https://github.com/vineetjain96/diffusion-tree-sampling/blob/2786543e35300cd5391c747def7c155ac084b8f7/src/core/sampling/mcts_parallel.py
 - Status: proposed
 - Also called: DTS, MCTS diffusion, inference-time alignment
+- 'dts' also names, in rank order: `repo:vineetjain96/diffusion-tree-sampling`
 
 ## When to use
 
@@ -41,4 +43,4 @@ repo:vineetjain96/diffusion-tree-sampling; post:1940048188708167726
 
 ## Links
 
-- part of [Diffusion Tree Sampling](../repo/vineetjain96--diffusion-tree-sampling.md) (`repo:vineetjain96/diffusion-tree-sampling`)
+- part of [Diffusion Tree Sampling](../repo/vineetjain96--diffusion-tree-sampling.md) (`repo:vineetjain96/diffusion-tree-sampling`): method:search-diffusion-samples-toward-a-measured-objective provenance names 'vineetjain96 diffusion tree sampling'

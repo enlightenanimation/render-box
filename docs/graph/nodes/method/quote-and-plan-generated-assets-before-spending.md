@@ -41,8 +41,4 @@ https://github.com/Moh4696/open-3d-skills@abb53d2322de skills/motion-assets/SKIL
 
 ## Links
 
-- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`)
-
-## Linked from
-
-- [Distil a generation prompt library from logged calls](distill-a-generation-prompt-library-from-logged-calls.md) (`method:distill-a-generation-prompt-library-from-logged-calls`) alternative to this
+- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`): method:quote-and-plan-generated-assets-before-spending provenance names 'moh4696 open 3d skills'

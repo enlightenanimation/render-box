@@ -11,7 +11,7 @@ Browser 3D viewer tracking 50,000+ satellites with orbital mechanics, pass predi
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

@@ -4,7 +4,7 @@ Method · `method:stream-live-video-to-video-with-a-causal-distilled-video-model
 
 Restyle a live or recorded video stream by running a causal, few-step distilled video diffusion model over incoming frame chunks with a text prompt, choosing model size and step count for the latency budget.
 
-- Source: https://github.com/chenfengxu714/StreamDiffusionV2/blob/6961a5cf2045d1dda05a04ef229698bdc04e873a/configs/wan_causal_dmd_v2v.yaml
+- Source: https://github.com/chenfengxu714/StreamDiffusionV2/blob/6961a5cf2045d1dda05a04ef229698bdc04e873a/README.md
 - Also called: causal dmd, real-time v2v, streamdiffusion v2
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/chenfengxu714/StreamDiffusionV2/blob/6961a5cf2045d1dda05a04ef
 
 ## Links
 
-- part of [StreamDiffusionV2](../repo/chenfengxu714--streamdiffusionv2.md) (`repo:chenfengxu714/streamdiffusionv2`)
+- part of [StreamDiffusionV2](../repo/chenfengxu714--streamdiffusionv2.md) (`repo:chenfengxu714/streamdiffusionv2`): method:stream-live-video-to-video-with-a-causal-distilled-video-model provenance names 'chenfengxu714 streamdiffusionv2'

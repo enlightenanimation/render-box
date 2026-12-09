@@ -41,4 +41,4 @@ coreyhaines31/marketingskills skills/ai-seo/references/prompt-portfolio.md
 
 ## Links
 
-- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`)
+- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`): method:build-an-ai-answer-prompt-portfolio-from-the-measurement-question provenance names 'coreyhaines31 marketingskills'

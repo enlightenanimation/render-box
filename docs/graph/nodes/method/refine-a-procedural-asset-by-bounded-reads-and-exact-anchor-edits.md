@@ -42,9 +42,10 @@ https://github.com/instruktlabs/kiln@e94c2dd861fe skills/kiln-refine-asset/SKILL
 
 ## Links
 
-- part of [kiln](../repo/instruktlabs--kiln.md) (`repo:instruktlabs/kiln`)
-- requires [kiln](../tool/kiln.md) (`tool:kiln`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [kiln](../repo/instruktlabs--kiln.md) (`repo:instruktlabs/kiln`): method:refine-a-procedural-asset-by-bounded-reads-and-exact-anchor-edits provenance names 'instruktlabs kiln'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:refine-a-procedural-asset-by-bounded-reads-and-exact-anchor-edits expected_artifact names 'glb'
+- uses [kiln](../tool/kiln.md) (`tool:kiln`): method:refine-a-procedural-asset-by-bounded-reads-and-exact-anchor-edits provenance names 'kiln'
 
 ## Linked from
 

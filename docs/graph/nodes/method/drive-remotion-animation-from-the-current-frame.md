@@ -4,7 +4,7 @@ Method · `method:drive-remotion-animation-from-the-current-frame`
 
 In Remotion, compute every animated value from the current frame with interpolate and easing, time everything in fps units, keep values inline so Studio can edit them, and render headless by composition id.
 
-- Source: repo:remotion-dev/skills skills/remotion-markup/SKILL.md
+- Source: https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-markup/SKILL.md
 - Also called: remotion animation, useCurrentFrame interpolate
 
 ## When to use
@@ -42,11 +42,5 @@ repo:remotion-dev/skills skills/remotion-markup/SKILL.md; remotion-render/SKILL.
 ## Links
 
 - alternative to [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`): React and Remotion instead of a HyperFrames page
-- part of [Remotion agent skills](../repo/remotion-dev--skills.md) (`repo:remotion-dev/skills`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-
-## Linked from
-
-- [Apply motion craft rules to generated Remotion compositions](apply-motion-craft-rules-to-generated-remotion-compositions.md) (`method:apply-motion-craft-rules-to-generated-remotion-compositions`) alternative to this
-- [Prompt to motion graphics with a code example library](prompt-to-motion-graphics-with-a-code-example-library.md) (`method:prompt-to-motion-graphics-with-a-code-example-library`) uses this
-- [Write a narrated Remotion lesson as a frozen scene array](write-a-narrated-remotion-lesson-as-a-frozen-scene-array.md) (`method:write-a-narrated-remotion-lesson-as-a-frozen-scene-array`) alternative to this
+- part of [Remotion agent skills](../repo/remotion-dev--skills.md) (`repo:remotion-dev/skills`): method:drive-remotion-animation-from-the-current-frame provenance names 'remotion dev skills'
+- requires [Remotion](../tool/remotion.md) (`tool:remotion`): method:drive-remotion-animation-from-the-current-frame method names 'remotion'

@@ -4,7 +4,9 @@ Method · `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-i
 
 Fit the logo with the lowest-complexity geometry that passes overlay QA (primitives, composites, then curves), with edge smoothness as a hard gate and IoU maximised, structure it into semantic parts, and choreograph motion that ends exactly on the verified static vector.
 
-- Also called: logo animation, logo reveal, logo vectorization, pixel to svg, pixel2motion
+- Source: https://github.com/vibe-motion/skills/blob/f558ec411484b7b20893dff0a1d4408dd386044c/pixel2motion/SKILL.md
+- Also called: logo animation, logo reveal, logo vectorization, pixel to svg
+- 'logo animation' also names, in rank order: `method:vectorize-a-logo-for-motion-before-animating`
 
 ## When to use
 
@@ -40,7 +42,7 @@ vibe-motion/skills pixel2motion/SKILL.md
 
 ## Links
 
-- part of [Vibe Motion Skills](../repo/vibe-motion--skills.md) (`repo:vibe-motion/skills`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [SVG](../format/svg.md) (`format:svg`)
-- uses [Apply animation principles to procedural motion from event poses](apply-disney-principles-to-procedural-motion-from-event-poses.md) (`method:apply-disney-principles-to-procedural-motion-from-event-poses`)
+- part of [Vibe Motion Skills](../repo/vibe-motion--skills.md) (`repo:vibe-motion/skills`): method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame provenance names 'vibe motion skills'
+- uses [HTML](../format/html.md) (`format:html`): method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame expected_artifact names 'html'
+- uses [SVG](../format/svg.md) (`format:svg`): method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame trigger names 'svg'
+- uses [Apply animation principles to procedural motion from event poses](apply-disney-principles-to-procedural-motion-from-event-poses.md) (`method:apply-disney-principles-to-procedural-motion-from-event-poses`): read in vibe-motion/skills at f558ec411484: pixel2motion/SKILL.md names '12 principles'

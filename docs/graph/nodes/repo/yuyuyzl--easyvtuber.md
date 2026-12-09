@@ -11,5 +11,4 @@ Animates a still anime character image from face or mouse tracking via Talking H
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- requires [Talking Head Anime 3](../model/pkhungurn--talking-head-anime-3.md) (`model:pkhungurn/talking-head-anime-3`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

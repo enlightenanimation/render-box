@@ -4,6 +4,7 @@ Method · `method:file-backed-session-state-for-agent-context`
 
 Maintain an active session-state file with a checkpoint and narrative; hooks restore it at session start and before compaction, and a rotate step moves old narrative into a log so the live file stays short.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/context-management.md
 - Also called: context management, pre-compact hook, session state file
 
 ## When to use
@@ -40,9 +41,4 @@ donchitos/claude-code-game-studios .claude/docs/context-management.md, templates
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
-
-## Linked from
-
-- [Audit long-command and long-session handling in an agent harness](audit-long-command-and-long-session-handling.md) (`method:audit-long-command-and-long-session-handling`) alternative to this
-- [Consolidate agent memory in a scheduled dream pass](consolidate-agent-memory-in-a-scheduled-dream-pass.md) (`method:consolidate-agent-memory-in-a-scheduled-dream-pass`) alternative to this
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:file-backed-session-state-for-agent-context provenance names 'donchitos claude code game studios'

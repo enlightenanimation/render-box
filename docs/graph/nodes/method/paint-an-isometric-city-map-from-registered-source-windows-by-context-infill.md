@@ -4,6 +4,7 @@ Method · `method:paint-an-isometric-city-map-from-registered-source-windows-by-
 
 Render a registered isometric source of a real place, style one landmark window as a pilot, check it against the source and photos, then paint neighbouring 1024 px windows with context infill and hash-guarded repairs.
 
+- Source: https://github.com/statecraft-labs/isometric-cities/blob/c4f26475fc87c74177b1feef2b77a968a0d89cfa/AGENTS.md
 - Also called: context infill, isometric city, map styling, pixel map, tiled image generation
 
 ## When to use
@@ -40,9 +41,7 @@ Statecraft-Labs/isometric-cities AGENTS.md; docs/workflow.md @c4f26475
 
 ## Links
 
-- part of [isometric-cities](../repo/statecraft-labs--isometric-cities.md) (`repo:statecraft-labs/isometric-cities`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [isometric-cities](../repo/statecraft-labs--isometric-cities.md) (`repo:statecraft-labs/isometric-cities`): method:paint-an-isometric-city-map-from-registered-source-windows-by-context-infill provenance names 'statecraft labs isometric cities'
 
 ## Linked from
 

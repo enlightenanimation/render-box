@@ -8,10 +8,11 @@ Claude Code skill building a pixel-art fly-through of the real road between two 
 - Pinned at: 74341a96bb81e95aa62137b435512c91d7355301
 - Licence: unknown
 - Also called: pixel path
+- 'pixel path' also names, in rank order: `method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

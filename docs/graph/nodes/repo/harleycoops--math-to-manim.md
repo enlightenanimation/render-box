@@ -11,8 +11,8 @@ Expands a short math prompt into a detailed scene plan, then Manim code.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [manim](../tool/manim.md) (`tool:manim`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [manim](../tool/manim.md) (`tool:manim`): repo:harleycoops/math-to-manim summary names 'manim'
 
 ## Linked from
 

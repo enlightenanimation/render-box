@@ -11,4 +11,4 @@ SpookyGhost: rule-based procedural sprite animation instead of hand-drawn frames
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

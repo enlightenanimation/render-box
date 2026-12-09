@@ -11,4 +11,4 @@ Windows MikuMikuDance-based studio for dance animation with PMX models, VMD moti
 ## Links
 
 - alternative to [babylon-mmd](noname0310--babylon-mmd.md) (`repo:noname0310/babylon-mmd`): desktop MMD studio vs headless web MMD playback
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

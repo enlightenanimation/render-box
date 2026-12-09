@@ -4,7 +4,7 @@ Method · `method:write-an-eight-part-motion-prompt-brief-plus-scene`
 
 Split a code-motion prompt into seven fixed brand parts (bar, format, one rule, look, motion, never, before-you-finish) reused for every video, and one scene part that alone changes; ask at most four questions for real numbers, size and brand first.
 
-- Source: https://github.com/charlie947/motion-graphics-skills/blob/main/skills/motion-prompt-writer/SKILL.md
+- Source: https://github.com/charlie947/motion-graphics-skills/blob/229022ebca76972e119e36ada23a1648d51665ab/skills/motion-prompt-writer/SKILL.md
 - Also called: claude motion prompt, eight part prompt, motion brief
 
 ## When to use
@@ -42,8 +42,7 @@ charlie947/motion-graphics-skills skills/motion-prompt-writer, motion-brief-writ
 ## Links
 
 - alternative to [Structure a motion prompt as inputs, then direction](structure-a-motion-prompt-as-inputs-then-direction.md) (`method:structure-a-motion-prompt-as-inputs-then-direction`): fixes a reusable seven-part brand brief and varies only a scene part
-- part of [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`)
-- uses [Render a seekable HTML motion film frame by frame](render-a-seekable-html-motion-film-frame-by-frame.md) (`method:render-a-seekable-html-motion-film-frame-by-frame`)
+- part of [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`): method:write-an-eight-part-motion-prompt-brief-plus-scene provenance names 'charlie947 motion graphics skills'
 
 ## Linked from
 

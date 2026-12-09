@@ -11,5 +11,5 @@ Turns ComfyUI workflows into hosted internal apps and APIs.
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:comfy-deploy/comfydeploy summary names 'comfyui'

@@ -9,5 +9,4 @@ Farm sandbox that is a lit three.js scene with weather and time, turned pixel ar
 
 ## Links
 
-- implements [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`)
-- uses [three](../tool/three.md) (`tool:three`)
+- uses [three](../tool/three.md) (`tool:three`): project:daniildesigns-farm-demo summary names 'three'

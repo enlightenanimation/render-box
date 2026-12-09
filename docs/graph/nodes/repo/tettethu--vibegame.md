@@ -11,8 +11,8 @@ Framework with an agent team (Claude Code or Codex runtimes) and a Phaser-based 
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [phaser](../tool/phaser.md) (`tool:phaser`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [phaser](../tool/phaser.md) (`tool:phaser`): repo:tettethu/vibegame summary names 'phaser'
 
 ## Linked from
 

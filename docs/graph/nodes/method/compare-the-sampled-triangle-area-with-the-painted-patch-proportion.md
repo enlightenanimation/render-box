@@ -4,6 +4,8 @@ Method · `method:compare-the-sampled-triangle-area-with-the-painted-patch-propo
 
 A densely triangulated region can get too many random samples when every triangle receives the same chance.
 
+- Source: docs/methods-geometry-mesh.md#compare-the-sampled-triangle-area-with-the-painted-patch-proportion
+
 ## Decide
 
 Use physical surface area as the baseline selection weight. Document any authored density separately.

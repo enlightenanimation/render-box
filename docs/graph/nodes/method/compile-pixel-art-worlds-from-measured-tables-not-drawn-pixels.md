@@ -6,6 +6,8 @@ Language models write tables, distributions, constraints and tests, never pixels
 
 - Source: https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f811481a2986b/AGENTS.md
 - Also called: data-driven pixel art, derived sprites, frostwind, procedural pixel art, world compiler
+- 'frostwind' also names, in rank order: `repo:trinity-works/frostwind`
+- 'procedural pixel art' also names, in rank order: `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`
 
 ## When to use
 
@@ -42,7 +44,7 @@ https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f8114
 ## Links
 
 - alternative to [Author pixel sprites as text grids compiled to an atlas](author-pixel-sprites-as-text-grids-compiled-to-an-atlas.md) (`method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas`): derives pixels from physical tables instead of authored grids
-- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`)
+- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`): method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels provenance names 'trinity works frostwind'
 
 ## Linked from
 

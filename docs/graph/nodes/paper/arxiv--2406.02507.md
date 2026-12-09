@@ -9,4 +9,4 @@ Analysis showing classifier-free guidance trades diversity for sharpness; propos
 
 ## Links
 
-- part of [EDM2](../repo/nvlabs--edm2.md) (`repo:nvlabs/edm2`)
+- part of [EDM2](../repo/nvlabs--edm2.md) (`repo:nvlabs/edm2`): repo:nvlabs/edm2 summary names 'autoguidance'

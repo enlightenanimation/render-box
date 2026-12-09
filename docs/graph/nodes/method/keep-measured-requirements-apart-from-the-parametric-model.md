@@ -4,7 +4,9 @@ Method · `method:keep-measured-requirements-apart-from-the-parametric-model`
 
 Record the brief, measurements, tolerances and variants in a design file separate from the OpenSCAD source; build each part family variant from it and never relax a requirement to make a model pass.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/openscad/AGENTS.md
 - Also called: design.json, fit coupon, openscad, parametric part
+- 'openscad' also names, in rank order: `format:scad`, `tool:openscad`
 
 ## When to use
 
@@ -40,6 +42,5 @@ github.com/autonomous-ai/openharness store/agents/openscad
 
 ## Links
 
-- alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): mesh-only OpenSCAD path; use B-rep CAD when STEP is needed
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
-- requires [OpenSCAD](../tool/openscad.md) (`tool:openscad`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:keep-measured-requirements-apart-from-the-parametric-model provenance names 'autonomous ai openharness'
+- uses [OpenSCAD](../tool/openscad.md) (`tool:openscad`): method:keep-measured-requirements-apart-from-the-parametric-model summary names 'openscad'

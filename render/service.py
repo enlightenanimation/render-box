@@ -682,6 +682,10 @@ class Engine:
 
     # -- health -----------------------------------------------------------------------------------------------
 
+    def drain(self, seconds: Any) -> dict[str, Any]:
+        """Admit no new call or session for ``seconds`` (0 lifts it; ``Dispatcher.drain``), before a gateway deploy."""
+        return {"draining_s": self.dispatcher.drain(seconds)}
+
     def health(self) -> dict[str, Any]:
         self.library.refresh_if_due()
         return {"contract": CONTRACT, "mode": self.mode if self.images else "off", "images": dict(self.images),

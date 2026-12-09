@@ -4,6 +4,7 @@ Method · `method:build-a-browser-game-in-isolated-versions-with-a-state-bridge`
 
 Compile each save into an isolated version so a broken edit never replaces the last working game; the game exposes a bridge (mode, pause, restart, stats, capture/restore state) and signals ready after first render.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/godogen/AGENTS.md
 - Also called: babylon.js game, game state snapshot, progressive game build
 
 ## When to use
@@ -40,7 +41,5 @@ github.com/autonomous-ai/openharness store/agents/godogen
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
-- part of [godogen](../repo/htdt--godogen.md) (`repo:htdt/godogen`)
-- requires [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`)
-- uses [interactive.play](../op/interactive.play.md) (`op:interactive.play`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:build-a-browser-game-in-isolated-versions-with-a-state-bridge provenance names 'autonomous ai openharness'
+- part of [godogen](../repo/htdt--godogen.md) (`repo:htdt/godogen`): method:build-a-browser-game-in-isolated-versions-with-a-state-bridge provenance names 'godogen'

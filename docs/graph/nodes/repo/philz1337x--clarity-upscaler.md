@@ -11,7 +11,7 @@ Image upscaler built on the Stable Diffusion web UI with tiled diffusion and Con
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

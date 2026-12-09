@@ -6,6 +6,7 @@ Overlay a shot's frames at small time steps with later ones stronger: even gaps 
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/scripts/strip.py
 - Also called: foot slide check, motion strip, onion skin, spacing check
+- 'foot slide check' also names, in rank order: `verifier:read-only-pixel-sprite-critique`
 
 ## When to use
 
@@ -41,5 +42,5 @@ DozenTwelve/Papermorph scripts/strip.py, references/core/review.md
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:read-motion-spacing-from-onion-skin-strips provenance names 'dozentwelve papermorph'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in dozentwelve/papermorph at f8b453fbeee7: .claude/skills/papermorph/references/core/review.md names 'playwright'

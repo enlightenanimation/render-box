@@ -11,8 +11,8 @@ Uses H.264 motion and residual data to prune redundant reference tokens before v
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [CodecOPSD-H3-Ref2VA](../model/hikaridawn--codecopsd-h3-ref2va.md) (`model:hikaridawn/codecopsd-h3-ref2va`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [CodecOPSD-H3-Ref2VA](../model/hikaridawn--codecopsd-h3-ref2va.md) (`model:hikaridawn/codecopsd-h3-ref2va`): model:hikaridawn/codecopsd-h3-ref2va summary names 'codecopsd'
 
 ## Linked from
 

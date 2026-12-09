@@ -6,6 +6,7 @@ Write a design system as one Markdown file: YAML tokens (colours, type, radii, s
 
 - Source: https://github.com/google-labs-code/design.md/blob/a99ad1464276ee11fdf0ee875db579304eeed0e5/README.md
 - Also called: design system spec, design tokens for agents, design.md
+- 'design md' also names, in rank order: `repo:google-labs-code/design.md`
 
 ## When to use
 
@@ -41,8 +42,7 @@ https://github.com/google-labs-code/design.md/blob/a99ad1464276ee11fdf0ee875db57
 
 ## Links
 
-- alternative to [Crosswalk extracted tokens onto a design system with an unmatched list](crosswalk-extracted-tokens-onto-a-design-system.md) (`method:crosswalk-extracted-tokens-onto-a-design-system`): authors the system as a portable agent-readable file
-- part of [design.md](../repo/google-labs-code--design.md.md) (`repo:google-labs-code/design.md`)
+- part of [design.md](../repo/google-labs-code--design.md.md) (`repo:google-labs-code/design.md`): method:describe-a-visual-identity-to-agents-as-design-md expected_artifact names 'design md'
 
 ## Linked from
 

@@ -11,7 +11,7 @@ Library of 100,000+ 3D objects each written as a readable program; Sand3D Organi
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

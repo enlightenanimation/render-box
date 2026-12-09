@@ -11,9 +11,9 @@ Claude skill for 55 to 70 second animated shorts: 2D characters in a painted 3D 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): repo:mromidev/claude-animated-shorts summary names 'remotion'
+- uses [three](../tool/three.md) (`tool:three`): repo:mromidev/claude-animated-shorts summary names 'three'
 
 ## Linked from
 

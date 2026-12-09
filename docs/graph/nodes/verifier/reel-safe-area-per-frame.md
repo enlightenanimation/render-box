@@ -6,8 +6,9 @@ While rendering a 9:16 page to MP4, test every frame that text and key content s
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/html-reel/SKILL.md
 - Also called: reels ui overlap, safe area check
+- 'safe area check' also names, in rank order: `verifier:words-outside-the-phone-feed-safe-box`
 
 ## Links
 
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
-- verifies [Turn a tweet, page or video into a word-cut 9:16 reel](../method/html-reel.md) (`method:html-reel`)
+- verifies [MP4](../format/mp4.md) (`format:mp4`): verifier:reel-safe-area-per-frame summary names 'mp4'
+- verifies [Turn a tweet, page or video into a word-cut 9:16 reel](../method/html-reel.md) (`method:html-reel`): verifier:reel-safe-area-per-frame locator names 'html reel'

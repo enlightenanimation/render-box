@@ -6,6 +6,8 @@ Open LEGO part library and text model format used by Studio, Bricksmith and LeoC
 
 - Source: https://www.ldraw.org/
 - Also called: .ldr, .mpd, ldraw, lego cad
+- 'ldraw' also names, in rank order: `repo:anteloc/ldraw-nova`
+- 'lego cad' also names, in rank order: `repo:leozide/leocad`
 
 ## Linked from
 

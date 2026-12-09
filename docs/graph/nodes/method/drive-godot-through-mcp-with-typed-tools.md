@@ -4,9 +4,9 @@ Method · `method:drive-godot-through-mcp-with-typed-tools`
 
 An agent builds a Godot 4 game through an editor plugin's MCP tools: pick the narrowest tool, follow its response contract, recover from typed errors and keep tool output small.
 
-- Source: https://github.com/npgamedev/godot-mcp-toolkit
+- Source: https://github.com/npgamedev/godot-mcp-toolkit/blob/3ae2d2d0c7ffca159bd1e67ffcb3e5d195018672/README.md
 - Licence: MIT
-- Also called: agent game engine, editor plugin tools, godot mcp
+- Also called: agent game engine, editor plugin tools
 
 ## When to use
 
@@ -42,11 +42,6 @@ npgamedev/godot-mcp-toolkit CompanionSkills/godot-mcp-toolkit/SKILL.md, CLAUDE.m
 
 ## Links
 
-- part of [godot-mcp-toolkit](../repo/npgamedev--godot-mcp-toolkit.md) (`repo:npgamedev/godot-mcp-toolkit`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
-
-## Linked from
-
-- [Design AI-callable engine toolsets with CRUD symmetry and on-demand discovery](design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery.md) (`method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery`) alternative to this
-- [Edit a live Blender scene through MCP in small verified steps](edit-a-live-blender-scene-through-mcp-in-small-verified-steps.md) (`method:edit-a-live-blender-scene-through-mcp-in-small-verified-steps`) alternative to this
-- [Extend an engine MCP through query, mutate and schema modules, not new tools](extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools.md) (`method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools`) alternative to this
+- part of [godot-mcp-toolkit](../repo/npgamedev--godot-mcp-toolkit.md) (`repo:npgamedev/godot-mcp-toolkit`): method:drive-godot-through-mcp-with-typed-tools provenance names 'npgamedev godot mcp toolkit'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- requires [godot](../tool/godot.md) (`tool:godot`): method:drive-godot-through-mcp-with-typed-tools inputs names 'godot'

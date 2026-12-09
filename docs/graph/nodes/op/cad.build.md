@@ -4,29 +4,32 @@ Render Box operation · `op:cad.build`
 
 A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres.
 
+- Source: ops.py (OPS['cad.build'])
 - Status: offered
 - State: world_derived
 - Also called: cad.build
 
+## Guidance
+
+A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres. Writes out/model.step (the exact B-rep), out/model.stl (its tessellation), out/preview.png (F3D, BSD-3-Clause, looking from view: iso by default, front, side or top) and out/facts.json (render.cad_facts.v1: validity, solid, shell, face and edge counts, open shells, volume, area, centre of mass, bounds and size, and the STL's boundary and non-manifold edges). out/metrics.json judges them against the spec in the call's params, every check a blocker: valid (OCCT's BRepCheck), solid (at least one, or exactly solids), watertight (every shell closed and the STL a closed surface), volume (positive, and within volume_tolerance, a fraction, default 0.01, of volume), bounds (finite, and each X, Y, Z extent within size_tolerance, default 0.1 mm, of size) and preview. A script that raises, or binds no result, fails the call with its traceback in the log; a part that misses its spec still exits 0 with the failing checks named. The script runs with its inputs beside it and no network. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row cad.build: writes out/facts.json
+- uses [PNG](../format/png.md) (`format:png`): ops.py row cad.build: writes out/preview.png
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): ops.py row cad.build: writes out/model.step
+- uses [STL](../format/stl.md) (`format:stl`): ops.py row cad.build: writes out/model.stl
+
 ## Linked from
 
-- [Design a printable part in phased, previewed CadQuery steps](../method/design-a-printable-part-in-phased-previewed-cadquery-steps.md) (`method:design-a-printable-part-in-phased-previewed-cadquery-steps`) uses this
 - [Drive browser CAD through MCP with checkpoints and spec checks](../method/drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks.md) (`method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks`) alternative to this
-- [Generate a CAD part requirements-first with measured dimensions](../method/generate-a-cad-part-requirements-first-with-measured-dimensions.md) (`method:generate-a-cad-part-requirements-first-with-measured-dimensions`) uses this
-- [Generate DXF cut profiles from build123d sources](../method/generate-dxf-cut-profiles-from-build123d-sources.md) (`method:generate-dxf-cut-profiles-from-build123d-sources`) uses this
-- [Grow a parametric OpenSCAD model one frozen part at a time](../method/grow-a-parametric-openscad-model-one-frozen-part-at-a-time.md) (`method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time`) uses this
-- [Keep measured requirements apart from the parametric model](../method/keep-measured-requirements-apart-from-the-parametric-model.md) (`method:keep-measured-requirements-apart-from-the-parametric-model`) alternative to this
-- [Computational Design of Mechanical Characters](../paper/computational-design-of-mechanical-characters.md) (`paper:computational-design-of-mechanical-characters`) alternative to this
 - [LuaCAD](../repo/ad-si--luacad.md) (`repo:ad-si/luacad`) alternative to this
-- [CADAM](../repo/adam-cad--cadam.md) (`repo:adam-cad/cadam`) alternative to this
 - [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`) alternative to this
 - [cad-skill](../repo/flowful-ai--cad-skill.md) (`repo:flowful-ai/cad-skill`) alternative to this
-- [MitCad](../repo/mitcad--mitcad.md) (`repo:mitcad/mitcad`) alternative to this
 - [ShapeScript](../repo/nicklockwood--shapescript.md) (`repo:nicklockwood/shapescript`) alternative to this
 - [replicad](../repo/sgenoud--replicad.md) (`repo:sgenoud/replicad`) alternative to this
 - [nurb](../repo/shpigford--nurb.md) (`repo:shpigford/nurb`) alternative to this
-- [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`) alternative to this
-- [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`) uses this
 - [csgrs (Hyper geometry stack)](../repo/timschmidt--csgrs.md) (`repo:timschmidt/csgrs`) alternative to this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [CadQuery](../tool/cadquery.md) (`tool:cadquery`) alternative to this
 - [FreeCAD](../tool/freecad.md) (`tool:freecad`) alternative to this

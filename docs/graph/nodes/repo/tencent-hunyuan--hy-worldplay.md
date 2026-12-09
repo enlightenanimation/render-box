@@ -11,8 +11,8 @@ Interactive world video model repo; carries the HunyuanVideo 1.5 prompt-rewriter
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [FastVideo](hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [FastVideo](hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`): repo:tencent-hunyuan/hy-worldplay summary names 'fastvideo'
 
 ## Linked from
 

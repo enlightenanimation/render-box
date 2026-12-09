@@ -11,4 +11,4 @@ Unified diffusion model for text-to-image, conditioning, understanding, identity
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

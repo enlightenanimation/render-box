@@ -4,6 +4,8 @@ Method · `method:separate-angle-of-incidence-from-material-color-in-a-lighting-
 
 Rotating a probe can change its brightness even when the surface material is unchanged.
 
+- Source: docs/methods-lighting-shading.md#separate-angle-of-incidence-from-material-color-in-a-lighting-test
+
 ## Decide
 
 Keep light direction, base material and camera exposure fixed. Rotate the probe normal independently when examining the incidence-angle effect.

@@ -6,6 +6,7 @@ Give each hand a job in every beat; keep grip contact, thumb opposition and wris
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/procedural-film/animate-human-and-robot-hands/SKILL.md
 - Also called: grip contact, hand animation
+- 'hand animation' also names, in rank order: `method:describe-a-gesture-before-angles-and-check-contacts`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:animate-human-and-robot-hands provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/procedural-film/animate-human-and-robot-hands/SKILL.md names 'three'

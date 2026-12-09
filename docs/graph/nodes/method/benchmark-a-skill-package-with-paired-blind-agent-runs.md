@@ -4,6 +4,7 @@ Method · `method:benchmark-a-skill-package-with-paired-blind-agent-runs`
 
 Test a skill package by giving fresh agents one fixed task and one masked package each, under fixed budgets and a command recorder, then have a reviewer who did not generate check hashes, run the automatic evaluator and score images blind.
 
+- Source: https://github.com/chenamel/deterministic-pixel-art/blob/7c63ebca06b279531918d04fa8c5e64609d163a6/benchmarks/PROTOCOL.md
 - Also called: independent acceptance review, paired agent benchmark, skill package audit
 
 ## When to use
@@ -41,7 +42,7 @@ chenamel/deterministic-pixel-art benchmarks/PROTOCOL.md and benchmarks/prompts
 ## Links
 
 - alternative to [Skill with/without lift measurement](../verifier/skill-with-without-lift.md) (`verifier:skill-with-without-lift`): compares package versions on fixed creative/edit tasks with an independent visual reviewer
-- part of [deterministic-pixel-art](../repo/chenamel--deterministic-pixel-art.md) (`repo:chenamel/deterministic-pixel-art`)
+- part of [deterministic-pixel-art](../repo/chenamel--deterministic-pixel-art.md) (`repo:chenamel/deterministic-pixel-art`): method:benchmark-a-skill-package-with-paired-blind-agent-runs provenance names 'chenamel deterministic pixel art'
 
 ## Linked from
 

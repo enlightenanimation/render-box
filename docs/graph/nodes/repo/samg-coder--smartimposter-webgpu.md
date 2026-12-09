@@ -11,7 +11,7 @@ Rust/WASM WebGPU forest renderer: all LOD bands share one G-buffer and lighting 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

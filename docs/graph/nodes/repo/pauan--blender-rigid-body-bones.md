@@ -11,5 +11,5 @@ Blender add-on adding rigid-body physics to armature bones for jiggle and dangli
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:pauan/blender-rigid-body-bones summary names 'blender'

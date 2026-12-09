@@ -41,5 +41,5 @@ jangtrinh/design-os-3d-blender .agents/skills/blender-image-to-3d/SKILL.md and r
 
 ## Links
 
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:rebuild-a-reference-in-native-blender-with-per-feature-verdicts provenance names 'jangtrinh design os 3d blender'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:rebuild-a-reference-in-native-blender-with-per-feature-verdicts summary names 'blender'

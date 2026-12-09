@@ -9,5 +9,5 @@ Scores layered-print colour plans by simulating appearance against reference ima
 
 ## Links
 
-- part of [Kromacut](../repo/vycdev--kromacut.md) (`repo:vycdev/kromacut`)
-- verifies [Turn an image into a colour-layered 3D print using filament hiding distance](../method/turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance.md) (`method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance`)
+- part of [Kromacut](../repo/vycdev--kromacut.md) (`repo:vycdev/kromacut`): verifier:auto-paint-appearance-benchmark-with-goldens locator names 'vycdev kromacut'
+- verifies [Turn an image into a colour-layered 3D print using filament hiding distance](../method/turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance.md) (`method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance`): verifier:auto-paint-appearance-benchmark-with-goldens locator names 'kromacut'

@@ -41,7 +41,7 @@ https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e
 
 ## Links
 
-- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`)
-- requires [Plan an explainer from a reverse prerequisite tree](plan-an-explainer-from-a-reverse-prerequisite-tree.md) (`method:plan-an-explainer-from-a-reverse-prerequisite-tree`)
-- uses [manim.render](../op/manim.render.md) (`op:manim.render`)
-- uses [manim](../tool/manim.md) (`tool:manim`)
+- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`): method:specialist-chain-brief-math-storyboard-scene-for-manim-films provenance names 'harleycoops math to manim'
+- requires [Plan an explainer from a reverse prerequisite tree](plan-an-explainer-from-a-reverse-prerequisite-tree.md) (`method:plan-an-explainer-from-a-reverse-prerequisite-tree`): method:specialist-chain-brief-math-storyboard-scene-for-manim-films method names 'prerequisite graph'
+- uses [manim.render](../op/manim.render.md) (`op:manim.render`): read in harleycoops/math-to-manim at 67c3b4e32994: AGENTS.md names 'manim', which op:manim.render runs (tool:manim)
+- uses [manim](../tool/manim.md) (`tool:manim`): method:specialist-chain-brief-math-storyboard-scene-for-manim-films provenance names 'manim'

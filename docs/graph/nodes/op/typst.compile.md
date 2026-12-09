@@ -4,10 +4,20 @@ Render Box operation · `op:typst.compile`
 
 A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages).
 
+- Source: ops.py (OPS['typst.compile'])
 - Status: offered
 - State: world_derived
 - Also called: typst.compile
 
+## Guidance
+
+A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages). Every file it imports must be an input; the image's bundled fonts are on the font path. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them.
+
+## Links
+
+- uses [typst](../tool/typst.md) (`tool:typst`): ops.py row typst.compile: its guidance names Typst
+
 ## Linked from
 
-- [PaperOrchestra](../paper/arxiv--2604.05018.md) (`paper:arxiv:2604.05018`) uses this
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
+- [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this

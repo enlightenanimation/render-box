@@ -4,7 +4,7 @@ Method · `method:bake-a-pbr-texture-contract-from-high-to-low-in-cycles`
 
 Bake normal and AO from HIGH to LOW with a cage, bake base colour, roughness and metallic from the low mesh's material, then rebuild materials as plain Principled BSDF on the images for glTF.
 
-- Source: https://github.com/majidmanzarpour/blender-game-skills
+- Source: https://github.com/majidmanzarpour/blender-game-skills/blob/f5a1a73aad4a75911185df76dcafd60b1a506c6d/README.md
 - Also called: pbr bake glb, selected to active, texture baking
 
 ## When to use
@@ -41,6 +41,6 @@ https://github.com/majidmanzarpour/blender-game-skills (blender-image-to-3d/scri
 
 ## Links
 
-- part of [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`): method:bake-a-pbr-texture-contract-from-high-to-low-in-cycles provenance names 'majidmanzarpour blender game skills'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): read in roam-game-org/road-machiners at 29f6415f67c2: game/.claude/skills/blender-image-to-3d/references/delivery-and-acceptance.md names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:bake-a-pbr-texture-contract-from-high-to-low-in-cycles trigger names 'blender'

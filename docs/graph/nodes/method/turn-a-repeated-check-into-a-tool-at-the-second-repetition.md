@@ -4,7 +4,7 @@ Method · `method:turn-a-repeated-check-into-a-tool-at-the-second-repetition`
 
 Write a script the moment a check repeats, reuse existing headless tools first, and turn eyeball judgements (looks, sounds, stays the same) into numbers.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/tool-first/SKILL.md
 - Also called: measure instead of eyeball, script it, tool first
 
 ## When to use
@@ -41,4 +41,4 @@ n1m21n/infinite .claude/skills/tool-first/SKILL.md
 
 ## Links
 
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:turn-a-repeated-check-into-a-tool-at-the-second-repetition provenance names 'n1m21n infinite'

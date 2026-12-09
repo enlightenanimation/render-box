@@ -4,6 +4,7 @@ Method · `method:layered-mask-cinematic-grade-prompt`
 
 Structure a grading prompt for an image-edit model like a colourist's session: preserve composition and light direction, build shadow and highlight masks per depth layer, then push non-focal areas to a target tone.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: ai colour grade prompt, ink teal grade
 
 ## When to use
@@ -40,4 +41,4 @@ post:2126213102446555485
 
 ## Links
 
-- uses [image.edit](../op/image.edit.md) (`op:image.edit`)
+- uses [image.edit](../op/image.edit.md) (`op:image.edit`): method:layered-mask-cinematic-grade-prompt summary names 'image edit'

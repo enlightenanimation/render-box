@@ -4,16 +4,16 @@ Model · `model:nano-banana`
 
 Google image generation and edit model used for three-view sheets, scene stills and restyles.
 
+- Source: https://developers.googleblog.com/en/introducing-gemini-25-flash-image/
 - Licence: proprietary
 - Also called: Gemini image, gemini flash image, gemini image, nano banana
+- 'gemini image' also names, in rank order: `model:gemini-2-5-flash-image`, `model:nano-banana-2`
 
 ## Links
 
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): closed or open generator usable as a generation route beside the hosted generators
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 
-- [Lock a turnaround sheet before 3D or video generation](../method/lock-a-turnaround-sheet-before-generating-3d.md) (`method:lock-a-turnaround-sheet-before-generating-3d`) uses this
-- [Swap a background through a green intermediate](../method/swap-backgrounds-through-a-green-intermediate.md) (`method:swap-backgrounds-through-a-green-intermediate`) uses this
 - [Qwen-Image-2.1](qwen--qwen-image-2.1.md) (`model:qwen/qwen-image-2.1`) alternative to this
 - [Vox-style reel skill](../project/vox-style-reel-skill.md) (`project:vox-style-reel-skill`) uses this

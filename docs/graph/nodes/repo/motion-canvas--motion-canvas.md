@@ -12,4 +12,4 @@ TypeScript library and editor for programmatic animated explainer videos with a 
 ## Links
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): both render code-defined animation to video; Motion Canvas uses generator scenes
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

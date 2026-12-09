@@ -4,6 +4,7 @@ Method · `method:content-hash-receipts-for-incremental-review`
 
 Stamp a receipt of byte hashes for every document a review read; on the next run re-review only documents whose hash changed. Hashes avoid git and mtime blind spots, so the only error left is a harmless extra review.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/scripts/review-receipts.sh
 - Also called: hash baseline, incremental review, review receipts
 
 ## When to use
@@ -40,4 +41,4 @@ donchitos/claude-code-game-studios .claude/scripts/review-receipts.sh, review-sc
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:content-hash-receipts-for-incremental-review provenance names 'donchitos claude code game studios'

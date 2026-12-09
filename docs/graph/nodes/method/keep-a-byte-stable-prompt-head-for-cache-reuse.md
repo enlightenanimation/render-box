@@ -4,7 +4,9 @@ Method · `method:keep-a-byte-stable-prompt-head-for-cache-reuse`
 
 Put everything shared by a strategy version, task type and execution profile into a canonical prompt head serialised with exactly one legal encoding, keep per-turn facts after it, and record which named input changed whenever the stable prefix drifts.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/apps/daemon/src/prompts/stable-sections.ts
 - Also called: canonical xml prompt, prompt cache, stable prefix
+- 'prompt cache' also names, in rank order: `method:mark-the-static-prompt-prefix-for-provider-caching`, `method:name-a-late-tool-conditionally-in-a-stable-system-prompt`
 
 ## When to use
 
@@ -40,7 +42,7 @@ nexu-io/open-design packages/contracts/src/prompts/{od-next-prompt-bundle-v2,can
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:keep-a-byte-stable-prompt-head-for-cache-reuse provenance names 'nexu io open design'
 
 ## Linked from
 

@@ -11,9 +11,9 @@ Python parametric CAD library on the OCCT kernel; parts and assemblies as code.
 ## Links
 
 - alternative to [CadQuery](cadquery.md) (`tool:cadquery`): both script OCCT solids from Python
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 
-- [Derive URDF and MJCF from a CAD model's declared joints](../method/derive-a-robot-description-from-cad-joints.md) (`method:derive-a-robot-description-from-cad-joints`) requires this
-- [Generate DXF cut profiles from build123d sources](../method/generate-dxf-cut-profiles-from-build123d-sources.md) (`method:generate-dxf-cut-profiles-from-build123d-sources`) requires this
+- [Generate DXF cut profiles from build123d sources](../method/generate-dxf-cut-profiles-from-build123d-sources.md) (`method:generate-dxf-cut-profiles-from-build123d-sources`) uses this
 - [Project an engineering drawing from the 3D part](../method/project-an-engineering-drawing-from-the-3d-part.md) (`method:project-an-engineering-drawing-from-the-3d-part`) requires this

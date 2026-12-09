@@ -11,4 +11,4 @@ Autoregressive artist-mesh generation expanding from a frontier with global memo
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

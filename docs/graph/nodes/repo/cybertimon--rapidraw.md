@@ -11,4 +11,4 @@ GPU non-destructive RAW photo editor with grading and masks across desktop and A
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0

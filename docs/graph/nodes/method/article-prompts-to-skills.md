@@ -6,6 +6,8 @@ Inventory every prompt and example in a source, check for existing overlapping s
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/article-prompts-to-skills/SKILL.md
 - Also called: SKILL.md, prompts to skills, skill authoring
+- 'skill authoring' also names, in rank order: `method:derive-a-personal-skill-from-the-users-own-history`, `method:write-host-neutral-agent-skills`
+- 'skill md' also names, in rank order: `format:skill-md`
 
 ## When to use
 
@@ -41,4 +43,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:article-prompts-to-skills summary names 'skills'

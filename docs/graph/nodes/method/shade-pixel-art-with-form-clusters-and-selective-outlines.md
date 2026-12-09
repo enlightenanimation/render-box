@@ -4,7 +4,9 @@ Method · `method:shade-pixel-art-with-form-clusters-and-selective-outlines`
 
 Draw at the native grid, block a silhouette, shade with connected light/mid/shadow clusters from one light direction using hue-shifted ramps, and colour the outline by light side instead of a uniform black ring.
 
+- Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/AGENTS.md
 - Also called: cluster shading, hue shifting, pixel art shading, pixelbot craft, selective outline, selout
+- 'hue shifting' also names, in rank order: `method:hue-shift-shading-one-step-at-a-time`
 
 ## When to use
 
@@ -40,6 +42,5 @@ Tolgrim-arch/PixelAI-Tools AGENTS.md, SKILL.md, skills/pixelai-*/SKILL.md, sampl
 
 ## Links
 
-- part of [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [Hue-shift shading one step at a time](hue-shift-shading-one-step-at-a-time.md) (`method:hue-shift-shading-one-step-at-a-time`)
+- part of [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`): method:shade-pixel-art-with-form-clusters-and-selective-outlines provenance names 'tolgrim arch pixelai tools'
+- uses [PNG](../format/png.md) (`format:png`): method:shade-pixel-art-with-form-clusters-and-selective-outlines expected_artifact names 'png'

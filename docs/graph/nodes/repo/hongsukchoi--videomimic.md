@@ -10,4 +10,4 @@ Turns casual human videos into 4D reconstructions and training data for environm
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

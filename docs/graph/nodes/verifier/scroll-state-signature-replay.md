@@ -9,4 +9,4 @@ Record the derived scene state at sampled scroll positions, then reach those pos
 
 ## Links
 
-- verifies [Drive horizontal scroll scenes from scroll position alone](../method/horizontal-scroll-scenes.md) (`method:horizontal-scroll-scenes`)
+- verifies [Drive horizontal scroll scenes from scroll position alone](../method/horizontal-scroll-scenes.md) (`method:horizontal-scroll-scenes`): verifier:scroll-state-signature-replay locator names 'horizontal scroll scenes'

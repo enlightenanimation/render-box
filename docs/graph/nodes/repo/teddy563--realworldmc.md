@@ -11,6 +11,5 @@ Minecraft mod streaming Google or Cesium photoreal 3D tiles of real places.
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Google Photorealistic 3D Tiles](../project/google-photorealistic-3d-tiles.md) (`project:google-photorealistic-3d-tiles`)
-- uses [CesiumJS](../tool/cesium.md) (`tool:cesium`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [CesiumJS](../tool/cesium.md) (`tool:cesium`): repo:teddy563/realworldmc summary names '3d tiles'

@@ -11,5 +11,5 @@ Command-line coding agent from Google Antigravity.
 
 ## Links
 
-- part of [Google Antigravity](../project/antigravity.md) (`project:antigravity`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- part of [Google Antigravity](../project/antigravity.md) (`project:antigravity`): repo:google-antigravity/antigravity-cli summary names 'google antigravity'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

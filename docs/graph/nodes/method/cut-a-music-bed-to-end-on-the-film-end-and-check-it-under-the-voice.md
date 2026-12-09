@@ -41,5 +41,4 @@ DozenTwelve/Papermorph scripts/music.py, scripts/level.py
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:cut-a-music-bed-to-end-on-the-film-end-and-check-it-under-the-voice provenance names 'dozentwelve papermorph'

@@ -11,5 +11,5 @@ Thirty open three.js and WebGPU interactive scenes, one per November day, with G
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:acher249/codevember-2026 summary names 'three'

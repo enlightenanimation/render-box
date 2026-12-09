@@ -9,4 +9,4 @@ Rubric scoring a CLI 0-3 on seven agent-first axes (machine-readable output, raw
 
 ## Links
 
-- part of [design.md](../repo/google-labs-code--design.md.md) (`repo:google-labs-code/design.md`)
+- part of [design.md](../repo/google-labs-code--design.md.md) (`repo:google-labs-code/design.md`): verifier:agent-dx-cli-scale locator names 'google labs code design md'

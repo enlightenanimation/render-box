@@ -8,11 +8,12 @@ Feed-forward pointmaps for dynamic scenes from unposed video, giving video depth
 - Pinned at: 574cc77ad278bad582f470e5382624e01f8769a7
 - Licence: unknown
 - Also called: 4d reconstruction, dynamic dust3r, monster
+- '4d reconstruction' also names, in rank order: `paper:arxiv:2407.13764`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [DUSt3R](naver--dust3r.md) (`repo:naver/dust3r`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [DUSt3R](naver--dust3r.md) (`repo:naver/dust3r`): repo:junyi42/monst3r summary names 'dust3r'
 
 ## Linked from
 

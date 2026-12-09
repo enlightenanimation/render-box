@@ -11,7 +11,7 @@ Web app and library for exploring and animating millions of geolocated points wi
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

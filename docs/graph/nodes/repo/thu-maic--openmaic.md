@@ -8,10 +8,11 @@ Tsinghua multi-agent classroom: generates lessons with explanation, 3D visualisa
 - Pinned at: 8cd1f0f759e4dcb0e48f6c786ac4968d62340ad2
 - Licence: MIT
 - Also called: multi agent classroom
+- 'openmaic' also names, in rank order: `method:build-a-lesson-stage-plan-first-then-one-page-per-call-then-narration`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

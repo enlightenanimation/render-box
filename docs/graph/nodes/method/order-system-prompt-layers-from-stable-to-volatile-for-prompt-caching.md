@@ -4,7 +4,10 @@ Method · `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-
 
 Assemble an agent system prompt in one place, layering never-changing contracts first and per-user choices last, and keep request-time context out of the system prompt so the cached prefix survives.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/_shared/workspace_prompt.py
 - Also called: cache-friendly system prompt, prompt assembly, prompt caching, prompt layer order
+- 'prompt assembly' also names, in rank order: `method:order-system-prompt-sections-for-cache-reuse-and-determinism`, `method:append-conditional-engine-pieces-to-the-callers-prompt-and-freeze-them`
+- 'prompt caching' also names, in rank order: `method:append-system-prompt-changes-in-history-to-keep-the-cached-prefix`, `method:split-an-agent-system-prompt-into-a-cached-stable-prefix-and-dynamic-tail`
 
 ## When to use
 
@@ -40,11 +43,8 @@ pireel/pireel packages/studio-engine/src/prompts/{assemble.ts,chat.ts,l0-editor.
 
 ## Links
 
-- part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`)
+- part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`): method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching provenance names 'pireel pireel'
 
 ## Linked from
 
-- [Audit per-request context tax and tool budget](audit-per-request-context-tax-and-tool-budget.md) (`method:audit-per-request-context-tax-and-tool-budget`) alternative to this
 - [Freeze a session's rendered system prompt to keep the cache prefix on resume](freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-prefix-on-resume.md) (`method:freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-prefix-on-resume`) uses this
-- [Specialize one baseline harness prompt per model family](specialize-a-baseline-harness-prompt-per-model-family.md) (`method:specialize-a-baseline-harness-prompt-per-model-family`) uses this
-- [Cached prompt prefix byte-identical across turns](../verifier/cached-prompt-prefix-byte-identical-across-turns.md) (`verifier:cached-prompt-prefix-byte-identical-across-turns`) verifies this

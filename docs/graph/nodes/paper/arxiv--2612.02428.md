@@ -6,7 +6,3 @@ Survey framing video models as renderers driven by upstream sketches, blocking a
 
 - Source: https://arxiv.org/abs/2612.02428
 - Also called: generative renderer survey
-
-## Links
-
-- cites [HappyWan](../model/happywan.md) (`model:happywan`)

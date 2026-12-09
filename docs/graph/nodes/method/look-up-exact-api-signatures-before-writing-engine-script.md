@@ -4,6 +4,7 @@ Method · `method:look-up-exact-api-signatures-before-writing-engine-script`
 
 Before an agent writes code for a host application API (RhinoScript, a game engine, a library), it searches the bundled docs for the function, reads the exact signature, types and an example, and only then executes; guessed names are treated as the main failure.
 
+- Source: https://github.com/huggingface/ml-intern/blob/919ecbbd6bfdbb2e7e523d3eaacb921dd1a168ba/agent/prompts/system_prompt_v3.yaml
 - Also called: api lookup before code, docs first, no hallucinated functions, rhinoscript workflow
 
 ## When to use
@@ -40,6 +41,6 @@ jingcheng-chen/rhinomcp@69cf7122 server/src/rhinomcp/prompts/assert_general_stra
 
 ## Links
 
-- part of [ml-intern](../repo/huggingface--ml-intern.md) (`repo:huggingface/ml-intern`)
-- part of [Dora SSR](../repo/ippclub--dora-ssr.md) (`repo:ippclub/dora-ssr`)
-- part of [RhinoMCP](../repo/jingcheng-chen--rhinomcp.md) (`repo:jingcheng-chen/rhinomcp`)
+- part of [ml-intern](../repo/huggingface--ml-intern.md) (`repo:huggingface/ml-intern`): read in huggingface/ml-intern at 919ecbbd6bfd: agent/prompts/system_prompt_v3.yaml
+- part of [Dora SSR](../repo/ippclub--dora-ssr.md) (`repo:ippclub/dora-ssr`): method:look-up-exact-api-signatures-before-writing-engine-script provenance names 'ippclub dora ssr'
+- part of [RhinoMCP](../repo/jingcheng-chen--rhinomcp.md) (`repo:jingcheng-chen/rhinomcp`): method:look-up-exact-api-signatures-before-writing-engine-script provenance names 'jingcheng chen rhinomcp'

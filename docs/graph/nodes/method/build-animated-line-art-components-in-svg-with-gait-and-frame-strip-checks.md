@@ -4,8 +4,9 @@ Method · `method:build-animated-line-art-components-in-svg-with-gait-and-frame-
 
 Make thin-pen line-art figures and scenes as live SVG from TypeScript: pin the look, build one figure first, move it with gait, spring and keyed poses, then verify with zoomed frame strips and deterministic capture.
 
-- Source: https://github.com/jdhruv14/line-art-animation/blob/main/skills/line-art-animation/SKILL.md
+- Source: https://github.com/jdhruv14/line-art-animation/blob/f9be468823ce9efa763be038dca1a90077d2404e/skills/line-art-animation/SKILL.md
 - Also called: SVG walking figure, day night illustration, ink doodle animation, line art animation
+- 'line art animation' also names, in rank order: `repo:jdhruv14/line-art-animation`
 
 ## When to use
 
@@ -41,6 +42,5 @@ jdhruv14/line-art-animation skills/line-art-animation/SKILL.md, examples/walker,
 
 ## Links
 
-- part of [line-art-animation](../repo/jdhruv14--line-art-animation.md) (`repo:jdhruv14/line-art-animation`)
-- uses [SVG](../format/svg.md) (`format:svg`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [line-art-animation](../repo/jdhruv14--line-art-animation.md) (`repo:jdhruv14/line-art-animation`): method:build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks provenance names 'jdhruv14 line art animation'
+- uses [SVG](../format/svg.md) (`format:svg`): method:build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks summary names 'svg'

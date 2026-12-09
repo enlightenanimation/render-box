@@ -6,6 +6,7 @@ Dark glass cards and panels with readable contrast: tokens first, frosted fill o
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/glass-dark-ui/SKILL.md
 - Also called: glassmorphism
+- 'glassmorphism' also names, in rank order: `project:glass-ui`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:glass-dark-ui provenance names 'mengto skills'

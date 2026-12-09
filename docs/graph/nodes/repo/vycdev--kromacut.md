@@ -8,10 +8,11 @@ Turns images into colour-layered filament prints with filament order optimisatio
 - Pinned at: 19c70aab537bd2eb695d8afef3875a26084a1eed
 - Licence: AGPL-3.0
 - Also called: filament painting
+- 'kromacut' also names, in rank order: `method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance`
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

@@ -6,3 +6,4 @@ Minecraft agent with hierarchical knowledge graph plus abstracted multimodal exp
 
 - Source: arxiv:2408.03615
 - Also called: Optimus-1, agent memory
+- 'agent memory' also names, in rank order: `repo:thedotmack/claude-mem`, `method:keep-agent-session-memory-on-disk-for-resumption`, `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`, `method:distill-a-working-profile-from-agent-memories`, `method:extract-and-consolidate-durable-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `method:record-modding-field-notes-in-a-shared-searchable-knowledge-base`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`

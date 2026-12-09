@@ -11,5 +11,5 @@ Blender add-on creating custom bone shapes for rigs.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:waylow/bonewidget summary names 'blender'

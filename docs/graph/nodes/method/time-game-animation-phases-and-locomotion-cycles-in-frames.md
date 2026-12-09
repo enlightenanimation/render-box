@@ -6,6 +6,7 @@ Key game animation by frame budgets: attacks as anticipation 4-8, action 2-4, fo
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/animation/SKILL.md
 - Also called: animation frame budget, anticipation action recovery, combat timing, walk cycle
+- 'walk cycle' also names, in rank order: `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`
 
 ## When to use
 
@@ -41,6 +42,5 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [FBX](../format/fbx.md) (`format:fbx`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:time-game-animation-phases-and-locomotion-cycles-in-frames provenance names 'arjun988 blender skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:time-game-animation-phases-and-locomotion-cycles-in-frames provenance names 'blender'

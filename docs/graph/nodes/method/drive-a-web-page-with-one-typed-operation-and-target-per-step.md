@@ -4,7 +4,9 @@ Method · `method:drive-a-web-page-with-one-typed-operation-and-target-per-step`
 
 Fast browser agent loop: index the page's interactive elements, ask the model for one operation with operation-specific target fields in a single typed request, execute it, repeat; no site-specific plans.
 
+- Source: https://github.com/browser-use/jev-ultrafast/blob/86e0096bf086cc327dccfc365e6cf06af38ac7e6/AGENTS.md
 - Also called: browser agent loop, indexed elements, jev ultrafast, typed action
+- 'jev ultrafast' also names, in rank order: `repo:browser-use/jev-ultrafast`
 
 ## When to use
 
@@ -40,4 +42,4 @@ browser-use/jev-ultrafast AGENTS.md
 
 ## Links
 
-- part of [jev-ultrafast](../repo/browser-use--jev-ultrafast.md) (`repo:browser-use/jev-ultrafast`)
+- part of [jev-ultrafast](../repo/browser-use--jev-ultrafast.md) (`repo:browser-use/jev-ultrafast`): method:drive-a-web-page-with-one-typed-operation-and-target-per-step provenance names 'browser use jev ultrafast'

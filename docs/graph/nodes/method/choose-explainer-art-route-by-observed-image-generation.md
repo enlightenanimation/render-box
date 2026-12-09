@@ -4,7 +4,9 @@ Method · `method:choose-explainer-art-route-by-observed-image-generation`
 
 Before a pixel-art explainer, check whether an image generator is actually callable; with one, make 4x4 action sheets and separate expression sheets from a reference; without one, build flat-faced code-drawn characters; both get scene and narration.
 
+- Source: https://github.com/hruiccc/ruic-pixel-explainer/blob/16b539a12a3e863d8f731463a21822a7e99b0613/SKILL.md
 - Also called: code-drawn characters, image-gen capability check, pixel explainer
+- 'pixel explainer' also names, in rank order: `repo:hruiccc/ruic-pixel-explainer`, `project:8bitscience-style-pixel-explainer-skill`
 
 ## When to use
 
@@ -40,6 +42,6 @@ hruiccc/ruic-pixel-explainer SKILL.md
 
 ## Links
 
-- part of [RuiC-pixel-explainer](../repo/hruiccc--ruic-pixel-explainer.md) (`repo:hruiccc/ruic-pixel-explainer`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [RuiC-pixel-explainer](../repo/hruiccc--ruic-pixel-explainer.md) (`repo:hruiccc/ruic-pixel-explainer`): method:choose-explainer-art-route-by-observed-image-generation provenance names 'hruiccc ruic pixel explainer'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in hruiccc/ruic-pixel-explainer at 16b539a12a3e: SKILL.md names 'ffmpeg'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): method:choose-explainer-art-route-by-observed-image-generation method names 'mp4'

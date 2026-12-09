@@ -6,6 +6,7 @@ Treat mobile as a primary control and performance surface: reachable movement an
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-mobile-threejs-games/SKILL.md
 - Also called: mobile web game, safe area, touch controls
+- 'safe area' also names, in rank order: `method:fit-a-game-viewport-by-contain-letterbox-or-responsive-content-rect`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-mobile-threejs-games provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): method:build-mobile-threejs-games trigger names 'three'

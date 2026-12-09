@@ -4,6 +4,7 @@ Method · `method:shadow-run-a-new-vlm-judge-before-promoting-it`
 
 Introduce a new vision-language quality judge by logging its verdicts beside the current judge, evaluating against labelled past decisions, and promoting only where it measurably wins.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/incomplete/859-nvidia-09-cosmos-reason-forge-judge.md
 - Also called: judge promotion by eval, shadow mode judge, vlm gate rollout
 
 ## When to use
@@ -40,7 +41,7 @@ nirholas/three.ws@3c76d24 prompts/incomplete/859-nvidia-09-cosmos-reason-forge-j
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:shadow-run-a-new-vlm-judge-before-promoting-it provenance names 'nirholas three ws'
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:rebuild-a-problem-figure-as-geogebra-commands-without-assumed-
 
 From a math problem text and its figure, classify every point as given-coordinate, text-defined derived, or free (estimated from the picture against anchor points), then emit an ordered GeoGebra command list.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/vision_solver/prompts/geogebra.md
 - Also called: anti-assumption rule, figure to geogebra, geogebra reconstruction, geometry diagram rebuild
 
 ## When to use
@@ -40,5 +41,5 @@ HKUDS/DeepTutor@2f3eada2 deeptutor/agents/vision_solver/prompts/geogebra.md; tes
 
 ## Links
 
-- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`)
-- requires [GeoGebra](../tool/geogebra.md) (`tool:geogebra`)
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): method:rebuild-a-problem-figure-as-geogebra-commands-without-assumed-relations provenance names 'hkuds deeptutor'
+- uses [GeoGebra](../tool/geogebra.md) (`tool:geogebra`): method:rebuild-a-problem-figure-as-geogebra-commands-without-assumed-relations summary names 'geogebra'

@@ -4,7 +4,9 @@ Method · `method:check-the-blast-radius-before-shipping`
 
 Before finishing a shared change, list every user of it, name what could go wrong for each, state the one fact that makes it safe and check that fact directly.
 
+- Source: https://github.com/fei2411/deepseek-bot/blob/75ad7f7bd45573c1ed2c9b58dcd41f790c9eb104/ds-bot/src/host/skills/catalog/blast-radius/SKILL.md
 - Also called: blast radius
+- 'blast radius' also names, in rank order: `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenced-outcome`, `method:preview-a-risky-shell-command-in-a-pre-tool-hook`
 
 ## When to use
 
@@ -40,8 +42,4 @@ fei2411/deepseek-bot ds-bot/src/host/skills/catalog/blast-radius/SKILL.md
 
 ## Links
 
-- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`)
-
-## Linked from
-
-- [Trace a reported bug to its shared helper before fixing](trace-a-reported-bug-to-its-shared-helper-before-fixing.md) (`method:trace-a-reported-bug-to-its-shared-helper-before-fixing`) alternative to this
+- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`): method:check-the-blast-radius-before-shipping provenance names 'fei2411 deepseek bot'

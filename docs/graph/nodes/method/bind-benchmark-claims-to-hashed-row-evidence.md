@@ -4,7 +4,7 @@ Method · `method:bind-benchmark-claims-to-hashed-row-evidence`
 
 Benchmark outputs are create-only; a headline number changes only with committed row-level evidence, a regenerated raw report, an updated SHA256SUMS and updated method text; exact model and source revisions are preserved.
 
-- Source: https://github.com/TheoLeeCJ/SemIf-OpenJev
+- Source: https://github.com/TheoLeeCJ/SemIf-OpenJev/blob/23cf1f39fc9534fe81437200959b6dfc7106e45a/AGENTS.md
 - Also called: checksummed results, evidence bound claims, reproducible benchmark
 
 ## When to use
@@ -41,7 +41,7 @@ https://github.com/TheoLeeCJ/SemIf-OpenJev (AGENTS.md)
 
 ## Links
 
-- part of [openjev](../repo/theoleecj--openjev.md) (`repo:theoleecj/openjev`)
+- part of [openjev](../repo/theoleecj--openjev.md) (`repo:theoleecj/openjev`): method:bind-benchmark-claims-to-hashed-row-evidence provenance names 'openjev'
 
 ## Linked from
 

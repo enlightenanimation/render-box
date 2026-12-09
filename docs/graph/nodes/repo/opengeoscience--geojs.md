@@ -11,5 +11,5 @@ JavaScript library for GIS and scientific visualization: GeoJSON, WMS, heatmaps,
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [GeoJSON](../format/geojson.md) (`format:geojson`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [GeoJSON](../format/geojson.md) (`format:geojson`): repo:opengeoscience/geojs summary names 'geojson'

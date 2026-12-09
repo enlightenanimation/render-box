@@ -11,4 +11,4 @@ Naver's dense matching and 3D reconstruction from image pairs, grounded in DUSt3
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [CC-BY-NC-SA-4.0](../licence/cc-by-nc-sa-4.0.md) (`licence:cc-by-nc-sa-4.0`): licence field: CC-BY-NC-SA-4.0

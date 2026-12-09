@@ -11,5 +11,4 @@ Unit data visualisation where each row is a mark, with animated transitions betw
 
 ## Links
 
-- alternative to [d3](../tool/d3.md) (`tool:d3`): animated unit charts
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

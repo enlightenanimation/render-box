@@ -4,8 +4,9 @@ Method · `method:split-an-agent-system-prompt-into-a-cached-stable-prefix-and-d
 
 Render the system prompt from a fixed section manifest; stable policy sections sit above a cache-boundary marker, session facts below, runtime facts last, each with a byte budget.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
 - Also called: cache boundary, deferred tools, prompt caching, system prompt manifest
+- 'prompt caching' also names, in rank order: `method:append-system-prompt-changes-in-history-to-keep-the-cached-prefix`, `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`
 
 ## When to use
 
@@ -41,7 +42,7 @@ repo:openclaw/openclaw src/agents/system-prompt-manifest.ts, src/agents/system-p
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:split-an-agent-system-prompt-into-a-cached-stable-prefix-and-dynamic-tail provenance names 'openclaw openclaw'
 
 ## Linked from
 

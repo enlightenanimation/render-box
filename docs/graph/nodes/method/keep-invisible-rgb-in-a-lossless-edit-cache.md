@@ -4,6 +4,8 @@ Method · `method:keep-invisible-rgb-in-a-lossless-edit-cache`
 
 A lossless RGBA cache may hold useful color under a zero-alpha region even when current composites look identical.
 
+- Source: docs/methods-pipeline-packaging.md#keep-invisible-rgb-in-a-lossless-edit-cache
+
 ## Decide
 
 Decide whether the cache stores editable straight samples or a flattened visual witness. For editable samples assert all RGBA bytes, including zero-alpha pixels.

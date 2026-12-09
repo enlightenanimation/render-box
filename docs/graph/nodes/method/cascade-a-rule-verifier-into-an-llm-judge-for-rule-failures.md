@@ -4,6 +4,7 @@ Method · `method:cascade-a-rule-verifier-into-an-llm-judge-for-rule-failures`
 
 Score every sample with a cheap deterministic check first and send only the rule-rejected samples to an LLM judge, so the judge rescues form mismatches at a cost proportional to rule failures.
 
+- Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/docs/en/evaluation/cascade_evaluator.md
 - Also called: CascadeEvaluator, rule then LLM judge, two-stage grading
 
 ## When to use
@@ -40,9 +41,9 @@ open-compass/opencompass docs/en/evaluation/cascade_evaluator.md; configs/datase
 
 ## Links
 
-- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`)
-- uses [Grade a free-form answer against a reference with an A/B LLM judge](grade-a-free-form-answer-against-a-reference-with-an-ab-llm-judge.md) (`method:grade-a-free-form-answer-against-a-reference-with-an-ab-llm-judge`)
-- uses [math-verify symbolic answer check](../verifier/math-verify-symbolic-answer-equivalence.md) (`verifier:math-verify-symbolic-answer-equivalence`)
+- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`): method:cascade-a-rule-verifier-into-an-llm-judge-for-rule-failures provenance names 'open compass opencompass'
+- uses [Grade a free-form answer against a reference with an A/B LLM judge](grade-a-free-form-answer-against-a-reference-with-an-ab-llm-judge.md) (`method:grade-a-free-form-answer-against-a-reference-with-an-ab-llm-judge`): read in open-compass/opencompass at 1c373835e256: docs/en/evaluation/cascade_evaluator.md names 'grader template'
+- uses [math-verify symbolic answer check](../verifier/math-verify-symbolic-answer-equivalence.md) (`verifier:math-verify-symbolic-answer-equivalence`): read in open-compass/opencompass at 1c373835e256: docs/en/evaluation/cascade_evaluator.md names 'mathverifyevaluator'
 
 ## Linked from
 

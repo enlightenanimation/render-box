@@ -11,7 +11,7 @@ Ancient Greek world in Three.js built entirely from code by Claude Code (about 5
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,8 +4,9 @@ Method · `method:write-a-scene-as-registered-shape-functions-over-one-primitive
 
 A model writes a scene as a small library of named, parameterised Python functions that compose primitives with transforms and loops; one primitive call is bound to a backend (Mitsuba, Minecraft, neural, Three.js), so the same program renders in several engines.
 
-- Source: https://github.com/zzyunzhi/scene-language
+- Source: https://github.com/zzyunzhi/scene-language/blob/0942b1a72ac340583d5dfa692061a56c82bf1c86/README.md
 - Also called: engine agnostic scene program, library_call register, scene language, shape program dsl
+- 'scene language' also names, in rank order: `repo:zzyunzhi/scene-language`
 
 ## When to use
 
@@ -41,7 +42,7 @@ zzyunzhi/scene-language scripts/prompts (engine_utils.py, dsl_utils.py, oracle_*
 
 ## Links
 
-- part of [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`)
+- part of [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`): method:write-a-scene-as-registered-shape-functions-over-one-primitive-call provenance names 'zzyunzhi scene language'
 
 ## Linked from
 

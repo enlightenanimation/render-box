@@ -4,7 +4,7 @@ Method · `method:browse-an-app-http-api-one-directory-level-at-a-time`
 
 An agent controls a running app through a self-describing HTTP API: fetch a compact operation directory, follow child paths one level at a time, and append route paths to the discovered base keeping proxy prefixes.
 
-- Source: https://github.com/jaysmito101/terraforge3d
+- Source: https://github.com/jaysmito101/terraforge3d/blob/ac3b66085021848eb375bec39adda40cb04b4f28/Binaries/Data/Api/SKILL.md
 - Also called: agent api skill, operation directory, progressive api discovery
 
 ## When to use
@@ -41,4 +41,4 @@ jaysmito101/terraforge3d Binaries/Data/Api/SKILL.md
 
 ## Links
 
-- part of [TerraForge3D](../repo/jaysmito101--terraforge3d.md) (`repo:jaysmito101/terraforge3d`)
+- part of [TerraForge3D](../repo/jaysmito101--terraforge3d.md) (`repo:jaysmito101/terraforge3d`): method:browse-an-app-http-api-one-directory-level-at-a-time provenance names 'jaysmito101 terraforge3d'

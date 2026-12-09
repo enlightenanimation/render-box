@@ -6,6 +6,7 @@ A language model reads the story and returns word-index spans with a direction (
 
 - Source: https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb/core/brain_requests/prompts.py
 - Also called: 2d puppet automation, head eye direction prompt, synctoon
+- 'synctoon' also names, in rank order: `repo:automate-animation/synctoon`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e6
 
 ## Links
 
-- part of [synctoon](../repo/automate-animation--synctoon.md) (`repo:automate-animation/synctoon`)
-- uses [puppet.render](../op/puppet.render.md) (`op:puppet.render`)
+- part of [synctoon](../repo/automate-animation--synctoon.md) (`repo:automate-animation/synctoon`): method:drive-2d-puppet-head-and-eye-direction-from-word-span-json provenance names 'automate animation synctoon'

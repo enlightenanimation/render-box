@@ -10,5 +10,5 @@ Builds walkable 3D cities from open data (buildings, terrain, roads, water, tree
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:perezjoan/opengeoworld summary names 'glb'

@@ -2,12 +2,20 @@
 
 Tool or engine · `tool:meshoptimizer`
 
+Library that simplifies and compresses meshes and reorders them for faster GPU rendering.
+
+- Source: npm:meshoptimizer@1.2.0
 - Pinned at: 1.2.0
 - Licence: MIT
 - Status: in the open image
+- 'meshoptimizer' also names, in rank order: `repo:zeux/meshoptimizer`
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 
-- [Verify each 3D export opens in its target tool](../method/verify-each-3d-export-opens-in-its-target-tool.md) (`method:verify-each-3d-export-opens-in-its-target-tool`) requires this
-- [webgpu-virtual-mesh](../repo/ericflo--webgpu-virtual-mesh.md) (`repo:ericflo/webgpu-virtual-mesh`) alternative to this
+- [Generate a depth-only index from the attributes that affect depth](../method/generate-a-depth-only-index-from-the-attributes-that-affect-depth.md) (`method:generate-a-depth-only-index-from-the-attributes-that-affect-depth`) uses this
 - [meshoptimizer](../repo/zeux--meshoptimizer.md) (`repo:zeux/meshoptimizer`) implements this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

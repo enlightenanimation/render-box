@@ -4,8 +4,9 @@ Method · `method:keep-a-harness-system-prompt-minimal-and-route-work-to-skills`
 
 The agent's system prompt only says where it is, how to be with the person and that skills say how each kind of work is done; every domain rule lives in a skill read on demand, and a test caps the prompt's word count.
 
-- Source: https://github.com/openfilm/openfilm
+- Source: https://github.com/openfilm/openfilm/blob/c856eb855f1bf31e8184e32a2bbcd857985f645a/CONTRIBUTING.md
 - Also called: agent harness prompt, skill routing, system prompt
+- 'skill routing' also names, in rank order: `method:route-each-specialist-result-through-one-skill-and-one-output-schema`
 
 ## When to use
 
@@ -41,4 +42,4 @@ openfilm/openfilm packages/openfilm/SYSTEM_PROMPT.md, src/system-prompt.mjs, src
 
 ## Links
 
-- part of [OpenFilm](../repo/openfilm--openfilm.md) (`repo:openfilm/openfilm`)
+- part of [OpenFilm](../repo/openfilm--openfilm.md) (`repo:openfilm/openfilm`): method:keep-a-harness-system-prompt-minimal-and-route-work-to-skills provenance names 'openfilm openfilm'

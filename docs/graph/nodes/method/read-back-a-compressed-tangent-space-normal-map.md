@@ -4,6 +4,8 @@ Method · `method:read-back-a-compressed-tangent-space-normal-map`
 
 Use this when a material hand-off stores two normal components and the direction of its relief must survive decoding.
 
+- Source: docs/methods-lighting-shading.md#read-back-a-compressed-tangent-space-normal-map
+
 ## Decide
 
 Record the tangent basis convention, channel order and sample type before conversion. Keep the uncompressed linear vector field as the editable reference. For BC5_UNORM, decode the stored channels as signed X and Y using `2v - 1`, then reconstruct Z as `sqrt(max(0, 1 - X² - Y²))`. Count samples where quantization pushes X² + Y² above one and normalize the reconstructed vectors. Use the convention of the receiving renderer when deciding whether to invert Y.

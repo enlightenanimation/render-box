@@ -11,4 +11,4 @@ Deluxe Paint-style web pixel editor with layers, dithering and colour cycling, r
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

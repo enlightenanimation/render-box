@@ -6,6 +6,7 @@ Map the player journey and device variants into a matrix, prefer deterministic f
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/test-playable-web-games/SKILL.md
 - Also called: game QA, playthrough testing, test matrix
+- 'game qa' also names, in rank order: `verifier:browser-game-invariants-visual-and-fps-suite`
 
 ## When to use
 
@@ -41,8 +42,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [interactive.play](../op/interactive.play.md) (`op:interactive.play`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:test-playable-web-games provenance names 'mengto skills'
 
 ## Linked from
 

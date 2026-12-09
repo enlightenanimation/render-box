@@ -4,8 +4,9 @@ Method · `method:edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules`
 
 Conversational editing: cut candidates come from speech boundaries in a phrase-level transcript, visuals are inspected only at decision points, the plan is confirmed before cutting, and a few correctness rules are never broken.
 
-- Source: https://github.com/browser-use/video-use
+- Source: https://github.com/browser-use/video-use/blob/43cfc566833548093455c9d4a46bd69913b7e552/SKILL.md
 - Also called: ai video editor, ffmpeg cut rules, transcript editing
+- 'ai video editor' also names, in rank order: `repo:pireel/pireel`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/browser-use/video-use (SKILL.md)
 
 ## Links
 
-- part of [video-use](../repo/browser-use--video-use.md) (`repo:browser-use/video-use`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [video-use](../repo/browser-use--video-use.md) (`repo:browser-use/video-use`): method:edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules provenance names 'browser use video use'

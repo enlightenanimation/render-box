@@ -4,7 +4,7 @@ Method · `method:fix-a-security-finding-and-verify-the-fix-independently`
 
 Only on explicit request, patch a validated vulnerability, then verify in a separate step that the patch removes the source-to-sink path, and assess the patch's runtime impact, regression risk and merge eligibility.
 
-- Source: https://github.com/openai/codex-security/blob/main/plugins/codex-security/skills/fix-finding/SKILL.md
+- Source: https://github.com/openai/codex-security/blob/7030cf5dd65294c03cc1d7c91dba1e5d52101205/plugins/codex-security/skills/fix-finding/SKILL.md
 - Also called: patch risk, security fix, verify fix
 
 ## When to use
@@ -41,4 +41,4 @@ openai/codex-security plugins/codex-security/skills/fix-finding, verify-fix, ass
 
 ## Links
 
-- part of [Codex Security](../repo/openai--codex-security.md) (`repo:openai/codex-security`)
+- part of [Codex Security](../repo/openai--codex-security.md) (`repo:openai/codex-security`): method:fix-a-security-finding-and-verify-the-fix-independently provenance names 'openai codex security'

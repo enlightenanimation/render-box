@@ -11,6 +11,6 @@ ComfyUI nodes running TencentARC Pixal3D locally to make a textured GLB from an 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Pixal3D](../model/tencentarc--pixal3d.md) (`model:tencentarc/pixal3d`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Pixal3D](../model/tencentarc--pixal3d.md) (`model:tencentarc/pixal3d`): repo:saganaki22/pixal3d-comfyui summary names 'tencentarc pixal3d'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:saganaki22/pixal3d-comfyui summary names 'comfyui nodes'

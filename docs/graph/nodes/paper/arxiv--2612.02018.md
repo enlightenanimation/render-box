@@ -9,9 +9,5 @@ Benchmark and workflow where a coding agent builds editable 3D previs in Blender
 
 ## Links
 
-- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-
-## Linked from
-
-- [Write a clay-bound V2V prompt per video model](../method/clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) cites this
+- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`): repo:previsworld/previsworld summary names 'agentic previs'
+- uses [blender](../tool/blender.md) (`tool:blender`): paper:arxiv:2612.02018 summary names 'blender'

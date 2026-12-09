@@ -11,7 +11,7 @@ GPU-based origami simulator folding crease patterns in real time in the browser.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

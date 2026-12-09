@@ -6,6 +6,7 @@ Before writing anything from a PRD or issue, classify each piece as a debate, a 
 
 - Source: https://github.com/zhanghandong/agent-spec/blob/2483398da89bd392186849bb865aae969667ac0a/skills/agent-spec-intent-compiler/SKILL.md
 - Also called: ADR, PRD to spec, intent compiler, requirements intake
+- 'adr' also names, in rank order: `method:randomize-a-sim-task-with-event-modes-and-success-driven-adr`
 
 ## When to use
 
@@ -41,4 +42,4 @@ zhanghandong/agent-spec skills/agent-spec-intent-compiler/SKILL.md
 
 ## Links
 
-- part of [agent-spec](../repo/zhanghandong--agent-spec.md) (`repo:zhanghandong/agent-spec`)
+- part of [agent-spec](../repo/zhanghandong--agent-spec.md) (`repo:zhanghandong/agent-spec`): method:route-requirement-prose-into-proposal-decision-requirement-or-task-contract provenance names 'zhanghandong agent spec'

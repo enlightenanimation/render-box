@@ -4,8 +4,9 @@ Method · `method:resize-an-image-by-content-aware-seam-carving`
 
 Shrink or enlarge an image along one axis by repeatedly removing or duplicating the lowest-energy connected pixel seam, so important content keeps its proportions.
 
-- Source: https://github.com/esimov/caire
+- Source: https://github.com/esimov/caire/blob/03d85de0f44000e5ad9bfc8f6a1695117d91c5a5/README.md
 - Also called: caire, content-aware resize, liquid rescale, seam carving
+- 'caire' also names, in rank order: `repo:esimov/caire`
 
 ## When to use
 
@@ -41,5 +42,5 @@ esimov/caire README @ pinned commit
 
 ## Links
 
-- part of [caire](../repo/esimov--caire.md) (`repo:esimov/caire`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [caire](../repo/esimov--caire.md) (`repo:esimov/caire`): method:resize-an-image-by-content-aware-seam-carving provenance names 'esimov caire'
+- uses [PNG](../format/png.md) (`format:png`): read in esimov/caire at 03d85de0f440: README.md names 'png'

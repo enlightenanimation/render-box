@@ -9,4 +9,4 @@ LoRA on Qwen-Image that generates the next storyboard frame from an image plus a
 
 ## Links
 
-- requires [Qwen-Image](qwen--qwen-image.md) (`model:qwen/qwen-image`)
+- uses [Qwen-Image](qwen--qwen-image.md) (`model:qwen/qwen-image`): model:akhaliq/qwen-image-2.1-next-scene-lora summary names 'qwen image'

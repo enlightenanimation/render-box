@@ -11,8 +11,4 @@ MLX conversion of IndexTTS-2 for Apple Silicon: expressive zero-shot TTS with em
 ## Links
 
 - alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): local emotion-controlled TTS engine
-- part of [IndexTTS](../repo/index-tts--index-tts.md) (`repo:index-tts/index-tts`)
-
-## Linked from
-
-- [mlx-indextts](../repo/solar2ain--mlx-indextts.md) (`repo:solar2ain/mlx-indextts`) uses this
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

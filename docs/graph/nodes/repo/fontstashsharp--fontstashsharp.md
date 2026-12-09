@@ -11,4 +11,4 @@ Runtime TTF and BMFont text rendering with strokes and blur for C# engines.
 
 ## Links
 
-- requires [Zlib](../licence/zlib.md) (`licence:zlib`)
+- requires [Zlib](../licence/zlib.md) (`licence:zlib`): licence field: Zlib

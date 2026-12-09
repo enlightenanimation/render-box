@@ -11,4 +11,4 @@ Repo named in a Blender-agent list; read pending.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -11,7 +11,7 @@ Predicts skeletons and skinning weights for arbitrary 3D meshes (humans, animals
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

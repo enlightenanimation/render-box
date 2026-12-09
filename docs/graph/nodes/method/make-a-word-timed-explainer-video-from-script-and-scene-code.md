@@ -4,8 +4,9 @@ Method · `method:make-a-word-timed-explainer-video-from-script-and-scene-code`
 
 Write narration in script.md and drawings in scenes.js; a local voice (or paid voice or own recording) reads the script, Whisper times every word, each drawing appears on a named word, headless Chrome draws frames and ffmpeg muxes with music.
 
-- Source: https://github.com/vincentsch/explainroo/blob/main/skills/explainroo/SKILL.md
+- Source: https://github.com/vincentsch/explainroo/blob/5dbd3af80c278d3646afd0da0a4e524032cf52d8/skills/explainroo/SKILL.md
 - Also called: explainroo, voiceover explainer, word timed animation
+- 'explainroo' also names, in rank order: `repo:vincentsch/explainroo`
 
 ## When to use
 
@@ -42,6 +43,6 @@ vincentsch/explainroo skills/explainroo/SKILL.md, AGENTS.md, docs/*.md
 ## Links
 
 - alternative to [Make a one-minute HTML explainer video clocked by the voice](html-explainer-video.md) (`method:html-explainer-video`): local Kokoro voice with Whisper word timing cues drawings to spoken words
-- part of [explainroo](../repo/vincentsch--explainroo.md) (`repo:vincentsch/explainroo`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [explainroo](../repo/vincentsch--explainroo.md) (`repo:vincentsch/explainroo`): method:make-a-word-timed-explainer-video-from-script-and-scene-code provenance names 'vincentsch explainroo'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:make-a-word-timed-explainer-video-from-script-and-scene-code method names 'mp4'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:make-a-word-timed-explainer-video-from-script-and-scene-code summary names 'ffmpeg'

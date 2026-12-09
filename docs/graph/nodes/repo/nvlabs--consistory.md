@@ -11,4 +11,4 @@ Training-free method keeping a subject consistent across a series of generated i
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

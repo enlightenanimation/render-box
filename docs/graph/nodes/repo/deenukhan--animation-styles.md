@@ -8,10 +8,11 @@ Claude Code skill retelling a story as 5-second silent MP4 clips in 39 code-draw
 - Pinned at: 7f7afbd4c5a216135e51be354cb245dcfabedb3a
 - Licence: MIT
 - Also called: animation styles skill
+- 'animation styles' also names, in rank order: `method:compare-animation-styles-on-one-fixed-story`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

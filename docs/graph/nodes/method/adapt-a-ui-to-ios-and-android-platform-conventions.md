@@ -4,7 +4,7 @@ Method · `method:adapt-a-ui-to-ios-and-android-platform-conventions`
 
 Port or check a design across devices and native platforms: Human Interface Guidelines and Material 3 govern structure, navigation and interaction while brand expresses through platform theming; verify on simulators per device class.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/CLAUDE.md
 - Also called: human interface guidelines, material 3, native ui
 
 ## When to use
@@ -41,4 +41,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/adapt.md, adapt.native.md
 
 ## Links
 
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:adapt-a-ui-to-ios-and-android-platform-conventions provenance names 'pbakaus impeccable'

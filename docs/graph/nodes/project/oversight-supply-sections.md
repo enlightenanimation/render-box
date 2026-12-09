@@ -9,4 +9,4 @@ Library of 70+ web page sections packaged as a Claude skill for page composition
 
 ## Links
 
-- uses [render-box-pages](../skill/render-box-pages.md) (`skill:render-box-pages`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

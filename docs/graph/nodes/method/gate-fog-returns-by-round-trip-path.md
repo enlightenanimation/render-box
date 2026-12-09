@@ -4,6 +4,8 @@ Method · `method:gate-fog-returns-by-round-trip-path`
 
 A pulse measured back at its source has traveled to the scattering point and back.
 
+- Source: docs/methods-compositing-vfx.md#gate-fog-returns-by-round-trip-path
+
 ## Decide
 
 Keep scene depth as one-way ray distance. For a colocated emitter and sensor, use twice that distance when comparing a return to a gate expressed in path-length units. Gate the target return and fog contributions with the same convention.

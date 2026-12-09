@@ -4,6 +4,7 @@ Method · `method:ship-one-deterministic-rule-kernel-for-browser-play-and-headle
 
 Run the same deterministic rules module in the browser game and in a headless environment with seat observations, legal masks, seeded tasks, splits and a verify function, so agents can train and be scored on the shipped game.
 
+- Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/agent-api/docs/RL_STANDARD.md
 - Also called: browser game kernel, game rl environment, headless game, legal action mask, seeded tasks
 
 ## When to use
@@ -40,8 +41,7 @@ HKUDS/Game-Anything harness/skills/ga-environment/SKILL.md, ga-build/SKILL.md, g
 
 ## Links
 
-- alternative to [Split a web game into pure rules, a page loop and a check hook](web-game-scaffold-with-pure-rules-and-state-hook.md) (`method:web-game-scaffold-with-pure-rules-and-state-hook`): adds RL environment fields: observations per seat, counterfactual hiding, disjoint seed splits, verify
-- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`)
+- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`): method:ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl provenance names 'hkuds game anything'
 
 ## Linked from
 

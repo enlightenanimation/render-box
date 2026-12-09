@@ -10,7 +10,7 @@ Claude Code skill packaging a 45-second pop-up papercraft map video workflow: br
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

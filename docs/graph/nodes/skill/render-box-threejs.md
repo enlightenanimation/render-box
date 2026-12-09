@@ -6,8 +6,14 @@ Build a three.js shot for Render Box against the image's pinned three.js r147, w
 
 - Source: skills/render-box-threejs/SKILL.md
 
+## Links
+
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-threejs/SKILL.md:72 names sandbox.run
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-threejs/SKILL.md:85 names web.capture
+- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): skills/render-box-threejs/SKILL.md:74 names web.snapshot
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-threejs/SKILL.md:46 names Blender
+- uses [three](../tool/three.md) (`tool:three`): skills/render-box-threejs/SKILL.md:3 names three.js
+
 ## Linked from
 
-- [Qwen3.5-4B-3D-Coder](../model/ccore--qwen3.5-4b-3d-coder.md) (`model:ccore/qwen3.5-4b-3d-coder`) alternative to this
 - [threejs-skills](../repo/cloudai-x--threejs-skills.md) (`repo:cloudai-x/threejs-skills`) alternative to this
-- [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`) alternative to this

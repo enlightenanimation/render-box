@@ -11,6 +11,6 @@ Imports STEP CAD into Blender at real size keeping exact B-rep bodies with displ
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): repo:cekuhnen/blenderstep summary names 'step'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:cekuhnen/blenderstep summary names 'blender'

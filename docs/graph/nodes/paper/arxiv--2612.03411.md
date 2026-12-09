@@ -9,9 +9,4 @@ Self-improving, physics-typed programmatic modelling of everyday objects into si
 
 ## Links
 
-- uses [USD](../format/usd.md) (`format:usd`)
-
-## Linked from
-
-- [Author a simulation-ready articulated asset as SDK code with one owning agent](../method/author-a-simulation-ready-articulated-asset-as-sdk-code-with-one-owner.md) (`method:author-a-simulation-ready-articulated-asset-as-sdk-code-with-one-owner`) cites this
-- [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`) implements this
+- uses [USD](../format/usd.md) (`format:usd`): paper:arxiv:2612.03411 summary names 'usd'

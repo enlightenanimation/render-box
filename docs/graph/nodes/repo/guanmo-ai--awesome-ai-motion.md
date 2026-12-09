@@ -11,7 +11,7 @@ Searchable gallery of 2,129 AI motion and interactive works (Blender, Three.js, 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

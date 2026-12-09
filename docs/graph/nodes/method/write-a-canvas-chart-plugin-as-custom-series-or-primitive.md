@@ -41,8 +41,7 @@ https://github.com/tradingview/lightweight-charts/blob/a7beaab2bb758e247b3298e98
 
 ## Links
 
-- part of [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`): method:write-a-canvas-chart-plugin-as-custom-series-or-primitive provenance names 'tradingview lightweight charts'
 
 ## Linked from
 

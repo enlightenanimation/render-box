@@ -4,7 +4,9 @@ Method · `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
 
 Choose the lane (idea vs product film), probe the renderer read-only, author deterministic scenes, review style frames and contact sheets, rebuild the weakest beat, then deliver only an ffprobe-measured export.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/art-direction.md
 - Also called: explainer video, motion graphics pipeline, product film, show reel
+- 'explainer video' also names, in rank order: `method:code-drawn-video-where-the-user-picks-only-the-style`, `repo:vincentsch/explainroo`
 
 ## When to use
 
@@ -40,7 +42,5 @@ rlaope/oh-my-hermes skills/omh-show-reel/SKILL.md and .claude/agent-skills/omh-s
 
 ## Links
 
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:author-a-measured-show-reel-from-brief-to-probed-mp4 provenance names 'rlaope oh my hermes'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): method:author-a-measured-show-reel-from-brief-to-probed-mp4 expected_artifact names 'mp4'

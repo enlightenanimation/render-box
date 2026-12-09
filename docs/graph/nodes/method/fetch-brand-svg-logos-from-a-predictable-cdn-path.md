@@ -4,7 +4,7 @@ Method · `method:fetch-brand-svg-logos-from-a-predictable-cdn-path`
 
 Get brand and cloud-service icons as SVG by slug and variant from a fixed CDN URL pattern instead of scraping.
 
-- Source: https://github.com/glincker/thesvg
+- Source: https://github.com/glincker/thesvg/blob/59e5c85467b97ef9073e95244e3b8132c86fab2c/skills/thesvg/SKILL.md
 - Licence: MIT
 - Also called: brand logo SVG, cloud architecture icons, icon CDN
 
@@ -42,5 +42,6 @@ glincker/thesvg skills/thesvg/SKILL.md
 
 ## Links
 
-- part of [thesvg](../repo/glincker--thesvg.md) (`repo:glincker/thesvg`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [thesvg](../repo/glincker--thesvg.md) (`repo:glincker/thesvg`): method:fetch-brand-svg-logos-from-a-predictable-cdn-path provenance names 'glincker thesvg'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [SVG](../format/svg.md) (`format:svg`): method:fetch-brand-svg-logos-from-a-predictable-cdn-path summary names 'svg'

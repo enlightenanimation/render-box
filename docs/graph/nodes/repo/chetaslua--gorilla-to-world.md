@@ -11,6 +11,6 @@ A 30 second film rendered live in the browser from code: one ~1 MB HTML file wit
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [HTML](../format/html.md) (`format:html`): repo:chetaslua/gorilla-to-world summary names 'html'
+- uses [three](../tool/three.md) (`tool:three`): repo:chetaslua/gorilla-to-world summary names 'three'

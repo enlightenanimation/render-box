@@ -12,7 +12,7 @@ Open ZBrush-style sculpting app for very high polygon counts with height-grid de
 ## Links
 
 - alternative to [ZBrush](../tool/zbrush.md) (`tool:zbrush`): open sculptor vs proprietary
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only
 
 ## Linked from
 

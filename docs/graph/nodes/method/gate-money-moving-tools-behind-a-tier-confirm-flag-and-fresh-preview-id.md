@@ -41,4 +41,4 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:gate-money-moving-tools-behind-a-tier-confirm-flag-and-fresh-preview-id provenance names 'nirholas three ws'

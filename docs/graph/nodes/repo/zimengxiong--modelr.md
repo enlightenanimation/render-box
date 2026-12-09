@@ -6,10 +6,9 @@ Mac MLX Swift app generating 3D shape and texture from images locally on Apple S
 
 - Source: https://github.com/zimengxiong/modelr
 - Pinned at: c6a10959d2499477962aed5643fcb172dbf09457
-- Licence: unknown
+- Licence: MIT
 - Also called: local image to 3D
 
 ## Links
 
-- alternative to [TRELLIS](../model/microsoft--trellis.md) (`model:microsoft/trellis`): local Mac runtime of image-to-3D
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

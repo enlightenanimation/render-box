@@ -4,7 +4,7 @@ Method · `method:choose-open-data-sources-per-layer-for-a-voxel-city`
 
 Build a voxel city by picking a source per layer (buildings, land cover, trees, terrain) from what covers the place, translating each into shared classes, and comparing alternative source sets side by side.
 
-- Source: repo:kunifujiwara/voxcity docs/examples/demo_data_sources.ipynb
+- Source: https://github.com/kunifujiwara/voxcity/blob/6a17c8839698a2fe8cc883ae47e174bf9757bcaf/docs/examples/demo_data_sources.ipynb
 - Also called: open geodata city model, voxcity data sources
 
 ## When to use
@@ -41,8 +41,4 @@ repo:kunifujiwara/voxcity docs/examples/demo_data_sources.ipynb
 
 ## Links
 
-- part of [VoxCity](../repo/kunifujiwara--voxcity.md) (`repo:kunifujiwara/voxcity`)
-
-## Linked from
-
-- [Build an isometric pixel city from cadastre, lidar and OSM with checker agents](build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents.md) (`method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents`) uses this
+- part of [VoxCity](../repo/kunifujiwara--voxcity.md) (`repo:kunifujiwara/voxcity`): method:choose-open-data-sources-per-layer-for-a-voxel-city summary names 'voxel city'

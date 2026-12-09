@@ -11,7 +11,7 @@ Codex plugin with an infinite canvas for marking up images to direct edits.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

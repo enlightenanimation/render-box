@@ -4,7 +4,7 @@ Method · `method:simulate-a-hero-path-and-search-anchors-to-fit-the-storyboard`
 
 Generate a swinging or flying hero's motion with a physics simulation (gravity, drag, inextensible rope) and search anchor timings until the path threads the planned street, then drive the hero by a path empty with per-frame offsets.
 
-- Source: https://github.com/mromidev/claude-blender-skills
+- Source: https://github.com/mromidev/claude-blender-skills/blob/567116bf3514ce0e469c2cb5cb04fa974fca217a/README.md
 - Also called: fpv drone path, physics path, web swing simulation
 
 ## When to use
@@ -41,5 +41,5 @@ https://github.com/mromidev/claude-blender-skills (skills/blender-film/SKILL.md)
 
 ## Links
 
-- part of [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`): method:simulate-a-hero-path-and-search-anchors-to-fit-the-storyboard provenance names 'mromidev claude blender skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:simulate-a-hero-path-and-search-anchors-to-fit-the-storyboard provenance names 'blender'

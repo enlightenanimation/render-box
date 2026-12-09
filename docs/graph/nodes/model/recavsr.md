@@ -4,6 +4,7 @@ Model · `model:recavsr`
 
 4x video super-resolution model running block by block so memory stays flat on long clips.
 
+- Source: https://arxiv.org/pdf/2609.37831
 - Also called: ReCaVSR
 
 ## Links
@@ -12,4 +13,4 @@ Model · `model:recavsr`
 
 ## Linked from
 
-- [ComfyUI-ReCaVSR](../repo/pedromarinhodev--comfyui-recavsr.md) (`repo:pedromarinhodev/comfyui-recavsr`) requires this
+- [ComfyUI-ReCaVSR](../repo/pedromarinhodev--comfyui-recavsr.md) (`repo:pedromarinhodev/comfyui-recavsr`) uses this

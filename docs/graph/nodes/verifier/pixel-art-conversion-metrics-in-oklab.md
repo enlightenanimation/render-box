@@ -9,5 +9,5 @@ Auditable metrics for raster-to-pixel-art output against truth sprites: Oklab co
 
 ## Links
 
-- part of [raster_to_pixel (Pixeline)](../repo/vurglepuddle--raster_to_pixel.md) (`repo:vurglepuddle/raster_to_pixel`)
-- verifies [PNG](../format/png.md) (`format:png`)
+- part of [raster_to_pixel (Pixeline)](../repo/vurglepuddle--raster_to_pixel.md) (`repo:vurglepuddle/raster_to_pixel`): verifier:pixel-art-conversion-metrics-in-oklab summary names 'raster to pixel'
+- verifies [PNG](../format/png.md) (`format:png`): read in vurglepuddle/raster_to_pixel at 9822f5dfa0dd: eval/corpus.rs names 'png'

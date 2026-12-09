@@ -9,4 +9,4 @@ NVFP4 quantised MiniMax H3 weights for Blackwell GPUs, used by tela.
 
 ## Links
 
-- part of [tela](../repo/sfumato-ai--tela.md) (`repo:sfumato-ai/tela`)
+- part of [tela](../repo/sfumato-ai--tela.md) (`repo:sfumato-ai/tela`): model:sfumato-ai/minimax-h3-nvfp4 summary names 'tela'

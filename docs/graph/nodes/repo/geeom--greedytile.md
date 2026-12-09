@@ -11,4 +11,4 @@ Extracts 3x3 pixel tiles from an image and grows new patterns by greedy most-con
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -11,4 +11,5 @@ OpenAI image-text embedding model; scorer for image-text match and backbone of D
 
 ## Links
 
-- uses [CLIP score](../verifier/clip-score.md) (`verifier:clip-score`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [CLIP score](../verifier/clip-score.md) (`verifier:clip-score`): verifier:clip-score summary names 'clip'

@@ -41,5 +41,5 @@ https://github.com/sadekxd/cardstock-diorama-myth/blob/d4e46cf801a179cb736f21a45
 
 ## Links
 
-- part of [cardstock-diorama-myth](../repo/sadekxd--cardstock-diorama-myth.md) (`repo:sadekxd/cardstock-diorama-myth`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [cardstock-diorama-myth](../repo/sadekxd--cardstock-diorama-myth.md) (`repo:sadekxd/cardstock-diorama-myth`): method:produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-spec provenance names 'sadekxd cardstock diorama myth'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-spec summary names 'mp4'

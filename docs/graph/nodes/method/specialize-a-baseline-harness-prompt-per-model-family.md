@@ -41,5 +41,4 @@ anomalyco/opencode packages/core/src/plugin/system-prompt/*, packages/core/src/s
 
 ## Links
 
-- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`)
-- uses [Order system prompt layers from stable to volatile for prompt caching](order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching.md) (`method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`)
+- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`): method:specialize-a-baseline-harness-prompt-per-model-family provenance names 'anomalyco opencode'

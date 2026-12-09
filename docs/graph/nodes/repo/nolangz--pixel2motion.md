@@ -11,9 +11,8 @@ Agent skill that rebuilds a PNG logo as SVG, choreographs per-shape motion in SV
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [SVG](../format/svg.md) (`format:svg`)
-- uses [svg.trace](../op/svg.trace.md) (`op:svg.trace`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [SVG](../format/svg.md) (`format:svg`): repo:nolangz/pixel2motion summary names 'svg'
 
 ## Linked from
 

@@ -4,7 +4,7 @@ Method · `method:write-look-prompts-from-structure-renders-of-hero-cameras`
 
 For look pictures of a sketched 3D scene, write one look paragraph from the artist's notes (place, purpose, materials, wear, light) and per-camera shot notes naming forms front to back.
 
-- Source: https://github.com/felixbfx/mulecreate
+- Source: https://github.com/felixbfx/mulecreate/blob/08f350a9997759779aa5483f9fb7f1d400b70c4b/AI_HANDBOOK.md
 - Also called: look development prompt, structure image prompt
 
 ## When to use
@@ -41,4 +41,4 @@ felixbfx/mulecreate sketch_machine/brief_recipes/mule_image/CLAUDE.md and image/
 
 ## Links
 
-- part of [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`)
+- part of [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`): method:write-look-prompts-from-structure-renders-of-hero-cameras provenance names 'felixbfx mulecreate'

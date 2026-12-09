@@ -4,7 +4,7 @@ Method · `method:prompt-one-avatar-part-redraw-with-keep-remove-extend-lists`
 
 Each image-model request for an avatar part names the attached reference, the output file, what to keep, what to erase to transparency and what hidden area to draw in, on the same canvas and style.
 
-- Source: https://github.com/rotejin/keshin2d/tree/main/partsgen/tools/codex
+- Source: https://github.com/rotejin/keshin2d/blob/ff2cfd99816e11b31e4f81f14c95241a310e6765/partsgen/chars/kurage02/prompts/prompt_11.txt
 - Also called: layer inpaint prompt, occluded part completion, part redraw prompt
 
 ## When to use
@@ -41,5 +41,4 @@ rotejin/keshin2d partsgen/tools/codex/prompt_*.txt and partsgen/chars/*/prompts
 
 ## Links
 
-- alternative to [Label image roles in multi-image edit prompts](label-image-roles-in-multi-image-edit-prompts.md) (`method:label-image-roles-in-multi-image-edit-prompts`): one reference and explicit keep/remove/extend lists per layer rather than roles for several images
-- part of [Keshin2D](../repo/rotejin--keshin2d.md) (`repo:rotejin/keshin2d`)
+- part of [Keshin2D](../repo/rotejin--keshin2d.md) (`repo:rotejin/keshin2d`): method:prompt-one-avatar-part-redraw-with-keep-remove-extend-lists provenance names 'rotejin keshin2d'

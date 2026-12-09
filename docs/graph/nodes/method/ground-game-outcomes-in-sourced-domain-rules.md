@@ -4,7 +4,9 @@ Method · `method:ground-game-outcomes-in-sourced-domain-rules`
 
 For a learning or simulation game, source the real rules of the domain, map each to a player decision and its consequence, implement them in one shared simulation and test that simulation against the sourced cases.
 
+- Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/ga-domain/SKILL.md
 - Also called: domain rules game, game anything, knowledge to mechanic, learn by playing, serious game
+- 'game anything' also names, in rank order: `repo:hkuds/game-anything`
 
 ## When to use
 
@@ -40,4 +42,4 @@ HKUDS/Game-Anything harness/skills/ga-domain/SKILL.md, ga-game-design/SKILL.md, 
 
 ## Links
 
-- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`)
+- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`): method:ground-game-outcomes-in-sourced-domain-rules provenance names 'hkuds game anything'

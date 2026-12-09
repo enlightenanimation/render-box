@@ -6,13 +6,16 @@ Source repository · `repo:wrong-nebula/clipen`
 
 - Source: https://github.com/wrong-nebula/clipen
 - Pinned at: 40f87ccff9ef8aff876508a1e21058fee33b195f
-- Licence: unknown
+- Licence: MIT OR Apache-2.0
 - Also called: 2d cad, clipen
+- '2d cad' also names, in rank order: `format:dxf`
+- 'clipen' also names, in rank order: `method:author-exact-vector-art-in-a-headless-nurbs-dsl`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [DXF](../format/dxf.md) (`format:dxf`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: MIT OR Apache-2.0
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT OR Apache-2.0
+- uses [DXF](../format/dxf.md) (`format:dxf`): repo:wrong-nebula/clipen summary names 'dxf'
 
 ## Linked from
 

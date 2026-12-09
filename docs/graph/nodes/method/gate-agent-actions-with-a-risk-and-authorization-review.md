@@ -41,5 +41,5 @@ https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c9
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
-- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:gate-agent-actions-with-a-risk-and-authorization-review provenance names 'gridaco grida'
+- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`): method:gate-agent-actions-with-a-risk-and-authorization-review provenance names 'qwenlm qwen code'

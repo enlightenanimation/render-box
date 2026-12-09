@@ -4,6 +4,7 @@ Method · `method:place-agent-guidance-as-rule-skill-agent-or-mcp`
 
 Before adding agent configuration, decide whether it is always-on guidance, an on-demand skill, a subagent or a tool server, and check for overlap and context cost.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/.claude/agents/config-auditor.md
 - Also called: agent config audit, skill vs rule
 
 ## When to use
@@ -40,8 +41,4 @@ comet-ml/opik @a9184e21 .claude/agents/config-auditor.md
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-
-## Linked from
-
-- [Path-scope agent rules to the files they govern](path-scope-agent-rules-to-the-files-they-govern.md) (`method:path-scope-agent-rules-to-the-files-they-govern`) alternative to this
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:place-agent-guidance-as-rule-skill-agent-or-mcp provenance names 'comet ml opik'

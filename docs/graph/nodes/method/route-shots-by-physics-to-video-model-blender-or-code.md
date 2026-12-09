@@ -4,7 +4,7 @@ Method · `method:route-shots-by-physics-to-video-model-blender-or-code`
 
 Assign organic motion (fire, water, smoke, crowds) to a locked-camera video model, precise rigid or layered objects to Blender, and line art, scales and dials to code; drive image models with grey geometric layout masks.
 
-- Source: https://github.com/win-hao/music-mv (claude-promo/references/03-visual-and-prompts.md)
+- Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/claude-promo/references/03-visual-and-prompts.md
 - Also called: blender vs ai video vs code, layout mask image prompt, three route shot assignment
 
 ## When to use
@@ -41,8 +41,8 @@ https://github.com/win-hao/music-mv (claude-promo/references/03-visual-and-promp
 
 ## Links
 
-- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`): method:route-shots-by-physics-to-video-model-blender-or-code provenance names 'win hao music mv'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:route-shots-by-physics-to-video-model-blender-or-code summary names 'blender'
 
 ## Linked from
 

@@ -11,7 +11,7 @@ Gallery of 43+ self-contained CSS transitions with a timing/easing playground; a
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

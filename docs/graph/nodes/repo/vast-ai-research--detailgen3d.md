@@ -11,7 +11,7 @@ DetailGen3D: flow model refining coarse 3D geometry detail
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

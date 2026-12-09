@@ -4,7 +4,7 @@ Method · `method:rebuild-a-test-suite-around-a-numbered-behavior-spec`
 
 Derive SPEC.md from the implementation as numbered rules with stable ids, then rewrite unit tests so each cites the rule it expresses, making coverage greppable both ways.
 
-- Source: repo:tldraw/tldraw
+- Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/skills/spec-driven-tests/SKILL.md
 - Also called: SPEC.md, rule ids, spec-driven tests
 
 ## When to use
@@ -41,4 +41,4 @@ repo:tldraw/tldraw skills/spec-driven-tests/SKILL.md
 
 ## Links
 
-- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`)
+- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`): method:rebuild-a-test-suite-around-a-numbered-behavior-spec provenance names 'tldraw tldraw'

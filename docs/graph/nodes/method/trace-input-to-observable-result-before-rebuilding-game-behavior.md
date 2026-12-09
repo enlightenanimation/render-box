@@ -4,8 +4,9 @@ Method · `method:trace-input-to-observable-result-before-rebuilding-game-behavi
 
 Scope each claim to object, build, state and output; follow input, computation, state update, write-back and visible result in the target; only then write a reconstruction and compare it against target evidence.
 
-- Source: https://github.com/GF007/game-rebuild-kit/tree/ad55de4b0d4ea682a4cb7c620ab6edb49575dffd/skills/game-analysis
+- Source: https://github.com/GF007/game-rebuild-kit/blob/ad55de4b0d4ea682a4cb7c620ab6edb49575dffd/skills/game-analysis/SKILL.md
 - Also called: game analysis skill, game reverse engineering, reconstruction contract
+- 'game reverse engineering' also names, in rank order: `repo:gf007/game-rebuild-kit`
 
 ## When to use
 
@@ -41,4 +42,4 @@ GF007/game-rebuild-kit skills/game-analysis/SKILL.md @ad55de4
 
 ## Links
 
-- part of [game-rebuild-kit](../repo/gf007--game-rebuild-kit.md) (`repo:gf007/game-rebuild-kit`)
+- part of [game-rebuild-kit](../repo/gf007--game-rebuild-kit.md) (`repo:gf007/game-rebuild-kit`): method:trace-input-to-observable-result-before-rebuilding-game-behavior provenance names 'gf007 game rebuild kit'

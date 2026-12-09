@@ -8,10 +8,11 @@ Claude Code skill building interactive biology figures as HTML where every numbe
 - Pinned at: ae5e5f98050cef7a7fb4cfdee3b4e3cc104e6f8b
 - Licence: MIT
 - Also called: anima
+- 'anima' also names, in rank order: `model:anima`, `repo:atomicptr/anima`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

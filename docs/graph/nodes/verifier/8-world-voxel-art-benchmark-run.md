@@ -9,6 +9,6 @@ Eight fixed three-sentence voxel-world prompts, each built as one self-contained
 
 ## Links
 
-- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`)
-- requires [three](../tool/three.md) (`tool:three`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`): verifier:8-world-voxel-art-benchmark-run locator names 'boxwrench qwen4 35b a3b wrench'
+- requires [three](../tool/three.md) (`tool:three`): verifier:8-world-voxel-art-benchmark-run summary names 'three'
+- verifies [HTML](../format/html.md) (`format:html`): verifier:8-world-voxel-art-benchmark-run summary names 'html'

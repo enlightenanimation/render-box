@@ -11,4 +11,4 @@ Light control from foundation diffusion models with light-weight training.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,11 +4,12 @@ Model · `model:seedream`
 
 ByteDance image model used for plates and keyframes in start/end-frame recipes.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Licence: proprietary
 
 ## Links
 
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): closed or open generator usable as a generation route beside the hosted generators
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

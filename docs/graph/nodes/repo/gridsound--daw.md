@@ -11,5 +11,4 @@ Browser DAW on the WebAudio API.
 
 ## Links
 
-- alternative to [tone](../tool/tone.md) (`tool:tone`): full DAW UI vs Tone.js in the image
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0

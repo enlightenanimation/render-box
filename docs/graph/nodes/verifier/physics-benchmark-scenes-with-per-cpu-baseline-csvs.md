@@ -9,4 +9,4 @@ Fixed physics benchmark scenes (pyramids, joint grids, convex piles, large world
 
 ## Links
 
-- part of [Box3D](../repo/erincatto--box3d.md) (`repo:erincatto/box3d`)
+- part of [Box3D](../repo/erincatto--box3d.md) (`repo:erincatto/box3d`): verifier:physics-benchmark-scenes-with-per-cpu-baseline-csvs locator names 'erincatto box3d'

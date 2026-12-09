@@ -4,7 +4,9 @@ Method · `method:design-with-an-image-model-then-interpret-into-pixels`
 
 Let an image model own the design (concept sheet or storyboard); read it into a written pixel spec and import it panel by panel as a reference layer; never downscale the concept into the pixels.
 
+- Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/concept/SKILL.md
 - Also called: PixelSpec, concept sheet, reference layer, storyboard to sprite
+- 'pixelspec' also names, in rank order: `method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts`
 
 ## When to use
 
@@ -40,8 +42,8 @@ github.com/with-pebbly/aseprite-ai-artist skills/concept
 
 ## Links
 
-- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`)
-- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`)
+- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`): method:design-with-an-image-model-then-interpret-into-pixels provenance names 'with pebbly aseprite ai artist'
+- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`): method:design-with-an-image-model-then-interpret-into-pixels provenance names 'aseprite'
 
 ## Linked from
 

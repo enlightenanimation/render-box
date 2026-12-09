@@ -4,6 +4,7 @@ Method · `method:compose-multi-character-turn-prompts-from-persona-cards`
 
 Build each character's turn prompt from its card (persona, speaking style, relationship, stance), the others on stage and their positions, topic, memories and events, with strict reply rules, and keep the built prompts as golden fixtures.
 
+- Source: https://github.com/livliv-dev/stage/blob/af910bff32bc244a8976ca5f70242cfe3b1a50d7/stage/src/brain.ts
 - Also called: co-host, multi-character dialogue, persona card, vtuber prompt
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/livliv-dev/stage stage/test/prompts
 
 ## Links
 
-- part of [LivLiv Stage](../repo/livliv-dev--stage.md) (`repo:livliv-dev/stage`)
+- part of [LivLiv Stage](../repo/livliv-dev--stage.md) (`repo:livliv-dev/stage`): method:compose-multi-character-turn-prompts-from-persona-cards summary names 'stage'

@@ -11,9 +11,9 @@ MIT agent skill turning an explanation request into an interactive 3D engineerin
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in moh4696/inkworks-skill at 8769b7d41910: CHANGELOG.md names 'three', which op:web.capture runs (tool:three)
+- uses [three](../tool/three.md) (`tool:three`): read in moh4696/inkworks-skill at 8769b7d41910: CHANGELOG.md names 'three'
 
 ## Linked from
 

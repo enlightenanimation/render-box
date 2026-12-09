@@ -6,6 +6,7 @@ Fetch the current guideline document, read the named files, and report each viol
 
 - Source: https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md
 - Also called: ui review, web interface guidelines, writing guidelines review
+- 'ui review' also names, in rank order: `method:critique-a-ui-with-isolated-design-review-and-detector-passes`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0
 
 ## Links
 
-- part of [Vercel agent skills](../repo/vercel-labs--agent-skills.md) (`repo:vercel-labs/agent-skills`)
+- part of [Vercel agent skills](../repo/vercel-labs--agent-skills.md) (`repo:vercel-labs/agent-skills`): method:review-ui-code-against-fetched-interface-guidelines provenance names 'vercel labs agent skills'

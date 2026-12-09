@@ -4,7 +4,7 @@ Method · `method:clean-generated-image-surfaces-with-edge-aware-smoothing`
 
 Remove the speckle and noisy micro-texture of generated illustrations with a structure-aligned edge-aware filter plus line restoration, optionally after a prompt-driven background flatten.
 
-- Source: https://github.com/criel2019/gpt-image-clean
+- Source: https://github.com/criel2019/gpt-image-clean/blob/a6763f4fbc49238d138ef3376ce943f0c4e4f49e/skills/gpt-image-clean/SKILL.md
 - Also called: denoise ai image, edge aware filter, flatten background, image clean
 
 ## When to use
@@ -41,6 +41,5 @@ criel2019/gpt-image-clean skills/gpt-image-clean/SKILL.md and references/prompt-
 
 ## Links
 
-- part of [GPT Image Clean](../repo/criel2019--gpt-image-clean.md) (`repo:criel2019/gpt-image-clean`)
-- requires [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`)
-- verifies [PNG](../format/png.md) (`format:png`)
+- part of [GPT Image Clean](../repo/criel2019--gpt-image-clean.md) (`repo:criel2019/gpt-image-clean`): method:clean-generated-image-surfaces-with-edge-aware-smoothing provenance names 'criel2019 gpt image clean'
+- verifies [PNG](../format/png.md) (`format:png`): method:clean-generated-image-surfaces-with-edge-aware-smoothing inputs names 'png'

@@ -4,6 +4,7 @@ Method · `method:search-player-input-routes-for-the-earliest-reproducible-stagi
 
 Give a search the player's gated actions and the staging checks that matter; it steps the native simulation one tick at a time and saves, per check, the earliest failing route as a replayable run file.
 
+- Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/docs/staging-route-search.md
 - Also called: earliest failure, fuzz player inputs, playtest search, route search, staging search
 
 ## When to use
@@ -40,5 +41,5 @@ siliconjungle/shapeshift-labs-ink-studio docs/staging-route-search.md, examples/
 
 ## Links
 
-- part of [shapeshift-labs-ink-studio](../repo/siliconjungle--shapeshift-labs-ink-studio.md) (`repo:siliconjungle/shapeshift-labs-ink-studio`)
-- uses [Step a declarative headless world with queries, checkpoints and replayable runs](step-a-declarative-headless-world-with-queries-checkpoints-and-replayable-runs.md) (`method:step-a-declarative-headless-world-with-queries-checkpoints-and-replayable-runs`)
+- part of [shapeshift-labs-ink-studio](../repo/siliconjungle--shapeshift-labs-ink-studio.md) (`repo:siliconjungle/shapeshift-labs-ink-studio`): method:search-player-input-routes-for-the-earliest-reproducible-staging-failure provenance names 'siliconjungle shapeshift labs ink studio'
+- uses [Step a declarative headless world with queries, checkpoints and replayable runs](step-a-declarative-headless-world-with-queries-checkpoints-and-replayable-runs.md) (`method:step-a-declarative-headless-world-with-queries-checkpoints-and-replayable-runs`): read in siliconjungle/shapeshift-labs-ink-studio at 3f5b5d879dc3: docs/acoustic-queries.md names 'headless world'

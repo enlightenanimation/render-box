@@ -41,10 +41,8 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
-- uses [video.frames](../op/video.frames.md) (`op:video.frames`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:url-to-motion-design provenance names 'mengto skills'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in mengto/skills at 6f5ed48224e2: agent-skills/media/url-to-motion-design/SKILL.md names 'ffmpeg'
 
 ## Linked from
 

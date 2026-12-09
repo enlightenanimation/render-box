@@ -11,6 +11,6 @@ Epic's Blender add-ons: Send to Unreal and UE-to-Rigify node-based retargeting.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Rigify](../project/rigify.md) (`project:rigify`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Rigify](../project/rigify.md) (`project:rigify`): repo:epicgames/blendertools summary names 'rigify'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:epicgames/blendertools summary names 'blender'

@@ -10,4 +10,5 @@ X article describing a free way to have Claude author Vox-style motion-graphics 
 
 ## Links
 
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): read in austinz21/cinematic-skills at 0e5b3fe57574: skills/still-to-film/SKILL.md names 'hyperframes'

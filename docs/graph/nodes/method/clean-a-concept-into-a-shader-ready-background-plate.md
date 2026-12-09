@@ -4,6 +4,7 @@ Method · `method:clean-a-concept-into-a-shader-ready-background-plate`
 
 Before a water shader runs over generated art, edit the approved concept to remove painted surface effects (caustic nets, glints, ripples, test figures) and restore the seabed, then relight that clean plate for night so day and night stay pixel-registered.
 
+- Source: https://github.com/winkidney/pixel-art-water-vfx-demo/blob/ed07ad1e7790f2e3aa8f3b13c212928d58d64321/docs/assets/stone-basin/README.md
 - Also called: day night registered plates, production plate, remove painted effects
 
 ## When to use
@@ -40,6 +41,5 @@ github.com/winkidney/pixel-art-water-vfx-demo docs/assets/stone-basin/*-plate-pr
 
 ## Links
 
-- part of [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`)
-- uses [Layer pixel-art water effects in separate passes](layer-pixel-art-water-effects-in-separate-passes.md) (`method:layer-pixel-art-water-effects-in-separate-passes`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`): method:clean-a-concept-into-a-shader-ready-background-plate provenance names 'winkidney pixel art water vfx demo'
+- uses [godot](../tool/godot.md) (`tool:godot`): read in winkidney/pixel-art-water-vfx-demo at ed07ad1e7790: docs/assets/README.md names 'godot'

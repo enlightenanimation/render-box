@@ -4,6 +4,7 @@ Method · `method:record-intentional-odd-behaviour-as-decision-files-with-pinnin
 
 Keep one file per design decision that looks like a bug, each with its rationale and the test that pins it, and require reviewers and agents to read them before reporting a defect.
 
+- Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/AGENTS.md
 - Also called: decision records, design decisions, false defect reports, looks like a bug
 
 ## When to use
@@ -40,5 +41,4 @@ https://github.com/kajisho5/ffmpeg-skill/tree/f282621d55f25e8ded02afb369e7b99691
 
 ## Links
 
-- alternative to [Keep one agent rulebook and point other agent files at it](keep-one-agent-rulebook-and-point-other-agent-files-at-it.md) (`method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`): decision files answer "is this a bug" questions; the rulebook covers how to work
-- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`)
+- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`): method:record-intentional-odd-behaviour-as-decision-files-with-pinning-tests provenance names 'kajisho5 ffmpeg skill'

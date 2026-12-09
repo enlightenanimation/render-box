@@ -42,5 +42,6 @@ nexu-io/open-design skills/ecommerce-image-workflow/SKILL.md @cfd8c4f
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- uses [Label image roles in multi-image edit prompts](label-image-roles-in-multi-image-edit-prompts.md) (`method:label-image-roles-in-multi-image-edit-prompts`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:generate-a-product-image-set-with-identity-anchors-and-a-fidelity-lock provenance names 'nexu io open design'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Label image roles in multi-image edit prompts](label-image-roles-in-multi-image-edit-prompts.md) (`method:label-image-roles-in-multi-image-edit-prompts`): read in nexu-io/open-design at cfd8c4fa3a1e: skills/ecommerce-image-workflow/SKILL.md names 'image roles'

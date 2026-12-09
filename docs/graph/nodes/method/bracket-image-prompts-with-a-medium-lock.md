@@ -4,6 +4,7 @@ Method · `method:bracket-image-prompts-with-a-medium-lock`
 
 Open the prompt with the art medium, forbid the drifts it tends toward, and end with a one-line restatement that it must stay in that medium; with reference images, list them in weighted order.
 
+- Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/docs/research/08-camera-prompting.md
 - Also called: medium clause, prompt bracketing, style lock
 
 ## When to use
@@ -40,5 +41,5 @@ eren23/openflipbook docs/research/02-prompting.md
 
 ## Links
 
-- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`)
-- uses [image.edit](../op/image.edit.md) (`op:image.edit`)
+- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`): method:bracket-image-prompts-with-a-medium-lock provenance names 'eren23 openflipbook'
+- uses [image.edit](../op/image.edit.md) (`op:image.edit`): read in eren23/openflipbook at 862a75b51ade: docs/research/01-model-bakeoff.md names 'image edit'

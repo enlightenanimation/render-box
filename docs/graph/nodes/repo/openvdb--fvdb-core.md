@@ -11,5 +11,5 @@ Deep learning framework on sparse VDB grids for large-scale spatial intelligence
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [OpenVDB volume](../format/vdb.md) (`format:vdb`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [OpenVDB volume](../format/vdb.md) (`format:vdb`): repo:openvdb/fvdb-core summary names 'vdb'

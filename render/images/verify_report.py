@@ -3,6 +3,8 @@
 
     python3 verify_report.py <cpu|gpu> <machine type> "<name>|<zone>|<creationTimestamp>" <serial text file>
 
+    python3 verify_report.py --json MARKER <serial text file>   the last whole "MARKER {json}" record, or exit 1
+
 An empty row means no zone had room. The object says the boot seconds (creation to the startup script's first line),
 the boot-to-ready seconds (creation to the pool supervisor's health answer), what the machine said, the checks its kind
 must pass and ``proved``: every check passed. A CPU machine must render on the CPU, carry no GPU part (``VERIFY_LEAN``)
@@ -24,12 +26,28 @@ from typing import Any
 
 #: A console record that begins inside another line: its time, then optionally the host and the message to the line end.
 _MID_LINE_RECORD = re.compile(r"(?<=[^\n])\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+\+00:00(?: \S+ [^\n]*\n)?")
+#: A marker the bake reads; a record carrying one is an answer (the runner's copy of a script line), never noise.
+_ANSWER = re.compile(r"\b(?:VERIFY|CANARY|GPU_WARM)_[A-Z_]+\b")
 _DONE = re.compile(r"VERIFY_DONE kind=\w+ render_s=([0-9.]+) device=\[((?:(?!VERIFY_)[^\]\n])*)\]")
 
 
 def clean(text: str) -> str:
-    """The serial text with every console record that began inside another line taken out."""
-    return _MID_LINE_RECORD.sub("", text)
+    """The serial text with every console record that began inside another line taken out, except a record that carries
+    an answer: that one starts its own line (9 Dec: the console's write of VERIFY_READY failed, and the runner's copy, the
+    only one, followed the ``login:`` prompt on the same line)."""
+    return _MID_LINE_RECORD.sub(lambda m: "\n" + m.group(0) if _ANSWER.search(m.group(0)) else "", text)
+
+
+def last_json(text: str, marker: str) -> Any:
+    """The last ``MARKER {json}`` record in serial text that reads whole, after ``clean``; None when none does. The
+    runner's copy of a line follows the script's own, so a copy a console record cut is passed over, not read as the
+    answer (the cache warm's GPU_WARM_REPORT and the canary's CANARY_RESULT read this way)."""
+    for found in reversed(re.findall(re.escape(marker) + r" (\{.*\})", clean(text))):
+        try:
+            return json.loads(found)
+        except ValueError:
+            continue
+    return None
 
 
 def report(kind: str, machine: str, row: str, text: str) -> dict[str, Any]:
@@ -82,6 +100,13 @@ def report(kind: str, machine: str, row: str, text: str) -> dict[str, Any]:
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["--json"] and len(argv) == 3:
+        # verify_report.py --json MARKER SERIAL: the last whole MARKER record as JSON, or exit 1 with nothing.
+        found = last_json(open(argv[2], errors="replace").read(), argv[1])
+        if found is None:
+            return 1
+        print(json.dumps(found))
+        return 0
     kind, machine, row, serial = argv
     text = open(serial, errors="replace").read() if row else ""
     print(json.dumps(report(kind, machine, row, text)))

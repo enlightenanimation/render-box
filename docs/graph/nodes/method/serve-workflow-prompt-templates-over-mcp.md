@@ -4,8 +4,9 @@ Method · `method:serve-workflow-prompt-templates-over-mcp`
 
 Offer a few user-selectable MCP prompts that name the ordered steps of a supported workflow and leave all detail to the tools' own schemas.
 
-- Source: https://github.com/st-tech/ppf-contact-solver
-- Also called: Blender MCP, MCP prompts, prompt templates
+- Source: https://github.com/st-tech/ppf-contact-solver/blob/810a41b9317b648da608dc812c8fbf0e4848258e/blender_addon/mcp/prompts.py
+- Also called: MCP prompts, prompt templates
+- 'prompt templates' also names, in rank order: `method:assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file`
 
 ## When to use
 
@@ -41,8 +42,8 @@ st-tech/ppf-contact-solver blender_addon/mcp/prompts.py; docs/blender_addon/gall
 
 ## Links
 
-- part of [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`): method:serve-workflow-prompt-templates-over-mcp provenance names 'st tech ppf contact solver'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:serve-workflow-prompt-templates-over-mcp trigger names 'blender'
 
 ## Linked from
 

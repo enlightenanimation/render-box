@@ -6,6 +6,7 @@ Each stage prompt names which input files are untrusted public text, says they a
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/answer.md
 - Also called: prompt injection defence, public issue agents, untrusted input
+- 'untrusted input' also names, in rank order: `method:keep-fetched-content-as-data-not-instructions-in-an-agent`
 
 ## When to use
 
@@ -41,8 +42,4 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
-
-## Linked from
-
-- [Triage pull requests from deterministically collected, untrusted inputs](triage-pull-requests-from-deterministically-collected-untrusted-inputs.md) (`method:triage-pull-requests-from-deterministically-collected-untrusted-inputs`) alternative to this
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:fence-untrusted-public-text-in-agent-stage-prompts provenance names 'roam game org road machiners'

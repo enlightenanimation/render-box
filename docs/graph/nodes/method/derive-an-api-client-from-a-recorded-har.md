@@ -4,6 +4,7 @@ Method · `method:derive-an-api-client-from-a-recorded-har`
 
 Record the network traffic once while using a site, find the real endpoints in the HAR, study their request and response shapes offline, and generate a standalone client or CLI that calls them without a browser.
 
+- Source: https://github.com/jackwener/opencli/blob/5ee6512a74cb67cad88e2e5f41c31dac0e22effa/skills/opencli-adapter-author/SKILL.md
 - Also called: HAR to API, derive client, reverse engineer site api
 
 ## When to use
@@ -40,4 +41,4 @@ vercel-labs/agent-browser skill-data/derive-client/SKILL.md
 
 ## Links
 
-- part of [agent-browser](../repo/vercel-labs--agent-browser.md) (`repo:vercel-labs/agent-browser`)
+- part of [agent-browser](../repo/vercel-labs--agent-browser.md) (`repo:vercel-labs/agent-browser`): method:derive-an-api-client-from-a-recorded-har provenance names 'vercel labs agent browser'

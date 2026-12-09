@@ -11,4 +11,4 @@ Web map of world infrastructure rendered from OpenStreetMap data.
 
 ## Links
 
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause

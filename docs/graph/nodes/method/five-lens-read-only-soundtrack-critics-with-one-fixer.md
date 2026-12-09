@@ -4,7 +4,7 @@ Method · `method:five-lens-read-only-soundtrack-critics-with-one-fixer`
 
 Five critics who measure rather than hear (sync, edges, masking and density, tonal comfort, director arc) return ranked issues with exact operations; one fixer agent alone applies them to the sound design file.
 
-- Source: https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/skills/real-sound/templates/prompts
+- Source: https://github.com/Leonxlnx/earshot/blob/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/skills/real-sound/templates/prompts/fixer.md
 - Also called: audio critics, sound design fix round, soundtrack review agents
 
 ## When to use
@@ -41,5 +41,4 @@ skills/real-sound/templates/prompts/critic_*.md ; fixer.md
 
 ## Links
 
-- alternative to [Fan out bounded reviewers and reconcile structured findings](fan-out-bounded-reviewers-and-reconcile-structured-findings.md) (`method:fan-out-bounded-reviewers-and-reconcile-structured-findings`): fixed audio-specific lenses with a single writer
-- part of [earshot](../repo/leonxlnx--earshot.md) (`repo:leonxlnx/earshot`)
+- part of [earshot](../repo/leonxlnx--earshot.md) (`repo:leonxlnx/earshot`): method:five-lens-read-only-soundtrack-critics-with-one-fixer locator names 'leonxlnx earshot'

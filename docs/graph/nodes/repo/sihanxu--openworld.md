@@ -11,8 +11,8 @@ Browser pixel RPG where a language model proposes rules for unhandled actions; t
 
 ## Links
 
-- implements [Admit model-proposed rules only after sandbox tests](../method/admit-model-proposed-rules-only-after-sandbox-tests.md) (`method:admit-model-proposed-rules-only-after-sandbox-tests`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [Admit model-proposed rules only after sandbox tests](../method/admit-model-proposed-rules-only-after-sandbox-tests.md) (`method:admit-model-proposed-rules-only-after-sandbox-tests`): method:admit-model-proposed-rules-only-after-sandbox-tests provenance names 'sihanxu openworld'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

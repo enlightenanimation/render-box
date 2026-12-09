@@ -10,8 +10,8 @@ ComfyUI workflow: prompt to front/left/back/right views, then Pixal3D Multiview 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Pixal3D](tencentarc--pixal3d.md) (`repo:tencentarc/pixal3d`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Pixal3D](tencentarc--pixal3d.md) (`repo:tencentarc/pixal3d`): repo:pixelartistry/pixelartistry-pixal3d-multiview summary names 'pixal3d'
 
 ## Linked from
 

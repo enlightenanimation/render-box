@@ -10,4 +10,4 @@ Code for Spann3R spatial-memory dense reconstruction; fails on some scenes, harm
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

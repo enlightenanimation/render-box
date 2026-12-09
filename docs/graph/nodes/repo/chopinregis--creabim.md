@@ -8,10 +8,11 @@ Free local BIM modeller where one building model keeps plans, sections and eleva
 - Pinned at: 9552531ff4bb04b9f04c684efe4e5cf2fff271fb
 - Licence: GPL-3.0
 - Also called: architecture model, bim
+- 'bim' also names, in rank order: `format:ifc`, `repo:ifcopenshell/ifcopenshell`
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
 
 ## Linked from
 

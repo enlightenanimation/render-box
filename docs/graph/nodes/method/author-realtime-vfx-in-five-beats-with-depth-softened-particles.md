@@ -4,6 +4,7 @@ Method · `method:author-realtime-vfx-in-five-beats-with-depth-softened-particle
 
 Game VFX recipe: choreograph anticipation-to-dissipation beats, vary 3D silhouettes away from circles, soften particles against a depth texture, use NaN-safe shaders, procedural noise and flowmap atlases, and selective HDR bloom with optical post passes.
 
+- Source: https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/skills/threejs-aaa-vfx-builder/SKILL.md
 - Also called: five beat vfx, soft particles, threejs vfx
 
 ## When to use
@@ -40,5 +41,5 @@ https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c68
 
 ## Links
 
-- part of [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`): method:author-realtime-vfx-in-five-beats-with-depth-softened-particles provenance names 'majidmanzarpour threejs game skills'
+- uses [three](../tool/three.md) (`tool:three`): read in majidmanzarpour/threejs-game-skills at 8cbda8bbfeb9: skills/threejs-aaa-vfx-builder/SKILL.md names 'three'

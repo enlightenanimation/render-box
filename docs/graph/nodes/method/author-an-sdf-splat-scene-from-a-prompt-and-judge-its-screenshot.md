@@ -6,6 +6,7 @@ Write a scene as SDF primitives grouped into rigid parts from a template, let wo
 
 - Source: https://github.com/iamvillain/SyntaxSplat/blob/c940f5f5e1c9eb688c2bb271701eeb68fdf31934/CLAUDE.md
 - Also called: prompt to 3d scene, screenshot judge, sdf to splats, syntaxsplat
+- 'syntaxsplat' also names, in rank order: `repo:iamvillain/syntaxsplat`
 
 ## When to use
 
@@ -41,6 +42,5 @@ https://github.com/iamvillain/SyntaxSplat/blob/c940f5f5e1c9eb688c2bb271701eeb68f
 
 ## Links
 
-- part of [SyntaxSplat](../repo/iamvillain--syntaxsplat.md) (`repo:iamvillain/syntaxsplat`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [SDF-Splats](../project/sdf-splats.md) (`project:sdf-splats`)
+- part of [SyntaxSplat](../repo/iamvillain--syntaxsplat.md) (`repo:iamvillain/syntaxsplat`): method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot provenance names 'iamvillain syntaxsplat'
+- uses [PNG](../format/png.md) (`format:png`): method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot summary names 'png'

@@ -11,4 +11,4 @@ Recast builds navigation meshes from level geometry; Detour pathfinds on them.
 
 ## Links
 
-- requires [Zlib](../licence/zlib.md) (`licence:zlib`)
+- requires [Zlib](../licence/zlib.md) (`licence:zlib`): licence field: Zlib

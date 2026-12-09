@@ -4,6 +4,7 @@ Method · `method:classify-a-failed-ui-test-as-regression-flake-or-drift`
 
 Before changing a failing end-to-end test, gather its trace, error and run history, and classify it as a real regression, a flake, or environment or selector drift, citing evidence.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/.agents/skills/debugging-e2e-tests/SKILL.md
 - Also called: e2e failure triage, flaky test diagnosis
 
 ## When to use
@@ -40,5 +41,5 @@ comet-ml/opik @a9184e21 .agents/skills/debugging-e2e-tests/SKILL.md; investigate
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:classify-a-failed-ui-test-as-regression-flake-or-drift provenance names 'comet ml opik'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): method:classify-a-failed-ui-test-as-regression-flake-or-drift inputs names 'playwright'

@@ -11,4 +11,4 @@ Node-based procedural texture and material authoring tool built on Godot, export
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

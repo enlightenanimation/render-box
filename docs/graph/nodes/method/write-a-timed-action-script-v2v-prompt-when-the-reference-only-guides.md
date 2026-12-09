@@ -4,8 +4,9 @@ Method · `method:write-a-timed-action-script-v2v-prompt-when-the-reference-only
 
 Telegraphic numbered prompt for short-context video models: goal with an explicit beat schedule in seconds, reference roles, invariants, then dense noun-phrase set and prop inventory.
 
-- Source: https://github.com/PrevisWorld/PrevisWorld/tree/af2eab3a96323b21496e72285002ad608291afa0/data/v2v/prompts
+- Source: https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/data/v2v/prompts/previsworld_v2c_L1_032/minimax_h3.txt
 - Also called: camera beat schedule, minimax h3 v2v prompt, seconds-stamped action prompt, shot list prompt, timed beat prompt, timeline prompt
+- 'shot list prompt' also names, in rank order: `method:write-a-cut-sheet-shot-contract-with-a-subject-lock`
 
 ## When to use
 
@@ -42,5 +43,5 @@ https://github.com/PrevisWorld/PrevisWorld/tree/af2eab3a96323b21496e72285002ad60
 ## Links
 
 - alternative to [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`): same authority split in telegraphic form for short-prompt models
-- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`): method:write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides provenance names 'previsworld previsworld'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): method:write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides trigger names 'minimax h3'

@@ -11,4 +11,4 @@ UI/UX design skill for coding agents recommending a direction or showing three d
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

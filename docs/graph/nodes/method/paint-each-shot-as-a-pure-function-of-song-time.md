@@ -41,5 +41,4 @@ JohnHeibel/PDoomVideo ANIMATION_GUIDE.md @fa546a3
 
 ## Links
 
-- part of [PDoomVideo](../repo/johnheibel--pdoomvideo.md) (`repo:johnheibel/pdoomvideo`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
+- part of [PDoomVideo](../repo/johnheibel--pdoomvideo.md) (`repo:johnheibel/pdoomvideo`): method:paint-each-shot-as-a-pure-function-of-song-time provenance names 'johnheibel pdoomvideo'

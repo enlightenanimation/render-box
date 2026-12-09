@@ -4,6 +4,7 @@ Method · `method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`
 
 Keep the rules in one root CLAUDE.md, make AGENTS.md a pointer to it, give each folder a short CLAUDE.md listed in its parent's index, and let a lint guard fail when an index misses a file or names a missing one.
 
+- Source: https://github.com/dmontgomery40/bambu-printer-mcp/blob/8d48dff8466b58dd7db7684f090d8e5e2023f3a5/AGENTS.md
 - Also called: agents md pointer, nested claude md index, single rulebook
 
 ## When to use
@@ -40,9 +41,8 @@ https://github.com/New-Altitude/Oddboro/blob/653d92456fc8970c562beaccd250a87470a
 
 ## Links
 
-- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`)
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): method:keep-one-agent-rulebook-and-point-other-agent-files-at-it provenance names 'new altitude oddboro'
 
 ## Linked from
 
-- [Record intentional odd behaviour as decision files with pinning tests](record-intentional-odd-behaviour-as-decision-files-with-pinning-tests.md) (`method:record-intentional-odd-behaviour-as-decision-files-with-pinning-tests`) alternative to this
 - [Repo lint guards for agent-written text and stack rules](../verifier/repo-lint-guards-for-agent-written-text-and-stack.md) (`verifier:repo-lint-guards-for-agent-written-text-and-stack`) verifies this

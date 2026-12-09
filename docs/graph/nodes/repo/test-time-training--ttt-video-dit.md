@@ -11,4 +11,4 @@ Adds test-time-training layers to a pretrained video DiT to generate one-minute 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

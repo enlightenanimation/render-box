@@ -4,7 +4,7 @@ Method · `method:keep-a-capped-incident-log-that-agents-probe-for-repeats`
 
 A short log of costly incident kinds (what went wrong, what it cost) that design, test and hardening agents read and try to reproduce against each change.
 
-- Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/incident.md
+- Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/harden.md
 - Also called: incident log, lessons learned for agents, postmortem memory, regression probes
 
 ## When to use
@@ -41,8 +41,4 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
-
-## Linked from
-
-- [Run a game-building agent from an append-only event log](run-a-game-building-agent-from-an-append-only-event-log.md) (`method:run-a-game-building-agent-from-an-append-only-event-log`) alternative to this
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:keep-a-capped-incident-log-that-agents-probe-for-repeats provenance names 'roam game org road machiners'

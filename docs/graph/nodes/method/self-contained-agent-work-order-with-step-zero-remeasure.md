@@ -4,7 +4,9 @@ Method · `method:self-contained-agent-work-order-with-step-zero-remeasure`
 
 A paste-and-run order for an unattended coding agent: dated status line, binding operating clause, Step 0 re-derivation of state, scoped files, tasks, checkable definition of done, and a never-blocked table.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/130-forge-hardening-30-rig-tool.md
 - Also called: agent prompt file, definition of done, never blocked table, step 0, work order
+- 'definition of done' also names, in rank order: `method:audit-deliverables-against-evidence-before-declaring-a-goal-done`, `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenced-outcome`
 
 ## When to use
 
@@ -40,9 +42,8 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/*.md, prompts/finish/_context/q
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:self-contained-agent-work-order-with-step-zero-remeasure provenance names 'nirholas three ws'
 
 ## Linked from
 
-- [Coordinate many agents on one kernel through claimed, reported failures](coordinate-many-agents-on-one-kernel-through-claimed-reported-failures.md) (`method:coordinate-many-agents-on-one-kernel-through-claimed-reported-failures`) alternative to this
 - [Write a sandboxed work order for a local coding model](write-a-sandboxed-work-order-for-a-local-coding-model.md) (`method:write-a-sandboxed-work-order-for-a-local-coding-model`) alternative to this

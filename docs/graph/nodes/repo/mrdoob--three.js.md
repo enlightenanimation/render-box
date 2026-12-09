@@ -11,8 +11,8 @@ JavaScript 3D library; in the image as the main web 3D engine.
 
 ## Links
 
-- part of [three](../tool/three.md) (`tool:three`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- part of [three](../tool/three.md) (`tool:three`): repo:mrdoob/three.js locator names 'three'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

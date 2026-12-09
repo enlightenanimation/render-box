@@ -4,6 +4,7 @@ Method · `method:structure-a-motion-prompt-as-inputs-then-direction`
 
 Write a reusable motion-design prompt with an inputs block that makes the agent ask for the user's real material first (states, product name, accent, own clips, a licensed song near a given BPM) and a direction block of hard visual rules.
 
+- Source: https://github.com/charlie947/motion-graphics-skills/blob/229022ebca76972e119e36ada23a1648d51665ab/skills/motion-prompt-writer/SKILL.md
 - Also called: inputs direction prompt, motion prompt template
 
 ## When to use
@@ -40,7 +41,7 @@ joeseesun/opus-video-prompts prompts/15-ui-morph-loop.md and prompts/16-high-end
 
 ## Links
 
-- part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`)
+- part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`): method:structure-a-motion-prompt-as-inputs-then-direction provenance names 'joeseesun opus video prompts'
 
 ## Linked from
 

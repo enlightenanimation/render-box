@@ -41,6 +41,6 @@ SamG-Coder/solstice tools/blender/tests/run_tests.py @7f12a9e
 
 ## Links
 
-- part of [Solstice](../repo/samg-coder--solstice.md) (`repo:samg-coder/solstice`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [Solstice](../repo/samg-coder--solstice.md) (`repo:samg-coder/solstice`): method:test-an-asset-exporter-with-a-seeded-faulty-asset provenance names 'samg coder solstice'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:test-an-asset-exporter-with-a-seeded-faulty-asset inputs names 'blender'
+- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:test-an-asset-exporter-with-a-seeded-faulty-asset method names 'glb'

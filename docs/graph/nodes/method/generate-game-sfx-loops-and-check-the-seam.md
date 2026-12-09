@@ -4,7 +4,7 @@ Method · `method:generate-game-sfx-loops-and-check-the-seam`
 
 Prompt a text-to-sound model with source, action and space, one sound per call and a shared style phrase per pack; treat the returned length as the loop length, verify the loop seam with a click check, crossfade only clicks, and deliver by destination format.
 
-- Source: https://github.com/nousresearch/hermes-official-plugins/blob/HEAD/elevenlabs-sound-effects/skills/elevenlabs-sound-design/SKILL.md
+- Source: https://github.com/nousresearch/hermes-official-plugins/blob/006253fa6fd766b05461b44b28aa613111be701b/elevenlabs-sound-effects/skills/elevenlabs-sound-design/SKILL.md
 - Also called: game sfx variations, loop click check, seamless audio loop, sound effect prompt
 
 ## When to use
@@ -41,6 +41,6 @@ nousresearch/hermes-official-plugins elevenlabs-sound-effects/skills/elevenlabs-
 
 ## Links
 
-- part of [Hermes official plugins](../repo/nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [WAV audio](../format/wav.md) (`format:wav`)
+- part of [Hermes official plugins](../repo/nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`): method:generate-game-sfx-loops-and-check-the-seam provenance names 'nousresearch hermes official plugins'
+- uses [WAV audio](../format/wav.md) (`format:wav`): method:generate-game-sfx-loops-and-check-the-seam decision names 'wav'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in nousresearch/hermes-official-plugins at 49283ed8d9b2: elevenlabs-sound-effects/skills/elevenlabs-sound-design/SKILL.md names 'ffmpeg'

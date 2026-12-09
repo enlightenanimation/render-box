@@ -4,7 +4,7 @@ Method · `method:texture-a-level-by-projecting-painted-views-from-player-camera
 
 Paint from cameras a player could stand at, under flat overcast light, rather than texturing each object.
 
-- Source: repo:patch-gg/trompe
+- Source: https://github.com/patch-gg/trompe/blob/ba9ef76687f57eef157057c7592d26e59c805992/README.md
 - Status: proposed
 - Also called: texture a level by projecting painted views from player cameras
 

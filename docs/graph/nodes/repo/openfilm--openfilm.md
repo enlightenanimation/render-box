@@ -8,11 +8,11 @@ Turns a coding agent into a video agent: films combine animated web pages, foota
 - Pinned at: c856eb855f1bf31e8184e32a2bbcd857985f645a
 - Licence: MIT
 - Also called: agent video, openfilm
+- 'openfilm' also names, in rank order: `method:write-a-film-as-an-html-timeline-of-clip-tracks`
 
 ## Links
 
-- alternative to [web.capture](../op/web.capture.md) (`op:web.capture`): agent-authored web pages as film shots
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

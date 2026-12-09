@@ -9,5 +9,5 @@ Per-render invariant report from a headless renderer: subject clearance and clip
 
 ## Links
 
-- part of [Jolteon](../repo/wrong-nebula--jolteon.md) (`repo:wrong-nebula/jolteon`)
-- verifies [PNG](../format/png.md) (`format:png`)
+- part of [Jolteon](../repo/wrong-nebula--jolteon.md) (`repo:wrong-nebula/jolteon`): verifier:headless-render-oracle-framing-visibility-exposure locator names 'wrong nebula jolteon'
+- verifies [PNG](../format/png.md) (`format:png`): read in wrong-nebula/jolteon at 138fa41c225f: crates/jolteon-cpu/tests/core_suite.rs names 'png'

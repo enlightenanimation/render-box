@@ -8,11 +8,13 @@ Write 2.5D game assets (props, scenery, effects, rigged characters, icons, HUD) 
 - Pinned at: 37324f92d0916ef6d5cf9ad272a89182a7b8a3f1
 - Licence: MIT
 - Also called: 2.5d assets as code
+- '2 5d assets as code' also names, in rank order: `method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light`
+- 'diorama' also names, in rank order: `repo:sloemo01/diorama`, `repo:educlopez/diorama`, `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [PNG](../format/png.md) (`format:png`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [PNG](../format/png.md) (`format:png`): repo:leduardo99/diorama summary names 'png'
 
 ## Linked from
 

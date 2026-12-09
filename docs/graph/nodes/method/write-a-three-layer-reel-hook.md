@@ -4,7 +4,9 @@ Method · `method:write-a-three-layer-reel-hook`
 
 A reel's first seconds are written as three explicit layers (spoken line, on-screen text, visual action) plus their alignment, generated as several variants scored with a hook check, with a frame-0 cover title and the motion out of the hook.
 
+- Source: https://github.com/0xs4n4tg/papercut-explainer/blob/8d791944453f4e4b2d79322016762464173b1829/skills/papercut-hook/SKILL.md
 - Also called: cover title, first three seconds, reel hook, say write show
+- 'first three seconds' also names, in rank order: `verifier:short-form-reason-to-stay-and-encoded-final-gates`
 
 ## When to use
 
@@ -40,4 +42,4 @@ Text and voice saying the same words; a visual that starts after the line.
 
 ## Links
 
-- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`)
+- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`): method:write-a-three-layer-reel-hook provenance names '0xs4n4tg papercut explainer'

@@ -4,6 +4,7 @@ Method · `method:compose-music-as-an-editable-session-file-with-stem-delivery`
 
 Write a composition as a JSON session (notes, tracks, tempo changes, sections, mix) that renders to WAV, stems, MIDI and a project, instead of choosing a preset loop.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/music-studio/AGENTS.md
 - Also called: midi export, music composition json, score from brief, stems
 
 ## When to use
@@ -40,6 +41,5 @@ github.com/autonomous-ai/openharness store/agents/music-studio
 
 ## Links
 
-- alternative to [music.midi](../op/music.midi.md) (`op:music.midi`): session file with sections and mix in one source
-- implements [MIDI](../format/midi.md) (`format:midi`)
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- implements [MIDI](../format/midi.md) (`format:midi`): method:compose-music-as-an-editable-session-file-with-stem-delivery summary names 'midi'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:compose-music-as-an-editable-session-file-with-stem-delivery provenance names 'autonomous ai openharness'

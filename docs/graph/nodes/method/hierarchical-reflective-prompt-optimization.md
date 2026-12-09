@@ -4,6 +4,7 @@ Method · `method:hierarchical-reflective-prompt-optimization`
 
 Improve a prompt by analysing failed eval items in batches, merging failure modes across batches, then rewriting the prompt once per top failure mode and keeping only rewrites that score better.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/src/opik_optimizer/algorithms/hierarchical_reflective_optimizer/prompts.py
 - Also called: HRPO, failure-mode prompt repair, reflective prompt optimizer
 
 ## When to use
@@ -41,7 +42,7 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/src/opik_optimizer/algorithms/hierar
 ## Links
 
 - alternative to [Optimize an agent system prompt against an eval set](optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`): targets named failure modes from batch root-cause analysis instead of free meta-prompt rewriting
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:hierarchical-reflective-prompt-optimization provenance names 'comet ml opik'
 
 ## Linked from
 

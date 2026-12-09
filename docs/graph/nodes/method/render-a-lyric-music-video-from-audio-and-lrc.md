@@ -4,6 +4,7 @@ Method · `method:render-a-lyric-music-video-from-audio-and-lrc`
 
 Render a music video with Remotion from an audio file, LRC lyric timings and a title: composition length from audio duration, waveform visualisation and the current lyric line shown.
 
+- Source: https://github.com/ace-music/ace-step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/.claude/skills/acestep-simplemv/scripts/render-mv.sh
 - Also called: lyric video, simple MV
 
 ## When to use
@@ -40,7 +41,6 @@ ace-music/ace-step-1.5 .claude/skills/acestep-simplemv/
 
 ## Links
 
-- part of [ACE-Step 1.5](../repo/ace-music--ace-step-1.5.md) (`repo:ace-music/ace-step-1.5`)
-- requires [Transcribe a song to word-timed LRC](transcribe-a-song-to-word-timed-lrc.md) (`method:transcribe-a-song-to-word-timed-lrc`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [Remotion](../tool/remotion.md) (`tool:remotion`)
+- part of [ACE-Step 1.5](../repo/ace-music--ace-step-1.5.md) (`repo:ace-music/ace-step-1.5`): method:render-a-lyric-music-video-from-audio-and-lrc provenance names 'ace music ace step 1 5'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:render-a-lyric-music-video-from-audio-and-lrc method names 'mp4'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:render-a-lyric-music-video-from-audio-and-lrc summary names 'remotion'

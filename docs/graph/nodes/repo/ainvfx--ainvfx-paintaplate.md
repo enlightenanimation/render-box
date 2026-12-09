@@ -10,8 +10,8 @@ ComfyUI nodes that propagate first-frame paint edits (erase, add, relight) throu
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [OpenEXR](../format/exr.md) (`format:exr`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [OpenEXR](../format/exr.md) (`format:exr`): repo:ainvfx/ainvfx-paintaplate summary names 'exr'
 
 ## Linked from
 

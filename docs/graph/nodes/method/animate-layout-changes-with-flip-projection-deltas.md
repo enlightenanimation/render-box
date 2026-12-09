@@ -4,7 +4,9 @@ Method · `method:animate-layout-changes-with-flip-projection-deltas`
 
 Snapshot an element's box before a layout change, measure it after, compute the transform that makes it appear in the old place, and animate that transform to identity, correcting nested scale distortion through a projection tree.
 
+- Source: https://github.com/motiondivision/motion/blob/a0edfa4242aa3571eaea010e258e702117a1be6e/.claude/overviews/projection.md
 - Also called: flip animation, framer motion layout, layout animation, shared element transition
+- 'shared element transition' also names, in rank order: `method:animate-ui-state-changes-with-native-view-transitions`
 
 ## When to use
 
@@ -40,4 +42,4 @@ motiondivision/motion .claude/overviews/projection.md
 
 ## Links
 
-- part of [Motion](../repo/motiondivision--motion.md) (`repo:motiondivision/motion`)
+- part of [Motion](../repo/motiondivision--motion.md) (`repo:motiondivision/motion`): method:animate-layout-changes-with-flip-projection-deltas provenance names 'motiondivision motion'

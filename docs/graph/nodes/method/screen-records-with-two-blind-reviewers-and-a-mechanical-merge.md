@@ -4,7 +4,9 @@ Method · `method:screen-records-with-two-blind-reviewers-and-a-mechanical-merge
 
 Freeze inclusion criteria and ordered exclusion codes write-once, give two reviewers seeded blind batches, merge mechanically, keep conflicts and missing answers open, and report agreement statistics.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/skills/omh-systematic-review/SKILL.md
 - Also called: blind review, dual screening, inter-rater agreement
+- 'blind review' also names, in rank order: `method:iterate-until-verified`, `method:review-a-pixel-sprite-as-a-flat-1x-silhouette-with-blind-dual-review`, `verifier:blind-audiovisual-review-packet`
 
 ## When to use
 
@@ -40,4 +42,4 @@ rlaope/oh-my-hermes skills/omh-systematic-review/SKILL.md
 
 ## Links
 
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:screen-records-with-two-blind-reviewers-and-a-mechanical-merge provenance names 'rlaope oh my hermes'

@@ -41,7 +41,7 @@ boxwrench/qwen4-35b-a3b-wrench@62dcedf019 skills/meme-gif-maker/SKILL.md; boxwre
 
 ## Links
 
-- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [GIF](../format/gif.md) (`format:gif`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`): method:remake-a-gif-as-a-three-js-homage-matched-by-overlay provenance names 'boxwrench qwen4 35b a3b wrench'
+- requires [three](../tool/three.md) (`tool:three`): method:remake-a-gif-as-a-three-js-homage-matched-by-overlay method names 'three'
+- uses [GIF](../format/gif.md) (`format:gif`): method:remake-a-gif-as-a-three-js-homage-matched-by-overlay trigger names 'gif'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:remake-a-gif-as-a-three-js-homage-matched-by-overlay method names 'mp4'

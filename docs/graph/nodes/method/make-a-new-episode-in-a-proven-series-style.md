@@ -4,7 +4,7 @@ Method · `method:make-a-new-episode-in-a-proven-series-style`
 
 Copy a successful channel format (structure, pacing, look, graphics, sound) onto a new topic in the requester own voice, never using the creator face, voice, footage, logo or show name.
 
-- Source: https://github.com/heygen-com/hyperframes
+- Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/style-sampling/SKILL.md
 - Also called: episode in the style of, series template, style sampling
 
 ## When to use
@@ -41,5 +41,5 @@ heygen-com/hyperframes skills/style-sampling/SKILL.md
 
 ## Links
 
-- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`): method:make-a-new-episode-in-a-proven-series-style provenance names 'heygen com hyperframes'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:make-a-new-episode-in-a-proven-series-style provenance names 'hyperframes'

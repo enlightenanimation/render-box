@@ -4,7 +4,7 @@ Method · `method:port-a-terminal-ui-with-cell-grid-parity-fixtures-and-written-
 
 Rewrite a TUI in another language by replaying the same scripted scenarios through both versions, comparing styled cell grids, and recording every intentional difference as a short deviation note with its reason.
 
-- Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/cli-rs/parity/deviations/M04-mini-prompt.md
+- Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/cli-rs/docs/testing.md
 - Also called: cell grid snapshot, golden screen, parity port, tui rewrite
 
 ## When to use
@@ -41,5 +41,4 @@ anomalyco/opencode packages/cli-rs/parity/{fixtures,deviations}
 
 ## Links
 
-- alternative to [Port a model with layer-by-layer parity fixtures](port-a-model-with-layer-by-layer-parity-fixtures.md) (`method:port-a-model-with-layer-by-layer-parity-fixtures`): same parity-fixture idea applied to UI screens instead of model layers
-- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`)
+- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`): method:port-a-terminal-ui-with-cell-grid-parity-fixtures-and-written-deviations provenance names 'anomalyco opencode'

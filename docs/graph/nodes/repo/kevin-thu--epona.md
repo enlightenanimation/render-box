@@ -11,4 +11,4 @@ Autoregressive diffusion world model generating long driving videos and trajecto
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -42,4 +42,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/cuopt-multi-objective-explo
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:trace-a-pareto-frontier-with-repeated-single-objective-solves provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

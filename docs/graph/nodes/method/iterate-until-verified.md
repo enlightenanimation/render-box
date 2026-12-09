@@ -6,6 +6,8 @@ Preserve the original request as a contract, translate words like perfect or pro
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/iterate-until-verified/SKILL.md
 - Also called: blind review, harsh critic, quality gates, verification loop
+- 'blind review' also names, in rank order: `method:review-a-pixel-sprite-as-a-flat-1x-silhouette-with-blind-dual-review`, `method:screen-records-with-two-blind-reviewers-and-a-mechanical-merge`, `verifier:blind-audiovisual-review-packet`
+- 'verification loop' also names, in rank order: `method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`
 
 ## When to use
 
@@ -41,7 +43,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:iterate-until-verified provenance names 'mengto skills'
 
 ## Linked from
 

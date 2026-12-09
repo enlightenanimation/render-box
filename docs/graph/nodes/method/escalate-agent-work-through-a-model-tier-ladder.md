@@ -4,6 +4,7 @@ Method · `method:escalate-agent-work-through-a-model-tier-ladder`
 
 Route repository work to one focused subagent at a time by uncertainty: a cheap read-only explorer, a mid-tier worker, an expert for architecture and hard root causes, a last-resort frontier agent, and a degraded fallback that resumes from the handover file.
 
+- Source: https://github.com/sifuintheshell/effigy/blob/e0eb0c038c6311e8d9b34bc9479d5d144b4edff6/CLAUDE.md
 - Also called: agent ladder, explorer worker expert escalation, model tiers, subagent routing
 
 ## When to use
@@ -40,4 +41,4 @@ sifuintheshell/effigy .claude/agents/; CLAUDE.md
 
 ## Links
 
-- part of [Effigy](../repo/sifuintheshell--effigy.md) (`repo:sifuintheshell/effigy`)
+- part of [Effigy](../repo/sifuintheshell--effigy.md) (`repo:sifuintheshell/effigy`): method:escalate-agent-work-through-a-model-tier-ladder provenance names 'sifuintheshell effigy'

@@ -6,9 +6,9 @@ Agent game-studio setup named in the open AI game studio list; read pending.
 
 - Source: https://github.com/zseven-w/dsh-game-studio
 - Pinned at: 0b830dd81cfede23b9299e732d1f7e525ab8f94e
-- Licence: unknown
+- Licence: MIT
 - Also called: DSH game studio
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

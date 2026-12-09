@@ -4,6 +4,8 @@ Method · `method:highlight-text-by-shaped-clusters`
 
 Keep text highlights attached to the characters they describe even when shaping combines them into a glyph group.
 
+- Source: docs/methods-typography-layout.md#highlight-text-by-shaped-clusters
+
 ## Decide
 
 When a highlight follows text over time, keep the original character ranges and the shaper’s cluster mapping to positioned glyphs. Snap a proposed partial range to a whole visible cluster when splitting it would mark a glyph ambiguously.

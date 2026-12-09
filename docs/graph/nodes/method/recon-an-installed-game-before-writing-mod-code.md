@@ -4,6 +4,7 @@ Method · `method:recon-an-installed-game-before-writing-mod-code`
 
 Before modding, identify where the game is installed, its engine and version, managed or native code, anti-cheat, existing loaders, save and config folders and the community's route, then pick the engine-specific route from a reference table.
 
+- Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.agents/skills/game-recon/SKILL.md
 - Also called: engine identification, game modding, mod loader, mod recon
 
 ## When to use
@@ -40,4 +41,4 @@ rehan-remade/universal-modder .agents/skills/game-recon/SKILL.md, mod-any-game/S
 
 ## Links
 
-- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`)
+- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`): method:recon-an-installed-game-before-writing-mod-code provenance names 'rehan remade universal modder'

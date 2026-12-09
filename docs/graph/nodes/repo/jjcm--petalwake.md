@@ -11,4 +11,4 @@ Browser flight toy where a simulated wake vortex pair advects petals, grass and 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

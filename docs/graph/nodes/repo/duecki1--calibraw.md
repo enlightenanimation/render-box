@@ -11,4 +11,4 @@ CalibRaw: open RAW photo editor with local AI masks and sidecar edits
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0

@@ -41,4 +41,4 @@ nexu-io/openmotion studio/src/motion/skill-prompts.json; AGENTS.md project editi
 
 ## Links
 
-- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`)
+- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`): method:save-agent-edits-with-expected-revision-and-reread-on-conflict provenance names 'nexu io openmotion'

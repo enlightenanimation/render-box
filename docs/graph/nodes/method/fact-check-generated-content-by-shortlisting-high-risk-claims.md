@@ -4,7 +4,7 @@ Method · `method:fact-check-generated-content-by-shortlisting-high-risk-claims`
 
 After a course or document is complete, read all text once, shortlist only claims likely to hurt trust (exact numbers, dates, names, laws, formulas, absolutes, cross-page contradictions), verify those against sources, and fix or report.
 
-- Source: https://github.com/thu-maic/openmaic
+- Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
 - Also called: claim verification, fact check, hallucination check
 
 ## When to use
@@ -41,4 +41,4 @@ thu-maic/openmaic skills/agent-runtime/fact-check, deep-research SKILL.md
 
 ## Links
 
-- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`)
+- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`): method:fact-check-generated-content-by-shortlisting-high-risk-claims provenance names 'thu maic openmaic'

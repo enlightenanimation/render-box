@@ -7,6 +7,7 @@ Pick an animate subject and one thing that happens to it, say the film in two ca
 - Source: https://github.com/JamesDimachkie/make-the-film/blob/04f6df4952349a4f6a3abfb4e542f7e1d3817f78/skills/make-the-film/SKILL.md
 - Licence: Apache-2.0
 - Also called: make the film, open brief film
+- 'make the film' also names, in rank order: `repo:jamesdimachkie/make-the-film`
 
 ## When to use
 
@@ -42,5 +43,5 @@ https://github.com/JamesDimachkie/make-the-film@04f6df495234 skills/make-the-fil
 
 ## Links
 
-- alternative to [Build a product Short as fixes to a crude first try](build-a-product-short-as-fixes-to-a-crude-first-try.md) (`method:build-a-product-short-as-fixes-to-a-crude-first-try`): both start from a crude viewable version and iterate by looking
-- part of [make-the-film](../repo/jamesdimachkie--make-the-film.md) (`repo:jamesdimachkie/make-the-film`)
+- part of [make-the-film](../repo/jamesdimachkie--make-the-film.md) (`repo:jamesdimachkie/make-the-film`): method:make-a-short-film-by-looking-at-each-step provenance names 'jamesdimachkie make the film'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

@@ -4,7 +4,10 @@ Method · `method:assemble-seedance-episode-prompts-with-aligned-reference-numbe
 
 Generate character sheet, grid storyboard and video prompts from series and episode JSON so reference image numbers, storyboard cell count and seconds per cell always agree with the cast and shot list.
 
+- Source: https://github.com/10291124jcjc-dotcom/ai-anime-series/blob/b750b5a8f8c7a8d5bc8ed47de22f6e84fa99fe6b/SKILL.md
 - Also called: AI anime series, Jimeng canvas, Seedance prompt, grid storyboard
+- 'ai anime series' also names, in rank order: `repo:10291124jcjc-dotcom/ai-anime-series`
+- 'seedance prompt' also names, in rank order: `method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state`, `method:compose-a-video-prompt-from-character-images-and-a-scene-archetype-profile`
 
 ## When to use
 
@@ -40,5 +43,5 @@ Model pastes storyboard panels into the video; a character drifts because its sh
 
 ## Links
 
-- part of [ai-anime-series](../repo/10291124jcjc-dotcom--ai-anime-series.md) (`repo:10291124jcjc-dotcom/ai-anime-series`)
-- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`)
+- part of [ai-anime-series](../repo/10291124jcjc-dotcom--ai-anime-series.md) (`repo:10291124jcjc-dotcom/ai-anime-series`): method:assemble-seedance-episode-prompts-with-aligned-reference-numbers-and-grid-cells provenance names '10291124jcjc dotcom ai anime series'
+- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`): read in 10291124jcjc-dotcom/ai-anime-series at b750b5a8f8c7: docs/04-jimeng-canvas.md names 'seedance 2 5'

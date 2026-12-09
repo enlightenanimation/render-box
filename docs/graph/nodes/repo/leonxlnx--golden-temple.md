@@ -8,8 +8,9 @@ Source repository · `repo:leonxlnx/golden-temple`
 - Pinned at: 97fd9ec35ee5c0f02769addb4e35cb5e22f951dd
 - Licence: MIT
 - Also called: code-only film
+- 'code only film' also names, in rank order: `repo:anstapnever/one-sweep`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:leonxlnx/golden-temple summary names 'three'

@@ -4,6 +4,7 @@ Method · `method:write-a-long-one-shot-video-as-five-second-beats-with-one-came
 
 Prompt a long continuous shot made of chained generation parts as five-second beats, each one event, with invariants repeated every beat and a single camera move stated once and prepended to every part.
 
+- Source: https://github.com/mrbizarro/phosphene/blob/c741114057b9fad153d9fe0cf9ada02c312833c7/docs/API.md
 - Also called: LTX prompting, beat writing, long take prompt, one shot, video continuation prompt
 
 ## When to use
@@ -40,11 +41,5 @@ mrbizarro/Phosphene docs/PROMPTING.md @c7411140
 
 ## Links
 
-- part of [phosphene](../repo/mrbizarro--phosphene.md) (`repo:mrbizarro/phosphene`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-
-## Linked from
-
-- [One-take explainer with a hero element travelling through workflow stations](one-take-explainer-with-a-hero-element-through-workflow-stations.md) (`method:one-take-explainer-with-a-hero-element-through-workflow-stations`) alternative to this
-- [Split a script into 8-15 s storyboard paragraphs with 3 s video-prompt lines](split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines.md) (`method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines`) alternative to this
+- part of [phosphene](../repo/mrbizarro--phosphene.md) (`repo:mrbizarro/phosphene`): method:write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line provenance names 'mrbizarro phosphene'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): read in mrbizarro/phosphene at c741114057b9: docs/ANALYTICS.md names 'minimax h3'

@@ -41,7 +41,6 @@ https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd
 
 ## Links
 
-- alternative to [web.capture](../op/web.capture.md) (`op:web.capture`): same step-the-clock-then-capture idea for a native simulator instead of a web page
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): method:record-deterministic-simulation-video-by-frame-index-offscreen provenance names 'luncosim lunco sim'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:record-deterministic-simulation-video-by-frame-index-offscreen expected_artifact names 'mp4'
+- uses [PNG](../format/png.md) (`format:png`): method:record-deterministic-simulation-video-by-frame-index-offscreen expected_artifact names 'png'

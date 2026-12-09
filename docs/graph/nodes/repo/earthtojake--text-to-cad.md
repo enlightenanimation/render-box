@@ -12,7 +12,7 @@ Agent plugin: write a Python CAD script, run it, view the part, export STEP/STL/
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): adds a viewer loop and machining-rule checks
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

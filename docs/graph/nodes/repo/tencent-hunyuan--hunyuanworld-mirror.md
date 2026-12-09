@@ -11,7 +11,7 @@ Tencent feed-forward universal 3D reconstruction model (World 1.1).
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

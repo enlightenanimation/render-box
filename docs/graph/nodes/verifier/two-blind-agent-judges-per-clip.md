@@ -4,14 +4,14 @@ Verifier · `verifier:two-blind-agent-judges-per-clip`
 
 Two independent model judges per clip with hidden arm names: one checks source identity against reference crops with stated rule-outs, one checks route and temporal stability; verdicts bound to the clip hash; both must pass.
 
-- Source: eren23/openflipbook docs/research/40-walk-video-prompt-and-leg-length.md, apps/web/scripts/prompts/label-landmarks.md
+- Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/docs/research/40-walk-video-prompt-and-leg-length.md
 - Also called: blind judges, landmark labelling, source identity judge
+- 'blind judges' also names, in rank order: `verifier:blind-sheet-judge-pair`
 
 ## Links
 
-- alternative to [Vision-language model judge](vlm-judge.md) (`verifier:vlm-judge`): split identity and stability axes, blind arm names, hash-bound verdicts
-- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`): verifier:two-blind-agent-judges-per-clip locator names 'eren23 openflipbook'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): read in eren23/openflipbook at 862a75b51ade: apps/modal-backend/tests/video_transition_bench/controlled_assets.py names 'mp4'
 
 ## Linked from
 

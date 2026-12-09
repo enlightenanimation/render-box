@@ -11,6 +11,5 @@ Multi-agent system where language models write Blender Python to build 3D assets
 
 ## Links
 
-- alternative to [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`): multi-agent critic loop authoring Blender code
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:threedle/ll3m summary names 'blender'

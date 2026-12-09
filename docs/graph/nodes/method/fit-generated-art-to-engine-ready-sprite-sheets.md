@@ -4,7 +4,10 @@ Method · `method:fit-generated-art-to-engine-ready-sprite-sheets`
 
 Turn generated or hand-made art into exactly what an engine loads: cut out and trim, fit with nearest-neighbour to frame sizes, pixelate to a palette, assemble sheets or strips, make team-colour masks and seamless textures, or render a 3D model into sprites.
 
+- Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.agents/skills/asset-pipeline/SKILL.md
 - Also called: asset pipeline, game asset conversion, pixelate, sprite sheet, team colour mask
+- 'asset pipeline' also names, in rank order: `method:build-hybrid-game-assets`
+- 'sprite sheet' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background`, `repo:hoanglong256/spritefx`, `method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`
 
 ## When to use
 
@@ -40,5 +43,5 @@ rehan-remade/universal-modder .agents/skills/asset-pipeline/SKILL.md
 
 ## Links
 
-- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`): method:fit-generated-art-to-engine-ready-sprite-sheets provenance names 'rehan remade universal modder'
+- uses [PNG](../format/png.md) (`format:png`): read in rehan-remade/universal-modder at a34eae75732d: .agents/skills/asset-pipeline/SKILL.md names 'png'

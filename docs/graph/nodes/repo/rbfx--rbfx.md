@@ -11,4 +11,4 @@ rbfx: Urho3D fork C++ 3D engine usable as a library with editor
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -11,4 +11,4 @@ Free PBR texture painter opening Substance Painter projects: layers, smart mater
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0

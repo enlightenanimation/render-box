@@ -4,6 +4,7 @@ Method · `method:role-subagent-draft-propose-approve-protocol`
 
 Give every specialist agent the same protocol: read governing docs, ask only user-owned questions, offer 2-4 options with a recommendation, show the draft, and write files only after approval or to an orchestrator-named path.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/agents/accessibility-specialist.md
 - Also called: ask before write, collaborative specialist agent, studio agent roster
 
 ## When to use
@@ -40,4 +41,4 @@ donchitos/claude-code-game-studios .claude/agents/*.md, .claude/docs/coordinatio
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:role-subagent-draft-propose-approve-protocol provenance names 'donchitos claude code game studios'

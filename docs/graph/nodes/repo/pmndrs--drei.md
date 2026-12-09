@@ -11,6 +11,6 @@ Helper library for react-three-fiber: cameras, controls, loaders, staging (shado
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`): repo:pmndrs/drei summary names 'react three fiber'
+- uses [three](../tool/three.md) (`tool:three`): repo:pmndrs/drei summary names 'three'

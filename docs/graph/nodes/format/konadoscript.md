@@ -10,5 +10,6 @@ Plain-text DSL for the Konado visual novel engine in Godot: dialogue, scene chan
 
 ## Links
 
-- part of [Konado](../repo/godothub--konado.md) (`repo:godothub/konado`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [Konado](../repo/godothub--konado.md) (`repo:godothub/konado`): format:konadoscript summary names 'konado'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): format:konadoscript summary names 'godot'

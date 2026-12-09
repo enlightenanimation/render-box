@@ -9,4 +9,4 @@ Shape dataset released with Geometry Distributions.
 
 ## Links
 
-- part of [GeomDist](../repo/1zb--geomdist.md) (`repo:1zb/geomdist`)
+- part of [GeomDist](../repo/1zb--geomdist.md) (`repo:1zb/geomdist`): read in 1zb/geomdist at a939c5785fbc: README.md

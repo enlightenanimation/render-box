@@ -4,6 +4,7 @@ Method · `method:run-the-proving-command-before-claiming-done`
 
 Before an agent says tests pass, a build works or a bug is fixed, it names the command that proves the claim, runs it fresh and in full, reads the exit code and failures, and states the actual status with that evidence.
 
+- Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/superpowers-plugin/skills/verification-before-completion/SKILL.md
 - Also called: evidence before claims, no completion claim without verification, verification before completion
 
 ## When to use
@@ -40,9 +41,5 @@ https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/a
 
 ## Links
 
-- part of [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`)
-- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`)
-
-## Linked from
-
-- [Fix, evaluate, revise loop from a workable bug spec](fix-evaluate-revise-loop-from-a-workable-bug-spec.md) (`method:fix-evaluate-revise-loop-from-a-workable-bug-spec`) uses this
+- part of [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`): method:run-the-proving-command-before-claiming-done provenance names 'superpowers'
+- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`): method:run-the-proving-command-before-claiming-done provenance names 'zai org zcode'

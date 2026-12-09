@@ -8,8 +8,8 @@ Dataset of 230K rigged and skinned 3D assets plus an auto-rigging model that mak
 - Pinned at: dc96b5abb010c7fc7834335efad64c3a2e8a47a4
 - Licence: unknown
 - Also called: anymate, auto rig
+- 'auto rig' also names, in rank order: `method:route-and-gate-auto-rigging-by-subject-class`, `method:image-to-3d-character`, `repo:jasongzy/make-it-animatable`
 
 ## Links
 
-- alternative to [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`): learned auto-rigging versus retargeting onto an existing rig
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

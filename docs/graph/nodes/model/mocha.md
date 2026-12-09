@@ -4,6 +4,7 @@ Model · `model:mocha`
 
 End-to-end video character replacement from reference images, no pose or depth maps.
 
+- Source: https://arxiv.org/abs/2601.08587v1
 - Also called: mocha
 
 ## Links

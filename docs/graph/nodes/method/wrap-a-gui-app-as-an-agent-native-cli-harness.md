@@ -4,7 +4,9 @@ Method · `method:wrap-a-gui-app-as-an-agent-native-cli-harness`
 
 Turn a desktop creative app into a stateful command line an agent can drive: JSON project state, --json output, a REPL, generated native scripts run by the real backend, tests and a generated SKILL.md.
 
+- Source: https://github.com/hkuds/cli-anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/CONTRIBUTING.md
 - Also called: agent native cli, app harness, cli-anything, gui to cli, headless app wrapper
+- 'cli anything' also names, in rank order: `repo:hkuds/cli-anything`
 
 ## When to use
 
@@ -40,9 +42,9 @@ https://github.com/HKUDS/CLI-Anything/tree/34f519533bc175d2fe287ab8316b0dd99bb9c
 
 ## Links
 
-- part of [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`): method:wrap-a-gui-app-as-an-agent-native-cli-harness expected_artifact names 'cli anything'
+- uses [blender](../tool/blender.md) (`tool:blender`): read in hkuds/cli-anything at 34f519533bc1: CONTRIBUTING.md names 'blender'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in hkuds/cli-anything at 34f519533bc1: README.md names 'ffmpeg'
 
 ## Linked from
 

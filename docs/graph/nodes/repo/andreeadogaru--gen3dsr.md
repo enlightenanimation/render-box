@@ -11,4 +11,4 @@ Reconstructs a single image as a composed 3D scene: segments objects, rebuilds e
 
 ## Links
 
-- requires [CC-BY-4.0](../licence/cc-by-4.0.md) (`licence:cc-by-4.0`)
+- requires [CC-BY-4.0](../licence/cc-by-4.0.md) (`licence:cc-by-4.0`): licence field: CC-BY-4.0

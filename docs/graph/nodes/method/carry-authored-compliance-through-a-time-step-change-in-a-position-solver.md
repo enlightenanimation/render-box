@@ -4,6 +4,8 @@ Method · `method:carry-authored-compliance-through-a-time-step-change-in-a-posi
 
 A deforming soft joint can stiffen when the frame substep changes if a position constraint uses a coefficient tied to the old step.
 
+- Source: docs/methods-simulation-physics.md#carry-authored-compliance-through-a-time-step-change-in-a-position-solver
+
 ## Decide
 
 Keep the authored compliance separate from its time-discretized coefficient. Recompute the solver coefficient with the currently chosen step according to the integrator's rule. Record load, mass, iterations, and the measured extension at common times.

@@ -6,6 +6,7 @@ An agent builds parts in a browser CAD app through tool calls in millimetres, ch
 
 - Source: https://github.com/MaxSikorski/jumpstart-3d/blob/a66184c42872a9c9b6d4c7831cbb654a5d05613e/mcp/skills/jumpstart-3d/SKILL.md
 - Also called: agent cad skill, mcp cad, text to cad checks
+- 'mcp cad' also names, in rank order: `method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification`
 
 ## When to use
 
@@ -42,10 +43,10 @@ MaxSikorski/jumpstart-3d mcp/skills/jumpstart-3d/SKILL.md
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): tool-call CAD in a browser app instead of build123d scripts
-- part of [JumpStart 3D](../repo/maxsikorski--jumpstart-3d.md) (`repo:maxsikorski/jumpstart-3d`)
-- uses [3MF](../format/3mf.md) (`format:3mf`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- part of [JumpStart 3D](../repo/maxsikorski--jumpstart-3d.md) (`repo:maxsikorski/jumpstart-3d`): method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks summary names 'browser cad'
+- uses [3MF](../format/3mf.md) (`format:3mf`): method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks summary names '3mf'
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks summary names 'step'
+- uses [STL](../format/stl.md) (`format:stl`): method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks summary names 'stl'
 
 ## Linked from
 

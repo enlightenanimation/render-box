@@ -12,7 +12,7 @@ Parametric 2D and 3D CAD scripted in Lua; opens OpenSCAD files without OpenSCAD,
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): Lua scripted CAD with OpenSCAD import
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

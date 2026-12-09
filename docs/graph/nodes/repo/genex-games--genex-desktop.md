@@ -11,7 +11,7 @@ Electron studio where an in-app agent builds web and engine games with the user:
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

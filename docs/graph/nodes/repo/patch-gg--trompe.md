@@ -11,6 +11,6 @@ Textures a UV-mapped GLB level from material descriptions: plans player-eye came
 
 ## Links
 
-- implements [Texture a level by projecting painted views from player cameras](../method/texture-a-level-by-projecting-painted-views-from-player-cameras.md) (`method:texture-a-level-by-projecting-painted-views-from-player-cameras`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- implements [Texture a level by projecting painted views from player cameras](../method/texture-a-level-by-projecting-painted-views-from-player-cameras.md) (`method:texture-a-level-by-projecting-painted-views-from-player-cameras`): method:texture-a-level-by-projecting-painted-views-from-player-cameras provenance names 'patch gg trompe'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:patch-gg/trompe summary names 'glb'

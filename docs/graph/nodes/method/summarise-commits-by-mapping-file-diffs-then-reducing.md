@@ -6,6 +6,7 @@ Write commit messages and changelogs by first extracting 0-5 grounded past-tense
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/commit/conventional/prompts/map.md
 - Also called: changelog, commit message generation
+- 'changelog' also names, in rank order: `method:build-game-changelog`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:summarise-commits-by-mapping-file-diffs-then-reducing provenance names 'can1357 oh my pi'

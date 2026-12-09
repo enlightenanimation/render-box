@@ -11,5 +11,5 @@ Browser walk through a Gaussian splat scan with a phone-footage style camera pat
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [playcanvas](../tool/playcanvas.md) (`tool:playcanvas`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [playcanvas](../tool/playcanvas.md) (`tool:playcanvas`): read in willeastcott/splat-walk at 8a140e75fb64: README.md names 'playcanvas'

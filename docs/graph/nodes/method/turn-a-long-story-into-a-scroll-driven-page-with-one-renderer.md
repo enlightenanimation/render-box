@@ -4,8 +4,10 @@ Method · `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`
 
 Map an article or product story to a scroll narrative: read the whole source, write a story map and style bible, then pick exactly one renderer (scrubbed video, real-time Three.js world, or semantic HTML/SVG) with normalized reversible progress.
 
-- Source: https://github.com/mengto/skills
+- Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/SCREENSHOTS.md
 - Also called: pinned scroll stage, scroll scrub, scroll storytelling, scrollytelling
+- 'scroll storytelling' also names, in rank order: `method:cinematic-scroll-storytelling`
+- 'scrollytelling' also names, in rank order: `method:build-a-pop-up-papercraft-scrollytelling-diorama`, `method:draw-a-scroll-story-as-a-pure-function-of-scroll-position`
 
 ## When to use
 
@@ -41,5 +43,5 @@ mengto/skills agent-skills/web-design/scroll-world-storytelling and scroll-scrub
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [Build a scroll-scrubbed fly-through from dive and connector clips](build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips.md) (`method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer provenance names 'mengto skills'
+- uses [Build a scroll-scrubbed fly-through from dive and connector clips](build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips.md) (`method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`): method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer provenance names 'scroll world'

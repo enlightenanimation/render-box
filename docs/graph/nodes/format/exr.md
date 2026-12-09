@@ -4,6 +4,8 @@ Format · `format:exr`
 
 High-dynamic-range multichannel image format used for VFX plates.
 
+- Source: https://openexr.com/
+
 ## Linked from
 
 - [Keep an EXR master and qualify the denoised derivative separately](../method/keep-an-exr-master-and-qualify-the-denoised-derivative-separately.md) (`method:keep-an-exr-master-and-qualify-the-denoised-derivative-separately`) uses this

@@ -4,6 +4,7 @@ Method · `method:web-game-scaffold-with-pure-rules-and-state-hook`
 
 Lay out a Vite/TypeScript game so rules are plain functions tested in Node, the page owns screen, input and sound, and a small hook exposes game state for Playwright to drive a single-file build opened from disk.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/engines/web/README.md
 - Also called: game state hook, single file build, web game scaffold
 
 ## When to use
@@ -40,11 +41,7 @@ donchitos/claude-code-game-studios .claude/engines/web/
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
-- uses [phaser](../tool/phaser.md) (`tool:phaser`)
-- uses [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`)
-- uses [three](../tool/three.md) (`tool:three`)
-
-## Linked from
-
-- [Ship one deterministic rule kernel for browser play and headless RL](ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl.md) (`method:ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl`) alternative to this
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:web-game-scaffold-with-pure-rules-and-state-hook provenance names 'donchitos claude code game studios'
+- uses [phaser](../tool/phaser.md) (`tool:phaser`): method:web-game-scaffold-with-pure-rules-and-state-hook inputs names 'phaser'
+- uses [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`): read in donchitos/claude-code-game-studios at abc0de79d6ce: .claude/engines/web/README.md names 'pixi js'
+- uses [three](../tool/three.md) (`tool:three`): method:web-game-scaffold-with-pure-rules-and-state-hook inputs names 'three'

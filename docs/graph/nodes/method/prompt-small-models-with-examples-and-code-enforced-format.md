@@ -41,8 +41,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
-
-## Linked from
-
-- [Write system prompts with literal tags and RFC 2119 keywords](write-system-prompts-with-literal-tags-and-rfc-2119-keywords.md) (`method:write-system-prompts-with-literal-tags-and-rfc-2119-keywords`) alternative to this
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:prompt-small-models-with-examples-and-code-enforced-format provenance names 'can1357 oh my pi'

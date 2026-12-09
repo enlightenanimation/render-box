@@ -41,5 +41,5 @@ DozenTwelve/Papermorph references/picture-books/puppets.md, assets/templates/pic
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:paper-puppet-stop-motion-drawn-in-code provenance names 'dozentwelve papermorph'
+- uses [SVG](../format/svg.md) (`format:svg`): method:paper-puppet-stop-motion-drawn-in-code summary names 'svg'

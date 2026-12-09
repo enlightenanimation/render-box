@@ -4,6 +4,7 @@ Format · `format:inochi2d`
 
 Open 2D puppet model format (.inp).
 
+- Source: https://github.com/Inochi2D/inochi2d
 - Also called: inp
 
 ## Linked from

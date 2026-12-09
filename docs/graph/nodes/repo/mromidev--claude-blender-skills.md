@@ -8,11 +8,12 @@ Claude skills for Blender.
 - Pinned at: 567116bf3514ce0e469c2cb5cb04fa974fca217a
 - Licence: MIT
 - Also called: blender skills
+- 'blender skills' also names, in rank order: `repo:arjun988/blender-skills`, `repo:remi-kailli/blender-procedural-animation-skill`, `repo:el4cteo/blender-skills`, `repo:patch-gg/cloud-blender-skills`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:mromidev/claude-blender-skills summary names 'blender'
 
 ## Linked from
 

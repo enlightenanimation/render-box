@@ -41,6 +41,6 @@ https://github.com/keplergl/kepler.gl/blob/97ccb7b49c8e1bc2281d446609195d1cfd796
 
 ## Links
 
-- part of [kepler.gl](../repo/keplergl--kepler.gl.md) (`repo:keplergl/kepler.gl`)
-- uses [GeoJSON](../format/geojson.md) (`format:geojson`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [kepler.gl](../repo/keplergl--kepler.gl.md) (`repo:keplergl/kepler.gl`): method:export-a-standalone-kepler-gl-html-map-from-python provenance names 'keplergl kepler gl'
+- uses [GeoJSON](../format/geojson.md) (`format:geojson`): method:export-a-standalone-kepler-gl-html-map-from-python summary names 'geojson'
+- uses [HTML](../format/html.md) (`format:html`): method:export-a-standalone-kepler-gl-html-map-from-python summary names 'html'

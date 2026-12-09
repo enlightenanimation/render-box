@@ -4,6 +4,7 @@ Method · `method:render-stills-compare-with-references-and-correct-per-part`
 
 Build a model as separately named parts in a script, render stills from the reference views, compare and fix the differing parts before animating.
 
+- Source: https://github.com/Nyxera0x/blueprint/blob/2d3463e42de902bef64157fdfb0dc1d09790b740/SKILL.md
 - Status: proposed
 - Also called: blueprint skill, reference match loop, render compare correct loop
 
@@ -41,6 +42,4 @@ github.com/Nyxera0x/blueprint; post:2128413940720042228
 
 ## Links
 
-- implements [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`)
-- uses [blender.render](../op/blender.render.md) (`op:blender.render`)
-- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)
+- implements [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`): method:render-stills-compare-with-references-and-correct-per-part provenance names 'nyxera0x blueprint'

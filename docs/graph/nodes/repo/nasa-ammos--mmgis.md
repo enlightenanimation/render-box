@@ -11,4 +11,4 @@ NASA open web GIS for Earth, Moon and planetary data in synchronized 2D maps and
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

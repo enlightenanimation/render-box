@@ -11,8 +11,7 @@ Synthesizes character babble sounds in real time from dialogue text, offline and
 
 ## Links
 
-- alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): character babble without TTS or recordings
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

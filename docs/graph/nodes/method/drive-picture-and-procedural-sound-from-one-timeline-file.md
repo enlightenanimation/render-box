@@ -4,7 +4,9 @@ Method · `method:drive-picture-and-procedural-sound-from-one-timeline-file`
 
 Put every beat time in one timeline JSON that both the video components and a procedural sound cue sheet read, synthesise sounds in code, and master the mix to a loudness target.
 
+- Source: https://github.com/whaleyxbt/claude-motion/blob/6f80380b91858dad66524a5b34e027dad656d538/.claude/skills/motion-design/SKILL.md
 - Also called: cue sheet, procedural sfx, timeline.json
+- 'timeline json' also names, in rank order: `method:assemble-a-game-capture-edit-from-one-timeline-file`
 
 ## When to use
 
@@ -40,5 +42,5 @@ whaleyxbt/claude-motion .claude/skills/motion-design/SKILL.md; sound-design/SKIL
 
 ## Links
 
-- part of [claude-motion](../repo/whaleyxbt--claude-motion.md) (`repo:whaleyxbt/claude-motion`)
-- uses [Remotion](../tool/remotion.md) (`tool:remotion`)
+- part of [claude-motion](../repo/whaleyxbt--claude-motion.md) (`repo:whaleyxbt/claude-motion`): method:drive-picture-and-procedural-sound-from-one-timeline-file provenance names 'whaleyxbt claude motion'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): read in whaleyxbt/claude-motion at 6f80380b9185: .claude/skills/motion-design/SKILL.md names 'remotion'

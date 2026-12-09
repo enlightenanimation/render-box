@@ -4,6 +4,7 @@ Method · `method:create-a-kicad-footprint-from-package-pitch-and-land-pattern`
 
 Have an agent compute pad positions from datasheet pitch and land pattern and write a KiCad footprint with correct layers, courtyard, silkscreen and fab outline, then review it against IPC-7351.
 
+- Source: https://github.com/mixelpixx/kicad-mcp-server/blob/efb5ad6bfc19a165d156dc3615525d3f474d4acd/docs/FOOTPRINT_SYMBOL_CREATOR_GUIDE.md
 - Also called: PCB footprint generation, kicad footprint, kicad_mod, land pattern
 
 ## When to use
@@ -40,9 +41,9 @@ mixelpixx/KiCAD-MCP-Server src/prompts/footprint.ts; docs/FOOTPRINT_SYMBOL_CREAT
 
 ## Links
 
-- part of [KiCAD-MCP-Server](../repo/mixelpixx--kicad-mcp-server.md) (`repo:mixelpixx/kicad-mcp-server`)
-- requires [KiCad](../tool/kicad.md) (`tool:kicad`)
-- uses [KiCad PCB file](../format/kicad-pcb.md) (`format:kicad-pcb`)
+- part of [KiCAD-MCP-Server](../repo/mixelpixx--kicad-mcp-server.md) (`repo:mixelpixx/kicad-mcp-server`): method:create-a-kicad-footprint-from-package-pitch-and-land-pattern provenance names 'mixelpixx kicad mcp server'
+- uses [KiCad PCB file](../format/kicad-pcb.md) (`format:kicad-pcb`): read in mixelpixx/kicad-mcp-server at efb5ad6bfc19: docs/ARCHITECTURE.md names 'kicad pcb'
+- uses [KiCad](../tool/kicad.md) (`tool:kicad`): method:create-a-kicad-footprint-from-package-pitch-and-land-pattern summary names 'kicad'
 
 ## Linked from
 

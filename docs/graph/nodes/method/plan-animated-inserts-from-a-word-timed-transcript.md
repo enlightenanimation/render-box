@@ -4,7 +4,7 @@ Method · `method:plan-animated-inserts-from-a-word-timed-transcript`
 
 Read the transcript of a selected range and plan scenes: one idea per scene, the visual technique that tells it, and sound effects placed on words.
 
-- Source: https://github.com/erhanmeydan/kilnframe
+- Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/plan.md
 - Also called: b-roll animation plan, insert plan, motion graphics plan
 
 ## When to use
@@ -41,9 +41,4 @@ erhanmeydan/kilnframe packages/core/prompts/plan.md
 
 ## Links
 
-- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-
-## Linked from
-
-- [Anchor video events to script moments so a new delivery retimes the edit](anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit.md) (`method:anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit`) alternative to this
+- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`): method:plan-animated-inserts-from-a-word-timed-transcript provenance names 'erhanmeydan kilnframe'

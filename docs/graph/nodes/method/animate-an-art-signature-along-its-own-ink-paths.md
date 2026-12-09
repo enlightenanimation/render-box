@@ -41,7 +41,6 @@ WoYun520/gif-factory@e89003a4a6 skills/dynamic-art-signature/SKILL.md; WoYun520/
 
 ## Links
 
-- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [GIF](../format/gif.md) (`format:gif`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`): method:animate-an-art-signature-along-its-own-ink-paths provenance names 'woyun520 gif factory'
+- uses [GIF](../format/gif.md) (`format:gif`): method:animate-an-art-signature-along-its-own-ink-paths method names 'gif'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:animate-an-art-signature-along-its-own-ink-paths method names 'mp4'

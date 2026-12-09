@@ -4,8 +4,10 @@ Method · `method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view`
 
 For a chat-hosted app (MCP tools plus a React view in an iframe), keep a SPEC.md of requirements, design for two users at once (the person and the model reading the view state), and finish only after calling the changed tools and rendering each changed view.
 
-- Source: https://github.com/alpic-ai/skybridge
+- Source: https://github.com/alpic-ai/skybridge/blob/da8d88d2c43a268a2132fdc9cf9d77509c174ad6/skills/chatgpt-app-builder/SKILL.md
 - Also called: apps sdk, chatgpt app, mcp app, skybridge
+- 'mcp app' also names, in rank order: `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`
+- 'skybridge' also names, in rank order: `repo:alpic-ai/skybridge`
 
 ## When to use
 
@@ -41,8 +43,7 @@ alpic-ai/skybridge skills/chatgpt-app-builder/SKILL.md, examples/evals
 
 ## Links
 
-- alternative to [Serve an interactive UI view from an MCP tool](serve-an-interactive-ui-view-from-an-mcp-tool.md) (`method:serve-an-interactive-ui-view-from-an-mcp-tool`): adds spec-first flow and tool-reach evals
-- part of [Skybridge](../repo/alpic-ai--skybridge.md) (`repo:alpic-ai/skybridge`)
+- part of [Skybridge](../repo/alpic-ai--skybridge.md) (`repo:alpic-ai/skybridge`): method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view inputs names 'mcp apps'
 
 ## Linked from
 

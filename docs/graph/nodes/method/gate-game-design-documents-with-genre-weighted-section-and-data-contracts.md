@@ -4,6 +4,7 @@ Method · `method:gate-game-design-documents-with-genre-weighted-section-and-dat
 
 Each genre adds a contract file listing required design-document sections with minimum weights and typed data tables (fields, min rows, unique ids, references, branch graphs) that a lint checks before building.
 
+- Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/ga-production/workflows/_base.json
 - Also called: design doc lint, game design template, genre contract, prd gate, spec check
 
 ## When to use
@@ -40,8 +41,8 @@ HKUDS/Game-Anything harness/skills/ga-production/workflows/*.json, ga-production
 
 ## Links
 
-- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`): method:gate-game-design-documents-with-genre-weighted-section-and-data-contracts provenance names 'hkuds game anything'
+- uses [JSON](../format/json.md) (`format:json`): method:gate-game-design-documents-with-genre-weighted-section-and-data-contracts provenance names 'json'
 
 ## Linked from
 

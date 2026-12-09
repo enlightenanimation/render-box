@@ -41,5 +41,4 @@ https://github.com/OpenDCAI/GameFactory-3A@7a066e580d9d agent_skills/asset_qa/3d
 
 ## Links
 
-- alternative to [Decompose a reference image into objects, then generate and lay out each](decompose-a-reference-image-into-objects-then-generate-and-lay-out-each.md) (`method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`): both place separately made objects instead of reconstructing a whole scene
-- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`)
+- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`): method:build-a-specified-scene-ground-first-then-place-objects provenance names 'opendcai gamefactory 3a'

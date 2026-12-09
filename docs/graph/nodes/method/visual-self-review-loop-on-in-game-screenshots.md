@@ -41,5 +41,5 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:visual-self-review-loop-on-in-game-screenshots provenance names 'roam game org road machiners'
+- requires [Playwright](../tool/playwright.md) (`tool:playwright`): method:visual-self-review-loop-on-in-game-screenshots inputs names 'playwright'

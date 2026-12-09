@@ -10,4 +10,4 @@ Open image relighting model by lllyasviel conditioned on text or background ligh
 
 ## Links
 
-- alternative to [video.relight](../op/video.relight.md) (`op:video.relight`): replaces lighting rather than adjusting it
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

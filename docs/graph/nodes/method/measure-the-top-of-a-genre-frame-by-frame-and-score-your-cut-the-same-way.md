@@ -4,6 +4,7 @@ Method · `method:measure-the-top-of-a-genre-frame-by-frame-and-score-your-cut-t
 
 Derive a genre's quality bar from measurements of its most-viewed examples, then measure the agent's cut with the same probes and fix the gaps.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: genre corpus measurement, reference corpus bar
 
 ## When to use
@@ -40,6 +41,4 @@ post:2118172511234150828 (Claude Blender science-short skill)
 
 ## Links
 
-- uses [measure.cuts](../op/measure.cuts.md) (`op:measure.cuts`)
-- uses [measure.motion](../op/measure.motion.md) (`op:measure.motion`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [blender](../tool/blender.md) (`tool:blender`): method:measure-the-top-of-a-genre-frame-by-frame-and-score-your-cut-the-same-way provenance names 'blender'

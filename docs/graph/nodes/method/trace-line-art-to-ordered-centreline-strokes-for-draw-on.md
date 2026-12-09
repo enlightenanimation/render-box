@@ -41,5 +41,5 @@ DozenTwelve/Papermorph scripts/trace.py
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:trace-line-art-to-ordered-centreline-strokes-for-draw-on provenance names 'dozentwelve papermorph'
+- uses [SVG](../format/svg.md) (`format:svg`): method:trace-line-art-to-ordered-centreline-strokes-for-draw-on summary names 'svg'

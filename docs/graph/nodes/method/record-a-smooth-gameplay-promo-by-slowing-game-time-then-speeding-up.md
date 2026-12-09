@@ -41,7 +41,6 @@ https://github.com/PlayableIntelligence/game-creator/blob/53676bd2a524989745ce7c
 
 ## Links
 
-- part of [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- uses [phaser](../tool/phaser.md) (`tool:phaser`)
+- part of [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`): method:record-a-smooth-gameplay-promo-by-slowing-game-time-then-speeding-up provenance names 'playableintelligence game creator'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:record-a-smooth-gameplay-promo-by-slowing-game-time-then-speeding-up inputs names 'ffmpeg'
+- uses [phaser](../tool/phaser.md) (`tool:phaser`): read in playableintelligence/game-creator at 53676bd2a524: skills/promo-video/SKILL.md names 'phaser'

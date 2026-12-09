@@ -4,6 +4,8 @@ Method · `method:hold-the-cloud-sampling-lattice-when-opaque-depth-clips-the-ra
 
 A small move in an opaque hit can move every density sample when the marcher divides the shortened ray into a new set of steps.
 
+- Source: docs/methods-compositing-vfx.md#hold-the-cloud-sampling-lattice-when-opaque-depth-clips-the-ray
+
 ## Decide
 
 First verify that the current depth gives the intended world-ray distance. Keep the ray entry, world density, exposure and sample phase fixed while testing a small movement of its opaque end. Decide whether to keep the existing lattice and shorten the last interval, or to refine a march that redistributes its samples.

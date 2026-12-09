@@ -41,4 +41,4 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:approve-a-cheap-draft-take-then-finalize-that-exact-take provenance names 'scenario labs skills'

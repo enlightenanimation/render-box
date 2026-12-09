@@ -4,6 +4,7 @@ Method · `method:tune-a-review-bot-weekly-by-backtesting-rule-changes`
 
 Measure the bot on last week's PRs (threads per PR, answered versus dismissed kinds, misses fixed by later PRs, cost, time to merge), propose at most three rule changes, backtest them on past PRs with known outcomes, have an independent check recompute the numbers, and change rules only after a person approves.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/jiachen/skills/pr-review-tuning/SKILL.md
 - Also called: backtest rules, noise and misses, review bot tuning, self-tuning loop
 
 ## When to use
@@ -40,5 +41,5 @@ MiniMax-AI/mcode-stack stacks/jiachen/skills/pr-review-tuning/SKILL.md, scripts/
 
 ## Links
 
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
-- uses [Review a PR by lenses, then refute each finding with a verifier model](review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model.md) (`method:review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:tune-a-review-bot-weekly-by-backtesting-rule-changes provenance names 'minimax ai mcode stack'
+- uses [Review a PR by lenses, then refute each finding with a verifier model](review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model.md) (`method:review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model`): read in minimax-ai/mcode-stack at 0db1b4fb3b62: stacks/jiachen/skills/pr-review-tuning/scripts/test/backtest.test.mjs names 'mcode review'

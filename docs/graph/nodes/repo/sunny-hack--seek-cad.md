@@ -11,4 +11,4 @@ Seek-CAD: LLM CAD generation by in-context learning with VLM visual feedback sel
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

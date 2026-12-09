@@ -11,6 +11,6 @@ Imports Valve Hammer VMF maps into Godot with brush geometry, UVs, smoothing gro
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Valve Map Format](../format/vmf.md) (`format:vmf`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Valve Map Format](../format/vmf.md) (`format:vmf`): repo:h2xdev/godotvmf summary names 'vmf'
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:h2xdev/godotvmf summary names 'godot'

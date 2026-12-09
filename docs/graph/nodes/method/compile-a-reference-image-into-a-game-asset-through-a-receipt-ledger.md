@@ -4,8 +4,10 @@ Method · `method:compile-a-reference-image-into-a-game-asset-through-a-receipt-
 
 Treat the approved reference image as immutable; AI stages produce isolated candidates; each stage is promoted only with hashed evidence and a named reviewer, and an audit checks hashes and stage order.
 
-- Source: https://github.com/raydestar/reference-asset-compiler
-- Also called: evidence ledger, image to 3d pipeline, rac audit, reference asset compiler
+- Source: https://github.com/raydestar/reference-asset-compiler/blob/2d5a2942a28a495b2d3ee6fc8dc8a66c4fa25882/README.md
+- Also called: evidence ledger, rac audit, reference asset compiler
+- 'rac audit' also names, in rank order: `verifier:rac-ledger-audit`
+- 'reference asset compiler' also names, in rank order: `repo:raydestar/reference-asset-compiler`
 
 ## When to use
 
@@ -41,11 +43,8 @@ raydestar/reference-asset-compiler skills/reference-asset-compiler/SKILL.md, CLA
 
 ## Links
 
-- part of [reference-asset-compiler](../repo/raydestar--reference-asset-compiler.md) (`repo:raydestar/reference-asset-compiler`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
-- requires [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [reference-asset-compiler](../repo/raydestar--reference-asset-compiler.md) (`repo:raydestar/reference-asset-compiler`): method:compile-a-reference-image-into-a-game-asset-through-a-receipt-ledger provenance names 'raydestar reference asset compiler'
+- uses [blender](../tool/blender.md) (`tool:blender`): read in raydestar/reference-asset-compiler at 2d5a2942a28a: AGENTS.md names 'blender'
 
 ## Linked from
 

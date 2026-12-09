@@ -4,6 +4,7 @@ Method · `method:drive-an-engine-editor-by-scripted-input-and-screenshots`
 
 Run the built engine with a test script that loads a prelude, sends scripted keyboard and mouse input to editor panels, and saves screenshots; smoke scripts assert behaviour and shot scripts produce images to review.
 
+- Source: https://github.com/torquegameengines/torque2d/blob/e7b0011a913793fabb5e564549b3d3ddb3913fe9/CLAUDE.md
 - Also called: editor smoke tests, screenshot tests, scripted gui input
 
 ## When to use
@@ -40,10 +41,4 @@ torquegameengines/torque2d CLAUDE.md, tests/
 
 ## Links
 
-- part of [Torque2D](../repo/torquegameengines--torque2d.md) (`repo:torquegameengines/torque2d`)
-
-## Linked from
-
-- [Drive a 3D scene over MCP with revisioned batches and look before render](drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render.md) (`method:drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render`) alternative to this
-- [Run an Ebitengine game headless as a vmhost guest](run-an-ebitengine-game-headless-as-a-vmhost-guest.md) (`method:run-an-ebitengine-game-headless-as-a-vmhost-guest`) alternative to this
-- [Test a mod by driving the real game windowed with screenshots](test-a-mod-by-driving-the-real-game-windowed-with-screenshots.md) (`method:test-a-mod-by-driving-the-real-game-windowed-with-screenshots`) alternative to this
+- part of [Torque2D](../repo/torquegameengines--torque2d.md) (`repo:torquegameengines/torque2d`): method:drive-an-engine-editor-by-scripted-input-and-screenshots provenance names 'torquegameengines torque2d'

@@ -41,5 +41,4 @@ can1357/oh-my-pi@28d999a1b0 .omp/skills/system-prompts/SKILL.md
 
 ## Links
 
-- alternative to [Prompt small models with examples and code-enforced format](prompt-small-models-with-examples-and-code-enforced-format.md) (`method:prompt-small-models-with-examples-and-code-enforced-format`): frontier-model house style; the small-model method inverts several of these rules
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:write-system-prompts-with-literal-tags-and-rfc-2119-keywords provenance names 'can1357 oh my pi'

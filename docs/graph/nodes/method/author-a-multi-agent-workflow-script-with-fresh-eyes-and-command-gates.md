@@ -4,7 +4,9 @@ Method · `method:author-a-multi-agent-workflow-script-with-fresh-eyes-and-comma
 
 Write a large agent job as a compiled workflow script: size the topology to the stakes, give every plan and draft a reviewer with no shared context, type each subagent result, gate loops on real commands, test pieces before submitting.
 
+- Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/dynamic-workflow/docs/analysis.md
 - Also called: CreateWorkflow, dynamic workflow, planner reviewer loop, subagent fan-out script, workflow holes
+- 'dynamic workflow' also names, in rank order: `method:orchestrate-subagents-with-a-deterministic-workflow-script`
 
 ## When to use
 
@@ -41,5 +43,4 @@ https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/a
 ## Links
 
 - alternative to [Loop fresh agents until a round reports the goal met (Ralph loop)](loop-fresh-agents-until-a-round-reports-the-goal-met.md) (`method:loop-fresh-agents-until-a-round-reports-the-goal-met`): a compiled script with typed results and holes instead of an open loop of fresh agents
-- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`)
-- uses [Draft with full context, then review with fresh subagents](draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`)
+- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`): method:author-a-multi-agent-workflow-script-with-fresh-eyes-and-command-gates provenance names 'zai org zcode'

@@ -41,5 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [GSAP](../repo/greensock--gsap.md) (`repo:greensock/gsap`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:cinematic-gsap-lenis-motion-system provenance names 'mengto skills'
+- uses [GSAP](../repo/greensock--gsap.md) (`repo:greensock/gsap`): method:cinematic-gsap-lenis-motion-system inputs names 'gsap'

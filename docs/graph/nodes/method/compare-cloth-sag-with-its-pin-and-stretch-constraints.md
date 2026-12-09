@@ -4,6 +4,8 @@ Method · `method:compare-cloth-sag-with-its-pin-and-stretch-constraints`
 
 Measure how a pinned fabric swatch sags and stretches under two constraint settings.
 
+- Source: docs/methods-simulation-physics.md#compare-cloth-sag-with-its-pin-and-stretch-constraints
+
 ## Decide
 
 For a simple fabric display, keep the rest cloth, pin mask and material constraints editable. Decide whether the picture needs plausible sag, stable seams or measured stretch. Declare length and frame units.

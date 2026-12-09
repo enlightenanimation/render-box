@@ -11,4 +11,4 @@ Turns one image into a 3D scene of separately movable objects: removes objects l
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

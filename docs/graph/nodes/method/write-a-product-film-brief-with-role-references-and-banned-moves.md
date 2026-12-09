@@ -4,6 +4,7 @@ Method · `method:write-a-product-film-brief-with-role-references-and-banned-mov
 
 Long-form brief that casts the model as a senior motion designer, names reference quality, states what the film is not, and lists banned clichés before any scene.
 
+- Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/daniel-haida-636937.md
 - Also called: anti-goal prompt, role prompt motion design, this is not a generic explainer
 
 ## When to use
@@ -40,5 +41,4 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (Taxtello, Mimicly
 
 ## Links
 
-- alternative to [Structure a launch video as problem, solution, use cases, offer](aida-launch-video-structure.md) (`method:aida-launch-video-structure`): structure prompt vs anti-goal brief: one orders beats, the other bounds taste
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:write-a-product-film-brief-with-role-references-and-banned-moves provenance names 'yihui dev awesome opus5 5 videos'

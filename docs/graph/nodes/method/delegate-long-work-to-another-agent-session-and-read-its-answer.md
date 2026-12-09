@@ -4,7 +4,10 @@ Method · `method:delegate-long-work-to-another-agent-session-and-read-its-answe
 
 Start a separate watched agent session for work that can run beside yours, needs another vendor's view, takes long or needs its own folder; wait, read its answer, close it; do quick work yourself.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/hachi/AGENTS.md
 - Also called: agent delegation, harness goal, multi-agent, second opinion
+- 'agent delegation' also names, in rank order: `method:delegate-to-a-paid-agent-on-evidence-with-a-spend-cap-and-idempotency-key`
+- 'multi agent' also names, in rank order: `method:delegate-to-a-paid-agent-on-evidence-with-a-spend-cap-and-idempotency-key`
 
 ## When to use
 
@@ -40,4 +43,4 @@ github.com/autonomous-ai/openharness plugins/harness/skills/harness
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:delegate-long-work-to-another-agent-session-and-read-its-answer provenance names 'autonomous ai openharness'

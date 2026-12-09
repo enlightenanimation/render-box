@@ -10,4 +10,4 @@ Agent skill for lit, layered pixel art (stills, loops, games, UI): an engine com
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

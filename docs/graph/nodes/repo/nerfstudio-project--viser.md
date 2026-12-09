@@ -10,4 +10,5 @@ Python library for interactive 3D visualisation in the browser: coordinate frame
 
 ## Links
 
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [three](../tool/three.md) (`tool:three`): read in tqtqliu/free4d at 98302575c8b2: lib/viewcrafter/extern/monst3r/viser/docs/source/conventions.md names 'three'

@@ -11,5 +11,4 @@ Source repository · `repo:davidhdev/react-bits`
 
 ## Links
 
-- alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): component library of animated blocks versus the HyperFrames registry
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

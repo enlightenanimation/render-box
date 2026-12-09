@@ -6,6 +6,9 @@ Measure which of draw calls, fill rate, triangles or texture memory limits a thr
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/mobile-performance-budget/SKILL.md
 - Also called: draw calls, instancing, mobile webgl, three.js performance
+- 'draw calls' also names, in rank order: `method:budget-assets-per-target-platform`, `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`, `method:optimize-threejs-games`
+- 'instancing' also names, in rank order: `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`
+- 'three js performance' also names, in rank order: `method:optimize-threejs-games`
 
 ## When to use
 
@@ -41,5 +44,5 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit provenance names 'nirholas three ws'
+- requires [three](../tool/three.md) (`tool:three`): method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit method names 'three'

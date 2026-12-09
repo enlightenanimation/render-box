@@ -41,8 +41,7 @@ https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9
 
 ## Links
 
-- alternative to [measure.replay](../op/measure.replay.md) (`op:measure.replay`): same record-then-rerun idea applied to whole agent sessions instead of single render calls
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:replay-recorded-agent-sessions-as-keyless-regression-tests provenance names 'deepseek ai deepseek harness'
 
 ## Linked from
 

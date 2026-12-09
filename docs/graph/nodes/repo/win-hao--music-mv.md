@@ -11,7 +11,7 @@ Coding agent makes a music video for a song in six stages; every frame drawn in 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

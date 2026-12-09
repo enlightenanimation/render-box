@@ -4,6 +4,7 @@ Method · `method:keep-format-unknowns-in-open-items-with-a-settling-save`
 
 Write a format specification as settled facts only, and keep each genuine unknown as a self-contained item with Question, Known, Need and the save that would settle it.
 
+- Source: https://github.com/cadmpeg/cadmpeg/blob/691731eca5c2705ba6776b004e5ef39692469cff/docs/formats/README.md
 - Also called: format specification writing, open items, unknowns list
 
 ## When to use
@@ -40,4 +41,4 @@ cadmpeg docs/formats/README.md
 
 ## Links
 
-- part of [cadmpeg](../repo/cadmpeg--cadmpeg.md) (`repo:cadmpeg/cadmpeg`)
+- part of [cadmpeg](../repo/cadmpeg--cadmpeg.md) (`repo:cadmpeg/cadmpeg`): method:keep-format-unknowns-in-open-items-with-a-settling-save provenance names 'cadmpeg'

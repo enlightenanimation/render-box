@@ -10,4 +10,4 @@ Compact parameter panel for tuning creative code values in the browser.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

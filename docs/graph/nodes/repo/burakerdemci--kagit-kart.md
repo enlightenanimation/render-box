@@ -11,5 +11,4 @@ Browser kart racer set in a book where all meshes, paper textures, cut-paper let
 
 ## Links
 
-- cites [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

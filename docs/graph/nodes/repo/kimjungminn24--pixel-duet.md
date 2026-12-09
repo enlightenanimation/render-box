@@ -11,4 +11,4 @@ Browser app where a model draws pixel art stroke by stroke; a person can pause, 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

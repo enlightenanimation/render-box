@@ -41,7 +41,7 @@ https://github.com/OpenDCAI/GameFactory-3A@7a066e580d9d agent_skills/asset_qa/mo
 
 ## Links
 
-- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`)
-- uses [BVH](../format/bvh.md) (`format:bvh`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`): method:solve-character-motion-from-a-json-rhythm-and-program provenance names 'opendcai gamefactory 3a'
+- uses [BVH](../format/bvh.md) (`format:bvh`): method:solve-character-motion-from-a-json-rhythm-and-program summary names 'bvh'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:solve-character-motion-from-a-json-rhythm-and-program summary names 'glb'
 - verifies [measure.motion](../op/measure.motion.md) (`op:measure.motion`): measure.motion can score the exported curves

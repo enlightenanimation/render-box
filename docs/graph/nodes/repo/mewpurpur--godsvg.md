@@ -11,5 +11,5 @@ SVG editor where visual edits and clean, human-readable SVG code stay in sync, w
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [SVG](../format/svg.md) (`format:svg`): repo:mewpurpur/godsvg summary names 'svg'

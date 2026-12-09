@@ -11,5 +11,5 @@ Godot 4.6 learning project for an Earth-scale planet: GDScript chunked LOD terra
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:cuberact/godot-cuberact-planet-chunked-lod summary names 'godot'

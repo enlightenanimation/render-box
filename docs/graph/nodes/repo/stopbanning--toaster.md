@@ -11,5 +11,5 @@ Listens to music and rewrites Strudel code for beat, drums, bass and chords live
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Strudel](../tool/strudel.md) (`tool:strudel`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Strudel](../tool/strudel.md) (`tool:strudel`): repo:stopbanning/toaster summary names 'strudel'

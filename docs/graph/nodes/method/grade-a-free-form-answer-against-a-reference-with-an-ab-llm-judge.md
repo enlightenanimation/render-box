@@ -4,6 +4,7 @@ Method · `method:grade-a-free-form-answer-against-a-reference-with-an-ab-llm-ju
 
 Have a judge model compare only the candidate's final answer to a trusted reference and reply with a single letter (correct or incorrect, optionally not attempted), then parse that letter into accuracy.
 
+- Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/opencompass/configs/datasets/HLE/hle_llmverify_rawprompt_gen_0970dd.py
 - Also called: GRADER_TEMPLATE, LLM as judge, SimpleQA grader, answer equivalence judge, reference-based grading
 
 ## When to use
@@ -40,9 +41,8 @@ open-compass/opencompass configs/datasets/HLE/hle_llmverify_rawprompt_gen_0970dd
 
 ## Links
 
-- alternative to [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`): text-answer equivalence judge with a reference, not a visual judge
-- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`): method:grade-a-free-form-answer-against-a-reference-with-an-ab-llm-judge provenance names 'open compass opencompass'
+- uses [JSON](../format/json.md) (`format:json`): method:grade-a-free-form-answer-against-a-reference-with-an-ab-llm-judge method names 'json'
 
 ## Linked from
 

@@ -870,38 +870,40 @@
  "graph": {
   "counts": {
    "by_edge": {
-    "alternative_to": 545,
+    "alternative_to": 285,
     "better_than": 3,
-    "cites": 21,
-    "duplicate_of": 3,
-    "implements": 101,
-    "part_of": 2154,
-    "requires": 1834,
-    "supersedes": 6,
-    "uses": 1409,
-    "verifies": 556
+    "cites": 9,
+    "duplicate_of": 2,
+    "implements": 90,
+    "part_of": 2144,
+    "requires": 1870,
+    "supersedes": 3,
+    "uses": 2068,
+    "verifies": 427
    },
    "by_type": {
     "format": 103,
-    "licence": 16,
-    "method": 1724,
-    "model": 198,
+    "licence": 35,
+    "method": 1723,
+    "model": 191,
     "op": 96,
-    "paper": 162,
-    "project": 241,
-    "repo": 1318,
+    "paper": 159,
+    "project": 238,
+    "repo": 1317,
     "skill": 54,
-    "tool": 234,
-    "verifier": 524
+    "tool": 233,
+    "verifier": 522
    },
-   "edges": 6632,
-   "nodes": 4670
+   "edges": 6901,
+   "isolated": 423,
+   "nodes": 4671,
+   "shared_aliases": 588
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "d26a4b6cbac9546e7f8fb69a86998078930ca42210b78c51b00ccba73f9da581",
-  "version": "e30159abcad6385c"
+  "sha256": "af4ea58c28660658a231f54bc9f888fc5e9dcc3301f629f9a24ad454f2729628",
+  "version": "cc62cd36e4f2e261"
  },
  "kit": {
   "checks": [
@@ -2370,6 +2372,7 @@
  ],
  "ops": [
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -2399,6 +2402,7 @@
    "version": 3
   },
   {
+   "carried": true,
    "examples": [],
    "family": "web.snapshot",
    "name": "web.snapshot",
@@ -2417,6 +2421,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "web.pdf",
    "name": "web.pdf",
@@ -2431,6 +2436,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "glsl.render",
    "name": "glsl.render",
@@ -2451,6 +2457,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "lottie.render",
    "name": "lottie.render",
@@ -2469,6 +2476,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "manim.render",
    "name": "manim.render",
@@ -2490,6 +2498,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "mermaid.render",
    "name": "mermaid.render",
@@ -2509,6 +2518,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "graphviz.render",
    "name": "graphviz.render",
@@ -2526,6 +2536,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "typst.compile",
    "name": "typst.compile",
@@ -2543,6 +2554,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "one-day-of-tides",
     "the-last-train",
@@ -2614,6 +2626,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -2642,6 +2655,7 @@
    "version": 2
   },
   {
+   "carried": true,
    "examples": [
     "the-iris",
     "one-day-of-tides",
@@ -2689,6 +2703,7 @@
    "version": 3
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short",
     "common"
@@ -2725,6 +2740,7 @@
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.transcode",
    "name": "media.transcode",
@@ -2759,6 +2775,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.frames",
    "name": "video.frames",
@@ -2790,6 +2807,7 @@
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.process",
    "name": "audio.process",
@@ -2816,6 +2834,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.probe",
    "name": "media.probe",
@@ -2839,6 +2858,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "smoke-and-silk",
     "chain-reaction",
@@ -2867,6 +2887,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.join",
    "name": "media.join",
@@ -2886,6 +2907,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.transcribe",
    "name": "audio.transcribe",
@@ -2909,6 +2931,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.evidence",
    "name": "media.evidence",
@@ -2929,6 +2952,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "media.concat",
    "name": "media.concat",
@@ -2948,6 +2972,7 @@
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.convert",
    "name": "image.convert",
@@ -2968,6 +2993,7 @@
    "version": 2
   },
   {
+   "carried": true,
    "examples": [],
    "family": "svg.trace",
    "name": "svg.trace",
@@ -2991,6 +3017,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "svg.render",
    "name": "svg.render",
@@ -3010,6 +3037,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.sheet",
    "name": "image.sheet",
@@ -3029,6 +3057,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.edit",
    "name": "image.edit",
@@ -3045,6 +3074,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.cutout",
    "name": "image.cutout",
@@ -3062,6 +3092,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.remove_background",
    "name": "image.remove_background",
@@ -3080,6 +3111,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -3102,6 +3134,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.segment",
    "name": "image.segment",
@@ -3123,6 +3156,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.segment",
    "name": "video.segment",
@@ -3146,6 +3180,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -3183,6 +3218,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.voice_convert",
    "name": "audio.voice_convert",
@@ -3202,6 +3238,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.clean",
    "name": "audio.clean",
@@ -3228,6 +3265,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.measure",
    "name": "audio.measure",
@@ -3243,6 +3281,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.face_match",
    "name": "video.face_match",
@@ -3261,6 +3300,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "face.readback",
    "name": "face.readback",
@@ -3279,6 +3319,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "blender.check",
    "name": "blender.check",
@@ -3294,6 +3335,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "cad.build",
    "name": "cad.build",
@@ -3316,6 +3358,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "model.preview",
    "name": "model.preview",
@@ -3333,6 +3376,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3351,6 +3395,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3373,6 +3418,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "matte.render",
    "name": "matte.render",
@@ -3390,6 +3436,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3412,6 +3459,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3435,6 +3483,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3452,6 +3501,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.pose_track",
    "name": "video.pose_track",
@@ -3474,6 +3524,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "puppet.render",
    "name": "puppet.render",
@@ -3496,6 +3547,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.speaker_match",
    "name": "audio.speaker_match",
@@ -3513,6 +3565,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.line_check",
    "name": "audio.line_check",
@@ -3536,6 +3589,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3552,6 +3606,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.voice_consistency",
    "name": "audio.voice_consistency",
@@ -3566,6 +3621,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "audio.adr",
    "name": "audio.adr",
@@ -3585,6 +3641,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "story.compile",
    "name": "story.compile",
@@ -3597,6 +3654,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "interactive.play",
    "name": "interactive.play",
@@ -3619,6 +3677,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "material.synth",
    "name": "material.synth",
@@ -3634,6 +3693,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.depth",
    "name": "video.depth",
@@ -3650,6 +3710,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "image.inpaint",
    "name": "image.inpaint",
@@ -3666,6 +3727,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "common"
    ],
@@ -3688,6 +3750,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3706,6 +3769,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.lip_sync",
    "name": "video.lip_sync",
@@ -3723,6 +3787,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.grade_match",
    "name": "video.grade_match",
@@ -3739,6 +3804,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.relight",
    "name": "video.relight",
@@ -3762,6 +3828,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.interpolate",
    "name": "video.interpolate",
@@ -3778,6 +3845,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "video.upscale",
    "name": "video.upscale",
@@ -3795,6 +3863,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3816,6 +3885,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.replay",
    "name": "measure.replay",
@@ -3834,6 +3904,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.motion",
    "name": "measure.motion",
@@ -3853,6 +3924,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.cuts",
    "name": "measure.cuts",
@@ -3868,6 +3940,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.layout",
    "name": "measure.layout",
@@ -3888,6 +3961,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.trace",
    "name": "measure.trace",
@@ -3909,6 +3983,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -3944,6 +4019,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.text_match",
    "name": "measure.text_match",
@@ -3962,6 +4038,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "physics.batch",
    "name": "physics.batch",
@@ -3991,6 +4068,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "physics.run",
    "name": "physics.run",
@@ -4020,6 +4098,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "physics.measure",
    "name": "physics.measure",
@@ -4037,6 +4116,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "hair.batch",
    "name": "hair.batch",
@@ -4070,6 +4150,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "crowd.run",
    "name": "crowd.run",
@@ -4089,6 +4170,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "physics.fit",
    "name": "physics.fit",
@@ -4106,6 +4188,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "measure.trajectory",
    "name": "measure.trajectory",
@@ -4123,6 +4206,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -4142,6 +4226,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "score.from_cuts",
    "name": "score.from_cuts",
@@ -4167,6 +4252,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -4184,6 +4270,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -4202,6 +4289,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -4221,6 +4309,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "sound.resample",
    "name": "sound.resample",
@@ -4246,6 +4335,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -4283,6 +4373,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "chem.run",
    "name": "chem.run",
@@ -4312,6 +4403,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "chem.measure",
    "name": "chem.measure",
@@ -4340,6 +4432,7 @@
    "version": 1
   },
   {
+   "carried": false,
    "examples": [],
    "family": "chem.batch",
    "name": "chem.batch",
@@ -4369,6 +4462,7 @@
    "version": 1
   },
   {
+   "carried": false,
    "examples": [],
    "family": "particles.batch",
    "name": "particles.batch",
@@ -4395,6 +4489,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "sound.design",
    "name": "sound.design",
@@ -4408,6 +4503,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "foley.events",
    "name": "foley.events",
@@ -4426,6 +4522,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [
     "cinematic-short"
    ],
@@ -4444,6 +4541,7 @@
    "version": 1
   },
   {
+   "carried": true,
    "examples": [],
    "family": "sound.spatial",
    "name": "sound.spatial",

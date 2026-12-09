@@ -11,5 +11,5 @@ Godot 4 C# template with in-game tests, coverage and CI runs on Mesa software gr
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:chickensoft-games/godotgame summary names 'godot'

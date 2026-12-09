@@ -4,6 +4,7 @@ Method · `method:rig-cloth-with-bone-chains-for-follow-through`
 
 Give skirts, scarves, ribbons and hat brims their own short bone chains with lagged rotation, so a code-built character's cloth trails motion without a cloth simulation.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: cloth bone chain, follow through rig, secondary motion bones
 
 ## When to use
@@ -40,5 +41,4 @@ post:2121281423848194302; post:2120489276764983724
 
 ## Links
 
-- uses [blender-mcp](../repo/ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [blender](../tool/blender.md) (`tool:blender`): method:rig-cloth-with-bone-chains-for-follow-through trigger names 'blender'

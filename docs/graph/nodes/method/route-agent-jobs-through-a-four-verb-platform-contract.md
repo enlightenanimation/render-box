@@ -4,7 +4,7 @@ Method · `method:route-agent-jobs-through-a-four-verb-platform-contract`
 
 An agent drives training or render jobs on Docker, Kubernetes, Slurm, a cloud box or a virtualenv through one submit/status/logs/cancel contract over each native CLI, recording every run in a job record.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/plugins/nvidia-tao-toolkit/AGENTS.md
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/plugins/nvidia-tao-toolkit/AGENTS.md
 - Also called: TAO Claw agent, job record, platform-neutral job contract, submit status logs cancel
 
 ## When to use
@@ -41,4 +41,4 @@ NVIDIA/skills plugins/nvidia-tao-toolkit/AGENTS.md @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:route-agent-jobs-through-a-four-verb-platform-contract provenance names 'nvidia skills'

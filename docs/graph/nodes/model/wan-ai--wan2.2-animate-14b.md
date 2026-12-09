@@ -8,7 +8,8 @@ Open 14B model replacing or animating a character from a driving video.
 - Licence: Apache-2.0
 - Weights (GB): 28
 - Also called: Wan replace, character replace, character swap, wan animate
+- 'character swap' also names, in rank order: `model:akatz-ai/minimax-h3-character-swap-lora`
 
 ## Links
 
-- alternative to [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): whole-character swap, not just face
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

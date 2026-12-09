@@ -4,7 +4,7 @@ Method · `method:layer-agent-skills-as-shared-service-helper-persona-and-recipe
 
 Organise a tool's agent skills in tiers: one shared reference (auth, flags, safety), one generated skill per service, helper skills for frequent single actions, persona skills that bundle services, and short recipe skills of numbered commands.
 
-- Source: https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-shared/SKILL.md
+- Source: https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/docs/skills.md
 - Also called: generated skills, persona skills, recipe skills, skill family
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1
 
 ## Links
 
-- part of [Google Workspace CLI](../repo/googleworkspace--cli.md) (`repo:googleworkspace/cli`)
+- part of [Google Workspace CLI](../repo/googleworkspace--cli.md) (`repo:googleworkspace/cli`): method:layer-agent-skills-as-shared-service-helper-persona-and-recipe trigger names 'cli'

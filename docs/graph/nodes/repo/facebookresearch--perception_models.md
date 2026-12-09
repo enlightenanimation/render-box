@@ -11,5 +11,4 @@ Meta's Apache-2.0 image and video encoders plus PerceptionLM, usable for image-t
 
 ## Links
 
-- alternative to [measure.text_match](../op/measure.text_match.md) (`op:measure.text_match`): learned similarity score as a pre-gate
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

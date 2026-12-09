@@ -41,4 +41,4 @@ anomalyco/opencode packages/codemode/AGENTS.md
 
 ## Links
 
-- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`)
+- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`): method:keep-script-host-state-as-json-cursors-for-suspend-and-resume provenance names 'anomalyco opencode'

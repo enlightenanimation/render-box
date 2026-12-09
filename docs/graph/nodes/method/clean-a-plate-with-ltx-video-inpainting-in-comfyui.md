@@ -4,6 +4,7 @@ Method · `method:clean-a-plate-with-ltx-video-inpainting-in-comfyui`
 
 Remove objects from a video plate by thresholding and growing a painted mask, inpainting with LTX-Video image-to-video in place, and compositing the result back over the untouched plate.
 
+- Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/clean.json
 - Also called: LTXV inpaint, plate clean, video object removal
 
 ## When to use
@@ -40,7 +41,6 @@ ainvfx/ainvfx-paintaplate web/workflows/clean.json, cleanup.json
 
 ## Links
 
-- alternative to [image.inpaint](../op/image.inpaint.md) (`op:image.inpaint`): temporal video inpainting of a whole plate
-- part of [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`)
-- uses [LTX-Video](../repo/lightricks--ltx-video.md) (`repo:lightricks/ltx-video`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`): method:clean-a-plate-with-ltx-video-inpainting-in-comfyui provenance names 'ainvfx ainvfx paintaplate'
+- uses [LTX-Video](../repo/lightricks--ltx-video.md) (`repo:lightricks/ltx-video`): method:clean-a-plate-with-ltx-video-inpainting-in-comfyui summary names 'ltx video'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): read in ainvfx/ainvfx-paintaplate at 63eb2b2484a2: web/workflows/clean.json names 'comfy'

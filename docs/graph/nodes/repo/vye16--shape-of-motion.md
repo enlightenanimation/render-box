@@ -8,10 +8,11 @@ Source repository · `repo:vye16/shape-of-motion`
 - Pinned at: 579753e1c7ba96f60cd7690e5b835627bd1935e9
 - Licence: MIT
 - Also called: shape of motion
+- 'shape of motion' also names, in rank order: `paper:arxiv:2407.13764`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

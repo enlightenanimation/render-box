@@ -11,5 +11,5 @@ Source repository · `repo:chetaslua/the-tea-ride`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [HTML](../format/html.md) (`format:html`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [HTML](../format/html.md) (`format:html`): repo:chetaslua/the-tea-ride summary names 'html'

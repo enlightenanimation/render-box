@@ -4,6 +4,7 @@ Method · `method:source-licensed-archive-footage-with-per-clip-records`
 
 For documentary styles cut from real material, search public archives, fetch with licence and author captured, log which source span lands where in the film, and generate a sources page.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/caption-news/demo/tools/footage.py
 - Also called: SOURCES.jsonl, archive footage sourcing, public domain footage
 
 ## When to use
@@ -40,4 +41,4 @@ lemo-opuscar styles/*/demo/tools/footage.py (e.g. caption-news)
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:source-licensed-archive-footage-with-per-clip-records provenance names 'lemo opuscar'

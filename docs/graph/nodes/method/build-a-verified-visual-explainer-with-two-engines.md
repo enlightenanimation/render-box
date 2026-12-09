@@ -4,9 +4,10 @@ Method · `method:build-a-verified-visual-explainer-with-two-engines`
 
 Route a topic to a 3D CAD-style engine (physical objects) or a 2D conceptual engine (algorithms, systems), ground real machines in verified specs, write a pure simulation model with tests, and pass headless visual QA plus two fresh-context reviewers.
 
-- Source: https://github.com/aaryan1524/visualize
+- Source: https://github.com/aaryan1524/visualize/blob/688a8640815cfe7de3264bc7b822ca398dfc6089/README.md
 - Licence: MIT
 - Also called: claims test, explainer figure, fresh context verifier, visualize skill, voice-guided explainer
+- 'explainer figure' also names, in rank order: `method:explain-a-concept-as-a-crafted-isometric-physical-object`
 
 ## When to use
 
@@ -42,11 +43,9 @@ aaryan1524/visualize SKILL.md, examples/*/claims.test.mjs
 
 ## Links
 
-- part of [Visualize](../repo/aaryan1524--visualize.md) (`repo:aaryan1524/visualize`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- requires [Kokoro](../tool/kokoro.md) (`tool:kokoro`)
-- requires [three](../tool/three.md) (`tool:three`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [Visualize](../repo/aaryan1524--visualize.md) (`repo:aaryan1524/visualize`): method:build-a-verified-visual-explainer-with-two-engines provenance names 'aaryan1524 visualize'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- verifies [HTML](../format/html.md) (`format:html`): method:build-a-verified-visual-explainer-with-two-engines expected_artifact names 'html'
 
 ## Linked from
 

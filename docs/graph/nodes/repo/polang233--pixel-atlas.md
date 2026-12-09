@@ -11,7 +11,7 @@ Pixel-art sprite corpus and atlas tooling; licence to verify.
 
 ## Links
 
-- requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`)
+- requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`): licence field: MPL-2.0
 
 ## Linked from
 

@@ -4,6 +4,8 @@ Method · `method:check-directional-color-before-reusing-a-viewer-splat-export`
 
 An export can contain a valid set of splats whose color is constant through a camera move. Flash3D’s checked viewer exporter rotates the geometry and writes only the constant color band. That representation suits a preview even when the edit depends on directional appearance.
 
+- Source: docs/methods-pipeline-packaging.md#check-directional-color-before-reusing-a-viewer-splat-export
+
 ## Decide
 
 Inspect the exported color fields and verify how a held surface responds to two physical viewing directions. Preserve the full source coefficients and basis if the shot needs directional appearance after placement. Use the viewer copy when constant appearance meets the shot's needs.

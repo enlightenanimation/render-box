@@ -6,10 +6,11 @@ OGC streaming format for massive 3D geospatial content (cities, terrain, photogr
 
 - Source: https://www.ogc.org/standard/3dtiles/
 - Also called: 3D Tiles, 3d tiles, b3dm, cesium tiles
+- '3d tiles' also names, in rank order: `repo:cesiumgs/cesium`, `tool:cesium`
 
 ## Linked from
 
-- [Write a Cesium CustomShader against feature ids and metadata](../method/write-a-cesium-customshader-against-feature-ids-and-metadata.md) (`method:write-a-cesium-customshader-against-feature-ids-and-metadata`) requires this
+- [Write a Cesium CustomShader against feature ids and metadata](../method/write-a-cesium-customshader-against-feature-ids-and-metadata.md) (`method:write-a-cesium-customshader-against-feature-ids-and-metadata`) uses this
 - [Google Photorealistic 3D Tiles](../project/google-photorealistic-3d-tiles.md) (`project:google-photorealistic-3d-tiles`) uses this
 - [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`) implements this
 - [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`) uses this

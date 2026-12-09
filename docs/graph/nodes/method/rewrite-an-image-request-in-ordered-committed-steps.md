@@ -4,8 +4,10 @@ Method · `method:rewrite-an-image-request-in-ordered-committed-steps`
 
 A prompt-rewriter system prompt that splits the brief into fixed and open choices, then commits one decision per step (subject, setting, composition, light, text, aspect) without revisiting, outputting an observer-style paragraph plus aspect ratio.
 
-- Source: https://github.com/ahekot/comfyui_vnccs
+- Source: https://github.com/ahekot/comfyui_vnccs/blob/3498e860bb987a74f15d2aa64bff19030d20502b/character_template/qwen_image_21_t2i_system_prompt.txt
 - Also called: image system prompt, prompt enhancer, prompt rewriter
+- 'prompt enhancer' also names, in rank order: `method:expand-short-requests-with-the-model-family-enhancer-prompt`, `method:rewrite-short-prompts-with-an-llm-before-generation`, `method:rewrite-edit-prompts-into-the-training-caption-style`
+- 'prompt rewriter' also names, in rank order: `method:expand-a-terse-generation-prompt-into-a-five-component-prompt`
 
 ## When to use
 
@@ -41,5 +43,5 @@ ahekot/comfyui_vnccs character_template/qwen_image_21_t2i_system_prompt.txt, qi2
 
 ## Links
 
-- part of [ComfyUI_VNCCS](../repo/ahekot--comfyui_vnccs.md) (`repo:ahekot/comfyui_vnccs`)
-- uses [Qwen-Image](../model/qwen--qwen-image.md) (`model:qwen/qwen-image`)
+- part of [ComfyUI_VNCCS](../repo/ahekot--comfyui_vnccs.md) (`repo:ahekot/comfyui_vnccs`): method:rewrite-an-image-request-in-ordered-committed-steps provenance names 'ahekot comfyui vnccs'
+- uses [Qwen-Image](../model/qwen--qwen-image.md) (`model:qwen/qwen-image`): method:rewrite-an-image-request-in-ordered-committed-steps provenance names 'qwen image'

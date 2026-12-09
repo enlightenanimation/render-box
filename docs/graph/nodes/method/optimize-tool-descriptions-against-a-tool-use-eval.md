@@ -4,6 +4,7 @@ Method · `method:optimize-tool-descriptions-against-a-tool-use-eval`
 
 Treat each MCP tool description as an editable prompt segment and optimise it against a dataset of questions whose answers need the tool.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/scripts/optimizer_algorithms/metaprompt_context7_remote_mcp_example.py
 - Also called: MCP tool description optimisation, tool prompt tuning
 
 ## When to use
@@ -40,8 +41,8 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/scripts/optimizer_algorithms/metapro
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-- requires [Optimize an agent system prompt against an eval set](optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:optimize-tool-descriptions-against-a-tool-use-eval provenance names 'comet ml opik'
+- uses [Optimize an agent system prompt against an eval set](optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`): read in comet-ml/opik at a9184e21cbfd: sdks/opik_optimizer/scripts/optimizer_algorithms/metaprompt_context7_remote_mcp_example.py names 'prompt optimization'
 
 ## Linked from
 

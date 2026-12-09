@@ -4,11 +4,14 @@ Format · `format:usd`
 
 Universal Scene Description layered scene files (usda, usdc, usdz).
 
-- Also called: OpenUSD, usd, usda, usdc, usdz
+- Source: https://openusd.org/
+- Also called: OpenUSD, usd, usda, usdc
+- 'openusd' also names, in rank order: `repo:pixaranimationstudios/openusd`
+- 'usd' also names, in rank order: `repo:pixaranimationstudios/openusd`
 
 ## Links
 
-- uses [usd-core](../tool/usd-core.md) (`tool:usd-core`)
+- uses [usd-core](../tool/usd-core.md) (`tool:usd-core`): tool:usd-core summary names 'openusd'
 
 ## Linked from
 

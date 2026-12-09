@@ -11,7 +11,7 @@ Open collection of SKILL.md agent skills for marketing work (copy, SEO, metrics)
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

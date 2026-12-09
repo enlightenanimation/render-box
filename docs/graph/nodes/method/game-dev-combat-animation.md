@@ -6,6 +6,7 @@ Design attack keys from upper-arm, forearm and blade intents, test every frame o
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/game-dev-combat-animation/SKILL.md
 - Also called: arm wrist check, attack animation, blind A/B, combat animation
+- 'attack animation' also names, in rank order: `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`
 
 ## When to use
 
@@ -41,11 +42,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
-- uses [measure.motion](../op/measure.motion.md) (`op:measure.motion`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:game-dev-combat-animation provenance names 'mengto skills'
 
 ## Linked from
 

@@ -11,8 +11,8 @@ Builds a SimCity-2000-style isometric pixel-art city from cadastral and OpenStre
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
-- uses [OpenStreetMap](../project/openstreetmap.md) (`project:openstreetmap`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
+- uses [OpenStreetMap](../project/openstreetmap.md) (`project:openstreetmap`): repo:adamklatovsky/izomapa summary names 'openstreetmap'
 
 ## Linked from
 

@@ -10,4 +10,4 @@ three.js dioramas rendered as pixel art with time of day, rain, snow, fog and pr
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

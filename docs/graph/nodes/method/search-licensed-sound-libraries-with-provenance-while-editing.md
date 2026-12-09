@@ -4,8 +4,10 @@ Method · `method:search-licensed-sound-libraries-with-provenance-while-editing`
 
 While an agent edits video, it searches open-licensed sound and music libraries by keyword, keeps only allowed licences and records the source and licence beside each cue.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: Openverse, SFX search, free sound effects
+- 'sfx search' also names, in rank order: `method:source-film-media-from-own-library-before-generating`
 
 ## When to use
 
@@ -41,5 +43,4 @@ post:2111140116572049485 (Openverse API, Freesound, Jamendo)
 
 ## Links
 
-- uses [Openverse API](../project/openverse-api.md) (`project:openverse-api`)
-- uses [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`)
+- uses [Openverse API](../project/openverse-api.md) (`project:openverse-api`): method:search-licensed-sound-libraries-with-provenance-while-editing provenance names 'openverse api'

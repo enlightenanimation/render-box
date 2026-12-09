@@ -8,10 +8,11 @@ Code and demo for VLM pixel-space reasoning.
 - Pinned at: a3a6c3a557a87d89ffaec825bd8c8d09b719fb97
 - Licence: MIT
 - Also called: pixel reasoner
+- 'pixel reasoner' also names, in rank order: `paper:arxiv:2505.15966`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

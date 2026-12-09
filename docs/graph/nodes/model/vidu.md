@@ -4,8 +4,9 @@ Model · `model:vidu`
 
 Shengshu hosted video model used with start and end frames.
 
+- Source: https://arxiv.org/html/2405.04233
 - Licence: proprietary
 
 ## Links
 
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): closed or open generator usable as a generation route beside the hosted generators
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

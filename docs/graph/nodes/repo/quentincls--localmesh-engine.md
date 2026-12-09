@@ -11,8 +11,8 @@ Offline photo or four-view to textured GLB on 8 GB NVIDIA GPUs; fuses views duri
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:quentincls/localmesh-engine summary names 'glb'
 
 ## Linked from
 

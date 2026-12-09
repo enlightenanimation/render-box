@@ -11,4 +11,4 @@ Curated list of papers, datasets, models, agents and benchmarks for editable 3D 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

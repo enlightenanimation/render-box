@@ -6,6 +6,6 @@ Write and lock the premise of a studio film: 3 to 5 independent one-line premise
 
 - Source: skills/render-studio-premise/SKILL.md
 
-## Linked from
+## Links
 
-- [Structure a launch video as problem, solution, use cases, offer](../method/aida-launch-video-structure.md) (`method:aida-launch-video-structure`) uses this
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-premise/SKILL.md:60 names sandbox.run

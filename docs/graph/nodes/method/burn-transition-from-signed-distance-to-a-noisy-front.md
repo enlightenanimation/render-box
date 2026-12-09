@@ -4,7 +4,7 @@ Method · `method:burn-transition-from-signed-distance-to-a-noisy-front`
 
 Change scenes with a paper-burn wipe: one full-screen pass classifies each pixel as frozen old frame, burning band or live new scene from its signed distance to a noise-displaced front, adding char and ember glow.
 
-- Source: https://github.com/mengto/skills
+- Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/paper-cinder-transition/PROMPT.md
 - Also called: cinder wipe, ember dissolve, page burn, paper burn transition
 
 ## When to use
@@ -41,5 +41,5 @@ mengto/skills agent-skills/web-design/paper-cinder-transition/SKILL.md
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:burn-transition-from-signed-distance-to-a-noisy-front provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/web-design/paper-cinder-transition/SKILL.md names 'three'

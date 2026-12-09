@@ -4,6 +4,7 @@ Method · `method:one-shape-motion-broll-timed-to-spoken-words`
 
 For a talking-head video, make cutaway clips where a single shape morphs size, corners and colour between states, driven by a cursor's clicks and drags, with each change landing on a transcript word.
 
+- Source: https://github.com/barty-bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/motion-broll/SKILL.md
 - Also called: animated cutaways, motion broll, talking head overlays, word-timed motion
 
 ## When to use
@@ -40,6 +41,4 @@ barty-bart/motion-graphics skills/motion-broll/SKILL.md
 
 ## Links
 
-- part of [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`): method:one-shape-motion-broll-timed-to-spoken-words trigger names 'motion graphics'

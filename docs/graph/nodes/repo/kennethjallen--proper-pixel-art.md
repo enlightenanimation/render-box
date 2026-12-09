@@ -8,11 +8,13 @@ Converts noisy generated pixel art to its true-resolution grid; also works on vi
 - Pinned at: acc40ed0169366b2f26b58a05a7062e24e716a81
 - Licence: MIT
 - Also called: pixel art cleanup
+- 'pixel art cleanup' also names, in rank order: `repo:vurglepuddle/raster_to_pixel`
+- 'proper pixel art' also names, in rank order: `verifier:synthetic-pixel-grid-detection-benchmark`
 
 ## Links
 
-- implements [Snap generated pixel art to its true grid and palette](../method/snap-ai-pixel-art-to-true-grid-and-palette.md) (`method:snap-ai-pixel-art-to-true-grid-and-palette`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [Snap generated pixel art to its true grid and palette](../method/snap-ai-pixel-art-to-true-grid-and-palette.md) (`method:snap-ai-pixel-art-to-true-grid-and-palette`): method:snap-ai-pixel-art-to-true-grid-and-palette provenance names 'kennethjallen proper pixel art'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:judge-two-answers-pairwise-after-the-judge-writes-its-own`
 
 Ask a judge to first write its own answer, then compare answers A and B against it for correctness, helpfulness, relevance and concision, and emit one of five bracketed verdicts from much better to much worse.
 
+- Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/opencompass/configs/datasets/subjective/arena_hard/arena_hard_compare_rawprompt.py
 - Also called: A>>B verdict, Arena-Hard judge, pairwise LLM judge
 
 ## When to use
@@ -40,7 +41,7 @@ open-compass/opencompass configs/datasets/subjective/arena_hard/arena_hard_compa
 
 ## Links
 
-- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`)
+- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`): method:judge-two-answers-pairwise-after-the-judge-writes-its-own provenance names 'open compass opencompass'
 
 ## Linked from
 

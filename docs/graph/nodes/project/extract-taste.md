@@ -4,8 +4,6 @@ Project · `project:extract-taste`
 
 Tool that derives a visual language from reference footage and rebuilds it in code on a canvas.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: style extraction
-
-## Links
-
-- alternative to [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`): extracts the look from footage instead of authoring a preset
+- 'style extraction' also names, in rank order: `method:extract-a-reusable-style-config-from-reference-media`

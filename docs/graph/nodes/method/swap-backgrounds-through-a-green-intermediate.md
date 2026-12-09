@@ -4,6 +4,7 @@ Method · `method:swap-backgrounds-through-a-green-intermediate`
 
 Replace the background with flat green first, then generate the new background from that image, for better subject integration than a one-step swap.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: green intermediate, two-step background swap
 
 ## When to use
@@ -40,4 +41,5 @@ post:1962793455609946242
 
 ## Links
 
-- uses [Nano Banana](../model/nano-banana.md) (`model:nano-banana`)
+- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`): method:swap-backgrounds-through-a-green-intermediate method names image.remove_background
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): method:swap-backgrounds-through-a-green-intermediate check names measure.visual

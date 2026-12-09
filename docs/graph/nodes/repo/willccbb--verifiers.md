@@ -11,7 +11,7 @@ Library of reinforcement-learning environments for language models where each ta
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

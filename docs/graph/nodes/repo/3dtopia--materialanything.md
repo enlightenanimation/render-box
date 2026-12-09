@@ -11,4 +11,4 @@ Generates PBR materials for any 3D mesh with a material-aware diffusion model; v
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

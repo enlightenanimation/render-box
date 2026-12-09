@@ -11,7 +11,7 @@ Open push-pull modeller for Mac, Windows and Linux that opens SketchUp files, bu
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -9,4 +9,4 @@ Skill for building animated web slide decks from style presets, an HTML template
 
 ## Links
 
-- uses [HTML](../format/html.md) (`format:html`)
+- uses [HTML](../format/html.md) (`format:html`): repo:zarazhangrui/frontend-slides summary names 'html'

@@ -6,7 +6,8 @@ NVIDIA LoRA on ChronoEdit-14B (image editing via a video model prior) that follo
 
 - Source: https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers-Paint-Brush-Lora
 - Also called: chronoedit, paint brush edit
+- 'chronoedit' also names, in rank order: `repo:nv-tlabs/chronoedit`, `model:nvidia/chronoedit-14b-diffusers`
 
 ## Links
 
-- part of [ChronoEdit](../repo/nv-tlabs--chronoedit.md) (`repo:nv-tlabs/chronoedit`)
+- part of [ChronoEdit](../repo/nv-tlabs--chronoedit.md) (`repo:nv-tlabs/chronoedit`): model:nvidia/chronoedit-14b-diffusers-paint-brush-lora summary names 'chronoedit'

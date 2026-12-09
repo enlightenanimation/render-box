@@ -8,10 +8,11 @@ Trains small reusable KV caches offline by self-study to stand in for long conte
 - Pinned at: ef34ba97a06049c34820506e2c283746284ae5f0
 - Licence: Apache-2.0
 - Also called: cartridges, kv cache memory
+- 'cartridges' also names, in rank order: `method:compress-a-corpus-into-a-kv-cartridge-by-self-study`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

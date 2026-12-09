@@ -9,4 +9,4 @@ Project · `project:sand3d-organic`
 
 ## Links
 
-- part of [Sand3D](../repo/sandflow-ai--sand3d.md) (`repo:sandflow-ai/sand3d`)
+- part of [Sand3D](../repo/sandflow-ai--sand3d.md) (`repo:sandflow-ai/sand3d`): project:sand3d-organic summary names 'sand3d'

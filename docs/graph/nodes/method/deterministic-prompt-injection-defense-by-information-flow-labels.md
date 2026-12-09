@@ -6,6 +6,7 @@ Label content trusted or untrusted and by confidentiality, propagate labels most
 
 - Source: https://github.com/microsoft/agent-framework/blob/f862651e605ec254eb2387b2ddfff46343235a29/docs/decisions/0024-prompt-injection-defense.md
 - Also called: FIDES, information flow control, integrity labels, prompt injection defense, quarantined llm
+- 'fides' also names, in rank order: `project:fides-information-flow-control`
 
 ## When to use
 
@@ -41,8 +42,7 @@ microsoft/agent-framework docs/decisions/0024-prompt-injection-defense.md; docs/
 
 ## Links
 
-- alternative to [Prompt-injection attack x defense matrix with judges](../verifier/prompt-injection-attack-defense-matrix.md) (`verifier:prompt-injection-attack-defense-matrix`): a deterministic enforcement design rather than a test matrix of attacks
-- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`)
+- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`): method:deterministic-prompt-injection-defense-by-information-flow-labels provenance names 'microsoft agent framework'
 
 ## Linked from
 

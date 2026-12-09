@@ -8,10 +8,11 @@ Prompts, GIFs, a cleanup script and a Godot scene turning ChatGPT GIFs into grid
 - Pinned at: fafc131a74cfe1bdf5e37a1d6332006234424963
 - Licence: MIT
 - Also called: pixel effects
+- 'pixel effects' also names, in rank order: `repo:baenv/beanfx`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

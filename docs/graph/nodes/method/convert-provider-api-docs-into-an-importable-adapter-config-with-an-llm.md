@@ -41,5 +41,5 @@ https://github.com/CookSleep/gpt_image_playground/blob/a7eada80dfbc9381b725265a2
 
 ## Links
 
-- part of [gpt_image_playground](../repo/cooksleep--gpt_image_playground.md) (`repo:cooksleep/gpt_image_playground`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [gpt_image_playground](../repo/cooksleep--gpt_image_playground.md) (`repo:cooksleep/gpt_image_playground`): method:convert-provider-api-docs-into-an-importable-adapter-config-with-an-llm provenance names 'cooksleep gpt image playground'
+- uses [JSON](../format/json.md) (`format:json`): method:convert-provider-api-docs-into-an-importable-adapter-config-with-an-llm summary names 'json'

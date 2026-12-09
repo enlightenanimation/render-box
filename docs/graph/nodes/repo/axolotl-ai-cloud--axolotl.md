@@ -8,10 +8,11 @@ Open YAML-driven fine-tuning framework (LoRA, QLoRA, FSDP2, expert parallel for 
 - Pinned at: c75dcca3f99d47167eecd3dcb315c0b46d36b3c4
 - Licence: Apache-2.0
 - Also called: axolotl fine-tuning
+- 'axolotl' also names, in rank order: `method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

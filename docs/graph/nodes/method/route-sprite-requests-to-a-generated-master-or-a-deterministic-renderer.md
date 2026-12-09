@@ -4,8 +4,11 @@ Method · `method:route-sprite-requests-to-a-generated-master-or-a-deterministic
 
 Route a pixel-art request by asset kind: characters, creatures and effects get one image-model master then deterministic rig animation; props and terrain are drawn from a JSON spec of pixel, rect, line, ellipse and polygon commands; tilesets as one atlas.
 
-- Source: https://github.com/johnkinyanjui/sprite-maker
+- Source: https://github.com/johnkinyanjui/sprite-maker/blob/9de73a6136a1a045af2e8769349fbadc17dbef69/README.md
 - Also called: pixel art agent, sprite generation, sprite rig
+- 'pixel art agent' also names, in rank order: `repo:eyamans/texel-studio`
+- 'sprite generation' also names, in rank order: `method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair`, `method:choose-generated-asset-sources-by-type-and-budget`, `method:codex-gpt-image-2-5-flare`
+- 'sprite rig' also names, in rank order: `method:rig-a-sprite-on-depth-ordered-named-layers`
 
 ## When to use
 
@@ -42,5 +45,5 @@ johnkinyanjui/sprite-maker src-tauri/resources/skills/sprite-director/SKILL.md, 
 ## Links
 
 - alternative to [Animate a sprite character as one image-to-video clip per action from one master](animate-a-sprite-character-one-i2v-clip-per-action-from-one-master.md) (`method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master`): deterministic rig frames instead of video-model clips
-- part of [sprite-maker](../repo/johnkinyanjui--sprite-maker.md) (`repo:johnkinyanjui/sprite-maker`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [sprite-maker](../repo/johnkinyanjui--sprite-maker.md) (`repo:johnkinyanjui/sprite-maker`): method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer provenance names 'johnkinyanjui sprite maker'
+- uses [PNG](../format/png.md) (`format:png`): method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer expected_artifact names 'png'

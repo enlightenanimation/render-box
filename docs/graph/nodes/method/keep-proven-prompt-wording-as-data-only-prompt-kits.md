@@ -41,4 +41,4 @@ https://github.com/hypit-ai/hypit/blob/3297121b44aec2483d73b9f9615dfd25d85e875a/
 
 ## Links
 
-- part of [Hypit](../repo/hypit-ai--hypit.md) (`repo:hypit-ai/hypit`)
+- part of [Hypit](../repo/hypit-ai--hypit.md) (`repo:hypit-ai/hypit`): method:keep-proven-prompt-wording-as-data-only-prompt-kits provenance names 'hypit ai hypit'

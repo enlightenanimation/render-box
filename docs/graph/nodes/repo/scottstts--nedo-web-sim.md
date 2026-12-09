@@ -11,9 +11,9 @@ npm package (nedo-web-sim) wrapping the NeDO neural deformation solver as a rend
 
 ## Links
 
-- implements [NeDO: Neural Deformable Optimizer](../paper/nedo.md) (`paper:nedo`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [three](../tool/three.md) (`tool:three`)
+- implements [NeDO: Neural Deformable Optimizer](../paper/nedo.md) (`paper:nedo`): repo:scottstts/nedo-web-sim summary names 'nedo'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [three](../tool/three.md) (`tool:three`): repo:scottstts/nedo-web-sim summary names 'three'
 
 ## Linked from
 

@@ -6,6 +6,7 @@ Rebuild from a saved camera pose each frame, map wheel, pinch and keys to one cl
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/scroll-fisheye-dolly-zoom/SKILL.md
 - Also called: dolly zoom, fisheye, scroll lens
+- 'dolly zoom' also names, in rank order: `method:control-camera-lenses`, `method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`
 
 ## When to use
 
@@ -41,8 +42,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:scroll-fisheye-dolly-zoom provenance names 'mengto skills'
 
 ## Linked from
 

@@ -4,7 +4,7 @@ Method · `method:run-an-ebitengine-game-headless-as-a-vmhost-guest`
 
 Drive an unmodified Ebitengine app from a hidden host program: the guest forwards draw commands over a socket, the host steps ticks faster than real time, injects input, reads frames back as pixels and captures per-player PCM.
 
-- Source: https://github.com/hajimehoshi/ebiten/blob/HEAD/skills/run-ebitengine-app-headless/SKILL.md
+- Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/run-ebitengine-app-headless/SKILL.md
 - Also called: ebiten headless, golden image test ebitengine, inject input game test, vmhost
 
 ## When to use
@@ -41,6 +41,5 @@ hajimehoshi/ebiten skills/run-ebitengine-app-headless/SKILL.md (verified against
 
 ## Links
 
-- alternative to [Test an engine editor by scripted input and screenshots](drive-an-engine-editor-by-scripted-input-and-screenshots.md) (`method:drive-an-engine-editor-by-scripted-input-and-screenshots`): engine-level frame and audio readback with deterministic tick stepping instead of OS screenshots
-- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`)
-- requires [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`)
+- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`): method:run-an-ebitengine-game-headless-as-a-vmhost-guest summary names 'ebitengine'
+- requires [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`): method:run-an-ebitengine-game-headless-as-a-vmhost-guest method names 'ebitengine'

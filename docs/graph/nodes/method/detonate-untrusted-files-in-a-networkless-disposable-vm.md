@@ -4,6 +4,7 @@ Method · `method:detonate-untrusted-files-in-a-networkless-disposable-vm`
 
 Run a suspect file as a double-click would, with auditing on and no network adapter, record processes, persistence and lookups, then destroy the machine.
 
+- Source: https://github.com/shanselman/sandbox-mcp/blob/57db757610cc9bd937786c8db608868a92d09d68/skills/windows-sandbox-detonate/SKILL.md
 - Also called: detonate file, malware sandbox, what does this exe do
 
 ## When to use
@@ -40,4 +41,4 @@ skills/windows-sandbox-detonate/SKILL.md, shanselman/sandbox-mcp@57db7576
 
 ## Links
 
-- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`)
+- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`): method:detonate-untrusted-files-in-a-networkless-disposable-vm provenance names 'shanselman sandbox mcp'

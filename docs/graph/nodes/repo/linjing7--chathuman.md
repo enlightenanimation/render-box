@@ -11,4 +11,4 @@ LLM agent that calls 3D human tools (pose, shape, contact) to answer human-centr
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

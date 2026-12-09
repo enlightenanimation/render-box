@@ -11,8 +11,8 @@ Princeton procedural generator of photoreal Blender scenes with labels for visio
 
 ## Links
 
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:princeton-vl/infinigen summary names 'blender'
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:mirror-geometry-code-across-languages-with-a-shared-fixture`
 
 When the same projection math runs in a Python backend and a TypeScript front end, keep both as line-for-line mirrors and gate them with a shared JSON fixture both test suites must reproduce.
 
+- Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/.cursor/rules/openflipbook.mdc
 - Also called: cross-language parity fixture, geometry parity
 
 ## When to use
@@ -40,4 +41,4 @@ eren23/openflipbook .cursor/rules/openflipbook.mdc
 
 ## Links
 
-- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`)
+- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`): method:mirror-geometry-code-across-languages-with-a-shared-fixture provenance names 'eren23 openflipbook'

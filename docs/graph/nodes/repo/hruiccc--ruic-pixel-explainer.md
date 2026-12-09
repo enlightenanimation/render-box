@@ -8,10 +8,11 @@ Narration lines to a voiced 20-second pixel-art RPG explainer MP4.
 - Pinned at: 16b539a12a3e863d8f731463a21822a7e99b0613
 - Licence: unknown
 - Also called: pixel explainer
+- 'pixel explainer' also names, in rank order: `method:choose-explainer-art-route-by-observed-image-generation`, `project:8bitscience-style-pixel-explainer-skill`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:emit-a-preview-bundle-for-agent-visual-feedback`
 
 Intermediate results from any tool harness are written as a directory with a machine manifest, a human summary and small real artifacts (hero still, gallery, short clip, diff JSON) so one viewer and the agent loop can inspect them.
 
+- Source: https://github.com/hkuds/cli-anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-anything-plugin/guides/preview-methodology.md
 - Also called: intermediate preview, live session trajectory, manifest.json summary.json, preview bundle, preview protocol
 
 ## When to use
@@ -40,7 +41,6 @@ https://github.com/HKUDS/CLI-Anything/tree/34f519533bc175d2fe287ab8316b0dd99bb9c
 
 ## Links
 
-- part of [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`)
-- uses [JSON](../format/json.md) (`format:json`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`): method:emit-a-preview-bundle-for-agent-visual-feedback provenance names 'hkuds cli anything'
+- uses [JSON](../format/json.md) (`format:json`): method:emit-a-preview-bundle-for-agent-visual-feedback summary names 'json'
+- uses [MP4](../format/mp4.md) (`format:mp4`): read in hkuds/cli-anything at 34f519533bc1: cli-anything-plugin/guides/auto-save-dry-run.md names 'mp4'

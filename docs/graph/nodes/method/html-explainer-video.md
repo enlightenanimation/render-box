@@ -41,12 +41,8 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [audio.measure](../op/audio.measure.md) (`op:audio.measure`)
-- uses [measure.layout](../op/measure.layout.md) (`op:measure.layout`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:html-explainer-video provenance names 'mengto skills'
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in mengto/skills at 6f5ed48224e2: agent-skills/media/html-explainer-video/demo/film.css names 'three', which op:web.capture runs (tool:three)
 
 ## Linked from
 

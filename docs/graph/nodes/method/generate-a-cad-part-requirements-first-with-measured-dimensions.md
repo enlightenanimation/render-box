@@ -4,9 +4,9 @@ Method · `method:generate-a-cad-part-requirements-first-with-measured-dimension
 
 Write the part's requirements before modelling, settle every dimension on sketches, author the CAD script, then validate, render several angles and measure against targets; requirements are never edited to make a check pass.
 
-- Source: https://github.com/partcad/partcad/blob/main/ai-agents/common/skills/des-part-gen/SKILL.md
+- Source: https://github.com/partcad/partcad/blob/1e358c3fe054f065ba7e69f849b0ecbd3fc46286/ai-agents/common/skills/gen-part/SKILL.md
 - Licence: Apache-2.0
-- Also called: partcad part generation, requirements first cad, text to cad
+- Also called: partcad part generation, requirements first cad
 
 ## When to use
 
@@ -42,10 +42,8 @@ partcad/partcad ai-agents/common/skills/des-part-gen, des-sketch-gen, des-params
 
 ## Links
 
-- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`)
-- requires [CadQuery](../tool/cadquery.md) (`tool:cadquery`)
-- uses [cad.build](../op/cad.build.md) (`op:cad.build`)
-- verifies [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`): method:generate-a-cad-part-requirements-first-with-measured-dimensions provenance names 'partcad partcad'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

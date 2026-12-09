@@ -4,7 +4,7 @@ Method · `method:write-generation-prompts-from-visible-verbs-and-measurable-fac
 
 Sentence rules for image and video prompts: only visible verbs and checkable positions or quantities, one action per sentence, emotions written as visible behaviour, each fact once, no mood adjectives; choose the template by the model's confirmed input mode.
 
-- Source: https://github.com/hbai-ltd/toonflow-app
+- Source: https://github.com/hbai-ltd/toonflow-app/blob/4c38a988cf15864603b322baa1cf23be2e4f1bad/packages/skills/workflow/references/methods/promptWriting.md
 - Also called: prompt sentence rules, video prompt template by input mode, visible verbs prompt
 
 ## When to use
@@ -41,4 +41,4 @@ hbai-ltd/toonflow-app packages/skills/workflow/references/methods/promptWriting.
 
 ## Links
 
-- part of [Toonflow](../repo/hbai-ltd--toonflow-app.md) (`repo:hbai-ltd/toonflow-app`)
+- part of [Toonflow](../repo/hbai-ltd--toonflow-app.md) (`repo:hbai-ltd/toonflow-app`): method:write-generation-prompts-from-visible-verbs-and-measurable-facts provenance names 'hbai ltd toonflow app'

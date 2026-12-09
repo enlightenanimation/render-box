@@ -8,12 +8,14 @@ Agent toolkit that builds LEGO models as LDraw MPD files from JSON placement pla
 - Pinned at: 4070dfeab438a75719a9777b49be52a38c654f2b
 - Licence: AGPL-3.0
 - Also called: brick model generation, ldraw, ldraw agent, ldraw-agent, ldraw-xray, lego agent, lego generator
+- 'ldraw' also names, in rank order: `format:ldraw`
+- 'ldraw xray' also names, in rank order: `method:inspect-ldraw-sections-on-labelled-xray-boards`
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
-- requires [LeoCAD](leozide--leocad.md) (`repo:leozide/leocad`)
-- uses [LDraw](../format/ldraw.md) (`format:ldraw`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
+- uses [LDraw](../format/ldraw.md) (`format:ldraw`): repo:anteloc/ldraw-nova summary names 'ldraw'
+- uses [LeoCAD](leozide--leocad.md) (`repo:leozide/leocad`): repo:anteloc/ldraw-nova summary names 'leocad'
 
 ## Linked from
 

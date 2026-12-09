@@ -41,6 +41,5 @@ codepawl/creator-generalist@8d0e48ff55 plugins/3d-generalist/skills/build-minecr
 
 ## Links
 
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:turn-a-picture-into-a-minecraft-style-cuboid-model provenance names 'codepawl creator generalist'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:turn-a-picture-into-a-minecraft-style-cuboid-model summary names 'glb'

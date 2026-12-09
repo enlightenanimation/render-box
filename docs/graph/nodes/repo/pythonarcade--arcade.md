@@ -11,4 +11,4 @@ Python 2D game library for beginners.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

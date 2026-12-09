@@ -4,8 +4,9 @@ Method · `method:three-gate-collage-broll-metaphor-still-video`
 
 Compress about five seconds of narration into one visual metaphor, approve it, generate one halftone paper-collage still, approve it, then animate first-to-last-frame assembly with a video model and QA it.
 
-- Source: https://github.com/pyang5166/gbro-collage-broll (SKILL.md)
+- Source: https://github.com/pyang5166/gbro-collage-broll/blob/a1a4ee2e2abf7d44e460026b706d0c72c2cf8a91/SKILL.md
 - Also called: approval gated generation, collage b-roll, halftone paper collage
+- 'collage b roll' also names, in rank order: `repo:pyang5166/gbro-collage-broll`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/pyang5166/gbro-collage-broll (SKILL.md)
 
 ## Links
 
-- part of [gbro-collage-broll](../repo/pyang5166--gbro-collage-broll.md) (`repo:pyang5166/gbro-collage-broll`)
-- uses [Gemini Omni](../model/gemini-omni.md) (`model:gemini-omni`)
+- part of [gbro-collage-broll](../repo/pyang5166--gbro-collage-broll.md) (`repo:pyang5166/gbro-collage-broll`): method:three-gate-collage-broll-metaphor-still-video trigger names 'collage b roll'
+- uses [Gemini Omni](../model/gemini-omni.md) (`model:gemini-omni`): read in pyang5166/gbro-collage-broll at a1a4ee2e2abf: evals/evals.json names 'gemini omni'

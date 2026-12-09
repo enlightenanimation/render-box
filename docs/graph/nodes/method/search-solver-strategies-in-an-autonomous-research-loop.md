@@ -6,7 +6,7 @@ Given development instances, per-instance time limits, a total budget and fixed 
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cuopt-mip-algorithm-discovery/SKILL.md
 - Licence: Apache-2.0
-- Also called: algorithm discovery loop, autoresearch
+- Also called: algorithm discovery loop
 
 ## When to use
 
@@ -42,5 +42,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/cuopt-mip-algorithm-discove
 
 ## Links
 
-- alternative to [Let a meta-agent rewrite the harness from failure traces](let-a-meta-agent-rewrite-the-harness-from-failure-traces.md) (`method:let-a-meta-agent-rewrite-the-harness-from-failure-traces`): both run agent-driven improvement loops against a measured objective
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:search-solver-strategies-in-an-autonomous-research-loop provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

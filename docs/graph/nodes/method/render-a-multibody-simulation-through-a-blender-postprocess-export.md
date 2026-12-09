@@ -4,6 +4,7 @@ Method · `method:render-a-multibody-simulation-through-a-blender-postprocess-ex
 
 Write each simulation frame's body poses and asset shapes to files, then import them into Blender with a launcher script to make a lit, cinematic render of the physics.
 
+- Source: https://github.com/projectchrono/chrono/blob/70b583c698292a446f291f2e7d26dc0e83e04a61/src/demos/postprocess/demo_POST_blender.cpp
 - Also called: chrono blender, postprocess render, simulation to blender
 
 ## When to use
@@ -40,5 +41,5 @@ projectchrono/chrono src/demos/postprocess/demo_POST_blender.cpp; src/demos/tool
 
 ## Links
 
-- part of [chrono](../repo/projectchrono--chrono.md) (`repo:projectchrono/chrono`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [chrono](../repo/projectchrono--chrono.md) (`repo:projectchrono/chrono`): method:render-a-multibody-simulation-through-a-blender-postprocess-export inputs names 'chrono'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:render-a-multibody-simulation-through-a-blender-postprocess-export method names 'blender'

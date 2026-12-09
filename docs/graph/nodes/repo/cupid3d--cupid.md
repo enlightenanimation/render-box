@@ -11,4 +11,4 @@ Estimates camera pose and reconstructs one or more objects from a single image s
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

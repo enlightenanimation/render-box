@@ -8,11 +8,11 @@ Browser video editor whose timeline is a JSON document (clips, tracks, effects, 
 - Pinned at: 4b8570074cc90f46316016120f11b6cf2d157944
 - Licence: MIT
 - Also called: fablecut
+- 'fablecut' also names, in rank order: `method:edit-video-by-patching-a-project-file-with-live-preview`
 
 ## Links
 
-- alternative to [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`): JSON timeline with live browser UI
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

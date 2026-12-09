@@ -4,7 +4,7 @@ Method · `method:write-3d-generation-prompts-as-style-object-material-finish`
 
 Text-to-3D prompts work best as one object described by style, specific features, material and finish; describe shape first since colour may be lost.
 
-- Source: repo:nirholas/three.ws docs/tutorials/prompts-for-3d.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/docs/tutorials/prompts-for-3d.md
 - Also called: 3d prompt recipe, text to 3d prompt
 
 ## When to use
@@ -41,4 +41,4 @@ repo:nirholas/three.ws docs/tutorials/prompts-for-3d.md; packages/readme-3d/prom
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:write-3d-generation-prompts-as-style-object-material-finish provenance names 'nirholas three ws'

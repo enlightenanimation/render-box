@@ -1,6 +1,8 @@
 # The GPU simulation set's interpreter (/opt/tools/gpusim): Warp, MuJoCo Warp and JAX/MJX on CUDA 13, every package and
 # wheel hash, locked on 8 Dec 2026 (uv pip compile --generate-hashes --python-version 3.12 --python-platform
 # x86_64-manylinux_2_28) from the pins the G4 measurement ran (warp-lang 1.20.0, mujoco-warp 4.1.0, jax[cuda13] 0.12.1).
+# newton 1.8.0 (Apache-2.0, particles.batch) added on 9 Dec 2026, without extras: it needs only warp-lang>=1.17, and
+# newton[sim] would pin MuJoCo Warp 3.17 against this set's 4.1 (render-engine.md, chem.batch and particles.batch).
 absl-py==2.5.1 \
     --hash=sha256:286e71c82c1a38e75bbcf185f9b37d0305ad7786535107cb49bf4df9ff2e1f95 \
     --hash=sha256:721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8
@@ -165,6 +167,8 @@ mujoco-warp==4.1.0 \
     --hash=sha256:246c9268f3fb35a2ab470ea7c7ed42a38260bb92a00ac23abdd07b3db5bec2b4 \
     --hash=sha256:c493c39a814dafa2d9bbc83851934bf338c2c6f9a2aeab679e4f98c85c6f068b
     # via -r sim.in
+newton==1.8.0 \
+    --hash=sha256:f17435c1a8bc6451acd5306ce00e296e7c6931eb8b9d9d61e44e876b2cd9caa2
 numpy==2.5.5 \
     --hash=sha256:08f1b9abf1707fa89c125aaa17e78389c063fb20ce37a141b47821e996f4a1db \
     --hash=sha256:095113ee2ceab6a9501b184eff5ea806973d3a63d74a8cbc15e4911e754da9c1 \

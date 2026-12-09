@@ -4,8 +4,11 @@ Method · `method:papercraft-pop-up-diorama-style`
 
 Any subject as a pop-up book: flat cards with 1.5-3 percent thickness on hinges from a printed ground, dead-matte diffuse light from one low side key, soft coloured shadows, a tilt-shift macro lens and springy hinge motion, built with three.js or Canvas/SVG without image generation.
 
-- Source: https://github.com/xikhar/papercraft/blob/main/skills/papercraft/SKILL.md
+- Source: https://github.com/xikhar/papercraft/blob/30e9aaff8aa244e2237f3ea8921952dcd2e8cda8/skills/papercraft/SKILL.md
 - Also called: cut paper style, paper diorama, papercraft, pop-up book
+- 'paper diorama' also names, in rank order: `method:build-one-handcraft-miniature-scene-and-reuse-it-across-web-book-video-and-posters`, `method:render-a-code-drawn-paper-diorama-story-clip`
+- 'papercraft' also names, in rank order: `repo:xikhar/papercraft`
+- 'pop up book' also names, in rank order: `method:build-a-pop-up-papercraft-scrollytelling-diorama`, `repo:giabaojs/folio-popup-book`
 
 ## When to use
 
@@ -41,9 +44,9 @@ https://github.com/xikhar/papercraft/blob/main/skills/papercraft/SKILL.md
 
 ## Links
 
-- part of [papercraft](../repo/xikhar--papercraft.md) (`repo:xikhar/papercraft`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [papercraft](../repo/xikhar--papercraft.md) (`repo:xikhar/papercraft`): method:papercraft-pop-up-diorama-style expected_artifact names 'papercraft'
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in xikhar/papercraft at 30e9aaff8aa2: skills/papercraft/assets/examples/built-ground.js names 'three', which op:web.capture runs (tool:three)
+- uses [three](../tool/three.md) (`tool:three`): method:papercraft-pop-up-diorama-style summary names 'three'
 
 ## Linked from
 

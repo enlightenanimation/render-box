@@ -8,11 +8,12 @@ Agent skill: from one photo write readable Blender Python that rebuilds the scen
 - Pinned at: 9b9a61d69f242a5b1cee5bbc949e0aaed88e5065
 - Licence: MIT
 - Also called: photo to blender code
+- 'unrender' also names, in rank order: `project:unrender`, `method:rebuild-a-photo-as-readable-blender-code`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:chingswy/unrender summary names 'blender'
 
 ## Linked from
 

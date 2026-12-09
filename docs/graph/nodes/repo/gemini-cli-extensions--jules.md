@@ -11,5 +11,5 @@ Gemini CLI extension that hands tasks to Google's asynchronous Jules coding agen
 
 ## Links
 
-- part of [gemini-cli](google-gemini--gemini-cli.md) (`repo:google-gemini/gemini-cli`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- part of [gemini-cli](google-gemini--gemini-cli.md) (`repo:google-gemini/gemini-cli`): repo:gemini-cli-extensions/jules summary names 'gemini cli'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

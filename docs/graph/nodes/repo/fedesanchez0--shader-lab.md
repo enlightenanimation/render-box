@@ -11,5 +11,4 @@ App exploring 15 live Metal shader effects exported as device wallpapers with sh
 
 ## Links
 
-- alternative to [glsl.render](../op/glsl.render.md) (`op:glsl.render`): Metal-only app vs headless GLSL
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

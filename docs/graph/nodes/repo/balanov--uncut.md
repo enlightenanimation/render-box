@@ -11,7 +11,7 @@ UNCUT: headless coding agent harness in one 7MB Go binary with four tools for pi
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

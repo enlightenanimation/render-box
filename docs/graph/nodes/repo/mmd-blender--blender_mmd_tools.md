@@ -11,9 +11,9 @@ Blender add-on importing MikuMikuDance models and motions with physics and IK.
 
 ## Links
 
-- implements [MikuMikuDance PMX/VMD](../format/pmx.md) (`format:pmx`)
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- implements [MikuMikuDance PMX/VMD](../format/pmx.md) (`format:pmx`): repo:mmd-blender/blender_mmd_tools locator names 'mmd'
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-or-later
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:mmd-blender/blender_mmd_tools summary names 'blender'
 
 ## Linked from
 

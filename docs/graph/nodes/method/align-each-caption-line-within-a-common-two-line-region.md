@@ -4,6 +4,8 @@ Method · `method:align-each-caption-line-within-a-common-two-line-region`
 
 A caption block can have aligned overall placement while its shorter and longer lines use a separate relative alignment rule.
 
+- Source: docs/methods-audio-video.md#align-each-caption-line-within-a-common-two-line-region
+
 ## Decide
 
 Carry region alignment and each line's alignment within the multi-line block. Measure line starts before changing the region.

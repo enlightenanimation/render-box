@@ -8,7 +8,8 @@ Chinese Claude Code skill turning a story into scripts, asset lists, storyboards
 - Pinned at: 338a2f9f9b386b49af4580e48f159168b25e8b12
 - Licence: unknown
 - Also called: seedance prompts, storyboard skill
+- 'storyboard skill' also names, in rank order: `repo:dacnay816y62-hub/cinema-dna-21x9x3`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

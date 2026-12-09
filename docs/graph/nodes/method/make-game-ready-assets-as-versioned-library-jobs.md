@@ -4,7 +4,9 @@ Method · `method:make-game-ready-assets-as-versioned-library-jobs`
 
 An agent drives a local asset library: generate from prompt or image, edit, upscale, texture, rig, animate and export, where every operation writes a new version and GPU jobs run one at a time.
 
+- Source: https://github.com/sifuintheshell/effigy/blob/e0eb0c038c6311e8d9b34bc9479d5d144b4edff6/CHANGELOG.md
 - Also called: asset library, effigy, gpu job queue, image to 3d to rig, versioned asset
+- 'effigy' also names, in rank order: `repo:sifuintheshell/effigy`
 
 ## When to use
 
@@ -40,6 +42,6 @@ sifuintheshell/effigy mcp/SKILL.md; docs/research/
 
 ## Links
 
-- part of [Effigy](../repo/sifuintheshell--effigy.md) (`repo:sifuintheshell/effigy`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [Effigy](../repo/sifuintheshell--effigy.md) (`repo:sifuintheshell/effigy`): method:make-game-ready-assets-as-versioned-library-jobs provenance names 'sifuintheshell effigy'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:make-game-ready-assets-as-versioned-library-jobs method names 'blender'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:make-game-ready-assets-as-versioned-library-jobs expected_artifact names 'glb'

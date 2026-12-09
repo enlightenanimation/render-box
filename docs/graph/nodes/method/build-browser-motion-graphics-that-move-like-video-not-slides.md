@@ -4,7 +4,9 @@ Method · `method:build-browser-motion-graphics-that-move-like-video-not-slides`
 
 Write promo, opener or explainer motion graphics as one HTML file with GSAP where scenes change because the camera or world moves, with at most two text levels per scene, then export frames to MP4.
 
+- Source: https://github.com/bangtutorial/bang-motion/blob/c1aa65e921c970d858705fcb4a53a8294d1a4131/SKILL.md
 - Also called: GSAP promo video, cinematic web animation, explainer animation, kinetic typography, not PowerPoint
+- 'explainer animation' also names, in rank order: `method:storyboard-lint-then-render-per-shot-with-gated-delivery`
 
 ## When to use
 
@@ -40,12 +42,12 @@ bangtutorial/bang-motion SKILL.md v1.19.0
 
 ## Links
 
-- part of [Bang Motion](../repo/bangtutorial--bang-motion.md) (`repo:bangtutorial/bang-motion`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [GSAP](../repo/greensock--gsap.md) (`repo:greensock/gsap`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Anti-slide-deck structural check](../verifier/anti-slide-deck-structural-check.md) (`verifier:anti-slide-deck-structural-check`)
+- part of [Bang Motion](../repo/bangtutorial--bang-motion.md) (`repo:bangtutorial/bang-motion`): method:build-browser-motion-graphics-that-move-like-video-not-slides provenance names 'bangtutorial bang motion'
+- uses [HTML](../format/html.md) (`format:html`): method:build-browser-motion-graphics-that-move-like-video-not-slides summary names 'html'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:build-browser-motion-graphics-that-move-like-video-not-slides summary names 'mp4'
+- uses [GSAP](../repo/greensock--gsap.md) (`repo:greensock/gsap`): method:build-browser-motion-graphics-that-move-like-video-not-slides summary names 'gsap'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:build-browser-motion-graphics-that-move-like-video-not-slides method names 'ffmpeg'
+- uses [Anti-slide-deck structural check](../verifier/anti-slide-deck-structural-check.md) (`verifier:anti-slide-deck-structural-check`): read in bangtutorial/bang-motion at c1aa65e921c9: SKILL.md
 
 ## Linked from
 

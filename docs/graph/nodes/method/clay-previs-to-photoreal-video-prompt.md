@@ -4,7 +4,7 @@ Method · `method:clay-previs-to-photoreal-video-prompt`
 
 Turn a grey-clay previs into photoreal video: the prompt makes the clay clip the sole authority for layout, motion, camera and timing, and text supplies only appearance; phrasing, reference token and segmenting are adapted per model.
 
-- Source: https://github.com/previsworld/previsworld (data/v2v/prompts/*)
+- Source: https://github.com/previsworld/previsworld/tree/af2eab3a96323b21496e72285002ad608291afa0
 - Also called: V2V prompt, V2V prompt template, clay to live action, clay to photoreal prompt, clay to real, greybox to photoreal, previs restyle prompt, previs to video, previs v2v prompt, reference video authority, reference video authority prompt, video edit prompt, white model realisation, white model to live action, white model video prompt, white model video-to-video
 
 ## When to use
@@ -41,23 +41,14 @@ PrevisWorld data/v2v/prompts (kling4_0, minimax_h3, wan3_0, wan2_7_videoedit, sd
 
 ## Links
 
-- alternative to [Choose between clone, previs-plus-V2V and pure 3D render](choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render.md) (`method:choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render`): that method picks the previs-plus-V2V route; this one writes the V2V prompt once the route is chosen
-- alternative to [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`): anchors restyle key frames; this conditions the whole clip on the clay video
-- cites [PrevisWorld paper](../paper/arxiv--2612.02018.md) (`paper:arxiv:2612.02018`)
-- part of [Choose between clone, previs-plus-V2V and pure 3D render](choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render.md) (`method:choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render`)
-- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [Kling 3.0](../model/kling-3-0.md) (`model:kling-3-0`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`)
-- uses [previs.render](../op/previs.render.md) (`op:previs.render`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`): method:clay-previs-to-photoreal-video-prompt provenance names 'previsworld'
+- uses [MP4](../format/mp4.md) (`format:mp4`): read in lovisdotio/video-to-texture at b3e7d1112a53: pipeline/02_ai_video/prompts.md names 'mp4'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): method:clay-previs-to-photoreal-video-prompt provenance names 'minimax h3'
+- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`): read in lovisdotio/video-to-texture at b3e7d1112a53: pipeline/02_ai_video/prompts.md names 'seedance 2 5'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:clay-previs-to-photoreal-video-prompt trigger names 'blender'
 
 ## Linked from
 
-- [Build an unambiguous Blender blockout as the guide clip for a video-to-video pass](build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pass.md) (`method:build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pass`) uses this
 - [Make a grey blockout photoreal by a target image and UV back-projection](make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection.md) (`method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`) alternative to this
 - [Order a greybox V2V prompt in fixed sections with falsifiable lines](order-greybox-v2v-prompt-sections-with-falsifiable-lines.md) (`method:order-greybox-v2v-prompt-sections-with-falsifiable-lines`) alternative to this
-- [Order a greybox V2V prompt in fixed sections with falsifiable lines](order-greybox-v2v-prompt-sections-with-falsifiable-lines.md) (`method:order-greybox-v2v-prompt-sections-with-falsifiable-lines`) verifies this
-- [Split a long V2V edit at seams with per-part interval clocks](split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-whole.md) (`method:split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-whole`) part of this
 - [Compress a V2V prompt into timed camera beats](write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides.md) (`method:write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides`) alternative to this

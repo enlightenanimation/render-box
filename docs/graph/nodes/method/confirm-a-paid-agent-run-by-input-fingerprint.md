@@ -41,4 +41,4 @@ NVlabs/USDCraft AGENTS.md
 
 ## Links
 
-- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`)
+- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`): method:confirm-a-paid-agent-run-by-input-fingerprint provenance names 'nvlabs usdcraft'

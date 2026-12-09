@@ -7,10 +7,12 @@ Claude support for the MCP Apps extension: app tools and embedded sites run insi
 - Source: https://claude.com/docs/connectors/building/mcp-apps/getting-started
 - Licence: proprietary
 - Also called: MCP Apps, interactive connectors
+- 'mcp apps' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `repo:alpic-ai/skybridge`, `method:serve-an-interactive-ui-view-from-an-mcp-tool`
 
 ## Links
 
-- implements [MCP Apps SDK (ext-apps)](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`)
+- implements [MCP Apps SDK (ext-apps)](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`): project:claude-mcp-apps summary names 'mcp apps'
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

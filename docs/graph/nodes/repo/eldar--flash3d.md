@@ -11,5 +11,4 @@ Feed-forward single-image 3D scene reconstruction as Gaussians from a monocular 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

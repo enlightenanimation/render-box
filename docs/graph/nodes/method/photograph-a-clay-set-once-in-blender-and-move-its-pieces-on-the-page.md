@@ -41,5 +41,5 @@ DozenTwelve/Papermorph references/core/clay.md, scripts/claykit.py, scripts/chec
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:photograph-a-clay-set-once-in-blender-and-move-its-pieces-on-the-page provenance names 'dozentwelve papermorph'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:photograph-a-clay-set-once-in-blender-and-move-its-pieces-on-the-page inputs names 'blender'

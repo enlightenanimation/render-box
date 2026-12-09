@@ -6,6 +6,7 @@ When one hand writes both sides of a contract, spawn a subagent playing the prod
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.agents/skills/sdk-seam/SKILL.md
 - Also called: adversarial reviewer, api boundary review, sdk seam
+- 'adversarial reviewer' also names, in rank order: `method:critic-agent-that-judges-against-owner-standards-but-never-authorises`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:negotiate-an-sdk-seam-with-an-adversarial-maintainer-agent provenance names 'gridaco grida'

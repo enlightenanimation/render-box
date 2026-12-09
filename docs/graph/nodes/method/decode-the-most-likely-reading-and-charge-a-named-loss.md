@@ -4,6 +4,7 @@ Method · `method:decode-the-most-likely-reading-and-charge-a-named-loss`
 
 When a file allows several readings, apply the most probable one and record a typed loss code naming the assumption, rather than dropping the value or failing.
 
+- Source: https://github.com/cadmpeg/cadmpeg/blob/691731eca5c2705ba6776b004e5ef39692469cff/AGENTS.md
 - Also called: assumption ledger, fidelity sidecar, loss code, lossy decode reporting
 
 ## When to use
@@ -40,7 +41,7 @@ cadmpeg AGENTS.md, docs/architecture.md
 
 ## Links
 
-- part of [cadmpeg](../repo/cadmpeg--cadmpeg.md) (`repo:cadmpeg/cadmpeg`)
+- part of [cadmpeg](../repo/cadmpeg--cadmpeg.md) (`repo:cadmpeg/cadmpeg`): method:decode-the-most-likely-reading-and-charge-a-named-loss provenance names 'cadmpeg'
 
 ## Linked from
 

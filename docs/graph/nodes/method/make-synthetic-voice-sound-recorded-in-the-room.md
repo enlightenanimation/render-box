@@ -38,8 +38,3 @@ Bone-dry, full-band, perfectly even delivery over a small room picture.
 ## Provenance
 
 x.com post 2012132833200873871 (@georgesttock)
-
-## Links
-
-- uses [audio.speak](../op/audio.speak.md) (`op:audio.speak`)
-- uses [mix.build](../op/mix.build.md) (`op:mix.build`)

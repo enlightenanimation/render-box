@@ -10,4 +10,4 @@ CraftsMan3D: two-stage native 3D mesh diffusion with a normal-based geometry ref
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

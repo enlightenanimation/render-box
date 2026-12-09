@@ -4,6 +4,7 @@ Method · `method:separate-the-planning-turn-from-the-production-turn`
 
 For a new deliverable the agent first writes a short plan and a host-supplied production-ready marker and stops; the host starts production in the next turn. Plan-only requests end with the plan and no marker.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/scenarios/od-next-strategy/assets/core-system-prompt.md
 - Also called: plan then build, production marker
 
 ## When to use
@@ -40,4 +41,4 @@ nexu-io/open-design packages/contracts/src/prompts/od-next-production-marker.ts 
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:separate-the-planning-turn-from-the-production-turn provenance names 'nexu io open design'

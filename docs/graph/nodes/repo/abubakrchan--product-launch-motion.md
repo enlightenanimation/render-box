@@ -8,10 +8,11 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 - Pinned at: edbfb105382f21507bad895d8b5f6e0faa67487c
 - Licence: MIT
 - Also called: product launch motion
+- 'product launch motion' also names, in rank order: `method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

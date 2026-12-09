@@ -4,7 +4,9 @@ Method · `method:make-a-papercut-explainer-reel-in-staged-skills`
 
 Short vertical cut-paper explainer from a link, split into stage skills that each read the previous stage's files: strategy, script with sourced facts, hook, storyboard, voice and timing, build on a Remotion library, QA, then harvest reusables.
 
+- Source: https://github.com/0xs4n4tg/papercut-explainer/blob/8d791944453f4e4b2d79322016762464173b1829/AGENTS.md
 - Also called: cut paper reel, papercut explainer, remotion explainer, staged video skills
+- 'papercut explainer' also names, in rank order: `repo:0xs4n4tg/papercut-explainer`
 
 ## When to use
 
@@ -40,6 +42,6 @@ Scenes built before the storyboard fixes camera and cuts; facts without sources.
 
 ## Links
 
-- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-- uses [Review renders as contact sheets at timeline beats](review-renders-as-contact-sheets-at-timeline-beats.md) (`method:review-renders-as-contact-sheets-at-timeline-beats`)
+- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`): method:make-a-papercut-explainer-reel-in-staged-skills provenance names '0xs4n4tg papercut explainer'
+- uses [Review renders as contact sheets at timeline beats](review-renders-as-contact-sheets-at-timeline-beats.md) (`method:review-renders-as-contact-sheets-at-timeline-beats`): method:review-renders-as-contact-sheets-at-timeline-beats locator names 'papercut explainer'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:make-a-papercut-explainer-reel-in-staged-skills summary names 'remotion'

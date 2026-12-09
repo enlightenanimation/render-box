@@ -8,10 +8,11 @@ Inference-time tree search over diffusion denoising steps guided by a reward, re
 - Pinned at: 2786543e35300cd5391c747def7c155ac084b8f7
 - Licence: unknown
 - Also called: DTS
+- 'dts' also names, in rank order: `method:search-diffusion-samples-toward-a-measured-objective`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

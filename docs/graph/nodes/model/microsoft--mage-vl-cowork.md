@@ -4,4 +4,5 @@ Model · `model:microsoft/mage-vl-cowork`
 
 Microsoft 4B computer-use model switching between screenshot GUI actions and bash in one policy; 66.0% on OSWorld-Verified at 50 steps.
 
+- Source: https://huggingface.co/microsoft/mage-vl-cowork
 - Also called: computer use model, mage vl

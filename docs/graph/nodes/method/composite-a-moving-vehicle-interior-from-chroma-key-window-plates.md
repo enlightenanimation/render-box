@@ -4,6 +4,7 @@ Method · `method:composite-a-moving-vehicle-interior-from-chroma-key-window-pla
 
 Generate a vehicle interior with green windows, composite a background and lighting change into the windows, then generate video between the start and end stills and trim.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: car interior, green screen window, start end frame
 
@@ -38,8 +39,3 @@ Green fringe at window edges or interior drift between first and last frame.
 ## Provenance
 
 post:1989341634241147352 (manaimovie, Nano Banana plus Seedream/Vidu)
-
-## Links
-
-- uses [image.cutout](../op/image.cutout.md) (`op:image.cutout`)
-- uses [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`)

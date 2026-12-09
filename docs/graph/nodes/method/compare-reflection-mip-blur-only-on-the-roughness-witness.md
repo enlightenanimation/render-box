@@ -4,6 +4,8 @@ Method · `method:compare-reflection-mip-blur-only-on-the-roughness-witness`
 
 A noisy or incomplete reflection and a deliberately blurred rough reflection can look similar at one scale.
 
+- Source: docs/methods-lighting-shading.md#compare-reflection-mip-blur-only-on-the-roughness-witness
+
 ## Decide
 
 Stage a mirror patch and a rough patch receiving the same structured reflected light. Compare the color-buffer mip route on both.

@@ -32,7 +32,22 @@ Cases (scripts given to the interpreters ``gpu.env`` names, ``CASES``):
 - ``physics_batch``: the image's own ``physics.batch`` (``worker/physics.py batch``) on the humanoid, 1,024 rows x 100
   steps, which must report the ``mujoco_warp`` engine. ``gpu.env``'s ``WARP_CACHE_PATH`` is set here, so the runner
   compiles into the baked cache itself: the op's own kernels (its determinism and sizes, not only the plain step's) are
-  what a call then finds warm on each architecture.
+  what a call then finds warm on each architecture;
+- ``hair_batch``: the image's own ``hair.batch`` (``worker/hair.py batch``), 500 strands of 9 particles for 50 steps,
+  which must report the ``warp`` engine;
+- ``text_match``: the image's own ``measure.text_match`` (``worker/tool_run.py``) on one test-pattern frame, PE-Core in
+  the ML interpreter, which must write its metrics;
+- ``particles_batch``: the image's own ``particles.batch`` (``worker/particles.py batch``), Newton's implicit MPM, 2
+  rows of a 10^3 block for 20 steps, which must report Newton's solver;
+- ``chem_mace``: the image's own ``chem.batch`` engine ``mace`` (``worker/chem.py batch``, MACE-MPA-0 medium in the
+  MACE interpreter) on 2 rows of 32 copper atoms for 20 steps, which must report ``mace`` on this GPU. It then sizes the
+  op on this GPU without judging it: 8 rows of 1,008 copper atoms for 50 steps, its seconds and the GPU memory in use at
+  its peak (``nvidia-smi``, less what was in use before), or the overflow, said in the report, so ``chem.batch``'s row
+  (``vram_gib``, its machines) rests on a reading of each type.
+
+A case's last ``OK`` line after the word is kept in the report as ``said``.
+
+``PROVES`` names the op each case runs as a call does: those cases are the bake's proof of the GPU ops' image labels.
 """
 from __future__ import annotations
 
@@ -42,11 +57,13 @@ import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import time
 
 MODELS = "/opt/render/gpu/models"
 ML_PYTHON = "/opt/tools/mlg/bin/python"
 GPUSIM_PYTHON = "/opt/tools/gpusim/bin/python-gpu"
+MACE_PYTHON = "/opt/tools/mace/bin/python-gpu"
 
 _MJWARP = """
 import sys, mujoco, warp as wp, mujoco_warp as mjw
@@ -133,6 +150,85 @@ assert report.get("engine") == "mujoco_warp", report.get("engine")
 print("OK", report.get("state_hash"))
 """
 
+_HAIR = """
+import json, os, subprocess, sys, tempfile
+work = tempfile.mkdtemp()
+spec = {"params": {"steps": 50, "count": 1, "strands": 500, "segments": 8}, "inputs": [], "room": 8}
+done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/hair.py", "batch", json.dumps(spec)],
+                      cwd=work, capture_output=True, text=True, timeout=600)
+assert done.returncode == 0, done.stderr[-600:]
+report = json.load(open(os.path.join(work, "out", "report.json")))
+assert report.get("engine") == "warp", report.get("engine")
+print("OK", report.get("state_hash"))
+"""
+
+_TEXT_MATCH = """
+import json, os, subprocess, sys, tempfile
+work = tempfile.mkdtemp()
+os.makedirs(os.path.join(work, "out"))
+subprocess.run(["/usr/bin/ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=384x384", "-frames:v", "1",
+                os.path.join(work, "still.png")], check=True)
+spec = {"params": {"candidate": ["still.png"], "prompt": ["a test pattern of coloured bars"], "max_frames": 1},
+        "inputs": ["still.png"], "room": 8}
+done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/tool_run.py", "measure_text_match", json.dumps(spec)],
+                      cwd=work, capture_output=True, text=True, timeout=600)
+assert done.returncode == 0, (done.stderr or done.stdout)[-600:]
+metrics = json.load(open(os.path.join(work, "out", "metrics.json")))
+print("OK", metrics.get("verdict"))
+"""
+
+_PARTICLES = """
+import json, os, subprocess, sys, tempfile
+work = tempfile.mkdtemp()
+spec = {"params": {"engine": "mpm", "steps": 20, "count": 2, "block": [10, 10, 10]}, "inputs": [], "room": 8}
+done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/particles.py", "batch", json.dumps(spec)],
+                      cwd=work, capture_output=True, text=True, timeout=600)
+assert done.returncode == 0, done.stderr[-600:]
+report = json.load(open(os.path.join(work, "out", "report.json")))
+assert report.get("engine") == "newton.SolverImplicitMPM", report.get("engine")
+print("OK", report.get("state_hash"))
+"""
+
+_CHEM_MACE = """
+import json, os, subprocess, sys, tempfile, threading, time
+from ase.build import bulk
+
+def used_mib():
+    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                         capture_output=True, text=True).stdout.split()
+    return int(out[0]) if out and out[0].isdigit() else 0
+
+def call(work, atoms, rows, steps):
+    bulk("Cu", "fcc", a=3.61, cubic=True).repeat(atoms).write(os.path.join(work, "cu.extxyz"))
+    spec = {"params": {"engine": "mace", "structure": "cu.extxyz", "count": rows, "steps": steps, "seed": 7},
+            "inputs": ["cu.extxyz"], "room": 8}
+    return subprocess.run([sys.executable, "-I", "/opt/render/render/worker/chem.py", "batch", json.dumps(spec)],
+                          cwd=work, capture_output=True, text=True, timeout=900)
+
+work = tempfile.mkdtemp()
+done = call(work, (2, 2, 2), 2, 20)
+assert done.returncode == 0, done.stderr[-600:]
+report = json.load(open(os.path.join(work, "out", "report.json")))
+assert report.get("engine") == "mace" and (report.get("device") or {}).get("arch", "").startswith("sm_"), report.get("device")
+
+# Sizing, not judged: the row's vram_gib and machines rest on this reading of each GPU type.
+work, base, peak, running = tempfile.mkdtemp(), used_mib(), [0], [True]
+def watch():
+    while running[0]:
+        peak[0] = max(peak[0], used_mib())
+        time.sleep(0.2)
+watcher = threading.Thread(target=watch, daemon=True)
+watcher.start()
+began = time.monotonic()
+big = call(work, (6, 6, 7), 8, 50)
+running[0] = False
+watcher.join()
+size = {"rows": 8, "atoms": 1008, "steps": 50, "s": round(time.monotonic() - began, 1),
+        "peak_mib": max(0, peak[0] - base), "exit": big.returncode,
+        "overflow": "PHYSICS_OVERFLOW" in (big.stderr + big.stdout)}
+print("OK", json.dumps({"device": report.get("device"), "sizing": size}))
+"""
+
 #: name -> (interpreter env name or path, script, argv)
 CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "mjwarp_humanoid": ("RENDER_GPUSIM_PYTHON", _MJWARP, (f"{MODELS}/humanoid.xml", "1024", "96", "384")),
@@ -144,7 +240,19 @@ CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     # The interpreter physics.batch's record names (protocol.ML_TOOLS["python.gpusim"], the python-gpu launcher with
     # gpusim's CUDA libraries on the library path): the warm runs the op exactly as a call does.
     "physics_batch": (GPUSIM_PYTHON, _PHYSICS, (f"{MODELS}/humanoid.xml",)),
+    # The image's own hair.batch (Warp, 500 strands x 9 particles, 50 steps) and measure.text_match (PE-Core on one
+    # frame in the ML interpreter, on the GPU): the only bake runs of either op, so their image labels rest on them.
+    "hair_batch": (GPUSIM_PYTHON, _HAIR, ()),
+    "text_match": ("/opt/tools/ml/bin/python", _TEXT_MATCH, ()),
+    # Newton's MPM in the simulation interpreter (protocol.ML_TOOLS["python.gpusim"]), and MACE in its own
+    # (["python.mace"]), as calls run them: the only bake runs of either op, so their labels rest on them.
+    "particles_batch": (GPUSIM_PYTHON, _PARTICLES, ()),
+    "chem_mace": (MACE_PYTHON, _CHEM_MACE, ()),
 }
+#: The op each case runs as a call does: a case that passes on every architecture the op's row names
+#: (``ops.OpSpec.machines``) proves that op for the image's labels (``image_labels.py``).
+PROVES = {"physics_batch": "physics.batch", "a2f_cuda": "face.from_audio", "hair_batch": "hair.batch",
+          "text_match": "measure.text_match", "particles_batch": "particles.batch", "chem_mace": "chem.batch"}
 #: Cases whose warm run must be faster than the cold one (OpenMM keeps no compile cache, it proves NVRTC loads; A2F
 #: proves ONNX Runtime's CUDA provider loads).
 CACHED = ("mjwarp_humanoid", "mjwarp_two_link", "mjx_humanoid", "triton_add", "physics_batch")
@@ -161,12 +269,21 @@ def read_env(path: str) -> dict[str, str]:
     return env
 
 
-def run_case(python: str, script: str, argv: tuple[str, ...], env: dict[str, str], timeout_s: float = 900) -> float:
+def run_case(python: str, script: str, argv: tuple[str, ...], env: dict[str, str], timeout_s: float = 1800) -> tuple[float, str]:
+    """The case's seconds and what its last ``OK`` line says after the word."""
+    # From a file, not -c: Triton's @jit reads its function's source and refuses one defined in a -c string
+    # (9 Dec 2026: triton_add failed every L4 warm with "@jit functions should be defined in a Python file").
+    with tempfile.NamedTemporaryFile("w", suffix=".py", prefix="gpu_warm_case_", delete=False) as f:
+        f.write(script)
     began = time.monotonic()
-    done = subprocess.run([python, "-c", script, *argv], env=env, capture_output=True, text=True, timeout=timeout_s)
+    try:
+        done = subprocess.run([python, f.name, *argv], env=env, capture_output=True, text=True, timeout=timeout_s)
+    finally:
+        os.unlink(f.name)
     if done.returncode != 0 or "OK" not in done.stdout:
         raise RuntimeError(f"exit {done.returncode}: {(done.stderr or done.stdout)[-600:]}")
-    return round(time.monotonic() - began, 2)
+    said = [line[2:].strip() for line in done.stdout.splitlines() if line.startswith("OK")]
+    return round(time.monotonic() - began, 2), (said[-1] if said else "")[:2000]
 
 
 CACHE_KEYS = ("WARP_CACHE_PATH", "JAX_COMPILATION_CACHE_DIR", "TRITON_CACHE_DIR", "CUDA_CACHE_PATH")
@@ -226,10 +343,10 @@ def main(argv: list[str]) -> int:
         interpreter = gpu_env.get(python, python)
         try:
             before = cache_files(gpu_env)
-            cold = run_case(interpreter, script, case_argv, env)
+            cold, _ = run_case(interpreter, script, case_argv, env)
             added = len(cache_files(gpu_env) - before)
-            warm = run_case(interpreter, script, case_argv, env)
-            report["cases"][name] = judged(name, cold, warm, added, filled_by)
+            warm, said = run_case(interpreter, script, case_argv, env)
+            report["cases"][name] = {**judged(name, cold, warm, added, filled_by), **({"said": said} if said else {})}
             filled_by = name if added else filled_by
         except Exception as error:  # noqa: BLE001 - the case's failure is the bake's, by name
             report["cases"][name] = {"ok": False, "error": f"{type(error).__name__}: {str(error)[:600]}"}

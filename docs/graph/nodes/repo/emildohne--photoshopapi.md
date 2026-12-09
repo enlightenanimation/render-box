@@ -11,5 +11,5 @@ C++ and Python library reading, writing and editing layered PSD/PSB (layers, mas
 
 ## Links
 
-- implements [Photoshop PSD/PSB](../format/psd.md) (`format:psd`)
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+- implements [Photoshop PSD/PSB](../format/psd.md) (`format:psd`): repo:emildohne/photoshopapi summary names 'psb'
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause

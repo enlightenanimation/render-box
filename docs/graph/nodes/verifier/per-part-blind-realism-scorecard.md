@@ -9,4 +9,4 @@ A fresh judge scores before/after captures of each scene part out of 10 against 
 
 ## Links
 
-- verifies [Raise a three.js scene to a realism target with a scored loop](../method/3d-realism-with-dream-loop.md) (`method:3d-realism-with-dream-loop`)
+- verifies [Raise a three.js scene to a realism target with a scored loop](../method/3d-realism-with-dream-loop.md) (`method:3d-realism-with-dream-loop`): verifier:per-part-blind-realism-scorecard locator names '3d realism with dream loop'

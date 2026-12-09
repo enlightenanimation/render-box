@@ -10,4 +10,4 @@ MCP server exposing Mureka song, instrumental and TTS generation.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

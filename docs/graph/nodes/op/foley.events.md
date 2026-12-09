@@ -4,9 +4,19 @@ Render Box operation · `op:foley.events`
 
 Foley hits timed by contact events: events is physics.measure's (or physics.run's) out/measures.json measured with contacts (row names the row, default the first; sample with stride 1 for sound), or {events: [{t, a, b, impulse_ns}]}....
 
+- Source: ops.py (OPS['foley.events'])
 - Status: offered
 - State: world_derived
 - Also called: foley.events
+
+## Guidance
+
+Foley hits timed by contact events: events is physics.measure's (or physics.run's) out/measures.json measured with contacts (row names the row, default the first; sample with stride 1 for sound), or {events: [{t, a, b, impulse_ns}]}. map is a .foley.json: materials maps a body or geom name, or a glob, to a material (* for the rest); pairs maps a material pair "a+b" (alphabetical; * wildcards) to {samples: [audio inputs]}, one picked a hit, or {design: material}; a pair with no entry gets a designed impact of its two materials. The impulse sets the level: gain_db (default -6) + db_per_decade (default 20) x log10(impulse / ref_impulse_ns, default 1), at most max_db (default 0); under floor_db (default -45) a contact makes no sound, and hits of one pair within min_gap_s (default 0.03) keep the stronger. pan_width_m pans by the contact's x. Writes out/foley.wav (24-bit stereo, for mix.build's foley lane), out/hits.json and out/metrics.json: every hit that stands out lands within tolerance_frames (default 1) at fps (default 24), no clipping, every event mapped, and none dropped by the physics run. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row foley.events: writes out/hits.json
+- uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row foley.events: writes out/foley.wav
 
 ## Linked from
 

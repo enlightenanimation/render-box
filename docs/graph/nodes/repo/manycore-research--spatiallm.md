@@ -11,8 +11,7 @@ Source repository · `repo:manycore-research/spatiallm`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [PLY](../format/ply.md) (`format:ply`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

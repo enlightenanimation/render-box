@@ -4,8 +4,11 @@ Method · `method:render-manim-ce-api-scenes-fast-with-manimgx`
 
 Write the animation as a Manim Community-style Scene in Python, inspect layout and timing, then export the video with its editable source, using an engine that typesets with Typst, draws with wgpu and encodes with x264.
 
-- Source: https://github.com/academa-labs/manimgx
+- Source: https://github.com/academa-labs/manimgx/blob/1fb4dd7327bf5ed7d0c40d022c05cb816455ae1d/README.md
 - Also called: manim, manimgx, math animation, typst wgpu
+- 'manim' also names, in rank order: `tool:manim`, `repo:manimcommunity/manim`
+- 'manimgx' also names, in rank order: `repo:academa-labs/manimgx`
+- 'math animation' also names, in rank order: `method:plan-a-manim-explainer-by-narrative-and-opacity-layers`
 
 ## When to use
 
@@ -41,10 +44,10 @@ academa-labs/manimgx skills/manimgx/SKILL.md, AGENTS.md, docs/content
 
 ## Links
 
-- part of [ManimGX](../repo/academa-labs--manimgx.md) (`repo:academa-labs/manimgx`)
-- requires [manim](../tool/manim.md) (`tool:manim`)
-- requires [typst](../tool/typst.md) (`tool:typst`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [ManimGX](../repo/academa-labs--manimgx.md) (`repo:academa-labs/manimgx`): method:render-manim-ce-api-scenes-fast-with-manimgx decision names 'manimgx'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:render-manim-ce-api-scenes-fast-with-manimgx method names 'mp4'
+- uses [manim](../tool/manim.md) (`tool:manim`): method:render-manim-ce-api-scenes-fast-with-manimgx summary names 'manim'
+- uses [typst](../tool/typst.md) (`tool:typst`): method:render-manim-ce-api-scenes-fast-with-manimgx summary names 'typst'
 
 ## Linked from
 

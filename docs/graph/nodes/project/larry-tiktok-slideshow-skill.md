@@ -9,4 +9,4 @@ Oliver Henry's OpenClaw agent and skill that makes and posts TikTok photo slides
 
 ## Links
 
-- uses [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
+- uses [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): project:larry-tiktok-slideshow-skill summary names 'openclaw'

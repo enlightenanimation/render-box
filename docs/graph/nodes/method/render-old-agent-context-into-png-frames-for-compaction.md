@@ -4,6 +4,8 @@ Method · `method:render-old-agent-context-into-png-frames-for-compaction`
 
 Compact a long agent session by serializing older turns locally into dense PNG pages that a vision model reads later, instead of paying another LLM summary call.
 
+- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/snapcompact/README.md
+
 ## When to use
 
 An agent session nears its context limit and summary-based compaction is slow or loses detail.
@@ -38,10 +40,8 @@ post:2100807120614834655; post:2100815992079446431; https://omp.sh
 
 ## Links
 
-- uses [omp agent harness](../project/omp.md) (`project:omp`)
+- uses [omp agent harness](../project/omp.md) (`project:omp`): method:render-old-agent-context-into-png-frames-for-compaction provenance names 'omp'
 
 ## Linked from
 
 - [Pin the deliverable findings first in context compaction](pin-the-deliverable-findings-first-in-context-compaction.md) (`method:pin-the-deliverable-findings-first-in-context-compaction`) alternative to this
-- [Run a staged agent workflow as fresh sessions from stage cards](run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards.md) (`method:run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards`) alternative to this
-- [Read back text from rendered context images](../verifier/read-back-text-from-rendered-context-images.md) (`verifier:read-back-text-from-rendered-context-images`) verifies this

@@ -9,4 +9,4 @@ For a skill naming a third-party tool, check across relevant, direct and irrelev
 
 ## Links
 
-- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`)
+- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`): verifier:skill-tool-awareness-eval-by-reply-text-matching locator names 'coreyhaines31 marketingskills'

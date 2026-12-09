@@ -4,7 +4,7 @@ Method · `method:order-greybox-v2v-prompt-sections-with-falsifiable-lines`
 
 Greybox owns position and time; the prompt owns everything else in a fixed order: up to six hard constraints, reference roles, material quality third, then wardrobe, space, light, identity, performance, shot list, sound, grouped negatives.
 
-- Source: https://github.com/7ohnson/VLM-Generation-Harness/tree/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/docs/03-prompt-spec.md
+- Source: https://github.com/7ohnson/VLM-Generation-Harness/blob/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/docs/03-prompt-spec.md
 - Also called: falsifiable prompt, greybox prompt spec, white model prompt order
 
 ## When to use
@@ -42,8 +42,7 @@ Skin turns plastic when the quality section drifts late in a long prompt; long s
 ## Links
 
 - alternative to [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`): adds reference-image roles, speech budgets and a length limit for scripted, dialogued shots
-- part of [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`)
-- verifies [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`)
+- part of [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`): method:order-greybox-v2v-prompt-sections-with-falsifiable-lines provenance names '7ohnson vlm generation harness'
 
 ## Linked from
 

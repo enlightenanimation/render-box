@@ -10,6 +10,6 @@ Each verdict compares a fact measured from the exact upload file with a requirem
 
 ## Links
 
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
-- verifies [DXF](../format/dxf.md) (`format:dxf`)
-- verifies [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): verifier:fabrication-order-preflight locator names 'earthtojake text to cad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- verifies [STEP (ISO 10303)](../format/step.md) (`format:step`): read in earthtojake/text-to-cad at f288a308c42c: scripts/bench/README.md names 'step'

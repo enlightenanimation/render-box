@@ -6,6 +6,8 @@ Model · `model:ath-maas/ovisocr3`
 
 - Source: https://huggingface.co/ATH-MaaS/OvisOCR3
 - Also called: OCR, document parsing
+- 'document parsing' also names, in rank order: `method:convert-documents-to-one-structured-model-then-chunk`
+- 'ocr' also names, in rank order: `method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-acceptance`
 
 ## Links
 

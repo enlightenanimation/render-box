@@ -4,7 +4,9 @@ Method · `method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-trans
 
 Make a 10-30 s brand reel as six or seven labelled craft chapters that each turn one brand motif into the next, cut on a measured beat grid, under a persistent HUD, ending on the motif in the lockup.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/motion-showreel/SKILL.md
 - Also called: brand reel, motion reel, showreel, sizzle reel
+- 'showreel' also names, in rank order: `repo:revfactory/showreel`
 
 ## When to use
 
@@ -40,7 +42,6 @@ nateherkai/hyperframes-student-kit .claude/skills/motion-showreel/SKILL.md and r
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [Splice generated music onto a cut grid from kick-band phase](splice-generated-music-onto-a-cut-grid-from-kick-band-phase.md) (`method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif provenance names 'nateherkai hyperframes student kit'
+- uses [Splice generated music onto a cut grid from kick-band phase](splice-generated-music-onto-a-cut-grid-from-kick-band-phase.md) (`method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase`): method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif summary names 'beat grid'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif provenance names 'hyperframes'

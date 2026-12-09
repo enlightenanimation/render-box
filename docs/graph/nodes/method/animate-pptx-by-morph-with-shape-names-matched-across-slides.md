@@ -4,6 +4,7 @@ Method · `method:animate-pptx-by-morph-with-shape-names-matched-across-slides`
 
 Make continuous cross-slide motion in PowerPoint by giving the same object the same name on consecutive slides with the Morph transition, changing only position, size, rotation or colour, and parking exit objects off-slide as ghosts.
 
+- Source: https://github.com/iofficeai/officecli/blob/95b66e3392a33ec6150cbb2a18b2efaa99cabf76/skills/morph-ppt/SKILL.md
 - Also called: Keynote-style animation, Morph transition, PowerPoint morph
 
 ## When to use
@@ -40,5 +41,5 @@ iofficeai/officecli skills/morph-ppt/SKILL.md and skills/morph-ppt-3d/SKILL.md
 
 ## Links
 
-- part of [OfficeCLI](../repo/iofficeai--officecli.md) (`repo:iofficeai/officecli`)
-- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`)
+- part of [OfficeCLI](../repo/iofficeai--officecli.md) (`repo:iofficeai/officecli`): method:animate-pptx-by-morph-with-shape-names-matched-across-slides inputs names 'officecli'
+- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`): method:animate-pptx-by-morph-with-shape-names-matched-across-slides summary names 'powerpoint'

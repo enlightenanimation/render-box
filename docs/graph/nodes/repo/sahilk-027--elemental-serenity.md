@@ -11,5 +11,5 @@ three.js nature diorama cycling seasons with rain, snow, wind and particle shade
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:sahilk-027/elemental-serenity summary names 'three'

@@ -4,8 +4,9 @@ Method · `method:draw-bead-pattern-pixel-art-through-palette-locked-batched-ops
 
 Draw pixel art by sending structured operations to a small tool surface: match colours to a locked real palette by Oklab distance, draw in atomic batches, preview with a grid, export.
 
-- Source: https://github.com/hhpetra/pixeldraw/blob/db567b54e1017128c6f88ee95012411fff84f6aa/AGENTS.md
+- Source: https://github.com/hhpetra/pixeldraw/blob/db567b54e1017128c6f88ee95012411fff84f6aa/CHANGELOG.md
 - Also called: bead pattern, palette matching, perler, pixel art mcp
+- 'bead pattern' also names, in rank order: `repo:zwhy149/bead-grid-studio`
 
 ## When to use
 
@@ -42,4 +43,4 @@ https://github.com/hhpetra/pixeldraw/blob/db567b54e1017128c6f88ee95012411fff84f6
 ## Links
 
 - alternative to [Design with an image model, then interpret into pixels](design-with-an-image-model-then-interpret-into-pixels.md) (`method:design-with-an-image-model-then-interpret-into-pixels`): image-first then pixel interpretation versus direct palette-locked drawing operations with no image model
-- part of [PixelDraw](../repo/hhpetra--pixeldraw.md) (`repo:hhpetra/pixeldraw`)
+- part of [PixelDraw](../repo/hhpetra--pixeldraw.md) (`repo:hhpetra/pixeldraw`): method:draw-bead-pattern-pixel-art-through-palette-locked-batched-ops provenance names 'hhpetra pixeldraw'

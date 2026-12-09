@@ -42,4 +42,4 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 ## Links
 
 - alternative to [Format in-image text as glyph prompts with colour and font tokens](format-in-image-text-as-glyph-prompts-with-colour-and-font-tokens.md) (`method:format-in-image-text-as-glyph-prompts-with-colour-and-font-tokens`): renders text deterministically instead of asking the image model to draw it
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:render-exact-text-deterministically-and-composite-it provenance names 'scenario labs skills'

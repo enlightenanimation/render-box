@@ -6,6 +6,8 @@ Replace one Mesh per repeated prop with one InstancedMesh per geometry and mater
 
 - Source: https://github.com/PlayableIntelligence/game-creator/blob/53676bd2a524989745ce7cbd4128c17e8a20dd3d/skills/threejs-perf/SKILL.md
 - Also called: draw calls, instancing, threejs performance
+- 'draw calls' also names, in rank order: `method:budget-assets-per-target-platform`, `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`, `method:optimize-threejs-games`
+- 'instancing' also names, in rank order: `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`
 
 ## When to use
 
@@ -41,5 +43,5 @@ https://github.com/PlayableIntelligence/game-creator/blob/53676bd2a524989745ce7c
 
 ## Links
 
-- part of [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`): method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls provenance names 'playableintelligence game creator'
+- uses [three](../tool/three.md) (`tool:three`): method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls trigger names 'three'

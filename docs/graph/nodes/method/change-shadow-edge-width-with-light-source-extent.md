@@ -4,6 +4,8 @@ Method · `method:change-shadow-edge-width-with-light-source-extent`
 
 Test a softer shadow by changing the light’s extent while keeping the set fixed.
 
+- Source: docs/methods-lighting-shading.md#change-shadow-edge-width-with-light-source-extent
+
 ## Decide
 
 Keep the occluder, receiver and source center fixed. Choose a reference illumination patch when comparing the effect of source extent on edge softness.

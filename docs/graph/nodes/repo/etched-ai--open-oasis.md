@@ -9,4 +9,4 @@ Open inference code for Oasis, a real-time interactive Minecraft-like world mode
 
 ## Links
 
-- uses [Oasis 500M](../model/etched--oasis-500m.md) (`model:etched/oasis-500m`)
+- uses [Oasis 500M](../model/etched--oasis-500m.md) (`model:etched/oasis-500m`): model:etched/oasis-500m summary names 'open oasis'

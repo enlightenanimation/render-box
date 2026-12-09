@@ -6,6 +6,7 @@ Before an autonomous agent marks a goal complete, map the objective to concrete 
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/goals/goal-continuation.md
 - Also called: definition of done, goal mode, prewalk checklist
+- 'definition of done' also names, in rank order: `method:self-contained-agent-work-order-with-step-zero-remeasure`, `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenced-outcome`
 
 ## When to use
 
@@ -41,9 +42,8 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:audit-deliverables-against-evidence-before-declaring-a-goal-done provenance names 'can1357 oh my pi'
 
 ## Linked from
 
-- [Write an agent goal with binary done-when checks](write-a-goal-with-binary-done-when-checks.md) (`method:write-a-goal-with-binary-done-when-checks`) alternative to this
 - [Agent scope-discipline task suite](../verifier/agent-scope-discipline-tasks.md) (`verifier:agent-scope-discipline-tasks`) verifies this

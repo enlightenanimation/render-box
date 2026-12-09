@@ -4,6 +4,7 @@ Method · `method:generate-game-music-from-a-typed-score-or-composition-definiti
 
 Write a typed module exporting a music definition in one of two modes (exact score for melodies and cues, procedural composition for mood-driven loops and stems), build it, then call the engine generator; SoundFont preset names come from a reference list.
 
+- Source: https://github.com/ippclub/dora-ssr/blob/203225a71f1627b59ee3c35c3b25e04d78a5e1e3/Assets/Doc/skills/music-generation/SKILL.md
 - Also called: adaptive stems, music generation skill, procedural game music, soundfont, typed score
 
 ## When to use
@@ -41,5 +42,4 @@ IppClub/Dora-SSR@203225a7 Assets/Doc/skills/music-generation/SKILL.md
 ## Links
 
 - alternative to [music.render](../op/music.render.md) (`op:music.render`): in-engine generator from a typed definition rather than MIDI regions
-- part of [Dora SSR](../repo/ippclub--dora-ssr.md) (`repo:ippclub/dora-ssr`)
-- uses [MIDI](../format/midi.md) (`format:midi`)
+- part of [Dora SSR](../repo/ippclub--dora-ssr.md) (`repo:ippclub/dora-ssr`): method:generate-game-music-from-a-typed-score-or-composition-definition provenance names 'ippclub dora ssr'

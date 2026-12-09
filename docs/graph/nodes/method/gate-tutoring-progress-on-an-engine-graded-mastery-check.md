@@ -4,6 +4,7 @@ Method · `method:gate-tutoring-progress-on-an-engine-graded-mastery-check`
 
 A tutoring loop walks objectives behind a hard gate that only the engine grade opens; the model may not declare mastery, and the only ways past a stuck gate are explicit defer or question repair.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/capabilities/mastery/prompts/en/mastery_loop.yaml
 - Also called: hard mastery gate, mastery learning loop, tutor agent
 
 ## When to use
@@ -40,4 +41,4 @@ HKUDS/DeepTutor@2f3eada2 deeptutor/capabilities/mastery/prompts/en/mastery_loop.
 
 ## Links
 
-- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`)
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): method:gate-tutoring-progress-on-an-engine-graded-mastery-check provenance names 'hkuds deeptutor'

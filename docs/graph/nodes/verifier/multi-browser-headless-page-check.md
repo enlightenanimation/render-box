@@ -9,6 +9,5 @@ Shoot every deep-linked state and scroll position at laptop, tablet and phone wi
 
 ## Links
 
-- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`): verifier:multi-browser-headless-page-check locator names 'moh4696 open 3d skills'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in moh4696/open-3d-skills at abb53d2322de: skills/site-check/SKILL.md names 'playwright'

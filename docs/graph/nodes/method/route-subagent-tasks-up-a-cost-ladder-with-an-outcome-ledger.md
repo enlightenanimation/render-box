@@ -4,7 +4,7 @@ Method · `method:route-subagent-tasks-up-a-cost-ladder-with-an-outcome-ledger`
 
 Split big work into subagent tasks, send each to the cheapest configured model route that reliably passes it, escalate only when the model was the cause, and record outcomes in a local ledger that informs later route choices.
 
-- Source: https://github.com/nousresearch/hermes-official-plugins/blob/HEAD/advanced-delegation/skills/model-routing/SKILL.md
+- Source: https://github.com/nousresearch/hermes-official-plugins/blob/006253fa6fd766b05461b44b28aa613111be701b/advanced-delegation/skills/model-routing/SKILL.md
 - Also called: cheapest model that passes, model routing, subagent delegation ladder
 
 ## When to use
@@ -41,5 +41,4 @@ nousresearch/hermes-official-plugins advanced-delegation/skills/model-routing/SK
 
 ## Links
 
-- alternative to [Fall through a generation provider ladder with breakers](fall-through-a-generation-provider-ladder-with-breakers.md) (`method:fall-through-a-generation-provider-ladder-with-breakers`): ladder over agent models chosen by task difficulty and test outcome rather than provider failure
-- part of [Hermes official plugins](../repo/nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`)
+- part of [Hermes official plugins](../repo/nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`): method:route-subagent-tasks-up-a-cost-ladder-with-an-outcome-ledger provenance names 'nousresearch hermes official plugins'

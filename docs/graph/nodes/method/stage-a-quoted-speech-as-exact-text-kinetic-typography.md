@@ -4,6 +4,7 @@ Method · `method:stage-a-quoted-speech-as-exact-text-kinetic-typography`
 
 Kinetic typography film that locks the exact display lines and their order, gives palette as hex and type roles, and lets each line change the frame architecture.
 
+- Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/gdgtify-929495.md
 - Also called: exact display text, kinetic typography speech, spoken word type film
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (ESCAPE THE ORBIT,
 
 ## Links
 
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:stage-a-quoted-speech-as-exact-text-kinetic-typography provenance names 'yihui dev awesome opus5 5 videos'

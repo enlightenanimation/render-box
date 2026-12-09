@@ -41,5 +41,5 @@ https://github.com/Leonxlnx/shanshui/blob/b5357c0a7dbbadff1692b775432375d5f54475
 
 ## Links
 
-- part of [shanshui](../repo/leonxlnx--shanshui.md) (`repo:leonxlnx/shanshui`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [shanshui](../repo/leonxlnx--shanshui.md) (`repo:leonxlnx/shanshui`): method:paint-a-film-in-code-as-depth-cards-compared-to-reference-paintings provenance names 'leonxlnx shanshui'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:paint-a-film-in-code-as-depth-cards-compared-to-reference-paintings expected_artifact names 'mp4'

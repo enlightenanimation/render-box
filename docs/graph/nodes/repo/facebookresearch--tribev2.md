@@ -7,7 +7,8 @@ Meta model predicting brain responses to video, audio and text; used to score vi
 - Source: https://github.com/facebookresearch/tribev2
 - Pinned at: af58661791a351a448a489042a28f6c37e1c14b7
 - Licence: CC-BY-NC-4.0
+- 'tribe v2' also names, in rank order: `model:facebookresearch/tribev2`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [CC-BY-NC-4.0](../licence/cc-by-nc-4.0.md) (`licence:cc-by-nc-4.0`): licence field: CC-BY-NC-4.0

@@ -4,7 +4,7 @@ Method · `method:debug-a-game-through-an-emulator-mcp-server`
 
 Let an agent drive an emulator as a tool server: check the server is connected, pause, step and break, read CPU and hardware registers, disassemble and trace, read or patch memory, and capture screenshots to confirm each hypothesis.
 
-- Source: https://github.com/drhelius/gearboy/blob/main/skills/gearboy-debugging/SKILL.md
+- Source: https://github.com/drhelius/gearboy/blob/b3636f3acf2f7ba3d0165e39a18a6ed2b913f903/skills/gearboy-debugging/SKILL.md
 - Licence: GPL-3.0-only
 - Also called: emulator mcp, game boy debugging, rom hacking agent
 
@@ -42,4 +42,5 @@ drhelius/gearboy skills/gearboy-debugging and gearboy-romhacking SKILL.md
 
 ## Links
 
-- part of [Gearboy](../repo/drhelius--gearboy.md) (`repo:drhelius/gearboy`)
+- part of [Gearboy](../repo/drhelius--gearboy.md) (`repo:drhelius/gearboy`): method:debug-a-game-through-an-emulator-mcp-server inputs names 'mcp'
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only

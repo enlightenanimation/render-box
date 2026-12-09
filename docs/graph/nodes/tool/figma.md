@@ -8,8 +8,12 @@ Hosted design tool for UI frames, components, variables, FigJam boards and slide
 - Licence: proprietary
 - Also called: figjam, figma, figma mcp, figma plugin api
 
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+
 ## Linked from
 
-- [Author a tunable shader with bounded controls and one compile retry](../method/author-a-tunable-shader-with-bounded-controls-and-one-compile-retry.md) (`method:author-a-tunable-shader-with-bounded-controls-and-one-compile-retry`) requires this
-- [Build design files top-down with placeholders and returned ids](../method/build-design-files-top-down-with-placeholders-and-returned-ids.md) (`method:build-design-files-top-down-with-placeholders-and-returned-ids`) requires this
-- [Implement design motion from exported keyframe snippets](../method/implement-design-motion-from-exported-keyframe-snippets.md) (`method:implement-design-motion-from-exported-keyframe-snippets`) requires this
+- [Author a tunable shader with bounded controls and one compile retry](../method/author-a-tunable-shader-with-bounded-controls-and-one-compile-retry.md) (`method:author-a-tunable-shader-with-bounded-controls-and-one-compile-retry`) uses this
+- [Build design files top-down with placeholders and returned ids](../method/build-design-files-top-down-with-placeholders-and-returned-ids.md) (`method:build-design-files-top-down-with-placeholders-and-returned-ids`) uses this
+- [Implement design motion from exported keyframe snippets](../method/implement-design-motion-from-exported-keyframe-snippets.md) (`method:implement-design-motion-from-exported-keyframe-snippets`) uses this

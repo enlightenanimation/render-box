@@ -4,7 +4,9 @@ Method · `method:append-conditional-engine-pieces-to-the-callers-prompt-and-fre
 
 Leave the caller's text untouched and append topic-tagged engine sentences through one function, each only when its condition holds; freeze every resulting prompt in a table and change one only after a before/after comparison shows improvement.
 
+- Source: https://github.com/aldegad/sprite-gen/blob/42a5a497358b1647b2ac6d5b1a80d3dffdcaacf4/docs/prompt-assembly.md
 - Also called: prompt assembly, prompt freeze test, prompt pieces
+- 'prompt assembly' also names, in rank order: `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`, `method:order-system-prompt-sections-for-cache-reuse-and-determinism`
 
 ## When to use
 
@@ -40,4 +42,4 @@ aldegad/sprite-gen docs/prompt-assembly.md; sprite_gen/gen/prompt_parts.py; test
 
 ## Links
 
-- part of [sprite-gen](../repo/aldegad--sprite-gen.md) (`repo:aldegad/sprite-gen`)
+- part of [sprite-gen](../repo/aldegad--sprite-gen.md) (`repo:aldegad/sprite-gen`): method:append-conditional-engine-pieces-to-the-callers-prompt-and-freeze-them provenance names 'aldegad sprite gen'

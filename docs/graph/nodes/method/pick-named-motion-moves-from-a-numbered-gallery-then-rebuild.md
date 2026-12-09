@@ -4,6 +4,7 @@ Method · `method:pick-named-motion-moves-from-a-numbered-gallery-then-rebuild`
 
 Show the user a numbered gallery of motion moves, camera moves, transitions, UI effects, looks and chart types with samples, receive their picks by id, and rebuild exactly those from each element's timing spec and reference code, or turn them into model prompts.
 
+- Source: https://github.com/showheyohtaki/motion-prompt/blob/258f5f35016d1e2104aac9201f24df7a521cbe52/skills/motion-prompt/SKILL.md
 - Also called: motion graphics vocabulary, motion prompt library, named animation moves, transition names
 
 ## When to use
@@ -40,6 +41,5 @@ showheyohtaki/motion-prompt skills/motion-prompt/SKILL.md, FORMAT.md
 
 ## Links
 
-- part of [motion-prompt](../repo/showheyohtaki--motion-prompt.md) (`repo:showheyohtaki/motion-prompt`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [Remotion](../tool/remotion.md) (`tool:remotion`)
+- part of [motion-prompt](../repo/showheyohtaki--motion-prompt.md) (`repo:showheyohtaki/motion-prompt`): method:pick-named-motion-moves-from-a-numbered-gallery-then-rebuild provenance names 'showheyohtaki motion prompt'
+- uses [HTML](../format/html.md) (`format:html`): read in showheyohtaki/motion-prompt at 258f5f35016d: CONTRIBUTING.ja.md names 'html'

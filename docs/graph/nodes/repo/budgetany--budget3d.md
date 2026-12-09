@@ -11,5 +11,4 @@ Image to 3D Gaussian splats on Idol models at an adjustable token budget from on
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

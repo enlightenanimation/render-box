@@ -4,9 +4,11 @@ Method · `method:script-a-contact-simulation-with-the-ppf-python-frontend`
 
 Build cloth, shell, rod and solid scenes in Python (meshes, assets, placement, pins, contact gap, friction), compile, run headless and export frames.
 
-- Source: https://github.com/st-tech/ppf-contact-solver
+- Source: https://github.com/st-tech/ppf-contact-solver/blob/810a41b9317b648da608dc812c8fbf0e4848258e/README.md
 - Licence: Apache-2.0
 - Also called: IPC-style contact, cloth simulation, codimensional simulation, ppf contact solver
+- 'cloth simulation' also names, in rank order: `method:simulate-cloth-and-rods-headless-with-pypbd`
+- 'ppf contact solver' also names, in rank order: `repo:st-tech/ppf-contact-solver`
 
 ## When to use
 
@@ -42,8 +44,9 @@ st-tech/ppf-contact-solver examples/*.ipynb, examples/headless.py
 
 ## Links
 
-- part of [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`): method:script-a-contact-simulation-with-the-ppf-python-frontend provenance names 'st tech ppf contact solver'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [blender](../tool/blender.md) (`tool:blender`): read in st-tech/ppf-contact-solver at fff9f5a0b399: blender_addon/presets/materials.toml names 'blender'
 
 ## Linked from
 

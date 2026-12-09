@@ -11,4 +11,4 @@ Text or image to panorama, then panoramic video, then reconstructed explorable 3
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

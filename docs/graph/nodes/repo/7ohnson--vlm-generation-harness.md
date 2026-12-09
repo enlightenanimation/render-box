@@ -12,8 +12,8 @@ Harness that splits Blender clay-pass renders from review passes and checks cut 
 ## Links
 
 - alternative to [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`): both gate clay previs before generated shots
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:7ohnson/vlm-generation-harness summary names 'blender'
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:record-a-truthful-browser-demo-gif-for-each-ui-change`
 
 Every PR that changes visible GUI behaviour carries a short GIF recorded from the real server and model flow, captured by browser control or recorded video, encoded deterministically and split when over the size limit.
 
+- Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/record-browser-gif/SKILL.md
 - Also called: browser capture, pr demo gif, ui recording
 
 ## When to use
@@ -40,6 +41,6 @@ https://github.com/deepseek-ai/deepseek-harness .agents/skills/record-browser-gi
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:record-a-truthful-browser-demo-gif-for-each-ui-change provenance names 'deepseek ai deepseek harness'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in deepseek-ai/deepseek-harness at da0d9842537f: .agents/skills/record-browser-gif/SKILL.md names 'ffmpeg'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in deepseek-ai/deepseek-harness at da0d9842537f: .agents/skills/record-browser-gif/SKILL.md names 'playwright'

@@ -4,6 +4,8 @@ Method · `method:bind-a-navigation-bake-to-the-collision-surface-and-agent`
 
 A saved navigation mesh can still load after a terrain edit. Keep the bake with the geometry and build settings that produced it.
 
+- Source: docs/methods-simulation-physics.md#bind-a-navigation-bake-to-the-collision-surface-and-agent
+
 ## Decide
 
 Identify the collision triangles or walkable spans, world transform and mask used by the baker. Check that a visible floor or overhang is present in those inputs before treating it as a navigation constraint. Save the builder version, agent radius and height, climb and slope bounds, and grid settings with the output. Track picture and review-note changes outside the bake inputs when they do not affect those values.

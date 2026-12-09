@@ -10,4 +10,4 @@ Webcam to MMD .vmd motion at 60 FPS in the browser using one MediaPipe pass for 
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0

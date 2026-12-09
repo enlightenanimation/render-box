@@ -41,5 +41,4 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- alternative to [Skill with-and-without ablation (SkillEvaluator Tier 3)](../verifier/skill-with-and-without-ablation.md) (`verifier:skill-with-and-without-ablation`): tests whether the skill text alone carries one real task, rather than scoring with versus without the skill
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:clean-room-skill-validation-run provenance names 'scenario labs skills'

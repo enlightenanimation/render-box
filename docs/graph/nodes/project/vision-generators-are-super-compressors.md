@@ -9,5 +9,5 @@ Blog by Wenhao Chai: an unmodified open video model plus Turbo-DDCM acts as a de
 
 ## Links
 
-- implements [Store a clip as diffusion noise-codebook indices (DDCM)](../method/compress-video-as-diffusion-noise-indices.md) (`method:compress-video-as-diffusion-noise-indices`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- implements [Store a clip as diffusion noise-codebook indices (DDCM)](../method/compress-video-as-diffusion-noise-indices.md) (`method:compress-video-as-diffusion-noise-indices`): project:vision-generators-are-super-compressors summary names 'turbo ddcm'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): read in fuyi25/minimax-h3-tiny at 408d92a0e861: README.md names 'minimax h3'

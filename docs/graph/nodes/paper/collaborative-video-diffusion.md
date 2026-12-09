@@ -6,7 +6,8 @@ Generates consistent multi-view videos from camera paths without a 4D dataset by
 
 - Source: https://collaborativevideodiffusion.github.io
 - Also called: cvd, multi-view video
+- 'cvd' also names, in rank order: `repo:collaborativevideodiffusion/cvd`
 
 ## Links
 
-- implements [CVD](../repo/collaborativevideodiffusion--cvd.md) (`repo:collaborativevideodiffusion/cvd`)
+- implements [CVD](../repo/collaborativevideodiffusion--cvd.md) (`repo:collaborativevideodiffusion/cvd`): repo:collaborativevideodiffusion/cvd summary names 'collaborative video diffusion'

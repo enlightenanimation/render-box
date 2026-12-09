@@ -4,7 +4,9 @@ Method · `method:direct-a-ten-second-code-motion-film-from-a-style-signature-pr
 
 Give an agent one prompt that fixes the output spec (size, fps, exact length, loudness), suggests a code route, gives a creative seed with timed beats, and lists the style's signature features it will be judged on; then review with an independent rubric and revise.
 
+- Source: https://github.com/vincentwei1021/mg-styles-15/blob/3d7fcf76ecfb6aabd5f7f8d07f7a6f9324278f1e/README.md
 - Also called: code video, html motion film, mg style, motion graphics prompt, style pack
+- 'code video' also names, in rank order: `method:narrate-a-code-change-as-a-slide-video-with-timed-subtitles`
 
 ## When to use
 
@@ -41,9 +43,8 @@ Vincentwei1021/mg-styles-15 prompts/*.md, rubric.md, demos/
 ## Links
 
 - alternative to [Pick an animation style from an indexed prompt library](pick-an-animation-style-from-an-indexed-prompt-library.md) (`method:pick-an-animation-style-from-an-indexed-prompt-library`): each prompt carries a fixed delivery spec, timed creative seed and judged signature list, with a separate jury pass
-- part of [mg-styles-15](../repo/vincentwei1021--mg-styles-15.md) (`repo:vincentwei1021/mg-styles-15`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [mg-styles-15](../repo/vincentwei1021--mg-styles-15.md) (`repo:vincentwei1021/mg-styles-15`): method:direct-a-ten-second-code-motion-film-from-a-style-signature-prompt provenance names 'vincentwei1021 mg styles 15'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in vincentwei1021/mg-styles-15 at 3d7fcf76ecfb: README.md names 'ffmpeg'
 
 ## Linked from
 

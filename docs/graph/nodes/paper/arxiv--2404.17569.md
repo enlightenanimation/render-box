@@ -9,4 +9,4 @@ Generates segment-wise procedural material graphs for a mesh from text, guided b
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [blender](../tool/blender.md) (`tool:blender`): read in austinz21/cinematic-skills at 0e5b3fe57574: skills/still-to-film/examples/blender/mothership.py names 'blender'

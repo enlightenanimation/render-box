@@ -41,7 +41,7 @@ https://wenhaochai.com/blogs/ddcm-video.html; x.com post 2129040561889763553
 
 ## Links
 
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): read in fuyi25/minimax-h3-tiny at 408d92a0e861: README.md names 'minimax h3'
 
 ## Linked from
 

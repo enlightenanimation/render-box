@@ -4,6 +4,7 @@ Method · `method:smoke-test-a-build-on-a-throwaway-clean-windows-vm`
 
 Check an app runs on a fresh machine: static dependency scan first, then one-shot run in a disposable Windows Sandbox with screenshot, crash log check and optional test script.
 
+- Source: https://github.com/shanselman/sandbox-mcp/blob/57db757610cc9bd937786c8db608868a92d09d68/skills/windows-sandbox-app-test/SKILL.md
 - Also called: clean machine test, windows sandbox smoke test, works on my machine
 
 ## When to use
@@ -40,4 +41,4 @@ skills/windows-sandbox-app-test/SKILL.md, shanselman/sandbox-mcp@57db7576
 
 ## Links
 
-- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`)
+- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`): method:smoke-test-a-build-on-a-throwaway-clean-windows-vm provenance names 'shanselman sandbox mcp'

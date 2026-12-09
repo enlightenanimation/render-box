@@ -11,9 +11,9 @@ Open-source rigid, soft-body and cloth physics engine used to validate sim-ready
 ## Links
 
 - alternative to [jolt-physics](jolt-physics.md) (`tool:jolt-physics`): another rigid and soft physics engine
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
 
 ## Linked from
 
-- [Stage a manipulation task through phase gates](../method/stage-a-manipulation-task-through-phase-gates.md) (`method:stage-a-manipulation-task-through-phase-gates`) requires this
-- [Transfer a policy between physics backends with one joint order](../method/transfer-a-policy-between-physics-backends-with-one-joint-order.md) (`method:transfer-a-policy-between-physics-backends-with-one-joint-order`) requires this
+- [Transfer a policy between physics backends with one joint order](../method/transfer-a-policy-between-physics-backends-with-one-joint-order.md) (`method:transfer-a-policy-between-physics-backends-with-one-joint-order`) uses this
 - [Isaac Lab asset, sensor and render benchmark suites](../verifier/isaaclab-asset-sensor-and-render-benchmark-suites.md) (`verifier:isaaclab-asset-sensor-and-render-benchmark-suites`) verifies this

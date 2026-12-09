@@ -41,4 +41,4 @@ microsoft/agent-framework skills/agent-framework-builder-python/SKILL.md and -do
 
 ## Links
 
-- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`)
+- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`): method:choose-the-smallest-agent-pattern-that-keeps-the-behaviour provenance names 'microsoft agent framework'

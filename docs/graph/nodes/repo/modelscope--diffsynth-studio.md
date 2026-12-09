@@ -7,3 +7,7 @@ Diffusion pipeline library for image and video models (Wan, HunyuanVideo, Contro
 - Source: https://github.com/modelscope/DiffSynth-Studio
 - Licence: Apache-2.0
 - Also called: diffsynth
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

@@ -42,6 +42,6 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 ## Links
 
 - alternative to [video.grade_match](../op/video.grade_match.md) (`op:video.grade_match`): hand-written measured recipe instead of a learned match to a reference
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [numpy](../tool/numpy.md) (`tool:numpy`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:grade-footage-with-code-baked-into-a-cube-lut provenance names 'scenario labs skills'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:grade-footage-with-code-baked-into-a-cube-lut method names 'ffmpeg'
+- uses [numpy](../tool/numpy.md) (`tool:numpy`): method:grade-footage-with-code-baked-into-a-cube-lut summary names 'numpy'

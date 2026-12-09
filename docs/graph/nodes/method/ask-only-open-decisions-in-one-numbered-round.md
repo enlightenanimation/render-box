@@ -4,6 +4,7 @@ Method · `method:ask-only-open-decisions-in-one-numbered-round`
 
 Before a long task, find facts yourself, then ask the person only the undecided choices in one numbered list, each with a recommended answer, and write the goal with checks and stages.
 
+- Source: https://github.com/fei2411/deepseek-bot/blob/75ad7f7bd45573c1ed2c9b58dcd41f790c9eb104/ds-bot/src/host/skills/goal-grill/SKILL.md
 - Also called: goal grill, sharpen the ask
 
 ## When to use
@@ -40,4 +41,4 @@ fei2411/deepseek-bot ds-bot/src/host/skills/goal-grill/SKILL.md; catalog/sharpen
 
 ## Links
 
-- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`)
+- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`): method:ask-only-open-decisions-in-one-numbered-round provenance names 'fei2411 deepseek bot'

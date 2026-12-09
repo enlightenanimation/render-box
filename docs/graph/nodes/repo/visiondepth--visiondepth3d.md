@@ -11,8 +11,8 @@ GPU 2D-to-3D stereo converter for video, images and VR180, using a hybrid of con
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [video.depth](../op/video.depth.md) (`op:video.depth`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [video.depth](../op/video.depth.md) (`op:video.depth`): read in visiondepth/visiondepth3d at 2d177b56b163: README.md names 'video depth'
 
 ## Linked from
 

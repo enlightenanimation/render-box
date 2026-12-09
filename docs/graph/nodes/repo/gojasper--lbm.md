@@ -10,7 +10,7 @@ One-step latent bridge model for pixel-exact image edits such as relighting and 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

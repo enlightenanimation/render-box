@@ -6,6 +6,7 @@ Write each task as a contract (intent, decisions, boundaries, BDD scenarios boun
 
 - Source: https://github.com/zhanghandong/agent-spec/blob/2483398da89bd392186849bb865aae969667ac0a/skills/agent-spec-tool-first/SKILL.md
 - Also called: BDD contract, agent-spec, spec driven agent, task contract
+- 'agent spec' also names, in rank order: `repo:zhanghandong/agent-spec`
 
 ## When to use
 
@@ -41,4 +42,4 @@ zhanghandong/agent-spec skills/agent-spec-tool-first, skills/agent-spec-authorin
 
 ## Links
 
-- part of [agent-spec](../repo/zhanghandong--agent-spec.md) (`repo:zhanghandong/agent-spec`)
+- part of [agent-spec](../repo/zhanghandong--agent-spec.md) (`repo:zhanghandong/agent-spec`): method:verify-agent-code-against-a-task-contract-where-skip-is-not-pass provenance names 'zhanghandong agent spec'

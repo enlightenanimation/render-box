@@ -6,6 +6,7 @@ Each demo is a script that builds its model through engine commands, drives the 
 
 - Source: https://github.com/jasonsutter87/sketchcraft/blob/e1e87d7ced38c921a596134d28ade84b84e9a901/.claude/skills/capture-demos/SKILL.md
 - Also called: demo gif, feature demo capture, screencast automation
+- 'demo gif' also names, in rank order: `method:record-a-ui-demo-gif-from-one-isolated-real-run`
 
 ## When to use
 
@@ -41,6 +42,6 @@ jasonsutter87/sketchcraft .claude/skills/capture-demos/SKILL.md, tools/demos
 
 ## Links
 
-- part of [sketchcraft](../repo/jasonsutter87--sketchcraft.md) (`repo:jasonsutter87/sketchcraft`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [sketchcraft](../repo/jasonsutter87--sketchcraft.md) (`repo:jasonsutter87/sketchcraft`): method:script-product-demo-captures-that-drive-the-real-app-by-labels provenance names 'jasonsutter87 sketchcraft'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in jasonsutter87/sketchcraft at e1e87d7ced38: tools/demos/lib.mjs names 'ffmpeg'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in jasonsutter87/sketchcraft at e1e87d7ced38: tools/demos/lib.mjs names 'playwright'

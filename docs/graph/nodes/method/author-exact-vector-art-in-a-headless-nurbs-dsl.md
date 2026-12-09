@@ -4,7 +4,9 @@ Method · `method:author-exact-vector-art-in-a-headless-nurbs-dsl`
 
 Write illustrations and CAD profiles as text in a headless 2D engine with NURBS, conics, fillets and booleans, and export exact SVG/AI/PDF in milliseconds.
 
+- Source: https://github.com/wrong-nebula/clipen/blob/40f87ccff9ef8aff876508a1e21058fee33b195f/SKILL.md
 - Also called: clipen, headless illustrator, nurbs 2d, vector dsl
+- 'clipen' also names, in rank order: `repo:wrong-nebula/clipen`
 
 ## When to use
 
@@ -40,6 +42,5 @@ github.com/wrong-nebula/clipen SKILL.md
 
 ## Links
 
-- alternative to [svg.render](../op/svg.render.md) (`op:svg.render`): exact geometry authoring rather than rasterising
-- implements [SVG](../format/svg.md) (`format:svg`)
-- part of [Clipen](../repo/wrong-nebula--clipen.md) (`repo:wrong-nebula/clipen`)
+- implements [SVG](../format/svg.md) (`format:svg`): method:author-exact-vector-art-in-a-headless-nurbs-dsl summary names 'svg'
+- part of [Clipen](../repo/wrong-nebula--clipen.md) (`repo:wrong-nebula/clipen`): method:author-exact-vector-art-in-a-headless-nurbs-dsl method names 'clipen'

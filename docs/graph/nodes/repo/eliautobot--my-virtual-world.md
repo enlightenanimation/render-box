@@ -11,4 +11,4 @@ Self-hosted 3D browser city where many LLM agents live and choose activities.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

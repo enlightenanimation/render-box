@@ -41,5 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-mac-app-with-threejs provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): method:build-mac-app-with-threejs summary names 'three'

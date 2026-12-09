@@ -4,7 +4,9 @@ Method · `method:re-verify-upstream-agent-findings-against-source-evidence`
 
 Treat every finding from an earlier agent stage as a candidate: a reviewer re-reads the cited source, keeps only findings with traceable evidence, and the report formatter may not add anything absent from the record.
 
+- Source: https://github.com/tencent/ai-infra-guard/blob/97755a63a24905acfab403dfca9ad5cd42d9d8c8/skill-scan/skill_scan/prompt/agents/vuln_review.md
 - Also called: evidence-only report, false-positive filter, finding review stage
+- 'false positive filter' also names, in rank order: `method:find-duplicate-issues-with-parallel-search-agents-then-a-filter`
 
 ## When to use
 
@@ -40,4 +42,4 @@ AI-Infra-Guard skill-scan and agent-scan review prompts
 
 ## Links
 
-- part of [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`)
+- part of [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`): method:re-verify-upstream-agent-findings-against-source-evidence provenance names 'ai infra guard'

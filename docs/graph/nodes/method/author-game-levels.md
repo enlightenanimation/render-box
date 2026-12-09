@@ -5,7 +5,7 @@ Method · `method:author-game-levels`
 Treat architecture as gameplay communication on one walkable plane: routes, encounter zones, landmarks, objectives and motivated lighting in deterministic level data, with assertions that collision, navigation and zones agree.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/author-game-levels/SKILL.md
-- Also called: encounter zones, level design, navmesh
+- Also called: encounter zones, level design
 
 ## When to use
 
@@ -41,8 +41,8 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:author-game-levels provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): method:author-game-levels trigger names 'three'
 
 ## Linked from
 

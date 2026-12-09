@@ -42,5 +42,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/i4h-workflow-dataset-annota
 
 ## Links
 
-- alternative to [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`): applies a VLM judge to simulation episodes with a separate ground truth
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:grade-recorded-simulation-episodes-with-a-vlm-apart-from-sim-success provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

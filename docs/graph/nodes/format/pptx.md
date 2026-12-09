@@ -4,6 +4,7 @@ Format · `format:pptx`
 
 Office Open XML presentation file.
 
+- Source: https://ecma-international.org/publications-and-standards/standards/ecma-376/
 - Also called: PowerPoint, PowerPoint PPTX, pptx slides
 
 ## Linked from
@@ -15,7 +16,6 @@ Office Open XML presentation file.
 - [Hand-write SVG slides, then convert to native PPTX](../method/hand-write-svg-slides-then-convert-to-native-pptx.md) (`method:hand-write-svg-slides-then-convert-to-native-pptx`) implements this
 - [Raise PPTX import fidelity by clustering low-scoring pages](../method/raise-pptx-import-fidelity-by-clustering-low-scoring-pages.md) (`method:raise-pptx-import-fidelity-by-clustering-low-scoring-pages`) uses this
 - [Rebuild an image as element-level editable PPTX](../method/rebuild-an-image-as-element-level-editable-pptx.md) (`method:rebuild-an-image-as-element-level-editable-pptx`) implements this
-- [Transfer a deck's style by copying its layouts, not describing them](../method/transfer-a-deck-style-by-copying-layouts-not-describing-them.md) (`method:transfer-a-deck-style-by-copying-layouts-not-describing-them`) uses this
 - [Image2EditablePPT](../repo/arinin77--image2editable-ppt.md) (`repo:arinin77/image2editable-ppt`) uses this
 - [OfficeCLI](../repo/iofficeai--officecli.md) (`repo:iofficeai/officecli`) uses this
 - [PPTX export vs HTML deck fidelity audit](../verifier/pptx-export-vs-html-deck-fidelity-audit.md) (`verifier:pptx-export-vs-html-deck-fidelity-audit`) verifies this

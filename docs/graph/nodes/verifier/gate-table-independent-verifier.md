@@ -9,5 +9,5 @@ Each ambition word becomes a gate with method, pass condition and evidence; veri
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [Iterate until verified: lock the task, turn ambition into gates, blind review](../method/iterate-until-verified.md) (`method:iterate-until-verified`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:gate-table-independent-verifier locator names 'mengto skills'
+- verifies [Iterate until verified: lock the task, turn ambition into gates, blind review](../method/iterate-until-verified.md) (`method:iterate-until-verified`): verifier:gate-table-independent-verifier locator names 'iterate until verified'

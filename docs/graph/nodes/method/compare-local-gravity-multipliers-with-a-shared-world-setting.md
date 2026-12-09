@@ -4,6 +4,8 @@ Method · `method:compare-local-gravity-multipliers-with-a-shared-world-setting`
 
 A museum demonstration can compare how several props react to simulated weight differences in one shot. Changing the shared field makes a reference prop fall differently too.
 
+- Source: docs/methods-simulation-physics.md#compare-local-gravity-multipliers-with-a-shared-world-setting
+
 ## Decide
 
 Use a body-specific multiplier and carry one untouched control in the same scene. Start all specimens with matched pose and velocity.

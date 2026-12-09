@@ -4,8 +4,8 @@ Method · `method:sanitize-mermaid-source-before-calling-a-diagram-renderer`
 
 Decide whether a diagram tool fits the request, pick the diagram type, then strip constructs the renderer drops or rejects (emoji, escaped newlines, HTML, reserved ids, notes, gantt styling) before generation.
 
-- Source: https://github.com/anomalyco/opencode/tree/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-generate-diagram
-- Also called: flowchart, generate diagram, mermaid, sequence diagram
+- Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-generate-diagram/SKILL.md
+- Also called: flowchart, generate diagram, sequence diagram
 
 ## When to use
 
@@ -41,6 +41,4 @@ anomalyco/opencode packages/plugins/figma/skills/figma-generate-diagram
 
 ## Links
 
-- alternative to [Route a diagram request to clean SVG or editable Excalidraw](route-a-diagram-request-to-clean-svg-or-editable-excalidraw.md) (`method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw`): adds renderer-specific Mermaid constraints for an editable design-tool target
-- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`)
-- requires [mermaid-cli](../tool/mermaid-cli.md) (`tool:mermaid-cli`)
+- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`): method:sanitize-mermaid-source-before-calling-a-diagram-renderer provenance names 'anomalyco opencode'

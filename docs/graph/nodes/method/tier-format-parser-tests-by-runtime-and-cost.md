@@ -41,4 +41,4 @@ visgl/loaders.gl AGENTS.md test philosophy
 
 ## Links
 
-- part of [loaders.gl](../repo/visgl--loaders.gl.md) (`repo:visgl/loaders.gl`)
+- part of [loaders.gl](../repo/visgl--loaders.gl.md) (`repo:visgl/loaders.gl`): method:tier-format-parser-tests-by-runtime-and-cost provenance names 'visgl loaders gl'

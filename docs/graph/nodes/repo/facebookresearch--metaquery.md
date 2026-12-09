@@ -11,7 +11,7 @@ Learned queries connect a frozen multimodal LLM to a diffusion image generator, 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

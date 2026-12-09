@@ -6,6 +6,7 @@ A coordinator groups findings into lots that own disjoint files, launches each b
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/subagent-batches/SKILL.md
 - Also called: deephunt, file ownership lots, multi-agent fix sweep, parallel agents, subagent batches
+- 'parallel agents' also names, in rank order: `method:find-duplicate-issues-with-parallel-search-agents-then-a-filter`
 
 ## When to use
 
@@ -41,10 +42,5 @@ https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd
 
 ## Links
 
-- alternative to [Approve style frames, then split chapters to subagents with seam checks](approve-style-frames-then-split-chapters-to-subagents-with-seam-checks.md) (`method:approve-style-frames-then-split-chapters-to-subagents-with-seam-checks`): same disjoint-ownership split, applied to code fixes instead of film chapters
-- part of [sushi](../repo/beamivalice--sushi.md) (`repo:beamivalice/sushi`)
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
-
-## Linked from
-
-- [Split bug hunts into read-only hunters and test-first fixers](split-bug-hunts-into-read-only-hunters-and-test-first-fixers.md) (`method:split-bug-hunts-into-read-only-hunters-and-test-first-fixers`) alternative to this
+- part of [sushi](../repo/beamivalice--sushi.md) (`repo:beamivalice/sushi`): method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify provenance names 'beamivalice sushi'
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify provenance names 'luncosim lunco sim'

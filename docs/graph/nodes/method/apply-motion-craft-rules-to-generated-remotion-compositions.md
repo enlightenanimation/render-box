@@ -4,6 +4,7 @@ Method · `method:apply-motion-craft-rules-to-generated-remotion-compositions`
 
 Rules that stop the generic AI-video look: never linear interpolation, springs for entrances, two or three properties animated together, staggered entrances of 3-6 frames, texture and depth instead of flat fills.
 
+- Source: https://github.com/haidrrrry/claude-remotion-skill/blob/f76b998b8835f4f5a89e2485b531497dffc0c407/remotion-motion-graphics/SKILL.md
 - Also called: easing rules, motion graphics skill, remotion motion design, stagger
 
 ## When to use
@@ -40,6 +41,5 @@ haidrrrry/claude-remotion-skill@f76b998b remotion-motion-graphics/SKILL.md
 
 ## Links
 
-- alternative to [Drive Remotion animation from the current frame](drive-remotion-animation-from-the-current-frame.md) (`method:drive-remotion-animation-from-the-current-frame`): adds design-craft rules on top of the frame-driven mechanics
-- part of [claude-remotion-skill](../repo/haidrrrry--claude-remotion-skill.md) (`repo:haidrrrry/claude-remotion-skill`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
+- part of [claude-remotion-skill](../repo/haidrrrry--claude-remotion-skill.md) (`repo:haidrrrry/claude-remotion-skill`): method:apply-motion-craft-rules-to-generated-remotion-compositions provenance names 'haidrrrry claude remotion skill'
+- requires [Remotion](../tool/remotion.md) (`tool:remotion`): method:apply-motion-craft-rules-to-generated-remotion-compositions inputs names 'remotion'

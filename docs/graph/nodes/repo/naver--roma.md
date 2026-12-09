@@ -11,5 +11,5 @@ PyTorch 3D rotation library: conversions, SLERP, averaging, Procrustes.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [torch](../tool/torch.md) (`tool:torch`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
+- uses [torch](../tool/torch.md) (`tool:torch`): read in naver/roma at 7b98987dbda9: README.md names 'torch'

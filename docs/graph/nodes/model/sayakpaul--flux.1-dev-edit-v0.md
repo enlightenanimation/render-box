@@ -9,4 +9,4 @@ Experimental Flux Control finetune of FLUX.1-dev for many edit tasks; works with
 
 ## Links
 
-- uses [FLUX.1-dev](black-forest-labs--flux.1-dev.md) (`model:black-forest-labs/flux.1-dev`)
+- uses [FLUX.1-dev](black-forest-labs--flux.1-dev.md) (`model:black-forest-labs/flux.1-dev`): model:sayakpaul/flux.1-dev-edit-v0 summary names 'flux 1 dev'

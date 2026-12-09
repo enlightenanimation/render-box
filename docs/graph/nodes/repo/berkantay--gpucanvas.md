@@ -6,9 +6,9 @@ Thousands of live React and DOM elements on an infinite WebGPU canvas; pan and z
 
 - Source: https://github.com/berkantay/gpucanvas
 - Pinned at: ebca0cdc1d8ce67acdc0677d93b672948b463fc7
-- Licence: unknown
+- Licence: MIT
 - Also called: WebGPU canvas
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

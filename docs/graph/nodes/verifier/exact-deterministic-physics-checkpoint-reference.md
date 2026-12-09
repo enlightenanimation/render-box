@@ -9,6 +9,5 @@ A stored reference holds per-body position, rotation, velocity, mass, inertia an
 
 ## Links
 
-- alternative to [Bind a rigid-body checkpoint to its replay inputs](../method/bind-a-rigid-body-checkpoint-to-its-replay-inputs.md) (`method:bind-a-rigid-body-checkpoint-to-its-replay-inputs`): checks the checkpoints against a stored exact reference across machines
 - alternative to [measure.replay](../op/measure.replay.md) (`op:measure.replay`): a committed exact numeric reference rather than a rerun-and-compare op
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): verifier:exact-deterministic-physics-checkpoint-reference locator names 'luncosim lunco sim'

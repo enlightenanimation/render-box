@@ -50,6 +50,8 @@ GRAPH_DIR = "docs/graph"
 #: Words shaped like a check id (two capitals and two digits) that are not one: ``RT60`` is a reverb time.
 NOT_CHECK_IDS = frozenset({"RT60"})
 OUTPUTS = ("index.json", "llms.txt")
+#: The retrieval benchmark's current scores (``graph_bench.py`` on ``graph-probes.json``), rewritten with the graph.
+BENCH = "graph-bench.json"
 #: Where an agent begins, in reading order, with the reason to read each.
 START_HERE = (
     ("README.md", "What the engine does, shown in pictures, and where to begin."),
@@ -405,17 +407,42 @@ def load_engine_module(tree: Tree, dotted: str) -> types.ModuleType:
     return importlib.import_module(f"{package}.{dotted}")
 
 
+#: The records of the last proven image of each kind (``images/preflight.py --proven``), with the model labels its
+#: bake wrote. Our deployment's files: an open checkout has none.
+PROVEN_DIR = "images/proven"
+
+
+def proven_labels(tree: Tree) -> dict[str, dict[str, str]] | None:
+    """``{kind: {label: value}}`` from the proven image records, or None in a tree that has none."""
+    if not tree.file(PROVEN_DIR).is_dir():
+        return None
+    records = (json.loads(tree.read(rel)) for rel in tree.walk(PROVEN_DIR) if rel.endswith(".json"))
+    return {doc["kind"]: dict(doc.get("labels") or {}) for doc in records}
+
+
+def carried(spec: Any, labels: Mapping[str, Mapping[str, str]] | None) -> bool:
+    """Whether a proven image carries the op, by the gateway's own rule (``tiers/gce.py``, ``image_gate``): an op with
+    an ``image_label`` is listed only where the image of the first machine its row asks for (the GPU image for a GPU
+    row, the CPU image otherwise) carries that label. With no proven records (an open checkout) every op counts."""
+    if labels is None or not spec.image_label:
+        return True
+    key, value = spec.image_label
+    return (labels.get("cpu" if spec.machines[0] == "cpu" else "gpu") or {}).get(key) == value
+
+
 def public_ops(tree: Tree) -> list[dict[str, Any]]:
     """The operations a caller may call and that install nothing, as ``GET /render/ops`` shows them, minus every row
-    that is internal or runs on a GPU."""
+    that is internal or runs on a GPU, each marked ``carried`` when a proven image carries it."""
     ops = load_engine_module(tree, "ops")
+    labels = proven_labels(tree)
     rows = []
     for name in ops.OPEN_OPS:
         spec = ops.OPS[name]
         if not spec.offered or spec.compute != "cpu":
             continue
         rows.append({"name": name, "version": spec.version, "family": spec.family, "state": spec.state,
-                     "summary": first_sentence(spec.guidance), "params": sorted(spec.params)})
+                     "summary": first_sentence(spec.guidance), "params": sorted(spec.params),
+                     "carried": carried(spec, labels)})
     return rows
 
 
@@ -825,23 +852,58 @@ def state_page(tree: Tree, index: Mapping[str, Any]) -> str:
     return STATE_HEAD + "\n".join(lines) + "\n"
 
 
+#: Every count of the engine's skills or operations a guide states, as (page, sentence pattern, what fills each group):
+#: ``counted_guides`` sets them all from the index, and ``hand_counts`` refuses any other.
+COUNTED: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("README.md", r"Render Box gives an AI agent (\d+) operations and (\d+) skills", ("carried", "skills")),
+    ("docs/agents.md", r"There are (\d+); these are the core ones", ("skills",)),
+    ("docs/ml-models.md", r"(\d+) operations in ([a-z-]+) areas", ("ops", "areas")),
+)
+#: A count of skills or operations written in prose: ten or more, a total that goes stale (a small named set, "three
+#: identity ops" followed by their names, is part of its sentence).
+COUNT_WORDS = re.compile(r"\b([1-9]\d+) (?:[a-z-]+ ){0,2}(skills|operations|ops)\b", re.I)
+#: Pages whose counts are history, true of the day they were written.
+DATED_PAGES = ("docs/release-notes.md",)
+
+
+def hand_counts(tree: Tree, pages: Mapping[str, str]) -> list[str]:
+    """Counts of skills or operations in the guides that no ``COUNTED`` sentence sets: each would go stale by hand.
+    A picture's alt text describes that picture and a dated page its day, so neither counts."""
+    found = []
+    rels = ["README.md", *(d for d in tree.walk("docs") if d.endswith(".md") and d.count("/") == 1),
+            *(f"skills/{n}/SKILL.md" for n in tree.children("skills", "SKILL.md"))]
+    for rel in rels:
+        if rel in DATED_PAGES:
+            continue
+        text = re.sub(r"<img\b[^>]*>", "", pages.get(rel) or tree.read(rel))
+        allowed = [m.span() for page, pattern, _ in COUNTED if page == rel for m in re.finditer(pattern, text)]
+        for m in COUNT_WORDS.finditer(text):
+            if not any(a <= m.start() and m.end() <= b for a, b in allowed):
+                line = text.count("\n", 0, m.start()) + 1
+                found.append(f"{rel}:{line} states '{m.group(0)}' by hand")
+    return found
+
+
 def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
-    """README.md and docs/ml-models.md with every count they state taken from the index: the operations an agent can
-    call and the skills it can read. The ml-models table must name every operation, so its row count is the number
-    of areas; an operation it leaves out stops the build."""
-    ops, skills = len(index["ops"]), len(index["skills"])
-    readme = set_count("README.md", tree.read("README.md"),
-                       r"Render Box gives an AI agent (\d+) operations and (\d+) skills", (str(ops), str(skills)))
-    models = tree.read("docs/ml-models.md")
-    rows = area_rows(models)
+    """The guides with every count they state taken from the index (``COUNTED``): the operations a proven image
+    carries (``carried``, the number the hosted listing shows) in the README, every operation in ml-models.md, the
+    skills an agent can read, and the areas of the ml-models table, which must name every operation, so its row count
+    is the number of areas; an operation it leaves out stops the build. A count stated anywhere else stops it too."""
+    rows = area_rows(tree.read("docs/ml-models.md"))
     missing = [op["name"] for op in index["ops"] if not any(named(row[1], f"`{op['name']}`") for row in rows)]
     if missing:
         raise SystemExit(f"build_index: the operations-by-area table in docs/ml-models.md leaves out {missing}")
     if len(rows) >= len(NUMBER_WORDS):
         raise SystemExit(f"build_index: {len(rows)} areas is more than NUMBER_WORDS spells")
-    models = set_count("docs/ml-models.md", models, r"(\d+) operations in ([a-z-]+) areas",
-                       (str(ops), NUMBER_WORDS[len(rows)]))
-    return {"README.md": readme, "docs/ml-models.md": models, STATE_PAGE: state_page(tree, index)}
+    value = {"ops": str(len(index["ops"])), "carried": str(sum(op["carried"] for op in index["ops"])),
+             "skills": str(len(index["skills"])), "areas": NUMBER_WORDS[len(rows)]}
+    pages: dict[str, str] = {}
+    for rel, pattern, fills in COUNTED:
+        pages[rel] = set_count(rel, pages.get(rel) or tree.read(rel), pattern, [value[f] for f in fills])
+    stale = hand_counts(tree, pages)
+    if stale:
+        raise SystemExit("build_index: " + "; ".join(stale) + " (set it in COUNTED or drop the number)")
+    return {**pages, STATE_PAGE: state_page(tree, index)}
 
 
 # -- writing ----------------------------------------------------------------------------------------------------------
@@ -868,6 +930,21 @@ def load_build_graph() -> types.ModuleType:
     return module
 
 
+def bench_text() -> str:
+    """The retrieval benchmark's scores on the dev probes (``graph_bench.py``) for this tree, as committed in
+    ``graph-bench.json``: what an agent finds with the graph, without it, and with plain BM25."""
+    spec = importlib.util.spec_from_file_location("graph_bench", HERE / "graph_bench.py")
+    bench = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bench)
+    probes = bench.PROBES
+    result = {"about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
+              "scorer_sha256": bench.scorer_sha256(), "probes": probes.name,
+              "probes_sha256": hashlib.sha256(probes.read_bytes()).hexdigest(),
+              "graph_version": json.loads((HERE.parents[1] / GRAPH_DIR / "graph.json").read_text())["version"],
+              **bench.score(Tree(*find_base(HERE)).engine, bench.read_probes(probes))}
+    return json.dumps(result, indent=1, sort_keys=True) + "\n"
+
+
 def main(argv: Sequence[str]) -> int:
     """Write or check the two files; 0 when written or current, 1 when ``--check`` finds them stale."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -889,6 +966,9 @@ def main(argv: Sequence[str]) -> int:
         stale = [n for n, text in files.items()
                  if not (args.out / n).is_file() or (args.out / n).read_text(encoding="utf-8") != text]
         stale += [rel for rel, text in guides.items() if tree.read(rel) != text]
+        if args.out.resolve() == HERE and not graph_stale and not stale and \
+                (HERE / BENCH).read_text(encoding="utf-8") != bench_text():
+            stale.append(BENCH)
         for name in stale:
             print(f"build_index: {name} is stale; run build_index.py", file=sys.stderr)
         return 1 if stale or graph_stale else 0
@@ -898,6 +978,8 @@ def main(argv: Sequence[str]) -> int:
     for rel, text in guides.items():  # the counts are set in the guides themselves, wherever --out points
         if tree.read(rel) != text:
             tree.file(rel).write_text(text, encoding="utf-8", newline="\n")
+    if args.out.resolve() == HERE:  # last: the benchmark reads the graph and the index just written
+        (HERE / BENCH).write_text(bench_text(), encoding="utf-8", newline="\n")
     return 0
 
 

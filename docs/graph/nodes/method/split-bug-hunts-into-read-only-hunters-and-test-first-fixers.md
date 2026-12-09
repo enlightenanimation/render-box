@@ -41,5 +41,4 @@ https://github.com/beamivalice/sushi/blob/9f3e41001f3534caf15171c711d53ff6f7199c
 
 ## Links
 
-- alternative to [Run parallel fix agents on file-disjoint batches with one coordinator verify](run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify.md) (`method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify`): separates finding from fixing instead of giving each agent its own file area
-- part of [sushi](../repo/beamivalice--sushi.md) (`repo:beamivalice/sushi`)
+- part of [sushi](../repo/beamivalice--sushi.md) (`repo:beamivalice/sushi`): method:split-bug-hunts-into-read-only-hunters-and-test-first-fixers provenance names 'beamivalice sushi'

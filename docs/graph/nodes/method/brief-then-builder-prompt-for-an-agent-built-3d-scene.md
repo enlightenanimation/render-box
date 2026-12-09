@@ -4,6 +4,7 @@ Method · `method:brief-then-builder-prompt-for-an-agent-built-3d-scene`
 
 Two texts drive an agent building an engine scene: a data brief (title, logline, look anchored to a real reference, target screenshot, do-not-add list, space, zones, hero camera, practical lights, per-object parts files) and a builder prompt; review sheets after every stage.
 
+- Source: https://github.com/shinyobjectz/raea/blob/3ad8c2cd855cd2017cc9e1b274c53d4c45e469d6/sdk/guides/craft/bevy/prompts.md
 - Also called: builder prompt, hero camera, notDoing list, practicals, review sheet, scene brief
 
 ## When to use
@@ -40,5 +41,5 @@ shinyobjectz/raea sdk/guides/craft/bevy/prompts.md
 
 ## Links
 
-- part of [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`)
-- uses [Bevy](../tool/bevy.md) (`tool:bevy`)
+- part of [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`): method:brief-then-builder-prompt-for-an-agent-built-3d-scene provenance names 'shinyobjectz raea'
+- uses [Bevy](../tool/bevy.md) (`tool:bevy`): method:brief-then-builder-prompt-for-an-agent-built-3d-scene provenance names 'bevy'

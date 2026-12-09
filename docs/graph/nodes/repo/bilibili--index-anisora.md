@@ -6,12 +6,13 @@ Bilibili's open anime-style video generation model and training code.
 
 - Source: https://github.com/bilibili/index-anisora
 - Pinned at: 6cdce3a17548d7ff0f2e05978469f134da25e68e
-- Licence: unknown
+- Licence: Apache-2.0
 - Also called: AniSora, anime video model
+- 'anisora' also names, in rank order: `method:condition-anime-i2v-prompts-with-appended-aesthetic-and-motion-scores`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

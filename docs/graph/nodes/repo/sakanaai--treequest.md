@@ -4,14 +4,14 @@ Source repository · `repo:sakanaai/treequest`
 
 Library for adaptive-branching Monte Carlo tree search letting several LLMs cooperate at inference time.
 
-- Source: Apache-2.0
+- Source: https://github.com/SakanaAI/treequest
 - Pinned at: 9ca178874856eb80f7510a28f4580d2260be6fe5
 - Licence: Apache-2.0
 - Also called: ab-mcts, treequest
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

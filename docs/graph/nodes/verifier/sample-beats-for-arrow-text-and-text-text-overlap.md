@@ -9,6 +9,5 @@ Step through each beat, read the drawn elements' boxes and paths, and report wit
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- verifies [SVG](../format/svg.md) (`format:svg`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): verifier:sample-beats-for-arrow-text-and-text-text-overlap locator names 'dozentwelve papermorph'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in dozentwelve/papermorph at f8b453fbeee7: .claude/skills/papermorph/references/lessons/checks.md names 'playwright'

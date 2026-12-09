@@ -4,7 +4,7 @@ Method · `method:turn-360-video-into-a-colmap-rig-and-gaussian-splat`
 
 Pick sharp, moving frames from 360 footage, split each equirect into a fixed rig of pinhole views with known relative rotations, mask the operator, solve with COLMAP, then train gsplat with holdout metrics and export PLY and SPZ.
 
-- Source: repo:nirholas/three.ws prompts/archive/334-insta360-04-pano-sfm-stage.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/334-insta360-04-pano-sfm-stage.md
 - Also called: 360 gaussian splatting, insta360 splat, pano sfm
 
 ## When to use
@@ -41,9 +41,9 @@ repo:nirholas/three.ws prompts/archive/334-insta360-04-pano-sfm-stage.md; 335-in
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [gsplat](../repo/nerfstudio-project--gsplat.md) (`repo:nerfstudio-project/gsplat`)
-- requires [COLMAP](../tool/colmap.md) (`tool:colmap`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
-- uses [SPZ](../format/spz.md) (`format:spz`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:turn-360-video-into-a-colmap-rig-and-gaussian-splat provenance names 'nirholas three ws'
+- requires [gsplat](../repo/nerfstudio-project--gsplat.md) (`repo:nerfstudio-project/gsplat`): method:turn-360-video-into-a-colmap-rig-and-gaussian-splat method names 'gsplat'
+- requires [COLMAP](../tool/colmap.md) (`tool:colmap`): method:turn-360-video-into-a-colmap-rig-and-gaussian-splat method names 'colmap'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:turn-360-video-into-a-colmap-rig-and-gaussian-splat method names 'ffmpeg'
+- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`): method:turn-360-video-into-a-colmap-rig-and-gaussian-splat method names '3dgs ply'
+- uses [SPZ](../format/spz.md) (`format:spz`): method:turn-360-video-into-a-colmap-rig-and-gaussian-splat summary names 'spz'

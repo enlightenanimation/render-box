@@ -6,9 +6,11 @@ Lock a studio film's look before any board is drawn - a style preset (palette he
 
 - Source: skills/render-studio-look-dev/SKILL.md
 
-## Linked from
+## Links
 
-- [extract-taste](../project/extract-taste.md) (`project:extract-taste`) alternative to this
-- [Five-look Blender render study](../project/five-look-blender-render-study.md) (`project:five-look-blender-render-study`) alternative to this
-- [Montage harness](../project/montage-harness.md) (`project:montage-harness`) alternative to this
-- [H3 Character Sheet Designer](../repo/ukr8b3g-cmyk--h3-character-sheet-designer.md) (`repo:ukr8b3g-cmyk/h3-character-sheet-designer`) alternative to this
+- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): skills/render-studio-look-dev/SKILL.md:58 names blender.preview
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-studio-look-dev/SKILL.md:59 names blender.render
+- uses [image.detect](../op/image.detect.md) (`op:image.detect`): skills/render-studio-look-dev/SKILL.md:73 names image.detect
+- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`): skills/render-studio-look-dev/SKILL.md:62 names image.remove_background
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-look-dev/SKILL.md:39 names sandbox.run
+- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-look-dev/SKILL.md:101 names tone

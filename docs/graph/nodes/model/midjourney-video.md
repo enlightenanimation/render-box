@@ -4,9 +4,10 @@ Model · `model:midjourney-video`
 
 Closed image-to-video with start and end frames.
 
+- Source: https://updates.midjourney.com/introducing-our-v1-video-model/
 - Licence: proprietary
 - Also called: midjourney animate
 
 ## Links
 
-- alternative to [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`): closed first/last-frame animation
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

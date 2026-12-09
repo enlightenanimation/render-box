@@ -8,11 +8,12 @@ Rust video-from-code framework: each frame is an SVG tree returned by a function
 - Pinned at: 7be934292534c0e4c0e9deb44a2467dc935643d2
 - Licence: MIT
 - Also called: fframes, rust video
+- 'fframes' also names, in rank order: `method:review-a-code-rendered-video-without-watching-it`
 
 ## Links
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): both render video from code; fframes uses Rust SVG trees instead of HTML pages
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

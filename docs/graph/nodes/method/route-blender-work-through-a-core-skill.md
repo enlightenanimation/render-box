@@ -4,9 +4,9 @@ Method · `method:route-blender-work-through-a-core-skill`
 
 Start every Blender task in a core skill that routes to a specialist skill and fixes how code runs: live through an MCP execute call or headless through a run-in-Blender wrapper, with version-safe lookups and a verification step.
 
-- Source: https://github.com/el4cteo/blender-skills/tree/main/skills/blender-core
+- Source: https://github.com/el4cteo/blender-skills/blob/6a3a46fe136f07a00f27ac961d6cb3762057e7a0/skills/blender-core/SKILL.md
 - Licence: MIT
-- Also called: blender core, blender mcp, bpy headless, run scripts don't read
+- Also called: blender core, bpy headless, run scripts don't read
 
 ## When to use
 
@@ -42,5 +42,6 @@ el4cteo/blender-skills skills/blender-core/SKILL.md, AGENTS.md
 
 ## Links
 
-- part of [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`): method:route-blender-work-through-a-core-skill provenance names 'el4cteo blender skills'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- requires [blender](../tool/blender.md) (`tool:blender`): method:route-blender-work-through-a-core-skill inputs names 'blender'

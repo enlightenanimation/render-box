@@ -9,6 +9,4 @@ Renders text passages as bitmap pages (fixed columns and rows), asks extractive 
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
-- verifies [PNG](../format/png.md) (`format:png`)
-- verifies [Render old agent context into PNG frames for compaction](../method/render-old-agent-context-into-png-frames-for-compaction.md) (`method:render-old-agent-context-into-png-frames-for-compaction`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): verifier:read-back-text-from-rendered-context-images locator names 'can1357 oh my pi'

@@ -11,4 +11,4 @@ Training-free single image to 3D scene: coarse scene from depth, generated views
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

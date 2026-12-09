@@ -6,6 +6,7 @@ One versioned recipe per motion (idle, walk, attack, downed) compiles both the p
 
 - Source: https://github.com/dreiachse-cyber/image-cockpit-for-codex-workflows/blob/d837e0d8a4a69ed372256b2a2065594312c9cf1e/docs/qa/motion-recipe-prompt-compiler.md
 - Also called: motion recipe, prompt compiler, sprite animation qa
+- 'motion recipe' also names, in rank order: `method:author-a-motion-style-recipe-card`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/dreiachse-cyber/image-cockpit-for-codex-workflows/blob/d837e0
 
 ## Links
 
-- alternative to [Write a sprite master-still prompt in fixed clause order](write-a-sprite-master-still-prompt-in-fixed-clause-order.md) (`method:write-a-sprite-master-still-prompt-in-fixed-clause-order`): extends fixed clause order to motion with a compiled QA contract
-- part of [Image Cockpit](../repo/dreiachse-cyber--image-cockpit-for-codex-workflows.md) (`repo:dreiachse-cyber/image-cockpit-for-codex-workflows`)
+- part of [Image Cockpit](../repo/dreiachse-cyber--image-cockpit-for-codex-workflows.md) (`repo:dreiachse-cyber/image-cockpit-for-codex-workflows`): method:compile-sprite-animation-prompts-and-qa-from-one-versioned-motion-recipe provenance names 'dreiachse cyber image cockpit for codex workflows'

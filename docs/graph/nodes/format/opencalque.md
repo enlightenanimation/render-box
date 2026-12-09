@@ -7,10 +7,12 @@ JSON floor-plan drawing format of OpenCalque (.opencalque, formerly .opencad): w
 - Source: https://github.com/laurent512/opencalque/blob/main/docs/FORMAT.md
 - Licence: MIT
 - Also called: .opencad, opencalque json
+- 'opencad' also names, in rank order: `repo:laurent512/opencalque`
 
 ## Links
 
-- part of [OpenCalque](../repo/laurent512--opencalque.md) (`repo:laurent512/opencalque`)
+- part of [OpenCalque](../repo/laurent512--opencalque.md) (`repo:laurent512/opencalque`): format:opencalque summary names 'opencalque'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

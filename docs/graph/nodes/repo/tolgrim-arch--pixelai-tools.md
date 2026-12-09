@@ -6,12 +6,12 @@ Terminal JSON-spec to deterministic pixel art with fixed palettes; PNG embeds it
 
 - Source: https://github.com/tolgrim-arch/pixelai-tools
 - Pinned at: a7d04dde88a670976a82caa29f38b5df34bcbe4d
-- Licence: unknown
+- Licence: MIT
 - Also called: pixel spec tools
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -8,10 +8,11 @@ Rust CLI that keeps a browser open between agent shell calls; agents read a comp
 - Pinned at: a542c248bd03f90d1b40062ebd93b022c5eb896b
 - Licence: Apache-2.0
 - Also called: agent browser cli
+- 'agent browser cli' also names, in rank order: `method:act-on-accessibility-snapshot-refs`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

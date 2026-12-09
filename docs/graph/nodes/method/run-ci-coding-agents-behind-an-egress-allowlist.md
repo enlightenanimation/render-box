@@ -4,7 +4,7 @@ Method · `method:run-ci-coding-agents-behind-an-egress-allowlist`
 
 Jobs that run a coding agent in CI use a firewalled runner, an enforced host allowlist and an automatic permission mode.
 
-- Source: https://github.com/anthropics/claude-code
+- Source: https://github.com/anthropics/claude-code/blob/c068eb9daee2cfc131507abe755b05bfddd334d1/CHANGELOG.md
 - Also called: CI agent security, allowlist, egress firewall
 
 ## When to use
@@ -41,4 +41,4 @@ anthropics/claude-code CLAUDE.md
 
 ## Links
 
-- part of [Claude Code](../repo/anthropics--claude-code.md) (`repo:anthropics/claude-code`)
+- part of [Claude Code](../repo/anthropics--claude-code.md) (`repo:anthropics/claude-code`): method:run-ci-coding-agents-behind-an-egress-allowlist provenance names 'anthropics claude code'

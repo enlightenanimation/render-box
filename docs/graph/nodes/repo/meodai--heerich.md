@@ -10,5 +10,5 @@ Renders voxel scenes as plain SVG polygons with CSG; faces styleable by CSS; exp
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [SVG](../format/svg.md) (`format:svg`): repo:meodai/heerich summary names 'svg'

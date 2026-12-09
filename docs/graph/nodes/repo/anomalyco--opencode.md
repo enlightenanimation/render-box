@@ -11,8 +11,8 @@ Source repository of the OpenCode coding agent harness.
 
 ## Links
 
-- part of [OpenCode](../tool/opencode.md) (`tool:opencode`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- part of [OpenCode](../tool/opencode.md) (`tool:opencode`): repo:anomalyco/opencode summary names 'coding agent harness'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

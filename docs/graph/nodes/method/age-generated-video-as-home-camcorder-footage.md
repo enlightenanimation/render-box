@@ -4,6 +4,7 @@ Method · `method:age-generated-video-as-home-camcorder-footage`
 
 A prompt recipe that makes generated video read as found home DV footage: locked subject, dense ordinary environment detail, camera faults, ambient sound only and an abrupt end.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: DV prompt, found footage, home video look
 
@@ -38,7 +39,3 @@ Subject changes between shots when appearance is not locked in every prompt.
 ## Provenance
 
 post:2072946037363536092 (FinanceYF5 prompt breakdown)
-
-## Links
-
-- uses [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`)

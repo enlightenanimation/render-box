@@ -4,8 +4,13 @@ Project · `project:heygen`
 
 Commercial avatar video and lip sync.
 
+- Source: https://www.heygen.com/
 - Licence: proprietary
 - Also called: heygen
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

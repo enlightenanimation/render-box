@@ -8,11 +8,12 @@ TypeScript and WebAssembly package that finds the native pixel grid in AI-made p
 - Pinned at: 30416c2a9806c2a6a83e4cdfcf05ac466a08c66f
 - Licence: MIT
 - Also called: depixelate, pixel art fixer, pixel grid recovery
+- 'pixel art fixer' also names, in rank order: `repo:retro-diffusion/pixel-art-fixer`
 
 ## Links
 
-- alternative to [pixel-art-fixer](../project/pixel-art-fixer.md) (`project:pixel-art-fixer`): author says it builds on pixel-art-fixer, choosing whole grids and fractional widths
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [pixel-art-fixer](retro-diffusion--pixel-art-fixer.md) (`repo:retro-diffusion/pixel-art-fixer`): the 8 Dec reader of the project node: pixel-art-fixer is the earlier grid repair tool that xprite-pixelate builds on (multiple candidates plus arbitration)
 
 ## Linked from
 

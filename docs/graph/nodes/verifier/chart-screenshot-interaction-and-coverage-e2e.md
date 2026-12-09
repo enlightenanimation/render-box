@@ -9,5 +9,5 @@ Browser tests for a canvas chart library: each graphics case renders one state a
 
 ## Links
 
-- part of [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`)
-- verifies [Write a canvas chart plugin as a custom series or a primitive](../method/write-a-canvas-chart-plugin-as-custom-series-or-primitive.md) (`method:write-a-canvas-chart-plugin-as-custom-series-or-primitive`)
+- part of [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`): verifier:chart-screenshot-interaction-and-coverage-e2e locator names 'tradingview lightweight charts'
+- verifies [Write a canvas chart plugin as a custom series or a primitive](../method/write-a-canvas-chart-plugin-as-custom-series-or-primitive.md) (`method:write-a-canvas-chart-plugin-as-custom-series-or-primitive`): read in tradingview/lightweight-charts at a7beaab2bb75: .github/workflows/deploy.yml names 'lightweight charts plugin'

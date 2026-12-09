@@ -5,7 +5,9 @@ Method · `method:author-a-machine-cutaway-as-a-validated-parts-motion-spec`
 To explain a mechanism, the model writes one JSON spec of real parts, moving joints, effects, flows, section cut, exploded view and tour; a server validates it before publishing an interactive cutaway.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/clawhub/three-ws/skills/anatomy/SKILL.md
-- Also called: anatomy, cutaway, exploded view, mechanism explainer
+- Also called: exploded view, mechanism explainer
+- 'exploded view' also names, in rank order: `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`, `repo:elvarofficial/teardown`, `paper:bang-generative-exploded-dynamics`
+- 'mechanism explainer' also names, in rank order: `method:build-an-interactive-mechanism-explainer-from-one-mechanism-file`, `method:explain-a-mechanism-from-one-shared-state-model`, `repo:wixette/leibniz-stepped-reckoner`
 
 ## When to use
 
@@ -42,4 +44,4 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 ## Links
 
 - alternative to [Build a coded cutaway from one reference with a graded still loop](build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop.md) (`method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`): both explain machines in 3D; this one validates a declarative spec on a server instead of hand-coding from a picture
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:author-a-machine-cutaway-as-a-validated-parts-motion-spec provenance names 'nirholas three ws'

@@ -41,4 +41,4 @@ https://github.com/tradingview/lightweight-charts/blob/a7beaab2bb758e247b3298e98
 
 ## Links
 
-- part of [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`)
+- part of [Lightweight Charts](../repo/tradingview--lightweight-charts.md) (`repo:tradingview/lightweight-charts`): method:resolve-a-library-api-from-installed-typings-before-answering provenance names 'tradingview lightweight charts'

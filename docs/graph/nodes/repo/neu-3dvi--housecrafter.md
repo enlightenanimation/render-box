@@ -11,4 +11,4 @@ Lifts a floorplan into a complete furnished 3D indoor scene.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

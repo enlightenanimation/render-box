@@ -4,6 +4,7 @@ Method · `method:gate-a-beginner-video-build-through-interview-storyboard-and-p
 
 Run a first-time user's video request through numbered gates: inventory existing assets, interview one question at a time, extract style without imposing a brand, storyboard, scaffold scoped compositions, then structural preflight and pre-delivery checklists.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/make-a-video/references/build-checklist.md
 - Also called: guided video build, interview gates, make a video
 
 ## When to use
@@ -40,6 +41,6 @@ nateherkai/hyperframes-student-kit .agents/skills/make-a-video/SKILL.md and refe
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [Author a motion graphic as scoped HTML plus a seeked GSAP timeline](author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline.md) (`method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:gate-a-beginner-video-build-through-interview-storyboard-and-preflight provenance names 'nateherkai hyperframes student kit'
+- uses [Author a motion graphic as scoped HTML plus a seeked GSAP timeline](author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline.md) (`method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`): read in nateherkai/hyperframes-student-kit at 10511e5af86f: .claude/skills/make-a-video/references/build-checklist.md names 'gsap timeline'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:gate-a-beginner-video-build-through-interview-storyboard-and-preflight provenance names 'hyperframes'

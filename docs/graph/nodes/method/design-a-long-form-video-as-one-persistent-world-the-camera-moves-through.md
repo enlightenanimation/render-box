@@ -4,6 +4,7 @@ Method · `method:design-a-long-form-video-as-one-persistent-world-the-camera-mo
 
 Build the visual layer of a talking-head video as a single space that never resets: elements once drawn stay put, the camera moves between them, a spotlight picks the current item, and open loops stay visibly open until paid off.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/video-storytelling/reference/design-system.md
 - Also called: persistent world, spatial open loop, video storytelling, wall of slots
 
 ## When to use
@@ -40,5 +41,5 @@ nateherkai/hyperframes-student-kit .agents/skills/video-storytelling/SKILL.md an
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:design-a-long-form-video-as-one-persistent-world-the-camera-moves-through provenance names 'nateherkai hyperframes student kit'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:design-a-long-form-video-as-one-persistent-world-the-camera-moves-through provenance names 'hyperframes'

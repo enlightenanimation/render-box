@@ -10,4 +10,4 @@ Open pixel font for Latin and CJK at 8, 10 and 12 px, monospaced or proportional
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [OFL-1.1](../licence/ofl-1.1.md) (`licence:ofl-1.1`): licence field: OFL-1.1

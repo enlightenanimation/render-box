@@ -4,7 +4,10 @@ Method · `method:review-a-diff-intent-blind-in-a-fresh-context`
 
 A reviewer agent that was not told the task gathers the diff itself, reads every touched file in full and their callers, infers what the change should do from the code, and reports defects by priority.
 
+- Source: https://github.com/chrxh/alien/blob/f4e705041d34b5ddfeaa30642237030b7e5f89ff/.claude/agents/reviewer.md
 - Also called: code review agent, fresh context review, intent blind review, reviewer subagent
+- 'code review agent' also names, in rank order: `method:fan-out-bounded-reviewers-and-reconcile-structured-findings`
+- 'fresh context review' also names, in rank order: `method:draft-with-full-context-then-review-with-fresh-subagents`
 
 ## When to use
 
@@ -41,4 +44,4 @@ chrxh/alien .claude/agents/reviewer.md
 ## Links
 
 - alternative to [Fan out bounded reviewers and reconcile structured findings](fan-out-bounded-reviewers-and-reconcile-structured-findings.md) (`method:fan-out-bounded-reviewers-and-reconcile-structured-findings`): a single reviewer deliberately denied the author's intent
-- part of [ALIEN](../repo/chrxh--alien.md) (`repo:chrxh/alien`)
+- part of [ALIEN](../repo/chrxh--alien.md) (`repo:chrxh/alien`): method:review-a-diff-intent-blind-in-a-fresh-context provenance names 'chrxh alien'

@@ -11,9 +11,9 @@ Pushes a code-made edit into the latest encrypted JianYing/CapCut draft format f
 
 ## Links
 
-- implements [Hand off a code-made cut as an editable editor draft](../method/hand-off-a-code-made-cut-as-an-editable-nle-draft.md) (`method:hand-off-a-code-made-cut-as-an-editable-nle-draft`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [pyJianYingDraft](guanyixuan--pyjianyingdraft.md) (`repo:guanyixuan/pyjianyingdraft`)
+- implements [Hand off a code-made cut as an editable editor draft](../method/hand-off-a-code-made-cut-as-an-editable-nle-draft.md) (`method:hand-off-a-code-made-cut-as-an-editable-nle-draft`): method:hand-off-a-code-made-cut-as-an-editable-nle-draft provenance names 'yeje cpu easy jianying'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [pyJianYingDraft](guanyixuan--pyjianyingdraft.md) (`repo:guanyixuan/pyjianyingdraft`): read in yeje-cpu/easy-jianying at 181e664ed027: README.en.md names 'guanyixuan pyjianyingdraft'
 
 ## Linked from
 

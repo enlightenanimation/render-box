@@ -11,6 +11,7 @@ Real-time pose model family from OpenMMLab, including 133-point wholebody and an
 ## Links
 
 - alternative to [pose_landmarker_full.task](../tool/pose-landmarker-full-task.md) (`tool:pose-landmarker-full-task`): 133-point wholebody incl. hands and face vs MediaPipe's 33 body points
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

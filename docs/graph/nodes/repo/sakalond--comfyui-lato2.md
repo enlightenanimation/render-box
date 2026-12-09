@@ -11,5 +11,5 @@ ComfyUI node rebuilding dense meshes or scans into 200-5000 vertex low-poly geom
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:sakalond/comfyui-lato2 summary names 'comfyui'

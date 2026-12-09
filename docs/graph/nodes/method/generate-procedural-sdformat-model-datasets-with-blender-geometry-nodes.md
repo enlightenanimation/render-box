@@ -4,6 +4,7 @@ Method · `method:generate-procedural-sdformat-model-datasets-with-blender-geome
 
 Drive Geometry Nodes random seeds from a Blender Python script to make many model variants and export each as an SDFormat model with visual and collision meshes in Fuel layout for robot simulation.
 
+- Source: https://github.com/gazebosim/gz-sim/blob/58998e57569678757b1c6e60508ca3946c42c76c/examples/scripts/blender/procedural_dataset_generator.py
 - Also called: Gazebo models from Blender, SDF export, procedural robot assets, synthetic simulation dataset
 
 ## When to use
@@ -40,6 +41,6 @@ gazebosim/gz-sim examples/scripts/blender/procedural_dataset_generator.py; tutor
 
 ## Links
 
-- part of [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [SDFormat (Simulation Description Format)](../format/sdformat.md) (`format:sdformat`)
+- part of [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`): method:generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes summary names 'robot simulation'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes method names 'blender'
+- uses [SDFormat (Simulation Description Format)](../format/sdformat.md) (`format:sdformat`): method:generate-procedural-sdformat-model-datasets-with-blender-geometry-nodes summary names 'sdformat'

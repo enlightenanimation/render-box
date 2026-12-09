@@ -4,6 +4,7 @@ Method · `method:asset-spec-with-generation-prompts`
 
 Build an inventory of entities and screens from design docs, then for each asset write a spec (purpose, size, format, palette, budget, references) plus an image-generation prompt, reviewed by art-direction and technical-art lenses.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/asset-spec/SKILL.md
 - Also called: asset inventory, asset spec, generation prompt sheet
 
 ## When to use
@@ -40,5 +41,5 @@ donchitos/claude-code-game-studios .claude/skills/asset-spec/SKILL.md, art-bible
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
-- uses [Asset naming and budget scan](../verifier/asset-budget-scan.md) (`verifier:asset-budget-scan`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:asset-spec-with-generation-prompts provenance names 'donchitos claude code game studios'
+- uses [Asset naming and budget scan](../verifier/asset-budget-scan.md) (`verifier:asset-budget-scan`): method:asset-spec-with-generation-prompts check names 'asset budget scan'

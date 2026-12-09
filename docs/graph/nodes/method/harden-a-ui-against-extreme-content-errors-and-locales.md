@@ -4,7 +4,7 @@ Method · `method:harden-a-ui-against-extreme-content-errors-and-locales`
 
 Test an interface with very long and empty text, emoji and RTL, huge numbers and lists, network and API failures and long translations, then fix overflow, wrapping, empty and error states.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/harden.md
 - Also called: edge cases ui, empty states, i18n hardening
 
 ## When to use
@@ -42,4 +42,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/harden.md
 ## Links
 
 - alternative to [Stress a UI with worst-case data behind a toggle](stress-a-ui-with-worst-case-data-behind-a-toggle.md) (`method:stress-a-ui-with-worst-case-data-behind-a-toggle`): checklist of inputs, errors and locales applied in place rather than a toggle
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:harden-a-ui-against-extreme-content-errors-and-locales provenance names 'pbakaus impeccable'

@@ -11,6 +11,6 @@ Stylised three.js 3D portfolio site with its README describing the build.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): read in andrewwoan/mr-pandas-psychologically-safe-portfolio at 8f66120fa633: README.md names 'blender'
+- uses [three](../tool/three.md) (`tool:three`): repo:andrewwoan/mr-pandas-psychologically-safe-portfolio summary names 'three'

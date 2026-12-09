@@ -4,7 +4,10 @@ Method · `method:recall-past-agent-sessions-before-edits-debugging-and-absence-
 
 Index local transcripts of every coding agent on a machine and query them at fixed moments: before the first edit, before running unfamiliar commands, after an unfamiliar failure, before saying something does not exist, and before calling work done.
 
+- Source: https://github.com/vshulcz/deja-vu/blob/e4479947938f31600795ab99b3d33c1282ecef0f/SKILL.md
 - Also called: agent transcript search, cross-agent memory, deja vu, recall past sessions, session memory
+- 'deja vu' also names, in rank order: `repo:vshulcz/deja-vu`
+- 'session memory' also names, in rank order: `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`
 
 ## When to use
 
@@ -40,7 +43,7 @@ vshulcz/deja-vu SKILL.md, skills/deja-search/SKILL.md, internal/prompt/prompt.go
 
 ## Links
 
-- part of [deja](../repo/vshulcz--deja-vu.md) (`repo:vshulcz/deja-vu`)
+- part of [deja](../repo/vshulcz--deja-vu.md) (`repo:vshulcz/deja-vu`): method:recall-past-agent-sessions-before-edits-debugging-and-absence-claims provenance names 'vshulcz deja vu'
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:turn-a-repeated-review-correction-into-an-automatic-check`
 
 When the same correction is made on agent output more than once, encode it as a test, lint rule, hook, CI step or project rule so it stops coming back, and watch whether review capacity keeps up with output.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/taste-to-checks/SKILL.md
 - Also called: encode review feedback, lint rule from review, review capacity, taste to checks
 
 ## When to use
@@ -40,7 +41,7 @@ MiniMax-AI/mcode-stack stacks/ronny/skills/{taste-to-checks,review-capacity-chec
 
 ## Links
 
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:turn-a-repeated-review-correction-into-an-automatic-check provenance names 'minimax ai mcode stack'
 
 ## Linked from
 

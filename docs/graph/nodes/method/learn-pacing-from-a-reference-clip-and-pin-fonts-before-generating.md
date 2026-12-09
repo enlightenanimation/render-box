@@ -4,6 +4,7 @@ Method · `method:learn-pacing-from-a-reference-clip-and-pin-fonts-before-genera
 
 For agent-made HTML videos, give a sub-minute reference clip to copy rhythm and shot language, and fix fonts before generation because defaults fail.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: pin fonts first, reference clip pacing
 
 ## When to use
@@ -40,5 +41,4 @@ post:2114927236335972357; post:2118051283227885833
 
 ## Links
 
-- uses [HyperFrames /reverse-any-video skill](../project/hyperframes-reverse-any-video.md) (`project:hyperframes-reverse-any-video`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): read in austinz21/cinematic-skills at 0e5b3fe57574: skills/still-to-film/SKILL.md names 'hyperframes'

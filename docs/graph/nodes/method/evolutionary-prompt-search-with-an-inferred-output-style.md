@@ -4,6 +4,7 @@ Method · `method:evolutionary-prompt-search-with-an-inferred-output-style`
 
 Infer the desired output style from a few dataset examples, then evolve a population of prompts by mutation and crossover guided by that style, scoring each generation.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/src/opik_optimizer/algorithms/evolutionary_optimizer/prompts.py
 - Also called: evolutionary prompt optimizer, genetic prompt search
 
 ## When to use
@@ -41,4 +42,4 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/src/opik_optimizer/algorithms/evolut
 ## Links
 
 - alternative to [Hierarchical reflective prompt optimization](hierarchical-reflective-prompt-optimization.md) (`method:hierarchical-reflective-prompt-optimization`): population search over many variants instead of targeted failure repair
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:evolutionary-prompt-search-with-an-inferred-output-style provenance names 'comet ml opik'

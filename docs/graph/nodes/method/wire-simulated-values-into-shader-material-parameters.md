@@ -41,5 +41,5 @@ https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd
 
 ## Links
 
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): method:wire-simulated-values-into-shader-material-parameters provenance names 'luncosim lunco sim'
+- uses [USD](../format/usd.md) (`format:usd`): method:wire-simulated-values-into-shader-material-parameters summary names 'usd'

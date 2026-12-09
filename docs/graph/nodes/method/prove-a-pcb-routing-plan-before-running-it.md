@@ -4,7 +4,7 @@ Method · `method:prove-a-pcb-routing-plan-before-running-it`
 
 Write a routing plan (fanout, pairs, power nets, order) and check it read-only against the board before any routing runs, with an exit code that separates a crash from a failed rule.
 
-- Source: https://github.com/drandyhaas/kicadroutingtools/blob/main/.claude/skills/plan-pcb-routing/scripts/route_plan_check.py
+- Source: https://github.com/drandyhaas/kicadroutingtools/blob/7986ddf0e916f175ad4e3a64f5658cdc0ac2acf4/.claude/skills/plan-pcb-routing/scripts/route_plan_check.py
 - Also called: fail-closed plan, routing plan check
 
 ## When to use
@@ -41,8 +41,8 @@ drandyhaas/kicadroutingtools plan-pcb-routing SKILL.md and scripts/route_plan_ch
 
 ## Links
 
-- part of [KiCadRoutingTools](../repo/drandyhaas--kicadroutingtools.md) (`repo:drandyhaas/kicadroutingtools`)
-- requires [KiCad](../tool/kicad.md) (`tool:kicad`)
+- part of [KiCadRoutingTools](../repo/drandyhaas--kicadroutingtools.md) (`repo:drandyhaas/kicadroutingtools`): method:prove-a-pcb-routing-plan-before-running-it provenance names 'drandyhaas kicadroutingtools'
+- uses [KiCad](../tool/kicad.md) (`tool:kicad`): read in drandyhaas/kicadroutingtools at 6708668ccdae: .claude/skills/plan-pcb-routing/scripts/route_plan_check.py names 'kicad'
 
 ## Linked from
 

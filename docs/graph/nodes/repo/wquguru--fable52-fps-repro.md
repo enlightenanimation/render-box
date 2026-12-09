@@ -11,7 +11,7 @@ four one-prompt 3D game experiments as single HTML files with prompts, scripts a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

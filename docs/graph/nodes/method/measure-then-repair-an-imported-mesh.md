@@ -41,8 +41,8 @@ https://github.com/HoldMyBeer-gg/blenderwright/blob/04b10e5bd66809d1bf46148eeef3
 
 ## Links
 
-- part of [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`)
-- requires [FBX](../format/fbx.md) (`format:fbx`)
-- requires [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- requires [Wavefront OBJ](../format/obj.md) (`format:obj`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`): method:measure-then-repair-an-imported-mesh provenance names 'holdmybeer gg blenderwright'
+- uses [FBX](../format/fbx.md) (`format:fbx`): read in holdmybeer-gg/blenderwright at 04b10e5bd668: src/blenderwright/prompts/workflows.py names 'fbx'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): read in holdmybeer-gg/blenderwright at 04b10e5bd668: src/blenderwright/prompts/workflows.py names 'glb'
+- uses [Wavefront OBJ](../format/obj.md) (`format:obj`): read in holdmybeer-gg/blenderwright at 04b10e5bd668: src/blenderwright/prompts/workflows.py names 'obj'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:measure-then-repair-an-imported-mesh trigger names 'blender'

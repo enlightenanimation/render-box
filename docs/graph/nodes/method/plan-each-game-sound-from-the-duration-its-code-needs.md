@@ -41,5 +41,5 @@ https://github.com/OpenDCAI/GameFactory-3A@7a066e580d9d agent_skills/asset_qa/au
 
 ## Links
 
-- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`)
-- uses [WAV audio](../format/wav.md) (`format:wav`)
+- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`): method:plan-each-game-sound-from-the-duration-its-code-needs provenance names 'opendcai gamefactory 3a'
+- uses [WAV audio](../format/wav.md) (`format:wav`): method:plan-each-game-sound-from-the-duration-its-code-needs summary names 'wav'

@@ -4,8 +4,9 @@ Method · `method:port-a-shader-to-kage-in-atlas-pixel-coordinates`
 
 Translate GLSL, Shadertoy, HLSL or Godot shaders into Ebitengine's Kage by working in pixel units relative to each image's atlas origin, sampling in source 0's space and returning premultiplied alpha.
 
-- Source: https://github.com/hajimehoshi/ebiten/blob/HEAD/skills/writing-kage-shaders/SKILL.md
+- Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/writing-kage-shaders/SKILL.md
 - Also called: ebitengine shader port, kage shader, shadertoy to kage
+- 'kage shader' also names, in rank order: `repo:hajimehoshi/ebiten`
 
 ## When to use
 
@@ -41,6 +42,6 @@ hajimehoshi/ebiten skills/writing-kage-shaders/SKILL.md
 
 ## Links
 
-- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`)
-- requires [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`)
-- uses [GLSL](../format/glsl.md) (`format:glsl`)
+- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`): method:port-a-shader-to-kage-in-atlas-pixel-coordinates summary names 'ebitengine'
+- uses [GLSL](../format/glsl.md) (`format:glsl`): method:port-a-shader-to-kage-in-atlas-pixel-coordinates summary names 'glsl'
+- uses [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`): method:port-a-shader-to-kage-in-atlas-pixel-coordinates summary names 'ebitengine'

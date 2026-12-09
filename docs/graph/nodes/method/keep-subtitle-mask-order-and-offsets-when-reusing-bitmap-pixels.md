@@ -4,6 +4,8 @@ Method · `method:keep-subtitle-mask-order-and-offsets-when-reusing-bitmap-pixel
 
 A position-only update can reuse subtitle masks, while a content update needs new masks.
 
+- Source: docs/methods-compositing-vfx.md#keep-subtitle-mask-order-and-offsets-when-reusing-bitmap-pixels
+
 ## Decide
 
 Use the renderer’s change flag to distinguish placement from content. Apply the current offsets and return order to cached or newly rendered masks. Restrict each row to visible width and advance by its stride.

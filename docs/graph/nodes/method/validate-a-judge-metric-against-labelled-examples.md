@@ -4,6 +4,7 @@ Method · `method:validate-a-judge-metric-against-labelled-examples`
 
 Before using an LLM judge as a gate, run it over a dataset with human labels and measure agreement, so the judge itself is evaluated.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/apps/opik-documentation/documentation/docs/cookbook/evaluate_hallucination_metric.ipynb
 - Also called: judge the judge, metric validation
 
 ## When to use
@@ -40,10 +41,4 @@ comet-ml/opik @a9184e21 apps/opik-documentation/documentation/docs/cookbook/eval
 
 ## Links
 
-- alternative to [Probe a VLM judge with meaning-preserving shifts](probe-a-vlm-judge-with-meaning-preserving-shifts.md) (`method:probe-a-vlm-judge-with-meaning-preserving-shifts`): measures agreement with labels rather than stability under perturbation
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-
-## Linked from
-
-- [Build an autorater from trajectory-grounded criteria](build-an-autorater-from-trajectory-grounded-criteria.md) (`method:build-an-autorater-from-trajectory-grounded-criteria`) alternative to this
-- [CAD task acceptance predicates calibrated on seeded wrong variants](../verifier/cad-task-acceptance-predicates-calibrated-on-seeded-wrong-variants.md) (`verifier:cad-task-acceptance-predicates-calibrated-on-seeded-wrong-variants`) uses this
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:validate-a-judge-metric-against-labelled-examples summary names 'llm judge'

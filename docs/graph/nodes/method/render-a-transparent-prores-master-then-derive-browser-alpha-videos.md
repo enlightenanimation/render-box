@@ -4,7 +4,7 @@ Method · `method:render-a-transparent-prores-master-then-derive-browser-alpha-v
 
 Render one ProRes 4444 master with alpha, convert it to VP9 WebM for Chromium and HEVC-with-alpha MP4 for Safari, and prove the alpha survived.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/.agents/skills/homepage-video-assets/SKILL.md
 - Also called: alpha webm, hevc alpha, prores 4444, transparent video, yuva420p
 
 ## When to use
@@ -41,8 +41,8 @@ remotion-dev/remotion .agents/skills/homepage-video-assets/SKILL.md
 
 ## Links
 
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [webm](../format/webm.md) (`format:webm`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:render-a-transparent-prores-master-then-derive-browser-alpha-videos provenance names 'remotion dev remotion'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:render-a-transparent-prores-master-then-derive-browser-alpha-videos summary names 'mp4'
+- uses [webm](../format/webm.md) (`format:webm`): method:render-a-transparent-prores-master-then-derive-browser-alpha-videos summary names 'webm'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in remotion-dev/remotion at 890e728285d7: .agents/skills/homepage-video-assets/SKILL.md names 'ffmpeg'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:render-a-transparent-prores-master-then-derive-browser-alpha-videos provenance names 'remotion'

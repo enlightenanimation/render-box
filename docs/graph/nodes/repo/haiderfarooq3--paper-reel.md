@@ -11,9 +11,9 @@ Claude Code skill rendering faceless 9:16 cut-paper explainer reels locally: Kok
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [MP4](../format/mp4.md) (`format:mp4`): repo:haiderfarooq3/paper-reel summary names 'mp4'
+- uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): repo:haiderfarooq3/paper-reel summary names 'whisper cpp'
 
 ## Linked from
 

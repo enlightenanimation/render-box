@@ -10,4 +10,4 @@ Desktop app where Claude and GPT agents work as staff in one chat with an approv
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

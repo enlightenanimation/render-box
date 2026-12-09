@@ -7,3 +7,7 @@ Closed web service generating animated game sprite motions from a character; use
 - Source: https://autosprite.io
 - Licence: proprietary
 - Also called: sprite animation AI
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

@@ -41,4 +41,4 @@ https://github.com/whitetowerai/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d2
 
 ## Links
 
-- part of [OhMyGame](../repo/whitetowerai--ohmygame.md) (`repo:whitetowerai/ohmygame`)
+- part of [OhMyGame](../repo/whitetowerai--ohmygame.md) (`repo:whitetowerai/ohmygame`): method:author-a-branching-playable-as-signal-emitting-nodes-over-shared-state provenance names 'whitetowerai ohmygame'

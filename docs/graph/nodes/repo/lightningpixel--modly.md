@@ -11,4 +11,4 @@ Open desktop app generating meshes locally from an image or prompt on Windows, L
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

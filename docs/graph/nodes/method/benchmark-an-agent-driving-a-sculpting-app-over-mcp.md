@@ -4,7 +4,7 @@ Method · `method:benchmark-an-agent-driving-a-sculpting-app-over-mcp`
 
 Give an agent one fixed sculpt prompt, a tool-call cap and a time cap through a logging proxy, then take the same final views with a second connection and score the saved mesh's detail numerically.
 
-- Source: repo:islandmed/sculptforge
+- Source: https://github.com/islandmed/sculptforge/blob/fdc00bd5d5f94af9962cd3e8ee22ea45b32f0357/CHANGELOG.md
 - Also called: MCP benchmark, agent sculpting eval
 
 ## When to use
@@ -41,9 +41,8 @@ repo:islandmed/sculptforge bench/mcp-detail/README.md, bench/mcp-detail/prompt.t
 
 ## Links
 
-- part of [SculptForge](../repo/islandmed--sculptforge.md) (`repo:islandmed/sculptforge`)
+- part of [SculptForge](../repo/islandmed--sculptforge.md) (`repo:islandmed/sculptforge`): method:benchmark-an-agent-driving-a-sculpting-app-over-mcp provenance names 'islandmed sculptforge'
 
 ## Linked from
 
 - [Agent modeling bench graded by measured geometry](../verifier/agent-modeling-bench-by-measured-geometry.md) (`verifier:agent-modeling-bench-by-measured-geometry`) alternative to this
-- [Mesh high-frequency detail energy](../verifier/mesh-high-frequency-detail-energy.md) (`verifier:mesh-high-frequency-detail-energy`) verifies this

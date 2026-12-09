@@ -4,6 +4,8 @@ Method · `method:declare-the-input-frame-window-for-a-temporal-effect`
 
 An effect that depends on neighboring media times must declare them even if a sequential preview already cached them.
 
+- Source: docs/methods-audio-video.md#declare-the-input-frame-window-for-a-temporal-effect
+
 ## Decide
 
 Compute the required interval from the target frame and effect parameters. Keep the render independent of which target was requested previously.

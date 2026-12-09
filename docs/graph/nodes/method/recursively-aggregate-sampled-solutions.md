@@ -4,6 +4,7 @@ Method · `method:recursively-aggregate-sampled-solutions`
 
 Test-time scaling: sample many full solutions, have the model merge random small subsets into improved solutions, and repeat for a few rounds.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: RSA, self-aggregation, test-time scaling
 
@@ -38,7 +39,3 @@ Population collapses to copies of one wrong answer: raise N or diversity.
 ## Provenance
 
 post:1971757618852253927 (RSA description)
-
-## Links
-
-- alternative to [Render several candidates and keep the one that passes a check](render-several-candidates-and-keep-the-one-that-passes-a-check.md) (`method:render-several-candidates-and-keep-the-one-that-passes-a-check`): RSA merges partial solutions instead of only selecting one

@@ -8,10 +8,11 @@ MIT Python toolkit for batched robotics optimisation on GPU: inverse kinematics,
 - Pinned at: 057139f679c0a4608f5052403f5bee71a3956bd0
 - Licence: MIT
 - Also called: batched ik, motion retargeting, robokit
+- 'batched ik' also names, in rank order: `method:solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisation`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

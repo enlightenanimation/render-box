@@ -11,5 +11,4 @@ Fine-tunes 3D generators with physics-simulation feedback (DPO/DRO) so generated
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- verifies [physics.run](../op/physics.run.md) (`op:physics.run`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

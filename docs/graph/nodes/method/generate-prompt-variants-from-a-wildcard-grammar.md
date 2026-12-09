@@ -4,7 +4,7 @@ Method · `method:generate-prompt-variants-from-a-wildcard-grammar`
 
 Expand a template with alternatives and wildcards (combinatorially or at random) to produce many prompt variants for batch generation.
 
-- Source: https://github.com/invoke-ai/invokeai
+- Source: https://github.com/invoke-ai/invokeai/blob/254193564d7f51809c57b3a46e512a1a39f08d07/invokeai/app/util/dynamicprompts.py
 - Also called: combinatorial prompts, dynamic prompts, prompt grammar, wildcards
 
 ## When to use
@@ -41,4 +41,4 @@ invoke-ai/invokeai app/util/dynamicprompts.py; community grammar-prompt nodes
 
 ## Links
 
-- part of [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`)
+- part of [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`): method:generate-prompt-variants-from-a-wildcard-grammar provenance names 'invoke ai invokeai'

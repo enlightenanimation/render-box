@@ -6,6 +6,7 @@ Choose per video between screen recording, AI avatar, generated footage and code
 
 - Source: https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/video/SKILL.md
 - Also called: ai avatar video, product demo video, video route choice
+- 'product demo video' also names, in rank order: `method:record-a-product-demo-and-import-it-as-an-editable-composition`
 
 ## When to use
 
@@ -42,5 +43,5 @@ coreyhaines31/marketingskills skills/video/SKILL.md, references/ai-video-prompti
 ## Links
 
 - alternative to [Route each shot to a video model, Blender or code by its physics](route-shots-by-physics-to-video-model-blender-or-code.md) (`method:route-shots-by-physics-to-video-model-blender-or-code`): routes by asset purpose (UI, presenter, b-roll) rather than by shot physics
-- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`): method:pick-a-video-production-route-per-asset-with-real-ui-capture provenance names 'coreyhaines31 marketingskills'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): read in coreyhaines31/marketingskills at b985a4d73074: skills/video/references/ai-video-prompting.md names 'hyperframes'

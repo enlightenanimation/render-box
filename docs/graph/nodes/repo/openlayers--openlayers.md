@@ -11,7 +11,7 @@ JavaScript library for interactive web maps from any tile or vector source; modu
 
 ## Links
 
-- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
+- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause
 
 ## Linked from
 

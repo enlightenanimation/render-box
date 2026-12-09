@@ -8,11 +8,11 @@ NVIDIA code for programmatic, physics-typed USD object modelling for simulation.
 - Pinned at: 8522224eb333df7752bd7b8fe291720e3e54e467
 - Licence: Apache-2.0
 - Also called: usdcraft
+- 'usdcraft' also names, in rank order: `method:author-a-simulation-ready-articulated-asset-as-sdk-code-with-one-owner`
 
 ## Links
 
-- implements [USDCraft v2](../paper/arxiv--2612.03411.md) (`paper:arxiv:2612.03411`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

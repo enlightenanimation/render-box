@@ -8,12 +8,12 @@ Playbook and code kit for agents building animated pixel-art three.js dioramas: 
 - Pinned at: a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07
 - Licence: MIT
 - Also called: diorama playbook
+- 'diorama' also names, in rank order: `repo:leduardo99/diorama`, `repo:educlopez/diorama`, `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`
 
 ## Links
 
-- cites [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:sloemo01/diorama summary names 'three'
 
 ## Linked from
 

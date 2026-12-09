@@ -11,4 +11,4 @@ Editable, animatable radiance fields: a layer of Gaussians bound around a mesh, 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

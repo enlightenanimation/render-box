@@ -6,6 +6,8 @@ Improve the prompts, tools and skills around a fixed model per task: propose har
 
 - Source: https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/README.md
 - Also called: harness optimisation, harness2, recursive harnessing
+- 'harness optimisation' also names, in rank order: `paper:meta-harness`
+- 'harness2' also names, in rank order: `repo:google-research/harness2`
 
 ## When to use
 
@@ -42,4 +44,4 @@ https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354dac
 ## Links
 
 - alternative to [Evolve agent skills under constraint gates](evolve-agent-skills-under-constraint-gates.md) (`method:evolve-agent-skills-under-constraint-gates`): both evolve harness parts; this one works per task without a score
-- part of [harness2](../repo/google-research--harness2.md) (`repo:google-research/harness2`)
+- part of [harness2](../repo/google-research--harness2.md) (`repo:google-research/harness2`): method:refine-an-agent-harness-by-propose-probe-compose provenance names 'google research harness2'

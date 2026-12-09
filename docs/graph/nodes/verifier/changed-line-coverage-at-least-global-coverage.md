@@ -9,4 +9,4 @@ From one full unit-test coverage run, compute line coverage over the executable 
 
 ## Links
 
-- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`)
+- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`): verifier:changed-line-coverage-at-least-global-coverage locator names 'microsoft agent framework'

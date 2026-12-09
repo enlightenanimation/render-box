@@ -11,4 +11,4 @@ Desktop C++ app unfolding 3D models into papercraft nets.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

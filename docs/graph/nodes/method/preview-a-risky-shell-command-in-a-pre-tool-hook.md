@@ -4,8 +4,9 @@ Method · `method:preview-a-risky-shell-command-in-a-pre-tool-hook`
 
 Before an agent runs a shell command, match it against a list of destructive patterns (recursive delete, hard reset, clean, force push) and show what it would change so a person can stop it.
 
-- Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/claude-code-mods/examples/blast-radius/
+- Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/claude-code-mods/examples/blast-radius/hooks/blast-radius.mjs
 - Also called: blast radius, dangerous command guard, pre tool hook
+- 'blast radius' also names, in rank order: `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenced-outcome`, `method:check-the-blast-radius-before-shipping`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:preview-a-risky-shell-command-in-a-pre-tool-hook provenance names 'deepseek ai deepseek harness'

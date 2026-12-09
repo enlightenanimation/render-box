@@ -11,4 +11,4 @@ TripoSG open image-to-3D release alongside Hunyuan3D-2 and TRELLIS
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

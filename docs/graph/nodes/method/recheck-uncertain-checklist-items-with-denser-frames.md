@@ -4,6 +4,7 @@ Method · `method:recheck-uncertain-checklist-items-with-denser-frames`
 
 Run a cheap windowed VLM pass over all checkpoints, then re-judge only the unverifiable or conflicting ones with larger, denser frame pairs and stated rules on visibility, occlusion and exceptions.
 
+- Source: https://github.com/previsworld/previsworld/blob/af2eab3a96323b21496e72285002ad608291afa0/clay/docs/evaluation.md
 - Also called: VLM recheck pass, checklist judge recheck
 
 ## When to use
@@ -40,5 +41,4 @@ PrevisWorld clay/docs/prompts (WINDOW_PROMPT, JUDGE4, RECHECK) and clay/docs/eva
 
 ## Links
 
-- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`)
-- uses [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`)
+- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`): method:recheck-uncertain-checklist-items-with-denser-frames provenance names 'previsworld'

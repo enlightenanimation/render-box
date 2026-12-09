@@ -4,6 +4,7 @@ Method · `method:freeze-image-to-3d-quality-tiers-as-a-versioned-contract`
 
 Expose a few named tiers (draft to extreme) with fixed grid size, steps, atlas size, face budget, guidance and memory need, each value traced to code, and bump the engine version whenever a tier value changes.
 
+- Source: https://github.com/quentincls/localmesh-engine/blob/32987f5966330f70dac19182be1d92ad760a8506/docs/INSTALL.md
 - Also called: frozen recipes, image to 3d presets, quality tiers
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/Quentincls/localmesh-engine/blob/32987f5966330f70dac19182be1d
 
 ## Links
 
-- part of [LocalMesh Engine](../repo/quentincls--localmesh-engine.md) (`repo:quentincls/localmesh-engine`)
+- part of [LocalMesh Engine](../repo/quentincls--localmesh-engine.md) (`repo:quentincls/localmesh-engine`): method:freeze-image-to-3d-quality-tiers-as-a-versioned-contract provenance names 'quentincls localmesh engine'

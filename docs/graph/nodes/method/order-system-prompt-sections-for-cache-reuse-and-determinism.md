@@ -6,6 +6,7 @@ Assemble prompt text and tool schemas through one service with named, sparse, un
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/notes/archived/architecture/2026-08-25-sparse-first-party-prompt-section-orders.md
 - Also called: prompt assembly, prompt caching prefix, system prompt order
+- 'prompt assembly' also names, in rank order: `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`, `method:append-conditional-engine-pieces-to-the-callers-prompt-and-freeze-them`
 
 ## When to use
 
@@ -41,7 +42,7 @@ https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:order-system-prompt-sections-for-cache-reuse-and-determinism provenance names 'deepseek ai deepseek harness'
 
 ## Linked from
 

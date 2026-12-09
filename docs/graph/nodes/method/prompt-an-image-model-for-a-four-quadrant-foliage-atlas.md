@@ -4,7 +4,7 @@ Method · `method:prompt-an-image-model-for-a-four-quadrant-foliage-atlas`
 
 Ask an image model for one square RGBA atlas split into four equal quadrants with real transparency, padding and no labels, one foliage element per quadrant, for PBR vegetation.
 
-- Source: https://github.com/pelicanmapping/osgearth
+- Source: https://github.com/pelicanmapping/osgearth/blob/eb632e4e7a5b5296cb663352f17db8ac70aa2253/data/prestige/vegetation/pbr/source/prompts.json
 - Also called: alpha cards, foliage albedo, texture atlas prompt
 
 ## When to use
@@ -41,5 +41,4 @@ pelicanmapping/osgearth data/prestige/vegetation/pbr/source/prompts.json
 
 ## Links
 
-- part of [osgEarth](../repo/pelicanmapping--osgearth.md) (`repo:pelicanmapping/osgearth`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [osgEarth](../repo/pelicanmapping--osgearth.md) (`repo:pelicanmapping/osgearth`): method:prompt-an-image-model-for-a-four-quadrant-foliage-atlas provenance names 'pelicanmapping osgearth'

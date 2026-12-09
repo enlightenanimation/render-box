@@ -11,7 +11,7 @@ MCP server letting agents orient, slice and print STL on Bambu printers
 
 ## Links
 
-- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`)
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: GPL-2.0
 
 ## Linked from
 

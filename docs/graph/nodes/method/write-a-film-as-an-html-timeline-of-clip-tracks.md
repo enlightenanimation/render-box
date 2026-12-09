@@ -4,8 +4,9 @@ Method · `method:write-a-film-as-an-html-timeline-of-clip-tracks`
 
 Represent an edit as one HTML file: each section is a track, each media or page element a clip with source in/out, start time, CSS position and CSS keyframe motion; shots are separate pure-of-t pages so a person can trim and reorder them in an editor.
 
-- Source: https://github.com/openfilm/openfilm
+- Source: https://github.com/openfilm/openfilm/blob/c856eb855f1bf31e8184e32a2bbcd857985f645a/plugins/film/skills/film/SKILL.md
 - Also called: code video editor, film.html, html video timeline, openfilm
+- 'openfilm' also names, in rank order: `repo:openfilm/openfilm`
 
 ## When to use
 
@@ -41,11 +42,8 @@ openfilm/openfilm plugins/film/skills/film/SKILL.md, plugins/cut/skills/cut/SKIL
 
 ## Links
 
-- alternative to [Render a film as a deterministic page function of time](render-a-film-as-a-deterministic-page-function-of-time.md) (`method:render-a-film-as-a-deterministic-page-function-of-time`): adds a multi-track editable timeline document around the per-shot pages
-- part of [OpenFilm](../repo/openfilm--openfilm.md) (`repo:openfilm/openfilm`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [OpenFilm](../repo/openfilm--openfilm.md) (`repo:openfilm/openfilm`): method:write-a-film-as-an-html-timeline-of-clip-tracks provenance names 'openfilm openfilm'
+- uses [HTML](../format/html.md) (`format:html`): method:write-a-film-as-an-html-timeline-of-clip-tracks summary names 'html'
 
 ## Linked from
 

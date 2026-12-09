@@ -11,12 +11,8 @@ Large monorepo for an agent platform with a text- and image-to-3D generation ser
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`)
-- uses [TripoSR](vast-ai-research--triposr.md) (`repo:vast-ai-research/triposr`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [three](../tool/three.md) (`tool:three`): repo:nirholas/three.ws locator names 'three'
 
 ## Linked from
 

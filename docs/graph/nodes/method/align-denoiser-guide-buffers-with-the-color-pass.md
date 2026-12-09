@@ -4,6 +4,8 @@ Method · `method:align-denoiser-guide-buffers-with-the-color-pass`
 
 Keep the denoiser’s evidence about edges registered to the image it cleans.
 
+- Source: docs/methods-color-image.md#align-denoiser-guide-buffers-with-the-color-pass
+
 ## Decide
 
 Render color, albedo and normal guides with the same camera, pixel grid and sample policy. Identify any preprocessing independently.

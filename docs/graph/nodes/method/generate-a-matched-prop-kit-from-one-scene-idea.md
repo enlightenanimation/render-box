@@ -4,6 +4,7 @@ Method · `method:generate-a-matched-prop-kit-from-one-scene-idea`
 
 Turn a scene sentence into 4-12 object proposals sharing one style line and size hints, generate each, then deliver GLBs, a zip, one USD stage laid out by size, and a Blender import.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/873-nvidia-23-scene-kit-from-one-prompt.md
 - Also called: matched asset set, prop kit from prompt, scene kit
 
 ## When to use
@@ -40,6 +41,5 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/873-nvidia-23-scene-kit-from-on
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [usd-core](../tool/usd-core.md) (`tool:usd-core`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:generate-a-matched-prop-kit-from-one-scene-idea provenance names 'nirholas three ws'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:generate-a-matched-prop-kit-from-one-scene-idea method names 'blender'

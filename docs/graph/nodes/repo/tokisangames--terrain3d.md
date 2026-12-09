@@ -11,5 +11,5 @@ Editable large-terrain system for Godot with clipmap meshes and texture painting
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:tokisangames/terrain3d summary names 'godot'

@@ -6,8 +6,9 @@ Google image generation and edit model; GA added ten aspect ratios and an image-
 
 - Source: https://developers.googleblog.com/en/gemini-2-5-flash-image-now-ready-for-production-with-new-aspect-ratios/
 - Licence: proprietary
-- Also called: gemini image, nano banana
+- Also called: gemini image
+- 'gemini image' also names, in rank order: `model:nano-banana`, `model:nano-banana-2`
 
 ## Links
 
-- part of [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

@@ -11,7 +11,7 @@ Claude Code plugin turning one front illustration into an 8-direction walk by gu
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

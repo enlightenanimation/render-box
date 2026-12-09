@@ -4,17 +4,22 @@ Render Box operation · `op:interactive.play`
 
 Plays an interactive piece headless and reports what a player can reach.
 
+- Source: ops.py (OPS['interactive.play'])
 - Status: offered
 - State: reads
 - Also called: interactive.play
 
+## Guidance
+
+Plays an interactive piece headless and reports what a player can reach. project is one of the call's inputs: an ink story (.ink or compiled .json, from story.compile), a Godot 4 project (.zip holding project.godot, or an exported .pck), or a web build (.zip holding index.html); engine is read from the name unless given. ink: policy explore (default) walks every state breadth first from saved states up to max_states (default 2000), script follows input_script's choices (indexes or choice texts), random plays runs (default 8) seeded playthroughs. Blockers: dead_ends (a state with no choice that is not an ending), softlocks (states from which no ending can be reached, on a complete walk), endings (at least one) and, given story (the studio.story.v1 the ink was compiled from), continuity (the ledger replayed along every path by the ink's tags). Godot and web: two runs from the same seed at fixed steps, by input_script (studio.input_script.v1: fps 60, ticks 600, stall_ticks 240, hold_ticks 12, inputs [{tick, action, down}], milestones [{name, key, equals or at_least}] with keys as dot paths into the game's state, goal (a milestone's name), assertions [{tick, key, equals}]) or seeded random actions every hold_ticks from the game's own input map. Blockers: determinism (both runs' state hashes agree tick by tick), softlocks (no state change for stall_ticks while input is given), runtime_errors, assertions and goal. A Godot game puts its state in get_state() on a node in group render_state (else every node's position is read); a web page exposes window.__game {step(dt), sendAction(name, down), getState(), actions}, and its clock and Math.random are driven by the player. A web page that is not a game (a site, a form, an app screen) is played with the script's drive page: steps [{tick, do: click, hover, type (selector, text), press (key), select (selector, value) or scroll (dx, dy)}] act on its DOM, its setTimeout, setInterval and requestAnimationFrame run on the player's clock, CSS transitions and animations are cut to their end state, and only file:, data: and blob: requests load. In either drive, viewport [w, h] (default 1280x720) sizes the page, dom [{tick, selector, and one of count, text, contains, visible, or attr with value}] reads the first match at its tick (blocker dom_assertions), and checkpoints [{tick, name, reference, max_mismatch}] (at most 32) save out/checkpoints/<name>.png, each diffed against its reference (a .png among the call's inputs): blocker reference_diff fails a size change or more than max_mismatch (default 0.01) of the pixels off by more than 16 of 255. A step that cannot run is a runtime error. Web builds run in the image's Chrome through puppeteer-core (the HyperFrames install), not Playwright, which the image lacks. Writes out/play.json (studio.play.v1), out/play_log.jsonl (each state or tick) and out/metrics.json. Godot is in images built with the second tool wave. A web or Godot call is refused NOT_IN_IMAGE on an image whose bake did not pass that engine's case. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: reads. It writes only reports and metrics, never world source; a report kept in a world belongs to the version it read. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row interactive.play: writes out/play.json
+- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): ops.py row interactive.play: its guidance names Chrome
+- uses [godot](../tool/godot.md) (`tool:godot`): ops.py row interactive.play: its guidance names godot
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): ops.py row interactive.play: its guidance names HyperFrames
+
 ## Linked from
 
-- [Build a browser game in isolated versions with a state bridge](../method/build-a-browser-game-in-isolated-versions-with-a-state-bridge.md) (`method:build-a-browser-game-in-isolated-versions-with-a-state-bridge`) uses this
-- [Check build, runtime and visuals after every game edit](../method/check-build-runtime-and-visuals-after-every-game-edit.md) (`method:check-build-runtime-and-visuals-after-every-game-edit`) uses this
-- [Play a browser game headless with fixed time, seed and an input log](../method/seeded-scripted-headless-run-of-a-browser-game.md) (`method:seeded-scripted-headless-run-of-a-browser-game`) implements this
-- [Test playable web games with a journey matrix and real browser evidence](../method/test-playable-web-games.md) (`method:test-playable-web-games`) uses this
-- [godot-ai](../repo/hi-godot--godot-ai.md) (`repo:hi-godot/godot-ai`) alternative to this
-- [Browser game invariants, visual and FPS suite](../verifier/browser-game-invariants-visual-and-fps-suite.md) (`verifier:browser-game-invariants-visual-and-fps-suite`) verifies this
-- [Super Mario clone one-shot game benchmark](../verifier/llm-super-mario-clone-benchmark.md) (`verifier:llm-super-mario-clone-benchmark`) verifies this
-- [One-prompt playable game check](../verifier/one-shot-game-prompt.md) (`verifier:one-shot-game-prompt`) verifies this
+- [render-box-web-play](../skill/render-box-web-play.md) (`skill:render-box-web-play`) uses this

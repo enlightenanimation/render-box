@@ -12,7 +12,7 @@ Source repository · `repo:taruntomar122/deltasr`
 ## Links
 
 - alternative to [video.upscale](../op/video.upscale.md) (`op:video.upscale`): tiny CPU-friendly versus SeedVR2 3B on GPU
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

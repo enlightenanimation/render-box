@@ -4,9 +4,11 @@ Model · `model:see-through`
 
 Layer decomposition model splitting an anime character still into parts for a cut-out rig.
 
+- Source: https://github.com/shitagaki-lab/see-through
+
 ## Links
 
-- part of [Still2Rig PSD](../repo/shinshin86--still2rig-psd.md) (`repo:shinshin86/still2rig-psd`)
+- part of [Still2Rig PSD](../repo/shinshin86--still2rig-psd.md) (`repo:shinshin86/still2rig-psd`): repo:shinshin86/still2rig-psd summary names 'see through'
 
 ## Linked from
 

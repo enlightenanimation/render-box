@@ -11,4 +11,4 @@ skill where Claude paints 83 styles with code, renders and checks against a plan
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

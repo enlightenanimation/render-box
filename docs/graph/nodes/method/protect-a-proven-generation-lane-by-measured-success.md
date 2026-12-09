@@ -4,7 +4,7 @@ Method · `method:protect-a-proven-generation-lane-by-measured-success`
 
 Mark a lane protected when its recent success is proven (for example at least 20 jobs in 7 days at 85% or more) and pin its exact request with contract tests so other changes cannot alter it.
 
-- Source: repo:nirholas/three.ws prompts/archive/106-forge-hardening-06-protected-lane-contract-tests.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/106-forge-hardening-06-protected-lane-contract-tests.md
 - Also called: contract test for provider request, protected lane
 
 ## When to use
@@ -41,4 +41,4 @@ repo:nirholas/three.ws prompts/archive/106-forge-hardening-06-protected-lane-con
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:protect-a-proven-generation-lane-by-measured-success provenance names 'nirholas three ws'

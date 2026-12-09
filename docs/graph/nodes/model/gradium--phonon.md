@@ -7,6 +7,7 @@ Gradium's tiny open-weight TTS family (31M) running offline on CPU, even a Raspb
 - Source: https://gradium.ai/phonon
 - Weights (GB): 0.1
 - Also called: browser tts, tiny tts
+- 'tiny tts' also names, in rank order: `model:empero-ai/pivo-1.4m`
 
 ## Links
 

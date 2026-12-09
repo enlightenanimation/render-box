@@ -8,6 +8,10 @@ Apple's array framework for machine learning on Apple silicon; used to port Huny
 - Licence: MIT
 - Also called: apple mlx
 
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
 ## Linked from
 
 - [Port a model with layer-by-layer parity fixtures](../method/port-a-model-with-layer-by-layer-parity-fixtures.md) (`method:port-a-model-with-layer-by-layer-parity-fixtures`) uses this

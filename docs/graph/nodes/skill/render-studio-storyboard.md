@@ -6,6 +6,12 @@ Draw the studio film's boards - three 1K thumbnails per shot from the locked loo
 
 - Source: skills/render-studio-storyboard/SKILL.md
 
+## Links
+
+- uses [board.from_previs](../op/board.from_previs.md) (`op:board.from_previs`): skills/render-studio-storyboard/SKILL.md:12 names board.from_previs
+- uses [image.detect](../op/image.detect.md) (`op:image.detect`): skills/render-studio-storyboard/SKILL.md:47 names image.detect
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-storyboard/SKILL.md:30 names sandbox.run
+
 ## Linked from
 
 - [Bound a storyboard prompt by the assets you can build](../method/bound-a-storyboard-prompt-by-the-assets-you-can-build.md) (`method:bound-a-storyboard-prompt-by-the-assets-you-can-build`) alternative to this

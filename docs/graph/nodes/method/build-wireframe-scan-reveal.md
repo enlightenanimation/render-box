@@ -6,6 +6,8 @@ One expanding world-space wavefront draws topology at the front as an additive w
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md
 - Also called: scan reveal, wireframe reveal
+- 'scan reveal' also names, in rank order: `method:build-point-cloud-scan`
+- 'wireframe reveal' also names, in rank order: `method:three-beat-ui-wireframe-reveal-clip`
 
 ## When to use
 
@@ -41,5 +43,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-wireframe-scan-reveal provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/web-design/build-wireframe-scan-reveal/demo/index.html names 'three'

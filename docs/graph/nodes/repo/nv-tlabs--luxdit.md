@@ -11,5 +11,5 @@ NVIDIA code for LuxDiT lighting estimation.
 
 ## Links
 
-- implements [LuxDiT](../paper/arxiv--2509.03680.md) (`paper:arxiv:2509.03680`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [LuxDiT](../paper/arxiv--2509.03680.md) (`paper:arxiv:2509.03680`): repo:nv-tlabs/luxdit summary names 'lighting estimation'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

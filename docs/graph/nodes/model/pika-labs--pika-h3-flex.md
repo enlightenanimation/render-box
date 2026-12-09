@@ -9,4 +9,4 @@ Open-weight video plus synchronized stereo audio model built on MiniMax H3, samp
 
 ## Links
 
-- requires [MiniMax H3](minimax-h3.md) (`model:minimax-h3`)
+- uses [MiniMax H3](minimax-h3.md) (`model:minimax-h3`): model:pika-labs/pika-h3-flex summary names 'minimax h3'

@@ -11,4 +11,4 @@ Cesium kit for terrain editing, measurement and spatial analysis in web globes
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

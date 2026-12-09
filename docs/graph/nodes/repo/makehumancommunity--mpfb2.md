@@ -11,6 +11,5 @@ MakeHuman plugin for Blender generating parametric human bodies with rigs.
 
 ## Links
 
-- alternative to [human.build](../op/human.build.md) (`op:human.build`): parametric human base mesh
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:makehumancommunity/mpfb2 summary names 'blender'

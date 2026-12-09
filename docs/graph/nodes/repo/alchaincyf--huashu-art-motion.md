@@ -11,8 +11,7 @@ Motion dictionary of 120 labelled samples in five packs, each with a ready promp
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

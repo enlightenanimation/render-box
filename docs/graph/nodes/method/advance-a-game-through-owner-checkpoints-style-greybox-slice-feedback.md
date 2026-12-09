@@ -4,7 +4,9 @@ Method · `method:advance-a-game-through-owner-checkpoints-style-greybox-slice-f
 
 Build a game in gated stages where the owner approves mock-up stills of the style, then a two-minute greybox, then a replayable slice, recording each verdict verbatim; feedback rounds compare play of a named reference game first.
 
+- Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/game-anything/SKILL.md
 - Also called: game production gates, greybox, owner checkpoint, style approval, vertical slice
+- 'vertical slice' also names, in rank order: `method:build-isometric-arpg`
 
 ## When to use
 
@@ -40,8 +42,8 @@ HKUDS/Game-Anything harness/skills/game-anything/SKILL.md, ga-start/SKILL.md, ga
 
 ## Links
 
-- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`)
-- uses [Gate game design documents with genre-weighted section and data contracts](gate-game-design-documents-with-genre-weighted-section-and-data-contracts.md) (`method:gate-game-design-documents-with-genre-weighted-section-and-data-contracts`)
+- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`): method:advance-a-game-through-owner-checkpoints-style-greybox-slice-feedback provenance names 'hkuds game anything'
+- uses [Gate game design documents with genre-weighted section and data contracts](gate-game-design-documents-with-genre-weighted-section-and-data-contracts.md) (`method:gate-game-design-documents-with-genre-weighted-section-and-data-contracts`): read in hkuds/game-anything at a53cb0a3939c: README.md names 'spec check'
 
 ## Linked from
 

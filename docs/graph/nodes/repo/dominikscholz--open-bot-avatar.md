@@ -11,7 +11,7 @@ agent avatar spec: one SVG path plus eyes inflated into stacked CSS 3D layers
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

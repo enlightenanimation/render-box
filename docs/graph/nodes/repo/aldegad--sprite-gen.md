@@ -11,9 +11,7 @@ Codex/Claude skill and Python CLI turning one character image into game-ready sp
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

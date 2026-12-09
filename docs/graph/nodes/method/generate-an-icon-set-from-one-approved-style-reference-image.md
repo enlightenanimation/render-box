@@ -4,7 +4,7 @@ Method · `method:generate-an-icon-set-from-one-approved-style-reference-image`
 
 Keep one approved icon as the style reference and a fixed style block; for each new icon change only the subject fields (name, action, objects, composition), attach the reference, and design for legibility at the real slot size.
 
-- Source: https://github.com/julian-adv/openmmo/blob/main/doc/assets/skill-icon-prompts.md
+- Source: https://github.com/julian-adv/openmmo/blob/9a16506ea5479fc0ca5bf3b51b06383ab5f55d29/doc/assets/skill-icon-prompts.md
 - Also called: hotbar icon, icon style reference, skill icon prompts
 
 ## When to use
@@ -42,4 +42,4 @@ julian-adv/openmmo doc/assets/skill-icon-prompts.md and *-icon-prompt.txt
 ## Links
 
 - alternative to [Prepend a style anchor and fill per-slot image prompts](prepend-a-style-anchor-and-fill-per-slot-image-prompts.md) (`method:prepend-a-style-anchor-and-fill-per-slot-image-prompts`): anchors the style with an attached approved image as well as text
-- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`)
+- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`): method:generate-an-icon-set-from-one-approved-style-reference-image provenance names 'julian adv openmmo'

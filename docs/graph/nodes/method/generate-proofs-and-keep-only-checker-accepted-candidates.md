@@ -4,8 +4,9 @@ Method · `method:generate-proofs-and-keep-only-checker-accepted-candidates`
 
 For each unproved hole, ask several models or samples for candidate proofs, check every candidate with the proof assistant, and keep the first one the checker accepts; benchmark the pipeline on fixed theorem sets.
 
-- Source: https://github.com/jetbrains-research/coqpilot
+- Source: https://github.com/jetbrains-research/coqpilot/blob/28d0cbad42db546b1250f0580838af469b622185/CHANGELOG.md
 - Also called: coqpilot, llm theorem proving, proof repair
+- 'coqpilot' also names, in rank order: `repo:jetbrains-research/coqpilot`
 
 ## When to use
 
@@ -41,8 +42,7 @@ https://github.com/jetbrains-research/coqpilot https://github.com/jetbrains-rese
 
 ## Links
 
-- alternative to [Lean kernel proof check](../verifier/lean-proof-check.md) (`verifier:lean-proof-check`): same generate-then-check pattern for Coq via coq-lsp instead of Lean
-- part of [CoqPilot](../repo/jetbrains-research--coqpilot.md) (`repo:jetbrains-research/coqpilot`)
+- part of [CoqPilot](../repo/jetbrains-research--coqpilot.md) (`repo:jetbrains-research/coqpilot`): method:generate-proofs-and-keep-only-checker-accepted-candidates method names 'coq'
 
 ## Linked from
 

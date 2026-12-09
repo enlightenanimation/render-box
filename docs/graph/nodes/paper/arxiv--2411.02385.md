@@ -6,7 +6,3 @@ Systematic test: video generators fit in-distribution physics but fail out of di
 
 - Source: https://arxiv.org/abs/2411.02385
 - Also called: PhyWorld, video models physics
-
-## Links
-
-- cites [physics.run](../op/physics.run.md) (`op:physics.run`)

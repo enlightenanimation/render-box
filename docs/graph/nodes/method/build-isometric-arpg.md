@@ -6,6 +6,7 @@ Inspect entry, loop, content model, controls, saves and tests; record a baseline
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-isometric-arpg/SKILL.md
 - Also called: game loop, isometric rpg, vertical slice
+- 'vertical slice' also names, in rank order: `method:advance-a-game-through-owner-checkpoints-style-greybox-slice-feedback`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-isometric-arpg provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/game-development/build-isometric-arpg/SKILL.md names 'three'

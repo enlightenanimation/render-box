@@ -8,11 +8,12 @@ MuJoCo multibody physics engine with MJCF models, headless and fast.
 - Pinned at: 241af7b8080906ff837d2e710216ec79b7dcd407
 - Licence: Apache-2.0
 - Also called: mujoco
+- 'mujoco' also names, in rank order: `tool:mujoco`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [mjcf](../format/mjcf.md) (`format:mjcf`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [mjcf](../format/mjcf.md) (`format:mjcf`): repo:google-deepmind/mujoco summary names 'mjcf'
 
 ## Linked from
 

@@ -4,7 +4,9 @@ Method · `method:freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-pre
 
 Record the system blocks a session actually sent and resend them on cold resume, so a new agent version does not change every old session's cache prefix; keep per-process facts out of those blocks.
 
+- Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/docs/design/v2/loop/prompt-snapshot.md
 - Also called: cold resume cache, prompt cache prefix, prompt snapshot, stable system prompt contract, system prompt snapshot
+- 'prompt snapshot' also names, in rank order: `verifier:system-prompt-byte-budget-snapshot`
 
 ## When to use
 
@@ -40,5 +42,5 @@ https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/a
 
 ## Links
 
-- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`)
-- uses [Order system prompt layers from stable to volatile for prompt caching](order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching.md) (`method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`)
+- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`): method:freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-prefix-on-resume provenance names 'zai org zcode'
+- uses [Order system prompt layers from stable to volatile for prompt caching](order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching.md) (`method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`): method:freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-prefix-on-resume trigger names 'prompt caching'

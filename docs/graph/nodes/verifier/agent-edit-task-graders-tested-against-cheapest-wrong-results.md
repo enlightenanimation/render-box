@@ -9,5 +9,4 @@ Versioned task suite for an editing agent (cut, grade, effect, transition, panel
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): verifier:agent-edit-task-graders-tested-against-cheapest-wrong-results locator names 'iterative computer powermove'

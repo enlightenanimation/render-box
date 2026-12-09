@@ -4,6 +4,7 @@ Verifier · `verifier:clip-score`
 
 Cosine similarity between CLIP embeddings of an image and its prompt; a cheap automatic check of text-image agreement.
 
+- Source: https://github.com/pku-yuangroup/open-sora-plan/blob/0491d5789c81105451710bbb2eae6ea63c4fe63c/opensora/models/causalvideovae/eval/script/cal_clip_score.sh
 - Also called: clipscore, image text similarity
 
 ## Linked from

@@ -4,6 +4,7 @@ Method · `method:build-a-product-short-as-fixes-to-a-crude-first-try`
 
 Structure a vertical product video as an object built on a desk from a crude first attempt, where each part or feature appears as the fix to a visible problem.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: build-up short, crude prototype to product, stapler short format
 
 ## When to use
@@ -40,11 +41,6 @@ post:2128882545064624130 (prompt adapted from a 1.4M-view stapler Short; three.j
 
 ## Links
 
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
-- uses [faster-whisper](../repo/systran--faster-whisper.md) (`repo:systran/faster-whisper`)
-- uses [Kokoro](../tool/kokoro.md) (`tool:kokoro`)
-- uses [three](../tool/three.md) (`tool:three`)
-
-## Linked from
-
-- [Make a short film from an open brief by looking after every step](make-a-short-film-by-looking-at-each-step.md) (`method:make-a-short-film-by-looking-at-each-step`) alternative to this
+- uses [faster-whisper](../repo/systran--faster-whisper.md) (`repo:systran/faster-whisper`): method:build-a-product-short-as-fixes-to-a-crude-first-try provenance names 'faster whisper'
+- uses [Kokoro](../tool/kokoro.md) (`tool:kokoro`): method:build-a-product-short-as-fixes-to-a-crude-first-try provenance names 'kokoro'
+- uses [three](../tool/three.md) (`tool:three`): method:build-a-product-short-as-fixes-to-a-crude-first-try inputs names 'three'

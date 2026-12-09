@@ -11,4 +11,4 @@ Image-to-3D with Gaussian splatting coarse stage and progressive multi-view repa
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

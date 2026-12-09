@@ -6,6 +6,7 @@ Make UI and unit tests fast and stable by injecting clocks, waiting on observabl
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/.opencode/skills/unit-tests/SKILL.md
 - Also called: e2e flake, fake timers, flaky test, wait for frame
+- 'flaky test' also names, in rank order: `method:classify-a-ci-failure-as-transient-or-real-before-rerunning`
 
 ## When to use
 
@@ -41,6 +42,5 @@ anomalyco/opencode .opencode/skills/{unit-tests,tui-tests,app-e2e-tests,componen
 
 ## Links
 
-- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [Gate each new test on a credible regression](gate-each-new-test-on-a-credible-regression.md) (`method:gate-each-new-test-on-a-credible-regression`)
+- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`): method:control-test-time-instead-of-sleeping provenance names 'anomalyco opencode'
+- uses [Gate each new test on a credible regression](gate-each-new-test-on-a-credible-regression.md) (`method:gate-each-new-test-on-a-credible-regression`): read in anomalyco/opencode at a93e3ba50506: packages/app/AGENTS.md names 'regression test'

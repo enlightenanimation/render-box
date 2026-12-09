@@ -4,6 +4,7 @@ Method · `method:turn-a-lidar-scan-into-a-measured-ifc-twin`
 
 Ingest point clouds to COPC, fit floor, wall and ceiling planes, vectorize a floor-height slice into walls, doors and rooms, extrude, and export USD, glTF and IFC walls and spaces.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/204-twin-05-reality-capture-to-twin.md
 - Also called: point cloud to IFC, reality capture twin, scan to BIM
 
 ## When to use
@@ -40,6 +41,6 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/204-twin-05-reality-capture-to-
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [IfcOpenShell](../repo/ifcopenshell--ifcopenshell.md) (`repo:ifcopenshell/ifcopenshell`)
-- requires [Potree](../repo/potree--potree.md) (`repo:potree/potree`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:turn-a-lidar-scan-into-a-measured-ifc-twin provenance names 'nirholas three ws'
+- requires [IfcOpenShell](../repo/ifcopenshell--ifcopenshell.md) (`repo:ifcopenshell/ifcopenshell`): method:turn-a-lidar-scan-into-a-measured-ifc-twin method names 'ifc'
+- uses [Potree](../repo/potree--potree.md) (`repo:potree/potree`): read in nirholas/three.ws at 3c76d2481b49: prompts/awaiting-owner/204-twin-05-reality-capture-to-twin.md names 'potree'

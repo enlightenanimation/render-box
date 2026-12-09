@@ -4,7 +4,9 @@ Method · `method:consolidate-agent-memory-with-line-numbered-evidence-cited-edi
 
 Raw activity events become per-surface Markdown memory and then a cross-surface summary through JSON edit ops (replace, delete, insert) on a numbered view; every added line cites source refs, an audit pass re-checks lines against full sources, dedup may only merge or delete.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/services/memory/consolidator/__init__.py
 - Also called: agent long-term memory, evidence cited memory, memory audit, memory consolidation, memory dedup
+- 'memory consolidation' also names, in rank order: `method:extract-and-consolidate-durable-agent-memories`
 
 ## When to use
 
@@ -40,6 +42,4 @@ HKUDS/DeepTutor@2f3eada2 deeptutor/services/memory/consolidator/prompts/en/*.yam
 
 ## Links
 
-- alternative to [Keep agent session memory on disk for resumption](keep-agent-session-memory-on-disk-for-resumption.md) (`method:keep-agent-session-memory-on-disk-for-resumption`): curates durable user facts with cited edits rather than a per-session resume log
-- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`)
-- uses [Check a proposed memory against quoted source statements](../verifier/check-a-proposed-memory-against-quoted-source-statements.md) (`verifier:check-a-proposed-memory-against-quoted-source-statements`)
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): method:consolidate-agent-memory-with-line-numbered-evidence-cited-edits provenance names 'hkuds deeptutor'

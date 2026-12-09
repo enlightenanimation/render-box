@@ -4,8 +4,11 @@ Method · `method:make-an-expression-sprite-set-from-one-character-image`
 
 Generate a fixed list of emotion sprites (28 classifier labels) for one character by driving a Stable Diffusion WebUI through an app that checks capabilities first, runs the job asynchronously and lets single expressions be regenerated.
 
-- Source: https://github.com/deepratna-awale/emotica/blob/HEAD/skills/emotica/SKILL.md
+- Source: https://github.com/deepratna-awale/emotica/blob/1fd633c500eaa5aafa78fbc0b3c7c9f4fd4546f5/skills/emotica/SKILL.md
 - Also called: character emotions set, expression sprites, sillytavern expressions, visual novel sprites
+- 'expression sprites' also names, in rank order: `repo:deepratna-awale/emotica`
+- 'sillytavern expressions' also names, in rank order: `repo:deepratna-awale/emotica`
+- 'visual novel sprites' also names, in rank order: `method:build-a-visual-novel-character-set-in-staged-comfyui-workflows`
 
 ## When to use
 
@@ -41,5 +44,5 @@ deepratna-awale/emotica skills/emotica/SKILL.md; docs/prompt-styles.md
 
 ## Links
 
-- part of [Emotica](../repo/deepratna-awale--emotica.md) (`repo:deepratna-awale/emotica`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [Emotica](../repo/deepratna-awale--emotica.md) (`repo:deepratna-awale/emotica`): method:make-an-expression-sprite-set-from-one-character-image provenance names 'deepratna awale emotica'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): read in deepratna-awale/emotica at 1fd633c500ea: AGENTS.md names 'comfyui nodes'

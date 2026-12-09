@@ -4,6 +4,8 @@ Method · `method:keep-font-feature-source-editable-through-a-shaped-title-proof
 
 A bitmap title can hide which font lookup or script feature produced its displayed alternate forms.
 
+- Source: docs/methods-typography-layout.md#keep-font-feature-source-editable-through-a-shaped-title-proof
+
 ## Decide
 
 Keep editable feature definitions alongside the compiled font. Prove intended behavior with a fixed witness string and known script and language settings.

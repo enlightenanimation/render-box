@@ -11,8 +11,7 @@ Offline app for voice cloning, voice design, video dubbing, transcription and au
 
 ## Links
 
-- alternative to [audio.voice_convert](../op/audio.voice_convert.md) (`op:audio.voice_convert`): bundles cloning, dubbing and design in one app
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

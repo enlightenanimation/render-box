@@ -11,5 +11,4 @@ Markdown to pages styled like the D&D Player's Handbook, with a standalone style
 
 ## Links
 
-- alternative to [web.pdf](../op/web.pdf.md) (`op:web.pdf`): CSS print styling of Markdown pages
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,8 +4,9 @@ Method · `method:three-beat-ui-wireframe-reveal-clip`
 
 An 8 s clip: the wireframe draws itself at a tipped camera (0-3 s), key pieces rise as glass and land (3-5 s), the finished UI holds alive (5-8 s); built from a Figma frame or a still.
 
-- Source: https://github.com/willdphan/willphan-skills (skills/ui-wireframe-reveal/SKILL.md)
+- Source: https://github.com/willdphan/willphan-skills/blob/fa7c57130a0fab13a7a0fef780f4aad4645d33df/skills/ui-wireframe-reveal/SKILL.md
 - Also called: figma to video, ui reveal clip, wireframe reveal
+- 'wireframe reveal' also names, in rank order: `method:build-wireframe-scan-reveal`
 
 ## When to use
 
@@ -41,7 +42,7 @@ https://github.com/willdphan/willphan-skills (skills/ui-wireframe-reveal/SKILL.m
 
 ## Links
 
-- part of [willphan-skills](../repo/willdphan--willphan-skills.md) (`repo:willdphan/willphan-skills`)
+- part of [willphan-skills](../repo/willdphan--willphan-skills.md) (`repo:willdphan/willphan-skills`): method:three-beat-ui-wireframe-reveal-clip provenance names 'willdphan willphan skills'
 
 ## Linked from
 

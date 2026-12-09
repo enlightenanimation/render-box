@@ -4,6 +4,8 @@ Method · `method:palette-lock-generated-gif-frames-into-a-sprite-sheet`
 
 Turn an image model's animated GIF into a game sprite by removing the keyed background, snapping frames to a shared pixel grid and palette, and anchoring the effect to the ground.
 
+- Source: https://github.com/kasperzackgames/chatgpt-pixel-effects/blob/fafc131a74cfe1bdf5e37a1d6332006234424963/README.md
+
 ## When to use
 
 Using generated animations as pixel-art game effects.
@@ -38,4 +40,4 @@ repo:kasperzackgames/chatgpt-pixel-effects; post:2126692339271819748
 
 ## Links
 
-- uses [chatgpt-pixel-effects](../repo/kasperzackgames--chatgpt-pixel-effects.md) (`repo:kasperzackgames/chatgpt-pixel-effects`)
+- uses [chatgpt-pixel-effects](../repo/kasperzackgames--chatgpt-pixel-effects.md) (`repo:kasperzackgames/chatgpt-pixel-effects`): method:palette-lock-generated-gif-frames-into-a-sprite-sheet provenance names 'kasperzackgames chatgpt pixel effects'

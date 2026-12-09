@@ -11,8 +11,7 @@ Agent sound-effects skill: picks from 2,882 sounds, places them binaurally by di
 
 ## Links
 
-- alternative to [sound.spatial](../op/sound.spatial.md) (`op:sound.spatial`): skill-level binaural placement from a fixed library versus the op's spatial render
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

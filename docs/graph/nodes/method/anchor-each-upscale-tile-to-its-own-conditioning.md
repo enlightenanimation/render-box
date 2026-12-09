@@ -6,6 +6,7 @@ Tiled video refinement where every tile is conditioned on its own crop of the pl
 
 - Source: https://github.com/hashu786/ComfyUI-Tessera/blob/1e35ce7726e79298384f494d32e4ae3902bc0fab/docs/LAWS.md
 - Also called: tile seams, tiled upscaling, video upscale 4k
+- 'tile seams' also names, in rank order: `method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams`
 
 ## When to use
 
@@ -41,9 +42,5 @@ https://github.com/hashu786/ComfyUI-Tessera/blob/1e35ce7726e79298384f494d32e4ae3
 
 ## Links
 
-- part of [ComfyUI-Tessera](../repo/hashu786--comfyui-tessera.md) (`repo:hashu786/comfyui-tessera`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
-
-## Linked from
-
-- [Render a large poster as exact tiles under one camera](render-a-large-poster-as-exact-tiles-under-one-camera.md) (`method:render-a-large-poster-as-exact-tiles-under-one-camera`) alternative to this
+- part of [ComfyUI-Tessera](../repo/hashu786--comfyui-tessera.md) (`repo:hashu786/comfyui-tessera`): method:anchor-each-upscale-tile-to-its-own-conditioning provenance names 'hashu786 comfyui tessera'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:anchor-each-upscale-tile-to-its-own-conditioning provenance names 'comfyui'

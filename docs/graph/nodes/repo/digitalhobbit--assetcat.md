@@ -8,10 +8,11 @@ Local web UI and CLI to search game asset libraries by description and style and
 - Pinned at: e778f0724f2a73a4ebb4ec90a71c7066826e525e
 - Licence: MIT
 - Also called: asset catalog
+- 'asset catalog' also names, in rank order: `method:build-vesperfall-review-assets`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

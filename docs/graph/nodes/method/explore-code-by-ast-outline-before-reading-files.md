@@ -41,4 +41,4 @@ https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e558356
 
 ## Links
 
-- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`)
+- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`): method:explore-code-by-ast-outline-before-reading-files provenance names 'thedotmack claude mem'

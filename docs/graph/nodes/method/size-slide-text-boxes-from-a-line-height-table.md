@@ -4,8 +4,9 @@ Method · `method:size-slide-text-boxes-from-a-line-height-table`
 
 Edit generated slides by numbers: a fixed 1000x562.5 canvas with 50px margins, text box heights looked up from a font-size by line-count table, a type scale per role, and explicit left/top per element computed from neighbours.
 
-- Source: https://github.com/thu-maic/openmaic
+- Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/skills/agent-runtime/slide-craft/SKILL.md
 - Also called: slide dsl, slide layout, text overflow, type scale
+- 'type scale' also names, in rank order: `method:set-a-restrained-type-system-with-measure-wrapping-and-opentype-checks`
 
 ## When to use
 
@@ -41,5 +42,4 @@ thu-maic/openmaic skills/agent-runtime/slide-craft/SKILL.md, slide-dsl/SKILL.md,
 
 ## Links
 
-- alternative to [Hand-write SVG slides, then convert to native PPTX](hand-write-svg-slides-then-convert-to-native-pptx.md) (`method:hand-write-svg-slides-then-convert-to-native-pptx`): OpenMAIC edits a JSON slide DSL by table-driven geometry instead of SVG
-- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`)
+- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`): method:size-slide-text-boxes-from-a-line-height-table provenance names 'thu maic openmaic'

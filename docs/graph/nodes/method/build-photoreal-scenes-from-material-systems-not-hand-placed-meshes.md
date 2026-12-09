@@ -4,6 +4,7 @@ Method · `method:build-photoreal-scenes-from-material-systems-not-hand-placed-m
 
 Scene authoring workflow: references with written notes, real-scale blockout and fixed hero cameras, a weathering material system, many small coloured lights, atmosphere, eye-level clutter, then a ranked-difference review loop.
 
+- Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/review-and-performance.md
 - Also called: photoreal street, scene authoring, three.js path tracing
 
 ## When to use
@@ -40,6 +41,5 @@ github.com/meshy-dev/threert .claude/skills/threert-scene-authoring
 
 ## Links
 
-- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`)
-- uses [Fix the largest mismatch with the reference before adding scope](fix-the-largest-reference-mismatch-first.md) (`method:fix-the-largest-reference-mismatch-first`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`): method:build-photoreal-scenes-from-material-systems-not-hand-placed-meshes provenance names 'meshy dev threert'
+- uses [three](../tool/three.md) (`tool:three`): method:build-photoreal-scenes-from-material-systems-not-hand-placed-meshes method names 'three'

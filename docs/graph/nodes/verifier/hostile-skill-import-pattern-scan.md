@@ -9,4 +9,4 @@ A deliberately malicious skill fixture that an importer must refuse: instruction
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): verifier:hostile-skill-import-pattern-scan locator names 'nirholas three ws'

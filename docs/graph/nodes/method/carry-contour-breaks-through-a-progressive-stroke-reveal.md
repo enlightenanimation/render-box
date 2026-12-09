@@ -4,6 +4,8 @@ Method · `method:carry-contour-breaks-through-a-progressive-stroke-reveal`
 
 A multi-contour mark contains pen-lift discontinuities that can be lost when revealing by one running distance.
 
+- Source: docs/methods-typography-layout.md#carry-contour-breaks-through-a-progressive-stroke-reveal
+
 ## Decide
 
 Build a cumulative visible length from per-contour lengths and keep the move between contours undrawn.

@@ -11,5 +11,5 @@ Agent skill converting 3D animations into animated SVG: resolution-free, any fra
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [SVG](../format/svg.md) (`format:svg`): repo:alezander9/3d-to-svg summary names 'svg'

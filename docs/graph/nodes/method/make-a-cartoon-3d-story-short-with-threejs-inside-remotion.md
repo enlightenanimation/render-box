@@ -4,6 +4,7 @@ Method · `method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion`
 
 Vertical 55-70 s story short: flat ink-outlined 2D character cards in a painted 3D world rendered by three.js in a Remotion composition, gliding cameras, narration, synthesised effects and music; style learned from privately studied references without copying them.
 
+- Source: https://github.com/fahniazz/claude-shorts-skills/blob/a40095fcc78212956e11fb8a742fe028e1f6f7ac/skills/cartoon-3d-short/SKILL.md
 - Also called: bean head cartoon, cartoon 3d short, remotion threejs story
 
 ## When to use
@@ -40,6 +41,6 @@ https://github.com/mromidev/claude-animated-shorts/blob/e3b817b6afc6cd413466d43f
 
 ## Links
 
-- part of [claude-animated-shorts](../repo/mromidev--claude-animated-shorts.md) (`repo:mromidev/claude-animated-shorts`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [claude-animated-shorts](../repo/mromidev--claude-animated-shorts.md) (`repo:mromidev/claude-animated-shorts`): method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion provenance names 'mromidev claude animated shorts'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion summary names 'remotion'
+- uses [three](../tool/three.md) (`tool:three`): method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion summary names 'three'

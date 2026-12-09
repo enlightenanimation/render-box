@@ -10,4 +10,5 @@ Free CC0 detailed fish models, textures and swimming-motion code for three.js, w
 
 ## Links
 
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0
+- uses [three](../tool/three.md) (`tool:three`): project:fish-kit summary names 'three'

@@ -4,8 +4,10 @@ Method · `method:pick-an-animation-style-from-an-indexed-prompt-library`
 
 Search a small index of style prompts by tag, load only the chosen prompt and its reference still, fill its placeholders, and build the animation as a seeded function of time, then check first, middle and last frames.
 
-- Source: https://github.com/xiaoyecodes/code-animation-prompts/blob/main/skills/code-animation-prompts/SKILL.md
+- Source: https://github.com/xiaoyecodes/code-animation-prompts/blob/2e6396abb45c2d183e91bc5a6583597411860217/skills/code-animation-prompts/SKILL.md
 - Also called: code animation prompts, motion style picker, style library
+- 'code animation prompts' also names, in rank order: `repo:xiaoyecodes/code-animation-prompts`
+- 'style library' also names, in rank order: `method:extract-a-reusable-style-config-from-reference-media`
 
 ## When to use
 
@@ -41,8 +43,7 @@ https://github.com/xiaoyecodes/code-animation-prompts/blob/main/skills/code-anim
 
 ## Links
 
-- alternative to [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`): adds a 341-style prompt library and selection rules on top of the same time-function capture
-- part of [code-animation-prompts](../repo/xiaoyecodes--code-animation-prompts.md) (`repo:xiaoyecodes/code-animation-prompts`)
+- part of [code-animation-prompts](../repo/xiaoyecodes--code-animation-prompts.md) (`repo:xiaoyecodes/code-animation-prompts`): method:pick-an-animation-style-from-an-indexed-prompt-library provenance names 'xiaoyecodes code animation prompts'
 
 ## Linked from
 

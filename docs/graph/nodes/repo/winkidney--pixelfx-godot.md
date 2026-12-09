@@ -10,7 +10,7 @@ Source repository · `repo:winkidney/pixelfx-godot`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

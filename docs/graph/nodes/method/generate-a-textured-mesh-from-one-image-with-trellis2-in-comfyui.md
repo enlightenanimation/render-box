@@ -4,7 +4,9 @@ Method · `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfy
 
 Single-image to GLB pipeline: remove the background, take conditioning on black, generate shape at a chosen resolution preset (512, 1024, 1024 cascade, 1536 cascade), clean the mesh to a face budget, texture it, rasterise PBR maps and export GLB.
 
+- Source: https://github.com/pozzettiandrea/comfyui-trellis2/blob/3e696f2cf174dba141c9efce0205e9a2d87e908a/workflows/geometry_texture.json
 - Also called: image to 3d, trellis2 comfyui
+- 'image to 3d' also names, in rank order: `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`, `model:microsoft/trellis`, `method:game-dev-character-model`, `model:hunyuan-3d-3-6`
 
 ## When to use
 
@@ -40,12 +42,11 @@ PozzettiAndrea/ComfyUI-TRELLIS2 workflows/geometry_*.json, geometry_texture.json
 
 ## Links
 
-- part of [ComfyUI-TRELLIS2](../repo/pozzettiandrea--comfyui-trellis2.md) (`repo:pozzettiandrea/comfyui-trellis2`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [ComfyUI-TRELLIS2](../repo/pozzettiandrea--comfyui-trellis2.md) (`repo:pozzettiandrea/comfyui-trellis2`): method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui provenance names 'pozzettiandrea comfyui trellis2'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui summary names 'glb'
+- uses [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`): method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui inputs names 'trellis 2'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui provenance names 'comfyui'
 
 ## Linked from
 
-- [LoRA fine-tune TRELLIS.2 geometry on your own meshes](lora-finetune-trellis2-geometry-on-your-own-meshes.md) (`method:lora-finetune-trellis2-geometry-on-your-own-meshes`) alternative to this
 - [Mesh audit node for generated GLB](../verifier/mesh-audit-node.md) (`verifier:mesh-audit-node`) verifies this

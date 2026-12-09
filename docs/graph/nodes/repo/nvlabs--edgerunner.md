@@ -11,4 +11,4 @@ EdgeRunner: auto-regressive mesh generation up to 4K faces from images and point
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

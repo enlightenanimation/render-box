@@ -4,8 +4,10 @@ Method · `method:serve-an-interactive-ui-view-from-an-mcp-tool`
 
 Register a UI resource alongside an MCP tool so hosts render an interactive view of the tool's result; existing web apps can be wrapped as hybrid views.
 
-- Source: repo:tldraw/tldraw
+- Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/pnpm-lock.yaml
 - Also called: MCP Apps, MCP UI, tool view
+- 'mcp apps' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `project:claude-mcp-apps`, `repo:alpic-ai/skybridge`
+- 'mcp ui' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`
 
 ## When to use
 
@@ -41,8 +43,4 @@ repo:tldraw/tldraw apps/mcp-app/.claude/skills/create-mcp-app/SKILL.md
 
 ## Links
 
-- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`)
-
-## Linked from
-
-- [Build an MCP app spec first and verify by rendering the view](build-an-mcp-app-spec-first-and-verify-by-rendering-the-view.md) (`method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view`) alternative to this
+- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`): method:serve-an-interactive-ui-view-from-an-mcp-tool provenance names 'tldraw tldraw'

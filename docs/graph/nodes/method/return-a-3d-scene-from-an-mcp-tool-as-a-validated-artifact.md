@@ -41,5 +41,5 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:return-a-3d-scene-from-an-mcp-tool-as-a-validated-artifact provenance names 'nirholas three ws'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:return-a-3d-scene-from-an-mcp-tool-as-a-validated-artifact summary names 'glb'

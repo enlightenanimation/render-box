@@ -6,6 +6,8 @@ Search the catalogue first; otherwise write the effect as code drawing colour an
 
 - Source: https://github.com/winkidney/pixelfx-godot/blob/88eeaaf3033987843265eb81f6061510c0dd664d/skills/pixelfx/SKILL.md
 - Also called: pixel vfx, pixelfx, sprite effect loop
+- 'pixel vfx' also names, in rank order: `method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets`, `repo:hoanglong256/spritefx`
+- 'pixelfx' also names, in rank order: `repo:patch-gg/pixelfx`
 
 ## When to use
 
@@ -42,9 +44,9 @@ https://github.com/winkidney/pixelfx-godot@88eeaaf30339 skills/pixelfx/SKILL.md;
 ## Links
 
 - alternative to [Grade agent-built effects from filmstrips with a second agent](grade-agent-built-vfx-from-filmstrips.md) (`method:grade-agent-built-vfx-from-filmstrips`): both judge agent-made effects from rendered frame strips
-- part of [pixelfx](../repo/patch-gg--pixelfx.md) (`repo:patch-gg/pixelfx`)
-- part of [pixelfx-godot](../repo/winkidney--pixelfx-godot.md) (`repo:winkidney/pixelfx-godot`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [pixelfx](../repo/patch-gg--pixelfx.md) (`repo:patch-gg/pixelfx`): method:draft-render-look-refine-a-code-drawn-pixel-effect provenance names 'patch gg pixelfx'
+- part of [pixelfx-godot](../repo/winkidney--pixelfx-godot.md) (`repo:winkidney/pixelfx-godot`): method:draft-render-look-refine-a-code-drawn-pixel-effect provenance names 'winkidney pixelfx godot'
+- uses [PNG](../format/png.md) (`format:png`): read in patch-gg/pixelfx at 5294518ce7c7: docs/AUTHORING.md names 'png'
 
 ## Linked from
 

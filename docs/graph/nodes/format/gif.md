@@ -4,6 +4,7 @@ Format · `format:gif`
 
 Palette-indexed animated image format with per-frame delays and a loop flag; common for sprite previews and short loops.
 
+- Source: https://www.w3.org/Graphics/GIF/spec-gif89a.txt
 - Also called: animated gif
 
 ## Linked from

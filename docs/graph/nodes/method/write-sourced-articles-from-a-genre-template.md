@@ -41,4 +41,4 @@ https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced
 
 ## Links
 
-- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`)
+- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`): method:write-sourced-articles-from-a-genre-template provenance names 'krillinai opencreator'

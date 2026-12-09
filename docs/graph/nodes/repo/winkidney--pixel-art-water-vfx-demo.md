@@ -11,8 +11,8 @@ Godot 4 pixel-art water with seabed depth, refraction, caustics and shoreline fo
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:winkidney/pixel-art-water-vfx-demo summary names 'godot'
 
 ## Linked from
 

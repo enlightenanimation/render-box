@@ -4,6 +4,8 @@ Method · `method:preserve-extinction-when-subdividing-a-deep-fog-sample`
 
 Opacity is cumulative along a ray. Subdividing a homogeneous volume requires proportional optical depth.
 
+- Source: docs/methods-compositing-vfx.md#preserve-extinction-when-subdividing-a-deep-fog-sample
+
 ## Decide
 
 Allocate transmittance by fractional path length. Carry premultiplied color under the same homogeneous-density assumption and partition when that assumption fails.

@@ -4,6 +4,7 @@ Method · `method:lock-palette-and-add-water-depth-before-judging-a-code-built-3
 
 Raise a code-only Three.js game from default AI look with four ordered art passes, proven by a synced split-screen comparison.
 
+- Source: https://x.com/i/article/2128081180201197569
 - Also called: Beer-Lambert water, code game art pass, palette lock
 
 ## When to use
@@ -40,5 +41,5 @@ post:2129163298641772862; https://x.com/i/article/2128081180201197569
 
 ## Links
 
-- part of [Four art rules for AI code games](../project/four-art-rules-for-ai-code-games.md) (`project:four-art-rules-for-ai-code-games`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [Four art rules for AI code games](../project/four-art-rules-for-ai-code-games.md) (`project:four-art-rules-for-ai-code-games`): project:four-art-rules-for-ai-code-games summary names 'beer lambert water'
+- uses [three](../tool/three.md) (`tool:three`): method:lock-palette-and-add-water-depth-before-judging-a-code-built-3d-game summary names 'three'

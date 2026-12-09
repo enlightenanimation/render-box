@@ -4,7 +4,7 @@ Method · `method:state-an-exact-numeric-colormap-for-dense-video-targets`
 
 When a video target encodes a measured field (depth, displacement, attention), give the exact colour nodes and units in the prompt so every pixel decodes back to a number.
 
-- Source: https://github.com/hokindeng/omni-reason
+- Source: https://github.com/hokindeng/omni-reason/blob/1bd15db51f69e215bd903d4873ffe41cc9b9bf03/pipelines/tasks/tv2v/Task_574/prompt.txt
 - Also called: TURBO LUT, dense prediction video, depth colormap, heatmap target
 
 ## When to use
@@ -41,5 +41,4 @@ hokindeng/omni-reason prompts Task_415 (depth TURBO LUT), Task_574 (3D displacem
 
 ## Links
 
-- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`): method:state-an-exact-numeric-colormap-for-dense-video-targets provenance names 'hokindeng omni reason'

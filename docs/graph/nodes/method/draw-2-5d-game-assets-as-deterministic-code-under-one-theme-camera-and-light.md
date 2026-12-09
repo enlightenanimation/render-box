@@ -4,7 +4,9 @@ Method · `method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-ca
 
 Write props, scenery, effects, icons and HUD pieces as TypeScript drawings that share one theme (palette, camera, light, materials) and export them as PNG sheets with atlas JSON, with source, sheet and export mirrored path for path.
 
+- Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/AGENTS.md
 - Also called: 2.5d assets as code, atlas json export, code-drawn game art, sprite sheet from code
+- '2 5d assets as code' also names, in rank order: `repo:leduardo99/diorama`
 
 ## When to use
 
@@ -40,9 +42,9 @@ leduardo99/diorama .agents/skills/{diorama,diorama-volume}/SKILL.md, AGENTS.md, 
 
 ## Links
 
-- part of [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`)
-- uses [JSON](../format/json.md) (`format:json`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`): method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light provenance names 'leduardo99 diorama'
+- uses [JSON](../format/json.md) (`format:json`): method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light summary names 'json'
+- uses [PNG](../format/png.md) (`format:png`): method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light summary names 'png'
 
 ## Linked from
 

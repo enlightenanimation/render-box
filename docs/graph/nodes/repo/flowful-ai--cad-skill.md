@@ -12,8 +12,8 @@ Agent skill for printable parametric parts in CadQuery: enclosures from board si
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): CadQuery skill versus build123d op on the same OCCT kernel
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [CadQuery](../tool/cadquery.md) (`tool:cadquery`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [CadQuery](../tool/cadquery.md) (`tool:cadquery`): repo:flowful-ai/cad-skill summary names 'cadquery'
 
 ## Linked from
 

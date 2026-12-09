@@ -11,6 +11,5 @@ Blender add-on giving particles bonds, collisions and soft-body behaviour.
 
 ## Links
 
-- alternative to [particles.batch](../op/particles.batch.md) (`op:particles.batch`): bonded particle sims in Blender
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:u3dreal/molecular-plus summary names 'blender'

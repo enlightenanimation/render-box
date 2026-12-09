@@ -4,8 +4,9 @@ Method · `method:write-gaussian-splats-from-sdfs-and-pixelate`
 
 Generate every splat from signed distance shapes with light baked into its colour, render at a small internal size, pixelate with palette and dither, and upscale by an even integer factor (8x best) before h264 so pixel blocks stay clean.
 
-- Source: https://github.com/codepawl/viz3d
+- Source: https://github.com/codepawl/viz3d/blob/d53c16336f8f4704658d7d3591e32e10f326caf6/README.md
 - Also called: code-built splats, pixel art splats
+- 'pixel art splats' also names, in rank order: `method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats`, `repo:cobanov/pixelart-gaussiansplat`
 
 ## When to use
 
@@ -41,6 +42,6 @@ plugins/make-pixel-splats/skills/make-pixel-splats/SKILL.md
 
 ## Links
 
-- part of [viz3d](../repo/codepawl--viz3d.md) (`repo:codepawl/viz3d`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [viz3d](../repo/codepawl--viz3d.md) (`repo:codepawl/viz3d`): method:write-gaussian-splats-from-sdfs-and-pixelate locator names 'codepawl viz3d'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in codepawl/viz3d at d53c16336f8f: plugins/make-pixel-splats/skills/make-pixel-splats/SKILL.md names 'ffmpeg'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): method:write-gaussian-splats-from-sdfs-and-pixelate expected_artifact names 'mp4'

@@ -4,8 +4,9 @@ Method · `method:classify-the-film-form-before-directing-ai-video`
 
 An AI director skill first classifies the piece (drama, short series, animation, documentary, promo, title sequence, music video, game PV, UI motion, creator video, education), asking at most three questions when unclear, then routes to that form's rules, presets and prompt contract.
 
-- Source: https://github.com/tomatoparkdao/omniailab-ai-director
+- Source: https://github.com/tomatoparkdao/omniailab-ai-director/blob/5b75e76a9cf5ddb450be41153b1ebb09d90108b0/README_EN.md
 - Also called: AI director skill, film type first, video form routing
+- 'ai director skill' also names, in rank order: `repo:tomatoparkdao/omniailab-ai-director`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/tomatoparkdao/omniailab-ai-director SKILL.md ; references/pro
 
 ## Links
 
-- part of [OmniAiLab AI Director skill](../repo/tomatoparkdao--omniailab-ai-director.md) (`repo:tomatoparkdao/omniailab-ai-director`)
-- uses [Pick the script form from the need type](pick-the-script-form-from-the-need-type.md) (`method:pick-the-script-form-from-the-need-type`)
+- part of [OmniAiLab AI Director skill](../repo/tomatoparkdao--omniailab-ai-director.md) (`repo:tomatoparkdao/omniailab-ai-director`): method:classify-the-film-form-before-directing-ai-video summary names 'ai director skill'

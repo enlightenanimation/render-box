@@ -4,8 +4,9 @@ Method · `method:one-camera-over-one-board-word-timed-film`
 
 All photos, clippings, maps and numbers live on one large board drawn with Skia; a monotone spline camera with log zoom and handheld drift travels between them, and every hit lands on the narrator's word from a timing file.
 
-- Source: https://github.com/moh4696/cinematic-skill (skills/cinematic-film/SKILL.md, PROMPT.md)
+- Source: https://github.com/moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/SKILL.md
 - Also called: documentary from code, evidence board film, vox style explainer
+- 'documentary from code' also names, in rank order: `method:build-a-documentary-from-traced-facts-and-public-domain-pictures`
 
 ## When to use
 
@@ -41,11 +42,10 @@ https://github.com/moh4696/cinematic-skill (skills/cinematic-film/SKILL.md, PROM
 
 ## Links
 
-- part of [cinematic-skill](../repo/moh4696--cinematic-skill.md) (`repo:moh4696/cinematic-skill`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Skia](../tool/skia.md) (`tool:skia`)
+- part of [cinematic-skill](../repo/moh4696--cinematic-skill.md) (`repo:moh4696/cinematic-skill`): method:one-camera-over-one-board-word-timed-film provenance names 'moh4696 cinematic skill'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in moh4696/cinematic-skill at bf435561c620: PROMPT.md names 'ffmpeg'
+- uses [Skia](../tool/skia.md) (`tool:skia`): method:one-camera-over-one-board-word-timed-film summary names 'skia'
 
 ## Linked from
 
 - [Build a narrated documentary from traced facts and licence-checked public-domain pictures](build-a-documentary-from-traced-facts-and-public-domain-pictures.md) (`method:build-a-documentary-from-traced-facts-and-public-domain-pictures`) alternative to this
-- [Time animation actions to marked words in the narration](time-animation-actions-to-narration-word-marks.md) (`method:time-animation-actions-to-narration-word-marks`) alternative to this

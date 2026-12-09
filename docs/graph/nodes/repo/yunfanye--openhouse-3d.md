@@ -11,8 +11,8 @@ Listing photos to Blender house: camera recovery, walls, stairs, furniture, matc
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:yunfanye/openhouse-3d summary names 'blender'
 
 ## Linked from
 

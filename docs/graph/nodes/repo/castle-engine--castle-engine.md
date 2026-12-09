@@ -11,5 +11,5 @@ Open-source Pascal 2D/3D game engine with an editor, glTF and X3D loading, physi
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [glTF](../format/gltf.md) (`format:gltf`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [glTF](../format/gltf.md) (`format:gltf`): repo:castle-engine/castle-engine summary names 'gltf'

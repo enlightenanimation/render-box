@@ -41,6 +41,6 @@ alexhegit/h3-spark.c docs/BEST_PRACTICE.md at bbc9ec68
 
 ## Links
 
-- part of [h3-spark.c](../repo/alexhegit--h3-spark.c.md) (`repo:alexhegit/h3-spark.c`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [h3-spark.c](../repo/alexhegit--h3-spark.c.md) (`repo:alexhegit/h3-spark.c`): method:pick-video-model-speed-flags-by-psnr-against-the-same-seed-quality-path provenance names 'alexhegit h3 spark c'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): read in alexhegit/h3-spark.c at bbc9ec68850e: docs/BEST_PRACTICE.md names 'minimax h3'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:pick-video-model-speed-flags-by-psnr-against-the-same-seed-quality-path method names 'ffmpeg'

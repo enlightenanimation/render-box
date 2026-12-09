@@ -4,7 +4,7 @@ Method · `method:voice-clocked-paper-explainer-reel`
 
 Six to eight spoken lines, one scene each; a local TTS voices each line, Whisper aligns every word, and props, stamps and counters land on the words naming them; canvas pages captured headless and muxed.
 
-- Source: https://github.com/haiderfarooq3/paper-reel (SKILL.md)
+- Source: https://github.com/haiderfarooq3/paper-reel/blob/9c5bc57b5e10a0cf07d3935c91c2ac30971c69b2/SKILL.md
 - Also called: faceless reel, paper cutout explainer, voice clocked reel
 
 ## When to use
@@ -41,7 +41,6 @@ https://github.com/haiderfarooq3/paper-reel (SKILL.md)
 
 ## Links
 
-- part of [paper-reel](../repo/haiderfarooq3--paper-reel.md) (`repo:haiderfarooq3/paper-reel`)
-- requires [Kokoro](../tool/kokoro.md) (`tool:kokoro`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- requires [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)
+- part of [paper-reel](../repo/haiderfarooq3--paper-reel.md) (`repo:haiderfarooq3/paper-reel`): method:voice-clocked-paper-explainer-reel provenance names 'haiderfarooq3 paper reel'
+- requires [Playwright](../tool/playwright.md) (`tool:playwright`): method:voice-clocked-paper-explainer-reel inputs names 'playwright'
+- requires [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): method:voice-clocked-paper-explainer-reel inputs names 'whisper cpp'

@@ -11,4 +11,4 @@ Retro Python game engine with 16 colours, 4 sound channels and fixed image banks
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

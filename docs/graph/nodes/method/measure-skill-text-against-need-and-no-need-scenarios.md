@@ -4,7 +4,10 @@ Method · `method:measure-skill-text-against-need-and-no-need-scenarios`
 
 Tune a skill description by running it on staged scenarios where the action is needed and traps where it is not, with a saturation check, families of traps and sealed holdouts.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/cli/evals/dial-skill/README.md
 - Also called: offer trap, progress trap, skill description tuning, trigger eval
+- 'skill description tuning' also names, in rank order: `verifier:headless-skill-trigger-eval-with-held-out-prompt-sets`
+- 'trigger eval' also names, in rank order: `verifier:headless-skill-trigger-eval-with-held-out-prompt-sets`
 
 ## When to use
 
@@ -40,10 +43,8 @@ github.com/autonomous-ai/openharness cli/evals/dial-skill/README.md
 
 ## Links
 
-- alternative to [Optimize an agent system prompt against an eval set](optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`): adds a distractor crowd, trap families and once-read holdouts
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:measure-skill-text-against-need-and-no-need-scenarios provenance names 'autonomous ai openharness'
 
 ## Linked from
 
-- [Keep a skill's stated facts true with tests run after each upgrade](keep-a-skills-stated-facts-true-with-tests-run-after-each-upgrade.md) (`method:keep-a-skills-stated-facts-true-with-tests-run-after-each-upgrade`) alternative to this
 - [Skill-trigger eval with a distractor crowd and sealed holdouts](../verifier/skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts.md) (`verifier:skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts`) verifies this

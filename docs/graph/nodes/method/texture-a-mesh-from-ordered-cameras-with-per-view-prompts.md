@@ -4,8 +4,9 @@ Method · `method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts`
 
 In Blender, place several cameras around a mesh, give each a view-specific phrase appended to the shared prompt, generate in a set camera order through ComfyUI and project each result onto the mesh, archiving the exact submitted workflow.
 
-- Source: https://github.com/sakalond/stablegen
+- Source: https://github.com/sakalond/stablegen/blob/68f2d165fdcdead669d322a86e6dc39887381354/README.md
 - Also called: multi view texture projection blender, per camera prompt, stablegen
+- 'stablegen' also names, in rank order: `repo:sakalond/stablegen`
 
 ## When to use
 
@@ -41,7 +42,6 @@ sakalond/stablegen stablegen/cameras/prompts.py, util/prompt_archive.py
 
 ## Links
 
-- part of [StableGen](../repo/sakalond--stablegen.md) (`repo:sakalond/stablegen`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
-- uses [Export ComfyUI history as replayable API prompts](export-comfyui-history-as-replayable-api-prompts.md) (`method:export-comfyui-history-as-replayable-api-prompts`)
+- part of [StableGen](../repo/sakalond--stablegen.md) (`repo:sakalond/stablegen`): method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts provenance names 'sakalond stablegen'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts summary names 'blender'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts summary names 'comfyui'

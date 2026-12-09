@@ -4,7 +4,11 @@ Method · `method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams`
 
 Make terrain tilesets as 16-tile bitmask autotiles without external outlines, add weighted variants, and run a seam checker on the actual atlas that reports coordinates to inspect.
 
+- Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/skills/pixelai-tilesets/SKILL.md
 - Also called: autotile, bitmask tileset, tile seams, wang tiles
+- 'autotile' also names, in rank order: `method:chain-autotiling-terrain-tilesets-pair-by-pair`
+- 'tile seams' also names, in rank order: `method:anchor-each-upscale-tile-to-its-own-conditioning`
+- 'wang tiles' also names, in rank order: `method:chain-autotiling-terrain-tilesets-pair-by-pair`
 
 ## When to use
 
@@ -40,6 +44,5 @@ Tolgrim-arch/PixelAI-Tools skills/pixelai-tilesets/SKILL.md, samples/tiles-{vari
 
 ## Links
 
-- part of [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`): method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams provenance names 'tolgrim arch pixelai tools'
+- uses [PNG](../format/png.md) (`format:png`): read in tolgrim-arch/pixelai-tools at a7d04dde88a6: samples/tiles-variants/README.md names 'png'

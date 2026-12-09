@@ -11,4 +11,4 @@ Open bitmap-style pixel font for pan-Latin and CJK at 10 and 12px, monospaced an
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [OFL-1.1](../licence/ofl-1.1.md) (`licence:ofl-1.1`): licence field: OFL-1.1

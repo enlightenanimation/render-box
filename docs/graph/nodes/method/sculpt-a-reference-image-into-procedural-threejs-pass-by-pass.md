@@ -6,6 +6,8 @@ Rebuild the object in a photo as code-only Three.js: analyse the image, search a
 
 - Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.agents/skills/img2threejs/SKILL.md
 - Also called: image to three.js, img2threejs, procedural reconstruction from photo, sculpt spec
+- 'image to three js' also names, in rank order: `method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene`
+- 'img2threejs' also names, in rank order: `repo:img2threejs/img2threejs-showcase`, `method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`
 
 ## When to use
 
@@ -42,9 +44,9 @@ jangtrinh/design-os-3d-blender .agents/skills/img2threejs/SKILL.md (img2threejs 
 ## Links
 
 - alternative to [Reconstruct a reference image as a primitive-only three.js scene](reconstruct-a-reference-image-as-a-primitive-only-threejs-scene.md) (`method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene`): adds a pass-gated pipeline script, spec retrieval, detail inventory and a deterministic render evaluator
-- implements [img2threejs-showcase](../repo/img2threejs--img2threejs-showcase.md) (`repo:img2threejs/img2threejs-showcase`)
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- requires [three](../tool/three.md) (`tool:three`)
+- implements [img2threejs-showcase](../repo/img2threejs--img2threejs-showcase.md) (`repo:img2threejs/img2threejs-showcase`): method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass provenance names 'img2threejs'
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass provenance names 'jangtrinh design os 3d blender'
+- uses [three](../tool/three.md) (`tool:three`): method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass summary names 'three'
 
 ## Linked from
 

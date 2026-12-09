@@ -6,8 +6,9 @@ Model · `model:ccore/qwen3.5-4b-glb-3d-coder`
 
 - Source: https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder
 - Also called: 3d coder, glb coder, text to three.js
+- '3d coder' also names, in rank order: `model:ccore/qwen3.5-4b-3d-coder`
 
 ## Links
 
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [three](../tool/three.md) (`tool:three`)
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): model:ccore/qwen3.5-4b-glb-3d-coder summary names 'glb'
+- uses [three](../tool/three.md) (`tool:three`): model:ccore/qwen3.5-4b-glb-3d-coder summary names 'three'

@@ -4,7 +4,7 @@ Method · `method:author-babylon-node-graphs-through-editor-mcp-servers`
 
 Babylon.js ships MCP servers for its node material, geometry, particle, render-graph, GUI, flow-graph and smart-filter editors, so an agent builds those assets as validated JSON graphs with example files to start from.
 
-- Source: https://github.com/babylonjs/babylon.js/tree/master/packages/tools
+- Source: https://github.com/babylonjs/babylon.js/blob/f470116247f55e6e91545d0199da828f9a7a2c39/packages/tools/README.md
 - Also called: babylon gui mcp, flow graph mcp, nme mcp, node material editor mcp
 
 ## When to use
@@ -41,6 +41,6 @@ babylonjs/babylon.js packages/tools/*-mcp-server/examples and mcp-server-core
 
 ## Links
 
-- part of [Babylon.js](../repo/babylonjs--babylon.js.md) (`repo:babylonjs/babylon.js`)
-- requires [JSON](../format/json.md) (`format:json`)
-- requires [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`)
+- part of [Babylon.js](../repo/babylonjs--babylon.js.md) (`repo:babylonjs/babylon.js`): method:author-babylon-node-graphs-through-editor-mcp-servers summary names 'babylon js'
+- requires [JSON](../format/json.md) (`format:json`): method:author-babylon-node-graphs-through-editor-mcp-servers inputs names 'json'
+- uses [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`): method:author-babylon-node-graphs-through-editor-mcp-servers provenance names 'babylonjs'

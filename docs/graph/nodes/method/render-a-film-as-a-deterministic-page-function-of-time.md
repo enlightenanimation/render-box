@@ -4,6 +4,7 @@ Method · `method:render-a-film-as-a-deterministic-page-function-of-time`
 
 Each film is one HTML page exposing duration, a pure render(t), a ready flag, sound events and visible texts, so a headless browser can capture any frame and checks can read the same page.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/DIRECTOR.md
 - Also called: headless browser film, render(t) page contract, window.render
 
 ## When to use
@@ -40,16 +41,11 @@ github.com/lemomo-ai/lemo-opuscar @439b98af (AGENTS.md, DIRECTOR.md, TECHNIQUE.m
 
 ## Links
 
-- alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): same idea of a seekable HTML page captured frame by frame; this contract adds event and text exports for mixing and reading checks
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
-- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:render-a-film-as-a-deterministic-page-function-of-time provenance names 'lemomo ai lemo opuscar'
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in lemomo-ai/lemo-opuscar at 439b98af08b0: DIRECTOR.md names 'three', which op:web.capture runs (tool:three)
 
 ## Linked from
 
-- [Make an educational film in a named template, checked against golden stills](make-an-educational-film-in-a-named-template-checked-against-golden-stills.md) (`method:make-an-educational-film-in-a-named-template-checked-against-golden-stills`) alternative to this
-- [Write a film as an HTML timeline of clip tracks](write-a-film-as-an-html-timeline-of-clip-tracks.md) (`method:write-a-film-as-an-html-timeline-of-clip-tracks`) alternative to this
 - [Lemo-Opuscar film style library](../project/lemo-opuscar-style-library.md) (`project:lemo-opuscar-style-library`) uses this
 - [Camera path jerk and early-reveal check](../verifier/camera-path-jerk-and-early-reveal-check.md) (`verifier:camera-path-jerk-and-early-reveal-check`) verifies this
 - [On-screen text reading-time check](../verifier/on-screen-text-reading-time.md) (`verifier:on-screen-text-reading-time`) verifies this
-- [Same t, same picture engine suite](../verifier/same-t-same-picture-engine-suite.md) (`verifier:same-t-same-picture-engine-suite`) verifies this

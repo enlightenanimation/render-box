@@ -4,7 +4,9 @@ Method · `method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through`
 
 Route between places, bake real building footprints, land cover, landmarks and elevation along the road from OSM and terrain data, generate pixel-art scenery at a quoted cost level, and play it as a scroll-driven first-person web viewer with a screenshot self-check.
 
+- Source: https://github.com/jonwheatley/pixel-path/blob/74341a96bb81e95aa62137b435512c91d7355301/README.md
 - Also called: OSM to pixel art, pixel path, pixel road trip
+- 'pixel path' also names, in rank order: `repo:jonwheatley/pixel-path`
 
 ## When to use
 
@@ -40,7 +42,6 @@ jonwheatley/pixel-path SKILL.md
 
 ## Links
 
-- part of [pixel-path](../repo/jonwheatley--pixel-path.md) (`repo:jonwheatley/pixel-path`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [GeoJSON](../format/geojson.md) (`format:geojson`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [pixel-path](../repo/jonwheatley--pixel-path.md) (`repo:jonwheatley/pixel-path`): method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through provenance names 'jonwheatley pixel path'
+- uses [HTML](../format/html.md) (`format:html`): method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through method names 'html'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in jonwheatley/pixel-path at 74341a96bb81: README.md names 'playwright'

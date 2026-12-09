@@ -8,10 +8,11 @@ Code for scalable long-chain visual reasoning data and a reasoning-plus-summary 
 - Pinned at: b3632019df6cb43d25e4223f0824547053c58dd1
 - Licence: unknown
 - Also called: visual reasoning
+- 'insight v' also names, in rank order: `paper:arxiv:2411.14432`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

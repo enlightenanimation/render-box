@@ -4,7 +4,9 @@ Method · `method:resolve-the-visual-direction-from-system-brand-then-brief`
 
 Commit to one visual direction at plan time without asking the user: an active design system wins, then a supplied brand source, else infer from the brief using a library of distinct directions with full palette and type specs.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/apps/daemon/src/prompts/directions.ts
 - Also called: art direction, design direction, style picker
+- 'design direction' also names, in rank order: `method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor`
 
 ## When to use
 
@@ -40,5 +42,5 @@ nexu-io/open-design plugins/_official/atoms/direction-picker/SKILL.md and apps/d
 
 ## Links
 
-- part of [huashu-design](../repo/alchaincyf--huashu-design.md) (`repo:alchaincyf/huashu-design`)
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [huashu-design](../repo/alchaincyf--huashu-design.md) (`repo:alchaincyf/huashu-design`): read in nexu-io/open-design at cfd8c4fa3a1e: apps/daemon/src/prompts/directions.ts names 'huashu design'
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:resolve-the-visual-direction-from-system-brand-then-brief provenance names 'nexu io open design'

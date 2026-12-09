@@ -11,7 +11,7 @@ Fantasy computer with code, sprite, map, sound and music editors in one cartridg
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

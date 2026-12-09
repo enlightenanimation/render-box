@@ -11,8 +11,8 @@ MiniMax H3 inference engine named in a roundup of native engines; read pending.
 
 ## Links
 
-- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:mmh3-org/mmh3 summary names 'minimax h3'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,7 +4,7 @@ Method · `method:trace-a-sibling-feature-to-find-the-whole-edit-set`
 
 Before adding a capability, find an existing feature of the same shape and list every file it touches (implementation, header, registration, UI hook, settings, test, translations); that list is the edit set.
 
-- Source: https://github.com/materializr-cad/materializr
+- Source: https://github.com/materializr-cad/materializr/blob/9a15d4ef6a923947e57d792e16ee8c41f92ff879/AGENTS.md
 - Also called: agent coding procedure, bug triage, edit set
 
 ## When to use
@@ -41,4 +41,4 @@ materializr-cad/materializr .agents/skills/add-a-feature, fix-a-bug
 
 ## Links
 
-- part of [materializr](../repo/materializr-cad--materializr.md) (`repo:materializr-cad/materializr`)
+- part of [materializr](../repo/materializr-cad--materializr.md) (`repo:materializr-cad/materializr`): method:trace-a-sibling-feature-to-find-the-whole-edit-set provenance names 'materializr cad materializr'

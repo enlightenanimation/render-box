@@ -4,7 +4,9 @@ Method · `method:plan-a-gridfinity-drawer-organizer-through-mcp-tools`
 
 Fit a drawer with a Gridfinity grid, size and place bins, split the baseplate to the print bed, estimate filament, and export printable 3MF/STL, all through an app's MCP tools and its documented JSON layout and bin-design files.
 
+- Source: https://github.com/andymai/gridfinity-layout-tool/blob/804cda0c5e6a218125f66e640fa76365502598d6/apps/docs/index.md
 - Also called: 3mf export, baseplate split, bin design json, drawer organizer, gridfinity
+- 'gridfinity' also names, in rank order: `repo:andymai/gridfinity-layout-tool`
 
 ## When to use
 
@@ -40,9 +42,9 @@ andymai/gridfinity-layout-tool skills/gridfinity-layout-tool/SKILL.md; apps/docs
 
 ## Links
 
-- part of [gridfinity-layout-tool](../repo/andymai--gridfinity-layout-tool.md) (`repo:andymai/gridfinity-layout-tool`)
-- uses [3MF](../format/3mf.md) (`format:3mf`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- part of [gridfinity-layout-tool](../repo/andymai--gridfinity-layout-tool.md) (`repo:andymai/gridfinity-layout-tool`): method:plan-a-gridfinity-drawer-organizer-through-mcp-tools summary names 'gridfinity'
+- uses [3MF](../format/3mf.md) (`format:3mf`): method:plan-a-gridfinity-drawer-organizer-through-mcp-tools summary names '3mf'
+- uses [STL](../format/stl.md) (`format:stl`): method:plan-a-gridfinity-drawer-organizer-through-mcp-tools summary names 'stl'
 
 ## Linked from
 

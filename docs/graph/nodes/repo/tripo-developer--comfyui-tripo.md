@@ -11,5 +11,5 @@ Official Tripo custom nodes for text or image to 3D in ComfyUI.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:tripo-developer/comfyui-tripo summary names 'comfyui'

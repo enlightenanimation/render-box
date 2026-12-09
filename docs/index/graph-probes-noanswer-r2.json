@@ -1,0 +1,122 @@
+[
+ {
+  "name": "no_answer-alexa-lights",
+  "stratum": "no_answer",
+  "brief": "Build an Alexa smart-home skill so I can dim my studio lights by voice.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-car-insurance-claim",
+  "stratum": "no_answer",
+  "brief": "Help me file a car insurance claim after someone rear-ended me at a stoplight yesterday.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-crop-yield-satellite",
+  "stratum": "no_answer",
+  "brief": "Predict wheat yield for each field from multispectral satellite imagery over the growing season.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-divorce-custody",
+  "stratum": "no_answer",
+  "brief": "What are my legal rights to joint custody if my spouse moves to another state during our divorce?",
+  "expected": []
+ },
+ {
+  "name": "no_answer-earnings-call-trading",
+  "stratum": "no_answer",
+  "brief": "predict tomorrow's stock price move from the audio of a company's earnings call",
+  "expected": []
+ },
+ {
+  "name": "no_answer-ivr-phone-menu",
+  "stratum": "no_answer",
+  "brief": "Set up a SIP phone line with an IVR voice menu that routes callers in my customer call centre.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-loan-default-model",
+  "stratum": "no_answer",
+  "brief": "Train a credit risk model on our loan applications to predict which borrowers will default.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-mri-tumour",
+  "stratum": "no_answer",
+  "brief": "Segment brain tumours in 3D MRI scans with a deep learning model for our radiologists.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-okta-sso",
+  "stratum": "no_answer",
+  "brief": "Add Okta SAML single sign-on to the review app my video team uses.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-payroll-run",
+  "stratum": "no_answer",
+  "brief": "Run payroll for my 12 employees this Friday and withhold state income tax correctly.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-plex-media-server",
+  "stratum": "no_answer",
+  "brief": "Set up a Plex media server at home and fix the movie posters and metadata for my film collection.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-shipping-email",
+  "stratum": "no_answer",
+  "brief": "Send transactional emails through SendGrid with an embedded product video thumbnail whenever an order ships.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-spanish-verbs",
+  "stratum": "no_answer",
+  "brief": "quiz me on irregular Spanish verbs in the preterite tense before my exam tomorrow",
+  "expected": []
+ },
+ {
+  "name": "no_answer-tax-return",
+  "stratum": "no_answer",
+  "brief": "how do i file my 2026 federal tax return and claim the home office deduction",
+  "expected": []
+ },
+ {
+  "name": "no_answer-tomato-blight",
+  "stratum": "no_answer",
+  "brief": "my tomato plants have yellow leaves with brown spots, how do I stop the blight spreading",
+  "expected": []
+ },
+ {
+  "name": "no_answer-voice-actor-residuals",
+  "stratum": "no_answer",
+  "brief": "Calculate the SAG-AFTRA residuals we owe voice actors for reruns of our animated series.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-vst-amp-plugin",
+  "stratum": "no_answer",
+  "brief": "Write a VST3 guitar amp simulator plugin in C++ that loads in my DAW.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-watch-next-recommender",
+  "stratum": "no_answer",
+  "brief": "Build a recommender that ranks which video each viewer should watch next on my streaming platform.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-webcam-isp-firmware",
+  "stratum": "no_answer",
+  "brief": "Write firmware for my webcam's image signal processor to retune its auto-exposure.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-wedding-seating",
+  "stratum": "no_answer",
+  "brief": "Arrange seating for 140 wedding guests so divorced relatives never share a table.",
+  "expected": []
+ }
+]

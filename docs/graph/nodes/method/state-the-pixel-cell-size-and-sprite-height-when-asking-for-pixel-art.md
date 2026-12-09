@@ -4,8 +4,9 @@ Method · `method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pi
 
 Give the image model a guide already reduced to low-resolution pixels and say in the prompt how many picture pixels form one sprite pixel, where the grid starts and how tall the object is in sprite pixels.
 
-- Source: repo:sunghwan0112/spritecast
+- Source: https://github.com/sunghwan0112/spritecast/blob/5b39369b87b1ee58a6c4501a35e5414f2cb79f21/CHANGELOG.md
 - Also called: pixel art prompt, pixel grid
+- 'pixel grid' also names, in rank order: `method:recover-the-native-grid-of-generated-pixel-art`
 
 ## When to use
 
@@ -41,5 +42,4 @@ repo:sunghwan0112/spritecast examples/rattan_peacock_chair/turn-0/pixel/prompt.t
 
 ## Links
 
-- part of [spritecast](../repo/sunghwan0112--spritecast.md) (`repo:sunghwan0112/spritecast`)
-- uses [Snap generated pixel art to its true grid and palette](snap-ai-pixel-art-to-true-grid-and-palette.md) (`method:snap-ai-pixel-art-to-true-grid-and-palette`)
+- part of [spritecast](../repo/sunghwan0112--spritecast.md) (`repo:sunghwan0112/spritecast`): method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art provenance names 'sunghwan0112 spritecast'

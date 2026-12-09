@@ -10,5 +10,5 @@ SEELE EVA01 open weights: prompt or one image to a game-style GLB; one Qwen3-VL 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:seeleai/openeva summary names 'glb'

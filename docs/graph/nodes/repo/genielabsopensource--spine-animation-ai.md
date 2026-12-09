@@ -11,7 +11,7 @@ Claude skill that places body parts from reference art, builds a Spine bone hier
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:improve-an-mcp-tool-surface-from-agent-run-flaws-with-held-out
 
 Run a fixed agent on a suite of modelling tasks, label run flaws, write a schema-checked proposal (friction, evidence, hypothesis, discovery/validation/held-out families, metrics, what to preserve), build a candidate plugin, compare baseline and candidate binaries by identity hash on unseen families, adopt only when the criterion holds.
 
+- Source: https://github.com/jingcheng-chen/rhinomcp/blob/69cf7122d7632ed31655c4ac01765eb930f82acc/experiments/workflow/README.md
 - Also called: agent harness tuning, baseline vs candidate plugin, held-out task families, mcp improvement loop, tool ergonomics experiment
 
 ## When to use
@@ -41,10 +42,9 @@ jingcheng-chen/rhinomcp@69cf7122 docs/AUTONOMOUS_IMPROVEMENT_PLAN.md; experiment
 ## Links
 
 - alternative to [Optimize tool descriptions against a tool-use eval](optimize-tool-descriptions-against-a-tool-use-eval.md) (`method:optimize-tool-descriptions-against-a-tool-use-eval`): changes tools as well as descriptions and requires held-out family transfer with pinned binaries
-- part of [RhinoMCP](../repo/jingcheng-chen--rhinomcp.md) (`repo:jingcheng-chen/rhinomcp`)
-- requires [Rhino 3D](../tool/rhino.md) (`tool:rhino`)
-- uses [Agent trace friction taxonomy counts](../verifier/agent-trace-friction-taxonomy-counts.md) (`verifier:agent-trace-friction-taxonomy-counts`)
-- uses [CAD task acceptance predicates calibrated on seeded wrong variants](../verifier/cad-task-acceptance-predicates-calibrated-on-seeded-wrong-variants.md) (`verifier:cad-task-acceptance-predicates-calibrated-on-seeded-wrong-variants`)
+- part of [RhinoMCP](../repo/jingcheng-chen--rhinomcp.md) (`repo:jingcheng-chen/rhinomcp`): method:improve-an-mcp-tool-surface-from-agent-run-flaws-with-held-out-task-families provenance names 'jingcheng chen rhinomcp'
+- uses [Agent trace friction taxonomy counts](../verifier/agent-trace-friction-taxonomy-counts.md) (`verifier:agent-trace-friction-taxonomy-counts`): read in jingcheng-chen/rhinomcp at 69cf7122d763: experiments/workflow/campaign-validation-suite.json
+- uses [CAD task acceptance predicates calibrated on seeded wrong variants](../verifier/cad-task-acceptance-predicates-calibrated-on-seeded-wrong-variants.md) (`verifier:cad-task-acceptance-predicates-calibrated-on-seeded-wrong-variants`): read in jingcheng-chen/rhinomcp at 69cf7122d763: experiments/workflow/campaign-validation-suite.json
 
 ## Linked from
 

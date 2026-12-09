@@ -4,6 +4,8 @@ Method · `method:bind-per-face-labels-to-the-connectivity-after-mesh-conversion
 
 Repacking mesh connectivity can reorder faces with the same surface outline, label totals and area by category. The face labels can still end up on different triangles.
 
+- Source: docs/methods-geometry-mesh.md#bind-per-face-labels-to-the-connectivity-after-mesh-conversion
+
 ## Decide
 
 Carry a source face ID or an explicit mapping with the face-domain values. Bind an ordinal label table to the exact ordered connectivity it labels. Keep the same vertex identity and coordinate frame when comparing separately exported faces.

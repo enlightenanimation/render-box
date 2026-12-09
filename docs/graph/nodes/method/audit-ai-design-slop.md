@@ -6,6 +6,8 @@ Run a diagnostic audit of a site, app or mockup for generic generated defaults, 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/audit-ai-design-slop/SKILL.md
 - Also called: ai slop review, design audit, removal test
+- 'design audit' also names, in rank order: `method:score-a-design-on-five-dimensions-with-evidence-bands`, `method:audit-a-game-concept-for-dominant-policies-and-unreachable-goals`
+- 'removal test' also names, in rank order: `verifier:design-removal-test`
 
 ## When to use
 
@@ -41,7 +43,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:audit-ai-design-slop provenance names 'mengto skills'
 
 ## Linked from
 

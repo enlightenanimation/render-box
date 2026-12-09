@@ -8,11 +8,11 @@ Agent loop that generates a target image, builds a game, app or scene toward it,
 - Pinned at: 9bddb901f7d071cfefdd21e264267c757177a9df
 - Licence: MIT
 - Also called: dream loop, target screenshot critic
+- 'dream loop' also names, in rank order: `method:3d-realism-with-dream-loop`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

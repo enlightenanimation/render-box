@@ -41,5 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:weekly-project-roundup provenance names 'mengto skills'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in mengto/skills at 6f5ed48224e2: agent-skills/video-editing/weekly-project-roundup/SKILL.md names 'ffmpeg'

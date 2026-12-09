@@ -6,11 +6,16 @@ Make terrain, scatter, textures and other procedural elements as pure functions 
 
 - Source: skills/render-box-procedural/SKILL.md
 
+## Links
+
+- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): skills/render-box-procedural/SKILL.md:70 names blender.preview
+- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`): skills/render-box-procedural/SKILL.md:23 names glsl.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-procedural/SKILL.md:21 names sandbox.run
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-procedural/SKILL.md:3 names Blender
+- uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-box-procedural/SKILL.md:21 names numpy
+- uses [pillow](../tool/pillow.md) (`tool:pillow`): skills/render-box-procedural/SKILL.md:21 names Pillow
+- uses [three](../tool/three.md) (`tool:three`): skills/render-box-procedural/SKILL.md:11 names three.js
+
 ## Linked from
 
-- [Draw seeded SVG art from named random streams](../method/draw-seeded-svg-art-from-named-random-streams.md) (`method:draw-seeded-svg-art-from-named-random-streams`) alternative to this
 - [Erode a noise heightmap with simulated droplets](../method/erode-a-noise-heightmap-with-simulated-droplets.md) (`method:erode-a-noise-heightmap-with-simulated-droplets`) uses this
-- [kagit-kart](../repo/burakerdemci--kagit-kart.md) (`repo:burakerdemci/kagit-kart`) cites this
-- [MarkovJunior](../repo/mxgmn--markovjunior.md) (`repo:mxgmn/markovjunior`) alternative to this
-- [WaveFunctionCollapse](../repo/mxgmn--wavefunctioncollapse.md) (`repo:mxgmn/wavefunctioncollapse`) alternative to this
-- [Atlantis](../repo/noniv--atlantis.md) (`repo:noniv/atlantis`) alternative to this

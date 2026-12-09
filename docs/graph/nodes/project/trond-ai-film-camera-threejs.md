@@ -9,4 +9,4 @@ Write-up sharing three.js film-camera assets, process and skills made with Gemin
 
 ## Links
 
-- uses [three](../tool/three.md) (`tool:three`)
+- uses [three](../tool/three.md) (`tool:three`): project:trond-ai-film-camera-threejs summary names 'three'

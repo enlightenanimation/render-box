@@ -4,6 +4,7 @@ Method · `method:probe-every-numeric-option-with-zero-negative-and-huge-values`
 
 Give every integer or number option of every tool the values 0, -1 and a billion on its minimal call, dry run first, then really run the survivors under a timeout and classify each as hang, out-of-range write, raw backend error, or undocumented meaning.
 
+- Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/tests/test_contract.py
 - Also called: boundary values CLI, edge value probe, idempotence check, option fuzzing
 
 ## When to use
@@ -40,5 +41,5 @@ https://github.com/kajisho5/ffmpeg-skill/tree/f282621d55f25e8ded02afb369e7b99691
 
 ## Links
 
-- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`)
-- verifies [Edit media through self-verifying FFmpeg tools in a fixed chain](edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain.md) (`method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`)
+- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`): method:probe-every-numeric-option-with-zero-negative-and-huge-values provenance names 'kajisho5 ffmpeg skill'
+- verifies [Edit media through self-verifying FFmpeg tools in a fixed chain](edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain.md) (`method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`): method:probe-every-numeric-option-with-zero-negative-and-huge-values provenance names 'ffmpeg skill'

@@ -11,4 +11,4 @@ Circuits written as React components, previewed as schematic, PCB and 3D; export
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

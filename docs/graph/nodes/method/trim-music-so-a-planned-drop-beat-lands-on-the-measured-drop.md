@@ -4,6 +4,7 @@ Method · `method:trim-music-so-a-planned-drop-beat-lands-on-the-measured-drop`
 
 Plan kinetic-type shots in beats, measure the track's tempo and drops, and trim the source so the planned drop beat falls on the real drop: offset = drop_s - beat*60/bpm.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/kinetic-type.md
 - Also called: beat sheet, kinetic typography timing, music drop sync
 
 ## When to use
@@ -40,6 +41,4 @@ rlaope/oh-my-hermes .claude/agent-skills/omh-show-reel/references/kinetic-type.m
 
 ## Links
 
-- part of [showreel (revfactory)](../repo/revfactory--showreel.md) (`repo:revfactory/showreel`)
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
-- verifies [WAV audio](../format/wav.md) (`format:wav`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:trim-music-so-a-planned-drop-beat-lands-on-the-measured-drop provenance names 'rlaope oh my hermes'

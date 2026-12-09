@@ -4,6 +4,7 @@ Method · `method:compare-mujoco-cpu-and-gpu-physics-stage-by-stage`
 
 Debug divergence between float64 MuJoCo C and float32 accelerated backends by isolating each forward stage, using normalized tolerances, matching contacts per geom pair regardless of order, and perturbing CPU rollouts to float32 scale.
 
+- Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/doc/skills/parity/SKILL.md
 - Also called: mjwarp vs mujoco, mjx divergence, mujoco parity, sim-to-sim parity
 
 ## When to use
@@ -40,6 +41,4 @@ google-deepmind/mujoco doc/skills/parity/SKILL.md
 
 ## Links
 
-- part of [mujoco](../repo/google-deepmind--mujoco.md) (`repo:google-deepmind/mujoco`)
-- uses [physics.batch](../op/physics.batch.md) (`op:physics.batch`)
-- uses [physics.run](../op/physics.run.md) (`op:physics.run`)
+- part of [mujoco](../repo/google-deepmind--mujoco.md) (`repo:google-deepmind/mujoco`): method:compare-mujoco-cpu-and-gpu-physics-stage-by-stage summary names 'mujoco'

@@ -9,5 +9,5 @@ A fresh agent turns supplied character art into a Godot walk from a short brief;
 
 ## Links
 
-- part of [Pixelbolt](../repo/skulitom--pixelbolt.md) (`repo:skulitom/pixelbolt`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [Pixelbolt](../repo/skulitom--pixelbolt.md) (`repo:skulitom/pixelbolt`): verifier:zero-shot-character-walk-eval-with-atlas-and-playback-graders locator names 'skulitom pixelbolt'
+- uses [godot](../tool/godot.md) (`tool:godot`): verifier:zero-shot-character-walk-eval-with-atlas-and-playback-graders summary names 'godot'

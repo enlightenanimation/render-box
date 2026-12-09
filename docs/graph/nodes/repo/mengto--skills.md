@@ -11,8 +11,8 @@ Open agent skills for three.js scenes, including scroll fisheye dolly zoom, endl
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:mengto/skills summary names 'three'
 
 ## Linked from
 

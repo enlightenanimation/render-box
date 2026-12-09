@@ -11,8 +11,8 @@ Local server and node graph for image generation across GPT, Grok, Gemini, Novel
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:lidge-ai/ima2-gen summary names 'comfyui'
 
 ## Linked from
 

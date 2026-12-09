@@ -10,4 +10,4 @@ Godot library of 117 game-feel effects (shake, hit-stop, squash, bursts, damage 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

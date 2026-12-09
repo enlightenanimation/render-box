@@ -4,7 +4,10 @@ Method · `method:render-annotated-synthetic-training-images-with-blenderproc`
 
 Script a Blender scene in Python with BlenderProc: load objects, randomise poses, materials, lights and cameras, render RGB with depth, normals and segmentation, and write a dataset format (COCO, BOP, HDF5).
 
+- Source: https://github.com/dlr-rm/blenderproc/blob/76bd8b82ee19489843578ff045298642197bf883/change_log.md
 - Also called: BOP rendering, domain randomization, segmentation masks, synthetic data
+- 'domain randomization' also names, in rank order: `method:randomize-a-sim-task-with-event-modes-and-success-driven-adr`
+- 'synthetic data' also names, in rank order: `method:generate-labeled-synthetic-datasets-from-a-recipe`
 
 ## When to use
 
@@ -40,5 +43,5 @@ DLR-RM/BlenderProc examples/basics and examples/datasets; docs/tutorials
 
 ## Links
 
-- part of [BlenderProc](../repo/dlr-rm--blenderproc.md) (`repo:dlr-rm/blenderproc`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [BlenderProc](../repo/dlr-rm--blenderproc.md) (`repo:dlr-rm/blenderproc`): method:render-annotated-synthetic-training-images-with-blenderproc summary names 'blenderproc'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:render-annotated-synthetic-training-images-with-blenderproc summary names 'blender'

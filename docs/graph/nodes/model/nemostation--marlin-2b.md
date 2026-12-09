@@ -10,4 +10,4 @@ Tiny open video VLM fine-tuned to answer what happens in a video and when, retur
 
 ## Links
 
-- alternative to [media.evidence](../op/media.evidence.md) (`op:media.evidence`): learned event timing versus measured evidence
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

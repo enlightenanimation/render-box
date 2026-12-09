@@ -6,6 +6,7 @@ Build each character or monster as one package (model, skeleton, animation libra
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-rigged-game-assets/SKILL.md
 - Also called: asset manifest, moveset inspector, rigged game assets
+- 'asset manifest' also names, in rank order: `verifier:export-round-trip-reimport-report`
 
 ## When to use
 
@@ -41,9 +42,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-rigged-game-assets provenance names 'mengto skills'
 
 ## Linked from
 

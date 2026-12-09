@@ -8,11 +8,12 @@ Open video-to-audio model generating synchronised sound for silent video.
 - Pinned at: 974010a026c731054592d8f777218bd9d85a6c24
 - Licence: MIT
 - Also called: video to audio
+- 'video to audio' also names, in rank order: `repo:qwenaudio/thinksound`
 
 ## Links
 
 - alternative to [foley.events](../op/foley.events.md) (`op:foley.events`): learned foley versus event-placed foley
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

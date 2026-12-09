@@ -4,7 +4,9 @@ Method · `method:crosswalk-extracted-tokens-onto-a-design-system`
 
 Lift colours, type, spacing, radius and shadow from source code, a Figma tree or screenshots into one token bag with source and usage trails, map it deterministically onto the target design system, and list unmatched tokens instead of inventing targets.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/atoms/token-map/SKILL.md
 - Also called: design tokens, figma to design system, token mapping
+- 'design tokens' also names, in rank order: `method:layer-design-tokens-primitive-semantic-component`, `method:record-an-incumbent-design-system-as-a-tokened-design-md`, `method:turn-reference-looks-into-a-code-drawable-style-preset`
 
 ## When to use
 
@@ -40,8 +42,4 @@ nexu-io/open-design plugins/_official/atoms/{design-extract,figma-extract,token-
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-
-## Linked from
-
-- [Describe a visual identity to agents as DESIGN.md](describe-a-visual-identity-to-agents-as-design-md.md) (`method:describe-a-visual-identity-to-agents-as-design-md`) alternative to this
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:crosswalk-extracted-tokens-onto-a-design-system provenance names 'nexu io open design'

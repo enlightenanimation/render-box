@@ -4,6 +4,8 @@ Method · `method:keep-a-2d-animation-as-a-per-frame-csv-dope-sheet`
 
 Store a cut-out animation as one CSV row per frame (head angle, eyes, mouth, gesture, background, zoom) so edits are cell changes and rebuilds need no model call.
 
+- Source: https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb/README.md
+
 ## When to use
 
 Lip-synced 2D cut-out videos that need small manual fixes after generation.
@@ -38,5 +40,4 @@ repo:automate-animation/synctoon; post:2127621209278091306
 
 ## Links
 
-- uses [puppet.render](../op/puppet.render.md) (`op:puppet.render`)
-- uses [synctoon](../repo/automate-animation--synctoon.md) (`repo:automate-animation/synctoon`)
+- uses [synctoon](../repo/automate-animation--synctoon.md) (`repo:automate-animation/synctoon`): method:keep-a-2d-animation-as-a-per-frame-csv-dope-sheet provenance names 'automate animation synctoon'

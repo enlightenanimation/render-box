@@ -9,9 +9,8 @@ A zero-token pixel evaluator comparing a render with its reference: hard gates o
 
 ## Links
 
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- verifies [PNG](../format/png.md) (`format:png`)
-- verifies [Sculpt a reference image into procedural Three.js pass by pass](../method/sculpt-a-reference-image-into-procedural-threejs-pass-by-pass.md) (`method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): verifier:divine-eye-render-to-reference-ensemble locator names 'jangtrinh design os 3d blender'
+- verifies [Sculpt a reference image into procedural Three.js pass by pass](../method/sculpt-a-reference-image-into-procedural-threejs-pass-by-pass.md) (`method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`): verifier:divine-eye-render-to-reference-ensemble locator names 'img2threejs'
 
 ## Linked from
 

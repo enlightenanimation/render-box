@@ -41,5 +41,4 @@ codepawl/creator-generalist@8d0e48ff55 plugins/3d-generalist/skills/render-3d-as
 
 ## Links
 
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:render-a-live-3d-scene-as-a-vector-medium-with-a-split-wipe provenance names 'codepawl creator generalist'

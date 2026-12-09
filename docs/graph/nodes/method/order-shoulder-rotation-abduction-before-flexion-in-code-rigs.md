@@ -4,6 +4,7 @@ Method · `method:order-shoulder-rotation-abduction-before-flexion-in-code-rigs`
 
 In a 2.5D character rig drawn in code, apply shoulder abduction before flexion, raise and advance the shoulder girdle as the arm lifts, and do not outline the arm where it overlaps the torso.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/TECHNIQUE.md
 - Also called: 2.5D rig shoulders, arm crossing X, puppet seam
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/lemomo-ai/lemo-opuscar @439b98af (AGENTS.md, DIRECTOR.md, TECHNIQUE.m
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:order-shoulder-rotation-abduction-before-flexion-in-code-rigs provenance names 'lemomo ai lemo opuscar'

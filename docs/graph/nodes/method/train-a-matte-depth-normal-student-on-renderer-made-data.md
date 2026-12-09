@@ -4,7 +4,7 @@ Method · `method:train-a-matte-depth-normal-student-on-renderer-made-data`
 
 Train one small CPU-fast network for matte, depth and normal from the engine own supersampled renders (composite, alpha, depth, normal) plus clean-licensed photos with pseudo-masks, replacing several third-party models.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/tools/ml/colab/01_render_trained_matte_depth_normal.ipynb
 - Also called: clean-room model, matte depth normal, render-trained student
 
 ## When to use
@@ -41,7 +41,7 @@ n1m21n/infinite tools/ml/colab/01_render_trained_matte_depth_normal.ipynb
 
 ## Links
 
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
-- requires [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`)
-- requires [torch](../tool/torch.md) (`tool:torch`)
-- uses [onnx](../format/onnx.md) (`format:onnx`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:train-a-matte-depth-normal-student-on-renderer-made-data provenance names 'n1m21n infinite'
+- uses [onnx](../format/onnx.md) (`format:onnx`): method:train-a-matte-depth-normal-student-on-renderer-made-data method names 'onnx'
+- uses [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`): read in n1m21n/infinite at 39d2693b2047: tools/ml/colab/01_render_trained_matte_depth_normal.ipynb names 'onnxruntime'
+- uses [torch](../tool/torch.md) (`tool:torch`): read in n1m21n/infinite at 39d2693b2047: tools/ml/colab/01_render_trained_matte_depth_normal.ipynb names 'torch'

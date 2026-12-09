@@ -4,8 +4,10 @@ Method · `method:build-the-screenshot-loop-first-then-gate-module-waves-with-cr
 
 One prompt for a large agent build: write the architecture contract, build a headless screenshot tool before features, fan out module builders in dependency waves, and gate each module with a non-coding critic scoring against references.
 
-- Source: repo:rawprogress/fable-cities
+- Source: https://github.com/rawprogress/fable-cities/blob/aea8b1035030952555395de0c1de14ba693a1427/PROMPT.md
 - Also called: critic agent, multi-agent game build, ultracode, verification loop
+- 'critic agent' also names, in rank order: `method:critic-agent-that-judges-against-owner-standards-but-never-authorises`
+- 'verification loop' also names, in rank order: `method:iterate-until-verified`
 
 ## When to use
 
@@ -41,11 +43,5 @@ repo:rawprogress/fable-cities PROMPT.md
 
 ## Links
 
-- part of [fable-cities](../repo/rawprogress--fable-cities.md) (`repo:rawprogress/fable-cities`)
-- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`)
-- uses [three](../tool/three.md) (`tool:three`)
-
-## Linked from
-
-- [Blind A/B screenshot judging against a reference product](../verifier/blind-ab-screenshot-judging-against-a-reference-product.md) (`verifier:blind-ab-screenshot-judging-against-a-reference-product`) verifies this
-- [Dusk luminance monotonic sweep](../verifier/dusk-luminance-monotonic-sweep.md) (`verifier:dusk-luminance-monotonic-sweep`) verifies this
+- part of [fable-cities](../repo/rawprogress--fable-cities.md) (`repo:rawprogress/fable-cities`): method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics provenance names 'rawprogress fable cities'
+- uses [three](../tool/three.md) (`tool:three`): read in rawprogress/fable-cities at aea8b1035030: ARCHITECTURE.md names 'three'

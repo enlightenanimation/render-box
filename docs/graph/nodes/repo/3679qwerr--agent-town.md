@@ -11,4 +11,4 @@ Local 3D town visualising parallel Codex and Claude Code sessions: agents as cha
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

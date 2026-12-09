@@ -4,7 +4,7 @@ Method · `method:render-a-large-poster-as-exact-tiles-under-one-camera`
 
 Split a very large path-traced plate into non-overlapping tiles that share one global camera and pixel grid, so tiles join without feathering, and feed thematic colour as an aligned RGBA raster rather than a post-render overlay.
 
-- Source: https://github.com/milos-agathon/forge3d/blob/HEAD/.claude/skills/map-maker/references/recipes.md
+- Source: https://github.com/milos-agathon/forge3d/blob/85b620c58c88c483c0e221381b3cce212cc53df5/.claude/skills/map-maker/references/recipes.md
 - Also called: large plate rendering, poster render tiles, terrain poster, tiled render
 
 ## When to use
@@ -41,5 +41,4 @@ milos-agathon/forge3d .claude/skills/map-maker/references/recipes.md
 
 ## Links
 
-- alternative to [Anchor each upscale tile to its own conditioning](anchor-each-upscale-tile-to-its-own-conditioning.md) (`method:anchor-each-upscale-tile-to-its-own-conditioning`): deterministic renderer tiling instead of generative tile upscaling
-- part of [forge3d](../repo/milos-agathon--forge3d.md) (`repo:milos-agathon/forge3d`)
+- part of [forge3d](../repo/milos-agathon--forge3d.md) (`repo:milos-agathon/forge3d`): method:render-a-large-poster-as-exact-tiles-under-one-camera provenance names 'milos agathon forge3d'

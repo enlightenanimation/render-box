@@ -11,8 +11,7 @@ Nanite-style virtualized geometry in WebGPU: streams only the triangle clusters 
 
 ## Links
 
-- alternative to [meshoptimizer](../tool/meshoptimizer.md) (`tool:meshoptimizer`): meshoptimizer simplifies meshes offline; this streams cluster LOD at view time for huge meshes
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

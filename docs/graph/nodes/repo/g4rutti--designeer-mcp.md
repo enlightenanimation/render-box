@@ -10,4 +10,4 @@ MCP server exposing the Designeer component and design-system gallery to agents.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

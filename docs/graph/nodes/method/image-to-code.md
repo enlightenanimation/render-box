@@ -41,6 +41,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:image-to-code provenance names 'mengto skills'

@@ -9,7 +9,7 @@ Diffusion transformer that estimates scene lighting as an HDR environment map fr
 
 ## Links
 
-- uses [Radiance HDR](../format/hdr.md) (`format:hdr`)
+- uses [Radiance HDR](../format/hdr.md) (`format:hdr`): paper:arxiv:2509.03680 summary names 'hdr'
 
 ## Linked from
 

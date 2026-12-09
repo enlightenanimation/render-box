@@ -414,6 +414,13 @@ RETRY_AFTER_S = 10
 LINE_CHECK_S = 5.0
 GPU_RETRY_AFTER_S = 60
 SESSION_BUSY_RETRY_S = 5
+#: A drain before a gateway deploy (``Dispatcher.drain``, ``POST /admin/drain``): while it is set the engine admits no new
+#: call or session and answers ``RENDER_CAPACITY_FULL`` with this Retry-After, the refusal every caller already parks on
+#: (the Runtime's render connectors, the MCP's ``retry_after_s``, the example client); calls already open or in line run to
+#: their end. It ends by itself after at most ``DRAIN_MAX_S``, so a deploy that never comes blocks nobody for long, and a
+#: new revision (a new process) starts undrained.
+DRAIN_RETRY_S = 30
+DRAIN_MAX_S = 1800
 #: The calls sent to a world that may wait for their turn behind the one its writer runs (module docstring, Turns).
 WORLD_LINE_MAX = 16
 #: A group's ``admission.per_minute`` counts the sessions admitted in the last ``ADMISSION_WINDOW_S`` seconds.
@@ -1470,6 +1477,8 @@ class Dispatcher:
         #: The sessions each group admitted inside ``ADMISSION_WINDOW_S``, by group (module docstring, Group admission).
         self._admitted: dict[tuple[str, str, str, str], list[float]] = {}
         self._refusals: list[float] = []
+        #: When the drain set by ``drain`` ends (the engine's clock), or None when it is not draining.
+        self._drain_until: float | None = None
         #: Notified whenever units free or an item leaves its machine, so a call's waiting items can take them.
         self._room = asyncio.Condition()
         self._tasks: set[asyncio.Task] = set()
@@ -1492,6 +1501,29 @@ class Dispatcher:
 
     # -- what the service reads ---------------------------------------------------------------------------------
 
+    def drain(self, seconds: Any) -> int:
+        """Admit no new call or session for ``seconds`` (0 lifts the drain; at most ``DRAIN_MAX_S``): the seconds left."""
+        if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not 0 <= seconds <= DRAIN_MAX_S:
+            raise RenderRefusal("BAD_REQUEST", f"a drain is 0 to {DRAIN_MAX_S} seconds")
+        self._drain_until = self.clock() + seconds if seconds > 0 else None
+        return self.draining_s()
+
+    def draining_s(self) -> int:
+        """The seconds the drain has left, 0 when the engine is not draining (an expired drain is lifted here)."""
+        if self._drain_until is None:
+            return 0
+        left = self._drain_until - self.clock()
+        if left <= 0:
+            self._drain_until = None
+            return 0
+        return max(1, math.ceil(left))
+
+    def _refuse_drained(self) -> None:
+        if self.draining_s():
+            self._refuse("RENDER_CAPACITY_FULL", "the render engine is draining for a deploy and takes no new call or "
+                         "session now; send it again under the same key after Retry-After", DRAIN_RETRY_S,
+                         self._aca_running(), self.max_workers)
+
     def load(self) -> dict[str, Any]:
         by_priority = {p: {"running": self._held_by(p), "reserve": self._reserve(p)} for p in PRIORITIES}
         return {"running": self._aca_running(), "capacity": self.max_workers, "by_priority": by_priority,
@@ -1501,6 +1533,7 @@ class Dispatcher:
                 "in_line": sum(1 for c in self._calls.values() if c.lined) + len(self._lined_hosts()),
                 "gpu_busy": self._gpu_busy(), "refused_last_5m": self._recent_refusals(),
                 "sessions_open": sum(1 for s in self._sessions.values() if s.rec.open),
+                "draining_s": self.draining_s(),
                 "hosts": len(self._session_hosts),
                 "slots_open": sum(len(h.slots) for h in self._session_hosts.values()),
                 "warm_idle": sum(1 for w in self._warm.values() if w.busy is None),
@@ -1714,6 +1747,7 @@ class Dispatcher:
         spec = self.ops.get(op)
         if spec is None or spec.tier not in self.tiers:
             raise RenderRefusal("OP_NOT_ALLOWED", f"{op} has no tier on this gateway", 503)
+        self._refuse_drained()
         self._grant(tenant, spec, priority, 1)
 
     def _refusal(self, code: str, message: str, retry_after_s: int, running: int, capacity: int) -> None:
@@ -2350,6 +2384,7 @@ class Dispatcher:
         known = self.known(tenant.name, call.scope, call.idempotency_key, rsha)
         if known is not None:
             return known
+        self._refuse_drained()   # a repeated key still answers its call; only a new one waits out the drain
         if spec.join and any("part" in item for item in call.items) \
                 and "libx264" not in self.carries(spec.image).get("encoders", ()):
             # a split page capture joins H.264 parts: refused once, before any part starts a machine
@@ -4773,6 +4808,7 @@ class Dispatcher:
             if self._sessions[known].rec.request_sha256 != rsha:
                 raise RenderRefusal("IDEMPOTENCY_CONFLICT", f"{request.idempotency_key} already names another session", 409)
             return known
+        self._refuse_drained()
         group = None
         if admission is not None:
             if admission.get("state") == "closed":

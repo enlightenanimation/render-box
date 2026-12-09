@@ -2,6 +2,9 @@
 
 Format · `format:xfl`
 
+Adobe Animate's uncompressed XML project folder format, the open counterpart of the FLA file with timelines, symbols and layers.
+
+- Source: https://helpx.adobe.com/animate/desktop/introduction-to-animate/documents.html
 - Status: named, not yet described
 
 ## Linked from

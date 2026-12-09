@@ -4,7 +4,10 @@ Method · `method:take-verilog-from-testbench-to-ice40-bitstream`
 
 Write synthesisable Verilog-2005, simulate with a testbench, synthesise with Yosys, place and route with nextpnr, pack a bitstream, and read utilisation and Fmax.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/yosys/AGENTS.md
 - Also called: fpga, ice40, nextpnr, verilog, yosys
+- 'nextpnr' also names, in rank order: `tool:nextpnr`
+- 'yosys' also names, in rank order: `tool:yosys`
 
 ## When to use
 
@@ -40,7 +43,7 @@ github.com/autonomous-ai/openharness store/agents/yosys
 
 ## Links
 
-- implements [VCD](../format/vcd.md) (`format:vcd`)
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
-- requires [nextpnr](../tool/nextpnr.md) (`tool:nextpnr`)
-- requires [Yosys](../tool/yosys.md) (`tool:yosys`)
+- implements [VCD](../format/vcd.md) (`format:vcd`): method:take-verilog-from-testbench-to-ice40-bitstream method names 'vcd'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:take-verilog-from-testbench-to-ice40-bitstream provenance names 'autonomous ai openharness'
+- requires [nextpnr](../tool/nextpnr.md) (`tool:nextpnr`): method:take-verilog-from-testbench-to-ice40-bitstream method names 'nextpnr'
+- uses [Yosys](../tool/yosys.md) (`tool:yosys`): method:take-verilog-from-testbench-to-ice40-bitstream summary names 'yosys'

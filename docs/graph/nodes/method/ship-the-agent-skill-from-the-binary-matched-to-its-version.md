@@ -4,7 +4,9 @@ Method · `method:ship-the-agent-skill-from-the-binary-matched-to-its-version`
 
 The tool prints its own agent skill and references for the exact installed version, and installs it into each agent's skill folder; an agent whose copy names a different version reads the printed one.
 
+- Source: https://github.com/shinyobjectz/raea/blob/3ad8c2cd855cd2017cc9e1b274c53d4c45e469d6/docs/manual/reference/cli/skill.md
 - Also called: raea skill, skill drift, skills install --agent, versioned skill
+- 'skill drift' also names, in rank order: `method:keep-a-skills-stated-facts-true-with-tests-run-after-each-upgrade`
 
 ## When to use
 
@@ -40,4 +42,4 @@ shinyobjectz/raea docs/manual/reference/cli/skill.md
 
 ## Links
 
-- part of [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`)
+- part of [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`): method:ship-the-agent-skill-from-the-binary-matched-to-its-version provenance names 'shinyobjectz raea'

@@ -4,6 +4,7 @@ Method · `method:generate-seamless-neighbor-boards-from-global-seeded-hashes`
 
 Procedurally fill an endless grid of boards so that each regenerates identically and roads and rivers line up across edges, by deriving per-row and per-column features from hashes of the board coordinate.
 
+- Source: https://github.com/jasonkneen/tiny-world-builder/blob/9b92e1b86e49275e881cea56f4eeb3d23f8877ce/.codex/skills/tinyworld-ghost-world-gen/SKILL.md
 - Also called: chunk continuity, deterministic world gen, seeded tiles
 
 ## When to use
@@ -40,4 +41,4 @@ tiny-world-builder tinyworld-ghost-world-gen skill
 
 ## Links
 
-- part of [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`)
+- part of [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`): method:generate-seamless-neighbor-boards-from-global-seeded-hashes provenance names 'tiny world builder'

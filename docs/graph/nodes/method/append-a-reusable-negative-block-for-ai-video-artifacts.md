@@ -4,6 +4,7 @@ Method · `method:append-a-reusable-negative-block-for-ai-video-artifacts`
 
 Keep a curated list of exclusions for recurring AI-video failures (melting hands, plastic skin, flicker, game-CG look) and append the relevant part per model.
 
+- Source: https://github.com/jnmetacode/ai-shortfilm-prompts/blob/7faf58c7e0bc05887e7db4cf6b24794d7957f13b/templates/negative-prompts.md
 - Also called: anti-artifact, negative prompt, video prompt
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/jnmetacode/ai-shortfilm-prompts templates/negative-prompts.md
 
 ## Links
 
-- part of [ai-shortfilm-prompts](../repo/jnmetacode--ai-shortfilm-prompts.md) (`repo:jnmetacode/ai-shortfilm-prompts`)
+- part of [ai-shortfilm-prompts](../repo/jnmetacode--ai-shortfilm-prompts.md) (`repo:jnmetacode/ai-shortfilm-prompts`): method:append-a-reusable-negative-block-for-ai-video-artifacts provenance names 'jnmetacode ai shortfilm prompts'

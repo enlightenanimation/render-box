@@ -10,7 +10,7 @@ Agent skill drawing detailed interactive isometric SVG illustrations of machines
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -10,4 +10,4 @@ Python MCP server exposing 123 Aseprite tools for canvas, layers, frames and ani
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

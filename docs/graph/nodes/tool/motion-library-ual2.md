@@ -2,6 +2,13 @@
 
 Tool or engine · `tool:motion-library-ual2`
 
+Universal Animation Library pack two, a further set of ready-made character animation clips.
+
+- Source: https://opengameart.org/sites/default/files/universal_animation_library_2standard.zip
 - Pinned at: standard
 - Licence: CC0-1.0
 - Status: in the open image
+
+## Links
+
+- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0

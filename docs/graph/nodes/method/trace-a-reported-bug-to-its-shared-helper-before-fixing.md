@@ -4,7 +4,7 @@ Method · `method:trace-a-reported-bug-to-its-shared-helper-before-fixing`
 
 Before fixing a reported bug, answer a fixed set of impact questions: owning unit, the logic actually at fault, other callers, silently degraded siblings, repeated pattern, platform differences, loopholes the fix opens, when it began, and why tests missed it.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/bug-blast-radius/SKILL.md
 - Also called: bug blast radius, impact analysis, nine questions
 
 ## When to use
@@ -41,5 +41,4 @@ n1m21n/infinite .claude/skills/bug-blast-radius/SKILL.md
 
 ## Links
 
-- alternative to [Check the blast radius before shipping](check-the-blast-radius-before-shipping.md) (`method:check-the-blast-radius-before-shipping`): this one starts from a reported symptom and hunts the shared helper and sibling callers, the other starts from a change about to ship
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:trace-a-reported-bug-to-its-shared-helper-before-fixing provenance names 'n1m21n infinite'

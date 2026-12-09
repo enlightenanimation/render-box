@@ -4,6 +4,7 @@ Method · `method:author-procedural-materials-as-typed-image-graphs-with-baked-p
 
 Build materials as node graphs whose ports carry typed images (height, normal, colour, mask), bake channels such as curvature, occlusion and thickness from geometry, and save a preview per recipe so each graph is checked by its picture.
 
+- Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/docs/material-recipe-library.md
 - Also called: bake curvature occlusion, material graph, material recipes, procedural texture, substance-like graph
 
 ## When to use
@@ -40,6 +41,4 @@ siliconjungle/shapeshift-labs-ink-studio examples/bake-*/, examples/material-*/,
 
 ## Links
 
-- alternative to [blender](../tool/blender.md) (`tool:blender`): Blender shader/bake nodes do the same work inside a DCC; this is a code-only JS graph
-- part of [shapeshift-labs-ink-studio](../repo/siliconjungle--shapeshift-labs-ink-studio.md) (`repo:siliconjungle/shapeshift-labs-ink-studio`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [shapeshift-labs-ink-studio](../repo/siliconjungle--shapeshift-labs-ink-studio.md) (`repo:siliconjungle/shapeshift-labs-ink-studio`): method:author-procedural-materials-as-typed-image-graphs-with-baked-previews provenance names 'siliconjungle shapeshift labs ink studio'

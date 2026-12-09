@@ -4,7 +4,7 @@ Method · `method:carry-one-camera-move-across-scene-cuts-with-a-vector-ledger`
 
 Plan every scene cut of a multi-scene motion video as a ledger row (axis, signed direction, technique), stamp the master-timeline seam code from it and verify numerically, so the film reads as one continuous move.
 
-- Source: https://github.com/heygen-com/hyperframes
+- Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.agents/skills/motion-doctrine/SKILL.md
 - Also called: cut the curve, motion doctrine, seam ledger, vector law, velocity-matched cut, zoom-through
 
 ## When to use
@@ -41,10 +41,9 @@ heygen-com/hyperframes .agents/skills/motion-doctrine/SKILL.md, .agents/skills/c
 
 ## Links
 
-- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- verifies [Seam gate (vector ledger check for HTML video cuts)](../verifier/seam-gate-vector-ledger-check.md) (`verifier:seam-gate-vector-ledger-check`)
+- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`): method:carry-one-camera-move-across-scene-cuts-with-a-vector-ledger provenance names 'heygen com hyperframes'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:carry-one-camera-move-across-scene-cuts-with-a-vector-ledger provenance names 'hyperframes'
+- verifies [Seam gate (vector ledger check for HTML video cuts)](../verifier/seam-gate-vector-ledger-check.md) (`verifier:seam-gate-vector-ledger-check`): read in heygen-com/hyperframes at 1fbc45f589b4: .claude/skills/cut-the-curve/examples/gsap-implementation.md
 
 ## Linked from
 

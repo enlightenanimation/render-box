@@ -7,11 +7,11 @@ Frontend design skill and engine (Apache-2.0) for coding agents: one skill with 
 - Source: https://github.com/pbakaus/impeccable
 - Pinned at: fc0f3c83518e0abe00ea49711196d39d43f7133e
 - Licence: Apache-2.0
-- Also called: ai slop detector, frontend design skill, impeccable, impeccable.style
+- Also called: ai slop detector, impeccable, impeccable.style
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

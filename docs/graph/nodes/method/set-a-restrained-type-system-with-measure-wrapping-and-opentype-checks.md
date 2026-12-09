@@ -4,8 +4,9 @@ Method · `method:set-a-restrained-type-system-with-measure-wrapping-and-opentyp
 
 Typography as restraint: a sensible scale, comfortable spacing and line length, contrast, variable font axes and OpenType features, wrapping, truncation and punctuation handled per role (label, table cell, headline, article).
 
-- Source: https://github.com/genex-games/genex-desktop/blob/main/.agents/skills/better-typography/SKILL.md
+- Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/.agents/skills/better-typography/SKILL.md
 - Also called: opentype features, text wrapping css, type scale
+- 'type scale' also names, in rank order: `method:size-slide-text-boxes-from-a-line-height-table`
 
 ## When to use
 
@@ -41,4 +42,4 @@ genex-games/genex-desktop .agents/skills/better-typography/SKILL.md and .claude/
 
 ## Links
 
-- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`)
+- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`): method:set-a-restrained-type-system-with-measure-wrapping-and-opentype-checks provenance names 'genex games genex desktop'

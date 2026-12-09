@@ -4,6 +4,7 @@ Method · `method:sync-a-brand-guideline-document-into-design-tokens-and-prompt-
 
 Treat one brand guidelines Markdown file as the source of truth, generate design tokens from it, and inject a compact brand summary into every content or image prompt.
 
+- Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/brand/references/update.md
 - Also called: brand context injection, brand guidelines, brand tokens, brand voice
 
 ## When to use
@@ -40,5 +41,5 @@ nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/brand/{SKILL.md,scripts/*.cj
 
 ## Links
 
-- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`)
-- uses [Layer design tokens as primitive, semantic and component](layer-design-tokens-primitive-semantic-component.md) (`method:layer-design-tokens-primitive-semantic-component`)
+- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`): method:sync-a-brand-guideline-document-into-design-tokens-and-prompt-context provenance names 'nextlevelbuilder ui ux pro max skill'
+- uses [Layer design tokens as primitive, semantic and component](layer-design-tokens-primitive-semantic-component.md) (`method:layer-design-tokens-primitive-semantic-component`): method:sync-a-brand-guideline-document-into-design-tokens-and-prompt-context summary names 'design tokens'

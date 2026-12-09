@@ -4,9 +4,9 @@ Method · `method:compile-a-parametric-prop-kit-with-bound-and-budget-gates`
 
 Author a game prop as a parametric blueprint with semantic material slots, compile it to GLB at default, min and max parameters, and gate grounding, slots, movable nodes, triangles and bytes.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/.agents/skills/opengame-prop-kit
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/.agents/skills/opengame-prop-kit/SKILL.md
 - Licence: Apache-2.0
-- Also called: forma, parametric glb, prop kit, semantic material slots, white-box prop
+- Also called: parametric glb, prop kit, semantic material slots, white-box prop
 
 ## When to use
 
@@ -42,9 +42,9 @@ nexu-io/opengame .agents/skills/opengame-prop-kit/SKILL.md
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:compile-a-parametric-prop-kit-with-bound-and-budget-gates provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:compile-a-parametric-prop-kit-with-bound-and-budget-gates summary names 'glb'
 
 ## Linked from
 

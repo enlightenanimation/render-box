@@ -12,4 +12,4 @@ One codebase for real-time detection, keypoints, instance and semantic segmentat
 ## Links
 
 - alternative to [rf-detr-seg-small](../tool/rf-detr-seg-small.md) (`tool:rf-detr-seg-small`): adds keypoints and semantic segmentation in the same model family
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

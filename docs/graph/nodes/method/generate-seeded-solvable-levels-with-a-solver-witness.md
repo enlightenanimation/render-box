@@ -4,6 +4,7 @@ Method · `method:generate-seeded-solvable-levels-with-a-solver-witness`
 
 Generate levels or cases from a versioned seeded generator, validate reachability over position and inventory with the real rules, retry a few times deterministically, fall back to a prevalidated case, and keep a solver's action sequence as the witness.
 
+- Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/ga-procedural-content/SKILL.md
 - Also called: level generator, proc gen validation, procedural levels, seeded generation, solvability check
 
 ## When to use
@@ -40,5 +41,5 @@ HKUDS/Game-Anything harness/skills/ga-procedural-content/SKILL.md, ga-level-desi
 
 ## Links
 
-- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`)
-- uses [Ship one deterministic rule kernel for browser play and headless RL](ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl.md) (`method:ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl`)
+- part of [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`): method:generate-seeded-solvable-levels-with-a-solver-witness provenance names 'hkuds game anything'
+- uses [Ship one deterministic rule kernel for browser play and headless RL](ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl.md) (`method:ship-one-deterministic-rule-kernel-for-browser-play-and-headless-rl`): read in hkuds/game-anything at a53cb0a3939c: harness/skills/ga-level-design/examples/ridge-dispatch/design/levels.json, harness/skills/ga-level-design/examples/ridge-dispatch/ga.json, harness/skills/ga-level-design/examples/ridge-dispatch/game/data/levels.json and 7 more

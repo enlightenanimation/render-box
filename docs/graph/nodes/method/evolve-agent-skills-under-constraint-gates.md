@@ -4,8 +4,11 @@ Method · `method:evolve-agent-skills-under-constraint-gates`
 
 Improve a skill, tool description or prompt by reflective evolutionary search: build an eval set, let an optimiser read execution traces to propose variants, keep only variants that pass tests, size limits and benchmarks, and open a reviewed change.
 
-- Source: https://github.com/nousresearch/hermes-agent-self-evolution
+- Source: https://github.com/nousresearch/hermes-agent-self-evolution/blob/0a929e3aa20e15cf04dc7c28492a7d41a5139125/README.md
 - Also called: dspy, gepa, prompt evolution, self evolution, skill optimisation
+- 'gepa' also names, in rank order: `paper:arxiv:2507.19457`
+- 'prompt evolution' also names, in rank order: `paper:arxiv:2507.19457`
+- 'skill optimisation' also names, in rank order: `method:tune-a-skill-document-from-scored-agent-rollouts`
 
 ## When to use
 
@@ -41,7 +44,7 @@ nousresearch/hermes-agent-self-evolution README.md, PLAN.md
 
 ## Links
 
-- part of [hermes-agent-self-evolution](../repo/nousresearch--hermes-agent-self-evolution.md) (`repo:nousresearch/hermes-agent-self-evolution`)
+- part of [hermes-agent-self-evolution](../repo/nousresearch--hermes-agent-self-evolution.md) (`repo:nousresearch/hermes-agent-self-evolution`): method:evolve-agent-skills-under-constraint-gates provenance names 'nousresearch hermes agent self evolution'
 
 ## Linked from
 

@@ -4,8 +4,10 @@ Method · `method:scroll-driven-3d-brand-world-page`
 
 Twenty fictional brand pages where one three.js scene carries every section: a shared core engine, a fixed boot order (loader, compile, start, intro), scroll choreography, HTML cards projected from 3D, one signature interaction per world, judged against a named benchmark.
 
-- Source: https://github.com/blendi-remade/dioramas
-- Also called: 3D landing page, dioramas, immersive brand site, scroll world, three.js landing
+- Source: https://github.com/blendi-remade/dioramas/blob/868539fb5b64a843071a2247d5d8bacb706a07b1/docs/ENGINE.md
+- Also called: 3D landing page, dioramas, immersive brand site, three.js landing
+- '3d landing page' also names, in rank order: `repo:blendi-remade/dioramas`
+- 'dioramas' also names, in rank order: `repo:blendi-remade/dioramas`
 
 ## When to use
 
@@ -41,6 +43,6 @@ https://github.com/blendi-remade/dioramas (docs/ENGINE.md, docs/briefs/)
 
 ## Links
 
-- part of [Dioramas](../repo/blendi-remade--dioramas.md) (`repo:blendi-remade/dioramas`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [Dioramas](../repo/blendi-remade--dioramas.md) (`repo:blendi-remade/dioramas`): method:scroll-driven-3d-brand-world-page provenance names 'blendi remade dioramas'
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in blendi-remade/dioramas at 868539fb5b64: docs/ENGINE.md names 'three', which op:web.capture runs (tool:three)
+- uses [three](../tool/three.md) (`tool:three`): method:scroll-driven-3d-brand-world-page summary names 'three'

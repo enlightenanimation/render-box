@@ -4,7 +4,7 @@ Method · `method:generate-engine-code-from-a-task-packet-then-repair-from-struc
 
 An outer agent writes game mechanic or UI code inside a packet's write boundary; the pipeline alone builds and tests; repairs take structured failures and make the smallest fix.
 
-- Source: https://github.com/OpenDCAI/GameFactory-3A/blob/7a066e580d9d801379b317933861e9de53c3af03/agent_skills/code_gen/mechanic/prompts/
+- Source: https://github.com/OpenDCAI/GameFactory-3A/blob/7a066e580d9d801379b317933861e9de53c3af03/agent_skills/code_gen/mechanic/prompts/system.md
 - Also called: generate repair loop, mechanic generation, task packet prompt
 
 ## When to use
@@ -42,5 +42,5 @@ https://github.com/OpenDCAI/GameFactory-3A@7a066e580d9d agent_skills/code_gen/me
 ## Links
 
 - alternative to [Check build, runtime and visuals after every game edit](check-build-runtime-and-visuals-after-every-game-edit.md) (`method:check-build-runtime-and-visuals-after-every-game-edit`): both loop code edits against build and runtime checks
-- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`)
-- verifies [Engine-native gameplay tests per generated mechanic](../verifier/engine-native-mechanic-tests.md) (`verifier:engine-native-mechanic-tests`)
+- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`): method:generate-engine-code-from-a-task-packet-then-repair-from-structured-failures provenance names 'opendcai gamefactory 3a'
+- verifies [Engine-native gameplay tests per generated mechanic](../verifier/engine-native-mechanic-tests.md) (`verifier:engine-native-mechanic-tests`): read in opendcai/gamefactory-3a at 7a066e580d9d: agent_skills/code_gen/mechanic/prompts/repair.md

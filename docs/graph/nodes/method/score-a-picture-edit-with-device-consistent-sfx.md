@@ -4,7 +4,7 @@ Method · `method:score-a-picture-edit-with-device-consistent-sfx`
 
 Inspect the picture and its own audio, mark visible gestures, render a separate SFX track from code recipes, audition it under the original soundtrack, and keep one sound signature per device or surface.
 
-- Source: https://github.com/luminabench/lumina-sfx (SKILL.md, recipes/)
+- Source: https://github.com/luminabench/lumina-sfx/blob/81939e56b880532b2cb094954a50c5aa7a2ea302/SKILL.md
 - Also called: game sound effects code, procedural sound recipes, sfx for screen recording
 
 ## When to use
@@ -41,8 +41,7 @@ https://github.com/luminabench/lumina-sfx (SKILL.md, recipes/)
 
 ## Links
 
-- alternative to [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`): render-box-audio gates film sound; this scores picture with code recipes and device signatures
-- part of [Lumina SFX](../repo/luminabench--lumina-sfx.md) (`repo:luminabench/lumina-sfx`)
+- part of [Lumina SFX](../repo/luminabench--lumina-sfx.md) (`repo:luminabench/lumina-sfx`): method:score-a-picture-edit-with-device-consistent-sfx provenance names 'luminabench lumina sfx'
 
 ## Linked from
 

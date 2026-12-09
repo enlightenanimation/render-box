@@ -41,7 +41,7 @@ https://github.com/zhengjie9510/webgis-demo/blob/60391a25911e22a16c728b0c8eee99e
 
 ## Links
 
-- part of [webgis-demo](../repo/zhengjie9510--webgis-demo.md) (`repo:zhengjie9510/webgis-demo`)
-- requires [3D Tiles](../format/3d-tiles.md) (`format:3d-tiles`)
-- requires [glTF](../format/gltf.md) (`format:gltf`)
-- uses [CesiumJS](../tool/cesium.md) (`tool:cesium`)
+- part of [webgis-demo](../repo/zhengjie9510--webgis-demo.md) (`repo:zhengjie9510/webgis-demo`): method:write-a-cesium-customshader-against-feature-ids-and-metadata provenance names 'zhengjie9510 webgis demo'
+- uses [3D Tiles](../format/3d-tiles.md) (`format:3d-tiles`): method:write-a-cesium-customshader-against-feature-ids-and-metadata summary names '3d tiles'
+- uses [glTF](../format/gltf.md) (`format:gltf`): method:write-a-cesium-customshader-against-feature-ids-and-metadata summary names 'gltf'
+- uses [CesiumJS](../tool/cesium.md) (`tool:cesium`): method:write-a-cesium-customshader-against-feature-ids-and-metadata summary names '3d tiles'

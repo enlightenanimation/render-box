@@ -4,6 +4,7 @@ Method · `method:review-a-script-for-plot-conveniences-with-a-visible-facts-led
 
 An independent reviewer lists every fact anyone can see and since when, what each character knows, then flags lines where the plot depends on someone missing the obvious, a surprise about something always visible, convenient timing or coincidence; output is a fixed JSON schema.
 
+- Source: https://github.com/hyant4/roblox-blender-animation-skill/blob/cdda4a93701b76996e1253ab2b6fdead9c32805f/.agents/skills/roblox-animation-skill/references/en/script-review-prompt.md
 - Also called: idiot plot check, plot hole check, script review prompt, story logic judge
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/Hyant4/Roblox-Blender-Animation-Skill/tree/cdda4a93701b76996e
 
 ## Links
 
-- part of [Roblox-Blender-Animation-Skill](../repo/hyant4--roblox-blender-animation-skill.md) (`repo:hyant4/roblox-blender-animation-skill`)
+- part of [Roblox-Blender-Animation-Skill](../repo/hyant4--roblox-blender-animation-skill.md) (`repo:hyant4/roblox-blender-animation-skill`): method:review-a-script-for-plot-conveniences-with-a-visible-facts-ledger provenance names 'hyant4 roblox blender animation skill'

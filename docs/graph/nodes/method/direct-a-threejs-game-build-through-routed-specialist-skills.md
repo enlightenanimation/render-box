@@ -4,6 +4,7 @@ Method · `method:direct-a-threejs-game-build-through-routed-specialist-skills`
 
 A director skill owns scope and one consolidated verification pass, loads specialist skills phase by phase (gameplay, graphics, VFX, UI, asset generation, debug, QA), delegates to at most two workers with separate files, and keeps a progress file.
 
+- Source: https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/AGENTS.md
 - Also called: game build orchestration, specialist skill routing, threejs game director
 
 ## When to use
@@ -40,11 +41,9 @@ https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c68
 
 ## Links
 
-- part of [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`): method:direct-a-threejs-game-build-through-routed-specialist-skills provenance names 'majidmanzarpour threejs game skills'
+- uses [three](../tool/three.md) (`tool:three`): read in majidmanzarpour/threejs-game-skills at 8cbda8bbfeb9: AGENTS.md names 'three'
 
 ## Linked from
 
-- [Direct Blender asset work through a routed specialist skill pack over MCP](direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp.md) (`method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp`) alternative to this
-- [Route a game request by engine fingerprint to a minimal skill set](route-a-game-request-by-engine-fingerprint-to-a-minimal-skill-set.md) (`method:route-a-game-request-by-engine-fingerprint-to-a-minimal-skill-set`) alternative to this
 - [Three.js game canvas inspection, bot playtest and visual regression](../verifier/threejs-game-canvas-inspection-and-bot-playtest.md) (`verifier:threejs-game-canvas-inspection-and-bot-playtest`) verifies this

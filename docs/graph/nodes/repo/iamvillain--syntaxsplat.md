@@ -7,12 +7,12 @@ Browser tool building Gaussian splat scenes from signed distance field code, cov
 - Source: https://github.com/iamvillain/SyntaxSplat
 - Pinned at: c940f5f5e1c9eb688c2bb271701eeb68fdf31934
 - Licence: MIT
-- Also called: code splats, sdf splats
+- Also called: code splats
+- 'syntaxsplat' also names, in rank order: `method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

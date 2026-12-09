@@ -4,6 +4,7 @@ Method · `method:prompt-logo-icon-and-identity-mockups-from-style-and-industry-
 
 Pick a logo or icon style and colour psychology from searchable tables keyed by industry, then fill a fixed prompt skeleton with style keywords, palette, technical requirements and negatives; for identity mockups add deliverable, material, context and lighting modifiers.
 
+- Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/design/references/logo-prompt-engineering.md
 - Also called: CIP mockup, corporate identity mockup, icon design prompt, logo generation prompt
 
 ## When to use
@@ -40,6 +41,6 @@ nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/design/references/{logo-prom
 
 ## Links
 
-- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`): method:prompt-logo-icon-and-identity-mockups-from-style-and-industry-tables provenance names 'nextlevelbuilder ui ux pro max skill'
+- uses [PNG](../format/png.md) (`format:png`): read in nextlevelbuilder/ui-ux-pro-max-skill at a3cceff753ff: .claude/skills/design/data/cip/deliverables.csv names 'png'
+- uses [SVG](../format/svg.md) (`format:svg`): method:prompt-logo-icon-and-identity-mockups-from-style-and-industry-tables expected_artifact names 'svg'

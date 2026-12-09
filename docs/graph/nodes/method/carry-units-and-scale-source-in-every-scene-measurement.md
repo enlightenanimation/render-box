@@ -4,6 +4,7 @@ Method · `method:carry-units-and-scale-source-in-every-scene-measurement`
 
 Monocular reconstructions are correct only up to scale; every measurement reply carries units, scale source, provenance and a degraded flag, and says metres only after a known-distance anchor rescales the scene.
 
+- Source: https://github.com/reality-opened/openreality/blob/86f545d1ff1c9191cedc3e85dbae9b65fec29ced/docs/posts/relative-units-are-not-metres.md
 - Also called: measurement envelope, relative units not metres, scale provenance
 
 ## When to use
@@ -40,4 +41,4 @@ reality-opened/openreality docs/posts/relative-units-are-not-metres.md; mcp/CLAU
 
 ## Links
 
-- part of [openreality](../repo/reality-opened--openreality.md) (`repo:reality-opened/openreality`)
+- part of [openreality](../repo/reality-opened--openreality.md) (`repo:reality-opened/openreality`): method:carry-units-and-scale-source-in-every-scene-measurement provenance names 'reality opened openreality'

@@ -11,4 +11,4 @@ interactive in-browser visual explainer of a transformer; explanatory data viz
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

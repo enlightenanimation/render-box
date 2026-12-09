@@ -11,7 +11,7 @@ MIT TypeScript terminal coding agent harness: provider fallback, MCP credential 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

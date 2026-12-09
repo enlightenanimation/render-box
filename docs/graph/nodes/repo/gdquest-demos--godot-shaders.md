@@ -11,5 +11,5 @@ GDQuest library of 2D, 3D and screen shaders with demo scenes: dissolve, outline
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:gdquest-demos/godot-shaders locator names 'godot'

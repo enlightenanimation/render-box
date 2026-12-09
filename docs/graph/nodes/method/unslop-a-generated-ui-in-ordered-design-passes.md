@@ -4,8 +4,9 @@ Method · `method:unslop-a-generated-ui-in-ordered-design-passes`
 
 Audit an AI-looking interface for known tells, set a five-line direction from the product, then fix it in nine passes in fixed order (spacing, colour, icons, copy, type, layout, details, visuals, motion), keeping one rich element and quiet chrome.
 
-- Source: https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
+- Source: https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/SKILL.md
 - Also called: ai slop ui, design redline, unslop, vibecoded ui polish
+- 'unslop' also names, in rank order: `repo:heydamir/unslop`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
 
 ## Links
 
-- part of [unslop](../repo/heydamir--unslop.md) (`repo:heydamir/unslop`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [unslop](../repo/heydamir--unslop.md) (`repo:heydamir/unslop`): method:unslop-a-generated-ui-in-ordered-design-passes provenance names 'heydamir unslop'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in heydamir/unslop at 8091f22aaf30: README.md names 'playwright'

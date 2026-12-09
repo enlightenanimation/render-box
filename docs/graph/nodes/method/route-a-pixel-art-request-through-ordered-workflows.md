@@ -4,6 +4,7 @@ Method · `method:route-a-pixel-art-request-through-ordered-workflows`
 
 Front-door procedure: decide live window or headless batch editor first, check readiness, then run brief, concept, new, draw, shade, rig, animate, review and export in the cheap-mistakes order, reading each workflow rather than recalling it.
 
+- Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/CHANGELOG.md
 - Also called: aseprite -b, headless aseprite, pixel art studio
 
 ## When to use
@@ -40,5 +41,5 @@ github.com/with-pebbly/aseprite-ai-artist skills/studio, AGENTS.md (headless run
 
 ## Links
 
-- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`)
-- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`)
+- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`): method:route-a-pixel-art-request-through-ordered-workflows provenance names 'with pebbly aseprite ai artist'
+- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`): method:route-a-pixel-art-request-through-ordered-workflows provenance names 'aseprite'

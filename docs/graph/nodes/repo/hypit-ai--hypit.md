@@ -8,10 +8,11 @@ Open system that lets any agent make videos; given a reference video link it dec
 - Pinned at: 3297121b44aec2483d73b9f9615dfd25d85e875a
 - Licence: unknown
 - Also called: clone viral video, hypit
+- 'hypit' also names, in rank order: `method:anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

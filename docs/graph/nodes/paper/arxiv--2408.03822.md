@@ -6,3 +6,4 @@ Shrinks Gaussian splat storage with learned masking, codebooks and grid colour w
 
 - Source: https://arxiv.org/abs/2408.03822
 - Also called: compact 3dgs, splat compression
+- 'splat compression' also names, in rank order: `paper:arxiv:2403.14530`

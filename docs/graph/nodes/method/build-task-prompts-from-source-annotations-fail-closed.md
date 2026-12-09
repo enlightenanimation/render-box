@@ -4,8 +4,9 @@ Method · `method:build-task-prompts-from-source-annotations-fail-closed`
 
 Generate each sample instruction from structured source annotations with an explicit coordinate frame and a list of vague phrases that abort generation.
 
-- Source: https://github.com/hokindeng/omni-reason
+- Source: https://github.com/hokindeng/omni-reason/tree/1bd15db51f69e215bd903d4873ffe41cc9b9bf03
 - Also called: annotation to instruction, grounded prompt, prompt contract
+- 'grounded prompt' also names, in rank order: `method:compile-shot-prompts-only-after-production-units-are-assembled`
 
 ## When to use
 
@@ -41,4 +42,4 @@ hokindeng/omni-reason Task_275, 298, 131, 293, 115, 332, 428, 433 prompting modu
 
 ## Links
 
-- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`)
+- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`): method:build-task-prompts-from-source-annotations-fail-closed provenance names 'hokindeng omni reason'

@@ -4,8 +4,11 @@ Method · `method:choose-direct-newton-or-a-shared-stage-bridge`
 
 Pick the physics integration from who owns the scene: a standalone URDF or USD loop uses Newton directly; only an existing shared USD stage that must receive motion back justifies the bridge.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/physical-ai-physics-selection
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/physical-ai-physics-selection/evals/evals.json
 - Also called: Newton physics, USD physics, ovnewton, physics engine selection
+- 'newton physics' also names, in rank order: `tool:newton-physics`
+- 'ovnewton' also names, in rank order: `tool:newton-physics`
+- 'usd physics' also names, in rank order: `tool:isaac-sim`
 
 ## When to use
 
@@ -41,5 +44,5 @@ NVIDIA/skills skills/physical-ai-physics-selection/evals/evals.json @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- uses [Newton physics engine](../tool/newton.md) (`tool:newton`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:choose-direct-newton-or-a-shared-stage-bridge provenance names 'nvidia skills'
+- uses [Newton](../tool/newton-physics.md) (`tool:newton-physics`): method:choose-direct-newton-or-a-shared-stage-bridge summary names 'newton'

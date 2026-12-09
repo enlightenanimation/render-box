@@ -8,10 +8,11 @@ Browser MMD scene editor (characters, motions, physics) with an AI agent that se
 - Pinned at: 7a642f08a8beaba11cedb34212ef9b9386a7df9b
 - Licence: AGPL-3.0
 - Also called: miku miku dance, mmd
+- 'mmd' also names, in rank order: `format:pmx`
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

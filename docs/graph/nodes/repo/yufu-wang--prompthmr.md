@@ -11,7 +11,7 @@ Promptable 3D human mesh recovery using boxes, masks or text prompts.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

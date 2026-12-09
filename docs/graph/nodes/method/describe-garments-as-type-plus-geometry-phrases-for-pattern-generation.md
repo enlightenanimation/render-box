@@ -4,7 +4,7 @@ Method · `method:describe-garments-as-type-plus-geometry-phrases-for-pattern-ge
 
 Ask a vision-language model to describe each outer garment as a type name and a list of geometry-only phrases (length, width, sleeves, collar, hem), never colour or material, returned as JSON per body slot, then map them into sewing-pattern configs.
 
-- Source: https://github.com/biansy000/ChatGarment
+- Source: https://github.com/biansy000/ChatGarment/blob/798c34ac04319668aaa0e3a3a02d44284fbd70ec/docs/prompts/smplified_image_description.txt
 - Also called: chatgarment prompt, garment captioning, sewing pattern from image
 
 ## When to use
@@ -41,5 +41,5 @@ biansy000/chatgarment docs/prompts/*.txt, llava/prompts_utils.py
 
 ## Links
 
-- part of [ChatGarment](../repo/biansy000--chatgarment.md) (`repo:biansy000/chatgarment`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [ChatGarment](../repo/biansy000--chatgarment.md) (`repo:biansy000/chatgarment`): method:describe-garments-as-type-plus-geometry-phrases-for-pattern-generation provenance names 'biansy000 chatgarment'
+- uses [JSON](../format/json.md) (`format:json`): method:describe-garments-as-type-plus-geometry-phrases-for-pattern-generation summary names 'json'

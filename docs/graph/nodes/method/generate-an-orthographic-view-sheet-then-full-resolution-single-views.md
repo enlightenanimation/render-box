@@ -41,5 +41,5 @@ chingswy/unrender references/methods/view_prompts.md, SKILL.md
 
 ## Links
 
-- part of [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`)
-- uses [Rebuild a photo as readable Blender code](rebuild-a-photo-as-readable-blender-code.md) (`method:rebuild-a-photo-as-readable-blender-code`)
+- part of [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`): method:generate-an-orthographic-view-sheet-then-full-resolution-single-views provenance names 'chingswy unrender'
+- uses [Rebuild a photo as readable Blender code](rebuild-a-photo-as-readable-blender-code.md) (`method:rebuild-a-photo-as-readable-blender-code`): method:generate-an-orthographic-view-sheet-then-full-resolution-single-views provenance names 'unrender'

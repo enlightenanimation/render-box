@@ -8,10 +8,11 @@ Anthropic's agentic coding CLI with a plugin marketplace of skills such as front
 - Pinned at: 44369866a3df2e46e0643fa13d5394020ea797b0
 - Licence: unknown
 - Also called: claude code
+- 'claude code' also names, in rank order: `project:claude-code`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

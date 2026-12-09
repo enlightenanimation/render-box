@@ -41,7 +41,7 @@ https://github.com/SihanXU/openworld/blob/0863ec8c3a718ab29ded4096a391c555f3d38a
 
 ## Links
 
-- part of [OpenWorld RPG](../repo/sihanxu--openworld.md) (`repo:sihanxu/openworld`)
+- part of [OpenWorld RPG](../repo/sihanxu--openworld.md) (`repo:sihanxu/openworld`): method:fill-undefined-game-interactions-with-validated-llm-patches provenance names 'sihanxu openworld'
 
 ## Linked from
 

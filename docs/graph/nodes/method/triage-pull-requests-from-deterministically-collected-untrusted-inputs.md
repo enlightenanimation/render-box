@@ -41,5 +41,4 @@ docling-project/docling .github/ai-triage/triage-prompt.md, issue-prompt.md
 
 ## Links
 
-- alternative to [Fence untrusted public text in agent stage prompts](fence-untrusted-public-text-in-agent-stage-prompts.md) (`method:fence-untrusted-public-text-in-agent-stage-prompts`): adds deterministic pre-collection, duplicate candidate diffs and a single JSON output schema
-- part of [docling](../repo/docling-project--docling.md) (`repo:docling-project/docling`)
+- part of [docling](../repo/docling-project--docling.md) (`repo:docling-project/docling`): method:triage-pull-requests-from-deterministically-collected-untrusted-inputs provenance names 'docling project docling'

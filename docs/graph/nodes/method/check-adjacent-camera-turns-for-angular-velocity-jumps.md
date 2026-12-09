@@ -4,6 +4,8 @@ Method · `method:check-adjacent-camera-turns-for-angular-velocity-jumps`
 
 Interpolating each orientation span independently can snap angular speed where two spans meet.
 
+- Source: docs/methods-3d-camera.md#check-adjacent-camera-turns-for-angular-velocity-jumps
+
 ## Decide
 
 Use a rotation curve with neighboring-key tangents when the shot needs continuous angular velocity. Keep an explicit snap for intentional accents.

@@ -8,11 +8,12 @@ Rebuilds grey Blender blockouts with PBR materials and fitted lights against gen
 - Pinned at: ac82c32b00b56d6221a08796176cd8036694e123
 - Licence: MIT
 - Also called: blockout to real
+- 'blockout to real' also names, in rank order: `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`, `method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`
 
 ## Links
 
-- implements [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`): repo:gokayfem/blockout-to-real locator names 'blockout to real'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -41,5 +41,4 @@ google/elephant-goldfish-model skills/egm-bootstrap/SKILL.md, skills/egm-drift-r
 
 ## Links
 
-- part of [Elephant-Goldfish Model](../repo/google--elephant-goldfish-model.md) (`repo:google/elephant-goldfish-model`)
-- uses [Draft with full context, then review with fresh subagents](draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`)
+- part of [Elephant-Goldfish Model](../repo/google--elephant-goldfish-model.md) (`repo:google/elephant-goldfish-model`): method:keep-a-contract-readme-per-directory provenance names 'google elephant goldfish model'

@@ -41,11 +41,6 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`)
-- uses [blender.render](../op/blender.render.md) (`op:blender.render`)
-
-## Linked from
-
-- [Vertical short export spec check](../verifier/vertical-short-export-spec.md) (`verifier:vertical-short-export-spec`) verifies this
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:room-short-9x16 provenance names 'mengto skills'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:room-short-9x16 method names 'blender'
+- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`): read in mengto/skills at 6f5ed48224e2: agent-skills/video-editing/room-short-9x16/references/prompts.md names 'seedance 2 5'

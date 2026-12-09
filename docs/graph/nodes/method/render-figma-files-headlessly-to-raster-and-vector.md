@@ -4,7 +4,7 @@ Method · `method:render-figma-files-headlessly-to-raster-and-vector`
 
 Parse .fig binaries or REST JSON into an editable scene and render it without a browser to PNG, JPEG, WebP, PDF or SVG through a WASM canvas engine.
 
-- Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/packages/grida-canvas-sdk-render-figma/AGENTS.md
+- Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/packages/grida-canvas-sdk-render-figma/lib.ts
 - Also called: fig to png, fig-kiwi, figma headless render, refig
 
 ## When to use
@@ -41,6 +41,6 @@ https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/p
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:render-figma-files-headlessly-to-raster-and-vector provenance names 'gridaco grida'
+- uses [PNG](../format/png.md) (`format:png`): method:render-figma-files-headlessly-to-raster-and-vector summary names 'png'
+- uses [SVG](../format/svg.md) (`format:svg`): method:render-figma-files-headlessly-to-raster-and-vector summary names 'svg'

@@ -10,8 +10,8 @@ TypeScript Web3D library (WebGL2, WebGPU) loading glTF and VRM, with a node shad
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [VRM](../format/vrm.md) (`format:vrm`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [VRM](../format/vrm.md) (`format:vrm`): repo:actnwit/rhodonitets summary names 'vrm'
 
 ## Linked from
 

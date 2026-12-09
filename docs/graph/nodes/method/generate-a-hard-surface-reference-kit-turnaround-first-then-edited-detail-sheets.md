@@ -4,7 +4,10 @@ Method · `method:generate-a-hard-surface-reference-kit-turnaround-first-then-ed
 
 Describe each machine with real dimensions, parts and wear; generate a six-view turnaround first, then make orthographic, detail and close-up sheets as image edits of it so all sheets show one design.
 
+- Source: https://github.com/apekshik/anymachine/blob/d7b9bbdba880cad7ea654f561956b08ac1252d23/hardsurface/rig2_blender/kit/aircraft/helicopter/sheets/heli_close5_gear.png.prompt.txt
 - Also called: close-up sheet, modelling reference, reference sheet prompt, turnaround sheet
+- 'reference sheet prompt' also names, in rank order: `method:compile-a-multi-view-character-sheet-prompt-from-a-view-state`
+- 'turnaround sheet' also names, in rank order: `method:write-a-3d-ready-subject-prompt-for-image-to-3d`, `method:character-turnaround-sheet`
 
 ## When to use
 
@@ -41,5 +44,4 @@ https://github.com/apekshik/anymachine hardsurface/rig2_blender/kit/sheets/*.pro
 ## Links
 
 - alternative to [Lock a turnaround sheet before 3D or video generation](lock-a-turnaround-sheet-before-generating-3d.md) (`method:lock-a-turnaround-sheet-before-generating-3d`): adds metric dimensions, condition text and a fixed edit chain of detail sheets from the turnaround
-- part of [AnyMachine](../repo/apekshik--anymachine.md) (`repo:apekshik/anymachine`)
-- uses [Rig a machine from measured joint axes, then check overlap and foot slip](rig-a-machine-from-measured-joint-axes-and-check-overlap-and-foot-slip.md) (`method:rig-a-machine-from-measured-joint-axes-and-check-overlap-and-foot-slip`)
+- part of [AnyMachine](../repo/apekshik--anymachine.md) (`repo:apekshik/anymachine`): method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets provenance names 'apekshik anymachine'

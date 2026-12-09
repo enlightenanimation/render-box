@@ -4,6 +4,7 @@ Format · `format:sbs`
 
 XML material graph package of Substance Designer; MaterialCraft reads and writes it with a clean-room codec as its main project format.
 
+- Source: https://experienceleague.adobe.com/ko/docs/substance-3d-designer/using/getting-started/overview/what-is-a-substance-3d-file
 - Also called: Substance graph, sbs
 
 ## Linked from

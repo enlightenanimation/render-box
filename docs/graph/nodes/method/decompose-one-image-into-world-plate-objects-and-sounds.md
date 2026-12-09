@@ -4,7 +4,9 @@ Method · `method:decompose-one-image-into-world-plate-objects-and-sounds`
 
 Survey one image literally into JSON of rigid objects, generate each object as its own 3D model, remove them with a removal-only edit into a clean plate, build the world from the plate, then add sounds.
 
+- Source: https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/agents/image-blast-plate.md
 - Also called: clean plate, image to 3d scene, image to world, object extraction
+- 'image to 3d scene' also names, in rank order: `method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`
 
 ## When to use
 
@@ -40,6 +42,5 @@ https://github.com/neilsonnn/image-blaster .claude/skills/
 
 ## Links
 
-- part of [image-blaster](../repo/neilsonnn--image-blaster.md) (`repo:neilsonnn/image-blaster`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [image-blaster](../repo/neilsonnn--image-blaster.md) (`repo:neilsonnn/image-blaster`): method:decompose-one-image-into-world-plate-objects-and-sounds provenance names 'neilsonnn image blaster'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:decompose-one-image-into-world-plate-objects-and-sounds expected_artifact names 'glb'

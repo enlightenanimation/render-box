@@ -11,8 +11,8 @@ Single photo to textured 3D asset: a 33.6M adapter predicts PBR in the reference
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:supra-3d/supra-tex summary names 'glb'
 
 ## Linked from
 

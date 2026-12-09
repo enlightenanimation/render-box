@@ -4,6 +4,7 @@ Method · `method:express-camera-projection-as-a-drawing-property`
 
 Bucket numeric angles into qualitative registers and face-visibility phrases; for drawn mediums describe projection as a property of the drawing (flat plan view) rather than camera hardware, which triggers photorealism.
 
+- Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/docs/research/08-camera-prompting.md
 - Also called: camera prompting, projection language, view grammar
 
 ## When to use
@@ -40,4 +41,4 @@ eren23/openflipbook docs/research/08-camera-prompting.md
 
 ## Links
 
-- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`)
+- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`): method:express-camera-projection-as-a-drawing-property provenance names 'eren23 openflipbook'

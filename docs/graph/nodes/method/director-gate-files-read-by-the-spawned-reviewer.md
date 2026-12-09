@@ -4,6 +4,7 @@ Method · `method:director-gate-files-read-by-the-spawned-reviewer`
 
 Store each director or lead review gate (trigger, context fields, prompt, verdict words) in its own file; the calling skill passes only the path and the named context, and the reviewer agent reads the gate in its own context.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/director-gates.md
 - Also called: director gates, gate id, review gate index
 
 ## When to use
@@ -40,4 +41,4 @@ donchitos/claude-code-game-studios .claude/docs/director-gates.md and director-g
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:director-gate-files-read-by-the-spawned-reviewer provenance names 'donchitos claude code game studios'

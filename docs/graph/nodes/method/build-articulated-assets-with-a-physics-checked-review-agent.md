@@ -4,7 +4,7 @@ Method · `method:build-articulated-assets-with-a-physics-checked-review-agent`
 
 Write the object as procedural code and accept it only after a review agent sees physics simulation feedback on its joints.
 
-- Source: repo:physicalvision/artisan
+- Source: https://github.com/physicalvision/artisan/blob/92b00324a8e1362d09d0ffeb90be26ea30479696/README.md
 - Status: proposed
 - Also called: build articulated assets with a physics-checked review agent
 
@@ -43,6 +43,4 @@ repo:physicalvision/artisan; post:2118350120538255664
 ## Linked from
 
 - [Plan and repair USD physics articulation from part boxes with simulation feedback](plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback.md) (`method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback`) alternative to this
-- [Repair a generated model only for listed review defects](repair-a-generated-model-only-for-listed-review-defects.md) (`method:repair-a-generated-model-only-for-listed-review-defects`) uses this
 - [Artisan](../repo/physicalvision--artisan.md) (`repo:physicalvision/artisan`) implements this
-- [Articulated asset collision, stability and mass benchmark](../verifier/articulated-asset-collision-stability-mass-benchmark.md) (`verifier:articulated-asset-collision-stability-mass-benchmark`) verifies this

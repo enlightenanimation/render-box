@@ -4,7 +4,9 @@ Method · `method:recover-the-native-grid-of-generated-pixel-art`
 
 Generated pixel art is drawn off-grid; estimate the true cell grid from several candidates, then collapse each cell to one pixel and snap to a palette.
 
+- Source: https://github.com/jenissimo/unfake.js/blob/663686899e8394dfda25efd7f2a947f008c6f676/README.md
 - Also called: clean pixel art, downscale pixel art, pixel grid
+- 'pixel grid' also names, in rank order: `method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art`
 
 ## When to use
 
@@ -40,8 +42,4 @@ repo:rhinoc/xprite-pixelate; https://outtascope.com/writing/pixel-art-restoratio
 
 ## Links
 
-- cites [xprite-pixelate](../repo/rhinoc--xprite-pixelate.md) (`repo:rhinoc/xprite-pixelate`)
-
-## Linked from
-
-- [Pixel-art grid recovery benchmark (xbench)](../verifier/pixel-art-grid-recovery-benchmark.md) (`verifier:pixel-art-grid-recovery-benchmark`) verifies this
+- cites [xprite-pixelate](../repo/rhinoc--xprite-pixelate.md) (`repo:rhinoc/xprite-pixelate`): method:recover-the-native-grid-of-generated-pixel-art provenance names 'rhinoc xprite pixelate'

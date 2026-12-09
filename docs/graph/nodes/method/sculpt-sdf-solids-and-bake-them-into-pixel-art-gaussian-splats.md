@@ -4,7 +4,9 @@ Method · `method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats
 
 Write a scene as a seeded JS/JSON build function that unions and subtracts signed-distance primitives with palette material indices, bake the solid to splats, and render the same world headless on CPU or in WebGL.
 
+- Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/README.md
 - Also called: code-sculpted scene, ink studio, pixel art splats, sdf sculpt, signed distance modelling
+- 'pixel art splats' also names, in rank order: `method:write-gaussian-splats-from-sdfs-and-pixelate`, `repo:cobanov/pixelart-gaussiansplat`
 
 ## When to use
 
@@ -40,7 +42,7 @@ siliconjungle/shapeshift-labs-ink-studio README.md (First sculpted scene) and ex
 
 ## Links
 
-- part of [shapeshift-labs-ink-studio](../repo/siliconjungle--shapeshift-labs-ink-studio.md) (`repo:siliconjungle/shapeshift-labs-ink-studio`)
-- requires [node](../tool/node.md) (`tool:node`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [shapeshift-labs-ink-studio](../repo/siliconjungle--shapeshift-labs-ink-studio.md) (`repo:siliconjungle/shapeshift-labs-ink-studio`): method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats provenance names 'siliconjungle shapeshift labs ink studio'
+- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`): read in siliconjungle/shapeshift-labs-ink-studio at 3f5b5d879dc3: README.md names 'gaussian ply'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats method names 'glb'
+- uses [node](../tool/node.md) (`tool:node`): read in siliconjungle/shapeshift-labs-ink-studio at 3f5b5d879dc3: README.md names 'node'

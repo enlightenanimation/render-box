@@ -41,8 +41,8 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
-- uses [Unity](../tool/unity.md) (`tool:unity`)
-- uses [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:author-engine-collision-proxies-by-recipe-and-naming-convention provenance names 'arjun988 blender skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:author-engine-collision-proxies-by-recipe-and-naming-convention provenance names 'blender'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:author-engine-collision-proxies-by-recipe-and-naming-convention summary names 'godot'
+- uses [Unity](../tool/unity.md) (`tool:unity`): method:author-engine-collision-proxies-by-recipe-and-naming-convention summary names 'unity'
+- uses [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`): method:author-engine-collision-proxies-by-recipe-and-naming-convention summary names 'unreal'

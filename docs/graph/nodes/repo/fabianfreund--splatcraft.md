@@ -11,4 +11,4 @@ Local Gaussian splat studio: frame extraction, camera alignment with flagged fra
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

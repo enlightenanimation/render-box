@@ -8,10 +8,11 @@ Source repository · `repo:patch-gg/pixelfx`
 - Pinned at: 5294518ce7c72e48b6100a744596e0acf57f2826
 - Licence: MIT
 - Also called: pixelfx
+- 'pixelfx' also names, in rank order: `method:draft-render-look-refine-a-code-drawn-pixel-effect`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

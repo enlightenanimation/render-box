@@ -7,9 +7,9 @@ Image-to-3D refiner trained on about two million curated assets: takes a coarse 
 - Source: https://github.com/hi3d-official/Hi3Dv1.0
 - Pinned at: 13657ad09afaa92e350b461a1cd66399e44a59c4
 - Licence: unknown
-- Also called: hi3d, mesh refine
+- Also called: mesh refine
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Hunyuan3D-2mini](../model/tencent--hunyuan3d-2mini.md) (`model:tencent/hunyuan3d-2mini`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [Hunyuan3D-2mini](../model/tencent--hunyuan3d-2mini.md) (`model:tencent/hunyuan3d-2mini`): repo:hi3d-official/hi3dv1.0 summary names 'hunyuan3d 2mini'

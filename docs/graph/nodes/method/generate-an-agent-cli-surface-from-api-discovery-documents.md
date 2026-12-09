@@ -6,6 +6,7 @@ Build a CLI whose commands are created at run time from each service's discovery
 
 - Source: https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/AGENTS.md
 - Also called: dynamic discovery cli, google workspace cli, gws
+- 'google workspace cli' also names, in rank order: `repo:googleworkspace/cli`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1
 
 ## Links
 
-- part of [Google Workspace CLI](../repo/googleworkspace--cli.md) (`repo:googleworkspace/cli`)
+- part of [Google Workspace CLI](../repo/googleworkspace--cli.md) (`repo:googleworkspace/cli`): method:generate-an-agent-cli-surface-from-api-discovery-documents summary names 'cli'

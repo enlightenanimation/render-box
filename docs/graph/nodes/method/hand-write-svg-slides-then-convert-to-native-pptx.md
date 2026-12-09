@@ -4,7 +4,9 @@ Method · `method:hand-write-svg-slides-then-convert-to-native-pptx`
 
 Routed deck workflow: a strategist plans, an image step supplies pictures, an executor writes each slide as SVG, and tools convert it to editable DrawingML PPTX.
 
+- Source: https://github.com/hugohe3/ppt-master/blob/f2f03da8f81bea8eec6ab680809fcf106cb20041/AGENTS.md
 - Also called: editable deck generation, ppt master, svg to pptx
+- 'ppt master' also names, in rank order: `repo:hugohe3/ppt-master`
 
 ## When to use
 
@@ -40,13 +42,11 @@ skills/ppt-master/SKILL.md and AGENTS.md, hugohe3/ppt-master@f2f03da8
 
 ## Links
 
-- implements [PowerPoint deck](../format/pptx.md) (`format:pptx`)
-- part of [ppt-master](../repo/hugohe3--ppt-master.md) (`repo:hugohe3/ppt-master`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- implements [PowerPoint deck](../format/pptx.md) (`format:pptx`): method:hand-write-svg-slides-then-convert-to-native-pptx summary names 'pptx'
+- part of [ppt-master](../repo/hugohe3--ppt-master.md) (`repo:hugohe3/ppt-master`): method:hand-write-svg-slides-then-convert-to-native-pptx provenance names 'hugohe3 ppt master'
+- uses [SVG](../format/svg.md) (`format:svg`): method:hand-write-svg-slides-then-convert-to-native-pptx summary names 'svg'
 
 ## Linked from
 
 - [Author a slide deck as one SVG per slide in a canvas bundle](author-a-slide-deck-as-one-svg-per-slide-in-a-canvas-bundle.md) (`method:author-a-slide-deck-as-one-svg-per-slide-in-a-canvas-bundle`) alternative to this
 - [Author office documents through a routed skill and render pages to check](author-office-documents-through-a-routed-skill-and-render-pages-to-check.md) (`method:author-office-documents-through-a-routed-skill-and-render-pages-to-check`) alternative to this
-- [Place PPTX blocks on a footer rail with a flow cursor](place-pptx-blocks-on-a-footer-rail-with-a-flow-cursor.md) (`method:place-pptx-blocks-on-a-footer-rail-with-a-flow-cursor`) alternative to this
-- [Size slide text boxes from a line-height table on a fixed canvas](size-slide-text-boxes-from-a-line-height-table.md) (`method:size-slide-text-boxes-from-a-line-height-table`) alternative to this

@@ -11,5 +11,5 @@ Browser and desktop sprite editor with layers, frames, tilemaps and .aseprite im
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Aseprite file](../format/aseprite.md) (`format:aseprite`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Aseprite file](../format/aseprite.md) (`format:aseprite`): repo:vicimpa/pixprite summary names 'aseprite'

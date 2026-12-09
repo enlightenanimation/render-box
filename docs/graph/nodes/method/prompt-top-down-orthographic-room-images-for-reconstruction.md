@@ -6,6 +6,7 @@ A parameterised prompt template (room type, users, furniture, decorations, zones
 
 - Source: https://github.com/YxuanAr/Code-as-Room/blob/33e3bfed081dfafa91b9432d1fb7eec7b23b50b3/image_prompt_gen/generated_prompts_example.json
 - Also called: Code-as-Room, floor plan image prompt, top-down room prompt
+- 'code as room' also names, in rank order: `repo:yxuanar/code-as-room`
 
 ## When to use
 
@@ -41,5 +42,5 @@ YxuanAr/Code-as-Room image_prompt_gen/generated_prompts_example.json @33e3bfe
 
 ## Links
 
-- part of [Code-as-Room](../repo/yxuanar--code-as-room.md) (`repo:yxuanar/code-as-room`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [Code-as-Room](../repo/yxuanar--code-as-room.md) (`repo:yxuanar/code-as-room`): method:prompt-top-down-orthographic-room-images-for-reconstruction provenance names 'yxuanar code as room'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:prompt-top-down-orthographic-room-images-for-reconstruction trigger names 'blender'

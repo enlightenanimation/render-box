@@ -11,4 +11,4 @@ Agent plugin that spends NotebookLM credits to turn PDFs and videos into slides,
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

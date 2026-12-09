@@ -11,6 +11,6 @@ Blender add-on to import, render and edit Gaussian splats, with painting of spla
 
 ## Links
 
-- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: GPL-2.0
+- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`): read in kiri-innovation/3dgs-render-blender-addon at 0a1030ff08b8: CONTRIBUTING.md names '3dgs ply'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:kiri-innovation/3dgs-render-blender-addon summary names 'blender'

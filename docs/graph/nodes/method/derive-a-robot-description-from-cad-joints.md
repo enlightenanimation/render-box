@@ -42,8 +42,8 @@ https://github.com/earthtojake/text-to-cad@f288a308c42c skills/robot-simulation/
 
 ## Links
 
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
-- requires [build123d](../tool/build123d.md) (`tool:build123d`)
-- requires [MuJoCo](../tool/mujoco.md) (`tool:mujoco`)
-- uses [mjcf](../format/mjcf.md) (`format:mjcf`)
-- uses [urdf](../format/urdf.md) (`format:urdf`)
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:derive-a-robot-description-from-cad-joints provenance names 'earthtojake text to cad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- requires [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): method:derive-a-robot-description-from-cad-joints method names 'mujoco'
+- uses [mjcf](../format/mjcf.md) (`format:mjcf`): method:derive-a-robot-description-from-cad-joints summary names 'mjcf'
+- uses [urdf](../format/urdf.md) (`format:urdf`): method:derive-a-robot-description-from-cad-joints summary names 'urdf'

@@ -4,7 +4,7 @@ Method · `method:augment-a-fixed-camera-video-by-tagging-swappable-caption-phra
 
 Caption the source clip, have an LLM tag only literally written weather, time-of-day or lighting phrases, swap them for target values, then polish the prompt for a video-to-video transfer model so the scene layout stays fixed.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/physical-ai-video-data-augmentation
+- Source: https://github.com/NVIDIA/skills/blob/506c82413bc353c275d04dd4688d7f9ea2c242a4/skills/physical-ai-video-data-augmentation/assets/cookbooks/city_traffic/augmentation/prompts/template_generation_system_prompt.md
 - Also called: Cosmos Transfer augmentation, prompt polishing, time of day swap, video data augmentation, weather swap
 
 ## When to use
@@ -41,5 +41,4 @@ NVIDIA/skills skills/physical-ai-video-data-augmentation/assets/cookbooks/*/augm
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- uses [NVIDIA Cosmos Transfer](../tool/cosmos-transfer.md) (`tool:cosmos-transfer`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:augment-a-fixed-camera-video-by-tagging-swappable-caption-phrases provenance names 'nvidia skills'

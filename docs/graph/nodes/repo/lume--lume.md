@@ -11,5 +11,5 @@ HTML custom elements for 3D scenes on top of three.js (models, lights, cameras) 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:lume/lume summary names 'three'

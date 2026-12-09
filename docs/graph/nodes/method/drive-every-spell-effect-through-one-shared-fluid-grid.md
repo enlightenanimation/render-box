@@ -4,6 +4,7 @@ Method · `method:drive-every-spell-effect-through-one-shared-fluid-grid`
 
 Instead of separate particle effects, inject every effect as sources of density, heat and velocity into one grid fluid simulation, then quantise the result to the pixel palette, so effects collide and mix.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: grid fluid magic, pixel fluid spells, shared fluid vfx
 
 ## When to use
@@ -37,7 +38,3 @@ Effects pass through each other, colours outside the palette, grid blur washing 
 ## Provenance
 
 post:2122218970086621309 (MAGOS: every spell is part of the same fluid simulation)
-
-## Links
-
-- uses [particles.batch](../op/particles.batch.md) (`op:particles.batch`)

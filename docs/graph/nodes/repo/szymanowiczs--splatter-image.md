@@ -11,5 +11,4 @@ Single image to object 3D Gaussian splats in a fast feed-forward pass.
 
 ## Links
 
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause

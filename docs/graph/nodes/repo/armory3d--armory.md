@@ -10,4 +10,5 @@ Open 3D game engine fully integrated with Blender, with a scriptable renderer.
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [Zlib](../licence/zlib.md) (`licence:zlib`): licence field: Zlib
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:armory3d/armory summary names 'blender'

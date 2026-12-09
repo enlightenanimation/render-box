@@ -4,7 +4,7 @@ Method · `method:separate-source-facts-inferences-and-invented-design`
 
 In any creative agent step, keep stated facts, conservative inferences and new design apart, and anchor continuations on the last delivered state.
 
-- Source: https://github.com/saturndec/waoowaoo
+- Source: https://github.com/saturndec/waoowaoo/blob/dfec20e32298ed675050329e4a41477024148399/src/lib/creative-skills/skills/creative-core/SKILL.md
 - Also called: continuation state, creative core, fact boundary
 
 ## When to use
@@ -41,4 +41,4 @@ saturndec/waoowaoo creative-skills/creative-core/SKILL.md
 
 ## Links
 
-- part of [waoowaoo](../repo/saturndec--waoowaoo.md) (`repo:saturndec/waoowaoo`)
+- part of [waoowaoo](../repo/saturndec--waoowaoo.md) (`repo:saturndec/waoowaoo`): method:separate-source-facts-inferences-and-invented-design provenance names 'saturndec waoowaoo'

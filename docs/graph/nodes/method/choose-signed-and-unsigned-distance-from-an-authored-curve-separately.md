@@ -4,6 +4,8 @@ Method · `method:choose-signed-and-unsigned-distance-from-an-authored-curve-sep
 
 Distance magnitudes alone do not tell a viewer which side of an oriented curve a region lies on.
 
+- Source: docs/methods-geometry-mesh.md#choose-signed-and-unsigned-distance-from-an-authored-curve-separately
+
 ## Decide
 
 Save the curve direction and declare where the sign is required. Draw unsigned distance when the two sides have the same meaning or the orientation is undefined.

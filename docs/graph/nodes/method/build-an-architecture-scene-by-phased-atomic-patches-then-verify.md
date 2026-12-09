@@ -4,6 +4,7 @@ Method · `method:build-an-architecture-scene-by-phased-atomic-patches-then-veri
 
 An agent edits a building scene graph through semantic tools, sends each phase's many edits as one ordered atomic patch, respects parent invariants (walls under levels, openings under walls), checkpoints milestones and runs a scene verifier before returning the editor link.
 
+- Source: https://github.com/pascalorg/editor/blob/a0760e52f2de55944202a1d5e43e2fe1ba66b71a/packages/mcp/src/prompts/from-brief.ts
 - Also called: BIM agent, apply_patch, floor plan agent, pascal editor mcp
 
 ## When to use
@@ -40,5 +41,4 @@ pascalorg/editor packages/mcp/src/prompts/from-brief.ts, scene-guidance.ts, skil
 
 ## Links
 
-- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`)
-- uses [IFC](../format/ifc.md) (`format:ifc`)
+- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`): method:build-an-architecture-scene-by-phased-atomic-patches-then-verify summary names 'editor'

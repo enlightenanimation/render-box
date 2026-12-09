@@ -4,6 +4,8 @@ Method · `method:import-disconnected-svg-subpaths-as-one-compound-item`
 
 A single SVG path element can contain several editable contours. A single-contour constructor can connect them during import.
 
+- Source: docs/methods-typography-layout.md#import-disconnected-svg-subpaths-as-one-compound-item
+
 ## Decide
 
 Use a constructor that recognizes multiple move commands and constructs a compound path. Preserve the item's shared style and identity while keeping each contour's initial point and segment list addressable.

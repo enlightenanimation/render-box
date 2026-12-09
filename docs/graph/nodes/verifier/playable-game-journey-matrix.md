@@ -9,5 +9,5 @@ A grid of player journey steps by device variant, each cell passed by a determin
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [Test playable web games with a journey matrix and real browser evidence](../method/test-playable-web-games.md) (`method:test-playable-web-games`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:playable-game-journey-matrix locator names 'mengto skills'
+- verifies [Test playable web games with a journey matrix and real browser evidence](../method/test-playable-web-games.md) (`method:test-playable-web-games`): verifier:playable-game-journey-matrix locator names 'test playable web games'

@@ -4,6 +4,7 @@ Method · `method:split-an-accepted-plan-into-disjoint-verified-lanes`
 
 Choose single-owner, ordered or parallel execution for an accepted plan; parallel lanes must have disjoint write scopes, their own acceptance criteria, verification commands and owner, with one active item at a time on a phase checklist.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/ulw-work/references/dependency-topology.md
 - Also called: parallel lanes, ultrawork, worktree lanes
 
 ## When to use
@@ -40,8 +41,4 @@ rlaope/oh-my-hermes skills/ulw-work/SKILL.md
 
 ## Links
 
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
-
-## Linked from
-
-- [Reconcile parallel worktrees through a facilitated agent chat](reconcile-parallel-worktrees-through-a-facilitated-agent-chat.md) (`method:reconcile-parallel-worktrees-through-a-facilitated-agent-chat`) alternative to this
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:split-an-accepted-plan-into-disjoint-verified-lanes provenance names 'rlaope oh my hermes'

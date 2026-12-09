@@ -10,4 +10,4 @@ Small browser games as isometric pixel dioramas drawn in real time from code, ea
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

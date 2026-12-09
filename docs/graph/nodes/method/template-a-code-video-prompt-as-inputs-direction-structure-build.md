@@ -4,6 +4,7 @@ Method · `method:template-a-code-video-prompt-as-inputs-direction-structure-bui
 
 Reusable video prompt that first asks the user for named variables, then gives direction, a beat-by-beat structure and build rules in numbers rather than adjectives.
 
+- Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xnicc0-516612.md
 - Also called: ask me for template, inputs block prompt, reusable motion prompt
 
 ## When to use
@@ -40,9 +41,4 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (e.g. product-laun
 
 ## Links
 
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
-- uses [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`)
-
-## Linked from
-
-- [Direct a one-shape UI launch film as a pure function of time on a beat grid](direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid.md) (`method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid`) uses this
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:template-a-code-video-prompt-as-inputs-direction-structure-build provenance names 'yihui dev awesome opus5 5 videos'

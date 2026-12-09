@@ -4,7 +4,7 @@ Method · `method:triage-a-supplied-security-finding-against-policy-and-code-evi
 
 Take a scanner report, advisory or ticket, read the repository's security policy and the code, and decide true or false positive and severity from static evidence only, without discovery, runtime validation or fixes.
 
-- Source: https://github.com/openai/codex-security/blob/main/plugins/codex-security/skills/triage-finding/SKILL.md
+- Source: https://github.com/openai/codex-security/blob/7030cf5dd65294c03cc1d7c91dba1e5d52101205/plugins/codex-security/skills/triage-finding/SKILL.md
 - Also called: false positive triage, finding triage, security policy
 
 ## When to use
@@ -41,7 +41,7 @@ openai/codex-security plugins/codex-security/skills/triage-finding/SKILL.md, def
 
 ## Links
 
-- part of [Codex Security](../repo/openai--codex-security.md) (`repo:openai/codex-security`)
+- part of [Codex Security](../repo/openai--codex-security.md) (`repo:openai/codex-security`): method:triage-a-supplied-security-finding-against-policy-and-code-evidence provenance names 'openai codex security'
 
 ## Linked from
 

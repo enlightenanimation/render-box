@@ -11,7 +11,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

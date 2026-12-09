@@ -4,7 +4,7 @@ Method · `method:paint-masked-synthetic-defects-with-a-fine-tuned-diffusion-mod
 
 Place defect masks on clean images, fine-tune an image model to paint a defect inside a mask, generate, evaluate and refine quality, then pseudo-label the results for a detector.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-anomalygen
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-anomalygen/SKILL.md
 - Also called: AnomalyGen, anomaly generation, defect inpainting, synthetic defect images
 
 ## When to use
@@ -41,5 +41,4 @@ NVIDIA/skills skills/cdf-anomalygen/SKILL.md @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- uses [NVIDIA Cosmos Predict](../tool/cosmos-predict.md) (`tool:cosmos-predict`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:paint-masked-synthetic-defects-with-a-fine-tuned-diffusion-model provenance names 'nvidia skills'

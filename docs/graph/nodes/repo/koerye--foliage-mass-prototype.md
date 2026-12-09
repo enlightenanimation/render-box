@@ -11,8 +11,8 @@ Tool to build trees and rocks (branch editing, image-to-plant, procedural bark, 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:koerye/foliage-mass-prototype summary names 'glb'
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:split-explainer-elements-between-code-and-image-generation`
 
 Decide per element whether to build it in code (characters needing posable parts, exact text, UI, gauges) or generate it with an image model (textures, backdrops, props), so text stays exact and characters stay identical across frames.
 
+- Source: https://github.com/0xs4n4tg/papercut-explainer/blob/8d791944453f4e4b2d79322016762464173b1829/skills/papercut-explainer/references/asset-prompts.md
 - Also called: asset prompts, build vs generate, papercut assets
 
 ## When to use
@@ -40,4 +41,4 @@ Generated characters drifting between scenes; misspelled generated labels.
 
 ## Links
 
-- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`)
+- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`): method:split-explainer-elements-between-code-and-image-generation provenance names '0xs4n4tg papercut explainer'

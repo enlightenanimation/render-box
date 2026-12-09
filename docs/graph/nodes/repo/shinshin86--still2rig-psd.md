@@ -10,7 +10,7 @@ Agent runs See-through to split an anime still into layers, assembles a PSD, che
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

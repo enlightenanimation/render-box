@@ -4,7 +4,9 @@ Method · `method:prepend-a-style-anchor-and-fill-per-slot-image-prompts`
 
 Generate a page's image set from a three-layer prompt pack: one long style anchor prepended to every prompt, variable content slots, and per-slot composition templates, with each slot's size and aspect read from a manifest.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/design-templates/open-design-landing/assets/imagegen-prompts.md
 - Also called: image prompt pack, style anchor
+- 'style anchor' also names, in rank order: `method:anchor-a-multi-part-production-to-an-agreed-style-file`, `method:assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file`
 
 ## When to use
 
@@ -40,8 +42,8 @@ nexu-io/open-design design-templates/open-design-landing/assets/imagegen-prompts
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:prepend-a-style-anchor-and-fill-per-slot-image-prompts provenance names 'nexu io open design'
+- uses [PNG](../format/png.md) (`format:png`): method:prepend-a-style-anchor-and-fill-per-slot-image-prompts method names 'png'
 
 ## Linked from
 

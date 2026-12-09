@@ -4,6 +4,7 @@ Method · `method:fan-out-one-detection-skill-per-worker-agent`
 
 An orchestrator classifies the target, picks the relevant detection skills, and runs each in its own worker that loads exactly one skill and returns structured findings for a separate reviewer stage.
 
+- Source: https://github.com/tencent/ai-infra-guard/blob/97755a63a24905acfab403dfca9ad5cd42d9d8c8/agent-scan/agent_scan/prompt/system/agent_vulnerability_detector.md
 - Also called: one skill per agent, orchestrator workers, skill runner
 
 ## When to use
@@ -40,4 +41,4 @@ AI-Infra-Guard agent-scan system prompts
 
 ## Links
 
-- part of [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`)
+- part of [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`): method:fan-out-one-detection-skill-per-worker-agent provenance names 'ai infra guard'

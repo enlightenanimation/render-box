@@ -4,6 +4,7 @@ Method · `method:make-seamless-tiles-by-text-edge-check-and-3x3-stamp`
 
 Fix the grid from the game, draw a tile's interior, make first/last columns and rows continue in the text grid, then stamp 3x3 to spot seams; keep repeating tiles low-contrast and put features in variants.
 
+- Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/tileset/SKILL.md
 - Also called: autotile blob-47, seamless tile, tileset
 
 ## When to use
@@ -40,5 +41,5 @@ github.com/with-pebbly/aseprite-ai-artist skills/tileset
 
 ## Links
 
-- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`)
-- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`)
+- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`): method:make-seamless-tiles-by-text-edge-check-and-3x3-stamp provenance names 'with pebbly aseprite ai artist'
+- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`): method:make-seamless-tiles-by-text-edge-check-and-3x3-stamp provenance names 'aseprite'

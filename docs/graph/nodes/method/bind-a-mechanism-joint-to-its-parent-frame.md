@@ -4,6 +4,8 @@ Method · `method:bind-a-mechanism-joint-to-its-parent-frame`
 
 An editable hinge should stay attached when its assembly is moved or turned after a part has been placed.
 
+- Source: docs/methods-animation-motion.md#bind-a-mechanism-joint-to-its-parent-frame
+
 ## Decide
 
 Store the joint origin and axis relative to the parent and the moving part's rest transform separately. Evaluate the joint angle on a copy of the rest transform. Give the rest frame and joint limits independent editable controls.

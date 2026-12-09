@@ -4,6 +4,8 @@ Method · `method:bind-camera-roles-to-scripted-beats-instead-of-scene-insertion
 
 An edit can change when camera IDs are allocated by insertion order.
 
+- Source: docs/methods-3d-camera.md#bind-camera-roles-to-scripted-beats-instead-of-scene-insertion-order
+
 ## Decide
 
 Use stable shot roles, bind each to one camera and keep active-role changes on the edit clock. Save camera and slot identifiers in each witness frame.

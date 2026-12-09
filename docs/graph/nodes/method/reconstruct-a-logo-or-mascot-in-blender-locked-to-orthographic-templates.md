@@ -4,6 +4,7 @@ Method · `method:reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic
 
 Treat supplied templates as the contract: segment parts, register front, side, back and top views into one coordinate frame, test that one rigid model can satisfy them, build meshes from extracted contours, then fit and repair until every view passes.
 
+- Source: https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/contour-to-mesh/SKILL.md
 - Also called: 1:1 logo model, mascot reconstruction, reference to 3D, wireframe to 3D
 
 ## When to use
@@ -40,10 +41,10 @@ roble3/cc-blender-skill plugin/skills/reference-to-3d, mascot-logo-reconstructio
 
 ## Links
 
-- part of [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [Multiview silhouette and landmark fit report](../verifier/multiview-silhouette-and-landmark-fit-report.md) (`verifier:multiview-silhouette-and-landmark-fit-report`)
+- part of [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`): method:reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic-templates provenance names 'roble3 cc blender skill'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic-templates expected_artifact names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic-templates expected_artifact names 'blender'
+- uses [Multiview silhouette and landmark fit report](../verifier/multiview-silhouette-and-landmark-fit-report.md) (`verifier:multiview-silhouette-and-landmark-fit-report`): read in roble3/cc-blender-skill at a2634b588e80: plugin/skills/contour-to-mesh/SKILL.md
 
 ## Linked from
 

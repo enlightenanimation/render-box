@@ -6,6 +6,7 @@ Classify each asset (hero character, prop, architecture, UI media, sprite, VFX) 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-hybrid-game-assets/SKILL.md
 - Also called: asset pipeline, image to 3d choice, procedural vs imported
+- 'asset pipeline' also names, in rank order: `method:fit-generated-art-to-engine-ready-sprite-sheets`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-hybrid-game-assets provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): method:build-hybrid-game-assets trigger names 'three'

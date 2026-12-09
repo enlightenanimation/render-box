@@ -41,9 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-
-## Linked from
-
-- [Vertical short export spec check](../verifier/vertical-short-export-spec.md) (`verifier:vertical-short-export-spec`) verifies this
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:short-twin-camera provenance names 'mengto skills'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in mengto/skills at 6f5ed48224e2: agent-skills/video-editing/short-twin-camera/SKILL.md names 'ffmpeg'

@@ -12,5 +12,5 @@ Dependency-free HTML5 2D and 3D game engine with rendering, physics, particles, 
 ## Links
 
 - alternative to [phaser](../tool/phaser.md) (`tool:phaser`): tiny engine for browser games
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [HTML](../format/html.md) (`format:html`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [HTML](../format/html.md) (`format:html`): read in killedbyapixel/littlejs at 39251f421974: AGENTS.md names 'html'

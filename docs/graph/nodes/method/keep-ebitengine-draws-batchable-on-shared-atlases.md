@@ -4,7 +4,7 @@ Method · `method:keep-ebitengine-draws-batchable-on-shared-atlases`
 
 Order draw calls so successive ones share destination, blend, filter, shader and uniforms; let the automatic atlas pack images; inspect the real GPU command list rather than counting Go draw calls.
 
-- Source: https://github.com/hajimehoshi/ebiten/blob/HEAD/skills/efficient-ebitengine-rendering/SKILL.md
+- Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/efficient-ebitengine-rendering/SKILL.md
 - Also called: draw call batching, ebitengine performance, texture atlas batching
 
 ## When to use
@@ -41,5 +41,5 @@ hajimehoshi/ebiten skills/efficient-ebitengine-rendering/SKILL.md
 
 ## Links
 
-- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`)
-- requires [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`)
+- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`): method:keep-ebitengine-draws-batchable-on-shared-atlases provenance names 'hajimehoshi ebiten'
+- uses [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`): method:keep-ebitengine-draws-batchable-on-shared-atlases provenance names 'ebitengine'

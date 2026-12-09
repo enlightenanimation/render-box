@@ -4,6 +4,8 @@ Method · `method:keep-a-performance-loop-range-separate-from-its-alternating-di
 
 A gallery demonstration can begin and end on reserved source poses while alternating between them. Changing the direction setting alone still traverses the original range.
 
+- Source: docs/methods-animation-motion.md#keep-a-performance-loop-range-separate-from-its-alternating-direction
+
 ## Decide
 
 Define in and out points in source time. Apply the iteration direction separately and specify whether an edge frame is repeated by the delivery format.

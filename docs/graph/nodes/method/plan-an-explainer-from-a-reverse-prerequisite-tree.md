@@ -41,10 +41,9 @@ https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e
 
 ## Links
 
-- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`)
-- uses [manim](../tool/manim.md) (`tool:manim`)
+- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`): method:plan-an-explainer-from-a-reverse-prerequisite-tree provenance names 'harleycoops math to manim'
+- uses [manim](../tool/manim.md) (`tool:manim`): method:plan-an-explainer-from-a-reverse-prerequisite-tree provenance names 'manim'
 
 ## Linked from
 
 - [Specialist chain for Manim films: brief, mathematics, storyboard, scene](specialist-chain-brief-math-storyboard-scene-for-manim-films.md) (`method:specialist-chain-brief-math-storyboard-scene-for-manim-films`) requires this
-- [Write a verbose LaTeX scene spec before Manim code](write-a-verbose-latex-scene-spec-before-manim-code.md) (`method:write-a-verbose-latex-scene-spec-before-manim-code`) requires this

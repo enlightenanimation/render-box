@@ -4,7 +4,7 @@ Method · `method:regional-prompting-by-masked-cross-attention`
 
 Give separate prompts to image regions by encoding each prompt, concatenating them, and masking attention so each region reads only its own tokens.
 
-- Source: https://github.com/invoke-ai/invokeai
+- Source: https://github.com/invoke-ai/invokeai/blob/254193564d7f51809c57b3a46e512a1a39f08d07/Stable_Diffusion_v1_Model_Card.md
 - Also called: attention mask, region conditioning, regional prompt
 
 ## When to use
@@ -41,4 +41,4 @@ invoke-ai/invokeai backend/anima/regional_prompting.py and flux, flux2, krea2, z
 
 ## Links
 
-- part of [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`)
+- part of [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`): method:regional-prompting-by-masked-cross-attention provenance names 'invoke ai invokeai'

@@ -4,4 +4,5 @@ Paper · `paper:volumetric-primitives-scattering-emissive-media`
 
 Represents participating media as mixtures of kernel-based 3D volumetric primitives for fast rendering and reconstruction.
 
+- Source: https://arxiv.org/abs/2405.15425v1
 - Also called: scattering media, volumetric primitives

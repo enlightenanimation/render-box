@@ -8,14 +8,14 @@ Agent skill that builds an offline interactive three.js simulator of a real mach
 - Pinned at: a91262ac1109051e014662d42ecb0b7bc1f113b1
 - Licence: MIT
 - Also called: exploded view, machine simulator, machine simulator skill, teardown skill
+- 'exploded view' also names, in rank order: `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`, `method:author-a-machine-cutaway-as-a-validated-parts-motion-spec`, `paper:bang-generative-exploded-dynamics`
+- 'teardown' also names, in rank order: `method:drive-a-mechanism-simulator-from-one-real-dimensioned-input`
 
 ## Links
 
-- part of [claude-motion](whaleyxbt--claude-motion.md) (`repo:whaleyxbt/claude-motion`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [claude-motion](whaleyxbt--claude-motion.md) (`repo:whaleyxbt/claude-motion`): repo:elvarofficial/teardown summary names 'claude motion'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:elvarofficial/teardown summary names 'three'
 
 ## Linked from
 

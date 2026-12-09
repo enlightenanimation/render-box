@@ -11,4 +11,4 @@ Minecraft build benchmark: models write builds from prompts, results judged by p
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

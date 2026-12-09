@@ -11,7 +11,7 @@ Browser and desktop app tracking face, body and hands from a webcam or video to 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [BVH](../format/bvh.md) (`format:bvh`)
-- uses [VRM](../format/vrm.md) (`format:vrm`)
-- uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [BVH](../format/bvh.md) (`format:bvh`): read in butzyung/systemanimatoronline at 697c5c53168c: readme.md names 'bvh'
+- uses [VRM](../format/vrm.md) (`format:vrm`): repo:butzyung/systemanimatoronline summary names 'vrm'
+- uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): read in butzyung/systemanimatoronline at 697c5c53168c: readme.md names 'mediapipe'

@@ -11,4 +11,4 @@ Native offline macOS image generator running Core ML Stable Diffusion, FLUX.2 Kl
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0

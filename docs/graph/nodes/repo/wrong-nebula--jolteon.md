@@ -6,13 +6,12 @@ Source repository · `repo:wrong-nebula/jolteon`
 
 - Source: https://github.com/wrong-nebula/jolteon
 - Pinned at: 138fa41c225fd549b43886a9e65a6e68919f19fd
-- Licence: unknown
+- Licence: MIT
 - Also called: Rust renderer
 
 ## Links
 
-- alternative to [blender](../tool/blender.md) (`tool:blender`): tiny agent-native renderer, claimed 10x faster
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

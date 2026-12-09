@@ -4,6 +4,7 @@ Method · `method:calibrate-a-floor-plan-scale-bar-before-building-the-space`
 
 Measure the drawing's own scale bar in pixels and cross-check it with a known dimension before extruding walls from a plan image.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: pixels per metre, plan scale calibration
 
@@ -38,7 +39,3 @@ Furniture looks oversized or doors too wide: the bar was misread.
 ## Provenance
 
 post:2126025129738277333
-
-## Links
-
-- implements [Floor plan to walkable space skill](../project/floor-plan-to-space-skill.md) (`project:floor-plan-to-space-skill`)

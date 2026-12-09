@@ -4,7 +4,7 @@ Method · `method:admit-model-proposed-rules-only-after-sandbox-tests`
 
 Let the model add rules but never change existing behaviour; accept a rule only after it passes tests in a sandbox.
 
-- Source: repo:sihanxu/openworld
+- Source: https://github.com/sihanxu/openworld/blob/0863ec8c3a718ab29ded4096a391c555f3d38a88/README.md
 - Status: proposed
 - Also called: admit model-proposed rules only after sandbox tests
 

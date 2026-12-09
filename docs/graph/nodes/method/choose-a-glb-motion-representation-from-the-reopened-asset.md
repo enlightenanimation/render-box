@@ -4,6 +4,8 @@ Method · `method:choose-a-glb-motion-representation-from-the-reopened-asset`
 
 Start from the receiver’s motion requirements.
 
+- Source: docs/methods-animation-motion.md#choose-a-glb-motion-representation-from-the-reopened-asset
+
 ## Decide
 
 Start from the receiver’s motion requirements. An editable rigid part can move with a named node and local pivot. A receiver that requires imported skin data needs a real skin, joint indices, weights and inverse bind matrices. One influence per vertex preserves rigid motion through a skin. Deforming skin or morph controls need their own pose and attachment tests.
@@ -23,3 +25,7 @@ Inspect the actual nodes, skin influence counts and control clips.
 ## Provenance
 
 [Kiln exporter](https://github.com/uilianks/kiln/blob/48a65ab0b4bbfb956efb916e955be9d79c63b8a9/src/core/gltf.ts#L254-L276) · [Kiln terms](https://github.com/uilianks/kiln/blob/48a65ab0b4bbfb956efb916e955be9d79c63b8a9/LICENSE) · [AnyMachine import check](https://github.com/apekshik/anymachine/blob/d7b9bbdba880cad7ea654f561956b08ac1252d23/backpacks/scripts/verify_glb.py#L1-L24) · [AnyMachine terms](https://github.com/apekshik/anymachine/blob/d7b9bbdba880cad7ea654f561956b08ac1252d23/LICENSE) (MIT).
+
+## Links
+
+- uses [kiln](../tool/kiln.md) (`tool:kiln`): docs/methods-animation-motion.md#choose-a-glb-motion-representation-from-the-reopened-asset names kiln

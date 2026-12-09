@@ -8,11 +8,12 @@ ComfyUI node adding 13 selectable views for MiniMax H3 character sheets from one
 - Pinned at: 3be40ad73b94af0ce203e5e969cd9108b473a146
 - Licence: unknown
 - Also called: character sheet, turnaround
+- 'character sheet' also names, in rank order: `method:build-a-visual-novel-character-set-in-staged-comfyui-workflows`, `method:admit-production-assets-only-when-continuity-needs-them`
+- 'turnaround' also names, in rank order: `method:turn-one-sdf-model-into-consistent-multi-direction-pixel-sprites`
 
 ## Links
 
-- alternative to [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`): generated multi-view sheet versus our look-dev turnarounds
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

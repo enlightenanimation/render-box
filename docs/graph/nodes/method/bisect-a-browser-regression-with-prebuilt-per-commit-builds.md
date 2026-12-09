@@ -41,5 +41,5 @@ microsoft/playwright@61be99fb36 .claude/skills/playwright-bisect-chromium/SKILL.
 
 ## Links
 
-- part of [Playwright](../repo/microsoft--playwright.md) (`repo:microsoft/playwright`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [Playwright](../repo/microsoft--playwright.md) (`repo:microsoft/playwright`): method:bisect-a-browser-regression-with-prebuilt-per-commit-builds provenance names 'microsoft playwright'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): method:bisect-a-browser-regression-with-prebuilt-per-commit-builds provenance names 'playwright'

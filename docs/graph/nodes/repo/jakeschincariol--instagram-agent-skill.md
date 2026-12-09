@@ -11,7 +11,7 @@ Thirteen open agent skills for Instagram research, scripting, carousels, profile
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

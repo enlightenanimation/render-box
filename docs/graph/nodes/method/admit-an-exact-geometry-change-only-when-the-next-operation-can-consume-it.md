@@ -41,8 +41,8 @@ timschmidt/csgrs AGENTS.md; docs/admission.md; properties.md
 
 ## Links
 
-- part of [csgrs (Hyper geometry stack)](../repo/timschmidt--csgrs.md) (`repo:timschmidt/csgrs`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- part of [csgrs (Hyper geometry stack)](../repo/timschmidt--csgrs.md) (`repo:timschmidt/csgrs`): method:admit-an-exact-geometry-change-only-when-the-next-operation-can-consume-it provenance names 'timschmidt csgrs'
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): read in timschmidt/csgrs at b2a80ce8558f: AGENTS.md names 'step'
 
 ## Linked from
 

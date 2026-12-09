@@ -4,9 +4,10 @@ Method · `method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game`
 
 Treat a short generated gameplay clip as the design document: study its frames, write a spec, generate matching assets, build a Three.js game, then prove it with side-by-side frames and a scripted keyboard playtest recording.
 
-- Source: https://github.com/lovisdotio/video-to-game/tree/d1a24fd8a47576ec4b3c36388b30deda0631def9/skills/video-to-game
+- Source: https://github.com/lovisdotio/video-to-game/blob/d1a24fd8a47576ec4b3c36388b30deda0631def9/skills/video-to-game/SKILL.md
 - Licence: MIT
 - Also called: Three.js game from video, gameplay video prompt, playtest recording, video to game
+- 'video to game' also names, in rank order: `repo:lovisdotio/video-to-game`
 
 ## When to use
 
@@ -42,6 +43,7 @@ lovisdotio/video-to-game skills/video-to-game/SKILL.md and prompts/gameplay-vide
 
 ## Links
 
-- part of [Video to Game](../repo/lovisdotio--video-to-game.md) (`repo:lovisdotio/video-to-game`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [Video to Game](../repo/lovisdotio--video-to-game.md) (`repo:lovisdotio/video-to-game`): method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game provenance names 'lovisdotio video to game'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in lovisdotio/video-to-game at d1a24fd8a475: AGENTS.md names 'ffmpeg'
+- uses [three](../tool/three.md) (`tool:three`): method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game summary names 'three'

@@ -4,6 +4,7 @@ Method · `method:hand-off-a-blender-model-to-unity-through-a-file-seam`
 
 Move a model from Blender to Unity by exporting a file and importing it, choosing GLB when it has rig, animation, PBR, emission or transparency, baking procedural materials first and normalising size by measured bounds.
 
+- Source: https://github.com/coplaydev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/.claude/skills/blender-to-unity/SKILL.md
 - Also called: Blender to Unity, FBX vs GLB
 
 ## When to use
@@ -40,8 +41,8 @@ coplaydev/unity-mcp .claude/skills/blender-to-unity/SKILL.md; references/bridge-
 
 ## Links
 
-- part of [unity-mcp](../repo/coplaydev--unity-mcp.md) (`repo:coplaydev/unity-mcp`)
-- uses [FBX](../format/fbx.md) (`format:fbx`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [Unity](../tool/unity.md) (`tool:unity`)
+- part of [unity-mcp](../repo/coplaydev--unity-mcp.md) (`repo:coplaydev/unity-mcp`): method:hand-off-a-blender-model-to-unity-through-a-file-seam provenance names 'coplaydev unity mcp'
+- uses [FBX](../format/fbx.md) (`format:fbx`): method:hand-off-a-blender-model-to-unity-through-a-file-seam decision names 'fbx'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:hand-off-a-blender-model-to-unity-through-a-file-seam summary names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:hand-off-a-blender-model-to-unity-through-a-file-seam summary names 'blender'
+- uses [Unity](../tool/unity.md) (`tool:unity`): method:hand-off-a-blender-model-to-unity-through-a-file-seam summary names 'unity'

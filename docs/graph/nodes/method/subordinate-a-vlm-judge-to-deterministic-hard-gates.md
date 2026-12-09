@@ -42,5 +42,5 @@ jangtrinh/design-os-3d-blender img2threejs forge/stage4_review/vlm_gate.py, cali
 ## Links
 
 - alternative to [Let a generation quality judge fail open with one retry](let-a-generation-quality-judge-fail-open-with-one-retry.md) (`method:let-a-generation-quality-judge-fail-open-with-one-retry`): this keeps the model judge subordinate and calibrated, with a hard loop ceiling, instead of fail-open
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- uses [Divine Eye: deterministic render-to-reference ensemble](../verifier/divine-eye-render-to-reference-ensemble.md) (`verifier:divine-eye-render-to-reference-ensemble`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:subordinate-a-vlm-judge-to-deterministic-hard-gates provenance names 'jangtrinh design os 3d blender'
+- uses [Divine Eye: deterministic render-to-reference ensemble](../verifier/divine-eye-render-to-reference-ensemble.md) (`verifier:divine-eye-render-to-reference-ensemble`): read in jangtrinh/design-os-3d-blender at 0805b60822e5: .claude/skills/img2threejs/forge/stage4_review/calibrate_eye.py names 'divine eye'

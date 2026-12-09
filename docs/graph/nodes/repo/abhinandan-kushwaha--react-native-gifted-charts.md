@@ -11,4 +11,4 @@ React Native chart library (bar, line, pie, radar, candlestick) with animation o
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

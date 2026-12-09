@@ -4,7 +4,7 @@ Method · `method:compile-video-prompts-from-semantic-json-through-a-fail-closed
 
 The model writes only semantic JSON under a small strict schema; code compiles the provider's prompt syntax (shots, subjects, camera moves, sound) deterministically, and a local validator fixes single-answer mistakes and rejects the rest before any paid call.
 
-- Source: https://github.com/kadobot/comfyui-h3-continuity-studio/tree/main/h3_continuity
+- Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/30f7be23dd19ca38733fe9a3eeb5c3c05d2335af/h3_continuity/h3_prompt_validate.py
 - Licence: MIT
 - Also called: h3 prompt compiler, prompt ir, structured prompt forms
 
@@ -43,7 +43,8 @@ kadobot/comfyui-h3-continuity-studio h3_prompt_ir.py, h3_prompt_schema.py, h3_pr
 ## Links
 
 - alternative to [Compile multimodal references into one Seedance prompt](compile-multimodal-references-into-one-seedance-prompt.md) (`method:compile-multimodal-references-into-one-seedance-prompt`): model never emits provider syntax; a versioned IR is compiled and validated in code
-- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`)
+- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`): method:compile-video-prompts-from-semantic-json-through-a-fail-closed-validator provenance names 'kadobot comfyui h3 continuity studio'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

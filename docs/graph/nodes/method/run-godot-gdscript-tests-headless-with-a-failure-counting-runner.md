@@ -41,6 +41,5 @@ https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7f
 
 ## Links
 
-- alternative to [Godot AI live-editor verification](../verifier/godot-ai-live-editor-verification.md) (`verifier:godot-ai-live-editor-verification`): plain headless CLI runner instead of tests against a live editor
-- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`): method:run-godot-gdscript-tests-headless-with-a-failure-counting-runner provenance names 'gamedev skills awesome gamedev agent skills'
+- requires [godot](../tool/godot.md) (`tool:godot`): method:run-godot-gdscript-tests-headless-with-a-failure-counting-runner inputs names 'godot'

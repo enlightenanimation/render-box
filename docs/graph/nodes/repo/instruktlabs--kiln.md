@@ -8,12 +8,12 @@ Local tool where a coding agent writes JavaScript with geometry and material hel
 - Pinned at: e94c2dd861fe2474af0132783e0580b7bd0105e9
 - Licence: MIT
 - Also called: kiln 3d
+- 'kiln' also names, in rank order: `tool:kiln`, `repo:codeofaxel/kiln`
 
 ## Links
 
-- duplicate of [kiln](../tool/kiln.md) (`tool:kiln`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:instruktlabs/kiln summary names 'glb'
 
 ## Linked from
 

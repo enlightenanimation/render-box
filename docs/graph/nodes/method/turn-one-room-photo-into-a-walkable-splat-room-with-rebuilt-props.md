@@ -41,6 +41,5 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- implements [image-blaster](../repo/neilsonnn--image-blaster.md) (`repo:neilsonnn/image-blaster`)
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- verifies [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- implements [image-blaster](../repo/neilsonnn--image-blaster.md) (`repo:neilsonnn/image-blaster`): read in scenario-labs/skills at 65cdc363ac00: skills/scenario-walkable-room/SKILL.md names 'neilsonnn image blaster'
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:turn-one-room-photo-into-a-walkable-splat-room-with-rebuilt-props provenance names 'scenario labs skills'

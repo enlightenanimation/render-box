@@ -9,5 +9,5 @@ Before and after frames at pinned seed, time and camera; refactors must give byt
 
 ## Links
 
-- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`)
-- verifies [Compile pixel-art worlds from measured tables, not drawn pixels](../method/compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels.md) (`method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`)
+- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`): verifier:same-seed-frame-pair-pixel-review-with-three-candidate-taste-gate locator names 'trinity works frostwind'
+- verifies [Compile pixel-art worlds from measured tables, not drawn pixels](../method/compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels.md) (`method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`): verifier:same-seed-frame-pair-pixel-review-with-three-candidate-taste-gate locator names 'frostwind'

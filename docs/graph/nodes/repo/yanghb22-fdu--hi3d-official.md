@@ -11,4 +11,4 @@ High-resolution image-to-3D using video diffusion to make consistent orbit views
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

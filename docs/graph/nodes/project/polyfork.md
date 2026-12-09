@@ -9,7 +9,7 @@ Project · `project:polyfork`
 
 ## Links
 
-- uses [three](../tool/three.md) (`tool:three`)
+- uses [three](../tool/three.md) (`tool:three`): project:polyfork summary names 'three'
 
 ## Linked from
 

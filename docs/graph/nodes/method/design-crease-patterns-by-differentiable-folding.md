@@ -4,7 +4,9 @@ Method · `method:design-crease-patterns-by-differentiable-folding`
 
 Make fold kinematics differentiable and optimise crease geometry so the folded sheet matches a target cross-section, height field, surface or image.
 
+- Source: https://github.com/zhubryan/foldforge/blob/31c6d4e1dffa4aee5d466a26511f36dab0025eb2/notebooks/M2-M5_design_pipeline.ipynb
 - Also called: differentiable simulation, inverse origami, origamizer
+- 'differentiable simulation' also names, in rank order: `tool:nvidia-warp`
 
 ## When to use
 
@@ -40,4 +42,4 @@ github.com/zhubryan/foldforge notebooks M2-M5 and M7
 
 ## Links
 
-- part of [FoldForge](../repo/zhubryan--foldforge.md) (`repo:zhubryan/foldforge`)
+- part of [FoldForge](../repo/zhubryan--foldforge.md) (`repo:zhubryan/foldforge`): method:design-crease-patterns-by-differentiable-folding expected_artifact names 'crease pattern'

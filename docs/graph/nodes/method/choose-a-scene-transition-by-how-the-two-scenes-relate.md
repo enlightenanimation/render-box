@@ -4,6 +4,7 @@ Method · `method:choose-a-scene-transition-by-how-the-two-scenes-relate`
 
 Pick each transition for the relation between scenes (continuation, next point, drift, rupture) and the energy of the moment, then build it from a catalogue of deterministic CSS and GSAP recipes with fixed visibility rules.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/references/transitions.md
 - Also called: crossfade push iris, scene transitions, transition catalog
 
 ## When to use
@@ -40,6 +41,5 @@ nateherkai/hyperframes-student-kit .claude/skills/hyperframes/references/transit
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [GSAP](../tool/gsap.md) (`tool:gsap`)
-- uses [Author a motion graphic as scoped HTML plus a seeked GSAP timeline](author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline.md) (`method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:choose-a-scene-transition-by-how-the-two-scenes-relate provenance names 'nateherkai hyperframes student kit'
+- uses [GSAP](../tool/gsap.md) (`tool:gsap`): method:choose-a-scene-transition-by-how-the-two-scenes-relate summary names 'gsap'

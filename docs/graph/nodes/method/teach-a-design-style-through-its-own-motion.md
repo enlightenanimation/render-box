@@ -4,9 +4,10 @@ Method · `method:teach-a-design-style-through-its-own-motion`
 
 Make a film that delivers a subject in a named design style by planning scenes where each demonstrates one rule of the style and moves the way the style itself moves.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/library/skills/openmotion-design-styles
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/skills/openmotion-design-styles/SKILL.md
 - Licence: Apache-2.0
 - Also called: bauhaus motion, design styles, neo brutalism animation, style card, swiss grid motion
+- 'style card' also names, in rank order: `method:author-a-motion-style-recipe-card`
 
 ## When to use
 
@@ -42,8 +43,9 @@ nexu-io/opengame library/skills/openmotion-design-styles (studied guanmo-ai/desi
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:teach-a-design-style-through-its-own-motion provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): read in nexu-io/opengame at c8dd973959ca: library/skills/openmotion-design-styles/SKILL.md names 'hyperframes'
 
 ## Linked from
 

@@ -42,6 +42,6 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/omniverse-cad-to-simready/S
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- requires [usd-core](../tool/usd-core.md) (`tool:usd-core`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:convert-a-cad-asset-to-simulation-ready-usd provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [USD](../format/usd.md) (`format:usd`): method:convert-a-cad-asset-to-simulation-ready-usd trigger names 'usd'

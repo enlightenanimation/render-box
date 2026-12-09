@@ -6,6 +6,7 @@ Single image to 3D Gaussians model; base of Idol Turbo.
 
 - Source: https://github.com/speridlabs/idol
 - Also called: idol
+- 'idol' also names, in rank order: `model:speridlabs/idol`
 
 ## Linked from
 

@@ -11,7 +11,7 @@ Free local node-graph canvas chaining image and video generation (grid split, hi
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

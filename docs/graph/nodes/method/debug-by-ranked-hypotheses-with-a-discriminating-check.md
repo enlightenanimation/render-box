@@ -6,6 +6,7 @@ For a hard bug, write down the symptom, list candidate causes ranked by likeliho
 
 - Source: https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c94/.qwen/skills/structured-debugging/SKILL.md
 - Also called: heap snapshot leak, hypothesis driven debugging, reproduce first, root cause
+- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`, `method:list-debug-hypotheses-with-evidence-before-changing-code`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c9
 
 ## Links
 
-- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`)
+- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`): method:debug-by-ranked-hypotheses-with-a-discriminating-check provenance names 'qwenlm qwen code'

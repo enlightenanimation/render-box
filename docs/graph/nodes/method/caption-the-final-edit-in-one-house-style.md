@@ -41,4 +41,4 @@ https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): method:caption-the-final-edit-in-one-house-style provenance names 'iterative computer powermove'

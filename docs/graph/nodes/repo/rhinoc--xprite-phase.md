@@ -11,4 +11,4 @@ open procedural dynamic environments for 2D pixel art
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

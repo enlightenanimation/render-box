@@ -41,4 +41,4 @@ codeofaxel/Kiln kiln/src/kiln/cli/printer_model_prompt.py, kiln/tests/test_print
 
 ## Links
 
-- part of [kiln](../repo/codeofaxel--kiln.md) (`repo:codeofaxel/kiln`)
+- part of [kiln](../repo/codeofaxel--kiln.md) (`repo:codeofaxel/kiln`): method:refuse-to-guess-a-safety-critical-device-model provenance names 'codeofaxel kiln'

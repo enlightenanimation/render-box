@@ -4,7 +4,10 @@ Method · `method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard
 
 Turn a dense mesh into clean low-poly quads with CurioMesh in headless Blender: translate the person's wish into a Use preset and options, run Auto, read the numbers, and only accept results whose detail loss stays under the person's cap.
 
+- Source: https://github.com/curiocrafter/curiomesh/blob/63266ffb6b76945e1ffa49fa595a5e6529a28bb4/docs/AGENTS.md
 - Also called: LOD generation, game-ready mesh, quad remesh, retopology
+- 'quad remesh' also names, in rank order: `repo:curiocrafter/curiomesh`, `repo:hjwdzh/quadriflow`
+- 'retopology' also names, in rank order: `repo:curiocrafter/curiomesh`, `repo:buaacyw/meshanythingv2`, `repo:hjwdzh/quadriflow`
 
 ## When to use
 
@@ -40,9 +43,9 @@ curiocrafter/curiomesh skills/curiomesh-retopo, curiomesh-game-budget, curiomesh
 
 ## Links
 
-- part of [CurioMesh](../repo/curiocrafter--curiomesh.md) (`repo:curiocrafter/curiomesh`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [CurioMesh](../repo/curiocrafter--curiomesh.md) (`repo:curiocrafter/curiomesh`): method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard summary names 'curiomesh'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard inputs names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard summary names 'blender'
 
 ## Linked from
 

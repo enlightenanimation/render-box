@@ -6,6 +6,7 @@ A short click-through intake (two to four options, recommended first) ends in a 
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/core/style.md
 - Also called: creative brief file, intake conversation, style anchor, style.json
+- 'style anchor' also names, in rank order: `method:prepend-a-style-anchor-and-fill-per-slot-image-prompts`, `method:assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file`
 
 ## When to use
 
@@ -41,4 +42,4 @@ DozenTwelve/Papermorph references/core/style.md, references/lessons/intake.md, a
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:anchor-a-multi-part-production-to-an-agreed-style-file provenance names 'dozentwelve papermorph'

@@ -41,5 +41,5 @@ https://github.com/codepawl/crucible/blob/182149234edad5b8a123f7a87917ce2d8ef95c
 
 ## Links
 
-- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`): read in codepawl/67.js at 182149234eda: bench/tiers/README.md, bench/tiers/equal-error.mjs, bench/tiers/fetch-shim.mjs and 7 more
+- uses [blender](../tool/blender.md) (`tool:blender`): read in codepawl/67.js at 182149234eda: bench/tiers/README.md names 'blender'

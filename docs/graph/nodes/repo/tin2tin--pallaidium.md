@@ -11,6 +11,6 @@ Blender sequencer add-on running generative models (image, video, audio) as stri
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [Diffusers](../tool/diffusers.md) (`tool:diffusers`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:tin2tin/pallaidium summary names 'blender'
+- uses [Diffusers](../tool/diffusers.md) (`tool:diffusers`): read in tin2tin/pallaidium at 9f7e134171a6: PLUGIN_AUTHORING.md names 'diffusers'

@@ -8,11 +8,12 @@ MCP server connecting coding agents to a live Unity editor to create and edit sc
 - Pinned at: 19b66ecef4ac3a9be22a7a62ea21accb975c39e7
 - Licence: MIT
 - Also called: Unity MCP
+- 'unity mcp' also names, in rank order: `repo:ivanmurzak/unity-mcp`, `method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Unity](../tool/unity.md) (`tool:unity`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Unity](../tool/unity.md) (`tool:unity`): repo:coplaydev/unity-mcp summary names 'unity'
 
 ## Linked from
 

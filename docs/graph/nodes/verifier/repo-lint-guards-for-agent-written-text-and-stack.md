@@ -9,5 +9,5 @@ Plain scripts run first in lint: ban em-dashes and stock machine phrases, ban ot
 
 ## Links
 
-- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`)
-- verifies [Keep one agent rulebook and point other agent files at it](../method/keep-one-agent-rulebook-and-point-other-agent-files-at-it.md) (`method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`)
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): verifier:repo-lint-guards-for-agent-written-text-and-stack locator names 'new altitude oddboro'
+- verifies [Keep one agent rulebook and point other agent files at it](../method/keep-one-agent-rulebook-and-point-other-agent-files-at-it.md) (`method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`): read in new-altitude/oddboro at 653d92456fc8: CLAUDE.md

@@ -4,6 +4,7 @@ Method · `method:decide-whether-work-goes-to-a-subagent-by-context-need`
 
 Default to one main loop; split only for measured context degradation, parallel disposable work, or tool and instruction conflict, and only for steps whose raw intermediate output will not be needed again.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/subagent-split-check/SKILL.md
 - Also called: multi-agent architecture, subagent split, when to use subagents
 
 ## When to use
@@ -40,5 +41,4 @@ MiniMax-AI/mcode-stack stacks/ronny/skills/subagent-split-check/SKILL.md
 
 ## Links
 
-- alternative to [Split request routing from implementation in a multi-agent coding team](split-orchestrator-routing-from-worker-implementation.md) (`method:split-orchestrator-routing-from-worker-implementation`): a go/no-go test for splitting at all, with cheaper fixes tried first
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:decide-whether-work-goes-to-a-subagent-by-context-need provenance names 'minimax ai mcode stack'

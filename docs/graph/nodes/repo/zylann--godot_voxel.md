@@ -11,5 +11,5 @@ Voxel terrain module for Godot with smooth and blocky meshing and LOD.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:zylann/godot_voxel summary names 'godot'

@@ -11,4 +11,4 @@ Grounded reasoning with images: a VLM writes reasoning that cites bounding boxes
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

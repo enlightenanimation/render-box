@@ -4,8 +4,12 @@ Method · `method:choose-document-extraction-output-by-its-consumer`
 
 Pick the envelope (text/json) and the content rendering (plain/markdown/html/djot/doctags) of an extraction by who reads it next, and batch many files under one shared config.
 
-- Source: https://github.com/xberg-io/xberg
+- Source: https://github.com/xberg-io/xberg/blob/dfaf4e8e2fdbdc543046138d08cf65bd01a9013e/CHANGELOG.md
 - Also called: batch extraction, content format, document extraction, kreuzberg, pdf to markdown, xberg
+- 'document extraction' also names, in rank order: `repo:xberg-io/xberg`
+- 'kreuzberg' also names, in rank order: `tool:xberg`
+- 'pdf to markdown' also names, in rank order: `method:convert-documents-to-one-structured-model-then-chunk`
+- 'xberg' also names, in rank order: `repo:xberg-io/xberg`, `tool:xberg`
 
 ## When to use
 
@@ -41,10 +45,10 @@ xberg-io/xberg plugin/.ai-rulez/skills/xberg-picking-a-format, xberg-batch-extra
 
 ## Links
 
-- part of [Xberg](../repo/xberg-io--xberg.md) (`repo:xberg-io/xberg`)
-- requires [Xberg](../tool/xberg.md) (`tool:xberg`)
-- uses [Word document](../format/docx.md) (`format:docx`)
-- uses [PDF](../format/pdf.md) (`format:pdf`)
+- part of [Xberg](../repo/xberg-io--xberg.md) (`repo:xberg-io/xberg`): method:choose-document-extraction-output-by-its-consumer provenance names 'xberg io xberg'
+- uses [Word document](../format/docx.md) (`format:docx`): read in xberg-io/xberg at 3c097b452d46: docs-site/src/content/docs/cli/usage.mdx names 'docx'
+- uses [PDF](../format/pdf.md) (`format:pdf`): read in xberg-io/xberg at 3c097b452d46: docs-site/src/content/docs/cli/usage.mdx names 'pdf'
+- uses [Xberg](../tool/xberg.md) (`tool:xberg`): method:choose-document-extraction-output-by-its-consumer provenance names 'xberg'
 
 ## Linked from
 

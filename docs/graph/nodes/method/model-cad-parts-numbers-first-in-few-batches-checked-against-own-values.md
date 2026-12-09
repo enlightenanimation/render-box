@@ -42,8 +42,8 @@ tangency-labs/solidcraft@3ccfe251c9 skills/solidcraft-modeling/SKILL.md; tangenc
 ## Links
 
 - alternative to [Model editable parametric CAD through MCP with intent and per-change verification](model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification.md) (`method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification`): SolidCraft optimises for few tool calls and self-computed checks; the mitcad skill optimises for editability and per-change status checks
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:model-cad-parts-numbers-first-in-few-batches-checked-against-own-values provenance names 'tangency labs solidcraft'
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): read in tangency-labs/solidcraft at 3ccfe251c946: skills/solidcraft-checking/SKILL.md names 'step'
 
 ## Linked from
 

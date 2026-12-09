@@ -9,4 +9,4 @@ Requirements live as standard SysML v2 sources with satisfy/verify links; a veri
 
 ## Links
 
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): verifier:sysml-requirements-traceability-verification locator names 'luncosim lunco sim'

@@ -4,7 +4,7 @@ Method · `method:settle-ui-decisions-with-captured-references-and-a-finish-gate
 
 Avoid generic generated UI: ask a reference corpus one design decision at a time, design empty/loading/error/overflow states with real content, render and look, then answer a six-question gate before calling it done.
 
-- Source: repo:dionisselami/thinkui
+- Source: https://github.com/dionisselami/thinkui/blob/b94cbdfbdd30b872288116e4c2c68a4ed0b70e56/README.md
 - Also called: UI references, anti-slop UI, design gate
 
 ## When to use
@@ -41,5 +41,4 @@ repo:dionisselami/thinkui skills/thinkui-anti-slop/SKILL.md
 
 ## Links
 
-- part of [ThinkUI](../repo/dionisselami--thinkui.md) (`repo:dionisselami/thinkui`)
-- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`)
+- part of [ThinkUI](../repo/dionisselami--thinkui.md) (`repo:dionisselami/thinkui`): method:settle-ui-decisions-with-captured-references-and-a-finish-gate provenance names 'dionisselami thinkui'

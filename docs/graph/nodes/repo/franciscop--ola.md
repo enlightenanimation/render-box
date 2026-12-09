@@ -11,4 +11,4 @@ Tiny JavaScript library that smoothly interpolates numbers toward changing targe
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

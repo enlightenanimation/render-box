@@ -4,6 +4,7 @@ Method · `method:balance-the-low-end-of-a-synthetic-film-score`
 
 Synthesised and sampled scores turn bass-heavy; measure band energy after mixing, hold 20-120 Hz near -3 dB relative to the rest, drop pad notes below MIDI 48, and add 2nd and 3rd harmonics to bass.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/TECHNIQUE.md
 - Also called: bass heavy mix, low end balance, small speaker bass
 
 ## When to use
@@ -40,5 +41,4 @@ github.com/lemomo-ai/lemo-opuscar @439b98af (AGENTS.md, DIRECTOR.md, TECHNIQUE.m
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
-- uses [audio.measure](../op/audio.measure.md) (`op:audio.measure`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:balance-the-low-end-of-a-synthetic-film-score provenance names 'lemomo ai lemo opuscar'

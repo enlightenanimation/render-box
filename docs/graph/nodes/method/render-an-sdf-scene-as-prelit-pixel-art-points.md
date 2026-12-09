@@ -39,7 +39,3 @@ Gaps between points at close zoom, or shading that turns with the camera.
 ## Provenance
 
 post:2122891141062574124
-
-## Linked from
-
-- [Turn one SDF model into consistent multi-direction pixel sprites](turn-one-sdf-model-into-consistent-multi-direction-pixel-sprites.md) (`method:turn-one-sdf-model-into-consistent-multi-direction-pixel-sprites`) uses this

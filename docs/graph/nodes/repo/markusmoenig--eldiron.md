@@ -11,7 +11,7 @@ Eldiron: retro RPG creator with engine, procedural art and PBR material tools
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

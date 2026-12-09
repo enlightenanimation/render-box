@@ -4,6 +4,7 @@ Method · `method:render-pixel-art-for-model-inspection-at-integer-zoom-with-bur
 
 Model vision sees re-encoded, resized JPEG-like images; render sprites at nearest-neighbour integer zoom (about 8-40x), with guides at least 2 px and coordinate labels burned in, so the model can name and fix single pixels.
 
+- Source: https://github.com/sirlichdevcraft/pixelhand/blob/e14af5884bd1a7ceaac33f8725c1a25dcd2cfbdb/docs/archive/01-architecture.md
 - Also called: inspection render, labelled grid render, pixel art vision loop
 
 ## When to use
@@ -40,4 +41,4 @@ sirlichdevcraft/pixelhand docs/archive/04-vision-loop.md
 
 ## Links
 
-- part of [PixelHand](../repo/sirlichdevcraft--pixelhand.md) (`repo:sirlichdevcraft/pixelhand`)
+- part of [PixelHand](../repo/sirlichdevcraft--pixelhand.md) (`repo:sirlichdevcraft/pixelhand`): method:render-pixel-art-for-model-inspection-at-integer-zoom-with-burned-coordinates provenance names 'sirlichdevcraft pixelhand'

@@ -11,7 +11,7 @@ Fifteen motion-graphics style packs for agent-made code videos.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

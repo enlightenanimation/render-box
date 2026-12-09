@@ -4,7 +4,7 @@ Method · `method:fold-seeds-into-each-engine-accepted-range`
 
 A seed passes through a chain of engines with different accepted ranges; normalize it once and fold it into each hop range so no hop rejects it and the same seed stays repeatable.
 
-- Source: repo:nirholas/three.ws prompts/archive/107-forge-hardening-07-seed-range-end-to-end.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/107-forge-hardening-07-seed-range-end-to-end.md
 - Also called: int32 seed, seed overflow
 
 ## When to use
@@ -41,4 +41,4 @@ repo:nirholas/three.ws prompts/archive/107-forge-hardening-07-seed-range-end-to-
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:fold-seeds-into-each-engine-accepted-range provenance names 'nirholas three ws'

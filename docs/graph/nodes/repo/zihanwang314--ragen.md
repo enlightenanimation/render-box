@@ -11,7 +11,7 @@ Framework training LLM agents with multi-turn RL in environments (StarPO), repro
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

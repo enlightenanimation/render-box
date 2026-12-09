@@ -11,6 +11,6 @@ Companion to MMD Tools: converts rigid body physics to cloth and builds leg IK f
 
 ## Links
 
-- part of [mmd_tools](mmd-blender--blender_mmd_tools.md) (`repo:mmd-blender/blender_mmd_tools`)
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [mmd_tools](mmd-blender--blender_mmd_tools.md) (`repo:mmd-blender/blender_mmd_tools`): repo:mmd-blender/blender_mmd_tools_append summary names 'mmd tools'
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:mmd-blender/blender_mmd_tools_append summary names 'blender'

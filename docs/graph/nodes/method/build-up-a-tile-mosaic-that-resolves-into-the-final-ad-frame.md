@@ -4,6 +4,7 @@ Method · `method:build-up-a-tile-mosaic-that-resolves-into-the-final-ad-frame`
 
 Ad film where tens of thousands of instanced tiles, coloured from the supplied ad image, are laid down and finally flip to reveal readable text matching that image.
 
+- Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/tanabe-fragm-322001.md
 - Also called: final frame equals image, instanced tiles ad, tile mosaic reveal
 
 ## When to use
@@ -40,6 +41,5 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (tile mosaic ad pr
 
 ## Links
 
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
-- uses [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:build-up-a-tile-mosaic-that-resolves-into-the-final-ad-frame provenance names 'yihui dev awesome opus5 5 videos'
+- uses [three](../tool/three.md) (`tool:three`): read in yihui-dev/awesome-opus5-5-videos at 92aee2f586ac: prompts/tanabe-fragm-322001.md names 'three'

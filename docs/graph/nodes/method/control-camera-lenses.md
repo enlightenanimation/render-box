@@ -6,6 +6,7 @@ Separate pose, focal length, focus distance and aperture; compute fov from a sen
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/control-camera-lenses/SKILL.md
 - Also called: depth of field, dolly zoom, focal length, sensor gate
+- 'dolly zoom' also names, in rank order: `method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`, `method:scroll-fisheye-dolly-zoom`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:control-camera-lenses provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/3d/control-camera-lenses/demo/index.html names 'three'

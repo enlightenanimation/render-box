@@ -7,10 +7,11 @@ Codex workflow from a story prompt to a stop-motion short: generated stills in c
 - Source: https://github.com/lemomo-ai/lemo-animi
 - Pinned at: 13f11846500b184ff53aaaa2023b723b01ea6f3e
 - Licence: unknown
+- 'lemo animi' also names, in rank order: `method:composite-stop-motion-from-generated-transparent-asset-sheets`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

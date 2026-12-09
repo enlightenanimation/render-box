@@ -4,7 +4,7 @@ Method · `method:choose-the-proof-path-before-changing-agent-code`
 
 When an agent, model provider or tool surface misbehaves, first pick the logs, probes and stored transcripts that will prove the cause, then change code.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/AGENTS.md
 - Also called: agent debugging, evidence first
 
 ## When to use
@@ -41,4 +41,4 @@ repo:openclaw/openclaw .agents/skills/openclaw-debugging/SKILL.md
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:choose-the-proof-path-before-changing-agent-code provenance names 'openclaw openclaw'

@@ -11,8 +11,8 @@ Vue 3 WebGIS case library of CesiumJS and three.js effects (radar scans, water, 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [three](../tool/three.md) (`tool:three`): repo:zhengjie9510/webgis-demo summary names 'three'
 
 ## Linked from
 

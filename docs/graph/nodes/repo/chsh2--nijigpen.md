@@ -11,5 +11,5 @@ Blender add-on that turns Grease Pencil shapes into shaded 3D meshes and cleans 
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:chsh2/nijigpen summary names 'blender'

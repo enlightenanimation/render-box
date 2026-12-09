@@ -41,8 +41,8 @@ https://github.com/xyz-tools/gcode-preview/blob/15239a1c525770bf7b8fa479d554e75d
 
 ## Links
 
-- part of [gcode-preview](../repo/xyz-tools--gcode-preview.md) (`repo:xyz-tools/gcode-preview`)
-- uses [Review-skill regression eval built from inverted historical fixes](../verifier/review-skill-regression-eval-from-inverted-historical-fixes.md) (`verifier:review-skill-regression-eval-from-inverted-historical-fixes`)
+- part of [gcode-preview](../repo/xyz-tools--gcode-preview.md) (`repo:xyz-tools/gcode-preview`): method:review-a-diff-against-the-repos-already-paid-for-mistake-classes provenance names 'xyz tools gcode preview'
+- uses [Review-skill regression eval built from inverted historical fixes](../verifier/review-skill-regression-eval-from-inverted-historical-fixes.md) (`verifier:review-skill-regression-eval-from-inverted-historical-fixes`): read in xyz-tools/gcode-preview at 15239a1c5257: .agents/lessons-learned-review/SKILL.md
 
 ## Linked from
 

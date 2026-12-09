@@ -6,11 +6,11 @@ Claude Code skills for vertical shorts: three.js stories in Remotion, word-synce
 
 - Source: https://github.com/fahniazz/claude-shorts-skills
 - Pinned at: a40095fcc78212956e11fb8a742fe028e1f6f7ac
-- Licence: unknown
+- Licence: MIT
 - Also called: shorts skills
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Remotion](../tool/remotion.md) (`tool:remotion`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): repo:fahniazz/claude-shorts-skills summary names 'remotion'
+- uses [three](../tool/three.md) (`tool:three`): repo:fahniazz/claude-shorts-skills summary names 'three'

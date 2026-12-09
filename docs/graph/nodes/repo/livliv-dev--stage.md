@@ -11,8 +11,8 @@ Open AI VTuber stage for up to 30 characters (Live2D, VRM, PNGTuber) with long-t
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [LivLiv Player](livliv-dev--player.md) (`repo:livliv-dev/player`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [LivLiv Player](livliv-dev--player.md) (`repo:livliv-dev/player`): repo:livliv-dev/stage summary names 'pngtuber'
 
 ## Linked from
 

@@ -8,11 +8,12 @@ Rust and in-browser tool that turns photos or blurry AI pixel art into true pixe
 - Pinned at: 9822f5dfa0ddc8ca356d807d845fed4d576fe325
 - Licence: MIT
 - Also called: grid detection pixel art, pixel art cleanup, pixeline
+- 'pixel art cleanup' also names, in rank order: `repo:kennethjallen/proper-pixel-art`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [PNG](../format/png.md) (`format:png`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [PNG](../format/png.md) (`format:png`): read in vurglepuddle/raster_to_pixel at 9822f5dfa0dd: README.md names 'png'
 
 ## Linked from
 

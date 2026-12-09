@@ -4,9 +4,11 @@ Method · `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backproj
 
 Render a grey scene, generate a photoreal target of that view checked against the object-id mask, estimate albedo, roughness and normals, back-project them into UV textures, fit lights, and loop on measured error.
 
-- Source: https://github.com/gokayfem/blockout-to-real/blob/main/skills/blockout-to-real/SKILL.md
+- Source: https://github.com/gokayfem/blockout-to-real/blob/ac82c32b00b56d6221a08796176cd8036694e123/skills/blockout-to-real/SKILL.md
 - Licence: MIT
 - Also called: blockout to real, greybox texturing, inverse rendering
+- 'blockout to real' also names, in rank order: `method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`, `repo:gokayfem/blockout-to-real`
+- 'inverse rendering' also names, in rank order: `method:fit-3d-geometry-by-differentiable-rendering-against-target-views`, `repo:zexinhe/neural-lightrig`
 
 ## When to use
 
@@ -43,6 +45,7 @@ gokayfem/blockout-to-real skills/blockout-to-real/SKILL.md, scripts/b2r/target_p
 ## Links
 
 - alternative to [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`): writes the look back into editable scene materials and lights instead of restyling a video
-- part of [Blockout 2 Real](../repo/gokayfem--blockout-to-real.md) (`repo:gokayfem/blockout-to-real`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [LPIPS](../verifier/lpips.md) (`verifier:lpips`)
+- part of [Blockout 2 Real](../repo/gokayfem--blockout-to-real.md) (`repo:gokayfem/blockout-to-real`): method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection provenance names 'gokayfem blockout to real'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection trigger names 'blender'
+- uses [LPIPS](../verifier/lpips.md) (`verifier:lpips`): method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection method names 'lpips'

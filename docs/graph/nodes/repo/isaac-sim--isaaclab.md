@@ -8,10 +8,11 @@ NVIDIA robot learning framework on Isaac Sim for GPU-parallel physics and RL; Is
 - Pinned at: b993844a3eafdaa5aa226f1f6dfa58cd28c55b52
 - Licence: BSD-3-Clause
 - Also called: Isaac Sim, IsaacLab, isaac lab
+- 'isaac sim' also names, in rank order: `tool:isaac-sim`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
 
 ## Linked from
 
@@ -19,7 +20,6 @@ NVIDIA robot learning framework on Isaac Sim for GPU-parallel physics and RL; Is
 - [Randomize a sim task with event modes and success-driven ADR](../method/randomize-a-sim-task-with-event-modes-and-success-driven-adr.md) (`method:randomize-a-sim-task-with-event-modes-and-success-driven-adr`) part of this
 - [Set a robot start pose by measured body-axis alignment](../method/set-a-robot-start-pose-by-measured-body-axis-alignment.md) (`method:set-a-robot-start-pose-by-measured-body-axis-alignment`) part of this
 - [Stage a manipulation task through phase gates](../method/stage-a-manipulation-task-through-phase-gates.md) (`method:stage-a-manipulation-task-through-phase-gates`) part of this
-- [Test a feature at the widest stable boundary](../method/test-a-feature-at-the-widest-stable-boundary.md) (`method:test-a-feature-at-the-widest-stable-boundary`) alternative to this
 - [Transfer a policy between physics backends with one joint order](../method/transfer-a-policy-between-physics-backends-with-one-joint-order.md) (`method:transfer-a-policy-between-physics-backends-with-one-joint-order`) part of this
 - [Isaac Lab asset, sensor and render benchmark suites](../verifier/isaaclab-asset-sensor-and-render-benchmark-suites.md) (`verifier:isaaclab-asset-sensor-and-render-benchmark-suites`) part of this
 - [Per-backend golden-image pixel diff and SSIM](../verifier/per-backend-golden-image-pixel-diff-and-ssim.md) (`verifier:per-backend-golden-image-pixel-diff-and-ssim`) part of this

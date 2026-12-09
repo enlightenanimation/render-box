@@ -9,4 +9,4 @@ Hugging Face Space with a custom Gradio camera-control component that sets orbit
 
 ## Links
 
-- uses [Qwen-Image-Edit-2511 Multiple-Angles LoRA](../model/fal--qwen-image-edit-2511-multiple-angles-lora.md) (`model:fal/qwen-image-edit-2511-multiple-angles-lora`)
+- uses [Qwen-Image-Edit-2511 Multiple-Angles LoRA](../model/fal--qwen-image-edit-2511-multiple-angles-lora.md) (`model:fal/qwen-image-edit-2511-multiple-angles-lora`): project:qwen-image-multiple-angles-3d-camera summary names 'multiple angles lora'

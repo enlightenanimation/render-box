@@ -11,4 +11,4 @@ Segments an image into parts, lifts each to 3D and assembles a part-aware object
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

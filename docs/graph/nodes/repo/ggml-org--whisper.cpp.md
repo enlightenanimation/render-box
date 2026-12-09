@@ -8,11 +8,12 @@ C/C++ port of Whisper speech recognition; in the image for word-timed transcript
 - Pinned at: 45acbbae461c975622bdb6093176b6ddabd1b9ff
 - Licence: MIT
 - Also called: whisper cpp
+- 'whisper cpp' also names, in rank order: `tool:whisper-cpp`
 
 ## Links
 
-- part of [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- part of [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): repo:ggml-org/whisper.cpp locator names 'whisper cpp'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

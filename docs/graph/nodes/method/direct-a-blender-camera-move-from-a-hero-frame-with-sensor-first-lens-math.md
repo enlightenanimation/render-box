@@ -4,8 +4,9 @@ Method · `method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-fir
 
 Pick the hero frame first, set sensor width before focal length, choose distance for depth ratio then lens for framing, separate camera position, aim and focus rigs, time moves in seconds, block stepped, spline in layers, offset starts by 3-8 frames and hold the hero 0.5-2 s.
 
-- Source: https://github.com/disturbedmediagroup/claude-animation-skill
+- Source: https://github.com/disturbedmediagroup/claude-animation-skill/blob/f7db48fb1ff26da363f0f3359834bf2d35915e32/SKILL.md
 - Also called: camera moves, dolly zoom, product animation
+- 'dolly zoom' also names, in rank order: `method:control-camera-lenses`, `method:scroll-fisheye-dolly-zoom`
 
 ## When to use
 
@@ -41,6 +42,5 @@ https://github.com/disturbedmediagroup/claude-animation-skill SKILL.md
 
 ## Links
 
-- alternative to [Specify a camera move by start, path, stop and invariants](specify-a-camera-move-by-start-path-stop-and-invariants.md) (`method:specify-a-camera-move-by-start-path-stop-and-invariants`): adds lens and duration tables and layered splining
-- part of [claude-animation-skill](../repo/disturbedmediagroup--claude-animation-skill.md) (`repo:disturbedmediagroup/claude-animation-skill`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [claude-animation-skill](../repo/disturbedmediagroup--claude-animation-skill.md) (`repo:disturbedmediagroup/claude-animation-skill`): method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math provenance names 'disturbedmediagroup claude animation skill'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math trigger names 'blender'

@@ -4,6 +4,7 @@ Method · `method:hatch-a-sprite-atlas-from-grounded-row-strips`
 
 Generate an animated character atlas by first making one canonical base image, then one generated row strip per animation state with the base attached as grounding, extracting frames deterministically into fixed transparent cells, and checking with contact sheets and preview videos.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/examples/hatch-pet/open-design.json
 - Also called: animation atlas, codex pet, sprite sheet generation
 
 ## When to use
@@ -40,6 +41,6 @@ nexu-io/open-design plugins/_official/examples/hatch-pet/SKILL.md (upstream open
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- part of [openai/skills (hatch-pet)](../repo/openai--skills.md) (`repo:openai/skills`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:hatch-a-sprite-atlas-from-grounded-row-strips provenance names 'nexu io open design'
+- part of [openai/skills (hatch-pet)](../repo/openai--skills.md) (`repo:openai/skills`): method:hatch-a-sprite-atlas-from-grounded-row-strips provenance names 'openai skills hatch pet'
+- uses [PNG](../format/png.md) (`format:png`): method:hatch-a-sprite-atlas-from-grounded-row-strips expected_artifact names 'png'

@@ -11,4 +11,4 @@ HKUDS agent framework that understands video, plans and calls tools to edit, sum
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

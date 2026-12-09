@@ -4,7 +4,9 @@ Method · `method:no-claim-without-measured-parity-for-a-physics-port`
 
 Operating rules for an agent-built web physics port: pin upstream commit and checkpoint hash, keep core renderer-independent, never claim penetration-free or parity without numerical diffs and measured intersections, and surface NaNs and GPU validation errors.
 
+- Source: https://github.com/scottstts/nedo-web-sim/blob/444eb5381fad94e91637a2be6efe8b451920290c/.agents/AGENTS.md
 - Also called: honest engineering contract, numerical parity, webgpu physics port
+- 'numerical parity' also names, in rank order: `method:validate-a-distilled-generator-against-its-reference-at-widening-scope`
 
 ## When to use
 
@@ -40,4 +42,4 @@ scottstts/nedo-web-sim .agents/AGENTS.md, tests/
 
 ## Links
 
-- part of [NeDO Web Sim](../repo/scottstts--nedo-web-sim.md) (`repo:scottstts/nedo-web-sim`)
+- part of [NeDO Web Sim](../repo/scottstts--nedo-web-sim.md) (`repo:scottstts/nedo-web-sim`): method:no-claim-without-measured-parity-for-a-physics-port provenance names 'scottstts nedo web sim'

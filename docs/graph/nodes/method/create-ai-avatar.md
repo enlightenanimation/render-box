@@ -41,12 +41,9 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`)
-- uses [video.lip_sync](../op/video.lip_sync.md) (`op:video.lip_sync`)
-- uses [ElevenLabs](../project/elevenlabs.md) (`project:elevenlabs`)
-- uses [HeyGen](../project/heygen.md) (`project:heygen`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:create-ai-avatar provenance names 'mengto skills'
+- uses [ElevenLabs](../project/elevenlabs.md) (`project:elevenlabs`): method:create-ai-avatar summary names 'elevenlabs'
+- uses [HeyGen](../project/heygen.md) (`project:heygen`): method:create-ai-avatar summary names 'heygen'
 
 ## Linked from
 

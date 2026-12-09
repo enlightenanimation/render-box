@@ -6,6 +6,7 @@ Make a 5-10 s shot of a consenting creator inside a world, in its costume and li
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/genjutsu-scene/SKILL.md
 - Also called: avatar in scene, genjutsu
+- 'genjutsu' also names, in rank order: `method:swap-a-video-character-with-h3-reference-video-and-tracked-role-masks`
 
 ## When to use
 
@@ -41,7 +42,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:genjutsu-scene provenance names 'mengto skills'
 
 ## Linked from
 

@@ -11,9 +11,8 @@ Agent skill for writing Seedance 2 shot lists and prompts.
 
 ## Links
 
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): prompt-writing skill for a closed video model
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Seedance 2.0](../model/seedance-2-0.md) (`model:seedance-2-0`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Seedance 2.0](../model/seedance-2-0.md) (`model:seedance-2-0`): read in dexhunter/seedance2-skill at 516284d5bab5: README-zh.md names 'seedance 2 0'
 
 ## Linked from
 

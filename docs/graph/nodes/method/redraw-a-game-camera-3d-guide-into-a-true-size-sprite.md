@@ -4,8 +4,9 @@ Method · `method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`
 
 Render blocks, a 3D model or a posed mannequin from the game's exact camera at real sprite size, let an image model redraw only the look, then lay the result back on the guide with cutout, shadow and anchor.
 
-- Source: repo:sunghwan0112/spritecast
+- Source: https://github.com/sunghwan0112/spritecast/blob/5b39369b87b1ee58a6c4501a35e5414f2cb79f21/CHANGELOG.md
 - Also called: 3D guide, game sprite, isometric sprite, sprite sheet
+- 'sprite sheet' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background`, `repo:hoanglong256/spritefx`, `method:fit-generated-art-to-engine-ready-sprite-sheets`
 
 ## When to use
 
@@ -41,8 +42,4 @@ repo:sunghwan0112/spritecast skills/spritecast/SKILL.md
 
 ## Links
 
-- part of [spritecast](../repo/sunghwan0112--spritecast.md) (`repo:sunghwan0112/spritecast`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [GPT Image](../model/gpt-image.md) (`model:gpt-image`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [spritecast](../repo/sunghwan0112--spritecast.md) (`repo:sunghwan0112/spritecast`): method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite provenance names 'sunghwan0112 spritecast'

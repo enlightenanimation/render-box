@@ -11,8 +11,8 @@ Plugin catalogue for the Hermes agent: delegation with model routes, sandbox bac
 
 ## Links
 
-- part of [Hermes Agent](nousresearch--hermes-agent.md) (`repo:nousresearch/hermes-agent`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- part of [Hermes Agent](nousresearch--hermes-agent.md) (`repo:nousresearch/hermes-agent`): repo:nousresearch/hermes-official-plugins summary names 'hermes agent'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

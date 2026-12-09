@@ -4,7 +4,7 @@ Method · `method:bind-prompt-clarifications-to-source-rows-and-hashes`
 
 Fix ambiguous or truncated upstream instructions with a versioned, human-checked record per source row, hash-checked at load, keeping the publisher text as provenance.
 
-- Source: https://github.com/hokindeng/omni-reason
+- Source: https://github.com/hokindeng/omni-reason/blob/1bd15db51f69e215bd903d4873ffe41cc9b9bf03/pipelines/tasks/tv2v/Task_152/src/pipeline/prompt_policy.py
 - Also called: ambiguous instruction, dataset prompt repair, prompt clarification
 
 ## When to use
@@ -41,4 +41,4 @@ hokindeng/omni-reason Task_152/153 prompt_policy.py and verification/prompt_clar
 
 ## Links
 
-- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`)
+- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`): method:bind-prompt-clarifications-to-source-rows-and-hashes provenance names 'hokindeng omni reason'

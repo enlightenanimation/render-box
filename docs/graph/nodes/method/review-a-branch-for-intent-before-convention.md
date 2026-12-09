@@ -4,7 +4,7 @@ Method · `method:review-a-branch-for-intent-before-convention`
 
 An agent code review first checks that the change actually solves the stated problem (passing checks do not show that), then applies a chosen lens: repository conventions, general engineering judgement, or both; fixes run automatically or interactively.
 
-- Source: https://github.com/babylonjs/babylon.js/blob/master/.github/skills/code-review/SKILL.md
+- Source: https://github.com/babylonjs/babylon.js/blob/f470116247f55e6e91545d0199da828f9a7a2c39/.github/skills/code-review/SKILL.md
 - Also called: code review skill, create pr orchestrator, review lens instructions agnostic
 
 ## When to use
@@ -41,4 +41,4 @@ babylonjs/babylon.js .github/skills/code-review, create-pr, monitor-pr SKILL.md
 
 ## Links
 
-- part of [Babylon.js](../repo/babylonjs--babylon.js.md) (`repo:babylonjs/babylon.js`)
+- part of [Babylon.js](../repo/babylonjs--babylon.js.md) (`repo:babylonjs/babylon.js`): method:review-a-branch-for-intent-before-convention provenance names 'babylonjs babylon js'

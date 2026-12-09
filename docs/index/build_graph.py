@@ -32,6 +32,21 @@ from typing import Any, Iterable
 HERE = Path(__file__).resolve().parent
 SCHEMA = "render.graph.v1"
 RECORDS = HERE / "graph-records.jsonl"
+#: The public node ids the source decisions (the 69,999-item ledger) name, and why any of them is not a node.
+SOURCES = HERE / "graph-sources.json"
+#: Evidence that names only the files read, never the place in them that makes the claim: "read in o/n at sha: a, b".
+#: It stands for ``part_of`` that same repository, and for an edge between two methods or verifiers that are both part
+#: of it (read together, and no file names a graph concept by its title); any other edge quotes the file that names
+#: its target ("... : path names 'term'").
+READ_ONLY = re.compile(r"^read in ([\w.-]+/[\w.-]+) at [0-9a-f]{7,40}: (?!.* names ')")
+#: What ``graph_locators.py verify`` read at each method's and verifier's locator: the file, its hash and its score.
+LOCATORS = HERE / "graph-locators.json"
+#: A reader's verdict on each ``alternative_to`` edge: whether the two do the same job, and which.
+ALTERNATIVES = HERE / "graph-alternatives.json"
+GITHUB_FILE = re.compile(r"^https://github\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/.+")
+#: A locator written as a repository name ("repo:owner/name", "owner/name path/file.md") rather than its address.
+NAMED_REPOSITORY = re.compile(r"^(?:repo:)?[\w.-]+/[\w.-]+(?:\s|$)")
+GITHUB_ROOT = re.compile(r"^https://github\.com/[^/]+/[^/]+/tree/[0-9a-f]{40}$")
 GRAPH_DIR = "docs/graph"
 NODE_TYPES = ("method", "op", "skill", "tool", "format", "model", "verifier", "licence", "repo", "paper", "project",
               "post", "account")
@@ -40,7 +55,29 @@ EDGE_TYPES = ("cites", "implements", "uses", "requires", "verifies", "part_of", 
               "duplicate_of", "supersedes", "contradicts")
 NEEDS_EVIDENCE = frozenset({"better_than", "alternative_to", "contradicts"})
 METHOD_FIELDS = ("trigger", "decision", "inputs", "method", "expected_artifact", "check", "failure_clue", "provenance")
-NODE_FIELDS = ("name", "summary", "locator", "licence", "pin", "weights_gb", "status", "state", "aliases", "source")
+NODE_FIELDS = ("name", "summary", "locator", "locator_note", "licence", "pin", "weights_gb", "status", "state", "aliases",
+               "formerly", "source")
+#: Why a node read only from saved posts has no locator: the public graph never names a saved post.
+POST_ONLY = "known only from saved posts, which the public graph never names; no public page was found"
+#: The fields whose words say what a node is and does: where an edge's evidence is looked for.
+#: Where a node declares what it depends on: a method in its inputs and its procedure, a verifier in what it checks.
+#: ``requires`` (to anything but a licence) holds only where these name the target; a thing named anywhere else, or
+#: only in a file the node was read from, is at most ``uses``. Other types declare nothing in text: their
+#: ``requires`` edges carry written evidence from a manifest.
+DECLARES = {"method": ("inputs", "method"), "verifier": ("summary",)}
+TEXT_FIELDS = ("summary", "trigger", "decision", "inputs", "method", "expected_artifact", "check", "failure_clue",
+               "provenance")
+#: Where each type's locator points. A node without one stops the build, except these, which stand for no source.
+LOCATOR_RULE = {"op": "its row in ops.py", "skill": "its SKILL.md", "tool": "its pinned source in the open image, or "
+                "its home page or repository", "method": "the published page section, or the repository files it was "
+                "read from at their commit", "verifier": "the repository files or page that define it",
+                "format": "its specification", "model": "its weights page", "licence": "its SPDX page",
+                "repo": "its GitHub page (pinned in pin)", "paper": "its arXiv or publisher page",
+                "project": "its home page"}
+#: Types whose locator is their identity: two nodes of one of these with one locator are one thing.
+IDENTIFIED_BY_LOCATOR = ("repo", "paper", "model", "project")
+NO_LOCATOR = {"licence:unknown": "stands for a licence nobody could find, so it has no page",
+              "licence:proprietary": "stands for closed terms that differ by vendor; each node's own locator has them"}
 TYPE_LABEL = {"method": "Method", "op": "Render Box operation", "skill": "Render Box skill", "tool": "Tool or engine",
               "format": "Format", "model": "Model", "verifier": "Verifier", "licence": "Licence",
               "repo": "Source repository", "paper": "Paper", "project": "Project", "post": "Post",
@@ -114,7 +151,9 @@ def published_methods(docs: Path) -> list[dict[str, Any]]:
         for section in re.split(r"^## ", text, flags=re.M)[1:]:
             title, _, body = section.partition("\n")
             lead = body.split("\n### ", 1)[0].strip()
-            rows.append(method_record(title.strip(), lead, _blocks("\n" + body, "###"), None, f"docs/{page.name}"))
+            row = method_record(title.strip(), lead, _blocks("\n" + body, "###"), None, f"docs/{page.name}")
+            row["locator"] = f"docs/{page.name}#" + re.sub(r"[^\w\- ]", "", title.strip().lower()).replace(" ", "-")
+            rows.append(row)
     folder = docs / "methods"
     for page in sorted(folder.glob("*.md")) if folder.is_dir() else ():
         text = page.read_text(encoding="utf-8")
@@ -125,38 +164,80 @@ def published_methods(docs: Path) -> list[dict[str, Any]]:
         title = next((line[2:].strip() for line in text.splitlines() if line.startswith("# ")), page.stem)
         lead = text.split("\n## ", 1)[0].split("\n", 2)[-1].strip()
         row = method_record(title, lead, _blocks(text, "##"), cues, f"docs/methods/{page.name}")
-        row["id"] = f"method:{page.stem}"
+        row["id"], row["locator"] = f"method:{page.stem}", f"docs/methods/{page.name}"
         rows.append(row)
     return rows
 
 
 # -- the engine's own nodes -------------------------------------------------------------------------------------------
 
+def _line(text: str, pattern: str) -> int:
+    """The first line of ``text`` that names ``pattern`` (as ``build_index.named`` reads it), counted from 1."""
+    bi = load_build_index()
+    return next((n for n, line in enumerate(text.splitlines(), 1) if bi.named(line, pattern)), 1)
+
+
+def _names_ops(text: str, ops: list[str]) -> list[tuple[str, int]]:
+    bi = load_build_index()
+    found = bi.ops_named(text, ops)
+    lines = text.splitlines()
+    return [(op, next((n for n, line in enumerate(lines, 1) if bi.ops_named(line, [op])), 1)) for op in found]
+
+
+def _names_tools(text: str, tools: list[str]) -> list[tuple[str, str, int]]:
+    """The open image's tools ``text`` names: (tool, the name it used, line)."""
+    bi = load_build_index()
+    out = []
+    for tool in bi.tools_named(text, tools):
+        pattern = next(p for p in bi.TOOL_NAMES.get(tool, (tool,)) if bi.named(text, p))
+        out.append((tool, pattern.strip("`"), _line(text, pattern)))
+    return out
+
+
 def engine_nodes(engine: Path) -> list[dict[str, Any]]:
+    """The engine's operations, skills and open-image tools, each with its locator in the tree, and the edges their
+    own text and rows state: the operations and tools a skill names (``uses``, evidence: the SKILL.md line), the tools
+    an operation's guidance names and the formats its declared outputs are written in (``uses``, evidence: the row)."""
     bi = load_build_index()
     base, source = bi.find_base(HERE)
     tree = bi.Tree(base, source, bi.tracked_files(base))
     writes = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
     try:
-        ops, tools = bi.public_ops(tree), bi.manifest_tools(tree)
+        ops, tools, rows = bi.public_ops(tree), bi.manifest_tools(tree), bi.load_engine_module(tree, "ops").OPS
     finally:
         sys.dont_write_bytecode = writes
+    op_names, tool_names = [op["name"] for op in ops], [tool["name"] for tool in tools]
+    tool_id = {tool["name"]: f"tool:{slug(tool['name'])}" for tool in tools}
     nodes = []
     for op in ops:
+        spec = rows[op["name"]]
+        edges = [{"type": "uses", "to": tool_id[tool], "evidence": f"ops.py row {op['name']}: its guidance names {said}"}
+                 for tool, said, _ in _names_tools(spec.guidance, tool_names)]
+        for out in spec.declared_outputs:
+            ext = out.rsplit(".", 1)[-1].lower() if "." in out.rsplit("/", 1)[-1] else ""
+            if re.fullmatch(r"[a-z0-9]{2,5}", ext):
+                edges.append({"type": "uses", "to": f"format:{ext}", "evidence": f"ops.py row {op['name']}: writes {out}",
+                              "optional": True})
         nodes.append({"id": f"op:{op['name']}", "type": "op", "name": op["name"],
                       "summary": clean(op.get("summary") or op.get("description")), "status": "offered", "state": op["state"],
-                      "aliases": [op.get("family") or ""]})
+                      "guidance": clean(spec.guidance), "locator": f"ops.py (OPS[{op['name']!r}])", "aliases": [op.get("family") or ""], "edges": edges})
     for tool in tools:
-        nodes.append({"id": f"tool:{slug(tool['name'])}", "type": "tool", "name": tool["name"],
+        nodes.append({"id": tool_id[tool["name"]], "type": "tool", "name": tool["name"],
                       "summary": clean(tool.get("summary") or tool.get("purpose") or tool.get("description")),
-                      "licence": tool.get("licence"), "status": "in the open image",
+                      "licence": tool.get("licence"), "status": "in the open image", "locator": tool.get("source"),
                       "pin": clean(str(tool.get("version") or "")) or None})
     for skill_md in sorted(tree.file("skills").glob("*/SKILL.md")):
-        head = bi.front_matter(skill_md.read_text(encoding="utf-8"))
+        text = skill_md.read_text(encoding="utf-8")
+        head = bi.front_matter(text)
         name = skill_md.parent.name
+        where = f"skills/{name}/SKILL.md"
+        edges = [{"type": "uses", "to": f"op:{op}", "evidence": f"{where}:{line} names {op}"}
+                 for op, line in _names_ops(text, op_names)]
+        edges += [{"type": "uses", "to": tool_id[tool], "evidence": f"{where}:{line} names {said}"}
+                  for tool, said, line in _names_tools(text, tool_names)]
         nodes.append({"id": f"skill:{name}", "type": "skill", "name": name,
-                      "summary": clean(head.get("description")), "locator": f"skills/{name}/SKILL.md"})
+                      "summary": clean(head.get("description")), "locator": where, "edges": edges})
     return nodes
 
 
@@ -174,9 +255,50 @@ def read_records(paths: Iterable[Path]) -> list[dict[str, Any]]:
     return rows
 
 
+def norm(text: str) -> str:
+    """Lower-case words joined by single spaces: how names, aliases and text are compared."""
+    return " ".join(re.findall(r"[a-z0-9]+", str(text).lower()))
+
+
+def terms(node: dict) -> list[str]:
+    """What text calls ``node``: its name, the last part of its id, a repository's or model's short name, an arXiv
+    number, and its aliases, normalised, shortest dropped."""
+    tail = node["id"].split(":", 1)[1]
+    out = [node.get("name") or "", tail, tail.rsplit("/", 1)[-1], *(node.get("aliases") or ())]
+    if node["id"].startswith("paper:arxiv:"):
+        out.append(node["id"][len("paper:arxiv:"):])
+    return sorted({t for t in map(norm, out) if len(t) >= 3}, key=lambda t: (-len(t), t))
+
+
+def names_in(node: dict, other: dict, fields: tuple[str, ...] = (*TEXT_FIELDS, "locator")) -> str | None:
+    """Where ``node``'s own text (``fields``) names ``other``: ``"<field> names '<term>'"``, or None."""
+    for field in fields:
+        text = f" {norm(node.get(field) or '')} "
+        for term in terms(other):
+            if f" {term} " in text:
+                return f"{node['id']} {field} names '{term}'"
+    return None
+
+
+def licence_ids(value: str | None) -> list[str]:
+    """The licence nodes a licence field names: each SPDX id of the expression, without ``-only``/``-or-later``. A
+    ``LicenseRef-`` id is one project's own terms, read in its field, and is no node."""
+    out = []
+    for token in re.split(r"\s+(?:AND|OR|WITH)\s+|[()]", value or ""):
+        token = re.sub(r"-(?:only|or-later)$|\+$", "", token.strip()).lower()
+        if token and not token.startswith("licenseref-"):
+            out.append(f"licence:{token}")
+    return out
+
+
 def merge(rows: Iterable[dict[str, Any]], public: bool) -> tuple[dict[str, dict], list[dict]]:
+    """Nodes and edges from every row. A node's fields come from the first row that fills them. Every edge carries
+    its evidence: as written in its row, else where the text of either end names the other, else it stops the build;
+    a licence edge comes only from the licence field (the private graph's edges from a post may cite only the post), an engine row's optional edge (a format it writes) only when
+    that format is a node, and an operation named in any node's text links that node to it."""
     nodes: dict[str, dict] = {}
     edges: dict[tuple, dict] = {}
+    problems: list[str] = []
     for row in rows:
         node_id, kind = row["id"], row.get("type") or row["id"].split(":", 1)[0]
         m = ID.match(node_id)
@@ -185,32 +307,166 @@ def merge(rows: Iterable[dict[str, Any]], public: bool) -> tuple[dict[str, dict]
         if public and kind not in PUBLIC_TYPES:
             continue
         node = nodes.setdefault(node_id, {"id": node_id, "type": kind})
-        for field in (*NODE_FIELDS, *(METHOD_FIELDS if kind == "method" else ())):
+        for field in (*NODE_FIELDS, *(METHOD_FIELDS if kind == "method" else ("guidance",) if kind == "op" else ())):
             value = row.get(field)
-            if field == "aliases":
-                node["aliases"] = sorted({a for a in [*node.get("aliases", []), *(value or [])] if clean(a)})
+            if field in ("aliases", "formerly"):
+                merged = sorted({a for a in [*node.get(field, []), *(value or [])] if clean(a)})
+                if merged:
+                    node[field] = merged
             elif node.get(field) in (None, "") and value not in (None, "", []):
                 node[field] = clean(value) if isinstance(value, str) else value
         for edge in row.get("edges") or ():
+            if edge["to"].startswith("licence:"):
+                raise ValueError(f"edge {node_id} {edge['type']} {edge['to']}: a licence comes from the licence "
+                                 f"field, never an edge ({row.get('source')})")
             key = (node_id, edge["type"], edge["to"])
             if key not in edges or (edge.get("evidence") and not edges[key].get("evidence")):
                 edges[key] = {"from": node_id, "type": edge["type"], "to": edge["to"],
-                              "evidence": clean(edge.get("evidence"))}
+                              "evidence": clean(edge.get("evidence")), "optional": edge.get("optional", False)}
     for node in nodes.values():
         node.setdefault("name", node["id"].split(":", 1)[1])
+        for target in licence_ids(node.get("licence")):
+            if target in nodes:
+                edges[(node["id"], "requires", target)] = {"from": node["id"], "type": "requires", "to": target,
+                                                          "evidence": f"licence field: {node['licence']}"}
+            elif node["type"] != "licence":
+                problems.append(f"{node['id']}: licence {node['licence']!r} names {target}, which is no node")
+    ops = sorted(n[3:] for n in nodes if n.startswith("op:"))
+    if ops:
+        op_text = re.compile(r"(?<![\w.])(" + "|".join(map(re.escape, sorted(ops, key=len, reverse=True))) +
+                             r")(?![\w]|\.\w)")
+        pairs = {(k[0], k[2]) for k in edges}
+        for node in nodes.values():
+            if node["type"] in ("op", "skill"):
+                continue  # their own rows name their operations
+            for field in TEXT_FIELDS:
+                for op in op_text.findall(node.get(field) or ""):
+                    key = (node["id"], "uses", f"op:{op}")
+                    if (node["id"], f"op:{op}") not in pairs and key not in edges:
+                        edges[key] = {"from": node["id"], "type": "uses", "to": f"op:{op}",
+                                      "evidence": f"{node['id']} {field} names {op}"}
+    part_of: dict[str, set[str]] = {}
+    for (source, kind, target) in edges:
+        if kind == "part_of":
+            part_of.setdefault(source, set()).add(target)
     kept = []
     for key in sorted(edges):
         edge = edges[key]
         if edge["type"] not in EDGE_TYPES:
             raise ValueError(f"unknown edge type {edge['type']!r} on {edge['from']}")
         if edge["to"] not in nodes:
-            if public and edge["to"].split(":", 1)[0] not in PUBLIC_TYPES:
+            if edge.pop("optional", False) or (public and edge["to"].split(":", 1)[0] not in PUBLIC_TYPES):
                 continue
             raise ValueError(f"edge {edge['from']} {edge['type']} {edge['to']}: no such node")
-        if edge["type"] in NEEDS_EVIDENCE and not edge["evidence"]:
-            raise ValueError(f"edge {edge['from']} {edge['type']} {edge['to']} needs its evidence")
+        edge.pop("optional", None)
+        if edge["type"] == "requires" and public and not edge["to"].startswith("licence:"):
+            source = nodes[edge["from"]]
+            if source["type"] in DECLARES:
+                edge["evidence"] = names_in(source, nodes[edge["to"]], DECLARES[source["type"]])
+                if not edge["evidence"]:
+                    problems.append(f"{edge['from']} requires {edge['to']}, which its "
+                                    f"{' or '.join(DECLARES[source['type']])} never names: a dependency is declared "
+                                    f"there, else the edge is uses")
+                    continue
+            elif not edge["evidence"]:
+                problems.append(f"{edge['from']} requires {edge['to']} with no written evidence from a manifest")
+                continue
+        if not edge["evidence"]:
+            if edge["type"] in NEEDS_EVIDENCE:
+                raise ValueError(f"edge {edge['from']} {edge['type']} {edge['to']} needs its evidence")
+            edge["evidence"] = names_in(nodes[edge["from"]], nodes[edge["to"]]) or \
+                names_in(nodes[edge["to"]], nodes[edge["from"]])
+        read = READ_ONLY.match(edge["evidence"] or "")
+        repo = f"repo:{read.group(1)}".lower() if read else None
+        if read and public and not (edge["type"] == "part_of" and edge["to"] == repo) and not (
+                edge["to"].split(":", 1)[0] in ("method", "verifier") and repo in part_of.get(edge["from"], ()) and
+                repo in part_of.get(edge["to"], ())):
+            problems.append(f"edge {edge['from']} {edge['type']} {edge['to']}: its evidence says which files were "
+                            f"read, not where they name {edge['to']}")
+        if not edge["evidence"] and public:  # the private graph's posts are their edges' own source
+            problems.append(f"edge {edge['from']} {edge['type']} {edge['to']} has no evidence")
         kept.append(edge)
+    if problems:
+        raise ValueError(f"{len(problems)} problems: " + "; ".join(problems[:20]))
     return nodes, kept
+
+
+# -- the rules a finished graph keeps ---------------------------------------------------------------------------------
+
+def locator_of(node: dict) -> str | None:
+    """The node's locator as written, else the one its id gives: a repository's GitHub page, an arXiv paper's page."""
+    if node.get("locator"):
+        return node["locator"]
+    tail = node["id"].split(":", 1)[1]
+    if node["type"] == "repo":
+        return f"https://github.com/{tail}"
+    if node["id"].startswith("paper:arxiv:"):
+        return f"https://arxiv.org/abs/{tail[len('arxiv:'):]}"
+    return None
+
+
+def alias_ranks(nodes: dict[str, dict], edges: list[dict]) -> dict[str, list[str]]:
+    """Every alias more than one node carries, with its nodes ranked: the node whose own name it is first, then the
+    nodes linked to that one, then by how many links each has, then by id. An alias that is one node's own name and
+    another's alias, with no link between the two, has no rank: it stops the build."""
+    linked = {(e["from"], e["to"]) for e in edges} | {(e["to"], e["from"]) for e in edges}
+    degree: dict[str, int] = {}
+    for e in edges:
+        degree[e["from"]] = degree.get(e["from"], 0) + 1
+        degree[e["to"]] = degree.get(e["to"], 0) + 1
+    holders: dict[str, set[str]] = {}
+    owners: dict[str, set[str]] = {}
+    for node in nodes.values():
+        owners.setdefault(norm(node["name"]), set()).add(node["id"])
+        for alias in node.get("aliases") or ():
+            if norm(alias):
+                holders.setdefault(norm(alias), set()).add(node["id"])
+    ranks, problems = {}, []
+    for alias, ids in sorted(holders.items()):
+        own = owners.get(alias, set())
+        loose = sorted(i for i in ids - own if own and not any((i, o) in linked for o in own))
+        if loose:
+            problems.append(f"alias {alias!r} of {loose} is the name of {sorted(own)}, with no link between them")
+        everyone = ids | own
+        if len(everyone) > 1:
+            ranks[alias] = sorted(everyone, key=lambda i: (i not in own, not any((i, o) in linked for o in own),
+                                                         -degree.get(i, 0), i))
+    if problems:
+        raise ValueError(f"{len(problems)} ambiguous aliases: " + "; ".join(problems[:20]))
+    return ranks
+
+
+def audit(nodes: dict[str, dict], edges: list[dict], sources: dict | None) -> list[str]:
+    """What a finished graph may not have: a skill or operation with no link, a node with no summary, a node with
+    no locator (``NO_LOCATOR`` says which have none and why, and ``graph-sources.json``'s ``post_only`` the nodes
+    read only from saved posts), two nodes of one type with one name or one locator
+    (merge them, keeping the old id in ``formerly``), an old id used again, and an included source decision whose
+    public node is missing without a stated reason (``graph-sources.json``)."""
+    problems = []
+    touched = {e["from"] for e in edges} | {e["to"] for e in edges}
+    problems += [f"{i} has no link" for i in sorted(nodes) if nodes[i]["type"] in ("skill", "op") and i not in touched]
+    problems += [f"{i} has no summary" for i in sorted(nodes) if not nodes[i].get("summary")]
+    post_only = set((sources or {}).get("post_only") or ())
+    problems += [f"{i} has no locator" for i in sorted(nodes)
+                 if not locator_of(nodes[i]) and i not in NO_LOCATOR and i not in post_only]
+    seen: dict[tuple, str] = {}
+    for i in sorted(nodes):
+        node = nodes[i]
+        keys = [("name", node["type"], norm(node["name"]))]
+        if locator_of(node) and node["type"] in IDENTIFIED_BY_LOCATOR:
+            keys.append(("locator", node["type"], norm(re.sub(r"^https?://(www\.)?", "", locator_of(node).lower()))))
+        for key in keys:
+            if key in seen and not (key[0] == "name" and locator_of(node) and locator_of(nodes[seen[key]]) and
+                                    locator_of(node) != locator_of(nodes[seen[key]])):
+                problems.append(f"{seen[key]} and {i} are one {node['type']} (same {key[0]}): merge them")
+            seen.setdefault(key, i)
+    formerly = {old: i for i in nodes for old in nodes[i].get("formerly") or ()}
+    problems += [f"{old} is {formerly[old]}'s old id, used again" for old in sorted(formerly) if old in nodes]
+    if sources is not None:
+        for ref in sources["named"]:
+            if ref not in nodes and ref not in formerly and ref not in sources["elsewhere"]:
+                problems.append(f"source decisions name {ref}: no node, no old id, no stated reason")
+    return problems
 
 
 def page_path(node_id: str) -> str:
@@ -219,7 +475,8 @@ def page_path(node_id: str) -> str:
     return f"{GRAPH_DIR}/nodes/{kind}/{stem}.md"
 
 
-def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_edges: list[dict]) -> str:
+def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_edges: list[dict],
+                shared: list[tuple[str, list[str]]] = ()) -> str:
     here = node["page"].rsplit("/", 1)[0]
 
     def link(other: str) -> str:
@@ -231,12 +488,17 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
     lines = [f"# {node['name']}", "", f"{TYPE_LABEL[node['type']]} · `{node['id']}`", ""]
     if node.get("summary"):
         lines += [node["summary"], ""]
-    facts = [(label, node.get(field)) for label, field in (("Source", "locator"), ("Pinned at", "pin"),
+    facts = [(label, node.get(field)) for label, field in (("Source", "locator"), ("Source", "locator_note"), ("Pinned at", "pin"),
                                                            ("Licence", "licence"), ("Weights (GB)", "weights_gb"),
                                                            ("Status", "status"), ("State", "state"))]
     lines += [f"- {label}: {value}" for label, value in facts if value not in (None, "")]
     if node.get("aliases"):
         lines.append("- Also called: " + ", ".join(node["aliases"]))
+    if node.get("formerly"):
+        lines.append("- Formerly: " + ", ".join(f"`{old}`" for old in node["formerly"]))
+    for alias, ids in shared:
+        others = [i for i in ids if i != node["id"]]
+        lines.append(f"- '{alias}' also names, in rank order: " + ", ".join(f"`{i}`" for i in others))
     if node["type"] == "method":
         for label, field in (("When to use", "trigger"), ("Decide", "decision"), ("Inputs", "inputs"),
                              ("Method", "method"), ("Expected artifact", "expected_artifact"), ("Check", "check"),
@@ -244,6 +506,8 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
             repeats = {"method": "decision", "trigger": "summary", "failure_clue": "expected_artifact"}.get(field)
             if node.get(field) and not (repeats and node.get(field) == node.get(repeats)):
                 lines += ["", f"## {label}", "", node[field]]
+    if node["type"] == "op" and node.get("guidance") and node["guidance"] != node.get("summary"):
+        lines += ["", "## Guidance", "", node["guidance"]]
     if out_edges:
         lines += ["", "## Links", ""]
         lines += [f"- {e['type'].replace('_', ' ')} {link(e['to'])}" + (f": {e['evidence']}" if e["evidence"] else "")
@@ -254,10 +518,88 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
     return "\n".join(lines).replace("\n\n\n", "\n\n") + "\n"
 
 
+def published_method_tools(methods: list[dict], tools: list[dict]) -> None:
+    """Link each published method to the open image's tools its text names (evidence: its page section)."""
+    names = {t["name"]: t["id"] for t in tools if t.get("status") == "in the open image"}
+    for row in methods:
+        text = "\n".join(str(row.get(f) or "") for f in TEXT_FIELDS)
+        row["edges"] = [{"type": "uses", "to": names[tool], "evidence": f"{row['locator']} names {said}"}
+                        for tool, said, _ in _names_tools(text, sorted(names))]
+
+
+def alternative_problems(edges: list[dict], record: dict) -> list[str]:
+    """``alternative_to`` claims that one thing can be used instead of the other for the same job. Sharing a topic or a
+    word is not that (one makes and the other checks; a step is not the whole procedure), and the extractor's note
+    cannot tell them apart, so each edge stands only with a reader's ``same_job`` verdict in ``graph-alternatives.json``
+    that names the job; an edge judged ``different_job`` or ``unclear`` is removed from the records."""
+    seen = record.get("edges") or {}
+    out = []
+    for e in edges:
+        if e["type"] != "alternative_to":
+            continue
+        key = f"{e['from']} alternative_to {e['to']}"
+        verdict = seen.get(key) or {}
+        if verdict.get("verdict") != "same_job" or not verdict.get("job"):
+            out.append(f"{key}: no reader's same_job verdict naming the job in graph-alternatives.json "
+                       f"(found {verdict.get('verdict') or 'none'})")
+    return out
+
+
+def locator_problems(nodes: dict[str, dict], record: dict) -> list[str]:
+    """A method's or verifier's GitHub locator is the file that defines it, at a commit: a folder or a branch is not
+    one, and the file must be in ``graph-locators.json`` as read at that same locator, holding at least the floor of
+    the node's own words, or carry a reader's verdict that it defines the node in other words. A method no one file
+    defines points at the repository at a commit (``tree/<sha>``) with a reader's ``whole_repository`` verdict. A
+    locator written as a repository's name is not an address and fails. A locator that is no GitHub page (a post, a
+    paper, a site) is not read and not held here."""
+    floor, read = record.get("floor", 1.0), record.get("nodes") or {}
+    out = []
+    for i in sorted(nodes):
+        loc = nodes[i].get("locator") or ""
+        if nodes[i]["type"] in ("method", "verifier") and NAMED_REPOSITORY.match(loc):
+            out.append(f"{i}: locator {loc} names a repository without its address: the file at a commit")
+            continue
+        if nodes[i]["type"] not in ("method", "verifier") or not loc.startswith("https://github.com/"):
+            continue
+        seen = read.get(i) or {}
+        reader = seen.get("reader") or {}
+        if reader.get("locator") == loc and reader.get("verdict") == "whole_repository" and GITHUB_ROOT.match(loc):
+            continue
+        if not GITHUB_FILE.match(loc):
+            out.append(f"{i}: locator {loc} is a folder or a branch, not the file that defines it at a commit")
+        elif seen.get("locator") != loc or not seen.get("read"):
+            out.append(f"{i}: locator not read as it stands; run graph_locators.py verify --only {i}")
+        elif seen["score"] < floor and not (reader.get("locator") == loc and reader.get("verdict") == "defines"):
+            out.append(f"{i}: its locator holds {seen['score']} of its words, under {floor}: not the file that "
+                       f"defines it")
+    return out
+
+
+def read_sources() -> dict | None:
+    """The public node ids the source decisions name (``graph-sources.json``), or None without the file."""
+    return json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.is_file() else None
+
+
 def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict[str, str]:
-    """Every output file (path relative to the engine folder) and its text."""
-    rows = [*engine_nodes(engine), *published_methods(engine / "docs"), *read_records([RECORDS, *extra])]
-    nodes, edges = merge(rows, public)
+    """Every output file (path relative to the engine folder) and its text. A graph that breaks a rule of ``audit``
+    or ``alias_ranks`` stops here, so the committed graph always keeps them."""
+    engine_rows = engine_nodes(engine)
+    methods = published_methods(engine / "docs")
+    published_method_tools(methods, engine_rows)
+    nodes, edges = merge([*engine_rows, *methods, *read_records([RECORDS, *extra])], public)
+    sources = read_sources() if public and not extra else None
+    for node in nodes.values():
+        if locator_of(node):
+            node["locator"] = locator_of(node)
+        elif node["id"] in set((sources or {}).get("post_only") or ()):
+            node["locator_note"] = POST_ONLY
+    problems = audit(nodes, edges, sources)
+    if public and not extra:
+        problems += locator_problems(nodes, json.loads(LOCATORS.read_text(encoding="utf-8")))
+        problems += alternative_problems(edges, json.loads(ALTERNATIVES.read_text(encoding="utf-8")))
+    if problems:
+        raise ValueError(f"{len(problems)} problems: " + "; ".join(problems[:20]))
+    ranks = alias_ranks(nodes, edges)
     order = sorted(nodes)
     pages: dict[str, str] = {}
     for node_id in order:
@@ -271,18 +613,25 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
     for e in edges:
         out_by.setdefault(e["from"], []).append(e)
         in_by.setdefault(e["to"], []).append(e)
-    body = {"nodes": [nodes[i] for i in order], "edges": edges}
+    body = {"nodes": [nodes[i] for i in order], "edges": edges, "aliases": ranks}
     version = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-    counts = {"nodes": len(order), "edges": len(edges),
+    counts = {"nodes": len(order), "edges": len(edges), "shared_aliases": len(ranks),
+              "isolated": sum(1 for i in order if i not in out_by and i not in in_by),
               "by_type": {t: sum(1 for i in order if nodes[i]["type"] == t) for t in NODE_TYPES
                           if any(nodes[i]["type"] == t for i in order)},
               "by_edge": {t: sum(1 for e in edges if e["type"] == t) for t in EDGE_TYPES
                           if any(e["type"] == t for e in edges)}}
     graph = {"schema": SCHEMA, "version": version, "public": public, "generator": "docs/index/build_graph.py",
-             "node_types": list(NODE_TYPES), "edge_types": list(EDGE_TYPES), "counts": counts, **body}
+             "node_types": list(NODE_TYPES), "edge_types": list(EDGE_TYPES), "locator_rule": LOCATOR_RULE,
+             "no_locator": NO_LOCATOR, "counts": counts, **body}
     files = {f"{GRAPH_DIR}/graph.json": json.dumps(graph, indent=1, sort_keys=True, ensure_ascii=False) + "\n"}
+    shared = {}
+    for alias, ids in ranks.items():
+        for i in ids:
+            shared.setdefault(i, []).append((alias, ids))
     for node_id in order:
-        files[pages[node_id]] = render_page(nodes[node_id], nodes, out_by.get(node_id, []), in_by.get(node_id, []))
+        files[pages[node_id]] = render_page(nodes[node_id], nodes, out_by.get(node_id, []), in_by.get(node_id, []),
+                                            shared.get(node_id, []))
     return files
 
 

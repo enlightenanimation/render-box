@@ -8,10 +8,11 @@ Indexes local session histories from 43 coding agents so code and context can be
 - Pinned at: e4479947938f31600795ab99b3d33c1282ecef0f
 - Licence: MIT
 - Also called: deja-vu
+- 'deja vu' also names, in rank order: `method:recall-past-agent-sessions-before-edits-debugging-and-absence-claims`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

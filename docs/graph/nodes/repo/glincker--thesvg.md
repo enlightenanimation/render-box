@@ -11,8 +11,8 @@ Catalog of 7,900+ checked SVG brand logos, cloud-diagram icons and country flags
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [SVG](../format/svg.md) (`format:svg`): repo:glincker/thesvg summary names 'svg'
 
 ## Linked from
 

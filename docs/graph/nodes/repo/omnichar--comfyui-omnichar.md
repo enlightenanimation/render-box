@@ -8,11 +8,12 @@ ComfyUI nodes around a .char file holding reference images, a locked description
 - Pinned at: b4e66ebbfd3392ac7ea39e834fdc7302054cb7b1
 - Licence: GPL-3.0
 - Also called: character file, consistent character
+- 'character file' also names, in rank order: `repo:omnichar/omnichar`
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:omnichar/comfyui-omnichar summary names 'comfyui nodes'
 
 ## Linked from
 

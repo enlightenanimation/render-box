@@ -6,6 +6,7 @@ Argument and storyboard first, every number and quote traced to its first source
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/films/documentary.md
 - Also called: documentary from code, found footage explainer, public domain film, wikimedia commons pictures
+- 'documentary from code' also names, in rank order: `method:one-camera-over-one-board-word-timed-film`
 
 ## When to use
 
@@ -42,4 +43,4 @@ DozenTwelve/Papermorph references/films/documentary.md, references/films/films.m
 ## Links
 
 - alternative to [Film a narrated story as one camera move over one designed board](one-camera-over-one-board-word-timed-film.md) (`method:one-camera-over-one-board-word-timed-film`): per-beat pictures with draw-on lines and maps instead of a single board
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:build-a-documentary-from-traced-facts-and-public-domain-pictures provenance names 'dozentwelve papermorph'

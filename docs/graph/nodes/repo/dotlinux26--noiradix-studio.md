@@ -8,10 +8,11 @@ Free browser editor for pixel art and sprite animation with palettes, symmetry, 
 - Pinned at: 18d93881db58cce6eb0a636539cb8caff3ecdd26
 - Licence: unknown
 - Also called: pixel editor
+- 'pixel editor' also names, in rank order: `repo:orama-interactive/pixelorama`, `repo:comficker/simplepixelart`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

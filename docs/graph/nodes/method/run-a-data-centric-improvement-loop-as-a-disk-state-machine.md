@@ -42,5 +42,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/tao-run-deft-aoi/SKILL.md
 
 ## Links
 
-- alternative to [Clean agent trajectories with a verifier before training](clean-agent-trajectories-with-a-verifier-before-training.md) (`method:clean-agent-trajectories-with-a-verifier-before-training`): both curate training data against a measured failure signal
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:run-a-data-centric-improvement-loop-as-a-disk-state-machine provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

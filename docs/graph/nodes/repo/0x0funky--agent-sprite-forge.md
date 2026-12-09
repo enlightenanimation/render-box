@@ -8,11 +8,12 @@ Agent skills for Claude Code, Codex and Grok: one approved still becomes an imag
 - Pinned at: 7c9266a681eb78b0061fe3a497274b4576acf71a
 - Licence: MIT
 - Also called: sprite forge, still to sprite
+- 'sprite forge' also names, in rank order: `verifier:sprite-sheet-scale-and-baseline-qc`
 
 ## Links
 
 - alternative to [sprite-gen](aldegad--sprite-gen.md) (`repo:aldegad/sprite-gen`): uses one video clip per action instead of per-frame image generation
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 
@@ -23,4 +24,3 @@ Agent skills for Claude Code, Codex and Grok: one approved still becomes an imag
 - [Route media generation: configured API, then local CLI, then code art](../method/route-media-generation-api-then-local-cli-then-code-art.md) (`method:route-media-generation-api-then-local-cli-then-code-art`) part of this
 - [Write a sprite master-still prompt in fixed clause order](../method/write-a-sprite-master-still-prompt-in-fixed-clause-order.md) (`method:write-a-sprite-master-still-prompt-in-fixed-clause-order`) part of this
 - [Sprite Forge QA envelope and negative fixtures](../verifier/sprite-forge-qa-envelope-with-negative-fixtures.md) (`verifier:sprite-forge-qa-envelope-with-negative-fixtures`) part of this
-- [Sprite sheet scale and baseline QC](../verifier/sprite-sheet-scale-and-baseline-qc.md) (`verifier:sprite-sheet-scale-and-baseline-qc`) alternative to this

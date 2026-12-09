@@ -4,7 +4,7 @@ Method · `method:film-a-rigged-model-as-shots-of-lossless-passes`
 
 Make a character film from a per-frame parameter timeline cut into shots, render each shot as lossless RGBA passes sharing one simulation, composite in code, iterate at quarter-frame half-scale preview and render final once.
 
-- Source: https://github.com/hyperlogue/catchlight/blob/main/skills/film-with-catchlight-model/SKILL.md
+- Source: https://github.com/hyperlogue/catchlight/blob/50715bc81a5dbc522b89a5015316e4d2d65b062c/skills/film-with-catchlight-model/SKILL.md
 - Also called: ffv1 passes, preview then final, render passes, shot spec
 
 ## When to use
@@ -41,6 +41,6 @@ hyperlogue/catchlight skills/film-with-catchlight-model/SKILL.md
 
 ## Links
 
-- part of [Catchlight](../repo/hyperlogue--catchlight.md) (`repo:hyperlogue/catchlight`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Catchlight model (.clm)](../format/clm.md) (`format:clm`)
+- part of [Catchlight](../repo/hyperlogue--catchlight.md) (`repo:hyperlogue/catchlight`): method:film-a-rigged-model-as-shots-of-lossless-passes provenance names 'hyperlogue catchlight'
+- uses [Catchlight model (.clm)](../format/clm.md) (`format:clm`): method:film-a-rigged-model-as-shots-of-lossless-passes provenance names 'catchlight model'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in hyperlogue/catchlight at 6f9173dd2b4f: skills/film-with-catchlight-model/SKILL.md names 'ffmpeg'

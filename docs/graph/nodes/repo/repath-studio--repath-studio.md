@@ -11,5 +11,5 @@ Web vector editor with a ClojureScript, JS and Python shell for generating and e
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
+- uses [SVG](../format/svg.md) (`format:svg`): repo:repath-studio/repath-studio summary names 'svg'

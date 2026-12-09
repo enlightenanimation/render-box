@@ -6,9 +6,9 @@ Open reasoning VLM with dataset and data-generation code for step-by-step visual
 
 - Source: https://github.com/pku-yuangroup/llava-cot
 - Pinned at: 081cc3fe3670fbff7b30fa22cbcafe031a2077bc
-- Licence: unknown
+- Licence: Apache-2.0
 - Also called: LLaVA-o1
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

@@ -11,7 +11,7 @@ Dense pointmap regression from image pairs without known cameras; base for many 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

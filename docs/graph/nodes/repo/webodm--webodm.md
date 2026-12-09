@@ -12,4 +12,4 @@ Open drone-mapping photogrammetry that exports COLMAP sets for OpenSplat, Brush 
 ## Links
 
 - alternative to [mve](../tool/mve.md) (`tool:mve`): full photogrammetry pipeline with splat export
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0

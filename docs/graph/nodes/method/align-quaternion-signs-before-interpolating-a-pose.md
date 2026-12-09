@@ -4,6 +4,8 @@ Method · `method:align-quaternion-signs-before-interpolating-a-pose`
 
 Two keys can encode the same orientation with opposite quaternion signs.
 
+- Source: docs/methods-3d-camera.md#align-quaternion-signs-before-interpolating-a-pose
+
 ## Decide
 
 For channels meant to take the short route, pick a consistent quaternion hemisphere before interpolating. Preserve intentional multi-turn motion with its own authored representation.

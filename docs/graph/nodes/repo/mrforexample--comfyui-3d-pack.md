@@ -11,5 +11,5 @@ ComfyUI nodes for image-to-3D (TRELLIS, PartCrafter and others) and mesh handlin
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:mrforexample/comfyui-3d-pack summary names 'comfyui nodes'

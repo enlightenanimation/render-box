@@ -6,6 +6,8 @@ Pick 20-60 s moments a stranger follows with no setup, open on the hook with no 
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/reels/SKILL.md
 - Also called: auto clips, clip finder, reel cutting, shorts from long video, vertical clips
+- 'shorts from long video' also names, in rank order: `method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts`
+- 'vertical clips' also names, in rank order: `repo:iamajmeena/neonclipping`
 
 ## When to use
 
@@ -41,5 +43,4 @@ https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
-- requires [Cut talking footage by word index in a dialogue pass](cut-talking-footage-by-word-index-in-a-dialogue-pass.md) (`method:cut-talking-footage-by-word-index-in-a-dialogue-pass`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): method:make-vertical-reels-from-talking-footage-hook-one-idea-payoff provenance names 'iterative computer powermove'

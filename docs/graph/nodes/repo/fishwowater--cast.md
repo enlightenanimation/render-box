@@ -11,4 +11,4 @@ Single RGB image to a 3D scene of separate meshes: detect, segment, inpaint occl
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

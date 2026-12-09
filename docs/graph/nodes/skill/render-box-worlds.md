@@ -6,6 +6,6 @@ Keep a set of files on Render Box as a world with versions, so several agents ca
 
 - Source: skills/render-box-worlds/SKILL.md
 
-## Linked from
+## Links
 
-- [ClawVault](../project/clawvault.md) (`project:clawvault`) alternative to this
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-worlds/SKILL.md:3 names Blender

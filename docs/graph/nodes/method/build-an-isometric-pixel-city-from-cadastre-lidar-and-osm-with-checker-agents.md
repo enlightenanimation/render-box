@@ -4,7 +4,9 @@ Method · `method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with
 
 An agent sets up a town from open national data (cadastre footprints, lidar heights, orthophoto, OSM), renders 2.3 km tiles as isometric pixel art, hands landmarks to a modeller agent writing per-building scripts, and sends read-only checker agents to compare renders with orthophoto and lidar crops.
 
+- Source: https://github.com/adamklatovsky/izomapa/blob/5eec31ab479f648c23607750efd56e372e275c3e/CLAUDE.md
 - Also called: checker subagents, isometric city map, lidar building heights, pixel art map, simcity style map
+- 'isometric city map' also names, in rank order: `repo:statecraft-labs/isometric-cities`
 
 ## When to use
 
@@ -41,9 +43,8 @@ adamklatovsky/izomapa@5eec31ab CLAUDE.md; .claude/agents/*.md; .agents/skills/*
 ## Links
 
 - alternative to [Paint an isometric city map from registered source windows by context infill](paint-an-isometric-city-map-from-registered-source-windows-by-context-infill.md) (`method:paint-an-isometric-city-map-from-registered-source-windows-by-context-infill`): renders geometry from measured data and hand-modelled landmarks instead of model infill painting
-- part of [izomapa](../repo/adamklatovsky--izomapa.md) (`repo:adamklatovsky/izomapa`)
-- uses [Choose open data sources per layer for a voxel city](choose-open-data-sources-per-layer-for-a-voxel-city.md) (`method:choose-open-data-sources-per-layer-for-a-voxel-city`)
-- uses [Compare rendered map crops with orthophoto and lidar](../verifier/compare-rendered-map-crops-with-orthophoto-and-lidar.md) (`verifier:compare-rendered-map-crops-with-orthophoto-and-lidar`)
+- part of [izomapa](../repo/adamklatovsky--izomapa.md) (`repo:adamklatovsky/izomapa`): method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents provenance names 'adamklatovsky izomapa'
+- uses [Compare rendered map crops with orthophoto and lidar](../verifier/compare-rendered-map-crops-with-orthophoto-and-lidar.md) (`verifier:compare-rendered-map-crops-with-orthophoto-and-lidar`): read in adamklatovsky/izomapa at 5eec31ab479f: .claude/agents/modelar.md
 
 ## Linked from
 

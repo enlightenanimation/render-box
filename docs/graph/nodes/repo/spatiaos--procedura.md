@@ -7,15 +7,14 @@ MCP pipeline that builds an editable OpenSCAD model part by part from text and a
 - Source: https://github.com/spatiaos/procedura
 - Pinned at: 2bbbbccb891a4c53a96de24750b7b366eebee574
 - Licence: MIT
-- Also called: image to OpenSCAD, parametric 3D agent, procedura, text to CAD
+- Also called: image to OpenSCAD, parametric 3D agent, procedura
+- 'image to openscad' also names, in rank order: `method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time`
 
 ## Links
 
-- alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): agent-driven parametric part assembly with per-part checks
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [OpenSCAD](../format/scad.md) (`format:scad`)
-- uses [USD](../format/usd.md) (`format:usd`)
-- uses [cad.build](../op/cad.build.md) (`op:cad.build`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [OpenSCAD](../format/scad.md) (`format:scad`): repo:spatiaos/procedura summary names 'openscad'
+- uses [USD](../format/usd.md) (`format:usd`): repo:spatiaos/procedura summary names 'usd'
 
 ## Linked from
 

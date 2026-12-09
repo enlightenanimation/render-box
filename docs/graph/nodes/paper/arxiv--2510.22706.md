@@ -8,4 +8,4 @@ End-to-end transformer that unifies 3D reconstruction with instance-level semant
 
 ## Links
 
-- implements [IGGT](../repo/lifuguan--iggt_official.md) (`repo:lifuguan/iggt_official`)
+- implements [IGGT](../repo/lifuguan--iggt_official.md) (`repo:lifuguan/iggt_official`): read in lifuguan/iggt_official at bec6604eb197: README.md names 'lifuguan iggt official'

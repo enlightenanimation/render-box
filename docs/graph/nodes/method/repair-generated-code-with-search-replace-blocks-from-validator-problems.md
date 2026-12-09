@@ -4,8 +4,9 @@ Method · `method:repair-generated-code-with-search-replace-blocks-from-validato
 
 When generated code fails validation, send the listed problems back and ask for minimal SEARCH/REPLACE edits, with a whole-file rewrite only when most of it changes.
 
-- Source: https://github.com/erhanmeydan/kilnframe
+- Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/repair.md
 - Also called: repair loop, search replace edit, validator feedback
+- 'search replace edit' also names, in rank order: `method:edit-sandbox-code-with-exact-search-replace-and-stop-after-a-failed-match`
 
 ## When to use
 
@@ -41,4 +42,4 @@ erhanmeydan/kilnframe packages/core/prompts/repair.md, repair-whole.md
 
 ## Links
 
-- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`)
+- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`): method:repair-generated-code-with-search-replace-blocks-from-validator-problems provenance names 'erhanmeydan kilnframe'

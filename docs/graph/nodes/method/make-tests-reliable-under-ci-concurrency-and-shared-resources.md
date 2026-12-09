@@ -4,6 +4,7 @@ Method · `method:make-tests-reliable-under-ci-concurrency-and-shared-resources`
 
 Design tests for the real CI topology: isolate ports, temp dirs, clocks, process-global state and subprocesses, and wait for asynchronous teardown, so a test passing alone also passes in parallel.
 
+- Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/dsh-ci-test-reliability/SKILL.md
 - Also called: ci concurrency, flaky tests, test isolation
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/deepseek-ai/deepseek-harness .agents/skills/dsh-ci-test-relia
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:make-tests-reliable-under-ci-concurrency-and-shared-resources provenance names 'deepseek ai deepseek harness'

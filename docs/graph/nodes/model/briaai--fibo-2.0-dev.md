@@ -9,4 +9,4 @@ Model · `model:briaai/fibo-2.0-dev`
 
 ## Links
 
-- uses [Qwen3-VL 4B](qwen--qwen3-vl-4b.md) (`model:qwen/qwen3-vl-4b`)
+- uses [Qwen3-VL 4B](qwen--qwen3-vl-4b.md) (`model:qwen/qwen3-vl-4b`): model:briaai/fibo-2.0-dev summary names 'qwen3 vl 4b'

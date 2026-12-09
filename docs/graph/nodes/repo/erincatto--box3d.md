@@ -4,7 +4,7 @@ Source repository · `repo:erincatto/box3d`
 
 Deterministic cross-platform 3D game physics in portable C17 with CCD for hulls, capsules, spheres and meshes.
 
-- Source: MIT
+- Source: https://github.com/erincatto/box3d
 - Pinned at: c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3
 - Licence: MIT
 - Also called: box3d physics
@@ -12,7 +12,7 @@ Deterministic cross-platform 3D game physics in portable C17 with CCD for hulls,
 ## Links
 
 - alternative to [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`): bitwise-deterministic C17 engine from the Box2D author
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

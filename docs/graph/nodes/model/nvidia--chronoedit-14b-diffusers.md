@@ -6,8 +6,8 @@ NVIDIA image editing model that treats an edit as a short video, distilling phys
 
 - Source: https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers
 - Also called: ChronoEdit
+- 'chronoedit' also names, in rank order: `repo:nv-tlabs/chronoedit`, `model:nvidia/chronoedit-14b-diffusers-paint-brush-lora`
 
 ## Links
 
-- alternative to [image.edit](../op/image.edit.md) (`op:image.edit`): generative physics-aware edit versus the image's current edit op
-- part of [ChronoEdit](../repo/nv-tlabs--chronoedit.md) (`repo:nv-tlabs/chronoedit`)
+- part of [ChronoEdit](../repo/nv-tlabs--chronoedit.md) (`repo:nv-tlabs/chronoedit`): model:nvidia/chronoedit-14b-diffusers locator names 'chronoedit'

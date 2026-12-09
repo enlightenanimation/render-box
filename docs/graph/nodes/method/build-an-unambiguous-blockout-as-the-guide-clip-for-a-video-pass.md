@@ -41,6 +41,5 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pass provenance names 'scenario labs skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pass provenance names 'blender'

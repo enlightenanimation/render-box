@@ -4,6 +4,7 @@ Method · `method:build-a-sourced-visual-explainer-with-proposal-and-independent
 
 Teach how a system works with a guided, chaptered animation and an interactive explorer: research primary sources first, propose two or three approaches with references, label simplifications, list sources on the page, and have a separate reviewer check each part before delivery.
 
+- Source: https://github.com/andrewalumkal/visuallearning.skill/blob/14799af2bc34327888472a17d6e8a5b48423870f/SKILL.md
 - Also called: animated explainer, interactive explorer, visual learning
 
 ## When to use
@@ -40,8 +41,8 @@ andrewalumkal/VisualLearning.Skill SKILL.md @14799af2
 
 ## Links
 
-- part of [VisualLearning.Skill](../repo/andrewalumkal--visuallearning.skill.md) (`repo:andrewalumkal/visuallearning.skill`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [VisualLearning.Skill](../repo/andrewalumkal--visuallearning.skill.md) (`repo:andrewalumkal/visuallearning.skill`): method:build-a-sourced-visual-explainer-with-proposal-and-independent-review provenance names 'andrewalumkal visuallearning skill'
+- uses [HTML](../format/html.md) (`format:html`): method:build-a-sourced-visual-explainer-with-proposal-and-independent-review expected_artifact names 'html'
 
 ## Linked from
 

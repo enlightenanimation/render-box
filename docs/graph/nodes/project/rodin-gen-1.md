@@ -8,6 +8,10 @@ Deemos/Hyper3D closed image-and-text-to-3D asset generator.
 - Licence: proprietary
 - Also called: Hyper3D Rodin, Rodin
 
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+
 ## Linked from
 
 - [Decompose a reference image into objects, then generate and lay out each](../method/decompose-a-reference-image-into-objects-then-generate-and-lay-out-each.md) (`method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`) uses this

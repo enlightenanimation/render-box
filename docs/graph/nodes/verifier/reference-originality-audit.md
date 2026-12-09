@@ -9,5 +9,5 @@ A category-by-category comparison of an output against its references that requi
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [Audit a site against its references for originality risk](../method/audit-reference-originality.md) (`method:audit-reference-originality`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:reference-originality-audit locator names 'mengto skills'
+- verifies [Audit a site against its references for originality risk](../method/audit-reference-originality.md) (`method:audit-reference-originality`): verifier:reference-originality-audit locator names 'audit reference originality'

@@ -8,11 +8,13 @@ Rust layout engine with Chromium-derived text layout rendering JSX/HTML/CSS to i
 - Pinned at: ff33d6d5ca6320e387c0236da664d65713cc9a2a
 - Licence: Apache-2.0
 - Also called: satori alternative, takumi
+- 'satori alternative' also names, in rank order: `method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts`
+- 'takumi' also names, in rank order: `method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts`
 
 ## Links
 
 - alternative to [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): renders HTML/CSS stills without starting Chromium
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

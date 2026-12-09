@@ -4,7 +4,7 @@ Method · `method:command-first-asset-engine-with-a-headless-browser-renderer`
 
 Every feature of an AI-driven 3D and pixel-art asset tool is a registered command; the engine owns scene JSON and never draws; a hidden browser renders and exports.
 
-- Source: https://github.com/jackdamnielzz/asset-forge
+- Source: https://github.com/jackdamnielzz/asset-forge/blob/842e2166b1ccc04255d2cc628dcddfe6f00d9a2a/CLAUDE.md
 - Also called: AI-controllable tool, OpenAPI, command registry, llms.txt
 
 ## When to use
@@ -41,6 +41,5 @@ jackdamnielzz/asset-forge AGENTS.md, CLAUDE.md
 
 ## Links
 
-- part of [Asset Forge](../repo/jackdamnielzz--asset-forge.md) (`repo:jackdamnielzz/asset-forge`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [Asset Forge](../repo/jackdamnielzz--asset-forge.md) (`repo:jackdamnielzz/asset-forge`): method:command-first-asset-engine-with-a-headless-browser-renderer provenance names 'jackdamnielzz asset forge'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:command-first-asset-engine-with-a-headless-browser-renderer check names 'godot'

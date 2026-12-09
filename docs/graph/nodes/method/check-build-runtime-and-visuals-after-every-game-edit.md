@@ -4,6 +4,8 @@ Method · `method:check-build-runtime-and-visuals-after-every-game-edit`
 
 After each agent code change to a browser game, run build, runtime, gameplay, architecture and screenshot checks, and feed failures back for automatic fixes.
 
+- Source: https://github.com/coplaydev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/.claude/skills/unity-mcp-skill/references/workflows.md
+
 ## When to use
 
 An agent iterates on a Phaser or three.js game.
@@ -38,8 +40,7 @@ repo:playableintelligence/game-creator; post:2127843171933585853
 
 ## Links
 
-- uses [interactive.play](../op/interactive.play.md) (`op:interactive.play`)
-- uses [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`)
+- uses [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`): method:check-build-runtime-and-visuals-after-every-game-edit provenance names 'playableintelligence game creator'
 
 ## Linked from
 

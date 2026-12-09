@@ -10,8 +10,5 @@ Streamed photogrammetry 3D tiles of real places in the OGC 3D Tiles format.
 
 ## Links
 
-- uses [3D Tiles](../format/3d-tiles.md) (`format:3d-tiles`)
-
-## Linked from
-
-- [RealWorldMC](../repo/teddy563--realworldmc.md) (`repo:teddy563/realworldmc`) uses this
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [3D Tiles](../format/3d-tiles.md) (`format:3d-tiles`): project:google-photorealistic-3d-tiles summary names '3d tiles'

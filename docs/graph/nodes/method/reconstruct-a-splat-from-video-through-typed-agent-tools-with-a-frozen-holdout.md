@@ -4,7 +4,7 @@ Method · `method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-
 
 An agent turns a casual video into a Gaussian splat and mesh with typed tools only: default pipeline first, held-out frames frozen before training, decisions from held-out comparisons, extras only when the goal needs them.
 
-- Source: https://github.com/voyager-so/vauss/blob/main/crates/splat-agent/src/prompt.md
+- Source: https://github.com/voyager-so/vauss/blob/d4b31126c1e7473b147e153b9be08a4fbf6683a9/crates/splat-agent/src/prompt.md
 - Also called: gaussian splat mcp, reconstruction agent, video to splat agent
 
 ## When to use
@@ -41,6 +41,4 @@ voyager-so/vauss crates/splat-agent/src/prompt.md; docs/agents.md
 
 ## Links
 
-- part of [vauss](../repo/voyager-so--vauss.md) (`repo:voyager-so/vauss`)
-- uses [Held-out view PSNR/SSIM/LPIPS benchmark](../verifier/held-out-view-psnr-ssim-lpips-benchmark.md) (`verifier:held-out-view-psnr-ssim-lpips-benchmark`)
-- verifies [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- part of [vauss](../repo/voyager-so--vauss.md) (`repo:voyager-so/vauss`): method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout provenance names 'voyager so vauss'

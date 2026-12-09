@@ -4,8 +4,9 @@ Method · `method:remake-a-reference-edit-from-its-measured-blueprint`
 
 Measure a liked reel's cuts, per-shot energy, beats, BPM, loudness curve and drop, then rebuild the same structure with new footage, landing the hero shot on the drop.
 
-- Source: https://github.com/ronak-create/fablecut
+- Source: https://github.com/ronak-create/fablecut/blob/4b8570074cc90f46316016120f11b6cf2d157944/CLAUDE.md
 - Also called: beat sync edit, edit blueprint, make it like this video, remake reel
+- 'beat sync edit' also names, in rank order: `method:cut-clips-on-detected-beats-with-editor-beat-markers`
 
 ## When to use
 
@@ -41,6 +42,6 @@ ronak-create/fablecut skills/remake-reel/SKILL.md
 
 ## Links
 
-- part of [FableCut](../repo/ronak-create--fablecut.md) (`repo:ronak-create/fablecut`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [FableCut](../repo/ronak-create--fablecut.md) (`repo:ronak-create/fablecut`): method:remake-a-reference-edit-from-its-measured-blueprint provenance names 'ronak create fablecut'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in ronak-create/fablecut at 4b8570074cc9: skills/remake-reel/SKILL.md names 'ffmpeg'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): read in ronak-create/fablecut at 4b8570074cc9: skills/remake-reel/SKILL.md names 'mp4'

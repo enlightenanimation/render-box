@@ -4,8 +4,9 @@ Method · `method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw`
 
 Choose the diagram output by use (editable whiteboard vs standalone page vs architecture), extract nodes and edges, pick the layout first, then emit one self-contained file and parse it.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/skills/diagram-maker/SKILL.md
 - Also called: diagram, excalidraw, svg diagram
+- 'excalidraw' also names, in rank order: `tool:excalidraw`
 
 ## When to use
 
@@ -41,11 +42,10 @@ repo:openclaw/openclaw skills/diagram-maker/SKILL.md
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
-- uses [SVG](../format/svg.md) (`format:svg`)
-- uses [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw provenance names 'openclaw openclaw'
+- uses [SVG](../format/svg.md) (`format:svg`): method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw decision names 'svg'
+- uses [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`): method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw summary names 'whiteboard'
 
 ## Linked from
 
 - [Route a visual explanation by intent to SVG, chart, Mermaid, HTML or Manim](route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim.md) (`method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim`) alternative to this
-- [Sanitize Mermaid source before calling a diagram renderer](sanitize-mermaid-source-before-calling-a-diagram-renderer.md) (`method:sanitize-mermaid-source-before-calling-a-diagram-renderer`) alternative to this

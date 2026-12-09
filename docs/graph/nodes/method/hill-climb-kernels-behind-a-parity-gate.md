@@ -4,8 +4,9 @@ Method · `method:hill-climb-kernels-behind-a-parity-gate`
 
 Let an agent repeatedly modify a geometry kernel, compile, benchmark on fixed cases, keep the change only if outputs stay valid and the score improves, and stop after a plateau.
 
-- Source: https://github.com/wrong-nebula/forma
-- Also called: autoresearch, hill climbing, keep or revert, optimization loop
+- Source: https://github.com/wrong-nebula/forma/blob/ef4024e5ae314b951fd5aa147f6e85c9084e0f64/notebooks/sculta_autoresearch_colab.ipynb
+- Also called: hill climbing, keep or revert, optimization loop
+- 'hill climbing' also names, in rank order: `method:run-an-autonomous-experiment-loop-against-a-frozen-benchmark-script`
 
 ## When to use
 
@@ -41,10 +42,8 @@ wrong-nebula/forma notebooks/sculta_autoresearch_colab.ipynb; docs/AUTORESEARCH_
 
 ## Links
 
-- part of [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`)
+- part of [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`): method:hill-climb-kernels-behind-a-parity-gate provenance names 'wrong nebula forma'
 
 ## Linked from
 
-- [Microbenchmark a GPU kernel correctness-first with isolated timing](microbenchmark-a-gpu-kernel-correctness-first-with-isolated-timing.md) (`method:microbenchmark-a-gpu-kernel-correctness-first-with-isolated-timing`) alternative to this
-- [Speed up raymarched SDF shaders only on measured wins](speed-up-raymarched-sdf-shaders-only-on-measured-wins.md) (`method:speed-up-raymarched-sdf-shaders-only-on-measured-wins`) alternative to this
 - [Sculta reference mesh benchmark](../verifier/sculta-reference-mesh-benchmark.md) (`verifier:sculta-reference-mesh-benchmark`) verifies this

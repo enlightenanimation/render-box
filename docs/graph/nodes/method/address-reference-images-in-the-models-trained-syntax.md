@@ -4,7 +4,7 @@ Method · `method:address-reference-images-in-the-models-trained-syntax`
 
 Generate the text that binds a character to its reference image positions in the form the target model was tuned on (ordinal 'Image N', H3 '<Picture N>', Seedance '@ImageN', or description only for a LoRA), declaring each position once.
 
-- Source: https://github.com/omnichar/comfyui-omnichar (packages/omnichar-sdk/src/omnichar_sdk/prompt.py)
+- Source: https://github.com/omnichar/comfyui-omnichar/blob/b4e66ebbfd3392ac7ea39e834fdc7302054cb7b1/packages/omnichar-sdk/src/omnichar_sdk/prompt.py
 - Also called: multi reference character prompt, picture token prompt, reference image addressing
 
 ## When to use
@@ -41,10 +41,5 @@ https://github.com/omnichar/comfyui-omnichar (packages/omnichar-sdk/src/omnichar
 
 ## Links
 
-- part of [ComfyUI Omnichar](../repo/omnichar--comfyui-omnichar.md) (`repo:omnichar/comfyui-omnichar`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`)
-
-## Linked from
-
-- [Golden byte-for-byte prompt tests per model style](../verifier/golden-prompt-bytes-per-model-style.md) (`verifier:golden-prompt-bytes-per-model-style`) verifies this
+- part of [ComfyUI Omnichar](../repo/omnichar--comfyui-omnichar.md) (`repo:omnichar/comfyui-omnichar`): method:address-reference-images-in-the-models-trained-syntax provenance names 'omnichar comfyui omnichar'
+- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`): method:address-reference-images-in-the-models-trained-syntax summary names 'seedance'

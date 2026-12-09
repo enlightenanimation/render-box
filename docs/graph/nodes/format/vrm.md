@@ -4,11 +4,12 @@ Format · `format:vrm`
 
 glTF-based humanoid avatar format with expressions, spring bones and look-at.
 
+- Source: https://vrm.dev/en/
 - Also called: vrm, vrm avatar
 
 ## Links
 
-- part of [glTF](gltf.md) (`format:gltf`)
+- part of [glTF](gltf.md) (`format:gltf`): format:vrm summary names 'gltf'
 
 ## Linked from
 

@@ -4,14 +4,16 @@ Render Box operation · `op:video.interpolate`
 
 Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise.
 
+- Source: ops.py (OPS['video.interpolate'])
 - Status: offered
 - State: files
 - Also called: video.interpolate
 
+## Guidance
+
+Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, Apache-2.0), on a GPU machine when one is free and on CPU, slowly, otherwise. factor is 2 (default) or 4; the length and the sound stay. Writes out/interpolated.mp4 and out/report.json. For slow motion, then retime with ffmpeg.run. Cut at shot changes first: it would blend the two shots. Very fast motion and spinning wheels can smear. At most max_frames input frames (default 300). This image's default video is H.264 (x264) with AAC in MP4. State: files. File in, file out, with no recipe in a world: a kept output is taken whole, never merged. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
 ## Linked from
 
-- [Detect held drawings before interpolating animation](../method/detect-held-drawings-before-interpolating-animation.md) (`method:detect-held-drawings-before-interpolating-animation`) uses this
-- [Gate a GPU port of a model by parity with the reference runner](../method/gate-a-gpu-port-of-a-model-by-parity-with-the-reference.md) (`method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference`) alternative to this
 - [ToonCrafter](../repo/doubiiu--tooncrafter.md) (`repo:doubiiu/tooncrafter`) alternative to this
-- [Framegen](../repo/monzikwastaken--framegen.md) (`repo:monzikwastaken/framegen`) alternative to this
-- [VFI midpoint shootout](../verifier/vfi-midpoint-shootout.md) (`verifier:vfi-midpoint-shootout`) verifies this
+- [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this

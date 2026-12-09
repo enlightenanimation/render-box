@@ -6,6 +6,7 @@ Two watch loops: before merge, poll a pull request's checks, comments and review
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/babysit/SKILL.md
 - Also called: babysit pr, childhood, post-release verification, watch ci
+- 'babysit pr' also names, in rank order: `method:coordinate-many-agents-on-one-kernel-through-claimed-reported-failures`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e558356
 
 ## Links
 
-- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`)
+- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`): method:stay-with-a-change-until-checks-reviews-and-production-are-clean provenance names 'thedotmack claude mem'

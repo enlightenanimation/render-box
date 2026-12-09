@@ -4,6 +4,7 @@ Method · `method:drive-a-live-disposable-vm-through-ui-automation`
 
 Step-by-step loop in a live sandbox: start, push the build, launch, look and act with UI Automation and screenshots, read app errors, copy out artifacts, stop.
 
+- Source: https://github.com/shanselman/sandbox-mcp/blob/57db757610cc9bd937786c8db608868a92d09d68/skills/windows-sandbox-interactive/SKILL.md
 - Also called: interactive sandbox loop, live windows sandbox, ui automation agent
 
 ## When to use
@@ -40,4 +41,4 @@ skills/windows-sandbox-interactive/SKILL.md, shanselman/sandbox-mcp@57db7576
 
 ## Links
 
-- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`)
+- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`): method:drive-a-live-disposable-vm-through-ui-automation provenance names 'shanselman sandbox mcp'

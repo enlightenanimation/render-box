@@ -11,5 +11,5 @@ Browser 3D effects editor with 26 layered effects (fire, lightning, beams) and 1
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [JSON](../format/json.md) (`format:json`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [JSON](../format/json.md) (`format:json`): repo:spellbound-labs/vfx.lab summary names 'json'

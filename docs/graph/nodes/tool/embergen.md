@@ -10,4 +10,4 @@ JangaFX real-time volumetric fire and smoke simulator exporting OpenVDB sequence
 
 ## Links
 
-- uses [OpenVDB volume](../format/vdb.md) (`format:vdb`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

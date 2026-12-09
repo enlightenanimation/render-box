@@ -4,7 +4,7 @@ Method · `method:turn-an-expected-behaviour-into-a-physics-simulation-check`
 
 State a behaviour (stands, holds on a slope, floats), pick an engine and world scene, declare and run the simulation without a validation, then write the validation from its report; measured loads can seed a stress analysis.
 
-- Source: https://github.com/partcad/partcad/blob/main/ai-agents/common/skills/qual-sim-add/SKILL.md
+- Source: https://github.com/partcad/partcad/blob/1e358c3fe054f065ba7e69f849b0ecbd3fc46286/ai-agents/common/skills/gen-assembly/SKILL.md
 - Licence: Apache-2.0
 - Also called: fea from simulation, mujoco check, simulation test
 
@@ -42,5 +42,6 @@ partcad/partcad ai-agents/common/skills/qual-sim-add, cae-fea-from-sim, cae-add 
 
 ## Links
 
-- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`)
-- requires [MuJoCo](../tool/mujoco.md) (`tool:mujoco`)
+- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`): method:turn-an-expected-behaviour-into-a-physics-simulation-check provenance names 'partcad partcad'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): read in partcad/partcad at 79ccf448fb07: docs/design/cmf.md names 'mujoco'

@@ -8,10 +8,11 @@ Google 2D graphics library (paths, text, images) behind Chrome; usable headless 
 - Pinned at: 9cefb8422eaf8a457dcf6a3214b0bf1ce2d84bbb
 - Licence: BSD-3-Clause
 - Also called: skia-python
+- 'skia' also names, in rank order: `tool:skia`
 
 ## Links
 
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
 
 ## Linked from
 

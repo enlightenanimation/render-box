@@ -6,6 +6,7 @@ Ship tasteful motion with defaults for easing and duration, choreography pattern
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/animation-systems/SKILL.md
 - Also called: motion principles, ui animation system
+- 'motion principles' also names, in rank order: `method:break-llm-default-eases-durations-and-fonts-in-motion-design`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:animation-systems provenance names 'mengto skills'

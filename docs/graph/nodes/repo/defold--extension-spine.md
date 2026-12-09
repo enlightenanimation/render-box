@@ -11,5 +11,5 @@ Defold native extension with the Spine C runtime and editor plugins for JSON and
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Spine skeleton (JSON/binary)](../format/spine.md) (`format:spine`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [Spine skeleton (JSON/binary)](../format/spine.md) (`format:spine`): repo:defold/extension-spine summary names 'spine'

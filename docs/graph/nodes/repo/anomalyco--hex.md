@@ -11,8 +11,8 @@ Local push-to-talk dictation app in Rust for Mac, Windows, Linux; side-by-side s
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Nemotron ASR Streaming 0.6B](../model/nvidia--nemotron-asr-streaming-0.6b.md) (`model:nvidia/nemotron-asr-streaming-0.6b`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Nemotron ASR Streaming 0.6B](../model/nvidia--nemotron-asr-streaming-0.6b.md) (`model:nvidia/nemotron-asr-streaming-0.6b`): model:nvidia/nemotron-asr-streaming-0.6b summary names 'dictation'
 
 ## Linked from
 

@@ -10,4 +10,4 @@ Time-consistent dynamic mesh reconstruction from monocular video via mesh-anchor
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

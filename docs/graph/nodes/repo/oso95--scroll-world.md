@@ -8,10 +8,11 @@ SKILL.md agent skill that generates isometric diorama images and camera clips an
 - Pinned at: 71cc36d3bb150248ae36a2c552f9cbf88802a79c
 - Licence: MIT
 - Also called: scroll world, scroll-driven camera
+- 'scroll world' also names, in rank order: `method:build-threejs-scroll-worlds`, `method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

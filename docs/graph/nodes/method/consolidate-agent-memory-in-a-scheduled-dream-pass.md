@@ -4,6 +4,7 @@ Method · `method:consolidate-agent-memory-in-a-scheduled-dream-pass`
 
 Periodically run an agent over its own memory folder: orient on the index, gather recent signal from session logs and narrow transcript greps, merge into topic files, fix contradicted facts, and prune the index under a size cap.
 
+- Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/core/tests/fixtures/memory/dream-prompt.md
 - Also called: MEMORY.md index pruning, auto memory, dream memory consolidation, memory extraction subagent
 
 ## When to use
@@ -40,5 +41,4 @@ https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/a
 
 ## Links
 
-- alternative to [Keep agent session state in a file, not the conversation](file-backed-session-state-for-agent-context.md) (`method:file-backed-session-state-for-agent-context`): a periodic consolidation pass over durable memory rather than per-session state files
-- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`)
+- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`): method:consolidate-agent-memory-in-a-scheduled-dream-pass provenance names 'zai org zcode'

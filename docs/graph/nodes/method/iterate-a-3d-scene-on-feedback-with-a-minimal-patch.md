@@ -4,6 +4,7 @@ Method · `method:iterate-a-3d-scene-on-feedback-with-a-minimal-patch`
 
 Read the current scene state, then answer feedback with the smallest set of updates, preferring field updates over delete-and-recreate, leaving unrelated nodes untouched, bundling edits into one undo step and re-verifying.
 
+- Source: https://github.com/pascalorg/editor/blob/a0760e52f2de55944202a1d5e43e2fe1ba66b71a/packages/mcp/src/prompts/iterate-on-feedback.ts
 - Also called: feedback iteration, minimal diff edit, scene patch
 
 ## When to use
@@ -40,4 +41,4 @@ pascalorg/editor packages/mcp/src/prompts/iterate-on-feedback.ts @a0760e52
 
 ## Links
 
-- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`)
+- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`): method:iterate-a-3d-scene-on-feedback-with-a-minimal-patch provenance names 'pascalorg editor'

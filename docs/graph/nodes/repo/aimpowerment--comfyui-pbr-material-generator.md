@@ -6,10 +6,10 @@ ComfyUI custom node making albedo, height, normal, roughness, metalness and AO m
 
 - Source: https://github.com/aimpowerment/comfyui-pbr-material-generator
 - Pinned at: 5f425fc85995a511a31b3f7ab9db760687a760ac
-- Licence: unknown
+- Licence: Apache-2.0
 - Also called: image to PBR maps
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:aimpowerment/comfyui-pbr-material-generator summary names 'comfyui'

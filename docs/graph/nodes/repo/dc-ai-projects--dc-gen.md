@@ -8,10 +8,11 @@ Post-training acceleration moving pretrained diffusion models into a deeply comp
 - Pinned at: 8e4bb44677686d873bfda6dbc6379c171b75ba1a
 - Licence: Apache-2.0
 - Also called: dc-gen
+- 'dc gen' also names, in rank order: `paper:arxiv:2509.25180`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

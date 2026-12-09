@@ -8,11 +8,11 @@ Browser automation library driving headless Chromium, Firefox and WebKit; used b
 - Pinned at: 61be99fb36d639fb774436f3b1a95d86c9069261
 - Licence: Apache-2.0
 - Also called: browser automation
+- 'playwright' also names, in rank order: `tool:playwright`, `method:compile-a-recorded-session-into-a-failing-playwright-spec`
 
 ## Links
 
-- alternative to [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): scripted multi-browser automation layer
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

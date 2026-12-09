@@ -4,8 +4,10 @@ Method · `method:fit-3d-geometry-by-differentiable-rendering-against-target-vie
 
 Optimize mesh, box or tetrahedral-grid parameters by rendering them differentiably from known cameras and descending an image or point loss toward targets.
 
-- Source: https://github.com/NVIDIAGameWorks/kaolin
+- Source: https://github.com/NVIDIAGameWorks/kaolin/blob/f91764519949386a63f808a523441f1ff38f11d7/examples/tutorial/bbox_tutorial.ipynb
 - Also called: differentiable rendering, dmtet, inverse rendering, nvdiffrast fit
+- 'differentiable rendering' also names, in rank order: `repo:nvidiagameworks/kaolin`
+- 'inverse rendering' also names, in rank order: `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`, `repo:zexinhe/neural-lightrig`
 
 ## When to use
 
@@ -41,5 +43,4 @@ NVIDIAGameWorks/kaolin examples/tutorial/bbox_tutorial.ipynb, dmtet_tutorial.ipy
 
 ## Links
 
-- alternative to [Debug differentiable simulation gradients by finite differences first](debug-differentiable-simulation-gradients-by-finite-differences-first.md) (`method:debug-differentiable-simulation-gradients-by-finite-differences-first`): applies the gradient path to geometry fitting rather than simulation
-- part of [Kaolin](../repo/nvidiagameworks--kaolin.md) (`repo:nvidiagameworks/kaolin`)
+- part of [Kaolin](../repo/nvidiagameworks--kaolin.md) (`repo:nvidiagameworks/kaolin`): method:fit-3d-geometry-by-differentiable-rendering-against-target-views provenance names 'nvidiagameworks kaolin'

@@ -4,8 +4,37 @@ Licence · `licence:mit`
 
 Permissive licence allowing commercial use with attribution.
 
+- Source: https://spdx.org/licenses/MIT.html
+
 ## Linked from
 
+- [Decker deck](../format/decker-deck.md) (`format:decker-deck`) requires this
+- [KonadoScript (.ks)](../format/konadoscript.md) (`format:konadoscript`) requires this
+- [OpenCalque drawing](../format/opencalque.md) (`format:opencalque`) requires this
+- [Budget assets per target platform](../method/budget-assets-per-target-platform.md) (`method:budget-assets-per-target-platform`) requires this
+- [Build a verified visual explainer with two engines](../method/build-a-verified-visual-explainer-with-two-engines.md) (`method:build-a-verified-visual-explainer-with-two-engines`) requires this
+- [Choose continue, cut or new scene per generated clip join](../method/choose-continue-cut-or-new-scene-per-generated-clip-join.md) (`method:choose-continue-cut-or-new-scene-per-generated-clip-join`) requires this
+- [Compare agent harnesses and models in clean-room workspaces](../method/compare-agent-harnesses-in-clean-room-workspaces.md) (`method:compare-agent-harnesses-in-clean-room-workspaces`) requires this
+- [Compile video prompts from semantic JSON through a fail-closed validator](../method/compile-video-prompts-from-semantic-json-through-a-fail-closed-validator.md) (`method:compile-video-prompts-from-semantic-json-through-a-fail-closed-validator`) requires this
+- [Derive URDF and MJCF from a CAD model's declared joints](../method/derive-a-robot-description-from-cad-joints.md) (`method:derive-a-robot-description-from-cad-joints`) requires this
+- [Direct shots with explicit camera instructions, not adjectives](../method/direct-shots-with-explicit-camera-instructions-not-adjectives.md) (`method:direct-shots-with-explicit-camera-instructions-not-adjectives`) requires this
+- [Drive a Godot project through MCP tools](../method/drive-godot-through-mcp-with-typed-tools.md) (`method:drive-godot-through-mcp-with-typed-tools`) requires this
+- [Export Blender assets with verified engine presets](../method/export-blender-assets-with-engine-presets.md) (`method:export-blender-assets-with-engine-presets`) requires this
+- [Fetch brand SVG logos from a predictable CDN path](../method/fetch-brand-svg-logos-from-a-predictable-cdn-path.md) (`method:fetch-brand-svg-logos-from-a-predictable-cdn-path`) requires this
+- [Gate every Blender asset with numbers, then pictures](../method/gate-every-blender-asset-with-numbers-then-pictures.md) (`method:gate-every-blender-asset-with-numbers-then-pictures`) requires this
+- [Make a grey blockout photoreal by a target image and UV back-projection](../method/make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection.md) (`method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`) requires this
+- [Model editable parametric CAD through MCP with intent and per-change verification](../method/model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification.md) (`method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification`) requires this
+- [Project an engineering drawing from the 3D part](../method/project-an-engineering-drawing-from-the-3d-part.md) (`method:project-an-engineering-drawing-from-the-3d-part`) requires this
+- [Rebuild a generated gameplay video as a playable browser game](../method/rebuild-a-generated-gameplay-video-as-a-playable-browser-game.md) (`method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game`) requires this
+- [Refine a procedural asset by bounded reads and exact anchor edits](../method/refine-a-procedural-asset-by-bounded-reads-and-exact-anchor-edits.md) (`method:refine-a-procedural-asset-by-bounded-reads-and-exact-anchor-edits`) requires this
+- [Route Blender work through one core skill](../method/route-blender-work-through-a-core-skill.md) (`method:route-blender-work-through-a-core-skill`) requires this
+- [Turn stills into film with depth-parallax shots](../method/turn-stills-into-film-with-depth-parallax-shots.md) (`method:turn-stills-into-film-with-depth-parallax-shots`) requires this
+- [TRELLIS](../model/microsoft--trellis.md) (`model:microsoft/trellis`) requires this
+- [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`) requires this
+- [TRELLIS.2 4B](../model/microsoft--trellis.2-4b.md) (`model:microsoft/trellis.2-4b`) requires this
+- [CLIP ViT-L/14](../model/openai--clip-vit-large-patch14.md) (`model:openai/clip-vit-large-patch14`) requires this
+- [InternVL 2.5](../model/opengvlab--internvl.md) (`model:opengvlab/internvl`) requires this
+- [KernelBench](../project/kernelbench.md) (`project:kernelbench`) requires this
 - [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`) requires this
 - [blender-kitchen](../repo/0xmulight--blender-kitchen.md) (`repo:0xmulight/blender-kitchen`) requires this
 - [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`) requires this
@@ -16,6 +45,7 @@ Permissive licence allowing commercial use with attribution.
 - [omages](../repo/3dlg-hcvc--omages.md) (`repo:3dlg-hcvc/omages`) requires this
 - [Material Anything](../repo/3dtopia--materialanything.md) (`repo:3dtopia/materialanything`) requires this
 - [Phidias](../repo/3dtopia--phidias-diffusion.md) (`repo:3dtopia/phidias-diffusion`) requires this
+- [GDevelop](../repo/4ian--gdevelop.md) (`repo:4ian/gdevelop`) requires this
 - [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`) requires this
 - [Visualize](../repo/aaryan1524--visualize.md) (`repo:aaryan1524/visualize`) requires this
 - [react-native-gifted-charts](../repo/abhinandan-kushwaha--react-native-gifted-charts.md) (`repo:abhinandan-kushwaha/react-native-gifted-charts`) requires this
@@ -41,6 +71,7 @@ Permissive licence allowing commercial use with attribution.
 - [VisualLearning.Skill](../repo/andrewalumkal--visuallearning.skill.md) (`repo:andrewalumkal/visuallearning.skill`) requires this
 - [aimee-xus-papercraft-world](../repo/andrewwoan--aimee-xus-papercraft-world.md) (`repo:andrewwoan/aimee-xus-papercraft-world`) requires this
 - [Mr Panda's portfolio](../repo/andrewwoan--mr-pandas-psychologically-safe-portfolio.md) (`repo:andrewwoan/mr-pandas-psychologically-safe-portfolio`) requires this
+- [ai-pose-gallery-zh](../repo/anhao--ai-pose-gallery-zh.md) (`repo:anhao/ai-pose-gallery-zh`) requires this
 - [awesome-jev-by-typesafe](../repo/anil-matcha--awesome-jev-by-typesafe.md) (`repo:anil-matcha/awesome-jev-by-typesafe`) requires this
 - [Hex](../repo/anomalyco--hex.md) (`repo:anomalyco/hex`) requires this
 - [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`) requires this
@@ -68,6 +99,7 @@ Permissive licence allowing commercial use with attribution.
 - [Bang Motion](../repo/bangtutorial--bang-motion.md) (`repo:bangtutorial/bang-motion`) requires this
 - [ascii](../repo/bas3line--ascii.md) (`repo:bas3line/ascii`) requires this
 - [gpucanvas](../repo/berkantay--gpucanvas.md) (`repo:berkantay/gpucanvas`) requires this
+- [Bevy](../repo/bevyengine--bevy.md) (`repo:bevyengine/bevy`) requires this
 - [NeuralSpecOcean](../repo/bgbg108555--neuralspecocean.md) (`repo:bgbg108555/neuralspecocean`) requires this
 - [lovr](../repo/bjornbytes--lovr.md) (`repo:bjornbytes/lovr`) requires this
 - [Dioramas](../repo/blendi-remade--dioramas.md) (`repo:blendi-remade/dioramas`) requires this
@@ -117,7 +149,6 @@ Permissive licence allowing commercial use with attribution.
 - [lucy-edit-comfyui](../repo/decartai--lucy-edit-comfyui.md) (`repo:decartai/lucy-edit-comfyui`) requires this
 - [animation-styles](../repo/deenukhan--animation-styles.md) (`repo:deenukhan/animation-styles`) requires this
 - [LDtk](../repo/deepnight--ldtk.md) (`repo:deepnight/ldtk`) requires this
-- [Emotica](../repo/deepratna-awale--emotica.md) (`repo:deepratna-awale/emotica`) requires this
 - [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`) requires this
 - [dsh-superagent](../repo/deepseek-ai--dsh-superagent-prototype.md) (`repo:deepseek-ai/dsh-superagent-prototype`) requires this
 - [Janus / Janus-Pro](../repo/deepseek-ai--janus.md) (`repo:deepseek-ai/janus`) requires this
@@ -188,6 +219,7 @@ Permissive licence allowing commercial use with attribution.
 - [reference-to-game](../repo/gokayfem--reference-to-game.md) (`repo:gokayfem/reference-to-game`) requires this
 - [gsap-skills](../repo/greensock--gsap-skills.md) (`repo:greensock/gsap-skills`) requires this
 - [pixelmon](../repo/grymmjack--pixelmon.md) (`repo:grymmjack/pixelmon`) requires this
+- [ozz-animation](../repo/guillaumeblanc--ozz-animation.md) (`repo:guillaumeblanc/ozz-animation`) requires this
 - [GodotVMF](../repo/h2xdev--godotvmf.md) (`repo:h2xdev/godotvmf`) requires this
 - [paper-reel](../repo/haiderfarooq3--paper-reel.md) (`repo:haiderfarooq3/paper-reel`) requires this
 - [claude-remotion-skill](../repo/haidrrrry--claude-remotion-skill.md) (`repo:haidrrrry/claude-remotion-skill`) requires this
@@ -202,6 +234,7 @@ Permissive licence allowing commercial use with attribution.
 - [godot-ai](../repo/hi-godot--godot-ai.md) (`repo:hi-godot/godot-ai`) requires this
 - [MMAudio](../repo/hkchengrex--mmaudio.md) (`repo:hkchengrex/mmaudio`) requires this
 - [OmniPart](../repo/hku-mmlab--omnipart.md) (`repo:hku-mmlab/omnipart`) requires this
+- [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`) requires this
 - [Game-Anything](../repo/hkuds--game-anything.md) (`repo:hkuds/game-anything`) requires this
 - [VideoAgent](../repo/hkuds--videoagent.md) (`repo:hkuds/videoagent`) requires this
 - [ViMax](../repo/hkuds--vimax.md) (`repo:hkuds/vimax`) requires this
@@ -264,7 +297,9 @@ Permissive licence allowing commercial use with attribution.
 - [Cinderwatch](../repo/kevintngo--cinderwatch.md) (`repo:kevintngo/cinderwatch`) requires this
 - [LittleJS](../repo/killedbyapixel--littlejs.md) (`repo:killedbyapixel/littlejs`) requires this
 - [pixel-duet](../repo/kimjungminn24--pixel-duet.md) (`repo:kimjungminn24/pixel-duet`) requires this
+- [Pyxel](../repo/kitao--pyxel.md) (`repo:kitao/pyxel`) requires this
 - [pyxel-mcp](../repo/kitao--pyxel-mcp.md) (`repo:kitao/pyxel-mcp`) requires this
+- [Konva](../repo/konvajs--konva.md) (`repo:konvajs/konva`) requires this
 - [VoxCity](../repo/kunifujiwara--voxcity.md) (`repo:kunifujiwara/voxcity`) requires this
 - [openPlan3D](../repo/laanlabs--openplan3d.md) (`repo:laanlabs/openplan3d`) requires this
 - [handcraft-3d-studio](../repo/lampooo--handcraft-3d-studio.md) (`repo:lampooo/handcraft-3d-studio`) requires this
@@ -295,6 +330,7 @@ Permissive licence allowing commercial use with attribution.
 - [LUME](../repo/lume--lume.md) (`repo:lume/lume`) requires this
 - [OpenPixel](../repo/ma1902056219-coder--openpixel.md) (`repo:ma1902056219-coder/openpixel`) requires this
 - [godot-pixel-beach-water](../repo/madmanbros--godot-pixel-beach-water.md) (`repo:madmanbros/godot-pixel-beach-water`) requires this
+- [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`) requires this
 - [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`) requires this
 - [threejs-procedural-dungeon](../repo/majidmanzarpour--threejs-procedural-dungeon.md) (`repo:majidmanzarpour/threejs-procedural-dungeon`) requires this
 - [aseprite-mcp](../repo/malloythedev--aseprite-mcp.md) (`repo:malloythedev/aseprite-mcp`) requires this
@@ -348,6 +384,8 @@ Permissive licence allowing commercial use with attribution.
 - [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`) requires this
 - [Project Maya](../repo/mw00--project-maya.md) (`repo:mw00/project-maya`) requires this
 - [MarkovJunior](../repo/mxgmn--markovjunior.md) (`repo:mxgmn/markovjunior`) requires this
+- [WaveFunctionCollapse](../repo/mxgmn--wavefunctioncollapse.md) (`repo:mxgmn/wavefunctioncollapse`) requires this
+- [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`) requires this
 - [Godot Dialogue Manager](../repo/nathanhoad--godot_dialogue_manager.md) (`repo:nathanhoad/godot_dialogue_manager`) requires this
 - [The Homebrewery](../repo/naturalcrit--homebrewery.md) (`repo:naturalcrit/homebrewery`) requires this
 - [nCine](../repo/ncine--ncine.md) (`repo:ncine/ncine`) requires this
@@ -361,6 +399,7 @@ Permissive licence allowing commercial use with attribution.
 - [ShapeScript](../repo/nicklockwood--shapescript.md) (`repo:nicklockwood/shapescript`) requires this
 - [mapng](../repo/nikkiluzader--mapng.md) (`repo:nikkiluzader/mapng`) requires this
 - [Strata](../repo/niko1221--strata.md) (`repo:niko1221/strata`) requires this
+- [Voxel Builder](../repo/nimadez--voxel-builder.md) (`repo:nimadez/voxel-builder`) requires this
 - [Pixel2Motion](../repo/nolangz--pixel2motion.md) (`repo:nolangz/pixel2motion`) requires this
 - [babylon-mmd](../repo/noname0310--babylon-mmd.md) (`repo:noname0310/babylon-mmd`) requires this
 - [abyssal-garden](../repo/noniv--abyssal-garden.md) (`repo:noniv/abyssal-garden`) requires this
@@ -374,6 +413,7 @@ Permissive licence allowing commercial use with attribution.
 - [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`) requires this
 - [cutaway](../repo/nyxera0x--cutaway.md) (`repo:nyxera0x/cutaway`) requires this
 - [FlipClock](../repo/objectivehtml--flipclock.md) (`repo:objectivehtml/flipclock`) requires this
+- [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`) requires this
 - [oh-my-mermaid](../repo/oh-my-mermaid--oh-my-mermaid.md) (`repo:oh-my-mermaid/oh-my-mermaid`) requires this
 - [Oil UI](../repo/oil-oil--oil-ui.md) (`repo:oil-oil/oil-ui`) requires this
 - [geo-sleuth](../repo/oldcircle--geo-sleuth.md) (`repo:oldcircle/geo-sleuth`) requires this
@@ -389,7 +429,6 @@ Permissive licence allowing commercial use with attribution.
 - [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`) requires this
 - [cloud-blender-skills](../repo/patch-gg--cloud-blender-skills.md) (`repo:patch-gg/cloud-blender-skills`) requires this
 - [pixelfx](../repo/patch-gg--pixelfx.md) (`repo:patch-gg/pixelfx`) requires this
-- [osgEarth](../repo/pelicanmapping--osgearth.md) (`repo:pelicanmapping/osgearth`) requires this
 - [Rocky](../repo/pelicanmapping--rocky.md) (`repo:pelicanmapping/rocky`) requires this
 - [PSHuman](../repo/penghtyx--pshuman.md) (`repo:penghtyx/pshuman`) requires this
 - [opengeoworld](../repo/perezjoan--opengeoworld.md) (`repo:perezjoan/opengeoworld`) requires this
@@ -413,6 +452,7 @@ Permissive licence allowing commercial use with attribution.
 - [troika](../repo/protectwise--troika.md) (`repo:protectwise/troika`) requires this
 - [trellis.cpp](../repo/pwilkin--trellis.cpp.md) (`repo:pwilkin/trellis.cpp`) requires this
 - [gbro-collage-broll](../repo/pyang5166--gbro-collage-broll.md) (`repo:pyang5166/gbro-collage-broll`) requires this
+- [Arcade](../repo/pythonarcade--arcade.md) (`repo:pythonarcade/arcade`) requires this
 - [paper-vinyl](../repo/rain-dust--paper-vinyl.md) (`repo:rain-dust/paper-vinyl`) requires this
 - [threejs-journey](../repo/rajput-hemant--threejs-journey.md) (`repo:rajput-hemant/threejs-journey`) requires this
 - [Phantom Camera](../repo/ramokz--phantom-camera.md) (`repo:ramokz/phantom-camera`) requires this
@@ -425,11 +465,13 @@ Permissive licence allowing commercial use with attribution.
 - [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`) requires this
 - [Chatterbox TTS](../repo/resemble-ai--chatterbox.md) (`repo:resemble-ai/chatterbox`) requires this
 - [pixel-art-fixer](../repo/retro-diffusion--pixel-art-fixer.md) (`repo:retro-diffusion/pixel-art-fixer`) requires this
+- [showreel (revfactory)](../repo/revfactory--showreel.md) (`repo:revfactory/showreel`) requires this
 - [xprite-phase](../repo/rhinoc--xprite-phase.md) (`repo:rhinoc/xprite-phase`) requires this
 - [xprite-pixelate](../repo/rhinoc--xprite-pixelate.md) (`repo:rhinoc/xprite-pixelate`) requires this
 - [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`) requires this
 - [Editroom](../repo/robbietilton--editroom.md) (`repo:robbietilton/editroom`) requires this
 - [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`) requires this
+- [RoboCasa](../repo/robocasa--robocasa.md) (`repo:robocasa/robocasa`) requires this
 - [material-maker](../repo/rodzill4--material-maker.md) (`repo:rodzill4/material-maker`) requires this
 - [FableCut](../repo/ronak-create--fablecut.md) (`repo:ronak-create/fablecut`) requires this
 - [Keshin2D](../repo/rotejin--keshin2d.md) (`repo:rotejin/keshin2d`) requires this
@@ -482,8 +524,6 @@ Permissive licence allowing commercial use with attribution.
 - [box3d-unity](../repo/suvitruf--box3d-unity.md) (`repo:suvitruf/box3d-unity`) requires this
 - [faster-whisper](../repo/systran--faster-whisper.md) (`repo:systran/faster-whisper`) requires this
 - [Tabler Icons](../repo/tabler--tabler-icons.md) (`repo:tabler/tabler-icons`) requires this
-- [Ark Pixel Font](../repo/takwolf--ark-pixel-font.md) (`repo:takwolf/ark-pixel-font`) requires this
-- [fusion-pixel-font](../repo/takwolf--fusion-pixel-font.md) (`repo:takwolf/fusion-pixel-font`) requires this
 - [DeltaSR](../repo/taruntomar122--deltasr.md) (`repo:taruntomar122/deltasr`) requires this
 - [canvas (Go vector graphics)](../repo/tdewolff--canvas.md) (`repo:tdewolff/canvas`) requires this
 - [Pixal3D](../repo/tencentarc--pixal3d.md) (`repo:tencentarc/pixal3d`) requires this
@@ -523,6 +563,7 @@ Permissive licence allowing commercial use with attribution.
 - [last-stand](../repo/victorzakharov--last-stand.md) (`repo:victorzakharov/last-stand`) requires this
 - [explainroo](../repo/vincentsch--explainroo.md) (`repo:vincentsch/explainroo`) requires this
 - [mg-styles-15](../repo/vincentwei1021--mg-styles-15.md) (`repo:vincentwei1021/mg-styles-15`) requires this
+- [loaders.gl](../repo/visgl--loaders.gl.md) (`repo:visgl/loaders.gl`) requires this
 - [EvaOmni](../repo/visionxlab--evaomni.md) (`repo:visionxlab/evaomni`) requires this
 - [ComfyUI-Trellis2](../repo/visualbruno--comfyui-trellis2.md) (`repo:visualbruno/comfyui-trellis2`) requires this
 - [awesome-agent-skills](../repo/voltagent--awesome-agent-skills.md) (`repo:voltagent/awesome-agent-skills`) requires this
@@ -545,6 +586,7 @@ Permissive licence allowing commercial use with attribution.
 - [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`) requires this
 - [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`) requires this
 - [fable52-fps-repro](../repo/wquguru--fable52-fps-repro.md) (`repo:wquguru/fable52-fps-repro`) requires this
+- [Clipen](../repo/wrong-nebula--clipen.md) (`repo:wrong-nebula/clipen`) requires this
 - [hypbr](../repo/wrong-nebula--hypbr.md) (`repo:wrong-nebula/hypbr`) requires this
 - [Jolteon](../repo/wrong-nebula--jolteon.md) (`repo:wrong-nebula/jolteon`) requires this
 - [PixelGaussian](../repo/wzzheng--pixelgaussian.md) (`repo:wzzheng/pixelgaussian`) requires this
@@ -555,6 +597,7 @@ Permissive licence allowing commercial use with attribution.
 - [insect-world](../repo/xr843--insect-world.md) (`repo:xr843/insect-world`) requires this
 - [gcode-preview](../repo/xyz-tools--gcode-preview.md) (`repo:xyz-tools/gcode-preview`) requires this
 - [Hi3D](../repo/yanghb22-fdu--hi3d-official.md) (`repo:yanghb22-fdu/hi3d-official`) requires this
+- [Yarn Spinner for Godot (GDScript)](../repo/yarnspinnertool--yarnspinner-godot-gdscript.md) (`repo:yarnspinnertool/yarnspinner-godot-gdscript`) requires this
 - [Yarn Spinner for Unity](../repo/yarnspinnertool--yarnspinner-unity.md) (`repo:yarnspinnertool/yarnspinner-unity`) requires this
 - [minecraft-agent-harness](../repo/yc-software--minecraft-agent-harness.md) (`repo:yc-software/minecraft-agent-harness`) requires this
 - [WorldX](../repo/ygyooo--worldx.md) (`repo:ygyooo/worldx`) requires this
@@ -579,6 +622,84 @@ Permissive licence allowing commercial use with attribution.
 - [dsh-game-studio](../repo/zseven-w--dsh-game-studio.md) (`repo:zseven-w/dsh-game-studio`) requires this
 - [h3-metal](../repo/zuiho-kai--h3-metal.md) (`repo:zuiho-kai/h3-metal`) requires this
 - [ProceduralTerrains](../repo/zyfou--proceduralterrains.md) (`repo:zyfou/proceduralterrains`) requires this
+- [godot_heightmap_plugin](../repo/zylann--godot_heightmap_plugin.md) (`repo:zylann/godot_heightmap_plugin`) requires this
 - [godot_voxel](../repo/zylann--godot_voxel.md) (`repo:zylann/godot_voxel`) requires this
 - [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`) requires this
 - [dreammat](../repo/zzzyuqing--dreammat.md) (`repo:zzzyuqing/dreammat`) requires this
+- [aiohttp](../tool/aiohttp.md) (`tool:aiohttp`) requires this
+- [animejs](../tool/animejs.md) (`tool:animejs`) requires this
+- [assimp](../tool/assimp.md) (`tool:assimp`) requires this
+- [beat-this](../tool/beat-this.md) (`tool:beat-this`) requires this
+- [beat_this-final0](../tool/beat-this-final0.md) (`tool:beat-this-final0`) requires this
+- [beat_this-small0](../tool/beat-this-small0.md) (`tool:beat-this-small0`) requires this
+- [Bevy](../tool/bevy.md) (`tool:bevy`) requires this
+- [birefnet-general](../tool/birefnet-general.md) (`tool:birefnet-general`) requires this
+- [birefnet-general-lite](../tool/birefnet-general-lite.md) (`tool:birefnet-general-lite`) requires this
+- [bone-2d](../tool/bone-2d.md) (`tool:bone-2d`) requires this
+- [chirp](../tool/chirp.md) (`tool:chirp`) requires this
+- [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`) requires this
+- [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`) requires this
+- [faster-whisper](../tool/faster-whisper.md) (`tool:faster-whisper`) requires this
+- [ggml-small.bin](../tool/ggml-small-bin.md) (`tool:ggml-small-bin`) requires this
+- [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`) requires this
+- [gltfpack](../tool/gltfpack.md) (`tool:gltfpack`) requires this
+- [godot](../tool/godot.md) (`tool:godot`) requires this
+- [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`) requires this
+- [kaplay](../tool/kaplay.md) (`tool:kaplay`) requires this
+- [kiln](../tool/kiln.md) (`tool:kiln`) requires this
+- [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`) requires this
+- [manim](../tool/manim.md) (`tool:manim`) requires this
+- [manimpango](../tool/manimpango.md) (`tool:manimpango`) requires this
+- [melonJS](../tool/melonjs.md) (`tool:melonjs`) requires this
+- [mermaid-cli](../tool/mermaid-cli.md) (`tool:mermaid-cli`) requires this
+- [meshoptimizer](../tool/meshoptimizer.md) (`tool:meshoptimizer`) requires this
+- [mido](../tool/mido.md) (`tool:mido`) requires this
+- [MLX](../tool/mlx.md) (`tool:mlx`) requires this
+- [mlx-whisper](../tool/mlx-whisper.md) (`tool:mlx-whisper`) requires this
+- [musescore-general-soundfont](../tool/musescore-general-soundfont.md) (`tool:musescore-general-soundfont`) requires this
+- [node](../tool/node.md) (`tool:node`) requires this
+- [onnx-asr](../tool/onnx-asr.md) (`tool:onnx-asr`) requires this
+- [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`) requires this
+- [openvoice-lite](../tool/openvoice-lite.md) (`tool:openvoice-lite`) requires this
+- [openvoice-v2-converter](../tool/openvoice-v2-converter.md) (`tool:openvoice-v2-converter`) requires this
+- [phaser](../tool/phaser.md) (`tool:phaser`) requires this
+- [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`) requires this
+- [playcanvas](../tool/playcanvas.md) (`tool:playcanvas`) requires this
+- [pretty-midi](../tool/pretty-midi.md) (`tool:pretty-midi`) requires this
+- [pyloudnorm](../tool/pyloudnorm.md) (`tool:pyloudnorm`) requires this
+- [pysubs2](../tool/pysubs2.md) (`tool:pysubs2`) requires this
+- [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
+- [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`) requires this
+- [rembg](../tool/rembg.md) (`tool:rembg`) requires this
+- [resvg](../tool/resvg.md) (`tool:resvg`) requires this
+- [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`) requires this
+- [silero-vad](../tool/silero-vad.md) (`tool:silero-vad`) requires this
+- [supervision](../tool/supervision.md) (`tool:supervision`) requires this
+- [svgo](../tool/svgo.md) (`tool:svgo`) requires this
+- [theatre-core](../tool/theatre-core.md) (`tool:theatre-core`) requires this
+- [thorvg-python](../tool/thorvg-python.md) (`tool:thorvg-python`) requires this
+- [three](../tool/three.md) (`tool:three`) requires this
+- [three-0.187.0](../tool/three-0-187-0.md) (`tool:three-0-187-0`) requires this
+- [three-mesh-bvh](../tool/three-mesh-bvh.md) (`tool:three-mesh-bvh`) requires this
+- [tone](../tool/tone.md) (`tool:tone`) requires this
+- [trimesh](../tool/trimesh.md) (`tool:trimesh`) requires this
+- [uv](../tool/uv.md) (`tool:uv`) requires this
+- [vex](../tool/vex.md) (`tool:vex`) requires this
+- [vtracer](../tool/vtracer.md) (`tool:vtracer`) requires this
+- [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`) requires this
+- [whisper.cpp-server](../tool/whisper-cpp-server.md) (`tool:whisper-cpp-server`) requires this
+- [Xberg](../tool/xberg.md) (`tool:xberg`) requires this
+- [xvfb](../tool/xvfb.md) (`tool:xvfb`) requires this
+- [yunet-2023mar](../tool/yunet-2023mar.md) (`tool:yunet-2023mar`) requires this
+- [Blender asset QA gate](../verifier/blender-asset-qa-gate.md) (`verifier:blender-asset-qa-gate`) requires this
+- [CAD command scripts with expected geometry queries](../verifier/cad-command-script-with-expected-geometry-queries.md) (`verifier:cad-command-script-with-expected-geometry-queries`) requires this
+- [CAD file reader corpus and malformed-input tests](../verifier/cad-file-reader-corpus-and-malformed-input-tests.md) (`verifier:cad-file-reader-corpus-and-malformed-input-tests`) requires this
+- [CAD kernel geometry probe regressions](../verifier/cad-kernel-geometry-probe-regressions.md) (`verifier:cad-kernel-geometry-probe-regressions`) requires this
+- [Explainer reader-benefit eval](../verifier/explainer-reader-benefit-eval.md) (`verifier:explainer-reader-benefit-eval`) requires this
+- [Fabrication order preflight against cited requirements](../verifier/fabrication-order-preflight.md) (`verifier:fabrication-order-preflight`) requires this
+- [G-code checked on simulators built from controller source](../verifier/gcode-checked-on-simulators-built-from-controller-source.md) (`verifier:gcode-checked-on-simulators-built-from-controller-source`) requires this
+- [H3 prompt compile fixture tests](../verifier/h3-prompt-compile-fixture-tests.md) (`verifier:h3-prompt-compile-fixture-tests`) requires this
+- [Headless KiCad ERC and DRC before ordering a board](../verifier/kicad-headless-erc-drc.md) (`verifier:kicad-headless-erc-drc`) requires this
+- [Asset delivery QA: rebuild, export fidelity, destination behaviour](../verifier/kiln-asset-delivery-qa.md) (`verifier:kiln-asset-delivery-qa`) requires this
+- [Linear static FEA: safety factor and deflection](../verifier/linear-static-fea-safety-factor.md) (`verifier:linear-static-fea-safety-factor`) requires this
+- [Sensor stream bit-replay audit](../verifier/sensor-stream-bit-replay-audit.md) (`verifier:sensor-stream-bit-replay-audit`) requires this

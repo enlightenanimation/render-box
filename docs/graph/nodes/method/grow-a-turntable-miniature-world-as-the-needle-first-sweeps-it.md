@@ -4,7 +4,7 @@ Method · `method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it
 
 Music short of a miniature world on a spinning record in Three.js: disc and world share one rotation angle, each region unfolds when the needle first sweeps its bearing, and accents are visible causal events timed from onsets.
 
-- Source: https://github.com/rain-dust/paper-vinyl
+- Source: https://github.com/rain-dust/paper-vinyl/blob/dde15fae2e0020906c1ea0ae70e1de31609d87df/skills/paper-vinyl/SKILL.md
 - Also called: beat sync, music short threejs, record turntable animation, vinyl miniature
 
 ## When to use
@@ -41,6 +41,6 @@ rain-dust/paper-vinyl skills/paper-vinyl/SKILL.md
 
 ## Links
 
-- part of [paper-vinyl](../repo/rain-dust--paper-vinyl.md) (`repo:rain-dust/paper-vinyl`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [paper-vinyl](../repo/rain-dust--paper-vinyl.md) (`repo:rain-dust/paper-vinyl`): method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it provenance names 'rain dust paper vinyl'
+- requires [three](../tool/three.md) (`tool:three`): method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it inputs names 'three'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in rain-dust/paper-vinyl at dde15fae2e00: skills/paper-vinyl/SKILL.md names 'ffmpeg'

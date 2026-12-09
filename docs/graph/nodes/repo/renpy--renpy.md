@@ -8,7 +8,8 @@ Ren'Py visual-novel engine with Python scripting and web, Android and iOS runtim
 - Pinned at: 4eda02ec3fba3fbedf97dbf7235ffe13dbe3fd76
 - Licence: unknown
 - Also called: renpy, visual novel engine
+- 'visual novel engine' also names, in rank order: `repo:openwebgal/webgal`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

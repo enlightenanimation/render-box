@@ -4,6 +4,7 @@ Method · `method:storyboard-file-before-scene-by-scene-build`
 
 Make the model write a storyboard document (time, picture, on-screen text, transition per scene) for approval, then build and render one scene at a time.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/spec/examples/create-video-storyboard/SKILL.md
 - Also called: plan then build video, scene by scene remotion, storyboard.md first
 
 ## When to use
@@ -40,9 +41,5 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (Kurzgesagt-style 
 
 ## Links
 
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
-- uses [Remotion](../tool/remotion.md) (`tool:remotion`)
-
-## Linked from
-
-- [Build a product promo from real page captures and shot recipe cards](build-a-product-promo-from-real-page-captures-and-shot-recipe-cards.md) (`method:build-a-product-promo-from-real-page-captures-and-shot-recipe-cards`) uses this
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:storyboard-file-before-scene-by-scene-build provenance names 'yihui dev awesome opus5 5 videos'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:storyboard-file-before-scene-by-scene-build provenance names 'remotion'

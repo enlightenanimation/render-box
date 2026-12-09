@@ -4,7 +4,7 @@ Method · `method:iterate-a-vork-scene-from-cheap-stills-to-measured-final-rende
 
 Keep a session open, inspect one cheap still after each scene edit, judge materials with a path-traced profile, check animation on a contact sheet, measure the approved still against each request item.
 
-- Source: https://github.com/voyager-so/vork/blob/main/skills/vork/SKILL.md
+- Source: https://github.com/voyager-so/vork/blob/ec1eccc87a21fdc5abbf95e117cdfb89a34fc6a6/skills/vork/SKILL.md
 - Also called: contact audit, render iteration, vork scene
 
 ## When to use
@@ -41,9 +41,9 @@ voyager-so/vork skills/vork/SKILL.md and docs/help/*.md
 
 ## Links
 
-- part of [vork](../repo/voyager-so--vork.md) (`repo:voyager-so/vork`)
-- uses [JSON](../format/json.md) (`format:json`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [vork](../repo/voyager-so--vork.md) (`repo:voyager-so/vork`): method:iterate-a-vork-scene-from-cheap-stills-to-measured-final-render provenance names 'voyager so vork'
+- uses [JSON](../format/json.md) (`format:json`): method:iterate-a-vork-scene-from-cheap-stills-to-measured-final-render inputs names 'json'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:iterate-a-vork-scene-from-cheap-stills-to-measured-final-render expected_artifact names 'mp4'
 
 ## Linked from
 

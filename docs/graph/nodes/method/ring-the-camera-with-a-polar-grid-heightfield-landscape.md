@@ -4,7 +4,7 @@ Method · `method:ring-the-camera-with-a-polar-grid-heightfield-landscape`
 
 Build a quiet real-time landscape behind a subject from a noise heightfield on a polar grid centred on the camera, so detail follows the lens, coloured by slope and moisture, with vertex-shader grass.
 
-- Source: https://github.com/mengto/skills
+- Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/threejs-landscape/SKILL.md
 - Also called: instanced grass, polar grid, procedural landscape, threejs terrain
 
 ## When to use
@@ -41,5 +41,5 @@ mengto/skills agent-skills/web-design/threejs-landscape/SKILL.md
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:ring-the-camera-with-a-polar-grid-heightfield-landscape provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/web-design/threejs-landscape/SKILL.md names 'three'

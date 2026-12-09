@@ -8,10 +8,12 @@ Makes a character's 28 expression sprites (plus poses, loops, transparent cut-ou
 - Pinned at: 1fd633c500eaa5aafa78fbc0b3c7c9f4fd4546f5
 - Licence: AGPL-3.0-only
 - Also called: character emotions, emotica, expression sheet, expression sprites, sillytavern expressions
+- 'expression sprites' also names, in rank order: `method:make-an-expression-sprite-set-from-one-character-image`
+- 'sillytavern expressions' also names, in rank order: `method:make-an-expression-sprite-set-from-one-character-image`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0-only
 
 ## Linked from
 

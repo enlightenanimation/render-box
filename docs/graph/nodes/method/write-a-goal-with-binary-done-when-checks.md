@@ -41,5 +41,4 @@ https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c9
 
 ## Links
 
-- alternative to [Audit deliverables against evidence before declaring a goal done](audit-deliverables-against-evidence-before-declaring-a-goal-done.md) (`method:audit-deliverables-against-evidence-before-declaring-a-goal-done`): that one audits at the end; this one writes the checks up front
-- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`)
+- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`): method:write-a-goal-with-binary-done-when-checks provenance names 'qwenlm qwen code'

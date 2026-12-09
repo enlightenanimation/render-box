@@ -12,5 +12,5 @@ End-to-end multimodal SVG generator built on Qwen2.5-VL with an SVG tokenizer fo
 ## Links
 
 - alternative to [svg.trace](../op/svg.trace.md) (`op:svg.trace`): svg.trace runs vtracer on pixels; OmniSVG emits semantic path commands from a VLM, cleaner on characters
-- part of [SVG](../format/svg.md) (`format:svg`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- part of [SVG](../format/svg.md) (`format:svg`): repo:omnisvg/omnisvg summary names 'svg'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

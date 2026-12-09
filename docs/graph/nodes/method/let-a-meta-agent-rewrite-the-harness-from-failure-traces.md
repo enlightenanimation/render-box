@@ -4,8 +4,10 @@ Method · `method:let-a-meta-agent-rewrite-the-harness-from-failure-traces`
 
 A second agent reads the task agent's failed trajectories and edits the harness (prompts, validators, format checks, memory) over many iterations, scored on a fixed benchmark.
 
+- Source: https://github.com/kevinrgu/autoagent/blob/d18485adea0b3f0d8e8ab6085dc70f0f2143ac78/program.md
 - Status: proposed
 - Also called: AutoAgent, harness engineering loop, self-optimising harness
+- 'autoagent' also names, in rank order: `repo:kevinrgu/autoagent`
 
 ## When to use
 
@@ -41,9 +43,8 @@ github.com/kevinrgu/autoagent; post:2040411682355511646
 
 ## Links
 
-- implements [AutoAgent](../repo/kevinrgu--autoagent.md) (`repo:kevinrgu/autoagent`)
+- implements [AutoAgent](../repo/kevinrgu--autoagent.md) (`repo:kevinrgu/autoagent`): method:let-a-meta-agent-rewrite-the-harness-from-failure-traces provenance names 'kevinrgu autoagent'
 
 ## Linked from
 
-- [Search solver strategies for one problem family in an autonomous research loop](search-solver-strategies-in-an-autonomous-research-loop.md) (`method:search-solver-strategies-in-an-autonomous-research-loop`) alternative to this
 - [Turn session corrections into written taste rules](turn-session-corrections-into-written-taste-rules.md) (`method:turn-session-corrections-into-written-taste-rules`) alternative to this

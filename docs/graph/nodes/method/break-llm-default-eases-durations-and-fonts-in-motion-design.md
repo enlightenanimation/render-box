@@ -4,7 +4,9 @@ Method · `method:break-llm-default-eases-durations-and-fonts-in-motion-design`
 
 Counter the habits models fall into in generated motion graphics: vary eases and durations per tween, ban the most common training-data fonts, declare a palette and real content before writing HTML.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/SKILL.md
 - Also called: AI-looking motion, banned fonts, house style, motion principles
+- 'motion principles' also names, in rank order: `method:animation-systems`
 
 ## When to use
 
@@ -40,5 +42,5 @@ nateherkai/hyperframes-student-kit .claude/skills/hyperframes/references/motion-
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [GSAP](../tool/gsap.md) (`tool:gsap`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:break-llm-default-eases-durations-and-fonts-in-motion-design provenance names 'nateherkai hyperframes student kit'
+- uses [GSAP](../tool/gsap.md) (`tool:gsap`): read in nateherkai/hyperframes-student-kit at 10511e5af86f: .claude/skills/hyperframes/data-in-motion.md names 'gsap'

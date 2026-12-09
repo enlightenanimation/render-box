@@ -11,7 +11,7 @@ Agent skills for code-only product motion shots (wireframe to glass to metal, 60
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

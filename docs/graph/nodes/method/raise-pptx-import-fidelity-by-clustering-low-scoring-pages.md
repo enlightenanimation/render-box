@@ -4,7 +4,7 @@ Method · `method:raise-pptx-import-fidelity-by-clustering-low-scoring-pages`
 
 Score imported slides against the original rendering, pull the lowest scores, cluster them by symptom, decide whether each cluster is a parsing or a rendering fault, fix, and report per iteration.
 
-- Source: https://github.com/thu-maic/openmaic
+- Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
 - Also called: pptx import, pptx to html, slide fidelity
 
 ## When to use
@@ -41,5 +41,5 @@ thu-maic/openmaic packages/@openmaic/importer/SKILL.md
 
 ## Links
 
-- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`)
-- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`)
+- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`): method:raise-pptx-import-fidelity-by-clustering-low-scoring-pages provenance names 'thu maic openmaic'
+- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`): method:raise-pptx-import-fidelity-by-clustering-low-scoring-pages trigger names 'pptx'

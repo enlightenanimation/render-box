@@ -11,5 +11,5 @@ Blender add-on baking Principled BSDF materials to texture maps.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:danielenger/principled-baker summary names 'blender'

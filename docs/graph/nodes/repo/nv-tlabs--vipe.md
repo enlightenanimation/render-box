@@ -12,4 +12,4 @@ NVIDIA video pose engine estimating intrinsics, camera poses and dense metric de
 ## Links
 
 - alternative to [video.depth](../op/video.depth.md) (`op:video.depth`): adds camera intrinsics and poses with metric depth
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

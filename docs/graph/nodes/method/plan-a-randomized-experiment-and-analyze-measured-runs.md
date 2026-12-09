@@ -4,6 +4,7 @@ Method · `method:plan-a-randomized-experiment-and-analyze-measured-runs`
 
 Define factors, independent units and randomized allocation for a practical question, collect real measurements on a sheet, then analyze with uncertainty and plan confirmation runs.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/lab-bench/AGENTS.md
 - Also called: design of experiments, measurement analysis, randomization
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/autonomous-ai/openharness store/agents/lab-bench
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:plan-a-randomized-experiment-and-analyze-measured-runs provenance names 'autonomous ai openharness'

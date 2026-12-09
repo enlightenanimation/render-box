@@ -11,4 +11,4 @@ PlayCanvas editor with MCP integration for agents to inspect and change WebGL/We
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

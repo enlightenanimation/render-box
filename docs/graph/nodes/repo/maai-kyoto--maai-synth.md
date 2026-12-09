@@ -10,7 +10,7 @@ Synthesizes dialogue audio: LLM scripts, voice-cloned TTS per speaker, MaAI sets
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

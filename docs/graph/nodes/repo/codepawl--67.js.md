@@ -11,8 +11,7 @@ MCP renderer where agents write JSON scene recipes, set lights and fog, import G
 
 ## Links
 
-- alternative to [web.capture](../op/web.capture.md) (`op:web.capture`): persistent stateful browser scene instead of one-shot page capture
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:pick-tool-providers-from-a-capability-matrix-after-preflight`
 
 For a multi-tool job (video, image, 3D/CAD) map each needed capability to candidate providers, run a preflight that reports what is installed or keyed, then choose by requirements, cost and offline need.
 
+- Source: https://github.com/hkuds/cli-anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub-matrix/3d-cad/SKILL.md
 - Also called: capability matrix, cli-hub matrix, provider preflight, tool routing
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/HKUDS/CLI-Anything/tree/34f519533bc175d2fe287ab8316b0dd99bb9c
 
 ## Links
 
-- part of [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`)
+- part of [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`): method:pick-tool-providers-from-a-capability-matrix-after-preflight provenance names 'hkuds cli anything'

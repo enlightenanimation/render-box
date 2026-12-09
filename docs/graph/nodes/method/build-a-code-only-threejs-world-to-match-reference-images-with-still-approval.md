@@ -4,6 +4,7 @@ Method · `method:build-a-code-only-threejs-world-to-match-reference-images-with
 
 Ask an agent to rebuild reference images as a three.js world with zero external assets, iterate until matched shots match the references, show stills for approval, and only then render the cinematic video offline at 4K.
 
+- Source: https://github.com/leonxlnx/athenaion/blob/9b8bd23b39c458a50fb1201037360047781c45b5/docs/ART_BIBLE.md
 - Also called: athenaion prompt, no external assets, procedural three.js world, reference matching world build
 
 ## When to use
@@ -40,7 +41,6 @@ https://github.com/Leonxlnx/athenaion/tree/9b8bd23b39c458a50fb1201037360047781c4
 
 ## Links
 
-- part of [athenaion](../repo/leonxlnx--athenaion.md) (`repo:leonxlnx/athenaion`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [One-shot autonomous build with headless self-check](one-shot-autonomous-build-with-headless-self-check.md) (`method:one-shot-autonomous-build-with-headless-self-check`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [athenaion](../repo/leonxlnx--athenaion.md) (`repo:leonxlnx/athenaion`): method:build-a-code-only-threejs-world-to-match-reference-images-with-still-approval provenance names 'leonxlnx athenaion'
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in leonxlnx/athenaion at 9b8bd23b39c4: docs/ART_BIBLE.md names 'three', which op:web.capture runs (tool:three)
+- uses [three](../tool/three.md) (`tool:three`): method:build-a-code-only-threejs-world-to-match-reference-images-with-still-approval summary names 'three'

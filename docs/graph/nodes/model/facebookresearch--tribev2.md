@@ -6,6 +6,7 @@ Meta model predicting fMRI brain responses to video, audio and text; used by aut
 
 - Source: https://github.com/facebookresearch/tribev2
 - Also called: brain response prediction, tribe v2
+- 'tribe v2' also names, in rank order: `repo:facebookresearch/tribev2`
 
 ## Linked from
 

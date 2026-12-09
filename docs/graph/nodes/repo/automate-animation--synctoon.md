@@ -8,11 +8,12 @@ Script or audio to lip-synced 2D cut-out video; the animation is a CSV with one 
 - Pinned at: c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb
 - Licence: GPL-3.0
 - Also called: 2d cutout lipsync, dope sheet csv
+- 'synctoon' also names, in rank order: `method:drive-2d-puppet-head-and-eye-direction-from-word-span-json`
 
 ## Links
 
 - alternative to [puppet.render](../op/puppet.render.md) (`op:puppet.render`): same cut-out puppet route, with an editable per-frame CSV
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
 
 ## Linked from
 

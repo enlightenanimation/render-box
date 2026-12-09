@@ -9,4 +9,4 @@ Catalogue of HTML card, deck, document and motion-frame templates (NYT chart fra
 
 ## Links
 
-- uses [HTML](../format/html.md) (`format:html`)
+- uses [HTML](../format/html.md) (`format:html`): repo:nexu-io/html-anything summary names 'html'

@@ -9,5 +9,4 @@ Render offscreen, set each exposed setting to its extremes or options, let the r
 
 ## Links
 
-- part of [bevy_voxel_world](../repo/splashdust--bevy_voxel_world.md) (`repo:splashdust/bevy_voxel_world`)
-- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)
+- part of [bevy_voxel_world](../repo/splashdust--bevy_voxel_world.md) (`repo:splashdust/bevy_voxel_world`): verifier:audit-that-each-tunable-setting-visibly-changes-the-render locator names 'splashdust bevy voxel world'

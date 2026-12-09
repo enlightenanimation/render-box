@@ -6,10 +6,11 @@ fal LoRA on Qwen-Image-Edit-2511 that re-renders a still from a requested camera
 
 - Source: https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA
 - Also called: camera angle edit, multiple angles lora, novel view lora
+- 'multiple angles lora' also names, in rank order: `project:dx8152-qwen-image-edit-loras`, `model:akhaliq/qwen-image-2.1-multiple-angles-lora`
 
 ## Links
 
-- uses [Qwen-Image-Edit-2511](qwen--qwen-image-edit-2511.md) (`model:qwen/qwen-image-edit-2511`)
+- uses [Qwen-Image-Edit-2511](qwen--qwen-image-edit-2511.md) (`model:qwen/qwen-image-edit-2511`): model:fal/qwen-image-edit-2511-multiple-angles-lora summary names 'qwen image edit 2511'
 
 ## Linked from
 

@@ -4,8 +4,9 @@ Method · `method:pick-a-code-modelling-construction-per-part`
 
 A table matching each part's shape need to one bpy construction: skin over joint chains, lofted sections, lathed profiles, extruded outlines, bevelled curves, solidified grids, booleans, arrays, shrinkwrapped low cages, decimated LODs.
 
-- Source: https://github.com/majidmanzarpour/blender-game-skills
+- Source: https://github.com/majidmanzarpour/blender-game-skills/blob/f5a1a73aad4a75911185df76dcafd60b1a506c6d/skills/blender-image-to-3d/references/categories.md
 - Also called: code modelling, loft lathe skin modifier, procedural modeling bpy
+- 'code modelling' also names, in rank order: `method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`
 
 ## When to use
 
@@ -41,11 +42,5 @@ https://github.com/majidmanzarpour/blender-game-skills (blender-image-to-3d/refe
 
 ## Links
 
-- part of [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-
-## Linked from
-
-- [Bounding-box aligned silhouette IoU and band widths](../verifier/bbox-aligned-silhouette-iou-and-band-widths.md) (`verifier:bbox-aligned-silhouette-iou-and-band-widths`) verifies this
-- [Blender image-to-3D eval prompts](../verifier/blender-image-to-3d-eval-prompts.md) (`verifier:blender-image-to-3d-eval-prompts`) verifies this
-- [World-registered silhouette IoU](../verifier/world-registered-silhouette-iou.md) (`verifier:world-registered-silhouette-iou`) verifies this
+- part of [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`): method:pick-a-code-modelling-construction-per-part provenance names 'majidmanzarpour blender game skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:pick-a-code-modelling-construction-per-part provenance names 'blender'

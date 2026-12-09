@@ -6,14 +6,18 @@ Animate a shot as a pure, seeded render-at-time function in a HyperFrames page a
 
 - Source: skills/render-box-timefunc/SKILL.md
 
+## Links
+
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-timefunc/SKILL.md:78 names ffmpeg.run
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-timefunc/SKILL.md:60 names sandbox.run
+- uses [video.frames](../op/video.frames.md) (`op:video.frames`): skills/render-box-timefunc/SKILL.md:71 names video.frames
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-timefunc/SKILL.md:46 names web.capture
+- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): skills/render-box-timefunc/SKILL.md:63 names web.snapshot
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-box-timefunc/SKILL.md:3 names HyperFrames
+- uses [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`): skills/render-box-timefunc/SKILL.md:3 names Lottie
+- uses [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`): skills/render-box-timefunc/SKILL.md:54 names OCIO
+- uses [three](../tool/three.md) (`tool:three`): skills/render-box-timefunc/SKILL.md:3 names three.js
+
 ## Linked from
 
-- [Build up a tile mosaic that resolves into the final ad frame](../method/build-up-a-tile-mosaic-that-resolves-into-the-final-ad-frame.md) (`method:build-up-a-tile-mosaic-that-resolves-into-the-final-ad-frame`) uses this
-- [Draw a whole music video in code as a function of time](../method/code-drawn-music-video-timed-to-lyrics-and-beats.md) (`method:code-drawn-music-video-timed-to-lyrics-and-beats`) alternative to this
-- [Drive a mechanism simulator from one real-dimensioned input](../method/drive-a-mechanism-simulator-from-one-real-dimensioned-input.md) (`method:drive-a-mechanism-simulator-from-one-real-dimensioned-input`) uses this
 - [Drive Remotion animation from the current frame](../method/drive-remotion-animation-from-the-current-frame.md) (`method:drive-remotion-animation-from-the-current-frame`) alternative to this
-- [Pick an animation style from an indexed prompt library](../method/pick-an-animation-style-from-an-indexed-prompt-library.md) (`method:pick-an-animation-style-from-an-indexed-prompt-library`) alternative to this
-- [Synthesize the score in code and drive picture from the same clock](../method/synthesize-the-score-in-code-and-drive-picture-from-one-clock.md) (`method:synthesize-the-score-in-code-and-drive-picture-from-one-clock`) uses this
-- [Template a code-video prompt as inputs, direction, structure and build blocks](../method/template-a-code-video-prompt-as-inputs-direction-structure-build.md) (`method:template-a-code-video-prompt-as-inputs-direction-structure-build`) uses this
-- [stickstyle kit](../project/stickstyle-kit.md) (`project:stickstyle-kit`) alternative to this
-- [diorama](../repo/sloemo01--diorama.md) (`repo:sloemo01/diorama`) cites this

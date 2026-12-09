@@ -4,8 +4,10 @@ Paper · `paper:maskedmimic`
 
 Physics-based character controller that completes full-body motion from partial goals (some joints, text, paths) by masked motion imitation; part of ProtoMotions.
 
+- Source: https://arxiv.org/abs/2409.14393
 - Also called: masked mimic
+- 'maskedmimic' also names, in rank order: `repo:nvlabs/protomotions`
 
 ## Links
 
-- part of [ProtoMotions 3](../repo/nvlabs--protomotions.md) (`repo:nvlabs/protomotions`)
+- part of [ProtoMotions 3](../repo/nvlabs--protomotions.md) (`repo:nvlabs/protomotions`): paper:maskedmimic summary names 'protomotions'

@@ -4,8 +4,9 @@ Method · `method:fix-the-largest-reference-mismatch-first`
 
 Build a minimal scene, render it beside the reference, fix the single biggest visual difference, and only expand assets and levels after the core look matches.
 
-- Source: https://github.com/gokayfem/reference-to-game
+- Source: https://github.com/gokayfem/reference-to-game/blob/6a00e491f578bbfcbdba45f0c7bddf4693016e61/README.md
 - Also called: largest mismatch first, reference matching loop
+- 'reference matching loop' also names, in rank order: `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`
 
 ## When to use
 
@@ -39,11 +40,6 @@ Many assets added while the base palette or lighting still differs, so every ass
 
 https://github.com/gokayfem/reference-to-game; x.com post 2124805160673165671
 
-## Links
-
-- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)
-
 ## Linked from
 
-- [Build photoreal scenes from material systems, not hand-placed meshes](build-photoreal-scenes-from-material-systems-not-hand-placed-meshes.md) (`method:build-photoreal-scenes-from-material-systems-not-hand-placed-meshes`) uses this
 - [reference-to-game](../repo/gokayfem--reference-to-game.md) (`repo:gokayfem/reference-to-game`) implements this

@@ -6,6 +6,7 @@ Render a static or skinned GLB to PNG, animated PNG or terminal blocks with a pu
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/render/plugins/three-ws-render/skills/render-an-avatar/SKILL.md
 - Also called: glb thumbnail, no gpu render, software render, turntable
+- 'turntable' also names, in rank order: `method:build-a-360-sprite-turntable-from-one-front-view`, `method:build-bpy-scenes-headless-and-export-gltf-before-rendering`
 
 ## When to use
 
@@ -41,6 +42,6 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- uses [APNG](../format/apng.md) (`format:apng`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:render-glb-previews-with-a-cpu-software-rasterizer provenance names 'nirholas three ws'
+- uses [APNG](../format/apng.md) (`format:apng`): method:render-glb-previews-with-a-cpu-software-rasterizer method names 'apng'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:render-glb-previews-with-a-cpu-software-rasterizer summary names 'glb'

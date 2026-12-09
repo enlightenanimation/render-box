@@ -4,7 +4,9 @@ Method · `method:append-system-prompt-changes-in-history-to-keep-the-cached-pre
 
 Store system instructions as ordinary history messages; when a section changes, append only the changed section text later in the conversation instead of rewriting the leading prompt, so the provider prefix cache survives.
 
+- Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/notes/implemented/architecture/2026-09-02-system-prompt-as-surface-node.md
 - Also called: in-history system update, prefix cache, prompt caching, system prompt replacement
+- 'prompt caching' also names, in rank order: `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`, `method:split-an-agent-system-prompt-into-a-cached-stable-prefix-and-dynamic-tail`
 
 ## When to use
 
@@ -40,5 +42,5 @@ https://github.com/deepseek-ai/deepseek-harness .agents/notes/implemented/featur
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
-- uses [Order system-prompt sections for cache reuse and determinism](order-system-prompt-sections-for-cache-reuse-and-determinism.md) (`method:order-system-prompt-sections-for-cache-reuse-and-determinism`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:append-system-prompt-changes-in-history-to-keep-the-cached-prefix provenance names 'deepseek ai deepseek harness'
+- uses [Order system-prompt sections for cache reuse and determinism](order-system-prompt-sections-for-cache-reuse-and-determinism.md) (`method:order-system-prompt-sections-for-cache-reuse-and-determinism`): read in deepseek-ai/deepseek-harness at da0d9842537f: .agents/notes/implemented/architecture/2026-09-02-system-prompt-as-surface-node.md names 'prompt assembly'

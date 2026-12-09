@@ -12,9 +12,9 @@ Agent workflow to model, rig and animate machines in Blender from a reference im
 ## Links
 
 - alternative to [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`): both build machines as named-part Blender rigs; AnyMachine adds joint-axis measurement and foot-slip checks
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:apekshik/anymachine summary names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:apekshik/anymachine summary names 'blender'
 
 ## Linked from
 

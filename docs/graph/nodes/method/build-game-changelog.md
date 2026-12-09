@@ -6,6 +6,7 @@ Keep one authoritative ledger of player-received releases with contiguous versio
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-changelog/SKILL.md
 - Also called: changelog, release ledger, versioning
+- 'changelog' also names, in rank order: `method:summarise-commits-by-mapping-file-diffs-then-reducing`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-game-changelog provenance names 'mengto skills'

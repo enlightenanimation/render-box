@@ -6,13 +6,13 @@ Script-to-film app with character reference sheets, per-scene dialogue lip-synce
 
 - Source: https://github.com/openstory-so/openstory
 - Pinned at: 27df9b25ff10ead41eb4c17d7fb844a011f80af0
-- Licence: unknown
+- Licence: MIT
 - Also called: script to film
 
 ## Links
 
 - alternative to [render-studio](../skill/render-studio.md) (`skill:render-studio`): open script-to-film pipeline
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

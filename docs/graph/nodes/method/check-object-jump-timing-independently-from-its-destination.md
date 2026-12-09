@@ -4,6 +4,8 @@ Method · `method:check-object-jump-timing-independently-from-its-destination`
 
 Two audio object paths can have the same authored positions but different movement between blocks.
 
+- Source: docs/methods-animation-motion.md#check-object-jump-timing-independently-from-its-destination
+
 ## Decide
 
 Carry jump policy and interpolation duration with each change in position. Verify gain trajectories around the boundary using identical source audio.

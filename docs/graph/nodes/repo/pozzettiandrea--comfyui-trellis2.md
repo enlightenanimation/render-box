@@ -10,7 +10,7 @@ ComfyUI nodes running TRELLIS.2 single-image to PBR mesh.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

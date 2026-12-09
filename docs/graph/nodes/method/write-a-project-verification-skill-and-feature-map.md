@@ -4,6 +4,7 @@ Method · `method:write-a-project-verification-skill-and-feature-map`
 
 For a project checked repeatedly, write a skill saying how to install, start and reach the real app, a map of user features, and how to walk each path while keeping re-checkable evidence.
 
+- Source: https://github.com/3dstreet/3dstreet/blob/b20637533c8db7c27953c3304f5c0e799afc29ec/.claude/skills/verify/SKILL.md
 - Also called: feature map, verification skill
 
 ## When to use
@@ -40,4 +41,4 @@ fei2411/deepseek-bot ds-bot/src/host/skills/catalog/verification-skill/SKILL.md
 
 ## Links
 
-- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`)
+- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`): method:write-a-project-verification-skill-and-feature-map provenance names 'fei2411 deepseek bot'

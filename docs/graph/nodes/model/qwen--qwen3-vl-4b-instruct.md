@@ -7,4 +7,7 @@ Small open vision-language model; text encoder of FLUX 3 Klein and a candidate c
 - Source: https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
 - Licence: Apache-2.0
 - Weights (GB): 9
-- Also called: qwen3 vl 4b
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

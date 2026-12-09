@@ -9,9 +9,9 @@ Render the SVG card to PNG, zoom every hand, face and ground contact at 4-8x wit
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [SVG](../format/svg.md) (`format:svg`)
-- verifies [SVG spot illustration in the bold pop style](../method/illustration-bold-pop.md) (`method:illustration-bold-pop`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:svg-spot-illustration-zoom-and-critique locator names 'mengto skills'
+- verifies [SVG](../format/svg.md) (`format:svg`): verifier:svg-spot-illustration-zoom-and-critique summary names 'svg'
+- verifies [SVG spot illustration in the bold pop style](../method/illustration-bold-pop.md) (`method:illustration-bold-pop`): verifier:svg-spot-illustration-zoom-and-critique locator names 'illustration bold pop'
 
 ## Linked from
 

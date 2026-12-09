@@ -11,4 +11,4 @@ Drag-and-drop Game Boy game maker whose command line tool builds a project into 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

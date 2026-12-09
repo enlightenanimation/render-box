@@ -11,7 +11,7 @@ Agent skill pack for 2D and 3D social content: guided intake with suggested answ
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

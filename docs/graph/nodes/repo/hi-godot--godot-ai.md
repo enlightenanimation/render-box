@@ -6,14 +6,14 @@ Godot editor add-on exposing an MCP server so Claude Code, Codex or Cursor build
 
 - Source: https://github.com/hi-godot/godot-ai
 - Pinned at: 24e776c39681bd0643a8182e8281b8b1bbd0abd1
-- Licence: unknown
+- Licence: MIT
 - Also called: Godot MCP
+- 'godot mcp' also names, in rank order: `repo:ivanmurzak/godot-mcp`, `repo:tugcantopaloglu/godot-mcp`
 
 ## Links
 
-- alternative to [interactive.play](../op/interactive.play.md) (`op:interactive.play`): live editor control versus headless capture
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:hi-godot/godot-ai summary names 'godot'
 
 ## Linked from
 

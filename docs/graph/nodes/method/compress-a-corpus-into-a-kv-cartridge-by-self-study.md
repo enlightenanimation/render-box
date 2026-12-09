@@ -4,7 +4,9 @@ Method · `method:compress-a-corpus-into-a-kv-cartridge-by-self-study`
 
 Instead of putting a long corpus in context each time, train a small KV-cache (a cartridge) offline on synthetic conversations about the corpus, then load it at inference for cheap repeated queries.
 
+- Source: https://github.com/hazyresearch/cartridges/blob/ef34ba97a06049c34820506e2c283746284ae5f0/README.md
 - Also called: cartridges, kv cache training, long context memory, self-study
+- 'cartridges' also names, in rank order: `repo:hazyresearch/cartridges`
 
 ## When to use
 
@@ -40,4 +42,4 @@ hazyresearch/cartridges README.md; examples/arxiv/
 
 ## Links
 
-- part of [Cartridges](../repo/hazyresearch--cartridges.md) (`repo:hazyresearch/cartridges`)
+- part of [Cartridges](../repo/hazyresearch--cartridges.md) (`repo:hazyresearch/cartridges`): method:compress-a-corpus-into-a-kv-cartridge-by-self-study provenance names 'hazyresearch cartridges'

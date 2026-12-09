@@ -12,4 +12,4 @@ Tencent open video generation model.
 ## Links
 
 - alternative to [Wan2.1](wan-video--wan2.1.md) (`repo:wan-video/wan2.1`): open large video models
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

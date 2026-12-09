@@ -10,4 +10,4 @@ Agent skill scoring a video: reads rhythm and visuals, writes code-composed musi
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

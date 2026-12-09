@@ -4,6 +4,7 @@ Method · `method:decide-agent-work-transitions-with-pure-deciders-in-one-transa
 
 Model what happens to agent threads, follow-ups, asks and tasks as events, each decided by one pure function and written in one database transaction; a run registry owns live run lifetime.
 
+- Source: https://github.com/new-altitude/oddboro/blob/653d92456fc8970c562beaccd250a87470a3667e/packages/ledger/CLAUDE.md
 - Also called: agent task state machine, pure decider, work events
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/New-Altitude/Oddboro/blob/653d92456fc8970c562beaccd250a87470a
 
 ## Links
 
-- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`)
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): method:decide-agent-work-transitions-with-pure-deciders-in-one-transaction provenance names 'new altitude oddboro'

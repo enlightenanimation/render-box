@@ -4,7 +4,7 @@ Method · `method:write-narration-sized-to-a-target-duration`
 
 Write spoken narration for an animated video at a target length using a per-language word rate, one concrete idea per paragraph for the animator.
 
-- Source: https://github.com/erhanmeydan/kilnframe
+- Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/story.md
 - Also called: narration script, voiceover length, words per second
 
 ## When to use
@@ -41,4 +41,4 @@ erhanmeydan/kilnframe packages/core/prompts/story.md
 
 ## Links
 
-- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`)
+- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`): method:write-narration-sized-to-a-target-duration provenance names 'erhanmeydan kilnframe'

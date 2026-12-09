@@ -10,7 +10,7 @@ Pure-Rust parametric CAD with desktop, web, CLI and MCP server; agents built a r
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

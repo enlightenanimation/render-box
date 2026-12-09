@@ -4,7 +4,7 @@ Method · `method:author-a-tunable-shader-with-bounded-controls-and-one-compile-
 
 Write a procedural shader effect or fill that exposes only the values users tune, keeps numeric ranges bounded with useful defaults, animates from an absolute clock, and on a compile error makes one minimal fix before reporting.
 
-- Source: https://github.com/anomalyco/opencode/tree/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-shaders
+- Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-shaders/SKILL.md
 - Also called: figma shader, procedural fill, shader authoring, wgsl effect
 
 ## When to use
@@ -41,5 +41,5 @@ anomalyco/opencode packages/plugins/figma/skills/{figma-shaders,figma-generative
 
 ## Links
 
-- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`)
-- requires [Figma](../tool/figma.md) (`tool:figma`)
+- part of [opencode (source)](../repo/anomalyco--opencode.md) (`repo:anomalyco/opencode`): method:author-a-tunable-shader-with-bounded-controls-and-one-compile-retry provenance names 'anomalyco opencode'
+- uses [Figma](../tool/figma.md) (`tool:figma`): method:author-a-tunable-shader-with-bounded-controls-and-one-compile-retry provenance names 'figma'

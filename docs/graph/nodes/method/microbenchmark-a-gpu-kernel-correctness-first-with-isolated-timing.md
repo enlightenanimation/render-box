@@ -41,5 +41,4 @@ vllm-project/vllm@04e567bade .agents/skills/kernel-microbenchmark/SKILL.md; vllm
 
 ## Links
 
-- alternative to [Hill-climb kernels behind a parity gate](hill-climb-kernels-behind-a-parity-gate.md) (`method:hill-climb-kernels-behind-a-parity-gate`): measurement discipline for one kernel claim rather than an optimisation loop
-- part of [vLLM](../repo/vllm-project--vllm.md) (`repo:vllm-project/vllm`)
+- part of [vLLM](../repo/vllm-project--vllm.md) (`repo:vllm-project/vllm`): method:microbenchmark-a-gpu-kernel-correctness-first-with-isolated-timing provenance names 'vllm project vllm'

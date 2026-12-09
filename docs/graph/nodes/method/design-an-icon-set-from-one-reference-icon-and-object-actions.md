@@ -4,7 +4,7 @@ Method · `method:design-an-icon-set-from-one-reference-icon-and-object-actions`
 
 Derive a consistent icon set from product code and one reference icon: map each feature to a real object whose hover motion is its own action, fix canvas and keylines, reuse one engine, and self-check at small size.
 
-- Source: https://github.com/kubai087/kubai-icons
+- Source: https://github.com/kubai087/kubai-icons/blob/3dc0263c3b179b67c679c5617d9163064d28c8d7/README.md
 - Also called: animated svg icons, duotone icons, hover icons, icon set, line icons
 
 ## When to use
@@ -41,5 +41,5 @@ kubai087/kubai-icons PROMPT.md, SKILL.md, styles/*/SKILL.md
 
 ## Links
 
-- part of [kubai-icons](../repo/kubai087--kubai-icons.md) (`repo:kubai087/kubai-icons`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [kubai-icons](../repo/kubai087--kubai-icons.md) (`repo:kubai087/kubai-icons`): method:design-an-icon-set-from-one-reference-icon-and-object-actions provenance names 'kubai087 kubai icons'
+- uses [SVG](../format/svg.md) (`format:svg`): method:design-an-icon-set-from-one-reference-icon-and-object-actions method names 'svg'

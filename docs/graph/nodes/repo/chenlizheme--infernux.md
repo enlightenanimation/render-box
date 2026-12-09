@@ -11,8 +11,8 @@ Game engine with Python gameplay and tools over a C++ runtime, Vulkan renderer a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`): repo:chenlizheme/infernux summary names 'jolt physics'
 
 ## Linked from
 

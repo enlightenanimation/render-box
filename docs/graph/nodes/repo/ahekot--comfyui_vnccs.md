@@ -8,11 +8,12 @@ ComfyUI node suite keeping one visual-novel character consistent across sprites,
 - Pinned at: 3498e860bb987a74f15d2aa64bff19030d20502b
 - Licence: MIT
 - Also called: VNCCS, visual novel character sheet
+- 'vnccs' also names, in rank order: `method:build-a-visual-novel-character-set-in-staged-comfyui-workflows`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:ahekot/comfyui_vnccs summary names 'comfyui'
 
 ## Linked from
 

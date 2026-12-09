@@ -11,8 +11,8 @@ Native Metal inference engine for MiniMax H3 on Apple silicon by antirez; intera
 
 ## Links
 
-- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:antirez/h3.c summary names 'minimax h3'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

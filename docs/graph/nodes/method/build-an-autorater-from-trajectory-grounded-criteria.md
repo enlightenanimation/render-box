@@ -41,8 +41,7 @@ google/skills skills/cloud/agent-platform-autorater-customization/SKILL.md
 
 ## Links
 
-- alternative to [Validate a judge metric against labelled examples](validate-a-judge-metric-against-labelled-examples.md) (`method:validate-a-judge-metric-against-labelled-examples`): adds criteria-from-data step, metric-form ladder and held-back overfit check
-- part of [Google agent skills](../repo/google--skills.md) (`repo:google/skills`)
+- part of [Google agent skills](../repo/google--skills.md) (`repo:google/skills`): method:build-an-autorater-from-trajectory-grounded-criteria provenance names 'google skills'
 
 ## Linked from
 

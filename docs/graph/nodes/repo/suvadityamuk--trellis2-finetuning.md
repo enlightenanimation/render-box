@@ -11,8 +11,8 @@ Containers converting a mesh repository into latents and training LoRA adapters 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`): repo:suvadityamuk/trellis2-finetuning summary names 'trellis'
 
 ## Linked from
 

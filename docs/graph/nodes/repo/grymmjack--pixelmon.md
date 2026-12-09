@@ -10,4 +10,4 @@ Text prompt to palette-locked pixel sprites through local ComfyUI, downsized to 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,6 +4,7 @@ Method · `method:append-deterministic-guard-sentences-to-a-no-negative-prompt-v
 
 For a guidance-distilled video model with no negative prompt, fix reported failures by appending short plain sentences to the description, only when the prompt does not ask for the opposite, chosen by matched-seed A/B.
 
+- Source: https://github.com/kiteretsu77/codecopsd/blob/9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad/src/codecopsd/configs/cosmos3.yaml
 - Also called: H3 prompt fixes, negative prompt alternative, prompt guards, sung dialogue fix
 
 ## When to use
@@ -40,5 +41,4 @@ mrbizarro/Phosphene h3_prompt_guards.py; docs/H3_ENGINE.md "Prompt guards"
 
 ## Links
 
-- part of [phosphene](../repo/mrbizarro--phosphene.md) (`repo:mrbizarro/phosphene`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- part of [phosphene](../repo/mrbizarro--phosphene.md) (`repo:mrbizarro/phosphene`): method:append-deterministic-guard-sentences-to-a-no-negative-prompt-video-model provenance names 'mrbizarro phosphene'

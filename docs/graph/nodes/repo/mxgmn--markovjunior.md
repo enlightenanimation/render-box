@@ -11,5 +11,4 @@ Probabilistic language of rewrite rules on grids with constraint propagation; a 
 
 ## Links
 
-- alternative to [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`): rule rewriting with constraints instead of coordinate functions
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

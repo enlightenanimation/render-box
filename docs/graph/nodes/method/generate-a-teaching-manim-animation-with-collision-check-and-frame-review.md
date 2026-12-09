@@ -4,6 +4,7 @@ Method · `method:generate-a-teaching-manim-animation-with-collision-check-and-f
 
 Four-agent Manim pipeline: analyse the concept, design beats, write code under layout and pacing rules, render, auto-check every mobject for collisions after each play, review sampled frames with a vision model, repair.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/math_animator/prompts/en/code_generator_agent.yaml
 - Also called: frame review loop, manim animation agent, manim layout collision, math animation pipeline, math explainer video
 
 ## When to use
@@ -40,11 +41,10 @@ HKUDS/DeepTutor@2f3eada2 deeptutor/agents/math_animator/prompts/en/*.yaml
 
 ## Links
 
-- alternative to [Plan a Manim explainer by narrative and opacity layers](plan-a-manim-explainer-by-narrative-and-opacity-layers.md) (`method:plan-a-manim-explainer-by-narrative-and-opacity-layers`): this one adds automatic per-play collision measurement, pacing numbers and a frame-review gate; the other gives narrative and opacity layering
-- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`)
-- requires [manim](../tool/manim.md) (`tool:manim`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [manim.render](../op/manim.render.md) (`op:manim.render`)
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review provenance names 'hkuds deeptutor'
+- requires [manim](../tool/manim.md) (`tool:manim`): method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review method names 'manim'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review expected_artifact names 'mp4'
+- uses [manim.render](../op/manim.render.md) (`op:manim.render`): read in hkuds/deeptutor at 2f3eada2f7e7: deeptutor/agents/math_animator/prompts/en/code_generator_agent.yaml names 'manim', which op:manim.render runs (tool:manim)
 
 ## Linked from
 

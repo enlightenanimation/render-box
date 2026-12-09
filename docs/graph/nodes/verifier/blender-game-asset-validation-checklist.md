@@ -6,10 +6,8 @@ Pre-export gate queried through MCP: metre scale, logical pivot, applied transfo
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/references/validation-checklist.md
 - Also called: asset validation, game ready check, pre-export checklist
+- 'game ready check' also names, in rank order: `verifier:blender-delivery-mesh-validate`
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- uses [blender.check](../op/blender.check.md) (`op:blender.check`)
-- verifies [FBX](../format/fbx.md) (`format:fbx`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): verifier:blender-game-asset-validation-checklist locator names 'arjun988 blender skills'

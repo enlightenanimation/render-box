@@ -11,5 +11,5 @@ Godot brushes and path tools shaping terrain for 3D pixel-art games.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:toumakamijou/yugens-terrain-authoring-toolkit summary names 'godot'

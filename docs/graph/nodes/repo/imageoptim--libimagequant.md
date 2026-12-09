@@ -11,7 +11,7 @@ High-quality palette quantization library (pngquant core); useful for pixel-art 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-or-later
 
 ## Linked from
 

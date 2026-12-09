@@ -11,5 +11,5 @@ Browser tool turning spreadsheet data into editable SVG visualizations.
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [SVG](../format/svg.md) (`format:svg`): repo:rawgraphs/rawgraphs-app summary names 'svg'

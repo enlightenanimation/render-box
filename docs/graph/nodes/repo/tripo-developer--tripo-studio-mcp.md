@@ -11,5 +11,4 @@ MCP letting agents drive Tripo Studio: generation, texture, part edits, rigging.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Tripo H3.1](../model/tripo-h3-1.md) (`model:tripo-h3-1`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -8,10 +8,12 @@ Generates agent-ready command-line interfaces from an application's codebase (Bl
 - Pinned at: 34f519533bc175d2fe287ab8316b0dd99bb9cc43
 - Licence: MIT
 - Also called: agent cli, cli generation
+- 'agent cli' also names, in rank order: `method:route-an-agent-cli-through-json-stdout-progress-stderr-and-a-health-gate`
+- 'cli anything' also names, in rank order: `method:wrap-a-gui-app-as-an-agent-native-cli-harness`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

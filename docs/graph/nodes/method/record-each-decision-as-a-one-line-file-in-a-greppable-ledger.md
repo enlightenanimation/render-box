@@ -4,6 +4,7 @@ Method · `method:record-each-decision-as-a-one-line-file-in-a-greppable-ledger`
 
 One dated file per live decision with a one-line ruling and reason, under 4,000 bytes, superseded in place, never provisional; agents grep the folder before planning and a lint check enforces the shape.
 
+- Source: https://github.com/new-altitude/oddboro/blob/653d92456fc8970c562beaccd250a87470a3667e/docs/decisions/CLAUDE.md
 - Also called: adr one line, agent decision log, decision ledger
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/New-Altitude/Oddboro/blob/653d92456fc8970c562beaccd250a87470a
 
 ## Links
 
-- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`)
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): method:record-each-decision-as-a-one-line-file-in-a-greppable-ledger provenance names 'new altitude oddboro'

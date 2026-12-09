@@ -4,8 +4,9 @@ Method · `method:edit-sandbox-code-with-exact-search-replace-and-stop-after-a-f
 
 An in-editor code copilot edits through one exact search/replace call per turn, treats pre-existing code as unknown, re-reads formatted code before the next edit, and asks the user instead of retrying after a failed match.
 
-- Source: https://github.com/cesiumgs/cesium/blob/HEAD/packages/sandcastle/src/copilot/ai/prompts/PromptBuilder.ts
+- Source: https://github.com/cesiumgs/cesium/blob/e86d478f67fd5088a9a7220bf3f9c36ffb51dd31/packages/sandcastle/src/copilot/ai/prompts/PromptBuilder.ts
 - Also called: apply diff tool, code copilot prompt, sandcastle copilot, search replace edit
+- 'search replace edit' also names, in rank order: `method:repair-generated-code-with-search-replace-blocks-from-validator-problems`
 
 ## When to use
 
@@ -41,5 +42,4 @@ cesiumgs/cesium packages/sandcastle/src/copilot/ai/prompts/PromptBuilder.ts; pro
 
 ## Links
 
-- part of [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`)
-- uses [Pin the engine version and give agents a breaking-changes reference](pin-engine-version-with-breaking-changes-reference.md) (`method:pin-engine-version-with-breaking-changes-reference`)
+- part of [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`): method:edit-sandbox-code-with-exact-search-replace-and-stop-after-a-failed-match provenance names 'cesiumgs cesium'

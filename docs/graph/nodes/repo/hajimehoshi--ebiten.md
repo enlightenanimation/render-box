@@ -8,12 +8,15 @@ Go 2D game engine with a Go-like shader language (Kage), automatic texture atlas
 - Pinned at: 35c627a775c9e92c6ed78a579e494e83fb03a9e0
 - Licence: Apache-2.0
 - Also called: Ebiten, ebiten, ebitengine, go game engine, kage shader
+- 'ebiten' also names, in rank order: `tool:ebitengine`
+- 'ebitengine' also names, in rank order: `tool:ebitengine`
+- 'kage shader' also names, in rank order: `method:port-a-shader-to-kage-in-atlas-pixel-coordinates`
 
 ## Links
 
 - alternative to [phaser](../tool/phaser.md) (`tool:phaser`): Go 2D engine versus JS Phaser
-- implements [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- implements [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`): repo:hajimehoshi/ebiten locator names 'ebiten'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

@@ -11,8 +11,8 @@ Claude Code skill rebuilding a reference picture as a three.js object that comes
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:nyxera0x/cutaway summary names 'three'
 
 ## Linked from
 

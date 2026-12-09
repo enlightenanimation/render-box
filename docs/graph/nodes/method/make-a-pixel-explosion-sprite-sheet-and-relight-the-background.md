@@ -4,8 +4,9 @@ Method · `method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background
 
 Generate a fixed-camera pixel-art explosion as an animated GIF from a chat image model, cut it into a sprite sheet, then ask an image editor to relight the game background from a marked blast spot without moving any pixel.
 
-- Source: https://github.com/kasperzackgames/chatgpt-pixel-effects
+- Source: https://github.com/kasperzackgames/chatgpt-pixel-effects/blob/fafc131a74cfe1bdf5e37a1d6332006234424963/README.md
 - Also called: game effect, pixel art VFX, relighting, sprite sheet
+- 'sprite sheet' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `repo:hoanglong256/spritefx`, `method:fit-generated-art-to-engine-ready-sprite-sheets`, `method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`
 
 ## When to use
 
@@ -41,9 +42,9 @@ kasperzackgames/chatgpt-pixel-effects PROMPT.md, RELIGHT-PROMPT.md
 
 ## Links
 
-- part of [chatgpt-pixel-effects](../repo/kasperzackgames--chatgpt-pixel-effects.md) (`repo:kasperzackgames/chatgpt-pixel-effects`)
-- uses [GIF](../format/gif.md) (`format:gif`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [chatgpt-pixel-effects](../repo/kasperzackgames--chatgpt-pixel-effects.md) (`repo:kasperzackgames/chatgpt-pixel-effects`): method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background provenance names 'kasperzackgames chatgpt pixel effects'
+- uses [GIF](../format/gif.md) (`format:gif`): method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background summary names 'animated gif'
+- uses [PNG](../format/png.md) (`format:png`): read in kasperzackgames/chatgpt-pixel-effects at fafc131a74cf: README.md names 'png'
 
 ## Linked from
 

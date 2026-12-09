@@ -11,5 +11,5 @@ Blender add-on for non-destructive NURBS modelling and editing imported STEP sha
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): repo:romainguimbal/surfacepsycho summary names 'step'

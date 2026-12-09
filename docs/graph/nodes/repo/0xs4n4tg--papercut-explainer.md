@@ -8,11 +8,12 @@ Agent skills and a Remotion library that turn research, script and storyboard in
 - Pinned at: 8d791944453f4e4b2d79322016762464173b1829
 - Licence: MIT
 - Also called: explainer skill, paper cutout reel
+- 'papercut explainer' also names, in rank order: `method:make-a-papercut-explainer-reel-in-staged-skills`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Remotion](remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): repo:0xs4n4tg/papercut-explainer summary names 'remotion'
 
 ## Linked from
 

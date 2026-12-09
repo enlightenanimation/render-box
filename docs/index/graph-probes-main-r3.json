@@ -1,0 +1,482 @@
+[
+ {
+  "name": "op-hum-out-of-interview",
+  "stratum": "op",
+  "brief": "My podcast interview was recorded next to a buzzing air conditioner. I need the steady drone removed while the file stays exactly as long, same rate and channels.",
+  "expected": [
+   "op:audio.clean"
+  ]
+ },
+ {
+  "name": "op-bracket-from-python",
+  "stratum": "op",
+  "brief": "Generate a mounting bracket with four bolt holes as a parametric solid written in Python code, and give me a STEP file I can send to a machinist.",
+  "expected": [
+   "op:cad.build"
+  ]
+ },
+ {
+  "name": "op-plaza-pedestrians",
+  "stratum": "op",
+  "brief": "I want a few hundred people walking across a train station concourse to their exits, dodging each other and the pillars, without training any policy.",
+  "expected": [
+   "op:crowd.run"
+  ]
+ },
+ {
+  "name": "op-remove-tourist",
+  "stratum": "op",
+  "brief": "There is a stranger standing in the middle of my beach photo. I have a mask over them; erase them and fill the gap convincingly.",
+  "expected": [
+   "op:image.inpaint"
+  ]
+ },
+ {
+  "name": "op-smoother-slow-mo",
+  "stratum": "op",
+  "brief": "This 24 fps skate clip stutters when I slow it down. Can the engine invent the in-between frames so it plays at 4x the rate?",
+  "expected": [
+   "op:video.interpolate"
+  ]
+ },
+ {
+  "name": "op-did-edit-hit-planned-cuts",
+  "stratum": "op",
+  "brief": "I have a list of the seconds where my editor promised a hard cut. Confirm the exported video actually changes shot at those times and nowhere else.",
+  "expected": [
+   "op:measure.cuts"
+  ]
+ },
+ {
+  "name": "op-logo-to-vector",
+  "stratum": "op",
+  "brief": "Client sent only a blurry PNG of their logo. Turn the bitmap into editable vector paths, colour if possible.",
+  "expected": [
+   "op:svg.trace"
+  ]
+ },
+ {
+  "name": "op-headphone-3d-sound",
+  "stratum": "op",
+  "brief": "For a VR teaser I need footsteps behind the listener and birds overhead, rendered for headphones and also as first-order ambisonic B-format.",
+  "expected": [
+   "op:sound.spatial"
+  ]
+ },
+ {
+  "name": "op-tune-sim-to-recording",
+  "stratum": "op",
+  "brief": "I filmed a real pendulum swinging. Find the damping and mass values in my MuJoCo model so its simulated swing reproduces the recorded motion.",
+  "expected": [
+   "op:physics.fit"
+  ]
+ },
+ {
+  "name": "op-markup-to-print-pdf",
+  "stratum": "op",
+  "brief": "Typeset a two-page invoice written in a modern markup typesetting language straight to PDF, or page images if that is easier to check.",
+  "expected": [
+   "op:typst.compile"
+  ]
+ },
+ {
+  "name": "op-inspect-file-codecs",
+  "stratum": "op",
+  "brief": "Before editing I need each source file's duration, codec, frame rate and rotation as machine-readable JSON, without decoding everything.",
+  "expected": [
+   "op:media.probe"
+  ]
+ },
+ {
+  "name": "op-generic-body-in-blender",
+  "stratum": "op",
+  "brief": "I need a neutral open-licence human body inside a .blend to put animation on later; nothing scanned, nothing from a paid store.",
+  "expected": [
+   "op:human.build"
+  ]
+ },
+ {
+  "name": "op-phone-video-mocap",
+  "stratum": "op",
+  "brief": "Extract the skeleton motion of a dancer from an ordinary phone video, no suit or markers, so I can drive a character with it.",
+  "expected": [
+   "op:video.pose_track"
+  ]
+ },
+ {
+  "name": "op-music-lands-on-cuts",
+  "stratum": "op",
+  "brief": "My edit is locked. Work out the tempo for the score so the downbeats fall on the hard cuts and impact frames I list.",
+  "expected": [
+   "op:score.from_cuts"
+  ]
+ },
+ {
+  "name": "op-glance-at-glb",
+  "stratum": "op",
+  "brief": "Someone uploaded a GLB and I just want a quick picture of what the whole object looks like from an isometric angle, without opening any 3D app.",
+  "expected": [
+   "op:model.preview"
+  ]
+ },
+ {
+  "name": "op-many-hairdos-on-gpu",
+  "stratum": "op",
+  "brief": "Simulate a few dozen variations of long strands swinging as a character turns their head, all at once on a GPU, so I can pick the best-looking take.",
+  "expected": [
+   "op:hair.batch"
+  ]
+ },
+ {
+  "name": "op-impact-sounds-from-sim",
+  "stratum": "op",
+  "brief": "My rigid-body simulation already reports when objects collide and how hard. Time knock and clatter sounds to those collisions automatically.",
+  "expected": [
+   "op:foley.events"
+  ]
+ },
+ {
+  "name": "op-after-effects-export-to-mp4",
+  "stratum": "op",
+  "brief": "A designer gave me a Bodymovin JSON animation exported from After Effects. I need it as an MP4 at its native size and frame rate.",
+  "expected": [
+   "op:lottie.render"
+  ]
+ },
+ {
+  "name": "skill-relax-a-crystal",
+  "stratum": "skill",
+  "brief": "How do I build a small organic molecule from a SMILES string, relax its geometry and check the result is sane before showing it in a shot?",
+  "expected": [
+   "skill:render-box-chemistry"
+  ]
+ },
+ {
+  "name": "skill-ocr-scanned-contract",
+  "stratum": "skill",
+  "brief": "How should I pull the words out of a scanned contract PDF and some screenshots, and prove the OCR actually read them correctly?",
+  "expected": [
+   "skill:render-box-read-text"
+  ]
+ },
+ {
+  "name": "skill-prove-my-web-game-works",
+  "stratum": "skill",
+  "brief": "I built a browser puzzle game. What's the end-to-end way to script clicks and key presses against it, assert on the page, and compare screenshots to references?",
+  "expected": [
+   "skill:render-box-web-play"
+  ]
+ },
+ {
+  "name": "skill-many-agents-one-scene",
+  "stratum": "skill",
+  "brief": "Several agents need to edit the same set of scene files, render from it and branch off experiments without stepping on each other. How do I set that up?",
+  "expected": [
+   "skill:render-box-worlds"
+  ]
+ },
+ {
+  "name": "skill-key-fill-ratio",
+  "stratum": "skill",
+  "brief": "How do I light grey-clay shots with a key, a fill and practical lights in kelvin, and then prove the contrast ratio and clipping numerically?",
+  "expected": [
+   "skill:render-studio-lighting"
+  ]
+ },
+ {
+  "name": "skill-logline-options",
+  "stratum": "skill",
+  "brief": "Before writing a script for a short animated film, how do I come up with several competing one-sentence story ideas, starting from the final image, and pick one?",
+  "expected": [
+   "skill:render-studio-premise"
+  ]
+ },
+ {
+  "name": "skill-stitch-parts-add-captions",
+  "stratum": "skill",
+  "brief": "My film was rendered in five chunks. How do I join them into one file, add a separate subtitle track from the dialogue, check it decodes, and package it for streaming?",
+  "expected": [
+   "skill:render-box-join-subtitles-package"
+  ]
+ },
+ {
+  "name": "skill-shrink-gltf",
+  "stratum": "skill",
+  "brief": "A customer gave me a 400 MB OBJ. What is the workflow to convert it, compress it to a small GLB and validate the output?",
+  "expected": [
+   "skill:render-box-3d-assets"
+  ]
+ },
+ {
+  "name": "skill-seeded-terrain",
+  "stratum": "skill",
+  "brief": "How do I make hills and scattered rocks from a seed so that the Python preview, the web page and Blender all draw exactly the same terrain?",
+  "expected": [
+   "skill:render-box-procedural"
+  ]
+ },
+ {
+  "name": "skill-vad-second-opinion",
+  "stratum": "skill",
+  "brief": "Whisper's transcript looks off. How do I find exactly where speech starts and stops and get an independent transcript from a different recognizer?",
+  "expected": [
+   "skill:render-box-speech-recognition-detail"
+  ]
+ },
+ {
+  "name": "skill-phaser-to-film",
+  "stratum": "skill",
+  "brief": "I want gameplay from a Phaser scene and a little rigid-body toy turned into video frames that don't run on their own clock. Where do I start?",
+  "expected": [
+   "skill:render-box-game-engines-physics"
+  ]
+ },
+ {
+  "name": "skill-both-branches-changed-blend",
+  "stratum": "skill",
+  "brief": "Two agents both edited the same .blend on their branches and the automatic combine stopped with conflicts. How do I resolve it and record why?",
+  "expected": [
+   "skill:render-box-merge"
+  ]
+ },
+ {
+  "name": "skill-one-look-final-master",
+  "stratum": "skill",
+  "brief": "The cut and the mix are locked, but some shots came from Blender and some from a video model. How do I make them all one consistent colour look and export the final master?",
+  "expected": [
+   "skill:render-studio-grade-deliver"
+  ]
+ },
+ {
+  "name": "negative-sora-but-own-gpu",
+  "stratum": "negative",
+  "brief": "I don't want to pay per clip for a closed hosted text-to-video service like Sora. Is there something with open weights I can run on my own GPU instead?",
+  "expected": [
+   "repo:wan-video/wan2.1"
+  ]
+ },
+ {
+  "name": "negative-free-node-canvas",
+  "stratum": "negative",
+  "brief": "Weavy and Flora charge a subscription for their node canvas that chains image and video models. Is there a free one I can run locally?",
+  "expected": [
+   "repo:shrimbly/node-banana"
+  ]
+ },
+ {
+  "name": "negative-no-zbrush-licence",
+  "stratum": "negative",
+  "brief": "I can't buy a ZBrush licence. What open app can sculpt very dense meshes and be driven by a local API?",
+  "expected": [
+   "repo:islandmed/sculptforge"
+  ]
+ },
+ {
+  "name": "negative-spine-runtime-licence",
+  "stratum": "negative",
+  "brief": "Spine's runtimes need a paid licence for our generated 2D rigs. What open skeletal animation editor and format does the same job?",
+  "expected": [
+   "tool:dragonbones"
+  ]
+ },
+ {
+  "name": "negative-leave-unity",
+  "stratum": "negative",
+  "brief": "We want off Unity's closed engine. Which open-source engine can render scenes and export builds headless on a server?",
+  "expected": [
+   "tool:godot"
+  ]
+ },
+ {
+  "name": "negative-og-cards-no-chrome",
+  "stratum": "negative",
+  "brief": "I make thousands of social share images from JSX and CSS, and booting a headless browser for each is too slow. What renders them with no browser at all?",
+  "expected": [
+   "repo:kane50613/takumi"
+  ]
+ },
+ {
+  "name": "method-iphone-room-scan",
+  "stratum": "method",
+  "brief": "I scanned my living room with an iPhone's lidar. How do I turn that into an editable 3D room on the web, checked against the photos?",
+  "expected": [
+   "method:rebuild-an-editable-threejs-room-from-a-roomplan-scan"
+  ]
+ },
+ {
+  "name": "method-gif-cover-no-jump",
+  "stratum": "method",
+  "brief": "I want an animated cover GIF where the last frame flows into the first with no visible jump, and the first frame already shows the finished image.",
+  "expected": [
+   "method:make-a-seamless-looping-cover-with-a-rotated-start-and-measured-seam"
+  ]
+ },
+ {
+  "name": "method-clean-agent-comments",
+  "stratum": "method",
+  "brief": "Our code comments read like the AI's working notes: 'no longer', decision numbers, review history. How do we rewrite them to describe the code as it is?",
+  "expected": [
+   "method:trim-chain-of-thought-leakage-from-committed-prose"
+  ]
+ },
+ {
+  "name": "method-rig-promises",
+  "stratum": "method",
+  "brief": "Before promising a director that a character can do a backflip and grab a ledge, how do I list each motion it needs and a visible test that proves the rig handles it?",
+  "expected": [
+   "method:map-each-rig-need-to-a-capability-and-an-observable-test"
+  ]
+ },
+ {
+  "name": "repo-vfx-editor-for-engines",
+  "stratum": "repo",
+  "brief": "Looking for a particle effects editor with runtimes for several game engines, for spell and explosion effects.",
+  "expected": [
+   "repo:effekseer/effekseer"
+  ]
+ },
+ {
+  "name": "repo-long-stream-to-clips",
+  "stratum": "repo",
+  "brief": "Paste a YouTube or Bilibili link and get scored highlight clips cut out, titled and assembled into a compilation.",
+  "expected": [
+   "repo:zhouxiaoka/autoclip"
+  ]
+ },
+ {
+  "name": "repo-python-scripted-engine",
+  "stratum": "repo",
+  "brief": "A game engine where gameplay is written in Python on top of a C++ core with a Vulkan renderer and Jolt physics, so a model can act inside the simulation.",
+  "expected": [
+   "repo:chenlizheme/infernux"
+  ]
+ },
+ {
+  "name": "repo-sims-style-builder",
+  "stratum": "repo",
+  "brief": "Browser toy where you draw walls, add doors and roofs, furnish rooms and then walk through the house, all in three.js.",
+  "expected": [
+   "repo:ch-bas/threejs-sims-house-builder"
+  ]
+ },
+ {
+  "name": "verifier-pool-cushion-tests",
+  "stratum": "verifier",
+  "brief": "Test suite for a pool game's physics: ball and cushion collision results, trajectory error against reference, and replays of breaks.",
+  "expected": [
+   "verifier:billiards-physics-model-specs"
+  ]
+ },
+ {
+  "name": "verifier-requirement-to-check-links",
+  "stratum": "verifier",
+  "brief": "Systems engineering project: each requirement should link to the scripted check that proves it, and a run should report which requirements are met.",
+  "expected": [
+   "verifier:sysml-requirements-traceability-verification"
+  ]
+ },
+ {
+  "name": "verifier-babylon-ref-screenshots",
+  "stratum": "verifier",
+  "brief": "How does the Babylon.js project catch rendering regressions - playground scenes rendered headless and compared with stored reference images under a tolerance?",
+  "expected": [
+   "verifier:babylon-visualization-screenshot-tests"
+  ]
+ },
+ {
+  "name": "format-circuit-board-file",
+  "stratum": "format",
+  "brief": "What file holds a printed circuit board layout - copper traces, pads and footprints - from the open-source electronics design suite?",
+  "expected": [
+   "format:kicad-pcb"
+  ]
+ },
+ {
+  "name": "format-ipad-painting-layers",
+  "stratum": "format",
+  "brief": "An illustrator sent me a layered painting file straight from the iPad drawing app. What is that format and can I read its layers outside the app?",
+  "expected": [
+   "format:procreate"
+  ]
+ },
+ {
+  "name": "model-local-frame-judge",
+  "stratum": "model",
+  "brief": "Need an open vision-language model family with sizes from about 1B to 78B that I could run locally to judge rendered frames.",
+  "expected": [
+   "model:opengvlab/internvl"
+  ]
+ },
+ {
+  "name": "model-replace-actor-keep-pose",
+  "stratum": "model",
+  "brief": "Replace the actor in an existing clip with my reference character while keeping their pose, expression and the camera move, using an adapter on the H3 video model.",
+  "expected": [
+   "model:akatz-ai/minimax-h3-character-swap-lora"
+  ]
+ },
+ {
+  "name": "paper-new-camera-path-existing-video",
+  "stratum": "paper",
+  "brief": "Research on re-shooting a video I already have along a different camera trajectory, via masked video fine-tuning.",
+  "expected": [
+   "paper:arxiv:2411.05003"
+  ]
+ },
+ {
+  "name": "paper-bend-gaussian-scene",
+  "stratum": "paper",
+  "brief": "Is there work on bending and posing a Gaussian splat capture by moving a coarse control cage around it?",
+  "expected": [
+   "paper:arxiv:2405.15491"
+  ]
+ },
+ {
+  "name": "tool-exact-geometry-figures",
+  "stratum": "tool",
+  "brief": "Which math application lets me build exact geometry, function graphs and conics from typed commands and run in a browser?",
+  "expected": [
+   "tool:geogebra"
+  ]
+ },
+ {
+  "name": "tool-drop-render-privileges",
+  "stratum": "tool",
+  "brief": "On Linux, how do I start the render subprocess with fewer privileges and capabilities so a hostile scene can't do much?",
+  "expected": [
+   "tool:util-linux-setpriv"
+  ]
+ },
+ {
+  "name": "licence-file-level-copyleft",
+  "stratum": "licence",
+  "brief": "Which licence only makes me publish the source of the specific files I modified, while the rest of my app can stay closed?",
+  "expected": [
+   "licence:mpl-2.0"
+  ]
+ },
+ {
+  "name": "licence-tex-rename-on-change",
+  "stratum": "licence",
+  "brief": "I'm patching a TeX package; its licence says a modified file must carry a different name. Which licence is that?",
+  "expected": [
+   "licence:lppl-1.3c"
+  ]
+ },
+ {
+  "name": "project-ender-dragon-agent",
+  "stratum": "project",
+  "brief": "There was an open harness where a quick decision model plus a planner beat Minecraft's final boss in under nine minutes for less than a dollar. What is it?",
+  "expected": [
+   "project:jev-minecraft-harness"
+  ]
+ },
+ {
+  "name": "project-splats-with-no-holes",
+  "stratum": "project",
+  "brief": "A web demo that fills the holes in Gaussian splats by raymarching an implicit signed distance surface alongside them, at real-time frame rates.",
+  "expected": [
+   "project:sdf-splats"
+  ]
+ }
+]

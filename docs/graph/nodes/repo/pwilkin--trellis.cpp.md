@@ -11,6 +11,6 @@ GGML C++ port of TRELLIS.2-4B: background removal, conditioning, mesh extraction
 
 ## Links
 
-- implements [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- implements [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`): repo:pwilkin/trellis.cpp summary names 'trellis 2'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:pwilkin/trellis.cpp summary names 'glb'

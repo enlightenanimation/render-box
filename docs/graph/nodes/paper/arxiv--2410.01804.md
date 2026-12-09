@@ -6,7 +6,3 @@ Exact volumetric ellipsoid rendering: emission-only differentiable volume render
 
 - Source: arxiv:2410.01804
 - Also called: ellipsoid rendering, ever
-
-## Links
-
-- alternative to [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`): exact volume integration instead of sorted splat rasterisation

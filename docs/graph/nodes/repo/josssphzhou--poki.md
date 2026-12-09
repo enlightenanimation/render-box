@@ -2,7 +2,7 @@
 
 Source repository · `repo:josssphzhou/poki`
 
-iPhone app plus Mac bridge and MCP server that let an agent read the screen and act on an iPhone (tap, fill, batch), with a computer-use test suite.
+An agent app that runs on the iPhone itself and acts on its screen (tap, fill, batch); the earlier Mac bridge and MCP tools remain in security maintenance.
 
 - Source: https://github.com/josssphzhou/poki
 - Pinned at: f2ad2cce6f467edf19a46c45894c8e21de293fbc
@@ -11,7 +11,7 @@ iPhone app plus Mac bridge and MCP server that let an agent read the screen and 
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0-only
 
 ## Linked from
 

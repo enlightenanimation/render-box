@@ -9,6 +9,6 @@ Export tests that measure the delivered file: audio/video length match, clip syn
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
-- verifies [mov](../format/mov.md) (`format:mov`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): verifier:delivery-export-checks-length-sync-chroma-and-dither locator names 'iterative computer powermove'
+- verifies [mov](../format/mov.md) (`format:mov`): read in iterative-computer/powermove at 4c7377b659ca: docs/engine/color-depth-export.md names 'mov'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): read in iterative-computer/powermove at 4c7377b659ca: docs/engine/blender.md names 'mp4'

@@ -11,9 +11,5 @@ Reusable WebGL globe object for three.js with points, arcs, polygons and heatmap
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
-
-## Linked from
-
-- [Visualise data on a 3D globe with globe.gl](../method/globe-gl.md) (`method:globe-gl`) uses this
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:vasturiano/three-globe summary names 'three'

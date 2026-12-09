@@ -11,7 +11,7 @@ v2: open version control for agentic video editing storing prompts, files and co
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

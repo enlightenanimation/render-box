@@ -11,4 +11,4 @@ Neural ray queries combining BVH and hash encoding to compress large scenes insi
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

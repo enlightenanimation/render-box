@@ -8,11 +8,12 @@ MCP bridge letting agents read and edit Godot scenes, nodes, resources and scrip
 - Pinned at: 81e695940260052bea37363fc920237e0b3f4de1
 - Licence: Apache-2.0
 - Also called: godot mcp
+- 'godot mcp' also names, in rank order: `repo:tugcantopaloglu/godot-mcp`, `repo:hi-godot/godot-ai`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:ivanmurzak/godot-mcp summary names 'godot'
 
 ## Linked from
 

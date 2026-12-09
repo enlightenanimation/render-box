@@ -4,6 +4,8 @@ Method · `method:carry-cue-timing-through-multiple-fragmented-mp4-runs`
 
 A fragment without a new base may continue at the previous fragment's end.
 
+- Source: docs/methods-animation-motion.md#carry-cue-timing-through-multiple-fragmented-mp4-runs
+
 ## Decide
 
 Keep each fragment's base, sample durations and composition timing under the track timescale. Derive a missing continuation only when a preceding end is known.

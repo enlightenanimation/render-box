@@ -4,7 +4,7 @@ Method · `method:extract-video-events-as-a-metadata-object-then-an-events-objec
 
 A VLM event-analysis prompt bound to one fixed camera profile must answer with exactly two JSON objects (clip metadata, then an events array) and no prose, so ingestion can parse it mechanically.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/physical-ai-video-data-augmentation
+- Source: https://github.com/NVIDIA/skills/blob/506c82413bc353c275d04dd4688d7f9ea2c242a4/skills/physical-ai-video-data-augmentation/assets/cookbooks/warehouse/auto_labeling/prompts/event_analysis.md
 - Also called: VLM event JSON, auto-labeling contract, video event analysis prompt
 
 ## When to use
@@ -41,5 +41,5 @@ NVIDIA/skills skills/physical-ai-video-data-augmentation/assets/cookbooks/*/auto
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- verifies [JSON](../format/json.md) (`format:json`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:extract-video-events-as-a-metadata-object-then-an-events-object provenance names 'nvidia skills'
+- verifies [JSON](../format/json.md) (`format:json`): method:extract-video-events-as-a-metadata-object-then-an-events-object summary names 'json'

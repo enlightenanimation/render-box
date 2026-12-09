@@ -4,7 +4,9 @@ Method · `method:route-and-gate-auto-rigging-by-subject-class`
 
 Classify a model before rigging (humanoid, quadruped, limbless object, multi-piece), refuse unriggable input before any worker call, prepare compressed input, then check the rigged result.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/130-forge-hardening-30-rig-tool.md
 - Also called: auto rig, draco decode before rig, rig routing, unriggable refusal
+- 'auto rig' also names, in rank order: `method:image-to-3d-character`, `repo:jasongzy/make-it-animatable`, `repo:yfde/anymate`
 
 ## When to use
 
@@ -40,9 +42,8 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/130-forge-hardening-30-rig-tool
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- part of [UniRig](../repo/vast-ai-research--unirig.md) (`repo:vast-ai-research/unirig`)
-- requires [gltf-validator](../tool/gltf-validator.md) (`tool:gltf-validator`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:route-and-gate-auto-rigging-by-subject-class provenance names 'nirholas three ws'
+- part of [UniRig](../repo/vast-ai-research--unirig.md) (`repo:vast-ai-research/unirig`): read in nirholas/three.ws at 3c76d2481b49: prompts/awaiting-owner/130-forge-hardening-30-rig-tool.md names 'unirig'
 
 ## Linked from
 

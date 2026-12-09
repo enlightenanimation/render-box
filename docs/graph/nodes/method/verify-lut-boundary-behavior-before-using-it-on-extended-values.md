@@ -4,6 +4,8 @@ Method · `method:verify-lut-boundary-behavior-before-using-it-on-extended-value
 
 A grade needs an explicit plan for samples outside a lookup table’s domain.
 
+- Source: docs/methods-pipeline-packaging.md#verify-lut-boundary-behavior-before-using-it-on-extended-values
+
 ## Decide
 
 Declare a lookup table’s input domain and outside-domain behavior. Keep extended-range linear probes separate from the displayed results.
@@ -19,3 +21,7 @@ Use a toy identity mapping declared on [0,1] and samples 0.8 and 1.2. Compare a 
 ## Provenance
 
 [AcademySoftwareFoundation/OpenColorIO at pinned source](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/22dd9c4faa0d1b7cfb3d64d1a6e9cb454acc6cfd/src/OpenColorIO/ops/lut1d/Lut1DOpData.cpp) · [Terms](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/22dd9c4faa0d1b7cfb3d64d1a6e9cb454acc6cfd/LICENSE) (BSD-3-Clause).
+
+## Links
+
+- uses [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`): docs/methods-pipeline-packaging.md#verify-lut-boundary-behavior-before-using-it-on-extended-values names OpenColorIO

@@ -4,9 +4,11 @@ Method · `method:adapt-a-motion-design-package-preserving-timing`
 
 Reuse a packaged motion design (a MOTION/DESIGN spec, sequence, presets and input schema) by swapping copy and assets inside the declared input limits while timing and movement stay fixed.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/packages/motion-package
+- Source: https://github.com/nexu-io/opengame/blob/9c3754a931cd9733df3e8177aed914b1a8eb9301/packages/motion-package/examples/product-story/SKILL.md
 - Licence: Apache-2.0
 - Also called: MOTION.md, design remix, motion package, motion preset
+- 'motion md' also names, in rank order: `method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan`, `method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table`
+- 'motion package' also names, in rank order: `method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan`
 
 ## When to use
 
@@ -42,5 +44,5 @@ nexu-io/opengame library/skills/openmotion-design-remix, packages/motion-package
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:adapt-a-motion-design-package-preserving-timing provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

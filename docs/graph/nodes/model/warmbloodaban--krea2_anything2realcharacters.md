@@ -7,3 +7,7 @@ Image-to-image LoRA on Krea2 Turbo rendering anime or painted characters as phot
 - Source: https://huggingface.co/WarmBloodAban/Krea2_Anything2RealCharacters
 - Licence: unknown
 - Also called: anime to real, illustration to photo
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

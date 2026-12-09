@@ -4,7 +4,7 @@ Method · `method:drive-a-browser-by-writing-python-in-a-persistent-repl-over-cd
 
 Instead of picking one action per step from a DOM dump, the agent writes code in a persistent Python session with browser helpers and raw CDP, finds elements via the accessibility tree and verifies every change.
 
-- Source: https://github.com/browser-use/browser-use/blob/main/browser_use/agent/prompt.py
+- Source: https://github.com/browser-use/browser-use/blob/8ced75f8f0816c9ffdada6ac51840b038bc2d0b2/browser_use/agent/prompt.py
 - Also called: browser harness, cdp repl agent, code-writing browser agent
 
 ## When to use
@@ -42,9 +42,8 @@ browser-use/browser-use browser_use/agent/prompt.py and AGENTS.md
 ## Links
 
 - alternative to [Playwright](../tool/playwright.md) (`tool:playwright`): raw CDP helpers without a selector engine
-- part of [browser-use](../repo/browser-use--browser-use.md) (`repo:browser-use/browser-use`)
-- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
+- part of [browser-use](../repo/browser-use--browser-use.md) (`repo:browser-use/browser-use`): method:drive-a-browser-by-writing-python-in-a-persistent-repl-over-cdp provenance names 'browser use browser use'
 
 ## Linked from
 
-- [Fetch before browsing, and own only your tabs in parallel browser agents](fetch-before-browsing-and-own-only-your-tabs-in-parallel-browser-agents.md) (`method:fetch-before-browsing-and-own-only-your-tabs-in-parallel-browser-agents`) requires this
+- [Fetch before browsing, and own only your tabs in parallel browser agents](fetch-before-browsing-and-own-only-your-tabs-in-parallel-browser-agents.md) (`method:fetch-before-browsing-and-own-only-your-tabs-in-parallel-browser-agents`) uses this

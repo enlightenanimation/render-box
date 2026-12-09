@@ -4,6 +4,7 @@ Method · `method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it`
 
 Render pixel animation to an offscreen canvas at a fixed small logical resolution with all coordinates snapped to integers, then blit it to the display canvas at the largest integer factor that fits, centred, with smoothing disabled.
 
+- Source: https://github.com/guanmo-ai/awesome-ai-motion/blob/8c6f51d9a4d3ee7be573cc2bcfc065bdd33ae7df/prompts/2102476258948927543.txt
 - Also called: integer scaling, pixel art canvas
 
 ## When to use
@@ -40,5 +41,5 @@ joeseesun/opus-video-prompts prompts/17-pixel-wizard.md @7977c807
 
 ## Links
 
-- part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`): method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it provenance names 'joeseesun opus video prompts'
+- uses [HTML](../format/html.md) (`format:html`): method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it expected_artifact names 'html'

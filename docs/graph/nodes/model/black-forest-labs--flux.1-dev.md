@@ -11,6 +11,5 @@ Model · `model:black-forest-labs/flux.1-dev`
 
 ## Linked from
 
-- [Qwen2vl-Flux](djrango--qwen2vl-flux.md) (`model:djrango/qwen2vl-flux`) uses this
 - [Flux-Edit](sayakpaul--flux.1-dev-edit-v0.md) (`model:sayakpaul/flux.1-dev-edit-v0`) uses this
 - [1.58-bit FLUX](../paper/1-58-bit-flux.md) (`paper:1-58-bit-flux`) uses this

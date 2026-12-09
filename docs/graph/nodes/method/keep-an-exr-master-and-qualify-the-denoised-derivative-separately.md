@@ -4,7 +4,7 @@ Method · `method:keep-an-exr-master-and-qualify-the-denoised-derivative-separat
 
 An experimental CAD path tracer exports progressive EXR masters, treats any denoised image as a separate derivative behind its own quality gate, and measures camera, light and object motion separately before animation.
 
-- Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/docs/penumbra/
+- Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/docs/penumbra/README.md
 - Also called: denoise qualification, penumbra renderer, product render gate
 
 ## When to use
@@ -41,5 +41,5 @@ tangency-labs/solidcraft@3ccfe251c9 docs/penumbra/; tangency-labs/solidcraft@3cc
 
 ## Links
 
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
-- uses [OpenEXR](../format/exr.md) (`format:exr`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:keep-an-exr-master-and-qualify-the-denoised-derivative-separately provenance names 'tangency labs solidcraft'
+- uses [OpenEXR](../format/exr.md) (`format:exr`): method:keep-an-exr-master-and-qualify-the-denoised-derivative-separately summary names 'exr'

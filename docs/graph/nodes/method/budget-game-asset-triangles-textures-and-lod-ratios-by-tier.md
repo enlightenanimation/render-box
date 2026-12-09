@@ -41,5 +41,5 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:budget-game-asset-triangles-textures-and-lod-ratios-by-tier provenance names 'arjun988 blender skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:budget-game-asset-triangles-textures-and-lod-ratios-by-tier provenance names 'blender'

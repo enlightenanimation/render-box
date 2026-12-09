@@ -9,4 +9,4 @@ Magazine-style web deck skill (layouts, components, themes, a checklist) that Op
 
 ## Links
 
-- uses [HTML](../format/html.md) (`format:html`)
+- uses [HTML](../format/html.md) (`format:html`): read in nexu-io/open-design at cfd8c4fa3a1e: plugins/_official/examples/deck-guizang-editorial/example.html names 'html'

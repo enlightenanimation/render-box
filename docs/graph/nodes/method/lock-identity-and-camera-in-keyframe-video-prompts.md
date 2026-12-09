@@ -4,6 +4,7 @@ Method · `method:lock-identity-and-camera-in-keyframe-video-prompts`
 
 When animating a subject between accepted first and last frames, prepend an identity-lock block and a locked-camera block naming the only parts allowed to move, give each segment one main change, and start each next segment from the previous segment's actual decoded last frame.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/skills/oil-motion/references/prompting.md
 - Also called: first last frame video, identity lock prompt, locked camera prompt
 
 ## When to use
@@ -40,5 +41,4 @@ nexu-io/open-design skills/oil-motion/references/prompting.md @cfd8c4fa
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:lock-identity-and-camera-in-keyframe-video-prompts provenance names 'nexu io open design'

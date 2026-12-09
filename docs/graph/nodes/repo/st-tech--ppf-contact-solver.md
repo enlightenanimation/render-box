@@ -8,12 +8,12 @@ Open contact solver for shells, solids, rods, rigid bodies and sand on GPU or CP
 - Pinned at: fff9f5a0b39963db280cbea5063f3846d9c3c4f4
 - Licence: Apache-2.0
 - Also called: cloth sim, contact solver
+- 'ppf contact solver' also names, in rank order: `method:script-a-contact-simulation-with-the-ppf-python-frontend`
 
 ## Links
 
-- alternative to [physics.run](../op/physics.run.md) (`op:physics.run`): penetration-free contact solver for cloth, solids and sand
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:st-tech/ppf-contact-solver summary names 'blender'
 
 ## Linked from
 

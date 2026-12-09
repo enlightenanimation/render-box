@@ -12,4 +12,4 @@ Describe a part in words; AI models it with live viewer, parameter sliders, prin
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): interactive text-to-part with printability checks
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -10,4 +10,4 @@ Single image to photoreal 3D human mesh via multiview diffusion.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

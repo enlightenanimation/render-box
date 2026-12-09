@@ -11,5 +11,5 @@ Windows overlay running RetroArch CRT and VHS shaders over the desktop, emulator
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [slang-shaders](libretro--slang-shaders.md) (`repo:libretro/slang-shaders`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only
+- uses [slang-shaders](libretro--slang-shaders.md) (`repo:libretro/slang-shaders`): read in mausimus/shaderglass at 12599475101d: README.md names 'libretro slang shaders'

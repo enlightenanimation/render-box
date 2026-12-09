@@ -11,9 +11,9 @@ Claude plugin building Phaser 2D and three.js 3D games, checking build, runtime,
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [phaser](../tool/phaser.md) (`tool:phaser`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [phaser](../tool/phaser.md) (`tool:phaser`): repo:playableintelligence/game-creator summary names 'phaser'
+- uses [three](../tool/three.md) (`tool:three`): repo:playableintelligence/game-creator summary names 'three'
 
 ## Linked from
 

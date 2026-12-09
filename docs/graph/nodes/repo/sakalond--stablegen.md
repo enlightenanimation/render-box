@@ -8,11 +8,12 @@ Blender add-on: mesh from prompt or image, view-consistent texturing via ComfyUI
 - Pinned at: 68f2d165fdcdead669d322a86e6dc39887381354
 - Licence: GPL-3.0
 - Also called: stablegen
+- 'stablegen' also names, in rank order: `method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts`
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:sakalond/stablegen summary names 'blender'
 
 ## Linked from
 

@@ -9,4 +9,4 @@ LoRA giving camera commands (move, rotate, look direction, wide or close-up) to 
 
 ## Links
 
-- uses [Qwen-Image-Edit-2509](qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`)
+- uses [Qwen-Image-Edit-2509](qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`): model:dx8152/qwen-edit-2509-multiple-angles locator names 'qwen edit'

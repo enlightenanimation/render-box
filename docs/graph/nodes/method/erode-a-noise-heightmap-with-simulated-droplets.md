@@ -4,6 +4,7 @@ Method · `method:erode-a-noise-heightmap-with-simulated-droplets`
 
 Make procedural terrain believable by simulating many water droplets that pick up and deposit sediment over a noise heightmap.
 
+- Source: https://github.com/aidan-clyens/TerrainGenerator/blob/02799328a7b321d4ca5b22f603dfdabd12db2eeb/MgeeGames/ProceduralTerrainGenerator/Scripts/HydraulicErosion.cs
 - Status: proposed
 - Also called: hydraulic erosion, terrain
 
@@ -41,4 +42,4 @@ repo:aidan-clyens/terraingenerator; repo:jaysmito101/terraforge3d
 
 ## Links
 
-- uses [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`)
+- uses [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`): skill:render-box-procedural summary names 'terrain'

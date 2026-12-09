@@ -8,8 +8,9 @@ Browser real-time Tokyo from PLATEAU, OSM and elevation data with generated faca
 - Pinned at: 1984760653e4800adeadcb3505b1e92347415dc3
 - Licence: MIT
 - Also called: procedural city
+- 'procedural city' also names, in rank order: `method:build-procedural-buildings-from-typology-dimension-sheets`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [PLATEAU](../project/plateau.md) (`project:plateau`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [PLATEAU](../project/plateau.md) (`project:plateau`): repo:jeantimex/tokyo summary names 'plateau'

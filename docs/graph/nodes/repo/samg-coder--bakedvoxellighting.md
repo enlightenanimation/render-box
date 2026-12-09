@@ -11,8 +11,8 @@ three.js 16 km2 forest whose lighting is baked on the GPU in the browser and cac
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:samg-coder/bakedvoxellighting summary names 'three'
 
 ## Linked from
 

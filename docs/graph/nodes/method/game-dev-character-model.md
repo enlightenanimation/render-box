@@ -6,6 +6,7 @@ Design an original character, make a photoreal A-pose concept, run image-to-3D, 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/game-dev-character-model/SKILL.md
 - Also called: character viewer, game character model, hangar lighting, image to 3d
+- 'image to 3d' also names, in rank order: `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui`, `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`, `model:microsoft/trellis`, `model:hunyuan-3d-3-6`
 
 ## When to use
 
@@ -41,7 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:game-dev-character-model provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): method:game-dev-character-model summary names 'three'

@@ -11,4 +11,4 @@ Browser live wallpaper flying endlessly through moonlit volumetric clouds over f
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

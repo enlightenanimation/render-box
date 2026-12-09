@@ -11,4 +11,4 @@ Programmatic parametric sewing patterns: body measurements in, panel patterns ou
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

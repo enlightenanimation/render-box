@@ -4,7 +4,7 @@ Method · `method:audit-changed-files-against-the-rulebook-before-reporting-done
 
 Run a read-only audit subagent over the changed files at the end of each task to check them against the repository rulebook before the task is reported complete.
 
-- Source: repo:nirholas/three.ws .claude/agents/completionist.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/.claude/agents/completionist.md
 - Also called: completion audit, final gate subagent
 
 ## When to use
@@ -41,4 +41,4 @@ repo:nirholas/three.ws .claude/agents/completionist.md; CLAUDE.md
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:audit-changed-files-against-the-rulebook-before-reporting-done provenance names 'nirholas three ws'

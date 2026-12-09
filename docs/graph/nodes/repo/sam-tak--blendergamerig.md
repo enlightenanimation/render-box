@@ -10,4 +10,4 @@ Rigify fork for games: fit a metarig and generate rigs that keep the original bo
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: GPL-2.0-or-later

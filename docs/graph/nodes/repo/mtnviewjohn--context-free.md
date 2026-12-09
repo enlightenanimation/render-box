@@ -11,4 +11,4 @@ C++ generative art program: write a context-free grammar and it draws images of 
 
 ## Links
 
-- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`)
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: GPL-2.0

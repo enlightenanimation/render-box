@@ -10,4 +10,5 @@ Apache-2.0 set of 10+ style adapters (Ghibli, ink, chibi) on FLUX.1 Kontext, tra
 
 ## Links
 
-- uses [FLUX.1 Kontext dev](black-forest-labs--flux.1-kontext-dev.md) (`model:black-forest-labs/flux.1-kontext-dev`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [FLUX.1 Kontext dev](black-forest-labs--flux.1-kontext-dev.md) (`model:black-forest-labs/flux.1-kontext-dev`): model:owen777/kontext-style-loras summary names 'kontext'

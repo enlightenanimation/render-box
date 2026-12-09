@@ -11,5 +11,5 @@ ncnn and Vulkan port of MiniMax H3 inference for any Vulkan GPU.
 
 ## Links
 
-- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:nihui/h3-ncnn-vulkan summary names 'minimax h3'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

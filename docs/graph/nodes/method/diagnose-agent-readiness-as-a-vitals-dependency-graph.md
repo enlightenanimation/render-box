@@ -6,6 +6,7 @@ Declare what an agent needs as probed vitals with dependency edges and capabilit
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/agent-vitals/plugins/agent-vitals/skills/agent-vitals/SKILL.md
 - Also called: health check, readiness probe, root cause
+- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:fix-the-first-wrong-decision-not-the-symptom`, `method:list-debug-hypotheses-with-evidence-before-changing-code`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:diagnose-agent-readiness-as-a-vitals-dependency-graph provenance names 'nirholas three ws'

@@ -4,6 +4,7 @@ Method · `method:probe-a-vlm-judge-with-meaning-preserving-shifts`
 
 Before trusting a vision-language model as a gate, re-ask it on the same frame shifted by a pixel or re-encoded; unstable answers mean the vote is noise.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: model vote robustness, one pixel shift, vlm judge stability
 
 ## When to use
@@ -37,7 +38,3 @@ Different answers for frames a person cannot tell apart.
 ## Provenance
 
 post:1990444804363407763
-
-## Linked from
-
-- [Validate a judge metric against labelled examples](validate-a-judge-metric-against-labelled-examples.md) (`method:validate-a-judge-metric-against-labelled-examples`) alternative to this

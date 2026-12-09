@@ -4,6 +4,7 @@ Method · `method:rank-reels-by-outlier-multiple-over-the-accounts-own-median`
 
 Judge a reel by its views divided by that account's recent median, not raw views; collect accounts within about 10x of the user's size; treat over 3x as signal and under 1.5x as noise; name each outlier's hook formula into a swipe file.
 
+- Source: https://github.com/jakeschincariol/instagram-agent-skill/blob/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral/SKILL.md
 - Also called: hook formula, outlier score, swipe file, viral reels research
 
 ## When to use
@@ -40,4 +41,4 @@ jakeschincariol/instagram-agent-skill skills/ig-viral/SKILL.md
 
 ## Links
 
-- part of [Instagram agent skills](../repo/jakeschincariol--instagram-agent-skill.md) (`repo:jakeschincariol/instagram-agent-skill`)
+- part of [Instagram agent skills](../repo/jakeschincariol--instagram-agent-skill.md) (`repo:jakeschincariol/instagram-agent-skill`): method:rank-reels-by-outlier-multiple-over-the-accounts-own-median provenance names 'jakeschincariol instagram agent skill'

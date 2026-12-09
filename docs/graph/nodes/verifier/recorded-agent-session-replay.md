@@ -9,5 +9,5 @@ Offline gate that replays recorded model turns through the real agent entry poin
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
-- verifies [Replay recorded agent sessions as keyless regression tests](../method/replay-recorded-agent-sessions-as-keyless-regression-tests.md) (`method:replay-recorded-agent-sessions-as-keyless-regression-tests`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): verifier:recorded-agent-session-replay locator names 'deepseek ai deepseek harness'
+- verifies [Replay recorded agent sessions as keyless regression tests](../method/replay-recorded-agent-sessions-as-keyless-regression-tests.md) (`method:replay-recorded-agent-sessions-as-keyless-regression-tests`): read in deepseek-ai/deepseek-harness at da0d9842537f: snapshots/AGENTS.md

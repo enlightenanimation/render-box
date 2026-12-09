@@ -4,6 +4,7 @@ Method · `method:upsample-a-sparse-video-request-into-a-dense-structured-json-p
 
 Before text- or image-to-video generation, have an LLM expand a short request into a fixed JSON template that fills every field with plausible, consistent detail.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/workers/model-cosmos/prompting/t2v_i2v_video_prompt.txt
 - Also called: dense caption JSON, prompt upsampling, structured video prompt
 
 ## When to use
@@ -40,4 +41,4 @@ nirholas/three.ws@3c76d24 workers/model-cosmos/prompting/t2v_i2v_video_prompt.tx
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:upsample-a-sparse-video-request-into-a-dense-structured-json-prompt provenance names 'nirholas three ws'

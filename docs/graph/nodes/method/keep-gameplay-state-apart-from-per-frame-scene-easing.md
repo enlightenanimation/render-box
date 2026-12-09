@@ -4,6 +4,7 @@ Method · `method:keep-gameplay-state-apart-from-per-frame-scene-easing`
 
 Handlers commit targets to a logged, deterministic game state and never touch the scene; a per-frame script eases the scene toward the state, snaps after setup, and reconciles created or removed objects by id.
 
+- Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/frame-scripts.md
 - Also called: director actor tick, frame script, state-driven scene
 
 ## When to use
@@ -40,5 +41,4 @@ github.com/meshy-dev/threert .claude/skills/threert-scene-authoring/references/f
 
 ## Links
 
-- alternative to [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`): same split as UE server gameplay versus client Tick, written as two functions in one scene file
-- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`)
+- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`): method:keep-gameplay-state-apart-from-per-frame-scene-easing provenance names 'meshy dev threert'

@@ -7,3 +7,7 @@ Apache-2.0 multimodal MoE (3.9B active, 25.3B total), 64K context; captions 256 
 - Source: https://huggingface.co/rhymes-ai/Aria
 - Licence: Apache-2.0
 - Also called: aria video caption
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

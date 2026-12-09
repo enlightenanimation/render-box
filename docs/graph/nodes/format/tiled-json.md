@@ -10,4 +10,4 @@ JSON form of a Tiled map: layers, tilesets, objects, properties and global tile 
 ## Links
 
 - alternative to [Tiled TMX](tmx.md) (`format:tmx`): same map model serialized as JSON instead of XML
-- part of [tiled](../repo/mapeditor--tiled.md) (`repo:mapeditor/tiled`)
+- part of [tiled](../repo/mapeditor--tiled.md) (`repo:mapeditor/tiled`): format:tiled-json summary names 'tiled'

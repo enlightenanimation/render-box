@@ -6,6 +6,7 @@ Stitches a video generator to a 3D foundation model and aligns them by reward fi
 
 - Source: https://arxiv.org/abs/2510.13454
 - Also called: vist3a paper
+- 'vist3a' also names, in rank order: `repo:gohyojun15/vist3a`
 
 ## Linked from
 

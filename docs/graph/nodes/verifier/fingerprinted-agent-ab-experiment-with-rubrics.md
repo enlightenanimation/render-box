@@ -9,4 +9,4 @@ Agent A/B runs are planned as records fixing case, arm, trial, model, prompt, re
 
 ## Links
 
-- part of [agent-spec](../repo/zhanghandong--agent-spec.md) (`repo:zhanghandong/agent-spec`)
+- part of [agent-spec](../repo/zhanghandong--agent-spec.md) (`repo:zhanghandong/agent-spec`): verifier:fingerprinted-agent-ab-experiment-with-rubrics locator names 'zhanghandong agent spec'

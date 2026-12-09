@@ -11,7 +11,7 @@ Click or circle a region of an image to generate the next deeper illustrated pag
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

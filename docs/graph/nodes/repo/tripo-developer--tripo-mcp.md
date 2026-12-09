@@ -11,5 +11,4 @@ MCP server for Tripo 3D generation.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Tripo H3.1](../model/tripo-h3-1.md) (`model:tripo-h3-1`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

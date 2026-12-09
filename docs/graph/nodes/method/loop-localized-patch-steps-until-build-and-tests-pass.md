@@ -4,6 +4,7 @@ Method · `method:loop-localized-patch-steps-until-build-and-tests-pass`
 
 Drive a code migration as a written plan of ordered steps with file ownership tiers, apply one small step per iteration with a receipt, and repeat until the build and tests pass or an iteration cap is hit; then present a diff for accept, reject or partial.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/scenarios/od-code-migration/SKILL.md
 - Also called: build until green, code migration loop, devloop
 
 ## When to use
@@ -40,4 +41,4 @@ nexu-io/open-design plugins/_official/atoms/{code-import,rewrite-plan,patch-edit
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:loop-localized-patch-steps-until-build-and-tests-pass provenance names 'nexu io open design'

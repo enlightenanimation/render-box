@@ -6,6 +6,7 @@ Fits flowing Gaussians to a monocular video to recover dynamic 4D scene, camera 
 
 - Source: arxiv:2405.18426
 - Also called: GFlow
+- 'gflow' also names, in rank order: `repo:ffroliva/gflow-cli`
 
 ## Links
 

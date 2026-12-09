@@ -4,7 +4,7 @@ Method · `method:generate-a-test-landscape-scene-from-elevation-and-openstreetm
 
 Build a real place as a CAD test scene: ground as one smooth B-spline solid from open elevation data, roads, buildings and trees from OpenStreetMap as simple parts, and objects stood at the sampled ground height.
 
-- Source: https://github.com/partcad/partcad/blob/main/ai-agents/common/skills/des-landscape-gen/SKILL.md
+- Source: https://github.com/partcad/partcad/blob/1e358c3fe054f065ba7e69f849b0ecbd3fc46286/ai-agents/common/skills/gen-landscape/SKILL.md
 - Licence: Apache-2.0
 - Also called: osm to cad, site model, terrain scene
 
@@ -42,5 +42,6 @@ partcad/partcad ai-agents/common/skills/des-landscape-gen/SKILL.md; docs/notes/l
 
 ## Links
 
-- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`)
-- uses [OpenStreetMap](../project/openstreetmap.md) (`project:openstreetmap`)
+- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`): method:generate-a-test-landscape-scene-from-elevation-and-openstreetmap provenance names 'partcad partcad'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [OpenStreetMap](../project/openstreetmap.md) (`project:openstreetmap`): method:generate-a-test-landscape-scene-from-elevation-and-openstreetmap summary names 'openstreetmap'

@@ -4,7 +4,9 @@ Method · `method:run-gpu-work-on-a-rented-colab-kernel-from-the-cli`
 
 Treat a Colab session as a billable live Jupyter kernel: create it with the needed accelerator, run Python or shell calls that share kernel state, sync files, export history as a notebook, and stop it to release the VM.
 
+- Source: https://github.com/googlecolab/google-colab-cli/blob/c30761d67321e82a1d3024c9e83fcfa6944029f5/docs/01_session_management.md
 - Also called: colab cli, colab operator, remote gpu notebook, rented gpu session
+- 'colab cli' also names, in rank order: `repo:googlecolab/google-colab-cli`, `tool:google-colab-cli`
 
 ## When to use
 
@@ -40,5 +42,5 @@ googlecolab/google-colab-cli@c30761d6 skills/colab-operator/SKILL.md
 
 ## Links
 
-- part of [google-colab-cli](../repo/googlecolab--google-colab-cli.md) (`repo:googlecolab/google-colab-cli`)
-- requires [Google Colab CLI](../tool/google-colab-cli.md) (`tool:google-colab-cli`)
+- part of [google-colab-cli](../repo/googlecolab--google-colab-cli.md) (`repo:googlecolab/google-colab-cli`): method:run-gpu-work-on-a-rented-colab-kernel-from-the-cli provenance names 'googlecolab google colab cli'
+- uses [Google Colab CLI](../tool/google-colab-cli.md) (`tool:google-colab-cli`): method:run-gpu-work-on-a-rented-colab-kernel-from-the-cli provenance names 'google colab cli'

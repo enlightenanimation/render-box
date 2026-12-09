@@ -4,6 +4,7 @@ Format · `format:spx`
 
 Reall3d's tiled, streamable Gaussian-splat format said to be over 95% smaller than PLY with faster loading.
 
+- Source: https://github.com/reall3d-com/reall3dviewer/blob/4941d996e89b221663d3dfb89771afcc31471d0c/README.md
 - Also called: spx splats
 
 ## Links

@@ -4,7 +4,7 @@ Method · `method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render
 
 Render two passes from one greybox: an outlined, coloured, labelled review pass for people and a flat-lit grey model pass for the generator, because anything visible in the reference can leak into the result.
 
-- Source: https://github.com/7ohnson/VLM-Generation-Harness/tree/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/docs/02-ironclad-rules.md
+- Source: https://github.com/7ohnson/VLM-Generation-Harness/blob/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/docs/02-ironclad-rules.md
 - Also called: flat light previs, review pass vs model pass, two-channel greybox
 
 ## When to use
@@ -41,6 +41,5 @@ Placeholder blocks become props, flat light copies through, role colours become 
 
 ## Links
 
-- alternative to [render-studio-lighting](../skill/render-studio-lighting.md) (`skill:render-studio-lighting`): that skill lights the clay deliberately; this route sends unlit grey so light comes only from plates and text
-- part of [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`): method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render provenance names '7ohnson vlm generation harness'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render inputs names 'blender'

@@ -4,9 +4,10 @@ Project · `project:openai-o1`
 
 OpenAI reasoning model used to plan object decomposition and layout from a reference image.
 
+- Source: https://openai.com/index/introducing-openai-o1-preview/
 - Licence: proprietary
 - Also called: o1
 
-## Linked from
+## Links
 
-- [Decompose a reference image into objects, then generate and lay out each](../method/decompose-a-reference-image-into-objects-then-generate-and-lay-out-each.md) (`method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`) uses this
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

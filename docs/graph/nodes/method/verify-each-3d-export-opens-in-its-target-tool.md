@@ -4,7 +4,7 @@ Method · `method:verify-each-3d-export-opens-in-its-target-tool`
 
 Exports must be checked in the tools they target, after decoding any mesh compression, because a forgiving in-app viewer hides format bugs.
 
-- Source: repo:nirholas/three.ws prompts/archive/139-forge-hardening-39-core-export-formats.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/139-forge-hardening-39-core-export-formats.md
 - Also called: export format check, gltf decode before export
 
 ## When to use
@@ -41,6 +41,5 @@ repo:nirholas/three.ws prompts/archive/139-forge-hardening-39-core-export-format
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [meshoptimizer](../tool/meshoptimizer.md) (`tool:meshoptimizer`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:verify-each-3d-export-opens-in-its-target-tool provenance names 'nirholas three ws'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:verify-each-3d-export-opens-in-its-target-tool method names 'blender'

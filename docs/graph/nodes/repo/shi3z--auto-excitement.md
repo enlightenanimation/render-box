@@ -11,5 +11,5 @@ Uses TRIBE v2 predicted brain response as an automatic excitement or virality sc
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [TRIBE v2](../model/facebookresearch--tribev2.md) (`model:facebookresearch/tribev2`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [TRIBE v2](../model/facebookresearch--tribev2.md) (`model:facebookresearch/tribev2`): repo:shi3z/auto-excitement summary names 'tribe v2'

@@ -11,8 +11,8 @@ Web 3D engine with physics, PBR and WebGPU; in the image as a page engine.
 
 ## Links
 
-- part of [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- part of [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`): repo:babylonjs/babylon.js locator names 'babylonjs'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

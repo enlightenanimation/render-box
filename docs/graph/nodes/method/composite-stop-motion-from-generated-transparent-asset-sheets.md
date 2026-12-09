@@ -4,7 +4,9 @@ Method · `method:composite-stop-motion-from-generated-transparent-asset-sheets`
 
 Make a handmade-material short by generating transparent character, action, prop and fx sheets in one fixed style, slicing them into cells with anchors, and moving them in Python on twos over opaque generated backgrounds.
 
+- Source: https://github.com/lemomo-ai/lemo-animi/blob/13f11846500b184ff53aaaa2023b723b01ea6f3e/plugin/skills/lemo-animi/SKILL.md
 - Also called: claymation from image model, lemo-animi, sprite sheet compositing, stop-motion short
+- 'lemo animi' also names, in rank order: `repo:lemomo-ai/lemo-animi`
 
 ## When to use
 
@@ -40,9 +42,9 @@ lemo-animi plugin/skills/lemo-animi/SKILL.md
 
 ## Links
 
-- part of [lemo-animi](../repo/lemomo-ai--lemo-animi.md) (`repo:lemomo-ai/lemo-animi`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [python](../tool/python.md) (`tool:python`)
+- part of [lemo-animi](../repo/lemomo-ai--lemo-animi.md) (`repo:lemomo-ai/lemo-animi`): method:composite-stop-motion-from-generated-transparent-asset-sheets provenance names 'lemo animi'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in lemomo-ai/lemo-animi at 13f11846500b: plugin/skills/lemo-animi/SKILL.md names 'ffmpeg'
+- uses [python](../tool/python.md) (`tool:python`): method:composite-stop-motion-from-generated-transparent-asset-sheets summary names 'python'
 
 ## Linked from
 

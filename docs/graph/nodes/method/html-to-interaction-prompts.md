@@ -6,6 +6,7 @@ Identify the important interactions in a page, capture visual evidence for each,
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/html-to-interaction-prompts/SKILL.md
 - Also called: html to prompts, interaction prompts, prompt pack
+- 'prompt pack' also names, in rank order: `method:generate-spoken-dialogue-data-with-scenario-prompt-packs`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:html-to-interaction-prompts provenance names 'mengto skills'

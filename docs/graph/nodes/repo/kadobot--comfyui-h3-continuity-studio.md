@@ -11,8 +11,8 @@ MIT ComfyUI nodes that feed hand-picked frames of earlier MiniMax H3 clips back 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:kadobot/comfyui-h3-continuity-studio summary names 'comfyui nodes'
 
 ## Linked from
 

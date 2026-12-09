@@ -9,4 +9,4 @@ Project · `project:pixel-art-atlas-1-4m`
 
 ## Links
 
-- part of [pixel-atlas](../repo/polang233--pixel-atlas.md) (`repo:polang233/pixel-atlas`)
+- part of [pixel-atlas](../repo/polang233--pixel-atlas.md) (`repo:polang233/pixel-atlas`): read in polang233/pixel-atlas at 49fd6139f02d: README.md, README.zh-CN.md

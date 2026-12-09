@@ -41,5 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [Run a landing-page build all the way to a released long tutorial](landing-page-to-tutorial.md) (`method:landing-page-to-tutorial`)
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [Run a landing-page build all the way to a released long tutorial](landing-page-to-tutorial.md) (`method:landing-page-to-tutorial`): method:landing-page-hero-prompt-in-seven-parts provenance names 'landing page to tutorial'
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:landing-page-hero-prompt-in-seven-parts provenance names 'mengto skills'

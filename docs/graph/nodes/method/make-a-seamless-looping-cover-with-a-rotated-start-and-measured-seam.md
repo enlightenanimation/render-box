@@ -4,8 +4,9 @@ Method · `method:make-a-seamless-looping-cover-with-a-rotated-start-and-measure
 
 Animate one named element of a cover as a pure function of time, capture 180 frames at 20 fps, rotate the loop so frame one shows the finished picture, and measure the first-to-last frame difference instead of eyeballing the seam.
 
-- Source: https://github.com/charlie947/motion-graphics-skills/blob/main/skills/loop-cover/SKILL.md
+- Source: https://github.com/charlie947/motion-graphics-skills/blob/229022ebca76972e119e36ada23a1648d51665ab/skills/loop-cover/SKILL.md
 - Also called: looping gif cover, seamless loop
+- 'seamless loop' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`
 
 ## When to use
 
@@ -41,6 +42,5 @@ charlie947/motion-graphics-skills skills/loop-cover/SKILL.md
 
 ## Links
 
-- part of [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`)
-- uses [Render a seekable HTML motion film frame by frame](render-a-seekable-html-motion-film-frame-by-frame.md) (`method:render-a-seekable-html-motion-film-frame-by-frame`)
-- verifies [GIF](../format/gif.md) (`format:gif`)
+- part of [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`): method:make-a-seamless-looping-cover-with-a-rotated-start-and-measured-seam provenance names 'charlie947 motion graphics skills'
+- verifies [GIF](../format/gif.md) (`format:gif`): method:make-a-seamless-looping-cover-with-a-rotated-start-and-measured-seam method names 'gif'

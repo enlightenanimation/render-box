@@ -4,7 +4,7 @@ Method · `method:write-llm-judge-questions-as-typed-criteria-with-examples`
 
 Specify each judge decision as a JSON question over a named state: instructions plus an enumerated criteria map whose values are concrete positive and negative example lists, so a cheap model returns one typed label.
 
-- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/judge/
+- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/ai/src/judgment/question-file.ts
 - Also called: LLM classifier spec, typed judge
 
 ## When to use
@@ -41,5 +41,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- alternative to [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`): closed-label JSON criteria with examples instead of free-form scoring
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:write-llm-judge-questions-as-typed-criteria-with-examples provenance names 'can1357 oh my pi'

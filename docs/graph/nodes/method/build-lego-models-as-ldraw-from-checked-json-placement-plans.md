@@ -4,7 +4,7 @@ Method · `method:build-lego-models-as-ldraw-from-checked-json-placement-plans`
 
 Write a brick model as named placements that seat on real studs, sockets or Technic ports; a tool computes positions, checks the assembly, renders previews and only then emits the MPD.
 
-- Source: https://github.com/anteloc/ldraw-nova/tree/main/.agents/skills/ldraw-nova
+- Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/ldraw-nova/SKILL.md
 - Also called: brick model agent, ldraw plan, lego from json, mpd generation
 
 ## When to use
@@ -41,9 +41,9 @@ anteloc/ldraw-nova .agents/skills/ldraw-nova/SKILL.md, write-plans/SKILL.md, fix
 
 ## Links
 
-- part of [ldraw-nova](../repo/anteloc--ldraw-nova.md) (`repo:anteloc/ldraw-nova`)
-- requires [LeoCAD](../repo/leozide--leocad.md) (`repo:leozide/leocad`)
-- uses [LDraw](../format/ldraw.md) (`format:ldraw`)
+- part of [ldraw-nova](../repo/anteloc--ldraw-nova.md) (`repo:anteloc/ldraw-nova`): method:build-lego-models-as-ldraw-from-checked-json-placement-plans trigger names 'ldraw'
+- uses [LDraw](../format/ldraw.md) (`format:ldraw`): method:build-lego-models-as-ldraw-from-checked-json-placement-plans summary names 'mpd'
+- uses [LeoCAD](../repo/leozide--leocad.md) (`repo:leozide/leocad`): read in anteloc/ldraw-nova at 4070dfeab438: README.md names 'leozide leocad'
 
 ## Linked from
 

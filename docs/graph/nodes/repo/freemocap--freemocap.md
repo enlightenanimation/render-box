@@ -12,5 +12,4 @@ Free markerless motion capture from ordinary webcams, multi-camera, writing 3D m
 ## Links
 
 - alternative to [video.pose_track](../op/video.pose_track.md) (`op:video.pose_track`): multi-camera 3D capture versus single-view pose tracking
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
-- uses [BVH](../format/bvh.md) (`format:bvh`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0-only

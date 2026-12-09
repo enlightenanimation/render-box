@@ -4,12 +4,14 @@ Tool or engine · `tool:jianying-capcut`
 
 ByteDance GUI video editor whose draft projects can be written by code.
 
+- Source: https://www.capcut.com/
 - Licence: proprietary
 - Also called: capcut, jianying, 剪映
 
 ## Links
 
-- uses [JianYing draft](../format/jianying-draft.md) (`format:jianying-draft`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [JianYing draft](../format/jianying-draft.md) (`format:jianying-draft`): format:jianying-draft summary names 'jianying'
 
 ## Linked from
 

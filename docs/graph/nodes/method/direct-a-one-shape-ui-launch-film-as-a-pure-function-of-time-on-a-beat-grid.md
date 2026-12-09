@@ -4,7 +4,9 @@ Method · `method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-o
 
 Make a product launch film as one HTML page where every style is computed from t in a seek function: a single UI shape morphs through 8-12 product states without cuts, a cursor drives each change, springs shape motion, and events land on a measured music beat grid.
 
+- Source: https://github.com/abubakrchan/product-launch-motion/blob/edbfb105382f21507bad895d8b5f6e0faa67487c/SKILL.md
 - Also called: UI motion reel, beat synced UI animation, one shape morph, product launch motion, seek(t) render
+- 'product launch motion' also names, in rank order: `repo:abubakrchan/product-launch-motion`
 
 ## When to use
 
@@ -41,6 +43,4 @@ https://github.com/AbubakrChan/product-launch-motion/tree/edbfb105382f21507bad89
 ## Links
 
 - alternative to [Build browser motion graphics that move like video, not slides](build-browser-motion-graphics-that-move-like-video-not-slides.md) (`method:build-browser-motion-graphics-that-move-like-video-not-slides`): UI-state morphing driven by a cursor on a beat grid, not camera-moved scenes
-- part of [product-launch-motion](../repo/abubakrchan--product-launch-motion.md) (`repo:abubakrchan/product-launch-motion`)
-- uses [Template a code-video prompt as inputs, direction, structure and build blocks](template-a-code-video-prompt-as-inputs-direction-structure-build.md) (`method:template-a-code-video-prompt-as-inputs-direction-structure-build`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [product-launch-motion](../repo/abubakrchan--product-launch-motion.md) (`repo:abubakrchan/product-launch-motion`): method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-on-a-beat-grid provenance names 'abubakrchan product launch motion'

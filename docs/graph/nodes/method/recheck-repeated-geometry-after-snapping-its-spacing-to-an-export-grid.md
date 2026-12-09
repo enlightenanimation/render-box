@@ -4,6 +4,8 @@ Method · `method:recheck-repeated-geometry-after-snapping-its-spacing-to-an-exp
 
 A repeated layout can drift from its intended endpoint when its pitch is rounded before positions are generated.
 
+- Source: docs/methods-pipeline-packaging.md#recheck-repeated-geometry-after-snapping-its-spacing-to-an-export-grid
+
 ## Decide
 
 Generate exact instance positions from the editable pitch, then choose the quantization rule for export and validate each feature's shift. Quantize a pitch early only when the design requires that grid-aligned pitch.

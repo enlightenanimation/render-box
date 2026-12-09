@@ -2,9 +2,16 @@
 
 Licence · `licence:gpl-3.0`
 
+GNU GPL v3: copyleft with patent and anti-tivoisation terms; run as a separate program, never linked into closed code.
+
+- Source: https://spdx.org/licenses/GPL-3.0-only.html
+
 ## Linked from
 
+- [Debug a game through an emulator MCP server](../method/debug-a-game-through-an-emulator-mcp-server.md) (`method:debug-a-game-through-an-emulator-mcp-server`) requires this
+- [KiCad](../project/kicad.md) (`project:kicad`) requires this
 - [CADAM](../repo/adam-cad--cadam.md) (`repo:adam-cad/cadam`) requires this
+- [blender-mcp](../repo/ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`) requires this
 - [TerrainGenerator](../repo/aidan-clyens--terraingenerator.md) (`repo:aidan-clyens/terraingenerator`) requires this
 - [material-painter](../repo/alla2001--material-painter.md) (`repo:alla2001/material-painter`) requires this
 - [REZE MIPO](../repo/amyangxyz--reze-mipo.md) (`repo:amyangxyz/reze-mipo`) requires this
@@ -27,6 +34,7 @@ Licence · `licence:gpl-3.0`
 - [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`) requires this
 - [flare-engine](../repo/flareteam--flare-engine.md) (`repo:flareteam/flare-engine`) requires this
 - [vscode-drawio](../repo/hediet--vscode-drawio.md) (`repo:hediet/vscode-drawio`) requires this
+- [libimagequant](../repo/imageoptim--libimagequant.md) (`repo:imageoptim/libimagequant`) requires this
 - [ingetrazo](../repo/ingelibre--ingetrazo.md) (`repo:ingelibre/ingetrazo`) requires this
 - [SculptForge](../repo/islandmed--sculptforge.md) (`repo:islandmed/sculptforge`) requires this
 - [Blockbench](../repo/jannisx11--blockbench.md) (`repo:jannisx11/blockbench`) requires this
@@ -39,12 +47,10 @@ Licence · `licence:gpl-3.0`
 - [openclare](../repo/marcgardent--openclare.md) (`repo:marcgardent/openclare`) requires this
 - [materializr](../repo/materializr-cad--materializr.md) (`repo:materializr-cad/materializr`) requires this
 - [ShaderGlass](../repo/mausimus--shaderglass.md) (`repo:mausimus/shaderglass`) requires this
-- [Qgis2threejs](../repo/minorua--qgis2threejs.md) (`repo:minorua/qgis2threejs`) requires this
 - [mmd_tools](../repo/mmd-blender--blender_mmd_tools.md) (`repo:mmd-blender/blender_mmd_tools`) requires this
 - [MMD Tools Append](../repo/mmd-blender--blender_mmd_tools_append.md) (`repo:mmd-blender/blender_mmd_tools_append`) requires this
 - [MochiDiffusion](../repo/mochidiffusion--mochidiffusion.md) (`repo:mochidiffusion/mochidiffusion`) requires this
 - [ComfyUI-H3-Motion-Context](../repo/nikodemon80--comfyui-h3-motion-context.md) (`repo:nikodemon80/comfyui-h3-motion-context`) requires this
-- [Voxel Builder](../repo/nimadez--voxel-builder.md) (`repo:nimadez/voxel-builder`) requires this
 - [Sverchok](../repo/nortikin--sverchok.md) (`repo:nortikin/sverchok`) requires this
 - [ComfyUI Omnichar](../repo/omnichar--comfyui-omnichar.md) (`repo:omnichar/comfyui-omnichar`) requires this
 - [Omnichar Studio](../repo/omnichar--omnichar.md) (`repo:omnichar/omnichar`) requires this
@@ -59,7 +65,6 @@ Licence · `licence:gpl-3.0`
 - [Blender-FLIP-Fluids](../repo/rlguy--blender-flip-fluids.md) (`repo:rlguy/blender-flip-fluids`) requires this
 - [ComfyUI-LATO2](../repo/sakalond--comfyui-lato2.md) (`repo:sakalond/comfyui-lato2`) requires this
 - [StableGen](../repo/sakalond--stablegen.md) (`repo:sakalond/stablegen`) requires this
-- [BlenderGameRig](../repo/sam-tak--blendergamerig.md) (`repo:sam-tak/blendergamerig`) requires this
 - [scumble](../repo/scumble-app--scumble.md) (`repo:scumble-app/scumble`) requires this
 - [robust-weight-transfer](../repo/sentfromspacevr--robust-weight-transfer.md) (`repo:sentfromspacevr/robust-weight-transfer`) requires this
 - [DungeonGenerator](../repo/shun126--dungeongenerator.md) (`repo:shun126/dungeongenerator`) requires this
@@ -72,3 +77,11 @@ Licence · `licence:gpl-3.0`
 - [peel-studio](../repo/vheissu--peel-studio.md) (`repo:vheissu/peel-studio`) requires this
 - [dkyj-director](../repo/wangjiake666--dkyj-director.md) (`repo:wangjiake666/dkyj-director`) requires this
 - [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`) requires this
+- [blender](../tool/blender.md) (`tool:blender`) requires this
+- [CGAL](../tool/cgal.md) (`tool:cgal`) requires this
+- [ComfyUI](../tool/comfyui.md) (`tool:comfyui`) requires this
+- [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`) requires this
+- [GIMP](../tool/gimp.md) (`tool:gimp`) requires this
+- [KiCad](../tool/kicad.md) (`tool:kicad`) requires this
+- [mpfb](../tool/mpfb.md) (`tool:mpfb`) requires this
+- [supercollider-scsynth](../tool/supercollider-scsynth.md) (`tool:supercollider-scsynth`) requires this

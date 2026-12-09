@@ -10,7 +10,7 @@ A BVH implementation to speed up raycasting and enable spatial queries against t
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

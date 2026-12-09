@@ -11,8 +11,8 @@ Agent editing skill: from a footage folder, cut filler and dead air, grade segme
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in browser-use/video-use at 43cfc5668335: README.md names 'ffmpeg'
 
 ## Linked from
 

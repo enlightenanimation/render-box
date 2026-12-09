@@ -4,7 +4,9 @@ Method · `method:chain-image-references-for-consistent-generated-characters-and
 
 Generate a character sheet with no reference, then the hero prop with the character as reference, then every panel with both; key the prop in a flat pure colour and backgrounds in chroma green.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/AGENTS.md
 - Also called: character consistency, chroma key panels, reference chain, style suffix
+- 'character consistency' also names, in rank order: `method:carry-continuity-locks-from-visual-settings-into-every-prompt`, `method:climb-the-consistency-ladder-from-prompt-baseline-to-trained-model`
 
 ## When to use
 
@@ -40,12 +42,8 @@ lemo-opuscar styles/manga-panels/demo/prompts and tools/gen_all.sh; styles/text-
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
-- uses [image.cutout](../op/image.cutout.md) (`op:image.cutout`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:chain-image-references-for-consistent-generated-characters-and-props provenance names 'lemo opuscar'
 
 ## Linked from
 
-- [Hold one look across generations by climbing the consistency ladder](climb-the-consistency-ladder-from-prompt-baseline-to-trained-model.md) (`method:climb-the-consistency-ladder-from-prompt-baseline-to-trained-model`) uses this
-- [Storyboard shot boundaries so each shot ends in the next one's start pose](pin-each-shot-to-end-in-the-next-shots-start-pose.md) (`method:pin-each-shot-to-end-in-the-next-shots-start-pose`) uses this
-- [Produce a multi-clip generated film with a locked cast and gated clips](produce-a-multi-clip-generated-film-with-locked-cast-and-gated-clips.md) (`method:produce-a-multi-clip-generated-film-with-locked-cast-and-gated-clips`) uses this
 - [Swap a prop across generated panels with two-reference edits](swap-a-prop-across-generated-panels-with-two-reference-edits.md) (`method:swap-a-prop-across-generated-panels-with-two-reference-edits`) uses this

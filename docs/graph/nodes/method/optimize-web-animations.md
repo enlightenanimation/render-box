@@ -6,6 +6,7 @@ Measure the page first, then gate every animation loop on visibility (Intersecti
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/optimize-web-animations/SKILL.md
 - Also called: animation performance, memory leak, pause offscreen, requestAnimationFrame
+- 'animation performance' also names, in rank order: `method:animate-only-composite-properties-within-frame-budget`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:optimize-web-animations provenance names 'mengto skills'

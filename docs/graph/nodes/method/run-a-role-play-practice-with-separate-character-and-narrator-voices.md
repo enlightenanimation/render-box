@@ -4,7 +4,7 @@ Method · `method:run-a-role-play-practice-with-separate-character-and-narrator-
 
 Use one prompt that stays in character in first person and a second neutral third-person narrator that moves the scene, then judge the learner on how they handled the interaction, not on knowledge.
 
-- Source: https://github.com/thu-maic/openmaic
+- Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
 - Also called: character prompt, narrator prompt, role play simulation
 
 ## When to use
@@ -41,7 +41,7 @@ thu-maic/openmaic lib/pbl/v2/prompts/simulator-system.md, simulator-narrator-sys
 
 ## Links
 
-- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`)
+- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`): method:run-a-role-play-practice-with-separate-character-and-narrator-voices provenance names 'thu maic openmaic'
 
 ## Linked from
 

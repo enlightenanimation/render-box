@@ -4,8 +4,5 @@ Paper · `paper:sgp-genbench`
 
 Studies LLMs writing SVG-like graphics programs and introduces SGP-GenBench to score program-to-image fidelity.
 
+- Source: https://arxiv.org/abs/2509.05208v1
 - Also called: SVG generation, code to image
-
-## Links
-
-- verifies [svg.render](../op/svg.render.md) (`op:svg.render`)

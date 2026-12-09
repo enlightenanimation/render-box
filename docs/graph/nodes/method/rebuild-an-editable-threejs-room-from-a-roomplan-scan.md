@@ -4,7 +4,9 @@ Method · `method:rebuild-an-editable-threejs-room-from-a-roomplan-scan`
 
 Use phone scan geometry as measurement evidence and posed photos as visual evidence: convert to a measured baseline, model editable geometry, then compare renders against scan and photos.
 
+- Source: https://github.com/wesbos/3d-model-anything/blob/31b2dc9da3fb541e501f2f0936e55b32afb70ee8/.agents/skills/scan-to-threejs/SKILL.md
 - Also called: RoomPlan reconstruction, scan to Three.js
+- 'scan to three js' also names, in rank order: `repo:wesbos/3d-model-anything`
 
 ## When to use
 
@@ -40,6 +42,6 @@ wesbos/3d-model-anything .agents/skills/scan-to-threejs/SKILL.md
 
 ## Links
 
-- part of [3D Model Anything](../repo/wesbos--3d-model-anything.md) (`repo:wesbos/3d-model-anything`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [3D Model Anything](../repo/wesbos--3d-model-anything.md) (`repo:wesbos/3d-model-anything`): method:rebuild-an-editable-threejs-room-from-a-roomplan-scan provenance names 'wesbos 3d model anything'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:rebuild-an-editable-threejs-room-from-a-roomplan-scan inputs names 'glb'
+- uses [three](../tool/three.md) (`tool:three`): method:rebuild-an-editable-threejs-room-from-a-roomplan-scan expected_artifact names 'three'

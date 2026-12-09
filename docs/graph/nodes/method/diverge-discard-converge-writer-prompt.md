@@ -4,7 +4,7 @@ Method · `method:diverge-discard-converge-writer-prompt`
 
 Write ten angles, drop the first three and any a helper predicts, keep three surprising-but-true, choose one; then turn, ending first, show-don't-tell, word budget, line rules, read-aloud cut of 30% and a cold-viewer check.
 
-- Source: https://github.com/sarpstar/cinecode (references/writer-prompt.md)
+- Source: https://github.com/sarpstar/cinecode/blob/610a8504f8348475ba788082deb576d3ea28348b/references/writer-prompt.md
 - Also called: logline divergence, narration word budget, writer prompt
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/sarpstar/cinecode (references/writer-prompt.md)
 
 ## Links
 
-- part of [cinecode](../repo/sarpstar--cinecode.md) (`repo:sarpstar/cinecode`)
+- part of [cinecode](../repo/sarpstar--cinecode.md) (`repo:sarpstar/cinecode`): method:diverge-discard-converge-writer-prompt provenance names 'sarpstar cinecode'

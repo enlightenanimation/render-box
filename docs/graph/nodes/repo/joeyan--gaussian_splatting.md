@@ -6,10 +6,10 @@ Readable from-scratch re-implementation of 3D Gaussian Splatting for learning.
 
 - Source: https://github.com/joeyan/gaussian_splatting
 - Pinned at: 5c3d5dbd1511770fc99c8657eaf813b79d605d89
-- Licence: unknown
+- Licence: MIT
 - Also called: 3DGS from scratch
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`): format:gaussian-ply locator names 'gaussian splatting'

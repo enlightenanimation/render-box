@@ -4,7 +4,9 @@ Method · `method:cut-clips-on-detected-beats-with-editor-beat-markers`
 
 Detect beats locally, cut a clip pool every N beats into an editor draft, and write the editor's native beat markers on the music track so a person can retune.
 
+- Source: https://github.com/yeje-cpu/easy-jianying/blob/181e664ed027b788ba25482518bbe9f3b5f22a92/skills/jyr-beats/SKILL.md
 - Also called: beat sync edit, 卡点, 踩点
+- 'beat sync edit' also names, in rank order: `method:remake-a-reference-edit-from-its-measured-blueprint`
 
 ## When to use
 
@@ -40,9 +42,8 @@ YeJe-cpu/easy-jianying skills/jyr-beats
 
 ## Links
 
-- part of [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`)
-- uses [JianYing draft](../format/jianying-draft.md) (`format:jianying-draft`)
-- uses [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`)
+- part of [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`): method:cut-clips-on-detected-beats-with-editor-beat-markers provenance names 'yeje cpu easy jianying'
+- uses [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`): method:cut-clips-on-detected-beats-with-editor-beat-markers provenance names 'jianying'
 
 ## Linked from
 

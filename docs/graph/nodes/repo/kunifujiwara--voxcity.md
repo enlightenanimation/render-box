@@ -11,7 +11,7 @@ Builds voxel city models from open geodata (buildings, land cover, trees, terrai
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

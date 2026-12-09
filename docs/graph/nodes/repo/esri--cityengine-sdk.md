@@ -8,7 +8,8 @@ C++ SDK for the CityEngine Procedural Runtime: apply CGA rules to parcels or ini
 - Pinned at: cd954da6b15ba72d9a37a9b2a27c138d0a562c89
 - Licence: proprietary
 - Also called: cga rules, procedural buildings
+- 'procedural buildings' also names, in rank order: `repo:esri/cityengine_for_unreal`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

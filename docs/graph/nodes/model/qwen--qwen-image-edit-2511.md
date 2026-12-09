@@ -10,7 +10,7 @@ Later Qwen image edit release; base of fal's multiple-angles camera LoRA.
 
 ## Links
 
-- supersedes [Qwen-Image-Edit-2509](qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

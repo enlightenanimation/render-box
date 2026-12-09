@@ -4,7 +4,7 @@ Method · `method:write-a-tagged-brief-for-a-code-rendered-motion-video`
 
 Structure a one-file HTML motion video request as tagged blocks: inputs to ask for, direction with explicit bans, a beat-grid structure, a numbered build recipe (time-pure seek function, closed-form springs, beat analysis, subframe render), gotchas, and a start step that shows the plan before code.
 
-- Source: https://github.com/guanmo-ai/awesome-ai-motion
+- Source: https://github.com/guanmo-ai/awesome-ai-motion/blob/8c6f51d9a4d3ee7be573cc2bcfc065bdd33ae7df/prompts/2103273003555402193.txt
 - Also called: inputs direction build gotchas, motion graphics prompt template, one html video prompt
 
 ## When to use
@@ -41,6 +41,5 @@ guanmo-ai/awesome-ai-motion prompts/2103273003555402193.txt, 2102554209166000267
 
 ## Links
 
-- alternative to [Author a motion graphic as scoped HTML plus a seeked GSAP timeline](author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline.md) (`method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`): prompt-level template with springs as sum of per-target step responses and a beat-grid plan check
-- part of [awesome-ai-motion](../repo/guanmo-ai--awesome-ai-motion.md) (`repo:guanmo-ai/awesome-ai-motion`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [awesome-ai-motion](../repo/guanmo-ai--awesome-ai-motion.md) (`repo:guanmo-ai/awesome-ai-motion`): method:write-a-tagged-brief-for-a-code-rendered-motion-video provenance names 'guanmo ai awesome ai motion'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in guanmo-ai/awesome-ai-motion at 8c6f51d9a4d3: prompts/2102554209166000267.txt names 'ffmpeg'

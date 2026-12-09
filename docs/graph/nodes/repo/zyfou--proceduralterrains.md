@@ -11,5 +11,5 @@ Three.js terrain generator for boards, streamed worlds and planets with biomes, 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:zyfou/proceduralterrains summary names 'three'

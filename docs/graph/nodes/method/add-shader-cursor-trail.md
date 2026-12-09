@@ -6,6 +6,7 @@ Place a full-bleed aria-hidden shader layer behind section content, with a capab
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/add-shader-cursor-trail/SKILL.md
 - Also called: cursor trail, webgpu effect
+- 'cursor trail' also names, in rank order: `method:emit-pointer-trail-particles-by-distance-not-time`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:add-shader-cursor-trail provenance names 'mengto skills'

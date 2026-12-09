@@ -9,4 +9,4 @@ Performance claims are valid only between measurements taken with the same proto
 
 ## Links
 
-- part of [sushi](../repo/beamivalice--sushi.md) (`repo:beamivalice/sushi`)
+- part of [sushi](../repo/beamivalice--sushi.md) (`repo:beamivalice/sushi`): verifier:compare-performance-only-across-same-methodology-cells locator names 'beamivalice sushi'

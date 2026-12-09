@@ -4,6 +4,8 @@ Method · `method:crop-a-vector-preview-to-its-live-effect-extent`
 
 An editable path, its stroke and the live effect that draws outside them can each have a different extent.
 
+- Source: docs/methods-color-image.md#crop-a-vector-preview-to-its-live-effect-extent
+
 ## Decide
 
 Use the visible effect envelope for the preview crop. Preserve the editable item's geometry and use its original hit area when the editor's selection contract follows the source path. Evaluate the output extent again when the effect is disabled.

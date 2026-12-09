@@ -4,7 +4,7 @@ Method · `method:reseed-a-quality-or-performance-baseline-only-after-backup-and
 
 When a reference video or benchmark baseline must change, back up the current reference, regenerate on the same hardware lane, have a person compare before and after, and only then overwrite, with the reason recorded.
 
-- Source: https://github.com/hao-ai-lab/FastVideo/blob/main/.agents/skills/reseed-ssim-references/SKILL.md
+- Source: https://github.com/hao-ai-lab/FastVideo/blob/4c41c999980f4597d768342d5be3dd7dcd5d25b9/.agents/skills/reseed-ssim-references/SKILL.md
 - Also called: performance baseline reseed, reseed reference videos, update golden baseline
 
 ## When to use
@@ -41,5 +41,5 @@ https://github.com/hao-ai-lab/FastVideo/blob/main/.agents/skills/reseed-ssim-ref
 
 ## Links
 
-- part of [FastVideo](../repo/hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`)
-- uses [SSIM regression against per-device reference videos](../verifier/ssim-regression-against-per-device-reference-videos.md) (`verifier:ssim-regression-against-per-device-reference-videos`)
+- part of [FastVideo](../repo/hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`): method:reseed-a-quality-or-performance-baseline-only-after-backup-and-review provenance names 'hao ai lab fastvideo'
+- uses [SSIM regression against per-device reference videos](../verifier/ssim-regression-against-per-device-reference-videos.md) (`verifier:ssim-regression-against-per-device-reference-videos`): read in hao-ai-lab/fastvideo at 585fd84bf20f: .agents/skills/reseed-performance-baseline/SKILL.md

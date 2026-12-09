@@ -41,6 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:html-demo provenance names 'mengto skills'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:html-demo inputs names 'ffmpeg'

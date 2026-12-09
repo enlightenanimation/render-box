@@ -8,10 +8,11 @@ Source repository · `repo:wquguru/shisei`
 - Pinned at: 6e22358bab73c51eeae0615030635ace199169f8
 - Licence: CC0-1.0
 - Also called: controlnet maps, pose references
+- 'pose references' also names, in rank order: `repo:atuizz/posewear`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0
 
 ## Linked from
 

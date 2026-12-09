@@ -4,6 +4,7 @@ Method · `method:launch-into-the-touched-scene-capture-and-read-the-screenshot`
 
 Before closing a visible change, launch the engine windowed at fixed size straight into the touched scene, render about 60 frames, capture one image, quit, compare with acceptance criteria and keep the screenshot.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/run-and-observe.md
 - Also called: parse check is not a run, run and observe, screenshot evidence
 
 ## When to use
@@ -41,5 +42,5 @@ donchitos/claude-code-game-studios .claude/docs/run-and-observe.md, .claude/engi
 ## Links
 
 - alternative to [Check build, runtime and visuals after every game edit](check-build-runtime-and-visuals-after-every-game-edit.md) (`method:check-build-runtime-and-visuals-after-every-game-edit`): per-story close gate across Godot/Unity/Unreal/web with launch-into-scene arguments rather than per-edit browser checks
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:launch-into-the-touched-scene-capture-and-read-the-screenshot provenance names 'donchitos claude code game studios'
+- uses [godot](../tool/godot.md) (`tool:godot`): read in donchitos/claude-code-game-studios at abc0de79d6ce: .claude/docs/run-and-observe.md names 'godot'

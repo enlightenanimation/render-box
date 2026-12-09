@@ -11,4 +11,4 @@ Go geometry toolkit with node editor: meshes from 2D shapes, transforms, GLTF/OB
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

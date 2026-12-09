@@ -4,9 +4,11 @@ Model · `model:nano-banana-2`
 
 Google closed image generation and editing model (Gemini image); used to make photoreal targets from blockout renders.
 
+- Source: https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/
 - Licence: proprietary
-- Also called: Gemini image, Nano Banana, gemini image, nano banana
+- Also called: Gemini image, gemini image
+- 'gemini image' also names, in rank order: `model:nano-banana`, `model:gemini-2-5-flash-image`
 
-## Linked from
+## Links
 
-- [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`) uses this
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

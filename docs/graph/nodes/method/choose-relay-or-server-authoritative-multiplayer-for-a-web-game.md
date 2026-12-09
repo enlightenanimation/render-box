@@ -4,7 +4,7 @@ Method · `method:choose-relay-or-server-authoritative-multiplayer-for-a-web-gam
 
 Use a relay with automatic smoothing and object ownership for cooperative or casual shared worlds; use a server-run room module where clients send only input and the server decides moves and hits with lag compensation when cheating matters.
 
-- Source: https://github.com/genex-games/genex-desktop/blob/main/src/plugins/genex/skills/genex-authoritative-multiplayer/SKILL.md
+- Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/src/plugins/genex/skills/genex-authoritative-multiplayer/SKILL.md
 - Also called: lag compensation, multiplayer architecture, server authoritative
 
 ## When to use
@@ -41,5 +41,5 @@ genex-games/genex-desktop src/plugins/genex/skills/genex-threejs-multiplayer, ge
 
 ## Links
 
-- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`): method:choose-relay-or-server-authoritative-multiplayer-for-a-web-game provenance names 'genex games genex desktop'
+- uses [three](../tool/three.md) (`tool:three`): read in genex-games/genex-desktop at 7e79389c9dd1: src/plugins/genex-recommendations/skills/multiplayer-patterns/SKILL.md names 'three'

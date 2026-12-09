@@ -4,8 +4,10 @@ Method · `method:render-several-candidates-and-keep-the-one-that-passes-a-check
 
 For a generated page or image, render a few variants and keep the one that scores best on a stated measurable check such as clean lettering.
 
+- Source: https://github.com/7err4/fumika/blob/6e2af6398d110a951ea8a10557ef08809fe77597/src-tauri/resources/plugins/moss-doujin/nodes/ComfyUI-MOSS-Doujin/easy.py
 - Status: proposed
 - Also called: best of N, candidate selection
+- 'best of n' also names, in rank order: `paper:arxiv:2408.03314`
 
 ## When to use
 
@@ -38,11 +40,3 @@ All candidates fail the same check: fix the input, not the sampling.
 ## Provenance
 
 repo:7err4/fumika (renders three, keeps cleanest); post:2119301388857745593
-
-## Links
-
-- uses [measure.text_match](../op/measure.text_match.md) (`op:measure.text_match`)
-
-## Linked from
-
-- [Recursively aggregate sampled solutions](recursively-aggregate-sampled-solutions.md) (`method:recursively-aggregate-sampled-solutions`) alternative to this

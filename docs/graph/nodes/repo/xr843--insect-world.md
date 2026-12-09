@@ -11,4 +11,4 @@ Browser field guide generating 63 insect species' bodies procedurally, no model 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

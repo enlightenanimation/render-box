@@ -42,4 +42,4 @@ boxwrench/qwen4-35b-a3b-wrench@62dcedf019 ember/prompt-render-queue.md; boxwrenc
 ## Links
 
 - alternative to [Write a self-contained agent work order that re-measures first](self-contained-agent-work-order-with-step-zero-remeasure.md) (`method:self-contained-agent-work-order-with-step-zero-remeasure`): adds a reusable safety header for a model that shares a machine with running servers and cannot run the tools it scripts
-- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`)
+- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`): method:write-a-sandboxed-work-order-for-a-local-coding-model provenance names 'boxwrench qwen4 35b a3b wrench'

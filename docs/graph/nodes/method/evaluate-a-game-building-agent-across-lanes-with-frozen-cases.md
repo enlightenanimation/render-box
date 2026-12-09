@@ -4,8 +4,9 @@ Method · `method:evaluate-a-game-building-agent-across-lanes-with-frozen-cases`
 
 Offline eval: each frozen public case (versioned by hash) runs on lanes (agent with and without the product plugin, raw CLIs), a prober plays the result and captures frames, graders score pairwise and by checklist.
 
-- Source: https://github.com/genex-games/genex-desktop/tree/main/evals
+- Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/evals/cases.md
 - Also called: agent eval lanes, game agent benchmark, holdout cases
+- 'game agent benchmark' also names, in rank order: `paper:arxiv:2506.03610`
 
 ## When to use
 
@@ -41,7 +42,7 @@ genex-games/genex-desktop evals/README.md, scripts/evals/*
 
 ## Links
 
-- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`)
+- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`): method:evaluate-a-game-building-agent-across-lanes-with-frozen-cases provenance names 'genex games genex desktop'
 
 ## Linked from
 

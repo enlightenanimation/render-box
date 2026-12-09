@@ -11,7 +11,7 @@ Use cases, patterns, prompts and starter code for TypeSafe Jev, a fast System On
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

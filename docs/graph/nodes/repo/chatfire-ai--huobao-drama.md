@@ -8,11 +8,12 @@ Beginner-friendly AI short-drama maker: one prompt drives script writing, direct
 - Pinned at: c624e5b91ea1645ad6fd8737e7167dec4c99d60e
 - Licence: unknown
 - Also called: ai short drama, huobao drama
+- 'ai short drama' also names, in rank order: `repo:forget-c/jellyfish`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): repo:chatfire-ai/huobao-drama summary names 'ffmpeg'
 
 ## Linked from
 

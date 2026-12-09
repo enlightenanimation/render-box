@@ -4,6 +4,7 @@ Method · `method:find-a-running-desktop-app-per-tool-call-via-a-published-conne
 
 An MCP server for a desktop editor rereads a connection file (port, pid, token path) on every tool call, so the app can start, quit or move ports while the client stays connected; headless mode runs the engine in-process.
 
+- Source: https://github.com/storytold/filmcraft/blob/1ccb462c1277cb9cfbdc9bdfbdcc0df322258dcb/docs/agents.md
 - Also called: MCP to desktop app, agent link, headless engine session
 
 ## When to use
@@ -40,4 +41,4 @@ storytold/filmcraft @1ccb462c docs/agents.md
 
 ## Links
 
-- part of [FilmCraft](../repo/storytold--filmcraft.md) (`repo:storytold/filmcraft`)
+- part of [FilmCraft](../repo/storytold--filmcraft.md) (`repo:storytold/filmcraft`): method:find-a-running-desktop-app-per-tool-call-via-a-published-connection-file provenance names 'storytold filmcraft'

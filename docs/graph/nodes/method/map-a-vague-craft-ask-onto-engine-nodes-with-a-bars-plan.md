@@ -4,7 +4,7 @@ Method · `method:map-a-vague-craft-ask-onto-engine-nodes-with-a-bars-plan`
 
 Translate a loose film, music or visual-style request into concrete engine nodes using craft tables, and plan a music-driven film as a table of sections, bars, picture idea, motion and driver before building.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/ARCHITECTURE.md
 - Also called: film craft, music video plan, sound craft, visual craft
 
 ## When to use
@@ -41,4 +41,4 @@ n1m21n/infinite docs/ai-skills/film-craft, sound-craft, visual-craft SKILL.md
 
 ## Links
 
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:map-a-vague-craft-ask-onto-engine-nodes-with-a-bars-plan provenance names 'n1m21n infinite'

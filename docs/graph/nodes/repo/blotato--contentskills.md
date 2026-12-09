@@ -11,7 +11,7 @@ Open agent skill set for video with 100+ visual themes and effects (text behind 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

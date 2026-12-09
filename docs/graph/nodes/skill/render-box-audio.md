@@ -6,9 +6,22 @@ Compose, render, measure and gate film sound on Render Box without hearing it (c
 
 - Source: skills/render-box-audio/SKILL.md
 
-## Linked from
+## Links
 
-- [Score a demo edit with offline SFX that keep one signature per device](../method/score-a-picture-edit-with-device-consistent-sfx.md) (`method:score-a-picture-edit-with-device-consistent-sfx`) alternative to this
-- [Search licensed sound libraries with provenance while editing](../method/search-licensed-sound-libraries-with-provenance-while-editing.md) (`method:search-licensed-sound-libraries-with-provenance-while-editing`) uses this
-- [Mureka V7](../model/mureka-v7.md) (`model:mureka-v7`) alternative to this
-- [earshot](../repo/leonxlnx--earshot.md) (`repo:leonxlnx/earshot`) alternative to this
+- uses [audio.process](../op/audio.process.md) (`op:audio.process`): skills/render-box-audio/SKILL.md:15 names audio.process
+- uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`): skills/render-box-audio/SKILL.md:77 names audio.transcribe
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-audio/SKILL.md:70 names ffmpeg.run
+- uses [media.evidence](../op/media.evidence.md) (`op:media.evidence`): skills/render-box-audio/SKILL.md:28 names media.evidence
+- uses [media.probe](../op/media.probe.md) (`op:media.probe`): skills/render-box-audio/SKILL.md:59 names media.probe
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-audio/SKILL.md:14 names sandbox.run
+- uses [beat-this](../tool/beat-this.md) (`tool:beat-this`): skills/render-box-audio/SKILL.md:3 names beat_this
+- uses [beat_this-final0](../tool/beat-this-final0.md) (`tool:beat-this-final0`): skills/render-box-audio/SKILL.md:3 names beat_this
+- uses [beat_this-small0](../tool/beat-this-small0.md) (`tool:beat-this-small0`): skills/render-box-audio/SKILL.md:3 names beat_this
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-box-audio/SKILL.md:3 names ffmpeg
+- uses [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`): skills/render-box-audio/SKILL.md:3 names FluidSynth
+- uses [librosa](../tool/librosa.md) (`tool:librosa`): skills/render-box-audio/SKILL.md:3 names librosa
+- uses [mido](../tool/mido.md) (`tool:mido`): skills/render-box-audio/SKILL.md:3 names mido
+- uses [musescore-general-soundfont](../tool/musescore-general-soundfont.md) (`tool:musescore-general-soundfont`): skills/render-box-audio/SKILL.md:3 names MuseScore General
+- uses [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`): skills/render-box-audio/SKILL.md:33 names OTIO
+- uses [pyloudnorm](../tool/pyloudnorm.md) (`tool:pyloudnorm`): skills/render-box-audio/SKILL.md:27 names pyloudnorm
+- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-box-audio/SKILL.md:53 names tone

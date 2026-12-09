@@ -4,6 +4,7 @@ Format · `format:pddl`
 
 Planning domain definition language for symbolic world models.
 
+- Source: https://en.wikipedia.org/wiki/Planning_Domain_Definition_Language
 - Also called: planning language
 
 ## Linked from

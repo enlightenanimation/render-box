@@ -4,7 +4,7 @@ Method · `method:repair-a-generated-model-only-for-listed-review-defects`
 
 After independent review lists defects in a generated build, a local repair turn fixes each with the smallest edits and preserves unmentioned parts; truncated builds continue by re-probing current state, not memory.
 
-- Source: https://github.com/physicalvision/artisan/tree/92b00324a8e1362d09d0ffeb90be26ea30479696/pipeline/agents/prompts
+- Source: https://github.com/physicalvision/artisan/blob/92b00324a8e1362d09d0ffeb90be26ea30479696/pipeline/agents/prompts/coding/repair.user.md
 - Also called: continuation prompt, design coding review agents, local repair, review issues
 
 ## When to use
@@ -41,5 +41,4 @@ physicalvision/artisan pipeline/agents/prompts/{coding,review,design}
 
 ## Links
 
-- part of [Artisan](../repo/physicalvision--artisan.md) (`repo:physicalvision/artisan`)
-- uses [Build articulated assets with a physics-checked review agent](build-articulated-assets-with-a-physics-checked-review-agent.md) (`method:build-articulated-assets-with-a-physics-checked-review-agent`)
+- part of [Artisan](../repo/physicalvision--artisan.md) (`repo:physicalvision/artisan`): method:repair-a-generated-model-only-for-listed-review-defects provenance names 'physicalvision artisan'

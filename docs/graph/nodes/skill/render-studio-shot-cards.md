@@ -6,7 +6,12 @@ Write and lint the studio film's shot cards (shots/<id>.json with size, lens, mo
 
 - Source: skills/render-studio-shot-cards/SKILL.md
 
+## Links
+
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-studio-shot-cards/SKILL.md:93 names blender.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-shot-cards/SKILL.md:77 names sandbox.run
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-studio-shot-cards/SKILL.md:106 names HyperFrames
+
 ## Linked from
 
-- [Specify a camera move by start, path, stop and invariants](../method/specify-a-camera-move-by-start-path-stop-and-invariants.md) (`method:specify-a-camera-move-by-start-path-stop-and-invariants`) uses this
 - [OmniAiLab AI Director skill](../repo/tomatoparkdao--omniailab-ai-director.md) (`repo:tomatoparkdao/omniailab-ai-director`) alternative to this

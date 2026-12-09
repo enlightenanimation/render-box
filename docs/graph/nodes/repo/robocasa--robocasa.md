@@ -10,4 +10,4 @@ Procedurally generated household simulation for training robot arms, dogs and hu
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

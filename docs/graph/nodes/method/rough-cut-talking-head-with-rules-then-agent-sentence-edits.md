@@ -4,6 +4,7 @@ Method · `method:rough-cut-talking-head-with-rules-then-agent-sentence-edits`
 
 Cut pauses, fillers, repeats and false starts by rule from word timings, then let an agent read numbered sentences and drop the semantic repeats rules miss.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/cut-mistakes/SKILL.md
 - Also called: filler removal, talking head rough cut, 口播粗剪
 
 ## When to use
@@ -40,10 +41,4 @@ YeJe-cpu/easy-jianying skills/jyr-roughcut
 
 ## Links
 
-- implements [Hand off a code-made cut as an editable editor draft](hand-off-a-code-made-cut-as-an-editable-nle-draft.md) (`method:hand-off-a-code-made-cut-as-an-editable-nle-draft`)
-- part of [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`)
-- uses [faster-whisper](../tool/faster-whisper.md) (`tool:faster-whisper`)
-
-## Linked from
-
-- [Plan a short-form edit as one canonical plan checked against EDL and transcript](plan-a-short-form-edit-as-one-canonical-plan-checked-against-edl-and-transcript.md) (`method:plan-a-short-form-edit-as-one-canonical-plan-checked-against-edl-and-transcript`) uses this
+- part of [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`): method:rough-cut-talking-head-with-rules-then-agent-sentence-edits provenance names 'yeje cpu easy jianying'

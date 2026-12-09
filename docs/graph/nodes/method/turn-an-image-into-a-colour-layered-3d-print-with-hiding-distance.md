@@ -6,6 +6,7 @@ Reduce an image to a small palette, order colours as stacked physical layers, se
 
 - Source: https://github.com/vycdev/Kromacut/blob/19c70aab537bd2eb695d8afef3875a26084a1eed/AGENTS.md
 - Also called: filament layers, hueforge style print, kromacut, lithophane
+- 'kromacut' also names, in rank order: `repo:vycdev/kromacut`
 
 ## When to use
 
@@ -41,9 +42,9 @@ https://github.com/vycdev/Kromacut/blob/19c70aab537bd2eb695d8afef3875a26084a1eed
 
 ## Links
 
-- part of [Kromacut](../repo/vycdev--kromacut.md) (`repo:vycdev/kromacut`)
-- uses [3MF](../format/3mf.md) (`format:3mf`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- part of [Kromacut](../repo/vycdev--kromacut.md) (`repo:vycdev/kromacut`): method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance provenance names 'vycdev kromacut'
+- uses [3MF](../format/3mf.md) (`format:3mf`): method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance summary names '3mf'
+- uses [STL](../format/stl.md) (`format:stl`): method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-distance summary names 'stl'
 
 ## Linked from
 

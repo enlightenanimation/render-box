@@ -41,5 +41,4 @@ https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e558356
 
 ## Links
 
-- alternative to [Turn session corrections into written taste rules](turn-session-corrections-into-written-taste-rules.md) (`method:turn-session-corrections-into-written-taste-rules`): filters agent-written prompts out before rules are drawn
-- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`)
+- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`): method:separate-human-typed-prompts-from-agent-written-prompts-by-transcript-labels provenance names 'thedotmack claude mem'

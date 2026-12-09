@@ -41,8 +41,8 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- uses [Hash-chained agent action ledger verification](../verifier/hash-chained-agent-action-ledger.md) (`verifier:hash-chained-agent-action-ledger`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:preflight-agent-tool-calls-through-a-layered-guard-chain-with-blind-spots provenance names 'nirholas three ws'
+- uses [Hash-chained agent action ledger verification](../verifier/hash-chained-agent-action-ledger.md) (`verifier:hash-chained-agent-action-ledger`): method:preflight-agent-tool-calls-through-a-layered-guard-chain-with-blind-spots trigger names 'audit trail'
 
 ## Linked from
 

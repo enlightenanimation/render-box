@@ -11,5 +11,5 @@ Godot heightmap terrain with texture painting, holes and grass.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:zylann/godot_heightmap_plugin summary names 'godot'

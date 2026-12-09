@@ -4,7 +4,7 @@ Method · `method:split-image-to-video-prompt-enhancement-into-appearance-and-mo
 
 Enhance an image-to-video prompt with two separate model calls, one describing only what the first frame shows and one describing only how subjects change from it, then join them.
 
-- Source: repo:sandai-org/magi-1 assets/prompt_enhancement_dify_dsl.yml
+- Source: https://github.com/sandai-org/magi-1/blob/0fcefdef8ce2df37a3b8890979433c06eb003328/assets/prompt_enhancement_dify_dsl.yml
 - Also called: first frame description, i2v prompt enhancer
 
 ## When to use
@@ -41,4 +41,4 @@ repo:sandai-org/magi-1 assets/prompt_enhancement_dify_dsl.yml
 
 ## Links
 
-- part of [MAGI-1](../repo/sandai-org--magi-1.md) (`repo:sandai-org/magi-1`)
+- part of [MAGI-1](../repo/sandai-org--magi-1.md) (`repo:sandai-org/magi-1`): method:split-image-to-video-prompt-enhancement-into-appearance-and-motion provenance names 'sandai org magi 1'

@@ -9,4 +9,4 @@ Crop the nose-to-chin box at six moments of each candidate render and of real fo
 
 ## Links
 
-- verifies [Make a lip-synced AI avatar of yourself](../method/create-ai-avatar.md) (`method:create-ai-avatar`)
+- verifies [Make a lip-synced AI avatar of yourself](../method/create-ai-avatar.md) (`method:create-ai-avatar`): verifier:stacked-mouth-crop-comparison locator names 'create ai avatar'

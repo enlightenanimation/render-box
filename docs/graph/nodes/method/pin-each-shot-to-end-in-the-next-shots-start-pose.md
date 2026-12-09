@@ -41,5 +41,4 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- uses [Chain image references to keep generated characters and props on model](chain-image-references-for-consistent-generated-characters-and-props.md) (`method:chain-image-references-for-consistent-generated-characters-and-props`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:pin-each-shot-to-end-in-the-next-shots-start-pose provenance names 'scenario labs skills'

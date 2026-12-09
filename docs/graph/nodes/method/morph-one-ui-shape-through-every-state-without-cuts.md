@@ -4,6 +4,7 @@ Method · `method:morph-one-ui-shape-through-every-state-without-cuts`
 
 Product motion where a single element changes size, radius and colour to become each UI state in turn, triggered by cursor clicks, with no cuts or crossfades.
 
+- Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xnicc0-516612.md
 - Also called: continuous take product motion, one shape never cut, ui morph showreel
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (8-12 UI states te
 
 ## Links
 
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:morph-one-ui-shape-through-every-state-without-cuts provenance names 'yihui dev awesome opus5 5 videos'

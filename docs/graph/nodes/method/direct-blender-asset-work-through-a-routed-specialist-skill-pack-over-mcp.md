@@ -6,6 +6,7 @@ A director skill parses the request (purpose, platform, style, animation, export
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/blender-director/SKILL.md
 - Also called: blender director, blender mcp skills, skill routing blender, technical art director agent
+- 'blender mcp skills' also names, in rank order: `repo:roble3/cc-blender-skill`
 
 ## When to use
 
@@ -41,10 +42,9 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- alternative to [Direct a Three.js game build through routed specialist skills](direct-a-threejs-game-build-through-routed-specialist-skills.md) (`method:direct-a-threejs-game-build-through-routed-specialist-skills`): same director-plus-specialists routing applied to Blender assets instead of a Three.js game
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [blender-mcp](../repo/ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp provenance names 'arjun988 blender skills'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp inputs names 'blender'
+- uses [blender-mcp](../repo/ahujasid--mcp-for-blender.md) (`repo:ahujasid/mcp-for-blender`): method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp summary names 'blender mcp'
 
 ## Linked from
 

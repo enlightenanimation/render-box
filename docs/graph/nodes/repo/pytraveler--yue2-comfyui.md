@@ -11,6 +11,5 @@ ComfyUI nodes running YuE2-3B locally: style line plus lyrics to 48 kHz stereo s
 
 ## Links
 
-- alternative to [music.render](../op/music.render.md) (`op:music.render`): lyrics-sung song versus MIDI-rendered score
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [YuE2-3B](../model/yue2-3b.md) (`model:yue2-3b`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [YuE2-3B](../model/yue2-3b.md) (`model:yue2-3b`): repo:pytraveler/yue2-comfyui summary names 'yue2 3b'

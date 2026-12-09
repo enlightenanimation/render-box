@@ -4,8 +4,9 @@ Method · `method:swap-a-video-character-with-h3-reference-video-and-tracked-rol
 
 Replace a person or object in a video while keeping camera, cuts, motion and sound: track people with SAM 3, mask roles, describe shots with a VLM, and regenerate masked segments with MiniMax H3 reference-to-video in chained segments.
 
-- Source: https://github.com/D3voz/openjutsu
+- Source: https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/README.md
 - Also called: character swap video, genjutsu, motion transfer, object swap
+- 'genjutsu' also names, in rank order: `method:genjutsu-scene`
 
 ## When to use
 
@@ -41,7 +42,6 @@ D3voz/openjutsu workflows/*.api.json, README.md
 
 ## Links
 
-- part of [Openjutsu](../repo/d3voz--openjutsu.md) (`repo:d3voz/openjutsu`)
-- requires [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Openjutsu](../repo/d3voz--openjutsu.md) (`repo:d3voz/openjutsu`): method:swap-a-video-character-with-h3-reference-video-and-tracked-role-masks provenance names 'd3voz openjutsu'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): method:swap-a-video-character-with-h3-reference-video-and-tracked-role-masks summary names 'minimax h3'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): read in d3voz/openjutsu at 7fe118bb5a61: workflows/advanced.api.json names 'comfy'

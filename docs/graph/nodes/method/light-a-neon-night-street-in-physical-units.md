@@ -4,6 +4,7 @@ Method · `method:light-a-neon-night-street-in-physical-units`
 
 Recipe in physical units for a rainy neon street: manual exposure EV100 5.5-7, sign emissives 300-700 nits, a warm point light per shopfront, dim sky gradient, height fog with volumetric halos, wet ground.
 
+- Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/lighting-atmosphere.md
 - Also called: neon street lighting, night exposure EV100, nits emissive
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/meshy-dev/threert .claude/skills/threert-scene-authoring/references/l
 
 ## Links
 
-- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`)
+- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`): method:light-a-neon-night-street-in-physical-units provenance names 'meshy dev threert'

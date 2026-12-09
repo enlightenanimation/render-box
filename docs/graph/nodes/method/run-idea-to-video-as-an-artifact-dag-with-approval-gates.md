@@ -4,7 +4,7 @@ Method · `method:run-idea-to-video-as-an-artifact-dag-with-approval-gates`
 
 Drive idea, script or novel to video through a fixed DAG (brief, characters, script, storyboard, shots, camera tree, frame prompts, keyframes, clips, final) stored under one session folder, with separate approvals for plan and paid render.
 
-- Source: https://github.com/HKUDS/ViMax
+- Source: https://github.com/HKUDS/ViMax/blob/6427c3b916fb27acdf923e65199b40914853bc15/prompts/workflow.md
 - Also called: idea2video, multi-agent video pipeline, script2video
 
 ## When to use
@@ -41,4 +41,4 @@ HKUDS/ViMax prompts/workflow.md, prompts/agent.md, integrations/vimax/skills/cre
 
 ## Links
 
-- part of [ViMax](../repo/hkuds--vimax.md) (`repo:hkuds/vimax`)
+- part of [ViMax](../repo/hkuds--vimax.md) (`repo:hkuds/vimax`): method:run-idea-to-video-as-an-artifact-dag-with-approval-gates provenance names 'hkuds vimax'

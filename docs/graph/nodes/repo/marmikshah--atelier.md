@@ -11,7 +11,7 @@ Offline pixel-art editor for CLIs and agents: layered sprites and animations via
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

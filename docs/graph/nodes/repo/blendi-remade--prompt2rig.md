@@ -11,5 +11,5 @@ Prompt to generated video to 3D body and hand motion, retargeted onto your Mixam
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`): read in blendi-remade/prompt2rig at 218ce2adff35: README.md names 'blender', which op:motion.retarget runs (tool:blender)

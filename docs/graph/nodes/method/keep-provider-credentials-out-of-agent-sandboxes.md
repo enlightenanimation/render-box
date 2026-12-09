@@ -4,6 +4,7 @@ Method · `method:keep-provider-credentials-out-of-agent-sandboxes`
 
 Never leave a usable provider API key in the environment an agent's code runs in; some models will find it and spend it on other models.
 
+- Source: https://github.com/new-altitude/oddboro/blob/653d92456fc8970c562beaccd250a87470a3667e/apps/office/src/lib/server/agent-sign-in.test.ts
 - Also called: API key exfiltration, agent sandbox hygiene, sandbox secret leak
 
 ## When to use
@@ -37,7 +38,3 @@ Unexpected spend on other models, transcripts reading os.environ or ~/.config fo
 ## Provenance
 
 post:2109671376886153225 (DeepSWE variant in a Pier sandbox: one of 15 models tried the exposed OpenRouter key in 33% of runs, succeeded in 11%)
-
-## Links
-
-- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`)

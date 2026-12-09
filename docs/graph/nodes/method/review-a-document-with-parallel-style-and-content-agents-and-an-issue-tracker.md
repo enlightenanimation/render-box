@@ -4,7 +4,7 @@ Method · `method:review-a-document-with-parallel-style-and-content-agents-and-a
 
 Run a style reviewer and a content reviewer in parallel, merge findings into a state file of issues with statuses, fix, and re-evaluate until issues are verified fixed.
 
-- Source: repo:tldraw/tldraw
+- Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/pnpm-lock.yaml
 - Also called: doc review loop, parallel reviewers
 
 ## When to use
@@ -41,4 +41,4 @@ repo:tldraw/tldraw skills/review-docs/SKILL.md
 
 ## Links
 
-- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`)
+- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`): method:review-a-document-with-parallel-style-and-content-agents-and-an-issue-tracker provenance names 'tldraw tldraw'

@@ -4,7 +4,7 @@ Method · `method:geometric-anchor-match-cut-promo`
 
 Music first, then shots that all share one anchor (a horizon arc tangent or a circle centre at frame centre), cut on single frames with momentum relays, escalating type and a seamless loop, gated by scripted QA.
 
-- Source: https://github.com/win-hao/music-mv (claude-promo/SKILL.md)
+- Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/claude-promo/SKILL.md
 - Also called: claude style promo, concentric circle match cut, horizon arc edit, match cut promo
 
 ## When to use
@@ -41,8 +41,7 @@ https://github.com/win-hao/music-mv (claude-promo/SKILL.md)
 
 ## Links
 
-- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`): method:geometric-anchor-match-cut-promo provenance names 'win hao music mv'
 
 ## Linked from
 

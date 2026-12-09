@@ -4,6 +4,8 @@ Method · `method:bind-a-rigid-body-checkpoint-to-its-replay-inputs`
 
 A solver snapshot can preserve the moving state while the authored bodies, collision settings and replay clock live elsewhere.
 
+- Source: docs/methods-simulation-physics.md#bind-a-rigid-body-checkpoint-to-its-replay-inputs
+
 ## Decide
 
 Save the solver checkpoint with the checked simulation inputs, checkpoint tick, fixed step and executor version. Keep notes and appearance outside the measured inputs where they have no effect on simulation. Retain the compatible source that constructs the bodies in the original order.
@@ -22,5 +24,4 @@ Save a falling ball before it reaches a plate. Reopen the checkpoint after chang
 
 ## Linked from
 
-- [Exact deterministic physics checkpoint reference](../verifier/exact-deterministic-physics-checkpoint-reference.md) (`verifier:exact-deterministic-physics-checkpoint-reference`) alternative to this
 - [Sensor stream bit-replay audit](../verifier/sensor-stream-bit-replay-audit.md) (`verifier:sensor-stream-bit-replay-audit`) verifies this

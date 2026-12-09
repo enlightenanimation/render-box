@@ -11,4 +11,4 @@ Curated gpt-image-2 prompt gallery and template library with style and scene tag
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

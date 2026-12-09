@@ -12,7 +12,7 @@ Agent rebuilds a reference social video with your brand kit: scenes, type, trans
 ## Links
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): same HTML-as-video idea with reference breakdown and timeline UI
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

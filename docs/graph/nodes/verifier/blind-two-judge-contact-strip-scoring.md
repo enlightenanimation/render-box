@@ -9,6 +9,5 @@ Two independent judges score fixed-step contact strips on a five-part 0-2 rubric
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [PNG](../format/png.md) (`format:png`)
-- verifies [Score and polish combat skills with blind two-judge rounds](../method/game-dev-combat-skill-polish.md) (`method:game-dev-combat-skill-polish`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:blind-two-judge-contact-strip-scoring locator names 'mengto skills'
+- verifies [Score and polish combat skills with blind two-judge rounds](../method/game-dev-combat-skill-polish.md) (`method:game-dev-combat-skill-polish`): verifier:blind-two-judge-contact-strip-scoring locator names 'game dev combat skill polish'

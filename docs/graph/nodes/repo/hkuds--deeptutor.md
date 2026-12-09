@@ -8,10 +8,11 @@ Open AI tutor over your own documents producing lessons, quizzes and narrated vi
 - Pinned at: 2f3eada2f7e756d8ff1efa0045722357b6ecd3a6
 - Licence: Apache-2.0
 - Also called: DeepTutor, ai tutor
+- 'ai tutor' also names, in rank order: `method:run-a-project-lesson-as-gated-tutor-steps-with-recorded-evidence`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

@@ -8,10 +8,11 @@ MIT 2D architectural floor-plan editor (formerly OpenCAD) whose drawings are pla
 - Pinned at: 62e18ad8b7b5ce7480b623ca8985686bd66b1266
 - Licence: MIT
 - Also called: floor plan editor, opencad, opencalque
+- 'opencad' also names, in rank order: `format:opencalque`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

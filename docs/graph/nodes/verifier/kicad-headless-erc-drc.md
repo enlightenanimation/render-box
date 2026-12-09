@@ -10,9 +10,10 @@ Run KiCad's own electrical and design rule checks headless after every schematic
 
 ## Links
 
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
-- requires [KiCad](../tool/kicad.md) (`tool:kicad`)
-- verifies [KiCad PCB file](../format/kicad-pcb.md) (`format:kicad-pcb`)
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): verifier:kicad-headless-erc-drc locator names 'earthtojake text to cad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- requires [KiCad](../tool/kicad.md) (`tool:kicad`): verifier:kicad-headless-erc-drc summary names 'kicad'
+- verifies [KiCad PCB file](../format/kicad-pcb.md) (`format:kicad-pcb`): read in drandyhaas/kicadroutingtools at 6708668ccdae: .claude/skills/review-routed-board/SKILL.md names 'kicad pcb'
 
 ## Linked from
 

@@ -11,4 +11,4 @@ Source repository · `repo:bas3line/ascii`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

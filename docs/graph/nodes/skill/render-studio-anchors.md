@@ -6,10 +6,9 @@ Make each generated shot's first and last frames (and at most one timestamped mi
 
 - Source: skills/render-studio-anchors/SKILL.md
 
-## Linked from
+## Links
 
-- [Write a clay-bound V2V prompt per video model](../method/clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) alternative to this
-- [Composite a moving vehicle interior from chroma-key window plates](../method/composite-a-moving-vehicle-interior-from-chroma-key-window-plates.md) (`method:composite-a-moving-vehicle-interior-from-chroma-key-window-plates`) uses this
-- [Midjourney Video](../model/midjourney-video.md) (`model:midjourney-video`) alternative to this
-- [Clay-model look-lock workflow](../project/clay-makeup-color-card-workflow.md) (`project:clay-makeup-color-card-workflow`) alternative to this
-- [Ideogram Character API](../project/ideogram-character-api.md) (`project:ideogram-character-api`) alternative to this
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-anchors/SKILL.md:22 names sandbox.run
+- uses [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`): skills/render-studio-anchors/SKILL.md:78 names OpenCV
+- uses [sface-2021dec](../tool/sface-2021dec.md) (`tool:sface-2021dec`): skills/render-studio-anchors/SKILL.md:77 names SFace
+- uses [yunet-2023mar](../tool/yunet-2023mar.md) (`tool:yunet-2023mar`): skills/render-studio-anchors/SKILL.md:77 names YuNet

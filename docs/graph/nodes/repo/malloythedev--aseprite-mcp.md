@@ -11,7 +11,7 @@ MCP server with 165 tools letting agents draw sprites in a live Aseprite documen
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

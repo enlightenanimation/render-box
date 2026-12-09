@@ -4,6 +4,7 @@ Method · `method:attack-a-proposal-with-independent-seats-then-distill`
 
 Seat 3-5 perspectives defined by the angle they attack from (skeptic, validator, researcher, architect, creative), collect findings before any seat reads another, then cross-attack, then defend/refine/concede, and hand a distilled bundle to a separate planner.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-adversarial-consensus/references/consensus-protocol.md
 - Also called: adversarial consensus, multi-perspective review, red team planning
 
 ## When to use
@@ -41,4 +42,4 @@ rlaope/oh-my-hermes .claude/agent-skills/omh-adversarial-consensus/references/co
 ## Links
 
 - alternative to [Draft with full context, then review with fresh subagents](draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`): several independent attack angles and a fixed round order instead of one fresh reviewer
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:attack-a-proposal-with-independent-seats-then-distill provenance names 'rlaope oh my hermes'

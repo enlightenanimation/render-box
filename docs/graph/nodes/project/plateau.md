@@ -9,7 +9,7 @@ Japanese government open 3D city models (CityGML, buildings with heights and tex
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [blender](../tool/blender.md) (`tool:blender`): project:plateau summary names 'blender'
 
 ## Linked from
 

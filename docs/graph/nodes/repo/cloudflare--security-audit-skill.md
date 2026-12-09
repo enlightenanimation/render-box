@@ -7,10 +7,11 @@ Agent skill where several independent coding agents hunt vulnerabilities, cross-
 - Source: https://github.com/cloudflare/security-audit-skill
 - Pinned at: c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
 - Licence: MIT
+- 'security audit skill' also names, in rank order: `method:audit-security-findings-against-a-concrete-trust-boundary`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

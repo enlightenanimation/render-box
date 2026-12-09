@@ -11,5 +11,4 @@ Curated list of games built with AI coding tools.
 
 ## Links
 
-- cites [One-prompt playable game check](../verifier/one-shot-game-prompt.md) (`verifier:one-shot-game-prompt`)
-- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`)
+- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0

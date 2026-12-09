@@ -9,7 +9,7 @@ Catchlight's single load format for a rigged 2.5D mesh-deformation character: pa
 
 ## Links
 
-- part of [Catchlight](../repo/hyperlogue--catchlight.md) (`repo:hyperlogue/catchlight`)
+- part of [Catchlight](../repo/hyperlogue--catchlight.md) (`repo:hyperlogue/catchlight`): format:clm summary names 'catchlight'
 
 ## Linked from
 

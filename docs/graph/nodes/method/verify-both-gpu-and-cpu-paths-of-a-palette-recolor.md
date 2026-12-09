@@ -4,6 +4,7 @@ Method · `method:verify-both-gpu-and-cpu-paths-of-a-palette-recolor`
 
 When sprite recolouring has a WebGL path and a CPU fallback, check output from both because only one runs on a given machine and they can disagree.
 
+- Source: https://github.com/liberatedpixelcup/universal-lpc-spritesheet-character-generator/blob/5062450da9533a28e24c80fb5da959af3c225b82/.agents/skills/canvas-render/SKILL.md
 - Also called: WebGL vs CPU recolor, palette swap parity
 
 ## When to use
@@ -40,4 +41,4 @@ liberatedpixelcup/universal-lpc-spritesheet-character-generator .agents/skills/c
 
 ## Links
 
-- part of [Universal LPC Spritesheet Character Generator](../repo/liberatedpixelcup--universal-lpc-spritesheet-character-generator.md) (`repo:liberatedpixelcup/universal-lpc-spritesheet-character-generator`)
+- part of [Universal LPC Spritesheet Character Generator](../repo/liberatedpixelcup--universal-lpc-spritesheet-character-generator.md) (`repo:liberatedpixelcup/universal-lpc-spritesheet-character-generator`): method:verify-both-gpu-and-cpu-paths-of-a-palette-recolor provenance names 'liberatedpixelcup universal lpc spritesheet character generator'

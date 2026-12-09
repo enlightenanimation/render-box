@@ -4,7 +4,7 @@ Method · `method:fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blen
 
 Normalize a Mixamo character in one headless Blender script: zero the 90 degree armature X rotation, turn the 0.01/100 scale pair into 1 on armature and mesh, apply, and ground the rest pose at z=0.
 
-- Source: https://github.com/julian-adv/openmmo/blob/main/.claude/skills/blender-fix-armature-scale/SKILL.md
+- Source: https://github.com/julian-adv/openmmo/blob/9a16506ea5479fc0ca5bf3b51b06383ab5f55d29/.claude/skills/blender-fix-armature-scale/SKILL.md
 - Also called: armature transform, mixamo scale fix
 
 ## When to use
@@ -41,5 +41,5 @@ julian-adv/openmmo .claude/skills/blender-fix-armature-scale/SKILL.md
 
 ## Links
 
-- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`): method:fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender provenance names 'julian adv openmmo'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender summary names 'blender'

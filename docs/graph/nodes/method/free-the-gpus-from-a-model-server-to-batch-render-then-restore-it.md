@@ -6,6 +6,7 @@ When a local model server holds the GPUs, queue render jobs as JSON, stop the se
 
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench/blob/62dcedf0194cb81279831c5d74bb7e1b974c61f4/ember/prompt-render-queue.md
 - Also called: deferred final render, gpu sharing llm and renderer, render queue
+- 'render queue' also names, in rank order: `method:drive-a-live-blender-over-a-local-bridge-and-render-headless`
 
 ## When to use
 
@@ -41,6 +42,6 @@ boxwrench/qwen4-35b-a3b-wrench@62dcedf019 ember/prompt-render-queue.md
 
 ## Links
 
-- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [qwen4-35b-a3b-wrench](../repo/boxwrench--qwen4-35b-a3b-wrench.md) (`repo:boxwrench/qwen4-35b-a3b-wrench`): method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it provenance names 'boxwrench qwen4 35b a3b wrench'
+- uses [blender](../tool/blender.md) (`tool:blender`): read in boxwrench/qwen4-35b-a3b-wrench at 62dcedf0194c: ember/prompt-render-queue.md names 'blender'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in boxwrench/qwen4-35b-a3b-wrench at 62dcedf0194c: ember/prompt-render-queue.md names 'ffmpeg'

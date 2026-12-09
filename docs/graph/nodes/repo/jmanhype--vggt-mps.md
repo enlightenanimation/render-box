@@ -11,5 +11,5 @@ Apple Silicon (MPS) port of VGGT producing depth, camera poses and point clouds 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- requires [VGGT](../model/facebook--vggt.md) (`model:facebook/vggt`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [VGGT](../model/facebook--vggt.md) (`model:facebook/vggt`): repo:jmanhype/vggt-mps summary names 'vggt'

@@ -4,8 +4,10 @@ Method · `method:storyboard-lint-then-render-per-shot-with-gated-delivery`
 
 For a code-drawn explainer or art animation, lock one style and palette, write a shot table (time, object, action, camera move, on-screen text of at most 8 characters, technique), lint it, render each 2-6 s shot as its own clip from parametric specs or scene code, run per-shot QA, concat with ffmpeg and let a delivery script refuse red results.
 
-- Source: https://github.com/alchaincyf/huashu-art-motion/blob/a6fccc853406f7e5ba844010098817ec31164ffd/SKILL.md
+- Source: https://github.com/alchaincyf/huashu-art-motion/blob/a6fccc853406f7e5ba844010098817ec31164ffd/README.en.md
 - Also called: code animation pipeline, explainer animation, huashu, shot table, storyboard lint
+- 'explainer animation' also names, in rank order: `method:build-browser-motion-graphics-that-move-like-video-not-slides`
+- 'shot table' also names, in rank order: `method:bound-a-storyboard-prompt-by-the-assets-you-can-build`
 
 ## When to use
 
@@ -41,7 +43,6 @@ https://github.com/alchaincyf/huashu-art-motion/blob/a6fccc853406f7e5ba844010098
 
 ## Links
 
-- part of [huashu-art-motion](../repo/alchaincyf--huashu-art-motion.md) (`repo:alchaincyf/huashu-art-motion`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [huashu-art-motion](../repo/alchaincyf--huashu-art-motion.md) (`repo:alchaincyf/huashu-art-motion`): method:storyboard-lint-then-render-per-shot-with-gated-delivery provenance names 'alchaincyf huashu art motion'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:storyboard-lint-then-render-per-shot-with-gated-delivery expected_artifact names 'mp4'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:storyboard-lint-then-render-per-shot-with-gated-delivery summary names 'ffmpeg'

@@ -41,5 +41,4 @@ https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
-- uses [video.grade_match](../op/video.grade_match.md) (`op:video.grade_match`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): method:grade-log-footage-then-match-cameras-to-a-reference provenance names 'iterative computer powermove'

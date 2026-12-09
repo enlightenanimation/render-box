@@ -4,7 +4,7 @@ Method · `method:render-ebitengine-detail-at-display-resolution`
 
 Trace the pixel path from asset to display and rasterise text and vector detail at the size it is shown: return outside size times device scale from layout, keep design coordinates as transforms, and isolate intentional pixel art in its own offscreen.
 
-- Source: https://github.com/hajimehoshi/ebiten/blob/HEAD/skills/avoiding-blurry-ebitengine-rendering/SKILL.md
+- Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/avoiding-blurry-ebitengine-rendering/SKILL.md
 - Also called: blurry ebitengine, device scale factor, hidpi game rendering
 
 ## When to use
@@ -41,5 +41,5 @@ hajimehoshi/ebiten skills/avoiding-blurry-ebitengine-rendering/SKILL.md
 
 ## Links
 
-- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`)
-- requires [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`)
+- part of [Ebitengine](../repo/hajimehoshi--ebiten.md) (`repo:hajimehoshi/ebiten`): method:render-ebitengine-detail-at-display-resolution provenance names 'hajimehoshi ebiten'
+- uses [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`): method:render-ebitengine-detail-at-display-resolution provenance names 'ebitengine'

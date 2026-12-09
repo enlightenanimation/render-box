@@ -41,9 +41,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [audio.speaker_match](../op/audio.speaker_match.md) (`op:audio.speaker_match`)
-- uses [video.face_match](../op/video.face_match.md) (`op:video.face_match`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:digital-twin provenance names 'mengto skills'
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:prompt-a-vlm-gui-agent-with-a-typed-point-action-space`
 
 Drive a vision-language model as a computer or phone agent by giving task, action history and screenshot, requiring a Thought line then one Action from a fixed list of typed calls with point coordinates, and parsing that into input events.
 
+- Source: https://github.com/bytedance-seed/seed1.5-vl/blob/f952f84bcd8f720f7e75559b4262578217c48489/GUI/gui.ipynb
 - Also called: computer use prompt, gui agent prompt, vlm action space
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/ByteDance-Seed/Seed1.5-VL GUI/prompt.py; GUI/gui.ipynb
 
 ## Links
 
-- part of [Seed1.5-VL](../repo/bytedance-seed--seed1.5-vl.md) (`repo:bytedance-seed/seed1.5-vl`)
+- part of [Seed1.5-VL](../repo/bytedance-seed--seed1.5-vl.md) (`repo:bytedance-seed/seed1.5-vl`): method:prompt-a-vlm-gui-agent-with-a-typed-point-action-space provenance names 'bytedance seed seed1 5 vl'

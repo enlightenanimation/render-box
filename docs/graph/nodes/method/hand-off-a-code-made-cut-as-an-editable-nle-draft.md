@@ -4,6 +4,7 @@ Method · `method:hand-off-a-code-made-cut-as-an-editable-nle-draft`
 
 After an agent assembles an edit in code, write it as a project file a human editor opens (CapCut draft, OTIO) so small fixes happen without a full re-render.
 
+- Source: https://github.com/yeje-cpu/easy-jianying/blob/181e664ed027b788ba25482518bbe9f3b5f22a92/skills/jyr-draft/SKILL.md
 - Also called: capcut draft export, otio handoff
 
 ## When to use
@@ -40,11 +41,8 @@ post:2116164468015337516; repo:yeje-cpu/easy-jianying
 
 ## Links
 
-- uses [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`)
-- uses [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`)
+- uses [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`): method:hand-off-a-code-made-cut-as-an-editable-nle-draft summary names 'capcut'
 
 ## Linked from
 
-- [Edit video by patching a project file with live preview](edit-video-by-patching-a-project-file-with-live-preview.md) (`method:edit-video-by-patching-a-project-file-with-live-preview`) alternative to this
-- [Rough-cut a talking head with rules, then agent sentence edits](rough-cut-talking-head-with-rules-then-agent-sentence-edits.md) (`method:rough-cut-talking-head-with-rules-then-agent-sentence-edits`) implements this
 - [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`) implements this

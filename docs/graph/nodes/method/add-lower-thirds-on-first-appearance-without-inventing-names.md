@@ -6,6 +6,7 @@ Give each speaker one name-and-role lower third the first time they speak on cam
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/titles-lower-thirds/SKILL.md
 - Also called: chyron, lower third, name super, title card
+- 'lower third' also names, in rank order: `method:caption-each-spoken-phrase-as-drop-rail-or-embed-overlay`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): method:add-lower-thirds-on-first-appearance-without-inventing-names provenance names 'iterative computer powermove'

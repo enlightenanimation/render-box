@@ -6,6 +6,7 @@ Scroll-driven landing pages with Lenis, ScrollTrigger progression, masked stagge
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md
 - Also called: scroll storytelling
+- 'scroll storytelling' also names, in rank order: `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:cinematic-scroll-storytelling provenance names 'mengto skills'

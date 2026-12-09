@@ -4,7 +4,7 @@ Method · `method:cut-out-a-subject-with-an-image-model-then-clean-the-alpha-edg
 
 Two separate image-model edit passes: first extract the exact subject onto transparency without regenerating it, then a second pass only removes fringe and halo pixels.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/packages/brand/public/iterate-fast-portraits/processing-prompts.txt
 - Also called: alpha matte cleanup, background removal, thumbnail cutout, transparent portrait
 
 ## When to use
@@ -41,5 +41,5 @@ remotion-dev/remotion packages/brand/public/iterate-fast-portraits/processing-pr
 
 ## Links
 
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:cut-out-a-subject-with-an-image-model-then-clean-the-alpha-edge provenance names 'remotion dev remotion'
+- uses [PNG](../format/png.md) (`format:png`): method:cut-out-a-subject-with-an-image-model-then-clean-the-alpha-edge expected_artifact names 'png'

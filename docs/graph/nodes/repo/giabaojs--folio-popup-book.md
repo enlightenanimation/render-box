@@ -8,7 +8,8 @@ Pop-up paper storybook driven by a foldable phone hinge with continuous camera m
 - Pinned at: f69ed6a949abd5048c5126b1bf39fd495b6da1bf
 - Licence: MIT
 - Also called: pop-up book
+- 'pop up book' also names, in rank order: `method:papercraft-pop-up-diorama-style`, `method:build-a-pop-up-papercraft-scrollytelling-diorama`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

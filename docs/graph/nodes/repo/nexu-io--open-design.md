@@ -8,12 +8,11 @@ Local design agent workbench: a daemon composes system prompts from a designer c
 - Pinned at: cfd8c4fa3a1eafcbc229808d1c55dd8de086924b
 - Licence: Apache-2.0
 - Also called: design jury, od, open design, open design agent, opendesign
+- 'design jury' also names, in rank order: `verifier:weighted-design-jury-panel`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

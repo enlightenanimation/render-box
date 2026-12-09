@@ -4,7 +4,10 @@ Method · `method:snap-ai-pixel-art-to-true-grid-and-palette`
 
 Generated pixel art has uneven pixel sizes and stray colours; detect the true pixel pitch, resample one value per cell, and map to a strict palette before using it as an asset.
 
+- Source: https://github.com/KennethJAllen/proper-pixel-art/blob/acc40ed0169366b2f26b58a05a7062e24e716a81/proper_pixel_art/image.py
 - Also called: downscale to native pixels, fix ai pixel art, pixel snapper
+- 'fix ai pixel art' also names, in rank order: `repo:hugo-dz/spritefusion-pixel-snapper`
+- 'pixel snapper' also names, in rank order: `repo:hugo-dz/spritefusion-pixel-snapper`
 
 ## When to use
 
@@ -38,13 +41,8 @@ Doubled or half-width pixels: pitch estimate wrong, try the dominant periodicity
 
 repo:kennethjallen/proper-pixel-art; repo:hugo-dz/spritefusion-pixel-snapper
 
-## Links
-
-- uses [pillow](../tool/pillow.md) (`tool:pillow`)
-
 ## Linked from
 
-- [State the pixel cell size and sprite height when asking for pixel art](state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art.md) (`method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art`) uses this
 - [Sprite Fusion Pixel Snapper](../repo/hugo-dz--spritefusion-pixel-snapper.md) (`repo:hugo-dz/spritefusion-pixel-snapper`) implements this
 - [Proper Pixel Art](../repo/kennethjallen--proper-pixel-art.md) (`repo:kennethjallen/proper-pixel-art`) implements this
 - [Pixel-art grid recovery benchmark (xbench)](../verifier/pixel-art-grid-recovery-benchmark.md) (`verifier:pixel-art-grid-recovery-benchmark`) verifies this

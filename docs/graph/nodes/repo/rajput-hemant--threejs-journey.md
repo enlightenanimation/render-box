@@ -11,5 +11,5 @@ Source companion for Three.js Journey course projects with live demos; few-shot 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:rajput-hemant/threejs-journey summary names 'three'

@@ -4,6 +4,7 @@ Method · `method:grow-an-experiment-tree-with-one-fixed-run-command`
 
 Hold variants of code or config as branches from a root baseline; every node runs the same command in the same environment and differs only in committed files.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/ulw-loop/references/experiment-tree.md
 - Also called: experiment tree, hyperparameter branches, sweep branches
 
 ## When to use
@@ -40,4 +41,4 @@ rlaope/oh-my-hermes .claude/agent-skills/ulw-loop/references/experiment-tree.md
 
 ## Links
 
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:grow-an-experiment-tree-with-one-fixed-run-command provenance names 'rlaope oh my hermes'

@@ -4,7 +4,7 @@ Method · `method:render-the-answer-inside-the-output-video`
 
 Express classification, question answering, multiple choice or scoring as a video edit: keep the input unchanged and draw the answer in a fixed banner, corner label, gauge or outline.
 
-- Source: https://github.com/hokindeng/omni-reason
+- Source: https://github.com/hokindeng/omni-reason/tree/1bd15db51f69e215bd903d4873ffe41cc9b9bf03
 - Also called: answer banner, overlay label, video QA as video, video-native answer
 
 ## When to use
@@ -41,5 +41,4 @@ hokindeng/omni-reason TV2V prompts Task_311, 365, 398, 506, 552, 566, 633, 669
 
 ## Links
 
-- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`): method:render-the-answer-inside-the-output-video provenance names 'hokindeng omni reason'

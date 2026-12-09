@@ -41,4 +41,4 @@ DozenTwelve/Papermorph scripts/refs.py, references/lessons/courses.md
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:link-citations-only-after-crossref-matches-year-author-and-title provenance names 'dozentwelve papermorph'

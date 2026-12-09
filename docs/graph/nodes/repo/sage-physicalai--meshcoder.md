@@ -11,5 +11,5 @@ Turns point clouds or scans into editable, part-structured Blender Python script
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:sage-physicalai/meshcoder summary names 'blender'

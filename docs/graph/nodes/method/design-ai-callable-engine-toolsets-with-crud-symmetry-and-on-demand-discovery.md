@@ -4,7 +4,7 @@ Method · `method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-d
 
 Expose an engine editor to agents as small toolsets of static functions: simpler than the engine API, complete (every set has a get, every create a delete), and discovered on demand by the agent rather than memorised.
 
-- Source: https://github.com/epicgames/unreal-engine-skills-for-claude-code-plugin
+- Source: https://github.com/epicgames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/README.md
 - Also called: editor automation tools, toolset design, unreal mcp
 
 ## When to use
@@ -41,6 +41,5 @@ epicgames/unreal-engine-skills-for-claude-code-plugin skills/create-toolset, ski
 
 ## Links
 
-- alternative to [Drive a Godot project through MCP tools](drive-godot-through-mcp-with-typed-tools.md) (`method:drive-godot-through-mcp-with-typed-tools`): Unreal registry of hundreds of tools discovered per task
-- part of [Unreal Engine skills for Claude Code](../repo/epicgames--unreal-engine-skills-for-claude-code-plugin.md) (`repo:epicgames/unreal-engine-skills-for-claude-code-plugin`)
-- requires [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`)
+- part of [Unreal Engine skills for Claude Code](../repo/epicgames--unreal-engine-skills-for-claude-code-plugin.md) (`repo:epicgames/unreal-engine-skills-for-claude-code-plugin`): method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery provenance names 'epicgames unreal engine skills for claude code plugin'
+- uses [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`): method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-demand-discovery provenance names 'unreal engine'

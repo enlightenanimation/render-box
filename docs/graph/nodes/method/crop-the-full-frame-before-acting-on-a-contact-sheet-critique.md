@@ -4,7 +4,9 @@ Method · `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`
 
 Treat a model's critique of a downscaled contact sheet as a lead: crop the flagged region at full resolution and ask one precise question, and check element entrance times before believing 'missing'.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/craft-qa.md
 - Also called: VLM critique triage, contact sheet review
+- 'contact sheet review' also names, in rank order: `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `verifier:frame-sheet-review-per-timeline-beat`, `verifier:blender-animation-contact-sheet-acceptance-gate`
 
 ## When to use
 
@@ -40,5 +42,4 @@ rlaope/oh-my-hermes .claude/agent-skills/omh-show-reel/references/render-qa-deli
 
 ## Links
 
-- alternative to [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`): adds a crop-and-recheck step before acting on judge findings
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique provenance names 'rlaope oh my hermes'

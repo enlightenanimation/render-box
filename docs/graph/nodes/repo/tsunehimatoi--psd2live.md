@@ -6,13 +6,13 @@ Layered PSD to rigged 2D character with skeletons, physics hair and presets, age
 
 - Source: https://github.com/tsunehimatoi/psd2live
 - Pinned at: f4aa42b50410b4cbfdc87729c111cf15c03b5a82
-- Licence: unknown
+- Licence: GPL-3.0
 - Also called: PSD rig
 
 ## Links
 
 - alternative to [puppet.render](../op/puppet.render.md) (`op:puppet.render`): PSD-to-puppet rig
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
 
 ## Linked from
 

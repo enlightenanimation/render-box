@@ -10,4 +10,5 @@ HeyGen's studio on HyperFrames: one sentence to storyboard, approve, animate, po
 
 ## Links
 
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): project:hyperframes-studio summary names 'hyperframes'

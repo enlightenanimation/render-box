@@ -4,6 +4,8 @@ Method · `method:compare-a-procedural-material-across-render-backends`
 
 Check that a material’s pattern retains its scale and phase when the scene changes rendering paths.
 
+- Source: docs/methods-lighting-shading.md#compare-a-procedural-material-across-render-backends
+
 ## Decide
 
 Use a small analytic reference material and pin camera, object transform, exposure and working color space before comparing rendering paths.

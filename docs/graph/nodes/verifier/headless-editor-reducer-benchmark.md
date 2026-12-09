@@ -9,4 +9,4 @@ Benchmarks a canvas editor's state pipeline headlessly: dispatch cost per action
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): verifier:headless-editor-reducer-benchmark locator names 'gridaco grida'

@@ -4,7 +4,7 @@ Method · `method:composite-pbr-texture-sets-per-map-into-one-glb-material`
 
 Combine two or more PBR texture sets into one by applying the same crop-and-overlay layout to the diffuse, normal and roughness/ARM maps separately, then package the result as a GLB material.
 
-- Source: https://github.com/julian-adv/openmmo/blob/main/.claude/commands/compose-texture.md
+- Source: https://github.com/julian-adv/openmmo/blob/9a16506ea5479fc0ca5bf3b51b06383ab5f55d29/.claude/commands/compose-texture.md
 - Also called: pbr map merge, texture compositing
 
 ## When to use
@@ -41,6 +41,6 @@ julian-adv/openmmo .claude/commands/compose-texture.md
 
 ## Links
 
-- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`)
-- requires [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`)
-- requires [imagemagick](../tool/imagemagick.md) (`tool:imagemagick`)
+- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`): method:composite-pbr-texture-sets-per-map-into-one-glb-material provenance names 'julian adv openmmo'
+- requires [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`): method:composite-pbr-texture-sets-per-map-into-one-glb-material method names 'gltf transform'
+- uses [imagemagick](../tool/imagemagick.md) (`tool:imagemagick`): read in julian-adv/openmmo at c3ef8b4c1634: .claude/commands/compose-texture.md names 'imagemagick'

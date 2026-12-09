@@ -11,7 +11,7 @@ Inpaints 3D Gaussian scenes by learning depth completion from a diffusion prior.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

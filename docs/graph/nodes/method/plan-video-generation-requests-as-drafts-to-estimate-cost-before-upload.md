@@ -41,4 +41,4 @@ https://github.com/storytold/artcraft/blob/02f782f20aec5e375f199f0fc1030b95786d7
 
 ## Links
 
-- part of [ArtCraft](../repo/storytold--artcraft.md) (`repo:storytold/artcraft`)
+- part of [ArtCraft](../repo/storytold--artcraft.md) (`repo:storytold/artcraft`): method:plan-video-generation-requests-as-drafts-to-estimate-cost-before-upload provenance names 'storytold artcraft'

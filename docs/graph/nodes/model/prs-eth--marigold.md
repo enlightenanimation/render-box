@@ -8,6 +8,6 @@ Diffusion-based monocular depth and normals estimator.
 - Licence: Apache-2.0
 - Also called: Marigold V2, Marigold depth
 
-## Linked from
+## Links
 
-- [Rebuild a grey blockout to match a generated photo target](../method/rebuild-a-grey-blockout-to-match-a-generated-photo-target.md) (`method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`) uses this
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

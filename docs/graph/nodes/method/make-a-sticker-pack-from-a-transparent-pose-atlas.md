@@ -41,5 +41,5 @@ WoYun520/gif-factory@e89003a4a6 SKILL.md; WoYun520/gif-factory@e89003a4a6 (root)
 
 ## Links
 
-- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`)
-- uses [GIF](../format/gif.md) (`format:gif`)
+- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`): method:make-a-sticker-pack-from-a-transparent-pose-atlas provenance names 'woyun520 gif factory'
+- uses [GIF](../format/gif.md) (`format:gif`): method:make-a-sticker-pack-from-a-transparent-pose-atlas expected_artifact names 'gif'

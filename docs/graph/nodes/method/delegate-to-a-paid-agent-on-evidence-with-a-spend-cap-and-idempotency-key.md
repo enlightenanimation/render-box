@@ -6,6 +6,8 @@ Decide when to hand work to another agent, choose it on recorded completions, ra
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/community-skills/skills/agent-hiring/SKILL.md
 - Also called: agent delegation, idempotency, multi-agent
+- 'agent delegation' also names, in rank order: `method:delegate-long-work-to-another-agent-session-and-read-its-answer`
+- 'multi agent' also names, in rank order: `method:delegate-long-work-to-another-agent-session-and-read-its-answer`
 
 ## When to use
 
@@ -41,4 +43,4 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:delegate-to-a-paid-agent-on-evidence-with-a-spend-cap-and-idempotency-key provenance names 'nirholas three ws'

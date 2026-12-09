@@ -11,6 +11,5 @@ Qwen-Image-2.1 text-to-image as one portable ncnn Vulkan executable with no CUDA
 
 ## Links
 
-- alternative to [torch](../tool/torch.md) (`tool:torch`): Python-free Vulkan runtime for the same model
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [ncnn](tencent--ncnn.md) (`repo:tencent/ncnn`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [ncnn](tencent--ncnn.md) (`repo:tencent/ncnn`): repo:nihui/qwenimage-ncnn-vulkan summary names 'ncnn'

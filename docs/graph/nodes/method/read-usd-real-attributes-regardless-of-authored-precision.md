@@ -41,5 +41,5 @@ https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd
 
 ## Links
 
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): method:read-usd-real-attributes-regardless-of-authored-precision provenance names 'luncosim lunco sim'
+- uses [USD](../format/usd.md) (`format:usd`): method:read-usd-real-attributes-regardless-of-authored-precision summary names 'usd'

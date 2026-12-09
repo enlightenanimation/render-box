@@ -4,6 +4,7 @@ Method · `method:view-transform-edits-describe-the-target-view`
 
 On image-edit models, bind the source image to its subject, then describe what the new view sees (for example what the arrow sees) rather than issuing camera-motion commands, adjusting anchor-first versus transform-first order per model family.
 
+- Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/docs/research/10-view-transform-prompting.md
 - Also called: map to street view, same place new camera, view transform prompt
 
 ## When to use
@@ -40,5 +41,5 @@ eren23/openflipbook docs/research/10-view-transform-prompting.md
 
 ## Links
 
-- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`)
-- uses [image.edit](../op/image.edit.md) (`op:image.edit`)
+- part of [openflipbook](../repo/eren23--openflipbook.md) (`repo:eren23/openflipbook`): method:view-transform-edits-describe-the-target-view provenance names 'eren23 openflipbook'
+- uses [image.edit](../op/image.edit.md) (`op:image.edit`): method:view-transform-edits-describe-the-target-view summary names 'image edit'

@@ -11,5 +11,4 @@ Image or text to low-poly artist-style mesh: predicts vertices first at a chosen
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

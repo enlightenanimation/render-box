@@ -4,7 +4,7 @@ Method · `method:annotate-proof-screenshots-and-captioned-videos-of-a-ui-change
 
 Prove a visual change with captured stills or a recording, marked with measured arrows, outlines, spacing brackets and burned-in captions, keeping the raw capture as evidence.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
 - Also called: PR screenshots, annotated video, visual proof
 
 ## When to use
@@ -41,6 +41,4 @@ repo:openclaw/openclaw .agents/skills/proof-video/SKILL.md, .agents/skills/contr
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:annotate-proof-screenshots-and-captioned-videos-of-a-ui-change provenance names 'openclaw openclaw'

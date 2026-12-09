@@ -11,8 +11,8 @@ Text to articulated 3D asset via three agents: design plans, coding writes proce
 
 ## Links
 
-- implements [Build articulated assets with a physics-checked review agent](../method/build-articulated-assets-with-a-physics-checked-review-agent.md) (`method:build-articulated-assets-with-a-physics-checked-review-agent`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- implements [Build articulated assets with a physics-checked review agent](../method/build-articulated-assets-with-a-physics-checked-review-agent.md) (`method:build-articulated-assets-with-a-physics-checked-review-agent`): method:build-articulated-assets-with-a-physics-checked-review-agent provenance names 'physicalvision artisan'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

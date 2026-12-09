@@ -4,7 +4,7 @@ Method · `method:ship-a-game-mechanic-card-with-replay-cases`
 
 Package one casual-game mechanic as a card: core loop in one line, input, end condition, tunable groups, event names, a settings file with presets, a rules file and recorded replays checked by a standalone resolver.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/templates/mechanics
+- Source: https://github.com/nexu-io/opengame/blob/9c3754a931cd9733df3e8177aed914b1a8eb9301/templates/mechanics/comet-guard/SKILL.md
 - Licence: Apache-2.0
 - Also called: core loop, difficulty preset, mechanic card, replay resolver
 
@@ -42,7 +42,8 @@ nexu-io/opengame templates/mechanics/*/SKILL.md (14 cards)
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:ship-a-game-mechanic-card-with-replay-cases provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

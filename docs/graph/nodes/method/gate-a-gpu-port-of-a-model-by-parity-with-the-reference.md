@@ -4,8 +4,10 @@ Method · `method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference`
 
 When porting a model (e.g. frame interpolation) to WebGPU or native GPU code, run the original PyTorch code on hashed fixed inputs, commit its outputs, and require the port to match them, then compare quality on licensed datasets.
 
-- Source: https://github.com/monzikwastaken/framegen/tree/main/benchmarks/vfi-shootout
+- Source: https://github.com/monzikwastaken/framegen/blob/237337e572b5d40084c2504a407be3d1cd0c7c76/benchmarks/vfi-shootout/README.md
 - Also called: model port verification, parity test, rife webgpu
+- 'model port verification' also names, in rank order: `method:port-a-model-with-layer-by-layer-parity-fixtures`
+- 'parity test' also names, in rank order: `verifier:latent-parity-against-research-code`
 
 ## When to use
 
@@ -41,10 +43,8 @@ https://github.com/monzikwastaken/framegen/tree/main/benchmarks/vfi-shootout htt
 
 ## Links
 
-- alternative to [video.interpolate](../op/video.interpolate.md) (`op:video.interpolate`): RIFE-style WebGPU interpolation with its own parity gate
-- part of [Framegen](../repo/monzikwastaken--framegen.md) (`repo:monzikwastaken/framegen`)
+- part of [Framegen](../repo/monzikwastaken--framegen.md) (`repo:monzikwastaken/framegen`): method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference summary names 'frame interpolation'
 
 ## Linked from
 
-- [Cut video DiT cost with few-step LoRAs, sparse attention and draft steps](cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps.md) (`method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps`) uses this
 - [VFI midpoint shootout](../verifier/vfi-midpoint-shootout.md) (`verifier:vfi-midpoint-shootout`) verifies this

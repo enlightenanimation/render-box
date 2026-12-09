@@ -4,6 +4,7 @@ Method · `method:ask-only-material-blockers-in-one-structured-form`
 
 Before building, emit a clarification form only when an unresolved fact would change direction, structure or delivery format, and ask the smallest set of questions, as one JSON form block whose answers return as the next message.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/apps/daemon/src/prompts/discovery.ts
 - Also called: clarifying questions, discovery form
 
 ## When to use
@@ -40,4 +41,4 @@ nexu-io/open-design plugins/_official/atoms/discovery-question-form/SKILL.md and
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:ask-only-material-blockers-in-one-structured-form provenance names 'nexu io open design'

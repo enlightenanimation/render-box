@@ -11,7 +11,7 @@ Takes generated pixel characters (PixelLab) and separates hats, armour, hair and
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

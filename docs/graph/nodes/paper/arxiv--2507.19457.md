@@ -6,6 +6,8 @@ Optimises prompts by having a model reflect on traces and evolve candidates with
 
 - Source: https://arxiv.org/abs/2507.19457
 - Also called: GEPA, prompt evolution, prompt optimisation
+- 'gepa' also names, in rank order: `method:evolve-agent-skills-under-constraint-gates`
+- 'prompt evolution' also names, in rank order: `method:evolve-agent-skills-under-constraint-gates`
 
 ## Linked from
 

@@ -6,6 +6,7 @@ Keep a character, product or style consistent by escalating what you feed the mo
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-consistency/SKILL.md
 - Also called: character consistency, same character across scenes, style consistency
+- 'character consistency' also names, in rank order: `method:carry-continuity-locks-from-visual-settings-into-every-prompt`, `method:chain-image-references-for-consistent-generated-characters-and-props`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- uses [Chain image references to keep generated characters and props on model](chain-image-references-for-consistent-generated-characters-and-props.md) (`method:chain-image-references-for-consistent-generated-characters-and-props`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:climb-the-consistency-ladder-from-prompt-baseline-to-trained-model provenance names 'scenario labs skills'

@@ -9,4 +9,4 @@ Compact declarative pipe language describing a scene, materials, lights and came
 
 ## Links
 
-- part of [Jolteon](../repo/wrong-nebula--jolteon.md) (`repo:wrong-nebula/jolteon`)
+- part of [Jolteon](../repo/wrong-nebula--jolteon.md) (`repo:wrong-nebula/jolteon`): format:jolt summary names 'jolteon'

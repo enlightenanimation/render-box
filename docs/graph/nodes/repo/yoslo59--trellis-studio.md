@@ -11,5 +11,5 @@ Local workspace around TRELLIS.2 and UniRig: image to 3D, rigging, animation, ga
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`): repo:yoslo59/trellis-studio summary names 'trellis'

@@ -8,10 +8,11 @@ VS Code extension that finds proof holes, generates LLM candidates and keeps onl
 - Pinned at: 28d0cbad42db546b1250f0580838af469b622185
 - Licence: LGPL-2.1
 - Also called: coq, proof generation
+- 'coqpilot' also names, in rank order: `method:generate-proofs-and-keep-only-checker-accepted-candidates`
 
 ## Links
 
-- requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`)
+- requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`): licence field: LGPL-2.1
 
 ## Linked from
 

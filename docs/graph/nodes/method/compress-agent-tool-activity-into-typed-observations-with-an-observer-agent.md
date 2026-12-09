@@ -6,6 +6,9 @@ A second agent watches what the working agent reads, edits and runs and writes s
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/how-it-works/SKILL.md
 - Also called: agent memory, claude-mem, observer agent, persistent memory across sessions, session memory
+- 'agent memory' also names, in rank order: `repo:thedotmack/claude-mem`, `method:keep-agent-session-memory-on-disk-for-resumption`, `method:distill-a-working-profile-from-agent-memories`, `method:extract-and-consolidate-durable-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `method:record-modding-field-notes-in-a-shared-searchable-knowledge-base`, `paper:arxiv:2408.03615`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`
+- 'claude mem' also names, in rank order: `repo:thedotmack/claude-mem`
+- 'session memory' also names, in rank order: `method:recall-past-agent-sessions-before-edits-debugging-and-absence-claims`
 
 ## When to use
 
@@ -42,4 +45,4 @@ https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e558356
 ## Links
 
 - alternative to [Keep agent session memory on disk for resumption](keep-agent-session-memory-on-disk-for-resumption.md) (`method:keep-agent-session-memory-on-disk-for-resumption`): observations are written by a second model and searched by index instead of a hand-kept state file
-- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`)
+- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`): method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent provenance names 'thedotmack claude mem'

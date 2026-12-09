@@ -11,5 +11,5 @@ Music video built as a three.js web app that renders any song time deterministic
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:mexicat/pdoom-video summary names 'three'

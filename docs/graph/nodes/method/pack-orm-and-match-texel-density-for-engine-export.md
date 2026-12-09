@@ -4,8 +4,9 @@ Method · `method:pack-orm-and-match-texel-density-for-engine-export`
 
 Compute texel density as pixels per metre, scale every visible UV island to one reference density (allow lower density only for non-adjacent background modules), and pack AO, roughness and metallic into R, G, B of one linear texture named T_Asset_ORM.
 
-- Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/texture-workflow/references/orm-packing.md
+- Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/uv-workflow/references/texel-density.md
 - Also called: channel packing, orm packing, texel density, trim sheet
+- 'texel density' also names, in rank order: `method:3d-high-resolution-textures`
 
 ## When to use
 
@@ -41,6 +42,5 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:pack-orm-and-match-texel-density-for-engine-export provenance names 'arjun988 blender skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:pack-orm-and-match-texel-density-for-engine-export provenance names 'blender'

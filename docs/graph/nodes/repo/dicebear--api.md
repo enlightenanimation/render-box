@@ -11,5 +11,5 @@ Self-hosted service turning a seed string into an SVG avatar in 61 styles, no da
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [SVG](../format/svg.md) (`format:svg`): repo:dicebear/api summary names 'svg'

@@ -9,4 +9,4 @@ Automatic 3D captioning of Objaverse with renders and depth; 1M corrected captio
 
 ## Links
 
-- uses [Objaverse](allenai--objaverse.md) (`repo:allenai/objaverse`)
+- uses [Objaverse](allenai--objaverse.md) (`repo:allenai/objaverse`): repo:tiange/cap3d summary names 'objaverse'

@@ -4,7 +4,8 @@ Method · `method:size-and-start-a-local-model-then-verify-one-bounded-call`
 
 Pick a model and engine that fit a machine's memory, start it with the longest context the machine allows from the engine's official recipe, state the memory cost, and prove it answers with one bounded request.
 
-- Also called: local llm serving, mlx-lm, ollama, sglang, vllm
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/autonomous-grid/AGENTS.md
+- Also called: local llm serving, mlx-lm, ollama
 
 ## When to use
 
@@ -40,4 +41,4 @@ github.com/autonomous-ai/openharness store/agents/autonomous-grid
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:size-and-start-a-local-model-then-verify-one-bounded-call provenance names 'autonomous ai openharness'

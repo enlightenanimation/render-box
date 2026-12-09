@@ -6,12 +6,12 @@ Phone video to queryable 3D scenes over MCP; agents plan routes in scans; uncert
 
 - Source: https://github.com/reality-opened/openreality
 - Pinned at: 86f545d1ff1c9191cedc3e85dbae9b65fec29ced
-- Licence: unknown
+- Licence: BSD-2-Clause
 - Also called: scan MCP
 
 ## Links
 
-- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
+- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause
 
 ## Linked from
 

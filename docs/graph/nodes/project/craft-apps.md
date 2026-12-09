@@ -8,4 +8,4 @@ Product site for ArtCraft, an open suite of creative apps pitched as an open Ado
 
 ## Links
 
-- part of [ArtCraft](../repo/storytold--artcraft.md) (`repo:storytold/artcraft`)
+- part of [ArtCraft](../repo/storytold--artcraft.md) (`repo:storytold/artcraft`): project:craft-apps summary names 'artcraft'

@@ -8,11 +8,12 @@ Python inverse kinematics library loading URDF chains.
 - Pinned at: 70d1cf9503e9198526b67c3fb35a5e62ed6c89bc
 - Licence: Apache-2.0
 - Also called: ikpy
+- 'ikpy' also names, in rank order: `method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [urdf](../format/urdf.md) (`format:urdf`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [urdf](../format/urdf.md) (`format:urdf`): repo:phylliade/ikpy summary names 'urdf'
 
 ## Linked from
 

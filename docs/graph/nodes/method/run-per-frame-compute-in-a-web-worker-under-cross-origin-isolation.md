@@ -4,6 +4,7 @@ Method · `method:run-per-frame-compute-in-a-web-worker-under-cross-origin-isola
 
 For simulations, particles or fractals in one HTML file, move per-frame compute into a Web Worker, share state through SharedArrayBuffer when the page is cross-origin isolated, and keep the main thread for canvas or WebGL2 drawing at 60 fps.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/design-templates/worker-visualizer/SKILL.md
 - Also called: sharedarraybuffer, web worker simulation, webgl2 experience
 
 ## When to use
@@ -40,5 +41,5 @@ nexu-io/open-design design-templates/worker-visualizer/SKILL.md and design-templ
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:run-per-frame-compute-in-a-web-worker-under-cross-origin-isolation provenance names 'nexu io open design'
+- uses [HTML](../format/html.md) (`format:html`): method:run-per-frame-compute-in-a-web-worker-under-cross-origin-isolation summary names 'html'

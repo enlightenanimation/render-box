@@ -11,8 +11,7 @@ Skill splitting a story idea into writer, script review, art direction and camer
 
 ## Links
 
-- alternative to [render-studio](../skill/render-studio.md) (`skill:render-studio`): lighter role-split staged plan for one style
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

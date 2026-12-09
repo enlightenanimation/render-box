@@ -4,6 +4,7 @@ Method · `method:write-a-narrated-remotion-lesson-as-a-frozen-scene-array`
 
 Author a 60-120 s explainer as one Lesson.tsx exporting a fixed array of 5-8 scenes, each with a voice id and narration; the host voices, captions, compiles and checks frames and layout per scene.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/video_lesson/prompts/en/lesson_writer.yaml
 - Also called: narrated explainer video, remotion lesson, scene array, tts captions remotion, video lesson agent
 
 ## When to use
@@ -40,7 +41,5 @@ HKUDS/DeepTutor@2f3eada2 deeptutor/agents/video_lesson/prompts/en/lesson_writer.
 
 ## Links
 
-- alternative to [Drive Remotion animation from the current frame](drive-remotion-animation-from-the-current-frame.md) (`method:drive-remotion-animation-from-the-current-frame`): adds narration-timed scene sizing, a frozen scene contract and a caption-safe layout
-- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): method:write-a-narrated-remotion-lesson-as-a-frozen-scene-array provenance names 'hkuds deeptutor'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): read in hkuds/deeptutor at 2f3eada2f7e7: deeptutor/agents/video_lesson/prompts/en/lesson_writer.yaml names 'react video'

@@ -9,4 +9,4 @@ Agent skill that turns rough material into themed HTML slide decks with layouts,
 
 ## Links
 
-- uses [HTML](../format/html.md) (`format:html`)
+- uses [HTML](../format/html.md) (`format:html`): repo:lewislulu/html-ppt-skill summary names 'html'

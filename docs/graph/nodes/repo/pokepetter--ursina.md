@@ -10,4 +10,4 @@ Python 2D/3D game engine on Panda3D with procedural models and a level editor.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -41,5 +41,5 @@ google/skills skills/cloud/compute-resource-availability-troubleshooting/SKILL.m
 
 ## Links
 
-- part of [Google agent skills](../repo/google--skills.md) (`repo:google/skills`)
-- requires [Google Cloud CLI](../tool/gcloud.md) (`tool:gcloud`)
+- part of [Google agent skills](../repo/google--skills.md) (`repo:google/skills`): method:recover-a-gpu-vm-from-a-zone-stockout provenance names 'google skills'
+- uses [Google Cloud CLI](../tool/gcloud.md) (`tool:gcloud`): read in google/skills at a7d165b0d1c1: skills/cloud/compute-future-reservations/SKILL.md names 'google cloud cli'

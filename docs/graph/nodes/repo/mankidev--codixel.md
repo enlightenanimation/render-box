@@ -8,10 +8,11 @@ Claude Code workflow assembling pixel sprites in code from reference images, the
 - Pinned at: 604a9dcbcc4e386bc48188b5f7f49099f5d04db7
 - Licence: MIT
 - Also called: code pixel sprites
+- 'codixel' also names, in rank order: `method:pixelate-a-reference-then-rig-and-animate-with-a-check-per-step`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

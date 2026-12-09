@@ -11,4 +11,4 @@ Small on-device multimodal models (4.7: 1B and 35B-A3B) for image and video unde
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

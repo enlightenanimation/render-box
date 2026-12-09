@@ -4,6 +4,8 @@ Method · `method:hold-display-grading-fixed-across-a-light-change`
 
 Keep display grading fixed when a shot comparison needs to reveal a real light change.
 
+- Source: docs/methods-lighting-shading.md#hold-display-grading-fixed-across-a-light-change
+
 ## Decide
 
 When a story beat depends on a deliberate light change, compare shots with a common scene-linear reference and display transform. Use a reference patch to diagnose a transfer error separately from the intended new lighting.
@@ -23,3 +25,7 @@ Save the linear samples and grading configuration, and document any clipping at 
 ## Provenance
 
 [AcademySoftwareFoundation/OpenColorIO at pinned source](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/22dd9c4faa0d1b7cfb3d64d1a6e9cb454acc6cfd/src/OpenColorIO/ops/exposurecontrast/ExposureContrastOpCPU.cpp) · [Terms](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/22dd9c4faa0d1b7cfb3d64d1a6e9cb454acc6cfd/LICENSE) (BSD-3-Clause).
+
+## Links
+
+- uses [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`): docs/methods-lighting-shading.md#hold-display-grading-fixed-across-a-light-change names OpenColorIO

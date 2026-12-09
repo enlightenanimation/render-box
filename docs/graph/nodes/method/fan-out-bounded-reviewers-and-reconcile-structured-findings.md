@@ -4,8 +4,10 @@ Method · `method:fan-out-bounded-reviewers-and-reconcile-structured-findings`
 
 Review code or a security scope by giving disjoint file sets to reviewer subagents that return typed findings (title, body, priority P0-P3, confidence, location), then validate candidates against surrounding controls and publish once with coverage.
 
-- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/agents/reviewer.md
+- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/security/scan-coordinator.md
 - Also called: code review agent, review subagents, security scan
+- 'code review agent' also names, in rank order: `method:review-a-diff-intent-blind-in-a-fresh-context`
+- 'security scan' also names, in rank order: `method:scan-a-repository-for-vulnerabilities-through-threat-model-discovery-and-validation`
 
 ## When to use
 
@@ -41,12 +43,9 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- alternative to [Draft with full context, then review with fresh subagents](draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`): splits review scope across workers with a typed findings schema
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:fan-out-bounded-reviewers-and-reconcile-structured-findings provenance names 'can1357 oh my pi'
 
 ## Linked from
 
-- [Review a soundtrack with five read-only critic lenses and one fixer](five-lens-read-only-soundtrack-critics-with-one-fixer.md) (`method:five-lens-read-only-soundtrack-critics-with-one-fixer`) alternative to this
-- [Issue an independent review sheet with severity, evidence and owner](issue-an-independent-review-sheet-with-severity-evidence-and-owner.md) (`method:issue-an-independent-review-sheet-with-severity-evidence-and-owner`) alternative to this
 - [Review a diff intent-blind in a fresh context](review-a-diff-intent-blind-in-a-fresh-context.md) (`method:review-a-diff-intent-blind-in-a-fresh-context`) alternative to this
 - [Review a PR by lenses, then refute each finding with a verifier model](review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model.md) (`method:review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier-model`) alternative to this

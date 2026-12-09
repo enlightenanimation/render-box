@@ -4,6 +4,7 @@ Method · `method:add-annealed-coordinate-noise-when-fitting-a-neural-field`
 
 When fitting a neural field or grid representation, jitter the query coordinates with Gaussian noise whose scale anneals to zero; this acts like blurring the field and eases optimisation.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: neural field fitting, stochastic preconditioning
 
@@ -41,4 +42,4 @@ paper:stochastic-preconditioning-for-neural-field-optimization (SIGGRAPH 2025); 
 
 ## Links
 
-- part of [Stochastic Preconditioning for Neural Field Optimization](../paper/stochastic-preconditioning-for-neural-field-optimization.md) (`paper:stochastic-preconditioning-for-neural-field-optimization`)
+- part of [Stochastic Preconditioning for Neural Field Optimization](../paper/stochastic-preconditioning-for-neural-field-optimization.md) (`paper:stochastic-preconditioning-for-neural-field-optimization`): method:add-annealed-coordinate-noise-when-fitting-a-neural-field provenance names 'stochastic preconditioning for neural field optimization'

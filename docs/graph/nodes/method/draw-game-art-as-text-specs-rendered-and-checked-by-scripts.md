@@ -4,7 +4,9 @@ Method · `method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts`
 
 The model writes pixel specs, portable SVG, rigs, FX, autotile and layout specs as text; scripts render them palette-exactly and run QA and review sheets.
 
+- Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/codeart2d/SKILL.md
 - Also called: code drawn sprites, codeart2d, pixelspec
+- 'pixelspec' also names, in rank order: `method:design-with-an-image-model-then-interpret-into-pixels`
 
 ## When to use
 
@@ -41,7 +43,7 @@ https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a49727
 ## Links
 
 - alternative to [Write a sprite master-still prompt in fixed clause order](write-a-sprite-master-still-prompt-in-fixed-clause-order.md) (`method:write-a-sprite-master-still-prompt-in-fixed-clause-order`): code-drawn route used when no image model route exists
-- part of [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`)
+- part of [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`): method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts provenance names '0x0funky agent sprite forge'
 
 ## Linked from
 

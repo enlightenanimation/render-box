@@ -4,7 +4,7 @@ Method · `method:build-a-product-promo-from-real-page-captures-and-shot-recipe-
 
 Make a web product promo in Remotion from real page captures and shot recipe cards with demo source, after a read-only product check and an explicit mode choice; add beat-synced, licensed sound effects.
 
-- Source: https://github.com/vincentwei1021/video-shotcraft/blob/main/SKILL.md
+- Source: https://github.com/vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/SKILL.md
 - Also called: ink press template, product promo remotion, shot cards
 
 ## When to use
@@ -41,6 +41,5 @@ vincentwei1021/video-shotcraft SKILL.md
 
 ## Links
 
-- part of [video-shotcraft](../repo/vincentwei1021--video-shotcraft.md) (`repo:vincentwei1021/video-shotcraft`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-- uses [Write a storyboard file before building scene by scene](storyboard-file-before-scene-by-scene-build.md) (`method:storyboard-file-before-scene-by-scene-build`)
+- part of [video-shotcraft](../repo/vincentwei1021--video-shotcraft.md) (`repo:vincentwei1021/video-shotcraft`): method:build-a-product-promo-from-real-page-captures-and-shot-recipe-cards provenance names 'vincentwei1021 video shotcraft'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:build-a-product-promo-from-real-page-captures-and-shot-recipe-cards summary names 'remotion'

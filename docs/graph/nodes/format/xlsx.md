@@ -4,6 +4,8 @@ Format · `format:xlsx`
 
 Office Open XML spreadsheet file.
 
+- Source: https://ecma-international.org/publications-and-standards/standards/ecma-376/
+
 ## Linked from
 
 - [Author office documents through a routed skill and render pages to check](../method/author-office-documents-through-a-routed-skill-and-render-pages-to-check.md) (`method:author-office-documents-through-a-routed-skill-and-render-pages-to-check`) verifies this

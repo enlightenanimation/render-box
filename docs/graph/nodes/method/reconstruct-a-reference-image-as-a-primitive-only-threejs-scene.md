@@ -4,7 +4,9 @@ Method · `method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scen
 
 Turn a low-poly, voxel or isometric reference picture into one plain HTML three.js file built only from boxes, cylinders, cones and spheres, after writing an inventory of camera, palette, grid and objects.
 
+- Source: https://github.com/jasonkneen/tiny-world-builder/blob/9b92e1b86e49275e881cea56f4eeb3d23f8877ce/.agents/skills/threejs-primitive-reconstructor/references/reconstruction-prompt.md
 - Also called: image to three.js, isometric diorama code, primitive reconstruction
+- 'image to three js' also names, in rank order: `method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`
 
 ## When to use
 
@@ -40,9 +42,9 @@ tiny-world-builder threejs-primitive-reconstructor skill and prompt
 
 ## Links
 
-- part of [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`): method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene provenance names 'tiny world builder'
+- uses [HTML](../format/html.md) (`format:html`): method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene summary names 'html'
+- uses [three](../tool/three.md) (`tool:three`): method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene summary names 'three'
 
 ## Linked from
 

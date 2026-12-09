@@ -4,7 +4,7 @@ Method · `method:derive-sale-promo-figures-from-the-regular-price`
 
 Build a sale spot from one offer file whose sale price, percentage and saving are computed from the regular price and one stated discount, refused by a checker before render.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/library/skills/openmotion-sale-promo
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/skills/openmotion-sale-promo/SKILL.md
 - Licence: Apache-2.0
 - Also called: discount video, offer.json, sale promo, was now price
 
@@ -42,5 +42,6 @@ nexu-io/opengame library/skills/openmotion-sale-promo, openmotion-sale-carousel
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:derive-sale-promo-figures-from-the-regular-price provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:derive-sale-promo-figures-from-the-regular-price method names 'hyperframes'

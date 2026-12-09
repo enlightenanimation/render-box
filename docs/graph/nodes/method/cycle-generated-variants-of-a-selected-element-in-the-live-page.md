@@ -4,7 +4,7 @@ Method · `method:cycle-generated-variants-of-a-selected-element-in-the-live-pag
 
 Select an element in the running page, name a direction and count, and get model-written HTML+CSS variants hot-swapped through the dev server so the user flips between them in the browser and accepts one into source.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/CLAUDE.md
 - Also called: hmr variants, in-browser variants, live mode
 
 ## When to use
@@ -42,4 +42,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/live.md, live-setup.md, g
 ## Links
 
 - alternative to [Build genuinely different UI variants behind a picker](build-genuinely-different-ui-variants-behind-a-picker.md) (`method:build-genuinely-different-ui-variants-behind-a-picker`): variants generated into the live page through HMR instead of a coded picker
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:cycle-generated-variants-of-a-selected-element-in-the-live-page provenance names 'pbakaus impeccable'

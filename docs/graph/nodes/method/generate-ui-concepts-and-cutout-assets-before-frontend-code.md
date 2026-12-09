@@ -4,7 +4,7 @@ Method · `method:generate-ui-concepts-and-cutout-assets-before-frontend-code`
 
 For vague UI briefs, read the design context into a mini DESIGN.md, set explicit style dials, generate visual concept mockups and cutout assets with an image model, then implement with objective gates (accessibility, performance) kept separate from style samples.
 
-- Source: https://github.com/lidge-ai/ima2-gen/tree/main/skills
+- Source: https://github.com/lidge-ai/ima2-gen/tree/37592256f03469cb8ee1065ebca2764ef20a125b
 - Also called: design dials, ui concept generation
 
 ## When to use
@@ -42,4 +42,4 @@ lidge-ai/ima2-gen skills/ima2-uiux/SKILL.md and skills/ima2-front/SKILL.md
 ## Links
 
 - alternative to [Design a frontend by visitor mode, then build to a craft floor](design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor.md) (`method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor`): image-model concept passes drive direction instead of a mode-led world choice
-- part of [ima2-gen](../repo/lidge-ai--ima2-gen.md) (`repo:lidge-ai/ima2-gen`)
+- part of [ima2-gen](../repo/lidge-ai--ima2-gen.md) (`repo:lidge-ai/ima2-gen`): method:generate-ui-concepts-and-cutout-assets-before-frontend-code provenance names 'lidge ai ima2 gen'

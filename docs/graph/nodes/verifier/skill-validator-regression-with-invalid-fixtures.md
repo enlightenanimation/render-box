@@ -9,4 +9,4 @@ Keep intentionally invalid SKILL.md fixtures, each with the error text the valid
 
 ## Links
 
-- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`)
+- part of [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`): verifier:skill-validator-regression-with-invalid-fixtures locator names 'coreyhaines31 marketingskills'

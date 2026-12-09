@@ -2,6 +2,13 @@
 
 Tool or engine · `tool:ch-pp-ocrv5-det-mobile`
 
+PaddleOCR v5 mobile text detection model that finds text regions in images.
+
+- Source: https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx
 - Pinned at: rapidocr-v3.10.0
 - Licence: Apache-2.0
 - Status: in the open image
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

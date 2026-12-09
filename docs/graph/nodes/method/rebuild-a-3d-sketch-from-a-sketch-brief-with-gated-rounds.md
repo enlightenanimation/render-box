@@ -4,8 +4,9 @@ Method · `method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds`
 
 An artist's 3D sketch exports a brief (pictures, notes, USD scene, rules); the agent opens with a hook-printed gate status, asks real questions with marked pictures, tables what is certain, proposes units with dependencies.
 
-- Source: https://github.com/felixbfx/mulecreate
+- Source: https://github.com/felixbfx/mulecreate/blob/08f350a9997759779aa5483f9fb7f1d400b70c4b/AI_HANDBOOK.md
 - Also called: artist to agent handoff, mule, sketch brief
+- 'sketch brief' also names, in rank order: `repo:felixbfx/mulecreate`
 
 ## When to use
 
@@ -41,6 +42,6 @@ felixbfx/mulecreate sketch_machine/brief_package/STARTPROMPT.md, CLAUDE.md, docs
 
 ## Links
 
-- part of [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`): method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds inputs names 'sketch brief'
+- uses [USD](../format/usd.md) (`format:usd`): method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds summary names 'usd'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds expected_artifact names 'blender'

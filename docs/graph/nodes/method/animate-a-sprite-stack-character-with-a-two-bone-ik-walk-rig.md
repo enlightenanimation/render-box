@@ -4,7 +4,7 @@ Method · `method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`
 
 Cut a pseudo-3D sprite-stack character into small part stacks and limb discs, drive them with a distance-based step clock and two-bone leg IK, then capture a seamless loop deterministically.
 
-- Source: https://github.com/loktar00/sprite-stack-animation/blob/main/skills/animated-sprite-stacks/SKILL.md
+- Source: https://github.com/loktar00/sprite-stack-animation/blob/db7b2bb10ddc41c0d5c9539015062a24c3b1ac30/skills/animated-sprite-stacks/SKILL.md
 - Also called: IK sprite stack, animated sprite stacking, pseudo-3D pixel character, sprite stack walk
 
 ## When to use
@@ -41,7 +41,6 @@ loktar00/sprite-stack-animation skills/animated-sprite-stacks/SKILL.md and docs/
 
 ## Links
 
-- part of [sprite-stack-animation](../repo/loktar00--sprite-stack-animation.md) (`repo:loktar00/sprite-stack-animation`)
-- requires [Render pseudo-3D objects by sprite stacking](render-pseudo-3d-objects-by-sprite-stacking.md) (`method:render-pseudo-3d-objects-by-sprite-stacking`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [sprite-stack-animation](../repo/loktar00--sprite-stack-animation.md) (`repo:loktar00/sprite-stack-animation`): method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig provenance names 'loktar00 sprite stack animation'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in loktar00/sprite-stack-animation at db7b2bb10ddc: docs/TUTORIAL.md names 'ffmpeg'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in loktar00/sprite-stack-animation at db7b2bb10ddc: docs/TUTORIAL.md names 'playwright'

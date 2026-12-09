@@ -4,6 +4,7 @@ Method · `method:drive-a-local-speech-server-by-discovery-and-probe-every-outpu
 
 Before generating speech or transcripts through a local voice backend, check health, read its OpenAPI and voice list, use discovered ids, and decode each saved file before reporting it as audio.
 
+- Source: https://github.com/debpalash/voicestudio/blob/99d8bd7ec8aa5ffefddad6a49c0649232b18641a/skills/voicestudio/SKILL.md
 - Also called: OpenAI-compatible speech endpoint, local TTS API, voice studio skill
 
 ## When to use
@@ -40,6 +41,5 @@ debpalash/VoiceStudio skills/voicestudio/SKILL.md @99d8bd7e
 
 ## Links
 
-- part of [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [WAV audio](../format/wav.md) (`format:wav`)
+- part of [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`): method:drive-a-local-speech-server-by-discovery-and-probe-every-output provenance names 'debpalash voicestudio'
+- uses [WAV audio](../format/wav.md) (`format:wav`): method:drive-a-local-speech-server-by-discovery-and-probe-every-output failure_clue names 'wav'

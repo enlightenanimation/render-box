@@ -4,6 +4,7 @@ Method · `method:render-a-seekable-html-motion-film-frame-by-frame`
 
 Build a motion-graphics film as an HTML page whose every element is a pure function of time t, plan it on a beat map, approve four stills, render frames in parallel headless browsers, encode with a frame-count check and synthesize sound on exact frames.
 
+- Source: https://github.com/howseen-ai/claude-motion-design/blob/3d90d349ef3fdde9b7e89de4df4a2159c9e8697f/skill/motion-design/SKILL.md
 - Also called: HTML to video, beat map, code motion design, seek(t) engine
 
 ## When to use
@@ -41,11 +42,4 @@ claude-motion-design skill/motion-design/SKILL.md
 ## Links
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): Hand-built seek(t) page engine instead of the HyperFrames framework.
-- part of [claude-motion-design](../repo/howseen-ai--claude-motion-design.md) (`repo:howseen-ai/claude-motion-design`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
-
-## Linked from
-
-- [Make a seamless looping cover with a rotated start and measured seam](make-a-seamless-looping-cover-with-a-rotated-start-and-measured-seam.md) (`method:make-a-seamless-looping-cover-with-a-rotated-start-and-measured-seam`) uses this
-- [Write an eight-part motion prompt: brief plus scene](write-an-eight-part-motion-prompt-brief-plus-scene.md) (`method:write-an-eight-part-motion-prompt-brief-plus-scene`) uses this
+- part of [claude-motion-design](../repo/howseen-ai--claude-motion-design.md) (`repo:howseen-ai/claude-motion-design`): method:render-a-seekable-html-motion-film-frame-by-frame provenance names 'claude motion design'

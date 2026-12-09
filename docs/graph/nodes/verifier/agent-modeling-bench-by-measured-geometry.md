@@ -10,5 +10,5 @@ Modeling tasks in metres (crate, window, mug, gear, fence) graded only on the ex
 ## Links
 
 - alternative to [Benchmark an agent driving a sculpting app over MCP](../method/benchmark-an-agent-driving-a-sculpting-app-over-mcp.md) (`method:benchmark-an-agent-driving-a-sculpting-app-over-mcp`): grades the result geometry, not the steps
-- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`)
-- verifies [Drive a 3D scene over MCP with revisioned batches and look before render](../method/drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render.md) (`method:drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render`)
+- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`): read in codepawl/67.js at 182149234eda: .claude/rules/agent-surface.md
+- verifies [Drive a 3D scene over MCP with revisioned batches and look before render](../method/drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render.md) (`method:drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-before-render`): read in codepawl/67.js at 182149234eda: .claude/rules/agent-surface.md

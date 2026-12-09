@@ -4,6 +4,7 @@ Method · `method:generate-reference-anchors-character-sheet-empty-scene-plate-w
 
 Before any shot, make one neutral reference image per entity: a character sheet with a face close-up beside equal-height front, side and back full-body views; an establishing wide plate of each location with no people and fixed layout; a white-background product still for each key prop.
 
+- Source: https://github.com/chatfire-ai/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/backend/workspace/prompts/prompt_generator.en.md
 - Also called: character turnaround sheet, consistency anchor, empty scene plate, establishing shot reference, prop reference image, 三视图
 
 ## When to use
@@ -40,9 +41,7 @@ https://github.com/chatfire-AI/huobao-drama/tree/c624e5b91ea1645ad6fd8737e7167de
 
 ## Links
 
-- alternative to [Compile a multi-view character-sheet prompt from a view state](compile-a-multi-view-character-sheet-prompt-from-a-view-state.md) (`method:compile-a-multi-view-character-sheet-prompt-from-a-view-state`): adds face close-up plus empty-set and prop anchors for video, not only character views
-- part of [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`)
-- uses [Lock a turnaround sheet before 3D or video generation](lock-a-turnaround-sheet-before-generating-3d.md) (`method:lock-a-turnaround-sheet-before-generating-3d`)
+- part of [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`): method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still provenance names 'chatfire ai huobao drama'
 
 ## Linked from
 

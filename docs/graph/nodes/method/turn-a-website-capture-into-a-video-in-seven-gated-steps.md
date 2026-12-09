@@ -4,6 +4,7 @@ Method · `method:turn-a-website-capture-into-a-video-in-seven-gated-steps`
 
 Capture a site's tokens, screenshots, fonts and text, write a brand cheat sheet, a narration script from real copy, a beat storyboard, voiceover with timing, compositions, then lint, validate and preview before delivery.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/website-to-hyperframes/references/step-4-storyboard.md
 - Also called: product tour from URL, site promo video, website to video
 
 ## When to use
@@ -40,7 +41,6 @@ nateherkai/hyperframes-student-kit .claude/skills/website-to-hyperframes/referen
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- requires [Kokoro](../tool/kokoro.md) (`tool:kokoro`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:turn-a-website-capture-into-a-video-in-seven-gated-steps provenance names 'nateherkai hyperframes student kit'
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in nateherkai/hyperframes-student-kit at 10511e5af86f: .claude/skills/website-to-hyperframes/references/step-1-capture.md names 'hyperframes', which op:web.capture runs (tool:hyperframes)
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:turn-a-website-capture-into-a-video-in-seven-gated-steps provenance names 'hyperframes'

@@ -41,5 +41,5 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:keep-a-canonical-screen-gallery-at-fixed-seed-and-window provenance names 'roam game org road machiners'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in roam-game-org/road-machiners at 29f6415f67c2: game/CLAUDE.md names 'playwright'

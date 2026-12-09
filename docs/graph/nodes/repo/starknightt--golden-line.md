@@ -11,4 +11,4 @@ Endless steam-train ride with scenery and sound generated in code through golden
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

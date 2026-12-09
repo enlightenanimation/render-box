@@ -41,5 +41,5 @@ jangtrinh/design-os-3d-blender .claude/skills/blender-agent-core/references/asse
 
 ## Links
 
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:stage-an-assembly-film-from-a-dependency-graph-and-swept-path-checks provenance names 'jangtrinh design os 3d blender'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:stage-an-assembly-film-from-a-dependency-graph-and-swept-path-checks provenance names 'blender'

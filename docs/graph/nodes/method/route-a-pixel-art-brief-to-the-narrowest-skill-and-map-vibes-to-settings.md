@@ -4,7 +4,9 @@ Method · `method:route-a-pixel-art-brief-to-the-narrowest-skill-and-map-vibes-t
 
 A small router skill sends each request to the most specific asset skill, and a lookup table silently converts mood words or game references into palette, outline style, resolution and frame rate.
 
+- Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/skills/pixelai-core/SKILL.md
 - Also called: skill router, style translation table, vibe to palette
+- 'skill router' also names, in rank order: `method:route-requests-to-a-skill-catalog-by-relevance-gate`, `method:route-skills-by-work-phase`
 
 ## When to use
 
@@ -40,5 +42,4 @@ Tolgrim-arch/PixelAI-Tools skills/pixelai-core/SKILL.md, skills/pixelai-vibe-pal
 
 ## Links
 
-- part of [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`)
-- verifies [Skill trigger evals](../verifier/skill-trigger-evals.md) (`verifier:skill-trigger-evals`)
+- part of [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`): method:route-a-pixel-art-brief-to-the-narrowest-skill-and-map-vibes-to-settings provenance names 'tolgrim arch pixelai tools'

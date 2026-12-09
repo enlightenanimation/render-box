@@ -6,6 +6,7 @@ Expose a local engine to agents through a CLI: health checked first, final JSON 
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/apps/forge-desktop/tools/forge-cli/SKILL.md
 - Also called: agent cli, image to 3d cli, json output
+- 'agent cli' also names, in rank order: `repo:hkuds/cli-anything`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:route-an-agent-cli-through-json-stdout-progress-stderr-and-a-health-gate provenance names 'nirholas three ws'

@@ -11,4 +11,4 @@ Unified diffusion model for generation and editing without ControlNet or IP-Adap
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,8 +4,10 @@ Method · `method:carve-a-sprite-stack-from-four-orthographic-views`
 
 Make rotatable fake-3D pixel art: draw top, side, front and back views at one scale, carve a visual hull into horizontal slices, then render the slices rotated, squashed for pitch and lifted one pixel each.
 
-- Source: https://github.com/danielwh2/sprite-stacking
+- Source: https://github.com/danielwh2/sprite-stacking/blob/9cdad390731c235c1fab6f743f5e1c0d6647e23d/skills/sprite-stacking/SKILL.md
 - Also called: fake 3d pixel art, sprite stacking, visual hull
+- 'sprite stacking' also names, in rank order: `repo:danielwh2/sprite-stacking`
+- 'visual hull' also names, in rank order: `method:sculpt-a-mesh-measured-against-one-image`
 
 ## When to use
 
@@ -41,6 +43,5 @@ danielwh2/sprite-stacking skills/sprite-stacking/SKILL.md, tests/check.py
 
 ## Links
 
-- part of [sprite-stacking](../repo/danielwh2--sprite-stacking.md) (`repo:danielwh2/sprite-stacking`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [sprite-stacking](../repo/danielwh2--sprite-stacking.md) (`repo:danielwh2/sprite-stacking`): method:carve-a-sprite-stack-from-four-orthographic-views provenance names 'danielwh2 sprite stacking'
+- uses [PNG](../format/png.md) (`format:png`): method:carve-a-sprite-stack-from-four-orthographic-views expected_artifact names 'png'

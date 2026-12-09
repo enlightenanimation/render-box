@@ -41,5 +41,5 @@ DozenTwelve/Papermorph scripts/sfx.py, scripts/level.py, references/films/effect
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- uses [MP3 audio](../format/mp3.md) (`format:mp3`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:synthesize-sound-effects-from-named-numpy-recipes provenance names 'dozentwelve papermorph'
+- uses [MP3 audio](../format/mp3.md) (`format:mp3`): method:synthesize-sound-effects-from-named-numpy-recipes expected_artifact names 'mp3'

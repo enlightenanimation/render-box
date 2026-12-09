@@ -8,11 +8,13 @@ Agent pipeline that sculpts and paints a character in stock Blender with brush s
 - Pinned at: 0fc2e072d9dd7023e0827630adf498ff605cfc16
 - Licence: MIT
 - Also called: agent sculpting, brush stroke sculpt, image to sculpt, single image 3d
+- 'image to sculpt' also names, in rank order: `method:sculpt-a-mesh-measured-against-one-image`
+- 'single image 3d' also names, in rank order: `method:sculpt-a-mesh-measured-against-one-image`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:gokayfem/image-to-sculpt summary names 'blender'
 
 ## Linked from
 

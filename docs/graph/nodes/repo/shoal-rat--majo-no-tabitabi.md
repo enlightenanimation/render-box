@@ -11,7 +11,7 @@ Free browser fan game with one continuous world to fly, walk, climb and swim thr
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

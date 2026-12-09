@@ -12,4 +12,4 @@ Source repository · `repo:3b1b/manim`
 ## Links
 
 - alternative to [manim](../tool/manim.md) (`tool:manim`): original engine from which Manim Community forked; different API
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

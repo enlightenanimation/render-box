@@ -11,4 +11,4 @@ WebGL library for interactive street-imagery viewers with custom data.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

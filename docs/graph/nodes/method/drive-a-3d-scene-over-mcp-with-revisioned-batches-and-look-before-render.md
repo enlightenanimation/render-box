@@ -41,9 +41,7 @@ https://github.com/codepawl/crucible/blob/182149234edad5b8a123f7a87917ce2d8ef95c
 
 ## Links
 
-- alternative to [Test an engine editor by scripted input and screenshots](drive-an-engine-editor-by-scripted-input-and-screenshots.md) (`method:drive-an-engine-editor-by-scripted-input-and-screenshots`): structured scene operations with revisions instead of input events
-- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`): read in codepawl/67.js at 182149234eda: AGENTS.md
 
 ## Linked from
 

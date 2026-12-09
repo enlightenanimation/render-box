@@ -6,6 +6,11 @@ Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, 
 
 - Source: skills/render-box-glsl/SKILL.md
 
-## Linked from
+## Links
 
-- [Port a shader demo through a numpy reference and unit conversion](../method/port-a-shader-demo-through-a-numpy-reference-and-unit-conversion.md) (`method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversion`) alternative to this
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-glsl/SKILL.md:74 names ffmpeg.run
+- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`): skills/render-box-glsl/SKILL.md:3 names glsl.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-glsl/SKILL.md:61 names sandbox.run
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-glsl/SKILL.md:95 names Blender
+- uses [glslang](../tool/glslang.md) (`tool:glslang`): skills/render-box-glsl/SKILL.md:9 names glslang
+- uses [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`): skills/render-box-glsl/SKILL.md:95 names Lottie

@@ -4,7 +4,7 @@ Method · `method:retarget-human-or-hand-motion-to-a-robot-with-batched-optimisa
 
 Map captured human body (SMPL-X) or hand (MANO) motion onto a humanoid or robot hand by solving per-frame optimisation with task terms (keypoint positions, contacts, joint limits, self-collision), online or offline, batched over many sequences.
 
-- Source: https://github.com/openrobokit/robokit/tree/main/docs/guide
+- Source: https://github.com/openrobokit/robokit/blob/057139f679c0a4608f5052403f5bee71a3956bd0/docs/guide/humanoid_retargeting.md
 - Also called: hand retargeting, humanoid retargeting, smplx to robot
 
 ## When to use
@@ -41,8 +41,7 @@ openrobokit/robokit docs/guide/full_body_retargeting.md, hand_retargeting.md; ex
 
 ## Links
 
-- alternative to [Rigged result check: skeleton, weights, retarget](../verifier/rigged-result-skeleton-weights-retarget-check.md) (`verifier:rigged-result-skeleton-weights-retarget-check`): optimisation-based retargeting with contact and collision terms for robots
-- part of [robokit](../repo/openrobokit--robokit.md) (`repo:openrobokit/robokit`)
+- part of [robokit](../repo/openrobokit--robokit.md) (`repo:openrobokit/robokit`): method:retarget-human-or-hand-motion-to-a-robot-with-batched-optimisation provenance names 'openrobokit robokit'
 
 ## Linked from
 

@@ -11,7 +11,7 @@ Novel-to-short-drama app with shot framing and emotion controls; unread.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

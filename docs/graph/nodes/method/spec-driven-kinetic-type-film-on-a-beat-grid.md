@@ -41,7 +41,5 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- verifies [Kinetic film motion floor gate](../verifier/kinetic-film-motion-floor.md) (`verifier:kinetic-film-motion-floor`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:spec-driven-kinetic-type-film-on-a-beat-grid provenance names 'scenario labs skills'
+- verifies [Kinetic film motion floor gate](../verifier/kinetic-film-motion-floor.md) (`verifier:kinetic-film-motion-floor`): method:spec-driven-kinetic-type-film-on-a-beat-grid check names 'motion floor'

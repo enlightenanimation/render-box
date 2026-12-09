@@ -9,4 +9,4 @@ A proof script feeds an agent harness inputs larger than usual and checks that t
 
 ## Links
 
-- part of [uncut](../repo/balanov--uncut.md) (`repo:balanov/uncut`)
+- part of [uncut](../repo/balanov--uncut.md) (`repo:balanov/uncut`): verifier:prove-no-silent-context-truncation locator names 'balanov uncut'

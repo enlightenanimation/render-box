@@ -4,9 +4,9 @@ Method · `method:capture-an-agents-purpose-as-a-durable-ethos-file`
 
 Scan code and docs to infer implementation facts, then interview the owner on mission, must-nots and success criteria before writing one file that builders and evaluators read first.
 
-- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/ethos-explore/SKILL.md
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/ethos-explore/skill-card.md
 - Licence: Apache-2.0
-- Also called: agent purpose document, agent spec, ethos
+- Also called: agent purpose document, ethos
 
 ## When to use
 
@@ -42,4 +42,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/ethos-explore/SKILL.md
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:capture-an-agents-purpose-as-a-durable-ethos-file provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

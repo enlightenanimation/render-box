@@ -11,7 +11,7 @@ Turns a photo or address plus a style into a playable pixel JRPG world whose NPC
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

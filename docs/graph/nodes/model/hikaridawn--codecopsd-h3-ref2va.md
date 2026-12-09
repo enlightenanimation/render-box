@@ -9,7 +9,7 @@ CodecOPSD weights for MiniMax H3 reference-to-video; stackable with INT8 H3 and 
 
 ## Links
 
-- part of [MiniMax H3](minimax-h3.md) (`model:minimax-h3`)
+- part of [MiniMax H3](minimax-h3.md) (`model:minimax-h3`): model:hikaridawn/codecopsd-h3-ref2va summary names 'minimax h3'
 
 ## Linked from
 

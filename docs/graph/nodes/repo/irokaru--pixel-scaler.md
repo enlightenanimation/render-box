@@ -11,4 +11,4 @@ TypeScript pixel art upscaler using the xBR filter via xBRjs.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

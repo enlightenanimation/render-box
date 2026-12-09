@@ -11,7 +11,7 @@ NVIDIA extension for the Pi coding agent trimming repeated turns, context replay
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

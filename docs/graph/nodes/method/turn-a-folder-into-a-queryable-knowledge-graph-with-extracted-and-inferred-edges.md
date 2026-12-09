@@ -4,8 +4,9 @@ Method · `method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-
 
 Parse code deterministically with tree-sitter and docs with a model, tag every edge as extracted from source or inferred, cluster communities, and serve the graph over MCP so agents query it before reading raw files and update it after edits.
 
-- Source: https://github.com/graphify-labs/graphify
+- Source: https://github.com/graphify-labs/graphify/blob/10e7522ede1b4ddd1421bdc6c710988dfe9bc35a/CHANGELOG.md
 - Also called: code graph, graphify, graphrag, repo knowledge graph
+- 'graphify' also names, in rank order: `repo:graphify-labs/graphify`
 
 ## When to use
 
@@ -41,9 +42,9 @@ graphify-labs/graphify graphify/skill.md, AGENTS.md, GEMINI.md, docs/how-it-work
 
 ## Links
 
-- part of [graphify](../repo/graphify-labs--graphify.md) (`repo:graphify-labs/graphify`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [graphify](../repo/graphify-labs--graphify.md) (`repo:graphify-labs/graphify`): method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-and-inferred-edges provenance names 'graphify labs graphify'
+- uses [HTML](../format/html.md) (`format:html`): method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-and-inferred-edges method names 'html'
+- uses [JSON](../format/json.md) (`format:json`): method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-and-inferred-edges method names 'json'
 
 ## Linked from
 

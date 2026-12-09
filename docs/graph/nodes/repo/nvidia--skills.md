@@ -8,16 +8,17 @@ NVIDIA catalogue of agent skills and plugins (vision training, synthetic data, D
 - Pinned at: 27b6f9cdf524edaaabdd6a35a7eba42aecd76421
 - Licence: Apache-2.0
 - Also called: NVIDIA agent skills, NVIDIA verified plugins, SkillEvaluator, SkillSpector
+- 'skillevaluator' also names, in rank order: `verifier:skill-with-and-without-ablation`, `verifier:skill-lift`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Agent skill task evals (evals.json)](../verifier/agent-skill-task-evals.md) (`verifier:agent-skill-task-evals`)
-- uses [Golden retrieval regression set](../verifier/golden-retrieval-regression-set.md) (`verifier:golden-retrieval-regression-set`)
-- uses [Harbor sandboxed agent task](../verifier/harbor-sandboxed-agent-task.md) (`verifier:harbor-sandboxed-agent-task`)
-- uses [Reference target code eval](../verifier/reference-target-code-eval.md) (`verifier:reference-target-code-eval`)
-- uses [Skill trigger evals](../verifier/skill-trigger-evals.md) (`verifier:skill-trigger-evals`)
-- uses [Skill with-and-without ablation (SkillEvaluator Tier 3)](../verifier/skill-with-and-without-ablation.md) (`verifier:skill-with-and-without-ablation`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Agent skill task evals (evals.json)](../verifier/agent-skill-task-evals.md) (`verifier:agent-skill-task-evals`): repo:nvidia/skills summary names 'evals json'
+- uses [Golden retrieval regression set](../verifier/golden-retrieval-regression-set.md) (`verifier:golden-retrieval-regression-set`): verifier:golden-retrieval-regression-set locator names 'nvidia skills'
+- uses [Harbor sandboxed agent task](../verifier/harbor-sandboxed-agent-task.md) (`verifier:harbor-sandboxed-agent-task`): verifier:harbor-sandboxed-agent-task locator names 'nvidia skills'
+- uses [Reference target code eval](../verifier/reference-target-code-eval.md) (`verifier:reference-target-code-eval`): verifier:reference-target-code-eval locator names 'nvidia skills'
+- uses [Skill trigger evals](../verifier/skill-trigger-evals.md) (`verifier:skill-trigger-evals`): verifier:skill-trigger-evals locator names 'nvidia skills'
+- uses [Skill with-and-without ablation (SkillEvaluator Tier 3)](../verifier/skill-with-and-without-ablation.md) (`verifier:skill-with-and-without-ablation`): verifier:skill-with-and-without-ablation locator names 'nvidia skills'
 
 ## Linked from
 

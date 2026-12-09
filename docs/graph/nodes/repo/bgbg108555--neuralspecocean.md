@@ -11,6 +11,6 @@ Coastal ocean simulation in one 2.14 MB WebGL2 HTML file: wave run-up and backwa
 
 ## Links
 
-- part of [HTML](../format/html.md) (`format:html`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [HTML](../format/html.md) (`format:html`): repo:bgbg108555/neuralspecocean summary names 'html'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): read in bgbg108555/neuralspecocean at 28e52664837a: CONTRIBUTING.md names 'three', which op:web.capture runs (tool:three)

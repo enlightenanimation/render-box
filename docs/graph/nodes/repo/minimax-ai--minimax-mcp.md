@@ -11,4 +11,4 @@ Official MCP server for MiniMax speech, voice cloning, image and video generatio
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

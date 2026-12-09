@@ -4,7 +4,10 @@ Method · `method:write-a-browserless-og-image-render-with-fixed-canvas-and-modu
 
 Render social cards, GIFs or SVG from JSX/HTML without a browser by passing width and height on every call, making the root fill them, using block layout unless flex is needed, fitting headlines, and loading fonts once.
 
+- Source: https://github.com/kane50613/takumi/blob/ff33d6d5ca6320e387c0236da664d65713cc9a2a/docs/content/docs/performance.mdx
 - Also called: html to image, og image, satori alternative, social card, takumi
+- 'satori alternative' also names, in rank order: `repo:kane50613/takumi`
+- 'takumi' also names, in rank order: `repo:kane50613/takumi`
 
 ## When to use
 
@@ -41,6 +44,6 @@ kane50613/takumi .agents/skills/takumi-og-image/SKILL.md, takumi-deploy/SKILL.md
 ## Links
 
 - alternative to [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): web.snapshot renders a page in a browser; this lays out JSX/CSS in a native engine without Chromium for static cards.
-- part of [takumi](../repo/kane50613--takumi.md) (`repo:kane50613/takumi`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [takumi](../repo/kane50613--takumi.md) (`repo:kane50613/takumi`): method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts provenance names 'kane50613 takumi'
+- uses [PNG](../format/png.md) (`format:png`): method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts inputs names 'png'
+- uses [SVG](../format/svg.md) (`format:svg`): method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts summary names 'svg'

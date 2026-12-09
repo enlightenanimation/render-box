@@ -4,7 +4,7 @@ Method · `method:fall-through-a-generation-provider-ladder-with-breakers`
 
 Order providers as rungs; each rung has a timeout, honours a stated Retry-After, trips a breaker that escalates its cooldown on repeated failure, and is probed back automatically so the next rung serves meanwhile.
 
-- Source: repo:nirholas/three.ws prompts/archive/103-forge-hardening-03-image-ladder-outage-contract.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/103-forge-hardening-03-image-ladder-outage-contract.md
 - Also called: circuit breaker, failover ladder, provider fallback
 
 ## When to use
@@ -41,8 +41,4 @@ repo:nirholas/three.ws prompts/archive/103-forge-hardening-03-image-ladder-outag
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-
-## Linked from
-
-- [Route subagent tasks up a cost ladder with an outcome ledger](route-subagent-tasks-up-a-cost-ladder-with-an-outcome-ledger.md) (`method:route-subagent-tasks-up-a-cost-ladder-with-an-outcome-ledger`) alternative to this
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:fall-through-a-generation-provider-ladder-with-breakers provenance names 'nirholas three ws'

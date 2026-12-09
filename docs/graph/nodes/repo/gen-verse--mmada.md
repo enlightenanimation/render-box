@@ -12,4 +12,4 @@ Source repository · `repo:gen-verse/mmada`
 ## Links
 
 - alternative to [BAGEL](bytedance-seed--bagel.md) (`repo:bytedance-seed/bagel`): both unified understand-and-generate models named in the same trend post
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

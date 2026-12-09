@@ -41,6 +41,5 @@ https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7f
 
 ## Links
 
-- alternative to [Direct a Three.js game build through routed specialist skills](direct-a-threejs-game-build-through-routed-specialist-skills.md) (`method:direct-a-threejs-game-build-through-routed-specialist-skills`): routes across twelve engines instead of directing one engine's build
-- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`)
-- uses [Skill trigger evals](../verifier/skill-trigger-evals.md) (`verifier:skill-trigger-evals`)
+- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`): method:route-a-game-request-by-engine-fingerprint-to-a-minimal-skill-set provenance names 'gamedev skills awesome gamedev agent skills'
+- uses [Skill trigger evals](../verifier/skill-trigger-evals.md) (`verifier:skill-trigger-evals`): read in gamedev-skills/awesome-gamedev-agent-skills at 38c4a0267b7f: docs/INSTALLATION.md names 'should trigger'

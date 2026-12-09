@@ -4,6 +4,8 @@ Method · `method:audit-enclosed-volume-after-area-preserving-mesh-smoothing`
 
 A smoothed shell can retain its topology and silhouette while it contracts. A science or fabrication illustration can silently change scale.
 
+- Source: docs/methods-geometry-mesh.md#audit-enclosed-volume-after-area-preserving-mesh-smoothing
+
 ## Decide
 
 For a closed oriented mesh, record enclosed volume and a feature scale before smoothing. If volume is a required invariant, choose an algorithm or an explicit volume correction and verify local shape separately.

@@ -12,7 +12,7 @@ JavaScript library drawing interactive figures from data and layout JSON: statis
 ## Links
 
 - alternative to [d3](../tool/d3.md) (`tool:d3`): declarative JSON figure spec instead of hand-built D3
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

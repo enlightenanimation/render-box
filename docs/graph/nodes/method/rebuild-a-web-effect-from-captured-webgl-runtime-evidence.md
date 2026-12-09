@@ -7,6 +7,7 @@ Recreate a reference site's visual effect by capturing runtime evidence (shader 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/scenarios/od-web-effect-extractor/SKILL.md
 - Licence: Apache-2.0
 - Also called: shader extractor, web effect clone, webgl interception
+- 'shader extractor' also names, in rank order: `project:web-shader-extractor`
 
 ## When to use
 
@@ -42,6 +43,7 @@ nexu-io/open-design plugins/_official/scenarios/od-web-effect-extractor/SKILL.md
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- requires [Chrome DevTools MCP](../tool/chrome-devtools-mcp.md) (`tool:chrome-devtools-mcp`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:rebuild-a-web-effect-from-captured-webgl-runtime-evidence provenance names 'nexu io open design'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Chrome DevTools MCP](../tool/chrome-devtools-mcp.md) (`tool:chrome-devtools-mcp`): read in nexu-io/open-design at cfd8c4fa3a1e: plugins/_official/scenarios/od-web-effect-extractor/SKILL.md names 'chrome devtools mcp'
+- uses [three](../tool/three.md) (`tool:three`): method:rebuild-a-web-effect-from-captured-webgl-runtime-evidence decision names 'three'

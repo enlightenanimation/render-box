@@ -4,7 +4,7 @@ Method · `method:pull-library-assets-with-their-licence-and-provenance`
 
 Search an indexed local asset library, look at candidates, check licence and AI-generation status, and pull chosen files into the project with the licence and source recorded.
 
-- Source: https://github.com/digitalhobbit/assetcat
+- Source: https://github.com/digitalhobbit/assetcat/blob/e778f0724f2a73a4ebb4ec90a71c7066826e525e/skills/assetcat/SKILL.md
 - Also called: asset library search, asset licence check, game asset provenance
 
 ## When to use
@@ -42,4 +42,4 @@ digitalhobbit/assetcat skills/assetcat/SKILL.md
 ## Links
 
 - alternative to [Search a CC0 asset catalog before generating a 3D model](search-a-cc0-asset-catalog-before-generating-a-3d-model.md) (`method:search-a-cc0-asset-catalog-before-generating-a-3d-model`): works over the user's purchased packs with per-pack licences
-- part of [assetcat](../repo/digitalhobbit--assetcat.md) (`repo:digitalhobbit/assetcat`)
+- part of [assetcat](../repo/digitalhobbit--assetcat.md) (`repo:digitalhobbit/assetcat`): method:pull-library-assets-with-their-licence-and-provenance provenance names 'digitalhobbit assetcat'

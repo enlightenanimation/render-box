@@ -11,6 +11,5 @@ Fast video to GLB and splat reconstruction.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:stable-x/stablerecon summary names 'glb'

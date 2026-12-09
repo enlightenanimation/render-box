@@ -6,6 +6,7 @@ One warm directional key through a window rakes procedural wood in a dark room; 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md
 - Also called: ablation, score out of 10, scorecard, wood lighting
+- 'score out of 10' also names, in rank order: `method:game-dev-combat-skill-polish`, `method:score-against-an-anchored-rubric-and-improve-to-a-target`
 
 ## When to use
 
@@ -41,10 +42,8 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:3d-wood-lighting-scorecard provenance names 'mengto skills'
+- requires [three](../tool/three.md) (`tool:three`): method:3d-wood-lighting-scorecard inputs names 'three'
 
 ## Linked from
 

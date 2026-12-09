@@ -11,5 +11,5 @@ Gigascale image-to-3D with spatial sparse attention and a sparse SDF VAE; Gradio
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Wavefront OBJ](../format/obj.md) (`format:obj`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Wavefront OBJ](../format/obj.md) (`format:obj`): repo:dreamtechai/direct3d-s2 summary names 'obj'

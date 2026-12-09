@@ -41,5 +41,5 @@ https://github.com/tangency-labs/fieldcraft/blob/1d681a15f6e7744cc322491b7e80ca9
 
 ## Links
 
-- part of [fieldcraft](../repo/tangency-labs--fieldcraft.md) (`repo:tangency-labs/fieldcraft`)
-- uses [Abaqus input deck](../format/abaqus-inp.md) (`format:abaqus-inp`)
+- part of [fieldcraft](../repo/tangency-labs--fieldcraft.md) (`repo:tangency-labs/fieldcraft`): method:mesh-a-part-like-an-analyst-look-symmetry-plan-mark-relax expected_artifact names 'hex mesh'
+- uses [Abaqus input deck](../format/abaqus-inp.md) (`format:abaqus-inp`): read in tangency-labs/fieldcraft at 1d681a15f6e7: docs/meshing/literature.md names 'abaqus'

@@ -4,13 +4,22 @@ Render Box operation · `op:mermaid.render`
 
 A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome.
 
+- Source: ops.py (OPS['mermaid.render'])
 - Status: offered
 - State: world_derived
 - Also called: mermaid.render
 
+## Guidance
+
+A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them.
+
+## Links
+
+- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): ops.py row mermaid.render: its guidance names Chrome
+- uses [mermaid-cli](../tool/mermaid-cli.md) (`tool:mermaid-cli`): ops.py row mermaid.render: its guidance names Mermaid
+
 ## Linked from
 
-- [draw.io diagram XML](../format/drawio.md) (`format:drawio`) alternative to this
 - [Draw Excalidraw diagrams from a bound scene script](../method/draw-excalidraw-diagrams-from-a-bound-scene-script.md) (`method:draw-excalidraw-diagrams-from-a-bound-scene-script`) alternative to this
-- [Document a codebase as perspective diagrams that recurse into child folders](../method/perspective-recursive-architecture-diagrams.md) (`method:perspective-recursive-architecture-diagrams`) uses this
 - [oh-my-mermaid](../repo/oh-my-mermaid--oh-my-mermaid.md) (`repo:oh-my-mermaid/oh-my-mermaid`) uses this
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

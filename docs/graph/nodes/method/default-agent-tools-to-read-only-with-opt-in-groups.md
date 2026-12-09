@@ -4,7 +4,7 @@ Method · `method:default-agent-tools-to-read-only-with-opt-in-groups`
 
 Expose an agent tool surface read-only by default; group risky tools (payments, writes) behind explicit opt-in, confirmation flags and preview variants, all enforced from one policy table.
 
-- Source: repo:nirholas/three.ws docs/prompts/03-mcp-tool-policy-skill.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/docs/prompts/03-mcp-tool-policy-skill.md
 - Also called: mcp tool policy, read-only default tools
 
 ## When to use
@@ -41,4 +41,4 @@ repo:nirholas/three.ws docs/prompts/03-mcp-tool-policy-skill.md
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:default-agent-tools-to-read-only-with-opt-in-groups provenance names 'nirholas three ws'

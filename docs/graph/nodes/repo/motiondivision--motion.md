@@ -11,7 +11,7 @@ Animation library for React and JavaScript (formerly Framer Motion).
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:prompt-delit-albedo-and-alpha-cutout-textures`
 
 Prompt an image model for game textures as flat, orthographic, evenly lit albedo with no baked shadows, and for vegetation as alpha cutouts with the root line at the bottom edge and fixed margins; record requested versus returned size.
 
+- Source: https://github.com/julian-adv/openmmo/blob/c3ef8b4c163437315e144c67138a77e9f07f42b8/doc/assets/dungeon-cave-prompts.json
 - Also called: albedo prompt, foliage cutout, generated textures, seamless bark
 
 ## When to use
@@ -40,5 +41,5 @@ github.com/samg-coder/bakedvoxellighting docs/*-prompts.md
 
 ## Links
 
-- part of [BakedVoxelLighting](../repo/samg-coder--bakedvoxellighting.md) (`repo:samg-coder/bakedvoxellighting`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [BakedVoxelLighting](../repo/samg-coder--bakedvoxellighting.md) (`repo:samg-coder/bakedvoxellighting`): method:prompt-delit-albedo-and-alpha-cutout-textures provenance names 'samg coder bakedvoxellighting'
+- uses [PNG](../format/png.md) (`format:png`): read in julian-adv/openmmo at c3ef8b4c1634: doc/assets/dungeon-cave-prompts.json names 'png'

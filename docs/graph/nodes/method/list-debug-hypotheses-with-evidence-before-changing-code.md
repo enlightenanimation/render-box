@@ -4,8 +4,10 @@ Method · `method:list-debug-hypotheses-with-evidence-before-changing-code`
 
 Make the agent write every hypothesis and the evidence for and against it into a debug file before editing code, then test the hypothesis with no contrary evidence first.
 
+- Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/.agents/skills/diagnosing-bugs/SKILL.md
 - Status: proposed
 - Also called: DEBUG.md, debug hypothesis, root cause
+- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`
 
 ## When to use
 
@@ -41,4 +43,4 @@ post:2043469166418735204; repo:lichamnesia/lich-skills skills/debug-hypothesis
 
 ## Links
 
-- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`)
+- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`): method:list-debug-hypotheses-with-evidence-before-changing-code provenance names 'lichamnesia lich skills'

@@ -4,7 +4,9 @@ Method · `method:prompt-an-llm-to-write-a-grid-transform-program`
 
 Give training input/output grids with shapes and ask for one Python transform(grid) function; run it on training pairs and score exact match and overlap before trusting it on test inputs.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/scripts/arc_agi/prompts/system_prompt.md
 - Also called: ARC-AGI program synthesis, transform function prompt
+- 'arc agi program synthesis' also names, in rank order: `method:solve-grid-tasks-by-writing-transform-code-with-per-example-feedback`
 
 ## When to use
 
@@ -40,9 +42,8 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/scripts/arc_agi/prompts/system_promp
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-- requires [ARC grid exact match and label IoU](../verifier/arc-grid-exact-match-and-label-iou.md) (`verifier:arc-grid-exact-match-and-label-iou`)
-- uses [python](../tool/python.md) (`tool:python`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:prompt-an-llm-to-write-a-grid-transform-program provenance names 'comet ml opik'
+- uses [python](../tool/python.md) (`tool:python`): method:prompt-an-llm-to-write-a-grid-transform-program summary names 'python'
 
 ## Linked from
 

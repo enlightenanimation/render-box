@@ -11,4 +11,4 @@ Source repository · `repo:ma1902056219-coder/openpixel`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

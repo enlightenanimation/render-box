@@ -4,9 +4,11 @@ Method · `method:author-a-motion-style-recipe-card`
 
 Write one reusable motion style as a short card: look table with starting values, timed motion rules, required inputs, things to avoid and a review check.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/library/skills
+- Source: https://github.com/nexu-io/opengame/blob/9c3754a931cd9733df3e8177aed914b1a8eb9301/library/README.md
 - Licence: Apache-2.0
 - Also called: look motion avoid review, motion recipe, openmotion style skill, style card
+- 'motion recipe' also names, in rank order: `method:compile-sprite-animation-prompts-and-qa-from-one-versioned-motion-recipe`
+- 'style card' also names, in rank order: `method:teach-a-design-style-through-its-own-motion`
 
 ## When to use
 
@@ -42,5 +44,5 @@ nexu-io/opengame library/skills/openmotion-*/SKILL.md (pin c8dd9739)
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:author-a-motion-style-recipe-card provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

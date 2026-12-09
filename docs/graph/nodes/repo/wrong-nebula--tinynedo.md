@@ -11,4 +11,4 @@ TinyNeDO: 26.8KB neural physics model in browser driving cloth tearing, Cosserat
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

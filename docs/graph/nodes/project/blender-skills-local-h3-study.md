@@ -9,5 +9,5 @@ Article measuring 97 runs of 28 Blender skills with local MiniMax H3: four-quadr
 
 ## Links
 
-- implements [Lock a turnaround sheet before 3D or video generation](../method/lock-a-turnaround-sheet-before-generating-3d.md) (`method:lock-a-turnaround-sheet-before-generating-3d`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- implements [Lock a turnaround sheet before 3D or video generation](../method/lock-a-turnaround-sheet-before-generating-3d.md) (`method:lock-a-turnaround-sheet-before-generating-3d`): method:lock-a-turnaround-sheet-before-generating-3d provenance names 'blender skills local h3 study'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): project:blender-skills-local-h3-study summary names 'minimax h3'

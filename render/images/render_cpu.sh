@@ -282,8 +282,8 @@ if [ "$RENDER_FFMPEG" = source ]; then
       --extra-ldflags="-L/tmp/oh264/lib -Wl,--disable-new-dtags -Wl,-rpath,/data/.engine/codecs:/opt/ffmpeg/lib" \
     && make -j"$(nproc)" ffmpeg )
   install -m 755 /tmp/ffmpeg-oh264/ffmpeg /opt/ffmpeg/bin/ffmpeg-openh264
-  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8' || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
-  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep -q 'libopenh264.so.8 => not found' || render_fail "an OpenH264 library is already in the image"
+  readelf -d /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8' >/dev/null || render_fail "ffmpeg-openh264 does not name libopenh264.so.8"
+  ldd /opt/ffmpeg/bin/ffmpeg-openh264 | grep 'libopenh264.so.8 => not found' >/dev/null || render_fail "an OpenH264 library is already in the image"
   mkdir -p /opt/ffmpeg/share/licenses/openh264-headers
   cp "/tmp/openh264-${OPENH264_VERSION}/LICENSE" /opt/ffmpeg/share/licenses/openh264-headers/
   rm -rf /tmp/ffmpeg.tar.xz "/tmp/ffmpeg-${FFMPEG_VERSION}" /tmp/ffmpeg-oh264 /tmp/ff-oh264 /tmp/openh264.tar.gz "/tmp/openh264-${OPENH264_VERSION}" /tmp/oh264
@@ -444,7 +444,7 @@ render_record_binary whisper.cpp-server "$WHISPER_TAG" MIT "git+https://github.c
 render_record_weight ggml-small.bin "$MODEL_REVISION" MIT "https://huggingface.co/ggerganov/whisper.cpp/resolve/${MODEL_REVISION}/ggml-small.bin" /opt/tools/models/ggml-small.bin
 # HyperFrames looks under $HOME, and the worker's HOME is /work/home.
 ln -sf /opt/tools/models/ggml-small.bin /work/home/.cache/hyperframes/whisper/models/ggml-small.bin
-WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | head -n 1 | cut -c1-60 || true)"
+WHISPER="$(/opt/tools/bin/whisper-cli --help 2>&1 | sed -n 1p | cut -c1-60 || true)"
 
 cat > /opt/tools/env.sh <<EOF
 # Sourced by anything that renders. Absolute paths only, so nothing reaches npm or a HOME cache.
@@ -538,8 +538,8 @@ echo "$TYPST_SHA256  /tmp/typst.txz" | sha256sum -c --strict --quiet - || render
 tar -xJf /tmp/typst.txz -C /tmp --no-same-owner
 install -m 755 /tmp/typst-${RENDER_UNAME}-unknown-linux-musl/typst /opt/tools/bin/typst
 rm -rf /tmp/resvg.tgz /tmp/typst.txz /tmp/typst-${RENDER_UNAME}-unknown-linux-musl
-/opt/tools/bin/resvg --version | grep -q "$RESVG_VERSION" || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
-/opt/tools/bin/typst --version | grep -q "$TYPST_VERSION" || render_fail "typst reports $(/opt/tools/bin/typst --version)"
+/opt/tools/bin/resvg --version | grep "$RESVG_VERSION" >/dev/null || render_fail "resvg reports $(/opt/tools/bin/resvg --version)"
+/opt/tools/bin/typst --version | grep "$TYPST_VERSION" >/dev/null || render_fail "typst reports $(/opt/tools/bin/typst --version)"
 render_record_binary resvg "$RESVG_VERSION" "Apache-2.0 OR MIT" "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-${RENDER_UNAME}.tar.gz" /opt/tools/bin/resvg
 render_record_binary typst "$TYPST_VERSION" Apache-2.0 "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${RENDER_UNAME}-unknown-linux-musl.tar.xz" /opt/tools/bin/typst
 
@@ -575,7 +575,7 @@ for need in ("libsvtav1", "libvpx-vp9", "qtrle"):
     if need not in av.codecs_available: sys.exit(f"av lacks {need}, which Manim needs")
 print("av", av.__version__, "on", {k: ".".join(map(str, v)) for k, v in av.library_versions.items()})
 PY
-  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | head -n 1)"
+  AV_EXT="$(find /opt/tools/manim/lib/python3.12/site-packages/av -name '*.so' -exec grep -l avcodec_find_encoder {} + | sort | sed -n 1p)"
   [ -n "$AV_EXT" ] || render_fail "no av extension module links libavcodec"
   case "$(ldd "$AV_EXT" | awk '/libavcodec/ {print $3}')" in /opt/ffmpeg/lib/libavcodec.so.*) ;;
     *) render_fail "av's libavcodec is not /opt/ffmpeg/lib's" ;; esac
@@ -682,7 +682,7 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   echo "$DEEPFILTER_SHA256  /tmp/deep-filter" | sha256sum -c --strict --quiet - || render_fail "deep-filter ${DEEPFILTER_VERSION} is not the pinned executable"
   install -m 755 /tmp/deep-filter /opt/tools/bin/deep-filter
   rm -f /tmp/deep-filter
-  /opt/tools/bin/deep-filter --version 2>&1 | grep -q "$DEEPFILTER_VERSION" || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | head -n 1)"
+  /opt/tools/bin/deep-filter --version 2>&1 | grep "$DEEPFILTER_VERSION" >/dev/null || render_fail "deep-filter reports $(/opt/tools/bin/deep-filter --version 2>&1 | sed -n 1p)"
   render_record_binary deep-filter "$DEEPFILTER_VERSION" "MIT OR Apache-2.0" "$DEEPFILTER_URL" /opt/tools/bin/deep-filter
 else
   echo "no deep-filter on $RENDER_ARCH: the release's aarch64 build is not pinned, so audio.clean runs only its FFmpeg methods here"
@@ -891,6 +891,7 @@ case "${RENDER_LIGHT_SET:-}" in 0|1) ;; *) render_fail "RENDER_LIGHT_SET is '${R
 case "${RENDER_WAVE2:-}" in 0|1) ;; *) render_fail "RENDER_WAVE2 is '${RENDER_WAVE2:-}', not 0 or 1 (carries.env)" ;; esac
 [ "$RENDER_WAVE2" = 0 ] || [ "$RENDER_LIGHT_SET" = 1 ] || render_fail "RENDER_WAVE2=1 needs RENDER_LIGHT_SET=1 (carries.env)"
 # A carry may name fewer groups (RENDER_WAVE2_GROUPS): cli_tools builds MLT against the recipe's own LGPL FFmpeg.
+# godot is the Godot binary alone (cli_tools installs it too, through open/wave2/godot.sh): the hosted image's choice.
 WAVE2_GROUPS="${RENDER_WAVE2_GROUPS:-python_media web_libs cli_tools threed}"
 if [ "$RENDER_LIGHT_SET" = 1 ]; then
   echo "== the light set: supporting tools for sandbox.run, no engine operation of their own (open)"
@@ -910,18 +911,24 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
     [ "$(stat -c %s "$2")" = "$3" ] || render_fail "$1 is $(stat -c %s "$2") bytes, pinned $3"
     echo "$4  $2" | sha256sum -c --strict --quiet - || render_fail "$1 is not the pinned file (sha256 $4)"
   }
-  # light_hold PYTHON FILE: what the venv holds before the set. light_held PYTHON FILE [PACKAGE>REQUIREMENT...]: nothing it
-  # held changed, and uv pip check names no unmet requirement but the ones given (each left out on purpose).
-  light_hold() { uv pip freeze --python "$1" | LC_ALL=C sort > "$2"; }
+  # light_hold PYTHON FILE: what the venv holds before the set, and the requirements it already left unmet (FILE.unmet).
+  # light_held PYTHON FILE [PACKAGE>REQUIREMENT...]: nothing it held changed, and uv pip check names no unmet requirement
+  # the set brought but the ones given (each left out on purpose). An unmet requirement the venv had before the set is
+  # not the set's: 9 Dec 2026, a builder resumed after the ML set had added supervision and python-doctr to the ml venv,
+  # and their own unmet requirements failed this row on a rerun.
+  light_unmet() {
+    uv pip check --python "$1" > /tmp/light-pip-check.txt 2>&1 || true
+    grep -Eq '^Checked [0-9]+ package' /tmp/light-pip-check.txt || render_fail "uv pip check did not run on $1: $(head -c 300 /tmp/light-pip-check.txt)"
+    grep '^The package ' /tmp/light-pip-check.txt | sed -E 's/^The package `([^`]+)` requires `([^`]+)`, but it.s not installed$/\1>\2/' \
+      | LC_ALL=C sort -u || true
+  }
+  light_hold() { uv pip freeze --python "$1" | LC_ALL=C sort > "$2"; light_unmet "$1" > "$2.unmet"; }
   light_held() {
     local python="$1" held="$2" moved unmet
     shift 2
     moved="$(uv pip freeze --python "$python" | LC_ALL=C sort | comm -23 "$held" - | tr '\n' ' ')"
     [ -z "${moved// /}" ] || render_fail "the light set changed what $python held: $moved"
-    uv pip check --python "$python" > /tmp/light-pip-check.txt 2>&1 || true
-    grep -Eq '^Checked [0-9]+ package' /tmp/light-pip-check.txt || render_fail "uv pip check did not run on $python: $(head -c 300 /tmp/light-pip-check.txt)"
-    unmet="$(grep '^The package ' /tmp/light-pip-check.txt | sed -E 's/^The package `([^`]+)` requires `([^`]+)`, but it.s not installed$/\1>\2/' \
-      | grep -vxF -f <(printf '%s\n' "$@") | tr '\n' ' ' || true)"
+    unmet="$(light_unmet "$python" | comm -23 - "$held.unmet" | grep -vxF -f <(printf '%s\n' "$@") | tr '\n' ' ' || true)"
     [ -z "${unmet// /}" ] || render_fail "$python: requirements the light set does not meet: $unmet"
   }
   mkdir -p /tmp/light
@@ -960,7 +967,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   [ "$(/opt/tools/ml/bin/python -c 'import torch; print(torch.__version__)')" = "${TORCH_VERSION}+cpu" ] || render_fail "the light set moved the ml venv's torch"
   [ "$(/opt/tools/ml/bin/python -c 'import importlib.metadata as m; print(m.version("torchaudio"))')" = "${TORCHAUDIO_VERSION}+cpu" ] || render_fail "the ml venv's torchaudio is not ${TORCHAUDIO_VERSION}+cpu"
   for py in /opt/tools/venv/bin/python /opt/tools/gfx/bin/python /opt/tools/ml/bin/python /opt/tools/manim/bin/python; do
-    ! uv pip freeze --python "$py" | grep -Eiq '^(pyfluidsynth|pretty[-_]midi|madmom)==' || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
+    ! uv pip freeze --python "$py" | grep -Ei '^(pyfluidsynth|pretty[-_]midi|madmom)==' >/dev/null || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
   done
   render_record_pip /opt/tools/ml/bin/python librosa ISC
   render_record_pip /opt/tools/ml/bin/python scikit-learn BSD-3-Clause
@@ -1036,7 +1043,7 @@ PY
   # soundfont dependency (timgm6mb-soundfont | sf3-soundfont-gm), so apt never picks TimGM6mb (GPL-2.0).
   apt_install musescore-general-soundfont
   apt_install fluidsynth
-  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep -q 'install ok installed'; then
+  if dpkg-query -W -f='${Status}' timgm6mb-soundfont 2>/dev/null | grep 'install ok installed' >/dev/null; then
     render_fail "timgm6mb-soundfont (GPL-2.0) is installed: the light set carries MuseScore General only"
   fi
   [ -s "$LIGHT_SOUNDFONT" ] || render_fail "musescore-general-soundfont installed no $LIGHT_SOUNDFONT"
@@ -1063,7 +1070,7 @@ PY
     > /tmp/light/sfizz-cmake.log 2>&1 || render_fail "sfizz's cmake failed: $(tail -c 600 /tmp/light/sfizz-cmake.log)"
   cmake --build /tmp/sfizz-build -j"$(nproc)" --target sfizz_render > /tmp/light/sfizz-build.log 2>&1 \
     || render_fail "sfizz_render did not build: $(tail -c 600 /tmp/light/sfizz-build.log)"
-  SFIZZ_BIN="$(find /tmp/sfizz-build -type f -name sfizz_render -perm -u+x | head -n 1)"
+  SFIZZ_BIN="$(find /tmp/sfizz-build -type f -name sfizz_render -perm -u+x | sed -n 1p)"
   [ -n "$SFIZZ_BIN" ] || render_fail "the sfizz build made no sfizz_render"
   install -m 755 "$SFIZZ_BIN" /opt/tools/bin/sfizz_render
   /opt/tools/bin/sfizz_render --help > /tmp/light/sfizz-help.txt 2>&1 || true
@@ -1154,6 +1161,7 @@ VCSL
           video-depth-anything-small:/opt/tools/models/video-depth-anything-small spkrec-ecapa-voxceleb:/opt/tools/models/spkrec-ecapa-voxceleb
           parakeet-tdt-0.6b-v3:/opt/tools/models/parakeet-tdt-0.6b-v3 uharfbuzz:/opt/tools/share/licenses/uharfbuzz" ;;
         web_libs) WAVE2_LICENCES+=" web-libs:/opt/tools/share/licenses/web-libs resvg-js:/opt/tools/share/licenses/resvg-js" ;;
+        godot) WAVE2_LICENCES+=" godot:/opt/tools/godot" ;;
         cli_tools) WAVE2_LICENCES+=" godot:/opt/tools/godot shaka-packager:/opt/tools/share/licenses/shaka-packager mlt:/opt/tools/mlt/share/licenses/mlt
           imagemagick:/opt/tools/imagemagick/share/licenses/imagemagick supercollider-scsynth:/opt/tools/share/licenses/supercollider-scsynth" ;;
         threed) WAVE2_LICENCES+=" gltfpack:/opt/tools/gltfpack usd-core:/opt/tools/share/licenses/usd-core mve-texrecon:/opt/tools/mve/share/licenses
@@ -1256,10 +1264,11 @@ echo "== the tool ops on fixtures"
 # in a scratch folder with out/, the image's environment, HOME=/work/home. One that fails stops the bake.
 mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke
 # The flavour's cases: the open image builds each command for what it carries (no GSAP, its own encoders), names its
-# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP).
+# containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP). RENDER_SMOKE_FIRST (the GCE
+# bake's risk list: ops whose cases no proven image ran) names the ops whose cases run first, so a new one fails early.
 jq -n --arg skip "$RENDER_SMOKE_SKIP" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
-  --argjson encoders "$FF_ENCODERS" \
-  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video,
+  --argjson encoders "$FF_ENCODERS" --arg first "${RENDER_SMOKE_FIRST:-}" \
+  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video, first: ($first | split(",") | map(select(length > 0))),
     carries: (if $ffmpeg == "apt" then null else {gsap: ($gsap == "1"), encoders: $encoders, openh264: false} end)}' \
   > /tmp/toolsmoke/flavour.json
 chmod a+r /tmp/toolsmoke/flavour.json
@@ -1549,7 +1558,7 @@ def fixture(folder):
     # chem.run's script: the build-time probes of the chemistry interpreter (benzene sanitises, H2's SCF converges,
     # GRI-Mech 3.0's equilibrium keeps every element, NaCl is space group 225, and, where tblite is, water's GFN2-xTB
     # energy), written to out/result.json with NaCl as out/nacl.cif for chem.measure.
-    (f / "chem_probe.py").write_text('import json, os\nfrom pathlib import Path\nout = Path("out")\nprobes = {}\nfrom rdkit import Chem\nprobes["benzene_sanitises"] = Chem.MolFromSmiles("c1ccccc1") is not None\nfrom pyscf import gto, scf\nmf = scf.RHF(gto.M(atom="H 0 0 0; H 0 0 0.74", basis="sto-3g", verbose=0))\nenergy = mf.kernel()\nprobes["h2_scf_converged"] = bool(mf.converged)\nimport cantera as ct\ngas = ct.Solution("gri30.yaml")\ngas.TPX = 1500.0, ct.one_atm, "CH4:1, O2:2, N2:7.52"\nbefore = [gas.elemental_mass_fraction(e) for e in gas.element_names]\ngas.equilibrate("HP")\nafter = [gas.elemental_mass_fraction(e) for e in gas.element_names]\nprobes["gri30_elements_conserved"] = max(abs(a - b) for a, b in zip(before, after)) < 1e-9\nfrom pymatgen.core import Lattice, Structure\nfrom pymatgen.symmetry.analyzer import SpacegroupAnalyzer\nnacl = Structure.from_spacegroup("Fm-3m", Lattice.cubic(5.64), ["Na", "Cl"], [[0, 0, 0], [0.5, 0.5, 0.5]])\nprobes["nacl_spacegroup_225"] = SpacegroupAnalyzer(nacl).get_space_group_number() == 225\nnacl.to(filename=str(out / "nacl.cif"))\ntry:\n    from tblite.ase import TBLite\nexcept ImportError:\n    TBLite = None\nif TBLite is not None:\n    from ase.build import molecule\n    water = molecule("H2O")\n    water.calc = TBLite(method="GFN2-xTB", verbosity=0)\n    probes["water_gfn2_energy_ev"] = float(water.get_potential_energy())\n(out / "result.json").write_text(json.dumps({"converged": all(v is True for k, v in probes.items() if isinstance(v, bool)),\n                                             "scf_converged": bool(mf.converged), "energy_ev": float(energy) * 27.211386,\n                                             "seed": int(os.environ["RENDER_SEED"]), "probes": probes}, indent=1))\n')
+    (f / "chem_probe.py").write_text('import json, os\nos.environ["OMP_NUM_THREADS"] = "1"  # PySCF and tblite each bring an OpenMP runtime\nfrom pathlib import Path\nout = Path("out")\nprobes = {}\nfrom rdkit import Chem\nprobes["benzene_sanitises"] = Chem.MolFromSmiles("c1ccccc1") is not None\nfrom pyscf import gto, scf\nmf = scf.RHF(gto.M(atom="H 0 0 0; H 0 0 0.74", basis="sto-3g", verbose=0))\nenergy = mf.kernel()\nprobes["h2_scf_converged"] = bool(mf.converged)\nimport cantera as ct\ngas = ct.Solution("gri30.yaml")\ngas.TPX = 1500.0, ct.one_atm, "CH4:1, O2:2, N2:7.52"\nbefore = [gas.elemental_mass_fraction(e) for e in gas.element_names]\ngas.equilibrate("HP")\nafter = [gas.elemental_mass_fraction(e) for e in gas.element_names]\nprobes["gri30_elements_conserved"] = max(abs(a - b) for a, b in zip(before, after)) < 1e-7\nfrom pymatgen.core import Lattice, Structure\nfrom pymatgen.symmetry.analyzer import SpacegroupAnalyzer\nnacl = Structure.from_spacegroup("Fm-3m", Lattice.cubic(5.64), ["Na", "Cl"], [[0, 0, 0], [0.5, 0.5, 0.5]])\nprobes["nacl_spacegroup_225"] = SpacegroupAnalyzer(nacl).get_space_group_number() == 225\nnacl.to(filename=str(out / "nacl.cif"))\ntry:\n    from tblite.ase import TBLite\nexcept ImportError:\n    TBLite = None\nif TBLite is not None:\n    from ase.build import molecule\n    water = molecule("H2O")\n    water.calc = TBLite(method="GFN2-xTB", verbosity=0)\n    probes["water_gfn2_energy_ev"] = float(water.get_potential_energy())\n(out / "result.json").write_text(json.dumps({"converged": all(v is True for k, v in probes.items() if isinstance(v, bool)),\n                                             "scf_converged": bool(mf.converged), "energy_ev": float(energy) * 27.211386,\n                                             "seed": int(os.environ["RENDER_SEED"]), "probes": probes}, indent=1))\n')
     # cad.build's part: a 40 x 20 x 10 mm plate with a 4 mm hole and 2 mm vertical fillets (one solid, 7840 cubic
     # mm, measured), checked against its spec below; model.preview draws the STEP that case writes.
     (f / "plate.py").write_text("from build123d import *\nwith BuildPart() as p:\n    Box(40, 20, 10)\n"
@@ -1906,7 +1915,11 @@ def main():
         (ROOT / "root" / "opt" / "render").mkdir(parents=True)
         (ROOT / "root" / "opt" / "render" / "IMAGE.json").write_text(json.dumps({"carries": carries}))
         os.environ["RENDER_ROOT"] = str(ROOT / "root")
-    for k, (op, params, names, wanted) in enumerate(CASES):
+    # The risk list's cases first, each only when every input it names is a fixture already there (a case another
+    # case's output feeds keeps its place after it).
+    first, ready = set(FLAVOUR.get("first") or []), {p.name for p in shared.iterdir()} | {"index.html"}
+    early = [c for c in CASES if c[0] in first and set(c[2]) <= ready]
+    for k, (op, params, names, wanted) in enumerate(early + [c for c in CASES if not any(c is e for e in early)]):
         # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
         # (web.pdf:index.html), so an op keeps every case the image can run.
         if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
@@ -1935,6 +1948,15 @@ def main():
         elif op in ("motion.retarget", "blender.check") and not (shared / "smoke.blend").is_file():
             # human.build was skipped or failed: the retarget has no figure, so this smoke fails here too.
             report.append({"op": op, "params": params, "exit": None, "missing": ["human.build made no smoke.blend"]})
+            failed.append(report[-1])
+            print(json.dumps(report[-1]), file=sys.stderr)
+            continue
+        elif [n for n in names if not (shared / n).is_file()]:
+            # An input an earlier case makes (chem.run's nacl.cif, its molecule and trajectory) is missing because
+            # that case failed: this case fails as missing its input, and the cases after it still run.
+            report.append({"op": op, "params": params, "exit": None,
+                           "missing": [f"no {n}: the case that makes it failed" for n in names
+                                       if not (shared / n).is_file()]})
             failed.append(report[-1])
             print(json.dumps(report[-1]), file=sys.stderr)
             continue
@@ -2638,9 +2660,9 @@ echo "WebGPU probe: $WEBGPU"
 echo "== versions and image report"
 CHROME_VERSION="$("$CHROME" --version 2>/dev/null || echo unreadable)"
 VERSIONS="$(jq -n --arg node "$(node --version)" --arg hf "$(tail -n 1 /tmp/hf_agent_version)" \
-  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | head -n 1)" \
+  --arg chrome "$CHROME_VERSION" --arg chrome_path "$CHROME" --arg ffmpeg "$(ffmpeg -hide_banner -version | sed -n 1p)" \
   --arg ffmpeg_config "$(ffmpeg -hide_banner -version | sed -n 's/^configuration: //p')" \
-  --arg tesseract "$(tesseract --version 2>&1 | head -n 1)" \
+  --arg tesseract "$(tesseract --version 2>&1 | sed -n 1p)" \
   --arg whisper "$WHISPER_TAG" --arg whisper_help "$WHISPER" --arg mediapipe "$(tail -n 1 /tmp/mp_version)" \
   --arg fonts "$FONT_COUNT" --arg python "$(python3 --version)" \
   --arg tool_ffmpeg "$(head -n 1 /tmp/tool_ffversion.txt)" --arg tool_ffmpeg_spdx "$TOOL_FF_SPDX" \

@@ -41,6 +41,5 @@ codepawl/creator-generalist@8d0e48ff55 plugins/game-generalist/skills/game-gener
 
 ## Links
 
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:gate-a-playable-game-with-scripted-bots-before-preview provenance names 'codepawl creator generalist'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:gate-a-playable-game-with-scripted-bots-before-preview trigger names 'godot'

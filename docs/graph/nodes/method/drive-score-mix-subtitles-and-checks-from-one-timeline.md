@@ -4,6 +4,7 @@ Method · `method:drive-score-mix-subtitles-and-checks-from-one-timeline`
 
 Keep sections, tempo, beats and hit points in one timeline module exported to JSON; picture, score, mixer, subtitles and cue checks all read the same numbers.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/DIRECTOR.md
 - Also called: cue map, music grid first, single timeline
 
 ## When to use
@@ -40,9 +41,7 @@ github.com/lemomo-ai/lemo-opuscar @439b98af (AGENTS.md, DIRECTOR.md, TECHNIQUE.m
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
-- uses [mix.build](../op/mix.build.md) (`op:mix.build`)
-- uses [sound.cues](../op/sound.cues.md) (`op:sound.cues`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:drive-score-mix-subtitles-and-checks-from-one-timeline provenance names 'lemomo ai lemo opuscar'
 
 ## Linked from
 

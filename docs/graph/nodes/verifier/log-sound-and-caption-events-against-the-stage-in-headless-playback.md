@@ -9,5 +9,4 @@ Play a chapter headless in real time and log each sound, caption and music start
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): verifier:log-sound-and-caption-events-against-the-stage-in-headless-playback locator names 'dozentwelve papermorph'

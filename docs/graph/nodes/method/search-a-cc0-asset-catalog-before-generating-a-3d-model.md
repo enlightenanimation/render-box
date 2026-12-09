@@ -4,7 +4,7 @@ Method · `method:search-a-cc0-asset-catalog-before-generating-a-3d-model`
 
 When an agent needs a prop, character or motion, query a free licensed catalog with a short noun phrase first and generate only when nothing fits or the user wants something custom.
 
-- Source: repo:nirholas/three.ws integrations/gemini/three-ws/GEMINI.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/gemini/three-ws/GEMINI.md
 - Also called: catalog first, reuse before generate
 
 ## When to use
@@ -41,7 +41,7 @@ repo:nirholas/three.ws integrations/gemini/three-ws/GEMINI.md
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:search-a-cc0-asset-catalog-before-generating-a-3d-model provenance names 'nirholas three ws'
 
 ## Linked from
 

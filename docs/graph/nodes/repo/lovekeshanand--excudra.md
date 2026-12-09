@@ -11,7 +11,7 @@ Claude Code plugin and runner that works through a task list one item at a time;
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

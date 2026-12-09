@@ -8,10 +8,11 @@ Task-contract specs with BDD scenarios and test selectors that gate agent work l
 - Pinned at: 2483398da89bd392186849bb865aae969667ac0a
 - Licence: MIT
 - Also called: bdd agent, spec verification
+- 'agent spec' also names, in rank order: `method:verify-agent-code-against-a-task-contract-where-skip-is-not-pass`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -10,4 +10,4 @@ Multi-task instruction fine-tuning for Lumina-Image-2.0 covering controlled gene
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

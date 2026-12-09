@@ -11,8 +11,8 @@ Pipeline from a YouTube/Bilibili link: download with subtitles, LLM outline and 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): repo:zhouxiaoka/autoclip summary names 'ffmpeg'
 
 ## Linked from
 

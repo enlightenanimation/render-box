@@ -8,11 +8,12 @@ Agent skills for driving Blender from coding agents.
 - Pinned at: 904f095d8f36a6e72adaebb08d07f884a074743d
 - Licence: MIT
 - Also called: blender skills
+- 'blender skills' also names, in rank order: `repo:remi-kailli/blender-procedural-animation-skill`, `repo:el4cteo/blender-skills`, `repo:mromidev/claude-blender-skills`, `repo:patch-gg/cloud-blender-skills`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:arjun988/blender-skills summary names 'blender'
 
 ## Linked from
 

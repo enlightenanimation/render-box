@@ -6,6 +6,7 @@ Record user intent in a few kilobytes without pixels, then compile it into a Pla
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/witness/plugins/witness/skills/session-to-playwright/SKILL.md
 - Also called: bug reproduction, playwright, session replay
+- 'playwright' also names, in rank order: `tool:playwright`, `repo:microsoft/playwright`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:compile-a-recorded-session-into-a-failing-playwright-spec provenance names 'nirholas three ws'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): method:compile-a-recorded-session-into-a-failing-playwright-spec summary names 'playwright'

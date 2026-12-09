@@ -4,7 +4,7 @@ Method · `method:direct-shots-with-explicit-camera-instructions-not-adjectives`
 
 Replace words like cinematic with executable shot specs: where the viewer stands, one main camera move, where it starts, stops and holds, what never changes, and why the shot exists; check prompts against a failure list.
 
-- Source: https://github.com/austinz21/cinematic-skills/blob/main/skills/shot-director/SKILL.md
+- Source: https://github.com/austinz21/cinematic-skills/blob/0e5b3fe575740cd022d9ffdec7b7568684c885a5/skills/shot-director/SKILL.md
 - Licence: MIT
 - Also called: camera language, shot director, video prompt camera
 
@@ -43,7 +43,8 @@ austinz21/cinematic-skills skills/shot-director/SKILL.md
 ## Links
 
 - alternative to [Rewrite short video prompts general to specific with standard camera terms](rewrite-short-video-prompts-general-to-specific-with-standard-camera-terms.md) (`method:rewrite-short-video-prompts-general-to-specific-with-standard-camera-terms`): adds purpose, holds and time-space direction to camera terms
-- part of [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`)
+- part of [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`): method:direct-shots-with-explicit-camera-instructions-not-adjectives provenance names 'austinz21 cinematic skills'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -9,5 +9,5 @@ Each test is a scripted scenario paired with a USD test scene; it runs through t
 
 ## Links
 
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
-- verifies [USD](../format/usd.md) (`format:usd`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): verifier:scenario-scripted-twin-behaviour-tests locator names 'luncosim lunco sim'
+- verifies [USD](../format/usd.md) (`format:usd`): verifier:scenario-scripted-twin-behaviour-tests summary names 'usd'

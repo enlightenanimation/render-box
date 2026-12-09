@@ -12,4 +12,4 @@ CreateJS tweening library chaining steps and actions over object and CSS propert
 ## Links
 
 - alternative to [animejs](../tool/animejs.md) (`tool:animejs`): both tween numeric properties; anime.js is in the image
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

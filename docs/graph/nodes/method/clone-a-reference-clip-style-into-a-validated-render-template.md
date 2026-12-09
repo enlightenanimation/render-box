@@ -4,7 +4,7 @@ Method · `method:clone-a-reference-clip-style-into-a-validated-render-template`
 
 Reverse a reference short's layout, captions and motion into a deterministic, offline template package that conforms to a template contract, passes security and contract checks, and installs without changing the host app.
 
-- Source: https://github.com/zhouxiaoka/autoclip/tree/e28808fa3892ef59765a1c4687f6a1f03031ad92/skills/template-cloner
+- Source: https://github.com/zhouxiaoka/autoclip/blob/0fb3958f5f87abd002d90c5cd68804e90acc439d/skills/template-cloner/SKILL.md
 - Also called: caption template, clone video style, template cloner
 
 ## When to use
@@ -42,4 +42,4 @@ zhouxiaoka/autoclip skills/template-cloner/SKILL.md
 ## Links
 
 - alternative to [Reverse-prompt a reference video into a recreation prompt](reverse-prompt-a-reference-video-into-a-recreation-prompt.md) (`method:reverse-prompt-a-reference-video-into-a-recreation-prompt`): produces a deterministic code template instead of a generation prompt
-- part of [AutoClip](../repo/zhouxiaoka--autoclip.md) (`repo:zhouxiaoka/autoclip`)
+- part of [AutoClip](../repo/zhouxiaoka--autoclip.md) (`repo:zhouxiaoka/autoclip`): method:clone-a-reference-clip-style-into-a-validated-render-template provenance names 'zhouxiaoka autoclip'

@@ -4,6 +4,8 @@ Method · `method:aida-launch-video-structure`
 
 Order a product launch video by attention-interest-desire-action: state the problem, introduce the product, show use cases rather than features, end with a call to action that carries an incentive.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
+
 ## When to use
 
 Planning a short launch or promo video.
@@ -35,11 +37,3 @@ Middle drifts into a feature list; CTA lacks a reason to act now.
 ## Provenance
 
 post:2028922201790148901
-
-## Links
-
-- uses [render-studio-premise](../skill/render-studio-premise.md) (`skill:render-studio-premise`)
-
-## Linked from
-
-- [Write a product film brief with a role, references and banned moves](write-a-product-film-brief-with-role-references-and-banned-moves.md) (`method:write-a-product-film-brief-with-role-references-and-banned-moves`) alternative to this

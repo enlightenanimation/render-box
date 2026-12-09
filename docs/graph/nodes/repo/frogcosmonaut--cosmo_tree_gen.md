@@ -10,4 +10,4 @@ Godot 4 add-on generating trees live with presets, script API, LODs and collisio
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

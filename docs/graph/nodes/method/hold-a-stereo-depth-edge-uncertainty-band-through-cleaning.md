@@ -4,6 +4,8 @@ Method · `method:hold-a-stereo-depth-edge-uncertainty-band-through-cleaning`
 
 Edge-aware filtering can make a smooth sample where only part of the matching window has coverage.
 
+- Source: docs/methods-compositing-vfx.md#hold-a-stereo-depth-edge-uncertainty-band-through-cleaning
+
 ## Decide
 
 Keep matcher confidence and the chosen filter's discontinuity neighborhood alongside smoothed disparity. Fence uncertain pixels out of any depth-based edit until observed.

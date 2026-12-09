@@ -11,4 +11,4 @@ Pure JavaScript GIF encoder with per-frame palette control, browser or Node.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

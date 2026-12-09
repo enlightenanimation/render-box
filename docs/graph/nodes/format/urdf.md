@@ -2,7 +2,11 @@
 
 Format · `format:urdf`
 
+ROS XML format describing a robot's links, joints, geometry and inertia for simulators and planners.
+
+- Source: http://wiki.ros.org/urdf/XML
 - Status: named, not yet described
+- 'urdf' also names, in rank order: `method:author-and-validate-robot-description-files-before-simulator-handoff`
 
 ## Linked from
 

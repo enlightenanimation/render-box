@@ -4,6 +4,7 @@ Format · `format:mermaid`
 
 Text diagram language rendered by mermaid-cli into SVG, PNG or PDF.
 
+- Source: https://mermaid.js.org/
 - Also called: mermaid
 
 ## Linked from

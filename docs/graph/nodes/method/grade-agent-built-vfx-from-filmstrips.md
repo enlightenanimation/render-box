@@ -4,6 +4,7 @@ Method · `method:grade-agent-built-vfx-from-filmstrips`
 
 Build an effect from code, film it in an engine, review a filmstrip, and have a separate grader approve, with a round cap.
 
+- Source: https://github.com/kanaworksai-hue/effekseer-vfx-skill/blob/b0eea1085f2e3e0fa0b5cc77c58c9a845f0bec96/README.es.md
 - Also called: filmstrip review, vfx grading loop
 
 ## When to use
@@ -40,7 +41,8 @@ post:2117798991438192931; post:2117802745659113767; github.com/kanaworksai-hue/e
 
 ## Links
 
-- part of [effekseer-vfx-skill](../repo/kanaworksai-hue--effekseer-vfx-skill.md) (`repo:kanaworksai-hue/effekseer-vfx-skill`)
+- part of [effekseer-vfx-skill](../repo/kanaworksai-hue--effekseer-vfx-skill.md) (`repo:kanaworksai-hue/effekseer-vfx-skill`): method:grade-agent-built-vfx-from-filmstrips provenance names 'kanaworksai hue effekseer vfx skill'
+- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`): method:grade-agent-built-vfx-from-filmstrips method names image.sheet
 
 ## Linked from
 

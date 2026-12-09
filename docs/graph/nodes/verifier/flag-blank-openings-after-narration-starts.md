@@ -9,5 +9,4 @@ For each beat, check whether the stage is still empty more than a second after i
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): verifier:flag-blank-openings-after-narration-starts locator names 'dozentwelve papermorph'

@@ -4,8 +4,9 @@ Model · `model:grok-imagine`
 
 xAI hosted image and video generation model; posts share realism prompt vocabulary for it.
 
+- Source: https://x.ai/api/imagine
 - Licence: proprietary
 
 ## Links
 
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): closed or open generator usable as a generation route beside the hosted generators
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

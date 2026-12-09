@@ -4,6 +4,7 @@ Method · `method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-dr
 
 Run an open video diffusion transformer faster by applying distilled 2-4 step LoRAs, block-sparse attention, quantised linear layers and half-size draft first steps, checking each stage against a reference implementation.
 
+- Source: https://github.com/mmh3-org/mmh3/blob/63594b5070ac7a83403418362c759aab006e207f/docs/README.md
 - Also called: MiniMax H3 local, NVFP4, draft steps, few-step LoRA, sparse attention video
 
 ## When to use
@@ -40,6 +41,5 @@ mmh3-org/mmh3 docs/*.md (fasth3, lightx2v-turbo, pdmd, draft-steps, performance,
 
 ## Links
 
-- part of [mmh3](../repo/mmh3-org--mmh3.md) (`repo:mmh3-org/mmh3`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [Gate a GPU port of a model by parity with the reference runner](gate-a-gpu-port-of-a-model-by-parity-with-the-reference.md) (`method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference`)
+- part of [mmh3](../repo/mmh3-org--mmh3.md) (`repo:mmh3-org/mmh3`): method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps provenance names 'mmh3 org mmh3'
+- uses [MP4](../format/mp4.md) (`format:mp4`): read in mmh3-org/mmh3 at 63594b5070ac: docs/README.md names 'mp4'

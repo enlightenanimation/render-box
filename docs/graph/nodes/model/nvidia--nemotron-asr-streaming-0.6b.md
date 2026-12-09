@@ -4,6 +4,7 @@ Model · `model:nvidia/nemotron-asr-streaming-0.6b`
 
 Small streaming speech recognition model added to local dictation apps.
 
+- Source: https://huggingface.co/nvidia/nemotron-asr-streaming-0.6b
 - Also called: nemotron asr, streaming asr
 
 ## Links

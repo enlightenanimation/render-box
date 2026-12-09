@@ -7,8 +7,8 @@ Unreal plugin streaming real terrain, imagery, photogrammetry and 3D Tiles build
 - Source: https://github.com/cesiumgs/cesium-unreal
 - Pinned at: b91a4b1bd56ccad86a610043736c72f52f79b9ea
 - Licence: Apache-2.0
-- Also called: 3d tiles, cesium unreal
+- Also called: cesium unreal
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

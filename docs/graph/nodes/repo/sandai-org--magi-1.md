@@ -11,8 +11,8 @@ Autoregressive chunked video model; ships ComfyUI graphs for t2v, i2v and contin
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:sandai-org/magi-1 summary names 'comfyui'
 
 ## Linked from
 

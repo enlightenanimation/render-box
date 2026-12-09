@@ -41,5 +41,4 @@ https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e558356
 
 ## Links
 
-- alternative to [Write a structured handoff before resetting agent context](write-a-structured-handoff-before-resetting-agent-context.md) (`method:write-a-structured-handoff-before-resetting-agent-context`): applies the hand-over block between consecutive subagents over a dated corpus
-- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`)
+- part of [claude-mem](../repo/thedotmack--claude-mem.md) (`repo:thedotmack/claude-mem`): method:digest-a-long-history-serially-with-carry-forward-blocks provenance names 'thedotmack claude mem'

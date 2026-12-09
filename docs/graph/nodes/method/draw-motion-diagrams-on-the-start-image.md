@@ -4,6 +4,7 @@ Method · `method:draw-motion-diagrams-on-the-start-image`
 
 Annotate the image-to-video start frame with arrows and short labels for subject and camera motion so the video model follows them.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: annotated first frame, diagram to video, motion arrows
 
 ## When to use
@@ -40,4 +41,6 @@ post:1952051841216237774; post:1950352402416115788
 
 ## Links
 
-- uses [Veo 3](../model/veo-3.md) (`model:veo-3`)
+- uses [Veo 3](../model/veo-3.md) (`model:veo-3`): model:veo-3 summary names 'motion arrows'
+- uses [measure.trajectory](../op/measure.trajectory.md) (`op:measure.trajectory`): method:draw-motion-diagrams-on-the-start-image check names measure.trajectory
+- uses [video.pose_track](../op/video.pose_track.md) (`op:video.pose_track`): method:draw-motion-diagrams-on-the-start-image check names video.pose_track

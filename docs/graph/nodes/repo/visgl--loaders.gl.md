@@ -10,7 +10,7 @@ Framework-free loaders and writers for 3D, point cloud, geospatial, tabular and 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -42,6 +42,6 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/physical-ai-physics-selecti
 
 ## Links
 
-- alternative to [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): MuJoCo is one of the compared engines
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- requires [Newton](../tool/newton-physics.md) (`tool:newton-physics`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:choose-physics-engine-solver-integration-and-learning-framework-separately provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Newton](../tool/newton-physics.md) (`tool:newton-physics`): method:choose-physics-engine-solver-integration-and-learning-framework-separately decision names 'newton'

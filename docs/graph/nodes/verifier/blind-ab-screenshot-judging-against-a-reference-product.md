@@ -4,10 +4,9 @@ Verifier · `verifier:blind-ab-screenshot-judging-against-a-reference-product`
 
 Judges see one generated frame and one reference frame labelled only A and B in shuffled order, score both and explain; results are reported even when every pair is lost.
 
-- Source: repo:rawprogress/fable-cities docs/JUDGE_FEEDBACK.md
+- Source: https://github.com/rawprogress/fable-cities/blob/aea8b1035030952555395de0c1de14ba693a1427/docs/JUDGE_FEEDBACK.md
 - Also called: blind judge, pairwise screenshot comparison
 
 ## Links
 
-- verifies [PNG](../format/png.md) (`format:png`)
-- verifies [Build the screenshot loop first, then gate module waves with critics](../method/build-the-screenshot-loop-first-then-gate-module-waves-with-critics.md) (`method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`)
+- verifies [PNG](../format/png.md) (`format:png`): read in rawprogress/fable-cities at aea8b1035030: docs/JUDGE_FEEDBACK.md names 'png'

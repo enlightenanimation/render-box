@@ -4,8 +4,8 @@ Method · `method:edit-a-live-blender-scene-through-mcp-in-small-verified-steps`
 
 Connect to Blender through its MCP bridge, read the scene before editing, make small serialized changes with Python and read state back after each, and never treat a transport success as a scene change.
 
-- Source: https://github.com/nousresearch/hermes-official-plugins/blob/HEAD/blender/skills/blender/SKILL.md
-- Also called: agent edits blender scene, blender lab mcp, blender mcp
+- Source: https://github.com/nousresearch/hermes-official-plugins/blob/006253fa6fd766b05461b44b28aa613111be701b/blender/skills/blender/SKILL.md
+- Also called: agent edits blender scene
 
 ## When to use
 
@@ -41,6 +41,5 @@ nousresearch/hermes-official-plugins blender/skills/blender/SKILL.md
 
 ## Links
 
-- alternative to [Drive a Godot project through MCP tools](drive-godot-through-mcp-with-typed-tools.md) (`method:drive-godot-through-mcp-with-typed-tools`): same read-act-verify loop for Blender's bridge
-- part of [Hermes official plugins](../repo/nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [Hermes official plugins](../repo/nousresearch--hermes-official-plugins.md) (`repo:nousresearch/hermes-official-plugins`): method:edit-a-live-blender-scene-through-mcp-in-small-verified-steps provenance names 'nousresearch hermes official plugins'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:edit-a-live-blender-scene-through-mcp-in-small-verified-steps inputs names 'blender'

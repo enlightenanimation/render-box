@@ -4,6 +4,7 @@ Method · `method:audit-per-request-context-tax-and-tool-budget`
 
 Inventory everything injected into each request besides the user's message (system prompt, environment, skill list, tool definitions, reminders, tool results) and judge each for necessity, frequency, precision, position and cache impact; trim, defer behind tool search, or switch to programmatic calls.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/context-tax-audit/SKILL.md
 - Also called: cache impact, context tax, prompt bloat audit, tool budget, tool search
 
 ## When to use
@@ -40,5 +41,4 @@ MiniMax-AI/mcode-stack stacks/ronny/skills/{context-tax-audit,tool-budget-audit}
 
 ## Links
 
-- alternative to [Order system prompt layers from stable to volatile for prompt caching](order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching.md) (`method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`): audits every injected block and tool cost, not only layer order
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:audit-per-request-context-tax-and-tool-budget provenance names 'minimax ai mcode stack'

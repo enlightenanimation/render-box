@@ -8,10 +8,12 @@ Plugin giving Claude Code persistent memory across sessions.
 - Pinned at: 0714da95abbb43b5158215275f6e5583562152e8
 - Licence: Apache-2.0
 - Also called: agent memory
+- 'agent memory' also names, in rank order: `method:keep-agent-session-memory-on-disk-for-resumption`, `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`, `method:distill-a-working-profile-from-agent-memories`, `method:extract-and-consolidate-durable-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `method:record-modding-field-notes-in-a-shared-searchable-knowledge-base`, `paper:arxiv:2408.03615`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`
+- 'claude mem' also names, in rank order: `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

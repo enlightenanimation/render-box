@@ -4,12 +4,14 @@ Model · `model:sora-2`
 
 OpenAI closed video model with sound; used to animate panels from contact sheets.
 
+- Source: https://openai.com/en-US/index/sora-2/
 - Licence: proprietary
 - Also called: sora
 
 ## Links
 
 - alternative to [Wan2.1](../repo/wan-video--wan2.1.md) (`repo:wan-video/wan2.1`): closed hosted model vs open weights run on own GPU
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

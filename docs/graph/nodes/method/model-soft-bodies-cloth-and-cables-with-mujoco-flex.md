@@ -4,7 +4,9 @@ Method · `method:model-soft-bodies-cloth-and-cables-with-mujoco-flex`
 
 Author 1D rods, 2D cloth/shells and 3D FEM soft bodies with flexcomp/flex (MJCF or MjSpec), tune elasticity and damping, pin or attach them, and pick CPU or MJWarp regimes.
 
+- Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/doc/skills/deformables/SKILL.md
 - Also called: deformable, flexcomp, mujoco cable, mujoco cloth, soft body
+- 'soft body' also names, in rank order: `method:simulate-meshes-and-gaussian-splats-with-simplicits`
 
 ## When to use
 
@@ -40,5 +42,5 @@ google-deepmind/mujoco doc/skills/deformables/SKILL.md
 
 ## Links
 
-- part of [mujoco](../repo/google-deepmind--mujoco.md) (`repo:google-deepmind/mujoco`)
-- uses [mjcf](../format/mjcf.md) (`format:mjcf`)
+- part of [mujoco](../repo/google-deepmind--mujoco.md) (`repo:google-deepmind/mujoco`): method:model-soft-bodies-cloth-and-cables-with-mujoco-flex provenance names 'google deepmind mujoco'
+- uses [mjcf](../format/mjcf.md) (`format:mjcf`): method:model-soft-bodies-cloth-and-cables-with-mujoco-flex summary names 'mjcf'

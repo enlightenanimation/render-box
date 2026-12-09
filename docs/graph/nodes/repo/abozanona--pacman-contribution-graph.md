@@ -10,4 +10,4 @@ Turns a year of contribution data into arcade-game SVG animations.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

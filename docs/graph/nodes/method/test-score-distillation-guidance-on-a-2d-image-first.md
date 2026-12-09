@@ -4,6 +4,7 @@ Method · `method:test-score-distillation-guidance-on-a-2d-image-first`
 
 Before a text-to-3D or material run, optimise a plain 2D image with the same SDS guidance and schedule to see whether the guidance settings converge.
 
+- Source: https://github.com/zzzyuqing/dreammat/blob/92afaa64d5fc53002701995d1f9beef8f7ba3d12/threestudio_dreammat/2dplayground.ipynb
 - Also called: guidance debugging, score distillation test, sds 2d playground
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/zzzyuqing/DreamMat/blob/92afaa64d5fc53002701995d1f9beef8f7ba3
 
 ## Links
 
-- part of [dreammat](../repo/zzzyuqing--dreammat.md) (`repo:zzzyuqing/dreammat`)
+- part of [dreammat](../repo/zzzyuqing--dreammat.md) (`repo:zzzyuqing/dreammat`): method:test-score-distillation-guidance-on-a-2d-image-first provenance names 'zzzyuqing dreammat'

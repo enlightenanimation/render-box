@@ -11,7 +11,7 @@ Open browser architecture app: model walls, slabs, roofs and rooms over imported
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

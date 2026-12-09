@@ -41,5 +41,4 @@ https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde7
 
 ## Links
 
-- alternative to [Plan, price and order generated assets before spending](quote-and-plan-generated-assets-before-spending.md) (`method:quote-and-plan-generated-assets-before-spending`): adds per-type templates learned from the call log
-- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`)
+- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`): method:distill-a-generation-prompt-library-from-logged-calls provenance names 'lexingel pixellab game art'

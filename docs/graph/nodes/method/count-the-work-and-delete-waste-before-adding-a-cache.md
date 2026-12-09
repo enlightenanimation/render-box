@@ -4,7 +4,7 @@ Method · `method:count-the-work-and-delete-waste-before-adding-a-cache`
 
 For a slow flow, write the acceptance rule first, measure a committed workload, remove work the request does not need, and add a cache only last.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/AGENTS.md
 - Also called: benchmark first, performance, waste
 
 ## When to use
@@ -41,4 +41,4 @@ repo:openclaw/openclaw .agents/skills/openclaw-performance/SKILL.md, .agents/ski
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:count-the-work-and-delete-waste-before-adding-a-cache provenance names 'openclaw openclaw'

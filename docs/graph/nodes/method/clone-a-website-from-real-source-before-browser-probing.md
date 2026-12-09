@@ -42,8 +42,9 @@ nexu-io/open-design skills/web-clone/SKILL.md @cfd8c4f
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:clone-a-website-from-real-source-before-browser-probing provenance names 'nexu io open design'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in nexu-io/open-design at cfd8c4fa3a1e: skills/web-clone/SKILL.md names 'playwright'
 
 ## Linked from
 

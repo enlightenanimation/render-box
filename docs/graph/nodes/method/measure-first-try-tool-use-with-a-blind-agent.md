@@ -4,6 +4,7 @@ Method · `method:measure-first-try-tool-use-with-a-blind-agent`
 
 Give a fresh agent only each tool's name and first sentence, have it write the calls it would type for realistic requests, run them dry, and read the ones that ran as carefully as the failures; teach misses through help text without adding flags.
 
+- Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/tests/test_contract.py
 - Also called: argparse prefix trap, blind agent calls, first try probe, tool discoverability
 
 ## When to use
@@ -40,6 +41,5 @@ https://github.com/kajisho5/ffmpeg-skill/tree/f282621d55f25e8ded02afb369e7b99691
 
 ## Links
 
-- alternative to [Skill trigger evals](../verifier/skill-trigger-evals.md) (`verifier:skill-trigger-evals`): tests argument guessing after routing, not whether the skill is chosen
-- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`)
-- verifies [Edit media through self-verifying FFmpeg tools in a fixed chain](edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain.md) (`method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`)
+- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`): method:measure-first-try-tool-use-with-a-blind-agent provenance names 'kajisho5 ffmpeg skill'
+- verifies [Edit media through self-verifying FFmpeg tools in a fixed chain](edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain.md) (`method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`): method:measure-first-try-tool-use-with-a-blind-agent provenance names 'ffmpeg skill'

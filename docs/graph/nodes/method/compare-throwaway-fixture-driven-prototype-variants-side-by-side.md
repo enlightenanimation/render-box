@@ -4,8 +4,10 @@ Method · `method:compare-throwaway-fixture-driven-prototype-variants-side-by-si
 
 Answer a feasibility or design question with small disposable prototypes fed by fixtures, run several variants next to each other, and report a verdict instead of shipping code.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/.agents/skills/prototype-openclaw-tui/SKILL.md
 - Also called: prototype, spike, variant comparison
+- 'prototype' also names, in rank order: `method:one-shot-browser-game-from-a-brief`
+- 'spike' also names, in rank order: `method:prove-absence-on-an-external-ui-with-a-positive-dom-and-network-inventory`
 
 ## When to use
 
@@ -41,4 +43,4 @@ repo:openclaw/openclaw skills/spike/SKILL.md, .agents/skills/prototype-openclaw-
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:compare-throwaway-fixture-driven-prototype-variants-side-by-side provenance names 'openclaw openclaw'

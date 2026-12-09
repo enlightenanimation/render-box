@@ -7,11 +7,12 @@ Microsoft text/image to 3D producing radiance fields, Gaussians or meshes; TRELL
 - Source: https://github.com/microsoft/trellis
 - Pinned at: 193e0502b5cb3eb5997ec457d5340e95d09b158e
 - Licence: MIT
-- Also called: trellis, trellis.2
+- Also called: trellis
+- 'trellis' also names, in rank order: `model:microsoft/trellis`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

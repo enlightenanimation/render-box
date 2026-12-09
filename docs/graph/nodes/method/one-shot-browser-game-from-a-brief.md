@@ -4,7 +4,9 @@ Method · `method:one-shot-browser-game-from-a-brief`
 
 Ask a few questions, write a one-page brief, build a single-folder HTML game with vendored libraries and a provenance record, run the small check, hand it over, then apply post-play changes or grow it into a full web project.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/prototype/SKILL.md
 - Also called: /prototype, one-shot game, vibe-coded game workflow
+- 'prototype' also names, in rank order: `method:compare-throwaway-fixture-driven-prototype-variants-side-by-side`
 
 ## When to use
 
@@ -40,10 +42,10 @@ donchitos/claude-code-game-studios .claude/skills/prototype/ and .claude/scripts
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
-- uses [Seed a game brief from per-genre default sheets](genre-chipset-defaults-for-game-briefs.md) (`method:genre-chipset-defaults-for-game-briefs`)
-- uses [Play a browser game headless with fixed time, seed and an input log](seeded-scripted-headless-run-of-a-browser-game.md) (`method:seeded-scripted-headless-run-of-a-browser-game`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:one-shot-browser-game-from-a-brief provenance names 'donchitos claude code game studios'
+- uses [Seed a game brief from per-genre default sheets](genre-chipset-defaults-for-game-briefs.md) (`method:genre-chipset-defaults-for-game-briefs`): read in donchitos/claude-code-game-studios at abc0de79d6ce: .claude/docs/templates/game-brief.md
+- uses [Play a browser game headless with fixed time, seed and an input log](seeded-scripted-headless-run-of-a-browser-game.md) (`method:seeded-scripted-headless-run-of-a-browser-game`): read in donchitos/claude-code-game-studios at abc0de79d6ce: .claude/docs/templates/game-brief.md
+- uses [three](../tool/three.md) (`tool:three`): read in donchitos/claude-code-game-studios at abc0de79d6ce: .claude/docs/templates/game-brief.md names 'three'
 
 ## Linked from
 

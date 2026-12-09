@@ -4,6 +4,7 @@ Method · `method:put-a-typed-decision-model-behind-deterministic-code`
 
 Ask a fast model focused typed questions about one state (route choice, severity score, yes/no/unsure with a distribution) and let code combine the answers, apply thresholds and authorisation, and choose a reversible action or a review fallback.
 
+- Source: https://github.com/anil-matcha/awesome-jev-by-typesafe/blob/0caa1261f2de600cef05feccb277459c5963d49c/docs/coding-agent-use-cases.md
 - Also called: LLM as classifier gate, System One model, confidence gate, typed decision
 
 ## When to use
@@ -40,4 +41,4 @@ Anil-matcha/awesome-jev-by-typesafe docs/jev-use-case-playbook.md, examples/pyth
 
 ## Links
 
-- part of [awesome-jev-by-typesafe](../repo/anil-matcha--awesome-jev-by-typesafe.md) (`repo:anil-matcha/awesome-jev-by-typesafe`)
+- part of [awesome-jev-by-typesafe](../repo/anil-matcha--awesome-jev-by-typesafe.md) (`repo:anil-matcha/awesome-jev-by-typesafe`): method:put-a-typed-decision-model-behind-deterministic-code provenance names 'anil matcha awesome jev by typesafe'

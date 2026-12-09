@@ -6,6 +6,7 @@ Latch the scan origin in the right space (world for a district, body for a chara
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-point-cloud-scan/SKILL.md
 - Also called: character swap scan, point cloud scan, scan reveal
+- 'scan reveal' also names, in rank order: `method:build-wireframe-scan-reveal`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-point-cloud-scan provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/game-development/build-point-cloud-scan/SKILL.md names 'three'

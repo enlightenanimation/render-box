@@ -7,3 +7,7 @@ Open-weights MoE (428B total, 23B active) multimodal coding model with a 1M cont
 - Source: https://platform.minimax.io/docs/guides/models-intro
 - Licence: unknown
 - Also called: m3.1 flash, minimax m3.1
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

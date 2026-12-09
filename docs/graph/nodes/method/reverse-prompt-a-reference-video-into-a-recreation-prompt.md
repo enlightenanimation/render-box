@@ -4,6 +4,7 @@ Method · `method:reverse-prompt-a-reference-video-into-a-recreation-prompt`
 
 Ask a vision model to read a reference clip frame by frame and write a generation prompt that recreates it with a supplied character sheet and script.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Status: proposed
 - Also called: recreate a video, reference to prompt, reverse prompting
 
@@ -38,10 +39,6 @@ Generated clip drifts in timing or framing from the reference.
 ## Provenance
 
 post:2122063438222663798
-
-## Links
-
-- uses [Wan 3.0 Prime](../model/wan-3-0-prime.md) (`model:wan-3-0-prime`)
 
 ## Linked from
 

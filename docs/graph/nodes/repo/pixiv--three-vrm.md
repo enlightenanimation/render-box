@@ -11,6 +11,6 @@ pixiv library loading and animating VRM avatars in Three.js (expressions, spring
 
 ## Links
 
-- implements [VRM](../format/vrm.md) (`format:vrm`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- implements [VRM](../format/vrm.md) (`format:vrm`): repo:pixiv/three-vrm summary names 'vrm'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:pixiv/three-vrm summary names 'three'

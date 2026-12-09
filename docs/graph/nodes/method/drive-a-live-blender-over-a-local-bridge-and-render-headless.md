@@ -4,8 +4,9 @@ Method · `method:drive-a-live-blender-over-a-local-bridge-and-render-headless`
 
 A small listener in the open Blender runs Python sent from a terminal on the main thread, so an agent builds while the person watches; final frames render headless from a saved .blend via a resumable queue.
 
-- Source: https://github.com/mromidev/claude-blender-skills
+- Source: https://github.com/mromidev/claude-blender-skills/blob/567116bf3514ce0e469c2cb5cb04fa974fca217a/README.md
 - Also called: blender live bridge, blender mcp alternative, render queue
+- 'render queue' also names, in rank order: `method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it`
 
 ## When to use
 
@@ -41,6 +42,6 @@ https://github.com/mromidev/claude-blender-skills (skills/blender-car-film/SKILL
 
 ## Links
 
-- part of [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`): method:drive-a-live-blender-over-a-local-bridge-and-render-headless provenance names 'mromidev claude blender skills'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:drive-a-live-blender-over-a-local-bridge-and-render-headless inputs names 'blender'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:drive-a-live-blender-over-a-local-bridge-and-render-headless inputs names 'ffmpeg'

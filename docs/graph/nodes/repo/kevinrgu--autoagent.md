@@ -8,10 +8,11 @@ Self-optimising agent harness: a meta-agent reads failure traces and rewrites pr
 - Pinned at: d18485adea0b3f0d8e8ab6085dc70f0f2143ac78
 - Licence: unknown
 - Also called: self-improving harness
+- 'autoagent' also names, in rank order: `method:let-a-meta-agent-rewrite-the-harness-from-failure-traces`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

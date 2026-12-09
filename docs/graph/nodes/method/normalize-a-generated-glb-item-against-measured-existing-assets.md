@@ -4,7 +4,7 @@ Method · `method:normalize-a-generated-glb-item-against-measured-existing-asset
 
 Bring a generated model into a game: measure world-space bounding boxes of existing assets to choose its scale, set the origin at bottom centre, strip stray emissive, shrink textures, export GLB, render a transparent icon and record provenance.
 
-- Source: https://github.com/julian-adv/openmmo/tree/main/.claude/skills/blender-item-asset
+- Source: https://github.com/julian-adv/openmmo/blob/9a16506ea5479fc0ca5bf3b51b06383ab5f55d29/.claude/skills/blender-item-asset/SKILL.md
 - Also called: asset scale, item asset pipeline, meshy glb import
 
 ## When to use
@@ -41,6 +41,6 @@ julian-adv/openmmo .claude/skills/blender-item-asset/SKILL.md and measure_glb.py
 
 ## Links
 
-- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`): method:normalize-a-generated-glb-item-against-measured-existing-assets provenance names 'julian adv openmmo'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:normalize-a-generated-glb-item-against-measured-existing-assets provenance names 'blender'
+- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:normalize-a-generated-glb-item-against-measured-existing-assets summary names 'glb'

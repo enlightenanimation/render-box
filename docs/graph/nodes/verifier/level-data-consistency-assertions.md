@@ -9,5 +9,5 @@ Automated checks that walkable collision, navigation links, anchors, gates, pick
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [Author readable flat-world game levels with asserted data](../method/author-game-levels.md) (`method:author-game-levels`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:level-data-consistency-assertions locator names 'mengto skills'
+- verifies [Author readable flat-world game levels with asserted data](../method/author-game-levels.md) (`method:author-game-levels`): verifier:level-data-consistency-assertions locator names 'author game levels'

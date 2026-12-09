@@ -41,4 +41,4 @@ https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f8114
 
 ## Links
 
-- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`)
+- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`): method:hold-agent-context-prose-to-a-measured-budget-by-deleting-first provenance names 'trinity works frostwind'

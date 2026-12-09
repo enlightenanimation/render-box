@@ -4,7 +4,7 @@ Method · `method:write-self-contained-agent-work-orders`
 
 Write each task as one file a fresh agent can run: re-derive state first, list files in scope, tasks, checkable done lines and blocker resolutions; rank files by name; audit claimed status against code.
 
-- Source: repo:nirholas/three.ws prompts/README.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/README.md
 - Also called: agent task brief, work order prompt
 
 ## When to use
@@ -41,4 +41,4 @@ repo:nirholas/three.ws prompts/README.md; prompts/RUN-ORDER.md; docs/ops/prompts
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:write-self-contained-agent-work-orders provenance names 'nirholas three ws'

@@ -4,7 +4,7 @@ Method · `method:build-a-sourced-interactive-biology-figure`
 
 Make an interactive isometric SVG (optional WebGL) figure of anatomy, cells or pharmacology: literal structure, or a clearly labelled mechanical metaphor for a process, every number cited, accessible motion, a framed card and a live readout.
 
-- Source: https://github.com/garinmckayl/anima/blob/main/SKILL.md
+- Source: https://github.com/garinmckayl/anima/blob/ae5e5f98050cef7a7fb4cfdee3b4e3cc104e6f8b/SKILL.md
 - Also called: anatomy svg, biology visualization, pharmacology figure
 
 ## When to use
@@ -42,6 +42,6 @@ garinmckayl/anima SKILL.md, examples/*/build.mjs
 ## Links
 
 - alternative to [Build a sourced visual explainer with proposal first and independent review](build-a-sourced-visual-explainer-with-proposal-and-independent-review.md) (`method:build-a-sourced-visual-explainer-with-proposal-and-independent-review`): domain-specific biology rules: literal anatomy versus labelled metaphor
-- part of [anima](../repo/garinmckayl--anima.md) (`repo:garinmckayl/anima`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [anima](../repo/garinmckayl--anima.md) (`repo:garinmckayl/anima`): method:build-a-sourced-interactive-biology-figure provenance names 'garinmckayl anima'
+- uses [HTML](../format/html.md) (`format:html`): method:build-a-sourced-interactive-biology-figure method names 'html'
+- uses [SVG](../format/svg.md) (`format:svg`): method:build-a-sourced-interactive-biology-figure summary names 'svg'

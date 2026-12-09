@@ -4,7 +4,7 @@ Method · `method:write-evidence-first-captioning-prompts`
 
 Every auto-labelling prompt states its input scope, visible-evidence-only policy, explicit unknown option, compact length and time grounding, so captions and answers stay usable as training labels.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-auto-labeling
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-auto-labeling/references/prompt-authoring/prompt-patterns.md
 - Also called: VQA evidence, anti-fabrication captions, auto-labeling prompts, dense video caption prompt
 
 ## When to use
@@ -41,4 +41,4 @@ NVIDIA/skills skills/cdf-auto-labeling/references/prompt-authoring/prompt-patter
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:write-evidence-first-captioning-prompts provenance names 'nvidia skills'

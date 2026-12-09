@@ -7,12 +7,12 @@ Agent skill: write each game VFX as a Python recipe, compile with EffekseerCore,
 - Source: https://github.com/kanaworksai-hue/effekseer-vfx-skill
 - Pinned at: b0eea1085f2e3e0fa0b5cc77c58c9a845f0bec96
 - Licence: MIT
-- Also called: effekseer, game vfx agent
+- Also called: game vfx agent
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:kanaworksai-hue/effekseer-vfx-skill summary names 'godot'
 
 ## Linked from
 

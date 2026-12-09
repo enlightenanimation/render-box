@@ -9,5 +9,4 @@ Experimental H3 LoRA: SAM 3.1 tracks and masks a chosen person and the LoRA rege
 
 ## Links
 
-- alternative to [image.inpaint](../op/image.inpaint.md) (`op:image.inpaint`): video-consistent removal rather than per-frame inpaint
-- part of [MiniMax H3](minimax-h3.md) (`model:minimax-h3`)
+- part of [MiniMax H3](minimax-h3.md) (`model:minimax-h3`): model:akatz-ai/minimax-h3-person-remover-lora locator names 'minimax h3'

@@ -4,8 +4,9 @@ Method · `method:author-a-floor-plan-file-from-a-description-for-a-web-editor`
 
 Write a floor-plan project (rooms, walls, doors, windows, furniture) as JSON in the editor's interchange format, following its own validators, so it opens and edits in 2D and 3D.
 
-- Source: https://github.com/laanlabs/openplan3d
+- Source: https://github.com/laanlabs/openplan3d/blob/c8097c1d0fa0db2f7d3d3bc51f1e18c990391e74/docs/skills/openplan3d-plan-authoring/SKILL.md
 - Also called: floor plan json, house layout, openplan3d
+- 'openplan3d' also names, in rank order: `repo:laanlabs/openplan3d`
 
 ## When to use
 
@@ -41,6 +42,5 @@ laanlabs/openplan3d docs/skills/openplan3d-plan-authoring/SKILL.md and examples
 
 ## Links
 
-- alternative to [Trace a scanned floor plan at calibrated scale](trace-a-scanned-floor-plan-at-calibrated-scale.md) (`method:trace-a-scanned-floor-plan-at-calibrated-scale`): authors from a description rather than tracing a scan
-- part of [openPlan3D](../repo/laanlabs--openplan3d.md) (`repo:laanlabs/openplan3d`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [openPlan3D](../repo/laanlabs--openplan3d.md) (`repo:laanlabs/openplan3d`): method:author-a-floor-plan-file-from-a-description-for-a-web-editor provenance names 'laanlabs openplan3d'
+- uses [JSON](../format/json.md) (`format:json`): method:author-a-floor-plan-file-from-a-description-for-a-web-editor summary names 'json'

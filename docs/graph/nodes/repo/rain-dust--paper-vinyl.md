@@ -11,7 +11,7 @@ agent skill building music-reactive paper-theatre scenes from a track's timbre, 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -11,8 +11,8 @@ TypeScript three.js library previewing 3D-printing G-code.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [G-code](../format/gcode.md) (`format:gcode`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [G-code](../format/gcode.md) (`format:gcode`): repo:xyz-tools/gcode-preview summary names 'g code'
 
 ## Linked from
 

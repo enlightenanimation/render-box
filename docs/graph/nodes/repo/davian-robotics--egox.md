@@ -11,4 +11,4 @@ Video diffusion framework converting one third-person clip into a first-person v
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

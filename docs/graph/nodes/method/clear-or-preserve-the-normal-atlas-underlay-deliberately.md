@@ -4,6 +4,8 @@ Method · `method:clear-or-preserve-the-normal-atlas-underlay-deliberately`
 
 A bake that changes covered faces can leave earlier values in uncovered texels.
 
+- Source: docs/methods-3d-camera.md#clear-or-preserve-the-normal-atlas-underlay-deliberately
+
 ## Decide
 
 Initialize a fresh atlas or protect a named underlay before the bake. Track coverage separately from encoded normals.

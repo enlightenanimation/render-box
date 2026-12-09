@@ -6,6 +6,8 @@ Record a deterministic representative scene with device, viewport, quality, fram
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/optimize-threejs-games/SKILL.md
 - Also called: draw calls, frame time, three.js performance
+- 'draw calls' also names, in rank order: `method:budget-assets-per-target-platform`, `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`, `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`
+- 'three js performance' also names, in rank order: `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`
 
 ## When to use
 
@@ -41,5 +43,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:optimize-threejs-games provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/game-development/optimize-threejs-games/SKILL.md names 'three'

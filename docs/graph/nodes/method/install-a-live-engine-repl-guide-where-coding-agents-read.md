@@ -4,6 +4,7 @@ Method · `method:install-a-live-engine-repl-guide-where-coding-agents-read`
 
 Ship a command that writes the guide for working inside a running game (globals, node paths, engine-thread timing, per-frame handlers, sharing one game among agents) as a Claude skill or a marked AGENTS.md section that later runs replace.
 
+- Source: https://github.com/outfox/2dog/blob/18c58cb8d710fd893f63d0f575ca3d87a7afca1d/docs/content/cli/skill.md
 - Also called: 2dog skill, agent guide generator, live game REPL
 
 ## When to use
@@ -40,5 +41,5 @@ Stale guide after a tool update; duplicated sections.
 
 ## Links
 
-- part of [2dog](../repo/outfox--2dog.md) (`repo:outfox/2dog`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- part of [2dog](../repo/outfox--2dog.md) (`repo:outfox/2dog`): method:install-a-live-engine-repl-guide-where-coding-agents-read provenance names '2dog'
+- uses [godot](../tool/godot.md) (`tool:godot`): read in outfox/2dog at 18c58cb8d710: docs/content/cli/skill.md names 'godot'

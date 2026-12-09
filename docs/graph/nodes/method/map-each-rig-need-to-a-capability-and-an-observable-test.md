@@ -4,8 +4,9 @@ Method · `method:map-each-rig-need-to-a-capability-and-an-observable-test`
 
 Before building or promising an action, list every required motion range, space, deformation and contact, map it to an existing or new rig capability, and give each an observable test, owner and status.
 
-- Source: https://github.com/remi-kailli/blender-procedural-animation-skill
+- Source: https://github.com/remi-kailli/blender-procedural-animation-skill/blob/c17e674fa5e35ed547504888948fd3b22797a6e3/README.md
 - Also called: rig validation, rigging matrix
+- 'rig validation' also names, in rank order: `verifier:glb-round-trip-pose-distance-clash-and-motion-check`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/remi-kailli/blender-procedural-animation-skill skills/three-d
 
 ## Links
 
-- part of [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`): method:map-each-rig-need-to-a-capability-and-an-observable-test provenance names 'remi kailli blender procedural animation skill'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:map-each-rig-need-to-a-capability-and-an-observable-test provenance names 'blender'

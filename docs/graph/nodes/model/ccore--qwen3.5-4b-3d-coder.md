@@ -7,8 +7,8 @@ A 4B-parameter Qwen fine-tune that writes interactive Three.js scenes from text;
 - Source: https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder
 - Weights (GB): 8
 - Also called: 3d coder, qwen 4b 3d, threejs small model
+- '3d coder' also names, in rank order: `model:ccore/qwen3.5-4b-glb-3d-coder`
 
 ## Links
 
-- alternative to [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`): local 4B model writing three.js scenes instead of a frontier agent following the skill
-- uses [three](../tool/three.md) (`tool:three`)
+- uses [three](../tool/three.md) (`tool:three`): model:ccore/qwen3.5-4b-3d-coder summary names 'three'

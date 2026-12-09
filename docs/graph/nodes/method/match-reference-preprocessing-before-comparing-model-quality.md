@@ -4,6 +4,7 @@ Method · `method:match-reference-preprocessing-before-comparing-model-quality`
 
 Before judging a ported model as worse, check that image tiling, resizing and rounding match the reference implementation exactly.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: preprocessing parity, tiling rounding mismatch
 
 ## When to use
@@ -37,8 +38,3 @@ Quality loss that appears only at certain aspect ratios or sizes.
 ## Provenance
 
 post:2112786645326172316; llama.cpp b11774 LFM2 tiling fix
-
-## Linked from
-
-- [Check a score gap is comparable and beyond noise before explaining it](check-a-score-gap-is-comparable-and-beyond-noise-before-explaining-it.md) (`method:check-a-score-gap-is-comparable-and-beyond-noise-before-explaining-it`) alternative to this
-- [Validate a distilled or ported generator against its reference at widening scope](validate-a-distilled-generator-against-its-reference-at-widening-scope.md) (`method:validate-a-distilled-generator-against-its-reference-at-widening-scope`) alternative to this

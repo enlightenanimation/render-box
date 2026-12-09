@@ -4,7 +4,7 @@ Method · `method:train-a-small-dsl-coder-with-domain-loras-and-dpo`
 
 Fine-tune a small code model to write a custom DSL: compact cacheable per-domain system prompts with rules and retrieved docs, per-domain LoRAs, a unified SFT adapter, then a DPO stage, served locally behind an OpenAI-compatible endpoint.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/9ab78341c572276e16e8495a0426a9a04eff372e/docs/research/field-coder/README.md
 - Also called: DSL code model, LoRA DPO, field coder, local coding model
 
 ## When to use
@@ -41,6 +41,4 @@ n1m21n/infinite tools/field-coder/Field_Coder_Colab_Trainer.ipynb, tools/field-c
 
 ## Links
 
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
-- requires [torch](../tool/torch.md) (`tool:torch`)
-- requires [transformers](../tool/transformers.md) (`tool:transformers`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:train-a-small-dsl-coder-with-domain-loras-and-dpo provenance names 'n1m21n infinite'

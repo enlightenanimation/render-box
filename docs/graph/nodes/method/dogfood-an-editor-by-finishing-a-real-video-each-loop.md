@@ -4,7 +4,7 @@ Method · `method:dogfood-an-editor-by-finishing-a-real-video-each-loop`
 
 Improve a video tool by continuing one real editing project through its UI, capturing a reproduction and baseline for each problem before fixing and re-verifying in the UI.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/.agents/skills/studio-loop/SKILL.md
 - Also called: dogfooding loop, editor QA, studio loop
 
 ## When to use
@@ -42,4 +42,4 @@ remotion-dev/remotion .agents/skills/studio-loop/SKILL.md
 ## Links
 
 - alternative to [Dogfood a web app with exploratory passes and evidence per issue](exploratory-dogfood-qa-with-evidence.md) (`method:exploratory-dogfood-qa-with-evidence`): this one keeps a single real video project as the driver across iterations
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:dogfood-an-editor-by-finishing-a-real-video-each-loop provenance names 'remotion dev remotion'

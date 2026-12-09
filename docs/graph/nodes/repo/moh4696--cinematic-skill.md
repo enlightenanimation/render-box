@@ -11,9 +11,9 @@ Agent skill turning a documentary request into a narrated film: script, narratio
 
 ## Links
 
-- implements [Record each archival photo's licence when sourcing](../method/source-archival-photos-with-recorded-licences.md) (`method:source-archival-photos-with-recorded-licences`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Skia](../tool/skia.md) (`tool:skia`)
+- implements [Record each archival photo's licence when sourcing](../method/source-archival-photos-with-recorded-licences.md) (`method:source-archival-photos-with-recorded-licences`): method:source-archival-photos-with-recorded-licences provenance names 'moh4696 cinematic skill'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Skia](../tool/skia.md) (`tool:skia`): read in moh4696/cinematic-skill at bf435561c620: README.md names 'skia'
 
 ## Linked from
 

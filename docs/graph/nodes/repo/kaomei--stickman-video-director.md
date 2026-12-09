@@ -11,7 +11,7 @@ Open skill that writes and renders stickman/cartoon explainer Shorts in a curios
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

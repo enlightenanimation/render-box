@@ -4,6 +4,7 @@ Method · `method:generate-a-top-down-game-map-with-hard-constraints-and-vlm-rev
 
 Prompt an image model for a playable top-down map from a structured plan (regions, interactables) with hard rules, then have a VLM review it against the same rules and return pass, issues and prompt adjustments for a retry.
 
+- Source: https://github.com/ygyooo/worldx/blob/edb4976de5963457dfbf5d2171355270a4ca1e79/generators/map/src/steps/step1-generate-map.mjs
 - Also called: game map generation, image generate and review loop, top-down map prompt
 
 ## When to use
@@ -40,7 +41,7 @@ ygyooo/worldx generators/map/prompts/step1-map-generation.md, step1-map-review.m
 
 ## Links
 
-- part of [WorldX](../repo/ygyooo--worldx.md) (`repo:ygyooo/worldx`)
+- part of [WorldX](../repo/ygyooo--worldx.md) (`repo:ygyooo/worldx`): method:generate-a-top-down-game-map-with-hard-constraints-and-vlm-review provenance names 'ygyooo worldx'
 
 ## Linked from
 

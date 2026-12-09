@@ -11,5 +11,5 @@ Unity 6 URP pipeline for isometric pixel-art look: render at 640x360, add one-pi
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Unity](../tool/unity.md) (`tool:unity`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Unity](../tool/unity.md) (`tool:unity`): repo:bababuyyy/unity-isometric-pixel-pipeline summary names 'unity'

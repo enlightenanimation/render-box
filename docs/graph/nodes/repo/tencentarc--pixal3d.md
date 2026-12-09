@@ -8,11 +8,12 @@ Pixel-aligned image-to-3D asset generation (SIGGRAPH 2026) whose mesh matches th
 - Pinned at: f7cf38429b0bd264f1995f0f8743a88b1c728b94
 - Licence: MIT
 - Also called: pixal3d
+- 'pixal3d' also names, in rank order: `model:tencentarc/pixal3d`, `method:write-a-3d-ready-subject-prompt-for-image-to-3d`
 
 ## Links
 
-- implements [Pixal3D paper](../paper/arxiv--2605.10922.md) (`paper:arxiv:2605.10922`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [Pixal3D paper](../paper/arxiv--2605.10922.md) (`paper:arxiv:2605.10922`): read in tencentarc/pixal3d at f7cf38429b0b: README.md names 'arxiv 2605 10922'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

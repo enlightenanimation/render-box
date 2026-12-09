@@ -41,4 +41,4 @@ https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:ground-on-the-authoritative-source-before-changing-a-surface provenance names 'gridaco grida'

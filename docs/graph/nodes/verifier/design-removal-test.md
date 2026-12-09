@@ -6,7 +6,9 @@ For each suspect element, judge whether the interface reads better with it remov
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/audit-ai-design-slop/SKILL.md
 - Also called: anti slop gate, removal test
+- 'anti slop gate' also names, in rank order: `verifier:design-taste-gate`
+- 'removal test' also names, in rank order: `method:audit-ai-design-slop`
 
 ## Links
 
-- verifies [Audit a UI for AI-design slop with evidence](../method/audit-ai-design-slop.md) (`method:audit-ai-design-slop`)
+- verifies [Audit a UI for AI-design slop with evidence](../method/audit-ai-design-slop.md) (`method:audit-ai-design-slop`): verifier:design-removal-test locator names 'audit ai design slop'

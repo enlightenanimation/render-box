@@ -4,8 +4,9 @@ Method · `method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-accep
 
 Run OCR only where native text is missing, preprocess at a fixed DPI, accept or reject whole pages, and never compare confidences or font sizes across backends as if they were one scale.
 
-- Source: https://github.com/xberg-io/xberg
+- Source: https://github.com/xberg-io/xberg/blob/dfaf4e8e2fdbdc543046138d08cf65bd01a9013e/CHANGELOG.md
 - Also called: ocr, ocr quality, paddleocr, scanned pdf, tesseract
+- 'ocr' also names, in rank order: `model:ath-maas/ovisocr3`
 
 ## When to use
 
@@ -42,9 +43,8 @@ xberg-io/xberg .ai-rulez/skills/ocr-pipeline-and-quality; plugin skill xberg-ext
 ## Links
 
 - alternative to [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`): Render Box skill reads text with rapidocr/doctr; this adds page acceptance and A/B cache discipline
-- part of [Xberg](../repo/xberg-io--xberg.md) (`repo:xberg-io/xberg`)
-- requires [tesseract-ocr](../tool/tesseract-ocr.md) (`tool:tesseract-ocr`)
-- requires [Xberg](../tool/xberg.md) (`tool:xberg`)
+- part of [Xberg](../repo/xberg-io--xberg.md) (`repo:xberg-io/xberg`): method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-acceptance provenance names 'xberg io xberg'
+- uses [Xberg](../tool/xberg.md) (`tool:xberg`): method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-acceptance provenance names 'xberg'
 
 ## Linked from
 

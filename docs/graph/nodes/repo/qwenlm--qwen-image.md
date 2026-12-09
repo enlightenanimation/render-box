@@ -8,10 +8,11 @@ Qwen's open image generation and editing model family with strong text rendering
 - Pinned at: 6b5e1f5cec987d404be5ac6657db3b9aacb56a89
 - Licence: Apache-2.0
 - Also called: Qwen Image
+- 'qwen image' also names, in rank order: `model:qwen/qwen-image`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

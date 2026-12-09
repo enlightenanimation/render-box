@@ -11,9 +11,7 @@ Gaussian splat trainer and viewer in Rust/WebGPU without CUDA lock-in.
 
 ## Links
 
-- alternative to [mve](../tool/mve.md) (`tool:mve`): trains splats from COLMAP sets rather than meshes
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

@@ -4,7 +4,10 @@ Method · `method:build-named-voxel-scenes-and-export-glb-and-vox`
 
 Author an original voxel environment or asset kit with named objects (buildings, terrain, props), keep approved objects intact during targeted revisions, and export GLB and VOX.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/voxel-worlds/AGENTS.md
 - Also called: asset kit, magicavoxel vox, voxel
+- 'asset kit' also names, in rank order: `method:generate-asset-kit-sheets-from-a-catalog-never-hand-edit-generated`
+- 'magicavoxel vox' also names, in rank order: `format:vox`
 
 ## When to use
 
@@ -40,6 +43,6 @@ github.com/autonomous-ai/openharness store/agents/voxel-worlds
 
 ## Links
 
-- implements [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- implements [VOX](../format/vox.md) (`format:vox`)
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- implements [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:build-named-voxel-scenes-and-export-glb-and-vox summary names 'glb'
+- implements [VOX](../format/vox.md) (`format:vox`): method:build-named-voxel-scenes-and-export-glb-and-vox summary names 'vox'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:build-named-voxel-scenes-and-export-glb-and-vox provenance names 'autonomous ai openharness'

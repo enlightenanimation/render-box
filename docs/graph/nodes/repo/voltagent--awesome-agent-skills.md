@@ -11,4 +11,4 @@ Curated index of 1,497+ agent skills from official teams and the community for C
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

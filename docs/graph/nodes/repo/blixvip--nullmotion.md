@@ -6,7 +6,3 @@ Splits a finished motion graphics ad at its real cuts and plays a synced plain H
 
 - Source: https://github.com/blixvip/nullmotion
 - Also called: reference breakdown
-
-## Links
-
-- uses [measure.cuts](../op/measure.cuts.md) (`op:measure.cuts`)

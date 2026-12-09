@@ -4,7 +4,9 @@ Format · `format:scad`
 
 Programmatic CAD source format.
 
+- Source: https://openscad.org/
 - Also called: openscad
+- 'openscad' also names, in rank order: `tool:openscad`, `method:keep-measured-requirements-apart-from-the-parametric-model`
 
 ## Linked from
 

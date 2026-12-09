@@ -4,8 +4,9 @@ Method · `method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-p
 
 Turn a long talk into short clips with chained LLM prompts over the transcript: outline topics per chunk, locate each topic's start and end subtitle, score and title the clips, then cluster them into collections, with genre-specific prompt variants.
 
-- Source: https://github.com/zhouxiaoka/autoclip/tree/e28808fa3892ef59765a1c4687f6a1f03031ad92/backend/prompt
+- Source: https://github.com/zhouxiaoka/autoclip/tree/0fb3958f5f87abd002d90c5cd68804e90acc439d
 - Also called: podcast clips, shorts from long video, srt topic segmentation, video highlight clipping
+- 'shorts from long video' also names, in rank order: `method:make-vertical-reels-from-talking-footage-hook-one-idea-payoff`
 
 ## When to use
 
@@ -41,8 +42,8 @@ zhouxiaoka/autoclip backend/prompt/**, backend/eval/cases
 
 ## Links
 
-- part of [AutoClip](../repo/zhouxiaoka--autoclip.md) (`repo:zhouxiaoka/autoclip`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [AutoClip](../repo/zhouxiaoka--autoclip.md) (`repo:zhouxiaoka/autoclip`): method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts provenance names 'zhouxiaoka autoclip'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts method names 'ffmpeg'
 
 ## Linked from
 

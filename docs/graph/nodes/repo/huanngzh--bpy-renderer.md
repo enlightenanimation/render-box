@@ -11,5 +11,5 @@ Python package rendering RGB, normal, depth, semantic maps and skeletons of 3D s
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:huanngzh/bpy-renderer summary names 'blender'

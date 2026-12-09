@@ -4,6 +4,7 @@ Method · `method:review-an-agent-trajectory-into-harness-fixes`
 
 After a task passes or fails, read how the agent got there (tools called, detours, unverified assumptions, wasted round trips) and turn each finding into a concrete prompt, tool or harness change.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/trajectory-review/SKILL.md
 - Also called: agent trace review, eval flip analysis, trajectory review
 
 ## When to use
@@ -41,7 +42,7 @@ MiniMax-AI/mcode-stack stacks/ronny/skills/trajectory-review/SKILL.md
 ## Links
 
 - alternative to [Prune an agent harness from its failures](prune-an-agent-harness-from-its-failures.md) (`method:prune-an-agent-harness-from-its-failures`): covers passing runs and wasted round trips, not only failures
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:review-an-agent-trajectory-into-harness-fixes provenance names 'minimax ai mcode stack'
 
 ## Linked from
 

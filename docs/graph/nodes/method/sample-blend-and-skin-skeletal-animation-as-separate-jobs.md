@@ -4,8 +4,10 @@ Method · `method:sample-blend-and-skin-skeletal-animation-as-separate-jobs`
 
 Run runtime character animation as a chain of small data-oriented jobs: sample each clip at its time into local transforms, blend layers by weight (with per-joint masks and additive layers), convert local to model space, then skin the mesh.
 
-- Source: https://github.com/guillaumeblanc/ozz-animation
+- Source: https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/CHANGES.md
 - Also called: additive animation, animation blending, ozz animation, skeletal animation, skinning
+- 'ozz animation' also names, in rank order: `repo:guillaumeblanc/ozz-animation`
+- 'skeletal animation' also names, in rank order: `method:rig-spine-skeleton-json-from-separated-part-images`
 
 ## When to use
 
@@ -41,6 +43,6 @@ guillaumeblanc/ozz-animation samples/playback, blend, partial_blend, additive, a
 
 ## Links
 
-- part of [ozz-animation](../repo/guillaumeblanc--ozz-animation.md) (`repo:guillaumeblanc/ozz-animation`)
-- uses [FBX](../format/fbx.md) (`format:fbx`)
-- uses [glTF](../format/gltf.md) (`format:gltf`)
+- part of [ozz-animation](../repo/guillaumeblanc--ozz-animation.md) (`repo:guillaumeblanc/ozz-animation`): method:sample-blend-and-skin-skeletal-animation-as-separate-jobs provenance names 'guillaumeblanc ozz animation'
+- uses [FBX](../format/fbx.md) (`format:fbx`): method:sample-blend-and-skin-skeletal-animation-as-separate-jobs inputs names 'fbx'
+- uses [glTF](../format/gltf.md) (`format:gltf`): method:sample-blend-and-skin-skeletal-animation-as-separate-jobs inputs names 'gltf'

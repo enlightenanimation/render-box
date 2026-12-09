@@ -4,7 +4,7 @@ Method · `method:compute-a-countdown-from-post-time-and-target`
 
 A countdown video cannot know when it is watched, so compute the number from the post time and the sale start or end, round down, and re-render per day.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/library/skills/openmotion-sale-countdown
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/skills/openmotion-sale-countdown/SKILL.md
 - Licence: Apache-2.0
 - Also called: countdown video, days left, teaser countdown
 
@@ -42,5 +42,6 @@ nexu-io/opengame library/skills/openmotion-sale-countdown
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:compute-a-countdown-from-post-time-and-target provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): read in nexu-io/opengame at c8dd973959ca: library/skills/openmotion-sale-countdown/SKILL.md names 'hyperframes'

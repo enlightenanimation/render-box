@@ -2,6 +2,9 @@
 
 Format · `format:mjcf`
 
+MuJoCo's XML model format describing bodies, joints, geoms, actuators and sensors for physics simulation.
+
+- Source: https://mujoco.readthedocs.io/en/stable/XMLreference.html
 - Status: named, not yet described
 
 ## Linked from

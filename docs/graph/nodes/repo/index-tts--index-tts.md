@@ -12,8 +12,4 @@ Bilibili's zero-shot TTS with duration and emotion control (IndexTTS-2).
 ## Links
 
 - alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): emotion-controlled TTS
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-
-## Linked from
-
-- [IndexTTS-2 (MLX fp16)](../model/mlx-community--indextts-2-fp16.md) (`model:mlx-community/indextts-2-fp16`) part of this
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

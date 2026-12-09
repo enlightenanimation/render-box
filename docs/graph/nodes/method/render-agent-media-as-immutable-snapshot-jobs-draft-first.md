@@ -41,6 +41,5 @@ https://github.com/codepawl/crucible/blob/182149234edad5b8a123f7a87917ce2d8ef95c
 
 ## Links
 
-- alternative to [blender.render](../op/blender.render.md) (`op:blender.render`): browser path-traced engine with job snapshots
-- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`): read in codepawl/67.js at 182149234eda: skills/render-crucible-media/evals/depth-pass-still.json
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:render-agent-media-as-immutable-snapshot-jobs-draft-first inputs names 'ffmpeg'

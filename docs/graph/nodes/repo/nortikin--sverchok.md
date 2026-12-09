@@ -11,5 +11,5 @@ Node-based parametric geometry add-on for Blender.
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:nortikin/sverchok summary names 'blender'

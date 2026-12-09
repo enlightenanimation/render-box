@@ -12,8 +12,8 @@ Thirteen agent skills covering three.js scene setup, geometry, materials, lighti
 ## Links
 
 - alternative to [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`): both teach agents to build Three.js scenes
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:cloudai-x/threejs-skills summary names 'three'
 
 ## Linked from
 

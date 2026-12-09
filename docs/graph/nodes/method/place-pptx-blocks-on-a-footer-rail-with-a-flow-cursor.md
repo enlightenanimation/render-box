@@ -42,8 +42,8 @@ nexu-io/open-design plugins/_official/examples/pptx-html-fidelity-audit/SKILL.md
 
 ## Links
 
-- alternative to [Hand-write SVG slides, then convert to native PPTX](hand-write-svg-slides-then-convert-to-native-pptx.md) (`method:hand-write-svg-slides-then-convert-to-native-pptx`): keeps the HTML deck as source and repairs a python-pptx export instead of writing SVG slides
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:place-pptx-blocks-on-a-footer-rail-with-a-flow-cursor provenance names 'nexu io open design'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

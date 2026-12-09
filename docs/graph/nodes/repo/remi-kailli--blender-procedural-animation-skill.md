@@ -8,12 +8,12 @@ Nine agent skills driving Blender by Python through modelling, rigging, characte
 - Pinned at: 41e156bda910e2df775b0a6a00567a805cf04031
 - Licence: unknown
 - Also called: Blender skills
+- 'blender skills' also names, in rank order: `repo:arjun988/blender-skills`, `repo:el4cteo/blender-skills`, `repo:mromidev/claude-blender-skills`, `repo:patch-gg/cloud-blender-skills`
 
 ## Links
 
-- alternative to [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`): both teach agents to build Blender shots; this one adds rigging recipes and a review skill
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:remi-kailli/blender-procedural-animation-skill summary names 'blender'
 
 ## Linked from
 

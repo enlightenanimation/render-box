@@ -11,7 +11,7 @@ Prototype coding agent that takes approved GitHub tasks, edits code and returns 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

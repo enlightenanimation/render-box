@@ -6,6 +6,7 @@ One clean-context author writes an executable model.py on a physics-typed SDK, c
 
 - Source: https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/tests/golden/prompts/generation_codex_text.md
 - Also called: programmatic articulated asset, simulation ready asset agent, text to usd, usdcraft
+- 'usdcraft' also names, in rank order: `repo:nvlabs/usdcraft`
 
 ## When to use
 
@@ -41,9 +42,8 @@ NVlabs/USDCraft tests/golden/prompts/*.md, usdcraft/generation/prompt.py, usdcra
 
 ## Links
 
-- cites [USDCraft v2](../paper/arxiv--2612.03411.md) (`paper:arxiv:2612.03411`)
-- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`): method:author-a-simulation-ready-articulated-asset-as-sdk-code-with-one-owner provenance names 'nvlabs usdcraft'
+- uses [USD](../format/usd.md) (`format:usd`): method:author-a-simulation-ready-articulated-asset-as-sdk-code-with-one-owner summary names 'usd'
 
 ## Linked from
 

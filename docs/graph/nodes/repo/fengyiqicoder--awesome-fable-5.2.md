@@ -11,4 +11,4 @@ Catalogue of 176 browser games, worlds and tools built with one model, with 128 
 
 ## Links
 
-- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`)
+- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0

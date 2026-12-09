@@ -4,8 +4,9 @@ Method · `method:score-against-an-anchored-rubric-and-improve-to-a-target`
 
 For a named score target, anchor a 1 to 10 scale with 3 to 5 two-point criteria per item, score each item from evidence, improve in rounds until all meet the bar, and report shortfalls plainly.
 
-- Source: https://github.com/mengto/skills
+- Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/workflow/workflow-score-to-target/SKILL.md
 - Also called: get it to 8, quality bar, rubric loop, score out of 10
+- 'score out of 10' also names, in rank order: `method:3d-wood-lighting-scorecard`, `method:game-dev-combat-skill-polish`
 
 ## When to use
 
@@ -41,5 +42,4 @@ mengto/skills agent-skills/workflow/workflow-score-to-target/SKILL.md
 
 ## Links
 
-- alternative to [Freeze a rubric, then bulk-classify with a judge](freeze-a-rubric-then-bulk-classify-with-a-judge.md) (`method:freeze-a-rubric-then-bulk-classify-with-a-judge`): iterates the work until a target is met rather than only classifying
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:score-against-an-anchored-rubric-and-improve-to-a-target provenance names 'mengto skills'

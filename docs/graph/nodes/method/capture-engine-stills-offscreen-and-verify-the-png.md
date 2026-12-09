@@ -4,7 +4,7 @@ Method · `method:capture-engine-stills-offscreen-and-verify-the-png`
 
 A one-shot capture command launches the game build offscreen, waits for a verified PNG, and closes the process it started; no visible window, no manual shutdown.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/ue-run
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/ue-run/SKILL.md
 - Also called: Unreal headless capture, offscreen screenshot, ue-run
 
 ## When to use
@@ -41,6 +41,6 @@ NVIDIA/skills skills/ue-run evals and scripts/tests @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- requires [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`)
-- uses [SSIM against a same-size baseline screenshot](../verifier/ssim-matched-resolution-screenshot.md) (`verifier:ssim-matched-resolution-screenshot`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:capture-engine-stills-offscreen-and-verify-the-png provenance names 'nvidia skills'
+- uses [Unreal Engine](../tool/unreal-engine.md) (`tool:unreal-engine`): read in nvidia/skills at 27b6f9cdf524: skills/ue-profile-gpu/evals/evals.json names 'unreal'
+- uses [SSIM against a same-size baseline screenshot](../verifier/ssim-matched-resolution-screenshot.md) (`verifier:ssim-matched-resolution-screenshot`): verifier:ssim-matched-resolution-screenshot locator names 'ue run'

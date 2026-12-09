@@ -6,6 +6,7 @@ Make a short explainer of a mechanism or financial rule by first verifying the m
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/paper-mechanism-explainer/SKILL.md
 - Also called: mechanism explainer, paper craft explainer, same screen experiment
+- 'mechanism explainer' also names, in rank order: `method:author-a-machine-cutaway-as-a-validated-parts-motion-spec`, `method:build-an-interactive-mechanism-explainer-from-one-mechanism-file`, `repo:wixette/leibniz-stepped-reckoner`
 
 ## When to use
 
@@ -41,6 +42,5 @@ WoYun520/gif-factory@e89003a4a6 skills/paper-mechanism-explainer/SKILL.md; WoYun
 
 ## Links
 
-- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`): method:explain-a-mechanism-from-one-shared-state-model provenance names 'woyun520 gif factory'
+- uses [MP4](../format/mp4.md) (`format:mp4`): read in woyun520/gif-factory at e89003a4a6ca: examples/mechanism-explainers/README.md names 'mp4'

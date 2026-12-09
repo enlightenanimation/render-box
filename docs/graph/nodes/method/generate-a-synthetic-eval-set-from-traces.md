@@ -4,6 +4,7 @@ Method · `method:generate-a-synthetic-eval-set-from-traces`
 
 Build question/answer eval items synthetically from logged traces or source text, import them as a dataset, then optimise and score prompts on it.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/apps/opik-documentation/documentation/docs/cookbook/gretel_opik_integration_cookbook.ipynb
 - Also called: synthetic eval data
 
 ## When to use
@@ -40,5 +41,4 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/notebooks/OpikSyntheticDataOptimizer
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-- requires [Optimize an agent system prompt against an eval set](optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:generate-a-synthetic-eval-set-from-traces provenance names 'comet ml opik'

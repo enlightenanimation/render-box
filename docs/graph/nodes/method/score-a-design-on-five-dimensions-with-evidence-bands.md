@@ -4,7 +4,10 @@ Method · `method:score-a-design-on-five-dimensions-with-evidence-bands`
 
 Review a generated HTML artifact on five separately scored axes (direction consistency, hierarchy, detail, function, innovation), cite evidence per score, and end with Keep / Fix / Quick-win lists.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/examples/critique/example.html
 - Also called: 5 dimension review, design audit, design critique
+- 'design audit' also names, in rank order: `method:audit-ai-design-slop`, `method:audit-a-game-concept-for-dominant-policies-and-unreachable-goals`
+- 'design critique' also names, in rank order: `method:critique-a-ui-with-isolated-design-review-and-detector-passes`
 
 ## When to use
 
@@ -40,8 +43,8 @@ nexu-io/open-design design-templates/critique/SKILL.md and plugins/_official/ato
 
 ## Links
 
-- part of [huashu-design](../repo/alchaincyf--huashu-design.md) (`repo:alchaincyf/huashu-design`)
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [huashu-design](../repo/alchaincyf--huashu-design.md) (`repo:alchaincyf/huashu-design`): read in nexu-io/open-design at cfd8c4fa3a1e: plugins/_official/examples/critique/example.html names 'alchaincyf huashu design'
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:score-a-design-on-five-dimensions-with-evidence-bands provenance names 'nexu io open design'
 
 ## Linked from
 

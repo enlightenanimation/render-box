@@ -12,4 +12,4 @@ Resemble AI's open text-to-speech model with emotion exaggeration control and vo
 ## Links
 
 - alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): open expressive TTS
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

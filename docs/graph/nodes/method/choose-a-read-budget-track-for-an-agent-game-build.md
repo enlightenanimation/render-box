@@ -4,7 +4,7 @@ Method · `method:choose-a-read-budget-track-for-an-agent-game-build`
 
 Before an agent builds a game, pick a fast track (read one start guide) or a full track (at most two matched references and one brief plan) from triggers such as real-time 3D or many generated assets.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/skills/openmotion-game
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/skills/openmotion-game/SKILL.md
 - Licence: Apache-2.0
 - Also called: agent context budget, fast track, full track, read budget
 
@@ -42,4 +42,5 @@ nexu-io/opengame skills/openmotion-game/SKILL.md
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:choose-a-read-budget-track-for-an-agent-game-build provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

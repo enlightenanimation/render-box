@@ -4,7 +4,7 @@ Method · `method:agentic-aggregation-of-research-sources`
 
 An aggregator agent works over N source files with inspect, search and synthesise tools, keeping a scratchpad with path:line provenance, and writes a pack of brief, findings, sources and an aggregation log.
 
-- Source: https://github.com/lichamnesia/lich-skills/blob/main/skills/wiki-aggregate/SKILL.md
+- Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/wiki-aggregate/SKILL.md
 - Also called: provenance notes, research synthesis, wiki aggregate
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/lichamnesia/lich-skills/blob/main/skills/wiki-aggregate/SKILL
 
 ## Links
 
-- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`)
+- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`): method:agentic-aggregation-of-research-sources provenance names 'lichamnesia lich skills'

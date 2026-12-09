@@ -11,5 +11,5 @@ Source repository · `repo:leonxlnx/walking-block`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [three](../tool/three.md) (`tool:three`): read in leonxlnx/walking-block at 54bd15b63b76: README.md names 'three'

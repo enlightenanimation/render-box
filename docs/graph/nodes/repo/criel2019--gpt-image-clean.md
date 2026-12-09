@@ -6,12 +6,12 @@ Local edge-following denoise with optional line restoration and a flatten pass f
 
 - Source: https://github.com/criel2019/gpt-image-clean
 - Pinned at: a6763f4fbc49238d138ef3376ce943f0c4e4f49e
-- Licence: unknown
+- Licence: MIT
 - Also called: illustration denoise
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

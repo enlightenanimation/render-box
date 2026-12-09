@@ -9,6 +9,6 @@ Judge an image-to-3D mesh from one orthographic five-view sheet: right subject, 
 
 ## Links
 
-- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- verifies [Route a 3D asset by how its parts assemble](../method/route-a-3d-asset-by-how-its-parts-assemble.md) (`method:route-a-3d-asset-by-how-its-parts-assemble`)
+- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`): verifier:five-view-generated-mesh-review locator names 'opendcai gamefactory 3a'
+- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): read in opendcai/gamefactory-3a at 7a066e580d9d: agent_skills/asset_qa/3d_object/SKILL.md names 'glb'
+- verifies [Route a 3D asset by how its parts assemble](../method/route-a-3d-asset-by-how-its-parts-assemble.md) (`method:route-a-3d-asset-by-how-its-parts-assemble`): read in opendcai/gamefactory-3a at 7a066e580d9d: agent_skills/asset_qa/3d_object/SKILL.md

@@ -4,7 +4,7 @@ Method · `method:turn-api-docs-into-a-navigable-skill-tree`
 
 Convert a large markdown docs site into a root SKILL.md with core concepts and linked subskills per task, installed into the project so an agent loads only the part of the API a task needs.
 
-- Source: https://github.com/anteloc/ldraw-nova/blob/main/.agents/skills/iskillz/SKILL.md
+- Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/iskillz/SKILL.md
 - Also called: docs to skills, iskillz, skill tree
 
 ## When to use
@@ -41,4 +41,4 @@ anteloc/ldraw-nova .agents/skills/iskillz/SKILL.md (licence AGPL-3.0 declared in
 
 ## Links
 
-- part of [ldraw-nova](../repo/anteloc--ldraw-nova.md) (`repo:anteloc/ldraw-nova`)
+- part of [ldraw-nova](../repo/anteloc--ldraw-nova.md) (`repo:anteloc/ldraw-nova`): method:turn-api-docs-into-a-navigable-skill-tree provenance names 'anteloc ldraw nova'

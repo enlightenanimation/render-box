@@ -4,6 +4,8 @@ Method · `method:probe-reflection-ray-bias-with-a-contact-and-a-thin-distant-ob
 
 A small ray start bias can show self-intersection. An overly large bias can skip near-contact detail.
 
+- Source: docs/methods-lighting-shading.md#probe-reflection-ray-bias-with-a-contact-and-a-thin-distant-object
+
 ## Decide
 
 Compare two known reflection features while adjusting only start bias. Choose the smallest stable setting that retains contact cues.

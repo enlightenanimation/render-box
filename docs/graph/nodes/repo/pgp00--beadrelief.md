@@ -11,8 +11,8 @@ Converts an image into a bead-relief print project and exports grouped multi-col
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [3MF](../format/3mf.md) (`format:3mf`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [3MF](../format/3mf.md) (`format:3mf`): repo:pgp00/beadrelief summary names '3mf'
 
 ## Linked from
 

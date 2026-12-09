@@ -11,5 +11,4 @@ HDR novel view synthesis with Gaussian splatting from multi-exposure images, ren
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

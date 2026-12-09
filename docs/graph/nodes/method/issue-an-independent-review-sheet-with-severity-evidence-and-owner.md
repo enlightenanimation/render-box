@@ -4,7 +4,9 @@ Method · `method:issue-an-independent-review-sheet-with-severity-evidence-and-o
 
 A reviewer who did not write the work lists each problem as severity, id and title, then location, evidence, impact, required change and rule, and routes it back to the owning stage without editing the work.
 
+- Source: https://github.com/zenstory-ai/drama-skills/blob/028d8698c5ce18d66dba4d6e975fa82fb294869e/tests/test_dashboard_server.py
 - Also called: blocker major minor, continuity review, independent review, review issue sheet
+- 'independent review' also names, in rank order: `verifier:independent-fresh-session-build-review-against-frozen-requirements`
 
 ## When to use
 
@@ -40,5 +42,4 @@ zenstory-ai/drama-skills skills/short-drama-review/SKILL.md, references/rubric-*
 
 ## Links
 
-- alternative to [Fan out bounded reviewers and reconcile structured findings](fan-out-bounded-reviewers-and-reconcile-structured-findings.md) (`method:fan-out-bounded-reviewers-and-reconcile-structured-findings`): a fixed per-issue sheet with rule ids and owner routing for creative production
-- part of [drama-skills](../repo/zenstory-ai--drama-skills.md) (`repo:zenstory-ai/drama-skills`)
+- part of [drama-skills](../repo/zenstory-ai--drama-skills.md) (`repo:zenstory-ai/drama-skills`): method:issue-an-independent-review-sheet-with-severity-evidence-and-owner provenance names 'zenstory ai drama skills'

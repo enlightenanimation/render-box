@@ -6,6 +6,7 @@ Compile a prompt into a humanoid clip deterministically: known actions compile d
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/motion/plugins/motion-clip-compiler/skills/motion-clip-cli/SKILL.md
 - Also called: motion score, procedural animation, text to motion
+- 'motion score' also names, in rank order: `method:condition-anime-i2v-prompts-with-appended-aesthetic-and-motion-scores`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- alternative to [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`): retargeting moves existing mocap onto a figure; this compiles new motion from text when no clip exists
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:compile-text-to-motion-through-a-schema-bound-motion-score provenance names 'nirholas three ws'

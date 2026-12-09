@@ -4,7 +4,7 @@ Method · `method:keep-every-measure-permanent-and-prove-it-catches-a-canary`
 
 Every check an agent writes becomes a named lab command, never a throwaway probe, and ships with a canary variant (a deliberately broken case such as a loop seam shifted 37 ms) that it must flag; runs are scoped to files changed.
 
-- Source: https://github.com/VictorZakharov/last-stand/blob/main/tools/lab/AGENTS.md
+- Source: https://github.com/VictorZakharov/last-stand/blob/49194ec6a0f53982a12d318800dc8c22570d6f83/tools/lab/AGENTS.md
 - Also called: canary check, measurement harness, permanent probes
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/VictorZakharov/last-stand/blob/main/tools/lab/AGENTS.md ; too
 
 ## Links
 
-- part of [last-stand](../repo/victorzakharov--last-stand.md) (`repo:victorzakharov/last-stand`)
+- part of [last-stand](../repo/victorzakharov--last-stand.md) (`repo:victorzakharov/last-stand`): method:keep-every-measure-permanent-and-prove-it-catches-a-canary provenance names 'victorzakharov last stand'

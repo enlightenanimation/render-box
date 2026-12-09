@@ -41,4 +41,4 @@ https://github.com/huggingface/skills@8ab9f6352760 skills/hf-mem/SKILL.md
 
 ## Links
 
-- part of [skills](../repo/huggingface--skills.md) (`repo:huggingface/skills`)
+- part of [skills](../repo/huggingface--skills.md) (`repo:huggingface/skills`): method:estimate-model-gpu-memory-before-downloading provenance names 'huggingface skills'

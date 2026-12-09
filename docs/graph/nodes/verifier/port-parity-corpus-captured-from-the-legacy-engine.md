@@ -9,5 +9,4 @@ When rewriting a render engine, generate synthetic projects per feature group, c
 
 ## Links
 
-- alternative to [Backend op parity against CPU reference](backend-op-parity-against-cpu-reference.md) (`verifier:backend-op-parity-against-cpu-reference`): captures from a whole legacy app, not one op
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): verifier:port-parity-corpus-captured-from-the-legacy-engine locator names 'iterative computer powermove'

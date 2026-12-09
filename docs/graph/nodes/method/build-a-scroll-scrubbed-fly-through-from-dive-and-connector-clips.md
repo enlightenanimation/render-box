@@ -4,8 +4,9 @@ Method · `method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-cl
 
 Make a landing page where scroll drives a camera through generated scenes: N stills with one byte-identical style preamble, N dive-in clips and N-1 connector clips between consecutive scenes, then a scrub engine that maps scroll to video time.
 
-- Source: https://github.com/oso95/scroll-world
+- Source: https://github.com/oso95/scroll-world/blob/71cc36d3bb150248ae36a2c552f9cbf88802a79c/README.md
 - Also called: scroll video landing page, scroll world
+- 'scroll world' also names, in rank order: `repo:oso95/scroll-world`, `method:build-threejs-scroll-worlds`
 
 ## When to use
 
@@ -41,8 +42,7 @@ https://github.com/oso95/scroll-world skills/scroll-world/SKILL.md
 
 ## Links
 
-- part of [scroll-world](../repo/oso95--scroll-world.md) (`repo:oso95/scroll-world`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [scroll-world](../repo/oso95--scroll-world.md) (`repo:oso95/scroll-world`): method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips provenance names 'oso95 scroll world'
 
 ## Linked from
 

@@ -5,7 +5,7 @@ Method · `method:forge-a-game-ready-blender-asset-under-measured-rules`
 Make or fix a 3D asset through staged config, brief, source, import, cleanup, texturing, rig, animate, optimise and export in Blender over MCP, following measured rules: metres, transparent single-view concepts, T-pose measured for bipeds, merge-by-distance only when safe, apply geometry nodes before glTF export, audit materials, log licences.
 
 - Source: https://github.com/elithril/blender-kiln/blob/63c229f7c2179c0e0557e1557914c16e20c55b4c/plugin/SKILL.md
-- Also called: asset forge, blender asset pipeline, blender mcp workflow, game ready glb
+- Also called: blender asset pipeline, blender mcp workflow, game ready glb
 
 ## When to use
 
@@ -41,12 +41,12 @@ https://github.com/elithril/blender-kiln/blob/63c229f7c2179c0e0557e1557914c16e20
 
 ## Links
 
-- part of [blender-kiln](../repo/elithril--blender-kiln.md) (`repo:elithril/blender-kiln`)
-- requires [FBX](../format/fbx.md) (`format:fbx`)
-- requires [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- requires [STL](../format/stl.md) (`format:stl`)
-- requires [USDZ](../format/usdz.md) (`format:usdz`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-kiln](../repo/elithril--blender-kiln.md) (`repo:elithril/blender-kiln`): method:forge-a-game-ready-blender-asset-under-measured-rules provenance names 'elithril blender kiln'
+- uses [FBX](../format/fbx.md) (`format:fbx`): method:forge-a-game-ready-blender-asset-under-measured-rules trigger names 'fbx'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:forge-a-game-ready-blender-asset-under-measured-rules trigger names 'glb'
+- uses [STL](../format/stl.md) (`format:stl`): read in elithril/blender-kiln at 63c229f7c217: CHANGELOG.md names 'stl'
+- uses [USDZ](../format/usdz.md) (`format:usdz`): method:forge-a-game-ready-blender-asset-under-measured-rules trigger names 'usdz'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:forge-a-game-ready-blender-asset-under-measured-rules summary names 'blender'
 
 ## Linked from
 

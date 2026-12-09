@@ -10,4 +10,4 @@ three.js WebGL2 ocean with waves, foam, caustics, underwater view and floating p
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

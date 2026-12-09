@@ -4,6 +4,17 @@ Render Box operation · `op:sound.resample`
 
 The electronic-music resampling loop on one bounce (a music.render or sound.patch output, or any audio): trim [start_s, end_s]; varispeed it as a sampler does, pitch and time together, by rate (2 is an octave up and half as long) or...
 
+- Source: ops.py (OPS['sound.resample'])
 - Status: offered
 - State: files
 - Also called: sound.resample
+
+## Guidance
+
+The electronic-music resampling loop on one bounce (a music.render or sound.patch output, or any audio): trim [start_s, end_s]; varispeed it as a sampler does, pitch and time together, by rate (2 is an octave up and half as long) or semitones; stretch its time alone (FFmpeg's atempo, 2 is twice as long); reverse; gain_db. Then slice it: transients (default; spectral flux, sensitivity 1.5, higher finds fewer), grid (every grid_beats at bpm) or none. Each cut moves to the nearest zero crossing within 2 ms and each slice fades out over its last 2 ms, so slices play without clicks. Writes out/resampled.wav, out/slices/000.wav on (at most slices_max, default 64), out/instrument.sfz (slice k on key root_key + k, default 36, one-shot) and out/slices.json: the steps, the expected and actual length (duration_error_ms) and each slice's times, key and sha256. Send instrument.sfz with its slices to music.render as sfz:<path> to play the chops from a region. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: files. File in, file out, with no recipe in a world: a kept output is taken whole, never merged. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row sound.resample: writes out/slices.json
+- uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row sound.resample: writes out/resampled.wav
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row sound.resample: its guidance names ffmpeg

@@ -4,6 +4,8 @@ Method · `method:verify-that-an-edit-provenance-manifest-binds-to-the-delivered
 
 Check that a valid provenance record describes the bytes being shown.
 
+- Source: docs/methods-pipeline-packaging.md#verify-that-an-edit-provenance-manifest-binds-to-the-delivered-asset
+
 ## Decide
 
 Check asset binding independently of signer trust when reviewing an editorial provenance claim. Keep the delivered asset, manifest, and validation result identifiable.

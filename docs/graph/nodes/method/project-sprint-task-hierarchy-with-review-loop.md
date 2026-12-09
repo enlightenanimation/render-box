@@ -4,7 +4,7 @@ Method · `method:project-sprint-task-hierarchy-with-review-loop`
 
 For multi-day agent work: a project-sprint-task hierarchy, per-task JSON state an orchestrator can resume cold, each task in its own worktree, a review-feedback-modify loop until clean, and context packs for reviewer subagents.
 
-- Source: https://github.com/lichamnesia/lich-skills/blob/main/skills/spec-driven-dev-v2/SKILL.md
+- Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/spec-driven-dev-v2/SKILL.md
 - Also called: long-running agent, review round loop, spec driven dev v2, task state files
 
 ## When to use
@@ -41,5 +41,4 @@ https://github.com/lichamnesia/lich-skills/blob/main/skills/spec-driven-dev-v2/S
 
 ## Links
 
-- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`)
-- supersedes [Gated spec, plan, build, test, review, ship lifecycle for an agent](gated-spec-plan-build-test-review-ship.md) (`method:gated-spec-plan-build-test-review-ship`)
+- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`): method:project-sprint-task-hierarchy-with-review-loop provenance names 'lichamnesia lich skills'

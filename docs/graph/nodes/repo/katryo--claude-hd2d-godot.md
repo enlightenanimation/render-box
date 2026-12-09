@@ -11,5 +11,5 @@ Small Godot GDScript RPG placing pixel sprites in a lit 3D diorama; every textur
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:katryo/claude-hd2d-godot summary names 'godot'

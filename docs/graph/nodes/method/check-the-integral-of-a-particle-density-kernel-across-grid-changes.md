@@ -4,6 +4,8 @@ Method · `method:check-the-integral-of-a-particle-density-kernel-across-grid-ch
 
 The brightest voxel from a deposited particle can change as the grid becomes finer even when the represented particle weight remains constant.
 
+- Source: docs/methods-simulation-physics.md#check-the-integral-of-a-particle-density-kernel-across-grid-changes
+
 ## Decide
 
 Keep a physical kernel width and total weight per particle. On each output grid, integrate the sampled density with its cell-volume measure. Account for truncated support near finite boundaries.

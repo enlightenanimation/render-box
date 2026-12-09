@@ -11,5 +11,5 @@ Deterministic multicore C++ rigid-body physics with characters, ragdolls and veh
 
 ## Links
 
-- implements [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`): read in jrouwe/joltphysics at 879106b09be5: AGENTS.md names 'jolt physics'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

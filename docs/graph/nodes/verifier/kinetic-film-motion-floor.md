@@ -9,8 +9,7 @@ A finished motion film passes only if at most 40% of frames are still, no still 
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): verifier:kinetic-film-motion-floor locator names 'scenario labs skills'
 
 ## Linked from
 

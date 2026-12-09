@@ -4,6 +4,7 @@ Method · `method:upscale-a-plate-in-temporal-windows-then-join`
 
 Upscale long footage with a video restoration model in overlapping temporal chunks, merge chunk boundaries, composite back and join the windows into one plate.
 
+- Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/upscale.json
 - Also called: SeedVR2 upscale, windowed video upscale
 
 ## When to use
@@ -41,5 +42,4 @@ ainvfx/ainvfx-paintaplate web/workflows/upscale.json, upscale_export.json
 ## Links
 
 - alternative to [video.upscale](../op/video.upscale.md) (`op:video.upscale`): chunked diffusion upscale with explicit window join
-- part of [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`): method:upscale-a-plate-in-temporal-windows-then-join provenance names 'ainvfx ainvfx paintaplate'

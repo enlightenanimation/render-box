@@ -11,5 +11,5 @@ Cleans AI pixel art into true 1x sprites: detects fractional pixel grids, tighte
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [libimagequant](imageoptim--libimagequant.md) (`repo:imageoptim/libimagequant`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [libimagequant](imageoptim--libimagequant.md) (`repo:imageoptim/libimagequant`): read in jenissimo/unfake.js at 663686899e83: README.md names 'libimagequant'

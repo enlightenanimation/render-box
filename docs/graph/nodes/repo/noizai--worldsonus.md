@@ -12,4 +12,4 @@ Generates stereo 48 kHz audio in 100 ms chunks matched to video motion and an ed
 ## Links
 
 - alternative to [foley.events](../op/foley.events.md) (`op:foley.events`): generated audio from motion vs event-placed foley
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

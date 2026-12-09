@@ -8,10 +8,11 @@ Code for Collaborative Video Diffusion multi-view video generation.
 - Pinned at: 107f299bd75c7a37158c52427de473cec86c649a
 - Licence: Apache-2.0
 - Also called: cvd
+- 'cvd' also names, in rank order: `paper:collaborative-video-diffusion`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

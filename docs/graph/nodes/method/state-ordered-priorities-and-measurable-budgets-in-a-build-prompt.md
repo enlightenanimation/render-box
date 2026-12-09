@@ -4,6 +4,7 @@ Method · `method:state-ordered-priorities-and-measurable-budgets-in-a-build-pro
 
 Write a one-shot build prompt with priorities ranked for conflicts, hard constraints, an exact target machine and numeric budgets (frame time, size) checked by a scripted run.
 
+- Source: https://github.com/noniv/abyssal-garden/blob/a596354eff400d458bc2aeb9bdf5e0a9734b2bcf/prompt.txt
 - Also called: ordered priorities, spec prompt
 
 ## When to use
@@ -40,5 +41,4 @@ noniv/abyssal-garden prompt.txt
 
 ## Links
 
-- alternative to [Single-file Three.js scene prompt](../verifier/single-file-threejs-scene-prompt.md) (`verifier:single-file-threejs-scene-prompt`): adds ranked priorities and measurable frame-time budgets
-- part of [abyssal-garden](../repo/noniv--abyssal-garden.md) (`repo:noniv/abyssal-garden`)
+- part of [abyssal-garden](../repo/noniv--abyssal-garden.md) (`repo:noniv/abyssal-garden`): method:state-ordered-priorities-and-measurable-budgets-in-a-build-prompt provenance names 'noniv abyssal garden'

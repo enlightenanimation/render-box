@@ -4,6 +4,8 @@ Method · `method:check-whether-polygon-mesh-conversion-drops-interior-rings`
 
 Some polygon-to-mesh conversion paths only carry exterior rings.
 
+- Source: docs/methods-geometry-mesh.md#check-whether-polygon-mesh-conversion-drops-interior-rings
+
 ## Decide
 
 Check the conversion's treatment of holes before accepting region weights. Use explicit subtraction or a supported hole-aware route when the interior is excluded.

@@ -41,4 +41,4 @@ docling-project/docling .github/ai-triage/review-prompt.md, .agents/skills/revie
 
 ## Links
 
-- part of [docling](../repo/docling-project--docling.md) (`repo:docling-project/docling`)
+- part of [docling](../repo/docling-project--docling.md) (`repo:docling-project/docling`): method:first-pass-review-that-finds-the-merge-deciding-point provenance names 'docling project docling'

@@ -4,8 +4,9 @@ Method · `method:record-an-incumbent-design-system-as-a-tokened-design-md`
 
 Write DESIGN.md at the project root in the DESIGN.md format: YAML tokens (normative) followed by fixed prose sections, extracted from the existing code, so later agents stay on-brand; separately consolidate repeated patterns into shared components.
 
-- Source: https://github.com/pbakaus/impeccable
-- Also called: design system extraction, design tokens, design.md
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/document.md
+- Also called: design system extraction, design tokens
+- 'design tokens' also names, in rank order: `method:layer-design-tokens-primitive-semantic-component`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:turn-reference-looks-into-a-code-drawable-style-preset`
 
 ## When to use
 
@@ -41,4 +42,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/document.md, extract.md, 
 
 ## Links
 
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:record-an-incumbent-design-system-as-a-tokened-design-md provenance names 'pbakaus impeccable'

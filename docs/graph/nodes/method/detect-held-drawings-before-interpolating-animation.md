@@ -4,6 +4,8 @@ Method · `method:detect-held-drawings-before-interpolating-animation`
 
 Before frame interpolation of animation shot on twos or threes, detect repeated drawings and interpolate only between real pose changes so holds are not smeared.
 
+- Source: https://github.com/MONZikWasTaken/Framegen/blob/237337e572b5d40084c2504a407be3d1cd0c7c76/README.md
+
 ## When to use
 
 Raising the frame rate of hand-drawn or anime footage.
@@ -38,5 +40,4 @@ repo:monzikwastaken/framegen; post:2126586901322928497
 
 ## Links
 
-- uses [video.interpolate](../op/video.interpolate.md) (`op:video.interpolate`)
-- uses [Framegen](../repo/monzikwastaken--framegen.md) (`repo:monzikwastaken/framegen`)
+- uses [Framegen](../repo/monzikwastaken--framegen.md) (`repo:monzikwastaken/framegen`): method:detect-held-drawings-before-interpolating-animation summary names 'frame interpolation'

@@ -4,6 +4,7 @@ Method · `method:sweep-a-reported-defect-for-siblings-before-fixing`
 
 Before fixing an outside bug report, reproduce it, name its class in one sentence without the tool's name, run the same input class through every tool, and fix the shared cause or file all siblings together.
 
+- Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/AGENTS.md
 - Also called: defect class, fix the shared cause, sibling sweep, swept before fixed
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/kajisho5/ffmpeg-skill/tree/f282621d55f25e8ded02afb369e7b99691
 
 ## Links
 
-- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`)
+- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`): method:sweep-a-reported-defect-for-siblings-before-fixing provenance names 'kajisho5 ffmpeg skill'

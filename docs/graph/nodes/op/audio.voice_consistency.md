@@ -4,6 +4,16 @@ Render Box operation · `op:audio.voice_consistency`
 
 Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-TDNN (Apache-2.0, 83 MB), on CPU.
 
+- Source: ops.py (OPS['audio.voice_consistency'])
 - Status: offered
 - State: reads
 - Also called: audio.voice_consistency
+
+## Guidance
+
+Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-TDNN (Apache-2.0, 83 MB), on CPU. takes lists 2 to 32 of the call's inputs (any audio or video, the first ten minutes of each), and speakers the character of each, in the same order. Each take is compared with the mean of its character's other takes. Blocker: same_character, every take at least min_cosine (default 0.25, SpeechBrain's own same-speaker figure). Warnings: consistent, every take at least 0.5; distinct_characters, no two characters' means at 0.5 or above. Writes out/metrics.json with each take's cosine and each character's worst. A designed voice drifts a little from line to line: bring a low take to its character with audio.voice_convert. A measure, never proof of who speaks. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: reads. It writes only reports and metrics, never world source; a report kept in a world belongs to the version it read. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row audio.voice_consistency: writes out/metrics.json
+- uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): ops.py row audio.voice_consistency: its guidance names speechbrain

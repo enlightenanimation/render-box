@@ -6,6 +6,7 @@ Scale the image down, sample luminance on a grid, size each dot by gamma-adjuste
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/editor/app/(tools)/tools/halftone/AGENTS.md
 - Also called: dot pattern, halftone, screen print effect
+- 'halftone' also names, in rank order: `method:illustration-halftone-line`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/e
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:turn-an-image-into-shaped-halftone-dots provenance names 'gridaco grida'

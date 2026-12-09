@@ -11,6 +11,6 @@ Open CAD viewer and converter (STEP, IGES, STL and more) with measuring tools, b
 
 ## Links
 
-- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): repo:fougue/mayo summary names 'step'
+- uses [STL](../format/stl.md) (`format:stl`): repo:fougue/mayo summary names 'stl'

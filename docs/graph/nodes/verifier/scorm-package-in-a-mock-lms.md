@@ -9,5 +9,5 @@ Unzip a SCORM 1.2 or 2004 package into a files-only server beside a mock LMS pag
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- verifies [SCORM package](../format/scorm.md) (`format:scorm`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): verifier:scorm-package-in-a-mock-lms locator names 'dozentwelve papermorph'
+- verifies [SCORM package](../format/scorm.md) (`format:scorm`): verifier:scorm-package-in-a-mock-lms summary names 'scorm 1 2'

@@ -11,7 +11,7 @@ Animated picture-book skill using GPT Image with texture and writing sounds.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

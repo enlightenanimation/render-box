@@ -11,9 +11,9 @@ Agent framework that writes 3D scenes as Blender code from language, used as the
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:aigeeksgroup/code2worlds summary names 'blender'
 
 ## Linked from
 
-- [Code2Games](aigeeksgroup--code2games.md) (`repo:aigeeksgroup/code2games`) requires this
+- [Code2Games](aigeeksgroup--code2games.md) (`repo:aigeeksgroup/code2games`) uses this

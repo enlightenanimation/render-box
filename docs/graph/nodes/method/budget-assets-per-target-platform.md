@@ -4,9 +4,10 @@ Method · `method:budget-assets-per-target-platform`
 
 Set triangle, material, texture and bone budgets per platform (mobile, Roblox, web, VR, console, PC) and meet them with LOD chains, decimation, merged materials, atlases and trim sheets.
 
-- Source: https://github.com/el4cteo/blender-skills/tree/main/skills/blender-game-optimization
+- Source: https://github.com/el4cteo/blender-skills/blob/6a3a46fe136f07a00f27ac961d6cb3762057e7a0/skills/blender-game-optimization/SKILL.md
 - Licence: MIT
 - Also called: draw calls, game optimization, lod chain, poly budget
+- 'draw calls' also names, in rank order: `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`, `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`, `method:optimize-threejs-games`
 
 ## When to use
 
@@ -42,5 +43,6 @@ el4cteo/blender-skills skills/blender-game-optimization/SKILL.md
 
 ## Links
 
-- part of [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`): method:budget-assets-per-target-platform provenance names 'el4cteo blender skills'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): method:budget-assets-per-target-platform provenance names 'blender'

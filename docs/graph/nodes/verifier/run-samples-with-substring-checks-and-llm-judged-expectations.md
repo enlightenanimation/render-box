@@ -9,4 +9,4 @@ Each sample declares env vars (skipped with a reason if missing), stdin inputs, 
 
 ## Links
 
-- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`)
+- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`): verifier:run-samples-with-substring-checks-and-llm-judged-expectations locator names 'microsoft agent framework'

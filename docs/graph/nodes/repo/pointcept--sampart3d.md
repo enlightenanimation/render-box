@@ -11,7 +11,7 @@ Zero-shot multi-granularity part segmentation of 3D objects.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

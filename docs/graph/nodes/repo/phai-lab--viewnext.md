@@ -11,6 +11,6 @@ Open code and weights: one or a few photos in, camera-controlled video out, from
 
 ## Links
 
-- implements [Diffusion-Based View Synthesis Revisited](../paper/arxiv--2612.06207.md) (`paper:arxiv:2612.06207`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [ViewNeXt weights](../model/journey9ni--viewnext.md) (`model:journey9ni/viewnext`)
+- implements [Diffusion-Based View Synthesis Revisited](../paper/arxiv--2612.06207.md) (`paper:arxiv:2612.06207`): paper:arxiv:2612.06207 summary names 'viewnext'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [ViewNeXt weights](../model/journey9ni--viewnext.md) (`model:journey9ni/viewnext`): repo:phai-lab/viewnext locator names 'viewnext'

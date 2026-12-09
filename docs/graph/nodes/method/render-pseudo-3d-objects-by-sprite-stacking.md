@@ -4,7 +4,8 @@ Method · `method:render-pseudo-3d-objects-by-sprite-stacking`
 
 Draw an object as a stack of horizontal pixel slices offset vertically and rotated together, giving rotatable 3D-looking sprites without a 3D renderer.
 
-- Also called: slice stacking, sprite stacking
+- Source: https://github.com/loktar00/sprite-stack-animation/blob/db7b2bb10ddc41c0d5c9539015062a24c3b1ac30/skills/animated-sprite-stacks/SKILL.md
+- Also called: slice stacking
 
 ## When to use
 
@@ -40,5 +41,4 @@ post:2122596922645213379
 
 ## Linked from
 
-- [Animate a sprite-stack character with a two-bone IK walk rig](animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig.md) (`method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`) requires this
 - [Render sprite-stack scenes with instanced slices and a G-buffer](render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer.md) (`method:render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer`) alternative to this

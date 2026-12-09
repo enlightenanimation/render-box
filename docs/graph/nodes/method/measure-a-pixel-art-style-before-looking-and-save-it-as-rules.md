@@ -41,4 +41,4 @@ https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde7
 
 ## Links
 
-- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`)
+- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`): method:measure-a-pixel-art-style-before-looking-and-save-it-as-rules provenance names 'lexingel pixellab game art'

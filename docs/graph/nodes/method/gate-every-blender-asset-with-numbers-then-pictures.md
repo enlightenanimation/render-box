@@ -4,9 +4,10 @@ Method · `method:gate-every-blender-asset-with-numbers-then-pictures`
 
 Never trust a generated or edited mesh: run a scripted check under a target profile, fix every error, accept warnings with reasons, then look at random-colour and wireframe review shots.
 
-- Source: https://github.com/el4cteo/blender-skills/tree/main/skills/blender-asset-qa
+- Source: https://github.com/el4cteo/blender-skills/blob/6a3a46fe136f07a00f27ac961d6cb3762057e7a0/skills/blender-asset-qa/SKILL.md
 - Licence: MIT
 - Also called: asset qa, blender review shots, mesh review
+- 'asset qa' also names, in rank order: `verifier:kiln-asset-delivery-qa`
 
 ## When to use
 
@@ -42,8 +43,9 @@ el4cteo/blender-skills skills/blender-asset-qa/SKILL.md
 
 ## Links
 
-- part of [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`): method:gate-every-blender-asset-with-numbers-then-pictures provenance names 'el4cteo blender skills'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): method:gate-every-blender-asset-with-numbers-then-pictures trigger names 'blender'
 
 ## Linked from
 

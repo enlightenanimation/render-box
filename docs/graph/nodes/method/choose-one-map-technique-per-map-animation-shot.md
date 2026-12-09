@@ -4,8 +4,9 @@ Method · `method:choose-one-map-technique-per-map-animation-shot`
 
 For an animated map shot pick exactly one technique: a static satellite image, Mapbox, MapLibre, MapTiler or CesiumJS, by need for keys, 3D buildings, annotations or terrain flythrough.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/packages/skills/skills/remotion-maps/SKILL.md
 - Also called: cesium flythrough, map animation, mapbox video, maplibre
+- 'maplibre' also names, in rank order: `repo:maplibre/maplibre-gl-js`
 
 ## When to use
 
@@ -41,5 +42,5 @@ remotion-dev/remotion packages/skills/skills/remotion-maps/SKILL.md
 
 ## Links
 
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:choose-one-map-technique-per-map-animation-shot provenance names 'remotion dev remotion'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:choose-one-map-technique-per-map-animation-shot provenance names 'remotion'

@@ -4,6 +4,7 @@ Method · `method:corroborate-a-review-with-a-different-model-family`
 
 Run a council review of a change with parallel subagents per dimension, then, for high-stakes changes, add external coding agents from other model families as independent reviewers and fold their verdicts into one synthesis.
 
+- Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/skills/llm-council/SKILL.md
 - Also called: llm council, multi-model review, pr council
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/ffroliva/gflow-cli skills/llm-council/SKILL.md; skills/pr-cou
 
 ## Links
 
-- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`)
+- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`): method:corroborate-a-review-with-a-different-model-family provenance names 'ffroliva gflow cli'

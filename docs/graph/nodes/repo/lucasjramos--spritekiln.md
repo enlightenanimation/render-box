@@ -8,11 +8,12 @@ Agent writes a small YAML model (skeleton plus shapes) that renders to animated 
 - Pinned at: 17ae0ea8d822b9bb543e539118516ae37d25b114
 - Licence: unknown
 - Also called: 3d to pixel, yaml sprite model
+- 'spritekiln' also names, in rank order: `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`
 
 ## Links
 
-- implements [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [Make pixel art from a lit 3D scene](../method/pixelate-a-lit-3d-scene-in-post.md) (`method:pixelate-a-lit-3d-scene-in-post`): method:pixelate-a-lit-3d-scene-in-post provenance names 'lucasjramos spritekiln'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

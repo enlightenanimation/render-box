@@ -10,4 +10,4 @@ Repository named by a saved post; README only in this pass.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

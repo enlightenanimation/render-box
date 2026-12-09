@@ -4,7 +4,7 @@ Method · `method:build-hard-surface-parts-as-coded-subd-cages-with-topology-and
 
 Make hulls, fuselages and housings as code-built Catmull-Clark cages: loft matched sections, add openings and junctions from a pattern kit (circle in grid, fillets, density steps), never boolean or remesh.
 
-- Source: https://github.com/felixbfx/mulecreate
+- Source: https://github.com/felixbfx/mulecreate/blob/08f350a9997759779aa5483f9fb7f1d400b70c4b/AI_HANDBOOK.md
 - Also called: catmull clark cage, subd topology, zebra stripes
 
 ## When to use
@@ -41,5 +41,4 @@ felixbfx/mulecreate brief_package/_claude/skills/subd-topology/SKILL.md
 
 ## Links
 
-- part of [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [MuleCreate](../repo/felixbfx--mulecreate.md) (`repo:felixbfx/mulecreate`): method:build-hard-surface-parts-as-coded-subd-cages-with-topology-and-zebra-proof provenance names 'felixbfx mulecreate'

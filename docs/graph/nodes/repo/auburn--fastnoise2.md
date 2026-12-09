@@ -11,4 +11,4 @@ C++17 SIMD noise library with a visual node-graph editor whose graphs load direc
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

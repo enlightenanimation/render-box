@@ -10,4 +10,4 @@ Browser tool detecting the pixel grid of AI sprites and rebuilding clean one-col
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

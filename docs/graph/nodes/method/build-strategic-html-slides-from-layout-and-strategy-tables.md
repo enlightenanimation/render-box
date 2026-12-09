@@ -4,6 +4,7 @@ Method · `method:build-strategic-html-slides-from-layout-and-strategy-tables`
 
 Choose each slide's strategy, layout, chart, copy formula and background from searchable tables, render it as token-styled HTML with Chart.js, and validate tokens before delivery.
 
+- Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/design-system/SKILL.md
 - Also called: chart.js slides, html slides, pitch deck, slide strategy
 
 ## When to use
@@ -40,6 +41,6 @@ nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/design-system/data/slide-*.c
 
 ## Links
 
-- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [HTML asset design-token conformance check](../verifier/html-asset-design-token-conformance.md) (`verifier:html-asset-design-token-conformance`)
+- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`): method:build-strategic-html-slides-from-layout-and-strategy-tables provenance names 'nextlevelbuilder ui ux pro max skill'
+- uses [HTML](../format/html.md) (`format:html`): method:build-strategic-html-slides-from-layout-and-strategy-tables summary names 'html'
+- uses [HTML asset design-token conformance check](../verifier/html-asset-design-token-conformance.md) (`verifier:html-asset-design-token-conformance`): method:build-strategic-html-slides-from-layout-and-strategy-tables method names 'token validator'

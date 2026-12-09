@@ -4,7 +4,7 @@ Method · `method:project-a-de-lit-reference-crop-as-the-surface-finish`
 
 For a patterned or likeness-critical surface, model the geometry procedurally but take the finish from the photo itself: flatten its lighting, estimate a starting camera, align the mesh silhouette to the photo and project then bake the crop into UV space.
 
-- Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.claude/skills/img2threejs/forge/stage3_build/bake_projected_texture.py
+- Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.claude/skills/img2threejs/forge/stage3_build/generate_threejs_factory.py
 - Also called: camera projection bake, de-lit albedo, likeness projection, projected texture from photo
 
 ## When to use
@@ -41,5 +41,5 @@ jangtrinh/design-os-3d-blender img2threejs forge/stage1_intake/delight_albedo.py
 
 ## Links
 
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:project-a-de-lit-reference-crop-as-the-surface-finish provenance names 'jangtrinh design os 3d blender'
+- uses [three](../tool/three.md) (`tool:three`): read in jangtrinh/design-os-3d-blender at 0805b60822e5: .claude/skills/img2threejs/docs/UPGRADE_PLAN.md names 'three'

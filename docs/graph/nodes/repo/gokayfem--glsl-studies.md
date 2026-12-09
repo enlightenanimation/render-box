@@ -11,9 +11,9 @@ Several hundred GLSL ES 3.00 / WebGL2 procedural graphics studies (fur, cloth, g
 
 ## Links
 
-- cites [glsl.render](../op/glsl.render.md) (`op:glsl.render`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [GLSL](../format/glsl.md) (`format:glsl`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [GLSL](../format/glsl.md) (`format:glsl`): repo:gokayfem/glsl-studies summary names 'glsl'
+- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`): repo:gokayfem/glsl-studies summary names glsl.render
 
 ## Linked from
 

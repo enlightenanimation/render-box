@@ -4,11 +4,12 @@ Format · `format:svg`
 
 Scalable vector graphics XML.
 
+- Source: https://www.w3.org/TR/SVG2/
 - Also called: scalable vector graphics, svg, svg file, vector graphics
 
 ## Links
 
-- uses [svg.render](../op/svg.render.md) (`op:svg.render`)
+- uses [svg.render](../op/svg.render.md) (`op:svg.render`): read in alezander9/3d-to-svg at 2c78655a65ca: examples/bunny/build.py names 'svg render'
 
 ## Linked from
 
@@ -54,15 +55,13 @@ Scalable vector graphics XML.
 - [ZigZag](../repo/simpsoka--zigzag.md) (`repo:simpsoka/zigzag`) uses this
 - [canvas (Go vector graphics)](../repo/tdewolff--canvas.md) (`repo:tdewolff/canvas`) uses this
 - [anicraft Lottie/SVG parity and FLA/XFL corpus tests](../verifier/anicraft-lottie-svg-parity-and-fla-xfl-corpus.md) (`verifier:anicraft-lottie-svg-parity-and-fla-xfl-corpus`) verifies this
-- [Brand asset naming, dimension and size check](../verifier/brand-asset-naming-dimension-and-size-check.md) (`verifier:brand-asset-naming-dimension-and-size-check`) verifies this
 - [CodeVQA: answer questions from the rendered SVG](../verifier/codevqa-answer-questions-from-the-rendered-svg.md) (`verifier:codevqa-answer-questions-from-the-rendered-svg`) verifies this
 - [Cross-language parity fixtures for seeded SVG](../verifier/cross-language-parity-fixtures-for-seeded-svg.md) (`verifier:cross-language-parity-fixtures-for-seeded-svg`) verifies this
 - [Diagram export snapshot tests](../verifier/diagram-export-snapshot-tests.md) (`verifier:diagram-export-snapshot-tests`) verifies this
 - [Isometric figure geometry audit](../verifier/isometric-figure-geometry-audit.md) (`verifier:isometric-figure-geometry-audit`) verifies this
 - [Logo edge smoothness and overlap check](../verifier/logo-edge-smoothness-and-overlap.md) (`verifier:logo-edge-smoothness-and-overlap`) verifies this
-- [Pelican riding a bicycle SVG test](../verifier/pelican-bicycle-svg.md) (`verifier:pelican-bicycle-svg`) uses this
+- [Pelican riding a bicycle SVG test](../verifier/pelican-riding-bicycle-svg.md) (`verifier:pelican-riding-bicycle-svg`) uses this
 - [Pelican riding a bicycle SVG test](../verifier/pelican-riding-bicycle-svg.md) (`verifier:pelican-riding-bicycle-svg`) verifies this
-- [Sample every beat for arrows through text and text on text](../verifier/sample-beats-for-arrow-text-and-text-text-overlap.md) (`verifier:sample-beats-for-arrow-text-and-text-text-overlap`) verifies this
 - [Strict parse of generated visualization code before render](../verifier/strict-parse-of-generated-visualization-code-before-render.md) (`verifier:strict-parse-of-generated-visualization-code-before-render`) verifies this
 - [Zoomed render and five-criteria critique for SVG spot illustrations](../verifier/svg-spot-illustration-zoom-and-critique.md) (`verifier:svg-spot-illustration-zoom-and-critique`) verifies this
 - [Takumi HTML fixture golden renders](../verifier/takumi-html-fixture-golden-renders.md) (`verifier:takumi-html-fixture-golden-renders`) verifies this

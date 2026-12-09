@@ -4,8 +4,9 @@ Method · `method:write-a-verified-file-and-line-fix-brief`
 
 Turn a bug report, review findings or feature idea into an implementation prompt for a fresh agent session only after confirming each claim in the code and pinning exact files, lines and functions.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/write-fix-brief/SKILL.md
 - Also called: fix brief, implementation prompt, triage
+- 'triage' also names, in rank order: `method:groom-a-public-request-into-its-underlying-need`
 
 ## When to use
 
@@ -41,4 +42,4 @@ n1m21n/infinite .claude/skills/write-fix-brief/SKILL.md, .claude/agents/triage.m
 
 ## Links
 
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:write-a-verified-file-and-line-fix-brief provenance names 'n1m21n infinite'

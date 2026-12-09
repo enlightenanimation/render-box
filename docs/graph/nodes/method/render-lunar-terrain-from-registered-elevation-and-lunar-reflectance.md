@@ -41,7 +41,7 @@ https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd
 
 ## Links
 
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): method:render-lunar-terrain-from-registered-elevation-and-lunar-reflectance provenance names 'luncosim lunco sim'
 
 ## Linked from
 

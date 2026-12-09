@@ -6,7 +6,3 @@ Article: lock geometry and colour cards on a clay model in code so the video mod
 
 - Source: https://x.com/i/article/2129227955574640640
 - Also called: clay makeup, color card
-
-## Links
-
-- alternative to [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`): clay-locked look before generation

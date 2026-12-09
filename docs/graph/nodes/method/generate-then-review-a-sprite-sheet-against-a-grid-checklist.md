@@ -4,8 +4,9 @@ Method · `method:generate-then-review-a-sprite-sheet-against-a-grid-checklist`
 
 Ask an image model for a walk-cycle sprite sheet in a strict grid on a flat key colour, then have a vision model check grid layout, per-row directions, character consistency and empty cells before accepting it.
 
-- Source: https://github.com/tensor2023/openpixel-rpg
+- Source: https://github.com/tensor2023/openpixel-rpg/blob/12e6feddcea5b4b2283826ec135ec07e6ee7ea50/README.md
 - Also called: VLM checklist, sprite sheet review, walk cycle grid
+- 'vlm checklist' also names, in rank order: `verifier:top-down-game-map-constraint-review`
 
 ## When to use
 
@@ -41,5 +42,4 @@ tensor2023/openpixel-rpg GeoPixel/generators/character/prompts/
 
 ## Links
 
-- alternative to [Sprite sheet scale and baseline QC](../verifier/sprite-sheet-scale-and-baseline-qc.md) (`verifier:sprite-sheet-scale-and-baseline-qc`): uses a model reviewer with a layout checklist instead of numeric cell measurements
-- part of [OpenPixel-RPG](../repo/tensor2023--openpixel-rpg.md) (`repo:tensor2023/openpixel-rpg`)
+- part of [OpenPixel-RPG](../repo/tensor2023--openpixel-rpg.md) (`repo:tensor2023/openpixel-rpg`): method:generate-then-review-a-sprite-sheet-against-a-grid-checklist provenance names 'tensor2023 openpixel rpg'

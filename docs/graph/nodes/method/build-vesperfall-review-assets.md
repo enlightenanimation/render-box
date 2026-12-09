@@ -6,6 +6,7 @@ For each catalog asset, pair a transparent card PNG with an isolated live model 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-vesperfall-review-assets/SKILL.md
 - Also called: asset catalog, asset provenance, review pair
+- 'asset catalog' also names, in rank order: `repo:digitalhobbit/assetcat`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-vesperfall-review-assets provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/game-development/build-vesperfall-review-assets/SKILL.md names 'three'

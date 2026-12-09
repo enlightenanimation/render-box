@@ -11,7 +11,7 @@ Codex skill taking text, reference images, video or music, planning a storyboard
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

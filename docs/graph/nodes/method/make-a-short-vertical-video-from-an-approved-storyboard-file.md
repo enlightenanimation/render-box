@@ -4,7 +4,7 @@ Method · `method:make-a-short-vertical-video-from-an-approved-storyboard-file`
 
 Edit talking-head or faceless shorts by writing a storyboard file (cuts, layouts, zooms, captions, effects, sounds) that a renderer executes, with person approval before the full make and a QA pass after.
 
-- Source: https://github.com/blotato/contentskills
+- Source: https://github.com/blotato/contentskills/blob/5a5e1319f68d6e1a1884139d0cc2696bf25ed046/skills/make-video/SKILL.md
 - Also called: storyboard json, talking head edit, vertical video pipeline
 
 ## When to use
@@ -41,6 +41,6 @@ blotato/contentskills skills/make-video/SKILL.md, AGENTS.md
 
 ## Links
 
-- part of [ContentSkills](../repo/blotato--contentskills.md) (`repo:blotato/contentskills`)
-- uses [JSON](../format/json.md) (`format:json`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [ContentSkills](../repo/blotato--contentskills.md) (`repo:blotato/contentskills`): method:make-a-short-vertical-video-from-an-approved-storyboard-file provenance names 'blotato contentskills'
+- uses [JSON](../format/json.md) (`format:json`): read in blotato/contentskills at 8bb2ae2874d6: AGENTS.md names 'json'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:make-a-short-vertical-video-from-an-approved-storyboard-file expected_artifact names 'mp4'

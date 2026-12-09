@@ -9,4 +9,4 @@ Curated, copyable prompts that produced good Remotion videos from coding agents;
 
 ## Links
 
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): project:remotion-prompts summary names 'remotion'

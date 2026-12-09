@@ -4,6 +4,7 @@ Method · `method:track-mattes-from-vlm-named-objects-with-sam3`
 
 Ask a vision-language model to name the objects in a frame as short words, feed each word to SAM3 detection and video tracking, and output one matte per object.
 
+- Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/matte.json
 - Also called: SAM3 video track, text-prompted matte
 
 ## When to use
@@ -41,5 +42,4 @@ ainvfx/ainvfx-paintaplate web/workflows/matte.json, snap.json
 ## Links
 
 - alternative to [video.segment](../op/video.segment.md) (`op:video.segment`): words come from a VLM pass instead of the user
-- part of [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [ainvfx-paintaplate](../repo/ainvfx--ainvfx-paintaplate.md) (`repo:ainvfx/ainvfx-paintaplate`): method:track-mattes-from-vlm-named-objects-with-sam3 provenance names 'ainvfx ainvfx paintaplate'

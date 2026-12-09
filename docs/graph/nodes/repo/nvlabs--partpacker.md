@@ -11,4 +11,4 @@ NVIDIA part-level 3D object generation via dual volume packing, giving separable
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

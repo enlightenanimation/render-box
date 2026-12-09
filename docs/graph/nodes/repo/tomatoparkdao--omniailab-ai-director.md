@@ -8,11 +8,12 @@ Skill that structures directing decisions before generation: style, camera and l
 - Pinned at: 5b75e76a9cf5ddb450be41153b1ebb09d90108b0
 - Licence: MIT
 - Also called: ai director skill, director decisions
+- 'ai director skill' also names, in rank order: `method:classify-the-film-form-before-directing-ai-video`
 
 ## Links
 
 - alternative to [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`): encodes director reasoning as a prompt skill rather than numbered shot cards
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

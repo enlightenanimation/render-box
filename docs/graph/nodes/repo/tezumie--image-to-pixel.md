@@ -10,4 +10,4 @@ Browser editor and npm engine turning images and video into pixel art with 16 di
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

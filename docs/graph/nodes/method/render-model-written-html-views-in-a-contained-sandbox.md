@@ -4,6 +4,7 @@ Method · `method:render-model-written-html-views-in-a-contained-sandbox`
 
 Let a model write a view as HTML/CSS/script against a versioned contract, render it in a sandboxed iframe with no network or eval, and feed data and theme by messages.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/genui/AGENTS.md
 - Also called: generative UI, model-written widget, sandboxed iframe view
 
 ## When to use
@@ -40,9 +41,8 @@ comet-ml/opik @a9184e21 sdks/genui/AGENTS.md; .agents/skills/genui/SKILL.md
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-- requires [Sandbox forbidden paths stay closed](../verifier/sandbox-forbidden-paths-stay-closed.md) (`verifier:sandbox-forbidden-paths-stay-closed`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:render-model-written-html-views-in-a-contained-sandbox provenance names 'comet ml opik'
+- uses [HTML](../format/html.md) (`format:html`): method:render-model-written-html-views-in-a-contained-sandbox summary names 'html'
 
 ## Linked from
 

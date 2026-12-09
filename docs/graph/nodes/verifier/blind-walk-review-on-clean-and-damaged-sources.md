@@ -9,4 +9,4 @@ Gives an agent clean and deliberately damaged layered walk sources with identica
 
 ## Links
 
-- part of [Pixelbolt](../repo/skulitom--pixelbolt.md) (`repo:skulitom/pixelbolt`)
+- part of [Pixelbolt](../repo/skulitom--pixelbolt.md) (`repo:skulitom/pixelbolt`): verifier:blind-walk-review-on-clean-and-damaged-sources locator names 'skulitom pixelbolt'

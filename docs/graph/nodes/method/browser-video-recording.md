@@ -41,7 +41,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [media.probe](../op/media.probe.md) (`op:media.probe`)
-- uses [video.frames](../op/video.frames.md) (`op:video.frames`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:browser-video-recording provenance names 'mengto skills'

@@ -4,7 +4,7 @@ Method · `method:port-bpy-scripts-across-the-blender-5-api-breaks`
 
 Field notes for scripts that fail on Blender 5.x: geometry-node modifier inputs, layered actions, always-on material nodes, EEVEE identifiers, hair BSDF outputs, node lookup by type, negative CLI values, Metal-only Cycles.
 
-- Source: https://github.com/majidmanzarpour/blender-game-skills
+- Source: https://github.com/majidmanzarpour/blender-game-skills/blob/f5a1a73aad4a75911185df76dcafd60b1a506c6d/README.md
 - Also called: blender 5 migration, bpy api changes, eevee next
 
 ## When to use
@@ -41,5 +41,5 @@ https://github.com/majidmanzarpour/blender-game-skills (blender-image-to-3d/refe
 
 ## Links
 
-- part of [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-game-skills](../repo/majidmanzarpour--blender-game-skills.md) (`repo:majidmanzarpour/blender-game-skills`): method:port-bpy-scripts-across-the-blender-5-api-breaks provenance names 'majidmanzarpour blender game skills'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:port-bpy-scripts-across-the-blender-5-api-breaks inputs names 'blender'

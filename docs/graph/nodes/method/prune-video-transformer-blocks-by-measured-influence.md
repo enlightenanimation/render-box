@@ -4,8 +4,9 @@ Method · `method:prune-video-transformer-blocks-by-measured-influence`
 
 Shrink a large video-and-audio diffusion transformer by measuring each block influence on video and audio tokens, removing the least influential blocks, then optionally recovering with short training or distillation.
 
-- Source: repo:fuyi25/minimax-h3-tiny README.md
+- Source: https://github.com/fuyi25/minimax-h3-tiny/blob/408d92a0e86117400ad734514d603d96b286e1e6/README.md
 - Also called: h3 tiny, structured pruning dit
+- 'h3 tiny' also names, in rank order: `repo:fuyi25/minimax-h3-tiny`
 
 ## When to use
 
@@ -41,5 +42,5 @@ repo:fuyi25/minimax-h3-tiny README.md
 
 ## Links
 
-- part of [H3-Tiny](../repo/fuyi25--minimax-h3-tiny.md) (`repo:fuyi25/minimax-h3-tiny`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- part of [H3-Tiny](../repo/fuyi25--minimax-h3-tiny.md) (`repo:fuyi25/minimax-h3-tiny`): method:prune-video-transformer-blocks-by-measured-influence provenance names 'fuyi25 minimax h3 tiny'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): method:prune-video-transformer-blocks-by-measured-influence provenance names 'minimax h3'

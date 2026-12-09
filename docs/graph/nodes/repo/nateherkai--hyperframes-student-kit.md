@@ -11,10 +11,10 @@ Agent workspace that turns a talking-head recording into an edit: transcript-dri
 
 ## Links
 
-- cites [HyperFrames](heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- cites [HyperFrames](heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`): repo:nateherkai/hyperframes-student-kit summary names 'hyperframes'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in nateherkai/hyperframes-student-kit at 10511e5af86f: .claude/skills/cut-mistakes/scripts/apply-cuts.mjs names 'ffmpeg'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): repo:nateherkai/hyperframes-student-kit summary names 'hyperframes'
 
 ## Linked from
 

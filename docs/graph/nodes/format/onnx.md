@@ -2,6 +2,9 @@
 
 Format · `format:onnx`
 
+Open Neural Network Exchange file holding a trained model graph and weights, runnable by many inference runtimes.
+
+- Source: https://onnx.ai/
 - Status: named, not yet described
 
 ## Linked from

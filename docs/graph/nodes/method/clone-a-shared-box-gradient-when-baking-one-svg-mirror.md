@@ -4,6 +4,8 @@ Method · `method:clone-a-shared-box-gradient-when-baking-one-svg-mirror`
 
 Baking one reflection into editable shape coordinates can turn the paint direction into a separate decision. Other shapes can still refer to the same definition.
 
+- Source: docs/methods-typography-layout.md#clone-a-shared-box-gradient-when-baking-one-svg-mirror
+
 ## Decide
 
 For an axis-aligned mirror of a shape with an untransformed object-bounding-box gradient, clone the gradient under a new identifier. Reflect its normalized endpoint or center coordinates on the mirrored axes and rebind only the edited shape. Check the coordinate system before applying this procedure to another gradient.

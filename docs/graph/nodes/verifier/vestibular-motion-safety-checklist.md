@@ -9,5 +9,5 @@ Checks UI motion for vestibular triggers: honour reduced-motion, no multi-layer 
 
 ## Links
 
-- part of [animation-principles](../repo/dylantarre--animation-principles.md) (`repo:dylantarre/animation-principles`)
-- verifies [Apply the twelve animation principles to a context with concrete parameter ranges](../method/map-the-twelve-animation-principles-to-a-context-with-numeric-ranges.md) (`method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`)
+- part of [animation-principles](../repo/dylantarre--animation-principles.md) (`repo:dylantarre/animation-principles`): verifier:vestibular-motion-safety-checklist locator names 'dylantarre animation principles'
+- verifies [Apply the twelve animation principles to a context with concrete parameter ranges](../method/map-the-twelve-animation-principles-to-a-context-with-numeric-ranges.md) (`method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`): read in dylantarre/animation-principles at 83597134ba8f: skills/12-by-problem-type/accessibility-issues/SKILL.md

@@ -4,7 +4,9 @@ Method · `method:prove-absence-on-an-external-ui-with-a-positive-dom-and-networ
 
 Before claiming a feature of a service you do not own is missing or broken, capture what is there (DOM inventory, network log, HAR); a selector that fails to match is evidence about the selector, never about the feature.
 
+- Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/skills/spike/SKILL.md
 - Also called: blackbox evidence, selector timeout, spike
+- 'spike' also names, in rank order: `method:compare-throwaway-fixture-driven-prototype-variants-side-by-side`
 
 ## When to use
 
@@ -40,5 +42,5 @@ https://github.com/ffroliva/gflow-cli skills/spike/SKILL.md
 
 ## Links
 
-- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`): method:prove-absence-on-an-external-ui-with-a-positive-dom-and-network-inventory provenance names 'ffroliva gflow cli'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in ffroliva/gflow-cli at 4e1821b303ce: skills/spike/SKILL.md names 'playwright'

@@ -12,8 +12,8 @@ Single-file C++20/CUDA MiniMax H3 inference engine with no Python, INT4 and NVFP
 ## Links
 
 - alternative to [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): post claims 3.2x faster cold start than ComfyUI on a 4090
-- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:sfumato-ai/tela summary names 'minimax h3'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

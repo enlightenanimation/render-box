@@ -6,6 +6,7 @@ Read a reference clip into a table of time ranges, each with the motion decision
 
 - Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/skills/openmotion-recreate/SKILL.md
 - Also called: MOTION.md, make one like this, motion remake, recreate reference video, video to template
+- 'motion md' also names, in rank order: `method:adapt-a-motion-design-package-preserving-timing`, `method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan`
 
 ## When to use
 
@@ -41,7 +42,4 @@ nexu-io/openmotion skills/openmotion-recreate, skills/openmotion-video-to-templa
 
 ## Links
 
-- alternative to [Author a motion graphic as scoped HTML plus a seeked GSAP timeline](author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline.md) (`method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`): starts from a reference clip and a keep/replace table instead of a blank brief
-- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
+- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`): method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table provenance names 'nexu io openmotion'

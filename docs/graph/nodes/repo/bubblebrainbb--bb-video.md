@@ -11,7 +11,7 @@ agent skill turning a website URL into a narrated promo using real UI captures a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

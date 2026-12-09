@@ -8,10 +8,11 @@ HKUDS agent that turns a topic someone wants to learn into a custom playable gam
 - Pinned at: a53cb0a3939c64a8fc17550e84899c29829fb58f
 - Licence: MIT
 - Also called: game anything, learning game generator
+- 'game anything' also names, in rank order: `method:ground-game-outcomes-in-sourced-domain-rules`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

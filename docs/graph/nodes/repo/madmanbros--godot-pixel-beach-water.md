@@ -8,8 +8,9 @@ Godot 4 water and sand system simulated in 3D, rendered as pixel art; waves, foa
 - Pinned at: 91b0d837064668bcf92aeef60eb42fb257dea6c4
 - Licence: MIT
 - Also called: pixel water, sand erosion
+- 'pixel water' also names, in rank order: `method:layer-pixel-art-water-effects-in-separate-passes`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:madmanbros/godot-pixel-beach-water summary names 'godot'

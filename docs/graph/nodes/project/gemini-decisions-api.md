@@ -7,7 +7,8 @@ Google API that answers 1 to 1,000 scored questions over images, video, audio an
 - Source: https://aistudio.google.com/learn/getting-started-with-gemini-decisions-api
 - Licence: proprietary
 - Also called: batch judge, gemini decision
+- 'batch judge' also names, in rank order: `verifier:gemini-decisions-batch-judge`
 
-## Linked from
+## Links
 
-- [Gemini Decisions batch judge](../verifier/gemini-decisions-batch-judge.md) (`verifier:gemini-decisions-batch-judge`) uses this
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

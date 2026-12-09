@@ -4,6 +4,7 @@ Method · `method:conform-worn-garments-to-body-identity-morph-deltas`
 
 Skin-weight rebinding moves garments with bones but not with body shape morphs; transfer the body's morph deltas onto worn garments and hair so they follow sculpted proportions.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/README.md
 - Also called: clothing follows body morph, garment conform, shape-aware garment
 
 ## When to use
@@ -40,4 +41,4 @@ nirholas/three.ws@3c76d24 prompts/finish/_context/plan-specs/avatar-parametric-g
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:conform-worn-garments-to-body-identity-morph-deltas provenance names 'nirholas three ws'

@@ -11,5 +11,5 @@ Three.js house builder: draw walls, doors, windows and roofs, furnish with 69 it
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:ch-bas/threejs-sims-house-builder summary names 'three'

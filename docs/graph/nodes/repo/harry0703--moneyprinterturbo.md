@@ -8,10 +8,11 @@ Keyword to short video: LLM script, stock footage, subtitles, music and voice-ov
 - Pinned at: eebdcbc7eaa3fe9b9a1c6df1d2f7cc9a3a381375
 - Licence: MIT
 - Also called: faceless video generator
+- 'moneyprinterturbo' also names, in rank order: `method:make-a-short-video-from-a-topic-with-script-stock-clips-voice-and-subtitles`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -11,4 +11,4 @@ Apple's Matryoshka Diffusion Models: nested multi-resolution text-to-image diffu
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

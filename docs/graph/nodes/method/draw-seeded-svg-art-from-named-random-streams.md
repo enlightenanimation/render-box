@@ -4,6 +4,7 @@ Method · `method:draw-seeded-svg-art-from-named-random-streams`
 
 Write generative artwork as a function returning SVG from width, height, seed, control values and named random streams, never time or Math.random, with escaped text and a render time limit.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/generative-art/skills/gen-art/SKILL.md
 - Also called: generative art, plotter art, seeded random, svg program
 
 ## When to use
@@ -40,6 +41,5 @@ github.com/autonomous-ai/openharness store/agents/generative-art
 
 ## Links
 
-- alternative to [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`): SVG authoring studio with user controls and formats
-- implements [SVG](../format/svg.md) (`format:svg`)
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- implements [SVG](../format/svg.md) (`format:svg`): method:draw-seeded-svg-art-from-named-random-streams summary names 'svg'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:draw-seeded-svg-art-from-named-random-streams provenance names 'autonomous ai openharness'

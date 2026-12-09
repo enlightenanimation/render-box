@@ -10,4 +10,4 @@ Source repository · `repo:tabler/tabler-icons`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,6 +4,7 @@ Method · `method:pick-caption-styling-by-transcript-energy-and-transcribe-in-th
 
 Transcribe with a multilingual model unless the audio is confirmed English, then read the transcript's energy level and choose caption highlight, exit and cycle techniques to match it.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/references/captions.md
 - Also called: dynamic captions, karaoke captions, whisper language rule
 
 ## When to use
@@ -40,6 +41,5 @@ nateherkai/hyperframes-student-kit .claude/skills/hyperframes/references/caption
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- requires [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:pick-caption-styling-by-transcript-energy-and-transcribe-in-the-spoken-language provenance names 'nateherkai hyperframes student kit'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:pick-caption-styling-by-transcript-energy-and-transcribe-in-the-spoken-language provenance names 'hyperframes'

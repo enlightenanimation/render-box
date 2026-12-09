@@ -9,4 +9,4 @@ Write-up on recovering clean pixel art from AI images: candidate grids, fraction
 
 ## Links
 
-- cites [pixel-art-fixer](../repo/retro-diffusion--pixel-art-fixer.md) (`repo:retro-diffusion/pixel-art-fixer`)
+- cites [pixel-art-fixer](../repo/retro-diffusion--pixel-art-fixer.md) (`repo:retro-diffusion/pixel-art-fixer`): read in retro-diffusion/pixel-art-fixer at ef376e57e1c2: README.md names 'pixel art fixer'

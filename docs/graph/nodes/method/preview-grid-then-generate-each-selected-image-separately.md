@@ -41,4 +41,4 @@ https://github.com/VaneAi888/vane-gpt-image-skills/blob/82cce89548afd91367e8a528
 
 ## Links
 
-- part of [Vane GPT Image Skills](../repo/vaneai888--vane-gpt-image-skills.md) (`repo:vaneai888/vane-gpt-image-skills`)
+- part of [Vane GPT Image Skills](../repo/vaneai888--vane-gpt-image-skills.md) (`repo:vaneai888/vane-gpt-image-skills`): method:preview-grid-then-generate-each-selected-image-separately provenance names 'vaneai888 vane gpt image skills'

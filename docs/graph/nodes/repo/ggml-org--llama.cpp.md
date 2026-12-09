@@ -8,10 +8,11 @@ C/C++ local inference engine for GGUF language, vision and audio models with an 
 - Pinned at: 0a59041a37667478c8dd35f5b37ed264455372ef
 - Licence: MIT
 - Also called: gguf, llama.cpp, local llm
+- 'local llm' also names, in rank order: `repo:mw00/project-maya`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

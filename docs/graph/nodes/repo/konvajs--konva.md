@@ -11,4 +11,4 @@ HTML5 Canvas 2D framework with shapes, layers, events and animation; runs in Nod
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,7 +4,7 @@ Method · `method:hand-off-compiled-render-plans-from-an-unattended-trigger`
 
 When a scheduler triggers a synthetic-data render with nobody to ask, compile the job to a serialized plan, apply and name documented defaults, and return it for the orchestrator to execute, one process per render.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-simulation/evals/evals.json
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-simulation/evals/evals.json
 - Also called: Airflow render hand-off, compile_orders, independent launch, no clarifying question
 
 ## When to use
@@ -41,5 +41,5 @@ NVIDIA/skills skills/cdf-simulation/evals/evals.json cases 1-2 @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:hand-off-compiled-render-plans-from-an-unattended-trigger provenance names 'nvidia skills'
+- uses [USD](../format/usd.md) (`format:usd`): method:hand-off-compiled-render-plans-from-an-unattended-trigger trigger names 'usd'

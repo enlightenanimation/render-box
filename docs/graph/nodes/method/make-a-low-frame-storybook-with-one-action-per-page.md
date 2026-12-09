@@ -41,6 +41,5 @@ WoYun520/gif-factory@e89003a4a6 skills/compact-storybook/SKILL.md; WoYun520/gif-
 
 ## Links
 
-- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`): method:make-a-low-frame-storybook-with-one-action-per-page provenance names 'woyun520 gif factory'
+- uses [MP4](../format/mp4.md) (`format:mp4`): read in woyun520/gif-factory at e89003a4a6ca: examples/storybooks/tea-party/README.md names 'mp4'

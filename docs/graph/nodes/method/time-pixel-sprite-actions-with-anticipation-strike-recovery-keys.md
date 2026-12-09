@@ -4,8 +4,10 @@ Method · `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-ke
 
 Animate small sprites as periodic cycles for loops and pose-to-pose keys for actions, using frame-count and millisecond targets per action and longest holds on extreme keys.
 
-- Source: https://github.com/LucasJRamos/spritekiln
+- Source: https://github.com/LucasJRamos/spritekiln/blob/17ae0ea8d822b9bb543e539118516ae37d25b114/.claude/skills/spritekiln-animation/SKILL.md
 - Also called: attack animation, smear frame, sprite animation timing, walk cycle
+- 'attack animation' also names, in rank order: `method:game-dev-combat-animation`
+- 'walk cycle' also names, in rank order: `method:time-game-animation-phases-and-locomotion-cycles-in-frames`
 
 ## When to use
 
@@ -41,4 +43,4 @@ LucasJRamos/spritekiln .claude/skills/spritekiln-animation/SKILL.md
 
 ## Links
 
-- part of [SpriteKiln](../repo/lucasjramos--spritekiln.md) (`repo:lucasjramos/spritekiln`)
+- part of [SpriteKiln](../repo/lucasjramos--spritekiln.md) (`repo:lucasjramos/spritekiln`): method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys provenance names 'lucasjramos spritekiln'

@@ -4,6 +4,7 @@ Method · `method:capture-performers-in-4dgs-and-drive-previs-with-a-tracked-rea
 
 Put a 4D-Gaussian-splat capture of a real actor in Blender and move the camera from a phone so subtle acting and real shake carry into the generated shot.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: 4DGS previs, volumetric performer previs
 
 ## When to use
@@ -40,6 +41,4 @@ post:2129723652858065277
 
 ## Links
 
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
-- uses [Seedance (ByteDance video model)](../model/seedance.md) (`model:seedance`)
-- uses [VirtuCamera 2](../project/virtucamera-2.md) (`project:virtucamera-2`)
+- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`): method:capture-performers-in-4dgs-and-drive-previs-with-a-tracked-real-camera inputs names '4dgs'

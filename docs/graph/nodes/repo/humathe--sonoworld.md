@@ -11,7 +11,7 @@ SonoWorld: single image or panorama to 3D scene with spatialized sound
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

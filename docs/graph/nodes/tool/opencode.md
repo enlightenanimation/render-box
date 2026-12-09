@@ -6,6 +6,7 @@ Open-source terminal and desktop coding agent harness; recent releases add scrip
 
 - Source: https://opencode.ai
 - Also called: coding agent harness, opencode, sst opencode
+- 'opencode' also names, in rank order: `project:opencode`
 
 ## Linked from
 

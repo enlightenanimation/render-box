@@ -4,7 +4,9 @@ Method · `method:hue-shift-shading-one-step-at-a-time`
 
 Shade pixel art by rotating shadows toward blue/purple and highlights toward yellow/orange, one step at a time from a fixed light, on ramps of 3-5 colours that share dark steps across materials.
 
+- Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/palette/SKILL.md
 - Also called: PICO-8, hue shifting, palette ramps, pixel shading
+- 'hue shifting' also names, in rank order: `method:shade-pixel-art-with-form-clusters-and-selective-outlines`
 
 ## When to use
 
@@ -40,9 +42,5 @@ github.com/with-pebbly/aseprite-ai-artist skills/shade, skills/palette
 
 ## Links
 
-- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`)
-- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`)
-
-## Linked from
-
-- [Shade pixel art with form clusters and selective outlines](shade-pixel-art-with-form-clusters-and-selective-outlines.md) (`method:shade-pixel-art-with-form-clusters-and-selective-outlines`) uses this
+- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`): method:hue-shift-shading-one-step-at-a-time provenance names 'with pebbly aseprite ai artist'
+- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`): method:hue-shift-shading-one-step-at-a-time provenance names 'aseprite'

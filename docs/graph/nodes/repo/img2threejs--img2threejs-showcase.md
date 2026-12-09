@@ -8,11 +8,12 @@ Gallery of 33 Three.js models each rebuilt in TypeScript code from one reference
 - Pinned at: 102e5d68fe61c784c18b962f0e8c8cf872b92dc5
 - Licence: unknown
 - Also called: img2threejs
+- 'img2threejs' also names, in rank order: `method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`, `method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [three](../tool/three.md) (`tool:three`): repo:img2threejs/img2threejs-showcase summary names 'three'
 
 ## Linked from
 

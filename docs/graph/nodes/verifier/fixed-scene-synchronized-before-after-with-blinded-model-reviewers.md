@@ -9,6 +9,5 @@ Change one aspect (typography) of a motion film while freezing words, art, camer
 
 ## Links
 
-- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`)
-- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`): verifier:fixed-scene-synchronized-before-after-with-blinded-model-reviewers locator names 'nexu io openmotion'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): read in nexu-io/openmotion at 7b923c4a8fd6: docs/reports/typography-evaluation.md names 'mp4'

@@ -6,6 +6,8 @@ Ship a reusable film recipe as a folder: MOTION.md for motion, DESIGN.md for loo
 
 - Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/packages/motion-package/examples/product-story/README.md
 - Also called: MOTION.md, motion package, recipe package, shot plan
+- 'motion md' also names, in rank order: `method:adapt-a-motion-design-package-preserving-timing`, `method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table`
+- 'motion package' also names, in rank order: `method:adapt-a-motion-design-package-preserving-timing`
 
 ## When to use
 
@@ -41,5 +43,5 @@ nexu-io/openmotion packages/motion-package/examples/product-story
 
 ## Links
 
-- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`): method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan provenance names 'nexu io openmotion'
+- uses [JSON](../format/json.md) (`format:json`): method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan method names 'json'

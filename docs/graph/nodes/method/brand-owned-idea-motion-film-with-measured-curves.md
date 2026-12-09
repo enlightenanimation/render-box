@@ -4,8 +4,9 @@ Method · `method:brand-owned-idea-motion-film-with-measured-curves`
 
 Find an idea only this brand could film, build one world for it, time moves with curves measured from professional pieces in a seek-safe GSAP runtime, and review the render with scripted gates instead of self-certifying.
 
-- Source: https://github.com/tejashmakwana/motionmaxxing (SKILL.md)
-- Also called: anti ai slop motion, launch video, motion design skill
+- Source: https://github.com/tejashmakwana/motionmaxxing/blob/8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c/SKILL.md
+- Also called: anti ai slop motion, launch video
+- 'launch video' also names, in rank order: `method:direct-code-motion-film-with-frame-measured-gates`
 
 ## When to use
 
@@ -41,9 +42,5 @@ https://github.com/tejashmakwana/motionmaxxing (SKILL.md)
 
 ## Links
 
-- part of [motionmaxxing](../repo/tejashmakwana--motionmaxxing.md) (`repo:tejashmakwana/motionmaxxing`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-
-## Linked from
-
-- [Look and lint gates for a code-built motion film](../verifier/motion-film-look-and-lint-gates.md) (`verifier:motion-film-look-and-lint-gates`) verifies this
+- part of [motionmaxxing](../repo/tejashmakwana--motionmaxxing.md) (`repo:tejashmakwana/motionmaxxing`): method:brand-owned-idea-motion-film-with-measured-curves provenance names 'tejashmakwana motionmaxxing'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:brand-owned-idea-motion-film-with-measured-curves expected_artifact names 'hyperframes'

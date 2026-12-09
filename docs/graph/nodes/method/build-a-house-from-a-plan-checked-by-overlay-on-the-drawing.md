@@ -6,6 +6,7 @@ Read a house plan into a structured plan file with inferred items listed, check 
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/3d-generalist/skills/build-house-from-plan/SKILL.md
 - Also called: blueprint to blender, fit-out clash check, floor plan to 3d
+- 'floor plan to 3d' also names, in rank order: `project:floor-plan-to-space-skill`
 
 ## When to use
 
@@ -41,6 +42,5 @@ codepawl/creator-generalist@8d0e48ff55 plugins/3d-generalist/skills/build-house-
 
 ## Links
 
-- alternative to [Trace a scanned floor plan at calibrated scale](trace-a-scanned-floor-plan-at-calibrated-scale.md) (`method:trace-a-scanned-floor-plan-at-calibrated-scale`): adds an as-built section score and fit-out clash tables on top of tracing
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:build-a-house-from-a-plan-checked-by-overlay-on-the-drawing provenance names 'codepawl creator generalist'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:build-a-house-from-a-plan-checked-by-overlay-on-the-drawing method names 'blender'

@@ -42,5 +42,5 @@ https://github.com/Moh4696/open-3d-skills@abb53d2322de skills/frame-capture/SKIL
 ## Links
 
 - alternative to [web.capture](../op/web.capture.md) (`op:web.capture`): web.capture renders HyperFrames pages frame by frame; this skill adds labelled A/B stacking
-- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`): method:record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison provenance names 'moh4696 open 3d skills'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison expected_artifact names 'mp4'

@@ -11,5 +11,5 @@ Instruction image editing by in-context generation on a diffusion transformer wi
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [FLUX.1 Fill dev](../model/black-forest-labs--flux.1-fill-dev.md) (`model:black-forest-labs/flux.1-fill-dev`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [FLUX.1 Fill dev](../model/black-forest-labs--flux.1-fill-dev.md) (`model:black-forest-labs/flux.1-fill-dev`): model:black-forest-labs/flux.1-fill-dev summary names 'icedit'

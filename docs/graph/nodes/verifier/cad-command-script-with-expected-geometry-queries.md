@@ -10,5 +10,6 @@ Designs written as JSON command scripts (sketch, extrude, fillet) interleaved wi
 
 ## Links
 
-- part of [MitCad](../repo/mitcad--mitcad.md) (`repo:mitcad/mitcad`)
-- verifies [Model editable parametric CAD through MCP with intent and per-change verification](../method/model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification.md) (`method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification`)
+- part of [MitCad](../repo/mitcad--mitcad.md) (`repo:mitcad/mitcad`): verifier:cad-command-script-with-expected-geometry-queries locator names 'mitcad mitcad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- verifies [Model editable parametric CAD through MCP with intent and per-change verification](../method/model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification.md) (`method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification`): read in mitcad/mitcad at e89ae06000df: core/solidcraft/tests/designs/README.md, core/solidcraft/tests/designs/body-transfer.expected.json, core/solidcraft/tests/designs/body-transfer.solidcraft.json and 7 more

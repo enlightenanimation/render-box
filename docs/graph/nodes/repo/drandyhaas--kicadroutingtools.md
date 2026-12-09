@@ -11,8 +11,8 @@ Rust-accelerated A* autorouter for KiCad 9/10 with vias, diff pairs, length matc
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [KiCad](../project/kicad.md) (`project:kicad`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [KiCad](../project/kicad.md) (`project:kicad`): repo:drandyhaas/kicadroutingtools summary names 'kicad'
 
 ## Linked from
 

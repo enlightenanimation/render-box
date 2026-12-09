@@ -4,6 +4,8 @@ Method · `method:check-a-damped-spring-lesson-with-a-closed-energy-budget`
 
 A damped toy spring can visibly settle while its modeled energy transfers between named terms.
 
+- Source: docs/methods-animation-motion.md#check-a-damped-spring-lesson-with-a-closed-energy-budget
+
 ## Decide
 
 Keep spring position, velocity and modeled damping separate. Use mechanical energy and recorded damping loss as independent diagnostics before choosing a visual decay curve.

@@ -41,9 +41,4 @@ https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3
 
 ## Links
 
-- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`)
-- requires [MP4](../format/mp4.md) (`format:mp4`)
-
-## Linked from
-
-- [Make vertical reels from talking footage: hook, one idea, payoff](make-vertical-reels-from-talking-footage-hook-one-idea-payoff.md) (`method:make-vertical-reels-from-talking-footage-hook-one-idea-payoff`) requires this
+- part of [Powermove](../repo/iterative-computer--powermove.md) (`repo:iterative-computer/powermove`): method:cut-talking-footage-by-word-index-in-a-dialogue-pass provenance names 'iterative computer powermove'

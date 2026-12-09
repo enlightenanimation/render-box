@@ -4,6 +4,7 @@ Method · `method:lock-character-attributes-in-a-structured-json-image-prompt`
 
 Write image prompts as JSON with separate meta (camera, lens, aspect, style) and character_lock blocks so the same identity fields repeat verbatim across shots.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: JSON prompt, character lock, structured image prompt
 
 ## When to use
@@ -37,8 +38,3 @@ Face drift between shots, age or wardrobe changes, model ignoring nested fields.
 ## Provenance
 
 post:2018204485517287451
-
-## Links
-
-- uses [Nano Banana Pro](../model/nano-banana-pro.md) (`model:nano-banana-pro`)
-- verifies [video.face_match](../op/video.face_match.md) (`op:video.face_match`)

@@ -4,8 +4,9 @@ Method · `method:draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-l
 
 Make a pixel-art effect as a small program: ask only open brief knobs, research the subject, write a six-line brief, draw the peak frame first then the rest as palette-index shade maps with a separate additive light layer, fix only failing checks, deliver a sheet, JSON, gif and preview, and suggest upgrades instead of looping.
 
-- Source: https://github.com/baenv/beanfx/blob/main/plugins/beanfx/skills/beanfx/SKILL.md
+- Source: https://github.com/baenv/beanfx/blob/b5b98c6255dcc04c361815e1b6b5070bd44500e5/plugins/beanfx/skills/beanfx/SKILL.md
 - Also called: beanfx, pixel vfx sprite sheet, shade map glow layer
+- 'beanfx' also names, in rank order: `repo:baenv/beanfx`
 
 ## When to use
 
@@ -42,7 +43,7 @@ baenv/beanfx plugins/beanfx/skills/beanfx/SKILL.md
 ## Links
 
 - alternative to [Draft, render, look and refine a code-drawn pixel effect](draft-render-look-refine-a-code-drawn-pixel-effect.md) (`method:draft-render-look-refine-a-code-drawn-pixel-effect`): one pass with fail-only fixes and suggested upgrades rather than an open look-refine loop
-- part of [beanfx](../repo/baenv--beanfx.md) (`repo:baenv/beanfx`)
+- part of [beanfx](../repo/baenv--beanfx.md) (`repo:baenv/beanfx`): method:draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-layer provenance names 'baenv beanfx'
 
 ## Linked from
 

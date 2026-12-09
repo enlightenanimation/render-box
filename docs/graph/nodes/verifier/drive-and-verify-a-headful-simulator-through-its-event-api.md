@@ -9,5 +9,5 @@ Launch the production app with an API port and a visible window, drive UI flows 
 
 ## Links
 
-- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`)
-- verifies [Author an assembly one component at a time with live readback gates](../method/author-an-assembly-one-component-at-a-time-with-live-readback-gates.md) (`method:author-an-assembly-one-component-at-a-time-with-live-readback-gates`)
+- part of [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`): verifier:drive-and-verify-a-headful-simulator-through-its-event-api locator names 'luncosim lunco sim'
+- verifies [Author an assembly one component at a time with live readback gates](../method/author-an-assembly-one-component-at-a-time-with-live-readback-gates.md) (`method:author-an-assembly-one-component-at-a-time-with-live-readback-gates`): read in luncosim/lunco-sim at 640896eb14dd: crates/lunco-luncosim/tests/headless_command_surface.rs

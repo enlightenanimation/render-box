@@ -42,5 +42,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/nemo-gym-analyzing-results/
 
 ## Links
 
-- alternative to [Match reference preprocessing before comparing model quality](match-reference-preprocessing-before-comparing-model-quality.md) (`method:match-reference-preprocessing-before-comparing-model-quality`): both refuse comparisons of unlike setups
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:check-a-score-gap-is-comparable-and-beyond-noise-before-explaining-it provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

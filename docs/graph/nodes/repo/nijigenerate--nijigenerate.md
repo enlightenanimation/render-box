@@ -11,4 +11,4 @@ nijigenerate: rigging editor for layered 2D puppets in the nijilive format
 
 ## Links
 
-- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
+- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause

@@ -9,4 +9,4 @@ Exercises an agent CLI as a real user would: drives it through tmux keystrokes, 
 
 ## Links
 
-- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`)
+- part of [Qwen Code](../repo/qwenlm--qwen-code.md) (`repo:qwenlm/qwen-code`): verifier:tmux-driven-tui-session-with-saved-log-and-screenshots locator names 'qwenlm qwen code'

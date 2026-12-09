@@ -4,6 +4,7 @@ Method · `method:place-an-i2v-input-with-recorded-scale-and-root-for-exact-regi
 
 Put the master on the provider canvas at a recorded integer scale and root, pick a key colour absent from the master, state a numeric work region, and undo the placement exactly when registering returned frames.
 
+- Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/video2dsprite/references/prompt-rules.md
 - Also called: i2v input prep, registration by construction, work region prompt
 
 ## When to use
@@ -40,5 +41,5 @@ https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a49727
 
 ## Links
 
-- part of [Animate a sprite character as one image-to-video clip per action from one master](animate-a-sprite-character-one-i2v-clip-per-action-from-one-master.md) (`method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master`)
-- part of [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`)
+- part of [Animate a sprite character as one image-to-video clip per action from one master](animate-a-sprite-character-one-i2v-clip-per-action-from-one-master.md) (`method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master`): read in 0x0funky/agent-sprite-forge at 7c9266a681eb: skills/video2dsprite/references/prompt-rules.md
+- part of [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`): method:place-an-i2v-input-with-recorded-scale-and-root-for-exact-registration provenance names '0x0funky agent sprite forge'

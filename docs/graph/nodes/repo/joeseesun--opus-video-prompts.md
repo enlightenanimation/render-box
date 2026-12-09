@@ -11,9 +11,9 @@ Collection of 18 sourced prompts and 54 cases where a model writes code (Canvas,
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [MP4](../format/mp4.md) (`format:mp4`): repo:joeseesun/opus-video-prompts summary names 'mp4'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): repo:joeseesun/opus-video-prompts summary names 'ffmpeg'
 
 ## Linked from
 

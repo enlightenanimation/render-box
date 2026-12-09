@@ -6,6 +6,6 @@ Run the gate that ends every studio stage: build and hash the evidence pack, run
 
 - Source: skills/render-studio-gates/SKILL.md
 
-## Linked from
+## Links
 
-- [Prune an agent harness from its failures](../method/prune-an-agent-harness-from-its-failures.md) (`method:prune-an-agent-harness-from-its-failures`) uses this
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-gates/SKILL.md:52 names sandbox.run

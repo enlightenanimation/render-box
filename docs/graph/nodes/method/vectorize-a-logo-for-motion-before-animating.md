@@ -4,8 +4,10 @@ Method · `method:vectorize-a-logo-for-motion-before-animating`
 
 Fit a raster logo with the fewest smooth semantic parts that pass an edge-smoothness gate and high overlap, then choreograph those parts from a written motion brief and land exactly on the verified static vector.
 
-- Source: https://github.com/nolangz/pixel2motion
+- Source: https://github.com/nolangz/pixel2motion/blob/e9faedb28930df0da2acf17da00c80730a78cfe8/SKILL.md
 - Also called: disney principles, final frame contract, logo animation, logo vectorize, raster to svg
+- 'disney principles' also names, in rank order: `repo:dylantarre/animation-principles`, `method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`
+- 'logo animation' also names, in rank order: `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame`
 
 ## When to use
 
@@ -41,9 +43,9 @@ nolangz/pixel2motion SKILL.md
 
 ## Links
 
-- part of [Pixel2Motion](../repo/nolangz--pixel2motion.md) (`repo:nolangz/pixel2motion`)
-- verifies [HTML](../format/html.md) (`format:html`)
-- verifies [SVG](../format/svg.md) (`format:svg`)
+- part of [Pixel2Motion](../repo/nolangz--pixel2motion.md) (`repo:nolangz/pixel2motion`): method:vectorize-a-logo-for-motion-before-animating provenance names 'nolangz pixel2motion'
+- verifies [HTML](../format/html.md) (`format:html`): method:vectorize-a-logo-for-motion-before-animating method names 'html'
+- verifies [SVG](../format/svg.md) (`format:svg`): method:vectorize-a-logo-for-motion-before-animating method names 'svg'
 
 ## Linked from
 

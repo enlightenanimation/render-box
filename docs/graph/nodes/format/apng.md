@@ -4,7 +4,9 @@ Format · `format:apng`
 
 Animated PNG with full alpha; used for transparent loops and software-rendered previews.
 
+- Source: https://wiki.mozilla.org/APNG_Specification
 - Also called: apng
+- 'apng' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`
 
 ## Linked from
 

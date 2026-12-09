@@ -8,11 +8,12 @@ React framework that renders video from components frame by frame; agent skills 
 - Pinned at: 890e728285d75657a411bc45994958a0026c0dd4
 - Licence: LicenseRef-Remotion
 - Also called: React video, Remotion, remotion
+- 'react video' also names, in rank order: `tool:remotion`
+- 'remotion' also names, in rank order: `tool:remotion`
 
 ## Links
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): both render code-defined frames to MP4; Remotion uses React components, HyperFrames uses HTML pages
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
 
 ## Linked from
 
@@ -26,7 +27,6 @@ React framework that renders video from components frame by frame; agent skills 
 - [Test a feature at the widest stable boundary](../method/test-a-feature-at-the-widest-stable-boundary.md) (`method:test-a-feature-at-the-widest-stable-boundary`) part of this
 - [Remotion prompts gallery](../project/remotion-prompts.md) (`project:remotion-prompts`) part of this
 - [papercut-explainer](0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`) uses this
-- [huashu-art-motion](alchaincyf--huashu-art-motion.md) (`repo:alchaincyf/huashu-art-motion`) uses this
 - [claude-animated-shorts](mromidev--claude-animated-shorts.md) (`repo:mromidev/claude-animated-shorts`) uses this
 - [Remotion agent skills](remotion-dev--skills.md) (`repo:remotion-dev/skills`) uses this
 - [Remotion render-determinism lint rules](../verifier/remotion-render-determinism-lint-rules.md) (`verifier:remotion-render-determinism-lint-rules`) part of this

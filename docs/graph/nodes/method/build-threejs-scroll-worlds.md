@@ -6,6 +6,7 @@ Build one detailed real-time world whose camera, light, fog, materials and DOM s
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/build-threejs-scroll-worlds/SKILL.md
 - Also called: 3d scrollytelling, scroll world
+- 'scroll world' also names, in rank order: `repo:oso95/scroll-world`, `method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`
 
 ## When to use
 
@@ -41,6 +42,6 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- cites [scroll-world](../repo/oso95--scroll-world.md) (`repo:oso95/scroll-world`)
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- cites [scroll-world](../repo/oso95--scroll-world.md) (`repo:oso95/scroll-world`): repo:oso95/scroll-world locator names 'scroll world'
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-threejs-scroll-worlds provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/web-design/build-threejs-scroll-worlds/demo/index.html names 'three'

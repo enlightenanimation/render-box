@@ -8,10 +8,11 @@ Cinetic 2 video skill: 192 animation components, beat-synced music, brand icons,
 - Pinned at: 95252313ff821e8c450455e13bdf013acb557369
 - Licence: MIT
 - Also called: cinetic
+- 'cinetic' also names, in rank order: `method:direct-code-motion-film-with-frame-measured-gates`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

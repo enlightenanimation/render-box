@@ -4,7 +4,7 @@ Method · `method:reverse-engineer-a-reference-video-hook-and-style-from-frames`
 
 Break a reference video down frame by frame into its first-three-seconds hook and its style (colour, type, captions, layout, graphics, transitions, sound, pace) as a reusable recipe.
 
-- Source: https://github.com/blotato/contentskills
+- Source: https://github.com/blotato/contentskills/blob/5a5e1319f68d6e1a1884139d0cc2696bf25ed046/skills/reverse-engineer/SKILL.md
 - Also called: hook analysis, style transfer recipe, video breakdown
 
 ## When to use
@@ -41,5 +41,4 @@ blotato/contentskills skills/reverse-engineer/SKILL.md
 
 ## Links
 
-- alternative to [Reverse-engineer a brand motion into a seekable study](reverse-engineer-a-brand-motion-into-a-seekable-study.md) (`method:reverse-engineer-a-brand-motion-into-a-seekable-study`): this targets short social video hooks and produces an edit recipe
-- part of [ContentSkills](../repo/blotato--contentskills.md) (`repo:blotato/contentskills`)
+- part of [ContentSkills](../repo/blotato--contentskills.md) (`repo:blotato/contentskills`): method:reverse-engineer-a-reference-video-hook-and-style-from-frames provenance names 'blotato contentskills'

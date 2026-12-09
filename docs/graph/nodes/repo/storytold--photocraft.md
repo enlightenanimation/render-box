@@ -10,5 +10,5 @@ Rust layered image and PSD editor; 500+ commands exposed equally to UI, CLI and 
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Photoshop PSD/PSB](../format/psd.md) (`format:psd`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Photoshop PSD/PSB](../format/psd.md) (`format:psd`): repo:storytold/photocraft summary names 'psd'

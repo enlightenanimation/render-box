@@ -41,5 +41,5 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:pass-a-headless-engine-run-on-a-result-envelope-not-its-exit-code provenance names 'scenario labs skills'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:pass-a-headless-engine-run-on-a-result-envelope-not-its-exit-code provenance names 'godot'

@@ -11,4 +11,4 @@ Builds pixel-art CSS morph transitions from your sprites.
 
 ## Links
 
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause

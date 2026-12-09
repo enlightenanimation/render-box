@@ -4,7 +4,8 @@ Method · `method:write-seedance-2-prompts-with-at-reference-roles`
 
 Write Seedance 2.0 multimodal prompts that bind each uploaded image, video or audio to a role with @ references, then describe camera, effects, extension, edits or beat-matching.
 
-- Also called: @ reference, jimeng video prompt, seedance 2.0
+- Source: https://github.com/dexhunter/seedance2-skill/blob/516284d5bab58361bfdfed3cc96cee3e837d4c44/SKILL.md
+- Also called: @ reference, jimeng video prompt
 
 ## When to use
 
@@ -40,7 +41,7 @@ github.com/dexhunter/seedance2-skill SKILL.md
 
 ## Links
 
-- part of [seedance2-skill](../repo/dexhunter--seedance2-skill.md) (`repo:dexhunter/seedance2-skill`)
+- part of [seedance2-skill](../repo/dexhunter--seedance2-skill.md) (`repo:dexhunter/seedance2-skill`): method:write-seedance-2-prompts-with-at-reference-roles provenance names 'dexhunter seedance2 skill'
 
 ## Linked from
 

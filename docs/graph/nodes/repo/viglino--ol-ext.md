@@ -11,4 +11,4 @@ OpenLayers extensions: animated clusters, pie and bar charts on maps, popups.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

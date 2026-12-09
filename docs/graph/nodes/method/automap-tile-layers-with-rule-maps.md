@@ -4,7 +4,7 @@ Method · `method:automap-tile-layers-with-rule-maps`
 
 Write small rule maps whose input layers describe a tile pattern and whose output layers say what to place, so walls, shores and decorations are drawn automatically from a rough layout.
 
-- Source: https://github.com/mapeditor/tiled/blob/master/docs/manual/automapping.md
+- Source: https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/docs/manual/automapping.md
 - Also called: Tiled automapping, input_ output_ layers, procedural tile placement, rules.txt
 
 ## When to use
@@ -41,8 +41,8 @@ mapeditor/tiled docs/manual/automapping.md, examples/sewer_automap, tests/automa
 
 ## Links
 
-- part of [tiled](../repo/mapeditor--tiled.md) (`repo:mapeditor/tiled`)
-- uses [Tiled TMX](../format/tmx.md) (`format:tmx`)
+- part of [tiled](../repo/mapeditor--tiled.md) (`repo:mapeditor/tiled`): method:automap-tile-layers-with-rule-maps provenance names 'mapeditor tiled'
+- uses [Tiled TMX](../format/tmx.md) (`format:tmx`): read in mapeditor/tiled at e165dd459355: docs/manual/automapping.md names 'tmx'
 
 ## Linked from
 

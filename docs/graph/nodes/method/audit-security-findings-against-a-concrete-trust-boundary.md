@@ -4,7 +4,9 @@ Method · `method:audit-security-findings-against-a-concrete-trust-boundary`
 
 Source-first security review in which a candidate counts only when it names an affected principal, resource and outcome across a real trust boundary, with safe reproduction and the smallest fix.
 
+- Source: https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit/SKILL.md
 - Also called: security audit skill, trust boundary review, vulnerability triage
+- 'security audit skill' also names, in rank order: `repo:cloudflare/security-audit-skill`
 
 ## When to use
 
@@ -40,9 +42,8 @@ skills/security-audit/SKILL.md, cloudflare/security-audit-skill@c1c8a8c1
 
 ## Links
 
-- part of [security-audit-skill](../repo/cloudflare--security-audit-skill.md) (`repo:cloudflare/security-audit-skill`)
+- part of [security-audit-skill](../repo/cloudflare--security-audit-skill.md) (`repo:cloudflare/security-audit-skill`): method:audit-security-findings-against-a-concrete-trust-boundary provenance names 'cloudflare security audit skill'
 
 ## Linked from
 
 - [Scan a repository for vulnerabilities through threat model, discovery and validation](scan-a-repository-for-vulnerabilities-through-threat-model-discovery-and-validation.md) (`method:scan-a-repository-for-vulnerabilities-through-threat-model-discovery-and-validation`) alternative to this
-- [Security-scan gold corpus with vulnerable and fixed twins](../verifier/security-scan-gold-corpus-with-vulnerable-and-fixed-twins.md) (`verifier:security-scan-gold-corpus-with-vulnerable-and-fixed-twins`) verifies this

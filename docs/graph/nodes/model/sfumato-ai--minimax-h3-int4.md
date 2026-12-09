@@ -9,4 +9,4 @@ INT4 quantised MiniMax H3 weights packaged for the tela engine.
 
 ## Links
 
-- part of [tela](../repo/sfumato-ai--tela.md) (`repo:sfumato-ai/tela`)
+- part of [tela](../repo/sfumato-ai--tela.md) (`repo:sfumato-ai/tela`): model:sfumato-ai/minimax-h3-int4 summary names 'tela'

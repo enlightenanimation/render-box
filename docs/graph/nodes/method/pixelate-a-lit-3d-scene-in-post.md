@@ -4,6 +4,7 @@ Method · `method:pixelate-a-lit-3d-scene-in-post`
 
 Model and light the scene or creature in 3D, render at low resolution with nearest sampling and a fixed palette, so pixel art keeps real depth, turns and lighting without hand-drawn frames.
 
+- Source: https://github.com/JacobKulberg/fish-gen/blob/0faa79003ca50a7d422b618cb59179d9834094f1/README.md
 - Also called: 3d to pixel art, pixel post process, pixelated 3d
 
 ## When to use
@@ -40,11 +41,10 @@ post:2119608429899907490; repo:jacobkulberg/fish-gen; repo:lucasjramos/spritekil
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [three](../tool/three.md) (`tool:three`)
+- uses [blender](../tool/blender.md) (`tool:blender`): read in austinz21/cinematic-skills at 0e5b3fe57574: skills/still-to-film/examples/blender/mothership.py names 'blender'
+- uses [three](../tool/three.md) (`tool:three`): read in blendi-remade/dioramas at 868539fb5b64: examples/abyssal/beams.js names 'three'
 
 ## Linked from
 
-- [Daniil's pixel farm](../project/daniildesigns-farm-demo.md) (`project:daniildesigns-farm-demo`) implements this
 - [fish-gen](../repo/jacobkulberg--fish-gen.md) (`repo:jacobkulberg/fish-gen`) implements this
 - [SpriteKiln](../repo/lucasjramos--spritekiln.md) (`repo:lucasjramos/spritekiln`) implements this

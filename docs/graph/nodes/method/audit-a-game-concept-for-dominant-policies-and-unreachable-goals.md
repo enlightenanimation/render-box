@@ -6,6 +6,8 @@ Attack a rule spec or prototype adversarially: look for goals no one can reach, 
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/.agents/skills/stress-testing-game-concepts/SKILL.md
 - Also called: design audit, dominant strategy, game concept stress test
+- 'design audit' also names, in rank order: `method:score-a-design-on-five-dimensions-with-evidence-bands`, `method:audit-ai-design-slop`
+- 'dominant strategy' also names, in rank order: `method:balance-a-game-economy-with-resource-ledgers-and-paired-replays`
 
 ## When to use
 
@@ -41,4 +43,4 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:audit-a-game-concept-for-dominant-policies-and-unreachable-goals provenance names 'roam game org road machiners'

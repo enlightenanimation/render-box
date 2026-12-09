@@ -10,7 +10,8 @@ Agent skill set for building game-ready 3D assets in headless Blender from refer
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:majidmanzarpour/blender-game-skills summary names 'blender'
 
 ## Linked from
 

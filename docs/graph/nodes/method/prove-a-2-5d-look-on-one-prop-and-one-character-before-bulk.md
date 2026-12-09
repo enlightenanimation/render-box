@@ -4,7 +4,9 @@ Method · `method:prove-a-2-5d-look-on-one-prop-and-one-character-before-bulk`
 
 Turn a brief into a theme, a space profile and style notes, then make one prop and one character in that look and get them accepted before any bulk production.
 
+- Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/.agents/skills/diorama-style/SKILL.md
 - Also called: STYLE.md, lookdev, style probe, theme tokens
+- 'lookdev' also names, in rank order: `method:light-a-scene-from-three-viewer-decisions`
 
 ## When to use
 
@@ -40,5 +42,5 @@ leduardo99/diorama .agents/skills/diorama-style/SKILL.md
 
 ## Links
 
-- part of [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`)
-- uses [Draw 2.5D game assets as deterministic code under one theme, camera and light](draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light.md) (`method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light`)
+- part of [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`): method:prove-a-2-5d-look-on-one-prop-and-one-character-before-bulk provenance names 'leduardo99 diorama'
+- uses [Draw 2.5D game assets as deterministic code under one theme, camera and light](draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light.md) (`method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light`): read in leduardo99/diorama at 37324f92d091: .agents/skills/diorama-style/SKILL.md

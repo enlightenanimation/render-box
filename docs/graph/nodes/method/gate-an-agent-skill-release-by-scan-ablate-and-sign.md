@@ -4,7 +4,7 @@ Method · `method:gate-an-agent-skill-release-by-scan-ablate-and-sign`
 
 Release a skill only after a security scan, a catalogue overlap check, a with/without-skill live eval showing it helps, a reviewed skill card, and a detached signature consumers verify.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/docs/agent-skill-trust-pipeline.mdx
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/docs/agent-skill-trust-pipeline.mdx
 - Also called: skill release checklist, skill signing, skill trust pipeline
 
 ## When to use
@@ -41,6 +41,6 @@ NVIDIA/skills docs/agent-skill-trust-pipeline.mdx and docs/evaluating-agent-skil
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- requires [Agent skill task evals (evals.json)](../verifier/agent-skill-task-evals.md) (`verifier:agent-skill-task-evals`)
-- requires [Skill with-and-without ablation (SkillEvaluator Tier 3)](../verifier/skill-with-and-without-ablation.md) (`verifier:skill-with-and-without-ablation`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:gate-an-agent-skill-release-by-scan-ablate-and-sign method names 'skills'
+- requires [Agent skill task evals (evals.json)](../verifier/agent-skill-task-evals.md) (`verifier:agent-skill-task-evals`): method:gate-an-agent-skill-release-by-scan-ablate-and-sign inputs names 'evals json'
+- uses [Skill with-and-without ablation (SkillEvaluator Tier 3)](../verifier/skill-with-and-without-ablation.md) (`verifier:skill-with-and-without-ablation`): method:gate-an-agent-skill-release-by-scan-ablate-and-sign expected_artifact names 'benchmark md'

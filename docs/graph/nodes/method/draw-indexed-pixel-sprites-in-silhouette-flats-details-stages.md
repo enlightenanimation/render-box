@@ -4,6 +4,7 @@ Method · `method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages`
 
 An agent paints a pixel character through a palette-index CLI in three stages, blocking a one-colour silhouette, then colour flats, then details, previewing scaled output and an ASCII grid after each stage and using rectangle fills instead of single pixels.
 
+- Source: https://github.com/starcloud530/pixelforge-ai/blob/ee1133af70cbc65de7f4bd50784f5155c965bd2e/skills/pixelforge-draw/SKILL.md
 - Also called: agent pixel art, indexed palette sprite, pixelforge draw
 
 ## When to use
@@ -40,10 +41,9 @@ pixelforge-ai skills/pixelforge-draw and skills/pixelforge
 
 ## Links
 
-- part of [PixelForge](../repo/starcloud530--pixelforge-ai.md) (`repo:starcloud530/pixelforge-ai`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [PixelForge](../repo/starcloud530--pixelforge-ai.md) (`repo:starcloud530/pixelforge-ai`): method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages provenance names 'pixelforge ai'
+- uses [PNG](../format/png.md) (`format:png`): method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages expected_artifact names 'png'
 
 ## Linked from
 
 - [Model eight-direction pixel sprites as an SDF YAML spec](model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec.md) (`method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`) alternative to this
-- [Read-only pixel sprite critique that must list defects](../verifier/read-only-pixel-sprite-critique.md) (`verifier:read-only-pixel-sprite-critique`) verifies this

@@ -6,6 +6,7 @@ Stamp stored memories with application, agent and user ids, but set the retrieva
 
 - Source: https://github.com/microsoft/agent-framework/blob/f862651e605ec254eb2387b2ddfff46343235a29/python/packages/mem0/AGENTS.md
 - Also called: long-term memory, mem0 scope, memory scoping
+- 'long term memory' also names, in rank order: `method:extract-and-consolidate-durable-agent-memories`
 
 ## When to use
 
@@ -41,4 +42,4 @@ microsoft/agent-framework python/packages/mem0/AGENTS.md
 
 ## Links
 
-- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`)
+- part of [agent-framework](../repo/microsoft--agent-framework.md) (`repo:microsoft/agent-framework`): method:keep-memory-write-scope-separate-from-search-scope provenance names 'microsoft agent framework'

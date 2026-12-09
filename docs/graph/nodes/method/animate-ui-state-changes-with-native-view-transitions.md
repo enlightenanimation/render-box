@@ -6,6 +6,7 @@ Declare what animates with a view-transition component and names, trigger when w
 
 - Source: https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-view-transitions/SKILL.md
 - Also called: react animation, shared element transition, view transitions
+- 'shared element transition' also names, in rank order: `method:animate-layout-changes-with-flip-projection-deltas`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0
 
 ## Links
 
-- part of [Vercel agent skills](../repo/vercel-labs--agent-skills.md) (`repo:vercel-labs/agent-skills`)
-- uses [HTML](../format/html.md) (`format:html`)
+- part of [Vercel agent skills](../repo/vercel-labs--agent-skills.md) (`repo:vercel-labs/agent-skills`): method:animate-ui-state-changes-with-native-view-transitions provenance names 'vercel labs agent skills'

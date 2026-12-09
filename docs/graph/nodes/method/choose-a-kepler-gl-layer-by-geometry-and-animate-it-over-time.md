@@ -41,4 +41,4 @@ https://github.com/keplergl/kepler.gl/blob/97ccb7b49c8e1bc2281d446609195d1cfd796
 
 ## Links
 
-- part of [kepler.gl](../repo/keplergl--kepler.gl.md) (`repo:keplergl/kepler.gl`)
+- part of [kepler.gl](../repo/keplergl--kepler.gl.md) (`repo:keplergl/kepler.gl`): method:choose-a-kepler-gl-layer-by-geometry-and-animate-it-over-time trigger names 'kepler gl'

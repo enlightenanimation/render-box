@@ -6,7 +6,3 @@ Language models role-play consumers with demographic profiles, give free-text im
 
 - Source: https://arxiv.org/abs/2510.08338
 - Also called: LLM purchase intent, persona survey simulation, synthetic consumer panel
-
-## Linked from
-
-- [Synthetic persona panel judge](../verifier/llm-synthetic-consumer-panel.md) (`verifier:llm-synthetic-consumer-panel`) implements this

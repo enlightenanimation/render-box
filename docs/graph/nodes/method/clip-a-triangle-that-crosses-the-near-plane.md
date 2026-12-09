@@ -4,6 +4,8 @@ Method · `method:clip-a-triangle-that-crosses-the-near-plane`
 
 Keep the visible part of a triangle that straddles the camera’s near plane.
 
+- Source: docs/methods-geometry-mesh.md#clip-a-triangle-that-crosses-the-near-plane
+
 ## Decide
 
 Clip partially visible polygons in homogeneous coordinates before perspective division. Keep visibility clipping separate from rejecting a fully hidden primitive. Preserve source vertices and their visible intersections as an editable diagnostic.

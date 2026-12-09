@@ -11,4 +11,4 @@ Python-embedded language compiling parallel simulation kernels to GPUs and CPUs.
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

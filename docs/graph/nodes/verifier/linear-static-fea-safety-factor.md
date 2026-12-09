@@ -10,5 +10,6 @@ First-pass strength check of a part or bonded assembly: fix faces, load others, 
 
 ## Links
 
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
-- verifies [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): verifier:linear-static-fea-safety-factor locator names 'earthtojake text to cad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- verifies [STEP (ISO 10303)](../format/step.md) (`format:step`): read in earthtojake/text-to-cad at f288a308c42c: skills/fea/SKILL.md names 'step'

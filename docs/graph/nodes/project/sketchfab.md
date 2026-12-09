@@ -7,3 +7,7 @@ Online library of hundreds of thousands of 3D models, many free to download afte
 - Source: https://sketchfab.com
 - Licence: proprietary
 - Also called: 3d model library, free 3d models
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

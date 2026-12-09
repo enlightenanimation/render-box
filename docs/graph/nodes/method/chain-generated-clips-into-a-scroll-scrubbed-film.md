@@ -41,6 +41,6 @@ https://github.com/Moh4696/open-3d-skills@abb53d2322de skills/scroll-film/SKILL.
 
 ## Links
 
-- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [WebP](../format/webp.md) (`format:webp`)
+- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`): method:chain-generated-clips-into-a-scroll-scrubbed-film provenance names 'moh4696 open 3d skills'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:chain-generated-clips-into-a-scroll-scrubbed-film method names 'mp4'
+- uses [WebP](../format/webp.md) (`format:webp`): method:chain-generated-clips-into-a-scroll-scrubbed-film method names 'webp'

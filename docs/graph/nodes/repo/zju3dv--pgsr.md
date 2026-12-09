@@ -11,5 +11,5 @@ Planar-based Gaussian splatting: unbiased depth and per-pixel plane parameters w
 
 ## Links
 
-- implements [PGSR paper](../paper/arxiv--2406.06521.md) (`paper:arxiv:2406.06521`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [PGSR paper](../paper/arxiv--2406.06521.md) (`paper:arxiv:2406.06521`): read in zju3dv/pgsr at de24f1a38b35: README.md names 'arxiv 2406 06521'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

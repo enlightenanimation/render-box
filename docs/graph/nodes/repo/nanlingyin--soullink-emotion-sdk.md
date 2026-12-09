@@ -11,5 +11,5 @@ TypeScript SDK keeping continuous emotion, idle breathing and motion state for L
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Live2D](../tool/live2d.md) (`tool:live2d`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Live2D](../tool/live2d.md) (`tool:live2d`): repo:nanlingyin/soullink-emotion-sdk summary names 'live2d'

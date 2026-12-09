@@ -4,6 +4,8 @@ Method · `method:choose-the-hue-path-through-an-animated-color-transition`
 
 Choose the direction a changing hue takes around the color wheel.
 
+- Source: docs/methods-color-image.md#choose-the-hue-path-through-an-animated-color-transition
+
 ## Decide
 
 In a motion graphic, treat endpoints and the interpolation space as separate authored decisions. When the hue crosses its wrap point, specify whether the transition should take the short path or visibly travel around the longer arc.

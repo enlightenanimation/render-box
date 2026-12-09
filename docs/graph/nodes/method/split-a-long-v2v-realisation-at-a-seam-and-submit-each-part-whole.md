@@ -4,7 +4,7 @@ Method · `method:split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-wh
 
 When a video-edit model caps clip length, cut the clay clip at a seam, submit each part with its own source interval and local clock, and keep a record of the exact text submitted per part.
 
-- Source: https://github.com/PrevisWorld/PrevisWorld/tree/af2eab3a96323b21496e72285002ad608291afa0/data/v2v/prompts
+- Source: https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/data/v2v/prompts/previsworld_v2c_L3_020/wan2_7_videoedit.txt
 - Also called: long video edit, seam split, seam split v2v, segment v2v, segmented video edit, wan 2.7 video edit long clip
 
 ## When to use
@@ -41,6 +41,5 @@ https://github.com/PrevisWorld/PrevisWorld/tree/af2eab3a96323b21496e72285002ad60
 
 ## Links
 
-- part of [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`)
-- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`): method:split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-whole provenance names 'previsworld previsworld'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in artemnovitckii/claude-animation-skills at 53f914f7c694: skills/breakdown/SKILL.md names 'ffmpeg'

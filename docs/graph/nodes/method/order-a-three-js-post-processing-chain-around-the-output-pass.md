@@ -41,5 +41,5 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:order-a-three-js-post-processing-chain-around-the-output-pass provenance names 'nirholas three ws'
+- uses [three](../tool/three.md) (`tool:three`): method:order-a-three-js-post-processing-chain-around-the-output-pass provenance names 'three'

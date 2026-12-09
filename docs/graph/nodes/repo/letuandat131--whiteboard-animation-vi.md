@@ -10,4 +10,4 @@ Turns an illustration into a whiteboard draw-on video with photographic hands, c
 
 ## Links
 
-- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`)
+- requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0

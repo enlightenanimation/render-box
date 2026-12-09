@@ -4,6 +4,7 @@ Method · `method:diff-system-snapshots-around-install-and-uninstall`
 
 Test an installer in a fresh VM by snapshotting, installing silently, snapshotting, optionally testing, uninstalling and snapshotting again to show what was added and left behind.
 
+- Source: https://github.com/shanselman/sandbox-mcp/blob/57db757610cc9bd937786c8db608868a92d09d68/skills/windows-sandbox-installer-test/SKILL.md
 - Also called: installer test, silent install switches, uninstall leftovers
 
 ## When to use
@@ -40,4 +41,4 @@ skills/windows-sandbox-installer-test/SKILL.md, shanselman/sandbox-mcp@57db7576
 
 ## Links
 
-- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`)
+- part of [sandbox-mcp](../repo/shanselman--sandbox-mcp.md) (`repo:shanselman/sandbox-mcp`): method:diff-system-snapshots-around-install-and-uninstall provenance names 'shanselman sandbox mcp'

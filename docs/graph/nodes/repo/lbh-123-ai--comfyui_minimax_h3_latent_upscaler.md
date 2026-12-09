@@ -11,5 +11,5 @@ ComfyUI node with a trained network that upscales MiniMax H3 latents directly, s
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:lbh-123-ai/comfyui_minimax_h3_latent_upscaler summary names 'minimax h3'

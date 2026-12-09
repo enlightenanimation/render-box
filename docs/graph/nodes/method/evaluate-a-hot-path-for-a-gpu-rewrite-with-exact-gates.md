@@ -7,6 +7,7 @@ Treat a rewrite as a hypothesis: gate on correctness against an oracle, measure 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/warp-eval/SKILL.md
 - Licence: Apache-2.0
 - Also called: should we port to gpu, warp evaluation
+- 'warp evaluation' also names, in rank order: `method:evaluate-a-gpu-port-against-the-strongest-incumbent-baseline`
 
 ## When to use
 
@@ -42,6 +43,6 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/warp-eval/SKILL.md
 
 ## Links
 
-- alternative to [Numerical correctness plus speedup gate](../verifier/kernelbench-correctness.md) (`verifier:kernelbench-correctness`): both gate speed claims on numerical correctness
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- requires [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`): method:evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates provenance names 'warp'

@@ -11,4 +11,4 @@ C procedural voxel engine with GPU GLSL terrain, whole-world visibility, SDF edi
 
 ## Links
 
-- requires [WTFPL](../licence/wtfpl.md) (`licence:wtfpl`)
+- requires [WTFPL](../licence/wtfpl.md) (`licence:wtfpl`): licence field: WTFPL

@@ -4,8 +4,9 @@ Model · `model:tripo-h3-5`
 
 Tripo hosted image-to-3D model producing detailed meshes from four-view input.
 
+- Source: https://www.tripo3d.ai/help/features/what-is-h3-5
 - Licence: proprietary
 
 ## Links
 
-- alternative to [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`): generated mesh instead of named-part Blender build
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

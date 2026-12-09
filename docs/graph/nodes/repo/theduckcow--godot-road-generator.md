@@ -11,5 +11,5 @@ Godot add-on for procedural roads, lanes and intersections.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:theduckcow/godot-road-generator summary names 'godot'

@@ -4,7 +4,9 @@ Method · `method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-st
 
 Describe a shot as the frozen opening state, then the actions in causal order with contacts and landing points, then the observable end pose, with camera motion and sound described separately.
 
+- Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/assistant_skills/video-generation/SKILL.md
 - Also called: action order prompt, i2v prompt, seedance prompt, start end frame prompt, video prompt structure
+- 'seedance prompt' also names, in rank order: `method:assemble-seedance-episode-prompts-with-aligned-reference-numbers-and-grid-cells`, `method:compose-a-video-prompt-from-character-images-and-a-scene-archetype-profile`
 
 ## When to use
 
@@ -40,10 +42,8 @@ forget-c/jellyfish backend/app/assistant_skills/video-generation/SKILL.md; zenst
 
 ## Links
 
-- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`)
-- part of [drama-skills](../repo/zenstory-ai--drama-skills.md) (`repo:zenstory-ai/drama-skills`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [Seedance 2.0](../model/seedance-2-0.md) (`model:seedance-2-0`)
+- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`): method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state provenance names 'forget c jellyfish'
+- part of [drama-skills](../repo/zenstory-ai--drama-skills.md) (`repo:zenstory-ai/drama-skills`): method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state provenance names 'zenstory ai drama skills'
 
 ## Linked from
 

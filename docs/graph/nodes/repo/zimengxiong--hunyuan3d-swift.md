@@ -11,7 +11,7 @@ Swift and MLX ports of Hunyuan3D shape and paint for Apple Silicon in 5.6 GB.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

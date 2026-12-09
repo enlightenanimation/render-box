@@ -4,7 +4,7 @@ Method · `method:build-a-video-reasoning-task-with-a-counterfactual-reference`
 
 Turn a visual task into a video-in, video-out dataset: define input, instruction, correct target, invariants and failures; for reference tasks prove a changed reference changes the answer.
 
-- Source: https://github.com/hokindeng/omni-reason
+- Source: https://github.com/hokindeng/omni-reason/blob/1bd15db51f69e215bd903d4873ffe41cc9b9bf03/pipelines/templates/skills/build-omni-reason-task/SKILL.md
 - Also called: RV2V, TV2V, task scaffold, video reasoning task, video-to-video dataset
 
 ## When to use
@@ -41,9 +41,8 @@ hokindeng/omni-reason pipelines/templates/skills/build-omni-reason-task/SKILL.md
 
 ## Links
 
-- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`): method:build-a-video-reasoning-task-with-a-counterfactual-reference provenance names 'hokindeng omni reason'
+- uses [MP4](../format/mp4.md) (`format:mp4`): read in hokindeng/omni-reason at 1bd15db51f69: assets/examples/README.md names 'mp4'
 
 ## Linked from
 

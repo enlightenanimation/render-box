@@ -4,7 +4,10 @@ Method · `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size
 
 Ship a frozen kernel (camera, lights, shadows, motion loop, pointer) and page; the agent writes one small scene file within a budget set by the target size (hero, card, mini), from a one-line concept, and builds, validates and looks at it headless.
 
+- Source: https://github.com/educlopez/diorama/blob/96ae64bcc77a6b37c865dccdc21a30088a96be76/skills/diorama/SKILL.md
 - Also called: diorama, empty state illustration, fixed kernel, isometric illustration, toy town
+- 'diorama' also names, in rank order: `repo:leduardo99/diorama`, `repo:sloemo01/diorama`, `repo:educlopez/diorama`
+- 'isometric illustration' also names, in rank order: `method:explain-a-concept-as-a-crafted-isometric-physical-object`
 
 ## When to use
 
@@ -40,7 +43,7 @@ educlopez/diorama skills/diorama/SKILL.md, diorama-pixel, diorama-dither, dioram
 
 ## Links
 
-- part of [diorama](../repo/educlopez--diorama.md) (`repo:educlopez/diorama`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [SVG](../format/svg.md) (`format:svg`)
-- uses [Diorama headless look and world check](../verifier/diorama-headless-look-and-world-check.md) (`verifier:diorama-headless-look-and-world-check`)
+- part of [diorama](../repo/educlopez--diorama.md) (`repo:educlopez/diorama`): method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget provenance names 'educlopez diorama'
+- uses [HTML](../format/html.md) (`format:html`): method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget method names 'html'
+- uses [SVG](../format/svg.md) (`format:svg`): method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget expected_artifact names 'svg'
+- uses [Diorama headless look and world check](../verifier/diorama-headless-look-and-world-check.md) (`verifier:diorama-headless-look-and-world-check`): verifier:diorama-headless-look-and-world-check locator names 'diorama'

@@ -12,7 +12,7 @@ agent skill generating style-matched pixel game art via PixelLab with per-call c
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

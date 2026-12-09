@@ -4,6 +4,7 @@ Method · `method:audit-a-skill-by-decontextualized-semantic-slices`
 
 Split a SKILL.md or other instruction document into independent fragments and audit each one alone, so narrative setup or role-play earlier in the file cannot steer the auditor past a harmful instruction.
 
+- Source: https://github.com/tencent/ai-infra-guard/blob/97755a63a24905acfab403dfca9ad5cd42d9d8c8/skill-scan/skill_scan/prompt/agents/semantic_slice_audit.md
 - Also called: prompt-injection audit of SKILL.md, semantic slicing, skill security scan
 
 ## When to use
@@ -40,4 +41,4 @@ AI-Infra-Guard skill-scan prompts
 
 ## Links
 
-- part of [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`)
+- part of [ai-infra-guard](../repo/tencent--ai-infra-guard.md) (`repo:tencent/ai-infra-guard`): method:audit-a-skill-by-decontextualized-semantic-slices provenance names 'ai infra guard'

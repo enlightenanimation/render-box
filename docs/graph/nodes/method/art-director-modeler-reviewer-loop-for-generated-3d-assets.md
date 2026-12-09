@@ -4,7 +4,7 @@ Method · `method:art-director-modeler-reviewer-loop-for-generated-3d-assets`
 
 Three agent roles: one writes a checkable spec, one gets a model (catalog first, then generate), one renders it and judges images and geometry facts against the spec; a failure returns to the spec once, at most two rounds.
 
-- Source: repo:nirholas/three.ws examples/metagpt-3d-studio/README.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/examples/metagpt-3d-studio/README.md
 - Also called: self-correcting 3d, vision review loop
 
 ## When to use
@@ -41,6 +41,6 @@ repo:nirholas/three.ws examples/metagpt-3d-studio/README.md; public/cookbook/sel
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- uses [Search a CC0 asset catalog before generating a 3D model](search-a-cc0-asset-catalog-before-generating-a-3d-model.md) (`method:search-a-cc0-asset-catalog-before-generating-a-3d-model`)
-- uses [GLB asset budget gate](../verifier/glb-asset-budget-gate.md) (`verifier:glb-asset-budget-gate`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:art-director-modeler-reviewer-loop-for-generated-3d-assets provenance names 'nirholas three ws'
+- uses [Search a CC0 asset catalog before generating a 3D model](search-a-cc0-asset-catalog-before-generating-a-3d-model.md) (`method:search-a-cc0-asset-catalog-before-generating-a-3d-model`): method:art-director-modeler-reviewer-loop-for-generated-3d-assets summary names 'catalog first'
+- uses [GLB asset budget gate](../verifier/glb-asset-budget-gate.md) (`verifier:glb-asset-budget-gate`): read in nirholas/three.ws at 3c76d2481b49: docs/cookbook/asset-quality-gate.md names 'asset gate'

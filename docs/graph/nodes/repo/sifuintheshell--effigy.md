@@ -8,10 +8,11 @@ Local pipeline: picture or sentence to cleaned, retopologised, textured, rigged 
 - Pinned at: e0eb0c038c6311e8d9b34bc9479d5d144b4edff6
 - Licence: MIT
 - Also called: Effigy
+- 'effigy' also names, in rank order: `method:make-game-ready-assets-as-versioned-library-jobs`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

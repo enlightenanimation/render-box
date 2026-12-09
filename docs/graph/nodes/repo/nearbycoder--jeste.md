@@ -11,8 +11,8 @@ Precision platformer whose 69 rooms are each proven beatable by an automated sol
 
 ## Links
 
-- implements [Prove every generated level beatable with a solver](../method/prove-every-generated-level-beatable-with-a-solver.md) (`method:prove-every-generated-level-beatable-with-a-solver`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- implements [Prove every generated level beatable with a solver](../method/prove-every-generated-level-beatable-with-a-solver.md) (`method:prove-every-generated-level-beatable-with-a-solver`): method:prove-every-generated-level-beatable-with-a-solver provenance names 'nearbycoder jeste'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

@@ -10,7 +10,7 @@ Local MCP server combining CoreMIDI, Accessibility, AppleScript and MCU to let a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

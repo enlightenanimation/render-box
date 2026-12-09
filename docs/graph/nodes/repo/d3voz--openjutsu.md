@@ -11,9 +11,8 @@ Local ComfyUI app that recasts the main person in a video from a character photo
 
 ## Links
 
-- alternative to [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): whole-person recast versus face only
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:d3voz/openjutsu summary names 'comfyui'
 
 ## Linked from
 

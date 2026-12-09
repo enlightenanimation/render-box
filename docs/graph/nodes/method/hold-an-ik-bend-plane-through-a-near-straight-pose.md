@@ -4,6 +4,8 @@ Method · `method:hold-an-ik-bend-plane-through-a-near-straight-pose`
 
 Keep an elbow from flipping when the target nearly straightens the chain.
 
+- Source: docs/methods-animation-motion.md#hold-an-ik-bend-plane-through-a-near-straight-pose
+
 ## Decide
 
 Author a pole direction and define a fallback when its projected direction is too small to resolve reliably. Keep the previous well-defined plane or another documented rig reference.

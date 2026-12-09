@@ -4,6 +4,8 @@ Method · `method:change-a-live-audio-control-with-a-continuous-ramp`
 
 Change an audio control during a sustained sound without introducing an audible jump.
 
+- Source: docs/methods-audio-video.md#change-a-live-audio-control-with-a-continuous-ramp
+
 ## Decide
 
 Use a short editable automation ramp when a continuous audio parameter changes during a sustained note. If a new cue interrupts a ramp, begin from the parameter value evaluated at that cue.
@@ -23,3 +25,7 @@ Read the envelope on both sides of each event and inspect the decoded waveform f
 ## Provenance
 
 [Tonejs/Tone.js at pinned source](https://github.com/Tonejs/Tone.js/blob/b48d2990b92e8c1068ea912a43dd5fd3ac6f64c3/Tone/core/context/Param.ts) · [Terms](https://github.com/Tonejs/Tone.js/blob/b48d2990b92e8c1068ea912a43dd5fd3ac6f64c3/LICENSE.md) (MIT).
+
+## Links
+
+- uses [tone](../tool/tone.md) (`tool:tone`): docs/methods-audio-video.md#change-a-live-audio-control-with-a-continuous-ramp names tone

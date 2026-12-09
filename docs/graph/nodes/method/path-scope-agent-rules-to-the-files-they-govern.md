@@ -4,8 +4,9 @@ Method · `method:path-scope-agent-rules-to-the-files-they-govern`
 
 Keep short rule files that load only when the agent touches matching paths; each names the owning module and the closest check to run, and one source file is mirrored to other agent loaders.
 
-- Source: https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f811481a2986b/CLAUDE.md
+- Source: https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f811481a2986b/README.md
 - Also called: claude rules paths, cursor mdc rules, path scoped rules
+- 'path scoped rules' also names, in rank order: `method:path-scoped-rules-and-write-read-guard-hooks`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f8114
 
 ## Links
 
-- alternative to [Place agent guidance as rule, skill, agent or MCP](place-agent-guidance-as-rule-skill-agent-or-mcp.md) (`method:place-agent-guidance-as-rule-skill-agent-or-mcp`): adds the owner and closest-test pattern per path
-- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`)
+- part of [Frostwind](../repo/trinity-works--frostwind.md) (`repo:trinity-works/frostwind`): method:path-scope-agent-rules-to-the-files-they-govern provenance names 'trinity works frostwind'

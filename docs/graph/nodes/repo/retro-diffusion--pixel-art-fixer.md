@@ -8,11 +8,14 @@ Retro Diffusion tool recovering clean pixel art from AI images by arbitrating be
 - Pinned at: ef376e57e1c272633ca2dbf5f29ec3fcf6596465
 - Licence: MIT
 - Also called: pixel art fixer
+- Formerly: `project:pixel-art-fixer`
+- 'pixel art fixer' also names, in rank order: `repo:rhinoc/xprite-pixelate`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 
 - [Pixel art restoration write-up](../project/pixel-art-restoration-outtascope.md) (`project:pixel-art-restoration-outtascope`) cites this
+- [xprite-pixelate](rhinoc--xprite-pixelate.md) (`repo:rhinoc/xprite-pixelate`) uses this

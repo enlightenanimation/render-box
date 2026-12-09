@@ -9,5 +9,4 @@ LoRA for MiniMax H3 that re-films a clip from an offset camera angle, guided by 
 
 ## Links
 
-- uses [MiniMax H3](minimax-h3.md) (`model:minimax-h3`)
-- uses [video.depth](../op/video.depth.md) (`op:video.depth`)
+- uses [MiniMax H3](minimax-h3.md) (`model:minimax-h3`): model:cseti/minimax-h3_ref2va-lora-crossview-warp_v1 summary names 'minimax h3'

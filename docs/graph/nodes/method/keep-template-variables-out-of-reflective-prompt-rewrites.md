@@ -4,6 +4,7 @@ Method · `method:keep-template-variables-out-of-reflective-prompt-rewrites`
 
 When a reflection model rewrites a prompt, scope it to the instruction message and state that template variables must stay, or it inlines one dataset row in place of the variable.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/apps/opik-python-backend/tests/unit/test_studio_optimize_prompts.py
 - Also called: GEPA variable inlining, optimize system role only, prompt variable contract
 
 ## When to use
@@ -40,5 +41,4 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/src/opik_optimizer/algorithms/gepa_o
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
-- requires [Optimize an agent system prompt against an eval set](optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:keep-template-variables-out-of-reflective-prompt-rewrites provenance names 'comet ml opik'

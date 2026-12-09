@@ -7,6 +7,11 @@ Google's closed web product for Veo video and Imagen image generation from promp
 - Source: https://labs.google/flow
 - Licence: proprietary
 - Also called: Flow, Veo Flow, google flow, veo
+- 'veo' also names, in rank order: `model:veo-3-1`
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

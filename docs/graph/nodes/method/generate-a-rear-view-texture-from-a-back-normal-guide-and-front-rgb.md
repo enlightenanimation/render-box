@@ -4,6 +4,7 @@ Method · `method:generate-a-rear-view-texture-from-a-back-normal-guide-and-fron
 
 Image-edit prompt for texturing the unseen back of a reconstructed object: the back-camera normal render fixes every boundary and pixel coordinate, the front RGB gives materials only; a second pass corrects geometry drift and matches the reference's observed exposure.
 
+- Source: https://github.com/supra-3d/supra-tex/blob/af4a0d0ea4f1ab647928b8f5aeefe72081a7c40a/supratex/backview/harness/prompts/backview_universal.txt
 - Also called: back view texture, normal guided image edit, unseen side texturing
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/Supra-3D/SUPRA-Tex/tree/af4a0d0ea4f1ab647928b8f5aeefe72081a7c
 
 ## Links
 
-- part of [SUPRA-Tex](../repo/supra-3d--supra-tex.md) (`repo:supra-3d/supra-tex`)
+- part of [SUPRA-Tex](../repo/supra-3d--supra-tex.md) (`repo:supra-3d/supra-tex`): method:generate-a-rear-view-texture-from-a-back-normal-guide-and-front-rgb provenance names 'supra 3d supra tex'

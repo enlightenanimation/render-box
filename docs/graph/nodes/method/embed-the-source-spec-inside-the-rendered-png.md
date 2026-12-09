@@ -4,6 +4,7 @@ Method · `method:embed-the-source-spec-inside-the-rendered-png`
 
 Write the JSON specification that produced an image into the PNG's own text chunk so later agents can read, extend or re-render it without redrawing.
 
+- Source: https://github.com/Tolgrim-arch/PixelAI-Tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/README.md
 - Status: proposed
 - Also called: png metadata provenance, self-describing image, spec in png
 
@@ -41,4 +42,4 @@ github.com/Tolgrim-arch/pixelai-tools; post:2124699205591503220
 
 ## Links
 
-- implements [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`)
+- implements [pixelai-tools](../repo/tolgrim-arch--pixelai-tools.md) (`repo:tolgrim-arch/pixelai-tools`): method:embed-the-source-spec-inside-the-rendered-png provenance names 'tolgrim arch pixelai tools'

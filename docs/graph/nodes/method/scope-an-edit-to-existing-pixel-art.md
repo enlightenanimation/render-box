@@ -4,6 +4,7 @@ Method · `method:scope-an-edit-to-existing-pixel-art`
 
 Change someone's sprite without breaking what is right: read real layers and the ascii region first, state the plan, scope by selection, layer or region, and make the change in one labelled call.
 
+- Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/fix/SKILL.md
 - Also called: pixel art fix, safe edit, touch-up
 
 ## When to use
@@ -40,5 +41,4 @@ github.com/with-pebbly/aseprite-ai-artist skills/fix
 
 ## Links
 
-- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`)
-- uses [Report changed pixels to prove a scoped sprite edit](report-changed-pixels-to-prove-a-scoped-sprite-edit.md) (`method:report-changed-pixels-to-prove-a-scoped-sprite-edit`)
+- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`): method:scope-an-edit-to-existing-pixel-art provenance names 'with pebbly aseprite ai artist'

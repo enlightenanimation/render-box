@@ -10,4 +10,4 @@ Node-graph photogrammetry app turning photos into cameras and textured meshes; b
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`): licence field: MPL-2.0

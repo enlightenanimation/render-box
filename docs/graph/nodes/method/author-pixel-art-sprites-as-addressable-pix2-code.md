@@ -4,7 +4,9 @@ Method · `method:author-pixel-art-sprites-as-addressable-pix2-code`
 
 Have a model write sprites as deterministic text: metadata, grid, named palette, cells of explicit integer pixel records (absent means transparent) and animations listing frames, then edit by surgical pixel operations instead of regenerating.
 
+- Source: https://github.com/dotlinux26/noiradix-studio/blob/18d93881db58cce6eb0a636539cb8caff3ecdd26/docs/PIX2/PIX2_AI_AUTHORING_GUIDE.md
 - Also called: pix2, pixel art for llm, sprite as code
+- 'pix2' also names, in rank order: `format:pix2`
 
 ## When to use
 
@@ -40,5 +42,5 @@ https://github.com/dotlinux26/noiradix-studio docs/PIX2/PIX2_AI_AUTHORING_GUIDE.
 
 ## Links
 
-- part of [NOIRADIX Studio](../repo/dotlinux26--noiradix-studio.md) (`repo:dotlinux26/noiradix-studio`)
-- uses [PIX2 sprite text](../format/pix2.md) (`format:pix2`)
+- part of [NOIRADIX Studio](../repo/dotlinux26--noiradix-studio.md) (`repo:dotlinux26/noiradix-studio`): method:author-pixel-art-sprites-as-addressable-pix2-code provenance names 'dotlinux26 noiradix studio'
+- uses [PIX2 sprite text](../format/pix2.md) (`format:pix2`): method:author-pixel-art-sprites-as-addressable-pix2-code expected_artifact names 'pix2'

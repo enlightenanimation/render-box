@@ -4,8 +4,9 @@ Method · `method:compile-a-multi-view-character-sheet-prompt-from-a-view-state`
 
 Generate the image prompt for a character turnaround from structured state: selected views become one panel line each, with scaffolding that changes for single versus multiple views and explicit facing directions.
 
-- Source: https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer
+- Source: https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/blob/3be40ad73b94af0ce203e5e969cd9108b473a146/tests/test_reference13_prompt_contract.py
 - Also called: character turnaround prompt, multi-view prompt compiler, reference sheet prompt
+- 'reference sheet prompt' also names, in rank order: `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`
 
 ## When to use
 
@@ -41,9 +42,8 @@ ukr8b3g-cmyk/H3-Character-Sheet-Designer tests/test_reference13_prompt_contract.
 
 ## Links
 
-- part of [H3 Character Sheet Designer](../repo/ukr8b3g-cmyk--h3-character-sheet-designer.md) (`repo:ukr8b3g-cmyk/h3-character-sheet-designer`)
+- part of [H3 Character Sheet Designer](../repo/ukr8b3g-cmyk--h3-character-sheet-designer.md) (`repo:ukr8b3g-cmyk/h3-character-sheet-designer`): method:compile-a-multi-view-character-sheet-prompt-from-a-view-state summary names 'turnaround'
 
 ## Linked from
 
-- [Generate reference anchors: character sheet, empty scene plate, white prop still](generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still.md) (`method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still`) alternative to this
 - [Prompt contract tests](../verifier/prompt-contract-tests.md) (`verifier:prompt-contract-tests`) verifies this

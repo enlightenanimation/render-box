@@ -4,7 +4,7 @@ Method · `method:chain-volume-operations-in-vdb-tool-scripts`
 
 Run mesh-to-level-set, dilate, erode, filter and level-set-to-mesh steps as one vdb_tool command chain, headless, to edit volumes and meshes without writing C++.
 
-- Source: https://github.com/AcademySoftwareFoundation/openvdb/tree/f28614d90ce02736865e5db1da10b931f78e67a3/openvdb_cmd/vdb_tool/examples
+- Source: https://github.com/AcademySoftwareFoundation/openvdb/blob/f28614d90ce02736865e5db1da10b931f78e67a3/openvdb_cmd/vdb_tool/examples/EXAMPLES.md
 - Also called: dilate mesh, mesh to level set, vdb_tool
 
 ## When to use
@@ -41,6 +41,6 @@ openvdb_cmd/vdb_tool/examples/EXAMPLES.md ; demos.md
 
 ## Links
 
-- part of [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`)
-- requires [OpenVDB](../tool/openvdb.md) (`tool:openvdb`)
-- verifies [OpenVDB volume](../format/vdb.md) (`format:vdb`)
+- part of [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`): method:chain-volume-operations-in-vdb-tool-scripts summary names 'volumes'
+- uses [OpenVDB](../tool/openvdb.md) (`tool:openvdb`): method:chain-volume-operations-in-vdb-tool-scripts provenance names 'openvdb'
+- verifies [OpenVDB volume](../format/vdb.md) (`format:vdb`): method:chain-volume-operations-in-vdb-tool-scripts summary names 'vdb'

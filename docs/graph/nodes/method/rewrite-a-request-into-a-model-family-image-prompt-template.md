@@ -4,8 +4,9 @@ Method · `method:rewrite-a-request-into-a-model-family-image-prompt-template`
 
 Keep one plain-text instruction template per target model family (tag lists, dense prose, photographic shot list, edit instruction, transparent asset) and rewrite the user request with one model call.
 
-- Source: https://github.com/scumble-app/scumble
+- Source: https://github.com/scumble-app/scumble/blob/7a4ec6c333fdc77feaa4eafb802e5dbe1e2a6b08/CHANGELOG.md
 - Also called: edit instruction prompt, prompt rewrite, prompt upsampler, sdxl tags
+- 'prompt upsampler' also names, in rank order: `method:expand-short-requests-with-the-model-family-enhancer-prompt`, `method:rewrite-short-prompts-with-an-llm-before-generation`
 
 ## When to use
 
@@ -41,4 +42,4 @@ scumble-app/scumble docs/PROMPTS.md, prompts/*.md, recipes/licenses/flux3_klein_
 
 ## Links
 
-- part of [scumble](../repo/scumble-app--scumble.md) (`repo:scumble-app/scumble`)
+- part of [scumble](../repo/scumble-app--scumble.md) (`repo:scumble-app/scumble`): method:rewrite-a-request-into-a-model-family-image-prompt-template provenance names 'scumble app scumble'

@@ -4,6 +4,7 @@ Method · `method:run-a-harness-change-as-a-one-variable-experiment`
 
 State a hypothesis, pin model and tools, record a repeated-run baseline on a small end-to-end eval not written by the agent under test, change one thing, and compare pass rate, flipped tasks, requests, tokens, cache hits and time.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/harness-experiment/SKILL.md
 - Also called: agent eval ab test, flipped tasks, harness experiment, prompt change experiment
 
 ## When to use
@@ -40,5 +41,5 @@ MiniMax-AI/mcode-stack stacks/ronny/skills/harness-experiment/SKILL.md
 
 ## Links
 
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
-- uses [Review an agent trajectory into harness fixes](review-an-agent-trajectory-into-harness-fixes.md) (`method:review-an-agent-trajectory-into-harness-fixes`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:run-a-harness-change-as-a-one-variable-experiment provenance names 'minimax ai mcode stack'
+- uses [Review an agent trajectory into harness fixes](review-an-agent-trajectory-into-harness-fixes.md) (`method:review-an-agent-trajectory-into-harness-fixes`): method:review-an-agent-trajectory-into-harness-fixes method names 'harness experiment'

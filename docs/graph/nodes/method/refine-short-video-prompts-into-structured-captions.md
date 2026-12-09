@@ -4,8 +4,10 @@ Method · `method:refine-short-video-prompts-into-structured-captions`
 
 Expand a user's short prompt into the dense caption style the video model was trained on (subject, action, scene, optional camera, light and mood) with a small LoRA-tuned language model before sampling.
 
-- Source: https://github.com/pku-yuangroup/open-sora-plan/blob/main/docs/Prompt_Refiner.md
+- Source: https://github.com/pku-yuangroup/open-sora-plan/blob/0491d5789c81105451710bbb2eae6ea63c4fe63c/docs/Prompt_Refiner.md
 - Also called: caption upsampling, prompt expansion, prompt refiner
+- 'caption upsampling' also names, in rank order: `method:rewrite-short-prompts-with-an-llm-before-generation`
+- 'prompt expansion' also names, in rank order: `method:expand-a-terse-generation-prompt-into-a-five-component-prompt`, `model:lightx2v/minimax-h3-prompt-rewriter-qwen3.8-27b-ref2va`
 
 ## When to use
 
@@ -41,4 +43,4 @@ https://github.com/pku-yuangroup/open-sora-plan/blob/main/docs/Prompt_Refiner.md
 
 ## Links
 
-- part of [open-sora-plan](../repo/pku-yuangroup--open-sora-plan.md) (`repo:pku-yuangroup/open-sora-plan`)
+- part of [open-sora-plan](../repo/pku-yuangroup--open-sora-plan.md) (`repo:pku-yuangroup/open-sora-plan`): method:refine-short-video-prompts-into-structured-captions provenance names 'pku yuangroup open sora plan'

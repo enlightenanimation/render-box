@@ -4,7 +4,7 @@ Method · `method:follow-a-long-tutorial-as-the-build-spec`
 
 Have the agent read a long tutorial's transcript and frames, write the shot plan, rebuild stage by stage with the tutorial's free assets and its own scatter and rig code, comparing a test still to the reference each stage.
 
-- Source: https://github.com/mromidev/claude-blender-skills
+- Source: https://github.com/mromidev/claude-blender-skills/blob/567116bf3514ce0e469c2cb5cb04fa974fca217a/README.md
 - Also called: recreate tutorial scene, scatter system, tutorial driven
 
 ## When to use
@@ -41,5 +41,5 @@ https://github.com/mromidev/claude-blender-skills (skills/blender-forest/SKILL.m
 
 ## Links
 
-- part of [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`): method:follow-a-long-tutorial-as-the-build-spec provenance names 'mromidev claude blender skills'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:follow-a-long-tutorial-as-the-build-spec provenance names 'blender'

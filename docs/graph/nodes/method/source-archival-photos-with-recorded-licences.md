@@ -4,6 +4,7 @@ Method · `method:source-archival-photos-with-recorded-licences`
 
 When an agent pulls photos from Wikimedia Commons for a documentary, store each file's licence and attribution beside it and refuse files without a reusable licence.
 
+- Source: https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/README.md
 - Also called: photo attribution, wikimedia licence check
 
 ## When to use

@@ -12,4 +12,4 @@ Open multi-speaker dialogue TTS for podcast-style two-voice speech.
 ## Links
 
 - alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): two-voice dialogue generation
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

@@ -10,7 +10,7 @@ Godot visual-novel framework with templates and dialogue toolkit in GDScript.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

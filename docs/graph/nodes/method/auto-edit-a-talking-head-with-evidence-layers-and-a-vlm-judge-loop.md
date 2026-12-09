@@ -4,6 +4,7 @@ Method · `method:auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-
 
 Cut a rough talking-head into a dense motion edit: word-level transcript, real screenshot evidence for each concrete mention, HyperFrames build, a geometry gate, a VLM hard-defect gate and pairwise acceptance, at most three versions.
 
+- Source: https://github.com/yeje-cpu/seecut/blob/b05d7ed27404a064060e0d370402f562b0c0c02e/skill/seecut/SKILL.md
 - Also called: auto edit loop, kouboo edit, talking head motion edit, video self-review
 
 ## When to use
@@ -40,12 +41,12 @@ yeje-cpu/seecut skill/seecut/SKILL.md v3.4
 
 ## Links
 
-- part of [SeeCut](../repo/yeje-cpu--seecut.md) (`repo:yeje-cpu/seecut`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [Pairwise VLM judge for talking-head motion edits](../verifier/pairwise-vlm-judge-for-talking-head-motion-edits.md) (`verifier:pairwise-vlm-judge-for-talking-head-motion-edits`)
-- uses [VLM hard-defect checklist for talking-head motion edits](../verifier/vlm-hard-defect-checklist-for-talking-head-motion-edits.md) (`verifier:vlm-hard-defect-checklist-for-talking-head-motion-edits`)
+- part of [SeeCut](../repo/yeje-cpu--seecut.md) (`repo:yeje-cpu/seecut`): method:auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-loop provenance names 'yeje cpu seecut'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in yeje-cpu/seecut at b05d7ed27404: skill/seecut/SKILL.md names 'ffmpeg'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-loop summary names 'hyperframes'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in yeje-cpu/seecut at b05d7ed27404: skill/seecut/SKILL.md names 'playwright'
+- uses [Pairwise VLM judge for talking-head motion edits](../verifier/pairwise-vlm-judge-for-talking-head-motion-edits.md) (`verifier:pairwise-vlm-judge-for-talking-head-motion-edits`): read in yeje-cpu/seecut at b05d7ed27404: skill/seecut/SKILL.md
+- uses [VLM hard-defect checklist for talking-head motion edits](../verifier/vlm-hard-defect-checklist-for-talking-head-motion-edits.md) (`verifier:vlm-hard-defect-checklist-for-talking-head-motion-edits`): read in yeje-cpu/seecut at b05d7ed27404: skill/seecut/SKILL.md
 
 ## Linked from
 

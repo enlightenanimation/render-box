@@ -4,6 +4,8 @@ Method · `method:author-a-motion-repeat-gap-as-a-held-sample`
 
 A deliberate beat between repetitions is visible even when both iterations have the same speed. Uniformly stretching their keyframes replaces a pause with slower motion.
 
+- Source: docs/methods-animation-motion.md#author-a-motion-repeat-gap-as-a-held-sample
+
 ## Decide
 
 Add the repeat gap after the outgoing active interval and hold its endpoint until the next start appropriate to the repeat mode.

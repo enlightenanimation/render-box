@@ -8,12 +8,14 @@ Airbnb's Lottie JSON animation player for the web (SVG, canvas, HTML renderers).
 - Pinned at: bede03d25d232826e0c9dca1733d542d8a7754fb
 - Licence: MIT
 - Also called: Lottie, bodymovin
+- 'bodymovin' also names, in rank order: `format:lottie`
+- 'lottie' also names, in rank order: `format:lottie`, `method:choose-ui-motion-timing-and-easing-from-the-emotional-target`
 
 ## Links
 
-- implements [Lottie JSON](../format/lottie.md) (`format:lottie`)
-- part of [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [Lottie JSON](../format/lottie.md) (`format:lottie`): repo:airbnb/lottie-web summary names 'lottie json'
+- part of [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`): repo:airbnb/lottie-web locator names 'lottie web'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

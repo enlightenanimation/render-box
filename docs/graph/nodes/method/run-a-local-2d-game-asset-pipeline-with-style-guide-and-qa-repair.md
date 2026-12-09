@@ -6,6 +6,7 @@ Generate and export 2D sprites, kits, animations, tilesets and VFX through a loc
 
 - Source: https://github.com/jayspiffy/gameassetstudio/blob/b7eff3fa3a91004eac452d51a014e2f085ea8393/skills/game-asset-studio/SKILL.md
 - Also called: 2d art direction, game assets, sprite generation
+- 'sprite generation' also names, in rank order: `method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer`, `method:choose-generated-asset-sources-by-type-and-budget`, `method:codex-gpt-image-2-5-flare`
 
 ## When to use
 
@@ -41,6 +42,6 @@ https://github.com/jayspiffy/gameassetstudio/blob/b7eff3fa3a91004eac452d51a014e2
 
 ## Links
 
-- part of [Game Asset Studio](../repo/jayspiffy--gameassetstudio.md) (`repo:jayspiffy/gameassetstudio`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [Game Asset Studio](../repo/jayspiffy--gameassetstudio.md) (`repo:jayspiffy/gameassetstudio`): method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair provenance names 'jayspiffy gameassetstudio'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): read in jayspiffy/gameassetstudio at b7eff3fa3a91: docs/PHASE1_MASTER_PLAN.md names 'comfyui'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair trigger names 'godot'

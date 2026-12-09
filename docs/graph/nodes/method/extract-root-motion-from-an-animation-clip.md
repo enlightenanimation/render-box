@@ -4,8 +4,9 @@ Method · `method:extract-root-motion-from-an-animation-clip`
 
 Split the root's travel out of a clip into a separate motion track so the character's world transform moves by it while the clip plays in place, allowing looping and blending of locomotion.
 
-- Source: https://github.com/guillaumeblanc/ozz-animation
+- Source: https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/CHANGES.md
 - Also called: in place animation, root motion
+- 'root motion' also names, in rank order: `method:rig-2-5d-characters-with-ik-gaits-and-grip-checks-in-eight-facings`
 
 ## When to use
 
@@ -41,4 +42,4 @@ guillaumeblanc/ozz-animation samples/motion_extraction, motion_playback, motion_
 
 ## Links
 
-- part of [ozz-animation](../repo/guillaumeblanc--ozz-animation.md) (`repo:guillaumeblanc/ozz-animation`)
+- part of [ozz-animation](../repo/guillaumeblanc--ozz-animation.md) (`repo:guillaumeblanc/ozz-animation`): method:extract-root-motion-from-an-animation-clip provenance names 'guillaumeblanc ozz animation'

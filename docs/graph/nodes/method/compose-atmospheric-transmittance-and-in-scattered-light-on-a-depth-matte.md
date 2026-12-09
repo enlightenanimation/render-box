@@ -4,6 +4,8 @@ Method · `method:compose-atmospheric-transmittance-and-in-scattered-light-on-a-
 
 An atmospheric segment attenuates light from a surface and adds light scattered toward the camera.
 
+- Source: docs/methods-compositing-vfx.md#compose-atmospheric-transmittance-and-in-scattered-light-on-a-depth-matte
+
 ## Decide
 
 Render or approximate both terms over a declared distance. Use matched bright and dark reference targets before applying a single-color haze treatment.

@@ -6,6 +6,7 @@ Most bad PBR looks in three.js come from no environment map, colour textures tag
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/pbr-materials-and-lighting/SKILL.md
 - Also called: IBL, agx, color management, pmrem, tone mapping
+- 'pmrem' also names, in rank order: `method:3d-metal-material`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-exposure provenance names 'nirholas three ws'
+- uses [three](../tool/three.md) (`tool:three`): method:fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-exposure summary names 'three'

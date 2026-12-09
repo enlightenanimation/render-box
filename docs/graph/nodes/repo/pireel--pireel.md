@@ -8,11 +8,12 @@ Open AI video editor with canvas, timeline, transcript, captions and chat; agent
 - Pinned at: 51fb48795c671411a9210b1c5b26038550270e54
 - Licence: AGPL-3.0
 - Also called: ai video editor, mcp editor
+- 'ai video editor' also names, in rank order: `method:edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules`
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
+- uses [MP4](../format/mp4.md) (`format:mp4`): repo:pireel/pireel summary names 'mp4'
 
 ## Linked from
 

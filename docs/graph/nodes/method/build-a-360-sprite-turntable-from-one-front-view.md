@@ -4,7 +4,9 @@ Method · `method:build-a-360-sprite-turntable-from-one-front-view`
 
 Make a clean front view with an image model, generate an orbit video around it, matte and refine 72 transparent frames, and show them in a viewer that maps drag angle to the nearest frame so edges stay sharp.
 
+- Source: https://github.com/arekejoker/sprite-turntable/blob/d1b9f2844835fd11d1b10ea3c1972bb98485fab2/README.md
 - Also called: 360 sprite, character spin, nearest frame viewer, orbit lora, turntable
+- 'turntable' also names, in rank order: `method:build-bpy-scenes-headless-and-export-gltf-before-rendering`, `method:render-glb-previews-with-a-cpu-software-rasterizer`
 
 ## When to use
 
@@ -40,7 +42,7 @@ Arekejoker/sprite-turntable AGENTS.md, provenance/half/workflows/01-qwen-front.a
 
 ## Links
 
-- part of [sprite-turntable](../repo/arekejoker--sprite-turntable.md) (`repo:arekejoker/sprite-turntable`)
-- uses [PNG](../format/png.md) (`format:png`)
-- uses [MiniMax-H3 360 Orbit LoRA](../model/pablodawson--minimax-h3-360-orbit-lora.md) (`model:pablodawson/minimax-h3-360-orbit-lora`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [sprite-turntable](../repo/arekejoker--sprite-turntable.md) (`repo:arekejoker/sprite-turntable`): method:build-a-360-sprite-turntable-from-one-front-view provenance names 'arekejoker sprite turntable'
+- uses [PNG](../format/png.md) (`format:png`): read in arekejoker/sprite-turntable at d1b9f2844835: AGENTS.md names 'png'
+- uses [MiniMax-H3 360 Orbit LoRA](../model/pablodawson--minimax-h3-360-orbit-lora.md) (`model:pablodawson/minimax-h3-360-orbit-lora`): model:pablodawson/minimax-h3-360-orbit-lora locator names 'orbit lora'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): read in arekejoker/sprite-turntable at d1b9f2844835: AGENTS.md names 'comfyui'

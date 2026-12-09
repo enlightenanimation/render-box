@@ -11,9 +11,9 @@ ComfyUI reference adapter that carries a character's identity and style from one
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Anima](../model/anima.md) (`model:anima`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Anima](../model/anima.md) (`model:anima`): repo:arcanima/comfyui-anima-ref-adapter summary names 'anima'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:arcanima/comfyui-anima-ref-adapter summary names 'comfyui'
 
 ## Linked from
 

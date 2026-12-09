@@ -4,11 +4,20 @@ Render Box operation · `op:mix.build`
 
 Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, foley, ambience: {gain_db, clips: [{src, at_s, in_s, dur_s, gain_db, pan, fade_in_s, fade_out_s}]}}, duck, room, masking, duration_s, rate}. Each src is one...
 
+- Source: ops.py (OPS['mix.build'])
 - Status: offered
 - State: world_derived
 - Also called: mix.build
 
+## Guidance
+
+Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, foley, ambience: {gain_db, clips: [{src, at_s, in_s, dur_s, gain_db, pan, fade_in_s, fade_out_s}]}}, duck, room, masking, duration_s, rate}. Each src is one of the call's audio inputs. profile: film (-27 LUFS +-2, -2 dBTP), broadcast (-23 +-1, -1), streaming (-16 +-1, -1), social (-14 +-1, -1), or {lufs, tolerance_lu, true_peak_dbtp}; loudness is the whole programme's, BS.1770-4. duck {lanes (default music and ambience), depth_db 9, attack_ms 30, release_ms 300, threshold_dbfs -45, hold_ms 150} lowers those lanes while dialogue speaks, through gaps up to hold_ms. room {ir: an IR audio input or {rt60_s, predelay_ms, seed} for a synthetic room, sends: {lane: dB}} adds a room stem. One master gain meets the profile, and a look-ahead peak limiter holds the ceiling; its gain applies to every stem. Writes out/stems/<lane>.wav (float, summing to the mix), out/mix.wav (bits 24, default, or 32), out/mix.json (the gains and per-band dialogue ratios) and out/metrics.json. Blockers: loudness in the profile's window, true peak, clipping, the stems nulling against the mix, dialogue_band_index (dialogue above the rest in the 250 Hz to 4 kHz octaves, importance-weighted, at least masking.min_index, default 0.7; misses located by time) and, given reference (an earlier mix.wav), the re-render nulling against it. Warning: the limiter taking more than 6 dB. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 2 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 2 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [JSON](../format/json.md) (`format:json`): ops.py row mix.build: writes out/mix.json
+- uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row mix.build: writes out/mix.wav
+
 ## Linked from
 
-- [Drive score, mix, subtitles and checks from one timeline file](../method/drive-score-mix-subtitles-and-checks-from-one-timeline.md) (`method:drive-score-mix-subtitles-and-checks-from-one-timeline`) uses this
-- [Match a synthetic voice to the filmed room](../method/make-synthetic-voice-sound-recorded-in-the-room.md) (`method:make-synthetic-voice-sound-recorded-in-the-room`) uses this
+- [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this

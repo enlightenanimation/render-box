@@ -4,8 +4,9 @@ Method · `method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-m
 
 Load a kinematic chain from URDF (or MJCF, BVH, DH parameters), mark fixed links inactive with a mask, and solve position and optional orientation targets numerically, checking the result with forward kinematics.
 
-- Source: https://github.com/phylliade/ikpy
+- Source: https://github.com/phylliade/ikpy/blob/70d1cf9503e9198526b67c3fb35a5e62ed6c89bc/README.md
 - Also called: active links mask, ikpy, urdf inverse kinematics
+- 'ikpy' also names, in rank order: `repo:phylliade/ikpy`
 
 ## When to use
 
@@ -41,7 +42,7 @@ phylliade/ikpy doc/, tutorials/Quickstart.ipynb
 
 ## Links
 
-- part of [ikpy](../repo/phylliade--ikpy.md) (`repo:phylliade/ikpy`)
-- uses [BVH](../format/bvh.md) (`format:bvh`)
-- uses [mjcf](../format/mjcf.md) (`format:mjcf`)
-- uses [urdf](../format/urdf.md) (`format:urdf`)
+- part of [ikpy](../repo/phylliade--ikpy.md) (`repo:phylliade/ikpy`): method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask provenance names 'phylliade ikpy'
+- uses [BVH](../format/bvh.md) (`format:bvh`): method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask summary names 'bvh'
+- uses [mjcf](../format/mjcf.md) (`format:mjcf`): method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask summary names 'mjcf'
+- uses [urdf](../format/urdf.md) (`format:urdf`): method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask summary names 'urdf'

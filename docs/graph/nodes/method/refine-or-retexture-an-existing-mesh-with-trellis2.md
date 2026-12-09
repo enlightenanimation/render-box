@@ -4,6 +4,7 @@ Method · `method:refine-or-retexture-an-existing-mesh-with-trellis2`
 
 Load an existing mesh, encode it into TRELLIS.2's latent at a resolution, then either refine its geometry from a reference image or UV-unwrap it (xatlas) and paint new PBR textures from the image, comparing before and after side by side.
 
+- Source: https://github.com/pozzettiandrea/comfyui-trellis2/blob/3e696f2cf174dba141c9efce0205e9a2d87e908a/workflows/refinement.json
 - Also called: mesh refinement, retexture mesh
 
 ## When to use
@@ -40,7 +41,7 @@ PozzettiAndrea/ComfyUI-TRELLIS2 workflows/refinement.json and standalone_texturi
 
 ## Links
 
-- part of [ComfyUI-TRELLIS2](../repo/pozzettiandrea--comfyui-trellis2.md) (`repo:pozzettiandrea/comfyui-trellis2`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [ComfyUI-TRELLIS2](../repo/pozzettiandrea--comfyui-trellis2.md) (`repo:pozzettiandrea/comfyui-trellis2`): method:refine-or-retexture-an-existing-mesh-with-trellis2 provenance names 'pozzettiandrea comfyui trellis2'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:refine-or-retexture-an-existing-mesh-with-trellis2 inputs names 'glb'
+- uses [TRELLIS.2](../model/microsoft--trellis.2.md) (`model:microsoft/trellis.2`): method:refine-or-retexture-an-existing-mesh-with-trellis2 summary names 'trellis 2'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:refine-or-retexture-an-existing-mesh-with-trellis2 provenance names 'comfyui'

@@ -4,6 +4,7 @@ Method · `method:choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render`
 
 Three routes to AI 3D film differ in control: a video model cloning a source looks best but cannot change camera or story; Blender previs restyled by V2V holds camera but drifts on fast moves; full 3D render holds everything.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: ai 3d film tiers, v2v restyle previs
 
 ## When to use
@@ -37,13 +38,3 @@ Restyled shot drifts during fast pans: move that shot to pure render.
 ## Provenance
 
 post:2128710889452851423
-
-## Links
-
-- alternative to [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`): same three-route trade-off framed by an outside creator
-- uses [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`)
-
-## Linked from
-
-- [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) alternative to this
-- [Write a clay-bound V2V prompt per video model](clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) part of this

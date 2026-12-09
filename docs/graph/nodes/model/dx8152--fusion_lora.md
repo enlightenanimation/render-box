@@ -10,5 +10,5 @@ LoRA for Qwen-Image-Edit-2509 that composites a product image into a new backgro
 
 ## Links
 
-- alternative to [LTX 2.5 Compositing](ltx-2-5-compositing.md) (`model:ltx-2-5-compositing`): both relight an inserted object to match a plate; this one is for stills
-- requires [Qwen-Image-Edit-2509](qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [Qwen-Image-Edit-2509](qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`): model:dx8152/fusion_lora summary names 'qwen image edit 2509'

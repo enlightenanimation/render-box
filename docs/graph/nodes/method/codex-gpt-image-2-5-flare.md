@@ -6,6 +6,7 @@ Generate or edit sprites, ornaments and UI graphics with an image tool under an 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/codex-gpt-image-2-5-flare/SKILL.md
 - Also called: alpha check, sprite generation, transparent png
+- 'sprite generation' also names, in rank order: `method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer`, `method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair`, `method:choose-generated-asset-sources-by-type-and-budget`
 
 ## When to use
 
@@ -41,9 +42,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [image.convert](../op/image.convert.md) (`op:image.convert`)
-- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:codex-gpt-image-2-5-flare provenance names 'mengto skills'
 
 ## Linked from
 

@@ -4,7 +4,7 @@ Method · `method:pick-the-script-form-from-the-need-type`
 
 Classify the request as expressive story, promotional, brand or attention-driven short video, and let that choose the interview, the direction ruler and the script shape.
 
-- Source: https://github.com/saturndec/waoowaoo
+- Source: https://github.com/saturndec/waoowaoo/blob/dfec20e32298ed675050329e4a41477024148399/src/lib/creative-skills/skills/script-development/SKILL.md
 - Also called: ad script, screenplay, script writing, short video script
 
 ## When to use
@@ -41,8 +41,4 @@ saturndec/waoowaoo creative-skills/script-development/SKILL.md
 
 ## Links
 
-- part of [waoowaoo](../repo/saturndec--waoowaoo.md) (`repo:saturndec/waoowaoo`)
-
-## Linked from
-
-- [Decide the work's form before directing an AI video](classify-the-film-form-before-directing-ai-video.md) (`method:classify-the-film-form-before-directing-ai-video`) uses this
+- part of [waoowaoo](../repo/saturndec--waoowaoo.md) (`repo:saturndec/waoowaoo`): method:pick-the-script-form-from-the-need-type provenance names 'saturndec waoowaoo'

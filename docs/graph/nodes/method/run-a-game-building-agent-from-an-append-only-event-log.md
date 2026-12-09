@@ -4,7 +4,7 @@ Method · `method:run-a-game-building-agent-from-an-append-only-event-log`
 
 The in-app agent's state is an append-only log of everything said, done, seen and changed; its prompt is rebuilt from the log each round, it works pinned to one game folder.
 
-- Source: https://github.com/genex-games/genex-desktop/tree/main/src/harness-seed
+- Source: https://github.com/genex-games/genex-desktop/blob/5a10fa89267e1995404c021d0c4121cd12c4ad64/src/harness-seed/prompts/identity.md
 - Also called: append-only state, event log agent, game studio agent
 
 ## When to use
@@ -41,5 +41,4 @@ genex-games/genex-desktop src/harness-seed/prompts/*.md, src/game-template/CLAUD
 
 ## Links
 
-- alternative to [Keep a capped incident log that agents probe for repeats](keep-a-capped-incident-log-that-agents-probe-for-repeats.md) (`method:keep-a-capped-incident-log-that-agents-probe-for-repeats`): incident rows become failing tests before the fix
-- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`)
+- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`): method:run-a-game-building-agent-from-an-append-only-event-log provenance names 'genex games genex desktop'

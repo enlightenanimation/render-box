@@ -4,7 +4,7 @@ Method · `method:produce-native-ratio-game-cover-art-with-safe-zones`
 
 Make storefront-grade game template covers at the card's native ratio with an embedded title logo in a calibrated safe zone and the core mechanic shown mid-action, then QA a contact sheet.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/.agents/skills/opengame-template-cover
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/.agents/skills/opengame-template-cover/SKILL.md
 - Licence: Apache-2.0
 - Also called: box art, cover.webp, game cover, key art
 
@@ -42,5 +42,5 @@ nexu-io/opengame .agents/skills/opengame-template-cover/SKILL.md
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- verifies [PNG](../format/png.md) (`format:png`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:produce-native-ratio-game-cover-art-with-safe-zones provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

@@ -6,6 +6,7 @@ Improve realism in rounds: a target picture per part, one part changed per round
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/mac-development/3d-realism-with-dream-loop/SKILL.md
 - Also called: blind judge rounds, dream loop, realism scorecard
+- 'dream loop' also names, in rank order: `repo:achimala/dream-loop`
 
 ## When to use
 
@@ -41,12 +42,8 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)
-- uses [web.capture](../op/web.capture.md) (`op:web.capture`)
-- uses [dream-loop](../repo/achimala--dream-loop.md) (`repo:achimala/dream-loop`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:3d-realism-with-dream-loop provenance names 'mengto skills'
+- uses [dream-loop](../repo/achimala--dream-loop.md) (`repo:achimala/dream-loop`): method:3d-realism-with-dream-loop inputs names 'dream loop'
 
 ## Linked from
 

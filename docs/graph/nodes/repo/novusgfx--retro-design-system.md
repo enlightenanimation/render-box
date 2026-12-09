@@ -11,4 +11,4 @@ Source repository · `repo:novusgfx/retro-design-system`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

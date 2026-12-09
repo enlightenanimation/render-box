@@ -12,4 +12,4 @@ SIGGRAPH 2024 neural mesh compression via patch features.
 ## Links
 
 - alternative to [draco3dgltf](../tool/draco3dgltf.md) (`tool:draco3dgltf`): learned compression versus Draco quantized coding
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

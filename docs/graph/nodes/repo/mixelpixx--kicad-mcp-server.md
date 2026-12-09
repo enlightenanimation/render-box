@@ -8,10 +8,11 @@ MCP server letting an agent create KiCad projects, edit schematics, place and ro
 - Pinned at: efb5ad6bfc19a165d156dc3615525d3f474d4acd
 - Licence: MIT
 - Also called: KiCad MCP
+- 'kicad mcp' also names, in rank order: `method:author-kicad-schematics-headlessly-and-trust-kicad-cli-erc`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -8,7 +8,8 @@ Meta model generating an artist-style mesh from a mesh or point cloud in about o
 - Pinned at: 55f56f60e1bbf98d1c1991670ac998094d5f59ae
 - Licence: unknown
 - Also called: artist mesh, remesh model
+- 'artist mesh' also names, in rank order: `repo:buaacyw/meshanything`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -7,6 +7,7 @@ Shrink the case, compare autodiff with finite differences, and use the pattern o
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/warp-debug-gradients/SKILL.md
 - Licence: Apache-2.0
 - Also called: finite difference check, gradient check
+- 'gradient check' also names, in rank order: `verifier:finite-difference-gradient-check-for-differentiable-rasterizer`
 
 ## When to use
 
@@ -42,9 +43,6 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/warp-debug-gradients/SKILL.
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- requires [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`)
-
-## Linked from
-
-- [Fit 3D geometry by differentiable rendering against target views](fit-3d-geometry-by-differentiable-rendering-against-target-views.md) (`method:fit-3d-geometry-by-differentiable-rendering-against-target-views`) alternative to this
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:debug-differentiable-simulation-gradients-by-finite-differences-first provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`): method:debug-differentiable-simulation-gradients-by-finite-differences-first provenance names 'warp'

@@ -4,6 +4,7 @@ Method · `method:route-around-crashing-headless-aseprite-script-apis`
 
 In Aseprite batch mode some scripting calls crash or silently do nothing; compute shading, gradients and region transforms in your own code and write pixels back.
 
+- Source: https://github.com/MalloyTheDev/aseprite-mcp/blob/6657b734c1798f0af98daf0da5c216b92db0464e/docs/HEADLESS.md
 - Also called: aseprite -b script, aseprite batch mode
 
 ## When to use
@@ -40,6 +41,6 @@ MalloyTheDev/aseprite-mcp docs/HEADLESS.md
 
 ## Links
 
-- part of [aseprite-mcp](../repo/malloythedev--aseprite-mcp.md) (`repo:malloythedev/aseprite-mcp`)
-- uses [Aseprite file](../format/aseprite.md) (`format:aseprite`)
-- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`)
+- part of [aseprite-mcp](../repo/malloythedev--aseprite-mcp.md) (`repo:malloythedev/aseprite-mcp`): method:route-around-crashing-headless-aseprite-script-apis provenance names 'malloythedev aseprite mcp'
+- uses [Aseprite file](../format/aseprite.md) (`format:aseprite`): method:route-around-crashing-headless-aseprite-script-apis summary names 'aseprite'
+- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`): method:route-around-crashing-headless-aseprite-script-apis summary names 'aseprite'

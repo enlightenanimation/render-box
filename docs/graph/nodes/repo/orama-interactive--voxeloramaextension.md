@@ -11,4 +11,4 @@ Pixelorama extension turning layered pixel art into textured voxel models with p
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

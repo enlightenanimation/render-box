@@ -4,6 +4,7 @@ Method · `method:gate-a-browser-game-behind-click-to-play-with-procedural-art`
 
 Build a Phaser game in a live dev-server pane: first scene waits for a click so the webview gets keyboard focus, art is drawn procedurally with no asset files, touch buttons mirror keys, and a build verdict is written.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/phaser/AGENTS.md
 - Also called: click to play, phaser harness, procedural game art, vite game
 
 ## When to use
@@ -40,6 +41,5 @@ github.com/autonomous-ai/openharness store/agents/phaser
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
-- requires [phaser](../tool/phaser.md) (`tool:phaser`)
-- uses [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:gate-a-browser-game-behind-click-to-play-with-procedural-art provenance names 'autonomous ai openharness'
+- uses [phaser](../tool/phaser.md) (`tool:phaser`): method:gate-a-browser-game-behind-click-to-play-with-procedural-art summary names 'phaser'

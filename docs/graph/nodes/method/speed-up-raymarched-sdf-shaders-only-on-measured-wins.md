@@ -41,6 +41,4 @@ https://github.com/gokayfem/glsl-studies/blob/119144724910b6c8f0f565609c05d7647d
 
 ## Links
 
-- alternative to [Hill-climb kernels behind a parity gate](hill-climb-kernels-behind-a-parity-gate.md) (`method:hill-climb-kernels-behind-a-parity-gate`): shader-specific patterns with raymarch diagnostics as the parity check
-- part of [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`)
-- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`)
+- part of [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`): method:speed-up-raymarched-sdf-shaders-only-on-measured-wins provenance names 'gokayfem glsl studies'

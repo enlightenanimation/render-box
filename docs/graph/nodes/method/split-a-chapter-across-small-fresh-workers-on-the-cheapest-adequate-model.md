@@ -41,4 +41,4 @@ DozenTwelve/Papermorph references/core/team.md
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:split-a-chapter-across-small-fresh-workers-on-the-cheapest-adequate-model provenance names 'dozentwelve papermorph'

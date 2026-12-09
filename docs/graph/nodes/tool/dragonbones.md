@@ -4,6 +4,7 @@ Tool or engine · `tool:dragonbones`
 
 Open 2D skeletal animation editor and runtime format, a Spine-like alternative.
 
+- Source: https://github.com/DragonBones/DragonBonesJS
 - Also called: dragonbones
 
 ## Links

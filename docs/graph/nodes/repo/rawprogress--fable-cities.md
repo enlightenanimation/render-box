@@ -11,8 +11,8 @@ Three.js city generated from a seed on a coastline and simulated live in the bro
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [three](../tool/three.md) (`tool:three`): repo:rawprogress/fable-cities summary names 'three'
 
 ## Linked from
 

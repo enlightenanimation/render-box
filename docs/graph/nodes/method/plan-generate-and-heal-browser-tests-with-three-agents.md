@@ -4,7 +4,7 @@ Method · `method:plan-generate-and-heal-browser-tests-with-three-agents`
 
 Split browser test writing into a planner that explores the app from a seed test and writes a plan, a generator that turns one plan item at a time into a test by driving the browser, and a healer that runs failing tests and fixes them.
 
-- Source: https://github.com/microsoft/playwright/blob/61be99fb36d639fb774436f3b1a95d86c9069261/packages/playwright/src/agents/playwright-test-coverage.prompt.md
+- Source: https://github.com/microsoft/playwright/blob/61be99fb36d639fb774436f3b1a95d86c9069261/docs/src/test-agents-js.md
 - Also called: playwright agents, test generator agent, test healer agent, test planner agent
 
 ## When to use
@@ -41,5 +41,5 @@ microsoft/playwright@61be99fb36 packages/playwright/src/agents/playwright-test-c
 
 ## Links
 
-- part of [Playwright](../repo/microsoft--playwright.md) (`repo:microsoft/playwright`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [Playwright](../repo/microsoft--playwright.md) (`repo:microsoft/playwright`): method:plan-generate-and-heal-browser-tests-with-three-agents provenance names 'microsoft playwright'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): method:plan-generate-and-heal-browser-tests-with-three-agents provenance names 'playwright'

@@ -9,4 +9,4 @@ A command counts as done only when the device's own state report matches the req
 
 ## Links
 
-- verifies [Find out how a device or app talks before integrating it](../method/reverse-engineer-devices-and-apps.md) (`method:reverse-engineer-devices-and-apps`)
+- verifies [Find out how a device or app talks before integrating it](../method/reverse-engineer-devices-and-apps.md) (`method:reverse-engineer-devices-and-apps`): verifier:device-readback-within-tolerance locator names 'reverse engineer devices and apps'

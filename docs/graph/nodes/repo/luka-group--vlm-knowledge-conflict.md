@@ -10,8 +10,4 @@ Code for detecting cross-modal knowledge conflicts in vision-language models.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-
-## Linked from
-
-- [Unraveling cross-modality knowledge conflicts in VLMs](../paper/arxiv--2410.03659.md) (`paper:arxiv:2410.03659`) implements this
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

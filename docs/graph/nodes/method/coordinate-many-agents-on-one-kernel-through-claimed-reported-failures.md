@@ -6,6 +6,7 @@ Many agents share a geometry kernel: each claims one reported failure in priorit
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/solidcore/AGENTS.md
 - Also called: agent contribution workflow, babysit pr, full stop pr, multi-agent repo rules
+- 'babysit pr' also names, in rank order: `method:stay-with-a-change-until-checks-reviews-and-production-are-clean`
 
 ## When to use
 
@@ -41,5 +42,4 @@ tangency-labs/solidcraft@3ccfe251c9 solidcore/AGENTS.md; tangency-labs/solidcraf
 
 ## Links
 
-- alternative to [Write a self-contained agent work order that re-measures first](self-contained-agent-work-order-with-step-zero-remeasure.md) (`method:self-contained-agent-work-order-with-step-zero-remeasure`): repository-wide standing rules for many concurrent agents rather than a single work order
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:coordinate-many-agents-on-one-kernel-through-claimed-reported-failures provenance names 'tangency labs solidcraft'

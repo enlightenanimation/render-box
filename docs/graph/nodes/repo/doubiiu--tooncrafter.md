@@ -12,4 +12,4 @@ Video diffusion that draws in-between frames from two cartoon keyframes, keeping
 ## Links
 
 - alternative to [video.interpolate](../op/video.interpolate.md) (`op:video.interpolate`): generative in-betweens vs flow-based frame smoothing
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

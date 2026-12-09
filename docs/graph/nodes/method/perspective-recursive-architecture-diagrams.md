@@ -4,8 +4,9 @@ Method · `method:perspective-recursive-architecture-diagrams`
 
 An agent scans a codebase into top-level perspectives, draws a Mermaid diagram for each, and recurses: an element with internal structure becomes a child folder with its own diagram, so the filesystem holds the nesting.
 
-- Source: https://github.com/oh-my-mermaid/oh-my-mermaid/blob/main/skills/omm-scan/SKILL.md
+- Source: https://github.com/oh-my-mermaid/oh-my-mermaid/blob/8ea4fba9bdb8d8e3b90ac92b2246225cfd755a2e/skills/omm-scan/SKILL.md
 - Also called: architecture diagrams, mermaid scan, omm
+- 'architecture diagrams' also names, in rank order: `repo:oh-my-mermaid/oh-my-mermaid`
 
 ## When to use
 
@@ -41,6 +42,4 @@ https://github.com/oh-my-mermaid/oh-my-mermaid/blob/main/skills/omm-scan/SKILL.m
 
 ## Links
 
-- part of [oh-my-mermaid](../repo/oh-my-mermaid--oh-my-mermaid.md) (`repo:oh-my-mermaid/oh-my-mermaid`)
-- requires [mermaid-cli](../tool/mermaid-cli.md) (`tool:mermaid-cli`)
-- uses [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`)
+- part of [oh-my-mermaid](../repo/oh-my-mermaid--oh-my-mermaid.md) (`repo:oh-my-mermaid/oh-my-mermaid`): method:perspective-recursive-architecture-diagrams trigger names 'architecture diagrams'

@@ -4,7 +4,10 @@ Method · `method:critic-agent-that-judges-against-owner-standards-but-never-aut
 
 A review agent carries the project owner's written standards, hunts for concrete failures in a change, and returns a verdict with blocking findings while refusing to grant permission for any outward or irreversible step.
 
+- Source: https://github.com/debpalash/voicestudio/blob/99d8bd7ec8aa5ffefddad6a49c0649232b18641a/.claude/agents/owner-judge.md
 - Also called: adversarial reviewer, critic agent, owner judge, review cannot approve
+- 'adversarial reviewer' also names, in rank order: `method:negotiate-an-sdk-seam-with-an-adversarial-maintainer-agent`
+- 'critic agent' also names, in rank order: `method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`
 
 ## When to use
 
@@ -40,5 +43,4 @@ debpalash/VoiceStudio .claude/agents/owner-judge.md, CLAUDE.md, skills/voicestud
 
 ## Links
 
-- alternative to [Draft with full context, then review with fresh subagents](draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`): Both use a separate reviewer; this one is a standing critic bound to written owner standards that may not authorise release.
-- part of [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`)
+- part of [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`): method:critic-agent-that-judges-against-owner-standards-but-never-authorises provenance names 'debpalash voicestudio'

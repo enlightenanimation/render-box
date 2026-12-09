@@ -9,4 +9,4 @@ Dense-prompt text-to-image benchmark scoring adherence to long, detailed prompts
 
 ## Links
 
-- verifies [PNG](../format/png.md) (`format:png`)
+- verifies [PNG](../format/png.md) (`format:png`): read in facebookresearch/metaquery at a44e6e20edf2: eval/eval_coco.py names 'png'

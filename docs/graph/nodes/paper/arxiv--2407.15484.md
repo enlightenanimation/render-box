@@ -8,4 +8,4 @@ Estimates the camera pose of a single photo against an existing 3D Gaussian spla
 
 ## Links
 
-- implements [6DGS](../repo/mbortolon97--6dgs.md) (`repo:mbortolon97/6dgs`)
+- implements [6DGS](../repo/mbortolon97--6dgs.md) (`repo:mbortolon97/6dgs`): read in mbortolon97/6dgs at 5236d687da81: README.md names '6dgs'

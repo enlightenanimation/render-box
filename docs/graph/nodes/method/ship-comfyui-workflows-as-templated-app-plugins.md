@@ -41,5 +41,5 @@ https://github.com/7err4/fumika/blob/6e2af6398d110a951ea8a10557ef08809fe77597/sr
 
 ## Links
 
-- part of [Fumika](../repo/7err4--fumika.md) (`repo:7err4/fumika`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [Fumika](../repo/7err4--fumika.md) (`repo:7err4/fumika`): method:ship-comfyui-workflows-as-templated-app-plugins provenance names '7err4 fumika'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:ship-comfyui-workflows-as-templated-app-plugins summary names 'comfyui'

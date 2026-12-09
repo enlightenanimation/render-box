@@ -4,7 +4,9 @@ Method · `method:prove-godot-mechanics-with-native-assertions-before-web-export
 
 Keep gameplay assertions in a native GDScript proof run headless, then do a staged web export and play the real build; export success alone is not verification.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/godot-studio/AGENTS.md
 - Also called: gdscript test, godot, web export
+- 'godot' also names, in rank order: `tool:godot`, `repo:godotengine/godot`
 
 ## When to use
 
@@ -40,6 +42,6 @@ github.com/autonomous-ai/openharness store/agents/godot-studio
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
-- uses [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:prove-godot-mechanics-with-native-assertions-before-web-export provenance names 'autonomous ai openharness'
+- requires [godot](../tool/godot.md) (`tool:godot`): method:prove-godot-mechanics-with-native-assertions-before-web-export inputs names 'godot'
+- uses [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`): skill:render-box-game-engines-physics summary names 'godot'

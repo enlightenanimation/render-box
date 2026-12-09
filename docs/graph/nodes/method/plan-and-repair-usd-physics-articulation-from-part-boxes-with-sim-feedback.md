@@ -4,6 +4,7 @@ Method · `method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-
 
 From part names, per-instance bounding boxes and a deterministic motion brief, plan links and joints (revolute, prismatic, fixed) with axes and anchors, author USD Physics, and repair the plan from validator, topology, anchor-geometry and simulation feedback.
 
+- Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/prompts/motion_author_system.md
 - Also called: Isaac Sim rigging, USD physics joints, articulation, mechanical joints
 
 ## When to use
@@ -41,6 +42,6 @@ spatiaos/procedura prompts/motion_plan_system.md, motion_author_system.md, motio
 ## Links
 
 - alternative to [Build articulated assets with a physics-checked review agent](build-articulated-assets-with-a-physics-checked-review-agent.md) (`method:build-articulated-assets-with-a-physics-checked-review-agent`): plans joints from part boxes with deterministic validators before simulation review
-- part of [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`)
-- requires [NVIDIA Isaac Sim](../tool/isaac-sim.md) (`tool:isaac-sim`)
-- uses [USD](../format/usd.md) (`format:usd`)
+- part of [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`): method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback provenance names 'spatiaos procedura'
+- requires [NVIDIA Isaac Sim](../tool/isaac-sim.md) (`tool:isaac-sim`): method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback method names 'usd physics'
+- uses [USD](../format/usd.md) (`format:usd`): method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-sim-feedback summary names 'usd'

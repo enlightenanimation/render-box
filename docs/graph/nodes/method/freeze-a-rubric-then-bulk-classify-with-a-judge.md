@@ -41,9 +41,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
-- uses [Vision-language model judge](../verifier/vlm-judge.md) (`verifier:vlm-judge`)
-
-## Linked from
-
-- [Score against an anchored rubric and improve to a target](score-against-an-anchored-rubric-and-improve-to-a-target.md) (`method:score-against-an-anchored-rubric-and-improve-to-a-target`) alternative to this
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:freeze-a-rubric-then-bulk-classify-with-a-judge provenance names 'can1357 oh my pi'

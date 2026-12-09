@@ -4,7 +4,7 @@ Method · `method:bootstrap-a-headless-engine-in-a-session-start-hook`
 
 In a cloud agent session, an async session-start hook installs dependencies and a pinned headless Godot, launches the editor and MCP server, and documents quick readiness probes so tools work without blocking session start.
 
-- Source: https://github.com/hi-godot/godot-ai
+- Source: https://github.com/hi-godot/godot-ai/blob/24e776c39681bd0643a8182e8281b8b1bbd0abd1/CHANGELOG.md
 - Also called: headless godot, session start hook
 
 ## When to use
@@ -41,5 +41,5 @@ https://github.com/hi-godot/godot-ai .claude/hooks/session-start.sh
 
 ## Links
 
-- part of [godot-ai](../repo/hi-godot--godot-ai.md) (`repo:hi-godot/godot-ai`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [godot-ai](../repo/hi-godot--godot-ai.md) (`repo:hi-godot/godot-ai`): method:bootstrap-a-headless-engine-in-a-session-start-hook provenance names 'hi godot godot ai'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:bootstrap-a-headless-engine-in-a-session-start-hook summary names 'godot'

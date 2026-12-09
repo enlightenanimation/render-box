@@ -11,8 +11,8 @@ MCP bridge letting assistants read, model and capture viewports in Rhino and bui
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Rhino and Grasshopper](../project/rhino-grasshopper.md) (`project:rhino-grasshopper`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Rhino and Grasshopper](../project/rhino-grasshopper.md) (`project:rhino-grasshopper`): repo:jingcheng-chen/rhinomcp summary names 'grasshopper'
 
 ## Linked from
 

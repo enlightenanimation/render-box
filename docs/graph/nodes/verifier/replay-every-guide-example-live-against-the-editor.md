@@ -9,5 +9,5 @@ Each extension keeps a live manifest listing every example from its agent guide;
 
 ## Links
 
-- part of [Godot-MCP](../repo/ivanmurzak--godot-mcp.md) (`repo:ivanmurzak/godot-mcp`)
-- verifies [Extend an engine MCP through query, mutate and schema modules, not new tools](../method/extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools.md) (`method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools`)
+- part of [Godot-MCP](../repo/ivanmurzak--godot-mcp.md) (`repo:ivanmurzak/godot-mcp`): verifier:replay-every-guide-example-live-against-the-editor locator names 'ivanmurzak godot mcp'
+- verifies [Extend an engine MCP through query, mutate and schema modules, not new tools](../method/extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools.md) (`method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools`): read in ivanmurzak/godot-mcp at 81e695940260: extensions/Godot-AI-Animation/tests/e2e/e2e-tools.json names 'rql'

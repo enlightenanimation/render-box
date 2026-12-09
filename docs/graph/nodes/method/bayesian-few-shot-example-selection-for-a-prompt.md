@@ -4,6 +4,7 @@ Method · `method:bayesian-few-shot-example-selection-for-a-prompt`
 
 Turn a prompt into a template with a few-shot placeholder and an example format, then search which dataset examples and how many to insert with Bayesian optimisation against the metric.
 
+- Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/src/opik_optimizer/algorithms/few_shot_bayesian_optimizer/prompts.py
 - Also called: example selection, few-shot optimizer
 
 ## When to use
@@ -40,4 +41,4 @@ comet-ml/opik @a9184e21 sdks/opik_optimizer/src/opik_optimizer/algorithms/few_sh
 
 ## Links
 
-- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`)
+- part of [Opik](../repo/comet-ml--opik.md) (`repo:comet-ml/opik`): method:bayesian-few-shot-example-selection-for-a-prompt provenance names 'comet ml opik'

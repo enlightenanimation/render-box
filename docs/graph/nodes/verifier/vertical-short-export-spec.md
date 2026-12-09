@@ -9,8 +9,6 @@ Check the exported short file itself: 1080x1920, 60 fps, BT.709, under 30 MB, ab
 
 ## Links
 
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
-- verifies [Cut a long video into a 60-second vertical short with a twin](../method/long-video-to-short.md) (`method:long-video-to-short`)
-- verifies [Make a 9:16 short set in the creator's 3D room](../method/room-short-9x16.md) (`method:room-short-9x16`)
-- verifies [Recut a vertical short with the avatar twin as camera](../method/short-twin-camera.md) (`method:short-twin-camera`)
-- verifies [Make a 'how I made this' techniques short](../method/techniques-short.md) (`method:techniques-short`)
+- verifies [MP4](../format/mp4.md) (`format:mp4`): read in mengto/skills at 6f5ed48224e2: agent-skills/video-editing/long-video-to-short/SKILL.md names 'mp4'
+- verifies [Cut a long video into a 60-second vertical short with a twin](../method/long-video-to-short.md) (`method:long-video-to-short`): verifier:vertical-short-export-spec locator names 'long video to short'
+- verifies [Make a 'how I made this' techniques short](../method/techniques-short.md) (`method:techniques-short`): read in mengto/skills at 6f5ed48224e2: agent-skills/video-editing/long-video-to-short/SKILL.md names 'techniques short'

@@ -11,5 +11,5 @@ QGIS plugin exporting DEM and vector layers as three.js 3D maps and glTF.
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: GPL-2.0-or-later
+- uses [three](../tool/three.md) (`tool:three`): repo:minorua/qgis2threejs summary names 'three'

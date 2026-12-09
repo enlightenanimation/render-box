@@ -4,7 +4,7 @@ Method · `method:compose-a-diffusion-pipeline-from-single-verb-stages`
 
 Build each video diffusion pipeline as an ordered list of stage objects that each own one verb (validate, encode, schedule, denoise, decode), so adding a model means assembling existing stages plus a config, not writing a new monolith.
 
-- Source: https://github.com/hao-ai-lab/FastVideo/blob/main/fastvideo/pipelines/AGENTS.md
+- Source: https://github.com/hao-ai-lab/FastVideo/blob/4c41c999980f4597d768342d5be3dd7dcd5d25b9/fastvideo/pipelines/AGENTS.md
 - Also called: modular diffusion pipeline, pipeline stages
 
 ## When to use
@@ -41,5 +41,4 @@ https://github.com/hao-ai-lab/FastVideo/blob/main/fastvideo/pipelines/AGENTS.md
 
 ## Links
 
-- alternative to [Diffusers](../tool/diffusers.md) (`tool:diffusers`): stage objects in one runtime rather than per-model pipeline classes
-- part of [FastVideo](../repo/hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`)
+- part of [FastVideo](../repo/hao-ai-lab--fastvideo.md) (`repo:hao-ai-lab/fastvideo`): method:compose-a-diffusion-pipeline-from-single-verb-stages provenance names 'hao ai lab fastvideo'

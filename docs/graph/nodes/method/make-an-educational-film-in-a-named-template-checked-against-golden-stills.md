@@ -6,6 +6,7 @@ Make a 20 to 120 second explainer as a web page with one paused, seekable timeli
 
 - Source: https://github.com/zeative/motion-educator/blob/7ff07ee71d02ebc31ffc128da5a59351c413b1fd/SKILL.md
 - Also called: explainer template, motion educator, storyboard then render
+- 'motion educator' also names, in rank order: `repo:zeative/motion-educator`
 
 ## When to use
 
@@ -41,7 +42,6 @@ zeative/motion-educator@7ff07ee71d SKILL.md; zeative/motion-educator@7ff07ee71d 
 
 ## Links
 
-- alternative to [Render a film as a deterministic page function of time](render-a-film-as-a-deterministic-page-function-of-time.md) (`method:render-a-film-as-a-deterministic-page-function-of-time`): adds a template catalogue with golden stills and a look-match gate
-- part of [motion-educator](../repo/zeative--motion-educator.md) (`repo:zeative/motion-educator`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [motion-educator](../repo/zeative--motion-educator.md) (`repo:zeative/motion-educator`): method:make-an-educational-film-in-a-named-template-checked-against-golden-stills provenance names 'zeative motion educator'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:make-an-educational-film-in-a-named-template-checked-against-golden-stills method names 'mp4'
+- uses [three](../tool/three.md) (`tool:three`): read in zeative/motion-educator at 7ff07ee71d02: examples/bunga-majemuk/coins.js names 'three'

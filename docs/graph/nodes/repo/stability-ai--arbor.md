@@ -11,8 +11,8 @@ Constrains TRELLIS generation with labelled hull, avoidance and touch meshes plu
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [TRELLIS](microsoft--trellis.md) (`repo:microsoft/trellis`): repo:stability-ai/arbor summary names 'trellis'
 
 ## Linked from
 

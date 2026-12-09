@@ -4,7 +4,9 @@ Method · `method:generate-asset-kit-sheets-from-a-catalog-never-hand-edit-gener
 
 Describe a set of related pieces (scenery, gear, effects, item icons) as a catalog with ids, options and sizes, draw pieces in family files, and let a generator write one sheet per entry.
 
+- Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/.agents/skills/diorama-kits/SKILL.md
 - Also called: asset kit, catalog-driven sprites, gear kit, generated sheets, scenery kit
+- 'asset kit' also names, in rank order: `method:build-named-voxel-scenes-and-export-glb-and-vox`
 
 ## When to use
 
@@ -40,4 +42,4 @@ leduardo99/diorama .agents/skills/diorama-kits/SKILL.md
 
 ## Links
 
-- part of [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`)
+- part of [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`): method:generate-asset-kit-sheets-from-a-catalog-never-hand-edit-generated provenance names 'leduardo99 diorama'

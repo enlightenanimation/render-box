@@ -6,6 +6,7 @@ Put the agent in a read-only mode where it may only write a plan file, have the 
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/system/plan-mode-active.md
 - Also called: plan mode
+- 'plan mode' also names, in rank order: `method:ask-async-questions-and-proceed-on-revisable-assumptions`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:plan-read-only-then-execute-the-approved-plan provenance names 'can1357 oh my pi'

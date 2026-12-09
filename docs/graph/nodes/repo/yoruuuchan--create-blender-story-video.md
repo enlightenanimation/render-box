@@ -11,8 +11,8 @@ Skill running Blender from idea to edit through MCP; renders PNG frames in recor
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:yoruuuchan/create-blender-story-video summary names 'blender'
 
 ## Linked from
 

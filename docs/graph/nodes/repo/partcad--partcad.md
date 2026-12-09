@@ -11,8 +11,8 @@ Package manager for modular hardware: Git packages declare parts and assemblies;
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [cadquery](cadquery--cadquery.md) (`repo:cadquery/cadquery`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [cadquery](cadquery--cadquery.md) (`repo:cadquery/cadquery`): read in partcad/partcad at 79ccf448fb07: AGENTS.md names 'cadquery'
 
 ## Linked from
 

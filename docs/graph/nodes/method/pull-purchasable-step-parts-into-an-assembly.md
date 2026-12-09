@@ -4,6 +4,7 @@ Method · `method:pull-purchasable-step-parts-into-an-assembly`
 
 Find catalog parts (servos, motors, boards, fasteners, bearings) as downloadable STEP models and place them in a CAD assembly instead of modeling them.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/text-to-cad/skills/step-parts/SKILL.md
 - Also called: cad library, off-the-shelf parts, step.parts
 
 ## When to use
@@ -40,5 +41,5 @@ github.com/autonomous-ai/openharness store/agents/text-to-cad/skills/step-parts
 
 ## Links
 
-- implements [STEP (ISO 10303)](../format/step.md) (`format:step`)
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
+- implements [STEP (ISO 10303)](../format/step.md) (`format:step`): method:pull-purchasable-step-parts-into-an-assembly summary names 'step'
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:pull-purchasable-step-parts-into-an-assembly provenance names 'text to cad'

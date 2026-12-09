@@ -4,7 +4,10 @@ Method · `method:path-scoped-rules-and-write-read-guard-hooks`
 
 Attach rule files to path globs so they load when an agent reads matching files, and run PreToolUse hooks that refuse whole-file reads of large docs, unsafe writes and bad commits before the tool runs.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/hooks-reference.md
 - Also called: PreToolUse hook, path scoped rules, read guard, write guard
+- 'path scoped rules' also names, in rank order: `method:path-scope-agent-rules-to-the-files-they-govern`
+- 'pretooluse hook' also names, in rank order: `method:block-risky-agent-edits-with-regex-hook-rules`
 
 ## When to use
 
@@ -40,4 +43,4 @@ donchitos/claude-code-game-studios .claude/rules/, .claude/hooks/, .claude/docs/
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:path-scoped-rules-and-write-read-guard-hooks provenance names 'donchitos claude code game studios'

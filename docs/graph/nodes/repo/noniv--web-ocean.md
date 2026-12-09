@@ -12,4 +12,4 @@ Real-time ocean in a 61 KB HTML file on raw WebGPU: six FFT cascades, whitecaps,
 ## Links
 
 - alternative to [directed-games/directed-ocean](directed-games--directed-ocean.md) (`repo:directed-games/directed-ocean`): engine-free single-file WebGPU version
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

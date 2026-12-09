@@ -7,10 +7,11 @@ Converts a top-view room image into executable Blender code for geometry, materi
 - Source: https://github.com/yxuanar/code-as-room
 - Pinned at: 33e3bfed081dfafa91b9432d1fb7eec7b23b50b3
 - Licence: Apache-2.0
+- 'code as room' also names, in rank order: `method:prompt-top-down-orthographic-room-images-for-reconstruction`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

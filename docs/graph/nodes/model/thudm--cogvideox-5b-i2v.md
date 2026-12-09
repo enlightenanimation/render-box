@@ -10,4 +10,4 @@ Open 5B image-to-video model from THUDM; base for many camera and control add-on
 
 ## Links
 
-- part of [CogVideo](../repo/thudm--cogvideo.md) (`repo:thudm/cogvideo`)
+- part of [CogVideo](../repo/thudm--cogvideo.md) (`repo:thudm/cogvideo`): read in thudm/cogvideo at 7a1af7154511: sat/configs/cogvideox1.5_5b.yaml, sat/configs/cogvideox1.5_5b_i2v.yaml, sat/configs/cogvideox_2b.yaml and 7 more

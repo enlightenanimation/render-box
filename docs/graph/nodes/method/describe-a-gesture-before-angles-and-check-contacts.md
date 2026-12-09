@@ -4,8 +4,9 @@ Method · `method:describe-a-gesture-before-angles-and-check-contacts`
 
 Specify a hand pose or grip by function (point, grab, support, release), target, palm direction and thumb role before setting angles; test closing, opening and opposition at extremes; then check contacts for float, slide and penetration.
 
-- Source: https://github.com/remi-kailli/blender-procedural-animation-skill
+- Source: https://github.com/remi-kailli/blender-procedural-animation-skill/blob/c17e674fa5e35ed547504888948fd3b22797a6e3/README.md
 - Also called: grip contacts, hand animation
+- 'hand animation' also names, in rank order: `method:animate-human-and-robot-hands`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/remi-kailli/blender-procedural-animation-skill skills/three-d
 
 ## Links
 
-- part of [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`)
+- part of [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`): method:describe-a-gesture-before-angles-and-check-contacts provenance names 'remi kailli blender procedural animation skill'

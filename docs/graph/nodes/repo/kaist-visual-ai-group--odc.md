@@ -11,4 +11,4 @@ Meshes SDF or occupancy functions more faithfully than Marching Cubes, no neural
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -11,7 +11,7 @@ Six Claude Code skills making 9:16 reel animations with no footage (map route, e
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

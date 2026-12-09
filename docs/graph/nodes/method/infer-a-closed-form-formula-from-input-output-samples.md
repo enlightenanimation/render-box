@@ -4,6 +4,7 @@ Method · `method:infer-a-closed-form-formula-from-input-output-samples`
 
 Give a model a table of input-output samples and a list of allowed operators, ask it to propose one formula that fits all points, check it on a held-out point, and output only the formula string for numeric scoring.
 
+- Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/opencompass/configs/datasets/srbench/srbench_rawprompt_gen.py
 - Also called: SRBench, formula discovery, symbolic regression with an LLM
 
 ## When to use
@@ -40,4 +41,4 @@ open-compass/opencompass configs/datasets/srbench/srbench_rawprompt_gen.py
 
 ## Links
 
-- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`)
+- part of [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`): method:infer-a-closed-form-formula-from-input-output-samples provenance names 'open compass opencompass'

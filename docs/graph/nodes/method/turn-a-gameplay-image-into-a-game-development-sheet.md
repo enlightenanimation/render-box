@@ -4,7 +4,7 @@ Method · `method:turn-a-gameplay-image-into-a-game-development-sheet`
 
 Feed one gameplay image to an image editor with a question-specific prompt (movement, puzzle systems, world discovery) to get a visual development sheet that explains the game.
 
-- Source: https://github.com/gokayfem/reference-to-game
+- Source: https://github.com/gokayfem/reference-to-game/blob/6a00e491f578bbfcbdba45f0c7bddf4693016e61/prompts/reference-to-sheet.md
 - Also called: asset sheet prompt, game design sheet, visual development sheet
 
 ## When to use
@@ -41,4 +41,4 @@ gokayfem/reference-to-game prompts/reference-to-sheet.md
 
 ## Links
 
-- part of [reference-to-game](../repo/gokayfem--reference-to-game.md) (`repo:gokayfem/reference-to-game`)
+- part of [reference-to-game](../repo/gokayfem--reference-to-game.md) (`repo:gokayfem/reference-to-game`): method:turn-a-gameplay-image-into-a-game-development-sheet provenance names 'gokayfem reference to game'

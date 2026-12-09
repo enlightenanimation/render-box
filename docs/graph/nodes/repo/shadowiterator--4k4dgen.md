@@ -11,5 +11,4 @@ Animates a single 360 panorama into a 4D Gaussian scene at 4K.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

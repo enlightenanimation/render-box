@@ -6,12 +6,13 @@ Designs a pleated sheet and crease pattern that folds toward a given surface, he
 
 - Source: https://github.com/zhubryan/foldforge
 - Pinned at: 31c6d4e1dffa4aee5d466a26511f36dab0025eb2
-- Licence: unknown
+- Licence: MIT
 - Also called: crease pattern
+- 'crease pattern' also names, in rank order: `method:check-flat-foldability-with-kawasaki-and-maekawa`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

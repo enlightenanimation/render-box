@@ -6,6 +6,7 @@ Shrink a GLB with gltf-transform (Meshopt geometry, KTX2 or WebP textures, cappe
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/load-and-optimize-gltf/SKILL.md
 - Also called: draco loader, gltf optimize, ktx2, meshopt
+- 'ktx2' also names, in rank order: `format:ktx2`
 
 ## When to use
 
@@ -41,11 +42,11 @@ https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [KTX2 (Basis Universal textures)](../format/ktx2.md) (`format:ktx2`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:optimize-gltf-then-load-with-every-decoder-and-measure provenance names 'nirholas three ws'
+- requires [three](../tool/three.md) (`tool:three`): method:optimize-gltf-then-load-with-every-decoder-and-measure method names 'three'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:optimize-gltf-then-load-with-every-decoder-and-measure summary names 'glb'
+- uses [KTX2 (Basis Universal textures)](../format/ktx2.md) (`format:ktx2`): method:optimize-gltf-then-load-with-every-decoder-and-measure summary names 'ktx2'
+- uses [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`): method:optimize-gltf-then-load-with-every-decoder-and-measure summary names 'gltf transform'
 
 ## Linked from
 

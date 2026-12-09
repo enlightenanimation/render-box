@@ -4,7 +4,7 @@ Method · `method:design-a-cinematic-title-from-a-numbered-lettering-catalog`
 
 Design a film title wordmark and title frame by picking from numbered Chinese and English lettering styles, opening the actual sample images, preserving any supplied text, lettering draft or scene, and generating only the missing parts.
 
-- Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/cinematic-title-lettering/SKILL.md
+- Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/cinematic-title-lettering/assets/style-catalog/handwriting/scene-prompts.json
 - Also called: hand lettered wordmark, movie title lettering, title card design
 
 ## When to use
@@ -41,4 +41,4 @@ WoYun520/gif-factory@e89003a4a6 skills/cinematic-title-lettering/SKILL.md; WoYun
 
 ## Links
 
-- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`)
+- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`): method:design-a-cinematic-title-from-a-numbered-lettering-catalog provenance names 'woyun520 gif factory'

@@ -6,6 +6,7 @@ Every trap, convention and correction written in an agent skill has a test again
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/skills/solidcraft-checking/SKILL.md
 - Also called: skill drift, skill fact tests, trap tests
+- 'skill drift' also names, in rank order: `method:ship-the-agent-skill-from-the-binary-matched-to-its-version`
 
 ## When to use
 
@@ -41,5 +42,4 @@ tangency-labs/solidcraft@3ccfe251c9 skills/solidcraft-checking/SKILL.md; tangenc
 
 ## Links
 
-- alternative to [Measure skill text against need and no-need scenarios](measure-skill-text-against-need-and-no-need-scenarios.md) (`method:measure-skill-text-against-need-and-no-need-scenarios`): tests the factual claims of the skill text against the application rather than whether agents use the skill
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:keep-a-skills-stated-facts-true-with-tests-run-after-each-upgrade provenance names 'tangency labs solidcraft'

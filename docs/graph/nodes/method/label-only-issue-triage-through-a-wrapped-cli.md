@@ -4,8 +4,9 @@ Method · `method:label-only-issue-triage-through-a-wrapped-cli`
 
 An agent triages issues by reading them and existing labels, and may only add or remove labels through a wrapper exposing a few subcommands.
 
-- Source: https://github.com/anthropics/claude-code
+- Source: https://github.com/anthropics/claude-code/blob/c068eb9daee2cfc131507abe755b05bfddd334d1/CHANGELOG.md
 - Also called: issue triage, restricted tools
+- 'issue triage' also names, in rank order: `method:triage-and-fix-only-bounded-reproducible-bugs`
 
 ## When to use
 
@@ -41,4 +42,4 @@ anthropics/claude-code .claude/commands/triage-issue.md
 
 ## Links
 
-- part of [Claude Code](../repo/anthropics--claude-code.md) (`repo:anthropics/claude-code`)
+- part of [Claude Code](../repo/anthropics--claude-code.md) (`repo:anthropics/claude-code`): method:label-only-issue-triage-through-a-wrapped-cli provenance names 'anthropics claude code'

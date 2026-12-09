@@ -41,5 +41,5 @@ https://github.com/HoldMyBeer-gg/blenderwright/blob/04b10e5bd66809d1bf46148eeef3
 
 ## Links
 
-- part of [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`): method:screenshot-and-critique-after-each-structural-blender-change provenance names 'holdmybeer gg blenderwright'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:screenshot-and-critique-after-each-structural-blender-change summary names 'blender'

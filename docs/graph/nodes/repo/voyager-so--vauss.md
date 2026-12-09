@@ -11,8 +11,8 @@ One command: frame selection, camera solve, splat training, evaluation, export t
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:voyager-so/vauss summary names 'blender'
 
 ## Linked from
 

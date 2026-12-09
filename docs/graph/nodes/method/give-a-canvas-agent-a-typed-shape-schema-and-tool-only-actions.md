@@ -4,8 +4,9 @@ Method · `method:give-a-canvas-agent-a-typed-shape-schema-and-tool-only-actions
 
 System prompt for a whiteboard agent: describe shape types and their fields (position, size, colour, text, arrow endpoints and bindings, invisible intent note), list actions only as tools, and gate sections by capability flags.
 
-- Source: repo:tldraw/tldraw
+- Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/pnpm-lock.yaml
 - Also called: canvas agent prompt, tldraw agent, whiteboard agent
+- 'whiteboard agent' also names, in rank order: `method:interleave-whiteboard-drawing-blocks-with-spoken-explanation`
 
 ## When to use
 
@@ -41,5 +42,5 @@ repo:tldraw/tldraw templates/agent/worker/prompt/
 
 ## Links
 
-- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`): method:give-a-canvas-agent-a-typed-shape-schema-and-tool-only-actions provenance names 'tldraw tldraw'
+- uses [JSON](../format/json.md) (`format:json`): method:give-a-canvas-agent-a-typed-shape-schema-and-tool-only-actions failure_clue names 'json'

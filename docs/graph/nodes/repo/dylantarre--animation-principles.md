@@ -8,10 +8,12 @@ Disney's twelve animation principles turned into 144 agent skills, sorted by use
 - Pinned at: 83597134ba8ff59838270f94d7ac7282ffa3b54d
 - Licence: MIT
 - Also called: 12 principles, animation skills, disney principles
+- '12 principles' also names, in rank order: `method:apply-disney-principles-to-procedural-motion-from-event-poses`
+- 'disney principles' also names, in rank order: `method:vectorize-a-logo-for-motion-before-animating`, `method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

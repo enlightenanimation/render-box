@@ -41,5 +41,5 @@ google/skills skills/cloud/agent-platform-eval-flywheel/SKILL.md
 
 ## Links
 
-- part of [Google agent skills](../repo/google--skills.md) (`repo:google/skills`)
-- uses [Build an autorater from trajectory-grounded criteria](build-an-autorater-from-trajectory-grounded-criteria.md) (`method:build-an-autorater-from-trajectory-grounded-criteria`)
+- part of [Google agent skills](../repo/google--skills.md) (`repo:google/skills`): method:map-each-failing-agent-eval-metric-to-its-fix provenance names 'google skills'
+- uses [Build an autorater from trajectory-grounded criteria](build-an-autorater-from-trajectory-grounded-criteria.md) (`method:build-an-autorater-from-trajectory-grounded-criteria`): read in google/skills at a7d165b0d1c1: skills/cloud/agent-platform-eval-flywheel/SKILL.md names 'autorater'

@@ -10,4 +10,4 @@ VJ tool with broadcast-style routing; one scene runs live mixing or a timed show
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

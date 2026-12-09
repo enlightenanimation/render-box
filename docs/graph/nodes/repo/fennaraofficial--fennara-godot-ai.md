@@ -7,9 +7,8 @@ MCP server and optional dock connecting coding agents to a live Godot editor: in
 - Source: https://github.com/fennaraofficial/fennara-godot-ai
 - Pinned at: 0abbac3b3a1cb46bbce4f90e8cebc6a3e5d61ec6
 - Licence: MIT
-- Also called: godot mcp
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:fennaraofficial/fennara-godot-ai summary names 'godot'

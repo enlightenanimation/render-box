@@ -41,7 +41,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:rig-modular-characters provenance names 'mengto skills'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:rig-modular-characters method names 'blender'
+- uses [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`): read in mengto/skills at 6f5ed48224e2: agent-skills/3d/rig-modular-characters/SKILL.md names 'blender', which op:motion.retarget runs (tool:blender)
+- uses [three](../tool/three.md) (`tool:three`): method:rig-modular-characters summary names 'three'

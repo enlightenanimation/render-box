@@ -11,8 +11,8 @@ Claude skill for Blender animation.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:disturbedmediagroup/claude-animation-skill summary names 'blender'
 
 ## Linked from
 

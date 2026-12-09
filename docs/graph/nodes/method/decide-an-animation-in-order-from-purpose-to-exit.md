@@ -4,6 +4,7 @@ Method · `method:decide-an-animation-in-order-from-purpose-to-exit`
 
 Build UI motion by deciding in a fixed order: should it animate, what purpose, which tool, which properties, which curve and duration, how it is interrupted, how it exits.
 
+- Source: https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animate-expo/SKILL.md
 - Also called: animation decision order, motion design checklist
 
 ## When to use
@@ -40,7 +41,7 @@ emilkowalski/skills skills/animate/SKILL.md; animate-expo/SKILL.md
 
 ## Links
 
-- part of [Emil Kowalski skills](../repo/emilkowalski--skills.md) (`repo:emilkowalski/skills`)
+- part of [Emil Kowalski skills](../repo/emilkowalski--skills.md) (`repo:emilkowalski/skills`): method:decide-an-animation-in-order-from-purpose-to-exit provenance names 'emilkowalski skills'
 
 ## Linked from
 

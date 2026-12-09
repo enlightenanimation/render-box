@@ -4,7 +4,7 @@ Method · `method:synthesize-stereo-from-depth-with-validity-masked-forward-warp
 
 Make left and right eyes from one image and its depth by combining a smooth inverse warp with a depth-ordered forward warp, using the forward result only where its validity mask owns the pixel, then repair disocclusions.
 
-- Source: repo:visiondepth/visiondepth3d VisionDepth3D_Method.md
+- Source: https://github.com/visiondepth/visiondepth3d/blob/2d177b56b1637676973d4f7e463547a5088bed18/VisionDepth3D_Method.md
 - Also called: 2d to 3d stereo, depth image based rendering
 
 ## When to use
@@ -41,4 +41,4 @@ repo:visiondepth/visiondepth3d VisionDepth3D_Method.md
 
 ## Links
 
-- part of [VisionDepth3D](../repo/visiondepth--visiondepth3d.md) (`repo:visiondepth/visiondepth3d`)
+- part of [VisionDepth3D](../repo/visiondepth--visiondepth3d.md) (`repo:visiondepth/visiondepth3d`): method:synthesize-stereo-from-depth-with-validity-masked-forward-warp provenance names 'visiondepth visiondepth3d'

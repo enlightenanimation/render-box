@@ -4,7 +4,9 @@ Method · `method:stage-a-shot-from-what-the-viewer-must-see-first`
 
 Plan blocking, shot size, camera height, axis side, focus and light from the information the audience needs at this beat, marking unknown locations or props as proposals.
 
+- Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/assistant_skills/shot-staging/SKILL.md
 - Also called: 180 degree rule, blocking, mise en scene, shot planning, shot staging
+- 'blocking' also names, in rank order: `method:block-body-animation-from-beats-with-support-and-reading-criteria`
 
 ## When to use
 
@@ -40,4 +42,4 @@ forget-c/jellyfish backend/app/assistant_skills/{shot-staging,script-planning}/S
 
 ## Links
 
-- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`)
+- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`): method:stage-a-shot-from-what-the-viewer-must-see-first provenance names 'forget c jellyfish'

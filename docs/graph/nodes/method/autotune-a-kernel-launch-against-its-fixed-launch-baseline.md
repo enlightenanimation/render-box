@@ -4,7 +4,7 @@ Method · `method:autotune-a-kernel-launch-against-its-fixed-launch-baseline`
 
 Keep the hand-fixed launch as a baseline and add an autotuned launch that searches occupancy or full tile configurations, accepting it only when it is correct and faster.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/tilegym-cutile-autotuning/assets/examples/
+- Source: https://github.com/NVIDIA/skills/blob/506c82413bc353c275d04dd4688d7f9ea2c242a4/skills/tilegym-cutile-autotuning/SKILL.md
 - Also called: kernel autotuning, occupancy search, tile config search
 
 ## When to use
@@ -41,5 +41,4 @@ NVIDIA/skills skills/tilegym-cutile-autotuning/assets/examples @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- uses [Numerical correctness plus speedup gate](../verifier/kernelbench-correctness.md) (`verifier:kernelbench-correctness`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:autotune-a-kernel-launch-against-its-fixed-launch-baseline provenance names 'nvidia skills'

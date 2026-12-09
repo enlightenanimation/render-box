@@ -4,6 +4,7 @@ Method · `method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversi
 
 Run the original GLSL multipass demo in float32 numpy to steady state and look at it, convert every per-frame and per-pixel constant into rates and engine units instead of reinterpreting it, and accept the port when field statistics match.
 
+- Source: https://github.com/amyangxyz/reze-design/blob/7a642f08a8beaba11cedb34212ef9b9386a7df9b/.claude/skills/shadertoy-port/harness.py
 - Also called: GLSL to WGSL, faithful shader port, shadertoy port
 
 ## When to use
@@ -40,6 +41,5 @@ amyangxyz/reze-design .claude/skills/shadertoy-port/SKILL.md and harness.py
 
 ## Links
 
-- alternative to [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`): ports an existing demo faithfully rather than authoring a new shader
-- part of [Reze Design](../repo/amyangxyz--reze-design.md) (`repo:amyangxyz/reze-design`)
-- uses [numpy](../tool/numpy.md) (`tool:numpy`)
+- part of [Reze Design](../repo/amyangxyz--reze-design.md) (`repo:amyangxyz/reze-design`): method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversion provenance names 'amyangxyz reze design'
+- uses [numpy](../tool/numpy.md) (`tool:numpy`): method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversion summary names 'numpy'

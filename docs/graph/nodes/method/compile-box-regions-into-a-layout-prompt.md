@@ -4,7 +4,7 @@ Method · `method:compile-box-regions-into-a-layout-prompt`
 
 For images with text or fixed placements, write absolute-pixel boxes per element and compile them into the model's layout convention at the generation size.
 
-- Source: https://github.com/invoke-ai/invokeai
+- Source: https://github.com/invoke-ai/invokeai/blob/254193564d7f51809c57b3a46e512a1a39f08d07/invokeai/app/invocations/moss_image/moss_image_layout_prompt.py
 - Also called: FLUX.3 layout, MOSS-Image layout, bbox prompt, layout prompt
 
 ## When to use
@@ -41,4 +41,4 @@ invoke-ai/invokeai invocations flux3_layout_prompt.py, moss_image_layout_prompt.
 
 ## Links
 
-- part of [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`)
+- part of [invokeai](../repo/invoke-ai--invokeai.md) (`repo:invoke-ai/invokeai`): method:compile-box-regions-into-a-layout-prompt provenance names 'invoke ai invokeai'

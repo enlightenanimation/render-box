@@ -4,6 +4,7 @@ Method · `method:plan-a-short-form-edit-as-one-canonical-plan-checked-against-e
 
 Keep one editable plan file in edited-timeline seconds (scenes, layouts, captions, inserts) derived from the cut list and word timings, and validate it in code before rendering.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/short-form-edit/references/plan-schema.md
 - Also called: plan.json, reel edit plan, short-form edit
 
 ## When to use
@@ -40,6 +41,5 @@ nateherkai/hyperframes-student-kit .agents/skills/short-form-edit/SKILL.md, refe
 
 ## Links
 
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- uses [Rough-cut a talking head with rules, then agent sentence edits](rough-cut-talking-head-with-rules-then-agent-sentence-edits.md) (`method:rough-cut-talking-head-with-rules-then-agent-sentence-edits`)
-- uses [Short-form reason-to-stay and encoded-final gates](../verifier/short-form-reason-to-stay-and-encoded-final-gates.md) (`verifier:short-form-reason-to-stay-and-encoded-final-gates`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:plan-a-short-form-edit-as-one-canonical-plan-checked-against-edl-and-transcript provenance names 'nateherkai hyperframes student kit'
+- uses [Short-form reason-to-stay and encoded-final gates](../verifier/short-form-reason-to-stay-and-encoded-final-gates.md) (`verifier:short-form-reason-to-stay-and-encoded-final-gates`): method:plan-a-short-form-edit-as-one-canonical-plan-checked-against-edl-and-transcript decision names 'first three seconds'

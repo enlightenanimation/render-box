@@ -8,12 +8,13 @@ Claude Code plugin of Blender skills over Blender MCP: domain skills (model, lig
 - Pinned at: a2634b588e80265e796aa53f8ab178d75105c2af
 - Licence: MIT
 - Also called: Blender MCP skills, blender skill, reference to 3D Blender
+- 'blender mcp skills' also names, in rank order: `method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): read in roble3/cc-blender-skill at a2634b588e80: README.md names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:roble3/cc-blender-skill summary names 'blender'
 
 ## Linked from
 

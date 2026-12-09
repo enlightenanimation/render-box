@@ -8,10 +8,11 @@ NVIDIA code for physics-aware image editing that reasons through a short imagine
 - Pinned at: 37b0da51d8a42928b23e84cc998bba200c246e57
 - Licence: Apache-2.0
 - Also called: ChronoEdit, chronoedit
+- 'chronoedit' also names, in rank order: `model:nvidia/chronoedit-14b-diffusers`, `model:nvidia/chronoedit-14b-diffusers-paint-brush-lora`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

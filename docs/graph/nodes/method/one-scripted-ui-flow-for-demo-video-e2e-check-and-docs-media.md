@@ -4,6 +4,7 @@ Method · `method:one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media`
 
 Write one Playwright script per UI change that records the PR demo video, runs as the end-to-end check, and captures docs screenshots and clips.
 
+- Source: https://github.com/ggml-org/llama.cpp/blob/0a59041a37667478c8dd35f5b37ed264455372ef/skills/ui-demo/SKILL.md
 - Also called: PR demo video, demo harness
 
 ## When to use
@@ -40,5 +41,5 @@ ggml-org/llama.cpp skills/ui-demo/SKILL.md; ui/lib/demo
 
 ## Links
 
-- part of [llama.cpp](../repo/ggml-org--llama.cpp.md) (`repo:ggml-org/llama.cpp`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [llama.cpp](../repo/ggml-org--llama.cpp.md) (`repo:ggml-org/llama.cpp`): method:one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media provenance names 'ggml org llama cpp'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): method:one-scripted-ui-flow-for-demo-video-e2e-check-and-docs-media summary names 'playwright'

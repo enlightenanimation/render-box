@@ -41,5 +41,5 @@ https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.
 
 ## Links
 
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:draw-diffable-svg-doc-figures-from-a-primitive-kit provenance names 'gridaco grida'
+- uses [SVG](../format/svg.md) (`format:svg`): method:draw-diffable-svg-doc-figures-from-a-primitive-kit summary names 'svg'

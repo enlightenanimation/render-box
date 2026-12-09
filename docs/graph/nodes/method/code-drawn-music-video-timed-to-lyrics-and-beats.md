@@ -4,7 +4,7 @@ Method · `method:code-drawn-music-video-timed-to-lyrics-and-beats`
 
 One web page draws every frame from t, staged on lyric timings and beats, with one canvas per shot, seeded randomness, user stops at lyrics, style, character sheet, storyboard and sketch, then headless frame capture and the original song.
 
-- Source: https://github.com/win-hao/music-mv (music-mv/SKILL.md, music-mv/examples/*/scene.html)
+- Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/music-mv/SKILL.md
 - Also called: animated music video, code drawn mv, lyric video in code
 
 ## When to use
@@ -41,7 +41,5 @@ https://github.com/win-hao/music-mv (music-mv/SKILL.md, music-mv/examples/*/scen
 
 ## Links
 
-- alternative to [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`): both render a seeded page as a pure function of time; this adds lyric-and-beat staging and ten drawn styles
-- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`): method:code-drawn-music-video-timed-to-lyrics-and-beats provenance names 'win hao music mv'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in win-hao/music-mv at cb36ccb0b01b: music-mv/examples/collage/scene.html names 'ffmpeg'

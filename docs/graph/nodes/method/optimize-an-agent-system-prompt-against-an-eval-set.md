@@ -4,6 +4,7 @@ Method · `method:optimize-an-agent-system-prompt-against-an-eval-set`
 
 Improve an agent by editing only its system prompt in a loop scored on a held-out task set, with feedback from failures folded back into the prompt.
 
+- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/tools/ratchet.md
 - Status: proposed
 - Also called: CLAUDE.md tuning, prompt learning, prompt optimization
 
@@ -41,14 +42,9 @@ post:1991567199883129309 (Arize prompt learning)
 
 ## Links
 
-- part of [Arize Prompt Learning](../project/arize-prompt-learning.md) (`project:arize-prompt-learning`)
+- part of [Arize Prompt Learning](../project/arize-prompt-learning.md) (`project:arize-prompt-learning`): method:optimize-an-agent-system-prompt-against-an-eval-set provenance names 'arize prompt learning'
 
 ## Linked from
 
-- [Generate a synthetic eval set from traces](generate-a-synthetic-eval-set-from-traces.md) (`method:generate-a-synthetic-eval-set-from-traces`) requires this
 - [Hierarchical reflective prompt optimization](hierarchical-reflective-prompt-optimization.md) (`method:hierarchical-reflective-prompt-optimization`) alternative to this
-- [Keep template variables out of reflective prompt rewrites](keep-template-variables-out-of-reflective-prompt-rewrites.md) (`method:keep-template-variables-out-of-reflective-prompt-rewrites`) requires this
-- [Measure skill text against need and no-need scenarios](measure-skill-text-against-need-and-no-need-scenarios.md) (`method:measure-skill-text-against-need-and-no-need-scenarios`) alternative to this
-- [Optimize tool descriptions against a tool-use eval](optimize-tool-descriptions-against-a-tool-use-eval.md) (`method:optimize-tool-descriptions-against-a-tool-use-eval`) requires this
-- [Behavioural agent evals with usually-passes and always-passes policies](../verifier/behavioral-agent-evals-with-usually-and-always-pass-policies.md) (`verifier:behavioral-agent-evals-with-usually-and-always-pass-policies`) verifies this
-- [Skill with/without lift measurement](../verifier/skill-with-without-lift.md) (`verifier:skill-with-without-lift`) alternative to this
+- [Optimize tool descriptions against a tool-use eval](optimize-tool-descriptions-against-a-tool-use-eval.md) (`method:optimize-tool-descriptions-against-a-tool-use-eval`) uses this

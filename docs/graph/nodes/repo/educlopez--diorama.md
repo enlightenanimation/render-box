@@ -8,10 +8,11 @@ agent skills making animated isometric scenes as one offline HTML: SVG, pixel ar
 - Pinned at: 96ae64bcc77a6b37c865dccdc21a30088a96be76
 - Licence: MIT
 - Also called: diorama
+- 'diorama' also names, in rank order: `repo:leduardo99/diorama`, `repo:sloemo01/diorama`, `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

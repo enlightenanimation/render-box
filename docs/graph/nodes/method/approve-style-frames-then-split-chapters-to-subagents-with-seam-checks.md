@@ -4,6 +4,7 @@ Method · `method:approve-style-frames-then-split-chapters-to-subagents-with-sea
 
 Production brief: get style frames, a short sample and music options approved first, then give each chapter to one subagent owning its own files, with contact sheets and seam frame checks.
 
+- Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/thinkszyg-886066.md
 - Also called: contact sheet check, style frames first, subagent per chapter
 
 ## When to use
@@ -40,8 +41,4 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (production brief 
 
 ## Links
 
-- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`)
-
-## Linked from
-
-- [Run parallel fix agents on file-disjoint batches with one coordinator verify](run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify.md) (`method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify`) alternative to this
+- part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:approve-style-frames-then-split-chapters-to-subagents-with-seam-checks provenance names 'yihui dev awesome opus5 5 videos'

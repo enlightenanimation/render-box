@@ -41,5 +41,4 @@ https://github.com/Moh4696/open-3d-skills@abb53d2322de skills/cursor-rig/SKILL.m
 
 ## Links
 
-- alternative to [Dress one fixed base body to build a consistent character sprite set](dress-a-fixed-base-body-for-a-sprite-set.md) (`method:dress-a-fixed-base-body-for-a-sprite-set`): both pin one base image and vary only the moving part
-- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`)
+- part of [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`): method:build-a-cursor-following-head-from-a-pose-grid provenance names 'moh4696 open 3d skills'

@@ -42,4 +42,4 @@ https://github.com/SihanXU/openworld/blob/0863ec8c3a718ab29ded4096a391c555f3d38a
 ## Links
 
 - alternative to [Animate a sprite character as one image-to-video clip per action from one master](animate-a-sprite-character-one-i2v-clip-per-action-from-one-master.md) (`method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master`): still image model grid instead of video clips
-- part of [OpenWorld RPG](../repo/sihanxu--openworld.md) (`repo:sihanxu/openworld`)
+- part of [OpenWorld RPG](../repo/sihanxu--openworld.md) (`repo:sihanxu/openworld`): method:prompt-an-image-model-for-a-registered-sprite-animation-sheet provenance names 'sihanxu openworld'

@@ -6,6 +6,7 @@ Keep an engine MCP's tool surface fixed at three generic tools (query, mutate, s
 
 - Source: https://github.com/IvanMurzak/Godot-MCP/blob/81e695940260052bea37363fc920237e0b3f4de1/AGENTS.md
 - Also called: godot mcp extension, mcp tool sprawl, query mutate schema, rql
+- 'rql' also names, in rank order: `method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source`
 
 ## When to use
 
@@ -41,9 +42,8 @@ https://github.com/IvanMurzak/Godot-MCP/blob/81e695940260052bea37363fc920237e0b3
 
 ## Links
 
-- alternative to [Drive a Godot project through MCP tools](drive-godot-through-mcp-with-typed-tools.md) (`method:drive-godot-through-mcp-with-typed-tools`): one generic query layer with feature modules instead of many narrow tools
-- part of [Godot-MCP](../repo/ivanmurzak--godot-mcp.md) (`repo:ivanmurzak/godot-mcp`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [Godot-MCP](../repo/ivanmurzak--godot-mcp.md) (`repo:ivanmurzak/godot-mcp`): method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools provenance names 'ivanmurzak godot mcp'
+- uses [godot](../tool/godot.md) (`tool:godot`): method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools provenance names 'godot'
 
 ## Linked from
 

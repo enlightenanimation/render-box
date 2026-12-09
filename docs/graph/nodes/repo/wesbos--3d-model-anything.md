@@ -8,11 +8,12 @@ iPhone app recording LiDAR geometry and photos, a three.js viewer, and a scan-to
 - Pinned at: 31b2dc9da3fb541e501f2f0936e55b32afb70ee8
 - Licence: unknown
 - Also called: lidar to scene, scan to three.js
+- 'scan to three js' also names, in rank order: `method:rebuild-an-editable-threejs-room-from-a-roomplan-scan`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [three](../tool/three.md) (`tool:three`): repo:wesbos/3d-model-anything summary names 'three'
 
 ## Linked from
 

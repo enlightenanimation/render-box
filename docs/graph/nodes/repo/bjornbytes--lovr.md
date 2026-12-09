@@ -11,4 +11,4 @@ LÖVR Lua framework for 3D and VR with physics, spatial audio, GPU compute shade
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

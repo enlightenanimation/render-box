@@ -4,6 +4,7 @@ Method · `method:route-media-generation-through-one-dispatcher-command`
 
 For image, video and audio surfaces the agent never writes bytes itself; it calls one shell command that the host dispatches per surface and model, the host saves the file into the project, and this contract is placed last in the prompt so it overrides softer earlier rules.
 
+- Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/apps/daemon/src/prompts/media-contract.ts
 - Also called: media contract, od media generate
 
 ## When to use
@@ -40,4 +41,4 @@ nexu-io/open-design apps/daemon/src/prompts/media-contract.ts @cfd8c4fa
 
 ## Links
 
-- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`)
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:route-media-generation-through-one-dispatcher-command provenance names 'nexu io open design'

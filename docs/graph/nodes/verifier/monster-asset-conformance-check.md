@@ -9,6 +9,5 @@ Validates a game creature against a shared contract: mandatory states, semantic 
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- verifies [Shared monster asset contract for web action games](../method/build-game-monster-system.md) (`method:build-game-monster-system`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): verifier:monster-asset-conformance-check locator names 'mengto skills'
+- verifies [Shared monster asset contract for web action games](../method/build-game-monster-system.md) (`method:build-game-monster-system`): verifier:monster-asset-conformance-check locator names 'build game monster system'

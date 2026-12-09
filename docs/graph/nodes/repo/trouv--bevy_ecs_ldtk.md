@@ -11,5 +11,5 @@ Bevy plugin loading LDtk level projects as assets, spawning levels, mapping enti
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [LDtk project](../format/ldtk.md) (`format:ldtk`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [LDtk project](../format/ldtk.md) (`format:ldtk`): repo:trouv/bevy_ecs_ldtk summary names 'ldtk'

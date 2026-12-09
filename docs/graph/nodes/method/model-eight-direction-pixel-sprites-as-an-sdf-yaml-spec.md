@@ -4,8 +4,11 @@ Method · `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`
 
 Describe a character as one YAML spec (skeleton, SDF parts, materials, palette, animations), render it as a 3D model to pixel art in 8 directions, and iterate with cheap pose previews before a full render.
 
-- Source: https://github.com/LucasJRamos/spritekiln
+- Source: https://github.com/LucasJRamos/spritekiln/blob/17ae0ea8d822b9bb543e539118516ae37d25b114/GEMINI.md
 - Also called: 8 direction sprite, procedural pixel art, sdf sprite, spritekiln, top-down sprite
+- '8 direction sprite' also names, in rank order: `method:rig-2-5d-characters-with-ik-gaits-and-grip-checks-in-eight-facings`, `method:turn-one-sdf-model-into-consistent-multi-direction-pixel-sprites`, `method:complete-a-sprite-direction-by-masked-side-panel-inpainting`
+- 'procedural pixel art' also names, in rank order: `method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`
+- 'spritekiln' also names, in rank order: `repo:lucasjramos/spritekiln`
 
 ## When to use
 
@@ -42,8 +45,8 @@ LucasJRamos/spritekiln .claude/skills/spritekiln/SKILL.md, SPEC.md, workflow.md,
 ## Links
 
 - alternative to [Draw indexed pixel sprites in silhouette, flats, details stages](draw-indexed-pixel-sprites-in-silhouette-flats-details-stages.md) (`method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages`): a 3D SDF model gives coherent rotations instead of hand-drawing each direction
-- part of [SpriteKiln](../repo/lucasjramos--spritekiln.md) (`repo:lucasjramos/spritekiln`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [SpriteKiln](../repo/lucasjramos--spritekiln.md) (`repo:lucasjramos/spritekiln`): method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec provenance names 'lucasjramos spritekiln'
+- uses [PNG](../format/png.md) (`format:png`): method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec expected_artifact names 'png'
 
 ## Linked from
 

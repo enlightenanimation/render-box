@@ -4,7 +4,10 @@ Method · `method:review-a-code-rendered-video-without-watching-it`
 
 Check a programmatic video through files an agent can read: scene and audio timeline, a frame sweep for errors, labelled contact strips, full-size key frames and loudness numbers, then a live preview at the changed second for the person.
 
+- Source: https://github.com/dmtrkovalenko/fframes/blob/7be934292534c0e4c0e9deb44a2467dc935643d2/skills/fframes-video/SKILL.md
 - Also called: contact strip, fframes, frame inspection, video QA loop
+- 'contact strip' also names, in rank order: `method:game-dev-combat-skill-polish`
+- 'fframes' also names, in rank order: `repo:dmtrkovalenko/fframes`
 
 ## When to use
 
@@ -40,6 +43,6 @@ fframes skills/fframes-video/SKILL.md
 
 ## Links
 
-- part of [fframes](../repo/dmtrkovalenko--fframes.md) (`repo:dmtrkovalenko/fframes`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Skia](../tool/skia.md) (`tool:skia`)
+- part of [fframes](../repo/dmtrkovalenko--fframes.md) (`repo:dmtrkovalenko/fframes`): method:review-a-code-rendered-video-without-watching-it provenance names 'fframes'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in dmtrkovalenko/fframes at 7be934292534: skills/fframes-video/SKILL.md names 'ffmpeg'
+- uses [Skia](../tool/skia.md) (`tool:skia`): read in dmtrkovalenko/fframes at 7be934292534: skills/fframes-video/SKILL.md names 'skia'

@@ -41,8 +41,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
-
-## Linked from
-
-- [Digest a long history serially with carry-forward blocks](digest-a-long-history-serially-with-carry-forward-blocks.md) (`method:digest-a-long-history-serially-with-carry-forward-blocks`) alternative to this
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:write-a-structured-handoff-before-resetting-agent-context provenance names 'can1357 oh my pi'

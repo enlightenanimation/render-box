@@ -4,8 +4,10 @@ Method · `method:critique-a-ui-with-isolated-design-review-and-detector-passes`
 
 Run a design assessment (heuristics, cognitive load, personas) and a deterministic detector/browser assessment as two isolated sub-agents, keep detector output away until the design review finishes, then synthesize prioritized P0-P3 findings.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/critique.md
 - Also called: design critique, heuristic review, ui review
+- 'design critique' also names, in rank order: `method:score-a-design-on-five-dimensions-with-evidence-bands`
+- 'ui review' also names, in rank order: `method:review-ui-code-against-fetched-interface-guidelines`
 
 ## When to use
 
@@ -42,4 +44,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/critique.md, critique-rub
 ## Links
 
 - alternative to [Weighted design jury panel with adapter conformance](../verifier/weighted-design-jury-panel.md) (`verifier:weighted-design-jury-panel`): two isolated assessments, one deterministic, instead of a weighted jury
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:critique-a-ui-with-isolated-design-review-and-detector-passes provenance names 'pbakaus impeccable'

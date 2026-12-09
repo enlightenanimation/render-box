@@ -4,7 +4,7 @@ Method · `method:render-tool-calls-in-each-model-familys-native-dialect`
 
 Translate one internal tool-call representation into each model family's trained format (Anthropic, Harmony, Hermes, Qwen, Kimi, GLM, Gemma, DeepSeek, MiniMax), and steer away from leaked raw markup.
 
-- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/docs/toolconv/
+- Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/docs/toolconv/hermes.md
 - Also called: harmony, hermes tool format, tool calling formats
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:render-tool-calls-in-each-model-familys-native-dialect provenance names 'can1357 oh my pi'

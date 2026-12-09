@@ -8,10 +8,11 @@ Code for Geometry Distributions: surfaces as diffusion-sampled point distributio
 - Pinned at: a939c5785fbc1c882eb3983810f7359741403d3e
 - Licence: MIT
 - Also called: geomdist
+- 'geomdist' also names, in rank order: `paper:arxiv:2411.16076`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

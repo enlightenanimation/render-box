@@ -11,4 +11,4 @@ DeepSeek MIT-licensed multimodal model family (1.3B, 7B) that both understands a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

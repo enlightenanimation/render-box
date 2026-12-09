@@ -10,4 +10,5 @@ Adobe web service for auto-rigging humanoid meshes and a library of motion clips
 
 ## Links
 
-- uses [FBX](../format/fbx.md) (`format:fbx`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [FBX](../format/fbx.md) (`format:fbx`): project:mixamo summary names 'fbx'

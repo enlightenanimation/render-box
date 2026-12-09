@@ -6,6 +6,7 @@ Hand-author one hero object as an SVG card in a fixed oblique three-quarter view
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-teal-spot/SKILL.md
 - Also called: empty state art, isometric icon svg, spot illustration
+- 'spot illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`
 
 ## When to use
 
@@ -41,6 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [librsvg](../tool/librsvg.md) (`tool:librsvg`)
-- uses [svg.render](../op/svg.render.md) (`op:svg.render`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:illustration-teal-spot provenance names 'mengto skills'

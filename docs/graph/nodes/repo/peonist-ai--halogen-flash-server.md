@@ -11,5 +11,5 @@ Serves small LiquidAI vision models on AMD NPUs; one pass answers up to 16 named
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [LiquidAI d1-2B](../model/liquidai--d1-2b.md) (`model:liquidai/d1-2b`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [LiquidAI d1-2B](../model/liquidai--d1-2b.md) (`model:liquidai/d1-2b`): model:liquidai/d1-2b summary names 'halogen'

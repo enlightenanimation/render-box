@@ -42,8 +42,8 @@ jangtrinh/design-os-3d-blender .agents/skills/blender-agent-core/SKILL.md, refer
 ## Links
 
 - alternative to [Gate every Blender asset with numbers, then pictures](gate-every-blender-asset-with-numbers-then-pictures.md) (`method:gate-every-blender-asset-with-numbers-then-pictures`): both gate Blender output numerically before images; this one adds a per-pass stdout sentinel contract and failure-escalation rules
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:run-bpy-passes-under-an-ok-fail-sentinel-with-a-numbers-first-verify-ladder provenance names 'jangtrinh design os 3d blender'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:run-bpy-passes-under-an-ok-fail-sentinel-with-a-numbers-first-verify-ladder summary names 'blender'
 
 ## Linked from
 

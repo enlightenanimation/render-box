@@ -4,8 +4,9 @@ Method · `method:test-a-feature-at-the-widest-stable-boundary`
 
 Choose test coverage by the failure a user would notice: render a frame, run the command, read the persisted source; keep unit tests for genuinely complex pure logic.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/.agents/skills/writing-tests/SKILL.md
 - Also called: integration test, test audit, test boundary, test value
+- 'test audit' also names, in rank order: `method:gate-each-new-test-on-a-credible-regression`
 
 ## When to use
 
@@ -41,5 +42,4 @@ remotion-dev/remotion .agents/skills/writing-tests/SKILL.md; isaac-sim/IsaacLab 
 
 ## Links
 
-- alternative to [Isaac Lab](../repo/isaac-sim--isaaclab.md) (`repo:isaac-sim/isaaclab`): Isaac Lab test-audit skill applies the same value bar to simulation tests and parametrize matrices
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:test-a-feature-at-the-widest-stable-boundary provenance names 'remotion dev remotion'

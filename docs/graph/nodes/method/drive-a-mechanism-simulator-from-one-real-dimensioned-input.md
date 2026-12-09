@@ -4,8 +4,9 @@ Method · `method:drive-a-mechanism-simulator-from-one-real-dimensioned-input`
 
 Build a machine explainer where one physical input (crank angle, stroke, wind) poses every part and feeds every gauge from real dimensions, rendered by a pure function of time and checked on frame sheets.
 
-- Source: repo:elvarofficial/teardown SKILL.md
+- Source: https://github.com/elvarofficial/teardown/blob/a91262ac1109051e014662d42ecb0b7bc1f113b1/SKILL.md
 - Also called: kinematic explainer, machine cutaway simulator, teardown
+- 'teardown' also names, in rank order: `repo:elvarofficial/teardown`
 
 ## When to use
 
@@ -41,10 +42,9 @@ repo:elvarofficial/teardown SKILL.md
 
 ## Links
 
-- part of [teardown](../repo/elvarofficial--teardown.md) (`repo:elvarofficial/teardown`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`)
+- part of [teardown](../repo/elvarofficial--teardown.md) (`repo:elvarofficial/teardown`): method:drive-a-mechanism-simulator-from-one-real-dimensioned-input provenance names 'elvarofficial teardown'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in elvarofficial/teardown at a91262ac1109: SKILL.md names 'playwright'
+- uses [three](../tool/three.md) (`tool:three`): read in elvarofficial/teardown at a91262ac1109: SKILL.md names 'three'
 
 ## Linked from
 

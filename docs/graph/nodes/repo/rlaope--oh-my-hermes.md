@@ -11,8 +11,7 @@ Hermes-native orchestration layer: ~150 workflow skills with evidence-gated cont
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

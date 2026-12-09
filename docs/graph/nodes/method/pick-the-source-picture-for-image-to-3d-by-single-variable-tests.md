@@ -6,6 +6,7 @@ Prompt the 2D source so image-to-3D and rigging succeed: soft shaded 3D-render l
 
 - Source: https://github.com/Bingeljell/image-to-3dlab/blob/019edc47351e8d0a5734517f1c286213456cfc9c/docs/prompt-guide.md
 - Also called: a-pose, image to 3d prompt, pixal3d prompt
+- 'a pose' also names, in rank order: `method:character-turnaround-sheet`
 
 ## When to use
 
@@ -42,4 +43,4 @@ https://github.com/Bingeljell/image-to-3dlab/blob/019edc47351e8d0a5734517f1c2862
 ## Links
 
 - alternative to [Write a 3D-ready subject prompt for image-to-3D](write-a-3d-ready-subject-prompt-for-image-to-3d.md) (`method:write-a-3d-ready-subject-prompt-for-image-to-3d`): adds single-variable tested rules for texturing and rigging
-- part of [AssetFurnace (image-to-3dlab)](../repo/bingeljell--image-to-3dlab.md) (`repo:bingeljell/image-to-3dlab`)
+- part of [AssetFurnace (image-to-3dlab)](../repo/bingeljell--image-to-3dlab.md) (`repo:bingeljell/image-to-3dlab`): method:pick-the-source-picture-for-image-to-3d-by-single-variable-tests provenance names 'bingeljell image to 3dlab'

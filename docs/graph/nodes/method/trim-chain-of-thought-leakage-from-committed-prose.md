@@ -4,7 +4,9 @@ Method · `method:trim-chain-of-thought-leakage-from-committed-prose`
 
 Audit comments, docs and notes for text written from the authoring session's vantage (decision numbers, "no longer", review history, hedged plans) and rewrite it as a present-tense contract.
 
+- Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/dsh-trim-cot-leakage/SKILL.md
 - Also called: agent-written comments, cot leakage, prose cleanup
+- 'agent written comments' also names, in rank order: `method:write-code-comments-for-two-readers-by-item-visibility`
 
 ## When to use
 
@@ -40,4 +42,4 @@ https://github.com/deepseek-ai/deepseek-harness .agents/skills/dsh-trim-cot-leak
 
 ## Links
 
-- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`)
+- part of [DeepSeek Harness](../repo/deepseek-ai--deepseek-harness.md) (`repo:deepseek-ai/deepseek-harness`): method:trim-chain-of-thought-leakage-from-committed-prose provenance names 'deepseek ai deepseek harness'

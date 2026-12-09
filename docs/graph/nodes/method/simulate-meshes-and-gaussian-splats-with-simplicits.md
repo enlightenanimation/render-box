@@ -4,8 +4,9 @@ Method · `method:simulate-meshes-and-gaussian-splats-with-simplicits`
 
 Simulate elastic objects of any representation (mesh, splats, 3DGRUT) by sampling points, training a small skinning field, and stepping a reduced simulator, optionally coupled to Newton rigid bodies or MPM.
 
-- Source: https://github.com/NVIDIAGameWorks/kaolin
+- Source: https://github.com/NVIDIAGameWorks/kaolin/blob/f91764519949386a63f808a523441f1ff38f11d7/README.md
 - Also called: mesh-free simulation, simplicits, soft body, splat physics
+- 'soft body' also names, in rank order: `method:model-soft-bodies-cloth-and-cables-with-mujoco-flex`
 
 ## When to use
 
@@ -41,6 +42,5 @@ NVIDIAGameWorks/kaolin examples/tutorial/physics/*.ipynb
 
 ## Links
 
-- part of [Kaolin](../repo/nvidiagameworks--kaolin.md) (`repo:nvidiagameworks/kaolin`)
-- requires [Newton physics engine](../tool/newton.md) (`tool:newton`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- part of [Kaolin](../repo/nvidiagameworks--kaolin.md) (`repo:nvidiagameworks/kaolin`): method:simulate-meshes-and-gaussian-splats-with-simplicits provenance names 'nvidiagameworks kaolin'
+- uses [Newton](../tool/newton-physics.md) (`tool:newton-physics`): method:simulate-meshes-and-gaussian-splats-with-simplicits summary names 'newton'

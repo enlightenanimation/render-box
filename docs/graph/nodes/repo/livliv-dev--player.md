@@ -8,12 +8,14 @@ Dependency-free WebGL2 player (~30 KB gzipped) for 2.5D, VRM and PNGTuber charac
 - Pinned at: 58a5a4fc6463347009382daf9aa320645f61aba2
 - Licence: Apache-2.0
 - Also called: livliv, pngtuber, vrm lip sync
+- 'livliv' also names, in rank order: `format:livliv-model`
+- 'pngtuber' also names, in rank order: `repo:mudkipworld/pngtuber-remix`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [VRM](../format/vrm.md) (`format:vrm`)
-- uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [VRM](../format/vrm.md) (`format:vrm`): repo:livliv-dev/player summary names 'vrm'
+- uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): repo:livliv-dev/player summary names 'mediapipe'
 
 ## Linked from
 

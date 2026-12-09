@@ -6,6 +6,7 @@ Stage assembly by supporting pieces from the gameplay camera, pick the reveal me
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/animate-3d-construction/SKILL.md
 - Also called: build animation, construction timelapse, placeable structure
+- 'build animation' also names, in rank order: `method:generate-architecture-from-a-parametric-part-vocabulary`
 
 ## When to use
 
@@ -41,5 +42,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:animate-3d-construction provenance names 'mengto skills'

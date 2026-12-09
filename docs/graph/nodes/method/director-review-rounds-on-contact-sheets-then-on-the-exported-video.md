@@ -6,6 +6,8 @@ A fresh report-only reviewer ranks findings from contact sheets of every beat ag
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/core/review.md
 - Also called: contact sheet review, director pass, independent reviewer, review rounds
+- 'contact sheet review' also names, in rank order: `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `verifier:frame-sheet-review-per-timeline-beat`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`, `verifier:blender-animation-contact-sheet-acceptance-gate`
+- 'independent reviewer' also names, in rank order: `method:draft-with-full-context-then-review-with-fresh-subagents`
 
 ## When to use
 
@@ -42,4 +44,4 @@ DozenTwelve/Papermorph references/core/review.md, references/core/team.md
 ## Links
 
 - alternative to [Review renders as contact sheets at timeline beats](review-renders-as-contact-sheets-at-timeline-beats.md) (`method:review-renders-as-contact-sheets-at-timeline-beats`): adds a separate fresh reviewer, a second round on the exported video and a fixed/not-fixed closing count
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:director-review-rounds-on-contact-sheets-then-on-the-exported-video provenance names 'dozentwelve papermorph'

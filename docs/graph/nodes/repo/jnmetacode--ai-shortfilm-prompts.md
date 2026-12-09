@@ -11,7 +11,7 @@ Claude Code skill with 21 genre templates turning an idea into structured prompt
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

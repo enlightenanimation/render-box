@@ -9,4 +9,4 @@ Render each agent task, normalise paths and run ids, compare with a checked-in s
 
 ## Links
 
-- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`)
+- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`): verifier:golden-snapshots-of-rendered-agent-task-prompts locator names 'nvlabs usdcraft'

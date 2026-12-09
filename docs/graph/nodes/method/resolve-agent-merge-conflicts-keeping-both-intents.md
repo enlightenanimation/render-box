@@ -4,7 +4,7 @@ Method · `method:resolve-agent-merge-conflicts-keeping-both-intents`
 
 A merge-round agent reads both sides' commits, keeps what each meant, carries changes across moves and deletions, runs focused checks, and stops to report when keeping both needs a product choice.
 
-- Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/branch-merge.md
+- Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/integrate.md
 - Also called: hotfix integration, keep both sides, merge conflict agent
 
 ## When to use
@@ -41,4 +41,4 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:resolve-agent-merge-conflicts-keeping-both-intents provenance names 'roam game org road machiners'

@@ -10,8 +10,8 @@ Python library for cloud architecture diagrams rendered through Graphviz.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [graphviz](../tool/graphviz.md) (`tool:graphviz`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [graphviz](../tool/graphviz.md) (`tool:graphviz`): repo:mingrammer/diagrams summary names 'graphviz'
 
 ## Linked from
 

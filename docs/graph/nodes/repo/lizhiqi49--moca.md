@@ -8,10 +8,11 @@ Code for Mixture-of-Components Attention compositional 3D generation.
 - Pinned at: ebcbe5c5f0fcdfac70d26d5df604eedf53895c32
 - Licence: unknown
 - Also called: moca
+- 'moca' also names, in rank order: `paper:arxiv:2512.07628`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

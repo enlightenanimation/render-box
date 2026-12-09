@@ -7,13 +7,13 @@ MIT motion-reel kit: HTML/JS scene engine captured headless to MP4, with timelin
 - Source: https://github.com/revfactory/showreel
 - Licence: MIT
 - Also called: revfactory showreel, showreel
+- 'showreel' also names, in rank order: `method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif`
 
 ## Links
 
-- part of [oh-my-hermes](rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [oh-my-hermes](rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): repo:revfactory/showreel summary names 'omh'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 
-- [Trim music so a planned drop beat lands on the measured drop](../method/trim-music-so-a-planned-drop-beat-lands-on-the-measured-drop.md) (`method:trim-music-so-a-planned-drop-beat-lands-on-the-measured-drop`) part of this
 - [Write a cut-sheet shot contract with a subject lock](../method/write-a-cut-sheet-shot-contract-with-a-subject-lock.md) (`method:write-a-cut-sheet-shot-contract-with-a-subject-lock`) part of this
-- [Motion check: change-area freeze and flash profile](../verifier/motion-check-freeze-and-flash-profile.md) (`verifier:motion-check-freeze-and-flash-profile`) part of this

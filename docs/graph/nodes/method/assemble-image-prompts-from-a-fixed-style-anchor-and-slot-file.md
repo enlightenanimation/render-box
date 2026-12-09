@@ -4,7 +4,10 @@ Method · `method:assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file
 
 Keep a style package of fixed prompt texts (a material anchor plus per-asset-type notes) and let the agent write only a small slot file (character, action, scene) that a script merges into the final prompt.
 
+- Source: https://github.com/lemomo-ai/lemo-animi/blob/13f11846500b184ff53aaaa2023b723b01ea6f3e/plugin/skills/lemo-animi/references/prompts.md
 - Also called: consistent image style, prompt templates, slot filling, style anchor
+- 'prompt templates' also names, in rank order: `method:serve-workflow-prompt-templates-over-mcp`
+- 'style anchor' also names, in rank order: `method:prepend-a-style-anchor-and-fill-per-slot-image-prompts`, `method:anchor-a-multi-part-production-to-an-agreed-style-file`
 
 ## When to use
 
@@ -40,4 +43,4 @@ lemo-animi references/prompts.md and styles/*/prompts
 
 ## Links
 
-- part of [lemo-animi](../repo/lemomo-ai--lemo-animi.md) (`repo:lemomo-ai/lemo-animi`)
+- part of [lemo-animi](../repo/lemomo-ai--lemo-animi.md) (`repo:lemomo-ai/lemo-animi`): method:assemble-image-prompts-from-a-fixed-style-anchor-and-slot-file provenance names 'lemo animi'

@@ -4,6 +4,7 @@ Method · `method:retrieve-a-bounded-set-of-component-schemas-and-patterns-per-g
 
 Index every registered component and design pattern with short bilingual terms, rank them against the current edit, and inject only a few schemas and recipes instead of the whole catalogue.
 
+- Source: https://github.com/pireel/pireel/blob/51fb48795c671411a9210b1c5b26038550270e54/packages/studio-engine/src/prompts/component-retrieval.ts
 - Also called: component retrieval, dynamic tool catalogue, pattern retrieval, schema retrieval
 
 ## When to use
@@ -40,4 +41,4 @@ pireel/pireel packages/studio-engine/src/prompts/{component-retrieval.ts,l4-cata
 
 ## Links
 
-- part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`)
+- part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`): method:retrieve-a-bounded-set-of-component-schemas-and-patterns-per-generation provenance names 'pireel pireel'

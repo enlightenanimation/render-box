@@ -4,6 +4,7 @@ Method · `method:critique-and-patch-an-openscad-model-against-reference-renders
 
 Alternate a reviewer that renders chosen views and lists every discrepancy by severity without writing code, and a patcher that fixes only the highest-severity issue, until the critic finds nothing major.
 
+- Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/src/pipeline/diagnose-prompt.md
 - Also called: CAD self-correction, SCAD refine loop, render critique patch
 
 ## When to use
@@ -40,6 +41,6 @@ spatiaos/procedura src/pipeline/diagnose-prompt.md, refine-prompt.md, refine-pat
 
 ## Links
 
-- part of [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`)
-- requires [OpenSCAD](../tool/openscad.md) (`tool:openscad`)
-- uses [OpenSCAD](../format/scad.md) (`format:scad`)
+- part of [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`): method:critique-and-patch-an-openscad-model-against-reference-renders provenance names 'spatiaos procedura'
+- requires [OpenSCAD](../tool/openscad.md) (`tool:openscad`): method:critique-and-patch-an-openscad-model-against-reference-renders inputs names 'scad'
+- uses [OpenSCAD](../format/scad.md) (`format:scad`): method:critique-and-patch-an-openscad-model-against-reference-renders inputs names 'scad'

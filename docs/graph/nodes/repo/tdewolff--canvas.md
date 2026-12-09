@@ -11,6 +11,6 @@ Go vector graphics library: paths, text shaping and layout, rendering to PNG, SV
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [PDF](../format/pdf.md) (`format:pdf`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [PDF](../format/pdf.md) (`format:pdf`): repo:tdewolff/canvas summary names 'pdf'
+- uses [SVG](../format/svg.md) (`format:svg`): repo:tdewolff/canvas summary names 'vector graphics'

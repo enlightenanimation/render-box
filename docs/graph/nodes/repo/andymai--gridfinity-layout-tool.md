@@ -8,11 +8,11 @@ Plans Gridfinity drawer layouts and exports printable bins and baseplates (param
 - Pinned at: 804cda0c5e6a218125f66e640fa76365502598d6
 - Licence: AGPL-3.0
 - Also called: Gridfinity
+- 'gridfinity' also names, in rank order: `method:plan-a-gridfinity-drawer-organizer-through-mcp-tools`
 
 ## Links
 
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

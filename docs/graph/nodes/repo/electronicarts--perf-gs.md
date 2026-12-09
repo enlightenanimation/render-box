@@ -12,4 +12,4 @@ EA's Python/Slang Gaussian splat trainer on Vulkan or D3D12 for NVIDIA, AMD and 
 ## Links
 
 - alternative to [Brush](arthurbrussee--brush.md) (`repo:arthurbrussee/brush`): both CUDA-free splat trainers
-- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`)
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause

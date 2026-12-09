@@ -4,6 +4,7 @@ Method · `method:design-a-tabletop-game-with-simulated-and-human-playtests`
 
 Author rules and components for an original board or card game, run reproducible simulations of play, record human playtests, and deliver a printable kit.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/game-master/AGENTS.md
 - Also called: board game design, card game, playtest simulation
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/autonomous-ai/openharness store/agents/game-master
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:design-a-tabletop-game-with-simulated-and-human-playtests provenance names 'autonomous ai openharness'

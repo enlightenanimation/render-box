@@ -11,5 +11,5 @@ Footage on a plain background becomes aligned transparent animation frames: extr
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`): read in hyhy111/game-assets-maker at c3d6faf7a38e: DEVELOPMENT.md names 'rembg', which op:image.remove_background runs (tool:rembg)

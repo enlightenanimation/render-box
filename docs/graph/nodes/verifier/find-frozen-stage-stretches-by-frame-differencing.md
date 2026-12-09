@@ -9,6 +9,5 @@ Seek each beat at a fixed step, difference frames with jitter off, and list stre
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): verifier:find-frozen-stage-stretches-by-frame-differencing locator names 'dozentwelve papermorph'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in dozentwelve/papermorph at f8b453fbeee7: .claude/skills/papermorph/references/core/review.md names 'playwright'

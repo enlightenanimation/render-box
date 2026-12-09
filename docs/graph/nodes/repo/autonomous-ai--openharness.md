@@ -11,7 +11,7 @@ openharness: run coding agents across machines from one window, each in a tmux p
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 
@@ -48,7 +48,6 @@ openharness: run coding agents across machines from one window, each in a tmux p
 - [Test home automations with what-if scenarios and native traces](../method/test-home-automations-with-what-if-scenarios-and-native-traces.md) (`method:test-home-automations-with-what-if-scenarios-and-native-traces`) part of this
 - [Write CircuitJS netlists checked by the simulator's own parser](../method/write-circuitjs-netlists-checked-by-the-simulators-own-parser.md) (`method:write-circuitjs-netlists-checked-by-the-simulators-own-parser`) part of this
 - [Write marimo notebooks as reactive Python files](../method/write-marimo-notebooks-as-reactive-python-files.md) (`method:write-marimo-notebooks-as-reactive-python-files`) part of this
-- [OpenMontage](calesthio--openmontage.md) (`repo:calesthio/openmontage`) cites this
 - [Check a proposed memory against quoted source statements](../verifier/check-a-proposed-memory-against-quoted-source-statements.md) (`verifier:check-a-proposed-memory-against-quoted-source-statements`) part of this
 - [marimo WASM compatibility check](../verifier/marimo-wasm-compatibility-check.md) (`verifier:marimo-wasm-compatibility-check`) part of this
 - [Skill-trigger eval with a distractor crowd and sealed holdouts](../verifier/skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts.md) (`verifier:skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts`) part of this

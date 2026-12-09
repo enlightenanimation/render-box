@@ -9,4 +9,4 @@ Hosted API producing identity-consistent images from one reference without LoRA 
 
 ## Links
 
-- alternative to [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`): one-reference character consistency
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

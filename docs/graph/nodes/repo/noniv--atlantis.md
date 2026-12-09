@@ -6,10 +6,9 @@ A fly-through WebGPU city in one 96 KB HTML file, all geometry, reflections, ref
 
 - Source: https://github.com/noniv/atlantis
 - Pinned at: db852e84a0f47e7c211d5cd906d8e7288e245aad
-- Licence: unknown
+- Licence: MIT
 - Also called: 96KB city
 
 ## Links
 
-- alternative to [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`): worked example of an all-code procedural scene
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

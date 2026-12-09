@@ -7,6 +7,7 @@ Freeze a manifest, then compare reference and port step by step from encoded inp
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/fastgen-validate/SKILL.md
 - Licence: Apache-2.0
 - Also called: distillation validation, numerical parity
+- 'numerical parity' also names, in rank order: `method:no-claim-without-measured-parity-for-a-physics-port`
 
 ## When to use
 
@@ -42,5 +43,5 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/fastgen-validate/SKILL.md
 
 ## Links
 
-- alternative to [Match reference preprocessing before comparing model quality](match-reference-preprocessing-before-comparing-model-quality.md) (`method:match-reference-preprocessing-before-comparing-model-quality`): both control inputs before judging a model
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:validate-a-distilled-generator-against-its-reference-at-widening-scope provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

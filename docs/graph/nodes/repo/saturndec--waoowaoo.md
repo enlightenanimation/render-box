@@ -11,7 +11,7 @@ list of open AI short-drama pipelines: script to character, scene, storyboard, f
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

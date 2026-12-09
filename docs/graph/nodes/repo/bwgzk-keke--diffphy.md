@@ -11,4 +11,4 @@ LLM reasons about physics of a prompt first, then guides video diffusion for pla
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -11,7 +11,7 @@ Curated list of videos made by Claude as code, with prompts.
 
 ## Links
 
-- requires [CC-BY-4.0](../licence/cc-by-4.0.md) (`licence:cc-by-4.0`)
+- requires [CC-BY-4.0](../licence/cc-by-4.0.md) (`licence:cc-by-4.0`): licence field: CC-BY-4.0
 
 ## Linked from
 

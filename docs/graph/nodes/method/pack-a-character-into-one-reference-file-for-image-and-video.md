@@ -4,7 +4,7 @@ Method · `method:pack-a-character-into-one-reference-file-for-image-and-video`
 
 Encode face, outfit and body images plus a description into one character file, then load it in image (FLUX.2 Klein reference latents) or video (MiniMax H3 reference-to-video) graphs that decode the matching prompt style.
 
-- Source: https://github.com/omnichar/comfyui-omnichar (workflows/*.json)
+- Source: https://github.com/omnichar/comfyui-omnichar/blob/b4e66ebbfd3392ac7ea39e834fdc7302054cb7b1/README.md
 - Also called: character file comfyui, consistent character reference, h3 reference to video workflow
 
 ## When to use
@@ -41,7 +41,7 @@ https://github.com/omnichar/comfyui-omnichar (workflows/*.json)
 
 ## Links
 
-- part of [ComfyUI Omnichar](../repo/omnichar--comfyui-omnichar.md) (`repo:omnichar/comfyui-omnichar`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
-- uses [FLUX.2](../model/flux-2.md) (`model:flux-2`)
-- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- part of [ComfyUI Omnichar](../repo/omnichar--comfyui-omnichar.md) (`repo:omnichar/comfyui-omnichar`): method:pack-a-character-into-one-reference-file-for-image-and-video summary names 'character file'
+- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:pack-a-character-into-one-reference-file-for-image-and-video inputs names 'comfyui'
+- uses [FLUX.2](../model/flux-2.md) (`model:flux-2`): method:pack-a-character-into-one-reference-file-for-image-and-video summary names 'flux 2'
+- uses [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): method:pack-a-character-into-one-reference-file-for-image-and-video summary names 'minimax h3'

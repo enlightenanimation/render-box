@@ -4,6 +4,7 @@ Method · `method:order-generation-backends-by-measured-quality-ceilings`
 
 Choose the default order of 3D generation lanes from a fixed prompt and photo bench run with real jobs, reading numbers from the delivered files, not from configuration.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/942-best3d-01-trellis2-default-lane.md
 - Also called: backend ranking, lane ceilings, quality bench
 
 ## When to use
@@ -40,5 +41,4 @@ nirholas/three.ws@3c76d24 prompts/incomplete/751-plan-forge-quality-bench-fleet-
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [gltf-validator](../tool/gltf-validator.md) (`tool:gltf-validator`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:order-generation-backends-by-measured-quality-ceilings provenance names 'nirholas three ws'

@@ -6,6 +6,8 @@ Film casts on a stopped, stepped clock into contact strips and close-ups, score 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/game-dev-combat-skill-polish/SKILL.md
 - Also called: contact strip, judge rounds, score out of 10, skill polish
+- 'contact strip' also names, in rank order: `method:review-a-code-rendered-video-without-watching-it`
+- 'score out of 10' also names, in rank order: `method:3d-wood-lighting-scorecard`, `method:score-against-an-anchored-rubric-and-improve-to-a-target`
 
 ## When to use
 
@@ -41,9 +43,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:game-dev-combat-skill-polish summary names 'skills'
 
 ## Linked from
 

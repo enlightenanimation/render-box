@@ -11,5 +11,5 @@ Single-HTML isometric 3D tower defense with models, textures and sounds generate
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [HTML](../format/html.md) (`format:html`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [HTML](../format/html.md) (`format:html`): repo:kevintngo/cinderwatch summary names 'html'

@@ -8,7 +8,6 @@ Pass/fail check: a generated proof is accepted only if the Lean compiler and ker
 - Licence: Apache-2.0
 - Also called: formal verification, lean 4, proof checker
 
-## Linked from
+## Links
 
-- [Generate proofs and keep only checker-accepted candidates](../method/generate-proofs-and-keep-only-checker-accepted-candidates.md) (`method:generate-proofs-and-keep-only-checker-accepted-candidates`) alternative to this
-- [Seed-Prover (ByteDance Seed)](../paper/seed-prover.md) (`paper:seed-prover`) uses this
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

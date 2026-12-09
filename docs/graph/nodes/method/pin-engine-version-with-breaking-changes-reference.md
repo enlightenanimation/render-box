@@ -4,6 +4,7 @@ Method · `method:pin-engine-version-with-breaking-changes-reference`
 
 Record the exact engine version, and keep a per-engine reference of breaking changes, deprecated APIs and current practice for versions newer than the model’s training, which agents read before writing engine code.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/setup-engine/references/11-upgrade.md
 - Also called: deprecated api list, engine reference, knowledge gap
 
 ## When to use
@@ -40,9 +41,4 @@ donchitos/claude-code-game-studios docs/engine-reference/, .claude/skills/setup-
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
-
-## Linked from
-
-- [Edit sandbox code with exact search/replace and stop after a failed match](edit-sandbox-code-with-exact-search-replace-and-stop-after-a-failed-match.md) (`method:edit-sandbox-code-with-exact-search-replace-and-stop-after-a-failed-match`) uses this
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:pin-engine-version-with-breaking-changes-reference provenance names 'donchitos claude code game studios'

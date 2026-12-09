@@ -4,6 +4,7 @@ Method · `method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase`
 
 Measure a music take's true beat period by onset autocorrelation and a fold sweep, take the downbeat phase from the kick band only, then splice chosen bars onto the edit's grid with ffmpeg.
 
+- Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/motion-showreel/scripts/music-grid.mjs
 - Also called: BPM drift, beat grid, kick phase, music splice
 
 ## When to use
@@ -41,8 +42,8 @@ nateherkai/hyperframes-student-kit .claude/skills/motion-showreel/scripts/music-
 ## Links
 
 - alternative to [Cut clips on detected beats with editor beat markers](cut-clips-on-detected-beats-with-editor-beat-markers.md) (`method:cut-clips-on-detected-beats-with-editor-beat-markers`): fits the music to a fixed cut grid instead of cutting clips on detected beats
-- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase provenance names 'nateherkai hyperframes student kit'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase summary names 'ffmpeg'
 
 ## Linked from
 

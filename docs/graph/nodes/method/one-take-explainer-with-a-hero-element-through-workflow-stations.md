@@ -4,6 +4,7 @@ Method · `method:one-take-explainer-with-a-hero-element-through-workflow-statio
 
 Lay the product workflow out as interface stations on one big canvas; one hero element (ball, cursor, file) travels through them while each station reacts, the camera follows without cutting, and a final pull-out reveals the whole course; render from code to MP4 with sound.
 
+- Source: https://github.com/barty-bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/explainer-default/SKILL.md
 - Also called: camera follow explainer, continuous shot explainer, hero element, one take product animation
 
 ## When to use
@@ -40,7 +41,5 @@ barty-bart/motion-graphics skills/explainer-engaging/SKILL.md (also explainer-de
 
 ## Links
 
-- alternative to [Write a long one-shot video as five-second beats with one camera line](write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line.md) (`method:write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line`): code-rendered UI stations rather than a video model
-- part of [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`): method:one-take-explainer-with-a-hero-element-through-workflow-stations provenance names 'barty bart motion graphics'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:one-take-explainer-with-a-hero-element-through-workflow-stations summary names 'mp4'

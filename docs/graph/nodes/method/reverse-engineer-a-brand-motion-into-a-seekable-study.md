@@ -4,7 +4,7 @@ Method · `method:reverse-engineer-a-brand-motion-into-a-seekable-study`
 
 Record a reference brand film as a config of timed stages, objects, motion rules, transfer notes and admitted unknowns, then redraw it as a canvas scene with a pure renderAt(t).
 
-- Source: https://github.com/nexu-io/opengame/tree/main/library/templates/catalog
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/templates/catalog/README.md
 - Licence: Apache-2.0
 - Also called: brand film breakdown, motion catalog, motion study, reference reveal, renderAt, seekable demo
 
@@ -42,9 +42,5 @@ nexu-io/opengame library/templates/catalog/motion-*/source/demos (286 studies, p
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-
-## Linked from
-
-- [Reverse-engineer a reference video hook and style from frames](reverse-engineer-a-reference-video-hook-and-style-from-frames.md) (`method:reverse-engineer-a-reference-video-hook-and-style-from-frames`) alternative to this
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:reverse-engineer-a-brand-motion-into-a-seekable-study provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

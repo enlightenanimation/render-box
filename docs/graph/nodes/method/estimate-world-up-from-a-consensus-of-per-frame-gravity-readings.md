@@ -4,7 +4,7 @@ Method · `method:estimate-world-up-from-a-consensus-of-per-frame-gravity-readin
 
 Align a video reconstruction to gravity by rotating each frame's camera-space up estimate into world space, keeping only low-uncertainty background-rich frames, finding the largest agreeing cluster within a few degrees, and refusing when too few agree or the spread is wide.
 
-- Source: https://github.com/toyxyz/toyxyz_rgbmocap
+- Source: https://github.com/toyxyz/toyxyz_rgbmocap/blob/90f5a4fee34d6a8a6099113f22020f4a92ddeaaf/mocap/prompthmr_gravity.py
 - Also called: geocalib consensus, gravity alignment mocap, world up vector
 
 ## When to use
@@ -41,5 +41,5 @@ toyxyz/toyxyz_rgbmocap mocap/prompthmr_gravity.py
 
 ## Links
 
-- part of [RGB MoCap](../repo/toyxyz--toyxyz_rgbmocap.md) (`repo:toyxyz/toyxyz_rgbmocap`)
-- uses [PromptHMR](../repo/yufu-wang--prompthmr.md) (`repo:yufu-wang/prompthmr`)
+- part of [RGB MoCap](../repo/toyxyz--toyxyz_rgbmocap.md) (`repo:toyxyz/toyxyz_rgbmocap`): method:estimate-world-up-from-a-consensus-of-per-frame-gravity-readings provenance names 'toyxyz toyxyz rgbmocap'
+- uses [PromptHMR](../repo/yufu-wang--prompthmr.md) (`repo:yufu-wang/prompthmr`): method:estimate-world-up-from-a-consensus-of-per-frame-gravity-readings provenance names 'prompthmr'

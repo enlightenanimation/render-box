@@ -8,11 +8,12 @@ Skill-based method for reverse-engineering a reference animation into components
 - Pinned at: a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de
 - Licence: Apache-2.0
 - Also called: rea video, rea-video, reverse animation, video reverse engineering
+- 'video reverse engineering' also names, in rank order: `method:reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty`
 
 ## Links
 
 - alternative to [HyperFrames /reverse-any-video skill](../project/hyperframes-reverse-any-video.md) (`project:hyperframes-reverse-any-video`): both reverse a reference clip into a reproducible code video
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

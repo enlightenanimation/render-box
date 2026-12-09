@@ -4,8 +4,11 @@ Method · `method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor`
 
 Classify the surface by what the visitor's success is (persuade, operate, read, experience), load product and design context, settle direction, then build against a fixed quality floor and verify by looking at renders at shipping sizes.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/SKILL.md
 - Also called: craft floor, design direction, frontend design, visitor mode
+- 'craft floor' also names, in rank order: `method:run-an-agent-render-loop-with-marked-headless-steps`
+- 'design direction' also names, in rank order: `method:resolve-the-visual-direction-from-system-brand-then-brief`
+- 'frontend design' also names, in rank order: `project:frontend-design-skill`
 
 ## When to use
 
@@ -41,7 +44,7 @@ pbakaus/impeccable .claude/skills/impeccable/SKILL.md, reference/new-work.md, ne
 
 ## Links
 
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor provenance names 'pbakaus impeccable'
 
 ## Linked from
 

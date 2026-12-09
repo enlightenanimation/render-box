@@ -4,6 +4,8 @@ Method · `method:check-surface-connectivity-with-the-vertex-positions-held-fixe
 
 Two generated surfaces can have identical vertices and counts while a changed diagonal produces a different section or normal.
 
+- Source: docs/methods-geometry-mesh.md#check-surface-connectivity-with-the-vertex-positions-held-fixed
+
 ## Decide
 
 Treat a vertex-placement check and a face-connectivity check as different evidence. Keep the input vertices byte-stable while testing a candidate connection. Choose a witness off the boundary and reopen the emitted triangle indices.

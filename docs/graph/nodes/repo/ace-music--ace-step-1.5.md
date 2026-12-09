@@ -6,13 +6,12 @@ Open music generation foundation model producing full songs from text and lyrics
 
 - Source: https://github.com/ace-music/ace-step-1.5
 - Pinned at: ca1e85fe9430179831e6bc6be790c332190a3866
-- Licence: unknown
+- Licence: MIT
 - Also called: ACE-Step, music generation
 
 ## Links
 
-- alternative to [music.render](../op/music.render.md) (`op:music.render`): generative song model versus MIDI-rendered score
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

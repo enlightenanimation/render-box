@@ -41,4 +41,4 @@ NVlabs/USDCraft tests/golden/prompts/observation_generation.md, observation_reco
 
 ## Links
 
-- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`)
+- part of [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`): method:read-an-image-into-a-part-inventory-in-a-clean-context-first provenance names 'nvlabs usdcraft'

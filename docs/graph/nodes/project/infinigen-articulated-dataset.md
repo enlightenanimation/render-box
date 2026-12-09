@@ -10,4 +10,5 @@ Hugging Face dataset of procedurally generated articulated objects and scenes fr
 
 ## Links
 
-- part of [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`)
+- part of [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`): project:infinigen-articulated-dataset summary names 'infinigen'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

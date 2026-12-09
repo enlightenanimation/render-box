@@ -4,14 +4,13 @@ Format · `format:mp4`
 
 ISO base media container for H.264 or H.265 video with audio; the usual delivery format.
 
+- Source: https://en.wikipedia.org/wiki/MP4_file_format
 - Also called: mp4
 
 ## Linked from
 
 - [Animate an art signature along its own ink paths](../method/animate-an-art-signature-along-its-own-ink-paths.md) (`method:animate-an-art-signature-along-its-own-ink-paths`) uses this
 - [Author a measured show reel from brief to probed MP4](../method/author-a-measured-show-reel-from-brief-to-probed-mp4.md) (`method:author-a-measured-show-reel-from-brief-to-probed-mp4`) verifies this
-- [Build a Magic Move architecture deck with named element morphs](../method/build-a-magic-move-architecture-deck-with-named-element-morphs.md) (`method:build-a-magic-move-architecture-deck-with-named-element-morphs`) uses this
-- [Build a scroll-scrubbed fly-through from dive and connector clips](../method/build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips.md) (`method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`) uses this
 - [Build a video reasoning task with a counterfactual reference](../method/build-a-video-reasoning-task-with-a-counterfactual-reference.md) (`method:build-a-video-reasoning-task-with-a-counterfactual-reference`) uses this
 - [Build browser motion graphics that move like video, not slides](../method/build-browser-motion-graphics-that-move-like-video-not-slides.md) (`method:build-browser-motion-graphics-that-move-like-video-not-slides`) uses this
 - [Chain generated clips into a scroll-scrubbed film](../method/chain-generated-clips-into-a-scroll-scrubbed-film.md) (`method:chain-generated-clips-into-a-scroll-scrubbed-film`) uses this
@@ -21,7 +20,6 @@ ISO base media container for H.264 or H.265 video with audio; the usual delivery
 - [Commission a code-animation video with a sample render first](../method/commission-a-code-animation-video-with-a-sample-render-first.md) (`method:commission-a-code-animation-video-with-a-sample-render-first`) uses this
 - [Compare animation styles on one fixed story](../method/compare-animation-styles-on-one-fixed-story.md) (`method:compare-animation-styles-on-one-fixed-story`) verifies this
 - [Compile a KiCad board into a release video](../method/compile-a-kicad-board-into-a-release-video.md) (`method:compile-a-kicad-board-into-a-release-video`) uses this
-- [Cut talking footage by word index in a dialogue pass](../method/cut-talking-footage-by-word-index-in-a-dialogue-pass.md) (`method:cut-talking-footage-by-word-index-in-a-dialogue-pass`) requires this
 - [Cut video DiT cost with few-step LoRAs, sparse attention and draft steps](../method/cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps.md) (`method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps`) uses this
 - [Edit media through self-verifying FFmpeg tools in a fixed chain](../method/edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain.md) (`method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`) verifies this
 - [Edit video by patching a project file with live preview](../method/edit-video-by-patching-a-project-file-with-live-preview.md) (`method:edit-video-by-patching-a-project-file-with-live-preview`) verifies this
@@ -30,7 +28,6 @@ ISO base media container for H.264 or H.265 video with audio; the usual delivery
 - [Film a pop-up paper map in one continuous camera move](../method/film-a-pop-up-paper-map-in-one-continuous-camera-move.md) (`method:film-a-pop-up-paper-map-in-one-continuous-camera-move`) uses this
 - [Generate a teaching Manim animation with collision check and frame review](../method/generate-a-teaching-manim-animation-with-collision-check-and-frame-review.md) (`method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review`) uses this
 - [Iterate an engine scene from cheap stills to a measured final render](../method/iterate-a-vork-scene-from-cheap-stills-to-measured-final-render.md) (`method:iterate-a-vork-scene-from-cheap-stills-to-measured-final-render`) uses this
-- [Lock identity and camera in keyframe video prompts](../method/lock-identity-and-camera-in-keyframe-video-prompts.md) (`method:lock-identity-and-camera-in-keyframe-video-prompts`) uses this
 - [Loop a telephoto flat-to-3D dolly zoom with hidden depth swaps](../method/loop-a-telephoto-flat-to-3d-dolly-zoom-with-hidden-depth-swaps.md) (`method:loop-a-telephoto-flat-to-3d-dolly-zoom-with-hidden-depth-swaps`) uses this
 - [Make a low-frame storybook with one action per page](../method/make-a-low-frame-storybook-with-one-action-per-page.md) (`method:make-a-low-frame-storybook-with-one-action-per-page`) uses this
 - [Make a short vertical video from an approved storyboard file](../method/make-a-short-vertical-video-from-an-approved-storyboard-file.md) (`method:make-a-short-vertical-video-from-an-approved-storyboard-file`) uses this
@@ -39,12 +36,10 @@ ISO base media container for H.264 or H.265 video with audio; the usual delivery
 - [Make an educational film in a named template, checked against golden stills](../method/make-an-educational-film-in-a-named-template-checked-against-golden-stills.md) (`method:make-an-educational-film-in-a-named-template-checked-against-golden-stills`) uses this
 - [Measured sound pass for a motion-graphics video](../method/measured-sound-pass-for-a-motion-graphics-video.md) (`method:measured-sound-pass-for-a-motion-graphics-video`) uses this
 - [Narrate a code change as a slide video with timed subtitles](../method/narrate-a-code-change-as-a-slide-video-with-timed-subtitles.md) (`method:narrate-a-code-change-as-a-slide-video-with-timed-subtitles`) uses this
-- [One-shape motion B-roll timed to spoken words](../method/one-shape-motion-broll-timed-to-spoken-words.md) (`method:one-shape-motion-broll-timed-to-spoken-words`) uses this
 - [One-take explainer with a hero element travelling through workflow stations](../method/one-take-explainer-with-a-hero-element-through-workflow-stations.md) (`method:one-take-explainer-with-a-hero-element-through-workflow-stations`) uses this
 - [Paint a film in code as depth cards compared with reference paintings](../method/paint-a-film-in-code-as-depth-cards-compared-to-reference-paintings.md) (`method:paint-a-film-in-code-as-depth-cards-compared-to-reference-paintings`) uses this
 - [Produce a narrated cut-paper diorama myth short from a locked look specification](../method/produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-spec.md) (`method:produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-spec`) uses this
 - [Prompt one shot with one idea per short video call](../method/prompt-one-shot-one-idea-per-short-video-call.md) (`method:prompt-one-shot-one-idea-per-short-video-call`) uses this
-- [Reconstruct a listed house in Blender from its photos](../method/reconstruct-a-listed-house-in-blender-from-photos.md) (`method:reconstruct-a-listed-house-in-blender-from-photos`) uses this
 - [Record a web page on a virtual clock and stack two recordings](../method/record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison.md) (`method:record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison`) uses this
 - [Record before and after clips of a UI change from two builds](../method/record-before-and-after-clips-of-a-ui-change-from-two-builds.md) (`method:record-before-and-after-clips-of-a-ui-change-from-two-builds`) uses this
 - [Record deterministic simulation video by frame index, offscreen](../method/record-deterministic-simulation-video-by-frame-index-offscreen.md) (`method:record-deterministic-simulation-video-by-frame-index-offscreen`) uses this
@@ -55,61 +50,32 @@ ISO base media container for H.264 or H.265 video with audio; the usual delivery
 - [Render a style-locked reel shot from a small JSON spec](../method/render-a-style-locked-reel-shot-from-a-small-json-spec.md) (`method:render-a-style-locked-reel-shot-from-a-small-json-spec`) uses this
 - [Render a transparent ProRes master, then derive browser alpha videos](../method/render-a-transparent-prores-master-then-derive-browser-alpha-videos.md) (`method:render-a-transparent-prores-master-then-derive-browser-alpha-videos`) uses this
 - [Render Manim CE API scenes fast with ManimGX and inspect before export](../method/render-manim-ce-api-scenes-fast-with-manimgx.md) (`method:render-manim-ce-api-scenes-fast-with-manimgx`) uses this
-- [Render the answer inside the output video](../method/render-the-answer-inside-the-output-video.md) (`method:render-the-answer-inside-the-output-video`) uses this
-- [Reverse-engineer a video per shot with evidence and stated uncertainty](../method/reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty.md) (`method:reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty`) uses this
-- [Review generated footage only from observed evidence](../method/review-generated-footage-only-from-observed-evidence.md) (`method:review-generated-footage-only-from-observed-evidence`) verifies this
-- [State an exact numeric colormap for dense video targets](../method/state-an-exact-numeric-colormap-for-dense-video-targets.md) (`method:state-an-exact-numeric-colormap-for-dense-video-targets`) uses this
 - [Storyboard, lint, render per shot, then gate delivery](../method/storyboard-lint-then-render-per-shot-with-gated-delivery.md) (`method:storyboard-lint-then-render-per-shot-with-gated-delivery`) uses this
-- [Swap a video character with H3 reference video and tracked role masks](../method/swap-a-video-character-with-h3-reference-video-and-tracked-role-masks.md) (`method:swap-a-video-character-with-h3-reference-video-and-tracked-role-masks`) uses this
-- [Translate and dub a video in subtitle, TTS and render stages](../method/translate-and-dub-a-video-in-subtitle-tts-render-stages.md) (`method:translate-and-dub-a-video-in-subtitle-tts-render-stages`) requires this
-- [Write a film as an HTML timeline of clip tracks](../method/write-a-film-as-an-html-timeline-of-clip-tracks.md) (`method:write-a-film-as-an-html-timeline-of-clip-tracks`) uses this
-- [Write a long one-shot video as five-second beats with one camera line](../method/write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line.md) (`method:write-a-long-one-shot-video-as-five-second-beats-with-one-camera-line`) uses this
-- [Write a narrated Remotion lesson as a frozen scene array](../method/write-a-narrated-remotion-lesson-as-a-frozen-scene-array.md) (`method:write-a-narrated-remotion-lesson-as-a-frozen-scene-array`) uses this
-- [Write an image-to-video prompt as frozen start, ordered actions and end state](../method/write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state.md) (`method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state`) uses this
 - [Write gaussian splats from SDFs in code and render them as pixel art](../method/write-gaussian-splats-from-sdfs-and-pixelate.md) (`method:write-gaussian-splats-from-sdfs-and-pixelate`) verifies this
+- [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`) uses this
 - [paper-reel](../repo/haiderfarooq3--paper-reel.md) (`repo:haiderfarooq3/paper-reel`) uses this
 - [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`) uses this
 - [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`) uses this
 - [Battle-of-Austerlitz-Film](../repo/winterarc21--battle-of-austerlitz-film.md) (`repo:winterarc21/battle-of-austerlitz-film`) uses this
-- [Agent edit-task graders proven against cheapest wrong results](../verifier/agent-edit-task-graders-tested-against-cheapest-wrong-results.md) (`verifier:agent-edit-task-graders-tested-against-cheapest-wrong-results`) verifies this
-- [Blender animation contact-sheet acceptance gate](../verifier/blender-animation-contact-sheet-acceptance-gate.md) (`verifier:blender-animation-contact-sheet-acceptance-gate`) verifies this
-- [Blind audiovisual review packet](../verifier/blind-audiovisual-review-packet.md) (`verifier:blind-audiovisual-review-packet`) verifies this
 - [Causal video super-resolution protocol (DeltaSR)](../verifier/causal-video-super-resolution-protocol.md) (`verifier:causal-video-super-resolution-protocol`) verifies this
 - [Code-video prompt set (18 sourced prompts)](../verifier/code-video-prompt-set.md) (`verifier:code-video-prompt-set`) verifies this
-- [Consecutive-frame difference pre-screen](../verifier/consecutive-frame-difference-prescreen.md) (`verifier:consecutive-frame-difference-prescreen`) verifies this
 - [Core-definition video task judge](../verifier/core-definition-video-task-judge.md) (`verifier:core-definition-video-task-judge`) verifies this
 - [Delivery export checks: length, sync, chroma siting and dither](../verifier/delivery-export-checks-length-sync-chroma-and-dither.md) (`verifier:delivery-export-checks-length-sync-chroma-and-dither`) verifies this
 - [Explainer film layout check](../verifier/explainer-film-layout-check.md) (`verifier:explainer-film-layout-check`) verifies this
 - [Fixed-scene synchronized before/after with blinded model reviewers](../verifier/fixed-scene-synchronized-before-after-with-blinded-model-reviewers.md) (`verifier:fixed-scene-synchronized-before-after-with-blinded-model-reviewers`) verifies this
-- [Flash and flicker review with per-source ablation renders](../verifier/flash-and-flicker-review-with-per-source-ablation-renders.md) (`verifier:flash-and-flicker-review-with-per-source-ablation-renders`) verifies this
-- [Flat motion stretch detector](../verifier/flat-motion-stretch-detector.md) (`verifier:flat-motion-stretch-detector`) verifies this
 - [Frame-sheet review per timeline beat](../verifier/frame-sheet-review-per-timeline-beat.md) (`verifier:frame-sheet-review-per-timeline-beat`) verifies this
-- [Fréchet Video Distance (FVD)](../verifier/fvd.md) (`verifier:fvd`) verifies this
 - [Generated clip QA: A/V drift, lip sync and temporal strip](../verifier/generated-clip-qa-av-drift-lipsync-and-temporal-strip.md) (`verifier:generated-clip-qa-av-drift-lipsync-and-temporal-strip`) verifies this
-- [HTML-to-video golden fixtures (PSNR and audio correlation)](../verifier/html-to-video-golden-psnr-and-audio-correlation-fixtures.md) (`verifier:html-to-video-golden-psnr-and-audio-correlation-fixtures`) verifies this
-- [Independent 3D quality review](../verifier/independent-3d-quality-review.md) (`verifier:independent-3d-quality-review`) verifies this
-- [Kinetic film motion floor gate](../verifier/kinetic-film-motion-floor.md) (`verifier:kinetic-film-motion-floor`) verifies this
-- [Log sound and caption events against the picture in real-time headless playback](../verifier/log-sound-and-caption-events-against-the-stage-in-headless-playback.md) (`verifier:log-sound-and-caption-events-against-the-stage-in-headless-playback`) verifies this
 - [Loop-seam PSNR, anchor and audio-drop QA for a match-cut promo](../verifier/match-cut-promo-loop-and-audio-drop-qa.md) (`verifier:match-cut-promo-loop-and-audio-drop-qa`) verifies this
-- [Motion check: change-area freeze and flash profile](../verifier/motion-check-freeze-and-flash-profile.md) (`verifier:motion-check-freeze-and-flash-profile`) verifies this
-- [Pairwise VLM judge for talking-head motion edits](../verifier/pairwise-vlm-judge-for-talking-head-motion-edits.md) (`verifier:pairwise-vlm-judge-for-talking-head-motion-edits`) verifies this
 - [PrevisWorld agentic V2V judge](../verifier/previsworld-agentic-v2v-judge.md) (`verifier:previsworld-agentic-v2v-judge`) verifies this
 - [PrevisWorld clay checkpoint evaluation](../verifier/previsworld-clay-checkpoint-eval.md) (`verifier:previsworld-clay-checkpoint-eval`) verifies this
 - [PrevisWorld end-to-end video ratings](../verifier/previsworld-end-to-end-ratings.md) (`verifier:previsworld-end-to-end-ratings`) verifies this
-- [PSNR](../verifier/psnr.md) (`verifier:psnr`) verifies this
 - [Per-frame safe-area check for vertical reels](../verifier/reel-safe-area-per-frame.md) (`verifier:reel-safe-area-per-frame`) verifies this
 - [Scan a finished film for unintended frame jumps](../verifier/scan-a-finished-film-for-unintended-frame-jumps.md) (`verifier:scan-a-finished-film-for-unintended-frame-jumps`) verifies this
-- [Short-form reason-to-stay and encoded-final gates](../verifier/short-form-reason-to-stay-and-encoded-final-gates.md) (`verifier:short-form-reason-to-stay-and-encoded-final-gates`) verifies this
 - [Short-video face, caption, safe-zone and signal QA](../verifier/short-video-face-caption-safe-zone-and-signal-qa.md) (`verifier:short-video-face-caption-safe-zone-and-signal-qa`) verifies this
-- [SSIM](../verifier/ssim.md) (`verifier:ssim`) verifies this
-- [SSIM regression against per-device reference videos](../verifier/ssim-regression-against-per-device-reference-videos.md) (`verifier:ssim-regression-against-per-device-reference-videos`) verifies this
 - [Stop-motion short must-pass review](../verifier/stop-motion-short-must-pass-review.md) (`verifier:stop-motion-short-must-pass-review`) verifies this
-- [Timestamped-evidence multiple-choice prompt](../verifier/timestamped-evidence-mcq-prompt.md) (`verifier:timestamped-evidence-mcq-prompt`) verifies this
 - [Two blind agent judges per generated clip](../verifier/two-blind-agent-judges-per-clip.md) (`verifier:two-blind-agent-judges-per-clip`) verifies this
 - [Verify generated cuts against the greybox scene](../verifier/verify-generated-cuts-against-the-greybox-scene.md) (`verifier:verify-generated-cuts-against-the-greybox-scene`) verifies this
 - [Vertical short export spec check](../verifier/vertical-short-export-spec.md) (`verifier:vertical-short-export-spec`) verifies this
-- [Video codec round-trip approval against source frames](../verifier/video-codec-round-trip-approval-against-source-frames.md) (`verifier:video-codec-round-trip-approval-against-source-frames`) verifies this
 - [Video frame sweep for missing glyphs and clipped text](../verifier/video-frame-sweep-for-missing-glyphs-and-clipped-text.md) (`verifier:video-frame-sweep-for-missing-glyphs-and-clipped-text`) verifies this
-- [VLM hard-defect checklist for talking-head motion edits](../verifier/vlm-hard-defect-checklist-for-talking-head-motion-edits.md) (`verifier:vlm-hard-defect-checklist-for-talking-head-motion-edits`) verifies this
 - [Words outside the phone feed's safe box](../verifier/words-outside-the-phone-feed-safe-box.md) (`verifier:words-outside-the-phone-feed-safe-box`) verifies this
 - [Per-brief written expectations for a generated film](../verifier/written-expectations-film-evals.md) (`verifier:written-expectations-film-evals`) verifies this

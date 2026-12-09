@@ -11,8 +11,7 @@ Evaluation platform for language and multimodal models: dataset configs pair a p
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [JSON](../format/json.md) (`format:json`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 
@@ -27,6 +26,5 @@ Evaluation platform for language and multimodal models: dataset configs pair a p
 - [IFEval programmatic instruction checks](../verifier/ifeval-programmatic-instruction-checks.md) (`verifier:ifeval-programmatic-instruction-checks`) part of this
 - [LLM format-compliance judge (FOFO)](../verifier/llm-format-compliance-judge.md) (`verifier:llm-format-compliance-judge`) part of this
 - [Long-context needle and tracking probes](../verifier/long-context-needle-and-tracking-probes.md) (`verifier:long-context-needle-and-tracking-probes`) part of this
-- [math-verify symbolic answer check](../verifier/math-verify-symbolic-answer-equivalence.md) (`verifier:math-verify-symbolic-answer-equivalence`) part of this
 - [Prompt perturbation robustness (PromptBench)](../verifier/prompt-perturbation-robustness.md) (`verifier:prompt-perturbation-robustness`) part of this
 - [Single-answer rubric score judge](../verifier/single-answer-rubric-score-judge.md) (`verifier:single-answer-rubric-score-judge`) part of this

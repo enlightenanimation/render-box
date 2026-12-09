@@ -9,6 +9,5 @@ Fixed scene suite rendered by the engine and by Blender Cycles (and EEVEE); NVID
 
 ## Links
 
-- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- verifies [blender.render](../op/blender.render.md) (`op:blender.render`)
+- part of [67.js](../repo/codepawl--67.js.md) (`repo:codepawl/67.js`): read in codepawl/67.js at 182149234eda: .claude/rules/look.md
+- uses [blender](../tool/blender.md) (`tool:blender`): verifier:flip-score-renders-against-blender-cycles-reference-scenes summary names 'blender'

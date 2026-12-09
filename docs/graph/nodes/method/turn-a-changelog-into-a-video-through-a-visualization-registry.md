@@ -4,7 +4,7 @@ Method · `method:turn-a-changelog-into-a-video-through-a-visualization-registry
 
 Route each release-note item to the strongest honest visual (recreated UI, behavioural UI analog, terminal, checklist last) before scripting, then build a branded square film from a fixed skeleton.
 
-- Source: https://github.com/heygen-com/hyperframes
+- Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.agents/skills/changelog-video/SKILL.md
 - Also called: changelog video, mock UI, release video, visualize dont list
 
 ## When to use
@@ -41,6 +41,6 @@ heygen-com/hyperframes .agents/skills/changelog-video/SKILL.md and references/vi
 
 ## Links
 
-- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [Write one script with display and spoken token layers](write-one-script-with-display-and-spoken-token-layers.md) (`method:write-one-script-with-display-and-spoken-token-layers`)
+- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`): method:turn-a-changelog-into-a-video-through-a-visualization-registry expected_artifact names 'hyperframes'
+- uses [Write one script with display and spoken token layers](write-one-script-with-display-and-spoken-token-layers.md) (`method:write-one-script-with-display-and-spoken-token-layers`): method:turn-a-changelog-into-a-video-through-a-visualization-registry method names 'two layer script'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:turn-a-changelog-into-a-video-through-a-visualization-registry expected_artifact names 'hyperframes'

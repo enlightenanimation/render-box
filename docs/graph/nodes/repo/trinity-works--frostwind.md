@@ -8,10 +8,11 @@ Compiles explicit models of nature, culture and art direction into deterministic
 - Pinned at: 537ed51d215096df54ab45770f4f811481a2986b
 - Licence: MIT
 - Also called: frostwind
+- 'frostwind' also names, in rank order: `method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,7 +4,9 @@ Method · `method:write-a-cut-sheet-shot-contract-with-a-subject-lock`
 
 For a short cut-driven film handed to a coding model or text-to-video generator: one contract line of countable numbers, a marker list that locks the subject, then one row per cut with one new event each.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/cut-sheet.md
 - Also called: cut sheet, shot list prompt, subject lock, text-to-video shot contract
+- 'shot list prompt' also names, in rank order: `method:write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides`
 
 ## When to use
 
@@ -40,5 +42,5 @@ rlaope/oh-my-hermes .claude/agent-skills/omh-show-reel/references/cut-sheet.md
 
 ## Links
 
-- part of [showreel (revfactory)](../repo/revfactory--showreel.md) (`repo:revfactory/showreel`)
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [showreel (revfactory)](../repo/revfactory--showreel.md) (`repo:revfactory/showreel`): read in rlaope/oh-my-hermes at e81ff2fc33af: .claude/agent-skills/omh-show-reel/references/cut-sheet.md names 'showreel'
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:write-a-cut-sheet-shot-contract-with-a-subject-lock provenance names 'rlaope oh my hermes'

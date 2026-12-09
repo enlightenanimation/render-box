@@ -4,7 +4,9 @@ Method · `method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-time
 
 Have the model write one motion graphic as scoped HTML and CSS plus statements on a paused GSAP timeline that the renderer seeks frame by frame, inside a closed runtime; bake anything else to alpha video.
 
+- Source: https://github.com/pireel/pireel/blob/51fb48795c671411a9210b1c5b26038550270e54/packages/studio-engine/src/prompts/fragment-contract.ts
 - Also called: GSAP timeline, HTML overlay, deterministic animation, motion graphic generation
+- 'gsap timeline' also names, in rank order: `tool:gsap`
 
 ## When to use
 
@@ -40,15 +42,10 @@ pireel/pireel packages/studio-engine/src/prompts/{block-system.ts,fragment-contr
 
 ## Links
 
-- part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [webm](../format/webm.md) (`format:webm`)
-- uses [GSAP](../repo/greensock--gsap.md) (`repo:greensock/gsap`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`): method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline provenance names 'pireel pireel'
+- uses [HTML](../format/html.md) (`format:html`): method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline summary names 'html'
+- uses [GSAP](../repo/greensock--gsap.md) (`repo:greensock/gsap`): method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline summary names 'gsap'
 
 ## Linked from
 
-- [Choose a scene transition by how the two scenes relate](choose-a-scene-transition-by-how-the-two-scenes-relate.md) (`method:choose-a-scene-transition-by-how-the-two-scenes-relate`) uses this
 - [Gate a beginner video build through interview, storyboard and preflight](gate-a-beginner-video-build-through-interview-storyboard-and-preflight.md) (`method:gate-a-beginner-video-build-through-interview-storyboard-and-preflight`) uses this
-- [Recreate a reference video as an editable motion project from a timed decision table](recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table.md) (`method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table`) alternative to this
-- [Write a tagged brief for a code-rendered motion video](write-a-tagged-brief-for-a-code-rendered-motion-video.md) (`method:write-a-tagged-brief-for-a-code-rendered-motion-video`) alternative to this

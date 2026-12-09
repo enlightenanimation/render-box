@@ -4,6 +4,7 @@ Method · `method:infer-grounded-sound-sources-from-an-image-as-loudness-ordered
 
 Ask a vision model for two to eight plausible sounds from visible objects, each with a short diffusion prompt, a visible grounding label and a peak level, ordered loudest first, as strict JSON for a sound generator and spatialiser.
 
+- Source: https://github.com/humathe/sonoworld/blob/83e8ae8b738fb0a2d56d8cf15fe814c632adedcf/configs/prompts/default_uncond.txt
 - Also called: foley prompt, image to sound, soundscape from picture
 
 ## When to use
@@ -40,5 +41,5 @@ humathe/sonoworld configs/prompts/default_uncond.txt
 
 ## Links
 
-- part of [sonoworld](../repo/humathe--sonoworld.md) (`repo:humathe/sonoworld`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [sonoworld](../repo/humathe--sonoworld.md) (`repo:humathe/sonoworld`): method:infer-grounded-sound-sources-from-an-image-as-loudness-ordered-json provenance names 'humathe sonoworld'
+- uses [JSON](../format/json.md) (`format:json`): method:infer-grounded-sound-sources-from-an-image-as-loudness-ordered-json summary names 'json'

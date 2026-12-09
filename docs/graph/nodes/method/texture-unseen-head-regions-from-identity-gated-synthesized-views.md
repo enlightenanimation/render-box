@@ -4,6 +4,7 @@ Method · `method:texture-unseen-head-regions-from-identity-gated-synthesized-vi
 
 A selfie covers little of the head; synthesize extra views, keep only those that pass an identity check, and project them for texture only, rather than inpainting the UV atlas.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/736-plan-avatar-unseen-head-texture-synthesis.md
 - Also called: head texture completion, selfie to full head texture, synthetic view projection
 
 ## When to use
@@ -40,4 +41,4 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/736-plan-avatar-unseen-head-tex
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:texture-unseen-head-regions-from-identity-gated-synthesized-views provenance names 'nirholas three ws'

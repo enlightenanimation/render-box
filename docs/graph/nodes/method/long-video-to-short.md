@@ -41,9 +41,8 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [audio.measure](../op/audio.measure.md) (`op:audio.measure`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:long-video-to-short provenance names 'mengto skills'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in mengto/skills at 6f5ed48224e2: agent-skills/video-editing/long-video-to-short/SKILL.md names 'ffmpeg'
 
 ## Linked from
 

@@ -4,8 +4,12 @@ Model · `model:qwen/qwen3-vl-4b`
 
 Small vision-language model; prompt encoder in Fibo 2.0 and a judge candidate.
 
+- Source: https://huggingface.co/qwen/qwen3-vl-4b
 - Licence: Apache-2.0
-- Also called: qwen3 vl
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

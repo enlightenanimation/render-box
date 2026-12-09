@@ -12,8 +12,7 @@ Skill turning hard-to-picture systems into live 3D apps, documentaries and cutaw
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

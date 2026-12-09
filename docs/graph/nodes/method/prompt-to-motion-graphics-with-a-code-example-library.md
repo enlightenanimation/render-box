@@ -4,7 +4,7 @@ Method · `method:prompt-to-motion-graphics-with-a-code-example-library`
 
 Give the model a fixed framework system prompt plus a library of example prompts paired with working composition code, then ask it to write one composition from a new prompt.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/packages/template-prompt-to-motion-graphics/README.md
 - Also called: llm writes react video, prompt to video, remotion system prompt, text to motion graphics
 
 ## When to use
@@ -41,6 +41,5 @@ remotion-dev/remotion packages/docs/static/system-prompt.txt; packages/template-
 
 ## Links
 
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
-- uses [Drive Remotion animation from the current frame](drive-remotion-animation-from-the-current-frame.md) (`method:drive-remotion-animation-from-the-current-frame`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:prompt-to-motion-graphics-with-a-code-example-library provenance names 'remotion dev remotion'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:prompt-to-motion-graphics-with-a-code-example-library provenance names 'remotion'

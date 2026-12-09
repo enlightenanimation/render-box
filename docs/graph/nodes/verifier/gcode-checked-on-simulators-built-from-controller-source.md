@@ -10,5 +10,6 @@ Every posted CAM program runs through simulators built from the real controllers
 
 ## Links
 
-- part of [MitCad](../repo/mitcad--mitcad.md) (`repo:mitcad/mitcad`)
-- verifies [G-code](../format/gcode.md) (`format:gcode`)
+- part of [MitCad](../repo/mitcad--mitcad.md) (`repo:mitcad/mitcad`): verifier:gcode-checked-on-simulators-built-from-controller-source locator names 'mitcad mitcad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- verifies [G-code](../format/gcode.md) (`format:gcode`): read in mitcad/mitcad at e89ae06000df: core/cam/tests/sim/controller_sim.rs names 'g code'

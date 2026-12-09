@@ -11,4 +11,4 @@ Retro low-poly 2D/3D modeller and animator for old devices with PlayStation and 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -4,8 +4,9 @@ Method · `method:plan-a-manim-explainer-by-narrative-and-opacity-layers`
 
 Before code, state the misconception corrected and the key moment; show geometry before algebra; layer opacity by role (primary 1.0, context 0.4, structure 0.15); pause after reveals; share one palette and timing across scenes.
 
-- Source: https://github.com/browser-use/video-use
+- Source: https://github.com/browser-use/video-use/blob/43cfc566833548093455c9d4a46bd69913b7e552/SKILL.md
 - Also called: 3blue1brown style, manim pipeline, math animation
+- 'math animation' also names, in rank order: `method:render-manim-ce-api-scenes-fast-with-manimgx`
 
 ## When to use
 
@@ -41,10 +42,5 @@ https://github.com/browser-use/video-use (skills/manim-video/SKILL.md)
 
 ## Links
 
-- alternative to [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`): adds pedagogy and visual-hierarchy rules; render-box-manim covers running Manim on Render Box
-- part of [video-use](../repo/browser-use--video-use.md) (`repo:browser-use/video-use`)
-- requires [manim](../tool/manim.md) (`tool:manim`)
-
-## Linked from
-
-- [Generate a teaching Manim animation with collision check and frame review](generate-a-teaching-manim-animation-with-collision-check-and-frame-review.md) (`method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review`) alternative to this
+- part of [video-use](../repo/browser-use--video-use.md) (`repo:browser-use/video-use`): method:plan-a-manim-explainer-by-narrative-and-opacity-layers provenance names 'browser use video use'
+- requires [manim](../tool/manim.md) (`tool:manim`): method:plan-a-manim-explainer-by-narrative-and-opacity-layers inputs names 'manim'

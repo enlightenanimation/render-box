@@ -41,6 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [Seedream](../model/seedream.md) (`model:seedream`)
-- uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:generate-ledger-logo-register provenance names 'mengto skills'
+- uses [Seedream](../model/seedream.md) (`model:seedream`): read in mengto/skills at 6f5ed48224e2: agent-skills/web-design/generate-ledger-logo-register/demo/index.html names 'seedream'

@@ -4,7 +4,10 @@ Method · `method:draw-excalidraw-diagrams-from-a-bound-scene-script`
 
 Generate .excalidraw JSON from a small Python scene helper (boxes, bound arrows, notes, frames) instead of hand-editing elements, then run a verdict on the file.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/excalidraw/AGENTS.md
 - Also called: architecture diagram, excalidraw json, whiteboard
+- 'excalidraw json' also names, in rank order: `tool:excalidraw`
+- 'whiteboard' also names, in rank order: `tool:excalidraw`
 
 ## When to use
 
@@ -41,6 +44,6 @@ github.com/autonomous-ai/openharness store/agents/excalidraw
 ## Links
 
 - alternative to [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`): hand-drawn editable output instead of rendered text diagram
-- implements [Excalidraw scene](../format/excalidraw.md) (`format:excalidraw`)
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
-- requires [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`)
+- implements [Excalidraw scene](../format/excalidraw.md) (`format:excalidraw`): method:draw-excalidraw-diagrams-from-a-bound-scene-script summary names 'excalidraw'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:draw-excalidraw-diagrams-from-a-bound-scene-script provenance names 'autonomous ai openharness'
+- uses [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`): method:draw-excalidraw-diagrams-from-a-bound-scene-script summary names 'excalidraw json'

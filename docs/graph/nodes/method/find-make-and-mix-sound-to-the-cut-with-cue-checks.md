@@ -41,6 +41,4 @@ codepawl/creator-generalist@8d0e48ff55 plugins/design-sound/skills/design-sound/
 
 ## Links
 
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [WAV audio](../format/wav.md) (`format:wav`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:find-make-and-mix-sound-to-the-cut-with-cue-checks provenance names 'codepawl creator generalist'

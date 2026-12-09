@@ -4,6 +4,7 @@ Method · `method:renovate-a-scene-from-photo-analysis-deltas`
 
 Analyse each photo of the current room and each reference photo into walls, fixtures and dimensions, compare the two analyses into concrete deltas, and apply one minimal patch, never inventing dimensions.
 
+- Source: https://github.com/pascalorg/editor/blob/a0760e52f2de55944202a1d5e43e2fe1ba66b71a/packages/mcp/src/prompts/renovation-from-photos.ts
 - Also called: photo to floor plan, reference image delta, renovation agent
 
 ## When to use
@@ -40,5 +41,4 @@ pascalorg/editor packages/mcp/src/prompts/renovation-from-photos.ts @a0760e52
 
 ## Links
 
-- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`): method:renovate-a-scene-from-photo-analysis-deltas provenance names 'pascalorg editor'

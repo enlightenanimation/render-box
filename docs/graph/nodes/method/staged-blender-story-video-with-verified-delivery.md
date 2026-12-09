@@ -4,6 +4,7 @@ Method · `method:staged-blender-story-video-with-verified-delivery`
 
 Lock style and storyboard as JSON, build scenes in Blender Python, render frames under a resumable supervisor, validate every frame, encode and edit, and finish only with a delivery report binding probe results and SHA-256.
 
+- Source: https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/README.md
 - Also called: blender story video, delivery report, resumable render supervisor
 
 ## When to use
@@ -40,7 +41,7 @@ yoruuuchan/create-blender-story-video skills/create-blender-story-video/SKILL.md
 
 ## Links
 
-- part of [create-blender-story-video](../repo/yoruuuchan--create-blender-story-video.md) (`repo:yoruuuchan/create-blender-story-video`)
-- uses [blender.render](../op/blender.render.md) (`op:blender.render`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [create-blender-story-video](../repo/yoruuuchan--create-blender-story-video.md) (`repo:yoruuuchan/create-blender-story-video`): method:staged-blender-story-video-with-verified-delivery provenance names 'yoruuuchan create blender story video'
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): read in yoruuuchan/create-blender-story-video at ac5a9d56f147: README.md names 'blender', which op:blender.render runs (tool:blender)
+- uses [blender](../tool/blender.md) (`tool:blender`): method:staged-blender-story-video-with-verified-delivery summary names 'blender'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in yoruuuchan/create-blender-story-video at ac5a9d56f147: README.md names 'ffmpeg'

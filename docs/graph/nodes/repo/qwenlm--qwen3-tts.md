@@ -12,4 +12,4 @@ Qwen's open TTS model family.
 ## Links
 
 - alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): open TTS engine
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

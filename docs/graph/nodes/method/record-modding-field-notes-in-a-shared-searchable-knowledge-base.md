@@ -4,7 +4,9 @@ Method · `method:record-modding-field-notes-in-a-shared-searchable-knowledge-ba
 
 Search a shared base of field notes before starting on a game, and afterwards contribute a note with exact versions, route, engine facts, verification and gotchas.
 
+- Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.agents/skills/share-field-notes/SKILL.md
 - Also called: agent memory, field notes, modding notes, shared knowledge base
+- 'agent memory' also names, in rank order: `repo:thedotmack/claude-mem`, `method:keep-agent-session-memory-on-disk-for-resumption`, `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`, `method:distill-a-working-profile-from-agent-memories`, `method:extract-and-consolidate-durable-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `paper:arxiv:2408.03615`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`
 
 ## When to use
 
@@ -40,4 +42,4 @@ rehan-remade/universal-modder .agents/skills/share-field-notes/SKILL.md
 
 ## Links
 
-- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`)
+- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`): method:record-modding-field-notes-in-a-shared-searchable-knowledge-base provenance names 'rehan remade universal modder'

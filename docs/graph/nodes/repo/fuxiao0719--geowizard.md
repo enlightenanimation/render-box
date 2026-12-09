@@ -12,4 +12,4 @@ Diffusion model predicting depth and normals from one image.
 ## Links
 
 - alternative to [video.depth](../op/video.depth.md) (`op:video.depth`): adds normals beside depth
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

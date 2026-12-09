@@ -8,8 +8,9 @@ Blender add-on unfolding meshes into printable paper pieces with glue tabs.
 - Pinned at: 1852754b13b0300903a0fa3dc6285d3d8eee53fd
 - Licence: GPL-3.0
 - Also called: papercraft unfold
+- 'papercraft unfold' also names, in rank order: `repo:antonflorey/polyzamboni`
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:liatach/papercraft-pro summary names 'blender'

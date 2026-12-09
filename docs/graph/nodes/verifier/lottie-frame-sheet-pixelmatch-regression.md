@@ -9,7 +9,6 @@ A headless browser loads each test Lottie file with its renderer (SVG or canvas)
 
 ## Links
 
-- part of [lottie-web](../repo/airbnb--lottie-web.md) (`repo:airbnb/lottie-web`)
-- uses [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`)
-- verifies [Lottie JSON](../format/lottie.md) (`format:lottie`)
-- verifies [lottie.render](../op/lottie.render.md) (`op:lottie.render`)
+- part of [lottie-web](../repo/airbnb--lottie-web.md) (`repo:airbnb/lottie-web`): verifier:lottie-frame-sheet-pixelmatch-regression summary names 'lottie'
+- uses [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`): verifier:lottie-frame-sheet-pixelmatch-regression locator names 'lottie web'
+- verifies [Lottie JSON](../format/lottie.md) (`format:lottie`): verifier:lottie-frame-sheet-pixelmatch-regression summary names 'lottie'

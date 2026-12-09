@@ -9,7 +9,7 @@ Godot's Python-like scripting language for nodes and scenes; plain-text .gd file
 
 ## Links
 
-- part of [godot](../tool/godot.md) (`tool:godot`)
+- part of [godot](../tool/godot.md) (`tool:godot`): format:gdscript summary names 'godot'
 
 ## Linked from
 

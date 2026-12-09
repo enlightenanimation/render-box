@@ -6,6 +6,8 @@ Brief, word mood board, concepts, a clean A-pose turnaround sheet, then single f
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/character-turnaround-sheet/SKILL.md
 - Also called: A-pose, character concept, image to 3d prep, turnaround sheet
+- 'a pose' also names, in rank order: `method:pick-the-source-picture-for-image-to-3d-by-single-variable-tests`
+- 'turnaround sheet' also names, in rank order: `method:write-a-3d-ready-subject-prompt-for-image-to-3d`, `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`
 
 ## When to use
 
@@ -41,5 +43,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:character-turnaround-sheet provenance names 'mengto skills'

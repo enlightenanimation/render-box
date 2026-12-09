@@ -42,5 +42,4 @@ https://github.com/guanmo-ai/design-style/blob/61d6892c22f3eed639131fad73399f937
 ## Links
 
 - alternative to [Teach a design style through its own way of moving](teach-a-design-style-through-its-own-motion.md) (`method:teach-a-design-style-through-its-own-motion`): same idea; this adds a staged cheap-to-expensive review and a jump scan
-- part of [design-style](../repo/guanmo-ai--design-style.md) (`repo:guanmo-ai/design-style`)
-- uses [Review renders as contact sheets at timeline beats](review-renders-as-contact-sheets-at-timeline-beats.md) (`method:review-renders-as-contact-sheets-at-timeline-beats`)
+- part of [design-style](../repo/guanmo-ai--design-style.md) (`repo:guanmo-ai/design-style`): method:make-a-style-film-around-the-materials-own-motion summary names 'design style'

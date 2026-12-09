@@ -8,11 +8,12 @@ Agent skill for pre-production: turns a story, characters, scenes or a reference
 - Pinned at: abe01c53c22ad4fbe85458e88ecd476890f90461
 - Licence: unknown
 - Also called: cinema dna, storyboard skill
+- 'storyboard skill' also names, in rank order: `repo:liangdabiao/smy-seedance-storyboard`
 
 ## Links
 
 - alternative to [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`): prompt-level storyboard skill versus our gated board stage
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

@@ -4,7 +4,9 @@ Method · `method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chai
 
 Let an agent edit video and audio through task tools that probe their own input, refuse what they cannot do, verify what they wrote and print a JSON result; chain colour, cut, join, silence, fit, caption, sync, audio, loudness, export, then check against the platform.
 
+- Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/docs/roadmap.md
 - Also called: agent video editing, ffmpeg skill, loudness normalise, platform check, reel export
+- 'ffmpeg skill' also names, in rank order: `repo:kajisho5/ffmpeg-skill`
 
 ## When to use
 
@@ -40,9 +42,9 @@ https://github.com/kajisho5/ffmpeg-skill/tree/f282621d55f25e8ded02afb369e7b99691
 
 ## Links
 
-- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`): method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain provenance names 'kajisho5 ffmpeg skill'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain provenance names 'ffmpeg'
+- verifies [MP4](../format/mp4.md) (`format:mp4`): read in kajisho5/ffmpeg-skill at f282621d55f2: docs/contract.md names 'mp4'
 
 ## Linked from
 

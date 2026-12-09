@@ -10,4 +10,4 @@ Turns a Home Assistant floor plan into a 3D-printable house model with lift-off 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

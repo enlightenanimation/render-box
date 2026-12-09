@@ -10,5 +10,5 @@ Source catalogue of the Polyfork parametric Three.js models.
 
 ## Links
 
-- part of [Polyfork](../project/polyfork.md) (`project:polyfork`)
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- part of [Polyfork](../project/polyfork.md) (`project:polyfork`): repo:lucas-martinic/polyfork-catalog summary names 'parametric three js models'
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

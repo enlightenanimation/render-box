@@ -4,6 +4,7 @@ Method · `method:measured-sound-pass-for-a-motion-graphics-video`
 
 Because the agent cannot hear, build a cue list from visual events, check the music's beat grid against its kick drums, land cuts on beats, place one real CC0 effect per cue from a fixed kit, mix to about -16 LUFS with true peak under -4 dBFS measured on the export, and hand the person five timestamps to check by ear.
 
+- Source: https://github.com/barty-bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/SKILL.md
 - Also called: beat grid check, loudness lufs, sfx pass, sound design motion graphics
 
 ## When to use
@@ -41,6 +42,6 @@ barty-bart/motion-graphics skills/sound-effects/SKILL.md
 ## Links
 
 - alternative to [Score a demo edit with offline SFX that keep one signature per device](score-a-picture-edit-with-device-consistent-sfx.md) (`method:score-a-picture-edit-with-device-consistent-sfx`): adds measured beat-grid validation and loudness targets on the exported file
-- part of [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`): method:measured-sound-pass-for-a-motion-graphics-video provenance names 'barty bart motion graphics'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:measured-sound-pass-for-a-motion-graphics-video method names 'mp4'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in barty-bart/motion-graphics at 3d83d987d658: skills/sound-effects/SKILL.md names 'ffmpeg'

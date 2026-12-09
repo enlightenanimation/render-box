@@ -41,4 +41,4 @@ WoYun520/gif-factory@e89003a4a6 skills/article-cover-palette/SKILL.md
 
 ## Links
 
-- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`)
+- part of [gif-factory](../repo/woyun520--gif-factory.md) (`repo:woyun520/gif-factory`): method:choose-an-article-cover-palette-from-a-numbered-library provenance names 'woyun520 gif factory'

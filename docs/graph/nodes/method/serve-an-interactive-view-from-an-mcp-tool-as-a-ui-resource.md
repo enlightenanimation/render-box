@@ -4,7 +4,11 @@ Method · `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`
 
 Register an HTML UI resource and link it from a tool, so the chat host renders the view in a sandboxed iframe that receives the tool result and can call server tools back through a postMessage bridge.
 
+- Source: https://github.com/modelcontextprotocol/ext-apps/blob/87bcdc8cb626d214917f7485595169d1540db61d/AGENTS.md
 - Also called: MCP App, MCP UI, interactive tool output, tool with UI
+- 'interactive tool output' also names, in rank order: `repo:modelcontextprotocol/ext-apps`
+- 'mcp app' also names, in rank order: `method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view`
+- 'mcp ui' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `method:serve-an-interactive-ui-view-from-an-mcp-tool`
 
 ## When to use
 
@@ -40,6 +44,6 @@ modelcontextprotocol/ext-apps plugins/mcp-apps/skills/create-mcp-app/SKILL.md an
 
 ## Links
 
-- cites [Claude interactive connectors (MCP Apps)](../project/claude-mcp-apps.md) (`project:claude-mcp-apps`)
-- part of [MCP Apps SDK (ext-apps)](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`)
-- uses [HTML](../format/html.md) (`format:html`)
+- cites [Claude interactive connectors (MCP Apps)](../project/claude-mcp-apps.md) (`project:claude-mcp-apps`): method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource provenance names 'mcp apps'
+- part of [MCP Apps SDK (ext-apps)](../repo/modelcontextprotocol--ext-apps.md) (`repo:modelcontextprotocol/ext-apps`): method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource provenance names 'modelcontextprotocol ext apps'
+- uses [HTML](../format/html.md) (`format:html`): method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource summary names 'html'

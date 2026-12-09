@@ -4,6 +4,7 @@ Method · `method:advance-a-task-list-only-on-independent-verification`
 
 Let a worker agent take one task at a time and move on only after a separate verifier, with its own tools, confirms the result.
 
+- Source: https://github.com/lovekeshanand/excudra/blob/55139e8453fa95c00946abee33d9bcb28c6dcccd/README.md
 - Also called: reject stubs, verifier gate per task
 
 ## When to use
@@ -40,10 +41,4 @@ repo:lovekeshanand/excudra; post:2120391068688511055
 
 ## Links
 
-- cites [excudra](../repo/lovekeshanand--excudra.md) (`repo:lovekeshanand/excudra`)
-
-## Linked from
-
-- [Keep agent session memory on disk for resumption](keep-agent-session-memory-on-disk-for-resumption.md) (`method:keep-agent-session-memory-on-disk-for-resumption`) alternative to this
-- [Refuse off-role work with a role-mismatch gate per subagent role](refuse-off-role-work-with-a-role-mismatch-gate-per-subagent-role.md) (`method:refuse-off-role-work-with-a-role-mismatch-gate-per-subagent-role`) uses this
-- [Run each plan task through implementer, spec-review and quality-review subagents](run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents.md) (`method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents`) uses this
+- cites [excudra](../repo/lovekeshanand--excudra.md) (`repo:lovekeshanand/excudra`): method:advance-a-task-list-only-on-independent-verification provenance names 'lovekeshanand excudra'

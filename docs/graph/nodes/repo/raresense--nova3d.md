@@ -11,4 +11,4 @@ Code-defined parametric 3D worlds (dimensions, materials, physics, motion) with 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

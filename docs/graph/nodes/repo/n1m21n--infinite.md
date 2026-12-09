@@ -6,11 +6,11 @@ Open audiovisual workstation where GPU compositing, procedural 3D and modular sy
 
 - Source: https://github.com/n1m21n/Infinite
 - Pinned at: 39d2693b2047b44935076a664076b2689c4ab390
-- Licence: unknown
+- Licence: MIT
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

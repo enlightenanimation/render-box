@@ -8,11 +8,12 @@ Skill and toolkit turning images, videos, sketches, models, audio or text into p
 - Pinned at: 6a00e491f578bbfcbdba45f0c7bddf4693016e61
 - Licence: MIT
 - Also called: reference to game
+- 'reference to game' also names, in rank order: `method:build-a-playable-game-from-visual-references-with-evidence`
 
 ## Links
 
-- implements [Fix the largest mismatch with the reference before adding scope](../method/fix-the-largest-reference-mismatch-first.md) (`method:fix-the-largest-reference-mismatch-first`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [Fix the largest mismatch with the reference before adding scope](../method/fix-the-largest-reference-mismatch-first.md) (`method:fix-the-largest-reference-mismatch-first`): method:fix-the-largest-reference-mismatch-first provenance names 'gokayfem reference to game'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

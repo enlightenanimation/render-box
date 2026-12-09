@@ -11,8 +11,8 @@ Downloadable ComfyUI workflow: LLMs plan dialogue and shots, Qwen-Image stills, 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [Qwen-Image](../model/qwen--qwen-image.md) (`model:qwen/qwen-image`)
-- uses [InfiniteTalk](meigen-ai--infinitetalk.md) (`repo:meigen-ai/infinitetalk`)
-- uses [Wan 2.2](wan-video--wan2.2.md) (`repo:wan-video/wan2.2`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [Qwen-Image](../model/qwen--qwen-image.md) (`model:qwen/qwen-image`): repo:lovisdotio/comfyui-workflow-sora2alike-full-loop-video summary names 'qwen image'
+- uses [InfiniteTalk](meigen-ai--infinitetalk.md) (`repo:meigen-ai/infinitetalk`): repo:lovisdotio/comfyui-workflow-sora2alike-full-loop-video summary names 'infinitetalk'
+- uses [Wan 2.2](wan-video--wan2.2.md) (`repo:wan-video/wan2.2`): repo:lovisdotio/comfyui-workflow-sora2alike-full-loop-video summary names 'wan 2 2'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): repo:lovisdotio/comfyui-workflow-sora2alike-full-loop-video summary names 'comfyui'

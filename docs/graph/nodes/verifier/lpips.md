@@ -4,6 +4,7 @@ Verifier · `verifier:lpips`
 
 Learned perceptual image patch similarity between two images; lower is closer.
 
+- Source: https://github.com/gokayfem/blockout-to-real/blob/ac82c32b00b56d6221a08796176cd8036694e123/skills/blockout-to-real/scripts/b2r/residual.py
 - Also called: perceptual distance
 
 ## Linked from

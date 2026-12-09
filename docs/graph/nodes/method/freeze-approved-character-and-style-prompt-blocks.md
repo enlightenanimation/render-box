@@ -4,6 +4,7 @@ Method · `method:freeze-approved-character-and-style-prompt-blocks`
 
 Once a person approves test clips, save the exact character and style text blocks with the approval quote and rounds, and copy them verbatim into every later shot prompt.
 
+- Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/acb407ee6e223e92c61f5e73d703f41c550c6c88/h3_continuity/still_prompt_preparation.py
 - Also called: frozen character block, prompt lock, style consistency across clips
 
 ## When to use
@@ -40,7 +41,7 @@ kaomei/stickman-video-director assets/a7/approved-prompt-lock.json; references/a
 
 ## Links
 
-- part of [stickman-video-director](../repo/kaomei--stickman-video-director.md) (`repo:kaomei/stickman-video-director`)
+- part of [stickman-video-director](../repo/kaomei--stickman-video-director.md) (`repo:kaomei/stickman-video-director`): method:freeze-approved-character-and-style-prompt-blocks provenance names 'kaomei stickman video director'
 
 ## Linked from
 

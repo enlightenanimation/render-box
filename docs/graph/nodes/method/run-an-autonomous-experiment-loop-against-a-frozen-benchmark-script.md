@@ -5,7 +5,8 @@ Method · `method:run-an-autonomous-experiment-loop-against-a-frozen-benchmark-s
 Let an agent optimise code unattended: commit one benchmark entrypoint that prints named metrics, keep it fixed within a segment, run experiments, and keep or discard each change by the metric against a recorded baseline.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/autoresearch/prompt.md
-- Also called: autoresearch, experiment loop, hill climbing
+- Also called: experiment loop, hill climbing
+- 'hill climbing' also names, in rank order: `method:hill-climb-kernels-behind-a-parity-gate`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:run-an-autonomous-experiment-loop-against-a-frozen-benchmark-script provenance names 'can1357 oh my pi'

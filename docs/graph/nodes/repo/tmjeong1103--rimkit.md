@@ -11,5 +11,4 @@ Converts human motion into whole-body motion for 17 humanoid robots with contact
 
 ## Links
 
-- alternative to [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`): adds contact and collision refinement for humanoid targets
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

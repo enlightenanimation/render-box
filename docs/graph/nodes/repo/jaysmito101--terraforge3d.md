@@ -10,7 +10,7 @@ Node-based procedural terrain with 40+ nodes, hydraulic and wind erosion, export
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

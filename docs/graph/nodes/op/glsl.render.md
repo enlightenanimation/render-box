@@ -4,18 +4,18 @@ Render Box operation · `op:glsl.render`
 
 A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution).
 
+- Source: ops.py (OPS['glsl.render'])
 - Status: offered
 - State: world_derived
 - Also called: glsl.render
 
+## Guidance
+
+A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Shadertoy style (mainImage with iTime, iResolution, iFrame) or plain (main with u_time, u_resolution). Writes out/shader.mp4, or out/frame.png at t=0 with still. Defaults 1080x1920, 4 s, 30 fps. This image's default video is H.264 (x264) with AAC in MP4. This image carries GSAP (vendor/gsap.min.js), and the engine's own pages run on a paused GSAP timeline. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them.
+
 ## Linked from
 
-- [Camera-space raindrops that refract the live scene](../method/build-lens-raindrops.md) (`method:build-lens-raindrops`) uses this
-- [Speed up raymarched SDF shaders only on measured wins](../method/speed-up-raymarched-sdf-shaders-only-on-measured-wins.md) (`method:speed-up-raymarched-sdf-shaders-only-on-measured-wins`) uses this
-- [Key a painterly post-pass to the sun height](../method/sun-driven-painterly-post-pass.md) (`method:sun-driven-painterly-post-pass`) uses this
-- [SDF rendering engine (ty_kra_lab)](../project/sdf-rendering-engine-ty-kra-lab.md) (`project:sdf-rendering-engine-ty-kra-lab`) alternative to this
-- [Web Shader Extractor](../project/web-shader-extractor.md) (`project:web-shader-extractor`) uses this
-- [Shader Lab](../repo/fedesanchez0--shader-lab.md) (`repo:fedesanchez0/shader-lab`) alternative to this
-- [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`) cites this
-- [slang-shaders](../repo/libretro--slang-shaders.md) (`repo:libretro/slang-shaders`) alternative to this
-- [slang-shaders](../repo/libretro--slang-shaders.md) (`repo:libretro/slang-shaders`) uses this
+- [GLSL](../format/glsl.md) (`format:glsl`) uses this
+- [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this

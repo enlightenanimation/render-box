@@ -6,7 +6,8 @@ Pipeline that generates long visual-reasoning chains at scale and trains a reaso
 
 - Source: https://arxiv.org/abs/2411.14432
 - Also called: Insight-V
+- 'insight v' also names, in rank order: `repo:dongyh20/insight-v`
 
 ## Links
 
-- implements [Insight-V](../repo/dongyh20--insight-v.md) (`repo:dongyh20/insight-v`)
+- implements [Insight-V](../repo/dongyh20--insight-v.md) (`repo:dongyh20/insight-v`): paper:arxiv:2411.14432 summary names 'visual reasoning'

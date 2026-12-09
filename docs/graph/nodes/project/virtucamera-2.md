@@ -10,8 +10,5 @@ Phone app that streams real handheld camera motion into Blender's camera for liv
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
-
-## Linked from
-
-- [Capture performers in 4DGS and drive previs with a tracked real camera](../method/capture-performers-in-4dgs-and-drive-previs-with-a-tracked-real-camera.md) (`method:capture-performers-in-4dgs-and-drive-previs-with-a-tracked-real-camera`) uses this
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
+- uses [blender](../tool/blender.md) (`tool:blender`): project:virtucamera-2 summary names 'blender'

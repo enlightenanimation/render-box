@@ -6,6 +6,7 @@ Grounded movement with clamped pitch, camera-relative arms solved with two-bone 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-first-person-spellblade/SKILL.md
 - Also called: first person melee, hand camera, spellblade, two-bone IK
+- 'two bone ik' also names, in rank order: `method:place-feet-on-uneven-ground-with-two-bone-ik-and-pelvis-offset`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:build-first-person-spellblade provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): read in mengto/skills at 6f5ed48224e2: agent-skills/game-development/build-first-person-spellblade/SKILL.md names 'three'

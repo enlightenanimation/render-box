@@ -8,11 +8,14 @@ SDK and spec for MCP servers that return interactive HTML views rendered in a sa
 - Pinned at: 87bcdc8cb626d214917f7485595169d1540db61d
 - Licence: unknown
 - Also called: MCP Apps, MCP UI, MCP UI resources, ext-apps, interactive tool output
+- 'interactive tool output' also names, in rank order: `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`
+- 'mcp apps' also names, in rank order: `project:claude-mcp-apps`, `repo:alpic-ai/skybridge`, `method:serve-an-interactive-ui-view-from-an-mcp-tool`
+- 'mcp ui' also names, in rank order: `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`, `method:serve-an-interactive-ui-view-from-an-mcp-tool`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [HTML](../format/html.md) (`format:html`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [HTML](../format/html.md) (`format:html`): repo:modelcontextprotocol/ext-apps summary names 'html'
 
 ## Linked from
 

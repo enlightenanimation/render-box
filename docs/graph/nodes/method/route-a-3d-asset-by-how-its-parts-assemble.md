@@ -41,9 +41,9 @@ https://github.com/OpenDCAI/GameFactory-3A@7a066e580d9d agent_skills/asset_qa/3d
 
 ## Links
 
-- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [GameFactory-3A](../repo/opendcai--gamefactory-3a.md) (`repo:opendcai/gamefactory-3a`): method:route-a-3d-asset-by-how-its-parts-assemble provenance names 'opendcai gamefactory 3a'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:route-a-3d-asset-by-how-its-parts-assemble expected_artifact names 'glb'
+- uses [blender](../tool/blender.md) (`tool:blender`): read in opendcai/gamefactory-3a at 7a066e580d9d: agent_skills/asset_qa/3d_object/SKILL.md names 'blender'
 
 ## Linked from
 

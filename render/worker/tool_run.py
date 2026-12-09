@@ -781,12 +781,20 @@ void main() {
 VERTEX_SHADER = "#version 300 es\nin vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n"
 
 
+GLSL_VERSION_LINE = re.compile(r"\A\s*#[ \t]*version[ \t]+([^\r\n]*?)[ \t]*(?:\r?\n|\Z)")
+
+
 def glsl_source(text: str) -> str:
     """The fragment shader to compile: a Shadertoy ``mainImage`` gets its prelude and ``main``; anything else must
-    already be GLSL ES 3.00."""
+    already be GLSL ES 3.00. A leading ``#version 300 es`` is the version compiled and is accepted in either form (the
+    prelude carries its own, so a ``mainImage`` loses the shader's); any other declared version is refused by name."""
+    declared = GLSL_VERSION_LINE.match(text)
+    if declared and declared.group(1).split() != ["300", "es"]:
+        fail(f"the shader declares #version {declared.group(1)}, and glsl.render compiles GLSL ES 3.00 only "
+             "(#version 300 es)")
     if re.search(r"\bmainImage\s*\(", text) and not re.search(r"\bvoid\s+main\s*\(", text):
-        return SHADERTOY_PRELUDE + text + SHADERTOY_MAIN
-    if not text.lstrip().startswith("#version 300 es"):
+        return SHADERTOY_PRELUDE + (text[declared.end():] if declared else text) + SHADERTOY_MAIN
+    if not declared:
         fail("the shader is neither a Shadertoy mainImage nor GLSL ES 3.00 (it must start with #version 300 es)")
     return text
 

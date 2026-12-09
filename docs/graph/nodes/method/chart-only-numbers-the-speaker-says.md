@@ -4,7 +4,7 @@ Method · `method:chart-only-numbers-the-speaker-says`
 
 Animated data visuals use only numbers present in the speech or plan, with values labelled on the marks and D3 doing geometry.
 
-- Source: https://github.com/erhanmeydan/kilnframe
+- Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/techniques/data-viz.md
 - Also called: animated chart, counter, data viz animation
 
 ## When to use
@@ -41,5 +41,4 @@ erhanmeydan/kilnframe packages/core/prompts/techniques/data-viz.md
 
 ## Links
 
-- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`)
-- uses [d3](../tool/d3.md) (`tool:d3`)
+- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`): method:chart-only-numbers-the-speaker-says provenance names 'erhanmeydan kilnframe'

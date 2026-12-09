@@ -4,6 +4,7 @@ Method · `method:measure-reference-drama-pacing-before-borrowing-it`
 
 Register each reference work, measure episode length, shot length, dialogue density and hook timing with a tool, compare with the project on the same scale, and keep the reference's names and lines out of original work.
 
+- Source: https://github.com/zenstory-ai/drama-skills/blob/028d8698c5ce18d66dba4d6e975fa82fb294869e/skills/short-drama-breakdown/SKILL.md
 - Also called: benchmark episode, drama breakdown, reference pacing, shot length analysis
 
 ## When to use
@@ -40,5 +41,5 @@ zenstory-ai/drama-skills skills/short-drama-breakdown/SKILL.md
 
 ## Links
 
-- part of [drama-skills](../repo/zenstory-ai--drama-skills.md) (`repo:zenstory-ai/drama-skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [drama-skills](../repo/zenstory-ai--drama-skills.md) (`repo:zenstory-ai/drama-skills`): method:measure-reference-drama-pacing-before-borrowing-it provenance names 'zenstory ai drama skills'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in zenstory-ai/drama-skills at 028d8698c5ce: skills/short-drama-breakdown/SKILL.md names 'ffmpeg'

@@ -4,6 +4,7 @@ Method · `method:label-image-roles-in-multi-image-edit-prompts`
 
 When an edit uses several images, name each one's role (edit target and sole authority for geometry, palette or lighting reference only, style reference only) and list what to preserve and what not to copy.
 
+- Source: https://github.com/julian-adv/openmmo/blob/c3ef8b4c163437315e144c67138a77e9f07f42b8/doc/assets/linnea-portrait-prompt.txt
 - Also called: edit target vs style reference, image roles, time-of-day edit
 
 ## When to use
@@ -40,9 +41,8 @@ github.com/winkidney/pixel-art-water-vfx-demo designs/*/prompt*.txt
 
 ## Links
 
-- part of [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`)
+- part of [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`): method:label-image-roles-in-multi-image-edit-prompts provenance names 'winkidney pixel art water vfx demo'
 
 ## Linked from
 
 - [Generate a product image set with identity anchors and a fidelity lock](generate-a-product-image-set-with-identity-anchors-and-a-fidelity-lock.md) (`method:generate-a-product-image-set-with-identity-anchors-and-a-fidelity-lock`) uses this
-- [Prompt one avatar part redraw with keep, remove and extend lists](prompt-one-avatar-part-redraw-with-keep-remove-extend-lists.md) (`method:prompt-one-avatar-part-redraw-with-keep-remove-extend-lists`) alternative to this

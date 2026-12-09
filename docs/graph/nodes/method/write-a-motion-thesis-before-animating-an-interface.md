@@ -4,8 +4,9 @@ Method · `method:write-a-motion-thesis-before-animating-an-interface`
 
 Find the few places motion earns its place (acknowledge action, explain a state change, keep continuity, direct attention), write a short plan naming the focal moment, then implement with reduced-motion alternatives and review.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/animate.md
 - Also called: motion design, reduced motion, ui animation plan
+- 'motion design' also names, in rank order: `method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`
 
 ## When to use
 
@@ -42,4 +43,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/animate.md; .claude/agent
 ## Links
 
 - alternative to [Decide an animation in order from purpose to exit](decide-an-animation-in-order-from-purpose-to-exit.md) (`method:decide-an-animation-in-order-from-purpose-to-exit`): same purpose-first motion decision, framed as a written thesis plus a reviewer sub-agent
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:write-a-motion-thesis-before-animating-an-interface provenance names 'pbakaus impeccable'

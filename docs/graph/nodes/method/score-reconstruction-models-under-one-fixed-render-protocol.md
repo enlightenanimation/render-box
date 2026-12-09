@@ -4,6 +4,7 @@ Method · `method:score-reconstruction-models-under-one-fixed-render-protocol`
 
 Compare 3D generators only after rendering every output with the same cameras, lights and normalisation, then measuring against the input views.
 
+- Source: https://github.com/dreamers-laboratory/image-to-3d-pipeline/blob/ee1fce26e943c0e94c9e38d71ab9d4b91c063806/README.md
 - Also called: compare image to 3d models, fixed blender protocol
 
 ## When to use
@@ -40,8 +41,4 @@ repo:dreamers-laboratory/image-to-3d-pipeline; post:2129629443039932467
 
 ## Links
 
-- cites [image-to-3d-pipeline](../repo/dreamers-laboratory--image-to-3d-pipeline.md) (`repo:dreamers-laboratory/image-to-3d-pipeline`)
-
-## Linked from
-
-- [Compare agent harnesses and models in clean-room workspaces](compare-agent-harnesses-in-clean-room-workspaces.md) (`method:compare-agent-harnesses-in-clean-room-workspaces`) alternative to this
+- cites [image-to-3d-pipeline](../repo/dreamers-laboratory--image-to-3d-pipeline.md) (`repo:dreamers-laboratory/image-to-3d-pipeline`): method:score-reconstruction-models-under-one-fixed-render-protocol provenance names 'dreamers laboratory image to 3d pipeline'

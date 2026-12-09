@@ -4,6 +4,7 @@ Method · `method:swap-a-prop-across-generated-panels-with-two-reference-edits`
 
 Redesign a prop once as an edit of its hero image, then edit each existing panel with that panel as first reference and the new prop as second, using a fixed head, a per-panel placement line and a keep-everything tail.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/manga-panels/demo/tools/gen_camswap.sh
 - Also called: camswap, prop swap, redesign one object across shots
 
 ## When to use
@@ -40,5 +41,5 @@ lemo-opuscar styles/manga-panels/demo/prompts/_camswap*.txt, prod_hero_redesign.
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
-- uses [Chain image references to keep generated characters and props on model](chain-image-references-for-consistent-generated-characters-and-props.md) (`method:chain-image-references-for-consistent-generated-characters-and-props`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:swap-a-prop-across-generated-panels-with-two-reference-edits provenance names 'lemo opuscar'
+- uses [Chain image references to keep generated characters and props on model](chain-image-references-for-consistent-generated-characters-and-props.md) (`method:chain-image-references-for-consistent-generated-characters-and-props`): read in lemomo-ai/lemo-opuscar at 439b98af08b0: styles/manga-panels/demo/tools/gen_all.sh names 'style suffix'

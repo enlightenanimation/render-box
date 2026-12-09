@@ -8,13 +8,14 @@ Single-binary CLI and agent skills for creating, inspecting and editing docx, xl
 - Pinned at: 95b66e3392a33ec6150cbb2a18b2efaa99cabf76
 - Licence: Apache-2.0
 - Also called: docx render check, docx xlsx pptx CLI, office cli, office documents for agents
+- 'officecli' also names, in rank order: `method:build-office-files-by-cli-and-check-rendered-pages`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [Word document](../format/docx.md) (`format:docx`)
-- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`)
-- uses [Excel workbook](../format/xlsx.md) (`format:xlsx`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Word document](../format/docx.md) (`format:docx`): repo:iofficeai/officecli summary names 'docx'
+- uses [PowerPoint deck](../format/pptx.md) (`format:pptx`): repo:iofficeai/officecli summary names 'pptx'
+- uses [Excel workbook](../format/xlsx.md) (`format:xlsx`): repo:iofficeai/officecli summary names 'xlsx'
 
 ## Linked from
 

@@ -11,8 +11,8 @@ C port of MiniMax H3 inference for the DGX Spark class of machine.
 
 ## Links
 
-- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:alexhegit/h3-spark.c summary names 'minimax h3'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

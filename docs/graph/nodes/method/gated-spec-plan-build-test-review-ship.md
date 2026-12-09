@@ -4,7 +4,7 @@ Method · `method:gated-spec-plan-build-test-review-ship`
 
 Six phases each with exit criteria and an excuse table; the agent may not advance until the current gate is closed, so work is specified before built and verified before reviewed.
 
-- Source: https://github.com/lichamnesia/lich-skills/blob/main/skills/spec-driven-dev/SKILL.md
+- Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/spec-driven-dev/SKILL.md
 - Also called: SDD, phase gates, spec driven development
 
 ## When to use
@@ -41,8 +41,4 @@ https://github.com/lichamnesia/lich-skills/blob/main/skills/spec-driven-dev/SKIL
 
 ## Links
 
-- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`)
-
-## Linked from
-
-- [Run long agent work as project, sprint and task with resumable state and a review loop](project-sprint-task-hierarchy-with-review-loop.md) (`method:project-sprint-task-hierarchy-with-review-loop`) supersedes this
+- part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`): method:gated-spec-plan-build-test-review-ship provenance names 'lichamnesia lich skills'

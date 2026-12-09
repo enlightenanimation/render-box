@@ -4,7 +4,7 @@ Method · `method:commission-a-code-animation-video-with-a-sample-render-first`
 
 Prompt an agent for a code-made video by fixing duration, aspect, allowed asset sources and a storyboard, then render the first seconds as a sample to check before the full render.
 
-- Source: https://github.com/athemeroy/awesome-claude-5-5-videos
+- Source: https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/README.md
 - Also called: code animation prompt, storyboard first, video prompt template
 
 ## When to use
@@ -41,5 +41,5 @@ athemeroy/awesome-claude-5-5-videos docs/prompt-playbook.zh-CN.md, prompt-matrix
 
 ## Links
 
-- part of [awesome-claude-5-5-videos](../repo/athemeroy--awesome-claude-5-5-videos.md) (`repo:athemeroy/awesome-claude-5-5-videos`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [awesome-claude-5-5-videos](../repo/athemeroy--awesome-claude-5-5-videos.md) (`repo:athemeroy/awesome-claude-5-5-videos`): method:commission-a-code-animation-video-with-a-sample-render-first provenance names 'athemeroy awesome claude 5 5 videos'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:commission-a-code-animation-video-with-a-sample-render-first expected_artifact names 'mp4'

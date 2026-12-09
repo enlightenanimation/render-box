@@ -8,10 +8,11 @@ Modular Rust ECS game engine for 2D and 3D.
 - Pinned at: 4ca090fd21b1e14a9390fba821c22e682d157b50
 - Licence: MIT
 - Also called: bevy engine
+- 'bevy engine' also names, in rank order: `tool:bevy`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

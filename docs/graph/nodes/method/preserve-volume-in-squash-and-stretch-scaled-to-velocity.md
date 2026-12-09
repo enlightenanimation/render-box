@@ -41,4 +41,4 @@ https://github.com/dylantarre/animation-principles/blob/83597134ba8ff59838270f94
 
 ## Links
 
-- part of [animation-principles](../repo/dylantarre--animation-principles.md) (`repo:dylantarre/animation-principles`)
+- part of [animation-principles](../repo/dylantarre--animation-principles.md) (`repo:dylantarre/animation-principles`): method:preserve-volume-in-squash-and-stretch-scaled-to-velocity provenance names 'dylantarre animation principles'

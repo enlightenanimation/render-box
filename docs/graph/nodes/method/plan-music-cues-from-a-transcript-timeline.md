@@ -4,7 +4,7 @@ Method · `method:plan-music-cues-from-a-transcript-timeline`
 
 Decide where a video needs music and score it as sections that share one sound world but differ in mood, energy and tempo.
 
-- Source: https://github.com/erhanmeydan/kilnframe
+- Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/README.md
 - Also called: composition plan, music cue plan, score plan
 
 ## When to use
@@ -41,5 +41,5 @@ erhanmeydan/kilnframe prompts/music-plan.md; saturndec/waoowaoo creative-skills/
 
 ## Links
 
-- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`)
-- part of [waoowaoo](../repo/saturndec--waoowaoo.md) (`repo:saturndec/waoowaoo`)
+- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`): method:plan-music-cues-from-a-transcript-timeline provenance names 'erhanmeydan kilnframe'
+- part of [waoowaoo](../repo/saturndec--waoowaoo.md) (`repo:saturndec/waoowaoo`): method:plan-music-cues-from-a-transcript-timeline provenance names 'saturndec waoowaoo'

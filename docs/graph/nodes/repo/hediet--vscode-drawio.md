@@ -11,5 +11,5 @@ Unofficial draw.io editor in VS Code storing diagrams as Git-reviewable XML.
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [draw.io diagram XML](../format/drawio.md) (`format:drawio`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only
+- uses [draw.io diagram XML](../format/drawio.md) (`format:drawio`): repo:hediet/vscode-drawio locator names 'drawio'

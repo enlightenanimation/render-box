@@ -9,4 +9,4 @@ JSON snapshot of a tldraw canvas (records for shapes, bindings, pages, assets) t
 
 ## Links
 
-- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`)
+- part of [tldraw](../repo/tldraw--tldraw.md) (`repo:tldraw/tldraw`): format:tldr summary names 'tldraw'

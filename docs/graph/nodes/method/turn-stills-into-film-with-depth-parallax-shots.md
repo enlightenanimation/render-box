@@ -4,7 +4,7 @@ Method · `method:turn-stills-into-film-with-depth-parallax-shots`
 
 Make a film from stills that is not a slideshow: upscale and depth-map each still, cut a beat-grid animatic, render WebGL depth-parallax camera moves, then grade, finish and run flash and loudness checks.
 
-- Source: https://github.com/austinz21/cinematic-skills/blob/main/skills/still-to-film/SKILL.md
+- Source: https://github.com/austinz21/cinematic-skills/blob/0e5b3fe575740cd022d9ffdec7b7568684c885a5/skills/still-to-film/SKILL.md
 - Licence: MIT
 - Also called: 2.5d parallax, ken burns better, stills to film
 
@@ -42,7 +42,7 @@ austinz21/cinematic-skills skills/still-to-film/SKILL.md
 
 ## Links
 
-- part of [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- uses [Direct shots with explicit camera instructions, not adjectives](direct-shots-with-explicit-camera-instructions-not-adjectives.md) (`method:direct-shots-with-explicit-camera-instructions-not-adjectives`)
-- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`)
+- part of [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`): method:turn-stills-into-film-with-depth-parallax-shots provenance names 'austinz21 cinematic skills'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:turn-stills-into-film-with-depth-parallax-shots method names 'hyperframes'
+- uses [Direct shots with explicit camera instructions, not adjectives](direct-shots-with-explicit-camera-instructions-not-adjectives.md) (`method:direct-shots-with-explicit-camera-instructions-not-adjectives`): read in austinz21/cinematic-skills at 0e5b3fe57574: skills/still-to-film/SKILL.md names 'camera language'

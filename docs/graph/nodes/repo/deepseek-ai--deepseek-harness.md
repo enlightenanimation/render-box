@@ -8,10 +8,11 @@ DeepSeek's coding-agent harness: merged code review and git-worktree view, picke
 - Pinned at: da0d9842537f4ce472691d53ad9467eaa5a0b0a8
 - Licence: MIT
 - Also called: deepseek harness
+- 'deepseek harness' also names, in rank order: `project:deepseek-harness`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

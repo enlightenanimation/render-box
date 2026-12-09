@@ -4,6 +4,8 @@ Method · `method:hold-out-a-view-when-fitting-a-sculpt-to-one-image`
 
 When an agent fits a 3D sculpt to one picture plus generated views, register each generated view's camera, reject inconsistent ones, check several image cues, and score a held-out view that never shapes the surface.
 
+- Source: https://github.com/gokayfem/image-to-sculpt/blob/0fc2e072d9dd7023e0827630adf498ff605cfc16/README.md
+
 ## When to use
 
 Building a 3D model from a single reference image with generated extra views.
@@ -38,4 +40,4 @@ repo:gokayfem/image-to-sculpt; post:2128119494795309057; post:211965430413517658
 
 ## Links
 
-- uses [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`)
+- uses [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`): method:hold-out-a-view-when-fitting-a-sculpt-to-one-image provenance names 'gokayfem image to sculpt'

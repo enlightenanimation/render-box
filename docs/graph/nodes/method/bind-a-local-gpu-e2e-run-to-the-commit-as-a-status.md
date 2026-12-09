@@ -4,6 +4,7 @@ Method · `method:bind-a-local-gpu-e2e-run-to-the-commit-as-a-status`
 
 When WebGL end-to-end tests are too slow on software-GL CI, run them on a real GPU locally and post pending/success/failure as a commit status that branch protection requires.
 
+- Source: https://github.com/thkruz/keeptrack.space/blob/89245e25f5b212ab6dc9d73f42e5f3c0075adfc8/docs/CHANGELOG.md
 - Also called: local e2e gate, self-attested status check
 
 ## When to use
@@ -40,5 +41,5 @@ thkruz/keeptrack.space docs/e2e-merge-gate.md
 
 ## Links
 
-- part of [keeptrack.space](../repo/thkruz--keeptrack.space.md) (`repo:thkruz/keeptrack.space`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [keeptrack.space](../repo/thkruz--keeptrack.space.md) (`repo:thkruz/keeptrack.space`): method:bind-a-local-gpu-e2e-run-to-the-commit-as-a-status provenance names 'thkruz keeptrack space'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): method:bind-a-local-gpu-e2e-run-to-the-commit-as-a-status inputs names 'playwright'

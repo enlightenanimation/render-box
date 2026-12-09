@@ -9,5 +9,5 @@ Prompt-suite eval for a planning stage: each case gives a prompt, audience and d
 
 ## Links
 
-- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`)
-- verifies [Write a verbose LaTeX scene spec before Manim code](../method/write-a-verbose-latex-scene-spec-before-manim-code.md) (`method:write-a-verbose-latex-scene-spec-before-manim-code`)
+- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`): verifier:weighted-rubric-eval-of-explainer-scene-specs locator names 'harleycoops math to manim'
+- verifies [Write a verbose LaTeX scene spec before Manim code](../method/write-a-verbose-latex-scene-spec-before-manim-code.md) (`method:write-a-verbose-latex-scene-spec-before-manim-code`): read in harleycoops/math-to-manim at 67c3b4e32994: configs/eval/m2m2-visual-code-only.toml, configs/eval/m2m2-visual-hierarchical.toml

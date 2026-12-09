@@ -6,6 +6,11 @@ Light each shot on grey clay with a measured three-layer kit (key, fill, practic
 
 - Source: skills/render-studio-lighting/SKILL.md
 
-## Linked from
+## Links
 
-- [Feed the video model a flat grey greybox, not the colourful review render](../method/feed-the-video-model-a-flat-grey-greybox-not-the-review-render.md) (`method:feed-the-video-model-a-flat-grey-greybox-not-the-review-render`) alternative to this
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-studio-lighting/SKILL.md:80 names blender.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-lighting/SKILL.md:21 names sandbox.run
+- uses [video.relight](../op/video.relight.md) (`op:video.relight`): skills/render-studio-lighting/SKILL.md:120 names video.relight
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-studio-lighting/SKILL.md:41 names Blender
+- uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-studio-lighting/SKILL.md:24 names numpy
+- uses [pillow](../tool/pillow.md) (`tool:pillow`): skills/render-studio-lighting/SKILL.md:24 names Pillow

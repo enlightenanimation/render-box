@@ -10,7 +10,7 @@ Local story-to-comic pipeline: one line per panel, lays out pages, renders three
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

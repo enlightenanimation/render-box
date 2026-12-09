@@ -4,7 +4,9 @@ Method · `method:run-each-plan-task-through-implementer-spec-review-and-quality
 
 Execute a written plan task by task: a fresh implementer subagent builds and self-reviews, then a spec reviewer checks it matches the task, then a code-quality reviewer; failures go back to the implementer before the task is marked done.
 
+- Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/superpowers-plugin/skills/subagent-driven-development/SKILL.md
 - Also called: executing plans, implementer prompt, spec reviewer, subagent driven development, two stage review
+- 'subagent driven development' also names, in rank order: `repo:obra/superpowers`
 
 ## When to use
 
@@ -40,7 +42,5 @@ https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/a
 
 ## Links
 
-- part of [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`)
-- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`)
-- uses [Advance a task list only on independent verification](advance-a-task-list-only-on-independent-verification.md) (`method:advance-a-task-list-only-on-independent-verification`)
-- uses [Draft with full context, then review with fresh subagents](draft-with-full-context-then-review-with-fresh-subagents.md) (`method:draft-with-full-context-then-review-with-fresh-subagents`)
+- part of [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`): method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents provenance names 'subagent driven development'
+- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`): method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents provenance names 'zai org zcode'

@@ -41,4 +41,4 @@ https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced
 
 ## Links
 
-- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`)
+- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`): method:drive-an-app-through-revisioned-idempotent-actions provenance names 'krillinai opencreator'

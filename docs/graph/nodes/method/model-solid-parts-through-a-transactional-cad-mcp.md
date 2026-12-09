@@ -4,8 +4,8 @@ Method · `method:model-solid-parts-through-a-transactional-cad-mcp`
 
 An agent builds watertight solids by evaluating compact declarative code in a strict transaction that rolls back non-manifold results, inspects with lint, and exports to mesh and B-Rep formats.
 
-- Source: https://github.com/wrong-nebula/forma
-- Also called: MCP modeling, Sculta, headless CAD, text to CAD
+- Source: https://github.com/wrong-nebula/forma/blob/ef4024e5ae314b951fd5aa147f6e85c9084e0f64/README.md
+- Also called: MCP modeling, Sculta, headless CAD
 
 ## When to use
 
@@ -41,8 +41,8 @@ wrong-nebula/forma SKILL.md, AGENTS.md
 
 ## Links
 
-- part of [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`)
-- uses [3MF](../format/3mf.md) (`format:3mf`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- part of [Forma](../repo/wrong-nebula--forma.md) (`repo:wrong-nebula/forma`): method:model-solid-parts-through-a-transactional-cad-mcp provenance names 'wrong nebula forma'
+- uses [3MF](../format/3mf.md) (`format:3mf`): method:model-solid-parts-through-a-transactional-cad-mcp method names '3mf'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:model-solid-parts-through-a-transactional-cad-mcp method names 'glb'
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): method:model-solid-parts-through-a-transactional-cad-mcp method names 'step'
+- uses [STL](../format/stl.md) (`format:stl`): method:model-solid-parts-through-a-transactional-cad-mcp method names 'stl'

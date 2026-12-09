@@ -4,8 +4,9 @@ Method · `method:derive-a-personal-skill-from-the-users-own-history`
 
 Inventory the user's past sessions and outputs, find recurring choices with evidence, and write them as a reusable skill instead of deciding their preferences in advance.
 
-- Source: https://github.com/thu-maic/openmaic
+- Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
 - Also called: learn from history, personal skill, skill authoring
+- 'skill authoring' also names, in rank order: `method:article-prompts-to-skills`, `method:write-host-neutral-agent-skills`
 
 ## When to use
 
@@ -42,4 +43,4 @@ thu-maic/openmaic skills/agent-runtime/build-personal-skill/SKILL.md
 ## Links
 
 - alternative to [Extract and consolidate durable agent memories](extract-and-consolidate-durable-agent-memories.md) (`method:extract-and-consolidate-durable-agent-memories`): writes a skill file from cited history rather than memory entries
-- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`)
+- part of [OpenMAIC](../repo/thu-maic--openmaic.md) (`repo:thu-maic/openmaic`): method:derive-a-personal-skill-from-the-users-own-history provenance names 'thu maic openmaic'

@@ -4,8 +4,9 @@ Method · `method:code-drawn-video-where-the-user-picks-only-the-style`
 
 Explainers and promos drawn as HTML/CSS/SVG/canvas frames from renderFrame(t), rendered in Chrome, sound synthesized in code, assembled with ffmpeg; the only user choice is one of dozens of named styles.
 
-- Source: https://github.com/bubblebrainbb/bb-video
+- Source: https://github.com/bubblebrainbb/bb-video/blob/19e3f6c03d8a59706f4176eac76d891d2d9df555/skills/bb-video/SKILL.md
 - Also called: code-made video, explainer video, renderFrame, style catalogue
+- 'explainer video' also names, in rank order: `repo:vincentsch/explainroo`, `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
 
 ## When to use
 
@@ -41,7 +42,6 @@ bubblebrainbb/bb-video skills/bb-video/SKILL.md
 
 ## Links
 
-- part of [bb-video](../repo/bubblebrainbb--bb-video.md) (`repo:bubblebrainbb/bb-video`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [bb-video](../repo/bubblebrainbb--bb-video.md) (`repo:bubblebrainbb/bb-video`): method:code-drawn-video-where-the-user-picks-only-the-style provenance names 'bubblebrainbb bb video'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:code-drawn-video-where-the-user-picks-only-the-style method names 'ffmpeg'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:code-drawn-video-where-the-user-picks-only-the-style expected_artifact names 'mp4'

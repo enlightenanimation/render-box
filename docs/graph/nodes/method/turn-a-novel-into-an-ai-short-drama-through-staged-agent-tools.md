@@ -4,6 +4,7 @@ Method · `method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools
 
 Chain tool-only agents: rewrite chapters into a formatted script, extract characters, scenes and props with deduplication against the project, generate reference images, break the script into storyboard paragraphs with video prompts, generate clips and join them with FFmpeg.
 
+- Source: https://github.com/chatfire-ai/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/README.md
 - Also called: AI 短剧, character scene prop extraction, novel to script, short drama pipeline, 漫剧
 
 ## When to use
@@ -40,7 +41,7 @@ https://github.com/chatfire-AI/huobao-drama/tree/c624e5b91ea1645ad6fd8737e7167de
 
 ## Links
 
-- part of [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Generate reference anchors: character sheet, empty scene plate, white prop still](generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still.md) (`method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still`)
-- uses [Split a script into 8-15 s storyboard paragraphs with 3 s video-prompt lines](split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines.md) (`method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines`)
+- part of [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`): method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools provenance names 'chatfire ai huobao drama'
+- uses [Generate reference anchors: character sheet, empty scene plate, white prop still](generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still.md) (`method:generate-reference-anchors-character-sheet-empty-scene-plate-white-prop-still`): read in chatfire-ai/huobao-drama at c624e5b91ea1: CLAUDE.md
+- uses [Split a script into 8-15 s storyboard paragraphs with 3 s video-prompt lines](split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines.md) (`method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines`): method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools method names 'storyboard breaker'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools summary names 'ffmpeg'

@@ -8,11 +8,12 @@ Explorable three.js paper world where houses, trees and people fold up from flat
 - Pinned at: 7fe86e10b254b46c6e7ca1df7ec3db65f5b686dc
 - Licence: MIT
 - Also called: paper world three.js
+- 'kradas' also names, in rank order: `method:render-a-code-drawn-paper-diorama-story-clip`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:keaykub/kradas summary names 'three'
 
 ## Linked from
 

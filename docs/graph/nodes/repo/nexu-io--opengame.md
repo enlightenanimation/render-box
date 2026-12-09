@@ -11,8 +11,7 @@ Open AI game studio: a local coding agent turns a prompt into an action, racing 
 
 ## Links
 
-- cites [One-prompt playable game check](../verifier/one-shot-game-prompt.md) (`verifier:one-shot-game-prompt`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

@@ -4,6 +4,7 @@ Method · `method:run-a-domain-harness-through-one-runner-and-a-verdict-file`
 
 Each domain workspace keeps an editable project file, one runner that validates controls, records provenance and writes per-run artifacts, and a verdict file the agent may not hand-edit.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/README.md
 - Also called: DSH, domain-specific harness, studio.json runner, verdict.json
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/autonomous-ai/openharness store/agents/*/AGENTS.md and skills (templa
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:run-a-domain-harness-through-one-runner-and-a-verdict-file provenance names 'autonomous ai openharness'

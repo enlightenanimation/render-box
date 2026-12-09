@@ -6,6 +6,8 @@ For terrains a > b > c, make one Wang tileset per touching pair in order; each s
 
 - Source: https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f/claude-code/pga-tiles/SKILL.md
 - Also called: autotile, terrain tileset chain, wang tiles
+- 'autotile' also names, in rank order: `method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams`
+- 'wang tiles' also names, in rank order: `method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams`
 
 ## When to use
 
@@ -41,4 +43,4 @@ https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde7
 
 ## Links
 
-- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`)
+- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`): method:chain-autotiling-terrain-tilesets-pair-by-pair provenance names 'lexingel pixellab game art'

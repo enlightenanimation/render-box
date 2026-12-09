@@ -8,10 +8,11 @@ Browser image to printable bead pattern with palette editing, no upload.
 - Pinned at: 62b4d9b3f36874e9e9c89364ecc6cc02679ab88d
 - Licence: Apache-2.0
 - Also called: bead pattern
+- 'bead pattern' also names, in rank order: `method:draw-bead-pattern-pixel-art-through-palette-locked-batched-ops`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

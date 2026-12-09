@@ -4,7 +4,9 @@ Method · `method:generate-dxf-cut-profiles-from-build123d-sources`
 
 Write 2D outlines (panels, gaskets, flat patterns) as build123d Python, regenerate DXF from source, and validate it for laser, plasma or waterjet cutting.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/text-to-cad/skills/dxf/SKILL.md
 - Also called: build123d 2d, dxf, flat pattern, laser cut
+- 'dxf' also names, in rank order: `format:dxf`
 
 ## When to use
 
@@ -40,7 +42,6 @@ github.com/autonomous-ai/openharness store/agents/text-to-cad/skills/dxf (from e
 
 ## Links
 
-- implements [DXF](../format/dxf.md) (`format:dxf`)
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
-- requires [build123d](../tool/build123d.md) (`tool:build123d`)
-- uses [cad.build](../op/cad.build.md) (`op:cad.build`)
+- implements [DXF](../format/dxf.md) (`format:dxf`): method:generate-dxf-cut-profiles-from-build123d-sources summary names 'dxf'
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:generate-dxf-cut-profiles-from-build123d-sources provenance names 'earthtojake text to cad'
+- uses [build123d](../tool/build123d.md) (`tool:build123d`): method:generate-dxf-cut-profiles-from-build123d-sources summary names 'build123d'

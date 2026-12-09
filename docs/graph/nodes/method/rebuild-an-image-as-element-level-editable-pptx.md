@@ -4,6 +4,7 @@ Method · `method:rebuild-an-image-as-element-level-editable-pptx`
 
 Reconstruct a figure or screenshot as native PowerPoint text, shapes, connectors and separate pictures, never a flattened image behind invisible text.
 
+- Source: https://github.com/arinin77/image2editable-ppt/blob/e4165af6bb479ac1b8bb5573162108c453a751cc/skills/image-to-editable-pptx/SKILL.md
 - Also called: figure to pptx, image to editable ppt, 图片可编辑化
 
 ## When to use
@@ -40,5 +41,5 @@ skills/image-to-editable-pptx/SKILL.md, arinin77/image2editable-ppt@e4165af6
 
 ## Links
 
-- implements [PowerPoint deck](../format/pptx.md) (`format:pptx`)
-- part of [Image2EditablePPT](../repo/arinin77--image2editable-ppt.md) (`repo:arinin77/image2editable-ppt`)
+- implements [PowerPoint deck](../format/pptx.md) (`format:pptx`): method:rebuild-an-image-as-element-level-editable-pptx summary names 'powerpoint'
+- part of [Image2EditablePPT](../repo/arinin77--image2editable-ppt.md) (`repo:arinin77/image2editable-ppt`): method:rebuild-an-image-as-element-level-editable-pptx provenance names 'arinin77 image2editable ppt'

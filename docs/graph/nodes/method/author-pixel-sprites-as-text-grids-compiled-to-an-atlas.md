@@ -4,6 +4,7 @@ Method · `method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas`
 
 Every sprite is a text file with one character per pixel and every colour from a palette file; a compiler builds a spritesheet atlas plus metadata (footprints, origins, spots, lights) and enlarged previews to check.
 
+- Source: https://github.com/new-altitude/oddboro/blob/653d92456fc8970c562beaccd250a87470a3667e/packages/sprites/CLAUDE.md
 - Also called: px sprites, sprites drawn by claude, text pixel art
 
 ## When to use
@@ -41,8 +42,7 @@ https://github.com/New-Altitude/Oddboro/blob/653d92456fc8970c562beaccd250a87470a
 ## Links
 
 - alternative to [Draw game art as text specs that scripts render and check](draw-game-art-as-text-specs-rendered-and-checked-by-scripts.md) (`method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts`): one-character-per-pixel grids compiled to an atlas rather than JSON/SVG specs
-- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`)
-- requires [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`)
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas provenance names 'new altitude oddboro'
 
 ## Linked from
 

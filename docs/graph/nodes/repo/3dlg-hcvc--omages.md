@@ -11,8 +11,8 @@ Code for Object Images: 64x64 image representation of UV-mapped 3D objects gener
 
 ## Links
 
-- implements [An Object is Worth 64x64 Pixels](../paper/arxiv--2408.03178.md) (`paper:arxiv:2408.03178`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [An Object is Worth 64x64 Pixels](../paper/arxiv--2408.03178.md) (`paper:arxiv:2408.03178`): repo:3dlg-hcvc/omages summary names 'object images'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

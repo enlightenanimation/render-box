@@ -11,5 +11,4 @@ Portrait animation of humans and animals from a driving video with stitching and
 
 ## Links
 
-- alternative to [face.from_audio](../op/face.from_audio.md) (`op:face.from_audio`): drives a still face from a performance video instead of from audio
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

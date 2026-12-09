@@ -11,5 +11,4 @@ Grows bitmaps and tile levels whose NxN patterns all occur in a small example.
 
 ## Links
 
-- alternative to [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`): example-driven constraint synthesis
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

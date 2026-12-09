@@ -7,3 +7,7 @@ Collection of hundreds of product launch videos posted on X, browsable as refere
 - Source: https://okara.ai/launch-library
 - Licence: proprietary
 - Also called: launch library, launch videos
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

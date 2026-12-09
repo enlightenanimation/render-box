@@ -4,6 +4,7 @@ Method · `method:protect-measured-working-generation-lanes-while-fixing-others`
 
 Before changing a multi-backend generation router, measure each lane; lanes with enough recent successes are frozen, and new engines only go behind them as fallbacks.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/130-forge-hardening-30-rig-tool.md
 - Also called: do not touch working backend, fallback behind working rung, protected lanes
 
 ## When to use
@@ -40,4 +41,4 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/130-forge-hardening-30-rig-tool
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:protect-measured-working-generation-lanes-while-fixing-others provenance names 'nirholas three ws'

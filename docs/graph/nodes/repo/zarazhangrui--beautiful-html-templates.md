@@ -9,4 +9,4 @@ Gallery of single-file HTML presentation themes (8-bit orbit, cobalt grid, vellu
 
 ## Links
 
-- uses [HTML](../format/html.md) (`format:html`)
+- uses [HTML](../format/html.md) (`format:html`): repo:zarazhangrui/beautiful-html-templates summary names 'single file html'

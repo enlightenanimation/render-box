@@ -4,8 +4,9 @@ Method · `method:build-a-color-system-as-role-named-ramps-checked-on-real-backg
 
 A small set of perceptual ramps named by role (surface, text, action, status), generated and converted in modern colour formats, with contrast verified against the backgrounds each colour actually renders on.
 
-- Source: https://github.com/genex-games/genex-desktop/blob/main/.agents/skills/better-colors/SKILL.md
+- Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/.agents/skills/better-colors/SKILL.md
 - Also called: contrast check, palette generation, semantic color tokens
+- 'contrast check' also names, in rank order: `verifier:design-md-lint-and-diff`
 
 ## When to use
 
@@ -41,4 +42,4 @@ genex-games/genex-desktop .agents/skills/better-colors/SKILL.md and .claude/skil
 
 ## Links
 
-- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`)
+- part of [Genex Desktop](../repo/genex-games--genex-desktop.md) (`repo:genex-games/genex-desktop`): method:build-a-color-system-as-role-named-ramps-checked-on-real-backgrounds provenance names 'genex games genex desktop'

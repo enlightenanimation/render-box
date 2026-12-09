@@ -10,4 +10,4 @@ Free app turning a hummed melody into loops or songs with a local model.
 
 ## Links
 
-- uses [YuE2](../model/yue2.md) (`model:yue2`)
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

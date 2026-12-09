@@ -41,4 +41,4 @@ https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7f
 
 ## Links
 
-- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`)
+- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`): method:prototype-one-mechanic-question-with-keep-kill-signals provenance names 'gamedev skills awesome gamedev agent skills'

@@ -11,4 +11,4 @@ Monocular video to 4D Gaussian reconstruction (SIGGRAPH Asia 2024).
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

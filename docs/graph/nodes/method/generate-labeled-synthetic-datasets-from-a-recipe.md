@@ -4,8 +4,9 @@ Method · `method:generate-labeled-synthetic-datasets-from-a-recipe`
 
 Describe a vision dataset as a versioned recipe (classes, scene type, randomization, sensors, formats) and render it with labels taken from geometry ID passes, never from image models.
 
-- Source: repo:nirholas/three.ws prompts/archive/200-twin-01-synthetic-data-studio.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/200-twin-01-synthetic-data-studio.md
 - Also called: domain randomization dataset, synthetic data
+- 'synthetic data' also names, in rank order: `method:render-annotated-synthetic-training-images-with-blenderproc`
 
 ## When to use
 
@@ -41,5 +42,5 @@ repo:nirholas/three.ws prompts/archive/200-twin-01-synthetic-data-studio.md
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:generate-labeled-synthetic-datasets-from-a-recipe provenance names 'nirholas three ws'
+- requires [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`): method:generate-labeled-synthetic-datasets-from-a-recipe method names 'infinigen'

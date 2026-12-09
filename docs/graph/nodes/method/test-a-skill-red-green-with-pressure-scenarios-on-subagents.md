@@ -4,6 +4,7 @@ Method · `method:test-a-skill-red-green-with-pressure-scenarios-on-subagents`
 
 Write a skill like a test-first change: run a pressure scenario on a subagent without the skill and record how it fails and rationalises, write the smallest skill that answers those failures, re-run until it complies, then close new loopholes.
 
+- Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/superpowers-plugin/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
 - Also called: TDD for skills, baseline without skill, skill pressure test, writing skills
 
 ## When to use
@@ -41,6 +42,5 @@ https://github.com/zai-org/ZCode/tree/82a618d43999f50b22115cfba5d602ec2c6b9e8b/a
 ## Links
 
 - alternative to [Test agent skills with a static lint, a behavioural spec and a fix-retest loop](skill-static-lint-and-behavioral-spec-test.md) (`method:skill-static-lint-and-behavioral-spec-test`): behavioural baseline-then-skill runs instead of static lint of the file
-- part of [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`)
-- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`)
-- uses [Skill with-and-without ablation (SkillEvaluator Tier 3)](../verifier/skill-with-and-without-ablation.md) (`verifier:skill-with-and-without-ablation`)
+- part of [superpowers (obra)](../repo/obra--superpowers.md) (`repo:obra/superpowers`): method:test-a-skill-red-green-with-pressure-scenarios-on-subagents provenance names 'superpowers'
+- part of [ZCode](../repo/zai-org--zcode.md) (`repo:zai-org/zcode`): method:test-a-skill-red-green-with-pressure-scenarios-on-subagents provenance names 'zai org zcode'

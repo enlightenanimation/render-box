@@ -4,8 +4,9 @@ Method · `method:record-a-product-demo-and-import-it-as-an-editable-composition
 
 Capture real UI interactions with a canvas-capture recorder, then import the take as an editable composition whose cursor moves are keyframes that can be retimed.
 
-- Source: https://github.com/remotion-dev/remotion
+- Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/.agents/skills/product-recording/SKILL.md
 - Also called: cursor keyframes, product demo video, screen recording to composition
+- 'product demo video' also names, in rank order: `method:pick-a-video-production-route-per-asset-with-real-ui-capture`
 
 ## When to use
 
@@ -41,5 +42,5 @@ remotion-dev/remotion .agents/skills/product-recording/SKILL.md; import-canvas-c
 
 ## Links
 
-- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`)
-- requires [Remotion](../tool/remotion.md) (`tool:remotion`)
+- part of [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`): method:record-a-product-demo-and-import-it-as-an-editable-composition provenance names 'remotion dev remotion'
+- uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:record-a-product-demo-and-import-it-as-an-editable-composition provenance names 'remotion'

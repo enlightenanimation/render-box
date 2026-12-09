@@ -10,7 +10,7 @@ NVIDIA diffusion training and sampling code; reference implementation for autogu
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [CC-BY-NC-SA-4.0](../licence/cc-by-nc-sa-4.0.md) (`licence:cc-by-nc-sa-4.0`): licence field: CC-BY-NC-SA-4.0
 
 ## Linked from
 

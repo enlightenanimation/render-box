@@ -11,7 +11,7 @@ Largest collection of viral Opus-made code videos, each with its prompt.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

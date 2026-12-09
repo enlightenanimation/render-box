@@ -7,7 +7,3 @@ Model · `model:freepik/f-lite`
 - Source: https://huggingface.co/Freepik/F-Lite
 - Weights (GB): 20
 - Also called: licence-clean image model
-
-## Links
-
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): closed or open generator usable as a generation route beside the hosted generators

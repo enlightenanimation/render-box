@@ -4,8 +4,9 @@ Method · `method:generate-live2d-motions-from-analyzed-parameter-ranges`
 
 Add motions to a Live2D model with JSON only: analyze its parameters, safe ranges and physics outputs, write per-model motion definitions, generate and register, validate with an independent checker, then screenshot playback headless.
 
-- Source: repo:shinshin86/live2d-add-motion-sample-web-ui
+- Source: https://github.com/shinshin86/live2d-add-motion-sample-web-ui/blob/55307c861e8b463109075416acee25b880a8e4a3/README.md
 - Also called: Live2D motion, model3.json, motion3.json
+- 'motion3 json' also names, in rank order: `format:live2d-motion-json`
 
 ## When to use
 
@@ -41,6 +42,5 @@ repo:shinshin86/live2d-add-motion-sample-web-ui AGENTS.md
 
 ## Links
 
-- part of [live2d-add-motion-sample-web-ui](../repo/shinshin86--live2d-add-motion-sample-web-ui.md) (`repo:shinshin86/live2d-add-motion-sample-web-ui`)
-- uses [Live2D motion JSON](../format/live2d-motion-json.md) (`format:live2d-motion-json`)
-- uses [Live2D Cubism](../tool/live2d-cubism.md) (`tool:live2d-cubism`)
+- part of [live2d-add-motion-sample-web-ui](../repo/shinshin86--live2d-add-motion-sample-web-ui.md) (`repo:shinshin86/live2d-add-motion-sample-web-ui`): method:generate-live2d-motions-from-analyzed-parameter-ranges provenance names 'shinshin86 live2d add motion sample web ui'
+- uses [Live2D motion JSON](../format/live2d-motion-json.md) (`format:live2d-motion-json`): format:live2d-motion-json summary names 'live2d motion'

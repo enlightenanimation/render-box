@@ -4,6 +4,8 @@ Method · `method:keep-a-hidden-rig-active-when-a-visible-prop-follows-its-node`
 
 Removing an invisible rig can make a prop stop following its animated contact.
 
+- Source: docs/methods-animation-motion.md#keep-a-hidden-rig-active-when-a-visible-prop-follows-its-node
+
 ## Decide
 
 Separate skeleton evaluation from its render visibility. Bind the visible prop to a named node and inspect a second frame after hiding geometry.

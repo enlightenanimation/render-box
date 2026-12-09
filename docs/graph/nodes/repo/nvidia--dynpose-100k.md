@@ -6,7 +6,4 @@ NVIDIA dataset of 100K dynamic internet videos with estimated camera poses; refe
 
 - Source: https://github.com/nvidia/dynpose-100k
 - Also called: DynPose
-
-## Links
-
-- verifies [measure.motion](../op/measure.motion.md) (`op:measure.motion`)
+- 'dynpose' also names, in rank order: `project:nvidia-dynpose-100k`

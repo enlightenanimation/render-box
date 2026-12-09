@@ -11,4 +11,4 @@ Early Rust game engine for scalable world simulation with a modular GPU renderer
 
 ## Links
 
-- requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`)
+- requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`): licence field: MPL-2.0

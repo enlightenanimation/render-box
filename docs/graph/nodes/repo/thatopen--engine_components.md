@@ -11,5 +11,5 @@ TypeScript BIM components on three.js: dimensions, floor-plan navigation, IFC ha
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [IFC](../format/ifc.md) (`format:ifc`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [IFC](../format/ifc.md) (`format:ifc`): repo:thatopen/engine_components summary names 'bim'

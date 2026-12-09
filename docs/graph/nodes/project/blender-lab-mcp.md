@@ -9,7 +9,7 @@ Blender Foundation's first-party MCP for Blender 5.1 and later.
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [blender](../tool/blender.md) (`tool:blender`): project:blender-lab-mcp summary names 'blender'
 
 ## Linked from
 

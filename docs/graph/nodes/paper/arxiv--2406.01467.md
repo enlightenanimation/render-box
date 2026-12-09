@@ -6,8 +6,9 @@ Plug-in rasterizer that computes accurate depth and normals from unchanged 3D Ga
 
 - Source: https://arxiv.org/abs/2406.01467
 - Also called: RaDe-GS, splat depth
+- 'rade gs' also names, in rank order: `repo:baowenz/rade-gs`
+- 'splat depth' also names, in rank order: `repo:baowenz/rade-gs`
 
 ## Links
 
-- implements [RaDe-GS](../repo/baowenz--rade-gs.md) (`repo:baowenz/rade-gs`)
-- uses [Gaussian splat PLY](../format/gaussian-ply.md) (`format:gaussian-ply`)
+- implements [RaDe-GS](../repo/baowenz--rade-gs.md) (`repo:baowenz/rade-gs`): repo:baowenz/rade-gs summary names 'rade gs'

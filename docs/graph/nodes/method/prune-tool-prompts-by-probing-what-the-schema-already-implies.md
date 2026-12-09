@@ -41,4 +41,4 @@ can1357/oh-my-pi@28d999a1b0 .omp/skills/tool-prompt-optimization/SKILL.md
 
 ## Links
 
-- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`)
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): method:prune-tool-prompts-by-probing-what-the-schema-already-implies provenance names 'can1357 oh my pi'

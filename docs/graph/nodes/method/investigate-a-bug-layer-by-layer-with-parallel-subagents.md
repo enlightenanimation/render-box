@@ -4,6 +4,7 @@ Method · `method:investigate-a-bug-layer-by-layer-with-parallel-subagents`
 
 Split a bug across its layers (store, generation/geometry, UI, persistence), send one focused investigator per layer that reports OK, suspicious or bug with file:line evidence, then fix every implicated layer after reproducing.
 
+- Source: https://github.com/andymai/gridfinity-layout-tool/blob/804cda0c5e6a218125f66e640fa76365502598d6/.claude/agents/bugfix-investigator.md
 - Also called: bugfix workflow, multi-layer investigation, parallel investigators
 
 ## When to use
@@ -40,4 +41,4 @@ andymai/gridfinity-layout-tool .claude/commands/investigate.md; bugfix.md; .clau
 
 ## Links
 
-- part of [gridfinity-layout-tool](../repo/andymai--gridfinity-layout-tool.md) (`repo:andymai/gridfinity-layout-tool`)
+- part of [gridfinity-layout-tool](../repo/andymai--gridfinity-layout-tool.md) (`repo:andymai/gridfinity-layout-tool`): method:investigate-a-bug-layer-by-layer-with-parallel-subagents provenance names 'andymai gridfinity layout tool'

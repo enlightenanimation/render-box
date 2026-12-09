@@ -11,7 +11,7 @@ MIT C++ 2D engine with Box2D for desktop, mobile and web.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,8 +4,10 @@ Method · `method:specify-a-camera-move-by-start-path-stop-and-invariants`
 
 Write each shot's camera instruction as four parts so an agent or model executes the move exactly and keeps the subject stable.
 
+- Source: https://github.com/AustinZ21/cinematic-skills/blob/0e5b3fe575740cd022d9ffdec7b7568684c885a5/README.md
 - Status: proposed
 - Also called: camera move spec, cinematic skills, shot direction
+- 'cinematic skills' also names, in rank order: `repo:austinz21/cinematic-skills`
 
 ## When to use
 
@@ -41,9 +43,4 @@ github.com/AustinZ21/cinematic-skills; post:2129923891623510067
 
 ## Links
 
-- implements [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`)
-- uses [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`)
-
-## Linked from
-
-- [Direct a Blender camera move from a hero frame with sensor-first lens math](direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math.md) (`method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`) alternative to this
+- implements [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`): method:specify-a-camera-move-by-start-path-stop-and-invariants provenance names 'austinz21 cinematic skills'

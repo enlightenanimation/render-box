@@ -8,11 +8,13 @@ Metric per-pixel depth at full resolution, sharp edges and steady across frames,
 - Pinned at: aa389cbb0b74341664ed663a0966c859905cd6c0
 - Licence: unknown
 - Also called: depth pro, metric depth
+- 'depth pro 2' also names, in rank order: `method:convert-focal-normalized-inverse-depth-to-metres`
+- 'metric depth' also names, in rank order: `method:anchor-relative-depth-to-metric-with-sparse-measurements`, `method:convert-focal-normalized-inverse-depth-to-metres`
 
 ## Links
 
 - alternative to [video.depth](../op/video.depth.md) (`op:video.depth`): metric depth in meters versus relative depth; weights reported noncommercial
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

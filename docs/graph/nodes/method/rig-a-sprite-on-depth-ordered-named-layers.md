@@ -4,7 +4,9 @@ Method · `method:rig-a-sprite-on-depth-ordered-named-layers`
 
 Split a character onto named layers ordered back to front (shadow, far leg, far arm, torso, head, near leg, near arm) so animation moves cels instead of redrawing pixels.
 
+- Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/rig/SKILL.md
 - Also called: cel animation layers, sprite rig
+- 'sprite rig' also names, in rank order: `method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer`
 
 ## When to use
 
@@ -40,10 +42,9 @@ github.com/with-pebbly/aseprite-ai-artist skills/rig
 
 ## Links
 
-- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`)
-- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`)
+- part of [Aseprite AI Artist](../repo/with-pebbly--aseprite-ai-artist.md) (`repo:with-pebbly/aseprite-ai-artist`): method:rig-a-sprite-on-depth-ordered-named-layers provenance names 'with pebbly aseprite ai artist'
+- uses [Aseprite](../tool/aseprite.md) (`tool:aseprite`): method:rig-a-sprite-on-depth-ordered-named-layers provenance names 'aseprite'
 
 ## Linked from
 
-- [Build a layered 2D avatar from one image by generated part redraws](build-a-layered-2d-avatar-from-one-image-by-generated-part-redraws.md) (`method:build-a-layered-2d-avatar-from-one-image-by-generated-part-redraws`) uses this
 - [Rig a 2D character from one illustration via layer split](rig-a-2d-character-from-one-illustration-via-layer-split.md) (`method:rig-a-2d-character-from-one-illustration-via-layer-split`) alternative to this

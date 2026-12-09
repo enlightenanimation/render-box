@@ -42,6 +42,7 @@ https://github.com/earthtojake/text-to-cad@f288a308c42c skills/engineering-drawi
 
 ## Links
 
-- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`)
-- requires [build123d](../tool/build123d.md) (`tool:build123d`)
-- uses [PDF](../format/pdf.md) (`format:pdf`)
+- part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:project-an-engineering-drawing-from-the-3d-part provenance names 'earthtojake text to cad'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- requires [build123d](../tool/build123d.md) (`tool:build123d`): method:project-an-engineering-drawing-from-the-3d-part inputs names 'build123d'
+- uses [PDF](../format/pdf.md) (`format:pdf`): method:project-an-engineering-drawing-from-the-3d-part summary names 'pdf'

@@ -8,11 +8,12 @@ HeyGen's open renderer turning HTML, CSS, media and seekable animations into det
 - Pinned at: 1fbc45f589b4d12dbe8b9f3ed0cbd72ffa49ca9a
 - Licence: Apache-2.0
 - Also called: HyperFrames, hyperframes
+- 'hyperframes' also names, in rank order: `tool:hyperframes`
 
 ## Links
 
-- part of [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- part of [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): repo:heygen-com/hyperframes locator names 'hyperframes'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

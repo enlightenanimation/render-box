@@ -11,7 +11,7 @@ Transit vehicles moving on real routes over a 3D map on a simulated clock with p
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

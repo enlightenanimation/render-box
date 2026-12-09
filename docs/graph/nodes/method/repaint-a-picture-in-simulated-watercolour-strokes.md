@@ -41,5 +41,5 @@ codepawl/creator-generalist@8d0e48ff55 plugins/2d-generalist/skills/paint-with-c
 
 ## Links
 
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:repaint-a-picture-in-simulated-watercolour-strokes provenance names 'codepawl creator generalist'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in codepawl/creator-generalist at 8d0e48ff552a: plugins/2d-generalist/skills/paint-with-code/SKILL.md names 'ffmpeg'

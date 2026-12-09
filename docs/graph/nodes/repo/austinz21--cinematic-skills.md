@@ -6,14 +6,13 @@ Vendor-neutral agent skills for directing camera moves and turning stills into f
 
 - Source: https://github.com/austinz21/cinematic-skills
 - Pinned at: 0e5b3fe575740cd022d9ffdec7b7568684c885a5
-- Licence: unknown
+- Licence: MIT
 - Also called: camera move skills
+- 'cinematic skills' also names, in rank order: `method:specify-a-camera-move-by-start-path-stop-and-invariants`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

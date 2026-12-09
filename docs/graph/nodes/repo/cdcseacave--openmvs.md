@@ -12,4 +12,4 @@ C++ multi-view stereo: dense point cloud, mesh, refinement and texturing from ca
 ## Links
 
 - alternative to [mve](../tool/mve.md) (`tool:mve`): fuller dense reconstruction with mesh refinement; AGPL licence limits use
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0-only

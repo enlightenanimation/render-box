@@ -41,4 +41,4 @@ PrimeIntellect-ai/verifiers tests/unit/harnesses/test_prompt_transport.py @c3d76
 
 ## Links
 
-- part of [verifiers](../repo/willccbb--verifiers.md) (`repo:willccbb/verifiers`)
+- part of [verifiers](../repo/willccbb--verifiers.md) (`repo:willccbb/verifiers`): method:pass-agent-prompts-by-file-never-on-the-command-line provenance names 'verifiers'

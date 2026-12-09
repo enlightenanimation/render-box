@@ -9,4 +9,4 @@ Flat cel-shaded anime style adapter for MiniMax H3 text-to-video in ComfyUI; loa
 
 ## Links
 
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): model:akhaliq/minimax-h3-anime-2d-style-lora summary names 'comfyui'

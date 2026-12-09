@@ -11,8 +11,7 @@ Parametric CAD editor with constrained sketches and a feature timeline, opening 
 
 ## Links
 
-- alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): interactive parametric editor vs code-built CAD
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

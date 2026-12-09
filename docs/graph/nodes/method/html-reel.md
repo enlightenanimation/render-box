@@ -41,10 +41,7 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`)
-- uses [measure.layout](../op/measure.layout.md) (`op:measure.layout`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:html-reel provenance names 'mengto skills'
 
 ## Linked from
 

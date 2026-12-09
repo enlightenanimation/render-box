@@ -6,6 +6,7 @@ Describe pixel art as JSON recipes (palette, sprite grids, poses, motion templat
 
 - Source: https://github.com/skulitom/Pixelbolt/blob/e66e33d4559d271990649ed874abb12ea9c3e476/skills/pixelbolt-pixel-art/SKILL.md
 - Also called: palette bake, pixel effect recipe, pixelbolt, sprite sheet json
+- 'pixelbolt' also names, in rank order: `repo:skulitom/pixelbolt`
 
 ## When to use
 
@@ -42,5 +43,5 @@ https://github.com/skulitom/Pixelbolt/blob/e66e33d4559d271990649ed874abb12ea9c3e
 ## Links
 
 - alternative to [Author pixel sprites as text grids compiled to an atlas](author-pixel-sprites-as-text-grids-compiled-to-an-atlas.md) (`method:author-pixel-sprites-as-text-grids-compiled-to-an-atlas`): both compile text sources to sprites; this adds simulated effects and poses
-- part of [Pixelbolt](../repo/skulitom--pixelbolt.md) (`repo:skulitom/pixelbolt`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [Pixelbolt](../repo/skulitom--pixelbolt.md) (`repo:skulitom/pixelbolt`): method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette provenance names 'skulitom pixelbolt'
+- uses [PNG](../format/png.md) (`format:png`): method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette summary names 'png'

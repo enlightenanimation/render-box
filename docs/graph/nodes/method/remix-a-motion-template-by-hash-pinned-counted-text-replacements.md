@@ -4,7 +4,7 @@ Method · `method:remix-a-motion-template-by-hash-pinned-counted-text-replacemen
 
 Describe a remix as the source file's SHA-256 plus an ordered list of exact from/to string swaps, each with the number of matches it must hit, so a remix fails loudly when the template changes.
 
-- Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/library/skills/openmotion-design-remix/presets/code-3d-extrude.json
+- Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/library/skills/openmotion-design-remix/scripts/materialize.mjs
 - Also called: counted replacement, remix preset, template preset
 
 ## When to use
@@ -41,5 +41,5 @@ nexu-io/openmotion library/skills/openmotion-design-remix/presets/*.json
 
 ## Links
 
-- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [OpenMotion](../repo/nexu-io--openmotion.md) (`repo:nexu-io/openmotion`): method:remix-a-motion-template-by-hash-pinned-counted-text-replacements provenance names 'nexu io openmotion'
+- uses [JSON](../format/json.md) (`format:json`): method:remix-a-motion-template-by-hash-pinned-counted-text-replacements provenance names 'json'

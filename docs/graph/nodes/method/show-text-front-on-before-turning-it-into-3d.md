@@ -41,5 +41,5 @@ https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e
 
 ## Links
 
-- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`)
-- uses [manim](../tool/manim.md) (`tool:manim`)
+- part of [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`): method:show-text-front-on-before-turning-it-into-3d provenance names 'harleycoops math to manim'
+- uses [manim](../tool/manim.md) (`tool:manim`): method:show-text-front-on-before-turning-it-into-3d provenance names 'manim'

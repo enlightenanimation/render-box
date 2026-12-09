@@ -4,6 +4,7 @@ Method · `method:run-a-bug-fix-as-a-staged-multi-agent-goal`
 
 Split a bug fix among agents in stages: reproduce with exact steps, find the cause, add a failing test then fix, and have a different member review, each stage with its own acceptance.
 
+- Source: https://github.com/fei2411/deepseek-bot/blob/75ad7f7bd45573c1ed2c9b58dcd41f790c9eb104/ds-bot/src/host/skills/catalog/bug-fix-goal/SKILL.md
 - Also called: group goal, multi-agent bug fix
 
 ## When to use
@@ -40,4 +41,4 @@ fei2411/deepseek-bot ds-bot/src/host/skills/catalog/bug-fix-goal/SKILL.md
 
 ## Links
 
-- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`)
+- part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`): method:run-a-bug-fix-as-a-staged-multi-agent-goal provenance names 'fei2411 deepseek bot'

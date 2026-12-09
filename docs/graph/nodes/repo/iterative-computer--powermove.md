@@ -11,8 +11,7 @@ Open Rust video editor designed for agents to drive and rewrite: grading, ProRes
 
 ## Links
 
-- alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): post offers it as an agent-native editor instead of HTML-rendered video
-- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`)
+- requires [AGPL-3.0](../licence/agpl-3.0.md) (`licence:agpl-3.0`): licence field: AGPL-3.0
 
 ## Linked from
 

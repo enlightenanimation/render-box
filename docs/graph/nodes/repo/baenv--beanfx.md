@@ -8,10 +8,12 @@ Claude Code plugin that writes pixel-art game effects in Rust from a description
 - Pinned at: b5b98c6255dcc04c361815e1b6b5070bd44500e5
 - Licence: MIT
 - Also called: pixel effects
+- 'beanfx' also names, in rank order: `method:draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-layer`
+- 'pixel effects' also names, in rank order: `repo:kasperzackgames/chatgpt-pixel-effects`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

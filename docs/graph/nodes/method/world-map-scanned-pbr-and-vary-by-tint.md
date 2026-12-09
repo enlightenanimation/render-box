@@ -4,6 +4,7 @@ Method · `method:world-map-scanned-pbr-and-vary-by-tint`
 
 Apply scanned CC0 PBR sets with world-space planar mapping in metres per repeat, share texture objects, and vary one set across buildings with grey tints and scales instead of more textures.
 
+- Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/materials.md
 - Also called: PBR tint variation, Poly Haven textures, world mapping textures
 
 ## When to use
@@ -40,5 +41,5 @@ github.com/meshy-dev/threert .claude/skills/threert-scene-authoring/references/m
 
 ## Links
 
-- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`)
-- uses [Poly Haven](../project/polyhaven.md) (`project:polyhaven`)
+- part of [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`): method:world-map-scanned-pbr-and-vary-by-tint provenance names 'meshy dev threert'
+- uses [Poly Haven](../project/polyhaven.md) (`project:polyhaven`): read in meshy-dev/threert at 127d7a4ab563: .claude/skills/threert-scene-authoring/references/assets.md names 'poly haven'

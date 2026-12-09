@@ -11,8 +11,4 @@ Kanban board that runs many coding agents in parallel git worktrees and collects
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-
-## Linked from
-
-- [Run an issue-to-release agent factory with one human approver](../method/run-an-issue-to-release-agent-factory-with-one-human-approver.md) (`method:run-an-issue-to-release-agent-factory-with-one-human-approver`) alternative to this
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

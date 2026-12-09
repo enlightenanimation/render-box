@@ -4,7 +4,7 @@ Method · `method:transfer-a-policy-between-physics-backends-with-one-joint-orde
 
 Move a trained policy between PhysX and Newton MJWarp: keep one MDP, fix one joint and body ordering for training and replay, and match drives such as mimic joints.
 
-- Source: https://github.com/isaac-sim/IsaacLab
+- Source: https://github.com/isaac-sim/IsaacLab/blob/be13d848242455cd209316a9018a2d5e485bced7/skills/user/isaaclab-transferring-policies-sim-to-sim/SKILL.md
 - Also called: backend presets, mjwarp, physx to newton, policy transfer, sim to sim
 
 ## When to use
@@ -41,7 +41,6 @@ isaac-sim/IsaacLab skills/user/isaaclab-transferring-policies-sim-to-sim/SKILL.m
 
 ## Links
 
-- part of [Isaac Lab](../repo/isaac-sim--isaaclab.md) (`repo:isaac-sim/isaaclab`)
-- requires [MuJoCo](../tool/mujoco.md) (`tool:mujoco`)
-- requires [Newton physics engine](../tool/newton.md) (`tool:newton`)
-- requires [NVIDIA PhysX](../tool/physx.md) (`tool:physx`)
+- part of [Isaac Lab](../repo/isaac-sim--isaaclab.md) (`repo:isaac-sim/isaaclab`): method:transfer-a-policy-between-physics-backends-with-one-joint-order provenance names 'isaac sim isaaclab'
+- uses [Newton](../tool/newton-physics.md) (`tool:newton-physics`): method:transfer-a-policy-between-physics-backends-with-one-joint-order summary names 'newton'
+- uses [NVIDIA PhysX](../tool/physx.md) (`tool:physx`): method:transfer-a-policy-between-physics-backends-with-one-joint-order summary names 'physx'

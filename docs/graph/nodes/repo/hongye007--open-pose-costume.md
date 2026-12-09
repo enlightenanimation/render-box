@@ -10,4 +10,4 @@ App combining a chosen pose, outfit and optional face reference into a character
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

@@ -4,7 +4,7 @@ Method · `method:triage-a-game-remake-for-store-compliance`
 
 Classify a remixed game green, yellow or red by a compliance audit; skip, patch in place, or detach into a fresh scratch-authored project with a provenance record.
 
-- Source: https://github.com/nexu-io/opengame/tree/main/.agents/skills/opengame-original-remake
+- Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/.agents/skills/opengame-original-remake/SKILL.md
 - Licence: Apache-2.0
 - Also called: clean-room remake, compliance audit, original remake, provenance.json
 
@@ -42,4 +42,5 @@ nexu-io/opengame .agents/skills/opengame-original-remake/SKILL.md
 
 ## Links
 
-- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`)
+- part of [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`): method:triage-a-game-remake-for-store-compliance provenance names 'nexu io opengame'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

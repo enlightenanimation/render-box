@@ -11,7 +11,7 @@ Tencent A.I.G scans MCP tools and agent skills for risky behaviour and models fo
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

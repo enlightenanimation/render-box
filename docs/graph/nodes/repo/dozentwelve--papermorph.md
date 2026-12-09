@@ -11,7 +11,7 @@ Agent skill turning textbooks into narrated interactive lessons that animate for
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -11,8 +11,8 @@ Isometric browser RPG generating every texture, mesh, rig, animation and sound a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:iamlukethedev/the-ninth-vigil summary names 'three'
 
 ## Linked from
 

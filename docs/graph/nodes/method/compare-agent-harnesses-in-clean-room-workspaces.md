@@ -7,6 +7,7 @@ Run each candidate model/harness in a fresh workspace with the same brief, skill
 - Source: https://github.com/instruktlabs/kiln/blob/e94c2dd861fe2474af0132783e0580b7bd0105e9/skills/kiln-batch-dispatch/SKILL.md
 - Licence: MIT
 - Also called: clean room eval, harness comparison, model bake-off
+- 'model bake off' also names, in rank order: `method:normalized-model-bake-off-on-one-brief`
 
 ## When to use
 
@@ -42,5 +43,5 @@ https://github.com/instruktlabs/kiln@e94c2dd861fe skills/kiln-batch-dispatch/SKI
 
 ## Links
 
-- alternative to [Score reconstruction models under one fixed render protocol](score-reconstruction-models-under-one-fixed-render-protocol.md) (`method:score-reconstruction-models-under-one-fixed-render-protocol`): both fix the protocol before comparing candidates
-- part of [kiln](../repo/instruktlabs--kiln.md) (`repo:instruktlabs/kiln`)
+- part of [kiln](../repo/instruktlabs--kiln.md) (`repo:instruktlabs/kiln`): method:compare-agent-harnesses-in-clean-room-workspaces provenance names 'instruktlabs kiln'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

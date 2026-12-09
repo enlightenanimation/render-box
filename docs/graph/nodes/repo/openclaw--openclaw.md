@@ -8,10 +8,11 @@ Open personal agent platform with installable skills, used for agents that make 
 - Pinned at: b379392a9a8fc1c6c8bd6498b154e4cc8558482e
 - Licence: MIT
 - Also called: openclaw
+- 'openclaw' also names, in rank order: `tool:openclaw`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

@@ -4,8 +4,9 @@ Method · `method:evaluate-an-agent-as-dataset-solver-scorer-in-a-sandbox`
 
 Define an eval as samples, a solver or agent that acts with tools inside a container sandbox, and a scorer; log every event, and reuse the same frame for bridged external agents, human baselines and computer use.
 
-- Source: https://github.com/ukgovernmentbeis/inspect_ai
+- Source: https://github.com/ukgovernmentbeis/inspect_ai/blob/e7427351624c8cbdb093c01301649e9919a17323/CHANGELOG.md
 - Also called: agent eval, inspect ai, llm eval framework, sandbox eval
+- 'inspect ai' also names, in rank order: `repo:ukgovernmentbeis/inspect_ai`
 
 ## When to use
 
@@ -41,4 +42,4 @@ ukgovernmentbeis/inspect_ai examples/ (bridge, computer, human, evals_in_eval, s
 
 ## Links
 
-- part of [Inspect](../repo/ukgovernmentbeis--inspect_ai.md) (`repo:ukgovernmentbeis/inspect_ai`)
+- part of [Inspect](../repo/ukgovernmentbeis--inspect_ai.md) (`repo:ukgovernmentbeis/inspect_ai`): method:evaluate-an-agent-as-dataset-solver-scorer-in-a-sandbox method names 'inspect'

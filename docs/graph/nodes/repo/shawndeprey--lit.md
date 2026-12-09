@@ -11,8 +11,8 @@ Drop-in 2D lighting for Godot 4 without the per-object light cap: soft shadows a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:shawndeprey/lit summary names 'godot'
 
 ## Linked from
 

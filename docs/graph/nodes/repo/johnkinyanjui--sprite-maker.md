@@ -11,7 +11,7 @@ Local workspace: prompt or reference to sprites, pixel review, AI animation and 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

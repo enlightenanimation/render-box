@@ -11,4 +11,4 @@ InTeX: interactive text-to-texture synthesis via unified depth-aware inpainting
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

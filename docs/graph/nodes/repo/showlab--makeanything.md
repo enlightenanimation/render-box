@@ -11,4 +11,4 @@ Diffusion transformer with asymmetric LoRA generating step-by-step procedural im
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

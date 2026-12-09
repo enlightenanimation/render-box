@@ -4,7 +4,7 @@ Method · `method:keep-every-quality-target-in-one-registry`
 
 One registry file owns every metric target, gate and exception; measuring tools only print rows; new metrics start as report-only and become release gates once met; exceptions must cite a dated finding.
 
-- Source: https://github.com/n1m21n/infinite
+- Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/quality-system/SKILL.md
 - Also called: metric gate, quality registry, scoreboard
 
 ## When to use
@@ -41,4 +41,4 @@ n1m21n/infinite .claude/skills/quality-system/SKILL.md
 
 ## Links
 
-- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`): method:keep-every-quality-target-in-one-registry provenance names 'n1m21n infinite'

@@ -11,5 +11,5 @@ Free browser ring designer: settings, band cross-section, gemstones, metals and 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): read in shaarmander/mobicats-jewels at bcf82dfe4922: README.md names 'three'

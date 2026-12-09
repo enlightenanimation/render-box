@@ -12,5 +12,5 @@ Another Metal port of MiniMax H3 inference for Macs.
 ## Links
 
 - alternative to [h3.c](antirez--h3.c.md) (`repo:antirez/h3.c`): both are Metal H3 engines named in the same roundup
-- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`): repo:zuiho-kai/h3-metal summary names 'minimax h3'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

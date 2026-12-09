@@ -2,8 +2,67 @@
 
 Licence · `licence:apache-2.0`
 
+Permissive licence with an explicit patent grant; keep the notice and state changes.
+
+- Source: https://spdx.org/licenses/Apache-2.0.html
+
 ## Linked from
 
+- [OpenTimelineIO](../format/otio.md) (`format:otio`) requires this
+- [Adapt a motion design package while keeping its timing](../method/adapt-a-motion-design-package-preserving-timing.md) (`method:adapt-a-motion-design-package-preserving-timing`) requires this
+- [Assemble CAD parts by port connections and test mates empirically](../method/assemble-cad-parts-by-port-connections-and-test-mates-empirically.md) (`method:assemble-cad-parts-by-port-connections-and-test-mates-empirically`) requires this
+- [Author a motion style as a recipe card](../method/author-a-motion-style-recipe-card.md) (`method:author-a-motion-style-recipe-card`) requires this
+- [Capture an agent's purpose, boundaries and success as a durable file](../method/capture-an-agents-purpose-as-a-durable-ethos-file.md) (`method:capture-an-agents-purpose-as-a-durable-ethos-file`) requires this
+- [Check a score gap is comparable and beyond noise before explaining it](../method/check-a-score-gap-is-comparable-and-beyond-noise-before-explaining-it.md) (`method:check-a-score-gap-is-comparable-and-beyond-noise-before-explaining-it`) requires this
+- [Choose a read-budget track for an agent game build](../method/choose-a-read-budget-track-for-an-agent-game-build.md) (`method:choose-a-read-budget-track-for-an-agent-game-build`) requires this
+- [Choose physics engine, solver, integration and learning framework as separate decisions](../method/choose-physics-engine-solver-integration-and-learning-framework-separately.md) (`method:choose-physics-engine-solver-integration-and-learning-framework-separately`) requires this
+- [Clone a website from real source before browser probing](../method/clone-a-website-from-real-source-before-browser-probing.md) (`method:clone-a-website-from-real-source-before-browser-probing`) requires this
+- [Compile a parametric prop kit with bound and budget gates](../method/compile-a-parametric-prop-kit-with-bound-and-budget-gates.md) (`method:compile-a-parametric-prop-kit-with-bound-and-budget-gates`) requires this
+- [Compute a countdown from post time and target time](../method/compute-a-countdown-from-post-time-and-target.md) (`method:compute-a-countdown-from-post-time-and-target`) requires this
+- [Convert a CAD or source asset to simulation-ready USD](../method/convert-a-cad-asset-to-simulation-ready-usd.md) (`method:convert-a-cad-asset-to-simulation-ready-usd`) requires this
+- [Debug differentiable simulation gradients by finite differences first](../method/debug-differentiable-simulation-gradients-by-finite-differences-first.md) (`method:debug-differentiable-simulation-gradients-by-finite-differences-first`) requires this
+- [Derive every sale promo figure from the regular price](../method/derive-sale-promo-figures-from-the-regular-price.md) (`method:derive-sale-promo-figures-from-the-regular-price`) requires this
+- [Describe a CAD object from measurements and three-view renders](../method/describe-a-cad-object-from-measurements-and-three-view-renders.md) (`method:describe-a-cad-object-from-measurements-and-three-view-renders`) requires this
+- [Evaluate a hot path for a GPU kernel rewrite with exact gates](../method/evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates.md) (`method:evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates`) requires this
+- [Generate a CAD part requirements-first with measured dimensions](../method/generate-a-cad-part-requirements-first-with-measured-dimensions.md) (`method:generate-a-cad-part-requirements-first-with-measured-dimensions`) requires this
+- [Generate a product image set with identity anchors and a fidelity lock](../method/generate-a-product-image-set-with-identity-anchors-and-a-fidelity-lock.md) (`method:generate-a-product-image-set-with-identity-anchors-and-a-fidelity-lock`) requires this
+- [Generate a test landscape scene from elevation and OpenStreetMap](../method/generate-a-test-landscape-scene-from-elevation-and-openstreetmap.md) (`method:generate-a-test-landscape-scene-from-elevation-and-openstreetmap`) requires this
+- [Grade recorded simulation episodes with a VLM, kept apart from simulator success](../method/grade-recorded-simulation-episodes-with-a-vlm-apart-from-sim-success.md) (`method:grade-recorded-simulation-episodes-with-a-vlm-apart-from-sim-success`) requires this
+- [Keep agent session memory on disk for resumption](../method/keep-agent-session-memory-on-disk-for-resumption.md) (`method:keep-agent-session-memory-on-disk-for-resumption`) requires this
+- [Light a scene from three viewer decisions](../method/light-a-scene-from-three-viewer-decisions.md) (`method:light-a-scene-from-three-viewer-decisions`) requires this
+- [Make a short film from an open brief by looking after every step](../method/make-a-short-film-by-looking-at-each-step.md) (`method:make-a-short-film-by-looking-at-each-step`) requires this
+- [Place PPTX blocks on a footer rail with a flow cursor](../method/place-pptx-blocks-on-a-footer-rail-with-a-flow-cursor.md) (`method:place-pptx-blocks-on-a-footer-rail-with-a-flow-cursor`) requires this
+- [Produce native-ratio game cover art with logo safe zones](../method/produce-native-ratio-game-cover-art-with-safe-zones.md) (`method:produce-native-ratio-game-cover-art-with-safe-zones`) requires this
+- [Rebuild a web effect from captured WebGL runtime evidence](../method/rebuild-a-web-effect-from-captured-webgl-runtime-evidence.md) (`method:rebuild-a-web-effect-from-captured-webgl-runtime-evidence`) requires this
+- [Reverse-engineer a brand motion into a seekable study](../method/reverse-engineer-a-brand-motion-into-a-seekable-study.md) (`method:reverse-engineer-a-brand-motion-into-a-seekable-study`) requires this
+- [Run a data-centric improvement loop as a disk-backed state machine](../method/run-a-data-centric-improvement-loop-as-a-disk-state-machine.md) (`method:run-a-data-centric-improvement-loop-as-a-disk-state-machine`) requires this
+- [Run a staged agent workflow as fresh sessions from stage cards](../method/run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards.md) (`method:run-a-staged-agent-workflow-as-fresh-sessions-from-stage-cards`) requires this
+- [Script a contact simulation with the ppf Python frontend](../method/script-a-contact-simulation-with-the-ppf-python-frontend.md) (`method:script-a-contact-simulation-with-the-ppf-python-frontend`) requires this
+- [Search solver strategies for one problem family in an autonomous research loop](../method/search-solver-strategies-in-an-autonomous-research-loop.md) (`method:search-solver-strategies-in-an-autonomous-research-loop`) requires this
+- [Ship a game mechanic as a card with replay cases](../method/ship-a-game-mechanic-card-with-replay-cases.md) (`method:ship-a-game-mechanic-card-with-replay-cases`) requires this
+- [Teach a design style through its own way of moving](../method/teach-a-design-style-through-its-own-motion.md) (`method:teach-a-design-style-through-its-own-motion`) requires this
+- [Trace a Pareto frontier with repeated single-objective solves](../method/trace-a-pareto-frontier-with-repeated-single-objective-solves.md) (`method:trace-a-pareto-frontier-with-repeated-single-objective-solves`) requires this
+- [Triage a game remake for store compliance](../method/triage-a-game-remake-for-store-compliance.md) (`method:triage-a-game-remake-for-store-compliance`) requires this
+- [Turn an expected behaviour into a physics simulation check](../method/turn-an-expected-behaviour-into-a-physics-simulation-check.md) (`method:turn-an-expected-behaviour-into-a-physics-simulation-check`) requires this
+- [Validate a distilled or ported generator against its reference at widening scope](../method/validate-a-distilled-generator-against-its-reference-at-widening-scope.md) (`method:validate-a-distilled-generator-against-its-reference-at-widening-scope`) requires this
+- [FastWan](../model/fastwan.md) (`model:fastwan`) requires this
+- [Kokoro-82M](../model/hexgrad--kokoro-82m.md) (`model:hexgrad/kokoro-82m`) requires this
+- [Inkling-2-Small](../model/inkling-2-small.md) (`model:inkling-2-small`) requires this
+- [IC-Light](../model/lllyasviel--ic-light.md) (`model:lllyasviel/ic-light`) requires this
+- [Kontext-Style-LoRAs](../model/owen777--kontext-style-loras.md) (`model:owen777/kontext-style-loras`) requires this
+- [Marigold](../model/prs-eth--marigold.md) (`model:prs-eth/marigold`) requires this
+- [Qwen-Image](../model/qwen--qwen-image.md) (`model:qwen/qwen-image`) requires this
+- [Qwen-Image-Edit](../model/qwen--qwen-image-edit.md) (`model:qwen/qwen-image-edit`) requires this
+- [Qwen-Image-Edit-2509](../model/qwen--qwen-image-edit-2509.md) (`model:qwen/qwen-image-edit-2509`) requires this
+- [Qwen-Image-Edit-2511](../model/qwen--qwen-image-edit-2511.md) (`model:qwen/qwen-image-edit-2511`) requires this
+- [Qwen2.5-VL 7B Instruct](../model/qwen--qwen2.5-vl-7b-instruct.md) (`model:qwen/qwen2.5-vl-7b-instruct`) requires this
+- [Qwen3-VL 4B](../model/qwen--qwen3-vl-4b.md) (`model:qwen/qwen3-vl-4b`) requires this
+- [Qwen3-VL-4B-Instruct](../model/qwen--qwen3-vl-4b-instruct.md) (`model:qwen/qwen3-vl-4b-instruct`) requires this
+- [Aria](../model/rhymes-ai--aria.md) (`model:rhymes-ai/aria`) requires this
+- [RTMPose](../model/rtmpose.md) (`model:rtmpose`) requires this
+- [Wan2.2-Animate-14B](../model/wan-ai--wan2.2-animate-14b.md) (`model:wan-ai/wan2.2-animate-14b`) requires this
+- [Wan2.1](../model/wan-video--wan2.1.md) (`model:wan-video/wan2.1`) requires this
+- [TensorZero](../project/tensorzero.md) (`project:tensorzero`) requires this
 - [StoryGen-Atelier](../repo/0xsline--storygen-atelier.md) (`repo:0xsline/storygen-atelier`) requires this
 - [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`) requires this
 - [ComfyUI-PBR-Material-Generator](../repo/aimpowerment--comfyui-pbr-material-generator.md) (`repo:aimpowerment/comfyui-pbr-material-generator`) requires this
@@ -22,7 +81,6 @@ Licence · `licence:apache-2.0`
 - [Emu3.5](../repo/baaivision--emu3.5.md) (`repo:baaivision/emu3.5`) requires this
 - [Babylon.js](../repo/babylonjs--babylon.js.md) (`repo:babylonjs/babylon.js`) requires this
 - [Light-A-Video](../repo/bcmi--light-a-video.md) (`repo:bcmi/light-a-video`) requires this
-- [Bevy](../repo/bevyengine--bevy.md) (`repo:bevyengine/bevy`) requires this
 - [ChatGarment](../repo/biansy000--chatgarment.md) (`repo:biansy000/chatgarment`) requires this
 - [Index-AniSora](../repo/bilibili--index-anisora.md) (`repo:bilibili/index-anisora`) requires this
 - [AssetFurnace (image-to-3dlab)](../repo/bingeljell--image-to-3dlab.md) (`repo:bingeljell/image-to-3dlab`) requires this
@@ -32,9 +90,11 @@ Licence · `licence:apache-2.0`
 - [BAGEL](../repo/bytedance-seed--bagel.md) (`repo:bytedance-seed/bagel`) requires this
 - [Seed1.5-VL](../repo/bytedance-seed--seed1.5-vl.md) (`repo:bytedance-seed/seed1.5-vl`) requires this
 - [cadmpeg](../repo/cadmpeg--cadmpeg.md) (`repo:cadmpeg/cadmpeg`) requires this
+- [cadquery](../repo/cadquery--cadquery.md) (`repo:cadquery/cadquery`) requires this
 - [CesiumJS](../repo/cesiumgs--cesium.md) (`repo:cesiumgs/cesium`) requires this
 - [Cesium for Unreal](../repo/cesiumgs--cesium-unreal.md) (`repo:cesiumgs/cesium-unreal`) requires this
 - [StreamDiffusionV2](../repo/chenfengxu714--streamdiffusionv2.md) (`repo:chenfengxu714/streamdiffusionv2`) requires this
+- [Cline](../repo/cline--cline.md) (`repo:cline/cline`) requires this
 - [cloudflare/skills](../repo/cloudflare--skills.md) (`repo:cloudflare/skills`) requires this
 - [LongAnimation](../repo/cn-makers--longanimation.md) (`repo:cn-makers/longanimation`) requires this
 - [CVD](../repo/collaborativevideodiffusion--cvd.md) (`repo:collaborativevideodiffusion/cvd`) requires this
@@ -51,7 +111,6 @@ Licence · `licence:apache-2.0`
 - [Comfyui-H3Anim](../repo/ercelcan--comfyui-h3anim.md) (`repo:ercelcan/comfyui-h3anim`) requires this
 - [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`) requires this
 - [webgpu-virtual-mesh](../repo/ericflo--webgpu-virtual-mesh.md) (`repo:ericflo/webgpu-virtual-mesh`) requires this
-- [cityengine-sdk](../repo/esri--cityengine-sdk.md) (`repo:esri/cityengine-sdk`) requires this
 - [cityengine_for_unreal](../repo/esri--cityengine_for_unreal.md) (`repo:esri/cityengine_for_unreal`) requires this
 - [MapAnything](../repo/facebookresearch--map-anything.md) (`repo:facebookresearch/map-anything`) requires this
 - [Perception Encoder / PerceptionLM](../repo/facebookresearch--perception_models.md) (`repo:facebookresearch/perception_models`) requires this
@@ -87,7 +146,6 @@ Licence · `licence:apache-2.0`
 - [Kokoro](../repo/hexgrad--kokoro.md) (`repo:hexgrad/kokoro`) requires this
 - [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`) requires this
 - [HyperFrames Launches](../repo/heygen-com--hyperframes-launches.md) (`repo:heygen-com/hyperframes-launches`) requires this
-- [CLI-Anything](../repo/hkuds--cli-anything.md) (`repo:hkuds/cli-anything`) requires this
 - [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`) requires this
 - [Omni-Reason](../repo/hokindeng--omni-reason.md) (`repo:hokindeng/omni-reason`) requires this
 - [3D-Fixer](../repo/horizonrobotics--3d-fixer.md) (`repo:horizonrobotics/3d-fixer`) requires this
@@ -111,6 +169,7 @@ Licence · `licence:apache-2.0`
 - [make-the-film](../repo/jamesdimachkie--make-the-film.md) (`repo:jamesdimachkie/make-the-film`) requires this
 - [Lightning OPD](../repo/jet-ai-projects--lightning-opd.md) (`repo:jet-ai-projects/lightning-opd`) requires this
 - [baoyu-design](../repo/jimliu--baoyu-design.md) (`repo:jimliu/baoyu-design`) requires this
+- [BLIP3-o](../repo/jiuhaichen--blip3o.md) (`repo:jiuhaichen/blip3o`) requires this
 - [ComfyUI-InstantHMR](../repo/jtydhr88--comfyui-instanthmr.md) (`repo:jtydhr88/comfyui-instanthmr`) requires this
 - [rea-video](../repo/juneyaooo--rea-video.md) (`repo:juneyaooo/rea-video`) requires this
 - [takumi](../repo/kane50613--takumi.md) (`repo:kane50613/takumi`) requires this
@@ -122,15 +181,18 @@ Licence · `licence:apache-2.0`
 - [LivLiv Stage](../repo/livliv-dev--stage.md) (`repo:livliv-dev/stage`) requires this
 - [Arnis](../repo/louis-e--arnis.md) (`repo:louis-e/arnis`) requires this
 - [LunCoSim](../repo/luncosim--lunco-sim.md) (`repo:luncosim/lunco-sim`) requires this
+- [LuxCoreRender](../repo/luxcorerender--luxcore.md) (`repo:luxcorerender/luxcore`) requires this
 - [InfiniteTalk](../repo/meigen-ai--infinitetalk.md) (`repo:meigen-ai/infinitetalk`) requires this
 - [Playwright](../repo/microsoft--playwright.md) (`repo:microsoft/playwright`) requires this
 - [lightflow-blockbench](../repo/midford--lightflow-blockbench.md) (`repo:midford/lightflow-blockbench`) requires this
 - [pbrt-v4](../repo/mmp--pbrt-v4.md) (`repo:mmp/pbrt-v4`) requires this
+- [DiffSynth-Studio](../repo/modelscope--diffsynth-studio.md) (`repo:modelscope/diffsynth-studio`) requires this
 - [frames-to-video](../repo/morphicfilms--frames-to-video.md) (`repo:morphicfilms/frames-to-video`) requires this
 - [Soullink Emotion SDK](../repo/nanlingyin--soullink-emotion-sdk.md) (`repo:nanlingyin/soullink-emotion-sdk`) requires this
 - [3DTilesRendererJS](../repo/nasa-ammos--3dtilesrendererjs.md) (`repo:nasa-ammos/3dtilesrendererjs`) requires this
 - [MMGIS](../repo/nasa-ammos--mmgis.md) (`repo:nasa-ammos/mmgis`) requires this
 - [gsplat](../repo/nerfstudio-project--gsplat.md) (`repo:nerfstudio-project/gsplat`) requires this
+- [viser](../repo/nerfstudio-project--viser.md) (`repo:nerfstudio-project/viser`) requires this
 - [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`) requires this
 - [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`) requires this
 - [opengame](../repo/nexu-io--opengame.md) (`repo:nexu-io/opengame`) requires this
@@ -139,6 +201,7 @@ Licence · `licence:apache-2.0`
 - [h3-ncnn-vulkan](../repo/nihui--h3-ncnn-vulkan.md) (`repo:nihui/h3-ncnn-vulkan`) requires this
 - [qwenimage-ncnn-vulkan](../repo/nihui--qwenimage-ncnn-vulkan.md) (`repo:nihui/qwenimage-ncnn-vulkan`) requires this
 - [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`) requires this
+- [SkyRL](../repo/novasky-ai--skyrl.md) (`repo:novasky-ai/skyrl`) requires this
 - [3DGRUT](../repo/nv-tlabs--3dgrut.md) (`repo:nv-tlabs/3dgrut`) requires this
 - [ChronoEdit](../repo/nv-tlabs--chronoedit.md) (`repo:nv-tlabs/chronoedit`) requires this
 - [ViPE](../repo/nv-tlabs--vipe.md) (`repo:nv-tlabs/vipe`) requires this
@@ -149,6 +212,7 @@ Licence · `licence:apache-2.0`
 - [ProtoMotions 3](../repo/nvlabs--protomotions.md) (`repo:nvlabs/protomotions`) requires this
 - [usdcraft](../repo/nvlabs--usdcraft.md) (`repo:nvlabs/usdcraft`) requires this
 - [vk_gaussian_splatting](../repo/nvpro-samples--vk_gaussian_splatting.md) (`repo:nvpro-samples/vk_gaussian_splatting`) requires this
+- [O3DE](../repo/o3de--o3de.md) (`repo:o3de/o3de`) requires this
 - [OmniSVG](../repo/omnisvg--omnisvg.md) (`repo:omnisvg/omnisvg`) requires this
 - [OpenCompass](../repo/open-compass--opencompass.md) (`repo:open-compass/opencompass`) requires this
 - [Codex Security](../repo/openai--codex-security.md) (`repo:openai/codex-security`) requires this
@@ -164,6 +228,7 @@ Licence · `licence:apache-2.0`
 - [ikpy](../repo/phylliade--ikpy.md) (`repo:phylliade/ikpy`) requires this
 - [Artisan](../repo/physicalvision--artisan.md) (`repo:physicalvision/artisan`) requires this
 - [piskel](../repo/piskelapp--piskel.md) (`repo:piskelapp/piskel`) requires this
+- [OpenUSD](../repo/pixaranimationstudios--openusd.md) (`repo:pixaranimationstudios/openusd`) requires this
 - [LLaVA-CoT](../repo/pku-yuangroup--llava-cot.md) (`repo:pku-yuangroup/llava-cot`) requires this
 - [YuE2 for ComfyUI](../repo/pytraveler--yue2-comfyui.md) (`repo:pytraveler/yue2-comfyui`) requires this
 - [LocalMesh Engine](../repo/quentincls--localmesh-engine.md) (`repo:quentincls/localmesh-engine`) requires this
@@ -183,6 +248,7 @@ Licence · `licence:apache-2.0`
 - [Sand3D](../repo/sandflow-ai--sand3d.md) (`repo:sandflow-ai/sand3d`) requires this
 - [NeDO Web Sim](../repo/scottstts--nedo-web-sim.md) (`repo:scottstts/nedo-web-sim`) requires this
 - [See-through](../repo/shitagaki-lab--see-through.md) (`repo:shitagaki-lab/see-through`) requires this
+- [LiveCC](../repo/showlab--livecc.md) (`repo:showlab/livecc`) requires this
 - [Show-o / Show-o2](../repo/showlab--show-o.md) (`repo:showlab/show-o`) requires this
 - [ZigZag](../repo/simpsoka--zigzag.md) (`repo:simpsoka/zigzag`) requires this
 - [SoulX-Podcast](../repo/soul-ailab--soulx-podcast.md) (`repo:soul-ailab/soulx-podcast`) requires this
@@ -216,11 +282,12 @@ Licence · `licence:apache-2.0`
 - [video-shotcraft](../repo/vincentwei1021--video-shotcraft.md) (`repo:vincentwei1021/video-shotcraft`) requires this
 - [vLLM](../repo/vllm-project--vllm.md) (`repo:vllm-project/vllm`) requires this
 - [Wan2.1](../repo/wan-video--wan2.1.md) (`repo:wan-video/wan2.1`) requires this
+- [Wan 2.2](../repo/wan-video--wan2.2.md) (`repo:wan-video/wan2.2`) requires this
 - [OhMyGame](../repo/whitetowerai--ohmygame.md) (`repo:whitetowerai/ohmygame`) requires this
 - [Gaussian-Splat-Lite](../repo/williamliu-1997--gaussian-splat-lite.md) (`repo:williamliu-1997/gaussian-splat-lite`) requires this
 - [Pts](../repo/williamngan--pts.md) (`repo:williamngan/pts`) requires this
 - [leibniz-stepped-reckoner](../repo/wixette--leibniz-stepped-reckoner.md) (`repo:wixette/leibniz-stepped-reckoner`) requires this
-- [Shisei](../repo/wquguru--shisei.md) (`repo:wquguru/shisei`) requires this
+- [Clipen](../repo/wrong-nebula--clipen.md) (`repo:wrong-nebula/clipen`) requires this
 - [tinynedo](../repo/wrong-nebula--tinynedo.md) (`repo:wrong-nebula/tinynedo`) requires this
 - [EasyControl](../repo/xiaojiu-z--easycontrol.md) (`repo:xiaojiu-z/easycontrol`) requires this
 - [Xiaomi-OCR-0](../repo/xiaomi-research--xiaomi-ocr-0.md) (`repo:xiaomi-research/xiaomi-ocr-0`) requires this
@@ -231,3 +298,79 @@ Licence · `licence:apache-2.0`
 - [Neural LightRig](../repo/zexinhe--neural-lightrig.md) (`repo:zexinhe/neural-lightrig`) requires this
 - [WorldGen](../repo/ziyang-xie--worldgen.md) (`repo:ziyang-xie/worldgen`) requires this
 - [bead-grid-studio](../repo/zwhy149--bead-grid-studio.md) (`repo:zwhy149/bead-grid-studio`) requires this
+- [aiohttp](../tool/aiohttp.md) (`tool:aiohttp`) requires this
+- [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`) requires this
+- [build123d](../tool/build123d.md) (`tool:build123d`) requires this
+- [CadQuery](../tool/cadquery.md) (`tool:cadquery`) requires this
+- [CesiumJS](../tool/cesium.md) (`tool:cesium`) requires this
+- [ch_PP-OCRv5_det_mobile](../tool/ch-pp-ocrv5-det-mobile.md) (`tool:ch-pp-ocrv5-det-mobile`) requires this
+- [ch_PP-OCRv5_rec_mobile](../tool/ch-pp-ocrv5-rec-mobile.md) (`tool:ch-pp-ocrv5-rec-mobile`) requires this
+- [Chrome DevTools MCP](../tool/chrome-devtools-mcp.md) (`tool:chrome-devtools-mcp`) requires this
+- [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`) requires this
+- [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`) requires this
+- [Diffusers](../tool/diffusers.md) (`tool:diffusers`) requires this
+- [doctr-crnn_mobilenet_v3_small_pt](../tool/doctr-crnn-mobilenet-v3-small-pt.md) (`tool:doctr-crnn-mobilenet-v3-small-pt`) requires this
+- [doctr-crnn_vgg16_bn](../tool/doctr-crnn-vgg16-bn.md) (`tool:doctr-crnn-vgg16-bn`) requires this
+- [doctr-db_mobilenet_v3_large](../tool/doctr-db-mobilenet-v3-large.md) (`tool:doctr-db-mobilenet-v3-large`) requires this
+- [doctr-fast_base](../tool/doctr-fast-base.md) (`tool:doctr-fast-base`) requires this
+- [draco3dgltf](../tool/draco3dgltf.md) (`tool:draco3dgltf`) requires this
+- [Ebitengine](../tool/ebitengine.md) (`tool:ebitengine`) requires this
+- [en_PP-OCRv5_rec_mobile](../tool/en-pp-ocrv5-rec-mobile.md) (`tool:en-pp-ocrv5-rec-mobile`) requires this
+- [face_landmarker.task](../tool/face-landmarker-task.md) (`tool:face-landmarker-task`) requires this
+- [Google Cloud CLI](../tool/gcloud.md) (`tool:gcloud`) requires this
+- [Ghidra](../tool/ghidra.md) (`tool:ghidra`) requires this
+- [gltf-validator](../tool/gltf-validator.md) (`tool:gltf-validator`) requires this
+- [grounding-dino-tiny](../tool/grounding-dino-tiny.md) (`tool:grounding-dino-tiny`) requires this
+- [hand_landmarker.task](../tool/hand-landmarker-task.md) (`tool:hand-landmarker-task`) requires this
+- [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`) requires this
+- [Kokoro](../tool/kokoro.md) (`tool:kokoro`) requires this
+- [lama-fp32](../tool/lama-fp32.md) (`tool:lama-fp32`) requires this
+- [libtbb12](../tool/libtbb12.md) (`tool:libtbb12`) requires this
+- [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`) requires this
+- [MuJoCo](../tool/mujoco.md) (`tool:mujoco`) requires this
+- [Newton](../tool/newton-physics.md) (`tool:newton-physics`) requires this
+- [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`) requires this
+- [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`) requires this
+- [opencv-python-headless](../tool/opencv-python-headless.md) (`tool:opencv-python-headless`) requires this
+- [openimageio](../tool/openimageio.md) (`tool:openimageio`) requires this
+- [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`) requires this
+- [OpenVDB](../tool/openvdb.md) (`tool:openvdb`) requires this
+- [Playwright](../tool/playwright.md) (`tool:playwright`) requires this
+- [pose_landmarker_full.task](../tool/pose-landmarker-full-task.md) (`tool:pose-landmarker-full-task`) requires this
+- [pose_landmarker_lite.task](../tool/pose-landmarker-lite-task.md) (`tool:pose-landmarker-lite-task`) requires this
+- [pypdfium2](../tool/pypdfium2.md) (`tool:pypdfium2`) requires this
+- [python-doctr](../tool/python-doctr.md) (`tool:python-doctr`) requires this
+- [rapidocr](../tool/rapidocr.md) (`tool:rapidocr`) requires this
+- [rapier2d-compat](../tool/rapier2d-compat.md) (`tool:rapier2d-compat`) requires this
+- [rapier3d-compat](../tool/rapier3d-compat.md) (`tool:rapier3d-compat`) requires this
+- [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
+- [rembg-isnet-general-use](../tool/rembg-isnet-general-use.md) (`tool:rembg-isnet-general-use`) requires this
+- [rembg-u2net](../tool/rembg-u2net.md) (`tool:rembg-u2net`) requires this
+- [resvg](../tool/resvg.md) (`tool:resvg`) requires this
+- [rf-detr-seg-small](../tool/rf-detr-seg-small.md) (`tool:rf-detr-seg-small`) requires this
+- [rf-detr-small](../tool/rf-detr-small.md) (`tool:rf-detr-small`) requires this
+- [rfdetr](../tool/rfdetr.md) (`tool:rfdetr`) requires this
+- [sam2.1-hiera-small](../tool/sam2-1-hiera-small.md) (`tool:sam2-1-hiera-small`) requires this
+- [sentencepiece](../tool/sentencepiece.md) (`tool:sentencepiece`) requires this
+- [sface-2021dec](../tool/sface-2021dec.md) (`tool:sface-2021dec`) requires this
+- [sharp](../tool/sharp.md) (`tool:sharp`) requires this
+- [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`) requires this
+- [spkrec-ecapa-voxceleb](../tool/spkrec-ecapa-voxceleb.md) (`tool:spkrec-ecapa-voxceleb`) requires this
+- [tesseract-ocr](../tool/tesseract-ocr.md) (`tool:tesseract-ocr`) requires this
+- [theatre-core](../tool/theatre-core.md) (`tool:theatre-core`) requires this
+- [trackers](../tool/trackers.md) (`tool:trackers`) requires this
+- [transformers](../tool/transformers.md) (`tool:transformers`) requires this
+- [typst](../tool/typst.md) (`tool:typst`) requires this
+- [uharfbuzz](../tool/uharfbuzz.md) (`tool:uharfbuzz`) requires this
+- [uv](../tool/uv.md) (`tool:uv`) requires this
+- [video-depth-anything-code](../tool/video-depth-anything-code.md) (`tool:video-depth-anything-code`) requires this
+- [video-depth-anything-small](../tool/video-depth-anything-small.md) (`tool:video-depth-anything-small`) requires this
+- [vittrack-2023sep](../tool/vittrack-2023sep.md) (`tool:vittrack-2023sep`) requires this
+- [Lean kernel proof check](../verifier/lean-proof-check.md) (`verifier:lean-proof-check`) requires this
+- [Mechanic replay resolver](../verifier/mechanic-replay-resolver.md) (`verifier:mechanic-replay-resolver`) requires this
+- [PartCAD quality test against fixed requirements](../verifier/partcad-qual-test-against-fixed-requirements.md) (`verifier:partcad-qual-test-against-fixed-requirements`) requires this
+- [PPTX export vs HTML deck fidelity audit](../verifier/pptx-export-vs-html-deck-fidelity-audit.md) (`verifier:pptx-export-vs-html-deck-fidelity-audit`) requires this
+- [Prop kit GLB contract gate](../verifier/prop-kit-glb-contract-gate.md) (`verifier:prop-kit-glb-contract-gate`) requires this
+- [Skill lift: tiered evaluation of an agent skill](../verifier/skill-lift-with-and-without-the-skill.md) (`verifier:skill-lift-with-and-without-the-skill`) requires this
+- [VIEScore image-edit judge](../verifier/viescore.md) (`verifier:viescore`) requires this
+- [Website clone handoff audit](../verifier/website-clone-handoff-audit.md) (`verifier:website-clone-handoff-audit`) requires this

@@ -11,8 +11,4 @@ Fast feed-forward single-image 3D reconstruction.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-
-## Linked from
-
-- [three.ws](nirholas--three.ws.md) (`repo:nirholas/three.ws`) uses this
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

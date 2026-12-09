@@ -41,5 +41,5 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [Run an issue-to-release agent factory with one human approver](run-an-issue-to-release-agent-factory-with-one-human-approver.md) (`method:run-an-issue-to-release-agent-factory-with-one-human-approver`)
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
+- part of [Run an issue-to-release agent factory with one human approver](run-an-issue-to-release-agent-factory-with-one-human-approver.md) (`method:run-an-issue-to-release-agent-factory-with-one-human-approver`): read in roam-game-org/road-machiners at 29f6415f67c2: factory/prompts/release-playtest-checks.md
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:release-playtest-with-seeded-replay-and-bounded-fix-plays provenance names 'roam game org road machiners'

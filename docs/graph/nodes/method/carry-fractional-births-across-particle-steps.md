@@ -4,6 +4,8 @@ Method · `method:carry-fractional-births-across-particle-steps`
 
 Particle emission should keep its rate when the simulation or preview steps change.
 
+- Source: docs/methods-simulation-physics.md#carry-fractional-births-across-particle-steps
+
 ## Decide
 
 Accumulate a fractional birth budget between ticks and keep the leftover after emitting whole particles.

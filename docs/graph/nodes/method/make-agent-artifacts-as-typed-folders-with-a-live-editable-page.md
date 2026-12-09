@@ -41,4 +41,4 @@ openartifactsai/open-artifacts (repo jimliu/baoyu-design) skills/open-artifacts/
 
 ## Links
 
-- part of [baoyu-design](../repo/jimliu--baoyu-design.md) (`repo:jimliu/baoyu-design`)
+- part of [baoyu-design](../repo/jimliu--baoyu-design.md) (`repo:jimliu/baoyu-design`): method:make-agent-artifacts-as-typed-folders-with-a-live-editable-page provenance names 'jimliu baoyu design'

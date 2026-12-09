@@ -6,6 +6,7 @@ Author a video as one timeline where reveals, captions and graphics attach to na
 
 - Source: https://github.com/hypit-ai/hypit/blob/3297121b44aec2483d73b9f9615dfd25d85e875a/skills/hypit/SKILL.md
 - Also called: hypit, semantic composition, speech-timed motion graphics, word anchored edit
+- 'hypit' also names, in rank order: `repo:hypit-ai/hypit`
 
 ## When to use
 
@@ -41,6 +42,4 @@ https://github.com/hypit-ai/hypit/blob/3297121b44aec2483d73b9f9615dfd25d85e875a/
 
 ## Links
 
-- alternative to [Plan animated inserts from a word-timed transcript](plan-animated-inserts-from-a-word-timed-transcript.md) (`method:plan-animated-inserts-from-a-word-timed-transcript`): anchors stay live in the composition so a new take retimes them
-- part of [Hypit](../repo/hypit-ai--hypit.md) (`repo:hypit-ai/hypit`)
-- uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`)
+- part of [Hypit](../repo/hypit-ai--hypit.md) (`repo:hypit-ai/hypit`): method:anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit provenance names 'hypit ai hypit'

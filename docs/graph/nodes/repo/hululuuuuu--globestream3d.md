@@ -6,10 +6,10 @@ three.js component sharing layer data between a 3D globe and a 2D map with flyli
 
 - Source: https://github.com/hululuuuuu/globestream3d
 - Pinned at: 09470bd45d55f5d52fd432b2b8000c1e6ead28f0
-- Licence: unknown
+- Licence: MIT
 - Also called: globe visualization
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [three](../tool/three.md) (`tool:three`): repo:hululuuuuu/globestream3d summary names 'three'

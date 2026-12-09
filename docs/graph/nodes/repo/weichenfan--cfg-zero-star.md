@@ -11,4 +11,4 @@ Improved classifier-free guidance for flow-matching image and video models.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

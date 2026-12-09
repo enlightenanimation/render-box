@@ -4,7 +4,10 @@ Method · `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-l
 
 Rebuild a pictured machine or robotic creature in three.js code by first measuring the picture, writing a 10-12 line checklist, and grading side-by-side stills line by line before any filming; corrections become lines in a standing brief.
 
+- Source: https://github.com/nyxera0x/cutaway/blob/5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a/SKILL.md
 - Also called: cutaway three.js, exploded view, reference matching loop
+- 'exploded view' also names, in rank order: `repo:elvarofficial/teardown`, `method:author-a-machine-cutaway-as-a-validated-parts-motion-spec`, `paper:bang-generative-exploded-dynamics`
+- 'reference matching loop' also names, in rank order: `method:fix-the-largest-reference-mismatch-first`
 
 ## When to use
 
@@ -40,10 +43,8 @@ cutaway SKILL.md and docs/
 
 ## Links
 
-- part of [cutaway](../repo/nyxera0x--cutaway.md) (`repo:nyxera0x/cutaway`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [cutaway](../repo/nyxera0x--cutaway.md) (`repo:nyxera0x/cutaway`): method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop provenance names 'cutaway'
+- uses [three](../tool/three.md) (`tool:three`): method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop summary names 'three'
 
 ## Linked from
 

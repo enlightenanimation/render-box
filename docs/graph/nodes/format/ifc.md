@@ -4,11 +4,13 @@ Format · `format:ifc`
 
 Industry Foundation Classes, the open BIM building-model format.
 
+- Source: https://technical.buildingsmart.org/standards/ifc/
 - Also called: bim, ifc
+- 'bim' also names, in rank order: `repo:ifcopenshell/ifcopenshell`, `repo:chopinregis/creabim`
+- 'ifc' also names, in rank order: `repo:ifcopenshell/ifcopenshell`
 
 ## Linked from
 
-- [Build an architecture scene by phased atomic patches, then verify](../method/build-an-architecture-scene-by-phased-atomic-patches-then-verify.md) (`method:build-an-architecture-scene-by-phased-atomic-patches-then-verify`) uses this
 - [IfcOpenShell](../repo/ifcopenshell--ifcopenshell.md) (`repo:ifcopenshell/ifcopenshell`) uses this
 - [engine_components](../repo/thatopen--engine_components.md) (`repo:thatopen/engine_components`) uses this
 - [BIM geometry goldens and exchange round trips](../verifier/bim-geometry-goldens-and-exchange-round-trips.md) (`verifier:bim-geometry-goldens-and-exchange-round-trips`) verifies this

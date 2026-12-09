@@ -4,6 +4,7 @@ Method · `method:port-an-animated-blitz3d-model-to-roblox-through-headless-blen
 
 Dump a .b3d model's skeleton, skin weights and keyframes to JSON, rebuild the skinned rig in headless Blender with the space conversion stated, export FBX, write keyframes as a Luau module, and render frames to compare with the original.
 
+- Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.claude/skills/blitz3d-decomp/references/b3d-to-roblox.md
 - Also called: b3d, blitz3d, decompile game port, roblox rig, viewmodel port
 
 ## When to use
@@ -40,6 +41,6 @@ rehan-remade/universal-modder .claude/skills/blitz3d-decomp/
 
 ## Links
 
-- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [FBX](../format/fbx.md) (`format:fbx`)
+- part of [universal-modder](../repo/rehan-remade--universal-modder.md) (`repo:rehan-remade/universal-modder`): method:port-an-animated-blitz3d-model-to-roblox-through-headless-blender provenance names 'rehan remade universal modder'
+- requires [blender](../tool/blender.md) (`tool:blender`): method:port-an-animated-blitz3d-model-to-roblox-through-headless-blender method names 'blender'
+- uses [FBX](../format/fbx.md) (`format:fbx`): method:port-an-animated-blitz3d-model-to-roblox-through-headless-blender summary names 'fbx'

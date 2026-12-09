@@ -4,7 +4,7 @@ Method · `method:prove-every-generated-level-beatable-with-a-solver`
 
 Treat a level as done only when an automated solver finds a route with the game's real movement rules.
 
-- Source: repo:nearbycoder/jeste
+- Source: https://github.com/nearbycoder/jeste/blob/bca7cd1c2b8f480ffd397b80b713e1f1fd3d3be7/README.md
 - Status: proposed
 - Also called: prove every generated level beatable with a solver
 

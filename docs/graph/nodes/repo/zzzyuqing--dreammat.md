@@ -11,7 +11,7 @@ DreamMat: geometry and light aware diffusion for PBR material generation, MIT co
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

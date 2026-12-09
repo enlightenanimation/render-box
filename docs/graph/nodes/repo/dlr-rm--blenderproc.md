@@ -11,8 +11,8 @@ Procedural Blender pipeline for photoreal synthetic training data: load objects,
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:dlr-rm/blenderproc summary names 'blender'
 
 ## Linked from
 

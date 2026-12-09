@@ -11,5 +11,5 @@ Qwen3-VL 8B fine-tune reading camera height, lens, angle, movement and actor blo
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- uses [qwen3-vl-8b](../model/qwen--qwen3-vl-8b.md) (`model:qwen/qwen3-vl-8b`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [qwen3-vl-8b](../model/qwen--qwen3-vl-8b.md) (`model:qwen/qwen3-vl-8b`): repo:zuravfx/zura-shot-reader summary names 'qwen3 vl 8b'

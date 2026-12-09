@@ -6,6 +6,7 @@ Step-distilled MiniMax H3 (two or four steps); version 1.5 makes 15 s of 768p in
 
 - Source: https://huggingface.co/Lakonik/pi-H3
 - Also called: distilled h3, pi-h3
+- 'distilled h3' also names, in rank order: `model:fasth3-omni`
 
 ## Links
 

@@ -4,7 +4,9 @@ Method · `method:direct-an-original-brand-identity-from-a-business-brief`
 
 Turn a business, audience and deliverable list into an original identity and coordinated launch layouts editable in a project file, treating the example as a sample not a style.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/creative-direction/AGENTS.md
 - Also called: brand identity, creative direction, launch materials
+- 'creative direction' also names, in rank order: `method:freeze-one-creative-direction-at-one-alignment-checkpoint`, `method:iterate-visual-design-on-named-candidates-from-inspected-references`
 
 ## When to use
 
@@ -40,4 +42,4 @@ github.com/autonomous-ai/openharness store/agents/creative-direction
 
 ## Links
 
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:direct-an-original-brand-identity-from-a-business-brief provenance names 'autonomous ai openharness'

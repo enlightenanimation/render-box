@@ -11,5 +11,5 @@ Blender plugin streaming and retargeting Rokoko mocap.
 
 ## Links
 
-- requires [LGPL-3.0](../licence/lgpl-3.0.md) (`licence:lgpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [LGPL-3.0](../licence/lgpl-3.0.md) (`licence:lgpl-3.0`): licence field: LGPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:rokoko/rokoko-studio-live-blender summary names 'blender'

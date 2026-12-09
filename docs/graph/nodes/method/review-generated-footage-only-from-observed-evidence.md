@@ -4,6 +4,7 @@ Method · `method:review-generated-footage-only-from-observed-evidence`
 
 Judge a generated clip from what the provided stills, sampled frames and audio actually show, at the resolution of that evidence, and separate observation, source fact and proposed fix.
 
+- Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/assistant_skills/footage-review/SKILL.md
 - Also called: dailies review, evidence-bound review, footage review, generated video critique
 
 ## When to use
@@ -40,5 +41,4 @@ forget-c/jellyfish backend/app/assistant_skills/footage-review/SKILL.md
 
 ## Links
 
-- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`)
-- verifies [MP4](../format/mp4.md) (`format:mp4`)
+- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`): method:review-generated-footage-only-from-observed-evidence provenance names 'forget c jellyfish'

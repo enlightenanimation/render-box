@@ -4,7 +4,7 @@ Method · `method:update-docs-only-where-a-code-change-made-them-stale`
 
 A docs agent runs after a commit, reads the diff and existing pages, and edits only pages that are now wrong or incomplete, preserving everything else and validating syntax.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
 - Also called: doc drift, docs agent
 
 ## When to use
@@ -41,4 +41,4 @@ repo:openclaw/openclaw .github/codex/prompts/docs-agent.md, docs-mdx-repair.md, 
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:update-docs-only-where-a-code-change-made-them-stale provenance names 'openclaw openclaw'

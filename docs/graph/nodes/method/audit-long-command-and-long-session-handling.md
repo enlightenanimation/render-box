@@ -4,6 +4,7 @@ Method · `method:audit-long-command-and-long-session-handling`
 
 Check how a harness runs long shell commands (wait limits, backgrounding without re-running, timeouts, completion notice, output size, cleanup) and long conversations (result clearing, compaction, what is written to files, when to restart, memory scope).
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/long-command-check/SKILL.md
 - Also called: background jobs agent, compaction audit, long running commands agent, long session
 
 ## When to use
@@ -40,5 +41,4 @@ MiniMax-AI/mcode-stack stacks/ronny/skills/{long-command-check,long-session-chec
 
 ## Links
 
-- alternative to [Keep agent session state in a file, not the conversation](file-backed-session-state-for-agent-context.md) (`method:file-backed-session-state-for-agent-context`): an audit checklist rather than a single state pattern
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:audit-long-command-and-long-session-handling provenance names 'minimax ai mcode stack'

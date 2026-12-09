@@ -4,6 +4,8 @@ Method · `method:choose-the-fill-rule-for-a-nested-vector-emblem`
 
 Two identical outlines can encode different interiors under parity and winding rules.
 
+- Source: docs/methods-typography-layout.md#choose-the-fill-rule-for-a-nested-vector-emblem
+
 ## Decide
 
 Declare the intended fill rule with the original path. Check intended voids and filled regions after tessellation or SVG export.

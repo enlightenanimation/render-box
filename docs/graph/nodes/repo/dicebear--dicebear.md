@@ -11,5 +11,5 @@ Seeded procedural SVG avatar library with ports in JS, Python, PHP, Dart, C#, Ru
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [SVG](../format/svg.md) (`format:svg`): repo:dicebear/dicebear summary names 'svg'

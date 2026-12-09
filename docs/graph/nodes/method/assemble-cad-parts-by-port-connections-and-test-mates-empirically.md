@@ -4,7 +4,7 @@ Method · `method:assemble-cad-parts-by-port-connections-and-test-mates-empirica
 
 Lay out an assembly on sketches, then replace coordinates with port-to-port connections grown from a root; when a mate comes out wrong, build one throwaway assembly holding every candidate port and turn and read back where each landed.
 
-- Source: https://github.com/partcad/partcad/blob/main/ai-agents/common/skills/des-assy-gen/SKILL.md
+- Source: https://github.com/partcad/partcad/blob/1e358c3fe054f065ba7e69f849b0ecbd3fc46286/ai-agents/common/skills/gen-assembly/SKILL.md
 - Licence: Apache-2.0
 - Also called: assembly generation, mates, ports and interfaces
 
@@ -42,5 +42,6 @@ partcad/partcad ai-agents/common/skills/des-assy-gen, des-interfaces-add (SKILL.
 
 ## Links
 
-- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`)
-- uses [Generate a CAD part requirements-first with measured dimensions](generate-a-cad-part-requirements-first-with-measured-dimensions.md) (`method:generate-a-cad-part-requirements-first-with-measured-dimensions`)
+- part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`): method:assemble-cad-parts-by-port-connections-and-test-mates-empirically provenance names 'partcad partcad'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [Generate a CAD part requirements-first with measured dimensions](generate-a-cad-part-requirements-first-with-measured-dimensions.md) (`method:generate-a-cad-part-requirements-first-with-measured-dimensions`): read in partcad/partcad at 79ccf448fb07: ai-agents/common/skills/des-assy-gen/SKILL.md

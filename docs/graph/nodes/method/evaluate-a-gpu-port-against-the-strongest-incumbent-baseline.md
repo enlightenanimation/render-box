@@ -4,8 +4,9 @@ Method · `method:evaluate-a-gpu-port-against-the-strongest-incumbent-baseline`
 
 Before recommending a GPU kernel rewrite, pass explicit gates (portability, host boundary, incumbent maturity, runtime obligations), get authorization, then measure the best existing in-project path, a prototype and an end-to-end benchmark; report evidence, not a verdict.
 
-- Source: https://github.com/NVIDIA/skills/tree/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/warp-eval
+- Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/warp-eval/SKILL.md
 - Also called: GPU port benchmark, Warp evaluation, neutral adoption report
+- 'warp evaluation' also names, in rank order: `method:evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates`
 
 ## When to use
 
@@ -41,5 +42,5 @@ NVIDIA/skills skills/warp-eval/evals @27b6f9c
 
 ## Links
 
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
-- uses [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:evaluate-a-gpu-port-against-the-strongest-incumbent-baseline provenance names 'nvidia skills'
+- uses [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`): method:evaluate-a-gpu-port-against-the-strongest-incumbent-baseline provenance names 'warp'

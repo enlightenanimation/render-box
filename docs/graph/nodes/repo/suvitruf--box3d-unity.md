@@ -11,5 +11,5 @@ Allocation-free Unity C# layer over Box3D's native API with deterministic multit
 
 ## Links
 
-- part of [Box3D](erincatto--box3d.md) (`repo:erincatto/box3d`)
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- part of [Box3D](erincatto--box3d.md) (`repo:erincatto/box3d`): repo:suvitruf/box3d-unity summary names 'box3d'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

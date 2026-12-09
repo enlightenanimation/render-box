@@ -11,6 +11,6 @@ Dialogue scripting language runtime and editor integration for Unity games.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Yarn Spinner script](../format/yarn.md) (`format:yarn`)
-- uses [Unity](../tool/unity.md) (`tool:unity`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Yarn Spinner script](../format/yarn.md) (`format:yarn`): repo:yarnspinnertool/yarnspinner-unity locator names 'yarnspinner'
+- uses [Unity](../tool/unity.md) (`tool:unity`): repo:yarnspinnertool/yarnspinner-unity summary names 'unity'

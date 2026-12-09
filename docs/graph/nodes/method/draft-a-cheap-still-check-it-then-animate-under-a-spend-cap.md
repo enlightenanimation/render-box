@@ -4,8 +4,9 @@ Method · `method:draft-a-cheap-still-check-it-then-animate-under-a-spend-cap`
 
 For generated footage, draft the key still on a cheap image model, run a quality check, and only then send the approved still to image-to-video, with a running cost ledger and reusable presets.
 
-- Source: https://github.com/blotato/contentskills
+- Source: https://github.com/blotato/contentskills/blob/5a5e1319f68d6e1a1884139d0cc2696bf25ed046/skills/generate/SKILL.md
 - Also called: faceless video, image to video cost, pre-animate check
+- 'faceless video' also names, in rank order: `method:make-a-short-video-from-a-topic-with-script-stock-clips-voice-and-subtitles`
 
 ## When to use
 
@@ -41,4 +42,4 @@ blotato/contentskills skills/generate/SKILL.md
 
 ## Links
 
-- part of [ContentSkills](../repo/blotato--contentskills.md) (`repo:blotato/contentskills`)
+- part of [ContentSkills](../repo/blotato--contentskills.md) (`repo:blotato/contentskills`): method:draft-a-cheap-still-check-it-then-animate-under-a-spend-cap provenance names 'blotato contentskills'

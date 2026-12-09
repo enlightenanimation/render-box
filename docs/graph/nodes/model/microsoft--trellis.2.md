@@ -6,7 +6,12 @@ Microsoft image-to-3D model producing textured meshes; one of the models compare
 
 - Source: https://huggingface.co/microsoft/TRELLIS.2
 - Licence: MIT
-- Also called: trellis, trellis 2
+- Also called: trellis 2
+- 'trellis 2' also names, in rank order: `repo:microsoft/trellis.2`, `model:microsoft/trellis.2-4b`
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 
@@ -14,5 +19,4 @@ Microsoft image-to-3D model producing textured meshes; one of the models compare
 - [LoRA fine-tune TRELLIS.2 geometry on your own meshes](../method/lora-finetune-trellis2-geometry-on-your-own-meshes.md) (`method:lora-finetune-trellis2-geometry-on-your-own-meshes`) uses this
 - [Refine or retexture an existing mesh with TRELLIS.2](../method/refine-or-retexture-an-existing-mesh-with-trellis2.md) (`method:refine-or-retexture-an-existing-mesh-with-trellis2`) uses this
 - [TRELLIS.2](../repo/microsoft--trellis.2.md) (`repo:microsoft/trellis.2`) implements this
-- [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`) uses this
 - [trellis.cpp](../repo/pwilkin--trellis.cpp.md) (`repo:pwilkin/trellis.cpp`) implements this

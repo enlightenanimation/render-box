@@ -10,4 +10,4 @@ Official Yarn Spinner dialogue runtime for Godot in pure GDScript.
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

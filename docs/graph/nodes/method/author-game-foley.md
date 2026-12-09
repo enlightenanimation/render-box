@@ -5,7 +5,7 @@ Method · `method:author-game-foley`
 Find the frame where the world changes, write event, emitter, material and perspective before sourcing, make a small family of variations, and verify contact against waveform onset in a full mix.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/author-game-foley/SKILL.md
-- Also called: foley, game sfx, sound cues
+- Also called: foley, game sfx
 
 ## When to use
 
@@ -41,7 +41,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- uses [audio.measure](../op/audio.measure.md) (`op:audio.measure`)
-- uses [foley.events](../op/foley.events.md) (`op:foley.events`)
-- uses [sound.design](../op/sound.design.md) (`op:sound.design`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:author-game-foley provenance names 'mengto skills'
+- uses [foley.events](../op/foley.events.md) (`op:foley.events`): op:foley.events summary names 'foley'

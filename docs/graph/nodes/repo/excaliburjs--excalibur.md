@@ -4,7 +4,7 @@ Source repository · `repo:excaliburjs/excalibur`
 
 TypeScript 2D HTML5 canvas game engine.
 
-- Source: BSD-2-Clause
+- Source: https://github.com/excaliburjs/Excalibur
 - Pinned at: cb61915fc2b1faec7c4bb8379e3ffd65765bc3aa
 - Licence: BSD-2-Clause
 - Also called: excalibur js
@@ -12,4 +12,4 @@ TypeScript 2D HTML5 canvas game engine.
 ## Links
 
 - alternative to [phaser](../tool/phaser.md) (`tool:phaser`): another web 2D engine
-- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`)
+- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause

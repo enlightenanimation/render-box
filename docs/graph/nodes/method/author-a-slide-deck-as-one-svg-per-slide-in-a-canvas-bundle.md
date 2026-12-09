@@ -42,5 +42,5 @@ https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/s
 ## Links
 
 - alternative to [Hand-write SVG slides, then convert to native PPTX](hand-write-svg-slides-then-convert-to-native-pptx.md) (`method:hand-write-svg-slides-then-convert-to-native-pptx`): both write slides as SVG; this one keeps SVG as the deck format
-- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [grida](../repo/gridaco--grida.md) (`repo:gridaco/grida`): method:author-a-slide-deck-as-one-svg-per-slide-in-a-canvas-bundle provenance names 'gridaco grida'
+- uses [SVG](../format/svg.md) (`format:svg`): method:author-a-slide-deck-as-one-svg-per-slide-in-a-canvas-bundle summary names 'svg'

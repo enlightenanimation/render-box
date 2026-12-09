@@ -11,9 +11,9 @@ Python library writing JianYing/CapCut draft projects programmatically.
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [JianYing draft](../format/jianying-draft.md) (`format:jianying-draft`)
-- uses [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [JianYing draft](../format/jianying-draft.md) (`format:jianying-draft`): repo:guanyixuan/pyjianyingdraft summary names 'capcut draft'
+- uses [JianYing / CapCut](../tool/jianying-capcut.md) (`tool:jianying-capcut`): repo:guanyixuan/pyjianyingdraft summary names 'jianying capcut'
 
 ## Linked from
 

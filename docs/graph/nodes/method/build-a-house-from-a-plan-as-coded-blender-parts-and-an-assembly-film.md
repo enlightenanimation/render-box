@@ -4,8 +4,9 @@ Method · `method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assemb
 
 Turn a floor plan, sketch or reference images into one Blender scene written as a script where every structural part is its own object, match stills against references, then film the house assembling part by part over the input.
 
-- Source: https://github.com/nyxera0x/blueprint
+- Source: https://github.com/nyxera0x/blueprint/blob/2d3463e42de902bef64157fdfb0dc1d09790b740/SKILL.md
 - Also called: architecture visualisation, blueprint, build video, house from sketch
+- 'blueprint' also names, in rank order: `repo:nyxera0x/blueprint`
 
 ## When to use
 
@@ -41,7 +42,6 @@ nyxera0x/blueprint SKILL.md
 
 ## Links
 
-- part of [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [opencv-python-headless](../tool/opencv-python-headless.md) (`tool:opencv-python-headless`)
+- part of [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`): method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film provenance names 'nyxera0x blueprint'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film summary names 'blender'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in nyxera0x/blueprint at 2d3463e42de9: README.md names 'ffmpeg'

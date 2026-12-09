@@ -41,4 +41,4 @@ DozenTwelve/Papermorph references/picture-books/painting.md, scripts/painted.py,
 
 ## Links
 
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:paint-what-stays-still-and-code-what-moves provenance names 'dozentwelve papermorph'

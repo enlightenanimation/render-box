@@ -41,4 +41,4 @@ tangency-labs/solidcraft@3ccfe251c9 skills/solidcraft-mechanisms/SKILL.md
 
 ## Links
 
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:build-a-cad-mechanism-from-world-points-and-check-every-pose provenance names 'tangency labs solidcraft'

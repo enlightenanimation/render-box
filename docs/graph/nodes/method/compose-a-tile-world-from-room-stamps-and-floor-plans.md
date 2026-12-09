@@ -4,6 +4,7 @@ Method · `method:compose-a-tile-world-from-room-stamps-and-floor-plans`
 
 Rooms are reusable character-map stamps with props; a floor plan places stamps and carves halls; a composer outputs cells, a paint-order draw list, spots, area-clipped lights and a walkable grid.
 
+- Source: https://github.com/new-altitude/oddboro/blob/653d92456fc8970c562beaccd250a87470a3667e/packages/world/CLAUDE.md
 - Also called: floor plan composer, room stamps, tile world generation
 
 ## When to use
@@ -40,4 +41,4 @@ https://github.com/New-Altitude/Oddboro/blob/653d92456fc8970c562beaccd250a87470a
 
 ## Links
 
-- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`)
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): method:compose-a-tile-world-from-room-stamps-and-floor-plans provenance names 'new altitude oddboro'

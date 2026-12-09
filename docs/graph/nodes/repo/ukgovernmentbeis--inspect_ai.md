@@ -8,10 +8,11 @@ UK AI Security Institute framework for LLM evaluations with 200+ ready evals, sa
 - Pinned at: 521da184c8dbf067b9a8b50ee3c3d537198ecd0d
 - Licence: MIT
 - Also called: AISI Inspect, inspect_ai
+- 'inspect ai' also names, in rank order: `method:evaluate-an-agent-as-dataset-solver-scorer-in-a-sandbox`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

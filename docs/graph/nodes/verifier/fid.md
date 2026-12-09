@@ -9,5 +9,5 @@ Distribution distance between generated and reference image sets in Inception fe
 
 ## Links
 
-- part of [MetaQuery](../repo/facebookresearch--metaquery.md) (`repo:facebookresearch/metaquery`)
-- verifies [PNG](../format/png.md) (`format:png`)
+- part of [MetaQuery](../repo/facebookresearch--metaquery.md) (`repo:facebookresearch/metaquery`): verifier:fid locator names 'facebookresearch metaquery'
+- verifies [PNG](../format/png.md) (`format:png`): read in facebookresearch/metaquery at a44e6e20edf2: eval/eval_coco.py names 'png'

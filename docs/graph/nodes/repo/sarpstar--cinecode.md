@@ -8,10 +8,11 @@ Claude Code/Cursor pipeline: film idea to script, code-built frames, sound and M
 - Pinned at: ebc6e7ed8d3a4697ee5ab16b81684ca5591eee8c
 - Licence: MIT
 - Also called: cinecode
+- 'cinecode' also names, in rank order: `method:gated-code-short-film-with-stills-before-render`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

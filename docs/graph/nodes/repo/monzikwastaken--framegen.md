@@ -11,8 +11,7 @@ Browser extension interpolating 24-30 fps video to 60-240 fps on WebGPU; anime m
 
 ## Links
 
-- alternative to [video.interpolate](../op/video.interpolate.md) (`op:video.interpolate`): realtime WebGPU with held-drawing detection versus FILM offline
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

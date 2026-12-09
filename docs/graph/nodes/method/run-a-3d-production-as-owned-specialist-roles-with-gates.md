@@ -4,7 +4,7 @@ Method · `method:run-a-3d-production-as-owned-specialist-roles-with-gates`
 
 Drive a Blender film with one pilot contract that names an owner per file and channel (staging, modeling, rig, body, hands, lookdev, finishing, independent critic), a gate per stage, and lessons kept as symptom-cause-diagnostic-criterion, never copied from past films.
 
-- Source: https://github.com/remi-kailli/blender-procedural-animation-skill
+- Source: https://github.com/remi-kailli/blender-procedural-animation-skill/blob/c17e674fa5e35ed547504888948fd3b22797a6e3/README.md
 - Also called: 3d production agents, procedural blender animation
 
 ## When to use
@@ -42,8 +42,8 @@ https://github.com/remi-kailli/blender-procedural-animation-skill skills/procedu
 ## Links
 
 - alternative to [render-studio](../skill/render-studio.md) (`skill:render-studio`): role ownership contract across specialists rather than a stage pipeline
-- part of [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [blender-procedural-animation-skill](../repo/remi-kailli--blender-procedural-animation-skill.md) (`repo:remi-kailli/blender-procedural-animation-skill`): method:run-a-3d-production-as-owned-specialist-roles-with-gates provenance names 'remi kailli blender procedural animation skill'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:run-a-3d-production-as-owned-specialist-roles-with-gates summary names 'blender'
 
 ## Linked from
 

@@ -4,7 +4,7 @@ Method · `method:gate-agent-tool-calls-with-a-layered-approval-policy`
 
 Route each tool call through an ordered list of approvers matched by tool name and arguments; each can approve, modify, reject, escalate or terminate, ending at a human when needed.
 
-- Source: https://github.com/ukgovernmentbeis/inspect_ai
+- Source: https://github.com/ukgovernmentbeis/inspect_ai/blob/e7427351624c8cbdb093c01301649e9919a17323/CHANGELOG.md
 - Also called: approval policy, human in the loop, tool approval
 
 ## When to use
@@ -41,4 +41,4 @@ ukgovernmentbeis/inspect_ai examples/approval, examples/intervention, tests/appr
 
 ## Links
 
-- part of [Inspect](../repo/ukgovernmentbeis--inspect_ai.md) (`repo:ukgovernmentbeis/inspect_ai`)
+- part of [Inspect](../repo/ukgovernmentbeis--inspect_ai.md) (`repo:ukgovernmentbeis/inspect_ai`): method:gate-agent-tool-calls-with-a-layered-approval-policy provenance names 'ukgovernmentbeis inspect ai'

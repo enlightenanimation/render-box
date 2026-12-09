@@ -4,7 +4,7 @@ Method · `method:refine-one-ui-dimension-inside-the-incumbent-visual-world`
 
 Targeted passes (typography, colour, layout, intensity up or down, simplification, copy clarity, delight, onboarding, polish) that each run a dimension assessment and a detector assessment separately, then change only that dimension without replacing the identity.
 
-- Source: https://github.com/pbakaus/impeccable
+- Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/CLAUDE.md
 - Also called: bolder, colorize, distill, polish ui, quieter, typeset
 
 ## When to use
@@ -41,4 +41,4 @@ pbakaus/impeccable .claude/skills/impeccable/reference/typeset.md, colorize.md, 
 
 ## Links
 
-- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`)
+- part of [impeccable](../repo/pbakaus--impeccable.md) (`repo:pbakaus/impeccable`): method:refine-one-ui-dimension-inside-the-incumbent-visual-world provenance names 'pbakaus impeccable'

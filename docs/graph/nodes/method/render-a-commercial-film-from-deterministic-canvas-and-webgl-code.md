@@ -41,7 +41,6 @@ WoYun520/codefilm-studio SKILL.md
 
 ## Links
 
-- part of [codefilm-studio](../repo/woyun520--codefilm-studio.md) (`repo:woyun520/codefilm-studio`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
-- uses [Write seekable animation as a pure function of time](write-seekable-animation-as-a-pure-function-of-time.md) (`method:write-seekable-animation-as-a-pure-function-of-time`)
+- part of [codefilm-studio](../repo/woyun520--codefilm-studio.md) (`repo:woyun520/codefilm-studio`): method:render-a-commercial-film-from-deterministic-canvas-and-webgl-code provenance names 'woyun520 codefilm studio'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:render-a-commercial-film-from-deterministic-canvas-and-webgl-code expected_artifact names 'mp4'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:render-a-commercial-film-from-deterministic-canvas-and-webgl-code summary names 'ffmpeg'

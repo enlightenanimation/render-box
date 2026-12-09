@@ -4,7 +4,7 @@ Method · `method:compile-a-kicad-board-into-a-release-video`
 
 Parse a PCB file into a board model, compile a choreographed timeline from it, draw frames with Canvas2D plus a bloom pass, and render to video formats.
 
-- Source: https://github.com/hridaya423/silkreel
+- Source: https://github.com/hridaya423/silkreel/blob/bf3bcecf127717257fabdc6de8034cda871eefea/AGENTS.md
 - Also called: KiCad animation, PCB video, hardware launch video
 
 ## When to use
@@ -41,6 +41,6 @@ hridaya423/silkreel AGENTS.md
 
 ## Links
 
-- part of [silkreel](../repo/hridaya423--silkreel.md) (`repo:hridaya423/silkreel`)
-- uses [KiCad PCB file](../format/kicad-pcb.md) (`format:kicad-pcb`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [silkreel](../repo/hridaya423--silkreel.md) (`repo:hridaya423/silkreel`): method:compile-a-kicad-board-into-a-release-video provenance names 'hridaya423 silkreel'
+- uses [KiCad PCB file](../format/kicad-pcb.md) (`format:kicad-pcb`): method:compile-a-kicad-board-into-a-release-video inputs names 'kicad pcb file'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:compile-a-kicad-board-into-a-release-video method names 'mp4'

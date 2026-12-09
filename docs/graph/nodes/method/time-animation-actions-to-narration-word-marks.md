@@ -41,10 +41,8 @@ DozenTwelve/Papermorph references/core/sound.md, scripts/tts.py, scripts/eleven.
 
 ## Links
 
-- alternative to [Film a narrated story as one camera move over one designed board](one-camera-over-one-board-word-timed-film.md) (`method:one-camera-over-one-board-word-timed-film`): marks sit inside the script text and drive per-beat actions instead of a single camera path
-- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`)
-- requires [faster-whisper](../tool/faster-whisper.md) (`tool:faster-whisper`)
-- requires [Kokoro](../tool/kokoro.md) (`tool:kokoro`)
+- part of [Papermorph](../repo/dozentwelve--papermorph.md) (`repo:dozentwelve/papermorph`): method:time-animation-actions-to-narration-word-marks provenance names 'dozentwelve papermorph'
+- requires [Kokoro](../tool/kokoro.md) (`tool:kokoro`): method:time-animation-actions-to-narration-word-marks inputs names 'kokoro'
 
 ## Linked from
 

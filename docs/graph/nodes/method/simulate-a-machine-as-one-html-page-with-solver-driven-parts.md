@@ -4,8 +4,8 @@ Method · `method:simulate-a-machine-as-one-html-page-with-solver-driven-parts`
 
 From one line naming a machine, build one self-contained Three.js page at real scale and materials whose motion and displayed numbers come from a small solver, with explode, cutaway, x-ray and break modes, plus a short film.
 
-- Source: https://github.com/AirsupHQ/machine-skill
-- Also called: cutaway, how it works 3d, interactive engine model, machine simulation
+- Source: https://github.com/AirsupHQ/machine-skill/blob/e0bd066ac5beaf48512935de2fc0f0e55636853a/SKILL.md
+- Also called: how it works 3d, interactive engine model, machine simulation
 
 ## When to use
 
@@ -42,5 +42,5 @@ AirsupHQ/machine-skill SKILL.md, evals/evals.json
 ## Links
 
 - alternative to [Build a coded cutaway from one reference with a graded still loop](build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop.md) (`method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`): adds a numeric solver and interaction modes to the cutaway
-- part of [Machine Skill](../repo/airsuphq--machine-skill.md) (`repo:airsuphq/machine-skill`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [Machine Skill](../repo/airsuphq--machine-skill.md) (`repo:airsuphq/machine-skill`): method:simulate-a-machine-as-one-html-page-with-solver-driven-parts provenance names 'airsuphq machine skill'
+- uses [three](../tool/three.md) (`tool:three`): method:simulate-a-machine-as-one-html-page-with-solver-driven-parts summary names 'three'

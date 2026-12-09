@@ -4,7 +4,7 @@ Method · `method:let-a-generation-quality-judge-fail-open-with-one-retry`
 
 A model judge on generated assets may only improve results: deterministic checks first, the judge fails open when slow or broken, at most one automatic retry, the better result kept, and the user told.
 
-- Source: repo:nirholas/three.ws prompts/archive/124-forge-hardening-24-quality-gate-and-retry.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/124-forge-hardening-24-quality-gate-and-retry.md
 - Also called: judge retry, quality gate fail open
 
 ## When to use
@@ -41,8 +41,7 @@ repo:nirholas/three.ws prompts/archive/124-forge-hardening-24-quality-gate-and-r
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- uses [GLB asset budget gate](../verifier/glb-asset-budget-gate.md) (`verifier:glb-asset-budget-gate`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:let-a-generation-quality-judge-fail-open-with-one-retry provenance names 'nirholas three ws'
 
 ## Linked from
 

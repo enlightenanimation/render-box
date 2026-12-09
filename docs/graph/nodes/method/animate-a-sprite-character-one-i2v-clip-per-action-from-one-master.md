@@ -4,6 +4,7 @@ Method · `method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-ma
 
 Build a whole sprite set by generating each action as its own image-to-video clip from the same approved still, with a repeated long identity recap, a facing lock, start/end pose pinned to the still, and a flat key backdrop.
 
+- Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/video2dsprite/references/motion-prompts.md
 - Also called: i2v sprite animation, sprite set from master still, video to sprite
 
 ## When to use
@@ -40,8 +41,7 @@ https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a49727
 
 ## Links
 
-- part of [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [Agent Sprite Forge](../repo/0x0funky--agent-sprite-forge.md) (`repo:0x0funky/agent-sprite-forge`): method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master provenance names '0x0funky agent sprite forge'
 
 ## Linked from
 

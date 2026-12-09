@@ -4,11 +4,19 @@ Render Box operation · `op:media.evidence`
 
 Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and...
 
+- Source: ops.py (OPS['media.evidence'])
 - Status: offered
 - State: reads
 - Also called: media.evidence
 
+## Guidance
+
+Reads one video or audio source for analysis with the distribution FFmpeg: out/probe.json (ffprobe), out/cuts.json (the printed source times of every decoded frame, of the first frame of each second, of each scene change over 0.25 and of each dense window's quarter-seconds), out/measure.json (each consecutive pair's difference, the texture of each stored frame, a 96 px grey thumbnail a second), out/frames.tar (each stored frame as a JPEG inside 768 px) and out/audio/ (24 kHz mono WAV windows and audio.json). start and end bound the window (seconds); dense lists [from, to] seconds from start to read four times a second; mode audio reads only the sound, mode dense only the dense windows. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 2 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 2 seats, so send many files or variants as one call with items, or as calls started together. State: reads. It writes only reports and metrics, never world source; a report kept in a world belongs to the version it read. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+
+## Links
+
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row media.evidence: its guidance names ffmpeg
+
 ## Linked from
 
-- [Turn a reference video into a builder-ready superprompt](../method/video-to-superprompt.md) (`method:video-to-superprompt`) uses this
-- [Marlin-2B](../model/nemostation--marlin-2b.md) (`model:nemostation/marlin-2b`) alternative to this
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this

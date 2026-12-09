@@ -4,6 +4,8 @@ Method · `method:bind-a-projection-to-the-target-clip-depth-range`
 
 Read back the near and far plane depths before handing a camera projection to another renderer.
 
+- Source: docs/methods-3d-camera.md#bind-a-projection-to-the-target-clip-depth-range
+
 ## Decide
 
 Declare the camera’s forward axis and the receiving API’s clip-depth convention before handing over a projection. A conventional Vulkan projection uses normalized depth zero to one. Record a reversed-depth policy separately if it is chosen.

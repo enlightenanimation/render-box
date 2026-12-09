@@ -4,6 +4,7 @@ Method · `method:produce-a-multi-clip-generated-film-with-locked-cast-and-gated
 
 Turn a script into a coherent generated video: intake decides the plan, lock cast, plates and props as references before spending, trial one beat, batch in pairs, accept no clip without measured gates and an in-order temporal review.
 
+- Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/plugins/gflow/skills/video-production/SKILL.md
 - Also called: clip continuity, consistent actors, i2v production, talking head generation, veo multi-shot film
 
 ## When to use
@@ -40,10 +41,9 @@ https://github.com/ffroliva/gflow-cli plugins/gflow/skills/video-production/SKIL
 
 ## Links
 
-- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [Chain image references to keep generated characters and props on model](chain-image-references-for-consistent-generated-characters-and-props.md) (`method:chain-image-references-for-consistent-generated-characters-and-props`)
-- uses [Google Flow](../project/google-flow.md) (`project:google-flow`)
+- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`): method:produce-a-multi-clip-generated-film-with-locked-cast-and-gated-clips provenance names 'ffroliva gflow cli'
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:produce-a-multi-clip-generated-film-with-locked-cast-and-gated-clips method names 'ffmpeg'
+- uses [Google Flow](../project/google-flow.md) (`project:google-flow`): read in ffroliva/gflow-cli at 4e1821b303ce: examples/avatar-video/make_video.sh names 'flow'
 
 ## Linked from
 

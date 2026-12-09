@@ -6,6 +6,7 @@ NVIDIA method: personalise an image diffusion model on a reference and distil it
 
 - Source: https://reffusion.github.io
 - Also called: splat inpainting
+- 'splat inpainting' also names, in rank order: `repo:nicolasdrum/splat-repair`
 
 ## Links
 

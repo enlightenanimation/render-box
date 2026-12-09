@@ -11,7 +11,7 @@ Independent 'semantic ifs' from open models on a home 3090: fast typed decisions
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

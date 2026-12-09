@@ -4,6 +4,7 @@ Method · `method:direct-a-code-made-film-treatment-before-the-demo`
 
 Code-made film workflow: one round of questions, a treatment with three candidate structures, proven look frames, then production, one fix round, and a check that the film differs from the style's demo.
 
+- Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/AGENTS.md
 - Also called: film treatment first, not the demo again, style library film workflow
 
 ## When to use
@@ -40,9 +41,8 @@ github.com/lemomo-ai/lemo-opuscar @439b98af (AGENTS.md, DIRECTOR.md, TECHNIQUE.m
 
 ## Links
 
-- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- uses [three](../tool/three.md) (`tool:three`)
+- part of [lemo-opuscar](../repo/lemomo-ai--lemo-opuscar.md) (`repo:lemomo-ai/lemo-opuscar`): method:direct-a-code-made-film-treatment-before-the-demo provenance names 'lemomo ai lemo opuscar'
+- uses [three](../tool/three.md) (`tool:three`): method:direct-a-code-made-film-treatment-before-the-demo summary names 'three'
 
 ## Linked from
 

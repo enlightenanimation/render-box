@@ -6,12 +6,12 @@ Procedural PBR material node graph with live 2D and 3D preview, exporting maps f
 
 - Source: https://github.com/storytold/materialcraft
 - Pinned at: 66d9cd293a48d1f2e02976df55de6033f8507298
-- Licence: unknown
+- Licence: Apache-2.0
 - Also called: procedural materials
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 

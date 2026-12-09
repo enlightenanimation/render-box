@@ -4,8 +4,9 @@ Project · `project:magnific-precision`
 
 Closed image upscaler claiming detail gain without changing faces.
 
+- Source: https://docs.magnific.com/api-reference/image-upscaler-precision/image-upscaler
 - Licence: proprietary
 
 ## Links
 
-- alternative to [video.upscale](../op/video.upscale.md) (`op:video.upscale`): closed image upscaler with face preservation claim
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

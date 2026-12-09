@@ -11,8 +11,8 @@ Viewer for .procreate files on desktop and web with layers, blend modes, masks a
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [Procreate file](../format/procreate.md) (`format:procreate`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [Procreate file](../format/procreate.md) (`format:procreate`): repo:axaril/silicate summary names 'procreate'
 
 ## Linked from
 

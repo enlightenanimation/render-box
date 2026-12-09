@@ -9,4 +9,4 @@ Dynamic mathematics application whose command language builds exact geometry, fu
 
 ## Linked from
 
-- [Rebuild a problem figure as GeoGebra commands without assumed relations](../method/rebuild-a-problem-figure-as-geogebra-commands-without-assumed-relations.md) (`method:rebuild-a-problem-figure-as-geogebra-commands-without-assumed-relations`) requires this
+- [Rebuild a problem figure as GeoGebra commands without assumed relations](../method/rebuild-a-problem-figure-as-geogebra-commands-without-assumed-relations.md) (`method:rebuild-a-problem-figure-as-geogebra-commands-without-assumed-relations`) uses this

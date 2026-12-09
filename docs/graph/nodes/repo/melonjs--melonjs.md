@@ -8,11 +8,12 @@ JS/TS 2D-3D game engine running unchanged on WebGPU, WebGL 2 or Canvas2D, with p
 - Pinned at: 49b92c07d11db7c0b09e5c581250ddf4f0899982
 - Licence: MIT
 - Also called: melonjs
+- 'melonjs' also names, in rank order: `tool:melonjs`
 
 ## Links
 
 - alternative to [phaser](../tool/phaser.md) (`tool:phaser`): another browser game engine capturable by web.capture
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

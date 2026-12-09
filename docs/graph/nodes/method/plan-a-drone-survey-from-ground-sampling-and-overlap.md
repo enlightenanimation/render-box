@@ -4,6 +4,7 @@ Method · `method:plan-a-drone-survey-from-ground-sampling-and-overlap`
 
 Translate ground sampling distance and overlap requirements into altitude, spacing and routes over a GeoJSON site with exclusions, then compare flight logs with the plan.
 
+- Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/drone-pilot/AGENTS.md
 - Also called: drone survey, flight plan, gsd, photogrammetry plan
 
 ## When to use
@@ -40,5 +41,5 @@ github.com/autonomous-ai/openharness store/agents/drone-pilot
 
 ## Links
 
-- implements [GeoJSON](../format/geojson.md) (`format:geojson`)
-- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`)
+- implements [GeoJSON](../format/geojson.md) (`format:geojson`): method:plan-a-drone-survey-from-ground-sampling-and-overlap summary names 'geojson'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:plan-a-drone-survey-from-ground-sampling-and-overlap provenance names 'autonomous ai openharness'

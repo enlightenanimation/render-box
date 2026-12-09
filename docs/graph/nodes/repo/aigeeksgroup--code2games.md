@@ -11,6 +11,6 @@ Agent pipeline taking a game intent, a Code2Worlds scene with active camera and 
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
-- requires [Code2Worlds](aigeeksgroup--code2worlds.md) (`repo:aigeeksgroup/code2worlds`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- uses [Code2Worlds](aigeeksgroup--code2worlds.md) (`repo:aigeeksgroup/code2worlds`): repo:aigeeksgroup/code2games summary names 'code2worlds'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:aigeeksgroup/code2games summary names 'blender'

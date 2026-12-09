@@ -9,6 +9,6 @@ A QA pass captures hero 3/4, opposite 3/4 or profile, lit beauty, optional wiref
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`)
-- verifies [Direct Blender asset work through a routed specialist skill pack over MCP](../method/direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp.md) (`method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): verifier:blender-asset-qa-ship-verdict-with-required-angles locator names 'arjun988 blender skills'
+- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): verifier:blender-asset-qa-ship-verdict-with-required-angles locator names 'blender'
+- verifies [Direct Blender asset work through a routed specialist skill pack over MCP](../method/direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp.md) (`method:direct-blender-asset-work-through-a-routed-specialist-skill-pack-over-mcp`): read in arjun988/blender-skills at 904f095d8f36: .claude/skills/lookdev/references/lookdev-checklist.md

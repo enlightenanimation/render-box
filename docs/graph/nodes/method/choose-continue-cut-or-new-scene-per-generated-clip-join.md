@@ -4,7 +4,7 @@ Method · `method:choose-continue-cut-or-new-scene-per-generated-clip-join`
 
 For each generated clip pick its join: continue (carry the last latent frames and aligned audio, guide frame zero), cut (fresh start keeping cast and scene memory) or new scene, and set visual memory per box.
 
-- Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/main/skills/h3-continuity-joins/SKILL.md
+- Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/30f7be23dd19ca38733fe9a3eeb5c3c05d2335af/skills/h3-continuity-joins/SKILL.md
 - Licence: MIT
 - Also called: clip joins, seam control, video continuation
 
@@ -42,5 +42,5 @@ kadobot/comfyui-h3-continuity-studio skills/h3-continuity-joins/SKILL.md
 
 ## Links
 
-- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`)
-- uses [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`)
+- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`): method:choose-continue-cut-or-new-scene-per-generated-clip-join provenance names 'kadobot comfyui h3 continuity studio'
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

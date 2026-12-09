@@ -4,7 +4,7 @@ Method · `method:recover-browser-automation-from-stale-element-refs`
 
 Drive multi-step web flows by snapshotting the page into element refs, acting on refs, and re-snapshotting after navigation or timeouts instead of reusing old refs.
 
-- Source: repo:openclaw/openclaw
+- Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
 - Also called: browser agent, stale ref, web automation
 
 ## When to use
@@ -41,5 +41,5 @@ repo:openclaw/openclaw extensions/browser/skills/browser-automation/SKILL.md
 
 ## Links
 
-- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [OpenClaw](../repo/openclaw--openclaw.md) (`repo:openclaw/openclaw`): method:recover-browser-automation-from-stale-element-refs provenance names 'openclaw openclaw'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in openclaw/openclaw at b379392a9a8f: extensions/browser/skills/browser-automation/SKILL.md names 'playwright'

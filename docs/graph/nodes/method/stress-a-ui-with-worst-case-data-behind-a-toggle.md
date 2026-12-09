@@ -4,6 +4,7 @@ Method · `method:stress-a-ui-with-worst-case-data-behind-a-toggle`
 
 Render a component with worst-case data (long or unbreakable strings, one-letter names, missing fields, huge counts, zero items, non-Latin text, emoji, extreme numbers) behind a toggle and report every break with its fix.
 
+- Source: https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/break-ui/SKILL.md
 - Also called: break the UI, edge-case data
 
 ## When to use
@@ -40,7 +41,7 @@ emilkowalski/skills skills/break-ui/SKILL.md
 
 ## Links
 
-- part of [Emil Kowalski skills](../repo/emilkowalski--skills.md) (`repo:emilkowalski/skills`)
+- part of [Emil Kowalski skills](../repo/emilkowalski--skills.md) (`repo:emilkowalski/skills`): method:stress-a-ui-with-worst-case-data-behind-a-toggle provenance names 'emilkowalski skills'
 
 ## Linked from
 

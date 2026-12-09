@@ -6,12 +6,12 @@ pose reference workbench: 288 pose groups at 5 angles with depth views and promp
 
 - Source: https://github.com/anhao/ai-pose-gallery-zh
 - Pinned at: 8b6243fb8d5329f4ed12efa1b1f1137908d49c92
-- Licence: unknown
+- Licence: MIT
 - Also called: ai pose gallery zh
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

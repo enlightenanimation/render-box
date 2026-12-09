@@ -41,5 +41,5 @@ codepawl/creator-generalist@8d0e48ff55 plugins/watch-video/skills/watch-video/SK
 
 ## Links
 
-- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [creator-generalist](../repo/codepawl--creator-generalist.md) (`repo:codepawl/creator-generalist`): method:watch-a-video-into-a-checked-remake-recipe provenance names 'codepawl creator generalist'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in codepawl/creator-generalist at 8d0e48ff552a: plugins/watch-video/skills/watch-video/tests/frame_eval.py names 'ffmpeg'

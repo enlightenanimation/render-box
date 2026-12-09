@@ -11,4 +11,4 @@ Open game engine for 2D, 3D and multiplayer games built with an event system and
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

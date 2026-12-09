@@ -10,4 +10,4 @@ Source repository · `repo:tripogrowthlab/awesome-astra-prompts`
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

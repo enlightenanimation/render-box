@@ -10,7 +10,7 @@ MCP server letting agents create and edit FreeCAD models, run Python and FEM ana
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

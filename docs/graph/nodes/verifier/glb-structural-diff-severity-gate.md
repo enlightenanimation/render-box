@@ -9,6 +9,6 @@ Compare two glTF or GLB models across geometry, materials, textures, skeletons a
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- verifies [Optimize a glTF, load it with one all-decoder loader, then measure](../method/optimize-gltf-then-load-with-every-decoder-and-measure.md) (`method:optimize-gltf-then-load-with-every-decoder-and-measure`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): verifier:glb-structural-diff-severity-gate locator names 'nirholas three ws'
+- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): verifier:glb-structural-diff-severity-gate summary names 'glb'
+- verifies [Optimize a glTF, load it with one all-decoder loader, then measure](../method/optimize-gltf-then-load-with-every-decoder-and-measure.md) (`method:optimize-gltf-then-load-with-every-decoder-and-measure`): read in nirholas/three.ws at 3c76d2481b49: packages/glb-diff/plugins/glb-diff/skills/glb-diff/SKILL.md

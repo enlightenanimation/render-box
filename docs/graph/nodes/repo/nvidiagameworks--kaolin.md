@@ -8,11 +8,12 @@ NVIDIA PyTorch library for differentiable rendering, 3D representation conversio
 - Pinned at: f91764519949386a63f808a523441f1ff38f11d7
 - Licence: Apache-2.0
 - Also called: differentiable rendering
+- 'differentiable rendering' also names, in rank order: `method:fit-3d-geometry-by-differentiable-rendering-against-target-views`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [torch](../tool/torch.md) (`tool:torch`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [torch](../tool/torch.md) (`tool:torch`): read in nv-tlabs/3dgrut at dfd3d54c8c61: threedgrut_playground/headless.ipynb names 'torch'
 
 ## Linked from
 

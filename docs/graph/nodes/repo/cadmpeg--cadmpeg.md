@@ -10,8 +10,8 @@ Rust CLI to inspect native CAD files, convert Fusion 360 to STEP, measure faces 
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): repo:cadmpeg/cadmpeg summary names 'step'
 
 ## Linked from
 

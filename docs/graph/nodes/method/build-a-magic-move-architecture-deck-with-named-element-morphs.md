@@ -4,6 +4,7 @@ Method · `method:build-a-magic-move-architecture-deck-with-named-element-morphs
 
 Draw every slide as a diagram seen through a camera; elements shared by two slides carry the same name so they morph and fly instead of cross-fading; pick one of four styles from rendered samples before building the deck as one offline HTML file and optional video.
 
+- Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/youfang/skills/magic-move-deck/SKILL.md
 - Also called: animated diagram slides, architecture walkthrough deck, keynote morph, magic move
 
 ## When to use
@@ -40,8 +41,5 @@ MiniMax-AI/mcode-stack stacks/youfang/skills/magic-move-deck/SKILL.md, examples/
 
 ## Links
 
-- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [mcode-stack](../repo/minimax-ai--mcode-stack.md) (`repo:minimax-ai/mcode-stack`): method:build-a-magic-move-architecture-deck-with-named-element-morphs provenance names 'minimax ai mcode stack'
+- uses [HTML](../format/html.md) (`format:html`): method:build-a-magic-move-architecture-deck-with-named-element-morphs summary names 'html'

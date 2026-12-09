@@ -7,6 +7,11 @@ Pixel art and sprite animation editor with Lua scripting; source available under
 - Source: https://github.com/aseprite/aseprite
 - Licence: proprietary
 - Also called: aseprite, pixel art editor
+- 'aseprite' also names, in rank order: `repo:aseprite/aseprite`
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

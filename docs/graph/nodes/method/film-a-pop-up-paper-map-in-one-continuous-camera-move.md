@@ -6,6 +6,7 @@ Make a papercraft pop-up map video in code: a tabletop paper map, one continuous
 
 - Source: https://github.com/Moy339339/miami-popup-game-map/blob/48ff021a327e75b8b42ddf5fbc716fe2dad935c3/skills/popup-map/SKILL.md
 - Also called: papercraft map, pop-up map video, tilt shift miniature
+- 'tilt shift miniature' also names, in rank order: `project:lemo-opuscar-style-library`
 
 ## When to use
 
@@ -41,7 +42,7 @@ Moy339339/miami-popup-game-map@48ff021a32 skills/popup-map/SKILL.md; Moy339339/m
 
 ## Links
 
-- part of [miami-popup-game-map](../repo/moy339339--miami-popup-game-map.md) (`repo:moy339339/miami-popup-game-map`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [three](../tool/three.md) (`tool:three`)
-- uses [MP4](../format/mp4.md) (`format:mp4`)
+- part of [miami-popup-game-map](../repo/moy339339--miami-popup-game-map.md) (`repo:moy339339/miami-popup-game-map`): method:film-a-pop-up-paper-map-in-one-continuous-camera-move provenance names 'moy339339 miami popup game map'
+- uses [MP4](../format/mp4.md) (`format:mp4`): method:film-a-pop-up-paper-map-in-one-continuous-camera-move expected_artifact names 'mp4'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:film-a-pop-up-paper-map-in-one-continuous-camera-move summary names 'ffmpeg'
+- uses [three](../tool/three.md) (`tool:three`): read in moy339339/miami-popup-game-map at 48ff021a327e: README.md names 'three'

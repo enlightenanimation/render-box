@@ -11,5 +11,5 @@ TypeScript three.js framework for viewers and configurators with a browser edito
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [three](../tool/three.md) (`tool:three`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [three](../tool/three.md) (`tool:three`): repo:repalash/threepipe summary names 'three'

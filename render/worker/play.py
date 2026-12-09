@@ -648,6 +648,9 @@ def run_ink(project: Path, params: Mapping[str, Any], script: Mapping[str, Any],
 def run_game(engine: str, project: Path, params: Mapping[str, Any], script: Mapping[str, Any],
              tools: Mapping[str, Any], work: Path) -> tuple[list[dict], list[dict], dict[str, Any]]:
     """Two runs of the Godot or web driver from the same seed: their tick rows and the driver's notes."""
+    # Every path a driver is handed is absolute: Godot's --path makes the project folder its working folder, so a
+    # relative job or log path would name a file inside the game (9 Dec 2026: "Parse JSON failed", "render_play: no job").
+    work = work.resolve()
     spec = {"policy": params.get("policy") or ("script" if script["inputs"] else "random"), "seed": int(params.get("seed", 0)),
             "fps": script["fps"], "ticks": script["ticks"], "inputs": script["inputs"], "hold_ticks": script["hold_ticks"],
             "keys": sorted({m["key"] for m in script["milestones"]} | {a["key"] for a in script["assertions"]})}

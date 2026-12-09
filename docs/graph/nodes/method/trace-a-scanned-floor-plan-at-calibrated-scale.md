@@ -4,6 +4,7 @@ Method · `method:trace-a-scanned-floor-plan-at-calibrated-scale`
 
 Put a plan image under the editor, calibrate scale from two points with a known printed dimension (X and Y separately if stretched), detect walls, trace them, overlay to compare, then check room areas against printed areas.
 
+- Source: https://github.com/leandrodaf/3d-new-era-ai/blob/60f4531587d1b3f34b767915d3d4489cf4452103/crates/newera-mcp/src/prompts/trace-a-floor-plan.md
 - Also called: floor plan tracing, plan to walls, scan calibration
 
 ## When to use
@@ -40,9 +41,4 @@ leandrodaf/3d-new-era-ai crates/newera-mcp/src/prompts/trace-a-floor-plan.md
 
 ## Links
 
-- part of [3d-new-era-ai](../repo/leandrodaf--3d-new-era-ai.md) (`repo:leandrodaf/3d-new-era-ai`)
-
-## Linked from
-
-- [Author a floor plan file from a description for a web editor](author-a-floor-plan-file-from-a-description-for-a-web-editor.md) (`method:author-a-floor-plan-file-from-a-description-for-a-web-editor`) alternative to this
-- [Build a house from a plan, checked by overlay on the drawing](build-a-house-from-a-plan-checked-by-overlay-on-the-drawing.md) (`method:build-a-house-from-a-plan-checked-by-overlay-on-the-drawing`) alternative to this
+- part of [3d-new-era-ai](../repo/leandrodaf--3d-new-era-ai.md) (`repo:leandrodaf/3d-new-era-ai`): method:trace-a-scanned-floor-plan-at-calibrated-scale provenance names 'leandrodaf 3d new era ai'

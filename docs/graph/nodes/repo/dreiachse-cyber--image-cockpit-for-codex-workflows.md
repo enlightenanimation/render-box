@@ -11,7 +11,7 @@ Local Codex workflow for pixel art: prompt generation, region-comment edits and 
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

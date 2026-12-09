@@ -4,6 +4,7 @@ Method · `method:split-a-god-file-with-byte-equal-and-console-clean-gates`
 
 Break a huge single-file app into ordered modules by deterministic line slicing at verified statement boundaries, gated by a byte-equivalence diff of the concatenation and a headless load with no console errors.
 
+- Source: https://github.com/jasonkneen/tiny-world-builder/blob/9b92e1b86e49275e881cea56f4eeb3d23f8877ce/.claude/workflows/split-god-file.js
 - Also called: byte-equivalence gate, module split workflow, refactor large file
 
 ## When to use
@@ -40,5 +41,5 @@ tiny-world-builder .claude/workflows/split-god-file.js
 
 ## Links
 
-- part of [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`)
-- uses [Playwright](../tool/playwright.md) (`tool:playwright`)
+- part of [Tiny World Builder](../repo/jasonkneen--tiny-world-builder.md) (`repo:jasonkneen/tiny-world-builder`): method:split-a-god-file-with-byte-equal-and-console-clean-gates provenance names 'tiny world builder'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in jasonkneen/tiny-world-builder at 9b92e1b86e49: .claude/workflows/split-god-file.js names 'playwright'

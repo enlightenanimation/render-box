@@ -6,7 +6,12 @@ Open tile-map editor whose JSON/TMX maps and object layers (polygons) feed 2D en
 
 - Source: https://www.mapeditor.org/
 - Licence: GPL-2.0-or-later
-- Also called: tiled, tmx
+- Also called: tmx
+- 'tmx' also names, in rank order: `repo:mapeditor/tiled`, `format:tmx`
+
+## Links
+
+- requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: GPL-2.0-or-later
 
 ## Linked from
 

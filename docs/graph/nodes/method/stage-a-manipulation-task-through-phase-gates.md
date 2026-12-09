@@ -4,7 +4,7 @@ Method · `method:stage-a-manipulation-task-through-phase-gates`
 
 Build a robot manipulation task one measurable phase at a time and pass scene, reset, action, observation and reward gates before any training run.
 
-- Source: https://github.com/isaac-sim/IsaacLab
+- Source: https://github.com/isaac-sim/IsaacLab/blob/be13d848242455cd209316a9018a2d5e485bced7/skills/user/plan-manipulation-tasks/SKILL.md
 - Also called: grasp lift place, manipulation task design, rl task gates
 
 ## When to use
@@ -41,6 +41,4 @@ isaac-sim/IsaacLab skills/user/plan-manipulation-tasks/SKILL.md
 
 ## Links
 
-- part of [Isaac Lab](../repo/isaac-sim--isaaclab.md) (`repo:isaac-sim/isaaclab`)
-- requires [Newton physics engine](../tool/newton.md) (`tool:newton`)
-- requires [NVIDIA PhysX](../tool/physx.md) (`tool:physx`)
+- part of [Isaac Lab](../repo/isaac-sim--isaaclab.md) (`repo:isaac-sim/isaaclab`): method:stage-a-manipulation-task-through-phase-gates provenance names 'isaac sim isaaclab'

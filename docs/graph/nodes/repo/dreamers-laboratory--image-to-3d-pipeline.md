@@ -11,8 +11,8 @@ Reconstructs meshes from the same images with Hunyuan3D 2MV, TRELLIS.2 and MapAn
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:dreamers-laboratory/image-to-3d-pipeline summary names 'blender'
 
 ## Linked from
 

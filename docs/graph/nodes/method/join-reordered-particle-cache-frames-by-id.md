@@ -4,6 +4,8 @@ Method · `method:join-reordered-particle-cache-frames-by-id`
 
 Keep trails attached to the same particle when row order changes in an exported cache.
 
+- Source: docs/methods-simulation-physics.md#join-reordered-particle-cache-frames-by-id
+
 ## Decide
 
 Require a stable integer ID to match surviving particles between frames, and preserve explicit births and deaths. Save ID-to-position rows before interpolation.

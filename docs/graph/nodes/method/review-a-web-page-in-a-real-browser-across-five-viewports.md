@@ -4,6 +4,7 @@ Method · `method:review-a-web-page-in-a-real-browser-across-five-viewports`
 
 A reviewer agent opens the running page, exercises its flows, screenshots it at 375, 768, 1024, 1440 and 1920 px, checks WCAG AA and console health, and returns ranked findings each backed by an observation.
 
+- Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/stack/.claude/agents/design-review.md
 - Also called: design review agent, playwright review, responsive review, visual QA, wcag audit
 
 ## When to use
@@ -40,6 +41,5 @@ nextlevelbuilder/ui-ux-pro-max-skill stack/.claude/agents/design-review.md, stac
 
 ## Links
 
-- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`)
-- requires [Playwright](../tool/playwright.md) (`tool:playwright`)
-- verifies [HTML](../format/html.md) (`format:html`)
+- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`): method:review-a-web-page-in-a-real-browser-across-five-viewports provenance names 'nextlevelbuilder ui ux pro max skill'
+- uses [Playwright](../tool/playwright.md) (`tool:playwright`): read in nextlevelbuilder/ui-ux-pro-max-skill at a3cceff753ff: stack/.claude/agents/design-review.md names 'playwright'

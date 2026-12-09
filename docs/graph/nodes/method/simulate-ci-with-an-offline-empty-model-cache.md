@@ -4,6 +4,7 @@ Method · `method:simulate-ci-with-an-offline-empty-model-cache`
 
 Run tests with the model hub set offline and an empty cache directory so a developer's downloaded weights cannot hide failures that a clean machine or worker image would hit.
 
+- Source: https://github.com/debpalash/voicestudio/blob/99d8bd7ec8aa5ffefddad6a49c0649232b18641a/AGENTS.md
 - Also called: HF_HUB_OFFLINE, empty cache CI, honest CI simulation
 
 ## When to use
@@ -40,4 +41,4 @@ debpalash/VoiceStudio AGENTS.md @99d8bd7e
 
 ## Links
 
-- part of [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`)
+- part of [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`): method:simulate-ci-with-an-offline-empty-model-cache provenance names 'debpalash voicestudio'

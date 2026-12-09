@@ -8,11 +8,12 @@ C++ rigid and soft body collision library with Python bindings (pybullet); runs 
 - Pinned at: d3afe76132fc76b0f9b2359cbaef47a3766e7fbb
 - Licence: Zlib
 - Also called: bullet, bullet3, pybullet, rigid body
+- 'pybullet' also names, in rank order: `tool:pybullet`
 
 ## Links
 
 - alternative to [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`): another headless rigid-body engine
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [Zlib](../licence/zlib.md) (`licence:zlib`): licence field: Zlib
 
 ## Linked from
 

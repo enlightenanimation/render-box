@@ -4,6 +4,7 @@ Method · `method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html
 
 Pick the cheapest renderer that serves the user verb (static SVG/Chart.js/Mermaid first, interactive HTML for stateful demos, Manim only for asked-for animation), then write one self-contained block under a hard complexity budget.
 
+- Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/visualize/prompts/en/analysis_agent.yaml
 - Also called: figure complexity budget, svg vs mermaid vs chartjs, teaching figure generation, visual genre, visualization routing
 
 ## When to use
@@ -41,12 +42,12 @@ HKUDS/DeepTutor@2f3eada2 deeptutor/agents/visualize/prompts/en/{analysis_agent,c
 ## Links
 
 - alternative to [Route a diagram request to clean SVG or editable Excalidraw](route-a-diagram-request-to-clean-svg-or-editable-excalidraw.md) (`method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw`): adds a verb-to-genre table, Chart.js and Manim routes and numeric complexity limits
-- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`)
-- requires [manim](../tool/manim.md) (`tool:manim`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [JSON](../format/json.md) (`format:json`)
-- uses [Mermaid](../format/mermaid.md) (`format:mermaid`)
-- uses [SVG](../format/svg.md) (`format:svg`)
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim provenance names 'hkuds deeptutor'
+- uses [HTML](../format/html.md) (`format:html`): method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim summary names 'html'
+- uses [JSON](../format/json.md) (`format:json`): method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim method names 'json'
+- uses [Mermaid](../format/mermaid.md) (`format:mermaid`): method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim summary names 'mermaid'
+- uses [SVG](../format/svg.md) (`format:svg`): method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim summary names 'svg'
+- uses [manim](../tool/manim.md) (`tool:manim`): method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html-or-manim summary names 'manim'
 
 ## Linked from
 

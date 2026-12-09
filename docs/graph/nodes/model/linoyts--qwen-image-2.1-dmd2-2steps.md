@@ -9,4 +9,4 @@ DMD2 distillation LoRA that cuts Qwen-Image-2.1 generation and editing from 20 s
 
 ## Links
 
-- uses [Qwen-Image-2.1](qwen-image-2.1.md) (`model:qwen-image-2.1`)
+- uses [Qwen-Image-2.1](qwen--qwen-image-2.1.md) (`model:qwen/qwen-image-2.1`): model:linoyts/qwen-image-2.1-dmd2-2steps summary names 'qwen image 2 1'

@@ -4,7 +4,7 @@ Method · `method:score-video-music-with-cc0-sampled-instruments`
 
 Notes, times and velocities are written in code, replaced by calibrated CC0 real-instrument samples, balanced, reverbed and limited to -15 LUFS, then checked by scripts; existing tracks are extended at beat-aligned seams.
 
-- Source: https://github.com/win-hao/music-mv (real-music/SKILL.md, real-music/examples/*.py)
+- Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/real-music/SKILL.md
 - Also called: cc0 instrument score, code composed bgm, seamless music extension
 
 ## When to use
@@ -42,8 +42,4 @@ https://github.com/win-hao/music-mv (real-music/SKILL.md, real-music/examples/*.
 ## Links
 
 - alternative to [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`): render-box synthesises tones; this plays sampled real instruments from a code score
-- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`)
-
-## Linked from
-
-- [Objective checks for a code-scored soundtrack](../verifier/objective-checks-for-a-scored-soundtrack.md) (`verifier:objective-checks-for-a-scored-soundtrack`) verifies this
+- part of [music-mv](../repo/win-hao--music-mv.md) (`repo:win-hao/music-mv`): method:score-video-music-with-cc0-sampled-instruments provenance names 'win hao music mv'

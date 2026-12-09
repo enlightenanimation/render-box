@@ -5,7 +5,7 @@ Method · `method:design-glass-game-hud`
 Tune translucent toolbars and inspectors against three in-game backgrounds (bright, dark water, busy roofline), building from label and state colours outward with a tinted backing legible even without backdrop blur.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/design-glass-game-hud/SKILL.md
-- Also called: frosted panel, game menu legibility, glass UI
+- Also called: frosted panel, game menu legibility
 
 ## When to use
 
@@ -41,4 +41,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:design-glass-game-hud provenance names 'mengto skills'

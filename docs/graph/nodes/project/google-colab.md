@@ -10,7 +10,8 @@ Hosted notebook GPUs. Failure clue: idleness is judged by kernel activity, so SS
 
 ## Links
 
-- part of [google-colab-cli](../repo/googlecolab--google-colab-cli.md) (`repo:googlecolab/google-colab-cli`)
+- part of [google-colab-cli](../repo/googlecolab--google-colab-cli.md) (`repo:googlecolab/google-colab-cli`): repo:googlecolab/google-colab-cli summary names 'colab'
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 

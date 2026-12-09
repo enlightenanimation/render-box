@@ -11,7 +11,7 @@ Phosphene: local Mac app running LTX video with sound, images, songs and speech
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

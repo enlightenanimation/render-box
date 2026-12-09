@@ -4,7 +4,7 @@ Method · `method:build-cad-over-mcp-library-first-then-placed-primitives`
 
 An agent driving FreeCAD over MCP reads the document state first, inserts a library part when one exists, otherwise builds named primitives and edits their properties, always setting position, scale and rotation explicitly and checking a screenshot.
 
-- Source: https://github.com/neka-nat/freecad-mcp/blob/main/src/freecad_mcp/prompt_text.py
+- Source: https://github.com/neka-nat/freecad-mcp/blob/72ec8af8c2dd44455532c2aed643e93ff9cb7512/src/freecad_mcp/prompt_text.py
 - Also called: cad agent asset creation, freecad mcp strategy
 
 ## When to use
@@ -41,5 +41,5 @@ neka-nat/freecad-mcp src/freecad_mcp/prompt_text.py, docs/, examples/cantilever_
 
 ## Links
 
-- part of [freecad-mcp](../repo/neka-nat--freecad-mcp.md) (`repo:neka-nat/freecad-mcp`)
-- requires [FreeCAD](../tool/freecad.md) (`tool:freecad`)
+- part of [freecad-mcp](../repo/neka-nat--freecad-mcp.md) (`repo:neka-nat/freecad-mcp`): method:build-cad-over-mcp-library-first-then-placed-primitives trigger names 'freecad mcp'
+- requires [FreeCAD](../tool/freecad.md) (`tool:freecad`): method:build-cad-over-mcp-library-first-then-placed-primitives inputs names 'freecad'

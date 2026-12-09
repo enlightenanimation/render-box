@@ -12,9 +12,8 @@ Rust CSG and exact-geometry ecosystem: mesh booleans, exact curve regions, B-rep
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): Rust kernel instead of the Python CAD path
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [STEP (ISO 10303)](../format/step.md) (`format:step`)
-- uses [STL](../format/stl.md) (`format:stl`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [STEP (ISO 10303)](../format/step.md) (`format:step`): repo:timschmidt/csgrs summary names 'step'
 
 ## Linked from
 

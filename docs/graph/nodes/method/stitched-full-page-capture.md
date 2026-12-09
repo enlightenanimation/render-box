@@ -41,7 +41,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
-- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:stitched-full-page-capture provenance names 'mengto skills'

@@ -206,8 +206,9 @@ try {
           const fold = (text) => { for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } };
           fold(document.documentElement.outerHTML);
           for (const el of document.querySelectorAll("input, textarea, select")) fold(`|${el.value}|${el.checked}`);
-          return { dom: (h >>> 0).toString(16), title: document.title, scroll: [window.scrollX, window.scrollY],
-                   focus: document.activeElement ? document.activeElement.tagName.toLowerCase() : null };
+          // No focus: Chrome blurs a hidden element on its own clock, after __renderAdvance returns, so focus
+          // would make two runs of the same steps differ (8 Dec 2026 read of web.play).
+          return { dom: (h >>> 0).toString(16), title: document.title, scroll: [window.scrollX, window.scrollY] };
         });
       } else {
         state = await page.evaluate(async (ins, step) => {

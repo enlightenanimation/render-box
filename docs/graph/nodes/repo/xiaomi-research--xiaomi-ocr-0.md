@@ -12,4 +12,4 @@ Source repository · `repo:xiaomi-research/xiaomi-ocr-0`
 ## Links
 
 - alternative to [rapidocr](../tool/rapidocr.md) (`tool:rapidocr`): VLM document parser with layout, versus classic detector plus recognizer
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

@@ -41,4 +41,4 @@ codeofaxel/Kiln kiln/tests/test_design_prompts_state_the_checked_wall.py
 
 ## Links
 
-- part of [kiln](../repo/codeofaxel--kiln.md) (`repo:codeofaxel/kiln`)
+- part of [kiln](../repo/codeofaxel--kiln.md) (`repo:codeofaxel/kiln`): method:state-the-checked-limit-inside-the-generation-prompt provenance names 'codeofaxel kiln'

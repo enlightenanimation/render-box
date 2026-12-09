@@ -11,8 +11,8 @@ Blender add-on converting triangle meshes to quads with edge flow guided by draw
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:marcgardent/openclare summary names 'blender'
 
 ## Linked from
 

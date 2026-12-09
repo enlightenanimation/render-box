@@ -10,4 +10,5 @@ Photogrammetry scan library of surfaces and props, free again via Fab.
 
 ## Links
 
-- part of [Fab](fab.md) (`project:fab`)
+- part of [Fab](fab.md) (`project:fab`): project:quixel-megascans summary names 'fab'
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

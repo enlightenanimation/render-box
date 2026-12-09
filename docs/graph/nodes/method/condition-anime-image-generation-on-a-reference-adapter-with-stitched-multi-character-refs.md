@@ -4,8 +4,9 @@ Method · `method:condition-anime-image-generation-on-a-reference-adapter-with-s
 
 Add one reference-adapter node after the model and LoRAs: the reference image gives who and much of how, the prompt gives pose, scene and framing; for two characters stitch references side by side and say who is left and right.
 
-- Source: https://github.com/arcanima/comfyui-anima-ref-adapter
+- Source: https://github.com/arcanima/comfyui-anima-ref-adapter/blob/f02d54dd34593b4d4ce27b38de2a996049aeac58/README.md
 - Also called: anima ref adapter, character reference, ip adapter alternative, two characters
+- 'character reference' also names, in rank order: `method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-prompt-lines`
 
 ## When to use
 
@@ -41,5 +42,5 @@ arcanima/comfyui-anima-ref-adapter workflows/*.json, docs/guide.en.md
 
 ## Links
 
-- part of [ComfyUI-Anima-Ref-Adapter](../repo/arcanima--comfyui-anima-ref-adapter.md) (`repo:arcanima/comfyui-anima-ref-adapter`)
-- requires [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [ComfyUI-Anima-Ref-Adapter](../repo/arcanima--comfyui-anima-ref-adapter.md) (`repo:arcanima/comfyui-anima-ref-adapter`): method:condition-anime-image-generation-on-a-reference-adapter-with-stitched-multi-character-refs provenance names 'arcanima comfyui anima ref adapter'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:condition-anime-image-generation-on-a-reference-adapter-with-stitched-multi-character-refs provenance names 'comfyui'

@@ -4,6 +4,7 @@ Method · `method:generate-a-design-system-from-a-searchable-ui-catalogue-with-r
 
 Before writing UI, query a local catalogue of styles, palettes, font pairs and UX rules with one dominant intent, apply product reasoning rules, and persist a master design file with page overrides and exported tokens.
 
+- Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/ui-ux-pro-max/SKILL.md
 - Also called: DTCG tokens, design system generator, design tokens export, ui style search, ui-ux-pro-max
 
 ## When to use
@@ -40,10 +41,10 @@ nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max/SKILL.md, scri
 
 ## Links
 
-- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`)
-- uses [CSS](../format/css.md) (`format:css`)
-- uses [HTML](../format/html.md) (`format:html`)
-- uses [JSON](../format/json.md) (`format:json`)
+- part of [ui-ux-pro-max-skill](../repo/nextlevelbuilder--ui-ux-pro-max-skill.md) (`repo:nextlevelbuilder/ui-ux-pro-max-skill`): method:generate-a-design-system-from-a-searchable-ui-catalogue-with-reasoning-rules provenance names 'nextlevelbuilder ui ux pro max skill'
+- uses [CSS](../format/css.md) (`format:css`): method:generate-a-design-system-from-a-searchable-ui-catalogue-with-reasoning-rules method names 'custom properties'
+- uses [HTML](../format/html.md) (`format:html`): method:generate-a-design-system-from-a-searchable-ui-catalogue-with-reasoning-rules expected_artifact names 'html'
+- uses [JSON](../format/json.md) (`format:json`): method:generate-a-design-system-from-a-searchable-ui-catalogue-with-reasoning-rules method names 'json'
 
 ## Linked from
 

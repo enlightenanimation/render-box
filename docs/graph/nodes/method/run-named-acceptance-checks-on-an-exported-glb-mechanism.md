@@ -4,7 +4,7 @@ Method · `method:run-named-acceptance-checks-on-an-exported-glb-mechanism`
 
 Load the shipped machine GLB in Node, run a list of plan-numbered checks (parts, kinematic relations, size budget) and fail the test with the check's title and detail.
 
-- Source: https://github.com/wixette/leibniz-stepped-reckoner/tree/a6593de85a09389bae9cd855e622e3036cc4cf4c/tests/accept
+- Source: https://github.com/wixette/leibniz-stepped-reckoner/blob/a6593de85a09389bae9cd855e622e3036cc4cf4c/tests/accept/m2.accept.test.js
 - Also called: GLB acceptance test, kinematics fixture, mechanism simulation check
 
 ## When to use
@@ -41,5 +41,5 @@ wixette/leibniz-stepped-reckoner tests/accept/m2.accept.test.js @a6593de
 
 ## Links
 
-- part of [leibniz-stepped-reckoner](../repo/wixette--leibniz-stepped-reckoner.md) (`repo:wixette/leibniz-stepped-reckoner`)
-- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [leibniz-stepped-reckoner](../repo/wixette--leibniz-stepped-reckoner.md) (`repo:wixette/leibniz-stepped-reckoner`): method:run-named-acceptance-checks-on-an-exported-glb-mechanism provenance names 'wixette leibniz stepped reckoner'
+- verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:run-named-acceptance-checks-on-an-exported-glb-mechanism summary names 'glb'

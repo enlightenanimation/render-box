@@ -41,5 +41,5 @@ https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7f
 
 ## Links
 
-- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`)
-- requires [godot](../tool/godot.md) (`tool:godot`)
+- part of [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`): method:tune-game-physics-in-a-fixed-step-with-interpolation-and-ccd provenance names 'gamedev skills awesome gamedev agent skills'
+- uses [godot](../tool/godot.md) (`tool:godot`): read in gamedev-skills/awesome-gamedev-agent-skills at 38c4a0267b7f: skills/disciplines/physics-tuning/SKILL.md names 'godot'

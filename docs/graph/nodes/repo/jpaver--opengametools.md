@@ -10,4 +10,4 @@ Single-header C++ tools reading, writing and merging MagicaVoxel scenes with mod
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

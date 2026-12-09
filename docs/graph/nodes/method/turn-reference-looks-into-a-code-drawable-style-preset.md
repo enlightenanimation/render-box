@@ -4,8 +4,9 @@ Method · `method:turn-reference-looks-into-a-code-drawable-style-preset`
 
 Convert a described or referenced look into tokens, a style guide and a sound palette that code can actually render, and pick one style per video from its transcript.
 
-- Source: https://github.com/erhanmeydan/kilnframe
+- Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/README.md
 - Also called: design tokens, look development, style preset
+- 'design tokens' also names, in rank order: `method:layer-design-tokens-primitive-semantic-component`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:record-an-incumbent-design-system-as-a-tokened-design-md`
 
 ## When to use
 
@@ -41,4 +42,4 @@ erhanmeydan/kilnframe prompts/style-create.md, suggest.md
 
 ## Links
 
-- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`)
+- part of [Kilnframe](../repo/erhanmeydan--kilnframe.md) (`repo:erhanmeydan/kilnframe`): method:turn-reference-looks-into-a-code-drawable-style-preset provenance names 'erhanmeydan kilnframe'

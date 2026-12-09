@@ -4,7 +4,9 @@ Method · `method:rebuild-a-photo-as-readable-blender-code`
 
 Have an agent write a Blender script that reproduces a photo's scene, then compare renders with the photo before rendering new views.
 
+- Source: https://github.com/chingswy/unrender/blob/9b9a61d69f242a5b1cee5bbc949e0aaed88e5065/SKILL.md
 - Also called: inverse graphics by code, unrender
+- 'unrender' also names, in rank order: `repo:chingswy/unrender`, `project:unrender`
 
 ## When to use
 
@@ -40,7 +42,8 @@ post:2129598778407551175; github.com/chingswy/unrender
 
 ## Links
 
-- part of [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`)
+- part of [unrender](../repo/chingswy--unrender.md) (`repo:chingswy/unrender`): method:rebuild-a-photo-as-readable-blender-code provenance names 'chingswy unrender'
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): method:rebuild-a-photo-as-readable-blender-code check names measure.visual
 
 ## Linked from
 

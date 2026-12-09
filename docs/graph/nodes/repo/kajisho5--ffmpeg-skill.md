@@ -8,12 +8,13 @@ Agent skill plus MCP letting Claude inspect and edit video through FFmpeg.
 - Pinned at: f282621d55f25e8ded02afb369e7b996918b6854
 - Licence: MIT
 - Also called: ffmpeg skill
+- 'ffmpeg skill' also names, in rank order: `method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`
 
 ## Links
 
 - alternative to [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skill-driven ffmpeg editing versus the ffmpeg.run op
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): repo:kajisho5/ffmpeg-skill summary names 'ffmpeg'
 
 ## Linked from
 

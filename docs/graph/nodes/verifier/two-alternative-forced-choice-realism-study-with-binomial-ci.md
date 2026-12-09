@@ -10,5 +10,5 @@ Show raters paired renders from two generators, count which is judged more reali
 
 ## Links
 
-- part of [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`)
-- verifies [PNG](../format/png.md) (`format:png`)
+- part of [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`): verifier:two-alternative-forced-choice-realism-study-with-binomial-ci locator names 'princeton vl infinigen'
+- requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause

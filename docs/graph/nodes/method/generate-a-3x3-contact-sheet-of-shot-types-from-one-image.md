@@ -4,6 +4,7 @@ Method · `method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image`
 
 Feed one approved still and a prompt asking for a 3x3 grid of different shot types of the same scene; pick panels as keyframes and only then spend on video.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: cinematic contact sheet, coverage grid prompt, nine shot grid
 
 ## When to use
@@ -41,10 +42,5 @@ post:1994964808761053690 (Nano Banana Pro grid then Sora 2)
 ## Links
 
 - alternative to [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`): generated coverage grid vs boards drawn from lit previs
-- uses [Nano Banana Pro](../model/nano-banana-pro.md) (`model:nano-banana-pro`)
-- uses [Sora 2](../model/sora-2.md) (`model:sora-2`)
-- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`)
-
-## Linked from
-
-- [Build a reference atlas from ID-labelled contact-sheet prompts](build-a-reference-atlas-from-id-labelled-contact-sheet-prompts.md) (`method:build-a-reference-atlas-from-id-labelled-contact-sheet-prompts`) alternative to this
+- uses [Nano Banana Pro](../model/nano-banana-pro.md) (`model:nano-banana-pro`): method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image provenance names 'nano banana pro'
+- uses [Sora 2](../model/sora-2.md) (`model:sora-2`): method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image provenance names 'sora 2'

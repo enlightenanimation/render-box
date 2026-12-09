@@ -6,7 +6,8 @@ Research model for clean low-poly artist meshes: regional edits retopologise onl
 
 - Source: https://dolphinqiao.github.io/kiln/
 - Also called: artist mesh generation, kiln mesh, low poly generator
+- 'artist mesh generation' also names, in rank order: `repo:buaacyw/meshanythingv2`
 
 ## Links
 
-- implements [kiln](../tool/kiln.md) (`tool:kiln`)
+- implements [kiln](../tool/kiln.md) (`tool:kiln`): paper:kiln-artist-mesh locator names 'kiln'

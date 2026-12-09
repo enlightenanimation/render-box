@@ -4,6 +4,7 @@ Method · `method:replace-model-document-reads-with-deterministic-fact-scripts`
 
 Where a skill would open many files to count, check sections or compute dates, run a small script that prints a table (section present/missing, statuses, counts, IDs); the model reasons over the table and cannot hallucinate a missing section.
 
+- Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/context-management.md
 - Also called: deterministic checks for agents, fact scripts, structure check
 
 ## When to use
@@ -40,4 +41,4 @@ donchitos/claude-code-game-studios .claude/scripts/gdd-structure-check.sh, adr-s
 
 ## Links
 
-- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`)
+- part of [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`): method:replace-model-document-reads-with-deterministic-fact-scripts provenance names 'donchitos claude code game studios'

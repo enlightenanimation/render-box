@@ -4,8 +4,10 @@ Method · `method:simulate-cloth-and-rods-headless-with-pypbd`
 
 Build a position-based dynamics scene from Python (cloth grid, chains, elastic rods, rigid bodies, coupling), choose the constraint and bending model, step it without the viewer, and export particle positions per frame.
 
-- Source: https://github.com/interactivecomputergraphics/positionbaseddynamics/tree/master/pyPBD/examples
+- Source: https://github.com/interactivecomputergraphics/positionbaseddynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/pyPBD/examples/rigid_body_cloth_coupling.py
 - Also called: cloth simulation, position based dynamics, pypbd, xpbd
+- 'cloth simulation' also names, in rank order: `method:script-a-contact-simulation-with-the-ppf-python-frontend`
+- 'xpbd' also names, in rank order: `repo:avianphysics/avian`
 
 ## When to use
 
@@ -41,5 +43,4 @@ https://github.com/interactivecomputergraphics/positionbaseddynamics/tree/master
 
 ## Links
 
-- alternative to [hair.batch](../op/hair.batch.md) (`op:hair.batch`): CPU PBD library covering cloth, rods, fluids and rigid bodies, not only hair strands
-- part of [PositionBasedDynamics](../repo/interactivecomputergraphics--positionbaseddynamics.md) (`repo:interactivecomputergraphics/positionbaseddynamics`)
+- part of [PositionBasedDynamics](../repo/interactivecomputergraphics--positionbaseddynamics.md) (`repo:interactivecomputergraphics/positionbaseddynamics`): method:simulate-cloth-and-rods-headless-with-pypbd provenance names 'interactivecomputergraphics positionbaseddynamics'

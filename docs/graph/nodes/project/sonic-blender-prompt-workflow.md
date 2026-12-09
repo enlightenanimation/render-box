@@ -9,4 +9,4 @@ Article comparing a weak first prompt and a refined final prompt for a model bui
 
 ## Links
 
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [blender](../tool/blender.md) (`tool:blender`): project:sonic-blender-prompt-workflow summary names 'blender'

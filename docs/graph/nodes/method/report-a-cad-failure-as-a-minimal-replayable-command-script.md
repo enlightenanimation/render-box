@@ -41,4 +41,4 @@ tangency-labs/solidcraft@3ccfe251c9 skills/solidcraft-reporting/SKILL.md; tangen
 
 ## Links
 
-- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`)
+- part of [SolidCraft](../repo/tangency-labs--solidcraft.md) (`repo:tangency-labs/solidcraft`): method:report-a-cad-failure-as-a-minimal-replayable-command-script provenance names 'tangency labs solidcraft'

@@ -4,6 +4,7 @@ Method · `method:read-a-design-brief-as-bound-and-open-axes`
 
 Record the request axis by axis (action, size, form, facade, pieces, openings, style, materials, source, dressing): what the person stated binds the work exactly; what they left open is design latitude the agent fills with intent.
 
+- Source: https://github.com/pascalorg/editor/blob/a0760e52f2de55944202a1d5e43e2fe1ba66b71a/packages/mcp/src/prompts/scene-guidance.ts
 - Also called: bound vs open requirements, brief parsing, design brief axes
 
 ## When to use
@@ -40,4 +41,4 @@ pascalorg/editor packages/mcp/src/prompts/scene-guidance.ts @a0760e52
 
 ## Links
 
-- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`)
+- part of [Pascal Editor](../repo/pascalorg--editor.md) (`repo:pascalorg/editor`): method:read-a-design-brief-as-bound-and-open-axes provenance names 'pascalorg editor'

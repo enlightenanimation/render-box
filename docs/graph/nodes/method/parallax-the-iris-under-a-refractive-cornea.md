@@ -4,7 +4,7 @@ Method · `method:parallax-the-iris-under-a-refractive-cornea`
 
 Make avatar eyes read as deep by offsetting iris texture lookups along the view ray refracted through a cornea, darkening a limbal ring, and adding lid occlusion that follows blinks.
 
-- Source: repo:nirholas/three.ws prompts/archive/891-realism-05-eye-shading.md
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/891-realism-05-eye-shading.md
 - Also called: eye shader, iris parallax, limbal ring
 
 ## When to use
@@ -41,5 +41,5 @@ repo:nirholas/three.ws prompts/archive/891-realism-05-eye-shading.md; docs/reali
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:parallax-the-iris-under-a-refractive-cornea provenance names 'nirholas three ws'
+- uses [three](../tool/three.md) (`tool:three`): method:parallax-the-iris-under-a-refractive-cornea check names 'three'

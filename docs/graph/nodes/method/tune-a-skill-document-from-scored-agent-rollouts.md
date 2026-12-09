@@ -4,7 +4,9 @@ Method · `method:tune-a-skill-document-from-scored-agent-rollouts`
 
 Treat a skill file as trainable: run scored task rollouts, record each weak spot with its score, edit the doc to name the substitute rather than only ban, and keep epochs with controlled A/B results.
 
+- Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/scripts/dev/skillopt/README.md
 - Also called: skill eval tasks, skill optimisation, skillopt
+- 'skill optimisation' also names, in rank order: `method:evolve-agent-skills-under-constraint-gates`
 
 ## When to use
 
@@ -40,4 +42,4 @@ https://github.com/ffroliva/gflow-cli plugins/gflow/skills/video-production/SKIL
 
 ## Links
 
-- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`)
+- part of [gflow-cli](../repo/ffroliva--gflow-cli.md) (`repo:ffroliva/gflow-cli`): method:tune-a-skill-document-from-scored-agent-rollouts provenance names 'ffroliva gflow cli'

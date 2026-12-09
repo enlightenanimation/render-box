@@ -4,6 +4,7 @@ Method · `method:treat-a-tool-refusal-as-information-and-change-the-next-try`
 
 When a command answers refused or a preview says it would not keep the change, read the error code, hint and details, never resend the same call, never loosen a guard without asking, and choose a different next step.
 
+- Source: https://github.com/curiocrafter/curiomesh/blob/63266ffb6b76945e1ffa49fa595a5e6529a28bb4/skills/curiomesh-read-refusals/SKILL.md
 - Also called: agent error recovery, guarded tools, refusal handling
 
 ## When to use
@@ -40,4 +41,4 @@ curiocrafter/curiomesh skills/curiomesh-read-refusals/SKILL.md
 
 ## Links
 
-- part of [CurioMesh](../repo/curiocrafter--curiomesh.md) (`repo:curiocrafter/curiomesh`)
+- part of [CurioMesh](../repo/curiocrafter--curiomesh.md) (`repo:curiocrafter/curiomesh`): method:treat-a-tool-refusal-as-information-and-change-the-next-try provenance names 'curiocrafter curiomesh'

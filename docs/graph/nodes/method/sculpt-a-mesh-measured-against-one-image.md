@@ -6,6 +6,9 @@ From one image, estimate mask, metric depth, focal length and normals; generate 
 
 - Source: https://github.com/gokayfem/image-to-sculpt/blob/0fc2e072d9dd7023e0827630adf498ff605cfc16/skills/image-to-sculpt/SKILL.md
 - Also called: fit passes, image to sculpt, single image 3d, visual hull
+- 'image to sculpt' also names, in rank order: `repo:gokayfem/image-to-sculpt`
+- 'single image 3d' also names, in rank order: `repo:gokayfem/image-to-sculpt`
+- 'visual hull' also names, in rank order: `method:carve-a-sprite-stack-from-four-orthographic-views`
 
 ## When to use
 
@@ -41,5 +44,5 @@ https://github.com/gokayfem/image-to-sculpt/blob/0fc2e072d9dd7023e0827630adf498f
 
 ## Links
 
-- part of [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- part of [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`): method:sculpt-a-mesh-measured-against-one-image provenance names 'gokayfem image to sculpt'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:sculpt-a-mesh-measured-against-one-image summary names 'blender'

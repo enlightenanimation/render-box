@@ -6,6 +6,7 @@ Treat metals as true conductors (metalness 1, measured F0 tint) with spatially v
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-metal-material/SKILL.md
 - Also called: PBR metal, PMREM, brushed metal, metal shader
+- 'pmrem' also names, in rank order: `method:fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-exposure`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 
 ## Links
 
-- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)
-- requires [three](../tool/three.md) (`tool:three`)
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:3d-metal-material provenance names 'mengto skills'
+- uses [three](../tool/three.md) (`tool:three`): method:3d-metal-material expected_artifact names 'three'

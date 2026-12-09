@@ -3,15 +3,20 @@
 # (8 Dec 2026, render-engine.md "Machine images"), the environment that makes it load, the MPS daemon a pooled GPU
 # machine runs, and the folders its kernel caches live in.
 #
-#   sudo bash render_gpu.sh <folder with sim.txt, openmm.txt, gpu_warm.py and models/>
+#   sudo bash render_gpu.sh <folder with sim.txt, openmm.txt, mace.txt, weights.txt, gpu_warm.py and models/>
 #
 # Runs once, as root, on the builder after render_ml.sh (Ubuntu 24.04, x86-64, network open). It needs no GPU: the
 # caches are filled later on a G4 by gpu_warm.py (build_gce_image.sh --kind gpu). Every package is installed by its
 # locked hash. What it lays down:
 #
-#   /opt/tools/gpusim    Warp 1.20, MuJoCo Warp 4.1, JAX 0.12.1 (cuda13) and MJX: gpu/sim.txt.
+#   /opt/tools/gpusim    Warp 1.20, MuJoCo Warp 4.1, JAX 0.12.1 (cuda13), MJX and Newton 1.8.0 (particles.batch, no
+#                        extras): gpu/sim.txt.
 #   /opt/tools/openmm    OpenMM 8.6.1 with its CUDA 13.0 runtime and NVRTC: gpu/openmm.txt (its own venv: its CUDA 13.0
 #                        wheels and gpusim's 13.5 ones cannot share one).
+#   /opt/tools/mace      chem.batch's engine mace: PyTorch 2.14.1 (cu130), mace-torch 0.3.17, TorchSim 0.7.0 and
+#                        cuEquivariance's Apache-2.0 layer, never NVIDIA's proprietary kernels: gpu/mace.txt. Its own venv,
+#                        so the ML set's interpreters keep theirs.
+#   /opt/tools/models    MACE-MPA-0 medium (MIT, 79 MB), by its pinned size and sha256: gpu/weights.txt.
 #   bin/python-gpu       a launcher in each venv that puts that venv's nvidia/cu13/lib first on LD_LIBRARY_PATH: NVRTC
 #                        opens libnvrtc-builtins.so.13.x by name, and OpenMM failed without it (measured).
 #   /etc/render/gpu.env  the kernel caches' folders (WARP_CACHE_PATH, JAX_COMPILATION_CACHE_DIR, TRITON_CACHE_DIR,
@@ -26,9 +31,11 @@
 #   /opt/render/GPU.json the set's record: packages, versions, the env, disk use.
 set -euo pipefail
 
-SET="${1:?the folder with sim.txt, openmm.txt, gpu_warm.py and models/}"
+SET="${1:?the folder with sim.txt, openmm.txt, mace.txt, weights.txt, gpu_warm.py and models/}"
 SIM=/opt/tools/gpusim
 OMM=/opt/tools/openmm
+MACE=/opt/tools/mace
+MODELS=/opt/tools/models
 CACHE=/opt/render/cache
 ENVFILE=/etc/render/gpu.env
 
@@ -44,7 +51,7 @@ export UV_CACHE_DIR=/var/tmp/uv-gpu UV_LINK_MODE=hardlink UV_NO_PROGRESS=1
 # launcher VENV: bin/python-gpu, the venv's python with its own CUDA 13 libraries first on the library path.
 launcher() {
   local venv="$1" lib
-  lib="$(find "$venv/lib" -path '*/nvidia/cu13/lib' -type d | head -n 1)"
+  lib="$(find "$venv/lib" -path '*/nvidia/cu13/lib' -type d | sed -n 1p)"
   [ -n "$lib" ] || gpu_fail "$venv has no nvidia/cu13/lib"
   ls "$lib"/libnvrtc-builtins.so* >/dev/null 2>&1 || gpu_fail "$venv's nvidia/cu13/lib has no libnvrtc-builtins"
   printf '#!/bin/sh\nexport LD_LIBRARY_PATH="%s${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "%s" "$@"\n' \
@@ -57,12 +64,28 @@ echo "== the GPU simulation set"
 "$UV" pip install --python "$SIM/bin/python" --no-deps --require-hashes -r "$SET/sim.txt"
 launcher "$SIM"
 "$SIM/bin/python-gpu" -c 'import warp, mujoco_warp, mujoco, jax, mujoco.mjx; assert warp.__version__ == "1.20.0", warp.__version__'
+"$SIM/bin/python-gpu" -c 'import newton; from newton.solvers import SolverImplicitMPM; assert newton.__version__ == "1.8.0", newton.__version__'
 
 echo "== OpenMM"
 "$UV" venv --python "$PY" "$OMM"
 "$UV" pip install --python "$OMM/bin/python" --no-deps --require-hashes -r "$SET/openmm.txt"
 launcher "$OMM"
 "$OMM/bin/python-gpu" -c 'import openmm; assert openmm.__version__.startswith("8.6.1"), openmm.__version__'
+
+echo "== MACE (chem.batch engine mace)"
+"$UV" venv --python "$PY" "$MACE"
+"$UV" pip install --python "$MACE/bin/python" --index-url https://download.pytorch.org/whl/cu130 \
+  --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match --no-deps --require-hashes -r "$SET/mace.txt"
+launcher "$MACE"
+"$MACE/bin/python-gpu" -c 'import torch, torch_sim, mace, cuequivariance_torch, ase; from torch_sim.models.mace import MaceModel; assert torch.__version__ == "2.14.1+cu130", torch.__version__'
+if "$MACE/bin/python" -c 'import cuequivariance_ops_torch' 2>/dev/null; then gpu_fail "NVIDIA's proprietary cuEquivariance kernels are in $MACE"; fi
+mkdir -p "$MODELS"
+while read -r file bytes sha licence url; do
+  case "$file" in ''|'#'*) continue ;; esac
+  curl -fsSL --retry 5 --retry-all-errors -o "$MODELS/$file" "$url"
+  [ "$(stat -c %s "$MODELS/$file")" = "$bytes" ] || gpu_fail "$file is not $bytes bytes"
+  echo "$sha  $MODELS/$file" | sha256sum -c --strict --quiet - || gpu_fail "$file is not the pinned sha256"
+done < "$SET/weights.txt"
 
 echo "== the scenes the caches are warmed with"
 mkdir -p /opt/render/gpu/models
@@ -88,6 +111,7 @@ CUDA_MPS_LOG_DIRECTORY=/var/lib/render-mps/log
 C_INCLUDE_PATH=$INCLUDE
 RENDER_GPUSIM_PYTHON=$SIM/bin/python-gpu
 RENDER_OPENMM_PYTHON=$OMM/bin/python-gpu
+RENDER_MACE_PYTHON=$MACE/bin/python-gpu
 ENV
 cat > /etc/systemd/system/render-mps.service <<'UNIT'
 [Unit]
@@ -109,13 +133,16 @@ UNIT
 # nvidia-cuda-mps-control comes with the driver's compute utilities, which build_gce_image.sh installs after this set.
 systemctl enable render-mps.service >/dev/null
 
-python3 - "$SET" "$SIM" "$OMM" "$INCLUDE" <<'PY'
+python3 - "$SET" "$SIM" "$OMM" "$INCLUDE" "$MACE" <<'PY'
 import json, re, subprocess, sys
-folder, sim, omm, include = sys.argv[1:5]
+folder, sim, omm, include, mace = sys.argv[1:6]
 pins = lambda name: re.findall(r"(?m)^([a-z0-9_.-]+)==([^ \\\n]+)", open(f"{folder}/{name}").read())
 used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
 doc = {"gpusim": {"python": f"{sim}/bin/python-gpu", "packages": dict(pins("sim.txt"))},
        "openmm": {"python": f"{omm}/bin/python-gpu", "packages": dict(pins("openmm.txt"))},
+       "mace": {"python": f"{mace}/bin/python-gpu", "packages": dict(pins("mace.txt"))},
+       "weights": [dict(zip(("file", "bytes", "sha256", "licence", "url"), line.split()))
+                   for line in open(f"{folder}/weights.txt") if line.strip() and not line.startswith("#")],
        "python_include": include, "env": "/etc/render/gpu.env", "mps_unit": "render-mps.service",
        "disk_used_mib": used}
 json.dump(doc, open("/opt/render/GPU.json", "w"), indent=1)

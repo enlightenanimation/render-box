@@ -4,7 +4,7 @@ Method · `method:compress-gltf-per-texture-role-and-wire-matching-decoders`
 
 Shrink glTF for the web by choosing geometry compression (Draco or meshopt) and texture codecs by role (ETC1S for colour, UASTC for normals, WebP/AVIF for download size), then configure the loader with each decoder the output needs.
 
-- Source: https://github.com/cloudai-x/threejs-skills/blob/HEAD/skills/threejs-asset-pipeline/SKILL.md
+- Source: https://github.com/cloudai-x/threejs-skills/blob/0e181866f095b5f06d005133876e926515390d95/skills/threejs-asset-pipeline/SKILL.md
 - Also called: draco meshopt, gltf compression, gltf-transform optimize, ktx2 etc1s uastc
 
 ## When to use
@@ -41,6 +41,6 @@ cloudai-x/threejs-skills skills/threejs-asset-pipeline/SKILL.md
 
 ## Links
 
-- part of [threejs-skills](../repo/cloudai-x--threejs-skills.md) (`repo:cloudai-x/threejs-skills`)
-- requires [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- part of [threejs-skills](../repo/cloudai-x--threejs-skills.md) (`repo:cloudai-x/threejs-skills`): method:compress-gltf-per-texture-role-and-wire-matching-decoders provenance names 'cloudai x threejs skills'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:compress-gltf-per-texture-role-and-wire-matching-decoders trigger names 'glb'
+- uses [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`): read in cloudai-x/threejs-skills at 0e181866f095: skills/threejs-asset-pipeline/SKILL.md names 'gltf transform'

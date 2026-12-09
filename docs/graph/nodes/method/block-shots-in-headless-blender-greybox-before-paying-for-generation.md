@@ -4,7 +4,7 @@ Method · `method:block-shots-in-headless-blender-greybox-before-paying-for-gene
 
 Treat the greybox as the dev environment and the video model as production: probe joints, compute framing numbers, scan occluders, draw a plan view, get human sign-off on a review render, then render the model pass, check the prompt and verify cuts.
 
-- Source: https://github.com/7ohnson/VLM-Generation-Harness/tree/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/SKILL.md
+- Source: https://github.com/7ohnson/VLM-Generation-Harness/blob/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/SKILL.md
 - Also called: blockout pipeline, greybox harness, previs dev environment
 
 ## When to use
@@ -42,9 +42,9 @@ An all-grey frame means geometry swallowed the subject; a cut that verifies agai
 ## Links
 
 - alternative to [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`): both block in headless Blender; this one adds an occluder scan, plan view and prompt check aimed at V2V
-- part of [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [VLM-Generation-Harness](../repo/7ohnson--vlm-generation-harness.md) (`repo:7ohnson/vlm-generation-harness`): method:block-shots-in-headless-blender-greybox-before-paying-for-generation provenance names '7ohnson vlm generation harness'
+- uses [blender](../tool/blender.md) (`tool:blender`): read in 7ohnson/vlm-generation-harness at 2c64ed4ddcbc: README.en.md names 'blender'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): method:block-shots-in-headless-blender-greybox-before-paying-for-generation method names 'ffmpeg'
 
 ## Linked from
 

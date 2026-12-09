@@ -8,12 +8,13 @@ Source repository · `repo:felixbfx/mulecreate`
 - Pinned at: 08f350a9997759779aa5483f9fb7f1d400b70c4b
 - Licence: GPL-3.0
 - Also called: 3d sketch to agent, sketch brief
+- 'sketch brief' also names, in rank order: `method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds`
 
 ## Links
 
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [USD](../format/usd.md) (`format:usd`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+- uses [USD](../format/usd.md) (`format:usd`): repo:felixbfx/mulecreate summary names 'usd'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:felixbfx/mulecreate summary names 'blender'
 
 ## Linked from
 

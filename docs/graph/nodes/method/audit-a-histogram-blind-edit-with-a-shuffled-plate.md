@@ -4,6 +4,8 @@ Method · `method:audit-a-histogram-blind-edit-with-a-shuffled-plate`
 
 A luminance histogram cannot distinguish frames with the same counts arranged in different ways.
 
+- Source: docs/methods-color-image.md#audit-a-histogram-blind-edit-with-a-shuffled-plate
+
 ## Decide
 
 Choose the edit detector by intended transition and include a spatially sensitive contrast when composition matters.
@@ -23,3 +25,7 @@ Compare histogram correlation with location-matched difference. The histogram re
 ## Provenance
 
 [Pinned upstream reference](https://github.com/Breakthrough/PySceneDetect/blob/ef237135a10d0a9573094f218176ff5a792611b8/scenedetect/detectors/histogram_detector.py#L63) · [Upstream terms](https://github.com/Breakthrough/PySceneDetect/blob/ef237135a10d0a9573094f218176ff5a792611b8/LICENSE) (BSD-3-Clause).
+
+## Links
+
+- uses [scenedetect](../tool/scenedetect.md) (`tool:scenedetect`): docs/methods-color-image.md#audit-a-histogram-blind-edit-with-a-shuffled-plate names PySceneDetect

@@ -4,6 +4,7 @@ Method · `method:segment-a-mesh-into-parts-before-generative-texturing`
 
 Split a mesh into semantic parts and texture each part separately so generated textures do not bleed across part borders.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Also called: mesh segmentation texture, part-wise texturing
 
 ## When to use

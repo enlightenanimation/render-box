@@ -41,4 +41,4 @@ jangtrinh/design-os-3d-blender .agents/skills/blender-knowledge-workbench/SKILL.
 
 ## Links
 
-- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`)
+- part of [design-os-3d-blender](../repo/jangtrinh--design-os-3d-blender.md) (`repo:jangtrinh/design-os-3d-blender`): method:route-agent-reading-through-a-checked-knowledge-catalog provenance names 'jangtrinh design os 3d blender'

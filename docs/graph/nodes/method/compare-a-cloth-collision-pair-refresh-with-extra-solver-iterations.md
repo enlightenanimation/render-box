@@ -4,6 +4,8 @@ Method · `method:compare-a-cloth-collision-pair-refresh-with-extra-solver-itera
 
 Additional solver iterations can refine known contacts and still miss a newly adjacent pair.
 
+- Source: docs/methods-simulation-physics.md#compare-a-cloth-collision-pair-refresh-with-extra-solver-iterations
+
 ## Decide
 
 Test refresh cadence independently from the solve budget, using a fast change in which pieces touch.

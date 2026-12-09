@@ -11,4 +11,4 @@ TypeScript library wrapping OpenCascade for code-CAD in web apps.
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): browser OCCT code-CAD instead of build123d in Python
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

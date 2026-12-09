@@ -8,8 +8,8 @@ Brush out unwanted parts of a Gaussian splat scan and rebuild the surface: fast 
 - Pinned at: cef0d2c7ed9c44402bb59ec22b980117fa4c4162
 - Licence: Apache-2.0
 - Also called: splat inpainting
+- 'splat inpainting' also names, in rank order: `project:reffusion`
 
 ## Links
 
-- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
-- uses [lama-fp32](../tool/lama-fp32.md) (`tool:lama-fp32`)
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0

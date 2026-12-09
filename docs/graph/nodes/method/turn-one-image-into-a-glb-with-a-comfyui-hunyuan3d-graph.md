@@ -4,8 +4,9 @@ Method · `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`
 
 A fixed ComfyUI API graph: load Hunyuan3D 2.1, CLIP-vision encode the image, sample a 3D latent, decode to a voxel field, extract a surface-net mesh and save GLB; text-to-3D prepends a text-to-image step.
 
-- Source: repo:islandmed/sculptforge
+- Source: https://github.com/islandmed/sculptforge/blob/fdc00bd5d5f94af9962cd3e8ee22ea45b32f0357/CHANGELOG.md
 - Also called: ComfyUI 3D, Hunyuan3D 2.1, image to 3D
+- 'image to 3d' also names, in rank order: `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui`, `model:microsoft/trellis`, `method:game-dev-character-model`, `model:hunyuan-3d-3-6`
 
 ## When to use
 
@@ -41,7 +42,7 @@ repo:islandmed/sculptforge integrations/comfyui/workflows/hunyuan3d-image-to-3d.
 
 ## Links
 
-- part of [SculptForge](../repo/islandmed--sculptforge.md) (`repo:islandmed/sculptforge`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
-- uses [Hunyuan3D 2 (2MV)](../model/tencent--hunyuan3d-2.md) (`model:tencent/hunyuan3d-2`)
-- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)
+- part of [SculptForge](../repo/islandmed--sculptforge.md) (`repo:islandmed/sculptforge`): method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph trigger names 'sculpting'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph summary names 'glb'
+- uses [Hunyuan3D 2 (2MV)](../model/tencent--hunyuan3d-2.md) (`model:tencent/hunyuan3d-2`): method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph summary names 'hunyuan3d 2'
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`): method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph summary names 'comfyui'

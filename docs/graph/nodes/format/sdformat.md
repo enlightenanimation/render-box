@@ -9,7 +9,7 @@ XML format describing robot simulation worlds and models: links, joints, sensors
 
 ## Links
 
-- uses [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`)
+- uses [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`): format:sdformat summary names 'robot simulation'
 
 ## Linked from
 

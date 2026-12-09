@@ -4,6 +4,7 @@ Method · `method:hash-the-inputs-each-artifact-reads-to-mark-staleness`
 
 Stamp every generated prompt or media artifact with a hash of exactly the inputs it read, and verify with the same narrowed input set, so changes mark only truly affected artifacts stale.
 
+- Source: https://github.com/openstory-so/openstory/blob/27df9b25ff10ead41eb4c17d7fb844a011f80af0/docs/architecture/workflow-snapshots-and-content-hash-staleness.md
 - Also called: content hash, dependency graph, regenerate only changed, staleness
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/openstory-so/openstory docs/architecture/prompt-staleness-dependency-
 
 ## Links
 
-- part of [OpenStory](../repo/openstory-so--openstory.md) (`repo:openstory-so/openstory`)
+- part of [OpenStory](../repo/openstory-so--openstory.md) (`repo:openstory-so/openstory`): method:hash-the-inputs-each-artifact-reads-to-mark-staleness provenance names 'openstory so openstory'

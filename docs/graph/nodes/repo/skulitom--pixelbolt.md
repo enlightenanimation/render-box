@@ -8,10 +8,11 @@ JSON recipes rendered deterministically to sprite sheets, atlases, APNG and GIF,
 - Pinned at: e66e33d4559d271990649ed874abb12ea9c3e476
 - Licence: MIT
 - Also called: pixelbolt
+- 'pixelbolt' also names, in rank order: `method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

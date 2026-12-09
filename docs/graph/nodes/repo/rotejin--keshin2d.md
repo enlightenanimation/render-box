@@ -7,10 +7,11 @@ One character picture to a WebGL2 browser avatar with 22 expressions and mic-dri
 - Source: https://github.com/rotejin/keshin2d
 - Pinned at: ff2cfd99816e11b31e4f81f14c95241a310e6765
 - Licence: MIT
+- 'keshin2d' also names, in rank order: `method:build-a-layered-2d-avatar-from-one-image-by-generated-part-redraws`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

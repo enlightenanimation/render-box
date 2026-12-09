@@ -11,8 +11,7 @@ Rust/wgpu terrain and cartography renderer with a Python API: path-traced terrai
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [PNG](../format/png.md) (`format:png`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

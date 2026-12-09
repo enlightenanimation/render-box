@@ -9,5 +9,5 @@ An automated solver records an input solution per room task, proves end reachabi
 
 ## Links
 
-- part of [Jeste](../repo/nearbycoder--jeste.md) (`repo:nearbycoder/jeste`)
-- verifies [godot](../tool/godot.md) (`tool:godot`)
+- part of [Jeste](../repo/nearbycoder--jeste.md) (`repo:nearbycoder/jeste`): verifier:solver-proves-every-level-room-beatable locator names 'nearbycoder jeste'
+- verifies [godot](../tool/godot.md) (`tool:godot`): read in nearbycoder/jeste at bca7cd1c2b8f: tests/e2e.gd names 'godot'

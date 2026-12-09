@@ -6,6 +6,7 @@ Run one unchanged brief across three to five shortlisted models, normalize the p
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-model-comparison/SKILL.md
 - Also called: choose default model, compare image models, model bake-off
+- 'model bake off' also names, in rank order: `method:compare-agent-harnesses-in-clean-room-workspaces`
 
 ## When to use
 
@@ -41,5 +42,5 @@ https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fc
 
 ## Links
 
-- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`)
-- uses [Refine generations against a written rubric with targeted fixes and a round cap](rubric-first-refine-loop-with-cheapest-fix-and-round-cap.md) (`method:rubric-first-refine-loop-with-cheapest-fix-and-round-cap`)
+- part of [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`): method:normalized-model-bake-off-on-one-brief provenance names 'scenario labs skills'
+- uses [Refine generations against a written rubric with targeted fixes and a round cap](rubric-first-refine-loop-with-cheapest-fix-and-round-cap.md) (`method:rubric-first-refine-loop-with-cheapest-fix-and-round-cap`): read in scenario-labs/skills at 65cdc363ac00: skills/scenario-model-comparison/SKILL.md names 'refine loop'

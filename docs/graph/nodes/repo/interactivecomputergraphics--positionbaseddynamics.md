@@ -11,7 +11,7 @@ Library of position-based dynamics solvers for cloth, soft bodies, rods and flui
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

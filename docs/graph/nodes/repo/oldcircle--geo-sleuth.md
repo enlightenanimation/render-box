@@ -10,7 +10,7 @@ Agent skill locating where a photo was taken from OSM geometry, skylines, satell
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

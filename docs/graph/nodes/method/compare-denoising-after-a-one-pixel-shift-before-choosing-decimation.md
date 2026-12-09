@@ -4,6 +4,8 @@ Method · `method:compare-denoising-after-a-one-pixel-shift-before-choosing-deci
 
 Downsampling during decomposition can change coefficient selection when a small detail moves by one pixel.
 
+- Source: docs/methods-color-image.md#compare-denoising-after-a-one-pixel-shift-before-choosing-decimation
+
 ## Decide
 
 Check a shifted input and align the reconstructed outputs before judging stability. Consider an undecimated representation when consistency matters.

@@ -11,7 +11,7 @@ Agent skill with concrete visual design rules for building polished web pages; r
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

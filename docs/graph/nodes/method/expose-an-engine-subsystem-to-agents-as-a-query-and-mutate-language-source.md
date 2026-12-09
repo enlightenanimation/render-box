@@ -4,7 +4,10 @@ Method · `method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-lan
 
 Instead of one MCP tool per operation, register each engine subsystem (animation, cameras, terrain, tilemaps, splines, timeline) as a typed source with readable views, writable members and methods inside one generic query/mutate tool pair.
 
+- Source: https://github.com/ivanmurzak/unity-mcp/blob/57d1c37dec42fd8e6c7058ef47d9871e2f969e5e/docs/dev/rql.md
 - Also called: engine query language, mcp tool design, reflective api for agents, rql, unity mcp
+- 'rql' also names, in rank order: `method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-new-tools`
+- 'unity mcp' also names, in rank order: `repo:coplaydev/unity-mcp`, `repo:ivanmurzak/unity-mcp`
 
 ## When to use
 
@@ -40,5 +43,5 @@ IvanMurzak/Unity-MCP extensions/*/AGENTS.md, tests/rql-sweep/AGENTS.md
 
 ## Links
 
-- part of [Unity-MCP](../repo/ivanmurzak--unity-mcp.md) (`repo:ivanmurzak/unity-mcp`)
-- requires [Unity](../tool/unity.md) (`tool:unity`)
+- part of [Unity-MCP](../repo/ivanmurzak--unity-mcp.md) (`repo:ivanmurzak/unity-mcp`): method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source provenance names 'ivanmurzak unity mcp'
+- uses [Unity](../tool/unity.md) (`tool:unity`): method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source trigger names 'unity'

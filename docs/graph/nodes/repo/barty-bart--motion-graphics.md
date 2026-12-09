@@ -11,7 +11,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 
 ## Links
 
-- requires [unknown](../licence/unknown.md) (`licence:unknown`)
+- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
 
 ## Linked from
 

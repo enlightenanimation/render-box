@@ -10,4 +10,4 @@ Seeded Three.js dungeon generator with connected rooms, loops and shortcuts; the
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

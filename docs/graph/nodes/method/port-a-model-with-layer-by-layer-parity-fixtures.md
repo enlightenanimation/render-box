@@ -4,7 +4,10 @@ Method · `method:port-a-model-with-layer-by-layer-parity-fixtures`
 
 When porting a generative pipeline to another framework, test each layer, sampler and renderer against fixtures from the reference implementation, then the next port against the first.
 
+- Source: https://github.com/bingeljell/image-to-3dlab/blob/019edc47351e8d0a5734517f1c286213456cfc9c/hunyuan_mlx/paint/README.md
 - Also called: model port verification, parity tests
+- 'model port verification' also names, in rank order: `method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference`
+- 'parity tests' also names, in rank order: `verifier:cross-language-parity-fixtures-for-seeded-svg`
 
 ## When to use
 
@@ -40,9 +43,5 @@ ZimengXiong/Hunyuan3D-Swift python/*/tests and Tests/*ParityTests
 
 ## Links
 
-- part of [Hunyuan3D-Swift](../repo/zimengxiong--hunyuan3d-swift.md) (`repo:zimengxiong/hunyuan3d-swift`)
-- uses [MLX](../tool/mlx.md) (`tool:mlx`)
-
-## Linked from
-
-- [Port a terminal UI with cell-grid parity fixtures and written deviations](port-a-terminal-ui-with-cell-grid-parity-fixtures-and-written-deviations.md) (`method:port-a-terminal-ui-with-cell-grid-parity-fixtures-and-written-deviations`) alternative to this
+- part of [Hunyuan3D-Swift](../repo/zimengxiong--hunyuan3d-swift.md) (`repo:zimengxiong/hunyuan3d-swift`): method:port-a-model-with-layer-by-layer-parity-fixtures provenance names 'zimengxiong hunyuan3d swift'
+- uses [MLX](../tool/mlx.md) (`tool:mlx`): method:port-a-model-with-layer-by-layer-parity-fixtures trigger names 'mlx'

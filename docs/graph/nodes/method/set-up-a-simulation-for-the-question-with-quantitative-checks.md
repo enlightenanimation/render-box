@@ -41,7 +41,7 @@ https://github.com/tangency-labs/fieldcraft/blob/1d681a15f6e7744cc322491b7e80ca9
 
 ## Links
 
-- part of [fieldcraft](../repo/tangency-labs--fieldcraft.md) (`repo:tangency-labs/fieldcraft`)
+- part of [fieldcraft](../repo/tangency-labs--fieldcraft.md) (`repo:tangency-labs/fieldcraft`): method:set-up-a-simulation-for-the-question-with-quantitative-checks provenance names 'tangency labs fieldcraft'
 
 ## Linked from
 

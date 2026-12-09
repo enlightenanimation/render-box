@@ -11,4 +11,4 @@ C++11 2D game engine with optional Lua scripting for desktop, Android and web.
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

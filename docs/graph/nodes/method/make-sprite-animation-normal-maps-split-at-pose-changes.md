@@ -6,6 +6,7 @@ Generate normal maps for sprite animations by sending frames as a GIF, splitting
 
 - Source: https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f/claude-code/pga-normal/SKILL.md
 - Also called: 2d lighting, normal map animation, sprite normal map
+- 'sprite normal map' also names, in rank order: `repo:hugo-dz/spritefusion-sprite-normals`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde7
 
 ## Links
 
-- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`)
+- part of [pixellab-game-art](../repo/lexingel--pixellab-game-art.md) (`repo:lexingel/pixellab-game-art`): method:make-sprite-animation-normal-maps-split-at-pose-changes provenance names 'lexingel pixellab game art'

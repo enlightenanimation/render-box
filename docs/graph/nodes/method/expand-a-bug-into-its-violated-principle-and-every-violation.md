@@ -6,6 +6,7 @@ Before designing a fix, restate the bug, name the principle it breaks, describe 
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/design-bug.md
 - Also called: bug expansion, find every violation, root cause
+- 'root cause' also names, in rank order: `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`, `method:list-debug-hypotheses-with-evidence-before-changing-code`
 
 ## When to use
 
@@ -41,7 +42,7 @@ https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e6
 
 ## Links
 
-- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`)
+- part of [road-machiners](../repo/roam-game-org--road-machiners.md) (`repo:roam-game-org/road-machiners`): method:expand-a-bug-into-its-violated-principle-and-every-violation provenance names 'roam game org road machiners'
 
 ## Linked from
 

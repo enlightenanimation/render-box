@@ -41,4 +41,4 @@ showlab/livecc data/production/make_prompt.py
 
 ## Links
 
-- part of [LiveCC](../repo/showlab--livecc.md) (`repo:showlab/livecc`)
+- part of [LiveCC](../repo/showlab--livecc.md) (`repo:showlab/livecc`): method:filter-asr-into-commentary-training-queries-without-leaking-answers provenance names 'showlab livecc'

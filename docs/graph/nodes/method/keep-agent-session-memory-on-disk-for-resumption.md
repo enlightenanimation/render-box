@@ -7,6 +7,7 @@ Maintain a per-session folder with state, an append-only timeline, files touched
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/nemo-rl-session-memory/SKILL.md
 - Licence: Apache-2.0
 - Also called: agent memory, handoff file, session checkpoint
+- 'agent memory' also names, in rank order: `repo:thedotmack/claude-mem`, `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`, `method:distill-a-working-profile-from-agent-memories`, `method:extract-and-consolidate-durable-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `method:record-modding-field-notes-in-a-shared-searchable-knowledge-base`, `paper:arxiv:2408.03615`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`
 
 ## When to use
 
@@ -42,10 +43,9 @@ https://github.com/NVIDIA/skills@27b6f9cdf524 skills/nemo-rl-session-memory/SKIL
 
 ## Links
 
-- alternative to [Advance a task list only on independent verification](advance-a-task-list-only-on-independent-verification.md) (`method:advance-a-task-list-only-on-independent-verification`): both keep agent progress in durable records
-- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`)
+- part of [NVIDIA/skills](../repo/nvidia--skills.md) (`repo:nvidia/skills`): method:keep-agent-session-memory-on-disk-for-resumption provenance names 'nvidia skills'
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 
 ## Linked from
 
 - [Compress agent tool activity into typed observations with an observer agent](compress-agent-tool-activity-into-typed-observations-with-an-observer-agent.md) (`method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`) alternative to this
-- [Consolidate agent memory with line-numbered evidence-cited edits](consolidate-agent-memory-with-line-numbered-evidence-cited-edits.md) (`method:consolidate-agent-memory-with-line-numbered-evidence-cited-edits`) alternative to this

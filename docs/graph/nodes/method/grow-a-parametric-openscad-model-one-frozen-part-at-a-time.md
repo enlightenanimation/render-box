@@ -4,7 +4,9 @@ Method · `method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time`
 
 Plan an ordered list of physical parts from text and a reference image, have a reviewer only add or sharpen parts, then generate OpenSCAD for exactly one part per step against renders of what exists, freezing each part once accepted.
 
-- Also called: image to OpenSCAD, parametric model agent, part by part CAD, text to CAD
+- Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/prompts/plan_system.md
+- Also called: image to OpenSCAD, parametric model agent, part by part CAD
+- 'image to openscad' also names, in rank order: `repo:spatiaos/procedura`
 
 ## When to use
 
@@ -41,7 +43,6 @@ spatiaos/procedura prompts/plan_system.md, plan_review_system.md, plan_next_syst
 ## Links
 
 - alternative to [Write parametric OpenSCAD with customizer ranges](write-parametric-openscad-with-customizer-ranges.md) (`method:write-parametric-openscad-with-customizer-ranges`): grows a model incrementally from a reference image instead of writing one parametric file
-- part of [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`)
-- requires [OpenSCAD](../tool/openscad.md) (`tool:openscad`)
-- uses [OpenSCAD](../format/scad.md) (`format:scad`)
-- uses [cad.build](../op/cad.build.md) (`op:cad.build`)
+- part of [Procedura](../repo/spatiaos--procedura.md) (`repo:spatiaos/procedura`): method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time provenance names 'spatiaos procedura'
+- requires [OpenSCAD](../tool/openscad.md) (`tool:openscad`): method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time method names 'scad'
+- uses [OpenSCAD](../format/scad.md) (`format:scad`): method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time summary names 'openscad'

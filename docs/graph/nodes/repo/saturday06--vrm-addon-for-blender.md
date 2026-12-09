@@ -11,6 +11,6 @@ Imports, edits and exports VRM avatars in Blender, with humanoid setup and MToon
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [VRM](../format/vrm.md) (`format:vrm`)
-- uses [blender](../tool/blender.md) (`tool:blender`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [VRM](../format/vrm.md) (`format:vrm`): repo:saturday06/vrm-addon-for-blender summary names 'vrm'
+- uses [blender](../tool/blender.md) (`tool:blender`): repo:saturday06/vrm-addon-for-blender summary names 'blender'

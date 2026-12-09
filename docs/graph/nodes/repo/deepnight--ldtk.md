@@ -8,8 +8,9 @@ Source repository · `repo:deepnight/ldtk`
 - Pinned at: 2b7b5512f2f88fa281cb6492debbb26ead7838d4
 - Licence: MIT
 - Also called: 2d level editor, Level Designer Toolkit, level designer toolkit
+- 'ldtk' also names, in rank order: `format:ldtk`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [LDtk project](../format/ldtk.md) (`format:ldtk`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [LDtk project](../format/ldtk.md) (`format:ldtk`): repo:deepnight/ldtk locator names 'ldtk'

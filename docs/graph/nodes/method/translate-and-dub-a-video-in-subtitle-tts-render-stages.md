@@ -41,7 +41,5 @@ https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced
 
 ## Links
 
-- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`)
-- requires [MP4](../format/mp4.md) (`format:mp4`)
-- requires [SubRip subtitles (.srt)](../format/srt.md) (`format:srt`)
-- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- part of [OpenCreator](../repo/krillinai--opencreator.md) (`repo:krillinai/opencreator`): method:translate-and-dub-a-video-in-subtitle-tts-render-stages provenance names 'krillinai opencreator'
+- requires [SubRip subtitles (.srt)](../format/srt.md) (`format:srt`): method:translate-and-dub-a-video-in-subtitle-tts-render-stages method names 'srt'

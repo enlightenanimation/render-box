@@ -10,7 +10,7 @@ One-step 2x/4x latent-space upscaling and frame interpolation for Wan 2.1 and Qw
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

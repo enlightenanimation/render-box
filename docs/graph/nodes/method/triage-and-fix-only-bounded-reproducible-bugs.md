@@ -6,6 +6,7 @@ An unattended bug-fixing agent works one issue at a time, caps itself at five di
 
 - Source: https://github.com/xyz-tools/gcode-preview/blob/15239a1c525770bf7b8fa479d554e75db0a4952f/.agents/easy-bug-fixing/SKILL.md
 - Also called: autonomous bug fixing, issue triage
+- 'issue triage' also names, in rank order: `method:label-only-issue-triage-through-a-wrapped-cli`
 
 ## When to use
 
@@ -41,4 +42,4 @@ https://github.com/xyz-tools/gcode-preview/blob/15239a1c525770bf7b8fa479d554e75d
 
 ## Links
 
-- part of [gcode-preview](../repo/xyz-tools--gcode-preview.md) (`repo:xyz-tools/gcode-preview`)
+- part of [gcode-preview](../repo/xyz-tools--gcode-preview.md) (`repo:xyz-tools/gcode-preview`): method:triage-and-fix-only-bounded-reproducible-bugs provenance names 'xyz tools gcode preview'

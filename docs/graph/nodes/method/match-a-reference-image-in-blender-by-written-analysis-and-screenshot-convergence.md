@@ -41,9 +41,9 @@ https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884
 
 ## Links
 
-- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
-- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`)
+- part of [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`): method:match-a-reference-image-in-blender-by-written-analysis-and-screenshot-convergence provenance names 'arjun988 blender skills'
+- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): read in arjun988/blender-skills at 904f095d8f36: .claude/skills/references/reference-analysis-template.md names 'blender'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:match-a-reference-image-in-blender-by-written-analysis-and-screenshot-convergence trigger names 'blender'
 
 ## Linked from
 

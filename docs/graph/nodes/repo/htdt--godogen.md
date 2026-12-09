@@ -6,13 +6,13 @@ Agent pipeline generating complete Godot games from a prompt; listed in the open
 
 - Source: https://github.com/htdt/godogen
 - Pinned at: 07eaa1d11e82dc15bfdee1fcda994ec09cb6d965
-- Licence: unknown
+- Licence: MIT
 - Also called: Godot game generation
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [godot](../tool/godot.md) (`tool:godot`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [godot](../tool/godot.md) (`tool:godot`): repo:htdt/godogen summary names 'godot'
 
 ## Linked from
 

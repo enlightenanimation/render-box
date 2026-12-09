@@ -4,6 +4,7 @@ Method · `method:hand-a-task-verbatim-to-a-second-agent-with-session-prefix`
 
 Delegate a request from one coding agent to another: check the worker is ready, split options from task, write the task text exactly as given, pass the current conversation as prefix context, and return its answer, session and cost.
 
+- Source: https://github.com/nvlabs/sol-pi/blob/097fad0105181dd93003eb4948a0d649a550bfe2/examples/sol-pi-skill/README.md
 - Also called: SoL-Pi skill, agent hand-off, delegate to another agent
 
 ## When to use
@@ -40,4 +41,4 @@ github.com/nvlabs/sol-pi examples/sol-pi-skill
 
 ## Links
 
-- part of [SoL-Pi](../repo/nvlabs--sol-pi.md) (`repo:nvlabs/sol-pi`)
+- part of [SoL-Pi](../repo/nvlabs--sol-pi.md) (`repo:nvlabs/sol-pi`): method:hand-a-task-verbatim-to-a-second-agent-with-session-prefix provenance names 'nvlabs sol pi'

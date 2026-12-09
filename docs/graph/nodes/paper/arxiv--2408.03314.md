@@ -6,3 +6,4 @@ Shows that spending inference compute on verifier-guided search and revision can
 
 - Source: arxiv:2408.03314
 - Also called: best-of-n, test-time compute, verifier search
+- 'best of n' also names, in rank order: `method:render-several-candidates-and-keep-the-one-that-passes-a-check`

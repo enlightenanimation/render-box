@@ -4,8 +4,9 @@ Method · `method:inspect-ldraw-sections-on-labelled-xray-boards`
 
 Give an agent eyes on a brick model: list sections, render one in its parent with highlight and ghosting, then answer a specific question with stud maps, x-ray, cutaways or pivot poses laid out on one labelled mosaic.
 
-- Source: https://github.com/anteloc/ldraw-nova/tree/main/.agents/skills/ldraw-xray
+- Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/ldraw-xray/SKILL.md
 - Also called: cutaway render, ldraw-xray, lego render board, stud map
+- 'ldraw xray' also names, in rank order: `repo:anteloc/ldraw-nova`
 
 ## When to use
 
@@ -41,7 +42,7 @@ anteloc/ldraw-nova .agents/skills/ldraw-xray/SKILL.md, inspection-boards, pivots
 
 ## Links
 
-- part of [ldraw-nova](../repo/anteloc--ldraw-nova.md) (`repo:anteloc/ldraw-nova`)
-- requires [LeoCAD](../repo/leozide--leocad.md) (`repo:leozide/leocad`)
-- uses [LDraw](../format/ldraw.md) (`format:ldraw`)
-- uses [PNG](../format/png.md) (`format:png`)
+- part of [ldraw-nova](../repo/anteloc--ldraw-nova.md) (`repo:anteloc/ldraw-nova`): method:inspect-ldraw-sections-on-labelled-xray-boards inputs names 'ldraw'
+- requires [LeoCAD](../repo/leozide--leocad.md) (`repo:leozide/leocad`): method:inspect-ldraw-sections-on-labelled-xray-boards inputs names 'leocad'
+- uses [LDraw](../format/ldraw.md) (`format:ldraw`): method:inspect-ldraw-sections-on-labelled-xray-boards inputs names 'ldraw'
+- uses [PNG](../format/png.md) (`format:png`): method:inspect-ldraw-sections-on-labelled-xray-boards expected_artifact names 'png'

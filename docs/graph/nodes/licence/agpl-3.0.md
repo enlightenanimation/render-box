@@ -2,6 +2,10 @@
 
 Licence · `licence:agpl-3.0`
 
+GNU Affero GPL v3: strong copyleft that also covers software offered over a network; Render Box never uses it.
+
+- Source: https://spdx.org/licenses/AGPL-3.0-only.html
+
 ## Linked from
 
 - [LuaCAD](../repo/ad-si--luacad.md) (`repo:ad-si/luacad`) requires this
@@ -14,6 +18,7 @@ Licence · `licence:agpl-3.0`
 - [kiln](../repo/codeofaxel--kiln.md) (`repo:codeofaxel/kiln`) requires this
 - [RapidRAW](../repo/cybertimon--rapidraw.md) (`repo:cybertimon/rapidraw`) requires this
 - [VoiceStudio](../repo/debpalash--voicestudio.md) (`repo:debpalash/voicestudio`) requires this
+- [Emotica](../repo/deepratna-awale--emotica.md) (`repo:deepratna-awale/emotica`) requires this
 - [FreeMoCap](../repo/freemocap--freemocap.md) (`repo:freemocap/freemocap`) requires this
 - [spritebrew](../repo/galbanese09--spritebrew.md) (`repo:galbanese09/spritebrew`) requires this
 - [GridSound](../repo/gridsound--daw.md) (`repo:gridsound/daw`) requires this
@@ -41,3 +46,5 @@ Licence · `licence:agpl-3.0`
 - [Recordly](../repo/webadderallorg--recordly.md) (`repo:webadderallorg/recordly`) requires this
 - [ODX](../repo/webodm--odx.md) (`repo:webodm/odx`) requires this
 - [WebODM](../repo/webodm--webodm.md) (`repo:webodm/webodm`) requires this
+- [OrcaSlicer](../tool/orcaslicer.md) (`tool:orcaslicer`) requires this
+- [Strudel](../tool/strudel.md) (`tool:strudel`) requires this

@@ -4,6 +4,7 @@ Method · `method:calibrate-a-blender-look-to-a-reference-by-image-statistics`
 
 Match materials, lights, glow, crop and colour management to a reference image by comparing measured brightness, saturation, hue, bbox extent and mask statistics between render and reference, adjusting one group at a time.
 
+- Source: https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/reference-look-calibration/SKILL.md
 - Also called: colour statistics, look calibration, match reference look
 
 ## When to use
@@ -40,5 +41,5 @@ roble3/cc-blender-skill plugin/skills/reference-look-calibration/SKILL.md
 
 ## Links
 
-- part of [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`)
-- requires [blender](../tool/blender.md) (`tool:blender`)
+- part of [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`): method:calibrate-a-blender-look-to-a-reference-by-image-statistics provenance names 'roble3 cc blender skill'
+- uses [blender](../tool/blender.md) (`tool:blender`): method:calibrate-a-blender-look-to-a-reference-by-image-statistics provenance names 'blender'

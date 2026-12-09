@@ -4,6 +4,7 @@ Method · `method:transcribe-a-song-to-word-timed-lrc`
 
 Transcribe sung audio with a speech model that returns word timestamps and write LRC, SRT or JSON for lyric display and checking.
 
+- Source: https://github.com/ace-music/ace-step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/.claude/skills/acestep-lyrics-transcription/scripts/acestep-lyrics-transcription.sh
 - Also called: LRC from audio, lyrics transcription
 
 ## When to use
@@ -41,8 +42,4 @@ ace-music/ace-step-1.5 .claude/skills/acestep-lyrics-transcription/SKILL.md
 ## Links
 
 - alternative to [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`): song-oriented output in LRC with word timing
-- part of [ACE-Step 1.5](../repo/ace-music--ace-step-1.5.md) (`repo:ace-music/ace-step-1.5`)
-
-## Linked from
-
-- [Render a lyric music video from audio and LRC](render-a-lyric-music-video-from-audio-and-lrc.md) (`method:render-a-lyric-music-video-from-audio-and-lrc`) requires this
+- part of [ACE-Step 1.5](../repo/ace-music--ace-step-1.5.md) (`repo:ace-music/ace-step-1.5`): method:transcribe-a-song-to-word-timed-lrc provenance names 'ace music ace step 1 5'

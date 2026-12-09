@@ -4,7 +4,7 @@ Method · `method:bring-existing-video-into-an-editable-composition-checked-fram
 
 Port code animations or reverse a rendered video into an HTML composition at the highest editable level each part allows, recording the level, and compare the render with the original frame by frame.
 
-- Source: https://github.com/heygen-com/hyperframes
+- Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/remotion-to-hyperframes/SKILL.md
 - Also called: port animation, recreate video, remotion to hyperframes, reverse a video
 
 ## When to use
@@ -41,6 +41,6 @@ heygen-com/hyperframes skills/remotion-to-hyperframes/SKILL.md, skills/reverse-a
 
 ## Links
 
-- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`)
-- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
-- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- part of [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`): method:bring-existing-video-into-an-editable-composition-checked-frame-by-frame provenance names 'heygen com hyperframes'
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): read in heygen-com/hyperframes at 1fbc45f589b4: skills/remotion-to-hyperframes/scripts/tests/corpusCli.test.mjs names 'ffmpeg'
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): method:bring-existing-video-into-an-editable-composition-checked-frame-by-frame provenance names 'hyperframes'

@@ -4,6 +4,7 @@ Method · `method:require-a-declared-generated-artifact-map-before-editing-outpu
 
 Before an agent edits a file, check whether the repository declares it generated (docs table, codegen config, regenerate-then-diff CI step, owned lockfile); if no map is declared say so and stop guessing from names.
 
+- Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-verification-gate/references/generated-artifact-provenance.md
 - Also called: codegen provenance, do not edit, generated files
 
 ## When to use
@@ -40,4 +41,4 @@ rlaope/oh-my-hermes .claude/agent-skills/omh-verification-gate/references/genera
 
 ## Links
 
-- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`)
+- part of [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`): method:require-a-declared-generated-artifact-map-before-editing-outputs provenance names 'rlaope oh my hermes'

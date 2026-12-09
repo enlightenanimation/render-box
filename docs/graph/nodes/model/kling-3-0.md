@@ -4,12 +4,9 @@ Model · `model:kling-3-0`
 
 Kuaishou hosted video generation model, used with realism prompting.
 
+- Source: known only from saved posts, which the public graph never names; no public page was found
 - Licence: proprietary
 
 ## Links
 
-- alternative to [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`): closed or open generator usable as a generation route beside the hosted generators
-
-## Linked from
-
-- [Write a clay-bound V2V prompt per video model](../method/clay-previs-to-photoreal-video-prompt.md) (`method:clay-previs-to-photoreal-video-prompt`) uses this
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary

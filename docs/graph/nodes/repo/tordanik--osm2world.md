@@ -11,6 +11,6 @@ Turns OpenStreetMap data into 3D models: glTF/GLB, OBJ, POV-Ray, 3D Tiles; CLI o
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
-- uses [3D Tiles](../format/3d-tiles.md) (`format:3d-tiles`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [3D Tiles](../format/3d-tiles.md) (`format:3d-tiles`): repo:tordanik/osm2world summary names '3d tiles'
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:tordanik/osm2world summary names 'glb'

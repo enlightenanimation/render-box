@@ -12,8 +12,8 @@ Agent-oriented Rust 3D modeling engine with a declarative Forma-Pipe language, C
 ## Links
 
 - alternative to [blender](../tool/blender.md) (`tool:blender`): author reports 1.7MB vs 953MB, up to 89x faster GLB export and fewer output tokens than bpy scripts
-- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
-- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`)
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-only
+- uses [glTF binary (GLB)](../format/glb.md) (`format:glb`): repo:wrong-nebula/forma summary names 'glb'
 
 ## Linked from
 

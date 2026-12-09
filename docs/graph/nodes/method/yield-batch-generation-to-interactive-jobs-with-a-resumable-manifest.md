@@ -4,6 +4,7 @@ Method · `method:yield-batch-generation-to-interactive-jobs-with-a-resumable-ma
 
 Run large asset batches on a shared GPU fleet one job at a time, only while no interactive job waits, with a manifest so restarts skip finished items and a daily cap.
 
+- Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/178-forge-hardening-78-concurrency-and-queue-honesty.md
 - Also called: background jobs must not starve users, fairness gate, polite batch builder
 
 ## When to use
@@ -40,4 +41,4 @@ nirholas/three.ws@3c76d24 prompts/awaiting-owner/873-nvidia-23-scene-kit-from-on
 
 ## Links
 
-- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`)
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): method:yield-batch-generation-to-interactive-jobs-with-a-resumable-manifest provenance names 'nirholas three ws'

@@ -8,10 +8,11 @@ Keeps editable text-grid or code source beside each sprite PNG so agents edit on
 - Pinned at: 7c63ebca06b279531918d04fa8c5e64609d163a6
 - Licence: MIT
 - Also called: changed pixels, pixel art source
+- 'deterministic pixel art' also names, in rank order: `verifier:pixel-art-render-contract-flags`
 
 ## Links
 
-- requires [MIT](../licence/mit.md) (`licence:mit`)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 
 ## Linked from
 

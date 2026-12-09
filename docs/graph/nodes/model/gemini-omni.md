@@ -4,8 +4,13 @@ Model · `model:gemini-omni`
 
 Closed Google any-to-any generation model starting with video creation and editing.
 
+- Source: https://deepmind.google/models/gemini-omni/
 - Licence: proprietary
 - Also called: gemini omni
+
+## Links
+
+- requires [proprietary](../licence/proprietary.md) (`licence:proprietary`): licence field: proprietary
 
 ## Linked from
 
