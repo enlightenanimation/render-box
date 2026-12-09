@@ -239,7 +239,7 @@ def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | 
     runs its fixture (nearly every op goes through the shared worker/tool_run.py), else only the ops whose cases
     changed. ``image`` is None (with ``why``) when there is no proven record to compare with."""
     if not proven or not proven.get("image") or "package" not in proven:
-        return {"image": None, "why": "no proven CPU record with its package (images/proven/cpu.json)", "run": [],
+        return {"image": None, "why": "no proven CPU record with its package (images/proven/cpu.json)", "smoke": [],
                 "new": [], "files": []}
     cases = cases if cases is not None else case_fingerprints()
     package = package if package is not None else package_hashes()
@@ -256,7 +256,7 @@ def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | 
             if op in run and any(made_by.get(n, op) not in run for n in names):
                 run.discard(op)
                 changed = True
-    return {"image": proven["image"], "run": sorted(run), "new": new, "files": files}
+    return {"image": proven["image"], "smoke": sorted(run), "new": new, "files": files}
 
 
 def smoke_producers() -> dict[str, str]:
@@ -299,7 +299,7 @@ def canary_payload(plan: dict, folder: Path, tar: bytes | None = None) -> list[s
             if m.name in wanted:
                 dst.addfile(m, src.extractfile(m) if m.isfile() else None)
     every = sorted({c[0] for c in smoke_scope()["CASES"]})
-    flavour = {"skip": [op for op in every if op not in plan["run"]], "fixture_video": "clip.mp4", "carries": None,
+    flavour = {"skip": [op for op in every if op not in plan["smoke"]], "fixture_video": "clip.mp4", "carries": None,
                "first": []}
     pack = lambda data: base64.b64encode(lzma.compress(data, preset=9)).decode()
     values = {"canary-smoke": pack(smoke_source().encode()), "canary-flavour": json.dumps(flavour)}
@@ -683,7 +683,7 @@ def main(argv: list[str]) -> int:
         except (OSError, ValueError):
             proven = {}
         plan = canary_plan(proven)
-        if plan["image"] and plan["run"]:
+        if plan["image"] and plan["smoke"]:
             try:
                 plan["keys"] = canary_payload(plan, Path(argv[1]))
             except ValueError as error:
