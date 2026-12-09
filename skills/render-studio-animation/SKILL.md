@@ -11,7 +11,7 @@ to `render-studio-shots`.
 Read `render-box` and `render-box-blender` first. This stage gives every rigged character in an in-engine
 shot (routes A and E, and the 2D route) its performance. Generated shots (routes B and C) have no rig curves; their
 acting is checked in `render-studio-shots` (S06). Each pass ends in numbers you read, then a short vote, and only
-then the next pass starts. A changed voice take reruns only the face pass and the render.
+then the next pass starts. A changed voice take reruns only the face pass and the render. Body motion from mocap, a filmed person, and 2D puppets (`puppet.render`): [body_motion.md](body_motion.md).
 
 **Frames are film, not slides.** No cards, panels, bullet lists, captions-as-content or web-page chrome on a frame.
 A character's feeling is shown by pose, timing, eyes and light, never by a word or icon beside them; picture and
@@ -93,6 +93,7 @@ and `face/<id>/mouth_frames.json` (rounded to film frames).
    `line_start_frame` / 24. Map each cue with [mouth_map.json](mouth_map.json): key its weights at that time × 24,
    apply the mouth rules above, smooth the mouth channels with a 3-tap filter (0.25, 0.5, 0.25), then re-key A
    frames closed.
+   Hosted Render Box: `face.from_audio` gives the whole face as ARKit curves instead (`render-box-speech`, step 9b).
 6. **Eyes and brows.** Blinks and saccades from `random.Random(seed)` with the seed in `poses.json`, skipping
    spoken cues. Emotion presets are a base layer blended over 6 to 10 frames; mouth cues add on top, clamped 0 to 1.
 7. **Check the face.** Dump `face_track.json`, then the kit: `sandbox.run {runtime: "python", entry:

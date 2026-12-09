@@ -50,3 +50,10 @@ video: "h264"}` on it: the hosted Render Box has x264; the open image has H.264 
 
 To change a scene by small steps (move a light, try a camera), open a session on a world and send each change as a
 session call: the scene stays loaded. See `render-box-worlds`.
+
+## Check a scene before rendering it
+
+`blender.check {blend}` reports a file's facts (objects, materials, missing textures, unapplied scale, flipped normals,
+bounds, cameras, lights) as named checks in `out/metrics.json`; a missing texture, a missing library, no active camera
+or a non-finite bound is a blocker. Every session call returns the same facts for the live scene in its
+`run_record.metrics.facts`: read them there instead of rendering to look.

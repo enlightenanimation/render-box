@@ -1,0 +1,12 @@
+# guizang-ppt-skill
+
+Source repository · `repo:op7418/guizang-ppt-skill`
+
+Magazine-style web deck skill (layouts, components, themes, a checklist) that Open Design uses as its default deck template.
+
+- Source: https://github.com/op7418/guizang-ppt-skill
+- Also called: guizang ppt, magazine web ppt
+
+## Links
+
+- uses [HTML](../format/html.md) (`format:html`)

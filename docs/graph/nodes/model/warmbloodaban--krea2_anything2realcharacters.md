@@ -1,0 +1,9 @@
+# Krea2 Anything2RealCharacters
+
+Model · `model:warmbloodaban/krea2_anything2realcharacters`
+
+Image-to-image LoRA on Krea2 Turbo rendering anime or painted characters as photoreal people, trained at 2048 px so no upscaler is needed.
+
+- Source: https://huggingface.co/WarmBloodAban/Krea2_Anything2RealCharacters
+- Licence: unknown
+- Also called: anime to real, illustration to photo

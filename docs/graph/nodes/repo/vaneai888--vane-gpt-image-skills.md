@@ -1,0 +1,17 @@
+# Vane GPT Image Skills
+
+Source repository · `repo:vaneai888/vane-gpt-image-skills`
+
+Collection of GPT Image workflows as skills with examples: sticker sets, cinematic posters.
+
+- Source: https://github.com/vaneai888/vane-gpt-image-skills
+- Pinned at: 82cce89548afd91367e8a5286a2e37495ee27824
+- Licence: MIT
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Preview a 3x3 grid, then generate each selected image separately](../method/preview-grid-then-generate-each-selected-image-separately.md) (`method:preview-grid-then-generate-each-selected-image-separately`) part of this

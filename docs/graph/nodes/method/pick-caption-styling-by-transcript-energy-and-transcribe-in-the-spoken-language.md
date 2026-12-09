@@ -1,0 +1,45 @@
+# Pick caption styling by transcript energy, transcribed in the spoken language
+
+Method · `method:pick-caption-styling-by-transcript-energy-and-transcribe-in-the-spoken-language`
+
+Transcribe with a multilingual model unless the audio is confirmed English, then read the transcript's energy level and choose caption highlight, exit and cycle techniques to match it.
+
+- Also called: dynamic captions, karaoke captions, whisper language rule
+
+## When to use
+
+Burned-in word-timed captions are needed for a talking-head or narrated video.
+
+## Decide
+
+Never use an English-only model on audio of unknown language; match caption motion to measured energy, not to taste.
+
+## Inputs
+
+Audio, language if known, the word-level transcript.
+
+## Method
+
+Choose the model by language (explicit language code, English-only model only when the user says English, otherwise auto-detect with a multilingual model). Produce word timings, group words into lines, rate the energy (calm, medium, high) from pace and emphasis, and pick from a technique table (highlight style, exit style, cycle speed). Build captions on the same timeline as the video.
+
+## Expected artifact
+
+Word-timed caption layer matched to the speech.
+
+## Check
+
+Spot-check word timing against audio at several points and confirm the transcript is in the spoken language.
+
+## Failure clue
+
+English-only model translated non-English speech; captions bounce on a calm speaker.
+
+## Provenance
+
+nateherkai/hyperframes-student-kit .claude/skills/hyperframes/references/captions.md and dynamic-techniques.md
+
+## Links
+
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`)
+- requires [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`)
+- requires [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`)

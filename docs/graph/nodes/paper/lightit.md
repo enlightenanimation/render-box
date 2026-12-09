@@ -1,0 +1,8 @@
+# LightIt
+
+Paper · `paper:lightit`
+
+Predicts single-bounce shading for a target light direction and conditions image generation on it for controllable relighting.
+
+- Source: https://peter-kocsis.github.io/LightIt/
+- Also called: light control, lightit

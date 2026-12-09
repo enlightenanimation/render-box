@@ -24,3 +24,16 @@ call and read the width in that file's `streams` in `out/probe.json`: it must eq
  "inputs": [{"name": "logo.svg"}],
  "idempotency_key": "logo-png-0001"}
 ```
+
+## Before and after, side by side, for a model to look at
+
+```json
+{"schema": "render.call.v2", "op": "image.sheet", "op_version": 1,
+ "params": {"images": ["shot-03-v1.png", "shot-03-v2.png"], "labels": ["before", "after try 2"],
+            "mode": "pairs", "cell": 512, "format": "jpeg"},
+ "inputs": [{"name": "shot-03-v1.png"}, {"name": "shot-03-v2.png"}],
+ "idempotency_key": "sheet-shot-03-0002"}
+```
+
+One `sheet.jpg` and one `sheet.json`. Each entry of `cells` in the JSON names its `input` and `label`; its `picture`
+box must sit inside its `box`, and the sheet's `width` and `height` must match the picture's.

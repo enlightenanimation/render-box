@@ -1,0 +1,15 @@
+# fVDB
+
+Source repository · `repo:openvdb/fvdb-core`
+
+Deep learning framework on sparse VDB grids for large-scale spatial intelligence.
+
+- Source: https://github.com/openvdb/fvdb-core
+- Pinned at: b60854a5a1231013d36f17c2d5e3247835776065
+- Licence: Apache-2.0
+- Also called: fvdb core
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- uses [OpenVDB volume](../format/vdb.md) (`format:vdb`)

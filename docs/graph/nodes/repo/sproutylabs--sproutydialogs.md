@@ -1,0 +1,15 @@
+# SproutyDialogs
+
+Source repository · `repo:sproutylabs/sproutydialogs`
+
+Godot visual graph editor for branching dialogue.
+
+- Source: https://github.com/sproutylabs/sproutydialogs
+- Pinned at: 3fcf6f2115545ae2dec63e522c6c61f8a5c031a2
+- Licence: MIT
+- Also called: sprouty dialogs
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [godot](../tool/godot.md) (`tool:godot`)

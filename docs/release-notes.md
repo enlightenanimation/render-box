@@ -6,6 +6,66 @@ What changed in each release, newest first; where nothing has checked a claim, i
 
 The Last Train as it is now, remade after release candidate 4; notes about its earlier version say so.
 
+## Worlds that branch, and 47 new operations, 8 December 2026
+
+Render Box goes from 46 operations to 93, and from 31 tools an agent receives to 44. Most of the new operations
+write a scored `out/metrics.json`, so an agent can check its own work against a number instead of a guess. Almost
+none of them has been run on a live engine yet; each section says what has.
+
+**Ops that wait for an image.** A new operation needs an image that carries its program, model or assets. Until such
+an image is running, `ops_list` shows the operation `available: false` with the reason (on the hosted Render Box,
+"it comes with the next image bake"), and a call is refused before any machine starts. On the open Docker image,
+the operations that need the hosted service's GPU set (`face.from_audio`, `audio.direct`, `measure.text_match`,
+`physics.batch`, `chem.batch`, `particles.batch`, `hair.batch`) stay unavailable, and so do the ones whose parts it
+does not carry yet; `ops_list` names what each one lacks.
+
+- **Worlds that branch and merge.** `world_branch` makes a named branch without copying a byte, `world_diff` compares
+  two versions in milliseconds (curves, cues, panels, timelines and MIDI regions by their units, not their bytes),
+  `world_merge` merges file by file against the nearest common version, and leaves a conflict as a file to resolve,
+  never a silent pick, and `world_promote` lands a finished branch. `world_tag` names a version for good. For many
+  agents at once, `world_group_open` gives each member its own branch, budget and admission rate, and `world_wait`
+  holds one request until a set of branches settles, so a coordinator does not poll. `world_compare` ranks up to 64
+  versions by their saved measure reports against a rubric, `world_render_diff` compares two versions' renders, and
+  `world_perf_check` checks a performance timeline (face, body, voice, cue and camera lanes) from storage. The
+  [merge skill](../skills/render-box-merge/SKILL.md) says how to work in branches.
+- **Measures.** `measure.replay`, `measure.motion`, `measure.cuts`, `measure.layout`, `measure.visual` (a render
+  against a reference, with a noise floor and the objects that changed), `measure.text_match` (how well a picture
+  matches a text prompt), `measure.trajectory` and `measure.trace` (a run's object log against a golden program's).
+  Every call now carries a run record of what it ran, which the result returns.
+- **Faces, voices and dialogue.** `face.from_audio` turns a spoken line into the 52 ARKit face curves (NVIDIA
+  Audio2Face-3D, hosted only; measured on a G4). `face.readback` reads a rendered face back and says how far the mouth
+  lags the sound. `audio.direct` speaks a directed line, and `audio.line_check`, `audio.dialogue_time`,
+  `audio.voice_consistency` and `audio.adr` check and fit it.
+- **People and motion.** `human.build` makes an open human figure (MPFB2 and the MakeHuman CC0 assets) that always
+  carries the 52 face keys. `motion.retarget` puts motion on a figure and scores its cleanup; `motion.match` walks a
+  path through an open motion library (CC0 clips and CMU motion capture). `video.pose_track` captures a filmed person's
+  body and face without markers, and `puppet.render` draws a 2D cut-out puppet from the same files.
+- **Sound and music.** `sound.cues`, `score.from_cuts` (a score whose hard hits land on the cut's beats),
+  `music.midi`, `music.render`, `sound.patch` (Pure Data), `sound.resample`, `sound.measure`, `sound.design`,
+  `foley.events` (foley from physics contacts), `mix.build` (delivery mixes) and `sound.spatial` (binaural and
+  ambisonics from previs). Surge XT in `music.render` waits for an image that carries it.
+- **Physics, molecules and fluids.** `physics.run`, `physics.measure` and `physics.fit` on MuJoCo; `crowd.run`;
+  and, on the hosted service's GPU machines only, `physics.batch` (MuJoCo Warp), `hair.batch`, `chem.batch` (OpenMM
+  or MACE-MPA-0) and `particles.batch` (Newton's MPM or Warp's SPH), each in rows of many variants at once.
+- **Previs, CAD, story.** `previs.render`, `matte.render` and `board.from_previs` turn a blocked scene into clay and
+  lit frames and a storyboard. `cad.build` builds a parametric part with build123d on OCCT and judges it against its
+  spec, and `model.preview` shows a 3D file (amd64 images only). `story.compile` checks a branching story on every
+  path, and `interactive.play` plays it headless (ink, a web build, or Godot where the image passed that case).
+  `blender.check` reads a scene's facts, and every Blender session call now reports them.
+- **The knowledge graph.** `docs_list` now also lists knowledge-graph nodes (`kind: node`) when asked by kind or by
+  words: about 2,500 methods, tools, formats, models, papers, projects and verifiers, with about 2,300 typed links such as
+  `requires`, `alternative_to` and `better_than`. Each node is a page in [`docs/graph/`](graph/), and `docs_get` reads
+  it like any doc.
+- **New skills.** [render-box-cinematic-short](../skills/render-box-cinematic-short/SKILL.md) makes a short film with
+  every stage on today's operations, and [render-box-merge](../skills/render-box-merge/SKILL.md) coordinates work in
+  branches. There are now 51 skills.
+- **The hosted Render Box.** It runs on CPU, L4 and G4 machines with their own images, keeps a pool of warm machines,
+  and lets several gateways share one store without one destroying another's work. A line that is fair between
+  workspaces gives each call its expected wait.
+
+[What's inside](ml-models.md) names the parts each new operation runs on, and
+[the notices](../THIRD_PARTY_NOTICES.md#components-added-on-8-december-2026) list the new tools and their licences.
+
 ## Since the first public day, 5 December 2026
 
 If you installed Render Box on 4 December, this is what has changed since.

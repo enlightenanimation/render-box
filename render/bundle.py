@@ -43,9 +43,11 @@ MANIFEST = "manifest.json"
 MANIFEST_MAX_BYTES = 16 * 1024 * 1024
 BUNDLE_MAX_FILES = 4096
 BUNDLE_MAX_BYTES = 50 * 1024 ** 3
-#: The fields a version record in a bundle may carry: those ``world.version_record`` writes, and ``origin``, which an
-#: import adds.
-RECORD_FIELDS = frozenset({"kind", "world", "version", "parent", "files", "images", "at", "actor", "by", "origin"})
+#: The fields a version record in a bundle may carry: those ``world.version_record`` writes (a merge's or a promote's
+#: ``merged``, a branch's ``branch``), and ``origin``, which an import adds. A bundle lists every version's files
+#: whole; the store's tree manifests stay inside the engine.
+RECORD_FIELDS = frozenset({"kind", "world", "version", "parent", "files", "images", "at", "actor", "by", "origin",
+                           "merged", "branch"})
 _REQUIRED = frozenset({"kind", "world", "version", "parent", "files"})
 
 
@@ -177,8 +179,8 @@ def _record_ok(r: Any, world: str) -> str | None:
     actor = r.get("actor")
     if actor is not None and not (isinstance(actor, str) and TAG_RE.fullmatch(actor)):
         return f"version {r['version']} has an actor that is not a label"
-    if not all(r.get(k) is None or isinstance(r[k], dict) for k in ("images", "by", "origin")):
-        return f"version {r['version']} has images, by or origin that is not an object"
+    if not all(r.get(k) is None or isinstance(r[k], dict) for k in ("images", "by", "origin", "merged", "branch")):
+        return f"version {r['version']} has images, by, origin, merged or branch that is not an object"
     if r.get("at") is not None and not isinstance(r["at"], str):
         return f"version {r['version']} has an at that is not a time"
     return None

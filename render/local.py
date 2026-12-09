@@ -86,6 +86,9 @@ DATA_MODE = 0o711
 #: Addresses no copy connects to although the address itself is global: the cloud hosts' metadata and wire servers.
 METADATA_ADDRESSES = frozenset({"168.63.129.16", "169.254.169.254", "169.254.170.2", "100.100.100.200",
                                 "fd00:ec2::254"})
+#: Maximum number of HTTPS redirects followed for a caller-named URL input.
+MAX_REDIRECT_HOPS = 3
+REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
 
 
 def private_folder(path: Path, mode: int = FOLDER_MODE) -> Path:
@@ -157,24 +160,73 @@ def _public_connection(address: tuple[str, int], timeout: Any = socket._GLOBAL_D
 
 
 class _PublicHTTPSConnection(http.client.HTTPSConnection):
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, *args: Any, hop: int = 0, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self._create_connection = _public_connection
+        self._hop = hop
+        self._create_connection = self._connect_public
+
+    def _connect_public(self, address: tuple[str, int], timeout: Any = socket._GLOBAL_DEFAULT_TIMEOUT,
+                        source_address: Any = None) -> socket.socket:
+        try:
+            return _public_connection(address, timeout, source_address)
+        except PrivateAddress as error:
+            if self._hop > 0:
+                raise PrivateAddress(f"redirect hop {self._hop}: {error}") from None
+            raise
 
 
 class _PublicHTTPSHandler(urllib.request.HTTPSHandler):
     def https_open(self, req: Any) -> Any:
-        return self.do_open(_PublicHTTPSConnection, req, context=self._context)
+        hop = int(getattr(req, "_redirect_hop", 0))
+        return self.do_open(lambda *a, **kw: _PublicHTTPSConnection(*a, hop=hop, **kw), req, context=self._context)
 
 
 class _HttpsRedirects(urllib.request.HTTPRedirectHandler):
-    """A redirect followed only to another https link to a public name (and then only to a public address)."""
+    """A redirect followed only to another https link to a public name (and then only to a public address),
+    at most ``max_hops`` times, naming the hop on every refusal."""
+
+    def __init__(self, *, max_hops: int = MAX_REDIRECT_HOPS,
+                 hop_check: Callable[[str, int], bool] | None = None) -> None:
+        self.max_hops = max_hops
+        self.max_redirections = max_hops
+        self.hop_check = hop_check
+
+    def _validate_target(self, req: Any, newurl: str) -> tuple[int, str]:
+        hop = int(getattr(req, "_redirect_hop", 0)) + 1
+        if hop > self.max_hops:
+            raise PrivateAddress(f"redirect hop {hop}: exceeded maximum {self.max_hops} redirects")
+        if not newurl or not newurl.strip():
+            raise PrivateAddress(f"redirect hop {hop}: redirect missing Location header")
+        target = urllib.parse.urljoin(req.full_url, newurl.strip())
+        if https_host(target) is None:
+            raise PrivateAddress(f"redirect hop {hop}: destination is not an https link to a public name, "
+                                 "which this engine does not read")
+        try:
+            _ = urllib.parse.urlsplit(target).port
+        except ValueError:
+            raise PrivateAddress(f"redirect hop {hop}: destination has an invalid port") from None
+        if self.hop_check is not None and not self.hop_check(target, hop):
+            raise PrivateAddress(f"redirect hop {hop}: destination is not allowed for this caller")
+        return hop, target
+
+    def http_error_302(self, req: Any, fp: Any, code: int, msg: str, headers: Any) -> Any:
+        location = ""
+        if headers is not None:
+            for k, v in headers.items():
+                if k.lower() in ("location", "uri"):
+                    location = v
+                    break
+        self._validate_target(req, location)
+        return super().http_error_302(req, fp, code, msg, headers)
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
 
     def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> Any:
-        if https_host(newurl) is None:
-            raise PrivateAddress("its link redirects to a link that is not https to a public name, which this engine "
-                                 "does not read")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        hop, target = self._validate_target(req, newurl)
+        next_req = super().redirect_request(req, fp, code, msg, headers, target)
+        if next_req is not None:
+            next_req._redirect_hop = hop  # type: ignore[attr-defined]
+        return next_req
 
 
 def refused_address(error: BaseException) -> PrivateAddress | None:
@@ -186,15 +238,86 @@ def refused_address(error: BaseException) -> PrivateAddress | None:
     return reason if isinstance(reason, PrivateAddress) else None
 
 
-def public_open(url: Any, timeout: float = COPY_TIMEOUT_S) -> Any:
+def public_open(url: Any, timeout: float = COPY_TIMEOUT_S, *, max_hops: int = MAX_REDIRECT_HOPS,
+                hop_check: Callable[[str, int], bool] | None = None) -> Any:
     """``urllib.request.urlopen`` for a copy from outside the engine (module docstring): https alone (no ``http:``,
-    ``file:``, ``ftp:`` or ``data:`` handler), no proxy from the environment, redirects by ``_HttpsRedirects``, every
-    connection by ``_public_connection``."""
+    ``file:``, ``ftp:`` or ``data:`` handler), no proxy from the environment, redirects by ``_HttpsRedirects`` (at most
+    ``max_hops``), every connection by ``_public_connection``."""
+    if isinstance(url, str) and https_host(url) is not None and hop_check is not None and not hop_check(url, 0):
+        raise PrivateAddress("its link is not allowed for this caller")
     opener = urllib.request.OpenerDirector()
-    for handler in (_PublicHTTPSHandler(), _HttpsRedirects(), urllib.request.HTTPDefaultErrorHandler(),
-                    urllib.request.HTTPErrorProcessor(), urllib.request.UnknownHandler()):
+    for handler in (_PublicHTTPSHandler(), _HttpsRedirects(max_hops=max_hops, hop_check=hop_check),
+                    urllib.request.HTTPDefaultErrorHandler(), urllib.request.HTTPErrorProcessor(),
+                    urllib.request.UnknownHandler()):
         opener.add_handler(handler)
     return opener.open(url, timeout=timeout)
+
+
+def _head_probe(url: str, timeout: float, hop: int) -> tuple[int, Mapping[str, str]]:
+    parts = urllib.parse.urlsplit(url)
+    host = parts.hostname or ""
+    try:
+        port = parts.port or 443
+    except ValueError:
+        prefix = f"redirect hop {hop}: " if hop > 0 else ""
+        raise PrivateAddress(f"{prefix}destination has an invalid port") from None
+    target = parts.path or "/"
+    if parts.query:
+        target = f"{target}?{parts.query}"
+    for method, extra_headers in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
+        conn = _PublicHTTPSConnection(host, port, timeout=timeout, hop=hop)
+        try:
+            conn.request(method, target, headers={"User-Agent": "render-box/1", **extra_headers})
+            resp = conn.getresponse()
+            resp.read(1024)
+            hdrs = {k.lower(): v for k, v in resp.getheaders()}
+            if method == "HEAD" and resp.status in (405, 501):
+                continue
+            return resp.status, hdrs
+        finally:
+            conn.close()
+    return 405, {}
+
+
+def resolve_public_url(url: str, *, timeout: float = COPY_TIMEOUT_S, max_hops: int = MAX_REDIRECT_HOPS,
+                       hop_check: Callable[[str, int], bool] | None = None,
+                       probe: Callable[[str, float, int], tuple[int, Mapping[str, str]]] | None = None) -> str:
+    """Follow up to ``max_hops`` HTTPS redirects on ``url``, validating every hop against the same https + public-host
+    + public-IP + ``hop_check`` rules as the first address. Refusals raise ``PrivateAddress`` naming the hop."""
+    if not isinstance(url, str) or https_host(url) is None:
+        raise PrivateAddress("its link is not an https link to a public name, which this engine does not read")
+    try:
+        _ = urllib.parse.urlsplit(url).port
+    except ValueError:
+        raise PrivateAddress("its link has an invalid port") from None
+    if hop_check is not None and not hop_check(url, 0):
+        raise PrivateAddress("its link is not allowed for this caller")
+    do_probe = probe or _head_probe
+    deadline = time.monotonic() + max(0.5, float(timeout))
+    current = url
+    for hop in range(0, max_hops + 1):
+        remaining = max(0.5, deadline - time.monotonic())
+        status, headers = do_probe(current, remaining, hop)
+        if status not in REDIRECT_STATUSES:
+            return current
+        next_hop = hop + 1
+        if next_hop > max_hops:
+            raise PrivateAddress(f"redirect hop {next_hop}: exceeded maximum {max_hops} redirects")
+        location = {k.lower(): v for k, v in headers.items()}.get("location", "").strip()
+        if not location:
+            raise PrivateAddress(f"redirect hop {next_hop}: redirect missing Location header")
+        target = urllib.parse.urljoin(current, location)
+        if https_host(target) is None:
+            raise PrivateAddress(f"redirect hop {next_hop}: destination is not an https link to a public name, "
+                                 "which this engine does not read")
+        try:
+            _ = urllib.parse.urlsplit(target).port
+        except ValueError:
+            raise PrivateAddress(f"redirect hop {next_hop}: destination has an invalid port") from None
+        if hop_check is not None and not hop_check(target, next_hop):
+            raise PrivateAddress(f"redirect hop {next_hop}: destination is not allowed for this caller")
+        current = target
+    raise PrivateAddress(f"redirect hop {max_hops + 1}: exceeded maximum {max_hops} redirects")
 
 
 def _secret(path: Path) -> bytes:
@@ -381,7 +504,8 @@ class LocalStaging:
         try:
             if copies:
                 await asyncio.wait_for(asyncio.gather(*(
-                    self._off(lambda item=item, blob=blob: self._copy_in(item, blob, timeout), self.copy_pool)
+                    self._off(lambda item=item, blob=blob: self._copy_in(
+                        item, blob, timeout, tenant=tenant, caller_scope=caller_scope), self.copy_pool)
                     for blob, item in copies.items())), timeout)
         except asyncio.TimeoutError:
             raise RenderRefusal("INPUT_COPY_FAILED", f"copying {len(copies)} input(s) into staging took longer than "
@@ -389,12 +513,17 @@ class LocalStaging:
         return [row if isinstance(row, dict) else {**row[0].to_json(), "url": self._sign(row[1], "r", ttl_s)[0]}
                 for row in rows]
 
-    def _copy_in(self, item: Input, blob: str, timeout: float) -> None:
+    def _copy_in(self, item: Input, blob: str, timeout: float, *, tenant: str | None = None,
+                 caller_scope: Any = None) -> None:
         path = self._path(blob)
         if _size(path) == item.bytes:   # this call's own earlier attempt copied it
             return
         try:
-            source = self.opener(item.url, timeout=timeout)
+            if self.opener is public_open and tenant is not None:
+                source = public_open(item.url, timeout=timeout,
+                                     hop_check=lambda target, _hop: not self.foreign(target, tenant, caller_scope))
+            else:
+                source = self.opener(item.url, timeout=timeout)
         except (PrivateAddress, urllib.error.URLError) as error:
             refused = refused_address(error)
             if refused is not None:

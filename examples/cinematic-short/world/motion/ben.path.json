@@ -1,0 +1,15 @@
+{
+ "schema": "render.motion_path.v1",
+ "fps": 24,
+ "points": [
+  {
+   "at": [
+    0.9,
+    0.1
+   ],
+   "intent": "stand idle, weight on one leg",
+   "hold_s": 10,
+   "face_deg": 90
+  }
+ ]
+}

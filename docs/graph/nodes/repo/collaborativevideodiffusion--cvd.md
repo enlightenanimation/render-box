@@ -1,0 +1,18 @@
+# CVD
+
+Source repository · `repo:collaborativevideodiffusion/cvd`
+
+Code for Collaborative Video Diffusion multi-view video generation.
+
+- Source: https://github.com/CollaborativeVideoDiffusion/CVD
+- Pinned at: 107f299bd75c7a37158c52427de473cec86c649a
+- Licence: Apache-2.0
+- Also called: cvd
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+
+## Linked from
+
+- [Collaborative Video Diffusion](../paper/collaborative-video-diffusion.md) (`paper:collaborative-video-diffusion`) implements this

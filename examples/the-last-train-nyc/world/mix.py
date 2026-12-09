@@ -2,7 +2,6 @@
 # The sound of "The Last Train", New York: 2016 frames at 24. No dialogue: the station, the porter, the train and the
 # rats. The timings are the film's own (film.py, train.py, shots.py); the instruments are VSCO 2 CE (CC0), every other
 # sound is made here. The door chime is our own two notes.
-import math
 from sampler import *
 
 load()

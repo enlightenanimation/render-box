@@ -1,0 +1,19 @@
+# live2d-add-motion-sample-web-ui
+
+Source repository · `repo:shinshin86/live2d-add-motion-sample-web-ui`
+
+Shows that a Live2D motion is JSON keyframe curves per model parameter, so new motions can be written as text within existing parameters, with generator, validator and preview.
+
+- Source: https://github.com/shinshin86/live2d-add-motion-sample-web-ui
+- Pinned at: 55307c861e8b463109075416acee25b880a8e4a3
+- Licence: MIT
+- Also called: live2d motion json
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [Live2D motion JSON](../format/live2d-motion-json.md) (`format:live2d-motion-json`)
+
+## Linked from
+
+- [Generate Live2D motions from analyzed parameter ranges](../method/generate-live2d-motions-from-analyzed-parameter-ranges.md) (`method:generate-live2d-motions-from-analyzed-parameter-ranges`) part of this

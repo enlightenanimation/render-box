@@ -1,0 +1,47 @@
+# Render a style-locked reel shot from a small JSON spec
+
+Method · `method:render-a-style-locked-reel-shot-from-a-small-json-spec`
+
+Package each motion-graphics style as a skill with a fixed render kit: the agent gathers words or real numbers, writes a small spec JSON, renders headless WebGL or GSAP to 9:16 video, and checks a snapshot.
+
+- Also called: motion graphics template, reel animation skill, spec to video
+
+## When to use
+
+A user wants a short vertical motion-graphics shot in a known style, with no footage.
+
+## Decide
+
+Pick the style skill; the agent edits data, not animation code; never invent chart data.
+
+## Inputs
+
+Captions or labels, real data points, style choice.
+
+## Method
+
+Set up the kit once; write <name>.<style>.json; run build.py (about 10 s); look at a snapshot frame; iterate on words and timing; deliver the MP4.
+
+## Expected artifact
+
+A 9:16 MP4 in the chosen style.
+
+## Check
+
+Snapshot frame shows labels readable and in frame; data points match the user's numbers.
+
+## Failure clue
+
+Agent rewrites the scene code and breaks the style, or fabricates intermediate data points.
+
+## Provenance
+
+https://github.com/artemnovitckii/claude-animation-skills skills/*/SKILL.md
+
+## Links
+
+- part of [Claude animation skills](../repo/artemnovitckii--claude-animation-skills.md) (`repo:artemnovitckii/claude-animation-skills`)
+- requires [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`)
+- requires [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)
+- requires [three](../tool/three.md) (`tool:three`)
+- uses [MP4](../format/mp4.md) (`format:mp4`)

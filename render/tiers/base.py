@@ -106,6 +106,10 @@ class WorkerSpec:
     #: A shared machine (``ops.shares``): several calls of one tenant and scope run on it, each in its own folder, so
     #: it is never one-use and a cancel stops only the cancelled call.
     shared: bool = False
+    #: A plain one-seat call's reusable machine (``ops.reuses``, set by the dispatcher): the call is alone on it, and
+    #: the machine's shared folders (input store, HOME, TMPDIR, ``/dev/shm``) are emptied before the call reports its
+    #: end (``aca.launch_script``).
+    alone: bool = False
     #: The session slot this worker is (``Slot``), for ``open_session``; None for a call's worker.
     slot: "Slot | None" = None
 
@@ -196,6 +200,19 @@ class TierHandle:
         return {"name": self.worker, "sandbox_id": self.ref, "tenant": self.tenant, "tag": self.tag, "op": self.op,
                 "call": self.call_id, "class": self.cls, "image_id": self.image_id, "created_at": self.created_at,
                 "deleted_at": self.deleted_at, "held_until": self.held_until}
+
+
+#: The GPUs of a Google machine type that carries any, by the type's name: the G2 family (one NVIDIA L4 or more) and the
+#: G4 family (one RTX PRO 6000 Blackwell or more).
+GOOGLE_MACHINE_GPUS = {"g2-standard-4": 1, "g2-standard-8": 1, "g2-standard-12": 1, "g2-standard-16": 1,
+                       "g2-standard-32": 1, "g2-standard-24": 2, "g2-standard-48": 4, "g2-standard-96": 8,
+                       "g4-standard-48": 1, "g4-standard-96": 2, "g4-standard-192": 4, "g4-standard-384": 8}
+
+
+def machine_gpus(sku: str) -> int:
+    """How many GPUs the machine a call's meters name has: ``g2-standard-16 spot`` has 1, a CPU machine or a
+    sandbox class 0."""
+    return GOOGLE_MACHINE_GPUS.get(sku.partition(" ")[0], 0)
 
 
 @dataclass(frozen=True)

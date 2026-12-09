@@ -1,0 +1,45 @@
+# Author exact vector art in a headless NURBS DSL
+
+Method · `method:author-exact-vector-art-in-a-headless-nurbs-dsl`
+
+Write illustrations and CAD profiles as text in a headless 2D engine with NURBS, conics, fillets and booleans, and export exact SVG/AI/PDF in milliseconds.
+
+- Also called: clipen, headless illustrator, nurbs 2d, vector dsl
+
+## When to use
+
+Precise vector artwork or a 2D profile must be written by code.
+
+## Decide
+
+Use booleans and fillets on exact curves instead of polygon approximations.
+
+## Inputs
+
+Design intent, artboards.
+
+## Method
+
+Write .clipen source; build; export SVG/AI/PDF; audit geometry.
+
+## Expected artifact
+
+Vector files with exact curves.
+
+## Check
+
+Audit reports closed paths and no self-intersections.
+
+## Failure clue
+
+Flattened curves from early polygon conversion.
+
+## Provenance
+
+github.com/wrong-nebula/clipen SKILL.md
+
+## Links
+
+- alternative to [svg.render](../op/svg.render.md) (`op:svg.render`): exact geometry authoring rather than rasterising
+- implements [SVG](../format/svg.md) (`format:svg`)
+- part of [Clipen](../repo/wrong-nebula--clipen.md) (`repo:wrong-nebula/clipen`)

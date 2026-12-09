@@ -1474,6 +1474,17 @@
     "/opt/tools/kiln/NOTICE",
     "/opt/tools/kiln/licenses/NOTICE.txt"
    ]
+  },
+  {
+   "name": "mpfb",
+   "version": "2.0.18",
+   "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+   "spdx": "GPL-3.0-or-later",
+   "source": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+   "images": [
+    "render-box"
+   ],
+   "note": "human.build: MPFB2 runs only inside the image's Blender; its code is GPL-3.0-or-later and its data CC0-1.0, as its blender_manifest.toml declares. Unpacked into /opt/tools/mpfb/mpfb (76 MB); notice in images/licenses/mpfb/NOTICE.txt; the sha256 is the release zip's"
   }
  ],
  "weights": [
@@ -1933,6 +1944,66 @@
    "licence_files": [
     "/opt/tools/models/parakeet-tdt-0.6b-v3/NOTICE.txt"
    ]
+  },
+  {
+   "name": "makehuman-system-assets",
+   "version": "cc0",
+   "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+   "spdx": "CC0-1.0",
+   "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+   "size_bytes": 280737770,
+   "images": [
+    "render-box"
+   ],
+   "note": "human.build's skins, eyes, hair, clothes and proxies, unpacked into /opt/tools/mpfb/assets (299 MB); the size and sha256 are the zip's"
+  },
+  {
+   "name": "faceunits01",
+   "version": "1",
+   "sha256": "d113107bd7eb59f3af4df6fc0ec29bfcc593f496d0b336aec14f086a80ce7146",
+   "spdx": "CC0-1.0",
+   "source": "https://files.makehumancommunity.org/functional/faceunits01.zip",
+   "size_bytes": 257821,
+   "images": [
+    "render-box"
+   ],
+   "note": "MakeHuman's 52 ARKit face unit targets for human.build, unpacked into /opt/tools/mpfb/assets/targets/faceunits; the size and sha256 are the zip's"
+  },
+  {
+   "name": "motion-library-ual1",
+   "version": "standard",
+   "sha256": "1b7bf67866360665426bb99e4c71bd619f19b408453c24e30f0c3071601eee5c",
+   "spdx": "CC0-1.0",
+   "source": "https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip",
+   "size_bytes": 6671104,
+   "images": [
+    "render-box"
+   ],
+   "note": "motion.match's library: Quaternius's Universal Animation Library 1 (Standard), the GLB the zip holds, retargeted into /opt/tools/motion/library.npz and deleted after the build; the size and sha256 are the GLB's"
+  },
+  {
+   "name": "motion-library-ual2",
+   "version": "standard",
+   "sha256": "0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43",
+   "spdx": "CC0-1.0",
+   "source": "https://opengameart.org/sites/default/files/universal_animation_library_2standard.zip",
+   "size_bytes": 8061600,
+   "images": [
+    "render-box"
+   ],
+   "note": "motion.match's library: Quaternius's Universal Animation Library 2 (Standard), the GLB the zip holds, retargeted into /opt/tools/motion/library.npz and deleted after the build; the size and sha256 are the GLB's"
+  },
+  {
+   "name": "motion-library",
+   "version": "1",
+   "sha256": null,
+   "spdx": "CC0-1.0 AND LicenseRef-CMU-Mocap",
+   "source": "images/motion_library.json",
+   "size_bytes": 13862554,
+   "images": [
+    "render-box"
+   ],
+   "note": "motion.match's library at /opt/tools/motion (library.npz and index.json, about 14 MB): 236 clips from the two Universal Animation Libraries (CC0-1.0) and 149 CMU Graphics Lab motion-capture takes (free for any use, not to be resold as data), each pinned by size and sha256 in images/motion_library.json; built at bake time, so its own sha256 is the image's record. Notice in images/licenses/motion-library/NOTICE.txt"
   }
  ]
 }

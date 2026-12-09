@@ -95,7 +95,8 @@ if [ -n "$slot$uid$memory_mib" ]; then
   [ "$session" = 1 ] || refuse "--slot goes with --session"
   [ "${#dir[@]}" = 0 ] && [ "${#call[@]}" = 0 ] || refuse "--slot does not take --dir or --call"
   [ -n "$uid" ] && [ -n "$memory_mib" ] || refuse "--slot needs --uid and --memory-mib"
-  mkdir -p /work/run "/work/slots/$slot/work"
+  mkdir -p /work/run "/work/slots/$slot/work" "/work/slots/$slot/opt/render"
+  [ ! -f /opt/render/IMAGE.json ] || cp /opt/render/IMAGE.json "/work/slots/$slot/opt/render/IMAGE.json"
   chmod 700 "/work/slots/$slot"
   chown -R "$uid:$uid" "/work/slots/$slot"
   fence=none

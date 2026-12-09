@@ -1,0 +1,16 @@
+# nanoemoji
+
+Source repository · `repo:googlefonts/nanoemoji`
+
+Python tool building colour fonts (COLRv1, SVG tables) from matching SVG artwork and converting between colour font formats.
+
+- Source: https://github.com/googlefonts/nanoemoji
+- Pinned at: 0c09f7bc76bf92588e8e2edd68d06c900488c293
+- Licence: Apache-2.0
+- Also called: color font, colrv1
+
+## Links
+
+- requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`)
+- uses [COLRv1](../format/colrv1.md) (`format:colrv1`)
+- uses [SVG](../format/svg.md) (`format:svg`)

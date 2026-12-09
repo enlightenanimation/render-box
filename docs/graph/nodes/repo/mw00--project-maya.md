@@ -1,0 +1,19 @@
+# Project Maya
+
+Source repository · `repo:mw00/project-maya`
+
+Local inference engine for very large MoE LLMs on consumer GPUs plus RAM; places experts by each GPU's free VRAM and reuses KV cache across chat edits.
+
+- Source: https://github.com/mw00/project-maya
+- Pinned at: 78a565993b9828351edefd263947423f495a5534
+- Licence: MIT
+- Also called: deepseek local, local llm, moe offload
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Golden-corpus teacher-forced quant gate](../verifier/golden-corpus-teacher-forced-quant-gate.md) (`verifier:golden-corpus-teacher-forced-quant-gate`) part of this
+- [Incremental prompt preparation token-equality test](../verifier/incremental-prompt-preparation-token-equality.md) (`verifier:incremental-prompt-preparation-token-equality`) part of this

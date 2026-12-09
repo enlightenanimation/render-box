@@ -56,10 +56,11 @@ a cue is hard to read. The audio sheet is evidence for reviewers, never a frame 
 
 ## Loop
 
-1. **Spot.** From the R3 cut, write `sound/cues.json`. Each beat in `beats.json` gets what is heard. Music is selective: score
-   the beats the plan names, and leave the turn and the last shot to room tone and effects. Declare each silence as a
-   `silence` cue with `floor_dbfs: [-70, -55]`, never as digital zero. A dialogue cue runs from its line's start to
-   at least in + ceil(`speech_s` × fps) frames, `speech_s` read from that line's `pick.json`.
+1. **Spot.** From the R3 cut, write `sound/cues.json`. Each beat in `beats.json` gets what is heard. Music is selective:
+   score the beats the plan names, and leave the turn and the last shot to room tone and effects. Declare each silence
+   as a `silence` cue with `floor_dbfs: [-70, -55]`, never as digital zero. A dialogue cue runs from its line's start to
+   at least in + ceil(`speech_s` × fps) frames, `speech_s` read from that line's `pick.json`. `score.from_cuts` puts
+   every hard hit on a beat; after a re-cut, pass its `score.json` as `previous`.
 2. **Plan each cue** in `music/<cue>_plan.json`: key and mode, one chord per bar in Roman numerals, parts with General
    MIDI programs and ranges, the motif's place, hit points (film frames, `hard` or `soft`, `on_beat`), a tension value
    per bar. Write the plan before any note.
@@ -120,8 +121,7 @@ a cue is hard to read. The audio sheet is evidence for reviewers, never a frame 
 - **The score is read from the MIDI, then proved on the render.** A wrong program, a missing channel or a velocity error
   passes a MIDI check and fails B17, which is why both run.
 - **Synth reverb and chorus stay off.** Chorus detunes the pitch checks; room is added once, in the mix.
-- **Writing is not checking.** Models write ABC or note lists but miscount bars and miss their own errors, so trust
-  `score_check.py`, never a self-review.
+- **Writing is not checking.** Models write ABC but miscount bars and miss their errors: trust `score_check.py`.
 - **Keep the GM programs that sound least synthetic:** piano 0, celesta 8, cello 42, pizzicato 45, harp 46, strings 48,
   french horn 60, flute 73. Avoid synth leads, pads and distorted guitars. Humanise after the checks pass: onsets
   within 5 to 15 ms, velocity within 8 per phrase; re-run M04 with the jitter in mind.

@@ -1,0 +1,15 @@
+# Cinderwatch
+
+Source repository · `repo:kevintngo/cinderwatch`
+
+Single-HTML isometric 3D tower defense with models, textures and sounds generated in code; an AI commander plays until the person takes over.
+
+- Source: https://github.com/kevintngo/cinderwatch
+- Pinned at: 6640b81286df8b1fd2e5a745b48211c4a9323f83
+- Licence: MIT
+- Also called: self-playing game
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+- uses [HTML](../format/html.md) (`format:html`)

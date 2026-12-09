@@ -1,0 +1,19 @@
+# Motion
+
+Source repository · `repo:motiondivision/motion`
+
+Animation library for React and JavaScript (formerly Framer Motion).
+
+- Source: https://github.com/motiondivision/motion
+- Pinned at: a0edfa4242aa3571eaea010e258e702117a1be6e
+- Licence: MIT
+- Also called: framer motion, motion one
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Animate layout changes with FLIP projection deltas](../method/animate-layout-changes-with-flip-projection-deltas.md) (`method:animate-layout-changes-with-flip-projection-deltas`) part of this
+- [Web animation library cold-start and interrupt benchmarks](../verifier/web-animation-library-cold-start-and-interrupt-benchmarks.md) (`verifier:web-animation-library-cold-start-and-interrupt-benchmarks`) part of this

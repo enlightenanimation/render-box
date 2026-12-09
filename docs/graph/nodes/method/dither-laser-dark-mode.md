@@ -1,0 +1,44 @@
+# Dither laser dark-mode design system
+
+Method · `method:dither-laser-dark-mode`
+
+Design-system preset: near-black surfaces, subtle ordered-dither texture, thin accent-coloured laser atmosphere with near-white core
+
+- Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dither-laser-dark-mode/SKILL.md
+- Also called: dither dark mode
+
+## When to use
+
+A page or app should adopt this specific visual language as a whole system.
+
+## Decide
+
+Apply as a full system (surfaces, type, structure, accent, motion) rather than borrowing one effect.
+
+## Inputs
+
+Page content and sections, brand accent colour.
+
+## Method
+
+Set tokens first (background, surfaces, borders, type, accent); build structure; add the signature atmosphere last; keep motion slow. Rules: near-black surfaces, subtle ordered-dither texture, thin accent-coloured laser atmosphere with near-white core
+
+## Expected artifact
+
+A page or component set in this visual system.
+
+## Check
+
+Text contrast holds over the atmosphere; structure aligns to one grid; the signature effect stays secondary to content.
+
+## Failure clue
+
+Typical failures: neon overload, dither too strong behind text.
+
+## Provenance
+
+https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dither-laser-dark-mode/SKILL.md
+
+## Links
+
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`)

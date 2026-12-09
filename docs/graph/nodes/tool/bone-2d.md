@@ -1,0 +1,15 @@
+# bone-2d
+
+Tool or engine · `tool:bone-2d`
+
+Browser skeletal animation editor: bones, weighted meshes, skins, Photoshop import, dopesheet, Bezier curves, onion skin; exports Spine 4.3 JSON.
+
+- Source: https://github.com/iamgatz/Bone-2D
+- Pinned at: 1.7.0 @ 9e7ddb2f6e4fa4afae8427491c98197fea2e6312
+- Licence: MIT
+- Status: in the open image
+- Also called: bone2d, spine export
+
+## Linked from
+
+- [Bone-2D repository](../repo/iamgatz--bone-2d.md) (`repo:iamgatz/bone-2d`) implements this

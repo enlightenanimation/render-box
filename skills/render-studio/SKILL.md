@@ -29,8 +29,9 @@ problem fails before any vote, and pixel checks combine with the slide votes (`r
   List the kit files a stage's gate runs in `code` too (`studio/mix_gate.py` for the mix) and pass
   `code=kit_code_map` (`{f["name"]: f["sha256"] for f in kit.kit_inputs()}`) to `plan`, `stage_keys` and `run`:
   a changed kit threshold then reruns exactly the stages that use it. `assets-matte` needs every `previs-<shot>`.
-- Per stage, `pipeline/stages/<id>.json` (`studio.stage.v1`) and `pipeline/gates/<id>.json` (`studio.gate.v1`,
-  signed by the driver). Two records a stage: keep a world under about 220 pipeline paths (a version holds 256
+- Per stage, `pipeline/targets/<id>.json` (`studio.targets.v1`, named by the graph as `gate.targets` and written
+  before the stage first runs), `pipeline/stages/<id>.json` (`studio.stage.v1`, with the stage's own verdict) and
+  `pipeline/gates/<id>.json` (`studio.gate.v1`, signed by the driver). Two records a stage: keep a world under about 2000 pipeline paths (a version holds 2048
   files); split picture and sound into department worlds for long films.
 - **Stage ids** are 1 to 64 of `[a-z0-9_-]` (the driver refuses others). A per-shot stage is `<stage>-<shot>` with
   the card's id in lower case (`boards-s08` for card `S08`); files keep the card's spelling (`boards/S08.png`).
@@ -96,13 +97,14 @@ drifting character's shots to E or A. Every generated shot carries a receipt (`o
    first and send its version; on `WORLD_MOVED`, re-read and merge.
 4. **Gate.** Run the gate from `render-studio-gates`: numbers first, then the vote. The driver signs the gate file.
 5. **On pass**, go to 1. **On fail**, retry the same stage up to 2 times with the gate's fix note, then bounce to the
-   gate's `fix.earliest_stage`, which must be an ancestor. After 2 bounces, or 2 votes in a row with no majority,
-   stop that branch and escalate to the owner with the vote table.
+   gate's `fix.earliest_stage`, which must be an ancestor. A change already tried escalates; a stall bounces at once
+   (`render-studio-gates`, No repeat). After 2 bounces, or 2 votes in a row with no majority, stop that branch and
+   escalate to the owner with the vote table.
 6. **Prove what ran.** After any rerun, `driver.assert_ran(report, expected, keys_before, keys_after)` must name no
    extra and no missing stage (`driver.stage_keys(graph, store, kit_code_map)` gives the keys).
 
 `driver.run(graph, store, keyring, run_stage=..., run_gate=..., code=kit_code_map, max_retries=2, max_bounces=2,
-max_parallel=8)` does 2 to 5 for you. The keyring path comes only from `--keyring` or `STUDIO_KEYRING`; it never enters a world or a sandbox.
+max_parallel=8)` does 2 to 5 for you; your `run_stage` returns `{outputs, receipts, verdict, remaining_defects}`. The keyring path comes only from `--keyring` or `STUDIO_KEYRING`; it never enters a world or a sandbox.
 
 ## The rerun rule
 

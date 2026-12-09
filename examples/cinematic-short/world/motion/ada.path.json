@@ -1,0 +1,26 @@
+{
+ "schema": "render.motion_path.v1",
+ "fps": 24,
+ "points": [
+  {
+   "at": [
+    -0.6,
+    0.0
+   ],
+   "intent": "stand, weight shifting",
+   "hold_s": 3.5,
+   "face_deg": -90,
+   "go": "step slowly"
+  },
+  {
+   "at": [
+    -0.4,
+    0.0
+   ],
+   "intent": "stand still, listening",
+   "pace_mps": 0.5,
+   "hold_s": 5.5,
+   "face_deg": -90
+  }
+ ]
+}

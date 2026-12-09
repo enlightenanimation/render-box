@@ -1,0 +1,13 @@
+# Mixamo
+
+Project · `project:mixamo`
+
+Adobe web service for auto-rigging humanoid meshes and a library of motion clips exported as FBX; common retarget target.
+
+- Source: https://www.mixamo.com
+- Licence: proprietary
+- Also called: mixamo
+
+## Links
+
+- uses [FBX](../format/fbx.md) (`format:fbx`)

@@ -1,0 +1,18 @@
+# animate
+
+Source repository · `repo:cth9191/animate`
+
+Claude Code skill making short procedural canvas animation videos in seven styles locally, with storyboard check-ins before render.
+
+- Source: https://github.com/cth9191/animate
+- Pinned at: 7e5eb56feb2dd573f890e1b7b34748af43d58263
+- Licence: MIT
+- Also called: animate, animate skill, canvas video skill
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Render a deterministic single-canvas animation with a synthesized score](../method/render-a-deterministic-single-canvas-animation-with-synthesized-score.md) (`method:render-a-deterministic-single-canvas-animation-with-synthesized-score`) part of this

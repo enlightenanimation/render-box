@@ -1,0 +1,19 @@
+# mmh3
+
+Source repository · `repo:mmh3-org/mmh3`
+
+MiniMax H3 inference engine named in a roundup of native engines; read pending.
+
+- Source: https://github.com/mmh3-org/mmh3
+- Pinned at: 63594b5070ac7a83403418362c759aab006e207f
+- Licence: MIT
+- Also called: mmh3
+
+## Links
+
+- implements [MiniMax H3](../model/minimax-h3.md) (`model:minimax-h3`)
+- requires [MIT](../licence/mit.md) (`licence:mit`)
+
+## Linked from
+
+- [Cut video DiT cost with few-step LoRAs, sparse attention and draft steps](../method/cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps.md) (`method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-draft-steps`) part of this

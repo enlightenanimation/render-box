@@ -1,0 +1,116 @@
+# ffmpeg
+
+Tool or engine · `tool:ffmpeg`
+
+- Pinned at: 9.0.2
+- Licence: LGPL-2.1-or-later
+- Status: in the open image
+
+## Linked from
+
+- [Animate a sprite character as one image-to-video clip per action from one master](../method/animate-a-sprite-character-one-i2v-clip-per-action-from-one-master.md) (`method:animate-a-sprite-character-one-i2v-clip-per-action-from-one-master`) requires this
+- [Animate a sprite-stack character with a two-bone IK walk rig](../method/animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig.md) (`method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`) uses this
+- [Animate an art signature along its own ink paths](../method/animate-an-art-signature-along-its-own-ink-paths.md) (`method:animate-an-art-signature-along-its-own-ink-paths`) requires this
+- [Annotate proof screenshots and captioned videos of a UI change](../method/annotate-proof-screenshots-and-captioned-videos-of-a-ui-change.md) (`method:annotate-proof-screenshots-and-captioned-videos-of-a-ui-change`) uses this
+- [Author a measured show reel from brief to probed MP4](../method/author-a-measured-show-reel-from-brief-to-probed-mp4.md) (`method:author-a-measured-show-reel-from-brief-to-probed-mp4`) uses this
+- [Auto-edit a talking-head with evidence layers and a VLM judge loop](../method/auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-loop.md) (`method:auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-loop`) uses this
+- [Block shots in a headless Blender greybox before paying for generation](../method/block-shots-in-headless-blender-greybox-before-paying-for-generation.md) (`method:block-shots-in-headless-blender-greybox-before-paying-for-generation`) uses this
+- [Bring existing video into an editable composition checked frame by frame](../method/bring-existing-video-into-an-editable-composition-checked-frame-by-frame.md) (`method:bring-existing-video-into-an-editable-composition-checked-frame-by-frame`) requires this
+- [Polished browser screen-recording videos from screenshots](../method/browser-video-recording.md) (`method:browser-video-recording`) requires this
+- [Build a coded cutaway from one reference with a graded still loop](../method/build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop.md) (`method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`) uses this
+- [Build a house from a plan as coded Blender parts and an assembly film](../method/build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film.md) (`method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assembly-film`) requires this
+- [Build a Magic Move architecture deck with named element morphs](../method/build-a-magic-move-architecture-deck-with-named-element-morphs.md) (`method:build-a-magic-move-architecture-deck-with-named-element-morphs`) requires this
+- [Build a motion showreel on a measured beat grid with one transformed motif](../method/build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif.md) (`method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif`) requires this
+- [Build a video reasoning task with a counterfactual reference](../method/build-a-video-reasoning-task-with-a-counterfactual-reference.md) (`method:build-a-video-reasoning-task-with-a-counterfactual-reference`) requires this
+- [Build animated line-art components in SVG with gait and frame-strip checks](../method/build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks.md) (`method:build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks`) uses this
+- [Build browser motion graphics that move like video, not slides](../method/build-browser-motion-graphics-that-move-like-video-not-slides.md) (`method:build-browser-motion-graphics-that-move-like-video-not-slides`) uses this
+- [Choose explainer art route by observed image generation](../method/choose-explainer-art-route-by-observed-image-generation.md) (`method:choose-explainer-art-route-by-observed-image-generation`) uses this
+- [Draw a whole music video in code as a function of time](../method/code-drawn-music-video-timed-to-lyrics-and-beats.md) (`method:code-drawn-music-video-timed-to-lyrics-and-beats`) requires this
+- [Code-drawn video where the user picks only the style](../method/code-drawn-video-where-the-user-picks-only-the-style.md) (`method:code-drawn-video-where-the-user-picks-only-the-style`) requires this
+- [Composite stop motion from generated transparent asset sheets](../method/composite-stop-motion-from-generated-transparent-asset-sheets.md) (`method:composite-stop-motion-from-generated-transparent-asset-sheets`) uses this
+- [Make a lip-synced AI avatar of yourself](../method/create-ai-avatar.md) (`method:create-ai-avatar`) requires this
+- [Cut a long video into topic clips via outline then timestamp prompts](../method/cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts.md) (`method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts`) requires this
+- [Cut a mod showcase video from contact sheets](../method/cut-a-mod-showcase-video-from-contact-sheets.md) (`method:cut-a-mod-showcase-video-from-contact-sheets`) requires this
+- [Cut a music bed to land its last note on the film's end and check it under the voice](../method/cut-a-music-bed-to-end-on-the-film-end-and-check-it-under-the-voice.md) (`method:cut-a-music-bed-to-end-on-the-film-end-and-check-it-under-the-voice`) requires this
+- [Write the treatment before opening the style's demo](../method/direct-a-code-made-film-treatment-before-the-demo.md) (`method:direct-a-code-made-film-treatment-before-the-demo`) uses this
+- [Direct a ten-second code motion film from a style signature prompt](../method/direct-a-ten-second-code-motion-film-from-a-style-signature-prompt.md) (`method:direct-a-ten-second-code-motion-film-from-a-style-signature-prompt`) requires this
+- [Direct a code-built motion film by beats and gate it on measured frames](../method/direct-code-motion-film-with-frame-measured-gates.md) (`method:direct-code-motion-film-with-frame-measured-gates`) requires this
+- [Drive a live Blender over a local bridge and render headless](../method/drive-a-live-blender-over-a-local-bridge-and-render-headless.md) (`method:drive-a-live-blender-over-a-local-bridge-and-render-headless`) requires this
+- [Drive a local speech server by discovery and probe every output](../method/drive-a-local-speech-server-by-discovery-and-probe-every-output.md) (`method:drive-a-local-speech-server-by-discovery-and-probe-every-output`) requires this
+- [Drive HyperFrames visuals from pre-extracted per-frame audio bands](../method/drive-hyperframes-visuals-from-pre-extracted-per-frame-audio-bands.md) (`method:drive-hyperframes-visuals-from-pre-extracted-per-frame-audio-bands`) requires this
+- [Edit media through self-verifying FFmpeg tools in a fixed chain](../method/edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain.md) (`method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chain`) requires this
+- [Edit video from a packed transcript with hard ffmpeg rules](../method/edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules.md) (`method:edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules`) requires this
+- [Film a pop-up paper map in one continuous camera move](../method/film-a-pop-up-paper-map-in-one-continuous-camera-move.md) (`method:film-a-pop-up-paper-map-in-one-continuous-camera-move`) requires this
+- [Film a rigged model as shots of lossless passes](../method/film-a-rigged-model-as-shots-of-lossless-passes.md) (`method:film-a-rigged-model-as-shots-of-lossless-passes`) requires this
+- [Find, make and mix sound to the cut with cue checks](../method/find-make-and-mix-sound-to-the-cut-with-cue-checks.md) (`method:find-make-and-mix-sound-to-the-cut-with-cue-checks`) requires this
+- [Free the GPUs from a model server to batch-render, then restore it](../method/free-the-gpus-from-a-model-server-to-batch-render-then-restore-it.md) (`method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it`) requires this
+- [Make a short film in code through gated steps with stills before long renders](../method/gated-code-short-film-with-stills-before-render.md) (`method:gated-code-short-film-with-stills-before-render`) requires this
+- [Generate game SFX loops and check the seam](../method/generate-game-sfx-loops-and-check-the-seam.md) (`method:generate-game-sfx-loops-and-check-the-seam`) requires this
+- [Cut a one-frame match-cut promo on a fixed geometric anchor](../method/geometric-anchor-match-cut-promo.md) (`method:geometric-anchor-match-cut-promo`) requires this
+- [Grade footage with measured code baked into a 3D LUT](../method/grade-footage-with-code-baked-into-a-cube-lut.md) (`method:grade-footage-with-code-baked-into-a-cube-lut`) requires this
+- [Grow a turntable miniature world as the needle first sweeps it](../method/grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it.md) (`method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it`) requires this
+- [Show an app working with a live HTML demo instead of a recording](../method/html-demo.md) (`method:html-demo`) requires this
+- [Make a one-minute HTML explainer video clocked by the voice](../method/html-explainer-video.md) (`method:html-explainer-video`) requires this
+- [Turn a tweet, page or video into a word-cut 9:16 reel](../method/html-reel.md) (`method:html-reel`) requires this
+- [Lock a delivery contract with explicit frame counts](../method/lock-a-delivery-contract-with-explicit-frame-counts.md) (`method:lock-a-delivery-contract-with-explicit-frame-counts`) requires this
+- [Cut a long video into a 60-second vertical short with a twin](../method/long-video-to-short.md) (`method:long-video-to-short`) requires this
+- [Make a low-frame storybook with one action per page](../method/make-a-low-frame-storybook-with-one-action-per-page.md) (`method:make-a-low-frame-storybook-with-one-action-per-page`) requires this
+- [Make a short video from a topic with script, stock clips, voice and subtitles](../method/make-a-short-video-from-a-topic-with-script-stock-clips-voice-and-subtitles.md) (`method:make-a-short-video-from-a-topic-with-script-stock-clips-voice-and-subtitles`) uses this
+- [Make a word-timed explainer video from a script and scene code](../method/make-a-word-timed-explainer-video-from-script-and-scene-code.md) (`method:make-a-word-timed-explainer-video-from-script-and-scene-code`) requires this
+- [Measure a reference drama's pacing before borrowing it](../method/measure-reference-drama-pacing-before-borrowing-it.md) (`method:measure-reference-drama-pacing-before-borrowing-it`) requires this
+- [Measured sound pass for a motion-graphics video](../method/measured-sound-pass-for-a-motion-graphics-video.md) (`method:measured-sound-pass-for-a-motion-graphics-video`) requires this
+- [Narrate a code change as a slide video with timed subtitles](../method/narrate-a-code-change-as-a-slide-video-with-timed-subtitles.md) (`method:narrate-a-code-change-as-a-slide-video-with-timed-subtitles`) uses this
+- [Film a narrated story as one camera move over one designed board](../method/one-camera-over-one-board-word-timed-film.md) (`method:one-camera-over-one-board-word-timed-film`) requires this
+- [Paint an isometric city map from registered source windows by context infill](../method/paint-an-isometric-city-map-from-registered-source-windows-by-context-infill.md) (`method:paint-an-isometric-city-map-from-registered-source-windows-by-context-infill`) uses this
+- [Pick video-model speed flags by PSNR against the same-seed quality path](../method/pick-video-model-speed-flags-by-psnr-against-the-same-seed-quality-path.md) (`method:pick-video-model-speed-flags-by-psnr-against-the-same-seed-quality-path`) uses this
+- [Produce a multi-clip generated film with a locked cast and gated clips](../method/produce-a-multi-clip-generated-film-with-locked-cast-and-gated-clips.md) (`method:produce-a-multi-clip-generated-film-with-locked-cast-and-gated-clips`) requires this
+- [Rebuild a generated gameplay video as a playable browser game](../method/rebuild-a-generated-gameplay-video-as-a-playable-browser-game.md) (`method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game`) requires this
+- [Record a smooth gameplay promo by slowing game time then speeding up](../method/record-a-smooth-gameplay-promo-by-slowing-game-time-then-speeding-up.md) (`method:record-a-smooth-gameplay-promo-by-slowing-game-time-then-speeding-up`) requires this
+- [Record a truthful browser demo GIF for each UI change](../method/record-a-truthful-browser-demo-gif-for-each-ui-change.md) (`method:record-a-truthful-browser-demo-gif-for-each-ui-change`) requires this
+- [Record before and after clips of a UI change from two builds](../method/record-before-and-after-clips-of-a-ui-change-from-two-builds.md) (`method:record-before-and-after-clips-of-a-ui-change-from-two-builds`) uses this
+- [Remake a reference edit from its measured blueprint](../method/remake-a-reference-edit-from-its-measured-blueprint.md) (`method:remake-a-reference-edit-from-its-measured-blueprint`) requires this
+- [Render a code-drawn paper diorama story clip from a browser page](../method/render-a-code-drawn-paper-diorama-story-clip.md) (`method:render-a-code-drawn-paper-diorama-story-clip`) requires this
+- [Render a commercial launch film from deterministic Canvas and WebGL code with one style pack](../method/render-a-commercial-film-from-deterministic-canvas-and-webgl-code.md) (`method:render-a-commercial-film-from-deterministic-canvas-and-webgl-code`) requires this
+- [Render a deterministic single-canvas animation with a synthesized score](../method/render-a-deterministic-single-canvas-animation-with-synthesized-score.md) (`method:render-a-deterministic-single-canvas-animation-with-synthesized-score`) requires this
+- [Render a seekable HTML motion film frame by frame](../method/render-a-seekable-html-motion-film-frame-by-frame.md) (`method:render-a-seekable-html-motion-film-frame-by-frame`) uses this
+- [Render a style-locked reel shot from a small JSON spec](../method/render-a-style-locked-reel-shot-from-a-small-json-spec.md) (`method:render-a-style-locked-reel-shot-from-a-small-json-spec`) requires this
+- [Render a transparent ProRes master, then derive browser alpha videos](../method/render-a-transparent-prores-master-then-derive-browser-alpha-videos.md) (`method:render-a-transparent-prores-master-then-derive-browser-alpha-videos`) requires this
+- [Render agent media as immutable snapshot jobs, draft first](../method/render-agent-media-as-immutable-snapshot-jobs-draft-first.md) (`method:render-agent-media-as-immutable-snapshot-jobs-draft-first`) requires this
+- [Repaint a picture in simulated watercolour strokes](../method/repaint-a-picture-in-simulated-watercolour-strokes.md) (`method:repaint-a-picture-in-simulated-watercolour-strokes`) requires this
+- [Reverse-engineer a video per shot with evidence and stated uncertainty](../method/reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty.md) (`method:reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty`) requires this
+- [Review a code-rendered video without watching it](../method/review-a-code-rendered-video-without-watching-it.md) (`method:review-a-code-rendered-video-without-watching-it`) uses this
+- [Script product demo captures that drive the real app by labels](../method/script-product-demo-captures-that-drive-the-real-app-by-labels.md) (`method:script-product-demo-captures-that-drive-the-real-app-by-labels`) requires this
+- [Recut a vertical short with the avatar twin as camera](../method/short-twin-camera.md) (`method:short-twin-camera`) requires this
+- [Make a kinetic-typography film from a spec on a beat grid](../method/spec-driven-kinetic-type-film-on-a-beat-grid.md) (`method:spec-driven-kinetic-type-film-on-a-beat-grid`) requires this
+- [Splice generated music onto a cut grid from kick-band phase](../method/splice-generated-music-onto-a-cut-grid-from-kick-band-phase.md) (`method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase`) requires this
+- [Split a long V2V edit at seams with per-part interval clocks](../method/split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-whole.md) (`method:split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-whole`) requires this
+- [Produce a Blender story video in cost-increasing stages with verified delivery](../method/staged-blender-story-video-with-verified-delivery.md) (`method:staged-blender-story-video-with-verified-delivery`) uses this
+- [Storyboard, lint, render per shot, then gate delivery](../method/storyboard-lint-then-render-per-shot-with-gated-delivery.md) (`method:storyboard-lint-then-render-per-shot-with-gated-delivery`) requires this
+- [Make a 'how I made this' techniques short](../method/techniques-short.md) (`method:techniques-short`) requires this
+- [Translate and dub a video in subtitle, TTS and render stages](../method/translate-and-dub-a-video-in-subtitle-tts-render-stages.md) (`method:translate-and-dub-a-video-in-subtitle-tts-render-stages`) uses this
+- [Turn 360 video into a COLMAP rig and a Gaussian splat](../method/turn-360-video-into-a-colmap-rig-and-gaussian-splat.md) (`method:turn-360-video-into-a-colmap-rig-and-gaussian-splat`) requires this
+- [Turn a novel into an AI short drama through staged agent tools](../method/turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools.md) (`method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools`) requires this
+- [Rebuild an admired film's motion shots as original HTML motion scenes](../method/url-to-motion-design.md) (`method:url-to-motion-design`) requires this
+- [Turn a reference video into a builder-ready superprompt](../method/video-to-superprompt.md) (`method:video-to-superprompt`) requires this
+- [Watch a video into a checked remake recipe](../method/watch-a-video-into-a-checked-remake-recipe.md) (`method:watch-a-video-into-a-checked-remake-recipe`) requires this
+- [Assemble a weekly 2x2 project roundup video and post](../method/weekly-project-roundup.md) (`method:weekly-project-roundup`) requires this
+- [Wrap a GUI application as an agent-native CLI harness](../method/wrap-a-gui-app-as-an-agent-native-cli-harness.md) (`method:wrap-a-gui-app-as-an-agent-native-cli-harness`) uses this
+- [Write a tagged brief for a code-rendered motion video](../method/write-a-tagged-brief-for-a-code-rendered-motion-video.md) (`method:write-a-tagged-brief-for-a-code-rendered-motion-video`) requires this
+- [Write gaussian splats from SDFs in code and render them as pixel art](../method/write-gaussian-splats-from-sdfs-and-pixelate.md) (`method:write-gaussian-splats-from-sdfs-and-pixelate`) requires this
+- [video-use](../repo/browser-use--video-use.md) (`repo:browser-use/video-use`) uses this
+- [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`) uses this
+- [teardown](../repo/elvarofficial--teardown.md) (`repo:elvarofficial/teardown`) uses this
+- [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`) uses this
+- [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`) uses this
+- [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`) uses this
+- [oh-my-hermes](../repo/rlaope--oh-my-hermes.md) (`repo:rlaope/oh-my-hermes`) uses this
+- [Battle-of-Austerlitz-Film](../repo/winterarc21--battle-of-austerlitz-film.md) (`repo:winterarc21/battle-of-austerlitz-film`) uses this
+- [AutoClip](../repo/zhouxiaoka--autoclip.md) (`repo:zhouxiaoka/autoclip`) uses this
+- [Code-made film delivery gate](../verifier/code-film-delivery-gate.md) (`verifier:code-film-delivery-gate`) uses this
+- [Decoder output vs external reference oracle](../verifier/decoder-output-vs-external-reference-oracle.md) (`verifier:decoder-output-vs-external-reference-oracle`) uses this
+- [Flash and flicker review with per-source ablation renders](../verifier/flash-and-flicker-review-with-per-source-ablation-renders.md) (`verifier:flash-and-flicker-review-with-per-source-ablation-renders`) requires this
+- [Generated clip QA: A/V drift, lip sync and temporal strip](../verifier/generated-clip-qa-av-drift-lipsync-and-temporal-strip.md) (`verifier:generated-clip-qa-av-drift-lipsync-and-temporal-strip`) requires this
+- [HTML-to-video golden fixtures (PSNR and audio correlation)](../verifier/html-to-video-golden-psnr-and-audio-correlation-fixtures.md) (`verifier:html-to-video-golden-psnr-and-audio-correlation-fixtures`) requires this
+- [Loudness meter vs ffmpeg ebur128 oracle](../verifier/loudness-meter-vs-ffmpeg-ebur128-oracle.md) (`verifier:loudness-meter-vs-ffmpeg-ebur128-oracle`) uses this
+- [Motion check: change-area freeze and flash profile](../verifier/motion-check-freeze-and-flash-profile.md) (`verifier:motion-check-freeze-and-flash-profile`) uses this
+- [Video codec round-trip approval against source frames](../verifier/video-codec-round-trip-approval-against-source-frames.md) (`verifier:video-codec-round-trip-approval-against-source-frames`) requires this

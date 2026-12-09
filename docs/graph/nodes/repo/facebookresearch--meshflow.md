@@ -1,0 +1,14 @@
+# MeshFlow
+
+Source repository · `repo:facebookresearch/meshflow`
+
+Meta model generating an artist-style mesh from a mesh or point cloud in about one second, optionally guided by an image, with rough vertex count control.
+
+- Source: https://github.com/facebookresearch/meshflow
+- Pinned at: 55f56f60e1bbf98d1c1991670ac998094d5f59ae
+- Licence: unknown
+- Also called: artist mesh, remesh model
+
+## Links
+
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

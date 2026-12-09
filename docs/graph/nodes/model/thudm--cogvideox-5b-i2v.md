@@ -1,0 +1,13 @@
+# CogVideoX-5B-I2V
+
+Model · `model:thudm/cogvideox-5b-i2v`
+
+Open 5B image-to-video model from THUDM; base for many camera and control add-ons.
+
+- Source: https://huggingface.co/THUDM/CogVideoX-5b-I2V
+- Weights (GB): 11
+- Also called: cogvideox i2v
+
+## Links
+
+- part of [CogVideo](../repo/thudm--cogvideo.md) (`repo:thudm/cogvideo`)

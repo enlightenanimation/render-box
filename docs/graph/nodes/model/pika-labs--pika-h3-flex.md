@@ -1,0 +1,12 @@
+# Pika H3 Flex
+
+Model · `model:pika-labs/pika-h3-flex`
+
+Open-weight video plus synchronized stereo audio model built on MiniMax H3, sampling in 6 steps; runs in ComfyUI and Diffusers.
+
+- Source: https://huggingface.co/Pika-Labs/Pika-H3-Flex
+- Also called: H3 Flex
+
+## Links
+
+- requires [MiniMax H3](minimax-h3.md) (`model:minimax-h3`)

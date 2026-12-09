@@ -1,8 +1,15 @@
 """Build the map an agent reads first: ``index.json`` (schema ``render.index.v1``) and ``llms.txt``.
 
-    python3 docs/index/build_index.py            # rewrite both files beside this script
-    python3 docs/index/build_index.py --out DIR  # write them into DIR instead
-    python3 docs/index/build_index.py --check    # exit 1 when the committed files are stale
+    python3 docs/index/build_index.py            # rebuild the knowledge graph, then rewrite both files beside this script
+    python3 docs/index/build_index.py --out DIR  # write the two files into DIR instead (the graph is left as it is)
+    python3 docs/index/build_index.py --check    # exit 1 when the committed graph or files are stale
+
+It is the one command after any change to a doc, skill, op, tool or example: it runs ``build_graph.py`` first, since
+the index states the graph's counts (``build_graph.py`` alone still builds a private graph with ``--records``,
+``--private`` and ``--out``).
+
+It also sets the counts the guides state (the operations and skills in ``README.md``, the operations and areas in
+``docs/ml-models.md``) from the same tree, so no count is written by hand; ``--check`` fails when one is stale.
 
 Everything comes from the source tree, so the map never says more than the files do: the documents under ``docs/``,
 the skills under ``skills/`` (their front matter, the stage line each stage skill carries, and the kit commands,
@@ -20,7 +27,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+import functools
+import hashlib
 import importlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -32,12 +42,11 @@ from typing import Any
 
 SCHEMA = "render.index.v1"
 HERE = Path(__file__).resolve().parent
-#: Engine-relative folders and files the public repository keeps at its top rather than under ``render/``.
-TOP_FOLDERS = ("docs", "skills", "examples")
-TOP_FILES = ("README.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md", "LICENSE.draft.md")
 #: Folder and file names that are local leftovers, never part of the tree the index describes.
 SKIP_NAMES = ("__pycache__", ".DS_Store")
 INDEX_DIR = "docs/index"
+#: The knowledge graph ``build_graph.py`` writes: ``graph.json`` and a page per node, listed by the graph itself.
+GRAPH_DIR = "docs/graph"
 #: Words shaped like a check id (two capitals and two digits) that are not one: ``RT60`` is a reverb time.
 NOT_CHECK_IDS = frozenset({"RT60"})
 OUTPUTS = ("index.json", "llms.txt")
@@ -77,6 +86,9 @@ EXAMPLE_SUMMARIES: Mapping[str, str] = {
                           "York station at 1:09 in the morning, each wanting something before the last train goes; it shows "
                           "24 shots and three plot lines that cross, all on one train schedule, made by Render Box calls its "
                           "README lists.",
+    "cinematic-short": "A 10 s template, not yet a film: two people at a night bus shelter and two lines, planned as eight "
+                       "stages that a coordinator runs as a world group (figures, voice, faces, motion, previs, board, "
+                       "sound, mix); its plan.py checks the plan against the engine and prices it in machine time.",
     "courtyard-portal": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall "
                         "opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
     "hover-rally": "A 26 s photoreal film: two toy hovercraft race up a dune at sundown, and the old one's fan dies "
@@ -114,6 +126,28 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "Steady noise, hum and room tone."),
     ("time the mouth shapes of a drawn or 3D character", (), "render-box-speech", "CPU, amd64 only", True,
      "Rhubarb's mouth cues. No finished film uses them yet."),
+    ("animate a 3D face from a line (ARKit curves)", (), "render-studio-animation", "CPU, GPU", False,
+     "face.from_audio, NVIDIA Audio2Face-3D v3.0, hosted service only: 52 ARKit skin curves, tongue, jaw and eyes at 60 fps. The same steps "
+     "on a G4, 8 Dec 2026: a 10 s line's network in 0.19 s on the GPU and 2.4 to 4 s on CPU, its solve 1 s. Not yet run "
+     "as an operation on a live engine; no film uses it yet."),
+    ("build an open 3D person with an ARKit face", (), "render-box-speech", "CPU", False,
+     "human.build: MPFB2 and the MakeHuman CC0 assets in Blender, from a small cast file; a .blend, a GLB and its facts. "
+     "Waits for the image that carries MPFB2; not yet run."),
+    ("put mocap or a library walk on a 3D figure", (), "render-studio-animation", "CPU", False,
+     "motion.retarget: a BVH, FBX or glTF source, or motion.match's strips, onto a human.build figure in Blender, with "
+     "foot locking, jitter, drift and joint-limit cleanup each scored before and after. Not yet run on a live engine."),
+    ("walk a figure along a path from words", (), "render-studio-animation", "CPU", False,
+     "motion.match: clips from the open motion library (CC0 and CMU mocap) picked by intent and speed, joined along "
+     "the path, with how far it ends from each point. Waits for the image that carries the library; not yet run."),
+    ("capture a filmed person's body and face motion", (), "render-studio-animation", "CPU", False,
+     "video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget "
+     "and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine."),
+    ("animate a 2D cut-out puppet from curves, mocap or a voice", (), "render-studio-animation", "CPU", False,
+     "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that "
+     "swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine."),
+    ("check a rendered face moves with its line", (), "render-box-speech", "CPU", False,
+     "face.readback: MediaPipe's Face Landmarker reads the render back and reports the mouth's lag behind the sound. "
+     "Not yet run on a live engine."),
     ("make a filmed face say a new line (lip sync)", ("video.lip_sync",), "render-box-identity", "GPU", True,
      "Hosted service, 1 Dec 2026: 81 frames of 720p in 65 s; before the encode nothing outside the lower face changed, and the mouth "
      "followed the line at 0.62 (-0.03 before), one frame early, on an invented face that was lit and front on. On a dark "
@@ -124,6 +158,11 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in "
      "92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from "
      "run to run. Not listened to by a person yet."),
+    ("direct a line word by word and check it back", (), "render-studio-voice", "CPU, GPU", False,
+     "audio.direct speaks each phrase, then stretches, shifts and lifts each word to its direction; only pauses, pace and "
+     "the spoken direction are real controls, and pitch, energy and stress are applied afterwards. audio.line_check, "
+     "audio.dialogue_time, audio.voice_consistency and audio.adr read the result back (word error rate, word timing, "
+     "turn gaps, same voice, a replaced line's fit). Waits for the image that carries them; not yet run."),
     ("relight filmed footage", ("video.relight",), "render-studio-lighting", "CPU", True,
      "Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast "
      "shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own "
@@ -223,11 +262,18 @@ class Tree:
         self.engine = base if source else base / "render"
         self.tracked = tracked
 
+    @functools.cached_property
+    def top(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """The folders and files the public repository keeps at its top (``guides.TOP_FOLDERS``, ``TOP_FILES``)."""
+        guides = load_engine_module(self, "guides")
+        return guides.TOP_FOLDERS, guides.TOP_FILES
+
     def file(self, rel: str) -> Path:
         """The file at engine-relative ``rel``."""
-        if self.source or rel.split("/", 1)[0] in TOP_FOLDERS or rel in TOP_FILES:
+        if self.source:
             return self.base / rel
-        return self.engine / rel
+        folders, files = self.top
+        return self.base / rel if rel.split("/", 1)[0] in folders or rel in files else self.engine / rel
 
     def read(self, rel: str) -> str:
         """The text at ``rel``, or an empty string for a file that is not UTF-8 text."""
@@ -368,7 +414,7 @@ def public_ops(tree: Tree) -> list[dict[str, Any]]:
         spec = ops.OPS[name]
         if not spec.offered or spec.compute != "cpu":
             continue
-        rows.append({"name": name, "version": spec.version, "family": spec.family,
+        rows.append({"name": name, "version": spec.version, "family": spec.family, "state": spec.state,
                      "summary": first_sentence(spec.guidance), "params": sorted(spec.params)})
     return rows
 
@@ -491,7 +537,7 @@ def docs_section(tree: Tree) -> list[dict[str, Any]]:
     """Every document under ``docs/`` except this index's own folder."""
     rows = []
     for rel in tree.walk("docs"):
-        if rel.startswith(INDEX_DIR + "/") or not rel.endswith(".md"):
+        if rel.startswith((INDEX_DIR + "/", GRAPH_DIR + "/")) or not rel.endswith(".md"):
             continue
         text = tree.read(rel)
         rows.append({"path": rel, "title": title_of(text), "summary": first_sentence(lead_paragraph(text)),
@@ -579,6 +625,17 @@ def ml_section(ops: Sequence[Mapping[str, Any]], skills: Sequence[str]) -> list[
     return rows
 
 
+def graph_section(tree: Tree) -> dict[str, Any] | None:
+    """Where the knowledge graph is, which version, and how many nodes and edges of each type; None without one."""
+    path = tree.file(GRAPH_DIR + "/graph.json")
+    if not path.is_file():
+        return None
+    data = path.read_bytes()
+    graph = json.loads(data)
+    return {"path": GRAPH_DIR + "/graph.json", "pages": GRAPH_DIR + "/nodes/", "sha256": hashlib.sha256(data).hexdigest(),
+            "version": graph["version"], "generator": graph["generator"], "counts": graph["counts"]}
+
+
 def build_index(tree: Tree) -> dict[str, Any]:
     """The whole index, from the tree alone."""
     ops = public_ops(tree)
@@ -611,7 +668,7 @@ def build_index(tree: Tree) -> dict[str, Any]:
         "ml": ml_section(ops, [s["name"] for s in skills]),
         "docs": docs_section(tree), "stages": stages, "routes": routes, "skills": skills,
         "kit": {"guide": "docs/agents.md", "commands": commands, "checks": checks},
-        "ops": ops, "tools": tools, "examples": examples,
+        "ops": ops, "tools": tools, "examples": examples, "graph": graph_section(tree),
     }
 
 
@@ -688,6 +745,15 @@ def render_llms(index: Mapping[str, Any]) -> str:
     out += ["", "## Other documents", ""]
     listed = {row["path"] for row in index["start_here"]}
     out += [f"- `{d['path']}`, {d['title']}: {d['summary']}" for d in index["docs"] if d["path"] not in listed]
+    if index.get("graph"):
+        graph = index["graph"]
+        kinds = ", ".join(f"{n} {t}" for t, n in graph["counts"]["by_type"].items())
+        out += ["", "## Knowledge graph", "",
+                f"`{graph['path']}` (version {graph['version']}): {graph['counts']['nodes']} nodes ({kinds}) and "
+                f"{graph['counts']['edges']} typed edges, one page per node under `{graph['pages']}`. Find a method, "
+                "tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own "
+                "words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it "
+                "uses, requires, implements or verifies, its alternatives and anything better, with the evidence."]
     out += ["", "## Gaps", "", "Tools in the open image that no skill teaches yet:", ""]
     out += [f"- {t['name']} {t['version']} ({t['licence']})" for t in index["tools"] if t["status"] == "no skill yet"]
     out += ["", "Operations no skill names yet:", ""]
@@ -696,13 +762,110 @@ def render_llms(index: Mapping[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- the counts the guides state ---------------------------------------------------------------------------------------
+
+#: Numbers as the guides write them in words.
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+                "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+                "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven",
+                "twenty-eight", "twenty-nine", "thirty")
+#: The table of every operation by area in ``docs/ml-models.md``: the section it sits in, and its width.
+AREA_SECTION, AREA_COLUMNS = "## Operations by area", 4
+
+
+def area_rows(text: str) -> list[list[str]]:
+    """The rows of the operations-by-area table: the first table after its heading, without the header row."""
+    if AREA_SECTION not in text:
+        raise SystemExit(f"build_index: docs/ml-models.md has no {AREA_SECTION!r} section")
+    section = text.split(AREA_SECTION, 1)[1].split("\n## ", 1)[0]
+    return table_rows(section, AREA_COLUMNS)[1:]
+
+
+def set_count(rel: str, text: str, pattern: str, values: Sequence[str]) -> str:
+    """``text`` with each group of the one match of ``pattern`` replaced by ``values``, in order. A sentence that
+    is gone or said twice stops the build, so a reworded guide cannot drop its count silently."""
+    found = list(re.finditer(pattern, text))
+    if len(found) != 1:
+        raise SystemExit(f"build_index: {rel} states {pattern!r} {len(found)} times, not once")
+    match, out, at = found[0], [], 0
+    for group, value in enumerate(values, 1):
+        out += [text[at:match.start(group)], value]
+        at = match.end(group)
+    return "".join(out) + text[at:]
+
+
+#: The page of every tool's state (linked from the worlds skill), which ``state_page`` writes whole.
+STATE_PAGE = "docs/tool-state.md"
+STATE_HEAD = """# What each tool does to state
+
+Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are
+derived from it, only read it, or are plain files. `GET /render/ops` lists an op's class as `state`, `verb_list` a
+verb's. Keep an op's outputs in a world by its class: `world_source` as source paths (typed in `world.types.json` when
+they merge by unit), `world_derived` under `derived/`, rebuilt after its source changes, `reads` reports beside the
+version they read, and `files` as assets taken whole. A merge then acts by path: it merges source, rebuilds derived
+paths and never blends an asset. `docs/index/build_index.py` writes this page from the rows; edit the rows, never it.
+
+"""
+
+
+def state_page(tree: Tree, index: Mapping[str, Any]) -> str:
+    """The worlds skill's state page, written from the rows: every operation by its state class (``ops.STATES``, as
+    the index lists them) and every verb by what it does to state (``verbs.STATES``, from ``VERBS.json``), each class
+    with the meaning its own module gives it. One place says a tool's state; this page only shows it."""
+    ops = load_engine_module(tree, "ops")
+    verb_states = load_engine_module(tree, "verbs")
+    verbs_doc = json.loads(tree.read("VERBS.json"))
+    lines = ["| State | What it means | Tools |", "| --- | --- | --- |"]
+    for state in ops.STATES:
+        names = [f"`{op['name']}`" for op in index["ops"] if op["state"] == state]
+        lines.append(f"| `{state}` (op) | {ops.STATE_NOTES[state].split('. ', 1)[1].strip()} | {', '.join(names)} |")
+    for state in verb_states.STATES:
+        names = [f"`{row['name']}`" for row in verbs_doc["verbs"] if row["state"] == state]
+        lines.append(f"| `{state}` (verb) | {verb_states.STATE_NOTES[state]} | {', '.join(names)} |")
+    return STATE_HEAD + "\n".join(lines) + "\n"
+
+
+def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
+    """README.md and docs/ml-models.md with every count they state taken from the index: the operations an agent can
+    call and the skills it can read. The ml-models table must name every operation, so its row count is the number
+    of areas; an operation it leaves out stops the build."""
+    ops, skills = len(index["ops"]), len(index["skills"])
+    readme = set_count("README.md", tree.read("README.md"),
+                       r"Render Box gives an AI agent (\d+) operations and (\d+) skills", (str(ops), str(skills)))
+    models = tree.read("docs/ml-models.md")
+    rows = area_rows(models)
+    missing = [op["name"] for op in index["ops"] if not any(named(row[1], f"`{op['name']}`") for row in rows)]
+    if missing:
+        raise SystemExit(f"build_index: the operations-by-area table in docs/ml-models.md leaves out {missing}")
+    if len(rows) >= len(NUMBER_WORDS):
+        raise SystemExit(f"build_index: {len(rows)} areas is more than NUMBER_WORDS spells")
+    models = set_count("docs/ml-models.md", models, r"(\d+) operations in ([a-z-]+) areas",
+                       (str(ops), NUMBER_WORDS[len(rows)]))
+    return {"README.md": readme, "docs/ml-models.md": models, STATE_PAGE: state_page(tree, index)}
+
+
 # -- writing ----------------------------------------------------------------------------------------------------------
 
 def render_files(tree: Tree) -> dict[str, str]:
     """Both outputs as text, keyed by file name."""
+    return render_all(tree)[0]
+
+
+def render_all(tree: Tree) -> tuple[dict[str, str], dict[str, str]]:
+    """Both outputs as text, keyed by file name, and the guides whose counts the index sets, keyed by their
+    engine-relative path."""
     index = build_index(tree)
-    return {"index.json": json.dumps(index, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
-            "llms.txt": render_llms(index)}
+    return ({"index.json": json.dumps(index, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+             "llms.txt": render_llms(index)}, counted_guides(tree, index))
+
+
+def load_build_graph() -> types.ModuleType:
+    """``build_graph.py`` beside this script, as a module (it loads this one the same way)."""
+    spec = importlib.util.spec_from_file_location("build_graph", HERE / "build_graph.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("build_graph", module)
+    spec.loader.exec_module(module)
+    return module
 
 
 def main(argv: Sequence[str]) -> int:
@@ -712,21 +875,29 @@ def main(argv: Sequence[str]) -> int:
     ap.add_argument("--check", action="store_true", help="compare with the files in --out instead of writing")
     args = ap.parse_args(argv)
     base, source = find_base(HERE)
+    graph_stale = False
+    if args.out.resolve() == HERE:  # the committed tree: the graph first, since the index reads its counts
+        graph_stale = load_build_graph().main(["--check"] if args.check else []) != 0
     writes_bytecode = sys.dont_write_bytecode
     sys.dont_write_bytecode = True  # importing ops and the kit must leave no __pycache__ in the engine tree
+    tree = Tree(base, source, tracked_files(base))
     try:
-        files = render_files(Tree(base, source, tracked_files(base)))
+        files, guides = render_all(tree)
     finally:
         sys.dont_write_bytecode = writes_bytecode
     if args.check:
         stale = [n for n, text in files.items()
                  if not (args.out / n).is_file() or (args.out / n).read_text(encoding="utf-8") != text]
+        stale += [rel for rel, text in guides.items() if tree.read(rel) != text]
         for name in stale:
             print(f"build_index: {name} is stale; run build_index.py", file=sys.stderr)
-        return 1 if stale else 0
+        return 1 if stale or graph_stale else 0
     args.out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         (args.out / name).write_text(text, encoding="utf-8", newline="\n")
+    for rel, text in guides.items():  # the counts are set in the guides themselves, wherever --out points
+        if tree.read(rel) != text:
+            tree.file(rel).write_text(text, encoding="utf-8", newline="\n")
     return 0
 
 

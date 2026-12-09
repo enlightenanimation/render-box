@@ -1,0 +1,46 @@
+# Produce a Blender story video in cost-increasing stages with verified delivery
+
+Method · `method:staged-blender-story-video-with-verified-delivery`
+
+Lock style and storyboard as JSON, build scenes in Blender Python, render frames under a resumable supervisor, validate every frame, encode and edit, and finish only with a delivery report binding probe results and SHA-256.
+
+- Also called: blender story video, delivery report, resumable render supervisor
+
+## When to use
+
+Turning a one-line idea or reference into a finished 3D short with long renders.
+
+## Decide
+
+State lives in files, not chat; a screenshot or a vision judge alone never proves a scene; render-complete is not delivery-complete.
+
+## Inputs
+
+Idea or references, mode (autonomous, co-create, reference rebuild), delivery spec (default 9:16 2160x3840 30 fps H.265 Rec.709).
+
+## Method
+
+1. Brief and style lock. 2. Storyboard JSON. 3. Reference images. 4. Blender build and camera with checkpoints. 5. Supervised frame render with atomic commits. 6. Full decode check of frames. 7. Encode shots and final with colour conversion. 8. Edit. 9. Probe and hash into a delivery report.
+
+## Expected artifact
+
+final.mp4 plus delivery-report.json.
+
+## Check
+
+Delivery report matches storyboard spec and the file hash.
+
+## Failure clue
+
+Resumed render overwrites frames: supervisor allowed a second instance.
+
+## Provenance
+
+yoruuuchan/create-blender-story-video skills/create-blender-story-video/SKILL.md
+
+## Links
+
+- part of [create-blender-story-video](../repo/yoruuuchan--create-blender-story-video.md) (`repo:yoruuuchan/create-blender-story-video`)
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`)
+- uses [blender](../tool/blender.md) (`tool:blender`)
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`)

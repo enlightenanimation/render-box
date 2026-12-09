@@ -1,0 +1,11 @@
+# marimo
+
+Tool or engine · `tool:marimo`
+
+Reactive Python notebook stored as a plain .py file, runnable as an app or in WebAssembly.
+
+- Also called: marimo notebook
+
+## Linked from
+
+- [Write marimo notebooks as reactive Python files](../method/write-marimo-notebooks-as-reactive-python-files.md) (`method:write-marimo-notebooks-as-reactive-python-files`) requires this

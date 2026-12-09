@@ -28,6 +28,11 @@ against `render/blender_files.json` and puts it in its film's `world/`).
 and a night porter in an invented New York station, with 24 shots and three plot lines that cross. It has no driver
 and no second version yet; its README lists the Render Box calls that made it.
 
+[A Cinematic Short, as a Swarm](cinematic-short/README.md) is a template rather than a film: 10 s, two characters,
+two lines, and a plan of eight stages for a coordinator to run as a world group. The stages are figures, directed
+voice, faces, motion, lit previs, board and animatic, sound, and mix. `plan.py` checks the plan against the engine
+and prices it in machine time. The motion and mix stages wait for their ops.
+
 No example needs media from a release: each `build.py` fetches the files its world pins, by address, and refuses
 any bytes other than the pinned ones.
 

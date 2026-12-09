@@ -1,0 +1,16 @@
+# ComfyUI-ReCaVSR
+
+Source repository · `repo:pedromarinhodev/comfyui-recavsr`
+
+ComfyUI nodes for ReCaVSR 4x video upscaling with streaming output and flat memory.
+
+- Source: https://github.com/pedromarinhodev/comfyui-recavsr
+- Pinned at: 831769467c89b35ee47926189ac8189be63883d1
+- Licence: GPL-3.0
+- Also called: ReCaVSR ComfyUI
+
+## Links
+
+- requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`)
+- requires [ReCaVSR](../model/recavsr.md) (`model:recavsr`)
+- uses [ComfyUI](../tool/comfyui.md) (`tool:comfyui`)

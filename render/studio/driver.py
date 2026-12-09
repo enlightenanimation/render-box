@@ -5,8 +5,10 @@ A graph (``studio.graph.v1``) lists stages, each with the stages it needs, its i
 a gate. ``plan`` says why each stage must run; a stage absent from the plan is reused. ``run`` runs every planned
 stage whose needs have passed, at most ``max_parallel`` at once, through two callbacks the orchestrator supplies:
 
-- ``run_stage(spec, ctx) -> {outputs, receipts}`` does the stage's work (``ctx`` carries the key, the attempt and
-  the fix notes);
+- ``run_stage(spec, ctx) -> {outputs, receipts, verdict, remaining_defects?}`` does the stage's work (``ctx``
+  carries the key, the attempt, the fix notes and the targets) and says what it made of it: ``done``, ``partial``
+  (it lists the defects left, and a passing gate then waits for a person), or ``needs_input``, ``refused`` or
+  ``failed``, which escalate without a gate;
 - ``run_gate(spec, record) -> {evidence, receipts, numbers, votes, verdict, fix, report_bytes, human?,
   voter_models?}`` judges one stage record: numbers first (``report_bytes`` are the bytes of ``numbers.report``,
   which the driver re-reads and re-derives), then the reduced votes.
@@ -18,20 +20,30 @@ key changes and everything below it reruns. The bounced graph is kept at ``pipel
 a row, a fix that points nowhere upstream, a gate waiting for a person's approval, or an error raised while a stage
 runs escalate that branch and stop it. Once that person approves, the next ``run`` judges the waiting record again
 without redoing it.
+
+Every stage names ``gate.targets``, its targets file, which must exist before the first attempt and is keyed as an
+input (see ``records``). A passing check that covered too little of its subject escalates.
+
+No repeat: each gate round's history row keeps the digest of its fix's CHANGE line, its cause, its criterion and the
+vote score. A fix proposing a change already tried escalates at once; the same criterion failing again, or a vote
+score that gained less than ``LOOP_RULES['min_gain']`` on the round before, bounces at once instead of spending the
+retries left. Either way ``pipeline/diagnosis/<stage>.md`` records why. A ``crash`` fix counts apart.
 """
 from __future__ import annotations
 
 import copy
 import json
 import re
+import statistics
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from typing import Any
 
 from .canon import Problem, problem, sha256_bytes
-from .records import (Keyring, encode_for_world, gate_passes, human_approval_missing, make_gate_record,
-                      make_stage_record, record_digest, report_problems, sign, stage_key, validate_gate, verify)
+from .records import (STAGE_VERDICTS, Keyring, encode_for_world, gate_passes, human_approval_missing, low_coverage,
+                      make_gate_record, make_stage_record, record_digest, report_problems, sign, stage_key,
+                      validate_gate, verify)
 from .store import Conflict, LostRace, Store
 
 GRAPH_SCHEMA = "studio.graph.v1"
@@ -41,6 +53,8 @@ GATE_KINDS = ("checks", "vote", "lock")
 REASONS = ("new", "key_changed", "upstream_changed", "gate_missing", "gate_failed", "gate_unsigned", "forced")
 _STAGE_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 _WRITE_TRIES = 3
+#: The loop's no-repeat limits: a fail whose vote score gained less than this on the round before stops retrying.
+LOOP_RULES: dict[str, Any] = {"min_gain": 0.5}
 
 RunStage = Callable[[Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]]
 RunGate = Callable[[Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]]
@@ -77,6 +91,16 @@ def gate_path(stage: str) -> str:
     return f"pipeline/gates/{stage}.json"
 
 
+def diagnosis_path(stage: str) -> str:
+    """Where the driver writes why it stopped retrying a stage."""
+    return f"pipeline/diagnosis/{stage}.md"
+
+
+def _input_paths(spec: Mapping[str, Any]) -> list[str]:
+    """The paths a stage's key reads as inputs: its own, then its targets file."""
+    return [*spec.get("inputs", []), spec["gate"]["targets"]]
+
+
 # -- the graph -------------------------------------------------------------------------------------------------------
 
 def _stage_problems(spec: Any, where: str) -> list[Problem]:
@@ -96,6 +120,9 @@ def _stage_problems(spec: Any, where: str) -> list[Problem]:
     gate = spec.get("gate")
     if not isinstance(gate, Mapping) or gate.get("kind") not in GATE_KINDS:
         found.append(problem("gate", f"gate.kind is one of {GATE_KINDS}", f"{where}.gate"))
+    elif not isinstance(gate.get("targets"), str) or not gate["targets"] or _leaves_store(gate["targets"]):
+        found.append(problem("targets", "gate.targets is the relative path of the stage's targets file",
+                             f"{where}.gate.targets"))
     retries = spec.get("retries", 0)
     if not isinstance(retries, int) or isinstance(retries, bool) or retries < 0:
         found.append(problem("stage", "retries is a whole number", f"{where}.retries"))
@@ -215,7 +242,7 @@ def _upstream(spec: Mapping[str, Any], store: Store) -> dict[str, str] | None:
 
 def _key_now(spec: Mapping[str, Any], store: Store, code: Mapping[str, str], upstream: Mapping[str, str]) -> str:
     """The stage's key from what the store holds now."""
-    return stage_key(spec["id"], _refs(store, spec.get("inputs", []), {}), spec.get("params", {}),
+    return stage_key(spec["id"], _refs(store, _input_paths(spec), {}), spec.get("params", {}),
                      _refs(store, spec.get("code", []), code), upstream)
 
 
@@ -297,33 +324,38 @@ class _Outcome:
     votes: Any = None
 
 
-def _numbers_fault(gate: Mapping[str, Any], result: Mapping[str, Any], record: Mapping[str, Any]) -> str | None:
-    """Why the gate's numbers cannot be trusted, or None: the driver re-reads the report from the bytes the gate's
-    own receipts made, checks it measured this record's outputs, and re-derives its failed blockers rather than
-    taking the agent's word for them."""
+def _numbers_fault(gate: Mapping[str, Any], result: Mapping[str, Any], record: Mapping[str, Any],
+                   targets: Any) -> tuple[str | None, dict[str, Any] | None]:
+    """Why the gate's numbers cannot be trusted (None when they can) and the report: the driver re-reads the report
+    from the bytes the gate's own receipts made, checks it measured this record's outputs against the frozen
+    targets, and re-derives its failed blockers rather than taking the agent's word for them."""
     data = result.get("report_bytes")
     if not isinstance(data, bytes) or sha256_bytes(data) != gate["numbers"]["report"]["sha256"]:
-        return "the report bytes are not numbers.report"
+        return "the report bytes are not numbers.report", None
     try:
         report = json.loads(data)
     except ValueError:
-        return "numbers.report is not JSON"
-    problems = report_problems(gate, report, record)
-    return "; ".join(p["message"] for p in problems) if problems else None
+        return "numbers.report is not JSON", None
+    problems = report_problems(gate, report, record, targets)
+    return ("; ".join(p["message"] for p in problems) if problems else None), report
 
 
 def _judged_gate(spec: Mapping[str, Any], record: Mapping[str, Any], result: Mapping[str, Any], round: int,
-                 history: Sequence[Mapping[str, Any]]) -> tuple[dict[str, Any], str]:
+                 history: Sequence[Mapping[str, Any]], targets: Any) -> tuple[dict[str, Any], str]:
     """The unsigned gate record for one round and why it did not pass (empty when it did). The verdict is the gate's
-    own, except that numbers the driver cannot confirm, or a failed blocker, make it a fail."""
-    human = {**dict(result.get("human") or {}), "required": True} if spec["gate"].get("human") else None
+    own, except that numbers the driver cannot confirm, or a failed blocker, make it a fail; a pass on a partial
+    stage or on a check that covered too little escalates."""
+    partial = record.get("verdict") == "partial"
+    human = ({**dict(result.get("human") or {}), "required": True} if spec["gate"].get("human") or partial
+             else None)
     gate = make_gate_record(spec["id"], approves=record_digest(record), round=round,
                             evidence=result.get("evidence") or [], receipts=result.get("receipts") or [],
                             numbers=result["numbers"], votes=result.get("votes"), verdict=result["verdict"],
                             fix=result.get("fix"), human=human, history=history,
                             voter_models=result.get("voter_models") or [])
     shape = [p for p in validate_gate({**gate, "verdict": "fail"}) if p["code"] != "human_approval"]
-    fault = "; ".join(p["message"] for p in shape) if shape else _numbers_fault(gate, result, record)
+    fault, report = ("; ".join(p["message"] for p in shape), None) if shape else _numbers_fault(gate, result, record,
+                                                                                             targets)
     if fault:
         gate["verdict"] = "fail"
         return gate, f"numbers_rejected: {fault}"
@@ -331,14 +363,76 @@ def _judged_gate(spec: Mapping[str, Any], record: Mapping[str, Any], result: Map
         gate["verdict"] = "fail"
     if gate["verdict"] != "pass":
         return gate, str(gate["verdict"])
+    thin = low_coverage(report or {})
+    if thin:
+        gate["verdict"] = "escalate"
+        return gate, f"low_coverage: {', '.join(thin)}"
     if human_approval_missing(gate):
         gate["verdict"] = "escalate"  # it waits for a person's yes, which only the orchestrator records
+        if partial:
+            return gate, f"partial: {'; '.join(record.get('remaining_defects') or [])}"
         return gate, "human_approval_missing"
     late = validate_gate(gate)
     if late:
         gate["verdict"] = "fail"
         return gate, "gate_rejected: " + "; ".join(p["message"] for p in late)
     return gate, ""
+
+
+def change_digest(note: str) -> str:
+    """The digest of a fix note's CHANGE line (the whole note when it has none), case and spacing ignored: two
+    notes proposing the same change give the same digest whatever their WHERE and PROBLEM lines say."""
+    lines = [line for line in note.splitlines() if line.strip().upper().startswith("CHANGE:")]
+    text = lines[0].split(":", 1)[1] if lines else note
+    return sha256_bytes(" ".join(text.lower().split()).encode())
+
+
+def _vote_score(gate: Mapping[str, Any]) -> float | None:
+    """The median of every cited per-criterion score in the gate's reduced vote, or None without one."""
+    reduced = ((gate.get("votes") or {}).get("reduced") or {}) if isinstance(gate.get("votes"), Mapping) else {}
+    found = [m for by_cand in (reduced.get("per_criterion") or {}).values() if isinstance(by_cand, Mapping)
+             for by_voter in by_cand.values() if isinstance(by_voter, Mapping)
+             for m in by_voter.values() if isinstance(m, (int, float)) and not isinstance(m, bool)]
+    return float(statistics.median(found)) if found else None
+
+
+def history_row(gate: Mapping[str, Any]) -> dict[str, Any]:
+    """A gate round as its stage's history keeps it: round, verdict, what it approved and its vote score, and for a
+    failed round with a fix the digest of its change, its cause and its criterion."""
+    row = {"round": gate.get("round"), "verdict": gate.get("verdict"), "approves": gate.get("approves"),
+           "score": _vote_score(gate)}
+    fix = gate.get("fix")
+    if gate.get("verdict") != "pass" and isinstance(fix, Mapping) and isinstance(fix.get("note"), str):
+        row.update(change_sha256=change_digest(fix["note"]), cause=fix.get("cause"), criterion=fix.get("criterion"))
+    return row
+
+
+def stalled(row: Mapping[str, Any], earlier: Sequence[Mapping[str, Any]]) -> str | None:
+    """Why this failed round must stop retrying, or None: ``repeated_change`` (its fix proposes a change already
+    tried), ``same_criterion`` (its criterion failed before) or ``no_gain`` (its vote score gained less than
+    ``LOOP_RULES['min_gain']`` on the last scored round). Crash repairs neither count nor are counted."""
+    if "change_sha256" not in row or row.get("cause") == "crash":
+        return None
+    counted = [h for h in earlier if h.get("change_sha256") and h.get("cause") != "crash"]
+    if any(h["change_sha256"] == row["change_sha256"] for h in counted):
+        return "repeated_change"
+    if row.get("criterion") and any(h.get("criterion") == row["criterion"] for h in counted):
+        return "same_criterion"
+    scored = [h for h in earlier if isinstance(h.get("score"), (int, float))]
+    if scored and row.get("score") is not None and row["score"] - scored[-1]["score"] < LOOP_RULES["min_gain"]:
+        return "no_gain"
+    return None
+
+
+def diagnosis(stage: str, reason: str, rows: Sequence[Mapping[str, Any]]) -> str:
+    """The markdown the driver writes to ``pipeline/diagnosis/<stage>.md`` when it stops retrying a stage."""
+    lines = [f"# Diagnosis: {stage}", "", f"Stopped retrying: {reason}.", "",
+             "| round | verdict | cause | criterion | score | change |", "|---|---|---|---|---|---|"]
+    for h in rows:
+        change = str(h.get("change_sha256") or "")[:12]
+        lines.append(f"| {h.get('round')} | {h.get('verdict')} | {h.get('cause') or ''} | "
+                     f"{h.get('criterion') or ''} | {'' if h.get('score') is None else h['score']} | {change} |")
+    return "\n".join(lines) + "\n"
 
 
 def _no_majority(gate: Mapping[str, Any]) -> bool:
@@ -370,16 +464,21 @@ class _StageRun:
         """Run the stage's work once and make its record."""
         spec, store = self.spec, self.store
         upstream = _upstream(spec, store) or {}
-        inputs = _refs(store, spec.get("inputs", []), {})
+        inputs = _refs(store, _input_paths(spec), {})
+        targets = inputs[-1]
         code = _refs(store, spec.get("code", []), self.code)
         params = spec.get("params", {})
         ctx = {"stage": spec["id"], "key": stage_key(spec["id"], inputs, params, code, upstream),
                "attempt": attempt, "params": params, "inputs": inputs, "code": code, "upstream": upstream,
-               "fix_notes": list(params.get("fix_notes", [])), "retry_note": retry_note}
+               "targets": targets, "fix_notes": list(params.get("fix_notes", [])), "retry_note": retry_note}
         done = self.run_stage(spec, ctx)
+        verdict = done.get("verdict")
+        if verdict not in STAGE_VERDICTS:
+            raise ValueError(f"run_stage returned verdict {verdict!r}, not one of {STAGE_VERDICTS}")
         return make_stage_record(spec["id"], inputs=inputs, params=params, code=code, upstream=upstream,
                                  outputs=done.get("outputs") or [], receipts=done.get("receipts") or [],
-                                 attempt=attempt)
+                                 targets=targets, verdict=verdict,
+                                 remaining_defects=done.get("remaining_defects") or [], attempt=attempt)
 
     def _waiting(self, previous: Mapping[str, Any] | None) -> dict[str, Any] | None:
         """The stored record when its signed gate escalated it under the current key (it waits on a person, who saw
@@ -409,8 +508,7 @@ class _StageRun:
         previous = _read_json(store, gate_path(sid))
         history = list(previous.get("history") or []) if previous else []
         if previous:
-            history.append({"round": previous.get("round"), "verdict": previous.get("verdict"),
-                            "approves": previous.get("approves")})
+            history.append(history_row(previous))
         record = self._waiting(previous)
         attempt, streak, note = (record or {}).get("attempt", 0), 0, None
         while True:
@@ -420,14 +518,24 @@ class _StageRun:
                 except MissingInput as missing:
                     return _Outcome(sid, "escalate", self.ran, reason=f"input_missing: {missing}")
                 self.ran += 1
-            gate, why = _judged_gate(self.spec, record, self.run_gate(self.spec, record), len(history) + 1, history)
+                if record["verdict"] not in ("done", "partial"):  # the stage itself says there is nothing to judge
+                    try:
+                        _write(store, {stage_path(sid): encode_for_world(record)}, base)
+                    except Conflict as conflict:
+                        return _Outcome(sid, "escalate", self.ran, reason=f"conflict: {', '.join(conflict.paths)}")
+                    defects = "; ".join(record["remaining_defects"])
+                    return _Outcome(sid, "escalate", self.ran, reason=f"stage_{record['verdict']}: {defects}")
+            targets = _read_json(store, record["targets"]["path"])
+            gate, why = _judged_gate(self.spec, record, self.run_gate(self.spec, record), len(history) + 1, history,
+                                     targets)
             gate = sign(gate, self.keyring)
             try:
                 base = _write(store, {stage_path(sid): encode_for_world(record),
                                       gate_path(sid): encode_for_world(gate)}, base)
             except Conflict as conflict:
                 return _Outcome(sid, "escalate", self.ran, reason=f"conflict: {', '.join(conflict.paths)}")
-            history.append({"round": gate["round"], "verdict": gate["verdict"], "approves": gate["approves"]})
+            row = history_row(gate)
+            earlier, history = history, [*history, row]
             if not why:
                 return _Outcome(sid, "passed", self.ran)
             if gate["verdict"] == "escalate":
@@ -438,6 +546,17 @@ class _StageRun:
             if streak == 1:
                 continue  # an undecided vote asks the voters again on the same record
             fix = gate.get("fix") or {}
+            stop = stalled(row, earlier)
+            if stop:
+                try:
+                    base = _write(store, {diagnosis_path(sid): diagnosis(sid, f"{stop} after {why}", history).encode()},
+                                  base)
+                except Conflict as conflict:
+                    return _Outcome(sid, "escalate", self.ran, reason=f"conflict: {', '.join(conflict.paths)}")
+                if stop == "repeated_change" or not fix.get("earliest_stage"):
+                    return _Outcome(sid, "escalate", self.ran, reason=f"{stop}: {why}", votes=gate.get("votes"))
+                return _Outcome(sid, "bounce", self.ran, target=fix["earliest_stage"],
+                                note=str(fix.get("note") or why), votes=gate.get("votes"))
             if attempt < self.retries:
                 attempt, note, record = attempt + 1, fix.get("note") or why, None
                 continue

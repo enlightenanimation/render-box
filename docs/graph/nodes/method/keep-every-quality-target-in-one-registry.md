@@ -1,0 +1,44 @@
+# Keep every quality target in one registry
+
+Method · `method:keep-every-quality-target-in-one-registry`
+
+One registry file owns every metric target, gate and exception; measuring tools only print rows; new metrics start as report-only and become release gates once met; exceptions must cite a dated finding.
+
+- Source: https://github.com/n1m21n/infinite
+- Also called: metric gate, quality registry, scoreboard
+
+## When to use
+
+A project accumulates audits, probes and benchmarks with thresholds scattered across tools.
+
+## Decide
+
+Targets live only in the registry; a tool threshold is a pointer, not the gate.
+
+## Inputs
+
+Measurement producers, a registry table.
+
+## Method
+
+Have each tool emit uniform rows (id, subject, value); ingest into a results file; compare with registry targets; promote metrics from report to release once met so they stay met; allow exceptions only with a finding id; regenerate the scoreboard, never hand-edit it.
+
+## Expected artifact
+
+Registry, generated results and scoreboard.
+
+## Check
+
+A metric missing a registry row or an exception without a finding fails the gate.
+
+## Failure clue
+
+Thresholds edited inside tools; hand-edited scoreboard; exceptions without reasons.
+
+## Provenance
+
+n1m21n/infinite .claude/skills/quality-system/SKILL.md
+
+## Links
+
+- part of [Infinite](../repo/n1m21n--infinite.md) (`repo:n1m21n/infinite`)

@@ -9,7 +9,7 @@ description: Draw the studio film's boards - three 1K thumbnails per shot from t
 
 A board is the one frame of a shot that proves the shot can be told in picture: the right size, angle and lens,
 the right character in the right state, in the right place, with the beat readable with the sound off and no words.
-Read `render-studio-frames-are-film` first; every board is a film frame and passes the not-slide check.
+Read `render-studio-frames-are-film` first; every board is a film frame and passes the not-slide check. Once previs exists, `board.from_previs` pastes its frames into a panel sheet (the panel ids are the typed merge's keys), checks coverage, screen direction and eyelines across panels, and writes the animatic on `studio.timeline.v1` for `world_perf_check`.
 
 ## Inputs
 

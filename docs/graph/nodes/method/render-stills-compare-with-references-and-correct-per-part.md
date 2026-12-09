@@ -1,0 +1,46 @@
+# Render stills, compare with references and correct per part
+
+Method · `method:render-stills-compare-with-references-and-correct-per-part`
+
+Build a model as separately named parts in a script, render stills from the reference views, compare and fix the differing parts before animating.
+
+- Status: proposed
+- Also called: blueprint skill, reference match loop, render compare correct loop
+
+## When to use
+
+An agent builds 3D geometry from a sketch, plan or reference photos.
+
+## Decide
+
+Correct individual named parts against reference views instead of regenerating the whole scene.
+
+## Inputs
+
+Sketch, plan or reference images with approximate view directions.
+
+## Method
+
+Write a Blender script with one object per part; render stills from matching cameras; compare with references; list differing parts; edit those parts; repeat; then animate assembly.
+
+## Expected artifact
+
+Per-part scene file plus matched comparison stills.
+
+## Check
+
+Side-by-side or overlay of renders and references per view shows parts in matching place and proportion.
+
+## Failure clue
+
+Fixes keep moving other parts: parts are not independent objects.
+
+## Provenance
+
+github.com/Nyxera0x/blueprint; post:2128413940720042228
+
+## Links
+
+- implements [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`)
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`)
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`)

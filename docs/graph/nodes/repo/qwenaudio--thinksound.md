@@ -1,0 +1,15 @@
+# ThinkSound
+
+Source repository · `repo:qwenaudio/thinksound`
+
+Video-to-audio model using chain-of-thought prompts for accurate sound.
+
+- Source: https://github.com/qwenaudio/thinksound
+- Pinned at: 4e2cfd57efaaf40c90460d8111b6a3c1e7dfb2f0
+- Licence: unknown
+- Also called: video to audio
+
+## Links
+
+- alternative to [MMAudio](hkchengrex--mmaudio.md) (`repo:hkchengrex/mmaudio`): successor with reasoning prompts
+- requires [unknown](../licence/unknown.md) (`licence:unknown`)

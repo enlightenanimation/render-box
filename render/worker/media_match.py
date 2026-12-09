@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Four small CPU operations over models the image's tool groups carry: is this the same face (``video.face_match``), is
-this the same voice (``audio.speaker_match``), how far is everything (``video.depth``) and fill this hole
-(``image.inpaint``).
+"""Five small CPU operations over models the image's tool groups carry: is this the same face (``video.face_match``), is
+this the same voice (``audio.speaker_match``), how far is everything (``video.depth``), fill this hole
+(``image.inpaint``) and does this rendered face move with its line (``face.readback``).
 
 ``tool_run.py`` runs one function a call with ``{params, ffmpeg, ffprobe, models, codec}`` in the working folder; outputs
 go under ``out/``, and a reason it cannot finish is a ``MatchFailure``. The two matches are measures with the model
@@ -13,6 +13,8 @@ makers' own thresholds, never a proof of identity.
   SpeechBrain's own figure.
 - ``depth``: Video Depth Anything Small (Apache-2.0): relative depth, steady over time, never metres.
 - ``inpaint``: LaMa (Apache-2.0) on a square around the hole; every pixel outside the mask stays.
+- ``face_readback``: MediaPipe's Face Landmarker (Apache-2.0) reads a rendered face back: the mouth's opening against
+  the line's loudness (lip-sync lag in frames), and its blendshape scores against the authored ARKit track.
 """
 from __future__ import annotations
 
@@ -253,7 +255,128 @@ def _span(low: int, high: int, want: int, most: int) -> tuple[int, int]:
     return start, start + want
 
 
-OPS = {"face_match": face_match, "speaker_match": speaker_match, "depth": depth, "inpaint": inpaint}
+#: Face Landmarker's points for the inner lips and the face's height (forehead to chin).
+UPPER_LIP, LOWER_LIP, BROW, CHIN = 13, 14, 10, 152
+MOST_READBACK_FRAMES, READBACK_LAG = 1800, 8
+
+
+def lag_and_r(lead: Any, follow: Any, most: int) -> tuple[int | None, float | None]:
+    """The shift in frames (``-most`` to ``most``) at which ``lead`` best matches ``follow``, and the correlation
+    there: positive when ``lead`` comes that many frames after ``follow``. None for a series too short or flat."""
+    import numpy as np  # noqa: PLC0415
+
+    n = min(len(lead), len(follow))
+    a, b = np.asarray(lead[:n], np.float64), np.asarray(follow[:n], np.float64)
+    if n < 3 * most or a.std() < 1e-6 or b.std() < 1e-6:
+        return None, None
+    best = None
+    for k in range(-most, most + 1):
+        x, y = (a[k:], b[:n - k]) if k >= 0 else (a[:n + k], b[-k:])
+        if x.std() < 1e-9 or y.std() < 1e-9:
+            continue
+        r = float(np.corrcoef(x, y)[0, 1])
+        if best is None or r > best[1]:
+            best = (k, r)
+    return (best[0], round(best[1], 3)) if best else (None, None)
+
+
+def _rate(spec: Mapping[str, Any], path: str) -> float:
+    done = subprocess.run([spec["ffprobe"], "-v", "error", *LOCAL, "-select_streams", "v:0", "-show_entries",
+                           "stream=avg_frame_rate,r_frame_rate", "-of", "json", path], capture_output=True, text=True)
+    streams = json.loads(done.stdout or "{}").get("streams") or []
+    for key in ("avg_frame_rate", "r_frame_rate"):
+        top, _, bottom = str((streams[0] if streams else {}).get(key, "0/0")).partition("/")
+        if bottom and float(bottom) and 0 < float(top) / float(bottom) <= 240:
+            return float(top) / float(bottom)
+    raise MatchFailure(f"{path} has no video with a frame rate")
+
+
+def loudness(spec: Mapping[str, Any], path: str, fps: float, frames: int) -> list[float]:
+    """The sound's RMS for each picture frame, from its first audio stream at 16 kHz."""
+    import numpy as np  # noqa: PLC0415
+
+    done = subprocess.run([spec["ffmpeg"], "-nostdin", "-v", "error", *LOCAL, "-i", path, "-map", "0:a:0", "-ac", "1",
+                           "-ar", "16000", "-f", "f32le", "-"], capture_output=True)
+    if done.returncode or not done.stdout:
+        raise MatchFailure(f"{path} has no readable sound: name the line as params.audio")
+    samples, step = np.frombuffer(done.stdout, np.float32), 16000 / fps
+    parts = (samples[int(i * step):int((i + 1) * step)] for i in range(frames))
+    return [round(float(np.sqrt(np.mean(np.square(part)))), 5) if part.size else 0.0 for part in parts]
+
+
+def face_readback(spec: Mapping[str, Any]) -> None:
+    """A rendered face read back: the mouth's opening and Face Landmarker's 52 blendshape scores each frame, how the
+    opening follows the line's loudness (lag in frames and correlation), and, given the authored track, how each
+    authored channel and its read-back score move together."""
+    import cv2  # noqa: PLC0415
+    import mediapipe as mp  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    p, model = spec["params"], _model(spec, "face_landmarker.task")
+    fps, most = _rate(spec, p["video"]), int(p.get("max_frames", 600))
+    folder = SCRATCH / "frames"
+    folder.mkdir()
+    fit = "scale=w='min(960,iw)':h='min(960,ih)':force_original_aspect_ratio=decrease"
+    _ffmpeg(spec, *LOCAL, "-i", p["video"], "-map", "0:v:0", "-vf", fit, "-frames:v", most, f"{folder}/%05d.png")
+    stills = sorted(folder.glob("*.png"))
+    if not stills:
+        raise MatchFailure("the video has no frames")
+    vision = mp.tasks.vision
+    finder = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_path=str(model)), num_faces=1, output_face_blendshapes=True,
+        running_mode=vision.RunningMode.VIDEO))
+    opening: list[float | None] = []
+    shapes: dict[str, list[float | None]] = {}
+    for i, still in enumerate(stills):
+        picture = cv2.cvtColor(cv2.imread(str(still)), cv2.COLOR_BGR2RGB)
+        found = finder.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=picture), round(i * 1000 / fps))
+        if not found.face_landmarks:
+            opening.append(None)
+            for values in shapes.values():
+                values.append(None)
+            continue
+        marks = found.face_landmarks[0]
+        height = abs(marks[BROW].y - marks[CHIN].y) or 1.0
+        opening.append(round(abs(marks[UPPER_LIP].y - marks[LOWER_LIP].y) / height, 5))
+        for c in (found.face_blendshapes or [[]])[0]:
+            if c.category_name != "_neutral":
+                shapes.setdefault(c.category_name, [None] * i).append(round(float(c.score), 4))
+        for values in shapes.values():
+            values.extend([None] * (i + 1 - len(values)))
+    seen = [i for i, v in enumerate(opening) if v is not None]
+    filled = [v if v is not None else 0.0 for v in opening]
+    loud = loudness(spec, p.get("audio") or p["video"], fps, len(stills))
+    # A clip with no face is measured, not refused: its report says so and has no lag to give.
+    lag, r = lag_and_r(filled, loud, READBACK_LAG) if seen else (None, None)
+    channels = {}
+    if p.get("track") and seen:
+        track = json.loads(Path(p["track"]).read_text())
+        authored = track.get("channels") if isinstance(track, dict) else None
+        if not isinstance(authored, dict):
+            raise MatchFailure("params.track is face-layers' out/face_track.json")
+        skip = int(p.get("track_offset", 0))
+        for name, values in sorted(authored.items()):
+            read = shapes.get(name)
+            if read is None or not isinstance(values, list):
+                continue
+            pairs = [(float(values[i + skip]), read[i]) for i in seen if 0 <= i + skip < len(values) and read[i] is not None]
+            if len(pairs) < 3 * READBACK_LAG or np.std([a for a, _ in pairs]) < 0.02:
+                continue          # a channel the track barely moves says nothing about the face
+            a, b = [x for x, _ in pairs], [y for _, y in pairs]
+            k, rk = lag_and_r(b, a, READBACK_LAG)
+            channels[name] = {"r": round(float(np.corrcoef(a, b)[0, 1]), 3), "best_lag_frames": k, "r_at_best_lag": rk}
+    (OUT / "readback.json").write_text(json.dumps({"fps": fps, "frames": len(stills), "opening": opening,
+                                                   "loudness": loud, "blendshapes": shapes}, separators=(",", ":")) + "\n")
+    _report({"op": "face.readback", "fps": round(fps, 4), "frames": len(stills), "frames_with_face": len(seen),
+             "lip_sync": {"lag_frames": lag, "correlation": r, "aim": "lag within 1 frame; a spoken line's correlation "
+                          "was 0.62 on a filmed face (video.lip_sync, 1 Dec 2026), a whisper about 0.3"},
+             "channels": channels, **({} if seen else {"no_face": "no face was found in any frame"}),
+             "note": "a positive lag means the mouth opens after the sound; Face Landmarker's blendshape scores are its own "
+                     "estimate of ARKit's shapes, so read r, not the values"})
+
+
+OPS = {"face_match": face_match, "speaker_match": speaker_match, "depth": depth, "inpaint": inpaint,
+       "face_readback": face_readback}
 
 
 def run(verb: str, spec: Mapping[str, Any]) -> None:

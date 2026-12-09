@@ -1,0 +1,11 @@
+# PiVo 1.4M TTS
+
+Model · `model:empero-ai/pivo-1.4m`
+
+English text-to-speech with two voices in 1.4M parameters including vocoder; runs on CPU with NumPy and ONNX Runtime at 16 kHz.
+
+- Also called: cpu tts, pivo, tiny tts
+
+## Links
+
+- alternative to [audio.speak](../op/audio.speak.md) (`op:audio.speak`): far smaller CPU-only voice, two fixed voices, no direction control

@@ -1,0 +1,106 @@
+{
+ "owners": [
+  {
+   "glob": "figures/**",
+   "branch": "short.cast"
+  },
+  {
+   "glob": "voice/takes/**",
+   "branch": "short.voice"
+  },
+  {
+   "glob": "voice/dialogue.wav",
+   "branch": "short.voice"
+  },
+  {
+   "glob": "voice/timing.json",
+   "branch": "short.voice"
+  },
+  {
+   "glob": "voice/plan.json",
+   "branch": "short.voice"
+  },
+  {
+   "glob": "voice/*.metrics.json",
+   "branch": "short.voice"
+  },
+  {
+   "glob": "face/takes/**",
+   "branch": "short.face"
+  },
+  {
+   "glob": "perf/*/face/lipsync.*",
+   "branch": "short.face"
+  },
+  {
+   "glob": "perf/*/face_track.*",
+   "branch": "short.face"
+  },
+  {
+   "glob": "motion/out/**",
+   "branch": "short.motion"
+  },
+  {
+   "glob": "perf/*/body/**",
+   "branch": "short.motion"
+  },
+  {
+   "glob": "render/**",
+   "branch": "short.previs"
+  },
+  {
+   "glob": "board/board.*",
+   "branch": "short.board"
+  },
+  {
+   "glob": "board/panels/**",
+   "branch": "short.board"
+  },
+  {
+   "glob": "board/script.json",
+   "branch": "short.board"
+  },
+  {
+   "glob": "board/animatic.timeline.json",
+   "branch": "short.board"
+  },
+  {
+   "glob": "board/metrics.json",
+   "branch": "short.board"
+  },
+  {
+   "glob": "sound/*.wav",
+   "branch": "short.sound"
+  },
+  {
+   "glob": "sound/cues.json",
+   "branch": "short.sound"
+  },
+  {
+   "glob": "sound/*.metrics.json",
+   "branch": "short.sound"
+  },
+  {
+   "glob": "music/score.mid",
+   "branch": "short.sound"
+  },
+  {
+   "glob": "music/regions.json",
+   "branch": "short.sound"
+  },
+  {
+   "glob": "music/pad.*",
+   "branch": "short.sound"
+  },
+  {
+   "glob": "mix/**",
+   "branch": "short.mix"
+  }
+ ],
+ "shared": [
+  "perf/short/timeline.json",
+  "previs/scene.json",
+  "board/panels.json",
+  "plan.json"
+ ]
+}

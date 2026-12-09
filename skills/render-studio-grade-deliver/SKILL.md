@@ -81,7 +81,8 @@ web-page chrome. No `drawtext`, `subtitles`, `ass` or `tile` on a frame except t
 
 ## Gate
 
-- **Numbers.** D01 media.verify `passed` (a full decode of every stream). D02 delivered frames equal the master and the
+- **Numbers.** D01 media.verify `passed` (full decode of the first video and first audio streams when present). Check
+  any additional delivery tracks separately. D02 delivered frames equal the master and the
   brief exactly. D03 VMAF against the master: each window's mean at least 93 and 1st percentile at least 85. D04
   `mix-gate` delivery checks B01, B02, B03, B14, B19, B20. D05 `not-slide`. D06 `edit_check.py` E01 on the delivered
   cuts. D07 colour targets per shot (exemptions only as declared on the shot card), the only check across scenes and
