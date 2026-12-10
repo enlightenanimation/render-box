@@ -9,6 +9,7 @@ Build the film's 3D assets (props, machines, characters, rigs, face shapes) as n
 ## Links
 
 - uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): skills/render-studio-assets-matte/SKILL.md:69 names blender.preview
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-studio-assets-matte/SKILL.md:149 names blender.render
 - uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`): skills/render-studio-assets-matte/SKILL.md:77 names image.remove_background
 - uses [image.segment](../op/image.segment.md) (`op:image.segment`): skills/render-studio-assets-matte/SKILL.md:77 names image.segment
 - uses [matte.render](../op/matte.render.md) (`op:matte.render`): skills/render-studio-assets-matte/SKILL.md:13 names matte.render

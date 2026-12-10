@@ -1382,8 +1382,10 @@ def measure(src: Path, params: Mapping[str, Any], ffmpeg: str | None, cues_path:
         sheet = json.loads(cues_path.read_text())
         fps, frames_tol = float(params.get("fps", 24)), float(params.get("tolerance_frames", 1))
         thresholds["cue_onset_tolerance_frames"], thresholds["fps"] = frames_tol, fps
+        # A render named as one cue (music_cue) carries only that cue's track: the other tracks' onsets are not in it.
+        own = next((c for c in sheet.get("cues") or [] if c.get("id") == params.get("music_cue")), None)
         for cue in sheet.get("cues") or []:
-            if not cue.get("onset"):
+            if not cue.get("onset") or (own is not None and cue.get("track") != own.get("track")):
                 continue
             t = float(cue["start_s"])
             near = min(found, key=lambda o: abs(o - t)) if found else None

@@ -28,7 +28,8 @@ record on a native host), by these names:
 - ``deep-filter``: DeepFilterNet's command line tool, the model inside it (``audio.clean``'s default method, which runs
   in ``python.gfx`` for its numpy);
 - ``python.mlg``: PyTorch with CUDA and the ML set's packages (``ml_media.py``: ``audio.speak``, ``video.lip_sync``,
-  ``video.grade_match``, ``video.relight``, ``video.interpolate``, ``video.upscale`` with ``seedvr2``'s code);
+  ``video.grade_match``, ``video.relight``, ``video.interpolate``, ``video.upscale`` with ``seedvr2``'s code,
+  ``image.geometry`` with ``moge``'s code and ``image.lift_to_splat``);
 - ``python.cad``: build123d on OCCT and F3D (``worker/cad_build.py``: ``cad.build`` and ``model.preview``), started
   by ``tool_run.py`` in ``python``, which judges the part with ``worker/cad_check.py``;
 - ``mpfb``: MPFB2's Blender extension (``mpfb/``) and the MakeHuman CC0 assets with the faceunits01 targets
@@ -51,7 +52,7 @@ import os
 import re
 from typing import Any, Mapping
 
-from ..protocol import ML_SET_ABSENT, SHEET_PICTURES_MAX, SHEET_SIDE_MAX, carried, default_video_codec
+from ..protocol import ML_SET_ABSENT, PIXEL_FRAMES_MAX, SHEET_PICTURES_MAX, SHEET_SIDE_MAX, carried, default_video_codec
 from ..protocol import missing_encoder_message
 from .call_inputs import input_names, one_input, output_room, refuse, refuse_overwrite, tool
 
@@ -824,6 +825,48 @@ def pose_track_command(call: Any) -> list[str]:
     return _run("python.vision", "pose_track", call)
 
 
+#: What ``video.camera_solve`` reads: a clip FFmpeg decodes, or pictures it reads one by one.
+CAMERA_SOLVE_VIDEOS = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi", ".mxf")
+CAMERA_SOLVE_PICTURES = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".exr", ".webp")
+
+
+def camera_solve_command(call: Any) -> list[str]:
+    """A plate's camera solved from its frames (``worker/camera_solve.py`` through ``tool_run.py video_camera_solve`` on the
+    image's plain Python, with AliceVision, FFmpeg and Blender): one clip in ``params.video``, or pictures in order in
+    ``params.frames``."""
+    names = input_names(call)
+    video, frames = call.params.get("video"), call.params.get("frames")
+    if (video is None) == (frames is None):
+        raise refuse("name one of params.video (a clip) or params.frames (the pictures, in order)")
+    if video is not None:
+        _suffix(call, "video", CAMERA_SOLVE_VIDEOS)
+    elif not 8 <= len(frames) or not all(isinstance(f, str) and f in names and not f.startswith("-")
+                                         and f.lower().endswith(CAMERA_SOLVE_PICTURES) for f in frames):
+        raise refuse("params.frames lists at least 8 of the call's pictures (.png, .jpg, .tif, .exr or .webp), in order")
+    for name in ("alicevision", "ffmpeg", "ffprobe", "blender"):
+        tool(call, name)
+    return _run("python", "video_camera_solve", call)
+
+
+def pixel_clean_command(call: Any) -> list[str]:
+    """``image.pixel_clean`` through ``tool_run.py pixel_clean`` on the gfx interpreter (Pillow decodes, node runs
+    ``worker/pixel_clean.mjs``). The pictures' names and the palette's colours are refused here."""
+    frames = _names(call, "frames", 1, PIXEL_FRAMES_MAX)
+    unread = [name for name in frames if not name.lower().endswith(SHEET_SUFFIXES)]
+    if unread:
+        raise refuse(f"params.frames names {unread[0]}: a picture is {', '.join(SHEET_SUFFIXES)}")
+    palette = call.params.get("palette")
+    if palette is not None:
+        if not 2 <= len(palette) <= 256 or not all(isinstance(c, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", c)
+                                                    for c in palette):
+            raise refuse("params.palette lists 2 to 256 colours, each #rrggbb")
+        if call.params.get("colors") is not None:
+            raise refuse("params.colors and params.palette both set the colours: name one")
+    if call.params.get("cells") is not None and call.params.get("mode") != "convert":
+        raise refuse("params.cells is mode convert's width in cells; recover finds the size itself")
+    return _run("python.gfx", "pixel_clean", call)
+
+
 def puppet_command(call: Any) -> list[str]:
     """A 2D cut-out puppet drawn from its rig and drivers (``worker/puppet.py`` through ``tool_run.py puppet_render``
     on ``python.gfx``, for Pillow and numpy)."""
@@ -902,8 +945,8 @@ def inpaint_command(call: Any) -> list[str]:
     return _run("python.ml", "inpaint", call)
 
 
-# -- the ML set: audio.speak, video.lip_sync, video.grade_match, video.relight, video.interpolate, video.upscale and
-# face.from_audio ---------------------------------------------------------------------------------------------------
+# -- the ML set: audio.speak, video.lip_sync, video.grade_match, video.relight, video.interpolate, video.upscale,
+# face.from_audio, image.geometry and image.lift_to_splat -----------------------------------------------------------
 
 #: The in-image runner of the ML set: the file beside this one.
 ML_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ml_media.py")
@@ -961,6 +1004,30 @@ def upscale_command(call: Any) -> list[str]:
     if asked is not None and asked > most or asked is None and height > 1700:
         raise refuse(f"at height {height} a call upscales at most {most} frames: name max_frames and cut the shot")
     return _ml("upscale", call, "seedvr2")
+
+
+def geometry_command(call: Any) -> list[str]:
+    one_input(call, "image")
+    return _ml("geometry", call, "moge")
+
+
+def lift_to_splat_command(call: Any) -> list[str]:
+    """A still and its depth as splats (``ml_media.py lift_to_splat``): image.geometry's file, or Depth Anything V2
+    Small with the caller's scale and field of view; an equirectangular panorama is refused before any machine runs."""
+    p = call.params
+    one_input(call, "image")
+    if p.get("projection") == "equirect":
+        raise refuse("an equirectangular panorama has no depth here: image.geometry and Depth Anything read perspective "
+                     "pictures only", "EQUIRECT_DEPTH_UNAVAILABLE")
+    if "geometry" in p:
+        _suffix(call, "geometry", (".npz",))
+        if "depth_scale" in p or "fov_x_deg" in p:
+            raise refuse("image.geometry's file carries the depth's scale and the camera: name geometry, or depth_scale "
+                         "and fov_x_deg, not both")
+    elif "depth_scale" not in p or "fov_x_deg" not in p:
+        raise refuse("without params.geometry (image.geometry's out/geometry.npz) the depth has no scale or camera: name "
+                     "depth_scale and fov_x_deg")
+    return _ml("lift_to_splat", call)
 
 
 def from_audio_command(call: Any) -> list[str]:

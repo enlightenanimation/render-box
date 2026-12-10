@@ -678,6 +678,21 @@ def speech_span(segments: Sequence[Mapping[str, float]]) -> tuple[float, float] 
     return (segments[0]["start"], segments[-1]["end"]) if segments else None
 
 
+def read_back(hear: Callable[[Any], list[dict[str, float]]], tracks: Sequence[Any],
+              placed: Sequence[Mapping[str, Any]]) -> list[tuple[float, float] | None]:
+    """Each placed track's speech (on, off) on the scene's clock, heard from where its take was placed. The VAD
+    reports edges on a window grid anchored to the start of what it hears, and its threshold depends on the silence
+    before the speech, so hearing the whole track moved each edge by up to two windows (+-1.6 frames on the first
+    cinematic short, over the one-frame gate) when nothing was misplaced. Heard from its placed start, a track is read
+    on the same grid as its take, and a placement, a cut or a level change still shows."""
+    heard = []
+    for track, row in zip(tracks, placed):
+        at = int(round(row["start_s"] * RATE))
+        span = speech_span(hear(track[at:]))
+        heard.append(None if span is None else (round(at / RATE + span[0], 4), round(at / RATE + span[1], 4)))
+    return heard
+
+
 def silero(tools: Mapping[str, str]) -> Callable[[Any], list[dict[str, float]]]:
     """Silero VAD on 16 kHz mono samples: ``[{start, end}]`` in seconds, with no padding, so a speech edge is where
     the model heard it (to its 32 ms window)."""
@@ -729,7 +744,7 @@ def verb_dialogue_time(spec: Mapping[str, Any]) -> None:
     if peak > 0.99:
         scene *= 0.99 / peak
     write_wav(OUT / "scene.wav", scene)
-    heard = [speech_span(hear(at16(track))) for track in tracks]
+    heard = read_back(lambda samples: hear(at16(samples)), tracks, placed)
     checks, quality, facts = turn_checks(turns, placed, heard, fps)
     timing = {"kind": "studio.timing.v1", "fps": fps, "length_s": round(len(scene) / RATE, 4),
               "turns": [{**row, "start_frame": round(row["start_s"] * fps), "speech_on_frame": round(row["speech_on_s"] * fps),

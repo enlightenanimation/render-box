@@ -48,10 +48,12 @@ Protocol hashes use canonical JSON with sorted keys, compact separators and ASCI
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
 import re
+import ssl
 import urllib.parse
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
@@ -96,6 +98,13 @@ ERROR_CODES = frozenset({
     # A physics world that overflowed its contact or constraint buffer (``worker/physics.py``): the dropped contacts make
     # the result wrong and not reproducible, so the call returns none.
     "PHYSICS_OVERFLOW",
+    # A camera solve that ran but failed a blocker of its own report (``worker/camera_solve.py``): too few frames
+    # solved, points that do not land where they were seen, or too few points. Its outputs say which; none is a camera
+    # to lay CG on.
+    "CAMERA_SOLVE_UNRELIABLE",
+    # A picture ``image.pixel_clean`` was asked to recover whose pixel grid its frames do not agree on (or that has none):
+    # a guessed grid would smear every cell, so the call returns nothing and names ``mode: convert``.
+    "PIXEL_GRID_UNRELIABLE",
     # Library refusals when accepting a call or retrying one whose input was removed.
     "LIBRARY_ADDRESS_INVALID", "LIBRARY_QUERY_INVALID", "LIBRARY_QUERY_TOO_DEEP", "LIBRARY_NOT_FOUND",
     "LIBRARY_REF_CHANGED", "LIBRARY_TAKEN_DOWN", "LIBRARY_RATE_LIMITED", "LIBRARY_LOADING",
@@ -159,6 +168,8 @@ MAX_ARGV = 256
 #: ``image.sheet``: at most this many pictures and columns, and pixels a side of the sheet. A label is refused when it
 #: cannot fit its two lines at the cell's size (``worker.ops_tools.refuse_sheet_labels``).
 SHEET_PICTURES_MAX = 64
+#: ``image.pixel_clean``'s frames a call: one grid and one palette are found across all of them together.
+PIXEL_FRAMES_MAX = 120
 SHEET_COLUMNS_MAX = 16
 SHEET_SIDE_MAX = 4096
 #: ``limits.hold_s``: a one-use worker kept stopped after settle for the caller to read, then auto-deleted.
@@ -205,6 +216,20 @@ class RenderRefusal(Exception):
 
     def __repr__(self) -> str:
         return f"RenderRefusal({self.code!r}, {self.message!r})"
+
+
+@functools.lru_cache(maxsize=1)
+def tls_roots() -> ssl.SSLContext:
+    """The public roots every outside HTTPS connection of the engine verifies against, from certifi where it is
+    installed. The gateway's base image (Azure Linux) trusts only Microsoft's roots: its own store refused a Google
+    host's certificate (the first IAM signBlob on Cloud Run, 4 Dec 2026) and a caller's Hugging Face link
+    (``INPUT_COPY_FAILED ... SSLCertVerificationError``, 10 Dec 2026). certifi's roots also verify Azure's hosts. A
+    machine without certifi verifies against its own store."""
+    try:
+        import certifi  # noqa: PLC0415
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
 
 
 def is_error_code(code: Any) -> bool:
@@ -288,16 +313,19 @@ IMAGE_TOOLS = {
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
+    "alicevision": "/opt/tools/alicevision",
+    "surgepy": "/opt/tools/surge", "hrtf": "/opt/tools/hrtf",
+    "xprite": "/opt/tools/xprite/node_modules/@xprite/pixelate",
 }
 
 
 #: What the ML set adds to ``IMAGE_TOOLS`` (``images/render_ml.sh``: the interpreter of ``worker/ml_media.py``, PyTorch
-#: with CUDA, and SeedVR2's code), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
+#: with CUDA, SeedVR2's code and MoGe-2's), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
 #: MJX, ``images/render_gpu.sh``, through the ``python-gpu`` launcher that puts the venv's own CUDA 13 libraries first
 #: on the library path) that ``physics.batch`` and ``particles.batch`` run in, and ``chem.batch``'s two: OpenMM's
 #: (``python.openmm``) and MACE's (``python.mace``: PyTorch, TorchSim, MACE and cuEquivariance's Apache-2.0 layer). Only the hosted image (a record named ``HOSTED_IMAGE``) carries them.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2",
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "moge": "/opt/tools/moge",
             "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
             "python.mace": "/opt/tools/mace/bin/python-gpu"}
 #: What an engine whose image has no ML set says of its operations.

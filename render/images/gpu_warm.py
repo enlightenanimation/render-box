@@ -227,7 +227,9 @@ running[0] = False
 watcher.join()
 size = {"rows": 8, "atoms": 1008, "steps": 50, "s": round(time.monotonic() - began, 1),
         "peak_mib": max(0, peak[0] - base), "exit": big.returncode,
-        "overflow": "PHYSICS_OVERFLOW" in (big.stderr + big.stdout)}
+        "overflow": "PHYSICS_OVERFLOW" in (big.stderr + big.stdout),
+        # Why it exited, when it did (10 Dec 2026: an L4 run exited 1 at 22,514 MiB and kept no line to say why).
+        **({"stderr_tail": big.stderr[-400:]} if big.returncode else {})}
 print("OK", json.dumps({"device": report.get("device"), "versions": report.get("versions"), "sizing": size}))
 """
 

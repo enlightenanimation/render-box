@@ -226,6 +226,19 @@ def image_labels(text: str) -> dict[str, str]:
     return dict(part.split("=", 1) for part in text.split(",") if "=" in part)
 
 
+#: The labels every made image carries for the bake's own bookkeeping, never a model label (build_gce_image.sh's
+#: ``images create``): a record read from an image's labels leaves them out.
+BOOKKEEPING_LABELS = frozenset({"purpose", "kind", "stands-for", "keep-until"})
+
+
+def model_labels_of(image: dict) -> str:
+    """The ``,key=value,...`` model labels of a made image, from its ``gcloud compute images describe --format=json``
+    document: what its bake applied (image_labels.py, ``grown-from``, ``gpu-<type>=proved``) without the bookkeeping.
+    One source for the proven record, whether the image was proved by its bake or by a later ``--verify-only``."""
+    labels = image.get("labels") or {}
+    return "".join(f",{k}={v}" for k, v in sorted(labels.items()) if k not in BOOKKEEPING_LABELS)
+
+
 def proven_record(kind: str, image: str = "", labels: str = "") -> dict:
     """What this checkout bakes, in the form images/proven/KIND.json keeps for the last proven image, with the model
     labels its bake wrote (image_labels.py): the gateway lists an op with an image_label only where its image carries
@@ -257,20 +270,35 @@ CANARY_PAYLOAD_MAX = 440_000
 CANARY_VALUE = 200_000
 
 
-def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | None = None) -> dict:
+def op_image_labels() -> dict[str, str]:
+    """{op: "key=value"} for every row that names an ``image_label``, from the engine's own table in this tree."""
+    sys.path.insert(0, str(IMAGES))
+    import bake  # noqa: PLC0415
+    return {name: f"{spec.image_label[0]}={spec.image_label[1]}"
+            for name, spec in bake.engine("ops").OPS.items() if spec.image_label}
+
+
+def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | None = None,
+                op_labels: dict[str, str] | None = None) -> dict:
     """What the canary smoke runs on the last proven CPU image with this checkout's render package: ``new`` ops (no
-    case on the proven image: their tools may not be there) are not run; when any package file changed, every other op
-    runs its fixture (nearly every op goes through the shared worker/tool_run.py), else only the ops whose cases
-    changed. ``image`` is None (with ``why``) when there is no proven record to compare with."""
+    case on the proven image: their tools may not be there) are not run, nor ``needs_label`` ops, whose row now names an
+    image label the proven image lacks (10 Dec 2026: music.render's ``surge`` and sound.spatial's ``hrtf`` cases failed
+    on an image without surgepy or the SADIE set), so a canary failure is always a regression; when any package file
+    changed, every other op runs its fixture (nearly every op goes through the shared worker/tool_run.py), else only the
+    ops whose cases changed. ``image`` is None (with ``why``) when there is no proven record to compare with."""
     if not proven or not proven.get("image") or "package" not in proven:
         return {"image": None, "why": "no proven CPU record with its package (images/proven/cpu.json)", "smoke": [],
-                "new": [], "files": [], "build_only": []}
+                "new": [], "files": [], "build_only": [], "needs_label": {}}
     cases = cases if cases is not None else case_fingerprints()
     package = package if package is not None else package_hashes()
     old_cases, old_package = proven.get("cases") or {}, proven["package"]
     files = sorted(n for n, h in package.items() if old_package.get(n) != h)
     new = sorted(op for op in cases if op not in old_cases)
     run = {op for op in cases if op in old_cases and (files or set(cases[op]) != set(old_cases[op]))}
+    op_labels = op_labels if op_labels is not None else op_image_labels()
+    held = {f"{k}={v}" for k, v in (proven.get("labels") or {}).items()}
+    needs_label = {op: op_labels[op] for op in sorted(run) if op in op_labels and op_labels[op] not in held}
+    run -= set(needs_label)
     # A case whose input another op writes into the fixtures (smoke.blend from human.build) runs only with that op.
     made_by = smoke_producers()
     changed = True
@@ -285,7 +313,8 @@ def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | 
     build_only = sorted(op for op, _params, names, _wanted in smoke_scope()["CASES"]
                         if op in run and set(names) & BUILD_ONLY_FIXTURES)
     run -= set(build_only)
-    return {"image": proven["image"], "smoke": sorted(run), "new": new, "files": files, "build_only": sorted(set(build_only))}
+    return {"image": proven["image"], "smoke": sorted(run), "new": new, "files": files, "build_only": sorted(set(build_only)),
+            "needs_label": needs_label}
 
 
 def smoke_producers() -> dict[str, str]:
@@ -414,6 +443,9 @@ _PIPEFAIL = re.compile(r"^\s*set\s+(?:-\w*o\s+pipefail\b|.*\s-o\s+pipefail\b)")
 #: A pipe into a reader that can stop before its input ends: grep -q, -m or -l (or their long names) and head.
 _EARLY_STOP = re.compile(r"(?<!\|)\|(?!\|)\s*(grep(?:\s+-[A-Za-z]+)*?\s+-[A-Za-z]*[qml][A-Za-z]*\b"
                          r"|grep\b[^|]*\s--(?:quiet|silent|max-count|files-with-matches)\b|head\b)")
+#: A single pipe (not ``||``), and a producer asked for its help text.
+_PIPE = re.compile(r"(?<!\|)\|(?!\|)")
+_HELP = re.compile(r"(?:^|\s)-{1,2}help\b")
 #: Where a pipeline's first command begins on a line.
 _COMMAND_START = re.compile(r"\$\(|`|&&|\|\||;|\bif\b|\bthen\b|!\s")
 
@@ -433,7 +465,9 @@ def pipe_faults(texts: list[tuple[str, str]] | None = None) -> list[str]:
     at their answer; the producer's next write then dies of SIGPIPE, and pipefail fails a pipeline whose answer was
     yes (8 Dec 2026: ``ldconfig -p | grep -q libnvoptix`` failed a present library once the ML and GPU sets made the
     list long, and killed a GPU bake's driver step). Read the whole stream: ``grep PATTERN >/dev/null``, ``sed -n 1p``.
-    A pipeline that starts with echo or printf writes once and is left alone."""
+    A pipeline that starts with echo or printf writes once and is left alone. Nor is a ``--help`` piped under pipefail:
+    many tools exit non-zero after their help, unless ``|| true`` follows it (10 Dec 2026: ``aliceVision_globalSfM --help | grep`` failed render_cpu.sh's
+    AliceVision row and render-box#22's Docker door though grep matched)."""
     if texts is None:
         sys.path.insert(0, str(IMAGES))
         import gce_bake
@@ -455,6 +489,48 @@ def pipe_faults(texts: list[tuple[str, str]] | None = None) -> list[str]:
                         faults.append(f"{scope} line {number}: `{stop.group(1).strip()}` stops reading before its producer "
                                       "ends, and under pipefail the producer's SIGPIPE fails the pipeline; read the whole "
                                       "stream (grep PATTERN >/dev/null, sed -n 1p)")
+                for pipe in _PIPE.finditer(line):
+                    producer = _COMMAND_START.split(line[:pipe.start()])[-1].strip()
+                    if _HELP.search(producer) and not re.search(r"\|\|\s*(?:true|:)(?:\W|$)", line[pipe.end():]):
+                        faults.append(f"{scope} line {number}: `{producer[:80]}` is piped under pipefail, and many tools "
+                                      "exit non-zero after printing their help, so the pipeline fails even when the "
+                                      "reader matches; capture it first (out=\"$(tool --help 2>&1 || true)\") and test that")
+                        break
+    return faults
+
+
+_CLONE = re.compile(r"\bgit\s+clone\b(?P<args>[^;&|]*)")
+_FUNCTION = re.compile(r"^\s*(?:function\s+)?[A-Za-z_][A-Za-z0-9_]*\s*\(\)\s*\{")
+
+
+def clone_faults(texts: list[tuple[str, str]] | None = None) -> list[str]:
+    """Every ``git clone`` in a recipe first removes its destination (``rm -rf DEST``, or a folder holding it, earlier in
+    the same function or recipe). A resume re-runs the row a stopped bake cut mid-clone, and git refuses a path that is
+    not empty (10 Dec 2026: ``destination path '/tmp/whisper.cpp' already exists``, row 009 exit 128 after 0 s)."""
+    if texts is None:
+        texts = [(name, (IMAGES / name).read_text()) for name in SCRIPTS if (IMAGES / name).exists()]
+    faults = []
+    for name, text in texts:
+        lines = text.split("\n")
+        for number, line in enumerate(lines, 1):
+            if line.lstrip().startswith("#"):
+                continue
+            clone = _CLONE.search(line)
+            if not clone:
+                continue
+            words = [w for w in clone.group("args").replace("\\", " ").split() if not w.startswith("-")]
+            if len(words) < 2:
+                continue
+            dest = words[-1].strip("\"'")
+            start = number - 1
+            while start > 0 and not _FUNCTION.match(lines[start - 1]):
+                start -= 1
+            removed = [m.group(1).strip("\"'") for earlier in lines[start:number]
+                       for m in re.finditer(r"\brm\s+-[a-z]*r[a-z]*f?[a-z]*\s+([^\s;&|]+)", earlier)]
+            if not any(dest == path or dest.startswith(path.rstrip("/") + "/") for path in removed):
+                faults.append(f"{name} line {number}: `git clone` into {dest} without removing it first; a resume re-runs "
+                              f"the row a stopped bake cut mid-clone, and git refuses a path that is not empty: "
+                              f"rm -rf {dest} before it")
     return faults
 
 
@@ -750,10 +826,15 @@ def main(argv: list[str]) -> int:
                 plan.update(image=None, why=str(error))
         print(json.dumps(plan))
         return 0
+    if argv[:1] == ["--proven-image"] and len(argv) == 2:
+        # stdin: the image's describe document; the record of a proved image, with the labels it carries.
+        image = json.load(sys.stdin)
+        print(json.dumps(proven_record(argv[1], image["name"], model_labels_of(image)), indent=1))
+        return 0
     if argv[:1] == ["--proven"] and len(argv) in (3, 4):
         print(json.dumps(proven_record(argv[1], argv[2], argv[3] if len(argv) == 4 else ""), indent=1))
         return 0
-    faults = (date_faults() + smoke_command_faults() + bash_faults() + pipe_faults() + serial_faults()
+    faults = (date_faults() + smoke_command_faults() + bash_faults() + pipe_faults() + clone_faults() + serial_faults()
               + compile_faults() + warm_faults() + step_input_faults())
     cached = None
     if argv[:1] == ["--online"]:

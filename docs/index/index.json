@@ -257,6 +257,7 @@
   {
    "path": "docs/release-notes.md",
    "sections": [
+    "The operations today",
     "Worlds that branch, and 47 new operations, 8 December 2026",
     "Since the first public day, 5 December 2026",
     "How fast the hosted machines are, 4 December 2026",
@@ -742,6 +743,7 @@
    "teaches": "A 10 s scene (16:9, 240 frames at 24 fps, 960x540) with two people and two lines.",
    "title": "A Cinematic Short, as a Swarm",
    "tools": [
+    "blender",
     "musescore-general-soundfont",
     "python"
    ]
@@ -876,9 +878,9 @@
     "duplicate_of": 2,
     "implements": 90,
     "part_of": 2144,
-    "requires": 1870,
+    "requires": 1871,
     "supersedes": 3,
-    "uses": 2080,
+    "uses": 2088,
     "verifies": 427
    },
    "by_type": {
@@ -886,24 +888,25 @@
     "licence": 35,
     "method": 1723,
     "model": 191,
-    "op": 96,
+    "op": 100,
     "paper": 159,
     "project": 238,
     "repo": 1317,
     "skill": 54,
-    "tool": 233,
+    "tool": 234,
     "verifier": 522
    },
-   "edges": 6913,
+   "edges": 6922,
    "isolated": 423,
-   "nodes": 4671,
+   "nodes": 4676,
    "shared_aliases": 588
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "9a660ab0aa8a04fa134d2f7cc157a32c66f0ae6001c82b62fa5edec332ffbfb7",
-  "version": "21b99770f8a10dc7"
+  "sha256": "95bcd51cda30161c3f9ae1d96f0a82c06d18a60fa2611a5e8f03ebb6a68afd3e",
+  "sources": "docs/index/graph-sources.json",
+  "version": "e7dd5b85bbf60589"
  },
  "kit": {
   "checks": [
@@ -2153,6 +2156,15 @@
   },
   {
    "examples": [],
+   "needs": "CPU, amd64 only",
+   "note": "video.camera_solve: AliceVision 3.3 (MPL-2.0, no weights) to a camera a frame, a Blender camera, points and a reprojection report; refuses CAMERA_SOLVE_UNRELIABLE. Bench 12-09: sub-pixel on 8 of 10 test plates, about 30 s for 120 frames. Waits for the image that carries AliceVision; not yet run on a live engine.",
+   "ops": [],
+   "skill": "render-box-detect-track-depth",
+   "state": "not run yet",
+   "want": "solve a filmed plate's camera to lay CG on it"
+  },
+  {
+   "examples": [],
    "needs": "CPU",
    "note": "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine.",
    "ops": [],
@@ -2684,6 +2696,7 @@
     "resolution_y",
     "samples",
     "script",
+    "splats",
     "trace"
    ],
    "skills": [
@@ -2693,6 +2706,7 @@
     "render-box-procedural",
     "render-box-vision-measure",
     "render-studio",
+    "render-studio-assets-matte",
     "render-studio-lighting",
     "render-studio-look-dev",
     "render-studio-shot-cards",
@@ -3068,9 +3082,30 @@
     "overlays",
     "quality"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-image-convert-vector"
+   ],
    "state": "files",
    "summary": "Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BMP, GIF or TIFF) to out/edited.<ext> and out/edit.json.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "image.pixel_clean",
+   "name": "image.pixel_clean",
+   "params": [
+    "cells",
+    "colors",
+    "frames",
+    "mode",
+    "palette"
+   ],
+   "skills": [
+    "render-box-image-convert-vector"
+   ],
+   "state": "files",
+   "summary": "Turns a picture into clean pixel art with @xprite/pixelate (MIT), on CPU.",
    "version": 1
   },
   {
@@ -3526,6 +3561,31 @@
   {
    "carried": true,
    "examples": [],
+   "family": "video.camera_solve",
+   "name": "video.camera_solve",
+   "params": [
+    "count",
+    "depth_m",
+    "fps",
+    "frames",
+    "hfov_deg",
+    "max_abs_k1",
+    "max_rms_px",
+    "min_parallax_deg",
+    "min_points",
+    "min_solved",
+    "start_s",
+    "step",
+    "video"
+   ],
+   "skills": [],
+   "state": "world_source",
+   "summary": "A filmed plate's camera, solved from its own pictures so CG can be laid on it (worker/camera_solve.py): AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, SIFT features matched along the plate and a global structure-from-motion...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
    "family": "puppet.render",
    "name": "puppet.render",
    "params": [
@@ -3724,6 +3784,39 @@
    ],
    "state": "files",
    "summary": "Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.0), on CPU.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "image.geometry",
+   "name": "image.geometry",
+   "params": [
+    "fov_x_deg",
+    "image",
+    "resolution_level"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU machine: metric depth (metres along the camera's axis), surface normals, which pixels have a depth (sky and anything at infinity do not) and the camera's...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "image.lift_to_splat",
+   "name": "image.lift_to_splat",
+   "params": [
+    "depth_scale",
+    "fov_x_deg",
+    "geometry",
+    "image",
+    "max_side",
+    "projection"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Turns a still and its depth into Gaussian splats, one flat splat a pixel with the picture's own colour, seen from the camera that took it (the lift from WorldGen, Apache-2.0; no weights of its own).",
    "version": 1
   },
   {
@@ -5049,6 +5142,8 @@
    "name": "render-box-image-convert-vector",
    "ops": [
     "image.convert",
+    "image.edit",
+    "image.pixel_clean",
     "image.sheet",
     "media.probe",
     "sandbox.run",
@@ -5842,6 +5937,7 @@
    "name": "render-studio-assets-matte",
    "ops": [
     "blender.preview",
+    "blender.render",
     "image.remove_background",
     "image.segment",
     "matte.render",
@@ -8591,6 +8687,18 @@
    "status": "no skill yet",
    "taught_by": [],
    "version": "2.0.18"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MPL-2.0",
+   "name": "alicevision",
+   "source": "https://github.com/alicevision/AliceVision/releases/download/v3.3.0/AliceVision-3.3.0-Linux.tar.gz",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.3.0"
   },
   {
    "images": [

@@ -66,6 +66,8 @@ OUTPUT_PREFIX = "out/"
 BLENDER_OUTPUT = "out/frame_####"
 #: ``blender.render``'s object log (``trace: true``), run after the scene rule and before the render.
 BLENDER_TRACE = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_trace.py")
+#: ``blender.render``'s splat sets (``params.splats``), imported before the call's script.
+BLENDER_SPLATS = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_splats.py")
 
 #: Options and whether each takes a value. A stream specifier (``-c:v``, ``-b:a:0``) keeps its base name's rule.
 OPTIONS: dict[str, int] = {
@@ -390,15 +392,18 @@ def blender_patch(params: dict, *, compute: str) -> dict:
 
 
 def blender_argv(blender: str, blend: str | None, patch: dict, compute: str, script: str | None = None,
-                 trace: bool = False) -> list[str]:
+                 trace: bool = False, splats: list[str] | None = None) -> list[str]:
     """The one-shot Blender argv for a checked patch: the patched frame range, one image a frame under ``out/``. With no
     blend Blender starts on its empty startup scene; a script runs before the scene rule, so it never changes the
-    device, the engine or the samples the patch sets. With ``trace`` the object log (``blender_trace.py``) is written
-    to ``out/trace.json`` after the scene rule, before the frames render."""
+    device, the engine or the samples the patch sets. With ``splats`` the splat files are imported
+    (``blender_splats.py``) before the script, so the script finds them by name. With ``trace`` the object log
+    (``blender_trace.py``) is written to ``out/trace.json`` after the scene rule, before the frames render."""
     return [blender, "-b", "--factory-startup", "--disable-autoexec", "-noaudio", *([blend] if blend else []),
-            "--python-exit-code", str(PYTHON_EXIT_CODE), *(["--python", script] if script else []),
+            "--python-exit-code", str(PYTHON_EXIT_CODE), *(["--python", BLENDER_SPLATS] if splats else []),
+            *(["--python", script] if script else []),
             "-o", BLENDER_OUTPUT, "--python", BLENDER_SCENE, *(["--python", BLENDER_TRACE] if trace else []), "-a",
-            "--", "--compute", compute, "--patch", json.dumps(patch, sort_keys=True, separators=(",", ":"))]
+            "--", "--compute", compute, "--patch", json.dumps(patch, sort_keys=True, separators=(",", ":")),
+            *(["--splats", json.dumps(splats)] if splats else [])]
 
 
 def blender_command(call: WorkerCall) -> list[str]:

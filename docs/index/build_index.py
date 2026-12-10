@@ -47,6 +47,9 @@ SKIP_NAMES = ("__pycache__", ".DS_Store")
 INDEX_DIR = "docs/index"
 #: The knowledge graph ``build_graph.py`` writes: ``graph.json`` and a page per node, listed by the graph itself.
 GRAPH_DIR = "docs/graph"
+#: The source decisions the graph was built from (``build_graph.py``): one per bookmark, post, project, repository and
+#: file read inside them, and the public node each included one names. Served beside the graph (``guides.py``).
+GRAPH_SOURCES = "docs/index/graph-sources.json"
 #: Words shaped like a check id (two capitals and two digits) that are not one: ``RT60`` is a reverb time.
 NOT_CHECK_IDS = frozenset({"RT60"})
 OUTPUTS = ("index.json", "llms.txt")
@@ -144,6 +147,10 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
     ("capture a filmed person's body and face motion", (), "render-studio-animation", "CPU", False,
      "video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget "
      "and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine."),
+    ("solve a filmed plate's camera to lay CG on it", (), "render-box-detect-track-depth", "CPU, amd64 only", False,
+     "video.camera_solve: AliceVision 3.3 (MPL-2.0, no weights) to a camera a frame, a Blender camera, points and a "
+     "reprojection report; refuses CAMERA_SOLVE_UNRELIABLE. Bench 12-09: sub-pixel on 8 of 10 test plates, about 30 s "
+     "for 120 frames. Waits for the image that carries AliceVision; not yet run on a live engine."),
     ("animate a 2D cut-out puppet from curves, mocap or a voice", (), "render-studio-animation", "CPU", False,
      "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that "
      "swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine."),
@@ -423,8 +430,16 @@ def proven_labels(tree: Tree) -> dict[str, dict[str, str]] | None:
 def carried(spec: Any, labels: Mapping[str, Mapping[str, str]] | None) -> bool:
     """Whether a proven image carries the op, by the gateway's own rule (``tiers/gce.py``, ``image_gate``): an op with
     an ``image_label`` is listed only where the image of the first machine its row asks for (the GPU image for a GPU
-    row, the CPU image otherwise) carries that label. With no proven records (an open checkout) every op counts."""
-    if labels is None or not spec.image_label:
+    row, the CPU image otherwise) carries that label, and only where a machine type its row names is offered
+    (``gce.unoffered``): the CPU always, a GPU type where the proven GPU image is labelled ``gpu-<type>=proved``, the
+    deploy's own condition for offering it (10 Dec 2026: ``chem.batch`` became G4-only while no G4 is proved). With no
+    proven records (an open checkout) every op counts."""
+    if labels is None:
+        return True
+    gpu = labels.get("gpu") or {}
+    if not any(m == "cpu" or gpu.get(f"gpu-{m}") == "proved" for m in spec.machines):
+        return False
+    if not spec.image_label:
         return True
     key, value = spec.image_label
     return (labels.get("cpu" if spec.machines[0] == "cpu" else "gpu") or {}).get(key) == value
@@ -659,7 +674,9 @@ def graph_section(tree: Tree) -> dict[str, Any] | None:
         return None
     data = path.read_bytes()
     graph = json.loads(data)
-    return {"path": GRAPH_DIR + "/graph.json", "pages": GRAPH_DIR + "/nodes/", "sha256": hashlib.sha256(data).hexdigest(),
+    sources = tree.file(GRAPH_SOURCES)
+    return {"path": GRAPH_DIR + "/graph.json", "pages": GRAPH_DIR + "/nodes/",
+            **({"sources": GRAPH_SOURCES} if sources.is_file() else {}), "sha256": hashlib.sha256(data).hexdigest(),
             "version": graph["version"], "generator": graph["generator"], "counts": graph["counts"]}
 
 
@@ -884,6 +901,35 @@ def hand_counts(tree: Tree, pages: Mapping[str, str]) -> list[str]:
     return found
 
 
+#: The release notes' section on the operations as they stand, between these two lines: ``release_ops`` writes it
+#: from the index, so the notes' list and counts follow the op rows and no release can leave one out.
+RELEASE_NOTES = "docs/release-notes.md"
+OPS_BEGIN = "<!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->"
+OPS_END = "<!-- /operations -->"
+
+
+def release_ops(text: str, index: Mapping[str, Any]) -> str:
+    """``text`` (the release notes) with its operations section written from the index: how many operations are
+    listed, how many a proven image carries (the number the hosted listing shows as open), the ones waiting for an
+    image, and every operation by family. The section's two marker lines must each be there once."""
+    if text.count(OPS_BEGIN) != 1 or text.count(OPS_END) != 1 or text.index(OPS_BEGIN) > text.index(OPS_END):
+        raise SystemExit(f"build_index: {RELEASE_NOTES} needs its operations markers once each, in order")
+    ops = sorted(index["ops"], key=lambda op: op["name"])
+    waiting = [op["name"] for op in ops if not op["carried"]]
+    families: dict[str, list[str]] = {}
+    for op in ops:
+        families.setdefault(op["name"].split(".", 1)[0], []).append(
+            f"`{op['name']}`" + ("" if op["carried"] else " (waits for an image)"))
+    lines = [OPS_BEGIN, "## The operations today", "",
+             f"Render Box lists {len(ops)} operations, and {len(ops) - len(waiting)} of them run on a proven image."
+             + (f" The other {len(waiting)} wait for an image that carries them: "
+                + ", ".join(f"`{n}`" for n in waiting) + "." if waiting else ""),
+             "", "| Family | Operations |", "| --- | --- |",
+             *(f"| `{family}` | {', '.join(names)} |" for family, names in sorted(families.items())), OPS_END]
+    head, rest = text.split(OPS_BEGIN, 1)
+    return head + "\n".join(lines) + rest.split(OPS_END, 1)[1]
+
+
 def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
     """The guides with every count they state taken from the index (``COUNTED``): the operations a proven image
     carries (``carried``, the number the hosted listing shows) in the README, every operation in ml-models.md, the
@@ -900,6 +946,7 @@ def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:
     pages: dict[str, str] = {}
     for rel, pattern, fills in COUNTED:
         pages[rel] = set_count(rel, pages.get(rel) or tree.read(rel), pattern, [value[f] for f in fills])
+    pages[RELEASE_NOTES] = release_ops(tree.read(RELEASE_NOTES), index)
     stale = hand_counts(tree, pages)
     if stale:
         raise SystemExit("build_index: " + "; ".join(stale) + " (set it in COUNTED or drop the number)")

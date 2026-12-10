@@ -105,6 +105,20 @@ def machine_of(cls: str | None = None, cpu: str | None = None, machine_type: str
     return {"class": cls, "type": machine_type, "cpu": cpu, "arch": platform.machine() or None}
 
 
+def placed(copy: Mapping[str, Any] | None, place: Mapping[str, Any] | None) -> Mapping[str, Any] | None:
+    """A result's run record copy with the machine the tier placed the call on: the kind as the machine's class, its
+    type and the image it booted by name. A worker sees neither on a Google machine (its user reads no metadata, and
+    the GPU image keeps the CPU recipe's ``IMAGE.json``), so the tier that made the machine says them; the worker's
+    own facts (CPU, arch, the image record's digest) stay. Unchanged without a placement."""
+    if not isinstance(copy, Mapping) or not isinstance(copy.get("call"), Mapping) or not isinstance(place, Mapping):
+        return copy
+    call = dict(copy["call"])
+    call["machine"] = {**dict(call.get("machine") or {}), "class": place.get("kind"), "type": place.get("type")}
+    if place.get("image"):
+        call["image"] = {**dict(call.get("image") or {}), "name": place["image"]}
+    return {**dict(copy), "call": call}
+
+
 def run_doc(*, call_id: str, attempt: int | None, op: str, op_version: int | None, family: str | None,
             params: Mapping[str, Any], inputs: Iterable[Mapping[str, Any]], outputs: Iterable[Mapping[str, Any]],
             image: Any, machine: Mapping[str, Any], times: Mapping[str, Any], exit_code: int | None,

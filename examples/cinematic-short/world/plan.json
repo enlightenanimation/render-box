@@ -49,7 +49,14 @@
     {
      "exit": "human.build fails FACE_KEYS_MISSING when a figure lacks a key: both calls succeeded"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 111.6,
+    "wall_s": 75,
+    "usd": 0.004026,
+    "machines": "one CPU t2d-standard-16 spot, both figures as items"
+   }
   },
   {
    "id": "voice",
@@ -104,7 +111,14 @@
     {
      "metrics": "voice/time.metrics.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 217.5,
+    "wall_s": 273,
+    "usd": 0.020774,
+    "machines": "audio.direct on an L4 (g2-standard-16 spot, 103.9 GPU-s); audio.dialogue_time on CPU"
+   }
   },
   {
    "id": "face",
@@ -215,7 +229,8 @@
       "perf/short/timeline.json",
       "perf/ada/face/lipsync.curves.jsonl",
       "perf/ada/face/eyes.curves.jsonl",
-      "voice/takes/L01.wav"
+      "voice/takes/L01.wav",
+      "face/takes/L01.face.json"
      ],
      "units": 1,
      "save": {
@@ -240,7 +255,8 @@
       "perf/short/timeline.json",
       "perf/ben/face/lipsync.curves.jsonl",
       "perf/ben/face/eyes.curves.jsonl",
-      "voice/takes/L02.wav"
+      "voice/takes/L02.wav",
+      "face/takes/L02.face.json"
      ],
      "units": 1,
      "save": {
@@ -262,7 +278,15 @@
     {
      "perf_check": "perf/short/timeline.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 253.0,
+    "wall_s": 1240,
+    "usd": 0.016746,
+    "machines": "face.from_audio on an L4 (g2-standard-16, 46.2 GPU-s) after 815.5 s waiting for one; the four kit calls on CPU",
+    "note": "the face-layers calls first failed derived_current until each took its take face/takes/L0x.face.json as an input; 90.7 machine-s of failed calls are not counted here"
+   }
   },
   {
    "id": "motion",
@@ -356,7 +380,14 @@
     {
      "report": "motion/out/ben/retarget.report.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 112.6,
+    "wall_s": 129,
+    "usd": 0.003835,
+    "machines": "CPU t2d-standard-16 spot, both figures as items"
+   }
   },
   {
    "id": "previs",
@@ -478,9 +509,9 @@
      ],
      "units": 60,
      "estimate": {
-      "run_s": 6.0,
+      "run_s": 3.9,
       "unit": "frame",
-      "basis": "design estimate, not measured: Cycles at 960x540, 24 samples with OpenImageDenoise, about 6 s a frame on a 16 vCPU 3XL, plus every frame of every shot read back; measure it on the first run and write the figure here"
+      "basis": "measured 9 Dec 2026, the first film: previs.render lit ran 232.6, 237.8, 235.9 and 231.6 s for its four 60-frame items (937.9 s for 240 frames, 3.9 s a frame with the scene build and every frame read back) on a CPU t2d-standard-16 spot machine, Cycles at 960x540, 24 samples with OpenImageDenoise"
      },
      "save": {
       "out/frames/": "render/lit/frames/",
@@ -568,9 +599,9 @@
      ],
      "units": 60,
      "estimate": {
-      "run_s": 6.0,
+      "run_s": 3.9,
       "unit": "frame",
-      "basis": "design estimate, not measured: Cycles at 960x540, 24 samples with OpenImageDenoise, about 6 s a frame on a 16 vCPU 3XL, plus every frame of every shot read back; measure it on the first run and write the figure here"
+      "basis": "measured 9 Dec 2026, the first film: previs.render lit ran 232.6, 237.8, 235.9 and 231.6 s for its four 60-frame items (937.9 s for 240 frames, 3.9 s a frame with the scene build and every frame read back) on a CPU t2d-standard-16 spot machine, Cycles at 960x540, 24 samples with OpenImageDenoise"
      },
      "save": {
       "out/frames/": "render/lit/frames/",
@@ -658,9 +689,9 @@
      ],
      "units": 60,
      "estimate": {
-      "run_s": 6.0,
+      "run_s": 3.9,
       "unit": "frame",
-      "basis": "design estimate, not measured: Cycles at 960x540, 24 samples with OpenImageDenoise, about 6 s a frame on a 16 vCPU 3XL, plus every frame of every shot read back; measure it on the first run and write the figure here"
+      "basis": "measured 9 Dec 2026, the first film: previs.render lit ran 232.6, 237.8, 235.9 and 231.6 s for its four 60-frame items (937.9 s for 240 frames, 3.9 s a frame with the scene build and every frame read back) on a CPU t2d-standard-16 spot machine, Cycles at 960x540, 24 samples with OpenImageDenoise"
      },
      "save": {
       "out/frames/": "render/lit/frames/",
@@ -748,9 +779,9 @@
      ],
      "units": 60,
      "estimate": {
-      "run_s": 6.0,
+      "run_s": 3.9,
       "unit": "frame",
-      "basis": "design estimate, not measured: Cycles at 960x540, 24 samples with OpenImageDenoise, about 6 s a frame on a 16 vCPU 3XL, plus every frame of every shot read back; measure it on the first run and write the figure here"
+      "basis": "measured 9 Dec 2026, the first film: previs.render lit ran 232.6, 237.8, 235.9 and 231.6 s for its four 60-frame items (937.9 s for 240 frames, 3.9 s a frame with the scene build and every frame read back) on a CPU t2d-standard-16 spot machine, Cycles at 960x540, 24 samples with OpenImageDenoise"
      },
      "save": {
       "out/frames/": "render/lit/frames/",
@@ -1057,7 +1088,15 @@
     {
      "metrics": "render/lit/metrics_4.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 1239.3,
+    "wall_s": 962,
+    "usd": 0.113204,
+    "machines": "CPU t2d-standard-16 spot; lit 1,111.1 machine-s over four items, 5.4 min of wall time",
+    "note": "wall time includes ten minutes lost to the picture call: the first send of its 240 inputs was cut in transport (ECONNRESET), and the same call sent again ran in 48.3 s"
+   }
   },
   {
    "id": "board",
@@ -1110,7 +1149,14 @@
     {
      "perf_check": "board/animatic.timeline.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 47.7,
+    "wall_s": 171,
+    "usd": 0.000553,
+    "machines": "CPU t2d-standard-16 spot"
+   }
   },
   {
    "id": "sound",
@@ -1204,7 +1250,8 @@
      "op": "sound.measure",
      "params": {
       "audio": "music/pad.wav",
-      "cues": "sound/cues.json"
+      "cues": "sound/cues.json",
+      "music_cue": "pad"
      },
      "inputs": [
       "music/pad.wav",
@@ -1226,7 +1273,14 @@
     {
      "metrics": "sound/pad.metrics.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 249.1,
+    "wall_s": 141,
+    "usd": 0.003717,
+    "machines": "CPU t2d-standard-16 spot"
+   }
   },
   {
    "id": "mix",
@@ -1297,7 +1351,14 @@
     {
      "metrics": "mix/metrics.json"
     }
-   ]
+   ],
+   "measured": {
+    "date": "2026-12-09",
+    "machine_s": 94.3,
+    "usd": 0.001494,
+    "machines": "CPU t2d-standard-16 spot",
+    "note": "mix.build took 90 s of wall time and the short 53 s; they ran 32 minutes apart, waiting for the picture"
+   }
   }
  ],
  "merge_order": [

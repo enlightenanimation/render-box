@@ -1485,6 +1485,22 @@
     "render-box"
    ],
    "note": "human.build: MPFB2 runs only inside the image's Blender; its code is GPL-3.0-or-later and its data CC0-1.0, as its blender_manifest.toml declares. Unpacked into /opt/tools/mpfb/mpfb (76 MB); notice in images/licenses/mpfb/NOTICE.txt; the sha256 is the release zip's"
+  },
+  {
+   "name": "alicevision",
+   "version": "3.3.0",
+   "sha256": "f43f498312859af627f2f7f65a6d33c2a3411b37989b8b680c04c8c690dcb640",
+   "spdx": "MPL-2.0",
+   "source": "https://github.com/alicevision/AliceVision/releases/download/v3.3.0/AliceVision-3.3.0-Linux.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "video.camera_solve: the pinned Linux release (x86_64 only), size and SHA-256 checked, trimmed by common.sh's render_stage_alicevision to the five programs the op runs (cameraInit, featureExtraction, imageMatching, featureMatching, globalSfM) and the libraries ldd says they load from the release, about 1.3 GB (mostly the CUDA libraries Ceres and PopSift link; the op runs on the CPU); no learned weights; the release's bundled third-party licences are kept beside it",
+   "licence_files": [
+    "/opt/tools/alicevision/share/licenses/COPYING.md",
+    "/opt/tools/alicevision/share/licenses/LICENSE-MPL2.md",
+    "/opt/tools/alicevision/share/licenses/LICENSE-MIT-libmv.md"
+   ]
   }
  ],
  "weights": [

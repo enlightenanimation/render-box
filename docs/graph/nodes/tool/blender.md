@@ -110,6 +110,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
 - [previs.render](../op/previs.render.md) (`op:previs.render`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
+- [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`) uses this
 - [MaPa: Text-driven Photorealistic Material Painting for 3D Shapes](../paper/arxiv--2404.17569.md) (`paper:arxiv:2404.17569`) uses this
 - [PrevisWorld paper](../paper/arxiv--2612.02018.md) (`paper:arxiv:2612.02018`) uses this
 - [BlenderFusion](../paper/blenderfusion.md) (`paper:blenderfusion`) uses this

@@ -17,6 +17,7 @@ Frames are film, not slides: these ops move pixels and paths; they do not decide
 | SVG to PNG at a size, or SVG to PDF | `svg.render` | `out/image.png` or `out/image.pdf` |
 | Flat artwork (logo, icon, drawing) back to vectors | `svg.trace` | `out/trace.svg` |
 | Many pictures on one labelled sheet, to look at them together | `image.sheet` | `out/sheet.png` or `.jpg`, and `out/sheet.json` |
+| A model's "pixel art" made real: its grid found, one colour a cell, at 1x | `image.pixel_clean` | `out/pixel.png` (or `out/frames/`), `out/preview.png`, `out/pixel.json` |
 
 ## The fastest correct paths
 
@@ -47,6 +48,13 @@ Frames are film, not slides: these ops move pixels and paths; they do not decide
    For a model to look at, ask `format: "jpeg"`: a 40-picture PNG is several MB, the JPEG about a fifth of that.
    `out/sheet.json` gives each cell's `box` and its `picture` box inside it, by input name and label.
 
+6. **Pixel art from an image model.** `image.pixel_clean {frames: ["sprite.png"]}` (mode `recover`, the default)
+   finds the grid the model drew on, uneven cells included, and writes the art at 1x with one colour a cell and stray
+   colours merged. Name several frames of one size for an animation: they get one grid and one palette, so nothing
+   shimmers. `colors` asks a count, `palette` names the colours (`#rrggbb`). A picture with no pixel grid, or frames
+   that disagree on it, is refused `PIXEL_GRID_UNRELIABLE`: use `mode: "convert"` with `cells` (columns, default 64)
+   to pixelate any picture instead. Scale the result up with `image.edit`'s nearest neighbour, never a smooth resize.
+
 [`recipes.md`](recipes.md) has one call body and the check that proves it.
 
 ## Mistakes people make
@@ -58,6 +66,8 @@ Frames are film, not slides: these ops move pixels and paths; they do not decide
 - **Tracing a photograph.** `svg.trace` is for flat shapes. Count the paths and look at the result before you use a trace of a photo. Start from `colormode: "binary"` for a one-colour mark.
 - **A sheet past 4096 px a side.** Too many columns at a large `cell` is refused before the call runs; too many rows
   fails by name when it runs. Split the pictures over two sheets, or lower `cell`.
+- **Smoothing pixel art.** `image.convert` resizes smoothly: a 1x sprite from `image.pixel_clean` goes up whole
+  with nearest neighbour, or it blurs.
 - **Alpha into JPEG.** JPEG has no transparency. For a cut-out that must keep it, use `png`, `webp` or `avif`.
 
 ## How to prove it

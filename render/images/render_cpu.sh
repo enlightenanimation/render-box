@@ -96,6 +96,15 @@ SFIZZ_BYTES=19102967
 SFIZZ_SHA256=a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822
 # VCSL (CC0-1.0) at the v1.2.2-RC commit: twelve instruments, each file by size and sha256 in images/licenses/vcsl/FILES.tsv.
 VCSL_COMMIT=b6e6ac82d22248edee98a0bde185eb9ef6d439ad
+# SADIE II's KEMAR (D2) HRIRs at 48 kHz for sound.spatial's hrtf sadie_kemar (Apache-2.0, University of York): the
+# record's D2_HRIR_SOFA.zip by size and sha256, then its 48 kHz member by sha256.
+SADIE_URL='https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip?download=1'
+SADIE_BYTES=38042020
+SADIE_SHA256=2561af2c09688c95f3909303cd2ac51cb8c15abb574903f17f635e1376cbce94
+SADIE_MEMBER=D2_HRIR_SOFA/D2_48K_24bit_256tap_FIR_SOFA.sofa
+SADIE_MEMBER_SHA256=bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7
+# h5py reads a SOFA file (HDF5) in the tool venv, where sound.spatial runs; its wheel bundles libhdf5 (BSD-3-Clause).
+H5PY_VERSION=3.16.0
 # MediaPipe task bundles, path:bytes:sha256 under https://storage.googleapis.com/mediapipe-models/.
 MEDIAPIPE_TASKS="pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task:5777746:59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task:9398198:5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1 hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task:7819105:fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
 # Depth Anything V2 Small only (Apache-2.0; Base, Large and Giant are CC-BY-NC-4.0), file:bytes:sha256 at the revision.
@@ -159,6 +168,9 @@ TORCHVISION_WHEEL=torchvision-0.29.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl
 TORCHVISION_SHA256=ef220d4b21878c58947851beb7337382897159105f012f0c9c07bf7e84174d7e
 MERMAID_CLI_VERSION=12.2.0
 INKJS_VERSION=2.4.0
+XPRITE_VERSION=0.2.3
+# @xprite/pixelate was published after LIGHT_PIN_TIME: its row resolves at its own instant.
+PIXEL_PIN_TIME=2026-12-01T11:46:00Z
 LOTTIE_VERSION=5.13.0
 P5_VERSION=2.3.4
 D3_VERSION=7.9.2
@@ -378,6 +390,13 @@ npm install --prefix /opt/tools/inkjs "inkjs@${INKJS_VERSION}" --omit=dev --no-a
 [ "$(jq -r .version /opt/tools/inkjs/node_modules/inkjs/package.json)" = "$INKJS_VERSION" ] || render_fail "inkjs is not $INKJS_VERSION"
 chmod -R a+rX /opt/tools/inkjs
 render_record_binary inkjs "$INKJS_VERSION" MIT "npm:inkjs@${INKJS_VERSION}" /opt/tools/inkjs/node_modules/inkjs/package.json
+# @xprite/pixelate (MIT, no dependencies, its WASM inside) recovers pixel art's grid and palette for image.pixel_clean
+# (worker/pixel_clean.mjs), at PIXEL_PIN_TIME.
+npm_config_before="$PIXEL_PIN_TIME" npm install --prefix /opt/tools/xprite "@xprite/pixelate@${XPRITE_VERSION}" --omit=dev --no-audit --no-fund
+[ -s /opt/tools/xprite/node_modules/@xprite/pixelate/dist/index.js ] || render_fail "@xprite/pixelate installed no dist/index.js"
+[ "$(jq -r .version /opt/tools/xprite/node_modules/@xprite/pixelate/package.json)" = "$XPRITE_VERSION" ] || render_fail "@xprite/pixelate is not $XPRITE_VERSION"
+chmod -R a+rX /opt/tools/xprite
+render_record_binary xprite-pixelate "$XPRITE_VERSION" MIT "npm:@xprite/pixelate@${XPRITE_VERSION}" /opt/tools/xprite/node_modules/@xprite/pixelate/package.json
 
 echo "== whisper.cpp"
 # Built from source and pinned (common.sh's render_stage_whisper: whisper-cli and whisper-server from one tree, and the
@@ -636,6 +655,21 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   render_record_binary deep-filter "$DEEPFILTER_VERSION" "MIT OR Apache-2.0" "$DEEPFILTER_URL" /opt/tools/bin/deep-filter
 else
   echo "no deep-filter on $RENDER_ARCH: the release's aarch64 build is not pinned, so audio.clean runs only its FFmpeg methods here"
+fi
+
+echo "== AliceVision ${ALICEVISION_VERSION}, the pinned release trimmed to video.camera_solve's five programs (amd64 only)"
+# common.sh's render_stage_alicevision, or its stage taken prebuilt at its key; the release is x86_64 Linux only.
+if [ "$RENDER_ARCH" = amd64 ]; then
+  apt_install $RENDER_STAGE_APT_alicevision
+  render_stage_take alicevision || render_stage_alicevision
+  # --help exits non-zero, so its words are kept first and read after (a pipe into grep fails under pipefail)
+  av_help="$(ALICEVISION_ROOT=/opt/tools/alicevision LD_LIBRARY_PATH=/opt/tools/alicevision/lib \
+    /opt/tools/alicevision/bin/aliceVision_globalSfM --help 2>&1 || true)"
+  grep -q -- '--extraInfoFolder' <<<"$av_help" \
+    || render_fail "AliceVision's globalSfM does not start: $(tail -n 2 <<<"$av_help")"
+  render_record_binary alicevision "$ALICEVISION_VERSION" MPL-2.0 "$ALICEVISION_URL" /opt/tools/alicevision/bin/aliceVision_globalSfM
+else
+  echo "no AliceVision on $RENDER_ARCH: its release is x86_64 Linux only, so video.camera_solve refuses NOT_IN_IMAGE here"
 fi
 
 case "$RENDER_TOOLS" in gpu-tools|first-use) ;; *) render_fail "RENDER_TOOLS is '$RENDER_TOOLS', not gpu-tools or first-use" ;; esac
@@ -898,7 +932,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   # OpenTimelineIO. supervision goes without PyAV: PyPI's av wheel bundles an FFmpeg with x264, which this image carries
   # nowhere; only supervision's video readers import it. The other pins are the versions the ml venv already holds.
   light_hold /opt/tools/venv/bin/python /tmp/light/tools.held
-  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0"
+  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0" "h5py==${H5PY_VERSION}"
   light_held /opt/tools/venv/bin/python /tmp/light/tools.held "scenedetect>opencv-python" "trackers>opencv-python>=4.8.0" "supervision>av>=14.2"
   render_record_pip /opt/tools/venv/bin/python scenedetect BSD-3-Clause
   render_record_pip /opt/tools/venv/bin/python mido MIT
@@ -906,6 +940,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/venv/bin/python opentimelineio Apache-2.0
   render_record_pip /opt/tools/venv/bin/python trackers Apache-2.0
   render_record_pip /opt/tools/venv/bin/python supervision MIT
+  render_record_pip /opt/tools/venv/bin/python h5py BSD-3-Clause
 
   # The ml venv: librosa and beat_this with torchaudio's CPU wheel.
   mkdir -p /tmp/wheels
@@ -1033,6 +1068,54 @@ PY
   render_record_binary sfizz_render "$SFIZZ_VERSION" "BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL" \
     "$SFIZZ_URL" /opt/tools/bin/sfizz_render
 
+  # Surge XT's surgepy for music.render's surge: instruments (GPL-3.0): common.sh's render_stage_surge, or taken prebuilt
+  # at its key. It runs only as its own program (worker/surge_xt_render.py, with /opt/tools/surge on PYTHONPATH); nothing
+  # else imports it. The build's headers (python3-dev, and the X11, FreeType and ALSA ones JUCE's juceaide helper compiles
+  # against) and what they brought are purged after the row: the module links no libpython.
+  if ! render_stage_take surge; then
+    dpkg-query -W -f='${Package}\n' | LC_ALL=C sort > /tmp/light/apt-before-surge.txt
+    apt_install $RENDER_STAGE_APT_surge
+    render_stage_surge
+    SURGE_ADDED="$(dpkg-query -W -f='${Package}\n' | LC_ALL=C sort | comm -13 /tmp/light/apt-before-surge.txt - | tr '\n' ' ')"
+    # shellcheck disable=SC2086
+    [ -z "${SURGE_ADDED// /}" ] || apt-get purge -y $SURGE_ADDED > /dev/null || render_fail "could not purge Surge XT's build packages: $SURGE_ADDED"
+  fi
+  SURGEPY="$(find /opt/tools/surge/surgepy -maxdepth 1 -name '_surgepy.cpython-312-*.so' | sed -n 1p)"
+  [ -n "$SURGEPY" ] || render_fail "no cp312 _surgepy module in /opt/tools/surge/surgepy"
+  SURGE_LDD="$(ldd "$SURGEPY")"   # captured: a grep -q cut short under pipefail reads as a pass
+  ! grep 'not found' <<<"$SURGE_LDD" || render_fail "surgepy misses a library: $(grep 'not found' <<<"$SURGE_LDD" | tr -s ' \t\n' ' ')"
+  ! grep 'libpython' <<<"$SURGE_LDD" || render_fail "surgepy links a libpython: the image's CPython must load it as a module"
+  # The interpreter music.render starts it with (python.vision, -s, the module's folder on PYTHONPATH): the init patch
+  # sounds for a held note.
+  surge_ok=1
+  PYTHONPATH=/opt/tools/surge /opt/tools/venv/bin/python -s - > /tmp/light/surge-check.txt 2>&1 <<'PY' || surge_ok=0
+import surgepy
+s = surgepy.createSurge(48000)
+s.playNote(0, 60, 100, 0)
+peak = 0.0
+for _ in range(200):
+    s.process()
+    peak = max(peak, float(abs(s.getOutput()).max()))
+assert peak > 1e-3, f"the init patch made no sound: peak {peak}"
+print(f"surgepy {surgepy.getVersion()}: block {s.getBlockSize()}, peak {peak:.3f}")
+PY
+  [ "$surge_ok" = 1 ] || render_fail "surgepy does not run: $(tail -c 600 /tmp/light/surge-check.txt)"
+  cat /tmp/light/surge-check.txt
+  render_record_binary surgepy 1.3.4 GPL-3.0-or-later "git+https://github.com/surge-synthesizer/surge@${SURGE_COMMIT}" "$SURGEPY"
+
+  # SADIE II's KEMAR set for sound.spatial's hrtf sadie_kemar, one file at /opt/tools/hrtf/sadie_d2_48k.sofa.
+  light_fetch "$SADIE_URL" /tmp/sadie-d2.zip "$SADIE_BYTES" "$SADIE_SHA256"
+  mkdir -p /opt/tools/hrtf
+  python3 -I -c 'import shutil, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z, z.open(sys.argv[2]) as src, open(sys.argv[3], "wb") as dst:
+    shutil.copyfileobj(src, dst)' /tmp/sadie-d2.zip "$SADIE_MEMBER" /opt/tools/hrtf/sadie_d2_48k.sofa \
+    || render_fail "D2_HRIR_SOFA.zip has no $SADIE_MEMBER"
+  echo "$SADIE_MEMBER_SHA256  /opt/tools/hrtf/sadie_d2_48k.sofa" | sha256sum -c --strict --quiet - \
+    || render_fail "$SADIE_MEMBER is not the pinned file (sha256 $SADIE_MEMBER_SHA256)"
+  rm -f /tmp/sadie-d2.zip
+  chmod -R a+rX /opt/tools/hrtf
+  render_record_weight sadie-ii-d2-48k "zenodo 12092466" Apache-2.0 "$SADIE_URL" /opt/tools/hrtf/sadie_d2_48k.sofa
+
   # VCSL's twelve instruments for lib:<name>: /opt/tools/instruments/<name>/<name>.sfz with its samples below it, at the
   # paths the .sfz names, so they resolve unchanged. Each file by size and sha256 (licenses/vcsl/FILES.tsv).
   mkdir -p /opt/tools/instruments
@@ -1123,6 +1206,7 @@ VCSL
   for pair in thorvg:/opt/tools/share/licenses/thorvg gltf-transform:/opt/tools/share/licenses/gltf-transform \
               vmaf:/opt/tools/share/licenses/vmaf fluidsynth:/opt/tools/share/licenses/fluidsynth \
               puredata:/opt/tools/share/licenses/puredata sfizz:/opt/tools/share/licenses/sfizz vcsl:/opt/tools/instruments \
+              surge:/opt/tools/surge/licenses sadie:/opt/tools/hrtf \
               mediapipe-models:/opt/tools/share/licenses/mediapipe-models \
               depth-anything-v2-small:/opt/tools/models/depth-anything-v2-small opencv-zoo:/opt/tools/models/opencv-zoo \
               beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb \
@@ -1207,6 +1291,12 @@ EOF
 chmod 755 /tmp/bsmoke/run.sh
 RSS_BLENDER="$(render_peak_rss_mib su agent -s /bin/bash /tmp/bsmoke/run.sh)"
 [ -s /tmp/bsmoke/frame_0001.png ] || render_fail "blender rendered no CPU Cycles frame"
+# A world writer's render in a session reloads a changed file before it draws (Bell, 10 Dec 2026): the session's own
+# render_one, in this Blender, as worker/session_reload_check.py drives it.
+su agent -s /bin/bash -c "cd /tmp/bsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
+  --python-exit-code 3 --python /opt/render/render/worker/session_reload_check.py -- /tmp/bsmoke" >/tmp/bsmoke/reload.log 2>&1 \
+  || { tail -n 20 /tmp/bsmoke/reload.log >&2; render_fail "a session render did not reload a changed file before it drew"; }
+grep "^session reload" /tmp/bsmoke/reload.log
 fi
 
 echo "== the tool ops on fixtures"
@@ -1223,7 +1313,7 @@ jq -n --arg skip "$RENDER_SMOKE_SKIP" --arg video "$RENDER_FIXTURE_VIDEO" --arg 
   > /tmp/toolsmoke/flavour.json
 chmod a+r /tmp/toolsmoke/flavour.json
 cat > /tmp/toolsmoke/smoke.py <<'PY'
-import json, math, os, pathlib, shutil, subprocess, sys, time, types, zipfile
+import json, math, os, pathlib, shutil, struct, subprocess, sys, time, types, zipfile
 sys.path.insert(0, "/opt/render")
 from render import ops, protocol
 
@@ -1427,6 +1517,8 @@ HUMANOID = """<mujoco model="Humanoid">
 </mujoco>"""
 
 
+
+
 def fixture(folder):
     """The shared inputs: a still, a 1 s clip, a tone, an SVG, a shader, a Lottie, a page and the programs."""
     f = folder
@@ -1435,6 +1527,10 @@ def fixture(folder):
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=white:s=640x480,drawbox=x=0:y=0:w=320:h=480:color=black:t=fill", "-frames:v", "1", str(f / "mask.png"))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10", "-f", "lavfi", "-i", "sine=duration=1", "-shortest", "-c:v", FLAVOUR["fixture_video"], "-c:a", "aac", str(f / "clip.mp4"))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", str(f / "tone.wav"))
+    # image.pixel_clean's two frames: 32 x 24 cells of the test card, each cell drawn 8 px square as a generator would.
+    for i in (1, 2):
+        sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=32x24:rate=10", "-vf",
+           f"select=eq(n\\,{i}),scale=256:192:flags=neighbor", "-frames:v", "1", str(f / f"pix{i}.png"))
     # A steady 4 s voice-band tone at 48 kHz: the converter's source and its reference (no contrast reads as speech).
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=180:duration=4", "-ar", "48000", "-ac", "1", str(f / "voice.wav"))
     # video.face_replace's composite-only path: an edited matte (white box) and a VP9 replacement with alpha, one second
@@ -1460,6 +1556,15 @@ def fixture(folder):
     # physics.fit's parameter (gravity, which physics.run's humanoid trace fell under) and crowd.run's two groups
     # crossing around a pillar (physics-batch session's cases, 8 Dec 2026)
     (f / "fit_gravity.json").write_text(json.dumps([{"name": "gravity_z", "lo": -12, "hi": -8, "init": -9}]))
+    # video.camera_solve's plate (camera-solve session, 9 Dec 2026): 48 Cycles frames of textured blocks from a known
+    # orbiting camera, and that camera (camplate_truth.json), made only where the image carries AliceVision and Blender
+    if os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]) and os.path.isfile(protocol.IMAGE_TOOLS["blender"]):
+        (f / "camplate").mkdir()
+        sh(protocol.IMAGE_TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3",
+           "--python", "/opt/render/render/worker/camera_solve_blend.py", "--", "plate", str(f / "camplate"))
+        sh(FFMPEG, "-y", "-v", "error", "-framerate", "24", "-i", str(f / "camplate" / "f%03d.png"), "-c:v",
+           FLAVOUR["fixture_video"], "-crf", "12", "-pix_fmt", "yuv420p", str(f / "camplate.mp4"))
+        shutil.copyfile(f / "camplate" / "truth.json", f / "camplate_truth.json")
     (f / "crowd.json").write_text(json.dumps({"schema": "render.crowd.v1", "area": [-10, -10, 10, 10],
         "obstacles": [{"center": [0, 0], "radius": 1}],
         "groups": [{"id": g, "count": 20, "spawn": a, "goal": b, "speed": [1.3, 0.2], "radius": 0.25,
@@ -1486,6 +1591,12 @@ def fixture(folder):
                               "#X msg 120 220 \\; pd quit;\n#X connect 0 0 1 0;\n#X connect 2 0 3 0;\n"
                               "#X connect 3 0 6 0;\n#X connect 4 0 5 0;\n#X connect 5 0 6 0;\n#X connect 0 0 7 0;\n"
                               "#X connect 7 0 8 0;\n#X connect 8 0 6 0;\n#X connect 7 0 9 0;\n#X connect 9 0 10 0;\n")
+    # A Surge XT lead (surge: instruments): one region on a patch written as parameter paths from the init patch.
+    (f / "s.region.json").write_text(json.dumps({"schema": "studio.midi_region.v1", "id": "s", "start_beat": "0",
+                                                 "length_beats": "4", "instrument": "surge:lead.surge.json",
+                                                 "notes": {"n1": {"pitch": 64, "start": "0", "dur": "2", "vel": 100}}}))
+    (f / "lead.surge.json").write_text(json.dumps({"schema": "studio.surge_patch.v1", "params": {
+        "scene/0/filterunit/0/cutoff": -12.0, "scene/0/filterunit/0/resonance": 0.3, "scene/0/adsr/0/r": -2.0}}))
     # Designed sounds, foley and a mix, all made by code: one wood hit, one contact event, a mix of the tone in a
     # synthetic room.
     (f / "a.design.json").write_text(json.dumps({"sounds": [{"id": "hit", "kind": "impact", "material": "wood",
@@ -1517,6 +1628,16 @@ def fixture(folder):
     (f / "scene.py").write_text("from manim import *\nclass Dot1(Scene):\n    def construct(self):\n        self.add(Dot())\n")
     # No Blender API here: an empty scene script renders Blender's factory startup scene as it is.
     (f / "startup.py").write_text("# Blender's startup scene, rendered as it is\n")
+    # blender.render's splat set: a 20 x 20 plane of red Gaussian splats in the 3D Gaussian splatting PLY layout
+    # (position, normal, f_dc colour, logit opacity, log scale, rotation), which Blender imports as one point cloud.
+    names = ("x", "y", "z", "nx", "ny", "nz", "f_dc_0", "f_dc_1", "f_dc_2", "opacity", "scale_0", "scale_1", "scale_2",
+             "rot_0", "rot_1", "rot_2", "rot_3")
+    rows = [(-2 + 4 * i / 19, -2 + 4 * j / 19, 0.0, 0.0, 0.0, 0.0, 1.418, -1.418, -1.418, 6.0, -1.7, -1.7, -6.2,
+             1.0, 0.0, 0.0, 0.0) for i in range(20) for j in range(20)]
+    (f / "splat_plane.ply").write_bytes(
+        ("ply\nformat binary_little_endian 1.0\nelement vertex %d\n" % len(rows)
+         + "".join("property float %s\n" % n for n in names) + "end_header\n").encode()
+        + b"".join(struct.pack("<17f", *r) for r in rows))
     (f / "box.json").write_text(json.dumps({"objects": [{"box": [200, 140, 440, 340], "label": "red box"}]}))
     (f / "clipbox.json").write_text(json.dumps({"objects": [{"box": [60, 40, 260, 200]}]}))
     # motion.match's path (a 3 m walk, then a second's stand) and motion.retarget's source: a three-frame BVH with the CMU skeleton's
@@ -1719,6 +1840,9 @@ CASES = [
     *[("image.convert", {"image": "still.png", "format": f, "width": 320}, ["still.png"], [f"image.{s}"])
       for f, s in (("png", "png"), ("jpeg", "jpg"), ("webp", "webp"), ("avif", "avif"), ("tiff", "tif"), ("gif", "gif"))],
     ("image.cutout", {"image": "still.png", "mask": "mask.png", "feather": 2}, ["still.png", "mask.png"], ["cutout.png"]),
+    # image.pixel_clean recovers both frames' 32 x 24 grid as one grid and one palette (checked below)
+    ("image.pixel_clean", {"frames": ["pix1.png", "pix2.png"]}, ["pix1.png", "pix2.png"],
+     ["frames/0001.png", "frames/0002.png", "preview.png", "pixel.json"]),
     ("image.sheet", {"images": ["still.png", "mask.png"], "labels": ["1 the still", "2 its mask"], "mode": "pairs"}, ["still.png", "mask.png"], ["sheet.png", "sheet.json"]),
     ("image.edit", {"image": "still.png", "overlays": ["mask.png"], "format": "png", "ops": ['{"op":"crop","x":0,"y":0,"width":32,"height":32}', '{"op":"composite","image":"mask.png","x":0,"y":0,"opacity":0.5}', '{"op":"text","text":"ok","x":2,"y":2,"size":12}']}, ["still.png", "mask.png"], ["edited.png", "edit.json"]),
     *[("media.transcode", {"input": "clip.mp4", "container": c, "video": v}, ["clip.mp4"], [f"output.{c}"])
@@ -1729,6 +1853,7 @@ CASES = [
     ("score.from_cuts", {"hits": [12, 36, 60], "fps": 24}, ["a.cue.json"], ["tempo.json", "score.json", "metrics.json"]),
     ("music.midi", {}, ["a.region.json"], ["score.mid", "regions.json"]),
     ("music.render", {}, ["a.region.json"], ["render.wav", "score.mid", "report.json"]),
+    ("music.render", {}, ["s.region.json", "lead.surge.json"], ["render.wav", "score.mid", "report.json"]),
     ("sound.resample", {"audio": "tone.wav", "semitones": 12, "slice": "grid", "bpm": 120, "grid_beats": "1/4"}, ["tone.wav"],
      ["resampled.wav", "instrument.sfz", "slices.json"]),
     ("sound.measure", {"audio": "tone.wav", "target_lufs": -16, "tolerance_lu": 20}, ["tone.wav"], ["metrics.json"]),
@@ -1739,6 +1864,8 @@ CASES = [
     ("mix.build", {"mix": "a.mix.json"}, ["a.mix.json", "tone.wav"], ["mix.wav", "mix.json", "metrics.json"]),
     ("sound.spatial", {"spatial": "a.spatial.json", "format": "both"}, ["a.spatial.json", "tone.wav"],
      ["spatial/binaural.wav", "spatial/foa.wav", "metrics.json"]),
+    ("sound.spatial", {"spatial": "a.spatial.json", "hrtf": "sadie_kemar"}, ["a.spatial.json", "tone.wav"],
+     ["spatial/binaural.wav", "metrics.json"]),
     ("video.frames", {"video": "clip.mp4", "count": 4, "sheet": True}, ["clip.mp4"], ["frame_0001.png", "sheet.png"]),
     ("video.frames", {"video": "clip.mp4", "times": [0.1, 0.5], "format": "jpeg"}, ["clip.mp4"], ["frame_0001.jpg", "frame_0002.jpg"]),
     ("image.convert", {"image": "still.png", "format": "webp", "width": 20, "height": 20, "fit": "cover", "quality": 50, "blur_sigma": 2}, ["still.png"], ["image.webp"]),
@@ -1806,6 +1933,11 @@ CASES = [
     # video.pose_track on a clip with nobody in it: both models load and read every frame; its report says no_body and
     # no_face (checked below). puppet.render draws the puppet over curves, the BVH and the face (checked below).
     ("video.pose_track", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["report.json"]),
+    # a 48-frame Cycles orbit of textured blocks with a known camera (camplate.mp4, camplate_truth.json): the solve
+    # must pass its own blockers and land within 3% of the true focal and 1 degree of the true turn (checked below)
+    ("video.camera_solve", {"video": "camplate.mp4", "fps": 24}, ["camplate.mp4"],
+     ["cameras.json", "camera.blend", "points.ply", "metrics.json"]),
+
     ("puppet.render", {"rig": "puppet_rig.json", "curves": "puppet.curves.jsonl", "motion": "step.bvh",
                        "face": "puppet_face.json"},
      ["puppet_rig.json", "puppet.curves.jsonl", "step.bvh", "puppet_face.json", "p_torso.png", "p_arm.png",
@@ -1844,6 +1976,10 @@ CASES = [
                         "resolution_x": 160, "resolution_y": 90}, ["startup.py"], ["frame_0001.png", "frame_0002.png"]),
     ("blender.render", {"script": "startup.py", "frame_start": 1, "frame_end": 1, "samples": 4, "format": "OPEN_EXR",
                         "resolution_x": 160, "resolution_y": 90}, ["startup.py"], ["frame_0001.exr"]),
+    # ... and a splat set imported beside the startup cube (a PLY Blender read as a mesh would refuse the call).
+    ("blender.render", {"script": "startup.py", "splats": ["splat_plane.ply"], "frame_start": 1, "frame_end": 1,
+                        "samples": 4, "resolution_x": 160, "resolution_y": 90}, ["startup.py", "splat_plane.ply"],
+     ["frame_0001.png"]),
 ]
 
 
@@ -1877,6 +2013,9 @@ def main():
             continue
         if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
             report.append({"op": op, "params": params, "skipped": "no Godot: the second tool wave is not in this image"})
+            continue
+        if op == "video.camera_solve" and not os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]):
+            report.append({"op": op, "params": params, "skipped": "no AliceVision: its release is x86_64 Linux only"})
             continue
         if params.get("engine") == "web" and not (os.environ.get("CHROME")
                                                   and os.path.isdir(protocol.IMAGE_TOOLS["hyperframes"])):
@@ -1947,6 +2086,31 @@ def main():
             if facts.get("frames") != 10 or facts.get("frames_with_body") != 0 or "no_body" not in facts \
                     or facts.get("frames_with_face") != 0:
                 missing.append(f"pose_track: {report[-1]['pose_track']}, not 10 frames with nobody found")
+        if op == "video.camera_solve" and done.returncode == 0 and not missing:
+            # The solve against the plate's own camera: its lens within 3% of the true focal, and the turn from the
+            # first frame to the last within 1 degree of the true turn (rotation alone: the scale is the solve's own).
+            solved = json.loads((work / "out" / "cameras.json").read_text())
+            truth = json.loads((shared / "camplate_truth.json").read_text())
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            rows = solved["frames"]
+
+            def turn(a, b):   # the angle of R_a^T R_b, from Blender matrix_world rows
+                ra, rb = [r[:3] for r in a[:3]], [r[:3] for r in b[:3]]
+                trace = sum(ra[k][i] * rb[k][i] for i in range(3) for k in range(3))
+                return math.degrees(math.acos(max(-1.0, min(1.0, (trace - 1) / 2))))
+            focal_err = abs(solved["lens"]["fx"] - truth["fx_px"]) / truth["fx_px"]
+            turn_err = abs(turn(rows[0]["matrix_world"], rows[-1]["matrix_world"])
+                           - turn(truth["frames"][0], truth["frames"][-1])) if rows[0]["solved"] and rows[-1]["solved"] else None
+            report[-1]["camera_solve"] = {"solved": sum(r["solved"] for r in rows), "frames": len(rows),
+                                          "focal_err": round(focal_err, 4), "turn_err_deg": turn_err,
+                                          "rms_px": metrics["facts"]["reprojection_rms_px"], "verdict": metrics["verdict"]}
+            if len(rows) != 48 or metrics["verdict"] != "pass" or focal_err > 0.03 or turn_err is None or turn_err > 1.0:
+                missing.append(f"camera_solve: {report[-1]['camera_solve']}, not 48 frames within 3% focal and 1 degree")
+        if op == "image.pixel_clean" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "pixel.json").read_text())
+            report[-1]["pixel_clean"] = {k: facts.get(k) for k in ("cols", "rows", "frames")}
+            if (facts.get("cols"), facts.get("rows"), facts.get("frames")) != (32, 24, 2):
+                missing.append(f"pixel_clean: {report[-1]['pixel_clean']}, not 32 x 24 cells in 2 frames")
         if op == "puppet.render" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "report.json").read_text())
             report[-1]["puppet"] = {"frames": facts.get("frames"), "mouth_changes": facts.get("mouth_changes"),
@@ -2104,6 +2268,19 @@ def main():
             report[-1]["mean_area_px"] = [r.get("mean_area_px") for r in rows]
             if len(rows) != 2 or any(r.get("frames") != 6 or not r.get("mean_area_px") for r in rows):
                 missing.append(f"two-object segment: {report[-1]['mean_area_px']} mean px over {len(rows)} objects")
+        if op == "music.render" and done.returncode == 0 and not missing and "lead.surge.json" in names:
+            # Surge XT itself played the region, and it sounds.
+            played = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["surge"] = {"engines": [s.get("engine") for s in played.get("stems") or []],
+                                   "peak_dbfs": played.get("peak_dbfs")}
+            if report[-1]["surge"]["engines"] != ["surge-xt"] or not (played.get("peak_dbfs") or -999) > -60:
+                missing.append(f"music.render surge: {report[-1]['surge']}")
+        if op == "sound.spatial" and done.returncode == 0 and not missing and params.get("hrtf") == "sadie_kemar":
+            # The measured KEMAR pairs rendered the pass, and the louder ear followed the source.
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["sadie"] = {"hrtf": scored.get("hrtf"), "verdict": scored.get("verdict")}
+            if report[-1]["sadie"] != {"hrtf": "sadie_kemar", "verdict": "pass"}:
+                missing.append(f"sound.spatial sadie_kemar: {report[-1]['sadie']}")
         if params.get("engine") in FIRST_RUN_ENGINES and (done.returncode != 0 or missing):
             # The web and Godot drivers' first run on a machine: the log shows what failed, the image is kept.
             report[-1]["first_run_failed"] = True

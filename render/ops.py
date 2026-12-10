@@ -118,7 +118,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-from .protocol import FRAME_CHUNK, FRAME_WALL_S, SHEET_COLUMNS_MAX, Param, call_pieces, default_wall_s, valid_path
+from .protocol import FRAME_CHUNK, FRAME_WALL_S, PIXEL_FRAMES_MAX, SHEET_COLUMNS_MAX, Param, call_pieces, default_wall_s
+from .protocol import valid_path
 from .protocol import HOSTED_CARRIES, IMAGE_TOOLS, default_container, default_video_codec, image_carries, video_encoder
 from .protocol import SESSION_FAMILIES as _SESSION_FAMILY_TABLE
 
@@ -741,9 +742,9 @@ def _scene_state(params: Mapping[str, Any]) -> dict[str, Any] | None:
     """A ``blender.render`` call on a warm scene: the patch its one-shot builder renders (``ops_cpu.render_patch``),
     which the session's Blender applies to the loaded file and undoes after, and the call's ``script`` when it names
     one: the session's Blender runs it on the loaded scene before the patch, as the one-shot render does, then loads
-    the file again (``worker/session_blender.py``, Scripts). None for a call with no ``.blend``, or one that asks for
-    its object log (``trace``), which only the one-shot render writes."""
-    if "blend" not in params or params.get("trace"):
+    the file again (``worker/session_blender.py``, Scripts). None for a call with no ``.blend``, one that asks for
+    its object log (``trace``) or one with splat sets (``splats``), which only the one-shot render writes or imports."""
+    if "blend" not in params or params.get("trace") or params.get("splats"):
         return None
     from .worker import ops_cpu  # noqa: PLC0415 - imported only when such a call is placed
     return {**ops_cpu.render_patch(params), **({"script": params["script"]} if "script" in params else {})}
@@ -763,6 +764,15 @@ def _gpu(name: str, *, wall: int, max_files: int, command: Callable, guidance: s
                   command=command, estimate=est, guidance=guidance + STATE_NOTES.get(state, ""), state=state,
                   params=params, frames=frames,
                   user_sized=user_sized, offered=False, machines=GPU_MACHINES, vram_gib=8.0)
+
+
+#: ``image.geometry`` and ``image.lift_to_splat`` a call, from their L4 probe: neither row has run on its own class yet.
+GEOMETRY_ESTIMATE = estimate(8.2, "call", "an estimate from live 12-10 on an L4 (the row's class is unmeasured): a "
+                             "1024x768 still in 8.0 to 8.2 s a call, 17.8 s the first on a cold machine; MoGe-2 ViT-B "
+                             "loads in 2.0 s, infers in 0.11 s warm and peaks at 1.4 GiB")
+LIFT_ESTIMATE = estimate(11.1, "call", "an estimate from live 12-10 on an L4 (the row's class is unmeasured): 786,432 "
+                         "splats (53 MB) from a 1024x768 still in 1.1 s with image.geometry's file, 11.1 s with Depth "
+                         "Anything V2 Small")
 
 
 #: ``sandbox.run`` may name at most this many declared outputs, and write at most this many files.
@@ -944,7 +954,7 @@ GPL_FFMPEG_OPS = {"media.evidence": "blackframe"}
 #: The rows that run in the ML set's interpreter (``protocol.ML_TOOLS``), which an image without the set lists
 #: unavailable (``toolchain.unavailable``) and their builders refuse (``protocol.ML_SET_ABSENT``).
 ML_SET_OPS = ("audio.speak", "audio.direct", "video.lip_sync", "video.grade_match", "video.relight", "video.interpolate", "video.upscale",
-              "face.from_audio")
+              "face.from_audio", "image.geometry", "image.lift_to_splat")
 
 
 #: Rows that run in one of the GPU image's interpreters, each with the tool key it needs and what an engine whose image
@@ -1182,7 +1192,8 @@ CORE = Pack("core", (
                     "format": Param("enum", choices=("PNG", "OPEN_EXR")),
                     "resolution_x": Param("int", minimum=16, maximum=16384),
                     "resolution_y": Param("int", minimum=16, maximum=16384),
-                    "resolution_percentage": Param("int", minimum=1, maximum=100), "trace": Param("bool")},
+                    "resolution_percentage": Param("int", minimum=1, maximum=100), "trace": Param("bool"),
+                    "splats": Param("argv")},
             est=estimate(60, "frame", "live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an "
                          "L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 and a low one on 16 vCPU"),
             guidance=("Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and "
@@ -1204,7 +1215,13 @@ CORE = Pack("core", (
                       "rendering object's on-screen box through the scene camera (culled when behind it or out of "
                       "view), type, base colour, text and world position, and the camera's position; it takes one "
                       "output slot of its own and runs the render one-shot, never on a warm scene. measure.trace scores "
-                      "it against a golden scene's log.")),
+                      "it against a golden scene's log. splats: a list of up to 16 of the call's inputs, each a "
+                      "Gaussian splat file (.ply in the 3D Gaussian splatting layout, as image.lift_to_splat writes, or "
+                      ".spz): each is imported as one point cloud named by its file name, in a Splats collection, before "
+                      "your script runs, so the script can place it beside meshes. Cycles draws splats with their own "
+                      "baked colour, so scene lights do not change them; a mesh in front hides them, they hide a mesh "
+                      "behind them, and the depth pass carries their depth (live 12-09 on an L4: 786,769 splats at 1080p "
+                      "and 64 samples, 1.0 s a frame). A call with splats renders one-shot, never on a warm scene.")),
     # Unoffered (the module docstring, One class). 240 frames (10 s at 24 fps) a call: its 240 output slots, the log's
     # and the result's are 242 grants. Cycles renders with OptiX on the node's T4 and refuses to fall back to the CPU
     # (ops_gpu.blender_command). The family's GPU row for a future warm GPU node.
@@ -1436,6 +1453,26 @@ CORE = Pack("core", (
                       "text {op:'text', text, x, y, size?, color?, stroke_color?, stroke_width?, bg?, padding?, align?, max_width?}. "
                       "Every overlay image named by composite must also be listed in overlays (each an input file). "
                       "Uses DejaVu Sans Bold or Noto Sans CJK Bold when text contains CJK. Output is capped at 8192 px a side.")),
+    cpu_row("image.pixel_clean", image_label=("pixelclean", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+            default_wall=120, max_files=PIXEL_FRAMES_MAX + 2, command=_ops_tools("pixel_clean_command"),
+            params={"frames": Param("argv", required=True), "mode": Param("enum", choices=("recover", "convert")),
+                    "colors": Param("int", minimum=2, maximum=256), "palette": Param("argv"),
+                    "cells": Param("int", minimum=8, maximum=512)},
+            est=estimate(1.4, "image", "estimate from the 10 Dec 2026 bake-off, not a live call: on one Google t2d core "
+                         "worker/pixel_clean.mjs's median was 1.39 s a generated picture, p90 3.7 s"),
+            guidance=("Turns a picture into clean pixel art with @xprite/pixelate (MIT), on CPU. frames names 1 to "
+                      f"{PIXEL_FRAMES_MAX} pictures of one size (PNG, JPEG, WebP, BMP, GIF or TIFF), in order. mode recover "
+                      "(default) is for what an image model drew as pixel art: it finds the grid the model drew on, "
+                      "uneven cells included, and gives the art at 1x, one colour a cell, its stray colours merged. mode "
+                      "convert pixelates any picture at cells columns (default 64; rows by the shape). colors (2 to 256) "
+                      "asks that many colours; palette names the colours to use (#rrggbb each); otherwise recover merges "
+                      "near colours and convert keeps 16. Every frame shares one grid and one palette, so frames of an "
+                      "animation stay steady: recover takes the grid most frames agree on, and refuses the call "
+                      "PIXEL_GRID_UNRELIABLE when no grid has more than half of them, or none is pixel art at all (use "
+                      "convert for those). Writes out/pixel.png for one frame, out/frames/0001.png and on for more, "
+                      "out/preview.png (the first frame scaled up whole, about 512 px a side) and out/pixel.json (the "
+                      "size in cells, the palette, the grid and each frame's own reading). Scale up with image.edit's "
+                      "nearest neighbour; never smooth pixel art.")),
     cpu_row("image.cutout", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("image_cutout_command"),
             params={"image": Param("input", required=True), "mask": Param("input", required=True),
                     "feather": Param("float", minimum=0, maximum=64), "invert": Param("bool")},
@@ -1852,6 +1889,45 @@ CORE = Pack("core", (
                       "lengths, the travel and jerk, skate and penetration. Fingers are not tracked; a jump is not "
                       "lifted. A clip where nobody is found writes only the report, saying so. An image without the pose "
                       "models refuses NOT_IN_IMAGE.")),
+    cpu_row("video.camera_solve", image_label=("camsolve", "v1"), state=SOURCE, wall=1800, default_wall=300, max_files=4,
+            command=_ops_tools("camera_solve_command"), encodes=False,
+            params={"video": Param("input"), "frames": Param("argv"), "fps": Param("float", minimum=1, maximum=240),
+                    "start_s": Param("float", minimum=0, maximum=36000), "count": Param("int", minimum=8, maximum=600),
+                    "step": Param("int", minimum=1, maximum=30), "hfov_deg": Param("float", minimum=10, maximum=140),
+                    "depth_m": Param("float", minimum=0.01, maximum=100000),
+                    "min_solved": Param("float", minimum=0, maximum=1), "max_rms_px": Param("float", minimum=0.1, maximum=20),
+                    "min_points": Param("int", minimum=8, maximum=100000),
+                    "min_parallax_deg": Param("float", minimum=0, maximum=45),
+                    "max_abs_k1": Param("float", minimum=0, maximum=10)},
+            est=estimate(0.27, "frame", "design estimate from the 12-09 bench on a t2d-standard-16 (16 AMD vCPU), not yet "
+                         "metered live: 120 frames at 960 px solved in 23 to 41 s, median 28 s, over nine plates "
+                         "(render-engine.md, Camera solve)"),
+            guidance=("A filmed plate's camera, solved from its own pictures so CG can be laid on it "
+                      "(worker/camera_solve.py): AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, SIFT features "
+                      "matched along the plate and a global structure-from-motion solve, then measured. Name one clip "
+                      "as video (start_s, fps when the file has no rate) or the pictures in order as frames (8 to 256, "
+                      "one size; fps default 24); count (default 120, the frames solved) and step (every step-th) choose "
+                      "them; hfov_deg (default 45) is only the lens's first guess: the solve measures the focal. One "
+                      "pinhole lens with a radial k1 for the whole plate, solved. The world: "
+                      "the first solved frame's camera at the origin looking along +Y, up +Z, and the points it sees at "
+                      "a median depth of depth_m (default 5 m; pictures never give the true scale). Writes "
+                      "out/cameras.json (render.camera_solve.v1: the lens at plate size, fx fy cx cy px and k1 on "
+                      "focal-normalised coordinates, and each frame's source frame, time, solved, matrix_world "
+                      "(Blender's camera) and w2c (world to camera, 3x4, x right, y down, z ahead), reprojection RMS "
+                      "and points), out/camera.blend (camera solve_camera keyed every frame from frame 1 at the plate's rate and size, lens on a 36 mm "
+                      "sensor, shift from the principal point, and the mesh solve_points; a pinhole: undistort the "
+                      "plate by k1 first when it is not small), out/points.ply (the points and their colours) and "
+                      "out/metrics.json (studio.report.v1). Blockers: the share of frames solved (min_solved 0.9), "
+                      "the reprojection RMS on the 960 px working frames (max_rms_px 1.5) and the points (min_points "
+                      "100); warnings: parallax (min_parallax_deg 1; a camera that turns more than it moves) and "
+                      "|k1| (max_abs_k1 0.2; on a camera moving straight ahead the focal and the bend trade off). When "
+                      "fewer than min_solved of the frames are placed the solve runs once more with the next seed (its "
+                      "threads make runs vary) and keeps the better. A failed blocker writes all four files, then fails the call CAMERA_SOLVE_UNRELIABLE naming it: a "
+                      "nodal pan, a blurred whip or a plate with nothing fixed to track is refused, never returned as "
+                      "a camera. Time grows with the frames solved: about 0.27 s a frame on a 3XL (120 frames about 33 s, "
+                      "25 to 43 s by plate; 48 frames about 11 s); a plate smaller than the 960 px working size is "
+                      "quicker. To finish under 30 s, solve count 100 or fewer, or step 2 over a longer stretch. An "
+                      "image without AliceVision refuses NOT_IN_IMAGE.")),
     cpu_row("puppet.render", image_label=("puppet", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=96,
             command=_ops_tools("puppet_command"), encodes=True,
             params={"rig": Param("input", required=True), "curves": Param("input"), "motion": Param("input"),
@@ -2091,6 +2167,46 @@ CORE = Pack("core", (
                       "smaller and enlarged, so it looks soft. The fill is invented.")),
 
     # -- the ML set (worker/ml_media.py; images/render_ml.sh): consent rules as above for a face or a voice ------------
+    # image.geometry and image.lift_to_splat: a still's metric depth and camera (MoGe-2), and that depth as Gaussian
+    # splats blender.render draws beside meshes (its splats param).
+    cpu_row("image.geometry", image_label=("moge", "2-vitb"), state=READS, machines=GPU_MACHINES, vram_gib=2.0, cacheable=True,
+            seats=SEATS_HEAVY, wall=600, default_wall=120, max_files=4, command=_ops_tools("geometry_command"), encodes=False,
+            params={"image": Param("input", required=True), "fov_x_deg": Param("float", minimum=1, maximum=179),
+                    "resolution_level": Param("int", minimum=0, maximum=9)},
+            est=GEOMETRY_ESTIMATE,
+            guidance=("Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU machine: metric "
+                      "depth (metres along the camera's axis), surface normals, which pixels have a depth (sky and "
+                      "anything at infinity do not) and the camera's field of view. Writes out/geometry.npz (depth, "
+                      "normal, mask and the 3x3 intrinsics in pixels, OpenCV's camera frame: x right, y down, z forward), "
+                      "out/depth.png (16-bit, 65535 is the report's depth_png_max_m), out/normals.png and out/report.json "
+                      "(fov_x_deg, fov_y_deg, the depth's range). fov_x_deg: the camera's horizontal field of view when you "
+                      "know it, so the depth is solved for that camera instead of a guessed one. Pass it whenever the "
+                      "camera is known: on ten photos of known lens (10 Dec) the guess was within 2 degrees at 93 "
+                      "degrees and within 10 at 65 to 74, but read 20 to 39 degrees too wide at 20 to 41, so a long lens "
+                      "always reads wide. resolution_level 0 to 9 (default 9) trades detail for speed. Feed "
+                      "out/geometry.npz with the same image to image.lift_to_splat. The depth's shape held (1.6 to 8 per "
+                      "cent from a rendered room's true depth once scaled) but its metres did not (that room read 3.5 to "
+                      "5.4 times too near): check one known length before you build to it.")),
+    cpu_row("image.lift_to_splat", image_label=("splatlift", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=2.0,
+            cacheable=True, seats=SEATS_HEAVY, wall=600, default_wall=120, max_files=2, command=_ops_tools("lift_to_splat_command"),
+            encodes=False,
+            params={"image": Param("input", required=True), "geometry": Param("input"),
+                    "projection": Param("enum", choices=("perspective", "equirect")),
+                    "depth_scale": Param("float", minimum=0.01, maximum=10_000), "fov_x_deg": Param("float", minimum=1, maximum=179),
+                    "max_side": Param("int", minimum=64, maximum=4096)},
+            est=LIFT_ESTIMATE,
+            guidance=("Turns a still and its depth into Gaussian splats, one flat splat a pixel with the picture's own "
+                      "colour, seen from the camera that took it (the lift from WorldGen, Apache-2.0; no weights of its "
+                      "own). geometry is out/geometry.npz from image.geometry on the same image: its metric depth and "
+                      "camera are used as they are. Without it the depth comes from Depth Anything V2 Small, which knows "
+                      "no scale or camera, so depth_scale (the distance in metres of the nearest part of the picture) and "
+                      "fov_x_deg are then required. The picture is shrunk to max_side pixels on its long side first "
+                      "(default 1024: 786,432 splats and 53 MB for a 4:3 picture, fewer where it has no depth). Writes out/splats.ply (the 3D Gaussian splatting "
+                      "layout; name it in blender.render's splats) and out/report.json, whose camera (at the origin, "
+                      "rotation 90, 0, 0 degrees, sensor fit horizontal, fov_x_deg, shift) sees the splats as the picture; "
+                      "x right, y forward, z up, in metres. projection: perspective (the default) only: an equirectangular "
+                      "panorama is refused EQUIRECT_DEPTH_UNAVAILABLE, since no depth model here reads one. Splats carry "
+                      "the picture's lighting and nothing it hides: move the camera far and holes show.")),
     # One seat each: the speech models take 5 to 9 GiB, MuseTalk and SeedVR2 most of an L4's 24 GB.
     cpu_row("audio.speak", state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=1800, default_wall=600, max_files=64,
             command=_ops_tools("speak_command"), encodes=False,
@@ -2597,7 +2713,7 @@ CORE = Pack("core", (
                       "note where the value changes) and out/regions.json: each region's time in seconds, notes and "
                       "pitch range, its lanes' largest CC step, and problems (a note or lane outside its region, a CC "
                       "step above 16, a zipper). The .mid is derived: rebuild it, never merge or edit it.")),
-    cpu_row("music.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
+    cpu_row("music.render", image_label=("surge", "1-3-4"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
             command=_ops_tools("music_render_command"),
             declared=("out/render.wav", "out/score.mid", "out/report.json", "out/stems/"),
             params={"regions": Param("argv"), "tempo": Param("input"),
@@ -2686,7 +2802,8 @@ CORE = Pack("core", (
                       "max_true_peak_dbtp (default -1); clipping_samples, none at or above 0.999 full scale; "
                       "silent_throughout, something above silence_dbfs (default -60); cue_onsets_on_time, given cues "
                       "(sound.cues's out/cues.json), a detected onset within tolerance_frames (default 1) at fps "
-                      "(default 24) of each cue with onset true, each miss located at its frame; determinism_null_dbfs, "
+                      "(default 24) of each cue with onset true (with music_cue, only the cues on that cue's track, since "
+                      "the render is that track alone), each miss located at its frame; determinism_null_dbfs, "
                       "given reference (the same render made again), the largest sample difference at or below "
                       "null_dbfs (default -120). Warnings: loudness_integrated_lufs, ITU-R BS.1770-4 gated, within "
                       "tolerance_lu (default 1) of target_lufs; longest_gap_s at or below max_gap_s. A check with "
@@ -2761,7 +2878,9 @@ CORE = Pack("core", (
     # MACE with cuEquivariance's Apache layer fit 32 rows of 1,000 atoms in 30 GiB on a G4 (8 Dec 2026), under 1 GiB a
     # row, so one L4 slot (10 GiB) holds a call of about eight; a larger one fails PHYSICS_OVERFLOW by name. The GPU
     # bake's chem_mace case reads the peak of 8 rows x 1,008 atoms on each type it warms (CACHES.json, its "said").
-    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=10.0,
+    # G4 only (10 Dec 2026): the L4 warm's sizing, 8 rows x 1,008 atoms x 50 MACE steps, took 52.5 s at a 22,514 MiB
+    # peak of the L4's 24 GiB and exited 1; the plan put chem.batch on the G4 alone past 10 GiB or 30 s.
+    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=("g4",), vram_gib=24.0,
             command=_ops_tools("chem_batch_command"), declared=_SIM_OUTPUTS, params=_CHEM_BATCH,
             est=estimate(10.0, "call", "estimate from G4 measurements of the same engines, 8 Dec 2026: OpenMM 8.6.1 "
                          "ran a 1,000-atom system at about 4,000 ns/day alone and eight at 15,633 together under MPS; "
@@ -2866,7 +2985,7 @@ CORE = Pack("core", (
                       "octaves, importance-weighted, at least masking.min_index, default 0.7; misses located by time) "
                       "and, given reference (an earlier mix.wav), the re-render nulling against it. Warning: the "
                       "limiter taking more than 6 dB.")),
-    cpu_row("sound.spatial", state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
+    cpu_row("sound.spatial", image_label=("hrtf", "sadie-d2"), state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
             command=_ops_tools("sound_spatial_command"), declared=("out/spatial/", "out/metrics.json"),
             params={"spatial": Param("input", required=True), "dump": Param("input"),
                     "format": Param("enum", choices=("binaural", "foa", "both")),

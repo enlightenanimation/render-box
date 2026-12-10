@@ -661,6 +661,25 @@ def _fetch_inkjs() -> Fetch:
                  after=("node",))
 
 
+#: @xprite/pixelate (MIT, no dependencies, WASM inside): ``image.pixel_clean``'s grid recovery and palette.
+XPRITE_VERSION = "0.2.3"
+
+
+def _find_xprite(cache: Path) -> Found | None:
+    package = _cached(cache, "xprite/*/node_modules/@xprite/pixelate/package.json")
+    if package is None:
+        return None
+    version = _package_version(package)
+    if version is None or not (Path(package).parent / "dist" / "index.js").is_file():
+        return None
+    return Found(version, {"xprite": str(Path(package).parent)})
+
+
+def _fetch_xprite() -> Fetch:
+    return Fetch("registry.npmjs.org", 2, XPRITE_VERSION,
+                 lambda part: _npm_install(part, [f"@xprite/pixelate@{XPRITE_VERSION}"]), after=("node",))
+
+
 #: The page libraries a page loads from ``vendor/`` (no GSAP: its licence excludes no-code animation tools), as the
 #: open image vendors them: ``{file in vendor/: (npm package@version, file in the package)}``.
 VENDOR = {"three.min.js": (f"three@{THREE_VERSION}", "three/build/three.min.js"),
@@ -837,6 +856,18 @@ def _find_sfizz(_cache: Path) -> Found | None:
         return None
     folder = os.environ.get("RENDER_INSTRUMENTS", "")
     return Found("unknown", {"sfizz_render": path, **({"instruments": folder} if os.path.isdir(folder) else {})})
+
+
+def _find_surge(_cache: Path) -> Found | None:
+    """Surge XT's Python binding: the folder ``RENDER_SURGEPY`` names, holding the ``surgepy`` package."""
+    folder = os.environ.get("RENDER_SURGEPY", "")
+    return Found("1.3.4", {"surgepy": folder}) if folder and os.path.isfile(os.path.join(folder, "surgepy", "__init__.py")) else None
+
+
+def _find_hrtf(_cache: Path) -> Found | None:
+    """The SADIE II KEMAR set: the folder ``RENDER_HRTF`` names, holding ``sadie_d2_48k.sofa``."""
+    folder = os.environ.get("RENDER_HRTF", "")
+    return Found("D2", {"hrtf": folder}) if folder and os.path.isfile(os.path.join(folder, "sadie_d2_48k.sofa")) else None
 
 
 def _find_pd(_cache: Path) -> Found | None:
@@ -1024,6 +1055,18 @@ def _find_mpfb(cache: Path) -> Found | None:
     return Found(MPFB_VERSION, {"mpfb": folder})
 
 
+#: ``video.camera_solve``'s AliceVision: the release's own Linux build (the image's /opt/tools/alicevision, trimmed to
+#: the five programs it runs; ``alicevision/<version>`` in the tools cache on a native host).
+ALICEVISION_VERSION = "3.3.0"
+
+
+def _find_alicevision(cache: Path) -> Found | None:
+    folder = _cached(cache, "alicevision/*")
+    if folder is None or not (Path(folder) / "bin" / "aliceVision_globalSfM").is_file():
+        return None
+    return Found(ALICEVISION_VERSION, {"alicevision": folder})
+
+
 #: ``motion.match``'s library version (``images/motion_library.json``'s ``version``).
 MOTION_LIBRARY_VERSION = "1"
 
@@ -1127,8 +1170,8 @@ TOOLS: tuple[Tool, ...] = (
          ("chrome",), _find_chrome, _fetch_chrome,
          {"linux": "sudo apt install chromium-headless-shell (Debian); a full Chrome or Chromium does not run the page ops "
                    "on Linux"}),
-    Tool("node", "Node.js", NODE_VERSION, "MIT", (*PAGE_OPS, "web.pdf", "mermaid.render"), ("node",), _find_node,
-         _fetch_node),
+    Tool("node", "Node.js", NODE_VERSION, "MIT", (*PAGE_OPS, "web.pdf", "mermaid.render", "image.pixel_clean"), ("node",),
+         _find_node, _fetch_node),
     Tool("hyperframes", "HyperFrames", HF_VERSION, "Apache-2.0", PAGE_OPS, ("hyperframes",), _find_hyperframes,
          _fetch_hyperframes, exact=True),
     Tool("mermaid", "mermaid-cli", MERMAID_VERSION, "MIT", ("mermaid.render",), ("mmdc", "mmdc.config"), _find_mermaid,
@@ -1158,8 +1201,8 @@ TOOLS: tuple[Tool, ...] = (
     Tool("whisper-model", "whisper model ggml-small.bin", "5359861c", "MIT", ("audio.transcribe",), ("whisper-model",),
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
-         ("image.sheet", "image.edit", "image.cutout", "svg.trace", "media.evidence", "sandbox.run", "audio.clean",
-          "audio.measure", "motion.match", "puppet.render"), ("python.gfx",),
+         ("image.sheet", "image.edit", "image.cutout", "image.pixel_clean", "svg.trace", "media.evidence", "sandbox.run",
+          "audio.clean", "audio.measure", "motion.match", "puppet.render"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
     Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
@@ -1199,6 +1242,8 @@ TOOLS: tuple[Tool, ...] = (
     # plays web builds without them; a call that needs one refuses NOT_IN_IMAGE by name.
     Tool("inkjs", "inkjs (story.compile's ink check, interactive.play's ink stories)", INKJS_VERSION, "MIT", (),
          ("inkjs",), _find_inkjs, _fetch_inkjs),
+    Tool("xprite", "@xprite/pixelate (image.pixel_clean)", XPRITE_VERSION, "MIT", ("image.pixel_clean",), ("xprite",),
+         _find_xprite, _fetch_xprite),
     Tool("godot", "Godot 4 headless (interactive.play's Godot games)", "4.7.2", "MIT", (), ("godot",),
          _find_single("godot", "godot", r"(\d+\.\d+(?:\.\d+)?)\.stable"),
          hint={OS: "install Godot 4.7 from godotengine.org and put godot on PATH, or use an image built with the second "
@@ -1214,6 +1259,16 @@ TOOLS: tuple[Tool, ...] = (
          hint={OS: "build sfizz 1.2.3 with SFIZZ_RENDER on, or use the Docker image, which carries it and the instruments"}),
     Tool("puredata", "Pure Data vanilla (sound.patch)", "0.55", "BSD-3-Clause", ("sound.patch",), ("pd",), _find_pd,
          hint={"macos": "brew install --cask pd", "linux": "sudo apt install --no-install-recommends puredata-core"}),
+    # No ops on either: music.render's other instrument kinds and sound.spatial's model HRTF run without them, and each
+    # refuses only its own input kind (surge:, hrtf sadie_kemar) by name.
+    Tool("surge", "Surge XT's Python binding surgepy (music.render's surge: instruments)", "1.3.4",
+         "GPL-3.0-or-later (its own program)", (), ("surgepy",), _find_surge,
+         hint={OS: "build Surge XT release_xt_1.3.4's surgepy target and set RENDER_SURGEPY to its folder, or use the "
+                   "Docker image, which carries it at /opt/tools/surge"}),
+    Tool("sadie", "SADIE II KEMAR (D2) 48 kHz HRIRs (sound.spatial's hrtf sadie_kemar)", "D2", "Apache-2.0", (),
+         ("hrtf",), _find_hrtf,
+         hint={OS: "put D2_48K_24bit_256tap_FIR_SOFA.sofa from Zenodo record 12092466 as sadie_d2_48k.sofa in a folder "
+                   "and set RENDER_HRTF to it, or use the Docker image, which carries it at /opt/tools/hrtf"}),
     Tool("openvoice", "OpenVoice V2 converter weights", OPENVOICE_REVISION[:8], "MIT", ("audio.voice_convert",),
          ("openvoice",), _find_openvoice, _fetch_openvoice),
     # No ops: audio.clean stays available without deep-filter, since its FFmpeg methods need only FFmpeg and
@@ -1227,6 +1282,14 @@ TOOLS: tuple[Tool, ...] = (
                        f"aarch64-unknown-linux-gnu build, but its bytes are not pinned yet, so the image does not "
                        "install it; audio.clean's method deepfilternet3 needs an amd64 engine, and its FFmpeg methods "
                        "run here")),
+    Tool("alicevision", "AliceVision (video.camera_solve)", ALICEVISION_VERSION, "MPL-2.0", ("video.camera_solve",),
+         ("alicevision",), _find_alicevision,
+         hint={OS: f"on Linux amd64, unpack AliceVision-{ALICEVISION_VERSION}-Linux.tar.gz from github.com/alicevision/"
+                   f"AliceVision/releases and put its aliceVision folder at <tools cache>/alicevision/"
+                   f"{ALICEVISION_VERSION}, or use the Docker image, which carries it at /opt/tools/alicevision"},
+         image_arches=("amd64",),
+         image_absent=(f"this arm64 image carries no AliceVision {ALICEVISION_VERSION}: its release is built for "
+                       "x86_64 Linux only, so video.camera_solve needs an amd64 engine")),
     Tool("bash", "bash (sandbox.run's bash runtime)", "any", "GPL-3.0+", (), ("bash",), _find_bash,
          hint={"windows": "install Git for Windows (Git Bash)"}),
 )

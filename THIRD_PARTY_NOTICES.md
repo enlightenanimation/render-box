@@ -85,6 +85,9 @@ person, never shipped here.
 | pd (Pure Data vanilla, puredata-core only) | tool or library, light set | apt snapshot (0.55.2) | BSD-3-Clause |
 | sfizz_render (sfizz 1.2.3, built in the image) | tool or library, light set | 1.2.3 | BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL |
 | vcsl-instruments (twelve VCSL instruments) | sample data, light set | v1.2.2-RC | CC0-1.0 |
+| surgepy (Surge XT's Python binding, built in the image) | tool or library, light set | 1.3.4 | GPL-3.0-or-later |
+| h5py | tool or library, light set | 3.16.0 | BSD-3-Clause |
+| sadie-ii-d2-48k (SADIE II KEMAR HRIRs, SOFA) | data, light set | D2 48 kHz | Apache-2.0 |
 | pyloudnorm | tool or library, wave two | 0.2.0 | MIT |
 | uharfbuzz | tool or library, wave two | 0.57.0 | Apache-2.0 AND MIT-Modern-Variant |
 | pretty-midi | tool or library, wave two | 0.2.11.post0 | MIT |
@@ -292,6 +295,12 @@ redistributed, the licence, where the licence text ships, and what is open.
 - **VCSL** (Versilian Community Sample Library, CC0-1.0) at commit `b6e6ac82`: twelve instruments, 159 MB, every file by
   size and sha256 (`render/images/licenses/vcsl/FILES.tsv`), at `/opt/tools/instruments/<name>/<name>.sfz` with the note
   and the repository's README.
+- **Surge XT** 1.3.4's Python binding `surgepy`, built in the image from tag `release_xt_1.3.4` (commit `f7b97c68`) with
+  its submodules (GPL-3.0-or-later; JUCE 7.0.12's ISC and GPL-3.0 modules, never AGPL; MIT, BSD and 0BSD libraries).
+  Run only as its own program by `music.render`'s `surge:` input. Note and texts at `/opt/tools/surge/licenses/`.
+- **SADIE II** KEMAR (D2) 48 kHz HRIRs (University of York, Apache-2.0, Zenodo record 12092466), the one SOFA member
+  of the pinned zip, by size and sha256, at `/opt/tools/hrtf/sadie_d2_48k.sofa` with its note and licence text; read
+  by `sound.spatial` through h5py 3.16.0 (BSD-3-Clause).
 - **MediaPipe pose (lite, full) and hand landmarker bundles**: unmodified, from Google's model storage. Apache-2.0, as
   Google's own model cards state ("Model Card BlazePose GHUM 3D" and "Model Card Hand Tracking (Lite/Full) with Fairness
   Oct 2021", both on https://storage.googleapis.com/mediapipe-assets/). Open: the cards name the models, not the exact
@@ -417,9 +426,33 @@ The NVIDIA CUDA wheels come under NVIDIA's own licences, which is why they are i
 for `chem.batch` and Newton for `particles.batch`'s MPM engine are not in the GPU image's recipe yet; while an image
 lacks them, the hosted service lists those two operations unavailable.
 
-Two parts the operations name are not in any image yet: Surge XT (GPL-3.0, `music.render`'s `surge:` input, which
-would run as its own program) and NVIDIA's FLIP (`measure.visual`'s `flip` lane, which reports `not_measured` without
-it).
+Surge XT's Python binding (`surgepy` 1.3.4, GPL-3.0-or-later, built from `release_xt_1.3.4` with its submodules,
+including JUCE 7.0.12's ISC and GPL-3.0 modules) plays `music.render`'s `surge:` input and runs only as its own program;
+its licence texts are in `/opt/tools/surge/licenses`. The SADIE II KEMAR (D2) 48 kHz HRIR set (Apache-2.0, University
+of York, Zenodo record 12092466) is `sound.spatial`'s `hrtf: sadie_kemar`, read with h5py 3.16.0 (BSD-3-Clause). One
+part an operation names is not in any image yet: NVIDIA's FLIP (`measure.visual`'s `flip` lane, which reports
+`not_measured` without it).
+
+## Components added for image.geometry and image.lift_to_splat
+
+The hosted image's ML set (`render/images/render_ml.sh`) adds MoGe-2 for `image.geometry`, its code from pinned GitHub
+archives (checked by sha256) and its weights by the bytes and sha256 in `render/images/ml/models.txt`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| MoGe (microsoft/MoGe; its vendored DINOv2 code is Apache-2.0) | tool or library, hosted ML set | 74fbce054ebed49800de42d0ad0e83495065719a | MIT |
+| utils3d-moge (EasternJournalist/utils3d-moge) | tool or library, hosted ML set | 62f09d58509485564e24d5d9f6aac9ee9ebc0c37 | MIT |
+| moge-2-vitb-normal (MoGe-2 ViT-B with normals) | model weight, hosted ML set | ca5f0e07ff01d3e5a364c1d954ed12ee1814b368 | MIT |
+
+MoGe-2's licence is declared by its model card (https://huggingface.co/Ruicheng/moge-2-vitb-normal) and the code's by
+its repository's LICENSE files, which stay in `/opt/tools/moge/code` and `/opt/tools/moge/utils3d`.
+
+`image.lift_to_splat` (`render/worker/ml_media.py`, `rgbd_to_splats`) is ported from `convert_rgbd_to_gs` in WorldGen
+(https://github.com/ZiYang-xie/WorldGen, `src/worldgen/utils/splat_utils.py`, revision
+7ce7b2767fdf31e2727b69a2e61e2e950e3a017f), Copyright its authors, under the Apache License 2.0. The port is changed from
+the source: it lifts a perspective picture where the source lifts an equirectangular one, it is written in NumPy, it
+stores the opacity as a logit and it turns the points into a z-up frame. The function's docstring says so beside the
+code.
 
 ## Hosted image only
 
@@ -485,7 +518,7 @@ textures, CC0 1.0; VSCO 2 Community Edition, CC0 1.0). One set asks for attribut
 - The vendored code's licences: `/opt/render/render/worker/openvoice_lite/LICENSE` (OpenVoice) and `LICENSE-VITS`.
 - OpenCV's bundled third-party licences: the `opencv_contrib_python-*.dist-info` folder in the tool venv.
 - The light set's licence texts and notes: `/opt/tools/share/licenses/` (thorvg, gltf-transform, vmaf, fluidsynth,
-  mediapipe-models, puredata, sfizz), `/opt/tools/instruments/` (VCSL), `/opt/tools/rhubarb/LICENSE.md` (amd64 image), and beside the weights in `/opt/tools/models/`
+  mediapipe-models, puredata, sfizz), `/opt/tools/instruments/` (VCSL), `/opt/tools/surge/licenses/` (Surge XT), `/opt/tools/hrtf/` (SADIE II), `/opt/tools/rhubarb/LICENSE.md` (amd64 image), and beside the weights in `/opt/tools/models/`
   (depth-anything-v2-small, opencv-zoo, beat_this).
 - Wave two's notes: `/opt/tools/share/licenses/` (uharfbuzz, web-libs, resvg-js, shaka-packager,
   supercollider-scsynth, usd-core), beside the weights in `/opt/tools/models/`, and in each tool's own folder
@@ -493,3 +526,11 @@ textures, CC0 1.0; VSCO 2 Community Edition, CC0 1.0). One set asks for attribut
 
 Distribution preparation (the corresponding source bundle for the components above that require one, and the licence texts of
 the weights not listed in this section) is not done by anything in this repository; it is open.
+
+## Components added on 10 December 2026
+
+The image recipe adds this for `image.pixel_clean`, recorded with its declared licence by `render_record_binary`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| @xprite/pixelate (`image.pixel_clean`; its WebAssembly is built from the same package) | tool or library | 0.2.3 | MIT |

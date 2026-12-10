@@ -160,4 +160,24 @@ def blender_render_command(call: Any) -> list[str]:
                       "OUTPUT_SLOTS_EXCEEDED")
     if trace:
         refuse_overwrite(call, "out/trace.json")
-    return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script, trace=trace)
+    return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script, trace=trace,
+                                splats=splat_inputs(call))
+
+
+#: The most splat files one ``blender.render`` call imports.
+MAX_SPLATS = 16
+
+
+def splat_inputs(call: Any) -> list[str]:
+    """``params.splats``: each one of the call's inputs, a ``.ply`` or ``.spz`` Gaussian splat file, at most
+    ``MAX_SPLATS`` and none twice; ``worker/blender_splats.py`` imports them before the call's script."""
+    splats = call.params.get("splats") or []
+    names = input_names(call)
+    if not isinstance(splats, list) or len(splats) > MAX_SPLATS or len(set(splats)) != len(splats):
+        raise _refuse(f"params.splats lists at most {MAX_SPLATS} different inputs")
+    for value in splats:
+        if not isinstance(value, str) or value.startswith("-") or value not in names:
+            raise _refuse("each of params.splats is one of the call's inputs")
+        if not value.lower().endswith((".ply", ".spz")):
+            raise _refuse(f"{value} is not a splat file: params.splats names .ply or .spz inputs")
+    return splats
