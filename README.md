@@ -2,7 +2,7 @@
 
 <img src="docs/media/duck-mark.webp" width="160" alt="The rubber duck from Rain in a circle, with the gold Enlighten Animation mark on a small dark badge at its lower right">
 
-# Render Box: where your discrete LLM builds a continuous world
+# Render Box: bridge discrete LLMs to the continuous visual world
 
 ### Render Box is a render server you run yourself.
 
