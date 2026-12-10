@@ -1194,17 +1194,16 @@ class Walk:
             red = self.exec_call(t1, sid, "", "red", params=patch)
             blue_png = write_png(8, 8, (30, 30, 220))
             t1.change(w, write=[{"path": "tex.png", "content_base64": b64(blue_png)}], actor="other-agent")
-            # a writer's exec is what brings the head's changed files to the live scene (dispatcher.py, ``_world_push``);
-            # a render alone keeps the copies the scene loaded
-            sync = self.exec_call(t1, sid, "pass", "sync")
+            # a writer's render loads the head's changed files before it draws (dispatcher.py, ``_world_push``) and its
+            # result names what it brought
             blue = self.exec_call(t1, sid, "", "blue", params=patch)
             t1.session_close(sid)
-            ids = {"world": w, "session": sid, "calls": [red.get("call_id"), sync.get("call_id"), blue.get("call_id")]}
-            if red.get("state") != "succeeded" or sync.get("state") != "succeeded" or blue.get("state") != "succeeded":
-                raise self.fail(f"the calls ended {red.get('state')}, {sync.get('state')} {code_of(sync) or ''}, {blue.get('state')}", ids)
-            stale = (sync.get("world") or {}).get("stale")
-            if stale:
-                raise self.fail(f"after the exec the session still lacks the head's files: {json.dumps(stale)[:200]}", ids)
+            ids = {"world": w, "session": sid, "calls": [red.get("call_id"), blue.get("call_id")]}
+            if red.get("state") != "succeeded" or blue.get("state") != "succeeded":
+                raise self.fail(f"the calls ended {red.get('state')}, {blue.get('state')} {code_of(blue) or ''}", ids)
+            brought = (blue.get("world") or {}).get("brought") or {}
+            if brought.get("changed") != ["tex.png"]:
+                raise self.fail(f"the render's world names brought {json.dumps(brought)[:200]}, not tex.png changed", ids)
             a = self.take(t1, frames_of(red)[min(frames_of(red))][0], "texture/before.png")
             b = self.take(t1, frames_of(blue)[min(frames_of(blue))][0], "texture/after.png")
             ma, mb = mean_rgb(a, True), mean_rgb(b, True)

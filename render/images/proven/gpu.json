@@ -1,6 +1,6 @@
 {
  "kind": "gpu",
- "image": "render-gce-20261209-161337",
+ "image": "render-gce-20261210-041348",
  "labels": {
   "audio2face": "v3-0",
   "dialogue": "v1",
@@ -8,12 +8,13 @@
   "newton": "1-8-0",
   "pe-core": "s16-384",
   "simlayers": "v1",
-  "warm-script": "d38187f164ec3c28",
+  "grown-from": "render-gce-20261210-034009",
+  "warm-script": "bb68a6fbe084ba5d",
   "gpu-l4": "proved"
  },
  "rows": {
-  "begin": "c8e76f900f5c7f655acdb64b509dc3a6510a756cbf51ec0d9e4ceaa05faaee02",
-  "apt": "049398982d0d3ef98110e1c5f1835bea814f5dd87a64614e769ee2014c6efda3",
+  "begin": "f083eac8c6007a6b3aeb76e531370fd2eda2aee3e84d5276698c3e47d108be02",
+  "apt": "8403404082043c13ece5a65c5d63ed269bade866bfccd7e14dd99abbc3f2f97e",
   "user-and-layout": "1d15ef5ba2f573a24153cc329835e5d89b9933a96402fe8b33cfad31ef0b92bb",
   "uv-python-and-the-plain-venv": "14852752aa6286ece2875834cff17fd617e23d112fd81b7bfcb763836625a083",
   "the-tool-venv-numpy-pillow-mediapipe-als": "44c925e487a5c8c75f7c5c15b1a65f8a93b9beed1122c1d694011ca72295afee",
@@ -21,7 +22,7 @@
   "node": "4b8b60307966dcb8384cae1a02432abeacdb68fb143df4cedb9de69a10a8806a",
   "hyperframes-and-its-pinned-chrome": "c75a299611b14bea7221556216cc5e1ddf9a36c68cd7b9aefea86a98d23dea3c",
   "the-page-libraries-in-vendor-and-mermaid": "65727739e52695849047f853547a1032ac71ecbda9e1a7d7e5edf26d856c2bbe",
-  "whisper-cpp": "34ea65aa6a263b44e014eaa4518fdf30a11c2602b8a3fc5fb19763f07e19cd50",
+  "whisper-cpp": "834e5caff965c832abd23ea5643e56bd05fe568238d1b066c2a57db3305b0d70",
   "ffmpeg-the-distribution-s-gpl-build-host": "f7f0d9c264a8594e2691b07d55a1f86428a61139e1f4f17eeaa32e49c4f0c17a",
   "the-catalogue-s-distribution-tools": "1eb9659820bbd4bfe0cffa8127e4e914a4bcc8f9c00a8850e49e10de03146a5e",
   "resvg-and-typst-pinned-release-binaries": "608aab7577bb083a06220a2470d89a9f281befca831fa13a5c1a610bd4356ac9",
@@ -38,7 +39,7 @@
   "the-worker": "666f51b76ac6375047d5e43aecfe9d5d57f3f44d71be3a43bd77a431942d9d46",
   "motion-match-the-motion-library-opt-tool": "2efcec39db4af78bacdecc2661fe66b1931d1167a10dfc5553d0160cd8462640",
   "ownership": "283176c9d779b8c7db07445f90b293e0e75a053e1fbb958bfe322a0d3e4dd62c",
-  "check-as-uid-1000-with-the-worker-s-home": "ac87f93db2126bfc1350557e8d1a1b2103a7f5a7bd72e2a055ee7174387b203e",
+  "check-as-uid-1000-with-the-worker-s-home": "c9aefd34e71b5c2e271e868073a075f090ff0b8751e5bfeab7bd29a1a71ed81d",
   "the-tool-ops-on-fixtures": "c7a12f2ab7f9b0ae48d4a0ca692f9c1038ce0c0505c853324e004f7070b620de",
   "the-served-transcription-against-whisper": "bcddee89ca5475e34c83631cfa9c190649a5033c4d295a3872313d0b2fabc753",
   "the-webgpu-probe": "91239f286545fb595252cc12d180425ad411a4e209a2483794c43ecf594a4bcd",
@@ -373,7 +374,7 @@
   "render/images/open/wave2/godot.sh": "580e3bc1c804ce61fede54d3ccc39e8a95c000cf155bff3ed9a9e931e03303df",
   "render/images/open/wave2/python_media.sh": "f6b2ed16b7a9e7dcfe75b7188ac4372637a177e8634a14de58583396b8dcf990",
   "render/images/open/wave2/threed-npm-tree.txt": "aed5605731ee255860a329df2e8999c4da9b6d0dba65a204c971e1ffdbbe8f06",
-  "render/images/open/wave2/threed.sh": "69e5f04c8e14fe0970ffdb6fdbfeddc370ca5e795ec5f12348015ba9e647e7ff",
+  "render/images/open/wave2/threed.sh": "1240fc44d56ab3ddc8f6bf54e4edf4e3f06a444b6d8997ef9c89f65f3938720b",
   "render/images/open/wave2/web_libs-trees.txt": "27c269f0f173363d2beff44a03e7c08fe7770f26d7ef4eeb392afba86ef50940",
   "render/images/open/wave2/web_libs-vendor.txt": "73145f4f1af898cc6c5f78a79dbf60bb6f7a3d1fe9e267e150fdc37d5606d926",
   "render/images/open/wave2/web_libs.sh": "c6163105d396b20f92153b37fccc8f4e7d08a604dcf52c1fc14d1c802ac32301",
@@ -392,7 +393,7 @@
   "render/worker/cad_build.py": "dd7013cf13fa2f080a33056cd4641a30b623e6c756aec4399553da26186e7063",
   "render/worker/cad_check.py": "e70ef9ff75c1c872df35c5c0a043bde54954d3d1c8c8855c0c02db0adefd847b",
   "render/worker/call_inputs.py": "d3f3c831ab5fa17836bd94bef8e8e9f54f8d6504e6632cac116c76f67f7dfe23",
-  "render/worker/chem.py": "50d5ff60d658dc04573798d60b5ea5cfc6c2ba6d2fbe062826538d36a907cffa",
+  "render/worker/chem.py": "22ebb63cb62ffcf95bcb534110706217cb530bb3fc1bf01ec66b40b12c6ead4c",
   "render/worker/chem_run.py": "d73b1aeca13bf729fda5f9ade945aecd9edd936ca2c70e2fcc4682c731c288b3",
   "render/worker/crowd.py": "37332417c560913ac5941aa6fe1af75ea842ca72d6d14abb96e3cc3e3740c2ba",
   "render/worker/dialogue_clean.py": "295b265da30496b413d2c03cdcbc7f998c6bec671c0d78aa80cf8b36658f449c",
@@ -435,9 +436,10 @@
   "render/worker/puppet.py": "0ca1bc903d268d817c54e8b1416ba4356563ac863159a92e9def9fd8aeb6285f",
   "render/worker/scene_facts.py": "edb21249c6fb0d41bb6544fe24be67c25295e4c00e8b2df37ac6ec41800c5e9b",
   "render/worker/scene_rule.py": "9137225ed4179b7a60845ca06fc375ea01fcb1e00026ddea8c85fbf364c68aa9",
-  "render/worker/session_blender.py": "13c809f923d711e3b28f3f1460ccdc2027b60eddaf75609218025097f555eb08",
+  "render/worker/session_blender.py": "6c0912028f79fe5babf0750857bd23d222e1f241b291c0dd192169b6eb36b289",
+  "render/worker/session_reload_check.py": "8f8aa47721bddf8e52bda1659c40d011532868b974512314b56014fadea8cabc",
   "render/worker/sim_cache.py": "6918dacbd76a63a6869fc4bdd27c16f9c2c5ecc4fbef1519a3f1517bc17d3b43",
-  "render/worker/sound_music.py": "c18ce39777c18d5b2c75796e41aa01d0886b9eece395299317b03a69d8473a07",
+  "render/worker/sound_music.py": "c0ccd0bcdad4f169aea99dcbc2f5bf129b979b856b59dedaec74e2efee3037e5",
   "render/worker/story.py": "31d684d5f1de0d7545fd3ede8f9787889d330405367bbdd0d1fe67bf59736632",
   "render/worker/surge_xt_render.py": "c41cdffb9e030dc936f02f44a597ae2073f1c046a4728adccd630c55806801a9",
   "render/worker/tool_run.py": "958849e955128d807ffb5005586c1cd8f44b46e9596c9ea0168d410d7d1af765",
@@ -448,7 +450,7 @@
  },
  "steps": {
   "ml": "265c088da978840d94a1ae6a0d900262daedcebb08b3509666fb6bec9d4d8fe1",
-  "gpu": "d7a46d255ae50512baa95b90be2f42244b958781637cc25652bc5e918f932076"
+  "gpu": "cdb5f0a118b9e4f0f4c14d9051f0c80caa471dafff453c83655f70750985a9af"
  },
  "warm": {
   "mjwarp_humanoid": "13cd6b3ef84563bd008448f48f63e156b55c9b7288956a7a9dfdc87098431a57",

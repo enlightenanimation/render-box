@@ -4270,7 +4270,7 @@
    "version": 1
   },
   {
-   "carried": true,
+   "carried": false,
    "examples": [
     "cinematic-short"
    ],
@@ -4541,7 +4541,7 @@
    "version": 1
   },
   {
-   "carried": true,
+   "carried": false,
    "examples": [],
    "family": "sound.spatial",
    "name": "sound.spatial",

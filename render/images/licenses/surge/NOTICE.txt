@@ -1,0 +1,22 @@
+Surge XT 1.3.4: the surgepy Python module only
+
+Source: https://github.com/surge-synthesizer/surge at tag release_xt_1.3.4, commit
+f7b97c682ade0b87da85ca5968b63d5c7c98e68d, cloned with its submodules at the commits that commit names (git checks every
+object against them). Built by images/common.sh's render_stage_surge as the surgepy target only, against Ubuntu's
+CPython 3.12 headers, into /opt/tools/surge. No plugin, standalone program, test runner or GUI is built.
+
+Use: music.render's surge:<input>.surge.json instruments. worker/surge_xt_render.py (GPL-3.0-or-later) imports surgepy
+and runs only as its own process, with /opt/tools/surge on PYTHONPATH. Nothing else in the image imports it.
+
+Licence: Surge XT is GPL-3.0-or-later. The module also compiles code it bundles, each under its own declared licence;
+every LICENSE and COPYING text of the source tree is copied beside this note at build time:
+- JUCE 7.0.12 (the surge-synthesizer fork): juce_core and juce_audio_basics under ISC; juce_dsp and juce_audio_formats
+  under GPL-3.0 (JUCE's dual licence; Surge takes the GPL-3.0 option). Not AGPL.
+- sst-basic-blocks, sst-effects, sst-filters, sst-waveshapers: GPL-3.0
+- sst-cpputils, sst-plugininfra (its MIT option), tuning-library, fmt, simde, PEGTL, LuaJIT, Mutable Instruments'
+  eurorack code, clap-juce-extensions, melatonin_inspector: MIT
+- pybind11: BSD-3-Clause; libsamplerate: BSD-2-Clause
+- MTS-ESP's client: 0BSD
+- pffft: its FFTPACK-derived BSD-style licence (in its source)
+- SQLite 3.23.3: public domain
+The combined module is under GPL-3.0-or-later.

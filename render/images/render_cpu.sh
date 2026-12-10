@@ -96,6 +96,15 @@ SFIZZ_BYTES=19102967
 SFIZZ_SHA256=a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822
 # VCSL (CC0-1.0) at the v1.2.2-RC commit: twelve instruments, each file by size and sha256 in images/licenses/vcsl/FILES.tsv.
 VCSL_COMMIT=b6e6ac82d22248edee98a0bde185eb9ef6d439ad
+# SADIE II's KEMAR (D2) HRIRs at 48 kHz for sound.spatial's hrtf sadie_kemar (Apache-2.0, University of York): the
+# record's D2_HRIR_SOFA.zip by size and sha256, then its 48 kHz member by sha256.
+SADIE_URL='https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip?download=1'
+SADIE_BYTES=38042020
+SADIE_SHA256=2561af2c09688c95f3909303cd2ac51cb8c15abb574903f17f635e1376cbce94
+SADIE_MEMBER=D2_HRIR_SOFA/D2_48K_24bit_256tap_FIR_SOFA.sofa
+SADIE_MEMBER_SHA256=bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7
+# h5py reads a SOFA file (HDF5) in the tool venv, where sound.spatial runs; its wheel bundles libhdf5 (BSD-3-Clause).
+H5PY_VERSION=3.16.0
 # MediaPipe task bundles, path:bytes:sha256 under https://storage.googleapis.com/mediapipe-models/.
 MEDIAPIPE_TASKS="pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task:5777746:59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task:9398198:5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1 hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task:7819105:fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
 # Depth Anything V2 Small only (Apache-2.0; Base, Large and Giant are CC-BY-NC-4.0), file:bytes:sha256 at the revision.
@@ -898,7 +907,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   # OpenTimelineIO. supervision goes without PyAV: PyPI's av wheel bundles an FFmpeg with x264, which this image carries
   # nowhere; only supervision's video readers import it. The other pins are the versions the ml venv already holds.
   light_hold /opt/tools/venv/bin/python /tmp/light/tools.held
-  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0"
+  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0" "h5py==${H5PY_VERSION}"
   light_held /opt/tools/venv/bin/python /tmp/light/tools.held "scenedetect>opencv-python" "trackers>opencv-python>=4.8.0" "supervision>av>=14.2"
   render_record_pip /opt/tools/venv/bin/python scenedetect BSD-3-Clause
   render_record_pip /opt/tools/venv/bin/python mido MIT
@@ -906,6 +915,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/venv/bin/python opentimelineio Apache-2.0
   render_record_pip /opt/tools/venv/bin/python trackers Apache-2.0
   render_record_pip /opt/tools/venv/bin/python supervision MIT
+  render_record_pip /opt/tools/venv/bin/python h5py BSD-3-Clause
 
   # The ml venv: librosa and beat_this with torchaudio's CPU wheel.
   mkdir -p /tmp/wheels
@@ -1033,6 +1043,53 @@ PY
   render_record_binary sfizz_render "$SFIZZ_VERSION" "BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL" \
     "$SFIZZ_URL" /opt/tools/bin/sfizz_render
 
+  # Surge XT's surgepy for music.render's surge: instruments (GPL-3.0): common.sh's render_stage_surge, or taken prebuilt
+  # at its key. It runs only as its own program (worker/surge_xt_render.py, with /opt/tools/surge on PYTHONPATH); nothing
+  # else imports it. The build's python3-dev and what it brought are purged after the row: the module links no libpython.
+  if ! render_stage_take surge; then
+    dpkg-query -W -f='${Package}\n' | LC_ALL=C sort > /tmp/light/apt-before-surge.txt
+    apt_install $RENDER_STAGE_APT_surge
+    render_stage_surge
+    SURGE_ADDED="$(dpkg-query -W -f='${Package}\n' | LC_ALL=C sort | comm -13 /tmp/light/apt-before-surge.txt - | tr '\n' ' ')"
+    # shellcheck disable=SC2086
+    [ -z "${SURGE_ADDED// /}" ] || apt-get purge -y $SURGE_ADDED > /dev/null || render_fail "could not purge Surge XT's build packages: $SURGE_ADDED"
+  fi
+  SURGEPY="$(find /opt/tools/surge -maxdepth 1 -name 'surgepy.cpython-312-*.so' | sed -n 1p)"
+  [ -n "$SURGEPY" ] || render_fail "no cp312 surgepy module in /opt/tools/surge"
+  SURGE_LDD="$(ldd "$SURGEPY")"   # captured: a grep -q cut short under pipefail reads as a pass
+  ! grep 'not found' <<<"$SURGE_LDD" || render_fail "surgepy misses a library"
+  ! grep 'libpython' <<<"$SURGE_LDD" || render_fail "surgepy links a libpython: the image's CPython must load it as a module"
+  # The interpreter music.render starts it with (python.vision, -s, the module's folder on PYTHONPATH): the init patch
+  # sounds for a held note.
+  surge_ok=1
+  PYTHONPATH=/opt/tools/surge /opt/tools/venv/bin/python -s - > /tmp/light/surge-check.txt 2>&1 <<'PY' || surge_ok=0
+import surgepy
+s = surgepy.createSurge(48000)
+s.playNote(0, 60, 100, 0)
+peak = 0.0
+for _ in range(200):
+    s.process()
+    peak = max(peak, float(abs(s.getOutput()).max()))
+assert peak > 1e-3, f"the init patch made no sound: peak {peak}"
+print(f"surgepy {surgepy.getVersion()}: block {s.getBlockSize()}, peak {peak:.3f}")
+PY
+  [ "$surge_ok" = 1 ] || render_fail "surgepy does not run: $(tail -c 600 /tmp/light/surge-check.txt)"
+  cat /tmp/light/surge-check.txt
+  render_record_binary surgepy 1.3.4 GPL-3.0-or-later "git+https://github.com/surge-synthesizer/surge@${SURGE_COMMIT}" "$SURGEPY"
+
+  # SADIE II's KEMAR set for sound.spatial's hrtf sadie_kemar, one file at /opt/tools/hrtf/sadie_d2_48k.sofa.
+  light_fetch "$SADIE_URL" /tmp/sadie-d2.zip "$SADIE_BYTES" "$SADIE_SHA256"
+  mkdir -p /opt/tools/hrtf
+  python3 -I -c 'import shutil, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z, z.open(sys.argv[2]) as src, open(sys.argv[3], "wb") as dst:
+    shutil.copyfileobj(src, dst)' /tmp/sadie-d2.zip "$SADIE_MEMBER" /opt/tools/hrtf/sadie_d2_48k.sofa \
+    || render_fail "D2_HRIR_SOFA.zip has no $SADIE_MEMBER"
+  echo "$SADIE_MEMBER_SHA256  /opt/tools/hrtf/sadie_d2_48k.sofa" | sha256sum -c --strict --quiet - \
+    || render_fail "$SADIE_MEMBER is not the pinned file (sha256 $SADIE_MEMBER_SHA256)"
+  rm -f /tmp/sadie-d2.zip
+  chmod -R a+rX /opt/tools/hrtf
+  render_record_weight sadie-ii-d2-48k "zenodo 12092466" Apache-2.0 "$SADIE_URL" /opt/tools/hrtf/sadie_d2_48k.sofa
+
   # VCSL's twelve instruments for lib:<name>: /opt/tools/instruments/<name>/<name>.sfz with its samples below it, at the
   # paths the .sfz names, so they resolve unchanged. Each file by size and sha256 (licenses/vcsl/FILES.tsv).
   mkdir -p /opt/tools/instruments
@@ -1123,6 +1180,7 @@ VCSL
   for pair in thorvg:/opt/tools/share/licenses/thorvg gltf-transform:/opt/tools/share/licenses/gltf-transform \
               vmaf:/opt/tools/share/licenses/vmaf fluidsynth:/opt/tools/share/licenses/fluidsynth \
               puredata:/opt/tools/share/licenses/puredata sfizz:/opt/tools/share/licenses/sfizz vcsl:/opt/tools/instruments \
+              surge:/opt/tools/surge/licenses sadie:/opt/tools/hrtf \
               mediapipe-models:/opt/tools/share/licenses/mediapipe-models \
               depth-anything-v2-small:/opt/tools/models/depth-anything-v2-small opencv-zoo:/opt/tools/models/opencv-zoo \
               beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb \
@@ -1207,6 +1265,12 @@ EOF
 chmod 755 /tmp/bsmoke/run.sh
 RSS_BLENDER="$(render_peak_rss_mib su agent -s /bin/bash /tmp/bsmoke/run.sh)"
 [ -s /tmp/bsmoke/frame_0001.png ] || render_fail "blender rendered no CPU Cycles frame"
+# A world writer's render in a session reloads a changed file before it draws (Bell, 10 Dec 2026): the session's own
+# render_one, in this Blender, as worker/session_reload_check.py drives it.
+su agent -s /bin/bash -c "cd /tmp/bsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
+  --python-exit-code 3 --python /opt/render/render/worker/session_reload_check.py -- /tmp/bsmoke" >/tmp/bsmoke/reload.log 2>&1 \
+  || { tail -n 20 /tmp/bsmoke/reload.log >&2; render_fail "a session render did not reload a changed file before it drew"; }
+grep "^session reload" /tmp/bsmoke/reload.log
 fi
 
 echo "== the tool ops on fixtures"
@@ -1486,6 +1550,12 @@ def fixture(folder):
                               "#X msg 120 220 \\; pd quit;\n#X connect 0 0 1 0;\n#X connect 2 0 3 0;\n"
                               "#X connect 3 0 6 0;\n#X connect 4 0 5 0;\n#X connect 5 0 6 0;\n#X connect 0 0 7 0;\n"
                               "#X connect 7 0 8 0;\n#X connect 8 0 6 0;\n#X connect 7 0 9 0;\n#X connect 9 0 10 0;\n")
+    # A Surge XT lead (surge: instruments): one region on a patch written as parameter paths from the init patch.
+    (f / "s.region.json").write_text(json.dumps({"schema": "studio.midi_region.v1", "id": "s", "start_beat": "0",
+                                                 "length_beats": "4", "instrument": "surge:lead.surge.json",
+                                                 "notes": {"n1": {"pitch": 64, "start": "0", "dur": "2", "vel": 100}}}))
+    (f / "lead.surge.json").write_text(json.dumps({"schema": "studio.surge_patch.v1", "params": {
+        "scene/0/filterunit/0/cutoff": -12.0, "scene/0/filterunit/0/resonance": 0.3, "scene/0/adsr/0/r": -2.0}}))
     # Designed sounds, foley and a mix, all made by code: one wood hit, one contact event, a mix of the tone in a
     # synthetic room.
     (f / "a.design.json").write_text(json.dumps({"sounds": [{"id": "hit", "kind": "impact", "material": "wood",
@@ -1729,6 +1799,7 @@ CASES = [
     ("score.from_cuts", {"hits": [12, 36, 60], "fps": 24}, ["a.cue.json"], ["tempo.json", "score.json", "metrics.json"]),
     ("music.midi", {}, ["a.region.json"], ["score.mid", "regions.json"]),
     ("music.render", {}, ["a.region.json"], ["render.wav", "score.mid", "report.json"]),
+    ("music.render", {}, ["s.region.json", "lead.surge.json"], ["render.wav", "score.mid", "report.json"]),
     ("sound.resample", {"audio": "tone.wav", "semitones": 12, "slice": "grid", "bpm": 120, "grid_beats": "1/4"}, ["tone.wav"],
      ["resampled.wav", "instrument.sfz", "slices.json"]),
     ("sound.measure", {"audio": "tone.wav", "target_lufs": -16, "tolerance_lu": 20}, ["tone.wav"], ["metrics.json"]),
@@ -1739,6 +1810,8 @@ CASES = [
     ("mix.build", {"mix": "a.mix.json"}, ["a.mix.json", "tone.wav"], ["mix.wav", "mix.json", "metrics.json"]),
     ("sound.spatial", {"spatial": "a.spatial.json", "format": "both"}, ["a.spatial.json", "tone.wav"],
      ["spatial/binaural.wav", "spatial/foa.wav", "metrics.json"]),
+    ("sound.spatial", {"spatial": "a.spatial.json", "hrtf": "sadie_kemar"}, ["a.spatial.json", "tone.wav"],
+     ["spatial/binaural.wav", "metrics.json"]),
     ("video.frames", {"video": "clip.mp4", "count": 4, "sheet": True}, ["clip.mp4"], ["frame_0001.png", "sheet.png"]),
     ("video.frames", {"video": "clip.mp4", "times": [0.1, 0.5], "format": "jpeg"}, ["clip.mp4"], ["frame_0001.jpg", "frame_0002.jpg"]),
     ("image.convert", {"image": "still.png", "format": "webp", "width": 20, "height": 20, "fit": "cover", "quality": 50, "blur_sigma": 2}, ["still.png"], ["image.webp"]),
@@ -2104,6 +2177,19 @@ def main():
             report[-1]["mean_area_px"] = [r.get("mean_area_px") for r in rows]
             if len(rows) != 2 or any(r.get("frames") != 6 or not r.get("mean_area_px") for r in rows):
                 missing.append(f"two-object segment: {report[-1]['mean_area_px']} mean px over {len(rows)} objects")
+        if op == "music.render" and done.returncode == 0 and not missing and "lead.surge.json" in names:
+            # Surge XT itself played the region, and it sounds.
+            played = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["surge"] = {"engines": [s.get("engine") for s in played.get("stems") or []],
+                                   "peak_dbfs": played.get("peak_dbfs")}
+            if report[-1]["surge"]["engines"] != ["surge-xt"] or not (played.get("peak_dbfs") or -999) > -60:
+                missing.append(f"music.render surge: {report[-1]['surge']}")
+        if op == "sound.spatial" and done.returncode == 0 and not missing and params.get("hrtf") == "sadie_kemar":
+            # The measured KEMAR pairs rendered the pass, and the louder ear followed the source.
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["sadie"] = {"hrtf": scored.get("hrtf"), "verdict": scored.get("verdict")}
+            if report[-1]["sadie"] != {"hrtf": "sadie_kemar", "verdict": "pass"}:
+                missing.append(f"sound.spatial sadie_kemar: {report[-1]['sadie']}")
         if params.get("engine") in FIRST_RUN_ENGINES and (done.returncode != 0 or missing):
             # The web and Godot drivers' first run on a machine: the log shows what failed, the image is kept.
             report[-1]["first_run_failed"] = True

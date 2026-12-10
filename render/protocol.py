@@ -288,6 +288,7 @@ IMAGE_TOOLS = {
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
+    "surgepy": "/opt/tools/surge", "hrtf": "/opt/tools/hrtf",
 }
 
 

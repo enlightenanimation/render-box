@@ -21,12 +21,13 @@
 
 ARG UBUNTU=ubuntu:24.04
 ARG DEBIAN=debian:trixie-slim
-# The three rows built once per key (common.sh): FFmpeg, whisper.cpp, and MVE with texrecon. By default none, and the
-# recipe builds every row itself. A builder that keeps stages (images/Dockerfile.stage) names each one by its key, as the
-# render-box door does: --build-arg RENDER_STAGE_FFMPEG=<registry>/<repository>:ffmpeg-<render_stage_key ffmpeg>.
+# The four rows built once per key (common.sh): FFmpeg, whisper.cpp, MVE with texrecon, and Surge XT's surgepy. By
+# default none, and the recipe builds every row itself. A builder that keeps stages (images/Dockerfile.stage) names each
+# one by its key, as the render-box door does: --build-arg RENDER_STAGE_FFMPEG=<registry>/<repository>:ffmpeg-<render_stage_key ffmpeg>.
 ARG RENDER_STAGE_FFMPEG=stage-none
 ARG RENDER_STAGE_WHISPER=stage-none
 ARG RENDER_STAGE_MVE=stage-none
+ARG RENDER_STAGE_SURGE=stage-none
 
 # ---- stages: an empty one by default, else the prebuilt rows named above -----------------------------------------------
 FROM ${DEBIAN} AS stage-none
@@ -34,6 +35,7 @@ RUN mkdir /stage
 FROM ${RENDER_STAGE_FFMPEG} AS stage-ffmpeg
 FROM ${RENDER_STAGE_WHISPER} AS stage-whisper
 FROM ${RENDER_STAGE_MVE} AS stage-mve
+FROM ${RENDER_STAGE_SURGE} AS stage-surge
 
 # ---- chromium: Debian 13's chromium-headless-shell and its libraries at /opt/tools/chromium, on a stub libopenh264 ----
 FROM ${DEBIAN} AS chromium
@@ -52,6 +54,7 @@ COPY --from=chromium /opt/tools/chromium /opt/tools/chromium
 COPY --from=stage-ffmpeg /stage/ /root/stages/
 COPY --from=stage-whisper /stage/ /root/stages/
 COPY --from=stage-mve /stage/ /root/stages/
+COPY --from=stage-surge /stage/ /root/stages/
 # What bake.py uploads to /root for the hosted flavour, from this folder: the recipe, its flavour, the open manifest,
 # Blender's first-use script, the worker's three files, and the published engine package.
 COPY images/common.sh images/render_cpu.sh images/open/blender.sh images/open/codecs.sh images/open/ffmpeg-select /root/

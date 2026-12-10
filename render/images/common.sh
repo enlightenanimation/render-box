@@ -235,9 +235,9 @@ render_write_image_json() {
   cat /opt/render/IMAGE.json
 }
 
-# ---- three rows built once, then reused: staged rows -----------------------------------------------------------------
-# The open image's three compile-heavy rows (FFmpeg from source, whisper.cpp, and MVE with mvs-texturing's texrecon) are
-# built by the functions below. render_cpu.sh and wave two's threed.sh call each one in its row. images/Dockerfile.stage
+# ---- four rows built once, then reused: staged rows ------------------------------------------------------------------
+# The image's four compile-heavy rows (FFmpeg from source, whisper.cpp, MVE with mvs-texturing's texrecon, and Surge
+# XT's Python binding) are built by the functions below. render_cpu.sh and wave two's threed.sh call each one in its row. images/Dockerfile.stage
 # calls the same function on the same Ubuntu to build that row alone into a stage: a tar of the files it installs, and
 # <row>.key, .os, .built and .apt beside it. images/Dockerfile copies stages into /root/stages by its RENDER_STAGE_<ROW>
 # build args; the render-box door keeps them in its registry by key. A row unpacks its stage only when the stage's key is
@@ -246,7 +246,7 @@ render_write_image_json() {
 # otherwise it builds the row. Every check of the row runs on what it unpacked, as on a fresh build.
 # The hosted bake carries no stage, so it builds each row as before.
 RENDER_COMMON="${BASH_SOURCE[0]}"
-RENDER_STAGES="ffmpeg whisper mve"
+RENDER_STAGES="ffmpeg whisper mve surge"
 # What a stage build installs before its row: the fetchers and compilers every row uses (render_cpu.sh's apt row
 # installs the same, in CORE and BUILD).
 RENDER_STAGE_TOOLS="ca-certificates curl xz-utils git cmake g++ make pkg-config"
@@ -263,6 +263,14 @@ MVS_TEXTURING_COMMIT=f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1
 RENDER_STAGE_APT_mve="libpng-dev libjpeg-dev libtiff-dev libtbb-dev libeigen3-dev"
 RENDER_STAGE_INPUTS_mve="MVE_COMMIT MVS_TEXTURING_COMMIT RENDER_STAGE_APT_mve"
 RENDER_STAGE_OUT_mve="/opt/tools/mve"
+# Surge XT's Python binding (surgepy, GPL-3.0) at the release_xt_1.3.4 tag's commit, its submodules at the commits that
+# commit names. Built against Ubuntu's own CPython 3.12 headers (python3-dev, build only): the module is cp312, which the
+# image's CPython 3.12 loads, and links no libpython.
+SURGE_TAG=release_xt_1.3.4
+SURGE_COMMIT=f7b97c682ade0b87da85ca5968b63d5c7c98e68d
+RENDER_STAGE_APT_surge="python3-dev"
+RENDER_STAGE_INPUTS_surge="SURGE_TAG SURGE_COMMIT RENDER_STAGE_APT_surge"
+RENDER_STAGE_OUT_surge="/opt/tools/surge"
 
 # render_stage_key ROW: sixteen hex digits that name the row's stage. Written so the door can compute it from the
 # exported files with no image: sourcing this file and the flavour, with RENDER_ARCH set.
@@ -433,4 +441,38 @@ EOF
     sed -n '1,/\*\//p' mve/libs/mve/image_exif.cc > /opt/tools/mve/share/licenses/easyexif.txt
     grep -q 'Redistributions in binary form' /opt/tools/mve/share/licenses/easyexif.txt || render_fail "image_exif.cc has no easyexif licence header" )
   rm -rf "$src"
+}
+
+# Surge XT's surgepy module into /opt/tools/surge, with every licence text of the tree it was built from in
+# /opt/tools/surge/licenses. The surge-synthesizer JUCE fork it compiles (juce_core, juce_audio_basics, juce_dsp,
+# juce_audio_formats) is JUCE 7.0.12: ISC for the core modules, GPL-3.0 for the rest, never AGPL. Only the surgepy
+# target is built: no plugin, standalone, test runner or GUI.
+render_stage_surge() {
+  local src=/tmp/surge-src try started=$SECONDS so
+  for try in 1 2 3; do
+    rm -rf "$src"
+    git clone -q --depth 1 --branch "$SURGE_TAG" https://github.com/surge-synthesizer/surge.git "$src" \
+      && git -C "$src" submodule update -q --init --recursive --depth 1 --jobs 8 && break
+    [ "$try" = 3 ] && render_fail "could not clone Surge XT $SURGE_TAG with its submodules"
+    sleep 20
+  done
+  [ "$(git -C "$src" rev-parse HEAD)" = "$SURGE_COMMIT" ] || render_fail "Surge XT $SURGE_TAG is not at $SURGE_COMMIT"
+  # A submodule not at the commit the superproject names would print a leading + or -.
+  ! git -C "$src" submodule status --recursive | grep -E '^[-+U]' || render_fail "a Surge XT submodule is not at its pinned commit"
+  echo "surge: cloned in $(( SECONDS - started )) s"
+  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DSURGE_BUILD_PYTHON_BINDINGS=ON \
+        -DSURGE_BUILD_XT=OFF -DSURGE_BUILD_FX=OFF -DSURGE_BUILD_TESTRUNNER=OFF -DSURGE_SKIP_STANDALONE=ON \
+        -DSURGE_SKIP_VST3=ON -DSURGE_SKIP_WERROR=ON -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 \
+    > /tmp/surge-cmake.log 2>&1 || render_fail "Surge XT's cmake failed: $(tail -c 1200 /tmp/surge-cmake.log)"
+  cmake --build "$src/build" -j"$(nproc)" --target surgepy > /tmp/surge-build.log 2>&1 \
+    || render_fail "surgepy did not build: $(tail -c 1200 /tmp/surge-build.log)"
+  so="$(find "$src/build" -type f -name 'surgepy*.so' | sed -n 1p)"
+  [ -n "$so" ] || render_fail "the Surge XT build made no surgepy module"
+  mkdir -p /opt/tools/surge/licenses
+  install -m 644 "$so" /opt/tools/surge/
+  ( cd "$src" && find . -path ./build -prune -o -type f \( -iname 'LICENSE*' -o -iname 'COPYING*' \) -print | while read -r f; do
+      install -m 644 "$f" "/opt/tools/surge/licenses/$(echo "${f#./}" | tr / _)"; done )
+  [ -s /opt/tools/surge/licenses/LICENSE ] || render_fail "Surge XT's own LICENSE is not in the tree"
+  echo "surge: surgepy built in $(( SECONDS - started )) s on $(nproc) cores"
+  rm -rf "$src" /tmp/surge-cmake.log /tmp/surge-build.log
 }

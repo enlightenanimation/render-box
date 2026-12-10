@@ -839,6 +839,18 @@ def _find_sfizz(_cache: Path) -> Found | None:
     return Found("unknown", {"sfizz_render": path, **({"instruments": folder} if os.path.isdir(folder) else {})})
 
 
+def _find_surge(_cache: Path) -> Found | None:
+    """Surge XT's Python binding: the folder ``RENDER_SURGEPY`` names, holding a ``surgepy`` module."""
+    folder = os.environ.get("RENDER_SURGEPY", "")
+    return Found("1.3.4", {"surgepy": folder}) if folder and glob.glob(os.path.join(folder, "surgepy*")) else None
+
+
+def _find_hrtf(_cache: Path) -> Found | None:
+    """The SADIE II KEMAR set: the folder ``RENDER_HRTF`` names, holding ``sadie_d2_48k.sofa``."""
+    folder = os.environ.get("RENDER_HRTF", "")
+    return Found("D2", {"hrtf": folder}) if folder and os.path.isfile(os.path.join(folder, "sadie_d2_48k.sofa")) else None
+
+
 def _find_pd(_cache: Path) -> Found | None:
     path = _which(("puredata", "pd"), ("/Applications/Pd-*.app/Contents/Resources/bin/pd",) if MACOS else ())
     return None if path is None else Found(_version([path, "-version"], r"Pd-(\S+)") or "unknown", {"pd": path})
@@ -1214,6 +1226,16 @@ TOOLS: tuple[Tool, ...] = (
          hint={OS: "build sfizz 1.2.3 with SFIZZ_RENDER on, or use the Docker image, which carries it and the instruments"}),
     Tool("puredata", "Pure Data vanilla (sound.patch)", "0.55", "BSD-3-Clause", ("sound.patch",), ("pd",), _find_pd,
          hint={"macos": "brew install --cask pd", "linux": "sudo apt install --no-install-recommends puredata-core"}),
+    # No ops on either: music.render's other instrument kinds and sound.spatial's model HRTF run without them, and each
+    # refuses only its own input kind (surge:, hrtf sadie_kemar) by name.
+    Tool("surge", "Surge XT's Python binding surgepy (music.render's surge: instruments)", "1.3.4",
+         "GPL-3.0-or-later (its own program)", (), ("surgepy",), _find_surge,
+         hint={OS: "build Surge XT release_xt_1.3.4's surgepy target and set RENDER_SURGEPY to its folder, or use the "
+                   "Docker image, which carries it at /opt/tools/surge"}),
+    Tool("sadie", "SADIE II KEMAR (D2) 48 kHz HRIRs (sound.spatial's hrtf sadie_kemar)", "D2", "Apache-2.0", (),
+         ("hrtf",), _find_hrtf,
+         hint={OS: "put D2_48K_24bit_256tap_FIR_SOFA.sofa from Zenodo record 12092466 as sadie_d2_48k.sofa in a folder "
+                   "and set RENDER_HRTF to it, or use the Docker image, which carries it at /opt/tools/hrtf"}),
     Tool("openvoice", "OpenVoice V2 converter weights", OPENVOICE_REVISION[:8], "MIT", ("audio.voice_convert",),
          ("openvoice",), _find_openvoice, _fetch_openvoice),
     # No ops: audio.clean stays available without deep-filter, since its FFmpeg methods need only FFmpeg and

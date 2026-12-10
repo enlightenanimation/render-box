@@ -11,6 +11,7 @@ __pycache__/
 /render/images/out/
 /render/worker/blender_scene.py
 /render/worker/session_blender.py
+/render/worker/session_reload_check.py
 /render/worker/blender_probe.py
 /render/worker/human_build.py
 /render/worker/previs_build.py

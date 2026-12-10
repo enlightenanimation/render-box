@@ -2597,7 +2597,7 @@ CORE = Pack("core", (
                       "note where the value changes) and out/regions.json: each region's time in seconds, notes and "
                       "pitch range, its lanes' largest CC step, and problems (a note or lane outside its region, a CC "
                       "step above 16, a zipper). The .mid is derived: rebuild it, never merge or edit it.")),
-    cpu_row("music.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
+    cpu_row("music.render", image_label=("surge", "1-3-4"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
             command=_ops_tools("music_render_command"),
             declared=("out/render.wav", "out/score.mid", "out/report.json", "out/stems/"),
             params={"regions": Param("argv"), "tempo": Param("input"),
@@ -2866,7 +2866,7 @@ CORE = Pack("core", (
                       "octaves, importance-weighted, at least masking.min_index, default 0.7; misses located by time) "
                       "and, given reference (an earlier mix.wav), the re-render nulling against it. Warning: the "
                       "limiter taking more than 6 dB.")),
-    cpu_row("sound.spatial", state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
+    cpu_row("sound.spatial", image_label=("hrtf", "sadie-d2"), state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
             command=_ops_tools("sound_spatial_command"), declared=("out/spatial/", "out/metrics.json"),
             params={"spatial": Param("input", required=True), "dump": Param("input"),
                     "format": Param("enum", choices=("binaural", "foa", "both")),
