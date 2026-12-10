@@ -39,7 +39,8 @@ Public API:
   ``data["host"]``); without, the slot is alone on a machine ``open_session`` makes (a warm state), which they delete.
   A session handle's ``data["fenced"]`` is true when the machine held the slot to its memory limit (a slot on a
   machine that cannot is never given neighbours); ``data["memory_peak_gib"]`` is its measured peak, once read. A tier
-  that runs no slots (the local tier) answers neither, and the dispatcher then gives each host one session.
+  that runs no slots (the local tier, a GPU node) answers neither and declares ``holds_slots = False``: the dispatcher
+  then gives each host one session from the start, and ``/health``'s ``shared_hosts`` says so for that tier.
 - ``TierHandle``: the tier's record of one attempt (or one session), JSON round-trippable so the ledger can fold it
   and ``resume`` can poll it again after a restart; ``worker_record()`` is the ledger's ``worker`` kind.
 - ``TierState``: ``queued | running | exited(code) | preempted(n) | lost | failed(code)``.
@@ -290,6 +291,10 @@ class Tier(Protocol):
     #: True when the tier closes a worker's egress to the hosts its spec names, so the worker is told the triple it
     #: must read back before it starts; False when the tier has no such wall and the worker proves nothing.
     egress_wall: bool
+    #: True when the tier can hold a session's slot to its memory limit, so sessions of one key share a host (up to
+    #: the dispatcher's ``SLOTS_MAX``) and one over its limit ends ``SLOT_OUT_OF_MEMORY`` alone; False when every
+    #: session has a host of its own and no memory limit. The one place a tier states that promise.
+    holds_slots: bool
 
     def size(self, cls: str) -> Mapping[str, int]:
         """``{"vcpu", "gib"}`` of one worker of this class; empty when the tier has no such class."""
