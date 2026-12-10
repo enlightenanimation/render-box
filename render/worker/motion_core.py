@@ -441,14 +441,20 @@ def _aims(src: Motion, skel: Skeleton, t_idx: Mapping[int, int], b: int, s: int)
     """A mapped bone's rest aim on each skeleton: towards its first mapped child, else along its tail and the source
     joint's child or end, else (a glTF head with neither) along the line from each one's parent."""
     heads = skel.heads()
-    queue = list(skel.children(b))
-    while queue:                    # the nearest mapped bone below that sits apart from it on both skeletons
-        c = queue.pop(0)
-        if c in t_idx:
-            aim_t, aim_s = heads[c] - heads[b], src.rest_pos[t_idx[c]] - src.rest_pos[s]
-            if np.linalg.norm(aim_t) > 1e-6 and np.linalg.norm(aim_s) > 1e-6:
-                return aim_t, aim_s
-        queue += skel.children(c)
+    along = skel.tails[b] - heads[b]
+    level = list(skel.children(b))
+    while level:                    # the nearest mapped bones below that sit apart from it on both skeletons
+        found = []
+        for c in level:
+            if c in t_idx:
+                aim_t, aim_s = heads[c] - heads[b], src.rest_pos[t_idx[c]] - src.rest_pos[s]
+                if np.linalg.norm(aim_t) > 1e-6 and np.linalg.norm(aim_s) > 1e-6:
+                    found.append((aim_t, aim_s))
+        if found:
+            # Of several (a chest's neck and clavicles, the hips' spine and thighs), the one the bone points at: the
+            # chain it continues. Aiming a chest at a clavicle tipped the neck 38 degrees forward on a standing idle.
+            return max(found, key=lambda pair: float(np.dot(pair[0], along)) / float(np.linalg.norm(pair[0])))
+        level = [k for c in level for k in skel.children(c)]
     kids = src.children(s)
     end = src.rest_pos[kids[0]] if kids else src.ends.get(s)
     aim_t = skel.tails[b] - heads[b]

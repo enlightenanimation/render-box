@@ -236,8 +236,10 @@ render_write_image_json() {
 }
 
 # ---- three rows built once, then reused: staged rows -----------------------------------------------------------------
-# The open image's three compile-heavy rows (FFmpeg from source, whisper.cpp, and MVE with mvs-texturing's texrecon) are
-# built by the functions below. render_cpu.sh and wave two's threed.sh call each one in its row. images/Dockerfile.stage
+# The open image's three compile-heavy rows (FFmpeg from source, whisper.cpp, and MVE with mvs-texturing's texrecon) and
+# AliceVision's large release (1.5 GB fetched, trimmed to 1.3 GB) and Surge XT's Python binding are made by the
+# functions below. render_cpu.sh and
+# wave two's threed.sh call each one in its row. images/Dockerfile.stage
 # calls the same function on the same Ubuntu to build that row alone into a stage: a tar of the files it installs, and
 # <row>.key, .os, .built and .apt beside it. images/Dockerfile copies stages into /root/stages by its RENDER_STAGE_<ROW>
 # build args; the render-box door keeps them in its registry by key. A row unpacks its stage only when the stage's key is
@@ -246,7 +248,7 @@ render_write_image_json() {
 # otherwise it builds the row. Every check of the row runs on what it unpacked, as on a fresh build.
 # The hosted bake carries no stage, so it builds each row as before.
 RENDER_COMMON="${BASH_SOURCE[0]}"
-RENDER_STAGES="ffmpeg whisper mve"
+RENDER_STAGES="ffmpeg whisper mve alicevision surge"
 # What a stage build installs before its row: the fetchers and compilers every row uses (render_cpu.sh's apt row
 # installs the same, in CORE and BUILD).
 RENDER_STAGE_TOOLS="ca-certificates curl xz-utils git cmake g++ make pkg-config"
@@ -263,6 +265,22 @@ MVS_TEXTURING_COMMIT=f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1
 RENDER_STAGE_APT_mve="libpng-dev libjpeg-dev libtiff-dev libtbb-dev libeigen3-dev"
 RENDER_STAGE_INPUTS_mve="MVE_COMMIT MVS_TEXTURING_COMMIT RENDER_STAGE_APT_mve"
 RENDER_STAGE_OUT_mve="/opt/tools/mve"
+ALICEVISION_VERSION=3.3.0
+ALICEVISION_URL="https://github.com/alicevision/AliceVision/releases/download/v${ALICEVISION_VERSION}/AliceVision-${ALICEVISION_VERSION}-Linux.tar.gz"
+ALICEVISION_BYTES=1505191867
+ALICEVISION_SHA256=f43f498312859af627f2f7f65a6d33c2a3411b37989b8b680c04c8c690dcb640
+# The system libraries the release's programs load beside its own (BLAS, LAPACK, gfortran's runtime and OpenMP's).
+RENDER_STAGE_APT_alicevision="libblas3 liblapack3 libgfortran5 libgomp1"
+RENDER_STAGE_INPUTS_alicevision="ALICEVISION_VERSION ALICEVISION_URL ALICEVISION_BYTES ALICEVISION_SHA256 RENDER_STAGE_APT_alicevision"
+RENDER_STAGE_OUT_alicevision="/opt/tools/alicevision"
+# Surge XT's Python binding (surgepy, GPL-3.0) at the release_xt_1.3.4 tag's commit, its submodules at the commits that
+# commit names. Built against Ubuntu's own CPython 3.12 headers (python3-dev, build only): the module is cp312, which the
+# image's CPython 3.12 loads, and links no libpython.
+SURGE_TAG=release_xt_1.3.4
+SURGE_COMMIT=f7b97c682ade0b87da85ca5968b63d5c7c98e68d
+RENDER_STAGE_APT_surge="python3-dev pkg-config libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig-dev libasound2-dev"
+RENDER_STAGE_INPUTS_surge="SURGE_TAG SURGE_COMMIT RENDER_STAGE_APT_surge"
+RENDER_STAGE_OUT_surge="/opt/tools/surge"
 
 # render_stage_key ROW: sixteen hex digits that name the row's stage. Written so the door can compute it from the
 # exported files with no image: sourcing this file and the flavour, with RENDER_ARCH set.
@@ -315,6 +333,36 @@ render_stage_build() {
   date -u +%Y-%m-%dT%H:%M:%SZ > "/stage/$row.built"
 }
 
+# AliceVision's own x86_64 Linux release into /opt/tools/alicevision, trimmed to what video.camera_solve runs
+# (worker/camera_solve.py): its five programs, the libraries they load from the release (ldd's closure, CUDA's runtime
+# among them: Ceres and PopSift link it, though the solve runs on CPU), the camera sensor database, the colour config
+# and its LUTs (the programs read them through ALICEVISION_ROOT), and the licence texts. Measured 12-09 on a
+# t2d-standard-16: 7 s to fetch, 18 s to unpack; the trimmed tree is 1.3 GB of the release's 2.2 GB.
+render_stage_alicevision() {
+  local src=/tmp/alicevision-src av lib prog dest=/opt/tools/alicevision
+  [ "$RENDER_ARCH" = amd64 ] || render_fail "AliceVision ${ALICEVISION_VERSION} has no ${RENDER_ARCH} release"
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/alicevision.tar.gz "$ALICEVISION_URL"
+  [ "$(stat -c %s /tmp/alicevision.tar.gz)" = "$ALICEVISION_BYTES" ] || render_fail "AliceVision ${ALICEVISION_VERSION} is not $ALICEVISION_BYTES bytes"
+  echo "$ALICEVISION_SHA256  /tmp/alicevision.tar.gz" | sha256sum -c --strict --quiet - || render_fail "AliceVision ${ALICEVISION_VERSION} is not the pinned release"
+  rm -rf "$src" "$dest" && mkdir -p "$src" "$dest/bin" "$dest/lib" "$dest/share/aliceVision" "$dest/share/licenses"
+  tar -xzf /tmp/alicevision.tar.gz -C "$src" && rm -f /tmp/alicevision.tar.gz
+  av="$src/aliceVision"
+  for prog in cameraInit featureExtraction imageMatching featureMatching globalSfM; do
+    install -m 755 "$av/bin/aliceVision_$prog" "$dest/bin/"
+  done
+  for prog in "$dest"/bin/*; do LD_LIBRARY_PATH="$av/lib" ldd "$prog"; done | awk -v lib="$av/lib/" 'index($3, lib) == 1 {print $3}' \
+    | sort -u > /tmp/alicevision-libs.txt
+  [ -s /tmp/alicevision-libs.txt ] || render_fail "ldd found none of AliceVision's own libraries"
+  while read -r lib; do cp -L "$lib" "$dest/lib/"; done < /tmp/alicevision-libs.txt
+  if LD_LIBRARY_PATH="$dest/lib" ldd "$dest"/bin/* | grep 'not found' >/dev/null; then
+    render_fail "the trimmed AliceVision misses a library: $(LD_LIBRARY_PATH="$dest/lib" ldd "$dest"/bin/* | grep 'not found' | sort -u | head -3)"
+  fi
+  cp -r "$av/share/aliceVision/cameraSensors.db" "$av/share/aliceVision/config.ocio" "$av/share/aliceVision/luts" "$dest/share/aliceVision/"
+  cp "$av/share/aliceVision/COPYING.md" "$av/share/aliceVision/LICENSE-MPL2.md" "$av/share/aliceVision/LICENSE-MIT-libmv.md" "$dest/share/licenses/"
+  cp -r "$av/share/licenses/." "$dest/share/licenses/"
+  rm -rf "$src"
+}
+
 # FFmpeg from ffmpeg.org source into /opt/ffmpeg (render_cpu.sh's open row says what it carries and leaves out).
 render_stage_ffmpeg() {
   curl -fsSL --retry 5 --retry-all-errors -o /tmp/ffmpeg.tar.xz "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz"
@@ -359,6 +407,8 @@ render_stage_whisper() {
   # Built here and pinned: on Linux with no binary HyperFrames tries `git clone`, which a closed worker refuses.
   # GGML_NATIVE off, so the binary still runs if the worker lands on another CPU model: on amd64 with the vector sets named,
   # on arm64 with the compiler's NEON default (the AVX options do not exist there).
+  # A resume re-runs a row a stopped bake cut mid-clone, so the clone starts from an empty path (10 Dec 2026).
+  rm -rf /tmp/whisper.cpp
   git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp.git /tmp/whisper.cpp
   # whisper-server is built in the same tree, so both link the same static libwhisper and ggml: audio.transcribe's warm
   # state holds one server with the model loaded, and its answers must be whisper-cli's (tool_run.verb_transcribe).
@@ -433,4 +483,39 @@ EOF
     sed -n '1,/\*\//p' mve/libs/mve/image_exif.cc > /opt/tools/mve/share/licenses/easyexif.txt
     grep -q 'Redistributions in binary form' /opt/tools/mve/share/licenses/easyexif.txt || render_fail "image_exif.cc has no easyexif licence header" )
   rm -rf "$src"
+}
+
+# Surge XT's surgepy module into /opt/tools/surge, with every licence text of the tree it was built from in
+# /opt/tools/surge/licenses. The surge-synthesizer JUCE fork it compiles (juce_core, juce_audio_basics, juce_dsp,
+# juce_audio_formats) is JUCE 7.0.12: ISC for the core modules, GPL-3.0 for the rest, never AGPL. Only the surgepy
+# target is built: no plugin, standalone, test runner or GUI.
+render_stage_surge() {
+  local src=/tmp/surge-src try started=$SECONDS so
+  for try in 1 2 3; do
+    rm -rf "$src"
+    git clone -q --depth 1 --branch "$SURGE_TAG" https://github.com/surge-synthesizer/surge.git "$src" \
+      && git -C "$src" submodule update -q --init --recursive --depth 1 --jobs 8 && break
+    [ "$try" = 3 ] && render_fail "could not clone Surge XT $SURGE_TAG with its submodules"
+    sleep 20
+  done
+  [ "$(git -C "$src" rev-parse HEAD)" = "$SURGE_COMMIT" ] || render_fail "Surge XT $SURGE_TAG is not at $SURGE_COMMIT"
+  # A submodule not at the commit the superproject names would print a leading + or -.
+  ! git -C "$src" submodule status --recursive | grep -E '^[-+U]' || render_fail "a Surge XT submodule is not at its pinned commit"
+  echo "surge: cloned in $(( SECONDS - started )) s"
+  # SKBUILD is Surge's own pip-package route (src/surge-python/setup.py): the module is surgepy/_surgepy, linked
+  # without libpython, so the image's CPython loads it; without it the module links /usr's libpython3.12.
+  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DSURGE_BUILD_PYTHON_BINDINGS=ON -DSKBUILD=ON \
+        -DSURGE_SKIP_WERROR=ON -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 \
+    > /tmp/surge-cmake.log 2>&1 || render_fail "Surge XT's cmake failed: $(grep -A3 "CMake Error" /tmp/surge-cmake.log | head -c 2500)$(tail -c 600 /tmp/surge-cmake.log)"
+  cmake --build "$src/build" -j"$(nproc)" --target surgepy > /tmp/surge-build.log 2>&1 \
+    || render_fail "surgepy did not build: $(grep -B2 -A3 "error:" /tmp/surge-build.log | head -c 2500)$(tail -c 600 /tmp/surge-build.log)"
+  so="$(find "$src/build" -type f -name '_surgepy*.so' | sed -n 1p)"
+  [ -n "$so" ] || render_fail "the Surge XT build made no _surgepy module"
+  mkdir -p /opt/tools/surge/licenses /opt/tools/surge/surgepy
+  install -m 644 "$so" "$src/src/surge-python/surgepy/__init__.py" /opt/tools/surge/surgepy/
+  ( cd "$src" && find . -path ./build -prune -o -type f \( -iname 'LICENSE*' -o -iname 'COPYING*' \) -print | while read -r f; do
+      install -m 644 "$f" "/opt/tools/surge/licenses/$(echo "${f#./}" | tr / _)"; done )
+  [ -s /opt/tools/surge/licenses/LICENSE ] || render_fail "Surge XT's own LICENSE is not in the tree"
+  echo "surge: surgepy built in $(( SECONDS - started )) s on $(nproc) cores"
+  rm -rf "$src" /tmp/surge-cmake.log /tmp/surge-build.log
 }

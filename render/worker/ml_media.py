@@ -4,7 +4,7 @@ upscaling.
 
 ``python -I ml_media.py <verb> <spec json>`` runs one verb in ``/work/scratch`` with the interpreter the image's record
 names ``python.mlg`` (PyTorch with CUDA, which also runs on a CPU machine). The spec is ``{params, inputs, room,
-tools: {ffmpeg, ffprobe, models, seedvr2}, codec}``; outputs go under ``out/``. Every verb picks the GPU when PyTorch
+tools: {ffmpeg, ffprobe, models, seedvr2, moge}, codec}``; outputs go under ``out/``. Every verb picks the GPU when PyTorch
 sees one and the CPU otherwise; ``upscale`` needs the GPU. A verb that cannot finish prints ``TOOL_FAILED <reason>`` and
 exits 1. No verb uses the network: the weights are in the image at pinned revisions (``images/ml/models.txt``).
 
@@ -17,6 +17,9 @@ exits 1. No verb uses the network: the weights are in the image at pinned revisi
 - ``grade_match``: ModFlows (MIT), its colour flow sampled into a 33-point LUT, so the grade stays editable.
 - ``relight``: Depth Anything V2 Small (Apache-2.0), normals from its depth, one directional light.
 - ``interpolate``: FILM (Apache-2.0). ``upscale``: SeedVR2 3B (Apache-2.0).
+- ``geometry``: MoGe-2 ViT-B (MIT) on a still: metric depth, normals and the camera's field of view.
+- ``lift_to_splat``: a still and its depth (``geometry``'s, or Depth Anything V2 Small's scaled by the caller) as
+  Gaussian splats, ported from WorldGen's ``convert_rgbd_to_gs`` (Apache-2.0). It loads PyTorch only for the fallback.
 - ``from_audio``: NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License) on ONNX Runtime, with the SDK's pre and post
   processing and blendshape solve re-implemented in NumPy from the MIT-licensed Audio2Face-3D SDK. It uses no PyTorch.
 """
@@ -1385,9 +1388,205 @@ def from_audio(spec: Mapping[str, Any]) -> None:
                     "seed, so the same seed repeats a call here but does not match the SDK's own"}, started, ran_on)
 
 
+# -- geometry and lift_to_splat ------------------------------------------------------------------------------------
+
+#: MoGe-2's code and its utils3d, unpacked side by side under the ``moge`` tool folder (``images/render_ml.sh``).
+MOGE_CODE = ("code", "utils3d")
+#: The 3D Gaussian splatting PLY layout Blender 5.3 imports as a point cloud (``worker/blender_splats.py``).
+SPLAT_FIELDS = ("x", "y", "z", "nx", "ny", "nz", "f_dc_0", "f_dc_1", "f_dc_2", "opacity", "scale_0", "scale_1",
+                "scale_2", "rot_0", "rot_1", "rot_2", "rot_3")
+#: The zeroth spherical-harmonic band's constant: a splat's colour is 0.5 + SH_C0 * f_dc.
+SH_C0 = 0.28209479177387814
+#: OpenCV's camera frame (x right, y down, z forward) to the lifted world's (x right, y forward, z up), where a Blender
+#: camera at the origin with rotation (90, 0, 0) degrees looks out of the picture.
+CV_TO_WORLD = ((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0))
+#: A lifted splat's opacity as stored (a logit: 5 is 0.9933), its depth along the ray and its spread as a share of the
+#: pixel it stands for (WorldGen's ``epsilon`` and ``scale_factor``).
+SPLAT_OPACITY_LOGIT, SPLAT_THICKNESS, SPLAT_SPREAD = 5.0, 1e-3, 0.65
+
+
+def picture(path: str) -> Any:
+    """A still image input as RGB uint8, upright by its EXIF orientation."""
+    import cv2  # noqa: PLC0415
+
+    bgr = cv2.imread(path, cv2.IMREAD_COLOR)
+    if bgr is None:
+        fail(f"{path} is not a still image this machine can read")
+    return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+
+
+def fov_deg(focal: float) -> float:
+    """The field of view, in degrees, of a focal length given as a share of the image's side."""
+    return math.degrees(2 * math.atan(0.5 / focal))
+
+
+def geometry(spec: Mapping[str, Any]) -> None:
+    """MoGe-2 ViT-B (MIT) on one still: metric depth, normals, a mask of what has depth and the camera's intrinsics."""
+    import cv2  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+
+    p, started, dev = spec["params"], time.time(), device()
+    sys.path[:0] = [str(Path(spec["tools"]["moge"]) / part) for part in MOGE_CODE]
+    from moge.model.v2 import MoGeModel  # noqa: PLC0415 - the pinned code under the moge tool folder
+
+    net = MoGeModel.from_pretrained(str(Path(model(spec, "moge-2-vitb-normal")) / "model.pt")).to(dev).eval()
+    rgb = picture(p["image"])
+    height, width = rgb.shape[:2]
+    given = p.get("fov_x_deg")
+    with torch.no_grad():
+        out = net.infer(torch.from_numpy(rgb).to(dev).permute(2, 0, 1).float() / 255,
+                        resolution_level=int(p.get("resolution_level", 9)), fov_x=given, use_fp16=dev == "cuda")
+    mask = out["mask"].cpu().numpy().astype(bool)
+    depth = np.where(mask, out["depth"].cpu().numpy(), 0).astype(np.float32)
+    normal = out["normal"].cpu().numpy().astype(np.float32) if "normal" in out else np.zeros((height, width, 3), np.float32)
+    k = out["intrinsics"].cpu().numpy().astype(np.float64)
+    fx, fy = k[0, 0] * width, k[1, 1] * height
+    if not mask.any():
+        fail(f"{p['image']} has no part MoGe-2 could give a depth")
+    seen = depth[mask]
+    far = float(seen.max())
+    np.savez_compressed(OUT / "geometry.npz", depth=depth, normal=normal.astype(np.float16), mask=mask,
+                        intrinsics=np.array([[fx, 0, k[0, 2] * width], [0, fy, k[1, 2] * height], [0, 0, 1]], np.float64))
+    cv2.imwrite(str(OUT / "depth.png"), np.round(depth / far * 65535).astype(np.uint16))
+    shown = np.where(mask[..., None], np.clip(normal * 0.5 + 0.5, 0, 1), 0)
+    cv2.imwrite(str(OUT / "normals.png"), cv2.cvtColor(np.round(shown * 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
+    report({"op": "image.geometry", "width": width, "height": height,
+            "fov_x_deg": round(fov_deg(fx / width), 3), "fov_y_deg": round(fov_deg(fy / height), 3),
+            "given_fov_x_deg": given, "fx_px": round(fx, 3), "fy_px": round(fy, 3),
+            "cx_px": round(float(k[0, 2] * width), 3), "cy_px": round(float(k[1, 2] * height), 3),
+            "depth_m": {"min": round(float(seen.min()), 4), "median": round(float(np.median(seen)), 4),
+                        "max": round(far, 4)},
+            "depth_png_max_m": round(far, 4), "depth_share": round(float(mask.mean()), 4),
+            "frame": "OpenCV camera: x right, y down, z forward; depth along z in metres, 0 where there is none",
+            "model": "MoGe-2 ViT-B normal (MIT), Ruicheng/moge-2-vitb-normal",
+            "note": "metric scale is the model's estimate: check one known length before building to it"}, started)
+
+
+def quaternions(r: Any) -> Any:
+    """Rotation matrices (n, 3, 3) as unit quaternions (n, 4), w first (the 3D Gaussian splatting order)."""
+    import numpy as np  # noqa: PLC0415
+
+    m00, m11, m22 = r[:, 0, 0], r[:, 1, 1], r[:, 2, 2]
+    q = np.stack([1 + m00 + m11 + m22, 1 + m00 - m11 - m22, 1 - m00 + m11 - m22, 1 - m00 - m11 + m22], 1)
+    big = q.argmax(1)
+    s = np.sqrt(np.maximum(q[np.arange(len(r)), big], 1e-12)) * 2
+    w = np.select([big == 0, big == 1, big == 2, big == 3],
+                  [s / 4, (r[:, 2, 1] - r[:, 1, 2]) / s, (r[:, 0, 2] - r[:, 2, 0]) / s, (r[:, 1, 0] - r[:, 0, 1]) / s])
+    x = np.select([big == 0, big == 1, big == 2, big == 3],
+                  [(r[:, 2, 1] - r[:, 1, 2]) / s, s / 4, (r[:, 0, 1] + r[:, 1, 0]) / s, (r[:, 0, 2] + r[:, 2, 0]) / s])
+    y = np.select([big == 0, big == 1, big == 2, big == 3],
+                  [(r[:, 0, 2] - r[:, 2, 0]) / s, (r[:, 0, 1] + r[:, 1, 0]) / s, s / 4, (r[:, 1, 2] + r[:, 2, 1]) / s])
+    z = np.select([big == 0, big == 1, big == 2, big == 3],
+                  [(r[:, 1, 0] - r[:, 0, 1]) / s, (r[:, 0, 2] + r[:, 2, 0]) / s, (r[:, 1, 2] + r[:, 2, 1]) / s, s / 4])
+    q = np.stack([w, x, y, z], 1)
+    return q / np.linalg.norm(q, axis=1, keepdims=True)
+
+
+def rgbd_to_splats(rgb: Any, depth: Any, fx: float, fy: float, cx: float, cy: float) -> Any:
+    """One splat a pixel with depth (> 0), as a structured array in ``SPLAT_FIELDS``' order.
+
+    Ported from WorldGen's ``convert_rgbd_to_gs`` (Apache-2.0, ZiYang-xie/WorldGen, ``src/worldgen/utils/splat_utils.py``;
+    ``images/THIRD_PARTY_NOTICES.md``) for a perspective camera, in NumPy: each pixel is lifted along its ray to its
+    depth, and its splat is flat across the ray (``SPLAT_THICKNESS`` deep) and spread over ``SPLAT_SPREAD`` of the pixel
+    it stands for at that depth, so the splats tile the picture seen from the camera. Changed from the source: the
+    spread is the perspective pixel's (depth / focal) in place of the equirectangular one, the opacity is stored as a
+    logit (``SPLAT_OPACITY_LOGIT``) as 3D Gaussian splatting readers expect, and the points are turned into
+    ``CV_TO_WORLD``'s frame."""
+    import numpy as np  # noqa: PLC0415
+
+    rows, cols = np.nonzero(depth > 0)
+    z = depth[rows, cols].astype(np.float64)
+    rays = np.stack([(cols + 0.5 - cx) / fx, (rows + 0.5 - cy) / fy, np.ones_like(z)], 1)
+    centres = rays * z[:, None]
+    along = rays / np.linalg.norm(rays, axis=1, keepdims=True)
+    side = np.cross(np.broadcast_to([0.0, 1.0, 0.0], along.shape), along)
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    up = np.cross(along, side)
+    to_world = np.array(CV_TO_WORLD)
+    frames = to_world @ np.stack([side, up, along], -1)
+    spread = z * SPLAT_SPREAD
+    scales = np.stack([spread / fx, spread / fy, np.full_like(z, SPLAT_THICKNESS)], 1)
+    splats = np.zeros(len(z), dtype=[(name, "<f4") for name in SPLAT_FIELDS])
+    for name, column in zip(("x", "y", "z"), (centres @ to_world.T).T):
+        splats[name] = column
+    for k, name in enumerate(("f_dc_0", "f_dc_1", "f_dc_2")):
+        splats[name] = (rgb[rows, cols, k] / 255.0 - 0.5) / SH_C0
+    splats["opacity"] = SPLAT_OPACITY_LOGIT
+    for k in range(3):
+        splats[f"scale_{k}"] = np.log(scales[:, k])
+    for k, column in enumerate(quaternions(frames).T):
+        splats[f"rot_{k}"] = column
+    return splats
+
+
+def write_splats(path: Path, splats: Any) -> None:
+    """``splats`` as a binary little-endian PLY of one ``vertex`` element in ``SPLAT_FIELDS``' order."""
+    head = "ply\nformat binary_little_endian 1.0\nelement vertex %d\n" % len(splats) + "".join(
+        f"property float {name}\n" for name in SPLAT_FIELDS) + "end_header\n"
+    with open(path, "wb") as f:
+        f.write(head.encode())
+        f.write(splats.tobytes())
+
+
+def lift_to_splat(spec: Mapping[str, Any]) -> None:
+    """A still and its depth as Gaussian splats, one a pixel, seen from the camera that took it."""
+    import cv2  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    p, started = spec["params"], time.time()
+    rgb = picture(p["image"])
+    height, width = rgb.shape[:2]
+    if "geometry" in p:
+        with np.load(p["geometry"]) as g:
+            depth, k = g["depth"].astype(np.float32), g["intrinsics"].astype(np.float64)
+        if depth.shape != (height, width):
+            fail(f"{p['geometry']} is {depth.shape[1]}x{depth.shape[0]} and {p['image']} is {width}x{height}: "
+                 f"lift the picture image.geometry read")
+        fx, fy, cx, cy, source, ran_on = k[0, 0], k[1, 1], k[0, 2], k[1, 2], "image.geometry (MoGe-2)", "cpu"
+    else:
+        import torch  # noqa: PLC0415
+        from transformers import AutoImageProcessor, AutoModelForDepthEstimation  # noqa: PLC0415
+
+        dev = ran_on = device()
+        folder = model(spec, "depth-anything-v2-small")
+        sizes, net = AutoImageProcessor.from_pretrained(folder), AutoModelForDepthEstimation.from_pretrained(folder).to(dev).eval()
+        with torch.no_grad():
+            d = net(**sizes(images=rgb, return_tensors="pt").to(dev)).predicted_depth[0].float().cpu().numpy()
+        d = cv2.resize(d, (width, height), interpolation=cv2.INTER_LINEAR)
+        near = float(np.percentile(d, 98))
+        if near <= 0:
+            fail(f"Depth Anything found no depth in {p['image']}")
+        disparity = d / near
+        scale = float(p["depth_scale"])
+        depth = np.where(disparity > 0.01, scale / np.maximum(disparity, 0.01), 0).astype(np.float32)
+        fx = fy = width * 0.5 / math.tan(math.radians(float(p["fov_x_deg"])) / 2)
+        cx, cy, source = width / 2, height / 2, "Depth Anything V2 Small, scaled by depth_scale"
+    side = int(p.get("max_side", 1024))
+    shrink = min(1.0, side / max(width, height))
+    if shrink < 1:
+        small = (max(1, round(width * shrink)), max(1, round(height * shrink)))
+        rgb = cv2.resize(rgb, small, interpolation=cv2.INTER_AREA)
+        depth = cv2.resize(depth, small, interpolation=cv2.INTER_NEAREST)
+        sx, sy = small[0] / width, small[1] / height
+        fx, fy, cx, cy = fx * sx, fy * sy, cx * sx, cy * sy
+    splats = rgbd_to_splats(rgb, depth, fx, fy, cx, cy)
+    if not len(splats):
+        fail(f"{p['image']} has no pixel with depth to lift")
+    write_splats(OUT / "splats.ply", splats)
+    h, w = depth.shape
+    report({"op": "image.lift_to_splat", "splats": int(len(splats)), "width": w, "height": h, "depth_from": source,
+            "camera": {"location": [0, 0, 0], "rotation_euler_deg": [90, 0, 0], "sensor_fit": "HORIZONTAL",
+                       "fov_x_deg": round(fov_deg(fx / w), 4), "shift_x": round((w / 2 - cx) / w, 5),
+                       "shift_y": round((cy - h / 2) / w, 5), "resolution": [w, h]},
+            "frame": "x right, y forward (out of the picture), z up, metres; the camera above sees the picture as taken",
+            "note": "one flat splat a pixel, with the picture's own colour (lighting baked in); what the picture does "
+                    "not show has no splats, so a camera that moves far from the one above sees holes"}, started, ran_on)
+
+
 VERBS: dict[str, Callable[[Mapping[str, Any]], None]] = {
     "speak": speak, "direct": direct, "lip_sync": lip_sync, "grade_match": grade_match, "relight": relight, "interpolate": interpolate,
-    "upscale": upscale, "from_audio": from_audio}
+    "upscale": upscale, "from_audio": from_audio, "geometry": geometry, "lift_to_splat": lift_to_splat}
 
 
 def main(argv: list[str]) -> int:

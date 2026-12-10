@@ -175,6 +175,22 @@ def add_travel(m: Any, speed: float) -> Any:
 
 #: Words of a clip that may travel; one of them on a clip whose hips stay put marks a loop made to walk in place.
 GAITS = set("walk run jog sprint sneak crouch march stride limp strafe".split())
+#: Words of an intent that ask for a bent body; a hold without one wants an upright clip.
+BENT = set("lean bend bent bow crouch sit kneel squat slump hunch duck pick crawl lie lay fall".split())
+#: How far a still clip's hips-to-head line may lean from upright (degrees, its median over the clip) before a hold
+#: that asked for no bend pays for it: one point of score for each LEAN_STEP_DEG beyond. CMU 140_07, "Idle", leans
+#: about 30 degrees forward for all but its first second; on the first cinematic short both figures stood bowed in it.
+UPRIGHT_DEG = 12.0
+LEAN_STEP_DEG = 8.0
+
+
+def lean_deg(m: Any) -> float:
+    """The median angle between the hips-to-head line and straight up, over the clip's frames."""
+    i = {n: k for k, n in enumerate(m.names)}
+    if "pelvis" not in i or "head" not in i:
+        return 0.0
+    d = m.pos[:, i["head"]] - m.pos[:, i["pelvis"]]
+    return float(np.median(np.degrees(np.arctan2(np.linalg.norm(d[:, :2], axis=-1), d[:, 2]))))
 
 
 def _clip_facts(cid: str, source: str, name: str, desc: str, tags: Sequence[str], m: Any, licence: str) -> dict:
@@ -193,7 +209,7 @@ def _clip_facts(cid: str, source: str, name: str, desc: str, tags: Sequence[str]
     return {"id": cid, "source": source, "name": name, "desc": desc, "tags": sorted(set(tags)),
             "words": sorted(clip_words), "frames": m.frames, "offset_deg": round(travel_offset(m, 0, m.frames), 1),
             "seconds": round(seconds, 3), "speed_mps": round(speed, 3), "in_place": in_place,
-            "turn_deg": round(turn, 1), "licence": licence}
+            "turn_deg": round(turn, 1), "lean_deg": round(lean_deg(m), 1), "licence": licence}
 
 
 def build(sources_path: str | Path, downloads: str | Path, out: str | Path) -> dict[str, Any]:
@@ -390,10 +406,12 @@ def choose(lib: Library, intent: str, moving: bool, pace: float | None) -> tuple
         steady = 0.3 if moving and c["in_place"] else 0.0          # a loop's travel is exact, so it follows a path
         extra = len(set(c["words"]) - set(iw))                     # words the intent did not ask for
         bend = 0.0 if sideways else (abs(c.get("offset_deg", 0.0)) / 90.0 + abs(c["turn_deg"]) / 180.0 if moving else 0.0)
-        score = 2.0 * t + speed_fit + 0.25 * length + steady - 0.15 * extra - bend
+        lean = 0.0 if moving or set(iw) & BENT else max(0.0, c.get("lean_deg", 0.0) - UPRIGHT_DEG) / LEAN_STEP_DEG
+        score = 2.0 * t + speed_fit + 0.25 * length + steady - 0.15 * extra - bend - lean
         key = (score, -len(c["words"]), cid)
         if best is None or key > best[0]:
-            best, why = (key, cid), {"text": round(t, 3), "speed_fit": round(speed_fit, 3), "score": round(score, 3)}
+            best, why = (key, cid), {"text": round(t, 3), "speed_fit": round(speed_fit, 3), "lean": round(lean, 3),
+                                     "score": round(score, 3)}
     if best is None:
         raise LibraryError("the motion library has no " + ("travelling" if moving else "standing") + " clip")
     return best[1], why
@@ -475,7 +493,9 @@ def match(lib: Library, path: Mapping[str, Any]) -> dict[str, Any]:
                 stop = min(n, start + need + overlap)
                 place_strip(cid, start, stop, head, why, k)
                 need -= max(1, stop - start - overlap)
-                head = None                                      # a repeat keeps facing as the clip left it
+                # A repeat faces where the hold was told to, else where the body faces now: left as None, each loop
+                # of the clip snapped back to the clip's own heading (a 10 s hold turned to the camera after 2.5 s).
+                head = p["face_deg"] if p["face_deg"] is not None else end_facing
         if k + 1 == len(pts):
             break
         target = np.array(pts[k + 1]["at"], float)

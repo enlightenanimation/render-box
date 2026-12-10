@@ -389,6 +389,7 @@ from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTE
                        request_sha256, unix_of, upload_scope)
 from .tiers.base import SHARED_DELETE_S, CreateRefused, Slot, TierHandle, batch_job_record
 from .lease import SKEW_S
+from . import run_record
 from .world import scope_of, touched
 
 #: A call's polls start at most this often. On ACA each poll is the worker's heartbeat, a 25 s long-poll exec that
@@ -1179,6 +1180,9 @@ class _Call:
     #: A call sent to a world (``world_call``) with ``if_version``: at its turn it runs only while the scene is unchanged
     #: since that version (module docstring, Turns).
     if_version: int | None = None
+    #: A world writer's scene call (``_world_push``): the head version it was brought up to and what it brought
+    #: (``changed``/``added``/``removed``, each left out when empty), named in a render's result (``_world_rendered``).
+    brought: tuple[int, dict[str, list[str]]] | None = None
     attempt: int = 1
     handle: TierHandle | None = None
     grants: dict[str, Any] | None = None
@@ -3850,19 +3854,22 @@ class Dispatcher:
 
     async def _world_push(self, rec: _Call, ttl: int) -> tuple[tuple[Input, ...], tuple[str, ...],
                                                                 dict[str, str] | None, int | None]:
-        """A world writer's ``exec`` (or any ``work`` session call) brings the live session the world's files it does
+        """A world writer's ``exec`` or render (every call but a ``save``; Bell, 10 Dec 2026: a render loads the head's
+        changed files by itself), or any ``work`` session call, brings the live session the world's files it does
         not hold (R5, S5): the head now beside what the session holds, the scene's own path left out. Each changed and
         added file is an input signed by its hash, each removed path is named for the worker to delete, the third value
-        is what the session then holds, and the fourth is the head version synced."""
+        is what the session then holds, and the fourth is the head version synced. The head version and what it
+        brought are kept as ``rec.brought`` for a render's result (``_world_rendered``)."""
         sess = self._sessions.get(rec.call.session_id)
         world = sess.rec.world if sess is not None else None
         is_work = sess is not None and SESSION_FAMILIES.get(sess.request.op_family, {}).get("kind") == "world"
         if (world is None or not world.get("writer") or world.get("detached") or self.worlds is None
-                or (not is_work and set(rec.call.params) != {"exec"})):
+                or (not is_work and rec.call.params == {"save": True})):
             return (), (), None, None
         scope, loop = sess.request.scope, asyncio.get_running_loop()
         head = await loop.run_in_executor(None, lambda: self.worlds.record(rec.tenant, scope, world["id"], None))
         stale = self._stale(sess, head["files"])
+        rec.brought = (head["version"], stale)
         if not stale:
             return (), (), None, head["version"] if is_work else None
         rows = {f["path"]: f for f in head["files"]}
@@ -4468,6 +4475,10 @@ class Dispatcher:
             world = await self._world_saved(rec)   # a writing session's exec or save commits before it settles
             if world is not None:
                 rec.result = _replace(rec.result, world=world)
+        elif error is None and rec.call.session_id and rec.parent is None:
+            world = self._world_rendered(rec)   # a writer's render drew the head's files, brought first
+            if world is not None:
+                rec.result = _replace(rec.result, world=world)
         await self._settle(rec, "failed" if error else "succeeded", error, parsed=parsed)
 
     async def _settle(self, rec: _Call, state: str, error: dict | None, *, parsed: WorkerResult | None = None,
@@ -4523,8 +4534,9 @@ class Dispatcher:
             meters = self._items_meters(rec)
         warm_doc = (self._items_warm(rec) if rec.children and self._on_states(rec) else
                     self._off_warm() if rec.children and self._keeps_off(rec) else rec.result.warm)
+        record = run_record.placed(rec.result.run_record, handle.data.get("placed") if handle is not None else None)
         rec.result = _replace(rec.result, state=state, error=error, worker=worker, egress=egress, meters=meters,
-                              finished_at=iso(finished), warm=warm_doc)
+                              finished_at=iso(finished), warm=warm_doc, run_record=record)
         rec.result = _replace(rec.result, meters=self._job_meters(rec, finished))
         # The terminal state is set: whatever the ledger does next, the parent's rows, the session's busy flag and the
         # call's units follow it (a failed write must never leave capacity held by a call that is over, K3).
@@ -5616,6 +5628,20 @@ class Dispatcher:
         return {"id": world["id"], "version": world["version"],
                 **({"detached": world["detached"]} if world.get("detached") else {}),
                 **({"stale": stale} if stale else {})}
+
+    def _world_rendered(self, rec: _Call) -> dict[str, Any] | None:
+        """For a render the worker answered in a world's writing session (Bell, 10 Dec 2026: a render loads the head's
+        changed files by itself): the session now holds what the render brought, and the result's ``world`` names the
+        head version it drew and, under ``brought``, the files it loaded first. None outside a writer, once detached,
+        or when nothing was synced (a render after a restart, whose sync is unknown, names none)."""
+        sess = self._sessions.get(rec.call.session_id)
+        world = sess.rec.world if sess is not None else None
+        if world is None or not world.get("writer") or world.get("detached") or rec.brought is None:
+            return None
+        if (rec.grants or {}).get("held") is not None:   # the worker wrote the files and Blender reloaded them
+            sess.held = dict(rec.grants["held"])
+        version, brought = rec.brought
+        return {"id": world["id"], "version": version, **({"brought": brought} if brought else {})}
 
     def _is_world_session(self, session_id: str | None) -> bool:
         sess = self._sessions.get(session_id) if session_id else None

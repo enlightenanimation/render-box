@@ -146,5 +146,5 @@ Repainting it to 40 px passed; holes 0 on all 72 frames, stretch 1.06, horizon o
 
 ## Do not
 
-- Trust a generated mesh as a rig, or use Gaussian-splat add-ons or EEVEE-only tools (EEVEE is not offered).
+- Trust a generated mesh as a rig, or use EEVEE-only tools (not offered) or a splat add-on: `blender.render`'s `splats` imports them.
 - Grade or tone-map a plate inside Blender's view transform twice; see `render-studio-lighting`.

@@ -50,6 +50,7 @@ Not run yet:
 - put mocap or a library walk on a 3D figure: no operation; `skills/render-studio-animation/SKILL.md`; CPU. motion.retarget: a BVH, FBX or glTF source, or motion.match's strips, onto a human.build figure in Blender, with foot locking, jitter, drift and joint-limit cleanup each scored before and after. Not yet run on a live engine.
 - walk a figure along a path from words: no operation; `skills/render-studio-animation/SKILL.md`; CPU. motion.match: clips from the open motion library (CC0 and CMU mocap) picked by intent and speed, joined along the path, with how far it ends from each point. Waits for the image that carries the library; not yet run.
 - capture a filmed person's body and face motion: no operation; `skills/render-studio-animation/SKILL.md`; CPU. video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine.
+- solve a filmed plate's camera to lay CG on it: no operation; `skills/render-box-detect-track-depth/SKILL.md`; CPU, amd64 only. video.camera_solve: AliceVision 3.3 (MPL-2.0, no weights) to a camera a frame, a Blender camera, points and a reprojection report; refuses CAMERA_SOLVE_UNRELIABLE. Bench 12-09: sub-pixel on 8 of 10 test plates, about 30 s for 120 frames. Waits for the image that carries AliceVision; not yet run on a live engine.
 - animate a 2D cut-out puppet from curves, mocap or a voice: no operation; `skills/render-studio-animation/SKILL.md`; CPU. puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine.
 - check a rendered face moves with its line: no operation; `skills/render-box-speech/SKILL.md`; CPU. face.readback: MediaPipe's Face Landmarker reads the render back and reports the mouth's lag behind the sound. Not yet run on a live engine.
 - direct a line word by word and check it back: no operation; `skills/render-studio-voice/SKILL.md`; CPU, GPU. audio.direct speaks each phrase, then stretches, shifts and lifts each word to its direction; only pauses, pace and the spoken direction are real controls, and pitch, energy and stress are applied afterwards. audio.line_check, audio.dialogue_time, audio.voice_consistency and audio.adr read the result back (word error rate, word timing, turn gaps, same voice, a replaced line's fit). Waits for the image that carries them; not yet run.
@@ -194,8 +195,11 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - image.convert: `image.convert` (render-box-image-convert-vector)
 - image.cutout: `image.cutout` (render-box-cutout-inpaint)
 - image.detect: `image.detect` (render-box-detect-track-depth, render-box-vision-measure, render-studio-look-dev)
-- image.edit: `image.edit` (no skill yet)
+- image.edit: `image.edit` (render-box-image-convert-vector)
+- image.geometry: `image.geometry` (no skill yet)
 - image.inpaint: `image.inpaint` (render-box-cutout-inpaint)
+- image.lift_to_splat: `image.lift_to_splat` (no skill yet)
+- image.pixel_clean: `image.pixel_clean` (render-box-image-convert-vector)
 - image.remove_background: `image.remove_background` (render-box-cutout-inpaint, render-studio-assets-matte, render-studio-look-dev)
 - image.segment: `image.segment` (render-box-cutout-inpaint, render-box-detect-track-depth, render-studio-assets-matte)
 - image.sheet: `image.sheet` (render-box-image-convert-vector)
@@ -244,6 +248,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - svg.render: `svg.render` (render-box-documents-diagrams, render-box-image-convert-vector)
 - svg.trace: `svg.trace` (render-box-image-convert-vector)
 - typst.compile: `typst.compile` (render-box-documents-diagrams, render-box-read-text)
+- video.camera_solve: `video.camera_solve` (no skill yet)
 - video.depth: `video.depth` (render-box-detect-track-depth)
 - video.face_match: `video.face_match` (render-box-identity, render-studio-shots)
 - video.face_replace: `video.face_replace` (render-box, render-box-identity)
@@ -303,7 +308,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version 21b99770f8a10dc7): 4671 nodes (103 format, 35 licence, 1723 method, 191 model, 96 op, 159 paper, 238 project, 1317 repo, 54 skill, 233 tool, 522 verifier) and 6913 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version e7dd5b85bbf60589): 4676 nodes (103 format, 35 licence, 1723 method, 191 model, 100 op, 159 paper, 238 project, 1317 repo, 54 skill, 234 tool, 522 verifier) and 6922 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 
@@ -332,6 +337,7 @@ Tools in the open image that no skill teaches yet:
 - mlt 7.42.0 (LGPL-2.1-or-later AND GPL-2.0-or-later)
 - imagemagick 7.1.2-36 (ImageMagick)
 - mpfb 2.0.18 (GPL-3.0-or-later)
+- alicevision 3.3.0 (MPL-2.0)
 - openvoice-v2-converter fd981100305a0e4291f93a9ad169c6d9f7bed54a (MIT)
 - ch_PP-OCRv5_det_mobile rapidocr-v3.10.0 (Apache-2.0)
 - ch_PP-OCRv5_rec_mobile rapidocr-v3.10.0 (Apache-2.0)
@@ -348,11 +354,13 @@ Tools in the open image that no skill teaches yet:
 
 Operations no skill names yet:
 
-- `image.edit`
 - `audio.measure`
+- `video.camera_solve`
 - `audio.voice_consistency`
 - `audio.adr`
 - `story.compile`
+- `image.geometry`
+- `image.lift_to_splat`
 - `measure.replay`
 - `measure.cuts`
 - `measure.text_match`

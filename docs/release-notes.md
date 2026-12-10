@@ -6,6 +6,53 @@ What changed in each release, newest first; where nothing has checked a claim, i
 
 The Last Train as it is now, remade after release candidate 4; notes about its earlier version say so.
 
+<!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
+## The operations today
+
+Render Box lists 100 operations, and 99 of them run on a proven image. The other 1 wait for an image that carries them: `chem.batch`.
+
+| Family | Operations |
+| --- | --- |
+| `audio` | `audio.adr`, `audio.clean`, `audio.dialogue_time`, `audio.direct`, `audio.line_check`, `audio.measure`, `audio.process`, `audio.speak`, `audio.speaker_match`, `audio.transcribe`, `audio.voice_consistency`, `audio.voice_convert` |
+| `blender` | `blender.check`, `blender.preview`, `blender.render` |
+| `board` | `board.from_previs` |
+| `cad` | `cad.build` |
+| `chem` | `chem.batch` (waits for an image), `chem.measure`, `chem.run` |
+| `crowd` | `crowd.run` |
+| `face` | `face.from_audio`, `face.readback` |
+| `ffmpeg` | `ffmpeg.run` |
+| `foley` | `foley.events` |
+| `glsl` | `glsl.render` |
+| `graphviz` | `graphviz.render` |
+| `hair` | `hair.batch` |
+| `human` | `human.build` |
+| `image` | `image.convert`, `image.cutout`, `image.detect`, `image.edit`, `image.geometry`, `image.inpaint`, `image.lift_to_splat`, `image.pixel_clean`, `image.remove_background`, `image.segment`, `image.sheet` |
+| `interactive` | `interactive.play` |
+| `lottie` | `lottie.render` |
+| `manim` | `manim.render` |
+| `material` | `material.synth` |
+| `matte` | `matte.render` |
+| `measure` | `measure.cuts`, `measure.layout`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual` |
+| `media` | `media.concat`, `media.evidence`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
+| `mermaid` | `mermaid.render` |
+| `mix` | `mix.build` |
+| `model` | `model.preview` |
+| `motion` | `motion.match`, `motion.retarget` |
+| `music` | `music.midi`, `music.render` |
+| `particles` | `particles.batch` |
+| `physics` | `physics.batch`, `physics.fit`, `physics.measure`, `physics.run` |
+| `previs` | `previs.render` |
+| `puppet` | `puppet.render` |
+| `sandbox` | `sandbox.run` |
+| `score` | `score.from_cuts` |
+| `sound` | `sound.cues`, `sound.design`, `sound.measure`, `sound.patch`, `sound.resample`, `sound.spatial` |
+| `story` | `story.compile` |
+| `svg` | `svg.render`, `svg.trace` |
+| `typst` | `typst.compile` |
+| `video` | `video.camera_solve`, `video.depth`, `video.face_match`, `video.face_replace`, `video.frames`, `video.grade_match`, `video.interpolate`, `video.lip_sync`, `video.pose_track`, `video.relight`, `video.segment`, `video.upscale` |
+| `web` | `web.capture`, `web.pdf`, `web.snapshot` |
+<!-- /operations -->
+
 ## Worlds that branch, and 47 new operations, 8 December 2026
 
 Render Box goes from 46 operations to 93, and from 31 tools an agent receives to 44. Most of the new operations

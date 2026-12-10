@@ -65,9 +65,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 from .protocol import (COPY_MAX_BYTES, INPUT_MAX_BYTES, OUTPUT_MAX_BYTES, RESULT_MAX_BYTES, UPLOAD_TTL_S, Input,
-                       RenderRefusal, checked_uploads, https_host, iso, output_blob, own_staging, upload_blob,
-                       upload_scope,
-                       valid_path)
+                       RenderRefusal, checked_uploads, https_host, iso, output_blob, own_staging, tls_roots,
+                       upload_blob, upload_scope, valid_path)
 from .world import FolderStore, StoreError, copy_bytes, open_range, unreadable
 
 ROUTE = "/render/blobs/"
@@ -160,7 +159,12 @@ def _public_connection(address: tuple[str, int], timeout: Any = socket._GLOBAL_D
 
 
 class _PublicHTTPSConnection(http.client.HTTPSConnection):
+    """An HTTPS connection to a public address only, verified against the public roots (``protocol.tls_roots``),
+    never the machine's own store: the gateway's image trusts only Microsoft's roots, so a caller's link on Hugging
+    Face failed every copy with ``SSLCertVerificationError`` (10 Dec 2026)."""
+
     def __init__(self, *args: Any, hop: int = 0, **kwargs: Any) -> None:
+        kwargs["context"] = kwargs.get("context") or tls_roots()
         super().__init__(*args, **kwargs)
         self._hop = hop
         self._create_connection = self._connect_public

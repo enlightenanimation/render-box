@@ -138,6 +138,8 @@ class Guides:
     def names(self) -> frozenset[str]:
         """Every path that may be read."""
         graph = {GRAPH, *(row["path"] for row in self.node_rows)} if self.node_rows else set()
+        if graph and (self.index.get("graph") or {}).get("sources"):
+            graph.add(self.index["graph"]["sources"])   # the source decisions: one per post, bookmark and repository
         return frozenset({INDEX, MAP, *(page["path"] for page in self.index["start_here"]), *graph,
                           *self.beside, *(path for files in self.beside.values() for path in files)})
 

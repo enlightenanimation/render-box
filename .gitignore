@@ -11,13 +11,16 @@ __pycache__/
 /render/images/out/
 /render/worker/blender_scene.py
 /render/worker/session_blender.py
+/render/worker/session_reload_check.py
 /render/worker/blender_probe.py
 /render/worker/human_build.py
 /render/worker/previs_build.py
 /render/worker/motion_build.py
 /render/worker/blender_facts.py
 /render/worker/blender_trace.py
+/render/worker/blender_splats.py
 /render/worker/pb_material.py
+/render/worker/camera_solve_blend.py
 /render/ci/passlist_scene.py
 /examples/the-iris/world/film.py
 /examples/the-iris/world/shots.py

@@ -15,6 +15,7 @@ Small Depth Anything V2 model that estimates relative depth from a single image.
 
 ## Linked from
 
+- [image.lift_to_splat](../op/image.lift_to_splat.md) (`op:image.lift_to_splat`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [video.depth](../op/video.depth.md) (`op:video.depth`) uses this
 - [video.relight](../op/video.relight.md) (`op:video.relight`) uses this

@@ -29,7 +29,10 @@ Standard library only: Blender's own Python imports it, ``tool_run.py`` runs the
 
 Lens language: ``focal_mm`` and ``sensor_mm`` (horizontal fit; 36 is full frame, 24.89 Super 35), ``f_stop``, the
 focus as ``focus_m`` or ``focus_on`` a figure (its eyes) or a set piece, ``shutter_deg`` (0 is no motion blur, 180
-the usual), the move as position keys looking at points, ``roll_deg`` on a key, ``lens_keys`` for a zoom and
+the usual), the move as position keys looking at points, or ``aim_on`` a figure: each frame the camera turns to put
+that figure's eyes, as its rig holds them, at ``aim_at`` ([u, v] of the frame, y down, default the centre; an MCU
+wants about [0.5, 0.36]), so a pose or a step the plan did not foresee stays framed (the keys' ``look_at`` is then
+only where a proxy-less dump looks), ``roll_deg`` on a key, ``lens_keys`` for a zoom and
 ``focus_keys`` for a pull, and a seeded ``shake`` in degrees. The camera's height is its location's z. A figure is
 ``human.build``'s ``.blend`` (a 1.7 m proxy of capsule and head without one); ``body`` lists curve layers
 (``{bone, ch, f, v, interp?}`` rows, worldtypes ``curves``: ``loc.x|y|z`` and ``scale.x|y|z`` in the bone's pose
@@ -207,11 +210,11 @@ def _keys(rows: Any, field: str, check: Callable[[Mapping[str, Any], str], None]
 def _camera(cam: Any, field: str, ids: set[str]) -> dict[str, Any]:
     _need(isinstance(cam, dict), field, "is an object")
     known = {"focal_mm", "sensor_mm", "f_stop", "focus_m", "focus_on", "shutter_deg", "ease", "keys", "lens_keys",
-             "focus_keys", "shake"}
+             "focus_keys", "shake", "aim_on", "aim_at"}
     _need(not set(cam) - known, field, f"has no field {sorted(set(cam) - known)[:1]}")
     out = {"focal_mm": cam.get("focal_mm", 35), "sensor_mm": cam.get("sensor_mm", 36.0), "f_stop": cam.get("f_stop"),
            "focus_m": cam.get("focus_m"), "focus_on": cam.get("focus_on"), "shutter_deg": cam.get("shutter_deg", 180),
-           "ease": cam.get("ease", "smooth")}
+           "ease": cam.get("ease", "smooth"), "aim_on": cam.get("aim_on"), "aim_at": cam.get("aim_at", [0.5, 0.5])}
     _need(_num(out["focal_mm"]) and 4 <= out["focal_mm"] <= 1200, f"{field}.focal_mm", "is 4 to 1200 mm")
     _need(_num(out["sensor_mm"]) and 4 <= out["sensor_mm"] <= 80, f"{field}.sensor_mm", "is 4 to 80 mm")
     _need(out["f_stop"] is None or (_num(out["f_stop"]) and 0.7 <= out["f_stop"] <= 64), f"{field}.f_stop",
@@ -219,6 +222,9 @@ def _camera(cam: Any, field: str, ids: set[str]) -> dict[str, Any]:
     _need(out["focus_m"] is None or (_num(out["focus_m"]) and 0.05 <= out["focus_m"] <= 10000), f"{field}.focus_m",
           "is 0.05 to 10000 m")
     _need(out["focus_on"] is None or out["focus_on"] in ids, f"{field}.focus_on", "names a figure or set piece")
+    _need(out["aim_on"] is None or out["aim_on"] in ids, f"{field}.aim_on", "names a figure or set piece")
+    _need(_vec(out["aim_at"], 2) and all(0.05 <= v <= 0.95 for v in out["aim_at"]), f"{field}.aim_at",
+          "is [u, v], each 0.05 to 0.95 of the frame")
     _need(_num(out["shutter_deg"]) and 0 <= out["shutter_deg"] <= 360, f"{field}.shutter_deg", "is 0 to 360")
     _need(out["ease"] in EASES, f"{field}.ease", f"is one of {', '.join(EASES)}")
 
@@ -528,13 +534,21 @@ def _shake(shake: Mapping[str, Any] | None, f: int, fps: int) -> tuple[float, fl
     return out[0], out[1]
 
 
-def camera_at(cam: Mapping[str, Any], f: int, fps: int, focus_point: Sequence[float] | None = None) -> dict[str, Any]:
+def camera_at(cam: Mapping[str, Any], f: int, fps: int, focus_point: Sequence[float] | None = None,
+              aim_point: Sequence[float] | None = None, aspect: float = 16 / 9) -> dict[str, Any]:
     """The camera at frame ``f``: ``{matrix_world, focal_mm, sensor_mm, f_stop, focus_m, location}``. Keys
-    interpolate by ``ease``; the shake turns the aim about the camera; ``focus_point`` is where ``focus_on`` is."""
+    interpolate by ``ease``; the shake turns the aim about the camera; ``focus_point`` is where ``focus_on`` is and
+    ``aim_point`` where ``aim_on`` is this frame (the figure's eyes), which then replaces the keys' ``look_at``."""
     a, b, t = _span(cam["keys"], f, cam["ease"])
     location = _lerp(a["location"], b["location"], t)
     target = _lerp(a["look_at"], b["look_at"], t)
     roll = a.get("roll_deg", 0) + (b.get("roll_deg", 0) - a.get("roll_deg", 0)) * t
+    focal = cam["focal_mm"]
+    if cam["lens_keys"]:
+        la, lb, lt = _span(cam["lens_keys"], f, cam["ease"])
+        focal = la["focal_mm"] + (lb["focal_mm"] - la["focal_mm"]) * lt
+    if aim_point is not None and _dist(location, aim_point) > 1e-3:
+        target = aim_target(location, aim_point, cam.get("aim_at") or [0.5, 0.5], focal, cam["sensor_mm"], aspect)
     pan, tilt = _shake(cam.get("shake"), f, fps)
     if pan or tilt:
         d = _sub(target, location)
@@ -543,10 +557,6 @@ def camera_at(cam: Mapping[str, Any], f: int, fps: int, focus_point: Sequence[fl
         pitch = math.asin(max(-1.0, min(1.0, d[2] / dist))) + math.radians(tilt)
         target = [location[0] + dist * math.cos(pitch) * math.cos(yaw), location[1] + dist * math.cos(pitch) * math.sin(yaw),
                   location[2] + dist * math.sin(pitch)]
-    focal = cam["focal_mm"]
-    if cam["lens_keys"]:
-        la, lb, lt = _span(cam["lens_keys"], f, cam["ease"])
-        focal = la["focal_mm"] + (lb["focal_mm"] - la["focal_mm"]) * lt
     if cam["focus_keys"]:
         fa, fb, ft = _span(cam["focus_keys"], f, cam["ease"])
         focus = fa["focus_m"] + (fb["focus_m"] - fa["focus_m"]) * ft
@@ -556,6 +566,22 @@ def camera_at(cam: Mapping[str, Any], f: int, fps: int, focus_point: Sequence[fl
         focus = cam["focus_m"] if cam["focus_m"] is not None else _dist(location, target)
     return {"matrix_world": look_at(location, target, roll), "focal_mm": focal, "sensor_mm": cam["sensor_mm"],
             "f_stop": cam["f_stop"], "focus_m": focus, "location": location}
+
+
+def aim_target(location: Sequence[float], point: Sequence[float], at: Sequence[float], focal_mm: float,
+               sensor_mm: float, aspect: float) -> list[float]:
+    """The point to look at from ``location`` so that ``point`` lands at ``at`` ([u, v] of the frame, y down):
+    ``point`` moved across the view, at its own depth, by the frame offset it should show."""
+    d = _sub(point, location)
+    depth = math.sqrt(_dot(d, d))
+    fwd = [c / depth for c in d]
+    right = [fwd[1], -fwd[0], 0.0]
+    n = math.hypot(right[0], right[1])
+    right = [1.0, 0.0, 0.0] if n < 1e-9 else [c / n for c in right]
+    up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2], right[0] * fwd[1] - right[1] * fwd[0]]
+    dx = (at[0] - 0.5) * depth * sensor_mm / focal_mm
+    dy = (0.5 - at[1]) * depth * sensor_mm / (focal_mm * aspect)
+    return [point[k] - dx * right[k] - dy * up[k] for k in range(3)]
 
 
 def _camera_space(matrix: Sequence[float], point: Sequence[float]) -> list[float]:

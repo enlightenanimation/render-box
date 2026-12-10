@@ -32,10 +32,11 @@ In order:
    failed, error: {code: SESSION_LOAD_FAILED | INPUT_UNREADABLE | INPUT_HASH_MISMATCH, message}}`` and exits 1;
 4. take each ``/work/session/inbox/<call_id>.json`` (a ``render.worker_call.v2`` with this ``session_id``), oldest
    first, one at a time: check it (the session's op, no inputs of its own, the patch by ``scene_rule``, or one of
-   the scene actions ``exec`` and ``save``; a world writer's ``exec`` alone brings ``inputs`` and ``removed``, the
-   world's files the scene does not hold: all downloaded hash-checked, then written into the project and the removed
-   deleted, never the loaded ``.blend``, and Blender reloads the images and libraries whose file it wrote before the
-   Python runs; a wrong hash fails that call and touches no file; a render's ``script`` alone brings that one ``.py``
+   the scene actions ``exec`` and ``save``; a world writer's ``exec`` or render (never a ``save``) brings ``inputs``
+   and ``removed``, the world's files the scene does not hold: all downloaded hash-checked, then written into the
+   project and the removed deleted, never the loaded ``.blend``, and Blender reloads the images and libraries whose
+   file it wrote before the Python runs or the frame is drawn (10 Dec 2026: a render never draws an older copy); a
+   wrong hash fails that call and touches no file; a render's ``script`` brings that one ``.py``
    file, downloaded hash-checked into the project for the call and removed after it, and the server ends the state
    ``recycled`` once its script changed any project file or Blender's reset says to: ``session_blender.py``, Scripts), clear ``/work/scratch/<call_id>``, have Blender
    render (or run, or save)
@@ -588,7 +589,7 @@ class SessionServer:
                 raise rw.WorkerFailure("BAD_REQUEST", "a session call installs no code bundle")
             if self._world_kind():
                 if call.inputs or call.removed:
-                    self._push(call, meter, log)
+                    self._push(call.call_id, list(call.inputs), call.removed, meter, log)
                     verified = len(call.inputs)
                 outputs, ignored, exit_code = self._work_call(call, paths, meter, log)
             elif self.models is not None:
@@ -597,15 +598,19 @@ class SessionServer:
             else:
                 is_exec = set(call.params) == {"exec"} and isinstance(call.params["exec"], str)
                 script = None if is_exec else call.params.get("script")
-                if (call.inputs or call.removed) and not is_exec and not self._brings_script(call, script):
-                    raise rw.WorkerFailure("BAD_REQUEST", "a session call renders the loaded scene and names no inputs; "
-                                           "only a world writer's exec brings the files the world changed, and a "
-                                           "render its one script")
+                script_item = self._script_input(call, script)
+                if script is not None and script_item is None:
+                    raise rw.WorkerFailure("BAD_REQUEST", "a render's script is one .py file among its inputs, at a tree "
+                                           "path that is no project file")
+                world_items = [i for i in call.inputs if i is not script_item]
+                if (world_items or call.removed) and call.params == {"save": True}:
+                    raise rw.WorkerFailure("BAD_REQUEST", "a save writes the live scene and brings no files")
+                reload = None
+                if world_items or call.removed:   # a world writer's exec or render: the world's changed files first
+                    reload = self._push(call.call_id, world_items, call.removed, meter, log)
+                    verified = len(world_items)
                 if is_exec:
                     message = {"exec": call.params["exec"]}
-                    if call.inputs or call.removed:
-                        message["reload"] = self._push(call, meter, log)
-                        verified = len(call.inputs)
                 elif call.params == {"save": True}:
                     message = {"save": True}
                 else:
@@ -618,9 +623,11 @@ class SessionServer:
                                    "max_samples": max_samples}
                     except scene_rule.PatchError as error:
                         raise rw.WorkerFailure("OP_NOT_ALLOWED", str(error)) from None
-                if script is not None:
-                    message["script"] = str(self._place_script(call, meter, log))
-                    verified, marks = 1, self._marks()
+                if reload is not None:
+                    message["reload"] = reload
+                if script_item is not None:
+                    message["script"] = str(self._place_script(script_item, meter, log))
+                    verified, marks = verified + 1, self._marks()
                     try:
                         outputs, exit_code, lost, raised = self._render(call, message, meter, log)
                     finally:
@@ -645,16 +652,17 @@ class SessionServer:
                          "at": round(self.clock(), 3)})
         return lost
 
-    def _brings_script(self, call: WorkerCall, script: Any) -> bool:
-        """Whether a render's one input is its ``script``: a ``.py`` file at a tree path, never a project file."""
-        return (isinstance(script, str) and script.endswith(".py") and protocol.valid_path(script) and not call.removed
-                and len(call.inputs) == 1 and call.inputs[0].get("name") == script
-                and not (self.paths.project / script).exists())
+    def _script_input(self, call: WorkerCall, script: Any) -> dict | None:
+        """A render's ``script`` input: a ``.py`` file at a tree path among the call's inputs, never a project file;
+        None when the call names no script, or names one that is not such an input."""
+        if not (isinstance(script, str) and script.endswith(".py") and protocol.valid_path(script)
+                and not (self.paths.project / script).exists()):
+            return None
+        return next((i for i in call.inputs if i.get("name") == script), None)
 
-    def _place_script(self, call: WorkerCall, meter: rw.Meter, log: rw.Log) -> Path:
+    def _place_script(self, item: dict, meter: rw.Meter, log: rw.Log) -> Path:
         """The script downloaded hash-checked into the project, where a one-shot render has it beside the scene."""
         self._remove_links(self.paths.project)
-        item = call.inputs[0]
         target = self.paths.project / item["name"]
         try:
             rw.download(item, target, meter)
@@ -711,27 +719,27 @@ class SessionServer:
                     removed += 1
         return removed
 
-    def _push(self, call: WorkerCall, meter: rw.Meter, log: rw.Log) -> list[str]:
-        """A world writer's exec brings the world's files the live scene does not hold (S5): every input downloaded
+    def _push(self, call_id: str, items: list[dict], removed: Any, meter: rw.Meter, log: rw.Log) -> list[str]:
+        """A world writer's exec or render brings the world's files the live scene does not hold (S5): every input downloaded
         hash-checked beside the project first, then each moved into ``project`` at its path and each ``removed`` path
         deleted there, so a wrong hash fails this call and changes no file. Never the loaded ``.blend``: the scene
         itself is the session's (a change to it detaches the writer). The paths Blender reloads (a replaced or added
         file, absolute)."""
         project, blend = self.paths.project, self.blend
         self._remove_links(project)
-        names = [i.get("name") for i in call.inputs] + list(call.removed)
+        names = [i.get("name") for i in items] + list(removed)
         for name in names:
             if not isinstance(name, str) or not protocol.valid_path(name):
                 raise rw.WorkerFailure("BAD_REQUEST", f"{str(name)[:80]!r} is not a tree path")
             if blend is not None and project / name == blend:
                 raise rw.WorkerFailure("BAD_REQUEST", f"{name} is the loaded scene; a session never replaces it")
-        incoming = self.paths.work / "incoming" / call.call_id
+        incoming = self.paths.work / "incoming" / call_id
         shutil.rmtree(incoming, ignore_errors=True)
         try:
-            for item in call.inputs:
+            for item in items:
                 rw.download(item, incoming / item["name"], meter)
             pushed = []
-            for item in call.inputs:
+            for item in items:
                 target = project / item["name"]
                 try:
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -739,14 +747,14 @@ class SessionServer:
                 except OSError as error:
                     raise rw.WorkerFailure("BAD_REQUEST", f"project path collision on {item['name']}: {error}") from None
                 pushed.append(str(target))
-            for name in call.removed:
+            for name in removed:
                 try:
                     (project / name).unlink(missing_ok=True)
                 except OSError as error:
                     raise rw.WorkerFailure("BAD_REQUEST", f"project path collision removing {name}: {error}") from None
         finally:
             shutil.rmtree(incoming, ignore_errors=True)
-        log.line(f"{len(call.inputs)} files written into the project, {len(call.removed)} removed")
+        log.line(f"{len(items)} files written into the project, {len(removed)} removed")
         return pushed
 
     def _work_call(self, call: WorkerCall, paths: rw.Paths, meter: rw.Meter,

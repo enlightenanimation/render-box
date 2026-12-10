@@ -15,6 +15,7 @@ OpenCV computer vision library for Python including the extra contrib modules su
 
 ## Linked from
 
+- [image.geometry](../op/image.geometry.md) (`op:image.geometry`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

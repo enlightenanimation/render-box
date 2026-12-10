@@ -75,12 +75,15 @@ IMAGE_TOOLS = {
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
+    "alicevision": "/opt/tools/alicevision",
+    "surgepy": "/opt/tools/surge", "hrtf": "/opt/tools/hrtf",
+    "xprite": "/opt/tools/xprite/node_modules/@xprite/pixelate",
 }
 
 
 #: ``protocol.ML_TOOLS``, copied: what the hosted image's ML set adds.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2",
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "moge": "/opt/tools/moge",
             "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
             "python.mace": "/opt/tools/mace/bin/python-gpu"}
 
@@ -3324,6 +3327,39 @@ def verb_pose_track(spec: Mapping[str, Any]) -> None:
     NOTES["frames_with_face"] = report.get("frames_with_face")
 
 
+def verb_camera_solve(spec: Mapping[str, Any]) -> None:
+    """``video.camera_solve``: ``worker/camera_solve.py`` with the image's AliceVision, FFmpeg and Blender (which runs
+    ``camera_solve_blend.py``), in this
+    process. An unreliable solve writes its outputs and fails ``CAMERA_SOLVE_UNRELIABLE`` by name."""
+    cs = _beside(Path(__file__).with_name("camera_solve.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    root = _folder("alicevision")
+    if root is None or not (root / "bin" / "aliceVision_globalSfM").is_file():
+        refuse_in_image("this image has no AliceVision (/opt/tools/alicevision): it arrives with the next image bake")
+    script = Path(__file__).resolve().parent / "camera_solve_blend.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no camera_solve_blend.py (render setup --only blender fetches both)")
+    params = own_params(spec)
+    named = [params["video"]] if "video" in params else list(params.get("frames") or ())
+    try:
+        report = cs.run({"params": params, "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "alicevision": str(root),
+                         "blender": TOOLS["blender"], "blend_script": str(script), "rr": rr, "execute": run, "capture": capture_output, "out": str(OUT),
+                         "work": ".camera_solve",
+                         "inputs": {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in named},
+                         "code_digest": hashlib.sha256(Path(cs.__file__).read_bytes()).hexdigest()})
+    except cs.SolveUnreliable as unreliable:
+        raise ToolRefusal(cs.UNRELIABLE, str(unreliable)) from None
+    except cs.SolveFailure as failure:
+        fail(str(failure))
+    finally:
+        metrics = OUT / "metrics.json"
+        folder = os.environ.get("RENDER_OP_RUN")
+        if metrics.is_file() and folder and Path(folder).is_dir():
+            (Path(folder) / "metrics.json").write_text(metrics.read_text())
+    NOTES["frames"], NOTES["solved"], NOTES["points"] = report["frames"], report["solved"], report["points"]
+    NOTES["score"], NOTES["verdict"] = report["metrics"]["score"], report["metrics"]["verdict"]
+
+
 def verb_puppet_render(spec: Mapping[str, Any]) -> None:
     """``puppet.render``: ``worker/puppet.py`` with the call's files and the image's FFmpeg and default codec."""
     pu = _beside(Path(__file__).with_name("puppet.py"))
@@ -3334,6 +3370,74 @@ def verb_puppet_render(spec: Mapping[str, Any]) -> None:
         fail(str(failure))
     NOTES["frames"] = report["frames"]
     NOTES["video"] = report["video"]
+
+
+#: ``image.pixel_clean``'s preview: the first cleaned frame scaled up by a whole number to about this many px a side.
+PIXEL_PREVIEW_SIDE = 512
+
+
+def verb_pixel_clean(spec: Mapping[str, Any]) -> None:
+    """``image.pixel_clean``: ``worker/pixel_clean.mjs`` (``@xprite/pixelate``) on the call's pictures, all one size.
+    ``recover`` finds the pixel grid an image generator drew on and gives its art at 1x; ``convert`` pixelates any
+    picture at ``cells`` columns. Every frame shares one grid and one palette. One frame writes ``out/pixel.png``, more
+    write ``out/frames/0001.png``...; ``out/preview.png`` is the first frame scaled up whole, and ``out/pixel.json`` holds
+    the size, the grid, the palette and each frame's own reading. A grid the frames do not agree on refuses the call
+    ``PIXEL_GRID_UNRELIABLE``."""
+    from PIL import Image  # noqa: PLC0415 - the gfx interpreter's
+
+    xprite = TOOLS.get("xprite")
+    if not xprite or not Path(xprite).is_dir():
+        refuse_in_image("this image carries no @xprite/pixelate")
+    p = own_params(spec)
+    names = [str(name) for name in p["frames"]]
+    pictures = []
+    for name in names:
+        try:
+            with Image.open(name) as picture:
+                pictures.append(picture.convert("RGBA"))
+        except (OSError, ValueError) as error:
+            fail(f"{name} is not a picture this image reads: {error}")
+    sizes = sorted({picture.size for picture in pictures})
+    if len(sizes) > 1:
+        fail(f"the frames are not one size ({', '.join(f'{w}x{h}' for w, h in sizes[:4])}): give frames of one size")
+    work = Path("pixel_clean")
+    work.mkdir(exist_ok=True)
+    frames = []
+    for index, picture in enumerate(pictures):
+        source = work / f"{index:04d}.rgba"
+        source.write_bytes(picture.tobytes())
+        frames.append({"in": str(source), "out": str(work / f"{index:04d}.out"), "width": picture.width,
+                       "height": picture.height})
+    mode = str(p.get("mode") or "recover")
+    job: dict[str, Any] = {"xprite": xprite, "mode": mode, "frames": frames, "cells": int(p.get("cells") or 64)}
+    if p.get("colors") is not None:
+        job["colors"] = int(p["colors"])
+    if p.get("palette"):
+        job["palette"] = [[int(str(c).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)] for c in p["palette"]]
+    (work / "job.json").write_text(json.dumps(job))
+    said = capture_output([TOOLS["node"], str(Path(__file__).with_name("pixel_clean.mjs")), str(work / "job.json")])
+    doc = json.loads(said.strip().splitlines()[-1])
+    if not doc.get("ok"):
+        if doc.get("code") == "PIXEL_GRID_UNRELIABLE":
+            NOTES["frames"] = doc.get("frames")
+            raise ToolRefusal("PIXEL_GRID_UNRELIABLE", str(doc.get("message")))
+        fail(f"pixel_clean.mjs: {doc.get('message')}")
+    cols, rows = int(doc["cols"]), int(doc["rows"])
+    OUT.mkdir(exist_ok=True)
+    arts = [Image.frombytes("RGBA", (cols, rows), Path(frame["out"]).read_bytes()) for frame in frames]
+    if len(arts) == 1:
+        arts[0].save(OUT / "pixel.png")
+    else:
+        (OUT / "frames").mkdir(exist_ok=True)
+        for index, art in enumerate(arts, 1):
+            art.save(OUT / "frames" / f"{index:04d}.png")
+    scale = max(1, PIXEL_PREVIEW_SIDE // max(cols, rows))
+    arts[0].resize((cols * scale, rows * scale), Image.NEAREST).save(OUT / "preview.png")
+    palette = ["#%02x%02x%02x" % tuple(c[:3]) for c in doc["palette"]]
+    (OUT / "pixel.json").write_text(json.dumps({"mode": mode, "cols": cols, "rows": rows, "frames": len(arts),
+                                                "palette": palette, "grid": doc.get("grid"),
+                                                "readings": doc.get("frames")}, indent=1))
+    NOTES["cols"], NOTES["rows"], NOTES["colors"] = cols, rows, len(palette)
 
 
 VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
@@ -3347,7 +3451,8 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
          **{f"measure_{name}": verb_measure(f"measure.{name}") for name in ("replay", "motion", "cuts", "layout", "visual",
                                                                              "text_match", "trace")},
          "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
-         "pose_track": verb_pose_track, "puppet_render": verb_puppet_render,
+         "pose_track": verb_pose_track, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
+         "video_camera_solve": verb_camera_solve,
          "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
          "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",

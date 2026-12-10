@@ -18,3 +18,4 @@ Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BM
 - [Bracket image prompts with a leading medium clause and a closing lock](../method/bracket-image-prompts-with-a-medium-lock.md) (`method:bracket-image-prompts-with-a-medium-lock`) uses this
 - [Write image-edit grade prompts as layered masks](../method/layered-mask-cinematic-grade-prompt.md) (`method:layered-mask-cinematic-grade-prompt`) uses this
 - [Phrase same-place new-view edits as a description of the target view](../method/view-transform-edits-describe-the-target-view.md) (`method:view-transform-edits-describe-the-target-view`) uses this
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
