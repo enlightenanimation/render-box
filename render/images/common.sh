@@ -461,11 +461,10 @@ render_stage_surge() {
   ! git -C "$src" submodule status --recursive | grep -E '^[-+U]' || render_fail "a Surge XT submodule is not at its pinned commit"
   echo "surge: cloned in $(( SECONDS - started )) s"
   cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DSURGE_BUILD_PYTHON_BINDINGS=ON \
-        -DSURGE_BUILD_XT=OFF -DSURGE_BUILD_FX=OFF -DSURGE_BUILD_TESTRUNNER=OFF -DSURGE_SKIP_STANDALONE=ON \
-        -DSURGE_SKIP_VST3=ON -DSURGE_SKIP_WERROR=ON -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 \
-    > /tmp/surge-cmake.log 2>&1 || render_fail "Surge XT's cmake failed: $(tail -c 1200 /tmp/surge-cmake.log)"
+        -DSURGE_SKIP_WERROR=ON -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 \
+    > /tmp/surge-cmake.log 2>&1 || render_fail "Surge XT's cmake failed: $(grep -A3 "CMake Error" /tmp/surge-cmake.log | head -c 2500)$(tail -c 600 /tmp/surge-cmake.log)"
   cmake --build "$src/build" -j"$(nproc)" --target surgepy > /tmp/surge-build.log 2>&1 \
-    || render_fail "surgepy did not build: $(tail -c 1200 /tmp/surge-build.log)"
+    || render_fail "surgepy did not build: $(grep -B2 -A3 "error:" /tmp/surge-build.log | head -c 2500)$(tail -c 600 /tmp/surge-build.log)"
   so="$(find "$src/build" -type f -name 'surgepy*.so' | sed -n 1p)"
   [ -n "$so" ] || render_fail "the Surge XT build made no surgepy module"
   mkdir -p /opt/tools/surge/licenses
