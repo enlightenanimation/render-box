@@ -294,7 +294,8 @@ start then; a session closed in line held nothing, and one still in line after `
 still refused. A restart closes a session waiting in line like any open session. The host's one
 create (``_make_host``: ``prepare``, refused creates asked again as above) is awaited by every session placed on it;
 the first slot to open reads the host's fence, and a host whose slot cannot be held to its memory keeps that one slot
-(the others are placed again). A slot ends as its session ends; its index and reserve are released only once the tier
+(the others are placed again); a tier that declares ``holds_slots`` false (``tiers/base.py``: the local tier) starts each
+host for one session, and ``load()``'s ``shared_hosts`` says each tier's value. A slot ends as its session ends; its index and reserve are released only once the tier
 proved the slot gone (else the host drains and keeps them). A slot killed at its limit ends only its session
 (``SLOT_OUT_OF_MEMORY``). The first slot read ``lost`` loses the host: every session on it ends ``SESSION_LOST`` then,
 and the machine is deleted. A host with no open session is deleted at once and its unit freed. A restart deletes every
@@ -1363,6 +1364,8 @@ class _Host:
     seq: int = 0
     task: asyncio.Task | None = None
     fenced: bool | None = None
+    #: Its tier's declared ``holds_slots``: False (the local tier) keeps one session on it whatever its fence says.
+    holds_slots: bool = True
     first: asyncio.Lock = field(default_factory=asyncio.Lock)
     slots: dict[int, str] = field(default_factory=dict)
     reserves: dict[int, int] = field(default_factory=dict)
@@ -1375,7 +1378,7 @@ class _Host:
 
     def takes(self, memory_gib: int, now: float) -> bool:
         """Whether a new slot of this reserve may go here now."""
-        most = 1 if self.fenced is False else SLOTS_MAX
+        most = 1 if self.fenced is False or not self.holds_slots else SLOTS_MAX
         return (not self.gone and not self.draining and not self.quiet and now - self.asked_at <= STATE_MAX_S
                 and len(self.slots) < most and sum(self.reserves.values()) + memory_gib <= self.budget_gib)
 
@@ -1535,6 +1538,8 @@ class Dispatcher:
                 "sessions_open": sum(1 for s in self._sessions.values() if s.rec.open),
                 "draining_s": self.draining_s(),
                 "hosts": len(self._session_hosts),
+                # each tier's declared promise (tiers/base.py ``holds_slots``): sessions of one key share a host
+                "shared_hosts": {name: bool(tier.holds_slots) for name, tier in sorted(self.tiers.items())},
                 "slots_open": sum(len(h.slots) for h in self._session_hosts.values()),
                 "warm_idle": sum(1 for w in self._warm.values() if w.busy is None),
                 "states_idle": sum(1 for w in self._warm.values() if w.busy is None and w.state_key),
@@ -5046,7 +5051,7 @@ class Dispatcher:
         while name in self._session_hosts:   # the session asked for a host before (its first was unfenced)
             name += "x"
         host = _Host(name=name, key=key, tier=spec.tier, budget_gib=budget, asked_at=self.clock(), op=spec.name,
-                     priority=sess.rec.priority, group=sess.group)
+                     priority=sess.rec.priority, group=sess.group, holds_slots=self.tiers[spec.tier].holds_slots)
         self._session_hosts[name] = host
         if lined:
             self._seq += 1

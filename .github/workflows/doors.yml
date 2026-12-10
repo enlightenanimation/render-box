@@ -532,13 +532,17 @@ jobs:
           [ "$arch" = "$ARCH" ] || { echo "::error::$REF is $arch, not $ARCH"; exit 1; }
           echo "$REF" | tee out/image-ref.txt
       - name: start the local engine with Blender and two tenants
+        # RENDER_MACHINES=4 is this test bench's setting, not the product's: on the runner's 4 vCPU serve.py would pick
+        # one machine, and the local tier gives every session a machine of its own (tiers/base.py holds_slots), so the
+        # rows that hold three sessions at once, or two beside a long call, would wait in line until the first ones
+        # closed idle. Four lets them run side by side, as the walk's step 7 needs.
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/restart_a.sh" <<'SH'
           set -u
           docker kill eng >/dev/null 2>&1 || true
           for i in $(seq 1 30); do docker inspect eng >/dev/null 2>&1 || break; sleep 1; done
-          docker run -d --name eng --rm -p 127.0.0.1:8080:8080 --shm-size=2g -v render-data:/data render-box:ci >/dev/null
+          docker run -d --name eng --rm -p 127.0.0.1:8080:8080 --shm-size=2g -e RENDER_MACHINES=4 -v render-data:/data render-box:ci >/dev/null
           for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && exit 0; sleep 2; done
           echo "engine did not answer /health in 240 s" >&2; exit 1
           SH

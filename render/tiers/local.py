@@ -191,6 +191,8 @@ class LocalTier:
     lead_s = 0
     #: A local worker reaches what the engine's user reaches: no wall, and the worker proves none.
     egress_wall = False
+    #: Local machines are folders and processes with no memory fence: every session has its own host.
+    holds_slots = False
     #: The dispatcher's hook for a refused create; a local machine is never refused, so it is never called.
     on_refused: Callable[[], None] | None = None
 

@@ -84,8 +84,25 @@ def b64(data: bytes) -> str:
     return base64.b64encode(data).decode()
 
 
+#: How long a call resumed after a restart may go with no item settling before the walk calls it stuck.
+STALL_S = 900
+
+
+def settled_items(rec: dict[str, Any]) -> int:
+    """How many of a call's items have settled (a call without items counts its frames)."""
+    items = rec.get("items") or []
+    return sum(1 for it in items if it.get("state") not in ("queued", "running")) if items else len(frames_of(rec))
+
+
 def code_of(doc: Any) -> str | None:
     return (doc.get("error") or {}).get("code") if isinstance(doc, dict) else None
+
+
+def placed(session: dict[str, Any]) -> tuple[str | None, dict[str, Any]]:
+    """A session record's host name and slot ``{index, memory_gib}``: the engine writes both in its ``worker`` block
+    (dispatcher.py, "Hosts and slots"), not at the record's top level."""
+    worker = session.get("worker") or {}
+    return worker.get("host"), worker.get("slot") or {}
 
 
 def write_png(width: int, height: int, rgb: tuple[int, int, int]) -> bytes:
@@ -289,6 +306,7 @@ class Walk:
         self.ops: dict[str, dict[str, Any]] = {}
         self.verbs: dict[str, dict[str, Any]] = {}
         self.host: dict[str, Any] = {}
+        self.health: dict[str, Any] = {}
         self.sessions: list[tuple[Client, str]] = []
         self.scene: dict[str, Any] = {}
         self.restarted_at: float | None = None
@@ -342,6 +360,16 @@ class Walk:
         missing = [n for n in names if n not in self.verbs]
         if missing:
             raise NotTestable(f"the engine offers no {', '.join(missing)} (GET /render/verbs)")
+
+    def session_hosts_shared(self) -> tuple[str, bool]:
+        """The tier blender sessions run on and its declared promise (``/health``'s ``shared_hosts``, from
+        ``tiers/base.py``'s ``holds_slots``): True when sessions of one key share a host in slots held to their memory,
+        False when each session has a host of its own with no memory limit."""
+        tier = (self.ops.get("blender.preview") or {}).get("tier")
+        shared = (self.health.get("shared_hosts") or {}).get(tier)
+        if not isinstance(shared, bool):
+            raise Fail(f"/health states no shared_hosts for tier {tier}, the session tier's promise")
+        return tier, shared
 
     def need_t2(self) -> Client:
         if self.t2 is None:
@@ -438,7 +466,7 @@ class Walk:
                 try:
                     status, doc = self.t1.e.json("GET", "/health", key="")
                     if status == 200:
-                        self.host = doc.get("host") or {}
+                        self.host, self.health = doc.get("host") or {}, doc
                         self.answer("health", doc)
                         return f"/health answered: host {json.dumps(self.host)[:200]}", {}, {"health_s": round(time.time() - started, 1)}
                     last = f"status {status}"
@@ -465,7 +493,7 @@ class Walk:
                     extra = sorted({g[0] for g in got} ^ {e[0] for e in exp})
                     problems.append(f"the verb table differs from VERBS.json beside this script (names not on both: {extra})")
             if problems:
-                raise Fail("; ".join(problems), numbers={"verbs": len(self.verbs)})
+                raise self.fail("; ".join(problems), numbers={"verbs": len(self.verbs)})
             return f"{len(self.verbs)} verbs, contract 2, equal to VERBS.json beside this script (names, methods, routes, grants)", {}, {"verbs": len(self.verbs)}
 
         def ops_list() -> tuple[str, dict, dict]:
@@ -479,13 +507,13 @@ class Walk:
             reasonless = sorted(n for n, why in down.items() if not why)
             numbers = {"ops": len(self.ops), "unavailable": len(down)}
             if reasonless:
-                raise Fail(f"unavailable without a reason: {reasonless}", numbers=numbers)
+                raise self.fail(f"unavailable without a reason: {reasonless}", numbers=numbers)
             note = "every unavailable op names its reason"
             if self.a.setup_json:
                 setup = json.loads(Path(self.a.setup_json).read_text())
                 listed = {x if isinstance(x, str) else (x.get("op") or x.get("name")) for x in (setup.get("ops") or {}).get("unavailable", [])}
                 if listed != set(down):
-                    raise Fail(f"render setup lists {sorted(listed - set(down))} unavailable that the engine does not, and the engine "
+                    raise self.fail(f"render setup lists {sorted(listed - set(down))} unavailable that the engine does not, and the engine "
                                f"{sorted(set(down) - listed)} that setup does not", numbers=numbers)
                 note += "; the list equals render setup --json's"
             else:
@@ -1064,13 +1092,18 @@ class Walk:
         def packing() -> tuple[str, dict, dict]:
             self.need_scene()
             opened = [self.open_session(t1, {"id": self.fork_scene(f"pack{k}")}, version=True, tag=f"pl-{RUN}-pack"[:63]) for k in range(3)]
-            hosts = [r.get("host") for _, r in opened]
-            slots = [(r.get("slot") or {}).get("index") for _, r in opened]
+            hosts = [placed(r)[0] for _, r in opened]
+            slots = [placed(r)[1].get("index") for _, r in opened]
             oom_world = opened[0][0]
             self._pack = opened
             ids = {"sessions": [s for s, _ in opened], "hosts": hosts}
             _, health = t1.e.json("GET", "/health", key="")
             numbers = {"slots": slots, "health_hosts": (health.get("load") or health).get("hosts") if isinstance(health, dict) else None}
+            tier, shared = self.session_hosts_shared()
+            if not shared:   # the tier's own promise: every session alone on its host, in slot 1
+                if None in hosts or len(set(hosts)) != 3 or slots != [1, 1, 1]:
+                    raise self.fail(f"hosts {hosts}, slots {slots}: the {tier} tier promises three hosts, each session in slot 1", ids, numbers)
+                return f"three sessions, three hosts, each in slot 1: the {tier} tier holds no slot to a memory limit, so it shares no host", ids, numbers
             if len(set(hosts)) != 1 or None in hosts or len(set(slots)) != 3:
                 raise self.fail(f"hosts {hosts}, slots {slots}: not one host with three slots", ids, numbers)
             return f"three sessions share host {hosts[0]} in slots {slots} (session {oom_world} is the one the next row overfills)", ids, numbers
@@ -1080,8 +1113,11 @@ class Walk:
             pack = getattr(self, "_pack", None)
             if not pack:
                 raise NotTestable("the packing row opened no sessions")
+            tier, shared = self.session_hosts_shared()
+            if not shared:
+                raise NotTestable(f"the {tier} tier holds no slot to a memory limit (holds_slots false), so no session can end SLOT_OUT_OF_MEMORY")
             sid, rec = pack[0]
-            big = int(((rec.get("slot") or {}).get("memory_gib") or 6) + 2)
+            big = int((placed(rec)[1].get("memory_gib") or 6) + 2)
             end = self.exec_call(t1, sid, f"b = b'\\x01' * ({big} * 1024 ** 3)", "oom")
             others = [self.exec_call(t1, s, "x = 1", "after-oom") for s, _ in pack[1:]]
             ids = {"session": sid, "calls": [end.get("call_id")] + [o.get("call_id") for o in others]}
@@ -1099,12 +1135,13 @@ class Walk:
             s1, r1 = self.open_session(t1, {"id": self.scene["world"], "version": self.scene["version"]}, tag=tag)
             s2w = import_scene_for(self, t2)
             s2, r2 = self.open_session(t2, {"id": s2w, "version": 0}, tag=tag)
-            ids = {"sessions": [s1, s2], "hosts": [r1.get("host"), r2.get("host")]}
+            h1, h2 = placed(r1)[0], placed(r2)[0]
+            ids = {"sessions": [s1, s2], "hosts": [h1, h2]}
             t1.session_close(s1)
             t2.session_close(s2)
-            if r1.get("host") is None or r1.get("host") == r2.get("host"):
-                raise self.fail(f"both tenants' sessions are on host {r1.get('host')}", ids)
-            return f"two tenants, two hosts ({r1.get('host')}, {r2.get('host')})", ids, {}
+            if h1 is None or h2 is None or h1 == h2:
+                raise self.fail(f"the tenants' sessions are on hosts {h1} and {h2}, not two named hosts", ids)
+            return f"two tenants, two hosts ({h1}, {h2})", ids, {}
 
         def agents() -> tuple[str, dict, dict]:
             self.need_scene()
@@ -1157,11 +1194,17 @@ class Walk:
             red = self.exec_call(t1, sid, "", "red", params=patch)
             blue_png = write_png(8, 8, (30, 30, 220))
             t1.change(w, write=[{"path": "tex.png", "content_base64": b64(blue_png)}], actor="other-agent")
+            # a writer's exec is what brings the head's changed files to the live scene (dispatcher.py, ``_world_push``);
+            # a render alone keeps the copies the scene loaded
+            sync = self.exec_call(t1, sid, "pass", "sync")
             blue = self.exec_call(t1, sid, "", "blue", params=patch)
             t1.session_close(sid)
-            ids = {"world": w, "session": sid, "calls": [red.get("call_id"), blue.get("call_id")]}
-            if red.get("state") != "succeeded" or blue.get("state") != "succeeded":
-                raise self.fail(f"the frames ended {red.get('state')}, {blue.get('state')}", ids)
+            ids = {"world": w, "session": sid, "calls": [red.get("call_id"), sync.get("call_id"), blue.get("call_id")]}
+            if red.get("state") != "succeeded" or sync.get("state") != "succeeded" or blue.get("state") != "succeeded":
+                raise self.fail(f"the calls ended {red.get('state')}, {sync.get('state')} {code_of(sync) or ''}, {blue.get('state')}", ids)
+            stale = (sync.get("world") or {}).get("stale")
+            if stale:
+                raise self.fail(f"after the exec the session still lacks the head's files: {json.dumps(stale)[:200]}", ids)
             a = self.take(t1, frames_of(red)[min(frames_of(red))][0], "texture/before.png")
             b = self.take(t1, frames_of(blue)[min(frames_of(blue))][0], "texture/after.png")
             ma, mb = mean_rgb(a, True), mean_rgb(b, True)
@@ -1213,14 +1256,14 @@ class Walk:
             verbs = list(self.verbs)
             numbers = {"mcp": len(names), "http": len(verbs)}
             if names != verbs:
-                raise Fail(f"MCP tools ({len(names)}) and GET /render/verbs ({len(verbs)}) differ: {sorted(set(names) ^ set(verbs))}", numbers=numbers)
+                raise self.fail(f"MCP tools ({len(names)}) and GET /render/verbs ({len(verbs)}) differ: {sorted(set(names) ^ set(verbs))}", numbers=numbers)
             note = "the CLI was not given (--cli)"
             if self.a.cli:
                 done = subprocess.run(shlex.split(self.a.cli) + ["--help"], capture_output=True, text=True, timeout=120)
                 text = done.stdout + done.stderr
-                missing = [v for v in verbs if v.replace("_", " ") not in text and v not in text]
+                missing = [v for v in verbs if v.replace("_", " ", 1) not in text]   # world_group_open is "world group_open"
                 if missing:
-                    raise Fail(f"render --help does not list {missing}", numbers=numbers)
+                    raise self.fail(f"render --help does not list {missing}", numbers=numbers)
                 note = "render --help lists every verb"
             return f"HTTP and MCP list the same {len(verbs)} names in order. {note}.", {}, numbers
 
@@ -1322,17 +1365,26 @@ class Walk:
                     pass
                 time.sleep(2)
             numbers["back_s"] = round(time.time() - started, 1)
-            end = t1.wait(t1.call_get(rec["call_id"]), 600)
+            # The restarted engine resumes the call (its lost items run again), so the rest of a long range takes as
+            # long as it takes; what must not happen is a call that stops moving and never settles.
+            end, progress, moved = t1.call_get(rec["call_id"]), -1, time.time()
+            while end.get("state") in ("queued", "running") and time.time() - moved < STALL_S:
+                done_now = settled_items(end)
+                if done_now != progress:
+                    progress, moved = done_now, time.time()
+                end = t1.wait(end, 60)
             if end.get("state") in ("queued", "running"):
                 t1.cancel(rec["call_id"])
-            numbers["state_after"] = end.get("state")
+            numbers.update(state_after=end.get("state"), items_settled=settled_items(end),
+                           items=len(end.get("items") or []), settle_s=round(time.time() - started, 1))
             lost = {wid: (head, n, t1.history(wid)[1]) for wid, (head, n) in known.items()}
             gone = [wid for wid, (head, n, h) in lost.items() if (h.get("head"), len(h.get("versions", []))) != (head, n)]
             ids = {"call": rec["call_id"], "worlds_checked": len(known)}
             if end.get("state") == "succeeded" and len(frames_of(end)) != frames:
                 raise self.fail("the killed call says succeeded without every frame", ids, numbers)
             if end.get("state") in ("queued", "running"):
-                raise self.fail(f"the call was still {end.get('state')} 600 s after the restart (cancelled now)", ids, numbers)
+                raise self.fail(f"the call was still {end.get('state')} with no item settled for {STALL_S} s after the restart "
+                                f"({numbers['items_settled']} of {numbers['items']} settled; cancelled now)", ids, numbers)
             if end.get("state") != "succeeded" and not code_of(end):
                 raise self.fail(f"the call ended {end.get('state')} with no error code", ids, numbers)
             if gone:
@@ -1414,7 +1466,10 @@ class Walk:
             self.close_all()
             self.write_report()
         failed = sum(1 for r in self.rows if r["result"] == "fail")
-        print(f"RESULT {'PASS' if not failed else 'FAIL'}: {len(self.rows)} rows, {failed} failed", flush=True)
+        passed = sum(1 for r in self.rows if r["result"] == "pass")
+        skipped = [f"{r['id']} ({r['detail'][:120]})" for r in self.rows if r["result"] == "not testable"]
+        print(f"RESULT {'PASS' if not failed else 'FAIL'}: {len(self.rows)} rows: {passed} passed, {failed} failed, "
+              f"{len(skipped)} not testable here{': ' + '; '.join(skipped) if skipped else ''}", flush=True)
         return 0 if not failed else 1
 
 
