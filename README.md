@@ -17,9 +17,9 @@ AI agents call it over HTTP or MCP to make video, images and documents with Blen
 
 <br>
 
-<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from eleven of the twelve films: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head, a rat on a station platform and a weathercock in the wind">
+<img src="docs/media/hero-quick-cut.webp" width="900" alt="About a second from ten of the films below: a rubber duck in a filling gutter, dominoes falling, a camera's iris closing, a moth by a candle, a stone cat in a door open on summer, a mouse by a jar of rain, a toy hovercraft on a dune, a ship's wake lifting a rowing boat, a dandelion opening into a seed head and a weathercock in the wind">
 
-<sub>About one second from eleven of the twelve films below, in their order. <a href="#films">See the films</a></sub>
+<sub>About one second from ten of the films below, in their order. <a href="#films">See the films</a></sub>
 
 </div>
 
@@ -173,7 +173,6 @@ code, and the music is made from free samples. All sources are credited in
 <td width="33%" valign="top"><a href="examples/seed-world/README.md"><img src="docs/media/loop-seed-world.webp" width="100%" alt="A dandelion grows, flowers, turns into a seed head and lets its seeds go"></a><br><b>A World from a Seed</b><br>A gust puts a seed down where it can grow.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/seed-world-720.mp4">Watch</a> · <a href="examples/seed-world/README.md">Tutorial</a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="examples/the-last-train/README.md"><img src="docs/media/hero-the-last-train.webp" width="100%" alt="A rat runs along a platform as a train pulls in, then jumps through its open doors"></a><br><b>The Last Train</b><br>A rat waits where the doors always stop.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-720.mp4">Watch</a> · <a href="examples/the-last-train/README.md">Tutorial</a></td>
 <td width="33%" valign="top"><a href="examples/storm-front/README.md"><img src="docs/media/loop-storm-front.webp" width="100%" alt="Grass whips around a barn, lightning flashes, and the weathercock on the roof swings free"></a><br><b>Storm Front</b><br>A gust breaks a rusted weathercock free.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/storm-front-720.mp4">Watch</a> · <a href="examples/storm-front/README.md">Tutorial</a></td>
 <td width="33%" valign="top"><a href="examples/the-last-train-nyc/README.md"><img src="docs/media/loop-the-last-train-nyc.webp" width="100%" alt="From inside the train, a young rat leaps through the open doors and runs past the porter's rubber boots"></a><br><b>The Last Train, New York</b><br>Three rats and a night porter, and one last train.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-last-train-nyc-720.mp4">Watch</a> · <a href="examples/the-last-train-nyc/README.md">Tutorial</a></td>
 </tr>
@@ -183,7 +182,7 @@ code, and the music is made from free samples. All sources are credited in
 
 ### Pre-vis and real-person workflow
 
-Unlike the twelve films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
+Unlike the films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
 
 **Stage by stage** — one rooftop shot (frames 1, 72 and 144):
 
