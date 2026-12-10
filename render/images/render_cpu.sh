@@ -1055,10 +1055,10 @@ PY
     # shellcheck disable=SC2086
     [ -z "${SURGE_ADDED// /}" ] || apt-get purge -y $SURGE_ADDED > /dev/null || render_fail "could not purge Surge XT's build packages: $SURGE_ADDED"
   fi
-  SURGEPY="$(find /opt/tools/surge -maxdepth 1 -name 'surgepy.cpython-312-*.so' | sed -n 1p)"
-  [ -n "$SURGEPY" ] || render_fail "no cp312 surgepy module in /opt/tools/surge"
+  SURGEPY="$(find /opt/tools/surge/surgepy -maxdepth 1 -name '_surgepy.cpython-312-*.so' | sed -n 1p)"
+  [ -n "$SURGEPY" ] || render_fail "no cp312 _surgepy module in /opt/tools/surge/surgepy"
   SURGE_LDD="$(ldd "$SURGEPY")"   # captured: a grep -q cut short under pipefail reads as a pass
-  ! grep 'not found' <<<"$SURGE_LDD" || render_fail "surgepy misses a library"
+  ! grep 'not found' <<<"$SURGE_LDD" || render_fail "surgepy misses a library: $(grep 'not found' <<<"$SURGE_LDD" | tr -s ' \t\n' ' ')"
   ! grep 'libpython' <<<"$SURGE_LDD" || render_fail "surgepy links a libpython: the image's CPython must load it as a module"
   # The interpreter music.render starts it with (python.vision, -s, the module's folder on PYTHONPATH): the init patch
   # sounds for a held note.

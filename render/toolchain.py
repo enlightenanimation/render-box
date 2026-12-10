@@ -840,9 +840,9 @@ def _find_sfizz(_cache: Path) -> Found | None:
 
 
 def _find_surge(_cache: Path) -> Found | None:
-    """Surge XT's Python binding: the folder ``RENDER_SURGEPY`` names, holding a ``surgepy`` module."""
+    """Surge XT's Python binding: the folder ``RENDER_SURGEPY`` names, holding the ``surgepy`` package."""
     folder = os.environ.get("RENDER_SURGEPY", "")
-    return Found("1.3.4", {"surgepy": folder}) if folder and glob.glob(os.path.join(folder, "surgepy*")) else None
+    return Found("1.3.4", {"surgepy": folder}) if folder and os.path.isfile(os.path.join(folder, "surgepy", "__init__.py")) else None
 
 
 def _find_hrtf(_cache: Path) -> Found | None:

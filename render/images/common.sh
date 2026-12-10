@@ -460,15 +460,17 @@ render_stage_surge() {
   # A submodule not at the commit the superproject names would print a leading + or -.
   ! git -C "$src" submodule status --recursive | grep -E '^[-+U]' || render_fail "a Surge XT submodule is not at its pinned commit"
   echo "surge: cloned in $(( SECONDS - started )) s"
-  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DSURGE_BUILD_PYTHON_BINDINGS=ON \
+  # SKBUILD is Surge's own pip-package route (src/surge-python/setup.py): the module is surgepy/_surgepy, linked
+  # without libpython, so the image's CPython loads it; without it the module links /usr's libpython3.12.
+  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DSURGE_BUILD_PYTHON_BINDINGS=ON -DSKBUILD=ON \
         -DSURGE_SKIP_WERROR=ON -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 \
     > /tmp/surge-cmake.log 2>&1 || render_fail "Surge XT's cmake failed: $(grep -A3 "CMake Error" /tmp/surge-cmake.log | head -c 2500)$(tail -c 600 /tmp/surge-cmake.log)"
   cmake --build "$src/build" -j"$(nproc)" --target surgepy > /tmp/surge-build.log 2>&1 \
     || render_fail "surgepy did not build: $(grep -B2 -A3 "error:" /tmp/surge-build.log | head -c 2500)$(tail -c 600 /tmp/surge-build.log)"
-  so="$(find "$src/build" -type f -name 'surgepy*.so' | sed -n 1p)"
-  [ -n "$so" ] || render_fail "the Surge XT build made no surgepy module"
-  mkdir -p /opt/tools/surge/licenses
-  install -m 644 "$so" /opt/tools/surge/
+  so="$(find "$src/build" -type f -name '_surgepy*.so' | sed -n 1p)"
+  [ -n "$so" ] || render_fail "the Surge XT build made no _surgepy module"
+  mkdir -p /opt/tools/surge/licenses /opt/tools/surge/surgepy
+  install -m 644 "$so" "$src/src/surge-python/surgepy/__init__.py" /opt/tools/surge/surgepy/
   ( cd "$src" && find . -path ./build -prune -o -type f \( -iname 'LICENSE*' -o -iname 'COPYING*' \) -print | while read -r f; do
       install -m 644 "$f" "/opt/tools/surge/licenses/$(echo "${f#./}" | tr / _)"; done )
   [ -s /opt/tools/surge/licenses/LICENSE ] || render_fail "Surge XT's own LICENSE is not in the tree"
