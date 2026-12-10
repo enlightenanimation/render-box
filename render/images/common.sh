@@ -268,7 +268,7 @@ RENDER_STAGE_OUT_mve="/opt/tools/mve"
 # image's CPython 3.12 loads, and links no libpython.
 SURGE_TAG=release_xt_1.3.4
 SURGE_COMMIT=f7b97c682ade0b87da85ca5968b63d5c7c98e68d
-RENDER_STAGE_APT_surge="python3-dev"
+RENDER_STAGE_APT_surge="python3-dev pkg-config libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig-dev libasound2-dev"
 RENDER_STAGE_INPUTS_surge="SURGE_TAG SURGE_COMMIT RENDER_STAGE_APT_surge"
 RENDER_STAGE_OUT_surge="/opt/tools/surge"
 

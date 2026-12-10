@@ -1045,7 +1045,8 @@ PY
 
   # Surge XT's surgepy for music.render's surge: instruments (GPL-3.0): common.sh's render_stage_surge, or taken prebuilt
   # at its key. It runs only as its own program (worker/surge_xt_render.py, with /opt/tools/surge on PYTHONPATH); nothing
-  # else imports it. The build's python3-dev and what it brought are purged after the row: the module links no libpython.
+  # else imports it. The build's headers (python3-dev, and the X11, FreeType and ALSA ones JUCE's juceaide helper compiles
+  # against) and what they brought are purged after the row: the module links no libpython.
   if ! render_stage_take surge; then
     dpkg-query -W -f='${Package}\n' | LC_ALL=C sort > /tmp/light/apt-before-surge.txt
     apt_install $RENDER_STAGE_APT_surge
