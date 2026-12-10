@@ -48,10 +48,12 @@ Protocol hashes use canonical JSON with sorted keys, compact separators and ASCI
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
 import re
+import ssl
 import urllib.parse
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
@@ -96,6 +98,10 @@ ERROR_CODES = frozenset({
     # A physics world that overflowed its contact or constraint buffer (``worker/physics.py``): the dropped contacts make
     # the result wrong and not reproducible, so the call returns none.
     "PHYSICS_OVERFLOW",
+    # A camera solve that ran but failed a blocker of its own report (``worker/camera_solve.py``): too few frames
+    # solved, points that do not land where they were seen, or too few points. Its outputs say which; none is a camera
+    # to lay CG on.
+    "CAMERA_SOLVE_UNRELIABLE",
     # Library refusals when accepting a call or retrying one whose input was removed.
     "LIBRARY_ADDRESS_INVALID", "LIBRARY_QUERY_INVALID", "LIBRARY_QUERY_TOO_DEEP", "LIBRARY_NOT_FOUND",
     "LIBRARY_REF_CHANGED", "LIBRARY_TAKEN_DOWN", "LIBRARY_RATE_LIMITED", "LIBRARY_LOADING",
@@ -207,6 +213,20 @@ class RenderRefusal(Exception):
         return f"RenderRefusal({self.code!r}, {self.message!r})"
 
 
+@functools.lru_cache(maxsize=1)
+def tls_roots() -> ssl.SSLContext:
+    """The public roots every outside HTTPS connection of the engine verifies against, from certifi where it is
+    installed. The gateway's base image (Azure Linux) trusts only Microsoft's roots: its own store refused a Google
+    host's certificate (the first IAM signBlob on Cloud Run, 4 Dec 2026) and a caller's Hugging Face link
+    (``INPUT_COPY_FAILED ... SSLCertVerificationError``, 10 Dec 2026). certifi's roots also verify Azure's hosts. A
+    machine without certifi verifies against its own store."""
+    try:
+        import certifi  # noqa: PLC0415
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def is_error_code(code: Any) -> bool:
     """A failed call's ``error.code``: one of ``ERROR_CODES`` or ``GPU_UNAVAILABLE:<reason>``."""
     if not isinstance(code, str):
@@ -288,6 +308,7 @@ IMAGE_TOOLS = {
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
+    "alicevision": "/opt/tools/alicevision",
 }
 
 

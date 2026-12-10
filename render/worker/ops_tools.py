@@ -824,6 +824,29 @@ def pose_track_command(call: Any) -> list[str]:
     return _run("python.vision", "pose_track", call)
 
 
+#: What ``video.camera_solve`` reads: a clip FFmpeg decodes, or pictures it reads one by one.
+CAMERA_SOLVE_VIDEOS = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi", ".mxf")
+CAMERA_SOLVE_PICTURES = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".exr", ".webp")
+
+
+def camera_solve_command(call: Any) -> list[str]:
+    """A plate's camera solved from its frames (``worker/camera_solve.py`` through ``tool_run.py video_camera_solve`` on the
+    image's plain Python, with AliceVision, FFmpeg and Blender): one clip in ``params.video``, or pictures in order in
+    ``params.frames``."""
+    names = input_names(call)
+    video, frames = call.params.get("video"), call.params.get("frames")
+    if (video is None) == (frames is None):
+        raise refuse("name one of params.video (a clip) or params.frames (the pictures, in order)")
+    if video is not None:
+        _suffix(call, "video", CAMERA_SOLVE_VIDEOS)
+    elif not 8 <= len(frames) or not all(isinstance(f, str) and f in names and not f.startswith("-")
+                                         and f.lower().endswith(CAMERA_SOLVE_PICTURES) for f in frames):
+        raise refuse("params.frames lists at least 8 of the call's pictures (.png, .jpg, .tif, .exr or .webp), in order")
+    for name in ("alicevision", "ffmpeg", "ffprobe", "blender"):
+        tool(call, name)
+    return _run("python", "video_camera_solve", call)
+
+
 def puppet_command(call: Any) -> list[str]:
     """A 2D cut-out puppet drawn from its rig and drivers (``worker/puppet.py`` through ``tool_run.py puppet_render``
     on ``python.gfx``, for Pillow and numpy)."""

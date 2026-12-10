@@ -296,14 +296,18 @@ class Mace:
                 "structure": P.hashlib.sha256(json.dumps([counts, [bool(p) for p in atoms.pbc]]).encode()).hexdigest(),
                 "periodic": bool(atoms.pbc.any()), "elements": counts}
 
-    def module(self, device: Any, cueq: bool) -> Any:
-        """The MACE-MPA-0 module TorchSim runs: with ``cueq``, converted to cuEquivariance's non-fused Apache layer."""
+    def module(self, device: Any, cueq: bool, dtype: Any) -> Any:
+        """The MACE-MPA-0 module TorchSim runs, in the run's ``dtype``: with ``cueq``, cast to it first and then
+        converted to cuEquivariance's non-fused Apache layer, MACE's own order (``mace_torchsim``). The weights load as
+        float64, and the converter builds every layer's ``math_dtype`` from the source's dtype; its float64 constants
+        keep their dtype only through a patch on each tensor, which a copy to the GPU drops, so a later cast to float32
+        left float32 constants meeting float64 segments in ``tensordot`` (10 Dec 2026 L4 warm)."""
         model = self.torch.load(str(MACE_WEIGHTS), map_location=device, weights_only=False)
         if not cueq:
             return model
         from mace.cli.convert_e3nn_cueq import run as to_cueq  # noqa: PLC0415
 
-        return to_cueq(model, device=device.type, conv_fusion=False)
+        return to_cueq(model.to(dtype), device=device.type, conv_fusion=False)
 
     def run_rows(self, params: Mapping[str, Any], rows: Sequence[Mapping[str, Any]], steps: int, stride: int,
                  facts: Mapping[str, Any]) -> dict[str, Any]:
@@ -315,7 +319,7 @@ class Mace:
         device = torch.device(self.device)
         t0 = time.perf_counter()
         try:
-            model = self.MaceModel(model=self.module(device, bool(params.get("cueq", True))), device=device,
+            model = self.MaceModel(model=self.module(device, bool(params.get("cueq", True)), dtype), device=device,
                                    dtype=dtype, compute_forces=True, compute_stress=False, enable_cueq=False)
             s_model = time.perf_counter() - t0
             state = ts.io.atoms_to_state([facts["ase_atoms"]] * n, device=device, dtype=dtype)

@@ -144,6 +144,10 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
     ("capture a filmed person's body and face motion", (), "render-studio-animation", "CPU", False,
      "video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget "
      "and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine."),
+    ("solve a filmed plate's camera to lay CG on it", (), "render-box-detect-track-depth", "CPU, amd64 only", False,
+     "video.camera_solve: AliceVision 3.3 (MPL-2.0, no weights) to a camera a frame, a Blender camera, points and a "
+     "reprojection report; refuses CAMERA_SOLVE_UNRELIABLE. Bench 12-09: sub-pixel on 8 of 10 test plates, about 30 s "
+     "for 120 frames. Waits for the image that carries AliceVision; not yet run on a live engine."),
     ("animate a 2D cut-out puppet from curves, mocap or a voice", (), "render-studio-animation", "CPU", False,
      "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that "
      "swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine."),
@@ -423,8 +427,16 @@ def proven_labels(tree: Tree) -> dict[str, dict[str, str]] | None:
 def carried(spec: Any, labels: Mapping[str, Mapping[str, str]] | None) -> bool:
     """Whether a proven image carries the op, by the gateway's own rule (``tiers/gce.py``, ``image_gate``): an op with
     an ``image_label`` is listed only where the image of the first machine its row asks for (the GPU image for a GPU
-    row, the CPU image otherwise) carries that label. With no proven records (an open checkout) every op counts."""
-    if labels is None or not spec.image_label:
+    row, the CPU image otherwise) carries that label, and only where a machine type its row names is offered
+    (``gce.unoffered``): the CPU always, a GPU type where the proven GPU image is labelled ``gpu-<type>=proved``, the
+    deploy's own condition for offering it (10 Dec 2026: ``chem.batch`` became G4-only while no G4 is proved). With no
+    proven records (an open checkout) every op counts."""
+    if labels is None:
+        return True
+    gpu = labels.get("gpu") or {}
+    if not any(m == "cpu" or gpu.get(f"gpu-{m}") == "proved" for m in spec.machines):
+        return False
+    if not spec.image_label:
         return True
     key, value = spec.image_label
     return (labels.get("cpu" if spec.machines[0] == "cpu" else "gpu") or {}).get(key) == value

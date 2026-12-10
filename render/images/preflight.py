@@ -226,6 +226,19 @@ def image_labels(text: str) -> dict[str, str]:
     return dict(part.split("=", 1) for part in text.split(",") if "=" in part)
 
 
+#: The labels every made image carries for the bake's own bookkeeping, never a model label (build_gce_image.sh's
+#: ``images create``): a record read from an image's labels leaves them out.
+BOOKKEEPING_LABELS = frozenset({"purpose", "kind", "stands-for", "keep-until"})
+
+
+def model_labels_of(image: dict) -> str:
+    """The ``,key=value,...`` model labels of a made image, from its ``gcloud compute images describe --format=json``
+    document: what its bake applied (image_labels.py, ``grown-from``, ``gpu-<type>=proved``) without the bookkeeping.
+    One source for the proven record, whether the image was proved by its bake or by a later ``--verify-only``."""
+    labels = image.get("labels") or {}
+    return "".join(f",{k}={v}" for k, v in sorted(labels.items()) if k not in BOOKKEEPING_LABELS)
+
+
 def proven_record(kind: str, image: str = "", labels: str = "") -> dict:
     """What this checkout bakes, in the form images/proven/KIND.json keeps for the last proven image, with the model
     labels its bake wrote (image_labels.py): the gateway lists an op with an image_label only where its image carries
@@ -749,6 +762,11 @@ def main(argv: list[str]) -> int:
             except ValueError as error:
                 plan.update(image=None, why=str(error))
         print(json.dumps(plan))
+        return 0
+    if argv[:1] == ["--proven-image"] and len(argv) == 2:
+        # stdin: the image's describe document; the record of a proved image, with the labels it carries.
+        image = json.load(sys.stdin)
+        print(json.dumps(proven_record(argv[1], image["name"], model_labels_of(image)), indent=1))
         return 0
     if argv[:1] == ["--proven"] and len(argv) in (3, 4):
         print(json.dumps(proven_record(argv[1], argv[2], argv[3] if len(argv) == 4 else ""), indent=1))

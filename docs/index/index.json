@@ -742,6 +742,7 @@
    "teaches": "A 10 s scene (16:9, 240 frames at 24 fps, 960x540) with two people and two lines.",
    "title": "A Cinematic Short, as a Swarm",
    "tools": [
+    "blender",
     "musescore-general-soundfont",
     "python"
    ]
@@ -876,9 +877,9 @@
     "duplicate_of": 2,
     "implements": 90,
     "part_of": 2144,
-    "requires": 1870,
+    "requires": 1871,
     "supersedes": 3,
-    "uses": 2080,
+    "uses": 2083,
     "verifies": 427
    },
    "by_type": {
@@ -886,24 +887,24 @@
     "licence": 35,
     "method": 1723,
     "model": 191,
-    "op": 96,
+    "op": 97,
     "paper": 159,
     "project": 238,
     "repo": 1317,
     "skill": 54,
-    "tool": 233,
+    "tool": 234,
     "verifier": 522
    },
-   "edges": 6913,
+   "edges": 6917,
    "isolated": 423,
-   "nodes": 4671,
+   "nodes": 4673,
    "shared_aliases": 588
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "9a660ab0aa8a04fa134d2f7cc157a32c66f0ae6001c82b62fa5edec332ffbfb7",
-  "version": "21b99770f8a10dc7"
+  "sha256": "e084f11a0695324ca210ccc94967d1933b91e7e3ed049bf7f13cce6c32f5cf42",
+  "version": "f39f442f3e778319"
  },
  "kit": {
   "checks": [
@@ -2150,6 +2151,15 @@
    "skill": "render-studio-animation",
    "state": "not run yet",
    "want": "capture a filmed person's body and face motion"
+  },
+  {
+   "examples": [],
+   "needs": "CPU, amd64 only",
+   "note": "video.camera_solve: AliceVision 3.3 (MPL-2.0, no weights) to a camera a frame, a Blender camera, points and a reprojection report; refuses CAMERA_SOLVE_UNRELIABLE. Bench 12-09: sub-pixel on 8 of 10 test plates, about 30 s for 120 frames. Waits for the image that carries AliceVision; not yet run on a live engine.",
+   "ops": [],
+   "skill": "render-box-detect-track-depth",
+   "state": "not run yet",
+   "want": "solve a filmed plate's camera to lay CG on it"
   },
   {
    "examples": [],
@@ -3521,6 +3531,31 @@
    ],
    "state": "world_source",
    "summary": "Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe's Pose Landmarker (model full, or lite) and Face Landmarker, open Apache-2.0 models on CPU, one person; no SMPL or InsightFace model.",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "video.camera_solve",
+   "name": "video.camera_solve",
+   "params": [
+    "count",
+    "depth_m",
+    "fps",
+    "frames",
+    "hfov_deg",
+    "max_abs_k1",
+    "max_rms_px",
+    "min_parallax_deg",
+    "min_points",
+    "min_solved",
+    "start_s",
+    "step",
+    "video"
+   ],
+   "skills": [],
+   "state": "world_source",
+   "summary": "A filmed plate's camera, solved from its own pictures so CG can be laid on it (worker/camera_solve.py): AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, SIFT features matched along the plate and a global structure-from-motion...",
    "version": 1
   },
   {
@@ -8591,6 +8626,18 @@
    "status": "no skill yet",
    "taught_by": [],
    "version": "2.0.18"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MPL-2.0",
+   "name": "alicevision",
+   "source": "https://github.com/alicevision/AliceVision/releases/download/v3.3.0/AliceVision-3.3.0-Linux.tar.gz",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.3.0"
   },
   {
    "images": [

@@ -12,7 +12,7 @@
    ]
   },
   "music": {
-   "gain_db": -8,
+   "gain_db": -10,
    "clips": [
     {
      "src": "music/pad.wav",
@@ -22,7 +22,7 @@
    ]
   },
   "ambience": {
-   "gain_db": -4,
+   "gain_db": -14,
    "clips": [
     {
      "src": "sound/rain.wav",
@@ -38,15 +38,20 @@
      "src": "sound/bus.wav",
      "at_s": 8.75,
      "pan": -0.6,
-     "gain_db": -6,
+     "gain_db": -8,
      "fade_in_s": 0.3
     }
    ]
   }
  },
  "duck": {
-  "depth_db": 8,
-  "hold_ms": 200
+  "depth_db": 20,
+  "hold_ms": 200,
+  "lanes": [
+   "music",
+   "ambience",
+   "foley"
+  ]
  },
  "room": {
   "ir": {

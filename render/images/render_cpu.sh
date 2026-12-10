@@ -638,6 +638,19 @@ else
   echo "no deep-filter on $RENDER_ARCH: the release's aarch64 build is not pinned, so audio.clean runs only its FFmpeg methods here"
 fi
 
+echo "== AliceVision ${ALICEVISION_VERSION}, the pinned release trimmed to video.camera_solve's five programs (amd64 only)"
+# common.sh's render_stage_alicevision, or its stage taken prebuilt at its key; the release is x86_64 Linux only.
+if [ "$RENDER_ARCH" = amd64 ]; then
+  apt_install $RENDER_STAGE_APT_alicevision
+  render_stage_take alicevision || render_stage_alicevision
+  ALICEVISION_ROOT=/opt/tools/alicevision LD_LIBRARY_PATH=/opt/tools/alicevision/lib \
+    /opt/tools/alicevision/bin/aliceVision_globalSfM --help 2>&1 | grep -- '--extraInfoFolder' >/dev/null \
+    || render_fail "AliceVision's globalSfM does not start: $(ALICEVISION_ROOT=/opt/tools/alicevision LD_LIBRARY_PATH=/opt/tools/alicevision/lib /opt/tools/alicevision/bin/aliceVision_globalSfM --help 2>&1 | tail -n 2)"
+  render_record_binary alicevision "$ALICEVISION_VERSION" MPL-2.0 "$ALICEVISION_URL" /opt/tools/alicevision/bin/aliceVision_globalSfM
+else
+  echo "no AliceVision on $RENDER_ARCH: its release is x86_64 Linux only, so video.camera_solve refuses NOT_IN_IMAGE here"
+fi
+
 case "$RENDER_TOOLS" in gpu-tools|first-use) ;; *) render_fail "RENDER_TOOLS is '$RENDER_TOOLS', not gpu-tools or first-use" ;; esac
 if [ "$RENDER_TOOLS" = gpu-tools ]; then
 echo "== the tool ops' FFmpeg and Blender, from the pinned GPU tools tarball"
@@ -1207,6 +1220,12 @@ EOF
 chmod 755 /tmp/bsmoke/run.sh
 RSS_BLENDER="$(render_peak_rss_mib su agent -s /bin/bash /tmp/bsmoke/run.sh)"
 [ -s /tmp/bsmoke/frame_0001.png ] || render_fail "blender rendered no CPU Cycles frame"
+# A world writer's render in a session reloads a changed file before it draws (Bell, 10 Dec 2026): the session's own
+# render_one, in this Blender, as worker/session_reload_check.py drives it.
+su agent -s /bin/bash -c "cd /tmp/bsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
+  --python-exit-code 3 --python /opt/render/render/worker/session_reload_check.py -- /tmp/bsmoke" >/tmp/bsmoke/reload.log 2>&1 \
+  || { tail -n 20 /tmp/bsmoke/reload.log >&2; render_fail "a session render did not reload a changed file before it drew"; }
+grep "^session reload" /tmp/bsmoke/reload.log
 fi
 
 echo "== the tool ops on fixtures"
@@ -1427,6 +1446,8 @@ HUMANOID = """<mujoco model="Humanoid">
 </mujoco>"""
 
 
+
+
 def fixture(folder):
     """The shared inputs: a still, a 1 s clip, a tone, an SVG, a shader, a Lottie, a page and the programs."""
     f = folder
@@ -1460,6 +1481,15 @@ def fixture(folder):
     # physics.fit's parameter (gravity, which physics.run's humanoid trace fell under) and crowd.run's two groups
     # crossing around a pillar (physics-batch session's cases, 8 Dec 2026)
     (f / "fit_gravity.json").write_text(json.dumps([{"name": "gravity_z", "lo": -12, "hi": -8, "init": -9}]))
+    # video.camera_solve's plate (camera-solve session, 9 Dec 2026): 48 Cycles frames of textured blocks from a known
+    # orbiting camera, and that camera (camplate_truth.json), made only where the image carries AliceVision and Blender
+    if os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]) and os.path.isfile(protocol.IMAGE_TOOLS["blender"]):
+        (f / "camplate").mkdir()
+        sh(protocol.IMAGE_TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3",
+           "--python", "/opt/render/render/worker/camera_solve_blend.py", "--", "plate", str(f / "camplate"))
+        sh(FFMPEG, "-y", "-v", "error", "-framerate", "24", "-i", str(f / "camplate" / "f%03d.png"), "-c:v",
+           FLAVOUR["fixture_video"], "-crf", "12", "-pix_fmt", "yuv420p", str(f / "camplate.mp4"))
+        shutil.copyfile(f / "camplate" / "truth.json", f / "camplate_truth.json")
     (f / "crowd.json").write_text(json.dumps({"schema": "render.crowd.v1", "area": [-10, -10, 10, 10],
         "obstacles": [{"center": [0, 0], "radius": 1}],
         "groups": [{"id": g, "count": 20, "spawn": a, "goal": b, "speed": [1.3, 0.2], "radius": 0.25,
@@ -1806,6 +1836,11 @@ CASES = [
     # video.pose_track on a clip with nobody in it: both models load and read every frame; its report says no_body and
     # no_face (checked below). puppet.render draws the puppet over curves, the BVH and the face (checked below).
     ("video.pose_track", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["report.json"]),
+    # a 48-frame Cycles orbit of textured blocks with a known camera (camplate.mp4, camplate_truth.json): the solve
+    # must pass its own blockers and land within 3% of the true focal and 1 degree of the true turn (checked below)
+    ("video.camera_solve", {"video": "camplate.mp4", "fps": 24}, ["camplate.mp4"],
+     ["cameras.json", "camera.blend", "points.ply", "metrics.json"]),
+
     ("puppet.render", {"rig": "puppet_rig.json", "curves": "puppet.curves.jsonl", "motion": "step.bvh",
                        "face": "puppet_face.json"},
      ["puppet_rig.json", "puppet.curves.jsonl", "step.bvh", "puppet_face.json", "p_torso.png", "p_arm.png",
@@ -1878,6 +1913,9 @@ def main():
         if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
             report.append({"op": op, "params": params, "skipped": "no Godot: the second tool wave is not in this image"})
             continue
+        if op == "video.camera_solve" and not os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]):
+            report.append({"op": op, "params": params, "skipped": "no AliceVision: its release is x86_64 Linux only"})
+            continue
         if params.get("engine") == "web" and not (os.environ.get("CHROME")
                                                   and os.path.isdir(protocol.IMAGE_TOOLS["hyperframes"])):
             report.append({"op": op, "params": params, "skipped": "no Chrome or HyperFrames puppeteer in this image"})
@@ -1947,6 +1985,26 @@ def main():
             if facts.get("frames") != 10 or facts.get("frames_with_body") != 0 or "no_body" not in facts \
                     or facts.get("frames_with_face") != 0:
                 missing.append(f"pose_track: {report[-1]['pose_track']}, not 10 frames with nobody found")
+        if op == "video.camera_solve" and done.returncode == 0 and not missing:
+            # The solve against the plate's own camera: its lens within 3% of the true focal, and the turn from the
+            # first frame to the last within 1 degree of the true turn (rotation alone: the scale is the solve's own).
+            solved = json.loads((work / "out" / "cameras.json").read_text())
+            truth = json.loads((shared / "camplate_truth.json").read_text())
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            rows = solved["frames"]
+
+            def turn(a, b):   # the angle of R_a^T R_b, from Blender matrix_world rows
+                ra, rb = [r[:3] for r in a[:3]], [r[:3] for r in b[:3]]
+                trace = sum(ra[k][i] * rb[k][i] for i in range(3) for k in range(3))
+                return math.degrees(math.acos(max(-1.0, min(1.0, (trace - 1) / 2))))
+            focal_err = abs(solved["lens"]["fx"] - truth["fx_px"]) / truth["fx_px"]
+            turn_err = abs(turn(rows[0]["matrix_world"], rows[-1]["matrix_world"])
+                           - turn(truth["frames"][0], truth["frames"][-1])) if rows[0]["solved"] and rows[-1]["solved"] else None
+            report[-1]["camera_solve"] = {"solved": sum(r["solved"] for r in rows), "frames": len(rows),
+                                          "focal_err": round(focal_err, 4), "turn_err_deg": turn_err,
+                                          "rms_px": metrics["facts"]["reprojection_rms_px"], "verdict": metrics["verdict"]}
+            if len(rows) != 48 or metrics["verdict"] != "pass" or focal_err > 0.03 or turn_err is None or turn_err > 1.0:
+                missing.append(f"camera_solve: {report[-1]['camera_solve']}, not 48 frames within 3% focal and 1 degree")
         if op == "puppet.render" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "report.json").read_text())
             report[-1]["puppet"] = {"frames": facts.get("frames"), "mouth_changes": facts.get("mouth_changes"),

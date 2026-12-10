@@ -75,6 +75,7 @@ IMAGE_TOOLS = {
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
+    "alicevision": "/opt/tools/alicevision",
 }
 
 
@@ -3324,6 +3325,39 @@ def verb_pose_track(spec: Mapping[str, Any]) -> None:
     NOTES["frames_with_face"] = report.get("frames_with_face")
 
 
+def verb_camera_solve(spec: Mapping[str, Any]) -> None:
+    """``video.camera_solve``: ``worker/camera_solve.py`` with the image's AliceVision, FFmpeg and Blender (which runs
+    ``camera_solve_blend.py``), in this
+    process. An unreliable solve writes its outputs and fails ``CAMERA_SOLVE_UNRELIABLE`` by name."""
+    cs = _beside(Path(__file__).with_name("camera_solve.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    root = _folder("alicevision")
+    if root is None or not (root / "bin" / "aliceVision_globalSfM").is_file():
+        refuse_in_image("this image has no AliceVision (/opt/tools/alicevision): it arrives with the next image bake")
+    script = Path(__file__).resolve().parent / "camera_solve_blend.py"
+    if not script.is_file() or not TOOLS.get("blender"):
+        refuse_in_image("this engine has no Blender or no camera_solve_blend.py (render setup --only blender fetches both)")
+    params = own_params(spec)
+    named = [params["video"]] if "video" in params else list(params.get("frames") or ())
+    try:
+        report = cs.run({"params": params, "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "alicevision": str(root),
+                         "blender": TOOLS["blender"], "blend_script": str(script), "rr": rr, "execute": run, "capture": capture_output, "out": str(OUT),
+                         "work": ".camera_solve",
+                         "inputs": {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in named},
+                         "code_digest": hashlib.sha256(Path(cs.__file__).read_bytes()).hexdigest()})
+    except cs.SolveUnreliable as unreliable:
+        raise ToolRefusal(cs.UNRELIABLE, str(unreliable)) from None
+    except cs.SolveFailure as failure:
+        fail(str(failure))
+    finally:
+        metrics = OUT / "metrics.json"
+        folder = os.environ.get("RENDER_OP_RUN")
+        if metrics.is_file() and folder and Path(folder).is_dir():
+            (Path(folder) / "metrics.json").write_text(metrics.read_text())
+    NOTES["frames"], NOTES["solved"], NOTES["points"] = report["frames"], report["solved"], report["points"]
+    NOTES["score"], NOTES["verdict"] = report["metrics"]["score"], report["metrics"]["verdict"]
+
+
 def verb_puppet_render(spec: Mapping[str, Any]) -> None:
     """``puppet.render``: ``worker/puppet.py`` with the call's files and the image's FFmpeg and default codec."""
     pu = _beside(Path(__file__).with_name("puppet.py"))
@@ -3348,6 +3382,7 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
                                                                              "text_match", "trace")},
          "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
          "pose_track": verb_pose_track, "puppet_render": verb_puppet_render,
+         "video_camera_solve": verb_camera_solve,
          "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
          "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",

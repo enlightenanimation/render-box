@@ -1024,6 +1024,18 @@ def _find_mpfb(cache: Path) -> Found | None:
     return Found(MPFB_VERSION, {"mpfb": folder})
 
 
+#: ``video.camera_solve``'s AliceVision: the release's own Linux build (the image's /opt/tools/alicevision, trimmed to
+#: the five programs it runs; ``alicevision/<version>`` in the tools cache on a native host).
+ALICEVISION_VERSION = "3.3.0"
+
+
+def _find_alicevision(cache: Path) -> Found | None:
+    folder = _cached(cache, "alicevision/*")
+    if folder is None or not (Path(folder) / "bin" / "aliceVision_globalSfM").is_file():
+        return None
+    return Found(ALICEVISION_VERSION, {"alicevision": folder})
+
+
 #: ``motion.match``'s library version (``images/motion_library.json``'s ``version``).
 MOTION_LIBRARY_VERSION = "1"
 
@@ -1227,6 +1239,14 @@ TOOLS: tuple[Tool, ...] = (
                        f"aarch64-unknown-linux-gnu build, but its bytes are not pinned yet, so the image does not "
                        "install it; audio.clean's method deepfilternet3 needs an amd64 engine, and its FFmpeg methods "
                        "run here")),
+    Tool("alicevision", "AliceVision (video.camera_solve)", ALICEVISION_VERSION, "MPL-2.0", ("video.camera_solve",),
+         ("alicevision",), _find_alicevision,
+         hint={OS: f"on Linux amd64, unpack AliceVision-{ALICEVISION_VERSION}-Linux.tar.gz from github.com/alicevision/"
+                   f"AliceVision/releases and put its aliceVision folder at <tools cache>/alicevision/"
+                   f"{ALICEVISION_VERSION}, or use the Docker image, which carries it at /opt/tools/alicevision"},
+         image_arches=("amd64",),
+         image_absent=(f"this arm64 image carries no AliceVision {ALICEVISION_VERSION}: its release is built for "
+                       "x86_64 Linux only, so video.camera_solve needs an amd64 engine")),
     Tool("bash", "bash (sandbox.run's bash runtime)", "any", "GPL-3.0+", (), ("bash",), _find_bash,
          hint={"windows": "install Git for Windows (Git Bash)"}),
 )

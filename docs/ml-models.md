@@ -24,7 +24,7 @@ and why, and on a native install `render setup --json` reports the tools it foun
 
 ## Operations by area
 
-96 operations in twenty-eight areas, from FFmpeg and page capture to vision, 3D and scripts.
+97 operations in twenty-nine areas, from FFmpeg and page capture to vision, 3D and scripts.
 
 <details>
 <summary>Every operation by area, and what runs it in the open image and on a native install</summary>
@@ -55,6 +55,7 @@ and why, and on a native install `render setup --json` reports the tools it foun
 | Story and interactive | `story.compile`, `interactive.play` | inkjs in Node for ink; the image's Chrome through puppeteer-core for web builds and pages (DOM steps, DOM assertions, reference screenshots); Godot 4.7 where the image carries the second tool wave; each writes a scored `out/metrics.json` | `story.compile` needs only Python (Node and inkjs add the ink check); `interactive.play` needs Node with inkjs, Godot or Chrome |
 | 3D motion | `motion.retarget`, `motion.match` | Blender and NumPy; the open motion library (CC0 and CMU mocap) from the next image bake | `motion.retarget` from a file you give it needs only Blender; `motion.match` is refused `NOT_IN_IMAGE` without the library |
 | Motion capture and 2D puppets | `video.pose_track`, `puppet.render` | MediaPipe's Pose and Face Landmarkers (Apache-2.0, CPU) and NumPy; Pillow and FFmpeg draw the puppet | `video.pose_track` needs the image's pose models; `puppet.render` needs Pillow, NumPy and FFmpeg |
+| Camera solve | `video.camera_solve` | AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, from the next image bake (amd64 images only); FFmpeg reads the plate and Blender writes the camera; a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without AliceVision; `render setup` names where to unpack its Linux release |
 | Physics | `physics.run`, `physics.measure`, `physics.batch` | MuJoCo C once the image carries it; `physics.batch` (MuJoCo Warp on a GPU) on the hosted service only | Refused `NOT_IN_IMAGE` without MuJoCo |
 | Molecules and fluids | `chem.batch`, `particles.batch` | On the hosted service's GPU machines only: OpenMM or MACE-MPA-0, Newton's MPM or Warp's SPH | Refused `NOT_IN_IMAGE` |
 | Cloth, hair, crowds and fitting | `hair.batch`, `crowd.run`, `physics.fit`, `measure.trajectory` | `hair.batch` (Warp strands on a GPU) on the hosted service only; the crowd (NumPy) and the fit and its measure (MuJoCo C) on CPU once the image carries their runners. Cloth is `physics.run` or `physics.batch` on a flex model | Refused `NOT_IN_IMAGE` |
@@ -146,6 +147,14 @@ SMPL, SMPL-X or InsightFace are non-commercial and are not used. Fingers are not
 cut-out puppet (picture layers with pivots) from the same files: keyed curves, a motion file or BVH seen from the front
 or side, and a face file that swaps the mouth, so a drawn film reuses the voice, face and motion steps. Both write a
 `render.motion.v1` file for `measure.motion`; neither has been run on a live engine yet.
+
+`video.camera_solve` finds the camera that filmed a plate, so CG can be laid on it: AliceVision's SIFT features,
+matched along the plate, and its global structure-from-motion solve, with one lens (focal, principal point and a
+radial k1) for the whole plate. It writes every frame's camera, a Blender camera keyed on every frame, the points and a
+reprojection report, and refuses `CAMERA_SOLVE_UNRELIABLE` when too few frames solve, the points land off where they
+were seen, or too few points were tracked. In the 9 Dec 2026 bake-off it beat Depth Anything 3's camera head on every
+plate with a known camera (render-engine.md, Camera solve). A camera that only turns gives it nothing to solve. It has
+not been run on a live engine yet.
 
 `audio.speak` makes synthetic voices only, from nine presets or a voice you describe. It copies no one. Send
 `takes: 3` to hear each line three ways, pick by ear, and read the pick back with `audio.transcribe`.

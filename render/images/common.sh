@@ -236,8 +236,9 @@ render_write_image_json() {
 }
 
 # ---- three rows built once, then reused: staged rows -----------------------------------------------------------------
-# The open image's three compile-heavy rows (FFmpeg from source, whisper.cpp, and MVE with mvs-texturing's texrecon) are
-# built by the functions below. render_cpu.sh and wave two's threed.sh call each one in its row. images/Dockerfile.stage
+# The open image's three compile-heavy rows (FFmpeg from source, whisper.cpp, and MVE with mvs-texturing's texrecon) and
+# AliceVision's large release (1.5 GB fetched, trimmed to 1.3 GB) are made by the functions below. render_cpu.sh and
+# wave two's threed.sh call each one in its row. images/Dockerfile.stage
 # calls the same function on the same Ubuntu to build that row alone into a stage: a tar of the files it installs, and
 # <row>.key, .os, .built and .apt beside it. images/Dockerfile copies stages into /root/stages by its RENDER_STAGE_<ROW>
 # build args; the render-box door keeps them in its registry by key. A row unpacks its stage only when the stage's key is
@@ -246,7 +247,7 @@ render_write_image_json() {
 # otherwise it builds the row. Every check of the row runs on what it unpacked, as on a fresh build.
 # The hosted bake carries no stage, so it builds each row as before.
 RENDER_COMMON="${BASH_SOURCE[0]}"
-RENDER_STAGES="ffmpeg whisper mve"
+RENDER_STAGES="ffmpeg whisper mve alicevision"
 # What a stage build installs before its row: the fetchers and compilers every row uses (render_cpu.sh's apt row
 # installs the same, in CORE and BUILD).
 RENDER_STAGE_TOOLS="ca-certificates curl xz-utils git cmake g++ make pkg-config"
@@ -263,6 +264,14 @@ MVS_TEXTURING_COMMIT=f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1
 RENDER_STAGE_APT_mve="libpng-dev libjpeg-dev libtiff-dev libtbb-dev libeigen3-dev"
 RENDER_STAGE_INPUTS_mve="MVE_COMMIT MVS_TEXTURING_COMMIT RENDER_STAGE_APT_mve"
 RENDER_STAGE_OUT_mve="/opt/tools/mve"
+ALICEVISION_VERSION=3.3.0
+ALICEVISION_URL="https://github.com/alicevision/AliceVision/releases/download/v${ALICEVISION_VERSION}/AliceVision-${ALICEVISION_VERSION}-Linux.tar.gz"
+ALICEVISION_BYTES=1505191867
+ALICEVISION_SHA256=f43f498312859af627f2f7f65a6d33c2a3411b37989b8b680c04c8c690dcb640
+# The system libraries the release's programs load beside its own (BLAS, LAPACK, gfortran's runtime and OpenMP's).
+RENDER_STAGE_APT_alicevision="libblas3 liblapack3 libgfortran5 libgomp1"
+RENDER_STAGE_INPUTS_alicevision="ALICEVISION_VERSION ALICEVISION_URL ALICEVISION_BYTES ALICEVISION_SHA256 RENDER_STAGE_APT_alicevision"
+RENDER_STAGE_OUT_alicevision="/opt/tools/alicevision"
 
 # render_stage_key ROW: sixteen hex digits that name the row's stage. Written so the door can compute it from the
 # exported files with no image: sourcing this file and the flavour, with RENDER_ARCH set.
@@ -313,6 +322,36 @@ render_stage_build() {
   render_stage_key "$row" > "/stage/$row.key"
   render_stage_os > "/stage/$row.os"
   date -u +%Y-%m-%dT%H:%M:%SZ > "/stage/$row.built"
+}
+
+# AliceVision's own x86_64 Linux release into /opt/tools/alicevision, trimmed to what video.camera_solve runs
+# (worker/camera_solve.py): its five programs, the libraries they load from the release (ldd's closure, CUDA's runtime
+# among them: Ceres and PopSift link it, though the solve runs on CPU), the camera sensor database, the colour config
+# and its LUTs (the programs read them through ALICEVISION_ROOT), and the licence texts. Measured 12-09 on a
+# t2d-standard-16: 7 s to fetch, 18 s to unpack; the trimmed tree is 1.3 GB of the release's 2.2 GB.
+render_stage_alicevision() {
+  local src=/tmp/alicevision-src av lib prog dest=/opt/tools/alicevision
+  [ "$RENDER_ARCH" = amd64 ] || render_fail "AliceVision ${ALICEVISION_VERSION} has no ${RENDER_ARCH} release"
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/alicevision.tar.gz "$ALICEVISION_URL"
+  [ "$(stat -c %s /tmp/alicevision.tar.gz)" = "$ALICEVISION_BYTES" ] || render_fail "AliceVision ${ALICEVISION_VERSION} is not $ALICEVISION_BYTES bytes"
+  echo "$ALICEVISION_SHA256  /tmp/alicevision.tar.gz" | sha256sum -c --strict --quiet - || render_fail "AliceVision ${ALICEVISION_VERSION} is not the pinned release"
+  rm -rf "$src" "$dest" && mkdir -p "$src" "$dest/bin" "$dest/lib" "$dest/share/aliceVision" "$dest/share/licenses"
+  tar -xzf /tmp/alicevision.tar.gz -C "$src" && rm -f /tmp/alicevision.tar.gz
+  av="$src/aliceVision"
+  for prog in cameraInit featureExtraction imageMatching featureMatching globalSfM; do
+    install -m 755 "$av/bin/aliceVision_$prog" "$dest/bin/"
+  done
+  for prog in "$dest"/bin/*; do LD_LIBRARY_PATH="$av/lib" ldd "$prog"; done | awk -v lib="$av/lib/" 'index($3, lib) == 1 {print $3}' \
+    | sort -u > /tmp/alicevision-libs.txt
+  [ -s /tmp/alicevision-libs.txt ] || render_fail "ldd found none of AliceVision's own libraries"
+  while read -r lib; do cp -L "$lib" "$dest/lib/"; done < /tmp/alicevision-libs.txt
+  if LD_LIBRARY_PATH="$dest/lib" ldd "$dest"/bin/* | grep 'not found' >/dev/null; then
+    render_fail "the trimmed AliceVision misses a library: $(LD_LIBRARY_PATH="$dest/lib" ldd "$dest"/bin/* | grep 'not found' | sort -u | head -3)"
+  fi
+  cp -r "$av/share/aliceVision/cameraSensors.db" "$av/share/aliceVision/config.ocio" "$av/share/aliceVision/luts" "$dest/share/aliceVision/"
+  cp "$av/share/aliceVision/COPYING.md" "$av/share/aliceVision/LICENSE-MPL2.md" "$av/share/aliceVision/LICENSE-MIT-libmv.md" "$dest/share/licenses/"
+  cp -r "$av/share/licenses/." "$dest/share/licenses/"
+  rm -rf "$src"
 }
 
 # FFmpeg from ffmpeg.org source into /opt/ffmpeg (render_cpu.sh's open row says what it carries and leaves out).

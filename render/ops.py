@@ -1852,6 +1852,45 @@ CORE = Pack("core", (
                       "lengths, the travel and jerk, skate and penetration. Fingers are not tracked; a jump is not "
                       "lifted. A clip where nobody is found writes only the report, saying so. An image without the pose "
                       "models refuses NOT_IN_IMAGE.")),
+    cpu_row("video.camera_solve", image_label=("camsolve", "v1"), state=SOURCE, wall=1800, default_wall=300, max_files=4,
+            command=_ops_tools("camera_solve_command"), encodes=False,
+            params={"video": Param("input"), "frames": Param("argv"), "fps": Param("float", minimum=1, maximum=240),
+                    "start_s": Param("float", minimum=0, maximum=36000), "count": Param("int", minimum=8, maximum=600),
+                    "step": Param("int", minimum=1, maximum=30), "hfov_deg": Param("float", minimum=10, maximum=140),
+                    "depth_m": Param("float", minimum=0.01, maximum=100000),
+                    "min_solved": Param("float", minimum=0, maximum=1), "max_rms_px": Param("float", minimum=0.1, maximum=20),
+                    "min_points": Param("int", minimum=8, maximum=100000),
+                    "min_parallax_deg": Param("float", minimum=0, maximum=45),
+                    "max_abs_k1": Param("float", minimum=0, maximum=10)},
+            est=estimate(0.27, "frame", "design estimate from the 12-09 bench on a t2d-standard-16 (16 AMD vCPU), not yet "
+                         "metered live: 120 frames at 960 px solved in 23 to 41 s, median 28 s, over nine plates "
+                         "(render-engine.md, Camera solve)"),
+            guidance=("A filmed plate's camera, solved from its own pictures so CG can be laid on it "
+                      "(worker/camera_solve.py): AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, SIFT features "
+                      "matched along the plate and a global structure-from-motion solve, then measured. Name one clip "
+                      "as video (start_s, fps when the file has no rate) or the pictures in order as frames (8 to 256, "
+                      "one size; fps default 24); count (default 120, the frames solved) and step (every step-th) choose "
+                      "them; hfov_deg (default 45) is only the lens's first guess: the solve measures the focal. One "
+                      "pinhole lens with a radial k1 for the whole plate, solved. The world: "
+                      "the first solved frame's camera at the origin looking along +Y, up +Z, and the points it sees at "
+                      "a median depth of depth_m (default 5 m; pictures never give the true scale). Writes "
+                      "out/cameras.json (render.camera_solve.v1: the lens at plate size, fx fy cx cy px and k1 on "
+                      "focal-normalised coordinates, and each frame's source frame, time, solved, matrix_world "
+                      "(Blender's camera) and w2c (world to camera, 3x4, x right, y down, z ahead), reprojection RMS "
+                      "and points), out/camera.blend (camera solve_camera keyed every frame from frame 1 at the plate's rate and size, lens on a 36 mm "
+                      "sensor, shift from the principal point, and the mesh solve_points; a pinhole: undistort the "
+                      "plate by k1 first when it is not small), out/points.ply (the points and their colours) and "
+                      "out/metrics.json (studio.report.v1). Blockers: the share of frames solved (min_solved 0.9), "
+                      "the reprojection RMS on the 960 px working frames (max_rms_px 1.5) and the points (min_points "
+                      "100); warnings: parallax (min_parallax_deg 1; a camera that turns more than it moves) and "
+                      "|k1| (max_abs_k1 0.2; on a camera moving straight ahead the focal and the bend trade off). When "
+                      "fewer than min_solved of the frames are placed the solve runs once more with the next seed (its "
+                      "threads make runs vary) and keeps the better. A failed blocker writes all four files, then fails the call CAMERA_SOLVE_UNRELIABLE naming it: a "
+                      "nodal pan, a blurred whip or a plate with nothing fixed to track is refused, never returned as "
+                      "a camera. Time grows with the frames solved: about 0.27 s a frame on a 3XL (120 frames about 33 s, "
+                      "25 to 43 s by plate; 48 frames about 11 s); a plate smaller than the 960 px working size is "
+                      "quicker. To finish under 30 s, solve count 100 or fewer, or step 2 over a longer stretch. An "
+                      "image without AliceVision refuses NOT_IN_IMAGE.")),
     cpu_row("puppet.render", image_label=("puppet", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=96,
             command=_ops_tools("puppet_command"), encodes=True,
             params={"rig": Param("input", required=True), "curves": Param("input"), "motion": Param("input"),
@@ -2686,7 +2725,8 @@ CORE = Pack("core", (
                       "max_true_peak_dbtp (default -1); clipping_samples, none at or above 0.999 full scale; "
                       "silent_throughout, something above silence_dbfs (default -60); cue_onsets_on_time, given cues "
                       "(sound.cues's out/cues.json), a detected onset within tolerance_frames (default 1) at fps "
-                      "(default 24) of each cue with onset true, each miss located at its frame; determinism_null_dbfs, "
+                      "(default 24) of each cue with onset true (with music_cue, only the cues on that cue's track, since "
+                      "the render is that track alone), each miss located at its frame; determinism_null_dbfs, "
                       "given reference (the same render made again), the largest sample difference at or below "
                       "null_dbfs (default -120). Warnings: loudness_integrated_lufs, ITU-R BS.1770-4 gated, within "
                       "tolerance_lu (default 1) of target_lufs; longest_gap_s at or below max_gap_s. A check with "
@@ -2761,7 +2801,9 @@ CORE = Pack("core", (
     # MACE with cuEquivariance's Apache layer fit 32 rows of 1,000 atoms in 30 GiB on a G4 (8 Dec 2026), under 1 GiB a
     # row, so one L4 slot (10 GiB) holds a call of about eight; a larger one fails PHYSICS_OVERFLOW by name. The GPU
     # bake's chem_mace case reads the peak of 8 rows x 1,008 atoms on each type it warms (CACHES.json, its "said").
-    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=10.0,
+    # G4 only (10 Dec 2026): the L4 warm's sizing, 8 rows x 1,008 atoms x 50 MACE steps, took 52.5 s at a 22,514 MiB
+    # peak of the L4's 24 GiB and exited 1; the plan put chem.batch on the G4 alone past 10 GiB or 30 s.
+    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=("g4",), vram_gib=24.0,
             command=_ops_tools("chem_batch_command"), declared=_SIM_OUTPUTS, params=_CHEM_BATCH,
             est=estimate(10.0, "call", "estimate from G4 measurements of the same engines, 8 Dec 2026: OpenMM 8.6.1 "
                          "ran a 1,000-atom system at about 4,000 ns/day alone and eight at 15,633 together under MPS; "
