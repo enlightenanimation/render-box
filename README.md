@@ -182,19 +182,13 @@ code, and the music is made from free samples. All sources are credited in
 
 ### Pre-vis and real-person workflow
 
-Unlike the films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
-
-**Stage by stage** — one rooftop shot (frames 1, 72 and 144):
-
-1. **3D outline** (`blender.preview`)<br><img src="docs/media/tut-previs-2.webp" width="960" alt="Clay previs, frames 1, 72 and 144">
-2. **Lit in Blender** (`blender.render`)<br><img src="docs/media/tut-previs-3.webp" width="960" alt="Route A, frames 1, 72 and 144">
-3. **Footage** (MiniMax H3, driven by the clay clip)<br><img src="docs/media/tut-previs-5.webp" width="960" alt="Route B: first, middle and last frames">
+Unlike the films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3; the wide whole-body take, Gemini Omni) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
 
 <table>
 <tr>
 <td width="33%" valign="top"><a href="docs/previs-to-footage.md"><img src="docs/media/tut-previs-loop.webp" width="100%" alt="Six seconds of four small pictures (grey clay previs, route A in Blender colour, route C, route B), then route B full frame: a woman in a mustard sweater walks across a dusk rooftop to a wooden chair and sits"></a><br><b>3D previs to footage</b><br>A shot blocked on a 3D roof, made into footage three ways and measured against the plan.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/previs-to-footage.mp4">Watch</a> · <a href="docs/previs-to-footage.md">Tutorial</a></td>
 <td width="33%" valign="top"><a href="docs/talking-to-camera.md"><img src="docs/media/tut-talking-loop.webp" width="100%" alt="A woman with short dark curly hair in a mustard sweater sits on a dusk rooftop and speaks to the camera; white captions in the lower third"></a><br><b>A person talking to the camera</b><br>Written words to a voice, to a face that says them, to captions.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/talking-to-camera.mp4">Watch</a> · <a href="docs/talking-to-camera.md">Tutorial</a></td>
-<td width="33%" valign="top"><a href="docs/performance-footage.md"><img src="docs/media/tut-performance-loop.webp" width="100%" alt="Three 6-second parts on a dusk rooftop: a grey jointed figure steps out and sweeps its right arm overhead; a woman in a mustard sweater does the same on the same beat; then the same woman from words alone, her reach coming late"></a><br><b>A person moving with the whole body</b><br>A dance step keyed on a clay figure in Blender, given to a video model so she moves on your timing.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/performance.mp4">Watch</a> · <a href="docs/performance-footage.md">Tutorial</a></td>
+<td width="33%" valign="top"><a href="docs/performance-footage.md"><img src="docs/media/tut-performance-wide-loop.webp" width="100%" alt="Seen from further back on a dusk rooftop, a woman in a mustard sweater steps out wide, then sweeps her right arm overhead, her raised hand well inside the frame"></a><br><b>A person moving with the whole body</b><br>A dance step keyed on a clay figure in Blender, given to a video model so she moves on your timing.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/performance.mp4">Watch</a> · <a href="docs/performance-footage.md">Tutorial</a></td>
 </tr>
 </table>
 
