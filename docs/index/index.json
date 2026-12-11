@@ -19,7 +19,6 @@
    "path": "docs/films.md",
    "sections": [
     "Storm Front",
-    "The Last Train",
     "The Last Train, New York",
     "A World from a Seed",
     "One Day of Tides",
@@ -31,7 +30,7 @@
     "Weather in a Jar",
     "Rain"
    ],
-   "summary": "Twelve films, each made by code.",
+   "summary": "Eleven films, each made by code.",
    "title": "The films"
   },
   {
@@ -421,40 +420,6 @@
   },
   {
    "files": [
-    "examples/the-last-train/CREDITS.md",
-    "examples/the-last-train/README.md",
-    "examples/the-last-train/build.py",
-    "examples/the-last-train/expected.json",
-    "examples/the-last-train/world/assets.json",
-    "examples/the-last-train/world/bake.py",
-    "examples/the-last-train/world/bake.sh",
-    "examples/the-last-train/world/film.py",
-    "examples/the-last-train/world/mix.py",
-    "examples/the-last-train/world/mouse.py",
-    "examples/the-last-train/world/params.json",
-    "examples/the-last-train/world/samples.json",
-    "examples/the-last-train/world/shots.py",
-    "examples/the-last-train/world/timeline.json"
-   ],
-   "kind": "tutorial",
-   "name": "the-last-train",
-   "ops": [
-    "blender.render",
-    "sandbox.run"
-   ],
-   "path": "examples/the-last-train/README.md",
-   "stages": [],
-   "summary": "A 26 s photoreal film: a street rat on a rainy night platform wants the last train, and it brakes in on the wet rails to stop with a door in front of it; it teaches a stop worked out once, where one number for the rail's grip slides the door past the rat.",
-   "teaches": "A stop worked out once: a train braking on a wet rail at what the rail's grip allows decides where its doors stop, when they open and close, and whether a rat that waits at the worn place on the platform edge gets aboard; a night station built in code round pinned public scans, with the rat acted by code",
-   "title": "The Last Train",
-   "tools": [
-    "d3",
-    "python",
-    "tone"
-   ]
-  },
-  {
-   "files": [
     "examples/courtyard-portal/CREDITS.md",
     "examples/courtyard-portal/README.md",
     "examples/courtyard-portal/build.py",
@@ -822,6 +787,40 @@
     "pose_landmarker_full.task",
     "pose_landmarker_lite.task",
     "python"
+   ]
+  },
+  {
+   "files": [
+    "examples/the-last-train/CREDITS.md",
+    "examples/the-last-train/README.md",
+    "examples/the-last-train/build.py",
+    "examples/the-last-train/expected.json",
+    "examples/the-last-train/world/assets.json",
+    "examples/the-last-train/world/bake.py",
+    "examples/the-last-train/world/bake.sh",
+    "examples/the-last-train/world/film.py",
+    "examples/the-last-train/world/mix.py",
+    "examples/the-last-train/world/mouse.py",
+    "examples/the-last-train/world/params.json",
+    "examples/the-last-train/world/samples.json",
+    "examples/the-last-train/world/shots.py",
+    "examples/the-last-train/world/timeline.json"
+   ],
+   "kind": "tutorial",
+   "name": "the-last-train",
+   "ops": [
+    "blender.render",
+    "sandbox.run"
+   ],
+   "path": "examples/the-last-train/README.md",
+   "stages": [],
+   "summary": "A 26 s photoreal film: a street rat on a rainy night platform wants the last train, and it brakes in on the wet rails to stop with a door in front of it; it teaches a stop worked out once, where one number for the rail's grip slides the door past the rat.",
+   "teaches": "A 26 s film (16:9, 624 frames at 24 fps, 1920x1080, with sound).",
+   "title": "The Last Train",
+   "tools": [
+    "d3",
+    "python",
+    "tone"
    ]
   },
   {
@@ -2569,7 +2568,6 @@
    "carried": true,
    "examples": [
     "one-day-of-tides",
-    "the-last-train",
     "hover-rally",
     "smoke-and-silk",
     "chain-reaction",
@@ -2577,6 +2575,7 @@
     "storm-front",
     "cinematic-short",
     "common",
+    "the-last-train",
     "the-last-train-nyc"
    ],
    "family": "sandbox.run",
@@ -2672,7 +2671,6 @@
     "the-iris",
     "one-day-of-tides",
     "weather-in-a-jar",
-    "the-last-train",
     "courtyard-portal",
     "hover-rally",
     "smoke-and-silk",
@@ -2681,6 +2679,7 @@
     "seed-world",
     "storm-front",
     "common",
+    "the-last-train",
     "the-last-train-nyc"
    ],
    "family": "blender.render",
