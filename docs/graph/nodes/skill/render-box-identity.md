@@ -14,6 +14,7 @@ Replace a face in a shot (video.face_replace), convert a performance to another 
 - uses [video.face_match](../op/video.face_match.md) (`op:video.face_match`): skills/render-box-identity/SKILL.md:86 names video.face_match
 - uses [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`): skills/render-box-identity/SKILL.md:3 names video.face_replace
 - uses [video.lip_sync](../op/video.lip_sync.md) (`op:video.lip_sync`): skills/render-box-identity/SKILL.md:107 names video.lip_sync
+- uses [video.portrait_animate](../op/video.portrait_animate.md) (`op:video.portrait_animate`): skills/render-box-identity/SKILL.md:111 names video.portrait_animate
 - uses [video.segment](../op/video.segment.md) (`op:video.segment`): skills/render-box-identity/SKILL.md:62 names video.segment
 - uses [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`): skills/render-box-identity/SKILL.md:99 names deep-filter
 - uses [tone](../tool/tone.md) (`tool:tone`): skills/render-box-identity/SKILL.md:30 names tone

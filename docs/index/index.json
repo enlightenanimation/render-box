@@ -819,6 +819,7 @@
    "title": "The Last Train",
    "tools": [
     "d3",
+    "dash",
     "python",
     "tone"
    ]
@@ -860,6 +861,7 @@
    "tools": [
     "blender",
     "d3",
+    "dash",
     "ffmpeg",
     "numpy",
     "python",
@@ -876,10 +878,10 @@
     "cites": 9,
     "duplicate_of": 2,
     "implements": 90,
-    "part_of": 2144,
-    "requires": 1871,
+    "part_of": 2145,
+    "requires": 1884,
     "supersedes": 3,
-    "uses": 2088,
+    "uses": 2144,
     "verifies": 427
    },
    "by_type": {
@@ -887,25 +889,25 @@
     "licence": 35,
     "method": 1723,
     "model": 191,
-    "op": 100,
+    "op": 109,
     "paper": 159,
     "project": 238,
     "repo": 1317,
-    "skill": 54,
-    "tool": 234,
+    "skill": 56,
+    "tool": 247,
     "verifier": 522
    },
-   "edges": 6922,
-   "isolated": 423,
-   "nodes": 4676,
+   "edges": 6992,
+   "isolated": 421,
+   "nodes": 4700,
    "shared_aliases": 588
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "95bcd51cda30161c3f9ae1d96f0a82c06d18a60fa2611a5e8f03ebb6a68afd3e",
+  "sha256": "42c1604d543a9bbb20141d46917b77a58e18fc754c81fa30999e13049d4fd72e",
   "sources": "docs/index/graph-sources.json",
-  "version": "e7dd5b85bbf60589"
+  "version": "5e43fb9668de43c9"
  },
  "kit": {
   "checks": [
@@ -2601,6 +2603,7 @@
     "render-box-manim",
     "render-box-procedural",
     "render-box-read-text",
+    "render-box-robotics-export",
     "render-box-sound-synthesis",
     "render-box-speech",
     "render-box-speech-recognition-detail",
@@ -2690,6 +2693,9 @@
     "format",
     "frame_end",
     "frame_start",
+    "liquid",
+    "molecules",
+    "passes",
     "resolution_percentage",
     "resolution_x",
     "resolution_y",
@@ -2700,9 +2706,11 @@
    ],
    "skills": [
     "render-box-blender",
+    "render-box-chemistry",
     "render-box-manim",
     "render-box-materials",
     "render-box-procedural",
+    "render-box-real2sim",
     "render-box-vision-measure",
     "render-studio",
     "render-studio-assets-matte",
@@ -3183,6 +3191,7 @@
    "skills": [
     "render-box-cutout-inpaint",
     "render-box-detect-track-depth",
+    "render-box-real2sim",
     "render-studio-assets-matte"
    ],
    "state": "files",
@@ -3207,6 +3216,7 @@
    "skills": [
     "render-box-detect-track-depth",
     "render-box-identity",
+    "render-box-real2sim",
     "render-box-vision-measure"
    ],
    "state": "files",
@@ -3410,6 +3420,24 @@
    "version": 1
   },
   {
+   "carried": false,
+   "examples": [],
+   "family": "mesh.collision",
+   "name": "mesh.collision",
+   "params": [
+    "coverage_tolerance",
+    "excess_tolerance",
+    "max_hulls",
+    "mesh",
+    "scale",
+    "threshold"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a cad.build model.stl) into collision geometry MuJoCo can trust, in the graphics interpreter.",
+   "version": 1
+  },
+  {
    "carried": true,
    "examples": [
     "cinematic-short"
@@ -3577,9 +3605,104 @@
     "step",
     "video"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-real2sim"
+   ],
    "state": "world_source",
    "summary": "A filmed plate's camera, solved from its own pictures so CG can be laid on it (worker/camera_solve.py): AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, SIFT features matched along the plate and a global structure-from-motion...",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "real2sim.reconstruct",
+   "name": "real2sim.reconstruct",
+   "params": [
+    "cameras",
+    "frames",
+    "geometry",
+    "indices",
+    "max_depth_error",
+    "max_scale_spread",
+    "min_pairs",
+    "objects",
+    "points",
+    "tag_id",
+    "tag_size_m",
+    "voxel_m"
+   ],
+   "skills": [
+    "render-box-real2sim"
+   ],
+   "state": "world_source",
+   "summary": "A filmed room as a metric reference world (World v0), on CPU in a few seconds: it joins what other ops measured.",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "measure.xray",
+   "name": "measure.xray",
+   "params": [
+    "min_iou",
+    "occlusion_m",
+    "passes",
+    "residual_scale_m",
+    "tolerance_m",
+    "top_k",
+    "world"
+   ],
+   "skills": [
+    "render-box-real2sim"
+   ],
+   "state": "reads",
+   "summary": "How far a Blender scene sits from the filmed room, frame by frame and object by object (the AHa-3D X-ray, priority queue and frame proposer, adapted from KevinXu02/aha-3d, Apache-2.0).",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "real2sim.fit_pose",
+   "name": "real2sim.fit_pose",
+   "params": [
+    "dof",
+    "max_rotation_deg",
+    "max_scale",
+    "max_shift_m",
+    "mesh",
+    "min_fitness",
+    "min_points",
+    "reference",
+    "tolerance_m"
+   ],
+   "skills": [
+    "render-box-real2sim"
+   ],
+   "state": "world_source",
+   "summary": "Snaps one object's model onto its reference points: the move (and, asked, the scale) that lays it on what was filmed.",
+   "version": 1
+  },
+  {
+   "carried": false,
+   "examples": [],
+   "family": "real2sim.fit_light",
+   "name": "real2sim.fit_light",
+   "params": [
+    "ambient",
+    "basis",
+    "colour",
+    "lights",
+    "mask",
+    "max_gain",
+    "min_pixels",
+    "reference",
+    "tolerance"
+   ],
+   "skills": [
+    "render-box-real2sim"
+   ],
+   "state": "world_source",
+   "summary": "Each light's power, and optionally its colour, that make the scene's render match the filmed frame: light adds, so this is one bounded linear least squares (SciPy's BVLS), not a render loop.",
    "version": 1
   },
   {
@@ -3795,7 +3918,9 @@
     "image",
     "resolution_level"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-real2sim"
+   ],
    "state": "reads",
    "summary": "Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU machine: metric depth (metres along the camera's axis), surface normals, which pixels have a depth (sky and anything at infinity do not) and the camera's...",
    "version": 1
@@ -3816,6 +3941,49 @@
    "skills": [],
    "state": "world_derived",
    "summary": "Turns a still and its depth into Gaussian splats, one flat splat a pixel with the picture's own colour, seen from the camera that took it (the lift from WorldGen, Apache-2.0; no weights of its own).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "video.mocap",
+   "name": "video.mocap",
+   "params": [
+    "figure",
+    "hfov_deg",
+    "max_seconds",
+    "name",
+    "options",
+    "travel",
+    "video"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Reads one person's body motion from footage (video: one person, whole body in frame, a still camera) with MoCapAnything V2 (MIT), on a GPU machine: the subject is matted (BiRefNet lite, MIT), cropped and read by DINOv2-L (Apache-2.0),...",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "splat.train",
+   "name": "splat.train",
+   "params": [
+    "cameras",
+    "frames",
+    "holdout_every",
+    "max_side",
+    "max_splats",
+    "min_psnr",
+    "min_ssim",
+    "points",
+    "seed",
+    "sh_degree",
+    "steps",
+    "video"
+   ],
+   "skills": [],
+   "state": "world_derived",
+   "summary": "Trains a scene's Gaussian splats from its pictures and solved cameras with Brush 0.3.0 (Apache-2.0) on the L4, a declared long job (Bell, 10 Dec 2026): minutes, not seconds.",
    "version": 1
   },
   {
@@ -3876,6 +4044,25 @@
    ],
    "state": "files",
    "summary": "Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe's face landmarks, on a GPU machine (a G4, then an L4).",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "video.portrait_animate",
+   "name": "video.portrait_animate",
+   "params": [
+    "driving",
+    "max_frames",
+    "motion",
+    "source",
+    "strength"
+   ],
+   "skills": [
+    "render-box-identity"
+   ],
+   "state": "world_derived",
+   "summary": "Makes one still face perform a filmed performance, with LivePortrait (MIT, its human weights only, 0.64 GB) on a GPU machine: the performer's expression, blinks, mouth and head turns are carried to the still's face, frame by frame,...",
    "version": 1
   },
   {
@@ -4132,6 +4319,26 @@
   {
    "carried": true,
    "examples": [],
+   "family": "measure.audio_match",
+   "name": "measure.audio_match",
+   "params": [
+    "candidate",
+    "max_fad",
+    "min_match",
+    "min_similarity",
+    "negatives",
+    "prompt",
+    "reference",
+    "silent_dbfs"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Scores sounds with LAION CLAP larger_clap_general (Apache-2.0, its weights in fp16, 0.39 GB), an audio-text embedding model, on a GPU machine: against a text prompt (one text, as a one-item list), against a reference set, or both.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
    "family": "physics.batch",
    "name": "physics.batch",
    "params": [
@@ -4184,7 +4391,9 @@
     "steps",
     "stride"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-robotics-export"
+   ],
    "state": "world_derived",
    "summary": "Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a single world, or up to 256 rows, one a thread, count x steps at most 20,000,000.",
    "version": 1
@@ -4202,7 +4411,9 @@
     "model",
     "trace"
    ],
-   "skills": [],
+   "skills": [
+    "render-box-robotics-export"
+   ],
    "state": "reads",
    "summary": "Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same model) without stepping it: other measures, or another body.",
    "version": 1
@@ -4842,6 +5053,7 @@
    "kit_commands": [],
    "name": "render-box-chemistry",
    "ops": [
+    "blender.render",
     "chem.batch",
     "chem.measure",
     "chem.run",
@@ -5116,6 +5328,7 @@
     "video.face_match",
     "video.face_replace",
     "video.lip_sync",
+    "video.portrait_animate",
     "video.segment"
    ],
    "path": "skills/render-box-identity/SKILL.md",
@@ -5185,6 +5398,7 @@
    "path": "skills/render-box-join-subtitles-package/SKILL.md",
    "stages": [],
    "tools": [
+    "dash",
     "mediainfo",
     "whisper.cpp"
    ]
@@ -5388,6 +5602,57 @@
     "python-doctr",
     "rapidocr",
     "typst"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Turn a filmed room into a metric Blender world and keep the model honest against the film on Render Box (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light, blender.render passes). Load it before rebuilding a real space, matching a product or prop to its footage, or relighting a model to a plate.",
+   "files": [
+    "skills/render-box-real2sim/SKILL.md",
+    "skills/render-box-real2sim/SOURCES.md",
+    "skills/render-box-real2sim/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-real2sim",
+   "ops": [
+    "blender.render",
+    "image.geometry",
+    "image.segment",
+    "measure.xray",
+    "real2sim.fit_light",
+    "real2sim.fit_pose",
+    "real2sim.reconstruct",
+    "video.camera_solve",
+    "video.segment"
+   ],
+   "path": "skills/render-box-real2sim/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "opencv-contrib-python"
+   ]
+  },
+  {
+   "checks": [],
+   "description": "Package a finished Render Box world (a Real2Sim scene, robot model or hardware design) as an ALE robotics task folder, with the agent-visible files apart from the verifier's ground truth and hidden instances from forks, then lint it. Use when a world is ready to become a benchmark task.",
+   "files": [
+    "skills/render-box-robotics-export/SKILL.md",
+    "skills/render-box-robotics-export/SOURCES.md",
+    "skills/render-box-robotics-export/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-robotics-export",
+   "ops": [
+    "physics.measure",
+    "physics.run",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-robotics-export/SKILL.md",
+   "stages": [],
+   "tools": [
+    "python"
    ]
   },
   {
@@ -6670,6 +6935,8 @@
     }
    ],
    "tools": [
+    "jsonschema",
+    "networkx",
     "python"
    ]
   },
@@ -6992,6 +7259,7 @@
     "render-box-materials",
     "render-box-merge",
     "render-box-procedural",
+    "render-box-real2sim",
     "render-box-threejs",
     "render-box-vision-measure",
     "render-box-worlds",
@@ -7331,6 +7599,7 @@
    "status": "taught",
    "taught_by": [
     "render-box-detect-track-depth",
+    "render-box-real2sim",
     "render-box-vision-measure",
     "render-studio-anchors"
    ],
@@ -7410,6 +7679,7 @@
     "render-box-cinematic-short",
     "render-box-procedural",
     "render-box-read-text",
+    "render-box-robotics-export",
     "render-box-speech",
     "render-studio-brief",
     "render-studio-story-bible"
@@ -7687,6 +7957,106 @@
    "status": "no skill yet",
    "taught_by": [],
    "version": "0.4.7"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "coacd",
+   "source": "pypi:coacd==1.0.14",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.0.14"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "manifold3d",
+   "source": "pypi:manifold3d==3.5.5",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.5.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "rtree",
+   "source": "pypi:rtree==1.4.1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.4.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "scipy",
+   "source": "pypi:scipy==1.18.1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.18.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "networkx",
+   "source": "pypi:networkx==3.7",
+   "status": "taught",
+   "taught_by": [
+    "render-studio-story-bible"
+   ],
+   "version": "3.7"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "jsonschema",
+   "source": "pypi:jsonschema==4.26.0",
+   "status": "taught",
+   "taught_by": [
+    "render-studio-story-bible"
+   ],
+   "version": "4.26.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "tomlkit",
+   "source": "pypi:tomlkit==0.15.3",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.15.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "pyyaml",
+   "source": "pypi:pyyaml==6.0.3",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "6.0.3"
   },
   {
    "images": [
@@ -8674,6 +9044,68 @@
     "render-box-3d-assets"
    ],
    "version": "git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "open3d",
+   "source": "pypi:open3d-cpu==0.20.0 (arm64: pypi:open3d==0.20.0)",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.20.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "scikit-image",
+   "source": "pypi:scikit-image==0.26.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.26.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "openexr",
+   "source": "pypi:openexr==3.5.5",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.5.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "plotly",
+   "source": "pypi:plotly==7.2.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "7.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "dash",
+   "source": "pypi:dash==4.5.2",
+   "status": "taught",
+   "taught_by": [
+    "render-box-join-subtitles-package"
+   ],
+   "version": "4.5.2"
   },
   {
    "images": [

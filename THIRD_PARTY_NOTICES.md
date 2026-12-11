@@ -60,6 +60,14 @@ person, never shipped here.
 | openimageio | tool or library, light set | 3.2.2.0 | Apache-2.0 |
 | opencolorio | tool or library, light set | 2.6.0 | BSD-3-Clause |
 | colour-science | tool or library, light set | 0.4.7 | BSD-3-Clause |
+| coacd | tool or library, light set | 1.0.14 | MIT |
+| manifold3d | tool or library, light set | 3.5.5 | Apache-2.0 |
+| rtree (libspatialindex inside) | tool or library, light set | 1.4.1 | MIT |
+| scipy (in /opt/tools/gfx) | tool or library, light set | 1.18.1 | BSD-3-Clause |
+| networkx | tool or library, light set | 3.7 | BSD-3-Clause |
+| jsonschema | tool or library, light set | 4.26.0 | MIT |
+| tomlkit | tool or library, light set | 0.15.3 | MIT |
+| pyyaml (in /opt/tools/gfx) | tool or library, light set | 6.0.3 | MIT |
 | scenedetect (PySceneDetect) | tool or library, light set | 0.7.3 | BSD-3-Clause |
 | mido | tool or library, light set | 1.3.3 | MIT |
 | pysubs2 | tool or library, light set | 1.9.1 | MIT |
@@ -136,8 +144,14 @@ person, never shipped here.
 | mvs-texturing | tool or library, wave two | git f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1 | BSD-3-Clause AND BSD-2-Clause AND Zlib AND MPL-2.0 |
 | libtbb12 | tool or library, wave two | apt snapshot (measured 2021.11.0-2ubuntu2) | Apache-2.0 |
 | kiln | tool or library, wave two | git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9 | MIT |
+| open3d (open3d-cpu on amd64) | tool or library, light set | 0.20.0 | MIT |
+| scikit-image | tool or library, light set | 0.26.0 | BSD-3-Clause |
+| openexr | tool or library, light set | 3.5.5 | BSD-3-Clause |
+| plotly | tool or library, light set | 7.2.0 | MIT |
+| dash | tool or library, light set | 4.5.2 | MIT |
 | face_landmarker.task | model weight | float16/1 | Apache-2.0 (as a community mirror's card declares it; see below) |
 | mpfb (MPFB2, the MakeHuman add-on for Blender) | Blender add-on, human.build | 2.0.18 | GPL-3.0-or-later |
+| molnodes (Molecular Nodes, with the wheels it ships) | Blender extension, blender.render's molecules | 520.3.0 | GPL-3.0-or-later |
 | makehuman-system-assets (MakeHuman skins, eyes, hair, clothes, proxies) | asset pack, human.build | cc0 | CC0-1.0 |
 | faceunits01 (MakeHuman's 52 ARKit face unit targets) | asset pack, human.build | 1 | CC0-1.0 |
 | motion-library-ual1, motion-library-ual2 (Quaternius's Universal Animation Library 1 and 2, Standard) | motion clips, motion.match | standard | CC0-1.0 |
@@ -248,7 +262,8 @@ redistributed, the licence, where the licence text ships, and what is open.
   (the wheel's own licence file, inside the installed package). They load the ThorVG 1.0.4 library bundled in the
   wheel, `libthorvg-1.so`, at run time with ctypes: dynamically, as a separate replaceable file. ThorVG is MIT; its
   licence text and a note ship at `/opt/tools/share/licenses/thorvg/`.
-- **Python libraries** (`/opt/tools/gfx`: trimesh, OpenImageIO, OpenColorIO, colour-science; `/opt/tools/venv`:
+- **Python libraries** (`/opt/tools/gfx`: trimesh, OpenImageIO, OpenColorIO, colour-science, and for `mesh.collision` and schema
+  work CoACD, manifold3d, Rtree, SciPy, NetworkX, jsonschema with its dependencies, tomlkit and PyYAML; `/opt/tools/venv`:
   PySceneDetect with click, platformdirs and tqdm, mido, pysubs2, OpenTimelineIO, Roboflow trackers and supervision
   with their dependencies; `/opt/tools/ml`: librosa with scikit-learn, soundfile, soxr and their dependencies,
   beat_this with torchaudio, einops and rotary-embedding-torch). Every version is in the manifest's notes. Each package's
@@ -268,6 +283,11 @@ redistributed, the licence, where the licence text ships, and what is open.
   is GPL-3.0-or-later and runs only inside the image's Blender, for `human.build`; the assets are CC0-1.0. Sources, sizes
   and hashes are in [`render/images/licenses/mpfb/NOTICE.txt`](render/images/licenses/mpfb/NOTICE.txt), which the image
   puts at `/opt/tools/mpfb/NOTICE.txt`.
+- **Molecular Nodes** 520.3.0, in `/opt/tools/molnodes`: GPL-3.0-or-later, runs only inside the image's Blender, for
+  `blender.render`'s `molecules`, with the Python wheels its release ships (biotite, MDAnalysis, SciPy, pandas and
+  others, each with its licence in its `.dist-info`). Source, size and hash are in
+  [`render/images/licenses/molnodes/NOTICE.txt`](render/images/licenses/molnodes/NOTICE.txt), which the image puts at
+  `/opt/tools/molnodes/NOTICE.txt`.
 - **The motion library** in `/opt/tools/motion`, for `motion.match` and `motion.retarget`'s strips: Quaternius's
   Universal Animation Library 1 and 2 (CC0-1.0) and 149 takes from the CMU Graphics Lab Motion Capture Database (its
   terms allow any use, ask for credit, and ask that the data not be resold), retargeted at bake time into one
@@ -350,6 +370,11 @@ Other points:
 
 - **Parakeet TDT 0.6B v3** weights are CC-BY-4.0, **flagged for attribution**: NVIDIA's model, as the int8 ONNX export in the istupakov/parakeet-tdt-0.6b-v3-onnx repository at a pinned revision. Its
   attribution note ships at `/opt/tools/models/parakeet-tdt-0.6b-v3/`.
+- **Real2Sim** (the light set's rows in `render_cpu.sh`, so in the open and hosted images): Open3D, scikit-image and OpenEXR in the tool venv, with
+  Plotly and Dash only because Open3D imports them at package import, and their own requirements (each listed in the
+  note at `/opt/tools/share/licenses/real2sim/`, all permissive). The X-ray, priority queue, frame proposer and pose and
+  light solvers of `measure.xray` and `real2sim.*` are adapted from AHa-3D (Apache-2.0, Copyright 2026 Congrong Xu);
+  no code of it is copied.
 - **OpenUSD** (`usd-core` 26.11) is under the Tomorrow Open Source Technology License 1.0 (Apache-2.0 with its trademark
   section changed), recorded as `LicenseRef-TOST-1.0`; the wheel carries its `LICENSE.txt`.
 - **ImageMagick** 7.1.2-36 is built without Ghostscript (AGPL), LibRaw, X or its JBIG coder; its `policy.xml`
@@ -453,6 +478,73 @@ its repository's LICENSE files, which stay in `/opt/tools/moge/code` and `/opt/t
 the source: it lifts a perspective picture where the source lifts an equirectangular one, it is written in NumPy, it
 stores the opacity as a logit and it turns the points into a z-up frame. The function's docstring says so beside the
 code.
+
+## Components added for measure.audio_match
+
+The hosted image's ML set (`render/images/render_ml.sh`) adds LAION's CLAP for `measure.audio_match`. Its tokenizer and
+configuration files come by the bytes and sha256 in `render/images/ml/models.txt`; its published fp32 weights are
+checked by sha256, reduced to the fp16 tensors the model loads, and checked again by the fp16 file's sha256:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| clap-general-fp16 (LAION CLAP larger_clap_general, stripped to fp16) | model weight, hosted ML set | ada0c23a36c4e8582805bb38fec3905903f18b41 | Apache-2.0 |
+
+CLAP's licence is declared by its model card (https://huggingface.co/laion/larger_clap_general); LAION-CLAP's own code
+and checkpoints (https://github.com/LAION-AI/CLAP) are CC0-1.0. The fp16 file is a change of the published weights:
+the same tensors, each floating-point one cast to half precision.
+
+## Components added for video.portrait_animate
+
+The hosted image's ML set adds LivePortrait for `video.portrait_animate`, its code from a pinned GitHub archive (checked
+by sha256) and its human weights by the bytes and sha256 in `render/images/ml/models.txt`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| LivePortrait (KlingTeam/LivePortrait), its human code | tool or library, hosted ML set | 9b294b3d0536135442ea73cb01e6cb3ca7029dd3 | MIT |
+| liveportrait (its human weights and 203-point landmark model, six files) | model weight, hosted ML set | 82a4fa6735ca58432b6ce39301b4b9ee066dea47 | MIT |
+
+The weights' licence is declared by their model card (https://huggingface.co/KlingTeam/LivePortrait) and the code's by
+its repository's LICENSE, which stays in `/opt/tools/liveportrait`. The repository also carries InsightFace's code and
+points at InsightFace's face models, which are for non-commercial research only, and X-Pose for its animal mode; the
+image fetches neither model, and `render_ml.sh` removes that code and every file that imports it. Faces are found with
+OpenCV Zoo's YuNet (MIT) instead, already in the image, and the op's identity check reads SFace (Apache-2.0).
+
+The ML set's own check drives a synthetic face that the bake makes with the image's own `human.build` and
+`blender.render` (`render/images/ml/portrait_cast.json` and `portrait_face.py`) from the MakeHuman system assets
+(CC0-1.0); it shows no real person.
+
+## Components added for video.mocap
+
+The hosted image's ML set (`render/images/render_ml.sh`) adds MoCapAnything V2 for `video.mocap`, its code from a pinned
+GitHub archive (checked by sha256; only `models/`, `utils/`, `examples/custom_rig/inference.yaml` and `LICENSE` are
+kept) and its weights by the bytes and sha256 in `render/images/ml/models.txt`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| MoCapAnything (phongdaot/MocapAnything, MoCapAnything V2's code) | tool or library, hosted ML set | c99fb22c2f6001958c73c197065322b98ca0b93b | MIT |
+| mocapanything-v2 (kehong/MoCapAnythingV2-weights) | model weight, hosted ML set | 4b8c28e69aea9e39610264818d83153d59219bd6 | MIT |
+| dinov2-large (facebook/dinov2-large; kept in half precision) | model weight, hosted ML set | 47b73eefe95e8d44ec3623f8890bd894b6ea2d6c | Apache-2.0 |
+| BiRefNet lite's model code (ZhengPeng7/BiRefNet_lite) | tool or library, hosted ML set | aa62cd87eafb9cc43056d08ef3615a14628b831d | MIT |
+
+The weights' licences are declared by their model cards and the code's by its repository's LICENSE file, which stays in
+`/opt/tools/mocap/code`. The matte's weights are the image's own rembg `birefnet-general-lite.onnx` (MIT), read into
+BiRefNet lite's PyTorch code once at bake time; MoCapAnything's own matte, RMBG-1.4, is under a non-commercial licence
+and is not used or shipped. `render/worker/mocap_human.json` is made by MoCapAnything's custom-rig steps from
+`human.build`'s own figure moving on a procedural sway: it holds that skeleton, its motion, the t5-base (Apache-2.0) embeddings of its
+joint names and DINOv2 tokens of one rendered frame of it, and no third-party footage or motion.
+
+## Components added for splat.train
+
+The Google GPU image (`render/images/render_gpu.sh`) adds Brush for `splat.train`, its Linux release archive checked by
+sha256:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| Brush (ArthurBrussee/brush, `brush_app`) | tool or library, Google GPU image | 0.3.0 | Apache-2.0 |
+
+Brush's licence is declared by its repository and its release archive's `LICENSE`, which stays in `/opt/tools/brush`.
+It carries no learned weights. `render/worker/splat_train.py` runs the release binary as its own process and changes
+none of it.
 
 ## Hosted image only
 

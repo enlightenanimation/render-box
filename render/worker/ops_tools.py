@@ -29,9 +29,12 @@ record on a native host), by these names:
   in ``python.gfx`` for its numpy);
 - ``python.mlg``: PyTorch with CUDA and the ML set's packages (``ml_media.py``: ``audio.speak``, ``video.lip_sync``,
   ``video.grade_match``, ``video.relight``, ``video.interpolate``, ``video.upscale`` with ``seedvr2``'s code,
-  ``image.geometry`` with ``moge``'s code and ``image.lift_to_splat``);
+  ``image.geometry`` with ``moge``'s code, ``image.lift_to_splat``, ``video.portrait_animate`` with
+  ``liveportrait``'s, and ``video.mocap`` with ``mocap``'s code and ``blender``);
 - ``python.cad``: build123d on OCCT and F3D (``worker/cad_build.py``: ``cad.build`` and ``model.preview``), started
   by ``tool_run.py`` in ``python``, which judges the part with ``worker/cad_check.py``;
+- ``python.gfx`` again for ``mesh.collision`` (``worker/mesh_collision.py``: trimesh, manifold3d, CoACD, rtree and
+  MuJoCo C), started by ``tool_run.py`` in ``python``, which judges it with ``worker/collision_check.py``;
 - ``mpfb``: MPFB2's Blender extension (``mpfb/``) and the MakeHuman CC0 assets with the faceunits01 targets
   (``assets/``), which ``human.build`` runs in ``blender``;
 - ``blender`` from ``python.gfx`` for ``previs.render`` and ``matte.render`` (``previs_build.py`` builds and renders,
@@ -40,6 +43,7 @@ record on a native host), by these names:
   ``particles.batch``, run by ``physics.py`` and ``particles.py``; ``physics.run`` and ``physics.measure`` run
   ``physics.py`` in ``python.gfx`` with MuJoCo C;
 - ``python.openmm`` and ``python.mace``: ``chem.batch``'s two GPU interpreters, run by ``chem.py``;
+- ``brush``: Brush's release binary on the GPU image (``splat.train``, run by ``splat_train.py`` in ``python.mlg``);
 - ``python.chem``: RDKit, ASE, tblite, PySCF, Cantera, pymatgen, PoseBusters, spyrmsd and MDAnalysis
   (``worker/chem_run.py``: ``chem.run`` and ``chem.measure``), started by ``tool_run.py`` in ``python``;
 - ``mmdc`` and ``mmdc.config``, ``dot``, ``typst`` and ``fonts``, ``resvg``, ``rsvg-convert``, ``node``, ``bash``.
@@ -639,7 +643,7 @@ def clean_command(call: Any) -> list[str]:
 def measure_command(call: Any) -> list[str]:
     """``measure.replay``, ``measure.motion``, ``measure.cuts``, ``measure.layout``, ``measure.visual`` or ``measure.trace`` through ``tool_run.py
     measure_<name>`` on ``python.gfx`` (the standard library, Pillow for text widths, FFmpeg to decode);
-    ``measure.text_match`` on ``python.ml``, whose PyTorch runs PE-Core."""
+    ``measure.text_match`` and ``measure.audio_match`` on ``python.ml``, whose PyTorch runs PE-Core and CLAP."""
     p = call.params
     name = call.op.partition(".")[2]
     if name == "replay":
@@ -686,6 +690,25 @@ def measure_command(call: Any) -> list[str]:
             raise refuse("params.negatives lists at most 16 texts of at most 300 characters")
         refuse_overwrite(call, "out/metrics.json")
         return _run("python.ml", "measure_text_match", call)
+    elif name == "audio_match":
+        names = input_names(call)
+        candidate, reference = p.get("candidate") or [], p.get("reference") or []
+        if not candidate or len(candidate) > 32 or any(n not in names for n in candidate):
+            raise refuse("params.candidate lists 1 to 32 of the call's inputs: sound or video files")
+        if len(reference) > 32 or any(n not in names for n in reference):
+            raise refuse("params.reference lists at most 32 of the call's inputs: sound or video files")
+        prompt = p.get("prompt")
+        if prompt is not None and (len(prompt) != 1 or not prompt[0].strip() or len(prompt[0]) > 300):
+            raise refuse("params.prompt is one text to match, at most 300 characters, as a one-item list")
+        if not prompt and not reference:
+            raise refuse("give params.prompt, params.reference or both: the sounds are scored against a text, a reference set or both")
+        negatives = p.get("negatives") or []
+        if negatives and not prompt:
+            raise refuse("params.negatives go with params.prompt")
+        if len(negatives) > 16 or any(not str(x).strip() or len(str(x)) > 300 for x in negatives):
+            raise refuse("params.negatives lists at most 16 texts of at most 300 characters")
+        refuse_overwrite(call, "out/metrics.json")
+        return _run("python.ml", "measure_audio_match", call)
     else:
         _suffix(call, "layout", (".svg", ".json"))
         if len(p.get("expect") or []) > 64 or any(len(x) > 200 for x in p.get("expect") or []):
@@ -748,6 +771,25 @@ def model_preview_command(call: Any) -> list[str]:
     tool(call, "python.cad")
     refuse_overwrite(call, "out/preview.png", "out/preview.json")
     return _run("python", "model_preview", call)
+
+
+# -- mesh.collision: collision geometry for MuJoCo from any closed mesh ----------------------------------------
+
+#: ``ops.COLLISION_MESH_SUFFIXES``, the meshes ``mesh.collision`` reads (self-contained files: a .gltf's buffers would be
+#: separate inputs, so it takes .glb); a contract test holds the two equal.
+COLLISION_MESH_SUFFIXES = (".obj", ".stl", ".ply", ".glb", ".off")
+
+
+def mesh_collision_command(call: Any) -> list[str]:
+    """The call's mesh repaired, split into convex hulls, written as MJCF and dropped in MuJoCo, in the graphics
+    interpreter (``worker/mesh_collision.py``), then judged (``worker/collision_check.py``) by ``tool_run.py
+    mesh_collision``, which refuses ``NOT_IN_IMAGE`` on an image without the mesh preparation set."""
+    _suffix(call, "mesh", COLLISION_MESH_SUFFIXES)
+    tool(call, "python.gfx")
+    refuse_overwrite(call, "out/repaired.obj", "out/collision.xml", "out/facts.json", "out/metrics.json")
+    if any(name.startswith("out/hulls/") for name in input_names(call)):
+        raise refuse("out/hulls/ is where the hulls are written: name no input there")
+    return _run("python", "mesh_collision", call)
 
 
 def human_build_command(call: Any) -> list[str]:
@@ -848,6 +890,69 @@ def camera_solve_command(call: Any) -> list[str]:
     return _run("python", "video_camera_solve", call)
 
 
+# -- Real2Sim: a filmed room as a reference world, and the AHa-3D loop that fits a Blender scene to it ---------------
+# (worker/real2sim.py in the tool interpreter, with Open3D, scikit-image and OpenEXR: wave two's group real2sim)
+
+REAL2SIM_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "real2sim.py")
+REAL2SIM_FRAMES_MAX = 32
+REAL2SIM_PICTURES = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp")
+REAL2SIM_MESHES = (".ply", ".obj", ".stl", ".off", ".glb", ".gltf")
+REAL2SIM_LIGHTS_MAX = 16
+
+
+def _real2sim(call: Any, verb: str) -> list[str]:
+    return [tool(call, "python.vision"), "-I", REAL2SIM_RUN, verb, _spec(call)]
+
+
+def real2sim_reconstruct_command(call: Any) -> list[str]:
+    """The reference world from a camera solve, the pictures of some solved frames and image.geometry's metric depth
+    of each, in the same order (``indices``: each picture's frame index in the solve)."""
+    _suffix(call, "cameras", (".json",))
+    _suffix(call, "points", (".ply",))
+    frames = _names(call, "frames", 2, REAL2SIM_FRAMES_MAX)
+    geometry = _names(call, "geometry", 2, REAL2SIM_FRAMES_MAX)
+    indices = call.params.get("indices") or []
+    if not len(frames) == len(geometry) == len(indices):
+        raise refuse("params.frames, params.geometry and params.indices are one list each, in the same order: a picture, "
+                     "image.geometry's out/geometry.npz of it, and its frame index in the camera solve")
+    if len(set(frames)) != len(frames) or len(set(indices)) != len(indices):
+        raise refuse("params.frames and params.indices name each picture and frame once")
+    if not all(f.lower().endswith(REAL2SIM_PICTURES) for f in frames) or not all(g.endswith(".npz") for g in geometry):
+        raise refuse(f"params.frames are pictures ({', '.join(REAL2SIM_PICTURES)}) and params.geometry .npz files")
+    if call.params.get("objects") is not None:
+        _suffix(call, "objects", (".json",))
+    return _real2sim(call, "reconstruct")
+
+
+def measure_xray_command(call: Any) -> list[str]:
+    _suffix(call, "world", (".json",))
+    _suffix(call, "passes", (".json",))
+    refuse_overwrite(call, "out/queue.json", "out/metrics.json")
+    return _real2sim(call, "xray")
+
+
+def real2sim_fit_pose_command(call: Any) -> list[str]:
+    _suffix(call, "mesh", REAL2SIM_MESHES)
+    _suffix(call, "reference", (".ply",))
+    return _real2sim(call, "fit_pose")
+
+
+def real2sim_fit_light_command(call: Any) -> list[str]:
+    _suffix(call, "reference", (".exr", ".png", ".tif", ".tiff"))
+    basis = _names(call, "basis", 1, REAL2SIM_LIGHTS_MAX)
+    lights = call.params.get("lights") or []
+    if len(lights) != len(basis) or len(set(lights)) != len(lights) \
+            or not all(isinstance(n, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", n) for n in lights):
+        raise refuse("params.lights names each render in params.basis, in order, once each: letters, digits, . - _")
+    if not all(b.lower().endswith(".exr") for b in basis):
+        raise refuse("params.basis are linear OpenEXR renders, one light alone in each")
+    if call.params.get("ambient") is not None:
+        _suffix(call, "ambient", (".exr",))
+    if call.params.get("mask") is not None:
+        _suffix(call, "mask", (".png",))
+    return _real2sim(call, "fit_light")
+
+
 def pixel_clean_command(call: Any) -> list[str]:
     """``image.pixel_clean`` through ``tool_run.py pixel_clean`` on the gfx interpreter (Pillow decodes, node runs
     ``worker/pixel_clean.mjs``). The pictures' names and the palette's colours are refused here."""
@@ -945,8 +1050,8 @@ def inpaint_command(call: Any) -> list[str]:
     return _run("python.ml", "inpaint", call)
 
 
-# -- the ML set: audio.speak, video.lip_sync, video.grade_match, video.relight, video.interpolate, video.upscale,
-# face.from_audio, image.geometry and image.lift_to_splat -----------------------------------------------------------
+# -- the ML set: audio.speak, video.lip_sync, video.portrait_animate, video.grade_match, video.relight,
+# video.interpolate, video.upscale, face.from_audio, image.geometry, image.lift_to_splat and video.mocap -------------
 
 #: The in-image runner of the ML set: the file beside this one.
 ML_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ml_media.py")
@@ -980,6 +1085,14 @@ def lip_sync_command(call: Any) -> list[str]:
     return _ml("lip_sync", call)
 
 
+def portrait_animate_command(call: Any) -> list[str]:
+    """A still face driven by a performance clip (``ml_media.py portrait_animate``): LivePortrait's code, its human
+    parts only, from the ``liveportrait`` folder."""
+    one_input(call, "source")
+    one_input(call, "driving")
+    return _ml("portrait_animate", call, "liveportrait")
+
+
 def grade_match_command(call: Any) -> list[str]:
     one_input(call, "reference")
     return _ml("grade_match", call)
@@ -1009,6 +1122,18 @@ def upscale_command(call: Any) -> list[str]:
 def geometry_command(call: Any) -> list[str]:
     one_input(call, "image")
     return _ml("geometry", call, "moge")
+
+
+def mocap_command(call: Any) -> list[str]:
+    """A filmed body as a skeleton's motion with MoCapAnything V2, checked, and optionally put on a figure
+    (``ml_media.py mocap``, ``mocap.py``)."""
+    if "figure" in call.params:
+        _suffix(call, "figure", (".blend",))
+    elif "options" in call.params:
+        raise refuse("options is motion.retarget's options file for the figure: name figure with it")
+    if "options" in call.params:
+        _suffix(call, "options", (".json",))
+    return _ml("mocap", call, "mocap", "blender")
 
 
 def lift_to_splat_command(call: Any) -> list[str]:
@@ -1083,6 +1208,42 @@ def _gpu_python(call: Any, op: str, key: str | None = None) -> str:
     if not python:
         raise refuse(why, "NOT_IN_IMAGE")
     return python
+
+
+#: The in-image runner of ``splat.train``, beside this file, and what it reads.
+SPLAT_TRAIN_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "splat_train.py")
+SPLAT_TRAIN_PICTURES = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".exr", ".webp")
+#: ``splat_train.py``'s ``FRAMES_MIN`` and ``FRAMES_MAX``, copied (that file imports nothing heavy at the top, but the
+#: builder stays free of the runner; the contract test checks the copy).
+SPLAT_TRAIN_FRAMES = (8, 600)
+
+
+def splat_train_command(call: Any) -> list[str]:
+    """A scene's splats trained by Brush from a camera solve (``worker/splat_train.py train`` in the ML interpreter,
+    with Brush on the GPU image): ``cameras`` is video.camera_solve's ``cameras.json``, with its pictures in ``frames``
+    (in the solve's order) or its clip in ``video``; ``points`` its ``points.ply`` as the start."""
+    names = input_names(call)
+    p = call.params
+    brush = _gpu_python(call, "splat.train")
+    python = carried(call)["tools"].get("python.mlg")
+    if not python:
+        raise refuse(ML_SET_ABSENT, "NOT_IN_IMAGE")
+    _suffix(call, "cameras", (".json",))
+    if "points" in p:
+        _suffix(call, "points", (".ply",))
+    video, frames = p.get("video"), p.get("frames")
+    if (video is None) == (frames is None):
+        raise refuse("name one of params.frames (the pictures video.camera_solve read, in its order) or params.video "
+                     "(the clip it read)")
+    if video is not None:
+        _suffix(call, "video", CAMERA_SOLVE_VIDEOS)
+    elif not (SPLAT_TRAIN_FRAMES[0] <= len(frames) <= SPLAT_TRAIN_FRAMES[1]
+              and all(isinstance(f, str) and f in names and not f.startswith("-")
+                      and f.lower().endswith(SPLAT_TRAIN_PICTURES) for f in frames)):
+        raise refuse(f"params.frames lists {SPLAT_TRAIN_FRAMES[0]} to {SPLAT_TRAIN_FRAMES[1]} of the call's pictures "
+                     "(.png, .jpg, .tif, .exr or .webp), in the order video.camera_solve read them")
+    spec = _spec(call, tools={"brush": brush, "ffmpeg": tool(call, "ffmpeg")})
+    return [python, "-I", SPLAT_TRAIN_RUN, "train", spec]
 
 
 def physics_batch_command(call: Any) -> list[str]:

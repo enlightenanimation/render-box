@@ -17,3 +17,7 @@ Measures a physics.batch or physics.run result again (its out/rows.npz as trace,
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.measure: writes out/measures.json
 - uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.measure: its guidance runs MuJoCo: "Each sampled state is replayed in MuJoCo C."
+
+## Linked from
+
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this

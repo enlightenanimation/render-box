@@ -538,8 +538,9 @@ def serial_faults(build: str | None = None) -> list[str]:
     """A machine's answer is read whole from its serial port. The port has other writers (the startup-script runner's
     copy of each line, the journal's console records), and a record can land inside a line (8 Dec 2026: a verify's
     VERIFY_DONE cut by "kernel: fbcon: Taking over console"). So every startup script the bake writes lowers the
-    kernel's console level (``dmesg -n 1``) before its first line, and the Mac reads a JSON answer only through
-    verify_report (``last_json``, ``--json``), never with a regex or sed of its own."""
+    kernel's console level (``dmesg -n 1``) before its first line, one that writes through ``tee`` and exits waits for
+    tee on its way out (10 Dec 2026: pair 4's verify lost VERIFY_DONE when the startup service ended tee first), and the
+    Mac reads a JSON answer only through verify_report (``last_json``, ``--json``), never with a regex or sed of its own."""
     build = build if build is not None else BUILD.read_text()
     faults = []
     started = {m.group(1) for m in re.finditer(r'startup-script=([^,"\s]+)', build)}
@@ -550,6 +551,14 @@ def serial_faults(build: str | None = None) -> list[str]:
         if not re.search(r"^\s*dmesg -n 1\b", body, re.M):
             faults.append(f"build_gce_image.sh {delim} (line {number}): a startup script without `dmesg -n 1`: a console "
                           "record can land inside its answer on the serial port")
+        tees = re.search(r"^\s*exec > >\(tee\b", body, re.M)
+        waits = re.search(r"^\s*tee_pid=\$!\s*$", body, re.M) and \
+            re.search(r"""^\s*trap 'exec >&- 2>&-; wait "\$tee_pid"' EXIT\s*$""", body, re.M)
+        endless = re.search(r"^\s*while :; do sleep \d+; done\s*$", body, re.M)
+        if tees and not waits and not endless:
+            faults.append(f"build_gce_image.sh {delim} (line {number}): a startup script that writes through tee and "
+                          "exits without waiting for it: its last line can be lost when the startup service ends tee "
+                          "(tee_pid=$!, then trap 'exec >&- 2>&-; wait \"$tee_pid\"' EXIT)")
     readers = re.findall(r"sed -n 's/\.\*[A-Z_]+ //p'", build)
     readers += [line.strip() for line in build.split("\n") if r"(\{.*\})" in line]
     faults += [f"build_gce_image.sh: `{r[:80]}` reads a JSON answer off the serial port itself; read it with "

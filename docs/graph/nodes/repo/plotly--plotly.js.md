@@ -8,6 +8,7 @@ JavaScript library drawing interactive figures from data and layout JSON: statis
 - Pinned at: a85f2415d2a41c7f31973a0fca099fe9c346df85
 - Licence: MIT
 - Also called: plotly
+- 'plotly' also names, in rank order: `tool:plotly`
 
 ## Links
 
@@ -16,4 +17,5 @@ JavaScript library drawing interactive figures from data and layout JSON: statis
 
 ## Linked from
 
+- [plotly](../tool/plotly.md) (`tool:plotly`) uses this
 - [Plotly image baseline mock comparison](../verifier/plotly-image-baseline-mock-comparison.md) (`verifier:plotly-image-baseline-mock-comparison`) part of this

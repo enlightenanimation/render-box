@@ -450,15 +450,16 @@ class Engine:
 
     async def world_diff(self, tenant: Tenant, world_id: str, query: Mapping[str, str]) -> dict[str, Any]:
         """Two versions compared from their records (``world.Worlds.diff``): ``?version=`` (a) of this world against
-        ``?to_world=&to_version=`` (b; the same world and its head when absent), ``prefix``, and ``hunks=1`` for
-        line hunks of text files."""
+        ``?to_world=&to_version=`` (b; the same world and its head when absent), ``prefix``, and ``hunks`` (``true``
+        or ``1`` for line hunks of text files, ``false`` or ``0`` without; the verb layer sends a boolean as ``1``)."""
         if not set(query) <= {"scope", "version", "to_world", "to_version", "prefix", "hunks"}:
             raise RenderRefusal("BAD_REQUEST", "compare by ?scope=&version=&to_world=&to_version=&prefix=&hunks=")
-        if query.get("hunks", "0") not in ("0", "1"):
-            raise RenderRefusal("BAD_REQUEST", "hunks is true or false")
+        hunks = {"1": True, "true": True, "0": False, "false": False}.get(query.get("hunks", "0"))
+        if hunks is None:
+            raise RenderRefusal("BAD_REQUEST", "hunks is true or false (or 1 or 0)")
         return await self._world_store().diff(tenant.name, query.get("scope"), world_id, _version_arg(query.get("version")),
                                               query.get("to_world"), _version_arg(query.get("to_version")),
-                                              prefix=query.get("prefix", ""), text=query.get("hunks") == "1")
+                                              prefix=query.get("prefix", ""), text=hunks)
 
     async def world_perf_check(self, tenant: Tenant, world_id: str, query: Mapping[str, str]) -> dict[str, Any]:
         """The cheap checks of one performance timeline (``world.Worlds.perf_check``): ``?timeline=&version=``."""

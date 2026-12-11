@@ -1055,6 +1055,19 @@ def _find_mpfb(cache: Path) -> Found | None:
     return Found(MPFB_VERSION, {"mpfb": folder})
 
 
+#: ``blender.render``'s molecules: Molecular Nodes installed as a Blender extension into its own user resources folder
+#: (``extensions/user_default/molecularnodes`` and the wheels under ``extensions/.local``; the image's
+#: ``/opt/tools/molnodes``, ``molnodes/*`` in the tools cache on a native host, which ``render setup`` does not fetch).
+MOLNODES_VERSION = "520.3.0"
+
+
+def _find_molnodes(cache: Path) -> Found | None:
+    folder = _cached(cache, "molnodes/*")
+    if folder is None or not (Path(folder) / "extensions" / "user_default" / "molecularnodes" / "blender_manifest.toml").is_file():
+        return None
+    return Found(MOLNODES_VERSION, {"molnodes": folder})
+
+
 #: ``video.camera_solve``'s AliceVision: the release's own Linux build (the image's /opt/tools/alicevision, trimmed to
 #: the five programs it runs; ``alicevision/<version>`` in the tools cache on a native host).
 ALICEVISION_VERSION = "3.3.0"
@@ -1231,6 +1244,12 @@ TOOLS: tuple[Tool, ...] = (
     Tool("mpfb", "MPFB2 and the MakeHuman CC0 assets with the faceunits01 targets", MPFB_VERSION,
          "GPL-3.0-or-later (MPFB2) / CC0-1.0 (assets)", ("human.build",), ("mpfb",), _find_mpfb,
          hint={OS: "use the Docker image, which carries MPFB2 and the MakeHuman assets at /opt/tools/mpfb"}),
+    # No ops: blender.render runs without it, and a call that names molecules refuses NOT_IN_IMAGE by name.
+    Tool("molnodes", "Molecular Nodes (blender.render's molecules)", MOLNODES_VERSION, "GPL-3.0-or-later", (),
+         ("molnodes",), _find_molnodes,
+         hint={OS: "install molecularnodes-520.3.0 with blender --command extension install-file -r user_default -e "
+                   "<zip> under BLENDER_USER_RESOURCES=<tools cache>/molnodes/520.3.0, or use the Docker image, which "
+                   "carries it at /opt/tools/molnodes"}),
     # motion.match's library: library.npz and index.json, built from the pinned CC0 and CMU clips by
     # worker/motion_library.py (the image's /opt/tools/motion; motion/* in the tools cache on a native host). A
     # motion.retarget from strips reads it too, and refuses NOT_IN_IMAGE without it; from a source it does not need it.

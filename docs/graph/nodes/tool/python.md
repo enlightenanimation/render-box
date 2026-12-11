@@ -20,5 +20,6 @@ The Python interpreter that runs the engine's scripts and most of its tool libra
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this
 - [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this
 - [render-studio-story-bible](../skill/render-studio-story-bible.md) (`skill:render-studio-story-bible`) uses this

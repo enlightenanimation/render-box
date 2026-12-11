@@ -9,7 +9,7 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 100 operations, and 99 of them run on a proven image. The other 1 wait for an image that carries them: `chem.batch`.
+Render Box lists 109 operations, and 103 of them run on a proven image. The other 6 wait for an image that carries them: `chem.batch`, `measure.xray`, `mesh.collision`, `real2sim.fit_light`, `real2sim.fit_pose`, `real2sim.reconstruct`.
 
 | Family | Operations |
 | --- | --- |
@@ -32,9 +32,10 @@ Render Box lists 100 operations, and 99 of them run on a proven image. The other
 | `manim` | `manim.render` |
 | `material` | `material.synth` |
 | `matte` | `matte.render` |
-| `measure` | `measure.cuts`, `measure.layout`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual` |
+| `measure` | `measure.audio_match`, `measure.cuts`, `measure.layout`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` (waits for an image) |
 | `media` | `media.concat`, `media.evidence`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
 | `mermaid` | `mermaid.render` |
+| `mesh` | `mesh.collision` (waits for an image) |
 | `mix` | `mix.build` |
 | `model` | `model.preview` |
 | `motion` | `motion.match`, `motion.retarget` |
@@ -43,13 +44,15 @@ Render Box lists 100 operations, and 99 of them run on a proven image. The other
 | `physics` | `physics.batch`, `physics.fit`, `physics.measure`, `physics.run` |
 | `previs` | `previs.render` |
 | `puppet` | `puppet.render` |
+| `real2sim` | `real2sim.fit_light` (waits for an image), `real2sim.fit_pose` (waits for an image), `real2sim.reconstruct` (waits for an image) |
 | `sandbox` | `sandbox.run` |
 | `score` | `score.from_cuts` |
 | `sound` | `sound.cues`, `sound.design`, `sound.measure`, `sound.patch`, `sound.resample`, `sound.spatial` |
+| `splat` | `splat.train` |
 | `story` | `story.compile` |
 | `svg` | `svg.render`, `svg.trace` |
 | `typst` | `typst.compile` |
-| `video` | `video.camera_solve`, `video.depth`, `video.face_match`, `video.face_replace`, `video.frames`, `video.grade_match`, `video.interpolate`, `video.lip_sync`, `video.pose_track`, `video.relight`, `video.segment`, `video.upscale` |
+| `video` | `video.camera_solve`, `video.depth`, `video.face_match`, `video.face_replace`, `video.frames`, `video.grade_match`, `video.interpolate`, `video.lip_sync`, `video.mocap`, `video.portrait_animate`, `video.pose_track`, `video.relight`, `video.segment`, `video.upscale` |
 | `web` | `web.capture`, `web.pdf`, `web.snapshot` |
 <!-- /operations -->
 

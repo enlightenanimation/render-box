@@ -897,7 +897,7 @@ def write_notes() -> None:
 
 
 def run_verb(verb: Callable[[], Mapping[str, Any]]) -> int:
-    """Runs one verb of a runner (this file's, ``chem.py``'s or ``particles.py``'s): 0 with its report's engine and
+    """Runs one verb of a runner (this file's, ``chem.py``'s, ``particles.py``'s or ``real2sim.py``'s): 0 with its report's engine and
     hashes in the op's notes, or 1 after ``TOOL_FAILED <reason>`` and, for a refusal by name, its code in the notes."""
     try:
         try:

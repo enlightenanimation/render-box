@@ -9,4 +9,6 @@ Build the story bible of a studio film as typed files (characters with persisten
 ## Links
 
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-story-bible/SKILL.md:47 names sandbox.run
+- uses [jsonschema](../tool/jsonschema.md) (`tool:jsonschema`): skills/render-studio-story-bible/SKILL.md:50 names jsonschema
+- uses [networkx](../tool/networkx.md) (`tool:networkx`): skills/render-studio-story-bible/SKILL.md:50 names networkx
 - uses [python](../tool/python.md) (`tool:python`): skills/render-studio-story-bible/SKILL.md:49 names python3

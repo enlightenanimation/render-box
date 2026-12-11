@@ -21,3 +21,7 @@ Write a colored horizon above its reflection in increasing-y and decreasing-y va
 ## Provenance
 
 [Pinned upstream reference](https://github.com/AcademySoftwareFoundation/OpenEXR/blob/56ad82230525d0e47ba4e89ac1ec9864359c620f/website/TechnicalIntroduction.rst#L387) · [Upstream terms](https://github.com/AcademySoftwareFoundation/OpenEXR/blob/56ad82230525d0e47ba4e89ac1ec9864359c620f/LICENSE.md) (BSD-3-Clause).
+
+## Links
+
+- uses [openexr](../tool/openexr.md) (`tool:openexr`): docs/methods-audio-video.md#compare-exr-sample-order-independently-of-scanline-storage-order names openexr

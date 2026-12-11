@@ -67,6 +67,9 @@ by the work of the last two days.
 
 Admission. ``max_workers`` caps the number of worker units the dispatcher can grant. A call can hold one or
 more units depending on its items and the operation's seats per worker. A session holds a unit for its lifetime.
+With several gateways ``max_workers`` is the fleet they share: each counts, beside its own units, the CPU units the
+other gateways' open work holds as their ledgers last said (``_peer_units``, read every ``PEER_REFRESH_S``), but only
+for work whose lease its gateway still holds, so a stopped gateway's rows free their units once its leases lapse.
 The tier may report fewer units than the configured cap. The GPU tier accounts for its allocated nodes separately.
 The host supplies a priority reserve through ``reserved()``. The dispatcher reads it before each admission and
 preserves unused higher-priority reserves. A tenant's ``max_running`` caps its units, sessions and queued calls.
@@ -1454,6 +1457,9 @@ class Dispatcher:
         self.peers = peers
         self._peer_seen: Any = None
         self._peer_calls: dict[str, _Call] = {}
+        #: The CPU units the other gateways' live open work holds (``_peer_held``), by the holder's name there: a
+        #: top-level call's id, or ``host:<worker>`` for a session host. Admission counts them against ``max_workers``.
+        self._peer_units: dict[str, int] = {}
         self.tenants = {t.name: t for t in tenants.values()}
         self.images, self.clock, self.poll_interval_s = dict(images), clock, poll_interval_s
         self.max_workers = max_workers
@@ -1667,7 +1673,11 @@ class Dispatcher:
     # -- admission ----------------------------------------------------------------------------------------------
 
     def _aca_running(self) -> int:
-        return sum(h[2] for h in self._held.values() if not h[3])
+        """The CPU units in use across the fleet: this engine's, and those another gateway's live open work holds
+        (none it holds itself, such as a call it adopted)."""
+        own = sum(h[2] for h in self._held.values() if not h[3])
+        return own + sum(units for holder, units in self._peer_units.items()
+                         if holder not in self._held and holder not in self._calls)
 
     def _gpu_busy(self) -> int:
         return sum(h[2] for h in self._held.values() if h[3])
@@ -2694,10 +2704,39 @@ class Dispatcher:
             return False
         try:
             seen = await self._off(self.peers.fold)
+            units = await self._off(self._peer_held, seen) if self.leases is not None else {}
         except Exception:  # noqa: BLE001 - the last read stands until the next
             return False
-        self._peer_seen, self._peer_calls = seen, {}
+        freed = sum(units.values()) < sum(self._peer_units.values())
+        self._peer_seen, self._peer_calls, self._peer_units = seen, {}, units
+        if freed:
+            self._room_changed()   # another gateway freed machines: the first in line here may take one
         return True
+
+    def _peer_held(self, seen: Any) -> dict[str, int]:
+        """The CPU units the other gateways' open work holds (blocking: it reads leases), by the name each is held
+        under there: each open top-level call's ``units`` as its last row wrote them, and one unit for each machine
+        their open sessions run on. Only work whose lease its own gateway still holds counts, so the rows a stopped
+        gateway left open stop counting once its leases lapse (and its work is adopted here)."""
+        held: dict[str, int] = {}
+        for cid, (holder, row) in seen.calls.items():
+            units = int(row.get("units") or 0)
+            if (units and row.get("parent") is None and not row.get("gpu")
+                    and (row.get("result") or {}).get("state") not in TERMINAL_STATES
+                    and self._peer_holds(holder, "call", cid)):
+                held[cid] = units
+        for sid, (holder, row) in seen.sessions.items():
+            worker = (row.get("handle") or {}).get("worker")
+            if (worker and not row.get("gpu") and (row.get("record") or {}).get("state") in ("starting", "ready")
+                    and self._peer_holds(holder, "session", sid)):
+                held[f"host:{worker}"] = 1
+        return held
+
+    def _peer_holds(self, holder: str, kind: str, unit: str) -> bool:
+        """Whether gateway ``holder`` still holds the unit's lease (blocking), allowing the clocks' ``SKEW_S``."""
+        current = self.leases.current(kind, unit)
+        return (current is not None and current.holder == holder and not current.released
+                and self.clock() < current.until + SKEW_S)
 
     async def _peer_watch(self) -> None:
         while True:

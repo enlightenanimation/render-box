@@ -1,5 +1,5 @@
 """The ``measure.*`` ops: ``measure.replay``, ``measure.motion``, ``measure.cuts``, ``measure.layout``,
-``measure.visual``, ``measure.text_match`` and ``measure.trace``.
+``measure.visual``, ``measure.text_match``, ``measure.audio_match`` and ``measure.trace``.
 
 Each reads its inputs in the call's scratch folder, writes ``out/metrics.json`` (``render/run_record.py``: a
 ``studio.report.v1`` envelope with ``op`` and a computed ``score`` from 0 to 1) and, when the worker gave it an
@@ -50,6 +50,18 @@ fail). A failed blocker scores 0, and every op has a blocker that a no-op fails,
   near 0. Blockers: frames present, no frame one flat colour, and the typographic probe (``T02_typography``): a frame
   closer to "the prompt's words written as text" than to the prompt itself is the known caption hack of CLIP-class
   models, and fails unless ``allow_text``. A learned similarity is a minor reward term, never the only one.
+- ``measure.audio_match``: how well sounds (``candidate``: one to 32 sound or video files) match a text ``prompt``,
+  sound like a ``reference`` set, or both, by an audio-text embedding model the worker passes in
+  (``tools["audio_encoder"]``: LAION CLAP ``larger_clap_general``, Apache-2.0, stripped to fp16, run by
+  ``tool_run.py`` in the ML interpreter). Each clip is decoded at the model's rate (48 kHz mono), cut into 10 s windows
+  from its start, and its embedding is the normalised mean of its windows'. A prompt is scored as
+  ``measure.text_match``'s is: a softmax at the model's logit scale over the prompt, the caller's ``negatives`` and fixed
+  foils (``AUDIO_MATCH_FOILS``), and the prompt's mean share is ``A02_match``. A reference gives ``A03_similarity``,
+  each clip's cosine to the reference set's normalised mean embedding, averaged, and ``A04_fad``, the Frechet audio
+  distance between the two sides' window embeddings (a reading, comparable only between calls of one model and
+  similar window counts). Blockers: some sound in every input (``A00_audio``) and no silent candidate
+  (``A01_not_silent``, under ``silent_dbfs``, default -60). The score is the mean of the prompt's share and the
+  similarity (below 0 counts 0). A learned similarity is a minor reward term, never the only one.
 
 - ``measure.trace``: a run's object log against the golden program's, both ``render.trace.v1`` (``TRACE_SCHEMA``: what
   ``blender.render`` and ``manim.render`` write with ``trace: true``). Frames pair by time; elements pair greedily by
@@ -87,7 +99,7 @@ except ImportError:   # loaded by path from tool_run.py (``-I``): the package's 
     _spec.loader.exec_module(rr)
 
 OPS = ("measure.replay", "measure.motion", "measure.cuts", "measure.layout", "measure.visual", "measure.text_match",
-       "measure.trace")
+       "measure.audio_match", "measure.trace")
 OUT = Path("out")
 TOOL = "render-box measure v1"
 
@@ -1245,6 +1257,239 @@ def measure_text_match(p: Mapping[str, Any], tools: Mapping[str, Any]) -> tuple[
     return checks, quality, thresholds, {"text_match": extra}, events
 
 
+# -- measure.audio_match -----------------------------------------------------------------------------------------------
+
+AUDIO_MATCH_FOILS = ("silence", "white noise", "a pure sine tone", "an unrelated sound")
+AUDIO_MATCH_MAX_CLIPS = 32
+AUDIO_MATCH_MAX_SIDE_S = 600.0   # seconds of sound a side (candidate or reference), 60 windows of 10 s
+AUDIO_MATCH_SILENT_DBFS = -60.0
+AUDIO_MATCH_MIN_S = 0.1
+
+
+def decode_float(path: str, ffmpeg: str, rate: int) -> bytes:
+    """A sound's first audio stream (or a video's) as mono 32-bit float samples at ``rate``, little-endian (FFmpeg)."""
+    try:
+        done = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-i", path, "-vn", "-ac", "1", "-ar", str(rate),
+                               "-f", "f32le", "-"], capture_output=True, check=True, timeout=600)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise MeasureFailure(f"BAD_INPUT {path} could not be decoded: {str(error)[:200]}") from None
+    data = done.stdout
+    return data[: len(data) - len(data) % 4]
+
+
+def rms_dbfs(samples: bytes) -> float:
+    """The level of mono float samples, dBFS (-inf for none or digital silence)."""
+    from array import array  # noqa: PLC0415
+    values = array("f")
+    values.frombytes(samples)
+    values = values[::4]   # every fourth sample: enough for a level, four times faster in pure Python
+    if not values:
+        return -math.inf
+    power = math.fsum(v * v for v in values) / len(values)
+    return 10 * math.log10(power) if power > 0 else -math.inf
+
+
+def sound_windows(samples: bytes, rate: int, window_s: float) -> list[bytes]:
+    """A clip cut into the model's windows from its start. A clip shorter than one window is one window (the encoder
+    pads it); a longer clip's last window is its last full window, so no window is a short tail padded out."""
+    step = int(rate * window_s) * 4
+    cut = [samples[i:i + step] for i in range(0, len(samples), step)] or [b""]
+    if len(cut) > 1 and len(cut[-1]) < step:   # a short tail: the clip's last full window instead, overlapping
+        cut[-1] = samples[-step:]
+    return cut
+
+
+def _unit(v: Sequence[float]) -> list[float]:
+    n = math.sqrt(sum(x * x for x in v)) or 1.0
+    return [x / n for x in v]
+
+
+def _mean_unit(rows: Sequence[Sequence[float]]) -> list[float]:
+    return _unit([sum(col) / len(rows) for col in zip(*rows)])
+
+
+def _centred(rows: Sequence[Sequence[float]]) -> tuple[list[float], list[list[float]]]:
+    n = len(rows)
+    mean = [sum(col) / n for col in zip(*rows)]
+    return mean, [[x - m for x, m in zip(row, mean)] for row in rows]
+
+
+def _symmetric_eigenvalues(a: list[list[float]]) -> list[float]:
+    """The eigenvalues of a small symmetric matrix by cyclic Jacobi rotations (pure Python; at most 60 x 60 here)."""
+    n = len(a)
+    a = [list(row) for row in a]
+    scale = sum(v * v for row in a for v in row) or 1.0
+    for _ in range(100):
+        off = sum(a[i][j] ** 2 for i in range(n) for j in range(n) if i != j)
+        if off <= 1e-22 * scale:
+            break
+        for p in range(n - 1):
+            for q in range(p + 1, n):
+                if abs(a[p][q]) <= 1e-300:
+                    continue
+                theta = (a[q][q] - a[p][p]) / (2 * a[p][q])
+                t = (1.0 if theta >= 0 else -1.0) / (abs(theta) + math.sqrt(theta * theta + 1))
+                c = 1 / math.sqrt(t * t + 1)
+                sn = t * c
+                for k in range(n):
+                    akp, akq = a[k][p], a[k][q]
+                    a[k][p], a[k][q] = c * akp - sn * akq, sn * akp + c * akq
+                for k in range(n):
+                    apk, aqk = a[p][k], a[q][k]
+                    a[p][k], a[q][k] = c * apk - sn * aqk, sn * apk + c * aqk
+    return [a[i][i] for i in range(n)]
+
+
+def frechet_distance(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> float:
+    """The Frechet distance between Gaussians fitted to two sets of embeddings (FAD over audio embeddings):
+    |mu_a - mu_b|^2 + Tr(S_a) + Tr(S_b) - 2 Tr((S_a S_b)^1/2). With the sets centred (X_a, X_b, rows the samples) and
+    S = X^T X / (n - 1), the last trace is the sum of the singular values of X_a X_b^T / sqrt((n_a - 1)(n_b - 1)): a
+    matrix of the two window counts (at most 60 x 60), never of the 512 dimensions, so it is exact in pure Python."""
+    if len(a) < 2 or len(b) < 2:
+        raise MeasureFailure("BAD_INPUT the Frechet distance needs two or more windows a side")
+    mean_a, xa = _centred(a)
+    mean_b, xb = _centred(b)
+    na, nb = len(xa) - 1, len(xb) - 1
+    trace_a = sum(v * v for row in xa for v in row) / na
+    trace_b = sum(v * v for row in xb for v in row) / nb
+    cross = [[sum(u * v for u, v in zip(ra, rb)) for rb in xb] for ra in xa]   # X_a X_b^T
+    gram = [[sum(u * v for u, v in zip(r1, r2)) / (na * nb) for r2 in cross] for r1 in cross]
+    trace_root = sum(math.sqrt(max(0.0, ev)) for ev in _symmetric_eigenvalues(gram))
+    shift = sum((x - y) ** 2 for x, y in zip(mean_a, mean_b))
+    return max(0.0, shift + trace_a + trace_b - 2 * trace_root)
+
+
+def audio_match_checks(clips: Mapping[str, bytes], refs: Mapping[str, bytes], prompt: str | None,
+                       negatives: Sequence[str], encoder: Any, th: Mapping[str, Any]) -> tuple[list, dict, list, dict]:
+    """The checks of ``measure.audio_match`` over decoded clips (and reference clips): ``(checks, quality, events,
+    extra)``. A clip's embedding is the normalised mean of its 10 s windows'; FAD compares the windows themselves."""
+    tool = f"{TOOL}; {encoder.model}"
+    rate, window_s = int(encoder.rate), float(encoder.window_s)
+    checks: list[dict] = []
+    events: list[dict] = []
+    seconds = {name: len(s) / 4 / rate for name, s in {**clips, **refs}.items()}
+    short = [name for name, s in seconds.items() if s < AUDIO_MATCH_MIN_S]
+    checks.append(rr.check("A00_audio", "blocker", "fail" if short else "pass", len(short), 0, tool=tool,
+                           where=[{"t0": 0, "t1": round(seconds[n], 3), "input": n} for n in short[:20]],
+                           reason=f"an input has under {AUDIO_MATCH_MIN_S} s of sound" if short else None))
+    if short:
+        return checks, {}, events, {}
+    levels = {name: rms_dbfs(s) for name, s in clips.items()}
+    silent = [name for name, db in levels.items() if db < th["silent_dbfs"]]
+    checks.append(rr.check("A01_not_silent", "blocker", "fail" if silent else "pass", len(silent), 0, tool=tool,
+                           where=[{"t0": 0, "t1": round(seconds[n], 3), "input": n} for n in silent[:20]],
+                           reason=f"a candidate is quieter than {th['silent_dbfs']} dBFS" if silent else None))
+    if silent:
+        return checks, {}, events, {}
+    names = list(clips)
+    owner, windows = [], []
+    for k, name in enumerate(names):
+        for w in sound_windows(clips[name], rate, window_s):
+            owner.append(k)
+            windows.append(w)
+    window_vectors = encoder.audio(windows)
+    per_clip = [_mean_unit([v for o, v in zip(owner, window_vectors) if o == k]) for k in range(len(names))]
+    extra: dict[str, Any] = {"model": encoder.model, "window_s": window_s, "rate": rate,
+                             "clips": {n: {"seconds": round(seconds[n], 3), "windows": owner.count(k),
+                                           "rms_dbfs": round(levels[n], 2)} for k, n in enumerate(names)}}
+    parts: list[float] = []
+    if prompt is not None:
+        texts = [prompt, *negatives, *AUDIO_MATCH_FOILS]
+        vectors = encoder.texts(texts)
+        scale = float(encoder.scale)
+        cosine, share, best = [], [], []
+        for clip in per_clip:
+            sims = [sum(a * b for a, b in zip(clip, v)) for v in vectors]
+            probs = _softmax([scale * s for s in sims])
+            cosine.append(round(sims[0], 4))
+            share.append(round(probs[0], 4))
+            best.append(texts[max(range(len(texts)), key=lambda j: probs[j])])
+        match = round(sum(share) / len(share), 4)
+        below = th["min_match"] is not None and match < th["min_match"]
+        checks.append(rr.check("A02_match", "warning", "fail" if below else "pass", match, th["min_match"], tool=tool,
+                               reason=f"the prompt's mean share {match} is under min_match" if below else None))
+        events.append(rr.event(0, "measure.audio_match", "A02_match", {"match": match, "clips": len(names)}))
+        extra["text"] = {"texts": texts, "logit_scale": round(scale, 4), "match": match,
+                         "per_clip": {"cosine": cosine, "share": share, "nearest": best}}
+        parts.append(match)
+    if refs:
+        ref_owner, ref_windows = [], []
+        for k, name in enumerate(refs):
+            for w in sound_windows(refs[name], rate, window_s):
+                ref_owner.append(k)
+                ref_windows.append(w)
+        ref_vectors = encoder.audio(ref_windows)
+        ref_clips = [_mean_unit([v for o, v in zip(ref_owner, ref_vectors) if o == k]) for k in range(len(refs))]
+        centre = _mean_unit(ref_clips)
+        cos = [round(sum(a * b for a, b in zip(clip, centre)), 4) for clip in per_clip]
+        similarity = round(sum(cos) / len(cos), 4)
+        below = th["min_similarity"] is not None and similarity < th["min_similarity"]
+        checks.append(rr.check("A03_similarity", "warning", "fail" if below else "pass", similarity, th["min_similarity"],
+                               tool=tool, reason=f"the mean cosine {similarity} to the reference is under min_similarity"
+                               if below else None))
+        events.append(rr.event(0, "measure.audio_match", "A03_similarity", {"similarity": similarity}))
+        extra["reference"] = {"clips": {n: {"seconds": round(seconds[n], 3), "windows": ref_owner.count(k)}
+                                        for k, n in enumerate(refs)},
+                              "similarity": similarity, "per_clip_cosine": cos,
+                              "pairwise": [[round(sum(a * b for a, b in zip(c, r)), 4) for r in ref_clips] for c in per_clip]}
+        parts.append(max(0.0, similarity))
+        if len(windows) >= 2 and len(ref_windows) >= 2:
+            fad = round(frechet_distance(window_vectors, ref_vectors), 5)
+            over = th["max_fad"] is not None and fad > th["max_fad"]
+            checks.append(rr.check("A04_fad", "warning", "fail" if over else "pass", fad, th["max_fad"], tool=tool,
+                                   reason=f"FAD {fad} is over max_fad" if over else None))
+            extra["fad"] = {"value": fad, "windows": [len(windows), len(ref_windows)], "dimensions": len(window_vectors[0]),
+                            "note": "comparable only between calls with the same model and similar window counts; "
+                                    "under a few hundred windows a side the covariances are rank-deficient"}
+        else:
+            checks.append(rr.check("A04_fad", "warning", "not_applicable", None, th["max_fad"], tool=tool,
+                                   reason="FAD needs two or more 10 s windows on each side"))
+    score = round(sum(parts) / len(parts), 4)
+    extra["match"] = score
+    quality = {c["id"]: score for c in checks}
+    return checks, quality, events, extra
+
+
+def measure_audio_match(p: Mapping[str, Any], tools: Mapping[str, Any]) -> tuple[list, dict, dict, dict, list]:
+    encoder = tools.get("audio_encoder")
+    if encoder is None:
+        raise MeasureFailure("NOT_IN_IMAGE this engine has no audio-text model for measure.audio_match")
+    ffmpeg = tools.get("ffmpeg")
+    if not ffmpeg:
+        raise MeasureFailure("NOT_IN_IMAGE this engine has no ffmpeg")
+    raw = p.get("prompt")
+    prompt = str((raw[0] if len(raw) == 1 else "") if isinstance(raw, list) else raw or "").strip() if raw else None
+    negatives = [str(x).strip() for x in p.get("negatives") or []]
+    candidate, reference = list(p.get("candidate") or []), list(p.get("reference") or [])
+    if prompt is None and not reference:
+        raise MeasureFailure("BAD_INPUT give a prompt, a reference or both")
+    if prompt is not None and (not prompt or len(prompt) > TEXT_MATCH_MAX_CHARS):
+        raise MeasureFailure(f"BAD_INPUT prompt is one text, at most {TEXT_MATCH_MAX_CHARS} characters")
+    if negatives and prompt is None:
+        raise MeasureFailure("BAD_INPUT negatives go with a prompt")
+    if len(negatives) > TEXT_MATCH_MAX_TEXTS or any(not x or len(x) > TEXT_MATCH_MAX_CHARS for x in negatives):
+        raise MeasureFailure(f"BAD_INPUT negatives lists at most {TEXT_MATCH_MAX_TEXTS} texts of at most "
+                             f"{TEXT_MATCH_MAX_CHARS} characters")
+    if not candidate or len(candidate) > AUDIO_MATCH_MAX_CLIPS or len(reference) > AUDIO_MATCH_MAX_CLIPS:
+        raise MeasureFailure(f"BAD_INPUT candidate lists 1 to {AUDIO_MATCH_MAX_CLIPS} sounds, reference at most "
+                             f"{AUDIO_MATCH_MAX_CLIPS}")
+    rate = int(encoder.rate)
+    clips = {name: decode_float(name, ffmpeg, rate) for name in dict.fromkeys(candidate)}
+    refs = {name: decode_float(name, ffmpeg, rate) for name in dict.fromkeys(reference)}
+    for side, got in (("candidate", clips), ("reference", refs)):
+        total = sum(len(s) for s in got.values()) / 4 / rate
+        if total > AUDIO_MATCH_MAX_SIDE_S:
+            raise MeasureFailure(f"BAD_INPUT the {side} holds {total:.0f} s of sound; at most {AUDIO_MATCH_MAX_SIDE_S:.0f} s a side")
+    th = {"model": encoder.model, "window_s": float(encoder.window_s), "rate": rate,
+          "silent_dbfs": float(p["silent_dbfs"]) if p.get("silent_dbfs") is not None else AUDIO_MATCH_SILENT_DBFS,
+          "min_match": None if p.get("min_match") is None else float(p["min_match"]),
+          "min_similarity": None if p.get("min_similarity") is None else float(p["min_similarity"]),
+          "max_fad": None if p.get("max_fad") is None else float(p["max_fad"]),
+          "foils": list(AUDIO_MATCH_FOILS), "prompt": prompt, "negatives": negatives}
+    checks, quality, events, extra = audio_match_checks(clips, refs, prompt, negatives, encoder, th)
+    return checks, quality, th, {"audio_match": extra}, events
+
+
 # -- measure.trace -----------------------------------------------------------------------------------------------------
 
 #: The object log a render writes with ``trace`` on (``blender.render``, ``manim.render``, ``web.capture``) and the
@@ -1525,13 +1770,13 @@ def measure_trace(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list,
 MEASURES: dict[str, Callable[[Mapping[str, Any], Mapping[str, Any]], tuple[list, dict, dict, dict, list]]] = {
     "measure.replay": measure_replay, "measure.motion": measure_motion, "measure.cuts": measure_cuts,
     "measure.layout": measure_layout, "measure.visual": measure_visual, "measure.text_match": measure_text_match,
-    "measure.trace": measure_trace,
+    "measure.audio_match": measure_audio_match, "measure.trace": measure_trace,
 }
 #: Each op's input params, read and hashed into the report's ``inputs``.
 INPUT_PARAMS = {"measure.replay": ("record", "rerun", "first", "second"), "measure.motion": ("motion",),
                 "measure.cuts": ("video",), "measure.layout": ("layout",),
                 "measure.visual": ("candidate", "reference", "noise", "ids"), "measure.text_match": ("candidate",),
-                "measure.trace": ("trace", "reference")}
+                "measure.audio_match": ("candidate", "reference"), "measure.trace": ("trace", "reference")}
 
 
 def run(op: str, spec: Mapping[str, Any], tools: Mapping[str, str], op_folder: str | None = None) -> dict[str, Any]:

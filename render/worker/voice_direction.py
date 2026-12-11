@@ -1052,6 +1052,10 @@ def shape_word(segment: Any, rate: int, length: int, pitch_st: float, gain_db: f
     return np.pad(y, (0, max(0, length - len(y))))[:length]
 
 
+#: The shortest time a letter of a word is given when its start comes from whisper.cpp (seconds).
+MIN_LETTER_S = 0.04
+
+
 def word_bounds(heard: Sequence[Mapping[str, Any]], words: Sequence[str], span: tuple[float, float]) -> tuple[list[float], str]:
     """Each word's start in a generated phrase (seconds): whisper.cpp's timed words aligned to the script where it heard
     the word as itself (inside the speech ``span`` and in order), and the words between two known starts given the
@@ -1061,6 +1065,17 @@ def word_bounds(heard: Sequence[Mapping[str, Any]], words: Sequence[str], span: 
     for i, t in enumerate(heard_onsets(words, heard)):
         if t is not None and span[0] - 0.1 <= t < span[1] and (not known or t > known[-1][1] + 0.02):
             known.append((i, max(t, span[0])))
+    # whisper.cpp times a phrase's last word late, which left "one?" 0.09 s and stretched "last" over most of it on
+    # the cinematic short (heard 9.6 frames from its plan). A start that leaves its words under MIN_LETTER_S a letter
+    # before the next anchor is not trusted; the letters share that time instead.
+    while True:
+        ends = [t for _, t in known[1:]] + [span[1]]
+        nexts = [j for j, _ in known[1:]] + [len(words)]
+        bad = [k for k, ((i, t), j, end) in enumerate(zip(known, nexts, ends))
+               if end - t < MIN_LETTER_S * sum(chars[i:j])]
+        if not bad:
+            break
+        del known[bad[-1]]
     anchors = known if known and known[0][0] == 0 else [(0, span[0]), *known]
     anchors.append((len(words), span[1]))
     out: list[float] = [0.0] * len(words)

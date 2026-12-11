@@ -812,7 +812,8 @@ def render_llms(index: Mapping[str, Any]) -> str:
 NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
                 "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
                 "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven",
-                "twenty-eight", "twenty-nine", "thirty")
+                "twenty-eight", "twenty-nine", "thirty", "thirty-one", "thirty-two", "thirty-three", "thirty-four",
+                "thirty-five")
 #: The table of every operation by area in ``docs/ml-models.md``: the section it sits in, and its width.
 AREA_SECTION, AREA_COLUMNS = "## Operations by area", 4
 

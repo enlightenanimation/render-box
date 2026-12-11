@@ -11,6 +11,12 @@
 // fires what falls due in its 1/fps and then one animation frame; CSS transitions and animations are cut to their end
 // state (as Playwright's animations: "disabled"); only file:, data: and blob: requests load. The state is the
 // document's hash, its scroll and its title.
+// Everything else a page could read off the real clock or the machine is pinned too (two runs of one input give the
+// same frames): new Date() with no arguments, crypto.getRandomValues and randomUUID (seeded apart from Math.random),
+// requestIdleCallback (on the player's clock in the page drive, never in the game drive), element.animate (held and
+// moved only by the player's clock), smooth scrolling (instant), the overlay scrollbar (hidden), image decoding (done
+// before raster and awaited before a screenshot), the compositor (every stage before a frame, no threaded animation or
+// scrolling), font hinting (none) and the colour profile (sRGB). A screenshot is the viewport alone.
 // Both drives read the job's dom selectors at their ticks ({count, text, visible, attrs} of the first match) and take
 // its checkpoints' screenshots, each diffed against its reference PNG in a blank page's canvas; both go in the row and
 // its hash.
@@ -105,7 +111,10 @@ async function diff(diffPage, shot, reference) {
 const rows = [];
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME, headless: true,
-  args: ["--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--mute-audio"],
+  args: ["--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--mute-audio", "--hide-scrollbars",
+    "--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--disable-smooth-scrolling",
+    "--run-all-compositor-stages-before-draw", "--disable-threaded-animation", "--disable-threaded-scrolling",
+    "--disable-checker-imaging", "--disable-image-animation-resync", "--disable-new-content-rendering-timeout"],
 });
 try {
   const page = await browser.newPage();
@@ -120,11 +129,70 @@ try {
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     window.__renderClock = 0;
     const epoch = 1767225600000;
-    Date.now = () => epoch + window.__renderClock;
+    const RealDate = Date;
+    function PlayerDate(...args) {
+      const at = epoch + window.__renderClock;
+      if (!new.target) return new RealDate(at).toString();
+      return args.length ? new RealDate(...args) : new RealDate(at);
+    }
+    PlayerDate.prototype = RealDate.prototype;
+    PlayerDate.parse = RealDate.parse;
+    PlayerDate.UTC = RealDate.UTC;
+    PlayerDate.now = () => epoch + window.__renderClock;
+    window.Date = PlayerDate;
     performance.now = () => window.__renderClock;
+    // crypto's randomness from its own seeded stream, so a page's ids do not move Math.random's sequence
+    let c = ((seed ^ 0x9E3779B9) >>> 0) || 1;
+    const byte = () => { c |= 0; c = (c + 0x6D2B79F5) | 0; let t = Math.imul(c ^ (c >>> 15), 1 | c);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) & 0xff; };
+    if (window.crypto) {
+      crypto.getRandomValues = (array) => {
+        const bytes = new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
+        for (let i = 0; i < bytes.length; i++) bytes[i] = byte();
+        return array;
+      };
+      crypto.randomUUID = () => {
+        const b = crypto.getRandomValues(new Uint8Array(16));
+        b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+        const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+        return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+      };
+    }
+    // element.animate is held and moved only by the player's clock (CSS animations are cut to their end state)
+    const held = new Set();
+    const animate = Element.prototype.animate;
+    if (animate) {
+      Element.prototype.animate = function (...args) {
+        const a = animate.apply(this, args);
+        a.pause();
+        a.currentTime = 0;
+        held.add(a);
+        return a;
+      };
+    }
+    window.__renderAnimations = (ms) => {
+      for (const a of held) {
+        if (a.playState === "finished" || a.playState === "idle") { held.delete(a); continue; }
+        a.currentTime = (Number(a.currentTime) || 0) + ms;
+      }
+    };
+    // scrolling is instant, whatever the page asks
+    const instant = (fn) => function (...args) {
+      if (args.length === 1 && args[0] && typeof args[0] === "object") args = [{ ...args[0], behavior: "instant" }];
+      return fn.apply(this, args);
+    };
+    for (const target of [window, Element.prototype]) {
+      for (const name of ["scroll", "scrollTo", "scrollBy"]) if (target[name]) target[name] = instant(target[name]);
+    }
+    const into = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (arg) {
+      return into.call(this, arg && typeof arg === "object" ? { ...arg, behavior: "instant" } : arg);
+    };
     if (!pageDrive) {
       window.requestAnimationFrame = () => 0;
       window.cancelAnimationFrame = () => {};
+      window.requestIdleCallback = () => 0;
+      window.cancelIdleCallback = () => {};
       return;
     }
     // The page's timers and frames on the player's clock: __renderAdvance(ms) fires every timer due, in time order,
@@ -141,6 +209,8 @@ try {
     window.clearTimeout = window.clearInterval = (id) => { timers.delete(id); };
     window.requestAnimationFrame = (fn) => { const id = next++; frames.set(id, fn); return id; };
     window.cancelAnimationFrame = (id) => { frames.delete(id); };
+    window.requestIdleCallback = (fn) => window.setTimeout(() => fn({ didTimeout: false, timeRemaining: () => 0 }), 0);
+    window.cancelIdleCallback = (id) => window.clearTimeout(id);
     window.__renderAdvance = (ms) => {
       const end = window.__renderClock + ms;
       for (let fired = 0; fired < 100000; fired++) {
@@ -153,6 +223,7 @@ try {
         call(t.fn, t.args);
       }
       window.__renderClock = end;
+      window.__renderAnimations(ms);
       const now = frames; frames = new Map();
       for (const fn of now.values()) call(fn, [end]);
       return window.__renderErrors.splice(0);
@@ -166,7 +237,7 @@ try {
   if (PAGE) {
     await page.addStyleTag({ content: "*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;"
       + "animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;"
-      + "caret-color:transparent!important}" });
+      + "caret-color:transparent!important;scroll-behavior:auto!important}" });
     await page.evaluate(() => (document.fonts ? document.fonts.ready.then(() => true) : true));
   } else {
     await page.waitForFunction("window.__game && typeof window.__game.step === 'function' && typeof window.__game.getState === 'function'",
@@ -214,6 +285,7 @@ try {
         state = await page.evaluate(async (ins, step) => {
           for (const i of ins) await window.__game.sendAction(i.action, i.down);
           window.__renderClock += step * 1000;
+          window.__renderAnimations(step * 1000);
           await window.__game.step(step);
           return window.__game.getState();
         }, inputs, dt);
@@ -226,8 +298,13 @@ try {
         row.dom = Object.fromEntries(asked.map((a, k) => [String(a.index), seen[k]]));
         text += stable(row.dom);
       }
+      if ((shotsAt.get(tick) || []).length) {
+        // every font and image the frame shows, decoded before it is taken
+        await page.evaluate(() => Promise.all([document.fonts ? document.fonts.ready : null,
+          ...[...document.images].map((img) => (img.decode ? img.decode().catch(() => null) : null))]));
+      }
       for (const c of shotsAt.get(tick) || []) {
-        const shot = Buffer.from(await page.screenshot({ path: c.path, type: "png" }));
+        const shot = Buffer.from(await page.screenshot({ path: c.path, type: "png", captureBeyondViewport: false }));
         const entry = { sha256: sha(shot) };
         if (c.reference) entry.diff = await diff(diffPage, shot, readFileSync(c.reference));
         row.shots = { ...(row.shots || {}), [c.name]: entry };

@@ -1,0 +1,4 @@
+{"schema": "render.human_cast.v1", "name": "portraitcheck",
+ "body": {"gender": 0.9, "age": 0.6, "muscle": 0.5, "weight": 0.5, "height": 0.5, "proportions": 0.5,
+          "african": 0.1, "asian": 0.1, "caucasian": 0.8},
+ "skin": "young_caucasian_male.mhmat", "clothes": [], "rig": "game_engine"}

@@ -22,4 +22,5 @@ Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) 
 - [Track mattes from VLM-named objects with SAM3](../method/track-mattes-from-vlm-named-objects-with-sam3.md) (`method:track-mattes-from-vlm-named-objects-with-sam3`) alternative to this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

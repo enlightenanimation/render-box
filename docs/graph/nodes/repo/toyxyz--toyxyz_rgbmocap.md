@@ -7,8 +7,6 @@ Windows tool reconstructing one or several people from video (GVHMR, FlowHMR), f
 - Source: https://github.com/toyxyz/toyxyz_rgbmocap
 - Pinned at: 90f5a4fee34d6a8a6099113f22020f4a92ddeaaf
 - Licence: unknown
-- Also called: video mocap
-- 'video mocap' also names, in rank order: `repo:phongdaot/mocapanything`
 
 ## Links
 

@@ -433,6 +433,7 @@ Permissive licence allowing commercial use with attribution.
 - [PSHuman](../repo/penghtyx--pshuman.md) (`repo:penghtyx/pshuman`) requires this
 - [opengeoworld](../repo/perezjoan--opengeoworld.md) (`repo:perezjoan/opengeoworld`) requires this
 - [BeadRelief](../repo/pgp00--beadrelief.md) (`repo:pgp00/beadrelief`) requires this
+- [MoCapAnything](../repo/phongdaot--mocapanything.md) (`repo:phongdaot/mocapanything`) requires this
 - [PixelArtistry-Pixal3D-Multiview](../repo/pixelartistry--pixelartistry-pixal3d-multiview.md) (`repo:pixelartistry/pixelartistry-pixal3d-multiview`) requires this
 - [three-vrm](../repo/pixiv--three-vrm.md) (`repo:pixiv/three-vrm`) requires this
 - [Cycle3D](../repo/pku-yuangroup--cycle3d.md) (`repo:pku-yuangroup/cycle3d`) requires this
@@ -637,6 +638,8 @@ Permissive licence allowing commercial use with attribution.
 - [birefnet-general-lite](../tool/birefnet-general-lite.md) (`tool:birefnet-general-lite`) requires this
 - [bone-2d](../tool/bone-2d.md) (`tool:bone-2d`) requires this
 - [chirp](../tool/chirp.md) (`tool:chirp`) requires this
+- [coacd](../tool/coacd.md) (`tool:coacd`) requires this
+- [dash](../tool/dash.md) (`tool:dash`) requires this
 - [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`) requires this
 - [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`) requires this
 - [faster-whisper](../tool/faster-whisper.md) (`tool:faster-whisper`) requires this
@@ -645,6 +648,7 @@ Permissive licence allowing commercial use with attribution.
 - [gltfpack](../tool/gltfpack.md) (`tool:gltfpack`) requires this
 - [godot](../tool/godot.md) (`tool:godot`) requires this
 - [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`) requires this
+- [jsonschema](../tool/jsonschema.md) (`tool:jsonschema`) requires this
 - [kaplay](../tool/kaplay.md) (`tool:kaplay`) requires this
 - [kiln](../tool/kiln.md) (`tool:kiln`) requires this
 - [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`) requires this
@@ -660,19 +664,23 @@ Permissive licence allowing commercial use with attribution.
 - [node](../tool/node.md) (`tool:node`) requires this
 - [onnx-asr](../tool/onnx-asr.md) (`tool:onnx-asr`) requires this
 - [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`) requires this
+- [open3d](../tool/open3d.md) (`tool:open3d`) requires this
 - [openvoice-lite](../tool/openvoice-lite.md) (`tool:openvoice-lite`) requires this
 - [openvoice-v2-converter](../tool/openvoice-v2-converter.md) (`tool:openvoice-v2-converter`) requires this
 - [phaser](../tool/phaser.md) (`tool:phaser`) requires this
 - [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`) requires this
 - [playcanvas](../tool/playcanvas.md) (`tool:playcanvas`) requires this
+- [plotly](../tool/plotly.md) (`tool:plotly`) requires this
 - [pretty-midi](../tool/pretty-midi.md) (`tool:pretty-midi`) requires this
 - [pyloudnorm](../tool/pyloudnorm.md) (`tool:pyloudnorm`) requires this
 - [pysubs2](../tool/pysubs2.md) (`tool:pysubs2`) requires this
+- [pyyaml](../tool/pyyaml.md) (`tool:pyyaml`) requires this
 - [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
 - [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`) requires this
 - [rembg](../tool/rembg.md) (`tool:rembg`) requires this
 - [resvg](../tool/resvg.md) (`tool:resvg`) requires this
 - [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`) requires this
+- [rtree](../tool/rtree.md) (`tool:rtree`) requires this
 - [silero-vad](../tool/silero-vad.md) (`tool:silero-vad`) requires this
 - [supervision](../tool/supervision.md) (`tool:supervision`) requires this
 - [svgo](../tool/svgo.md) (`tool:svgo`) requires this
@@ -681,6 +689,7 @@ Permissive licence allowing commercial use with attribution.
 - [three](../tool/three.md) (`tool:three`) requires this
 - [three-0.187.0](../tool/three-0-187-0.md) (`tool:three-0-187-0`) requires this
 - [three-mesh-bvh](../tool/three-mesh-bvh.md) (`tool:three-mesh-bvh`) requires this
+- [tomlkit](../tool/tomlkit.md) (`tool:tomlkit`) requires this
 - [tone](../tool/tone.md) (`tool:tone`) requires this
 - [trimesh](../tool/trimesh.md) (`tool:trimesh`) requires this
 - [uv](../tool/uv.md) (`tool:uv`) requires this

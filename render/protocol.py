@@ -105,6 +105,15 @@ ERROR_CODES = frozenset({
     # A picture ``image.pixel_clean`` was asked to recover whose pixel grid its frames do not agree on (or that has none):
     # a guessed grid would smear every cell, so the call returns nothing and names ``mode: convert``.
     "PIXEL_GRID_UNRELIABLE",
+    # Splats ``splat.train`` trained that do not reproduce the views held out from training (``worker/splat_train.py``):
+    # their PSNR or SSIM is under the call's bar. Its outputs say by how much; none is a scene to render.
+    "SPLAT_TRAIN_UNRELIABLE",
+    # A reference world ``real2sim.reconstruct`` built but cannot stand behind (``worker/real2sim.py``): no picture's
+    # metric depth meets enough of the solve's points to scale it, or the scaled world fails a blocker of its own report
+    # (the pictures disagree on the scale, or the aligned depth misses the solve's points). Its outputs say which.
+    "REAL2SIM_UNRELIABLE",
+    # ``measure.xray`` given renders no reference frame shares a camera and lens with: there is nothing to compare.
+    "XRAY_UNPAIRED",
     # Library refusals when accepting a call or retrying one whose input was removed.
     "LIBRARY_ADDRESS_INVALID", "LIBRARY_QUERY_INVALID", "LIBRARY_QUERY_TOO_DEEP", "LIBRARY_NOT_FOUND",
     "LIBRARY_REF_CHANGED", "LIBRARY_TAKEN_DOWN", "LIBRARY_RATE_LIMITED", "LIBRARY_LOADING",
@@ -309,7 +318,7 @@ IMAGE_TOOLS = {
     "caption-font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "python.vision": "/opt/tools/venv/bin/python", "face-landmarker": "/opt/tools/models/face_landmarker.task",
     "deep-filter": "/opt/tools/bin/deep-filter", "openvoice": "/opt/tools/models/openvoice-v2-converter",
-    "mpfb": "/opt/tools/mpfb",
+    "mpfb": "/opt/tools/mpfb", "molnodes": "/opt/tools/molnodes",
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
@@ -320,14 +329,16 @@ IMAGE_TOOLS = {
 
 
 #: What the ML set adds to ``IMAGE_TOOLS`` (``images/render_ml.sh``: the interpreter of ``worker/ml_media.py``, PyTorch
-#: with CUDA, SeedVR2's code and MoGe-2's), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
+#: with CUDA, SeedVR2's code, MoGe-2's, LivePortrait's human parts and MoCapAnything's), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
 #: MJX, ``images/render_gpu.sh``, through the ``python-gpu`` launcher that puts the venv's own CUDA 13 libraries first
 #: on the library path) that ``physics.batch`` and ``particles.batch`` run in, and ``chem.batch``'s two: OpenMM's
-#: (``python.openmm``) and MACE's (``python.mace``: PyTorch, TorchSim, MACE and cuEquivariance's Apache-2.0 layer). Only the hosted image (a record named ``HOSTED_IMAGE``) carries them.
+#: (``python.openmm``) and MACE's (``python.mace``: PyTorch, TorchSim, MACE and cuEquivariance's Apache-2.0 layer), and
+#: Brush's release binary (``brush``, ``images/render_gpu.sh``) that ``splat.train`` runs on Vulkan. Only the hosted image (a record named ``HOSTED_IMAGE``) carries them.
 HOSTED_IMAGE = "render-cpu-film"
 ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "moge": "/opt/tools/moge",
+            "liveportrait": "/opt/tools/liveportrait", "mocap": "/opt/tools/mocap",
             "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
-            "python.mace": "/opt/tools/mace/bin/python-gpu"}
+            "python.mace": "/opt/tools/mace/bin/python-gpu", "brush": "/opt/tools/brush/brush_app"}
 #: What an engine whose image has no ML set says of its operations.
 ML_SET_ABSENT = ("this engine's image does not carry the ML set, and no image but the hosted Render Box's does yet "
                  "(docs/ml-models.md says what the set is)")

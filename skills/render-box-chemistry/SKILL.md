@@ -107,8 +107,35 @@ stride 20 one frame is 10 fs, so choose the frame rate of the shot from that, no
   frame; light and grade as any prop.
 - A page: 3Dmol.js reads extxyz and SDF; capture it with `web.capture` under `render-box-pages`, frame number as time.
 
+- A protein or nucleic acid from a `.pdb` or mmCIF: `blender.render`'s `molecules` (below).
+
 Run `chem.measure` before a molecule appears in a shot: a clashing or wrongly bonded structure looks wrong to anyone
 who knows chemistry.
+
+### A structure file in a Blender shot: `molecules`
+
+`blender.render` takes `molecules`, up to 16 of the call's `.pdb`, `.cif` or `.mmcif` inputs. Molecular Nodes
+520.3.0 loads each one before your script, as an object named after the file in the spheres style, at 0.1 Blender units
+an Angstrom (a unit is a nanometre). Restyle it from the script:
+
+```python
+import molecularnodes as mn
+# bpy is Blender's module, which your script already uses
+mn.session.get_session().match(bpy.data.objects["4HHB.cif"]).add_style("cartoon")
+```
+
+Styles: `spheres`, `cartoon`, `ribbon`, `surface`, `ball_and_stick`, `sticks`. Before a frame renders, each file is read
+again and checked against the scene. The atoms, elements and positions must match, every covalent bond the file
+declares must be present (an mmCIF's disulfides, which the import misses, are added), the backbone must be unbroken
+and no atom may be over-bonded. A failure stops the call `MOLECULE_MISMATCH`. `out/molecules.json` (one output slot)
+records each file's hash and checks, including `added_bonds`. Only the first model is loaded. To stay small, use a few
+thousand atoms a molecule and cartoon for proteins. 4HHB in cartoon at 1280x720 and 32 samples took 11 s a frame on
+16 vCPU. Avoid a surface style on a large complex.
+
+```json
+{"op": "blender.render", "inputs": ["shot.py", "4HHB.cif"],
+ "params": {"script": "shot.py", "molecules": ["4HHB.cif"], "frame_start": 1, "frame_end": 1, "samples": 32}}
+```
 
 ## Next work
 
@@ -116,4 +143,3 @@ who knows chemistry.
   most 1 GB of weights; until then this stays the GPU's `chem.batch`.
 - RXNMapper (MIT) for reaction atom mapping: it needs PyTorch and transformers, so it waits for a timed GPU or CPU row.
 - Packmol (MIT) to pack solvent boxes before MD.
-- Molecular Nodes (Blender add-on) for styled molecule rendering: Bell's call.

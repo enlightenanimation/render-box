@@ -1,0 +1,20 @@
+# open3d
+
+Tool or engine · `tool:open3d`
+
+3D data library (point-to-plane ICP, voxel grids, outlier removal) that real2sim.reconstruct and real2sim.fit_pose run on CPU in the tool venv.
+
+- Source: pypi:open3d-cpu==0.20.0 (arm64: pypi:open3d==0.20.0)
+- Pinned at: 0.20.0
+- Licence: MIT
+- Status: in the open image
+
+## Links
+
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- uses [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`): tool:open3d summary names real2sim.fit_pose
+- uses [real2sim.reconstruct](../op/real2sim.reconstruct.md) (`op:real2sim.reconstruct`): tool:open3d summary names real2sim.reconstruct
+
+## Linked from
+
+- [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`) uses this
