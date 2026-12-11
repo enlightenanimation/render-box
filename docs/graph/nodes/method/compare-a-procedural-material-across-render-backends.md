@@ -25,3 +25,7 @@ Feed the second renderer a one-stripe offset for the control.
 ## Provenance
 
 [gkjohnson/three-gpu-pathtracer at pinned source](https://github.com/gkjohnson/three-gpu-pathtracer/blob/3af5d79936f6c0edaf86fe36fb9a806362851055/README.md) · [Terms](https://github.com/gkjohnson/three-gpu-pathtracer/blob/3af5d79936f6c0edaf86fe36fb9a806362851055/LICENSE) (MIT).
+
+## Links
+
+- uses [pin](../tool/pin.md) (`tool:pin`): docs/methods-lighting-shading.md#compare-a-procedural-material-across-render-backends names pin

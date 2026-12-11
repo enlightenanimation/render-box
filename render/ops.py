@@ -81,6 +81,9 @@ Public API:
 - ``OpSpec.default_wall_s`` (None keeps the ceiling), ``OpSpec.default_wall(params, items=())`` (the wall of a call
   that names none, ``protocol.default_wall_s``) and ``OpSpec.wall_guidance()``; ``public()``
   lists ``default_wall_s`` (one frame's, for a frame op) and ``join``.
+- ``OpSpec.long_job``: None for every row but a declared long job, which may run past the 30-second rule
+  (``LONG_JOB_RULE_S``) only on a dated ruling (``Bell, <d> <Mon> <yyyy>: <reason>``, ``LONG_JOB_RULING``, checked at
+  load); ``public()`` lists it. Today only ``splat.train`` (Bell, 10 Dec 2026).
 - ``room(seen) -> int``: the ``max_output_files`` of an op whose output count was measured live.
 - What the image carries (the open image flavour, ``protocol.image_carries``): ``image_carries_of(image)`` reads an
   image's MANIFEST.json row (its ``carries``, written by the bake); ``IMAGE_CARRIES`` is ``CPU_IMAGE``'s, which this
@@ -114,6 +117,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
@@ -214,6 +218,10 @@ class MachineType:
 SEAT_CORES, GPU_RESERVE_GIB = 4, 2
 #: Above this an op runs only on a G4 (an L4 has 24 GB); so does an op that misses 30 s on an L4.
 G4_ONLY_VRAM_GIB = 20
+#: The 30 s rule (Bell, 8 Dec 2026): a call takes under this on the GPU; a row past it declares Bell's ruling
+#: (``OpSpec.long_job``), whose form this pattern checks.
+LONG_JOB_RULE_S = 30
+LONG_JOB_RULING = re.compile(r"Bell, [0-9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20[0-9]{2}: .+")
 MACHINE_TYPES: dict[str, MachineType] = {
     "g4": MachineType("g4", "g4-standard-48", 48, 180, "NVIDIA RTX PRO 6000", "sm_120", 96, 8, True,
                       "8 Dec 2026, us-east5: eight packed OpenMM runs gave 3.8x the throughput under MPS"),
@@ -387,7 +395,7 @@ def video_codec(op: str, params: Mapping[str, Any], carries: Mapping[str, Any] |
         from .worker import ops_media  # noqa: PLC0415
         return ops_media.container_default_video(container, carries)
     if op in ("media.concat", "web.capture", "glsl.render", "lottie.render", "manim.render", "video.segment",
-              "video.face_replace", "video.depth", "video.lip_sync", "video.grade_match", "video.relight", "video.interpolate", "video.upscale"):
+              "video.face_replace", "video.depth", "video.lip_sync", "video.portrait_animate", "video.grade_match", "video.relight", "video.interpolate", "video.upscale"):
         return default_video_codec(carries)
     return None
 
@@ -497,6 +505,11 @@ class OpSpec:
     #: runners only some images hold. The gateway lists the op unavailable on an image without it (``gce.ImageGate``);
     #: None for a row every image runs.
     image_label: tuple[str, str] | None = None
+    #: Bell's ruling that lets this row's calls run past the 30 s rule (``LONG_JOB_RULE_S``: a call takes under 30 s on
+    #: the GPU, and exceptions are Bell's), as he gave it, with its date: "Bell, 10 Dec 2026: ...". None for every row
+    #: held to the rule. A long job keeps its wall and its estimate like any row; its guidance says it is long and why,
+    #: and ``public()`` lists the ruling, so a call is planned in minutes, not seconds.
+    long_job: str | None = None
 
     def __post_init__(self) -> None:
         if self.state not in STATES:
@@ -516,6 +529,8 @@ class OpSpec:
             raise ValueError(f"{self.name}: a Batch GPU row has no CPU way")
         if self.default_wall_s is not None and not 120 <= self.default_wall_s <= self.wall_s_max:
             raise ValueError(f"{self.name}: default_wall_s is 120 s to its wall_s_max")
+        if self.long_job is not None and not LONG_JOB_RULING.fullmatch(self.long_job):
+            raise ValueError(f"{self.name}: long_job is Bell's ruling with its date, 'Bell, <d> <Mon> <yyyy>: <what>'")
 
     @property
     def compute(self) -> str:
@@ -626,7 +641,7 @@ class OpSpec:
                 "user_sized": self.user_sized, "cacheable": self.cacheable, "warm": self.warm is not None,
                 "seats": self.seats, "machines": list(self.machines), "vram_gib": self.vram_gib, "params": {k: _param_doc(p) for k, p in self.params.items()}, "members": list(self.members),
                 "default_wall_s": self.default_wall({key: 0 for key in self.frames}), "join": self.join,
-                "estimate": self.estimate.public(), "guidance": self.guidance + self.wall_guidance()}
+                "long_job": self.long_job, "estimate": self.estimate.public(), "guidance": self.guidance + self.wall_guidance()}
 
 
 def machine_routes(table: Mapping[str, Any]) -> dict[str, tuple[str, ...]]:
@@ -715,7 +730,7 @@ def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance
             warm: Callable[[Mapping[str, Any]], dict[str, Any] | None] | None = None, seats: int = 1,
             default_wall: int | None = None, encodes: bool = False, timeline: bool = False,
             encoders: str | None = None, machines: tuple[str, ...] = CPU_ONLY, vram_gib: float = 0.0,
-            image_label: tuple[str, str] | None = None) -> OpSpec:
+            image_label: tuple[str, str] | None = None, long_job: str | None = None) -> OpSpec:
     """A CPU row on ``CLASS`` and ``CPU_IMAGE``, on ACA behind blob egress: the one constructor every pack's CPU rows
     use, which also writes the tail of the guidance (the image note, a warm state, shared seats, the cache, the state
     class). ``state`` is required, one of ``STATES``, except on a ``tree`` row, whose state is always ``world_source``."""
@@ -735,7 +750,7 @@ def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance
                   members=members, installs=installs, frames=frames, user_sized=user_sized, declares=declares,
                   join=join, offered=offered, cacheable=cacheable, warm=warm, seats=seats, default_wall_s=default_wall,
                   encodes=encodes, timeline=timeline, encoders=encoders, machines=machines, vram_gib=vram_gib,
-                  image_label=image_label)
+                  image_label=image_label, long_job=long_job)
 
 
 def _scene_state(params: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -743,8 +758,10 @@ def _scene_state(params: Mapping[str, Any]) -> dict[str, Any] | None:
     which the session's Blender applies to the loaded file and undoes after, and the call's ``script`` when it names
     one: the session's Blender runs it on the loaded scene before the patch, as the one-shot render does, then loads
     the file again (``worker/session_blender.py``, Scripts). None for a call with no ``.blend``, one that asks for
-    its object log (``trace``) or one with splat sets (``splats``), which only the one-shot render writes or imports."""
-    if "blend" not in params or params.get("trace") or params.get("splats"):
+    its object log (``trace``) or its depth and object-id passes (``passes``), one with splat sets (``splats``), one
+    with molecules (``molecules``) or one that bakes its liquid (``liquid``), which only the one-shot render writes,
+    imports or bakes."""
+    if "blend" not in params or any(params.get(key) for key in ("trace", "passes", "splats", "molecules", "liquid")):
         return None
     from .worker import ops_cpu  # noqa: PLC0415 - imported only when such a call is placed
     return {**ops_cpu.render_patch(params), **({"script": params["script"]} if "script" in params else {})}
@@ -773,6 +790,49 @@ GEOMETRY_ESTIMATE = estimate(8.2, "call", "an estimate from live 12-10 on an L4 
 LIFT_ESTIMATE = estimate(11.1, "call", "an estimate from live 12-10 on an L4 (the row's class is unmeasured): 786,432 "
                          "splats (53 MB) from a 1024x768 still in 1.1 s with image.geometry's file, 11.1 s with Depth "
                          "Anything V2 Small")
+#: ``video.portrait_animate`` a second of driving clip, from its L4 bench: the row has not run on its own class yet.
+PORTRAIT_ESTIMATE = estimate(4.6, "input_second", "an estimate from live 12-10 on an L4 (the row's class is unmeasured): a 5 s "
+                             "512x512 driver at 25 fps on a 512x512 still in 22.9 s a call warm (2.5 s loading, 1.8 s "
+                             "following the driver, 12.0 s drawing 125 frames, 4.3 s checking), 35.2 s the first on a machine "
+                             "with nothing cached; 3.6 GiB peak")
+#: ``video.mocap`` a call, from its L4 bench (10 Dec): 5 s of 1080p30.
+MOCAP_ESTIMATE = estimate(25.0, "call", "an estimate from the 12-10 bench on an L4 (g2-standard-16; the row's class "
+                          "is unmeasured): 5 s of 1920x1080 at 30 fps in 25 s a fresh call with the weights in page "
+                          "cache (load 10.5, matte and crop 4.7, check 2.7), 39 s on an empty page cache (load 17), "
+                          "33 s with a figure retargeted; 3.65 GiB of GPU memory at most")
+
+#: splat.train (Brush on an L4): steps (minimum, default, cap). Bench 12-10, 120 pictures of a rendered room at
+#: 960x540 (105 trained, 15 held out), started from 9,995 surface points: 1,000 steps 17.9 dB / SSIM 0.79 in 20 s,
+#: 4,000 24.5 / 0.88 in 47 s, 7,000 28.9 / 0.94 in 77 s, 12,000 33.8 / 0.97 in 133 s, 20,000 37.0 / 0.98 in 228 s,
+#: 30,000 38.4 / 0.99 in 335 s; from a random start, 7,000 steps gave 26.3 / 0.90.
+SPLAT_TRAIN_STEPS = (100, 7_000, 30_000)
+#: The most splats Brush may grow (its default); the bench grew 28,176 by 7,000 steps and 70,656 by 20,000.
+SPLAT_TRAIN_MAX_SPLATS = 3_000_000
+#: Peak 2.2 GiB (20,000 steps) on the bench; a real capture grows far more splats, and each costs about 1 KB with
+#: its gradients and optimiser state.
+SPLAT_TRAIN_VRAM_GIB = 8.0
+#: Wall: the default covers the default steps on 1280-pixel pictures with room; the cap covers 30,000 steps on many.
+SPLAT_TRAIN_DEFAULT_WALL_S, SPLAT_TRAIN_WALL_S = 600, 3600
+SPLAT_TRAIN_RULING = ("Bell, 10 Dec 2026: splat.train may run past the 30 s rule as a declared long job, since "
+                      "training a scene's splats takes minutes (7,000 steps, 77 s on an L4 in the 12-10 bench)")
+SPLAT_TRAIN_ESTIMATE = estimate(77, "call", "an estimate from live 12-10 on an L4 (the row's class is unmeasured): 7,000 steps on 120 pictures at 960x540 in 76.6 s "
+                                "(6 s preparing, about 10 ms a step training; more pictures, pixels and splats cost more)")
+SPLAT_TRAIN_GUIDANCE = (
+    "Trains a scene's Gaussian splats from its pictures and solved cameras with Brush 0.3.0 (Apache-2.0) on the L4, "
+    "a declared long job (Bell, 10 Dec 2026): minutes, not seconds. cameras is out/cameras.json from "
+    "video.camera_solve, and the pictures are the ones it solved: either frames (8 to 600 stills, in its order) or "
+    "video (the same clip). points (optional) is a starting point cloud, a .ply of x, y, z with red, green, blue: "
+    "start from one when you have it (at 7,000 steps it gave 28.9 dB against 26.3 from a random start). Lens distortion (k1) is "
+    "removed before training, and each picture is shrunk to max_side pixels (default 1280). One picture in every "
+    "holdout_every (default 8) is held out, never trained on, and the trained splats are rendered from its camera "
+    "and compared: the call is refused SPLAT_TRAIN_UNRELIABLE when held-out PSNR is below min_psnr (default 22 dB) "
+    "or SSIM below min_ssim (default 0.70), because a splat set that cannot draw a view it was not shown will not "
+    "hold up when the camera moves. steps (default 7,000, at most 30,000): on a rendered room 7,000 gave 28.9 dB "
+    "and SSIM 0.94 in 77 s, 12,000 33.8 dB in 133 s, 30,000 38.4 dB in 335 s; pass a longer wall for more. "
+    "Writes out/splats.ply (the 3D Gaussian splatting layout, in video.camera_solve's world: name it in "
+    "blender.render's splats, where it renders from the same cameras), out/preview.png (held-out pictures above "
+    "their renders) and out/metrics.json. In blender.render, set the view transform to Standard to see the "
+    "splats' own colours.")
 
 
 #: ``sandbox.run`` may name at most this many declared outputs, and write at most this many files.
@@ -834,6 +894,12 @@ def _face_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
     return (*sorted(paths), "out/")
 
 
+#: The physics ops' stability bounds and verification frames (``worker/physics.py``: the stability report, frames).
+_PHYSICS_CHECK = {"explode_above": Param("float", minimum=0.001, maximum=1e9),
+                  "limit_tolerance": Param("float", minimum=0, maximum=100),
+                  "penetration_tolerance": Param("float", minimum=0, maximum=100),
+                  "frames": Param("int", minimum=1, maximum=16), "frame_row": Param("int", minimum=0, maximum=65_535),
+                  "cameras": Param("argv"), "frame_size": Param("numbers", minimum=16, maximum=1280, max_items=2)}
 #: ``physics.batch`` and ``physics.run``'s params (``worker/physics.py``) and the files they write.
 _PHYSICS_RUN = {"model": Param("input", required=True), "rows": Param("input"), "kernel_cache": Param("input"),
                 "steps": Param("int", required=True, minimum=1, maximum=100_000),
@@ -843,8 +909,16 @@ _PHYSICS_RUN = {"model": Param("input", required=True), "rows": Param("input"), 
                 "determinism": Param("enum", choices=("ALL", "NONE")), "buffer_margin": Param("float", minimum=1, maximum=16),
                 "nconmax": Param("int", minimum=1, maximum=100_000), "njmax": Param("int", minimum=1, maximum=1_000_000),
                 "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
-                "export_row": Param("int", minimum=0, maximum=65_535)}
+                "export_row": Param("int", minimum=0, maximum=65_535), **_PHYSICS_CHECK}
 _PHYSICS_OUTPUTS = ("out/rows.npz", "out/measures.json", "out/report.json", "out/")
+#: ``physics.control``'s params (``worker/session_mujoco.py``): one held MuJoCo state, reset, set, driven and observed.
+_PHYSICS_CONTROL = {"model": Param("input", required=True), "reset": Param("bool"),
+                    "keyframe": Param("int", minimum=0, maximum=10_000),
+                    "qpos": Param("numbers", minimum=-1e6, maximum=1e6, max_items=4096),
+                    "qvel": Param("numbers", minimum=-1e6, maximum=1e6, max_items=4096),
+                    "ctrl": Param("numbers", minimum=-1e6, maximum=1e6, max_items=4096),
+                    "steps": Param("int", minimum=0, maximum=100_000), "frames": Param("bool"),
+                    "cameras": Param("argv"), "frame_size": Param("numbers", minimum=16, maximum=1280, max_items=2)}
 _CHEM_BATCH = {"engine": Param("enum", choices=("openmm", "mace")), "system": Param("input"), "state": Param("input"),
                "structure": Param("input"), "kernel_cache": Param("input"),
                "steps": Param("int", required=True, minimum=1, maximum=1_000_000),
@@ -953,13 +1027,14 @@ BROWSER_SHM_MIB = 2048
 GPL_FFMPEG_OPS = {"media.evidence": "blackframe"}
 #: The rows that run in the ML set's interpreter (``protocol.ML_TOOLS``), which an image without the set lists
 #: unavailable (``toolchain.unavailable``) and their builders refuse (``protocol.ML_SET_ABSENT``).
-ML_SET_OPS = ("audio.speak", "audio.direct", "video.lip_sync", "video.grade_match", "video.relight", "video.interpolate", "video.upscale",
-              "face.from_audio", "image.geometry", "image.lift_to_splat")
+ML_SET_OPS = ("audio.speak", "audio.direct", "video.lip_sync", "video.portrait_animate", "video.grade_match", "video.relight", "video.interpolate", "video.upscale",
+              "face.from_audio", "image.geometry", "image.lift_to_splat", "video.mocap")
 
 
 #: Rows that run in one of the GPU image's interpreters, each with the tool key it needs and what an engine whose image
 #: lacks it says (``toolchain.unavailable``): ``python.gpusim`` (Warp, MuJoCo Warp, Newton, MJX) and ``python.openmm``
-#: (OpenMM; ``chem.batch``'s MACE engine needs ``python.mace`` as well, which its builder refuses by name without).
+#: (OpenMM; ``chem.batch``'s MACE engine needs ``python.mace`` as well, which its builder refuses by name without), and
+#: ``brush`` (Brush's binary; ``splat.train`` runs it from the ML interpreter, which its builder also needs).
 GPU_SET_OPS = {
     "physics.batch": ("python.gpusim", "physics.batch runs MuJoCo Warp in the GPU image's simulation interpreter, which "
                                        "this engine's image does not carry; physics.run steps the same rows on CPU"),
@@ -968,7 +1043,9 @@ GPU_SET_OPS = {
     "hair.batch": ("python.gpusim", "hair.batch runs Warp in the GPU image's simulation interpreter, which this "
                                     "engine's image does not carry"),
     "chem.batch": ("python.openmm", "chem.batch runs OpenMM (or MACE) in the GPU image's own interpreters, which this "
-                                    "engine's image does not carry")}
+                                    "engine's image does not carry"),
+    "splat.train": ("brush", "splat.train runs Brush on the GPU image's Vulkan driver, and this engine's image carries "
+                             "no Brush")}
 
 
 def lacks_gpl_ffmpeg(report: Mapping[str, Any]) -> bool:
@@ -992,6 +1069,9 @@ SEATS_HEAVY = 2       # whole-core tools with GiB-sized memory (whisper.cpp, the
 CAD_VIEWS = ("iso", "front", "side", "top")
 MODEL_SUFFIXES = (".step", ".stp", ".iges", ".igs", ".stl", ".obj", ".ply", ".glb", ".gltf", ".3mf", ".fbx", ".dae",
                   ".off", ".vtp")
+#: The meshes ``mesh.collision`` reads (``worker/ops_tools.COLLISION_MESH_SUFFIXES``, repeated; a contract test holds
+#: the two equal): self-contained files only.
+COLLISION_MESH_SUFFIXES = (".obj", ".stl", ".ply", ".glb", ".off")
 
 @dataclass(frozen=True)
 class Pack:
@@ -1193,7 +1273,8 @@ CORE = Pack("core", (
                     "resolution_x": Param("int", minimum=16, maximum=16384),
                     "resolution_y": Param("int", minimum=16, maximum=16384),
                     "resolution_percentage": Param("int", minimum=1, maximum=100), "trace": Param("bool"),
-                    "splats": Param("argv")},
+                    "passes": Param("bool"), "splats": Param("argv"), "molecules": Param("argv"),
+                    "liquid": Param("bool")},
             est=estimate(60, "frame", "live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an "
                          "L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 and a low one on 16 vCPU"),
             guidance=("Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and "
@@ -1215,13 +1296,53 @@ CORE = Pack("core", (
                       "rendering object's on-screen box through the scene camera (culled when behind it or out of "
                       "view), type, base colour, text and world position, and the camera's position; it takes one "
                       "output slot of its own and runs the render one-shot, never on a warm scene. measure.trace scores "
-                      "it against a golden scene's log. splats: a list of up to 16 of the call's inputs, each a "
+                      "it against a golden scene's log. passes: true also writes, beside each frame, "
+                      "out/depth_NNNN.exr (one float32 channel V: Cycles' Z pass, the distance along the camera's view "
+                      "axis in metres, OpenCV's z, not along the ray; 1e10 where nothing is hit, so read any value at or "
+                      "above 1e9 as no depth) and out/object_id_NNNN.png (16-bit grey: the frontmost object's index, 0 "
+                      "for none; the objects that render are numbered 1..N in the order of their names, replacing the "
+                      "file's own pass indices), and once out/passes.json (render.passes.v1): the objects' indices and "
+                      "names and, a frame, its three file names, intrinsics fx, fy, cx, cy in pixels (the top-left "
+                      "pixel's centre is (0, 0)), w2c (OpenCV's 3x4 world-to-camera: x right, y down, z forward, as "
+                      "video.camera_solve writes) and Blender's matrix_world. Neither pass is blended: an edge pixel "
+                      "holds one object's id and that object's depth. The colour frames stay as "
+                      "they were (a scene's own compositor is kept). It needs a perspective camera, takes three output "
+                      "slots a frame and one more, so an item holds at most 15 frames (send items of up to 15), and "
+                      "runs one-shot, never on a warm scene. splats: a list of up to 16 of the call's inputs, each a "
                       "Gaussian splat file (.ply in the 3D Gaussian splatting layout, as image.lift_to_splat writes, or "
                       ".spz): each is imported as one point cloud named by its file name, in a Splats collection, before "
                       "your script runs, so the script can place it beside meshes. Cycles draws splats with their own "
                       "baked colour, so scene lights do not change them; a mesh in front hides them, they hide a mesh "
                       "behind them, and the depth pass carries their depth (live 12-09 on an L4: 786,769 splats at 1080p "
-                      "and 64 samples, 1.0 s a frame). A call with splats renders one-shot, never on a warm scene.")),
+                      "and 64 samples, 1.0 s a frame). A call with splats renders one-shot, never on a warm scene. molecules: a list "
+                      "of up to 16 of the call's inputs, each a protein or nucleic-acid structure (.pdb, .cif or .mmcif, "
+                      "the first model), imported with Molecular Nodes 520.3.0 in its spheres style before your script "
+                      "runs; each object takes the file's name (4HHB.cif) at 0.1 Blender units an Angstrom, and your "
+                      "script restyles it with import molecularnodes as mn; "
+                      "mn.session.get_session().match(bpy.data.objects[\"4HHB.cif\"]).add_style(\"cartoon\") (styles: "
+                      "spheres, cartoon, ribbon, surface, ball_and_stick, sticks). Before any frame renders each file is "
+                      "read on its own and checked against the scene: the same atoms, elements and positions, every "
+                      "covalent bond the file declares (CONECT, an mmCIF's disulfides, which the import misses and the "
+                      "check adds), an unbroken backbone and no over-bonded atom; a failure stops the call "
+                      "(MOLECULE_MISMATCH) and out/molecules.json, one output slot, records each file's hash and checks. "
+                      "Keep it small: a protein of a few thousand atoms loads in about 0.3 s, and 4HHB in cartoon with "
+                      "crambin at 1280x720 and 32 samples took 11 s a frame on 16 vCPU (live 12-10); a surface style "
+                      "on a large complex costs far more. A call with molecules renders one-shot, never on a warm "
+                      "scene. liquid: true bakes every Mantaflow liquid domain your .blend or script sets up (Blender's "
+                      "Fluid modifier: a DOMAIN of type LIQUID, FLOW objects of type LIQUID with behaviour GEOMETRY, "
+                      "obstacles as EFFECTOR) from its cache_frame_start to frame_end before any frame renders, with "
+                      "your resolution and solver, particle radius 0.65 and Blender's default timesteps (CFL 2, 1 to 4 "
+                      "steps a frame): Blender's default radius 1.0 doubles the liquid in 120 frames, 0.65 held it "
+                      "within 1 %, and smaller steps tip it again. Then it checks it: the volume inside the liquid's "
+                      "surface stays within 10 % of the first frame's on every frame, and no particle or surface "
+                      "vertex leaves the domain; a failure stops the call (LIQUID_VOLUME_DRIFT, LIQUID_ESCAPED) and "
+                      "out/liquid.json, one output slot, records each frame's volume and particle hash. An INFLOW or "
+                      "OUTFLOW liquid flow is refused (LIQUID_FLOW_UNCHECKED). The bake runs from the cache's start "
+                      "for every call, so a split frame range bakes again per item (it is deterministic). Budget "
+                      "the bake on top of the render: about 1 s a frame at resolution 64, 2.6 s at 96 and 7 s at 128 "
+                      "on 16 vCPU (live 12-10: a 120-frame dam break at 64 baked in 119 s). Keep the settled liquid "
+                      "several cells deep: a sheet 2 to 4 cells thick gains about 30 % and stops the call. A call "
+                      "with liquid renders one-shot, never on a warm scene.")),
     # Unoffered (the module docstring, One class). 240 frames (10 s at 24 fps) a call: its 240 output slots, the log's
     # and the result's are 242 grants. Cycles renders with OptiX on the node's T4 and refuses to fall back to the CPU
     # (ops_gpu.blender_command). The family's GPU row for a future warm GPU node.
@@ -1722,6 +1843,39 @@ CORE = Pack("core", (
                       "out/preview.json (the view, size and backend). Reads " + ", ".join(MODEL_SUFFIXES) + ". "
                       "Use it to look at a cad.build part from another side, or at any mesh before it goes into a "
                       "scene.")),
+    cpu_row("mesh.collision", image_label=("collision", "v1"), state=DERIVED, cacheable=True, wall=900, default_wall=120,
+            max_files=136, command=_ops_tools("mesh_collision_command"), encodes=False,   # 128 hulls and 4 files
+            declared=("out/repaired.obj", "out/hulls/", "out/collision.xml", "out/facts.json", "out/metrics.json"),
+            params={"mesh": Param("input", required=True),
+                    "scale": Param("float", minimum=1e-6, maximum=1e6),
+                    "threshold": Param("float", minimum=0.01, maximum=1),
+                    "max_hulls": Param("int", minimum=1, maximum=128),
+                    "coverage_tolerance": Param("float", minimum=0, maximum=0.5),
+                    "excess_tolerance": Param("float", minimum=0, maximum=10)},
+            est=estimate(5, "call", "estimate from a GCE bench on 12-10, not the call's machine class: on 8 vCPU (amd64) "
+                         "and 4 vCPU (arm64) a box or overlapping bracket in 3 s, a 2,048-triangle torus into 11 hulls "
+                         "in 7.4 s, each with 1 s of interpreter start"),
+            guidance=("Turns one mesh (" + ", ".join(COLLISION_MESH_SUFFIXES) + "; a Blender or Real2Sim export, a "
+                      "cad.build model.stl) into collision geometry MuJoCo can trust, in the graphics interpreter. One "
+                      "way each step: trimesh (MIT) reads it, applies scale (0.001 turns millimetres into MuJoCo's "
+                      "metres), merges seams, drops degenerate faces and fills simple holes; manifold3d (Apache-2.0) "
+                      "unites its bodies into one closed solid (out/repaired.obj); CoACD (MIT) splits that solid "
+                      "into convex hulls at the concavity threshold (default 0.05; lower is tighter and makes more "
+                      "hulls), at most max_hulls, with a fixed seed (the same mesh and params give the same hulls on "
+                      "one architecture; amd64 and arm64 differ slightly). Writes out/hulls/hull_NNN.obj, "
+                      "out/collision.xml (one free body named part, a mesh geom per hull, meshdir hulls: load it, or "
+                      "copy its asset and geom lines into your MJCF), out/facts.json (render.collision_facts.v1) and "
+                      "out/metrics.json, judged: watertight, convex (every hull convex, closed, positive volume; no "
+                      "more than max_hulls) and coverage (at most coverage_tolerance, default 0.01, of the solid "
+                      "outside every hull, by 20,000 seeded samples using rtree's index) are blockers; contact is a "
+                      "blocker too: MuJoCo 4.1 loads the hulls and drops the part onto a floor for 2 s, which must "
+                      "stay finite, not fall through and sink less than a tenth of its size; excess (hull volume "
+                      "outside the solid above excess_tolerance, default 0.1, of it) and settled (still moving "
+                      "after the drop) are warnings. A mesh that cannot be read fails the call MESH_UNREADABLE, one "
+                      "with no triangles MESH_EMPTY, a non-finite coordinate MESH_NOT_FINITE, more than a million "
+                      "triangles MESH_TOO_LARGE (decimate it), and one whose holes stay open MESH_NOT_WATERTIGHT "
+                      "(close it in Blender or rebuild it with cad.build). Use it before physics.run, and before a "
+                      "robotics task export.")),
     cpu_row("human.build", image_label=("mpfb", "2-0-18"), state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
             command=_ops_tools("human_build_command"), encodes=False,
             params={"cast": Param("input", required=True)},
@@ -1928,6 +2082,135 @@ CORE = Pack("core", (
                       "25 to 43 s by plate; 48 frames about 11 s); a plate smaller than the 960 px working size is "
                       "quicker. To finish under 30 s, solve count 100 or fewer, or step 2 over a longer stretch. An "
                       "image without AliceVision refuses NOT_IN_IMAGE.")),
+    # -- Real2Sim (worker/real2sim.py, the tool interpreter with Open3D, scikit-image and OpenEXR): a filmed room as a
+    # reference world, and the AHa-3D loop (KevinXu02/aha-3d, Apache-2.0) that fits a Blender scene to it.
+    cpu_row("real2sim.reconstruct", image_label=("real2sim", "v1"), state=SOURCE, wall=900, default_wall=180, max_files=336,
+            command=_ops_tools("real2sim_reconstruct_command"),
+            params={"cameras": Param("input", required=True), "points": Param("input", required=True),
+                    "frames": Param("argv", required=True), "geometry": Param("argv", required=True),
+                    "indices": Param("numbers", required=True, minimum=0, maximum=599, max_items=32),
+                    "objects": Param("input"), "min_pairs": Param("int", minimum=3, maximum=100_000),
+                    "max_scale_spread": Param("float", minimum=0.001, maximum=1),
+                    "max_depth_error": Param("float", minimum=0.001, maximum=1),
+                    "voxel_m": Param("float", minimum=0.001, maximum=1),
+                    "tag_size_m": Param("float", minimum=0.005, maximum=10), "tag_id": Param("int", minimum=0, maximum=586)},
+            est=estimate(3.0, "call", "estimate from GCE bench runs, 10 Dec 2026, not yet metered live: three 160x120 frames of the "
+                         "bake's synthetic room in 1.3 s on an n2-standard-8 (1 s of it Open3D's import); three or eight "
+                         "640x480 frames of a TUM office plate in 2.4 to 2.8 s on a g2-standard-8"),
+            guidance=("A filmed room as a metric reference world (World v0), on CPU in a few seconds: it joins what "
+                      "other ops measured. Run video.camera_solve on the plate, image.geometry (MoGe-2, metric depth) on "
+                      "the chosen pictures (2 to 32 solved frames, spread along the plate; give it fov_x_deg from the "
+                      "solve's lens, 2 atan(width / 2 fx)), and image.segment or video.segment for each object's "
+                      "masks, then name them here: cameras and points are camera_solve's out/cameras.json and "
+                      "out/points.ply; frames the pictures, geometry each one's out/geometry.npz and indices each one's "
+                      "frame index in the solve, three lists in the same order; objects (optional) a .json "
+                      "{\"objects\": [{\"name\", \"masks\": {picture: mask.png}}]} (at most 8). The scale: each picture's "
+                      "ratio is the median of MoGe's depth over the solve's at the solve's own points it sees (at least "
+                      "min_pairs, 20), and the world's scale is the ratios' median; every depth is then aligned to it. "
+                      "MoGe's metric scale is a learned guess: on two TUM office plates with motion-capture cameras the "
+                      "world's scale came out 14 and 10 per cent off from three pictures, 11 per cent from eight (10 Dec "
+                      "2026). To fix the metres, put an AprilTag (36h11, printed at a size you measure) in the room and give its "
+                      "side, the black square's outer edge, as tag_size_m (and tag_id when more than one tag shows): its "
+                      "corners, found in every picture and triangulated from the solve's cameras, set the scale (a 0.5 m tag "
+                      "about 25 px wide in three 160x120 pictures: within 0.6 per cent, 10 Dec 2026), and "
+                      "MoGe's own reading stays beside it as depth_scale; fewer than two pictures showing it fails "
+                      "REAL2SIM_UNRELIABLE. Without a tag, check a size you know (a door, a table) before trusting "
+                      "the metres. A solve with a "
+                      "wrong focal shows as disagreeing pictures: 0.27 spread on a TUM plate solved at 47.6 degrees "
+                      "for its true 61.7. "
+                      "Writes out/world/ for world_create: world.json (render.real2sim.world.v1: scale, each frame's "
+                      "picture, aligned depth, masks, lens at its size and OpenCV w2c in metres), cameras.json (the solve "
+                      "made metric), frames/, depth/NNNN.npz (depth, float32 m, 0 where none), masks/<object>/, "
+                      "reference/points.ply (every picture's depth back-projected, a voxel_m grid, 0.01 m, outliers "
+                      "left out) and reference/objects/<object>.ply; out/report.json; out/metrics.json "
+                      "(studio.report.v1). Blockers: scale_spread (the farthest picture's ratio from the scale, over "
+                      "the scale, max_scale_spread 0.15), frames_scaled (at least 2) and depth_error (the aligned depth's "
+                      "median relative error at the solve's points, max_depth_error 0.1); warning: the lens's k1 above "
+                      "0.05 (undistort the plate first). A failed blocker writes everything, then fails "
+                      "REAL2SIM_UNRELIABLE naming it, as does a solve no picture's depth can scale (fewer than min_pairs "
+                      "shared points); a picture that is not a solved frame, or a depth or mask of another size, fails "
+                      "the call with the reason. Next: build the scene in a "
+                      "Blender session, render it with passes: true from these cameras, and measure it with "
+                      "measure.xray.")),
+    cpu_row("measure.xray", image_label=("real2sim", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600,
+            default_wall=120, max_files=40, command=_ops_tools("measure_xray_command"),
+            declared=("out/xray/", "out/queue.json", "out/metrics.json"),
+            params={"world": Param("input", required=True), "passes": Param("input", required=True),
+                    "residual_scale_m": Param("float", minimum=0.001, maximum=10),
+                    "occlusion_m": Param("float", minimum=0.001, maximum=10),
+                    "tolerance_m": Param("float", minimum=0.0001, maximum=10),
+                    "top_k": Param("int", minimum=1, maximum=16), "min_iou": Param("float", minimum=0, maximum=1)},
+            est=estimate(1.0, "call", "estimate from a GCE n2-standard-8 bench, 10 Dec 2026: three 160x120 pairs in 0.7 "
+                         "s; not yet metered live"),
+            guidance=("How far a Blender scene sits from the filmed room, frame by frame and object by object (the "
+                      "AHa-3D X-ray, priority queue and frame proposer, adapted from KevinXu02/aha-3d, Apache-2.0). "
+                      "world is real2sim.reconstruct's out/world/world.json, sent with the world's files under their "
+                      "folder (world/frames, world/depth, world/masks); passes is blender.render's out/passes.json "
+                      "(passes: true) with its depth and object-id files beside it. Each rendered frame pairs with the "
+                      "reference frame taken from the same camera (within 0.5 degree and 2 cm), at most 32, rendered "
+                      "at that frame's size; none paired, or a lens other than the world's, is XRAY_UNPAIRED. The "
+                      "residual is rendered depth minus filmed depth; where the film is nearer "
+                      "than the model by more than occlusion_m (0.05 m) the room hides the object and the pixel is left "
+                      "out. Writes out/xray/NNNN.png (the frame darkened, its Canny edges in white, the residual red "
+                      "where the model is nearer and blue where farther, full at residual_scale_m 0.10 m, each object's "
+                      "rendered outline thick and its filmed mask thin), out/queue.json (render.real2sim.queue.v1: "
+                      "objects worst first by error, the median absolute residual in residual_scale_m plus one minus "
+                      "the silhouette IoU, each with the top_k (3) frames that show it best, unoccluded and off the "
+                      "frame's edge) and out/metrics.json (studio.report.v1): blockers paired and depth_m (the median "
+                      "absolute residual over every object pixel, tolerance_m 0.05 m), a warning per object whose IoU "
+                      "is under min_iou (0.8). Fix the first object in the queue with real2sim.fit_pose or by hand, "
+                      "render again and X-ray again.")),
+    cpu_row("real2sim.fit_pose", image_label=("real2sim", "v1"), state=SOURCE, wall=600, default_wall=120, max_files=8,
+            command=_ops_tools("real2sim_fit_pose_command"),
+            params={"mesh": Param("input", required=True), "reference": Param("input", required=True),
+                    "dof": Param("enum", choices=("rigid", "rigid_scale", "floor")),
+                    "max_shift_m": Param("float", minimum=0, maximum=10),
+                    "max_rotation_deg": Param("float", minimum=0, maximum=180),
+                    "max_scale": Param("float", minimum=1, maximum=10),
+                    "tolerance_m": Param("float", minimum=0.0001, maximum=1),
+                    "min_fitness": Param("float", minimum=0, maximum=1),
+                    "min_points": Param("int", minimum=8, maximum=1_000_000)},
+            est=estimate(3.0, "call", "estimate from a GCE n2-standard-8 bench, 10 Dec 2026: a box mesh onto 4,800 reference "
+                         "points in 1.9 s (rigid) and 3.4 s (floor, four yaw seeds); not yet metered live"),
+            guidance=("Snaps one object's model onto its reference points: the move (and, asked, the scale) that lays "
+                      "it on what was filmed. mesh is the object as it sits in the scene now, in world coordinates "
+                      "(.ply, .obj, .stl, .off, .glb or .gltf; a point cloud works too); reference its "
+                      "reference/objects/<name>.ply from real2sim.reconstruct. dof: rigid (turn and move, the default), "
+                      "rigid_scale (and one scale, within max_scale 1.5) or floor (move along x and y and turn about "
+                      "z: an object resting on the floor). Open3D's point-to-plane ICP with a robust loss from a few "
+                      "seeds (the identity, and quarter turns about z within max_rotation_deg: 180 for floor, else "
+                      "45), then SciPy's bounded soft-L1 least squares over those degrees, max_shift_m (0.5) from where "
+                      "it starts (adapted from AHa-3D's pose solver, Apache-2.0). Writes out/pose.json "
+                      "(render.real2sim.pose.v1: transform, a 4x4 to multiply onto the object's matrix_world, its "
+                      "translation, Blender XYZ Euler angles and scale, before and after), out/report.json and "
+                      "out/metrics.json: blockers points (min_points 200), fitness (the share of reference points "
+                      "within tolerance_m 0.02 m of the model, min_fitness 0.6) and rms_m; warnings improved, "
+                      "ambiguous (another turn at least 30 degrees away fits almost as well: a symmetric object, check "
+                      "its front) and bound (a bound stopped the fit).")),
+    cpu_row("real2sim.fit_light", image_label=("real2sim", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=600,
+            default_wall=120, max_files=8, command=_ops_tools("real2sim_fit_light_command"),
+            params={"reference": Param("input", required=True), "basis": Param("argv", required=True),
+                    "lights": Param("argv", required=True), "ambient": Param("input"), "mask": Param("input"),
+                    "colour": Param("bool"), "tolerance": Param("float", minimum=0.001, maximum=1),
+                    "min_pixels": Param("int", minimum=1, maximum=100_000_000),
+                    "max_gain": Param("float", minimum=0.001, maximum=1_000_000)},
+            est=estimate(1.0, "call", "estimate from a GCE n2-standard-8 bench, 10 Dec 2026: two lights and an ambient on "
+                         "160x120 renders in 0.8 s; not yet metered live"),
+            guidance=("Each light's power, and optionally its colour, that make the scene's render match the filmed "
+                      "frame: light adds, so this is one bounded linear least squares (SciPy's BVLS), not a render "
+                      "loop. Render the scene once per light with that light alone (blender.render, format OPEN_EXR, "
+                      "at the reference frame's camera and size) and name those renders as basis, the lights' names "
+                      "in the same order as lights (1 to 16), the world lit by nothing else as ambient (optional, an "
+                      ".exr) and a .png mask of the pixels to fit (optional: leave out the windows and what the scene "
+                      "does not model). reference is the filmed frame: a linear .exr, or a picture decoded through the "
+                      "sRGB curve; pixels at 0.98 or brighter are clipped and left out. Each gain is between 0 and "
+                      "max_gain (100); colour (false) solves red, green and blue apart and gives each light's tint and "
+                      "its colour temperature. Writes out/lights.json (render.real2sim.lights.v1: multiply each "
+                      "light's energy by its gain, and with colour set its colour; exposure_stops, the one camera "
+                      "exposure that moves them all), out/fit.png (reference, model and their difference), "
+                      "out/report.json and out/metrics.json: blockers pixels (min_pixels 1,000) and rel_rmse (the "
+                      "model's RMS error over the reference's RMS, tolerance 0.1); warnings conditioned (two lights "
+                      "this view cannot tell apart) and bound (a gain at 0 or max_gain).")),
     cpu_row("puppet.render", image_label=("puppet", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=96,
             command=_ops_tools("puppet_command"), encodes=True,
             params={"rig": Param("input", required=True), "curves": Param("input"), "motion": Param("input"),
@@ -2207,6 +2490,52 @@ CORE = Pack("core", (
                       "x right, y forward, z up, in metres. projection: perspective (the default) only: an equirectangular "
                       "panorama is refused EQUIRECT_DEPTH_UNAVAILABLE, since no depth model here reads one. Splats carry "
                       "the picture's lighting and nothing it hides: move the camera far and holes show.")),
+    # video.mocap: a filmed body read into a skeleton's motion (MoCapAnything V2), checked, and put on a figure.
+    cpu_row("video.mocap", image_label=("mocap", "v2"), state=DERIVED, machines=GPU_MACHINES, vram_gib=6.0, cacheable=True,
+            seats=SEATS_HEAVY, wall=600, default_wall=180, max_files=3, command=_ops_tools("mocap_command"), encodes=False,
+            params={"video": Param("input", required=True), "figure": Param("input"), "options": Param("input"),
+                    "name": Param("id"), "max_seconds": Param("float", minimum=0.3, maximum=10),
+                    "hfov_deg": Param("float", minimum=10, maximum=150),
+                    "travel": Param("enum", choices=("image", "in_place"))},
+            est=MOCAP_ESTIMATE,
+            guidance=("Reads one person's body motion from footage (video: one person, whole body in frame, a still "
+                      "camera) with MoCapAnything V2 (MIT), on a GPU machine: the subject is matted (BiRefNet lite, MIT), "
+                      "cropped and read by DINOv2-L (Apache-2.0), and the model gives each joint of a 53-joint human "
+                      "skeleton (human.build's game_engine names: pelvis, spine_01..03, thigh_l, calf_l, foot_l, ball_l, "
+                      "upperarm_l, hand_l, fingers) its rotation every frame at 30 fps, at most max_seconds (default and "
+                      "most 10 s). Writes out/<name>.bvh (name defaults to mocap; Y up, metres), out/motion.json "
+                      "(render.motion.v1 for measure.motion) and out/report.json. Before they are written, motion.retarget's "
+                      "clean-up runs on the read motion (a 3 Hz low-pass, the feet put on the ground, each plant held "
+                      "by leg IK). The root travels as the subject's box "
+                      "moves in a still camera of hfov_deg (default 60): across from the box's middle, depth from its "
+                      "height; travel in_place keeps the root still. Then the motion is checked, and refused by name when "
+                      "it fails: MOCAP_REPROJECTION_HIGH (the skeleton, seen by the best weak-perspective camera each "
+                      "frame, misses MediaPipe's body landmarks by more than 12 per cent of the body's height, median), "
+                      "MOCAP_FOOT_SLIDE_HIGH (a planted foot, within 5 cm of the ground and steady in height, slides "
+                      "more than 20 cm a second on average, measure.motion's skate), "
+                      "MOCAP_JOINT_LIMITS (over 2 per cent of joint-frames past a human range), MOCAP_NO_SUBJECT, "
+                      "MOCAP_NO_PERSON, MOCAP_CLIP_TOO_SHORT (under 8 frames). The report carries every number. figure: a "
+                      ".blend with one armature (human.build's): the BVH is put on it by motion.retarget's own Blender "
+                      "step, with options as that op's options file, and out/retarget/ holds its .blend, .glb, "
+                      ".curves.jsonl and report. A moving camera moves the figure, and a crouch reads as a step away. Time "
+                      "on an L4: 5 s of 1080p takes about 25 s a call warm (33 s with a figure); the first call on a fresh "
+                      "machine takes about 39 s, while the weights load from disk.")),
+    # splat.train: a scene's Gaussian splats trained from its pictures and solved cameras with Brush (Apache-2.0) on
+    # Vulkan, the one long job (Bell, 10 Dec 2026). Its runner is worker/splat_train.py in the ML interpreter.
+    cpu_row("splat.train", image_label=("brush", "0-3-0"), state=DERIVED, machines=("l4",), vram_gib=SPLAT_TRAIN_VRAM_GIB,
+            wall=SPLAT_TRAIN_WALL_S, default_wall=SPLAT_TRAIN_DEFAULT_WALL_S, max_files=3,
+            declared=("out/splats.ply", "out/preview.png", "out/metrics.json"),
+            command=_ops_tools("splat_train_command"), encodes=False, long_job=SPLAT_TRAIN_RULING,
+            params={"frames": Param("argv"), "video": Param("input"), "cameras": Param("input", required=True),
+                    "points": Param("input"),
+                    "steps": Param("int", minimum=SPLAT_TRAIN_STEPS[0], maximum=SPLAT_TRAIN_STEPS[2]),
+                    "max_side": Param("int", minimum=128, maximum=1920),
+                    "holdout_every": Param("int", minimum=2, maximum=64),
+                    "sh_degree": Param("int", minimum=0, maximum=3),
+                    "max_splats": Param("int", minimum=10_000, maximum=SPLAT_TRAIN_MAX_SPLATS),
+                    "seed": Param("int", minimum=0, maximum=2**31 - 1),
+                    "min_psnr": Param("float", minimum=0, maximum=60), "min_ssim": Param("float", minimum=0, maximum=1)},
+            est=SPLAT_TRAIN_ESTIMATE, guidance=SPLAT_TRAIN_GUIDANCE),
     # One seat each: the speech models take 5 to 9 GiB, MuseTalk and SeedVR2 most of an L4's 24 GB.
     cpu_row("audio.speak", state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=1800, default_wall=600, max_files=64,
             command=_ops_tools("speak_command"), encodes=False,
@@ -2273,6 +2602,37 @@ CORE = Pack("core", (
                       "spoken one gave 0.62 on a lit face (-0.03 before) and 0.73 on a dark one, whose own mouth scored 0.79 three "
                       "frames early, so there only the timing improved; a whispered one 0.26 and 0.32, where the "
                       "lag means little, so watch such a take with its sound. At most max_frames frames (default 600).")),
+    cpu_row("video.portrait_animate", image_label=("liveportrait", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=4,
+            cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=4,
+            command=_ops_tools("portrait_animate_command"), encodes=True,
+            params={"source": Param("input", required=True), "driving": Param("input", required=True),
+                    "max_frames": Param("int", minimum=1, maximum=1800),
+                    "motion": Param("enum", choices=("all", "expression", "pose", "lips", "eyes")),
+                    "strength": Param("float", minimum=0, maximum=1.5)},
+            est=PORTRAIT_ESTIMATE,
+            guidance=("Makes one still face perform a filmed performance, with LivePortrait (MIT, its human weights only, "
+                      "0.64 GB) on a GPU machine: the performer's expression, blinks, mouth and head turns are carried to "
+                      "the still's face, frame by frame, relative to the driving clip's first frame, and the face is pasted "
+                      "back into the still. Use it only with the documented consent of the person shown and of the "
+                      "performer; read the render-box-identity skill first. Faces are found with YuNet (MIT), never "
+                      "InsightFace. source is the still (one face seen from the front, its eyes open and its mouth closed "
+                      "work best; at most 1280 pixels on its long side, larger is shrunk), driving the performance clip "
+                      "(cut it to start on the performer's face at rest: every move is measured from that first frame; its "
+                      "sound, if any, is kept). motion: all (the default), expression (the face moves, the head stays), pose "
+                      "(the head moves, the face stays), lips or eyes. strength 0 to 1.5 (default 1) scales every move. "
+                      "Writes out/animated.mp4 (the still's size, the driver's frame rate and length), out/face.mp4 (the "
+                      "512 square face crop the model drew), out/report.json and out/metrics.json, whose checks are measured "
+                      "on the frames written: identity_cosine (SFace, the median over every fifth frame against the "
+                      "still; blocker under 0.6), expression_error (each move of mouth, eyes, brows, smile, turn and nod "
+                      "read back with MediaPipe against the driver's, as a share of the move's range; blocker over 0.35) "
+                      "with expression_correlation (a warning under 0.6), flicker_levels (the face's brightness jumping "
+                      "between frames beyond the driver's own; blocker over 2 levels) and outside_face_unchanged (every "
+                      "pixel outside the pasted face is the still's own). On the 10 Dec bench (synthetic faces) they read "
+                      "0.91, 0.17, 0.72, 0.96 and 0. Limits: the model draws the face at 512 pixels, so a face filling a "
+                      "large frame looks soft; the still shows one side of the head, so a turn far past it is invented and "
+                      "identity_cosine drops; the body, hair outside the face crop and background never move. At most max_frames frames (default 750, 30 s at 25 fps). Time on an L4: a 5 s "
+                      "driver at 512 pixels takes about 23 s a call warm; the first call on a fresh machine takes about 35 s, "
+                      "while the weights load from disk.")),
     cpu_row("video.grade_match", state=SOURCE, machines=GPU_MACHINES, vram_gib=4, cacheable=True, seats=SEATS_LIGHT, wall=1200, default_wall=300, max_files=3,
             command=_ops_tools("grade_match_command"), encodes=True,
             params={"video": Param("input", required=True), "reference": Param("input", required=True),
@@ -2499,8 +2859,47 @@ CORE = Pack("core", (
                       "(default none) makes a low share a failed warning. Writes out/metrics.json with each frame's "
                       "cosine, share, typographic share and nearest text. A learned similarity is a weak judge: use it "
                       "as a minor reward term beside measured checks, never alone.")),
+    cpu_row("measure.audio_match", image_label=("clap", "general-fp16"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
+            machines=GPU_MACHINES, vram_gib=1.0,
+            command=_ops_tools("measure_command"), declared=("out/metrics.json",),
+            params={"candidate": Param("argv", required=True), "prompt": Param("argv"), "reference": Param("argv"),
+                    "negatives": Param("argv"), "min_match": Param("float", minimum=0, maximum=1),
+                    "min_similarity": Param("float", minimum=-1, maximum=1), "max_fad": Param("float", minimum=0),
+                    "silent_dbfs": Param("float", minimum=-120, maximum=0)},
+            est=estimate(10, "call", "estimate from an L4 measurement, 10 Dec 2026: a cold call 7.4 to 16.8 s (Python, imports and CLAP's "
+                         "load 6 to 11 s of it), warm 0.12 s for one 10 s clip and five texts, 0.17 s for two clips, "
+                         "2.1 s for FAD over 20 against 20 clips; 0.4 to 0.7 GiB of GPU memory"),
+            guidance=("Scores sounds with LAION CLAP larger_clap_general (Apache-2.0, its weights in fp16, 0.39 GB), an "
+                      "audio-text embedding model, on a GPU machine: against a text prompt (one text, as a one-item list), "
+                      "against a reference set, or both. candidate lists 1 to 32 sound or video files (the first audio "
+                      "stream; at most 600 s a side). Each clip is cut into 10 s windows from its start (a longer clip's "
+                      "last window is its last 10 s) and its embedding is their normalised mean. With a prompt, each clip "
+                      "is compared with the prompt, your negatives (at most 16 texts it must not be) and fixed foils "
+                      "(silence, white noise, a pure sine tone, an unrelated sound); A02_match is the prompt's mean share "
+                      "of that softmax, 0 to 1. With reference (1 to 32 files: the sound you want, or the stems a mix "
+                      "should keep), A03_similarity is each clip's cosine to the reference set's mean embedding, averaged "
+                      "(same instrument about 0.97, another about 0.40 on the bench), and A04_fad the Frechet audio "
+                      "distance between the two sides' 10 s windows (lower is closer; 0.08 for two sets of one "
+                      "distribution, 1.4 against noise and tones on the bench); FAD is a reading for comparing calls of "
+                      "similar size, since under a few hundred windows a side it rests on few samples. The score is the "
+                      "mean of the share and the similarity. Blockers: every input holds sound, and no candidate is "
+                      "silent (under silent_dbfs, default -60). min_match, min_similarity and max_fad (default none) make "
+                      "a low or high reading a failed warning. A text prompt is the weak side. On 12 single instruments, "
+                      "noise and a tone it named 9 of 14 clips: close percussion was confused (bass drum and snare read as "
+                      "tom, marimba as kalimba), and short decaying notes (a 25 s piano clip scored 0.15 against "
+                      "\"piano\"; piano and xylophone read as glockenspiel) lose most of their "
+                      "share to the sine-tone foil, probably because a struck note fading to a pure tone sounds like one to the "
+                      "model. A reference clip is the strong side: the same bench paired every instrument with its own "
+                      "recording (cosine 0.97 against 0.40 for the next). So for percussion, plucked or struck notes, "
+                      "sparse or quiet sounds, or any call that must tell near neighbours apart, give reference (one to "
+                      "32 clips of the wanted sound) rather than a prompt, or both and gate on min_similarity; keep "
+                      "prompts for broad classes (rain, speech, a crowd), add negatives for the near misses you care "
+                      "about, and read A02_match as relative between your candidates, never as a probability. "
+                      "Writes out/metrics.json with each clip's cosine, share, nearest text, reference cosines and "
+                      "FAD, and the model named. A learned similarity is a weak judge: use it as a minor reward term "
+                      "beside measured checks (sound.measure), never alone.")),
     # -- physics: rows of start states stepped through one MJCF model, sampled, measured (worker/physics.py) ------
-    cpu_row("physics.batch", image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1),
+    cpu_row("physics.batch", image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(4),
             machines=GPU_MACHINES, vram_gib=6.0,
             command=_ops_tools("physics_batch_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
             est=estimate(3.4, "call", "estimate from a G4 measurement of the same steps, 8 Dec 2026: MuJoCo Warp 4.1 in "
@@ -2522,7 +2921,19 @@ CORE = Pack("core", (
                       "bodies, force, impulse; at the stride's resolution), of the body named by body (default the "
                       "first free-jointed one); fallen is a final height under fallen_below metres, or half the start; "
                       "strain, for a model with flex (cloth, rope: MJCF flexcomp), each edge's length over its rest "
-                      "length (strain_max, strain_final_p95). export_row (a row index) writes that row as caches previs "
+                      "length (strain_max, strain_final_p95); limits, every limited hinge or slide joint's overshoot "
+                      "past its range (the largest, its joint and time, each joint past limit_tolerance, default 0.01 "
+                      "rad or m); speed, the largest |qvel| and exploded (not finite, or past explode_above, default "
+                      "100). report.json's stability judges every row: unstable when it diverged, exploded, went past "
+                      "a joint limit, or sank a contact past penetration_tolerance (default 0.02 m), with the stable "
+                      "count and each unstable row's reasons; a robotics scene check asks for penetration, energy, "
+                      "limits and speed. frames (1 to 16) renders that many samples, evenly spaced, of row frame_row "
+                      "(default 0) from cameras (the model's cameras by name, default all, at most 4; the free camera "
+                      "for a model with none) at frame_size [width, height] (default 320x240, at most 1280x1024) "
+                      "with MuJoCo's own renderer, offscreen through EGL: out/frames/<camera>.png (the frames side by "
+                      "side, four to a row), out/frames/frames.npz (each camera's rgb and depth in metres) and "
+                      "out/frames/frames.json (each camera's field of view, focal length in pixels and pose at every "
+                      "frame). export_row (a row index) writes that row as caches previs "
                       "and matte load: out/cache/<flex>.obj and <flex>.pc2 (Blender's Mesh Cache PC2, every sample) for "
                       "each flex, and out/cache/tracks.json (render.tracks.v1) of the free bodies. "
                       "Writes out/rows.npz (row_id, t, qpos and qvel as [row, sample, coordinate], final_qpos, "
@@ -2532,7 +2943,7 @@ CORE = Pack("core", (
                       "time (report.json's cache.key says what it is for: the model's structure, the GPU, the versions "
                       "and the determinism mode; a mass or size change keeps it, an added body does not), and the call "
                       "starts in under a second. physics.run steps the same rows on CPU.")),
-    cpu_row("physics.run", state=DERIVED, wall=1800, default_wall=300, max_files=room(1), user_sized=True,
+    cpu_row("physics.run", state=DERIVED, wall=1800, default_wall=300, max_files=room(4), user_sized=True,
             command=_ops_tools("physics_run_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
             est=estimate(10.0, "call", "design estimate: MuJoCo C steps a humanoid at tens of thousands of steps a "
                          "second a core, one row a thread on 16 vCPU"),
@@ -2542,11 +2953,30 @@ CORE = Pack("core", (
                       "no determinism switch (each row steps alone, so the same call gives the same bits). A row whose "
                       "contacts or constraints fill MuJoCo's arena fails the call PHYSICS_OVERFLOW. Use it to try a "
                       "model before a sweep, and physics.batch for many rows.")),
-    cpu_row("physics.measure", state=READS, wall=900, default_wall=120, max_files=2,
-            command=_ops_tools("physics_measure_command"), declared=("out/measures.json", "out/report.json"),
+    cpu_row("physics.control", image_label=("robotics", "v1"), state=READS, seats=SEATS_LIGHT, wall=900, default_wall=120,
+            max_files=room(4), command=_ops_tools("physics_control_command"), declared=("out/obs.json", "out/"),
+            params=_PHYSICS_CONTROL,
+            est=estimate(1.0, "call", "design estimate: MuJoCo C steps a 2-link arm and a box thousands of steps a "
+                         "second, and one EGL frame of 320 x 240 takes about 0.13 s on a render-cpu-film machine"),
+            guidance=("Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by step with MuJoCo C "
+                      "(Apache-2.0), for a controller, a policy or an agent that acts on what it sees. A call may reset "
+                      "(reset true, or keyframe), set qpos and qvel, holds ctrl (one number an actuator) for steps steps "
+                      "(default 1, 0 only observes), and writes out/obs.json: time, qpos, qvel, act, ctrl, sensordata by "
+                      "sensor name, contacts (geoms, distance, normal force), the largest velocity over the steps, "
+                      "MuJoCo's warnings and diverged (an unstable or non-finite state, after which the next call starts "
+                      "from the model's initial state); frames true renders the state after the steps from cameras "
+                      "(the model's own, by name, or free; at most 4) at frame_size into out/frames/ (RGB and depth, as "
+                      "physics.run's verification frames). For many calls, open a session of this op (op_family "
+                      "physics.control): it keeps the model compiled and its state between calls, so each call continues "
+                      "where the last one ended while it names the same model files, and starts again when they change "
+                      "or reset is true. Every answer carries the whole state and names it (from_state, state), so any "
+                      "call can be repeated from it; close the session when done, since it holds a machine. A session "
+                      "that declares limits.memory_gib 4 shares its host.")),
+    cpu_row("physics.measure", state=READS, wall=900, default_wall=120, max_files=room(4),
+            command=_ops_tools("physics_measure_command"), declared=("out/measures.json", "out/report.json", "out/"),
             params={"model": Param("input", required=True), "trace": Param("input", required=True),
                     "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
-                    "export_row": Param("int", minimum=0, maximum=65_535)},
+                    "export_row": Param("int", minimum=0, maximum=65_535), **_PHYSICS_CHECK},
             est=estimate(5.0, "call", "design estimate: MuJoCo C's kinematics, or its forward pass for energy, "
                          "penetration and contacts, at each sampled state"),
             guidance=("Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same "
@@ -2557,8 +2987,10 @@ CORE = Pack("core", (
                       "contact and its time), contacts (one event a contact pair begins: time, the two bodies and "
                       "geoms, normal force, impulse over one step, point; at most 64 a row; for sound, sample with "
                       "stride 1), strain (a flex model's cloth or rope: each edge's length over its rest length, "
-                      "largest and 95th percentile). export_row writes that row's caches, as physics.run does. Writes "
-                      "out/measures.json and out/report.json.")),
+                      "largest and 95th percentile), limits and speed (physics.run's). report.json's stability judges "
+                      "every row against the measures asked, and frames, frame_row, cameras and frame_size render "
+                      "verification frames into out/frames/, all as physics.run does, as does export_row with its "
+                      "caches. Writes out/measures.json and out/report.json.")),
     # -- cloth, hair and crowds as caches previs and matte load; fitting a model to a motion (worker/hair.py,
     # worker/crowd.py, worker/physics_fit.py; the caches' forms are worker/sim_cache.py's) ---------------------------
     cpu_row("hair.batch", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=2.0,

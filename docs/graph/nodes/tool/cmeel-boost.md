@@ -1,0 +1,14 @@
+# cmeel-boost
+
+Tool or engine · `tool:cmeel-boost`
+
+Boost's C++ libraries packaged as a wheel, which Pinocchio's wheels load.
+
+- Source: pypi:cmeel-boost==1.90.0
+- Pinned at: 1.90.0
+- Licence: BSL-1.0
+- Status: in the open image
+
+## Links
+
+- requires [BSL-1.0](../licence/bsl-1.0.md) (`licence:bsl-1.0`): licence field: BSL-1.0

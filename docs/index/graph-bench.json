@@ -1,13 +1,13 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "e7dd5b85bbf60589",
+ "graph_version": "bb0d5b1550f47d50",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "a68f4272903e6c376216d0d02709ad288e3ce4b43181f5c5891017103cd50b89",
  "systems": {
   "agent": {
    "all": {
-    "mrr@10": 0.8241,
+    "mrr@10": 0.8226,
     "n": 149,
     "recall@1": 0.7852,
     "recall@5": 0.8591
@@ -20,7 +20,7 @@
      "recall@5": 1.0
     },
     "legacy": {
-     "mrr@10": 0.6814,
+     "mrr@10": 0.6803,
      "n": 21,
      "recall@1": 0.619,
      "recall@5": 0.7143
@@ -86,7 +86,7 @@
      "recall@5": 0.75
     },
     "skill": {
-     "mrr@10": 0.8286,
+     "mrr@10": 0.8238,
      "n": 40,
      "recall@1": 0.775,
      "recall@5": 0.875
@@ -126,10 +126,10 @@
   },
   "bm25": {
    "all": {
-    "mrr@10": 0.5935,
+    "mrr@10": 0.5947,
     "n": 149,
     "recall@1": 0.5302,
-    "recall@5": 0.6779
+    "recall@5": 0.6711
    },
    "by_stratum": {
     "format": {
@@ -205,10 +205,10 @@
      "recall@5": 0.75
     },
     "skill": {
-     "mrr@10": 0.6711,
+     "mrr@10": 0.6757,
      "n": 40,
      "recall@1": 0.55,
-     "recall@5": 0.85
+     "recall@5": 0.825
     },
     "tool": {
      "mrr@10": 0.3333,

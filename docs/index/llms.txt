@@ -140,7 +140,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-glsl/SKILL.md`: Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, fire, haze, light and procedural surface layers), with seekable time, exact loops and checks for NaNs, determinism... Tools: blender, glslang, lottie-web.
 - `skills/render-box-identity/SKILL.md`: Replace a face in a shot (video.face_replace), convert a performance to another voice (audio.voice_convert) or clean a dialogue take (audio.clean) on Render Box, with consent and with every part... Tools: deep-filter, tone.
 - `skills/render-box-image-convert-vector/SKILL.md`: Convert, resize and blur images with image.convert (libvips), lay many pictures on one labelled sheet with image.sheet (Pillow), rasterise or convert SVG with svg.render (resvg, librsvg), and... Tools: ffmpeg, librsvg, libvips, numpy, pillow, resvg, vtracer.
-- `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: mediainfo, whisper.cpp.
+- `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: dash, mediainfo, whisper.cpp.
 - `skills/render-box-lottie-thorvg/SKILL.md`: Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it... Tools: blender, chrome-headless-shell, lottie-web, thorvg-python.
 - `skills/render-box-manim/SKILL.md`: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and... Tools: blender, manim, manimpango, pycairo.
 - `skills/render-box-materials/SKILL.md`: Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0... Tools: blender.
@@ -148,8 +148,10 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-pages/SKILL.md`: Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Tools: babylonjs, chrome-headless-shell, d3, hyperframes, lottie-web, p5, three.
 - `skills/render-box-procedural/SKILL.md`: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader,... Tools: blender, numpy, pillow, python, three.
 - `skills/render-box-read-text/SKILL.md`: Read text out of images and PDFs on Render Box with rapidocr, python-doctr and pypdfium2 in sandbox.run (tesseract on both images), and prove the reading against a known sentence. Tools: numpy, pillow, pypdfium2, python, python-doctr, rapidocr, typst.
+- `skills/render-box-real2sim/SKILL.md`: Turn a filmed room into a metric Blender world and keep the model honest against the film on Render Box (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light, blender.render... Tools: blender, opencv-contrib-python.
+- `skills/render-box-robotics-export/SKILL.md`: Package a finished Render Box world (a Real2Sim scene, robot model or hardware design) as an ALE robotics task folder, with the agent-visible files apart from the verifier's ground truth and... Tools: python.
 - `skills/render-box-sound-synthesis/SKILL.md`: Synthesise effects, drones and chiptune cues from code on Render Box with sandbox.run (Csound, SuperCollider's scsynth in non-real-time mode, Chirp, and pretty-midi for note files), with no... Tools: chirp, csound, ffmpeg, librosa, musescore-general-soundfont, numpy, pretty-midi, supercollider-scsynth, tone.
-- `skills/render-box-speech/SKILL.md`: Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp transcripts with word times, words per second and pauses, pitch contours, Rhubarb mouth cues, audio.clean and... Tools: deep-filter, librosa, mediapipe, numpy, pillow, python, rhubarb, speechbrain, spkrec-ecapa-voxceleb, tone, whisper.cpp.
+- `skills/render-box-speech/SKILL.md`: Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp transcripts with word times, words per second and pauses, pitch contours, Rhubarb mouth cues, audio.clean and... Tools: deep-filter, librosa, mediapipe, numpy, pillow, pin, python, rhubarb, speechbrain, spkrec-ecapa-voxceleb, tone, whisper.cpp.
 - `skills/render-box-speech-recognition-detail/SKILL.md`: Go deeper than render-box-speech on Render Box with sandbox.run - find where speech starts and stops (Silero VAD), get a second transcript from Parakeet through onnx-asr, and compare how close two... Tools: ggml-small.bin, numpy, onnx-asr, parakeet-tdt-0.6b-v3-int8, silero-vad, soundfile, speechbrain, spkrec-ecapa-voxceleb, torchaudio, whisper.cpp, whisper.cpp-server.
 - `skills/render-box-studio/SKILL.md`: Make an animated film on Render Box as studio stages (script, boards, animatic, shots, edit, score, mix, grade), each made by a model and approved by a gate of numbers then model votes, with the... Tools: tone.
 - `skills/render-box-threejs/SKILL.md`: Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page... Tools: blender, three.
@@ -177,7 +179,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - audio.voice_convert: `audio.voice_convert` (render-box, render-box-identity, render-box-speech)
 - blender: `blender.preview` (render-box-blender, render-box-manim, render-box-procedural)
 - blender.check: `blender.check` (render-box-blender)
-- blender.render: `blender.render` (render-box-blender, render-box-manim, render-box-materials)
+- blender.render: `blender.render` (render-box-blender, render-box-chemistry, render-box-manim)
 - board.from_previs: `board.from_previs` (render-box-cinematic-short, render-studio-storyboard)
 - cad.build: `cad.build` (render-box-3d-assets)
 - chem.batch: `chem.batch` (render-box-chemistry)
@@ -196,18 +198,19 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - image.cutout: `image.cutout` (render-box-cutout-inpaint)
 - image.detect: `image.detect` (render-box-detect-track-depth, render-box-vision-measure, render-studio-look-dev)
 - image.edit: `image.edit` (render-box-image-convert-vector)
-- image.geometry: `image.geometry` (no skill yet)
+- image.geometry: `image.geometry` (render-box-real2sim)
 - image.inpaint: `image.inpaint` (render-box-cutout-inpaint)
 - image.lift_to_splat: `image.lift_to_splat` (no skill yet)
 - image.pixel_clean: `image.pixel_clean` (render-box-image-convert-vector)
 - image.remove_background: `image.remove_background` (render-box-cutout-inpaint, render-studio-assets-matte, render-studio-look-dev)
-- image.segment: `image.segment` (render-box-cutout-inpaint, render-box-detect-track-depth, render-studio-assets-matte)
+- image.segment: `image.segment` (render-box-cutout-inpaint, render-box-detect-track-depth, render-box-real2sim)
 - image.sheet: `image.sheet` (render-box-image-convert-vector)
 - interactive.play: `interactive.play` (render-box-web-play)
 - lottie.render: `lottie.render` (render-box-lottie-thorvg)
 - manim.render: `manim.render` (render-box-manim, render-box-vision-measure)
 - material.synth: `material.synth` (render-box-materials)
 - matte.render: `matte.render` (render-studio-assets-matte)
+- measure.audio_match: `measure.audio_match` (no skill yet)
 - measure.cuts: `measure.cuts` (no skill yet)
 - measure.layout: `measure.layout` (render-box-vision-measure)
 - measure.motion: `measure.motion` (render-studio-animation)
@@ -216,6 +219,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - measure.trace: `measure.trace` (render-box-vision-measure)
 - measure.trajectory: `measure.trajectory` (no skill yet)
 - measure.visual: `measure.visual` (render-box-vision-measure)
+- measure.xray: `measure.xray` (render-box-real2sim)
 - media.concat: `media.concat` (render-studio-animatic, render-studio-frames-are-film)
 - media.evidence: `media.evidence` (render-box-audio)
 - media.join: `media.join` (render-box-join-subtitles-package)
@@ -223,6 +227,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - media.transcode: `media.transcode` (render-box, render-box-blender, render-box-generators)
 - media.verify: `media.verify` (render-box-join-subtitles-package, render-studio-grade-deliver, render-studio-shots)
 - mermaid.render: `mermaid.render` (render-box-documents-diagrams)
+- mesh.collision: `mesh.collision` (no skill yet)
 - mix.build: `mix.build` (render-box-cinematic-short)
 - model.preview: `model.preview` (render-box-3d-assets)
 - motion.match: `motion.match` (render-box-cinematic-short, render-studio-animation)
@@ -231,11 +236,15 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - music.render: `music.render` (no skill yet)
 - particles.batch: `particles.batch` (no skill yet)
 - physics.batch: `physics.batch` (no skill yet)
+- physics.control: `physics.control` (no skill yet)
 - physics.fit: `physics.fit` (no skill yet)
-- physics.measure: `physics.measure` (no skill yet)
-- physics.run: `physics.run` (no skill yet)
+- physics.measure: `physics.measure` (render-box-robotics-export)
+- physics.run: `physics.run` (render-box-robotics-export)
 - previs.render: `previs.render` (render-box-cinematic-short, render-studio-animation, render-studio-previs)
 - puppet.render: `puppet.render` (render-studio-animation)
+- real2sim.fit_light: `real2sim.fit_light` (render-box-real2sim)
+- real2sim.fit_pose: `real2sim.fit_pose` (render-box-real2sim)
+- real2sim.reconstruct: `real2sim.reconstruct` (render-box-real2sim)
 - sandbox.run: `sandbox.run` (render-box-3d-assets, render-box-audio, render-box-cutout-inpaint)
 - score.from_cuts: `score.from_cuts` (render-studio-score-sound)
 - sound.cues: `sound.cues` (render-box-cinematic-short)
@@ -244,11 +253,12 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - sound.patch: `sound.patch` (render-box-cinematic-short)
 - sound.resample: `sound.resample` (no skill yet)
 - sound.spatial: `sound.spatial` (no skill yet)
+- splat.train: `splat.train` (no skill yet)
 - story.compile: `story.compile` (no skill yet)
 - svg.render: `svg.render` (render-box-documents-diagrams, render-box-image-convert-vector)
 - svg.trace: `svg.trace` (render-box-image-convert-vector)
 - typst.compile: `typst.compile` (render-box-documents-diagrams, render-box-read-text)
-- video.camera_solve: `video.camera_solve` (no skill yet)
+- video.camera_solve: `video.camera_solve` (render-box-real2sim)
 - video.depth: `video.depth` (render-box-detect-track-depth)
 - video.face_match: `video.face_match` (render-box-identity, render-studio-shots)
 - video.face_replace: `video.face_replace` (render-box, render-box-identity)
@@ -256,9 +266,11 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - video.grade_match: `video.grade_match` (render-studio-grade-deliver)
 - video.interpolate: `video.interpolate` (render-studio-grade-deliver)
 - video.lip_sync: `video.lip_sync` (render-box-identity)
+- video.mocap: `video.mocap` (no skill yet)
+- video.portrait_animate: `video.portrait_animate` (render-box-identity)
 - video.pose_track: `video.pose_track` (render-studio-animation)
 - video.relight: `video.relight` (render-studio-lighting)
-- video.segment: `video.segment` (render-box-detect-track-depth, render-box-identity, render-box-vision-measure)
+- video.segment: `video.segment` (render-box-detect-track-depth, render-box-identity, render-box-real2sim)
 - video.upscale: `video.upscale` (render-studio-grade-deliver)
 - web.capture: `web.capture` (render-box-3d-assets, render-box-chemistry, render-box-game-engines-physics)
 - web.pdf: `web.pdf` (render-box-pages)
@@ -308,7 +320,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version e7dd5b85bbf60589): 4676 nodes (103 format, 35 licence, 1723 method, 191 model, 100 op, 159 paper, 238 project, 1317 repo, 54 skill, 234 tool, 522 verifier) and 6922 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version bb0d5b1550f47d50): 4708 nodes (103 format, 35 licence, 1723 method, 191 model, 110 op, 159 paper, 238 project, 1317 repo, 56 skill, 254 tool, 522 verifier) and 7005 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 
@@ -323,6 +335,12 @@ Tools in the open image that no skill teaches yet:
 - uv 0.9.5 (MIT OR Apache-2.0)
 - openimageio 3.2.2.0 (Apache-2.0)
 - colour-science 0.4.7 (BSD-3-Clause)
+- coacd 1.0.14 (MIT)
+- manifold3d 3.5.5 (Apache-2.0)
+- rtree 1.4.1 (MIT)
+- scipy 1.18.1 (BSD-3-Clause)
+- tomlkit 0.15.3 (MIT)
+- pyyaml 6.0.3 (MIT)
 - pysubs2 1.9.1 (MIT)
 - scikit-learn 1.9.1 (BSD-3-Clause)
 - soxr 1.1.0 (LGPL-2.1-or-later)
@@ -336,8 +354,18 @@ Tools in the open image that no skill teaches yet:
 - shaka-packager 3.9.3 (BSD-3-Clause)
 - mlt 7.42.0 (LGPL-2.1-or-later AND GPL-2.0-or-later)
 - imagemagick 7.1.2-36 (ImageMagick)
+- open3d 0.20.0 (MIT)
+- scikit-image 0.26.0 (BSD-3-Clause)
+- openexr 3.5.5 (BSD-3-Clause)
+- plotly 7.2.0 (MIT)
 - mpfb 2.0.18 (GPL-3.0-or-later)
 - alicevision 3.3.0 (MPL-2.0)
+- cmeel-boost 1.90.0 (BSL-1.0)
+- mink 1.4.0 (Apache-2.0)
+- gymnasium 1.4.0 (MIT)
+- yourdfpy 0.0.60 (MIT)
+- robosuite 1.5.2 (MIT)
+- mesa-vulkan-drivers apt (measured 25.2.8-0ubuntu0.24.04.5) (MIT)
 - openvoice-v2-converter fd981100305a0e4291f93a9ad169c6d9f7bed54a (MIT)
 - ch_PP-OCRv5_det_mobile rapidocr-v3.10.0 (Apache-2.0)
 - ch_PP-OCRv5_rec_mobile rapidocr-v3.10.0 (Apache-2.0)
@@ -355,18 +383,19 @@ Tools in the open image that no skill teaches yet:
 Operations no skill names yet:
 
 - `audio.measure`
-- `video.camera_solve`
+- `mesh.collision`
 - `audio.voice_consistency`
 - `audio.adr`
 - `story.compile`
-- `image.geometry`
 - `image.lift_to_splat`
+- `video.mocap`
+- `splat.train`
 - `measure.replay`
 - `measure.cuts`
 - `measure.text_match`
+- `measure.audio_match`
 - `physics.batch`
-- `physics.run`
-- `physics.measure`
+- `physics.control`
 - `hair.batch`
 - `crowd.run`
 - `physics.fit`

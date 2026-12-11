@@ -21,3 +21,7 @@ Render a toy square caster under two emitter sizes. Record a shadow edge line an
 ## Provenance
 
 [mmp/pbrt-v4 at pinned source](https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/src/pbrt/lights.cpp) · [Terms](https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/LICENSE.txt) (Apache-2.0).
+
+## Links
+
+- uses [pin](../tool/pin.md) (`tool:pin`): docs/methods-lighting-shading.md#change-shadow-edge-width-with-light-source-extent names pin

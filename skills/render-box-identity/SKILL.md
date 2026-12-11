@@ -108,5 +108,11 @@ so an unchanged shot or take costs nothing.
   the person shown and from the voice. Cut to one shot where the speaker faces the camera, read
   `out/report.json` (how the mouth follows the line), and look at the frames: its mouth is drawn at 256 pixels, so it looks soft in
   a very close shot or on a dark face. A whispered line measures low on any face: watch that take with its sound.
+- `video.portrait_animate` (the hosted Render Box's ML set) makes a still face perform a filmed performance. The same
+  consents apply, from the person in the still and from the performer in the driving clip. Start the driving clip on the
+  performer's face at rest, then read `out/metrics.json` before you use the take: `identity_cosine` says whether the
+  face still reads as the still's person, `expression_error` and `expression_correlation` whether it moves as the
+  performer did (each move is listed under `follows`), and `flicker_levels` whether its brightness jumps. Only the face
+  moves; the body, the hair outside the face and the background stay the still's.
 
 The software support page lists the versions, licences and measured numbers.

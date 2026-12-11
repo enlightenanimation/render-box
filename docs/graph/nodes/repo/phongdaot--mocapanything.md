@@ -6,11 +6,11 @@ Monocular video to 3D motion on arbitrary skeletons, including cross-species tra
 
 - Source: https://github.com/phongdaot/MocapAnything
 - Pinned at: c99fb22c2f6001958c73c197065322b98ca0b93b
-- Licence: unknown
-- Also called: any skeleton, video mocap
-- 'video mocap' also names, in rank order: `repo:toyxyz/toyxyz_rgbmocap`
+- Licence: MIT
+- Also called: any skeleton
 
 ## Links
 
 - alternative to [video.pose_track](../op/video.pose_track.md) (`op:video.pose_track`): drives arbitrary rigs, not only humans
-- requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- part of [video.mocap](../op/video.mocap.md) (`op:video.mocap`): video.mocap runs its V2 model at this pin (ops.py row video.mocap, images/render_ml.sh)
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

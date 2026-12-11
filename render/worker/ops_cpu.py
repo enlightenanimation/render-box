@@ -153,15 +153,33 @@ def blender_render_command(call: Any) -> list[str]:
         patch = scene_rule.validate_patch(patch, compute="cpu", max_samples=RENDER_SAMPLES)
     except scene_rule.PatchError as error:
         raise _refuse(str(error)) from None
-    trace = bool(p.get("trace"))
+    trace, passes = bool(p.get("trace")), bool(p.get("passes"))
+    molecules = molecule_inputs(call)
+    liquid = bool(p.get("liquid"))
+    reports = [name for name, wanted in (("the trace", trace), ("the molecule report", molecules),
+                                         ("the liquid report", liquid), ("the pass record", passes)) if wanted]
     frames, room = patch["frame_end"] - patch["frame_start"] + 1, output_room(call)
-    if frames + trace > room:
-        raise _refuse(f"{frames} frames{' and the trace' if trace else ''} do not fit the call's {room} output slots",
+    # passes: each frame writes its depth and object-id files beside its colour (blender_passes.py)
+    if frames * (PASS_FILES if passes else 1) + len(reports) > room:
+        raise _refuse(f"{frames} frames{' with their passes' if passes else ''}"
+                      f"{''.join(' and ' + name for name in reports)} do not fit the call's {room} output slots",
                       "OUTPUT_SLOTS_EXCEEDED")
     if trace:
         refuse_overwrite(call, "out/trace.json")
+    if molecules:
+        refuse_overwrite(call, "out/molecules.json")
+    if liquid:
+        refuse_overwrite(call, "out/liquid.json")
+    if passes:
+        refuse_overwrite(call, "out/passes.json", *(f"out/{kind}_{n:04d}.{ext}" for n in range(
+            patch["frame_start"], patch["frame_end"] + 1) for kind, ext in (("depth", "exr"), ("object_id", "png"))))
     return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script, trace=trace,
-                                splats=splat_inputs(call))
+                                splats=splat_inputs(call), molecules=molecules,
+                                molnodes=tool(call, "molnodes") if molecules else None, liquid=liquid, passes=passes)
+
+
+#: The files one frame writes with ``passes: true``: its colour, ``depth_NNNN.exr`` and ``object_id_NNNN.png``.
+PASS_FILES = 3
 
 
 #: The most splat files one ``blender.render`` call imports.
@@ -181,3 +199,22 @@ def splat_inputs(call: Any) -> list[str]:
         if not value.lower().endswith((".ply", ".spz")):
             raise _refuse(f"{value} is not a splat file: params.splats names .ply or .spz inputs")
     return splats
+
+
+#: The most structure files one ``blender.render`` call imports.
+MAX_MOLECULES = 16
+
+
+def molecule_inputs(call: Any) -> list[str]:
+    """``params.molecules``: each one of the call's inputs, a ``.pdb``, ``.cif`` or ``.mmcif`` structure, at most
+    ``MAX_MOLECULES`` and none twice; ``worker/blender_molecules.py`` imports and checks them before the call's script."""
+    molecules = call.params.get("molecules") or []
+    names = input_names(call)
+    if not isinstance(molecules, list) or len(molecules) > MAX_MOLECULES or len(set(molecules)) != len(molecules):
+        raise _refuse(f"params.molecules lists at most {MAX_MOLECULES} different inputs")
+    for value in molecules:
+        if not isinstance(value, str) or value.startswith("-") or value not in names:
+            raise _refuse("each of params.molecules is one of the call's inputs")
+        if not value.lower().endswith((".pdb", ".cif", ".mmcif")):
+            raise _refuse(f"{value} is not a structure file: params.molecules names .pdb, .cif or .mmcif inputs")
+    return molecules

@@ -38,6 +38,18 @@ A range longer than 24 frames is split into items of 24 frames, each on its own 
 per frame. Each item must finish inside its time limit, so at high samples or 4K send items of fewer frames. To compare
 looks (samples, cameras, lights), send them as `items` of one call, not one after another.
 
+## Liquid
+
+Build the liquid in your script with Blender's own Fluid modifier (Mantaflow): a cube as `DOMAIN` with
+`domain_type = "LIQUID"` and a `resolution_max`, the water as `FLOW` with `flow_type = "LIQUID"` and
+`flow_behavior = "GEOMETRY"`, obstacles as `EFFECTOR`. Then call `blender.render` with `liquid: true`. Before any frame
+renders the engine bakes every liquid domain from its first cache frame to `frame_end` (particle radius 0.65 at Blender's default
+timesteps, which keeps Mantaflow from growing the water) and checks it: the volume stays within 10 % of the first frame's and nothing
+leaves the domain, or the call stops (`LIQUID_VOLUME_DRIFT`, `LIQUID_ESCAPED`). `out/liquid.json` holds each frame's
+volume. Pouring flows (`INFLOW`, `OUTFLOW`) are refused. Each item of a split range bakes from the start again, so the
+bake time grows with the item's last frame: about 1 s a frame at resolution 64, 2.6 s at 96, 7 s at 128. Keep the
+settled water several cells deep; a thin sheet over a wide floor gains volume and stops the call.
+
 ## Frames to video
 
 Outputs are `out/frame_NNNN.png`. Make a video with `ffmpeg.run`, the frames as inputs and an image-sequence pattern:

@@ -8,11 +8,11 @@ Render Blender scenes on Render Box: preview at a few samples, then final frames
 
 ## Links
 
-- uses [blender.check](../op/blender.check.md) (`op:blender.check`): skills/render-box-blender/SKILL.md:56 names blender.check
+- uses [blender.check](../op/blender.check.md) (`op:blender.check`): skills/render-box-blender/SKILL.md:68 names blender.check
 - uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): skills/render-box-blender/SKILL.md:12 names blender.preview
 - uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-box-blender/SKILL.md:12 names blender.render
-- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-blender/SKILL.md:43 names ffmpeg.run
-- uses [media.transcode](../op/media.transcode.md) (`op:media.transcode`): skills/render-box-blender/SKILL.md:45 names media.transcode
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-blender/SKILL.md:55 names ffmpeg.run
+- uses [media.transcode](../op/media.transcode.md) (`op:media.transcode`): skills/render-box-blender/SKILL.md:57 names media.transcode
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-blender/SKILL.md:3 names Blender
 
 ## Linked from

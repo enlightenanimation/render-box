@@ -208,7 +208,6 @@ No licence could be found for this work: treat it as all rights reserved and do 
 - [Halogen](../repo/peonist-ai--halogen-flash-server.md) (`repo:peonist-ai/halogen-flash-server`) requires this
 - [Unreal Agent](../repo/per-simmons--unreal-agent-harness.md) (`repo:per-simmons/unreal-agent-harness`) requires this
 - [Intrinsic Image Diffusion](../repo/peter-kocsis--intrinsicimagediffusion.md) (`repo:peter-kocsis/intrinsicimagediffusion`) requires this
-- [MoCapAnything](../repo/phongdaot--mocapanything.md) (`repo:phongdaot/mocapanything`) requires this
 - [CanonSwap](../repo/pixel-talk--canonswap.md) (`repo:pixel-talk/canonswap`) requires this
 - [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`) requires this
 - [WorldCanvas](../repo/ppetrichor--worldcanvas.md) (`repo:ppetrichor/worldcanvas`) requires this

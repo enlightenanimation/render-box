@@ -106,11 +106,16 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [hair.batch](../op/hair.batch.md) (`op:hair.batch`) uses this
 - [human.build](../op/human.build.md) (`op:human.build`) uses this
 - [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
+- [measure.xray](../op/measure.xray.md) (`op:measure.xray`) uses this
+- [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
 - [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`) uses this
 - [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
 - [previs.render](../op/previs.render.md) (`op:previs.render`) uses this
+- [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`) uses this
+- [real2sim.reconstruct](../op/real2sim.reconstruct.md) (`op:real2sim.reconstruct`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`) uses this
+- [video.mocap](../op/video.mocap.md) (`op:video.mocap`) uses this
 - [MaPa: Text-driven Photorealistic Material Painting for 3D Shapes](../paper/arxiv--2404.17569.md) (`paper:arxiv:2404.17569`) uses this
 - [PrevisWorld paper](../paper/arxiv--2612.02018.md) (`paper:arxiv:2612.02018`) uses this
 - [BlenderFusion](../paper/blenderfusion.md) (`paper:blenderfusion`) uses this
@@ -205,6 +210,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
 - [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-box-worlds](../skill/render-box-worlds.md) (`skill:render-box-worlds`) uses this

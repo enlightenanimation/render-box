@@ -39,15 +39,20 @@ Permissive three-clause BSD licence: keep the notice and do not use the authors'
 - [glslang](../tool/glslang.md) (`tool:glslang`) requires this
 - [mve](../tool/mve.md) (`tool:mve`) requires this
 - [mvs-texturing](../tool/mvs-texturing.md) (`tool:mvs-texturing`) requires this
+- [networkx](../tool/networkx.md) (`tool:networkx`) requires this
 - [numpy](../tool/numpy.md) (`tool:numpy`) requires this
 - [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`) requires this
+- [openexr](../tool/openexr.md) (`tool:openexr`) requires this
 - [NVIDIA PhysX](../tool/physx.md) (`tool:physx`) requires this
+- [pin](../tool/pin.md) (`tool:pin`) requires this
 - [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`) requires this
 - [pypdfium2](../tool/pypdfium2.md) (`tool:pypdfium2`) requires this
 - [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
 - [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`) requires this
 - [scenedetect](../tool/scenedetect.md) (`tool:scenedetect`) requires this
+- [scikit-image](../tool/scikit-image.md) (`tool:scikit-image`) requires this
 - [scikit-learn](../tool/scikit-learn.md) (`tool:scikit-learn`) requires this
+- [scipy](../tool/scipy.md) (`tool:scipy`) requires this
 - [shaka-packager](../tool/shaka-packager.md) (`tool:shaka-packager`) requires this
 - [Skia](../tool/skia.md) (`tool:skia`) requires this
 - [soundfile](../tool/soundfile.md) (`tool:soundfile`) requires this

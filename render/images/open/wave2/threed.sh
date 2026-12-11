@@ -42,6 +42,7 @@ wave2_threed_install() {
 
   # Two Node tools with the image's Node: gltfpack (meshoptimizer's WASM build, both architectures) in its own prefix,
   # and Kiln (assets as code: GLB and preview PNG) with its one dependency from its own package-lock.json.
+  rm -rf /opt/tools/gltfpack   # an empty prefix: npm run again over its own lockfile resolves another tree
   npm_config_before="$LIGHT_PIN_TIME" npm install --prefix /opt/tools/gltfpack "gltfpack@${gltfpack_version}" --omit=dev --no-audit --no-fund
   mkdir -p /opt/tools/kiln
   # the CLI, its sources, examples, agent docs and licence files; showcase/ and docs/media (about 50 MB) stay out

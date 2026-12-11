@@ -48,6 +48,7 @@ Lossless raster image format with alpha; sprite sheets and frames.
 - [matte.render](../op/matte.render.md) (`op:matte.render`) uses this
 - [measure.visual](../op/measure.visual.md) (`op:measure.visual`) uses this
 - [model.preview](../op/model.preview.md) (`op:model.preview`) uses this
+- [splat.train](../op/splat.train.md) (`op:splat.train`) uses this
 - [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`) uses this
 - [raster_to_pixel (Pixeline)](../repo/vurglepuddle--raster_to_pixel.md) (`repo:vurglepuddle/raster_to_pixel`) uses this
 - [Asset naming and budget scan](../verifier/asset-budget-scan.md) (`verifier:asset-budget-scan`) verifies this

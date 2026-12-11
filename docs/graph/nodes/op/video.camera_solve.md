@@ -20,4 +20,5 @@ A filmed plate's camera, solved from its own pictures so CG can be laid on it (w
 
 ## Linked from
 
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [alicevision](../tool/alicevision.md) (`tool:alicevision`) uses this

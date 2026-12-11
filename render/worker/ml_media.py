@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The GPU-class ML ops of one worker: speech to a direction, lip sync, a learned grade, relighting, smoother motion and
-upscaling.
+"""The GPU-class ML ops of one worker: speech to a direction, lip sync, a still face driven by a performance, a learned
+grade, relighting, smoother motion and upscaling.
 
 ``python -I ml_media.py <verb> <spec json>`` runs one verb in ``/work/scratch`` with the interpreter the image's record
 names ``python.mlg`` (PyTorch with CUDA, which also runs on a CPU machine). The spec is ``{params, inputs, room,
-tools: {ffmpeg, ffprobe, models, seedvr2, moge}, codec}``; outputs go under ``out/``. Every verb picks the GPU when PyTorch
+tools: {ffmpeg, ffprobe, models, seedvr2, moge, liveportrait, blender}, codec}``; outputs go under ``out/``. Every verb picks the GPU when PyTorch
 sees one and the CPU otherwise; ``upscale`` needs the GPU. A verb that cannot finish prints ``TOOL_FAILED <reason>`` and
 exits 1. No verb uses the network: the weights are in the image at pinned revisions (``images/ml/models.txt``).
 
@@ -14,12 +14,16 @@ exits 1. No verb uses the network: the weights are in the image at pinned revisi
 - ``lip_sync``: MuseTalk 1.5 (MIT) with sd-vae-ft-mse (MIT) and Whisper tiny (Apache-2.0) on MediaPipe's face
   landmarks. The published MuseTalk crop and blend use a face finder and a face parser this image does not carry, so
   the crop and the matte here come from the landmarks.
+- ``portrait_animate``: LivePortrait (MIT), its human code and weights, driving a still face with a performance clip;
+  faces are found with YuNet (MIT) in place of InsightFace, whose face models are non-commercial.
 - ``grade_match``: ModFlows (MIT), its colour flow sampled into a 33-point LUT, so the grade stays editable.
 - ``relight``: Depth Anything V2 Small (Apache-2.0), normals from its depth, one directional light.
 - ``interpolate``: FILM (Apache-2.0). ``upscale``: SeedVR2 3B (Apache-2.0).
 - ``geometry``: MoGe-2 ViT-B (MIT) on a still: metric depth, normals and the camera's field of view.
 - ``lift_to_splat``: a still and its depth (``geometry``'s, or Depth Anything V2 Small's scaled by the caller) as
   Gaussian splats, ported from WorldGen's ``convert_rgbd_to_gs`` (Apache-2.0). It loads PyTorch only for the fallback.
+- ``mocap``: MoCapAnything V2 (MIT) on a filmed body, with DINOv2-L (Apache-2.0) and the image's BiRefNet lite matte
+  (MIT), checked against MediaPipe's body landmarks, optionally put on a figure in Blender (``mocap.py``).
 - ``from_audio``: NVIDIA Audio2Face-3D v3.0 (NVIDIA Open Model License) on ONNX Runtime, with the SDK's pre and post
   processing and blendshape solve re-implemented in NumPy from the MIT-licensed Audio2Face-3D SDK. It uses no PyTorch.
 """
@@ -32,8 +36,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Callable, Iterable, Iterator, Mapping
+from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
 OUT = Path("out")
 #: The face oval of MediaPipe's 478 landmarks, in order around the face.
@@ -349,20 +354,79 @@ def direct(spec: Mapping[str, Any]) -> None:
         fail(str(failure))
 
 
+def _perform(vd: Any, np: Any, plan: Sequence[Mapping[str, Any]], groups: Sequence[Sequence[int]],
+             phrase_of: Sequence[int], pieces: Sequence[tuple], line: Mapping[str, Any], rate: int) -> tuple:
+    """One line performed from its phrases' raw takes cut at ``pieces``' word starts: ``(voice, onsets, scale,
+    shifts)``, each word stretched to its planned length, shifted and lifted (``voice_direction.py``)."""
+    join, lead, tail = int(vd.JOIN_S * rate), int(vd.LEAD_S * rate), int(vd.TAIL_S * rate)
+    raw_lengths = [e - s for _audio, starts, ends, _span, _words in pieces for s, e in zip(starts, ends)]
+    targets = vd.word_targets(plan, raw_lengths)
+    pauses = [r["pause_s"] for r in plan]
+    fixed = len(groups) * (vd.LEAD_S + vd.TAIL_S)
+    scale, _ = vd.slot_scale(sum(targets) + sum(pauses), (line["slot_s"] - fixed) if line["slot_s"] else None)
+    targets, pauses = [t * scale for t in targets], [x * scale for x in pauses]
+    onsets = vd.placed_onsets(targets, pauses, phrase_of)
+    out, shifts = [], []
+    for g, idx in enumerate(groups):
+        audio, starts, ends, _span, _words = pieces[g]
+        first = int(starts[0] * rate)
+        # The lead and one join before the first word: the first crossfade spends the join, so the word starts
+        # exactly LEAD_S into its phrase, as the plan says.
+        body = audio[max(0, first - lead - join): first].astype(np.float32)
+        body = np.pad(body, (lead + join - len(body), 0))
+        gain_of = lambda r: (r["energy_db"] or 0.0) + vd.EMPHASIS_DB * r["emphasis"]  # noqa: E731
+        for j, i in enumerate(idx):
+            r = plan[i]
+            a, b = int(starts[j] * rate), int(ends[j] * rate)
+            size = int(round(targets[i] * rate))
+            shift = (r["pitch_st"] or 0.0) + vd.EMPHASIS_ST * r["emphasis"]
+            shaped = vd.shape_word(audio[a: b + join], rate, size + join, shift, gain_of(r))
+            shifts.append({"i": i, "asked_st": round(shift, 3), "raw_hz": median_f0(audio[a:b], rate),
+                           "made_hz": median_f0(shaped[:size], rate)})
+            if join and len(body) >= join:   # a crossfade across the join, so no word starts with a click
+                ramp = np.linspace(0, 1, join, dtype=np.float32)
+                body[-join:] = body[-join:] * (1 - ramp) + shaped[:join] * ramp
+                body = np.concatenate([body, shaped[join: size + join]])
+            else:
+                body = np.concatenate([body, shaped[:size]])
+        last = plan[idx[-1]]
+        end = int(ends[-1] * rate)
+        after = audio[end + join: end + join + tail] * 10 ** (gain_of(last) / 20)
+        body = np.concatenate([body[: len(body) - join] if join else body, np.pad(after, (0, tail - len(after)))])
+        out.append(body)
+        out.append(np.zeros(int(round(pauses[idx[-1]] * rate)), np.float32))
+    voice = np.concatenate(out)
+    peak = float(np.max(np.abs(voice))) if voice.size else 0.0
+    if peak > 0.99:
+        voice *= 0.99 / peak
+    return voice, onsets, scale, shifts
+
+
+def _heard(vd: Any, tools: Mapping[str, str], wav: Path, voice: Any, line: Mapping[str, Any],
+           onsets: Sequence[tuple[float, float]], fps: int, rate: int) -> tuple:
+    """A performed line written to ``wav`` and heard back: ``(heard, checks, quality, facts, length_s)``."""
+    vd.write_wav(wav, voice)
+    length = round(len(voice) / rate, 4)
+    span = vd.voiced_span(vd.envelope(voice))
+    heard = vd.heard_speech(tools, wav, span) if span else vd.transcribe(tools, wav, "auto")
+    got, got_quality, facts = vd.line_checks(line["text"], heard, fps, planned=[o for o, _ in onsets],
+                                             slot=(length, float(line["slot_s"])) if line["slot_s"] else None)
+    return heard, got, got_quality, facts, length
+
+
 def _direct(spec: Mapping[str, Any], vd: Any, np: Any, torch: Any) -> None:
     p, started, tools, rate = spec["params"], time.time(), spec["tools"], vd.RATE
     lines, fps = vd.read_direction(json.loads(Path(p["script"]).read_text("utf-8")))
     if len(lines) + 3 > int(spec["room"]):
         fail(f"{len(lines)} lines and their plan, report and metrics are more files than one call writes")
     language, seed = str(p.get("language", "English")), int(p.get("seed", 0))
-    voices, join = Voices(spec, language), int(vd.JOIN_S * rate)
-    lead, tail = int(vd.LEAD_S * rate), int(vd.TAIL_S * rate)
+    voices = Voices(spec, language)
     planned_lines, report_lines, checks, quality, events = [], [], [], {}, []
     for k, line in enumerate(lines, start=1):
         plan, drawn = vd.word_plan(line), line["seed"] if line["seed"] is not None else seed + k - 1
         groups = vd.phrases(plan)
         phrase_of = [g for g, idx in enumerate(groups) for _ in idx]
-        pieces, raw_lengths, said = [], [], []
+        pieces, said = [], []
         for g, idx in enumerate(groups):
             rows = [plan[i] for i in idx]
             words = [r["word"] for r in rows]
@@ -372,60 +436,41 @@ def _direct(spec: Mapping[str, Any], vd: Any, np: Any, torch: Any) -> None:
             phrase = Path(f"phrase_{k:02d}_{g:02d}.wav")
             to_take(spec, samples, model_rate, Path(f"raw_{k:02d}_{g:02d}.wav"), phrase)
             audio = vd.read_mono(tools, phrase)
-            span = vd.env_span(vd.envelope(audio))
+            span = vd.voiced_span(vd.envelope(audio))
             if span is None:
                 fail(f"line {line['id']}'s phrase {g + 1} came out silent: take another seed")
-            starts, source = vd.word_bounds(vd.transcribe(tools, phrase), words, span)
-            ends = [*starts[1:], span[1]]
-            raw_lengths += [e - s for s, e in zip(starts, ends)]
-            pieces.append((audio, starts, ends))
+            starts, source = vd.word_bounds(vd.heard_speech(tools, phrase, span), words, span)
+            pieces.append((audio, starts, [*starts[1:], span[1]], span, words))
             said.append({"words": words, "instruction": told, "bounds_from": source, "model": name,
                          "ran_on": len(samples) / model_rate >= 0.98 * most / STEPS_A_SECOND})
-        targets = vd.word_targets(plan, raw_lengths)
-        pauses = [r["pause_s"] for r in plan]
-        fixed = len(groups) * (vd.LEAD_S + vd.TAIL_S)
-        scale, _ = vd.slot_scale(sum(targets) + sum(pauses), (line["slot_s"] - fixed) if line["slot_s"] else None)
-        targets, pauses = [t * scale for t in targets], [x * scale for x in pauses]
-        onsets = vd.placed_onsets(targets, pauses, phrase_of)
-        out, shifts = [], []
-        for g, idx in enumerate(groups):
-            audio, starts, ends = pieces[g]
-            first = int(starts[0] * rate)
-            # The lead and one join before the first word: the first crossfade spends the join, so the word starts
-            # exactly LEAD_S into its phrase, as the plan says.
-            body = audio[max(0, first - lead - join): first].astype(np.float32)
-            body = np.pad(body, (lead + join - len(body), 0))
-            gain_of = lambda r: (r["energy_db"] or 0.0) + vd.EMPHASIS_DB * r["emphasis"]
-            for j, i in enumerate(idx):
-                r = plan[i]
-                a, b = int(starts[j] * rate), int(ends[j] * rate)
-                size = int(round(targets[i] * rate))
-                shift = (r["pitch_st"] or 0.0) + vd.EMPHASIS_ST * r["emphasis"]
-                shaped = vd.shape_word(audio[a: b + join], rate, size + join, shift, gain_of(r))
-                shifts.append({"i": i, "asked_st": round(shift, 3), "raw_hz": median_f0(audio[a:b], rate),
-                               "made_hz": median_f0(shaped[:size], rate)})
-                if join and len(body) >= join:   # a crossfade across the join, so no word starts with a click
-                    ramp = np.linspace(0, 1, join, dtype=np.float32)
-                    body[-join:] = body[-join:] * (1 - ramp) + shaped[:join] * ramp
-                    body = np.concatenate([body, shaped[join: size + join]])
-                else:
-                    body = np.concatenate([body, shaped[:size]])
-            last = plan[idx[-1]]
-            end = int(ends[-1] * rate)
-            after = audio[end + join: end + join + tail] * 10 ** (gain_of(last) / 20)
-            body = np.concatenate([body[: len(body) - join] if join else body, np.pad(after, (0, tail - len(after)))])
-            out.append(body)
-            out.append(np.zeros(int(round(pauses[idx[-1]] * rate)), np.float32))
-        voice = np.concatenate(out)
-        peak = float(np.max(np.abs(voice))) if voice.size else 0.0
-        if peak > 0.99:
-            voice *= 0.99 / peak
         wav = OUT / f"line_{k:02d}.wav"
-        vd.write_wav(wav, voice)
-        length = round(len(voice) / rate, 4)
-        heard = vd.transcribe(tools, wav, "auto")
-        got, got_quality, facts = vd.line_checks(line["text"], heard, fps, planned=[o for o, _ in onsets],
-                                                 slot=(length, float(line["slot_s"])) if line["slot_s"] else None)
+        voice, onsets, scale, shifts = _perform(vd, np, plan, groups, phrase_of, pieces, line, rate)
+        heard, got, got_quality, facts, length = _heard(vd, tools, wav, voice, line, onsets, fps, rate)
+        first_p90 = (facts.get("onsets") or {}).get("p90_frames")
+        if first_p90 is not None and first_p90 > vd.MAX_ONSET_FRAMES:
+            # Once, the words are cut again where they were heard: each heard onset carried back into its phrase's raw
+            # take (``vd.heard_in_raw``) gives that take's word starts as the performance showed them, and the take
+            # that is heard closer to its plan is kept (11 Dec 2026, film 3's L01 failed 11.91 frames on raw starts
+            # whisper.cpp had timed late).
+            rows = {r["i"]: r["heard_s"] for r in facts["onsets"]["rows"]}
+            recut = []
+            for g, idx in enumerate(groups):
+                audio, starts, ends, span, words = pieces[g]
+                raw = vd.heard_in_raw([rows.get(i) for i in idx], starts, ends, [onsets[i][0] for i in idx],
+                                      [onsets[i][1] for i in idx])
+                again = vd.recut_starts(raw, words, span)
+                recut.append((audio, again, [*again[1:], span[1]], span, words))
+            second = _perform(vd, np, plan, groups, phrase_of, recut, line, rate)
+            tried = _heard(vd, tools, wav, second[0], line, second[1], fps, rate)
+            p90 = (tried[3].get("onsets") or {}).get("p90_frames")
+            kept = p90 is not None and p90 < first_p90
+            for entry in said:
+                entry["recut"] = {"first_p90_frames": first_p90, "recut_p90_frames": p90, "kept": kept}
+            if kept:
+                voice, onsets, scale, shifts = second
+                heard, got, got_quality, facts, length = tried
+            else:   # the first take stays: its file is written again over the trial's
+                vd.write_wav(wav, voice)
         measured = [abs(12 * math.log2(s["made_hz"] / s["raw_hz"]) - s["asked_st"]) for s in shifts
                     if s["raw_hz"] and s["made_hz"]]
         worst = round(max(measured), 3) if measured else None
@@ -1584,9 +1629,379 @@ def lift_to_splat(spec: Mapping[str, Any]) -> None:
                     "not show has no splats, so a camera that moves far from the one above sees holes"}, started, ran_on)
 
 
+# -- portrait_animate ------------------------------------------------------------------------------------------------
+
+#: LivePortrait's human weights under the models folder (``images/ml/models.txt``), by the setting its code reads each
+#: from. Its animal weights and X-Pose are not in the image.
+PORTRAIT_WEIGHTS = {"checkpoint_F": "base_models/appearance_feature_extractor.pth",
+                    "checkpoint_M": "base_models/motion_extractor.pth",
+                    "checkpoint_W": "base_models/warping_module.pth",
+                    "checkpoint_G": "base_models/spade_generator.pth",
+                    "checkpoint_S": "retargeting_models/stitching_retargeting_module.pth"}
+#: OpenCV Zoo's YuNet (MIT) finds the face in place of InsightFace's detector, whose weights are non-commercial; SFace
+#: (Apache-2.0) reads identity for the check. Both are the tool venv's models (``images/render_cpu.sh``).
+YUNET = "opencv-zoo/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+SFACE = "opencv-zoo/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+#: LivePortrait's own crops (its ``CropConfig``): the source a 512 square around the face at 2.3 times its landmarks'
+#: size, a little low; the driver one box for the whole clip at 2.2 times.
+SOURCE_CROP = {"dsize": 512, "scale": 2.3, "vy_ratio": -0.125, "flag_do_rot": True}
+DRIVER_CROP = {"scale": 2.2, "vx_ratio_crop_driving_video": 0.0, "vy_ratio": -0.1}
+PORTRAIT_MAX_SIDE, PORTRAIT_MOTION = 1280, {"all": "all", "expression": "exp", "pose": "pose", "lips": "lip",
+                                             "eyes": "eyes"}
+#: The checks' limits (``out/metrics.json``), set on the 10 Dec L4 bench (two synthetic MakeHuman faces, a 5 s driver
+#: that opens the mouth, blinks, smiles, lifts the brows and turns): identity read 0.906 median, 0.680 worst, where the
+#: driver against the source read 0.39, above SFace's own same-person line of 0.363, so the line is 0.6; expression
+#: read 0.17 off and 0.72 together; flicker 0.96 levels beyond the driver's own. expression: the face's moves read back
+#: with MediaPipe against the driver's, as a share of each move's range. flicker: a frame's face brightness jumping off
+#: the line between its neighbours by more than this many 8-bit levels beyond the driver's own.
+PORTRAIT_LIMITS = {"identity_min_cosine": 0.6, "expression_max_error": 0.35, "expression_min_correlation": 0.6,
+                   "flicker_max_levels": 2.0}
+#: MediaPipe's 478 points read as moves, each a share of the face's height or width: (name, a, b, scale a, scale b).
+FACE_MOVES = (("mouth", 13, 14, 10, 152), ("eye_left", 159, 145, 10, 152), ("eye_right", 386, 374, 10, 152),
+              ("smile", 61, 291, 234, 454), ("brow_left", 105, 159, 10, 152), ("brow_right", 334, 386, 10, 152))
+#: A move the driver makes over less than this (a share of the face) is not scored: nothing to follow. The bench
+#: driver's smallest move read 0.047; MediaPipe's own frame-to-frame wobble on a still face stays under 0.02.
+MOVE_FLOOR = 0.02
+#: Frames warped and decoded together. The L4 is busy at one frame (68 ms each in half precision); 4 keeps the call
+#: under 5 GiB, where 16 takes 12 GiB for no gain.
+PORTRAIT_BATCH = 4
+
+
+def face_points(spec: Mapping[str, Any], frames: Iterable[Any]) -> list[Any]:
+    """MediaPipe's 478 points of the largest face of each BGR frame, each frame on its own (no smoothing across frames,
+    so a jitter in the frames is not hidden), ``None`` where none was found."""
+    import cv2  # noqa: PLC0415
+    import mediapipe as mp  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    vision = mp.tasks.vision
+    finder = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_path=model(spec, "face_landmarker.task")), num_faces=2,
+        running_mode=vision.RunningMode.IMAGE))
+    found = []
+    for frame in frames:
+        height, width = frame.shape[:2]
+        faces = [np.array([[q.x * width, q.y * height] for q in face], np.float32) for face in
+                 finder.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))).face_landmarks]
+        found.append(max(faces, key=lambda a: float(np.ptp(a[:, 0]) * np.ptp(a[:, 1]))) if faces else None)
+    return found
+
+
+def face_moves(points: list[Any]) -> dict[str, Any]:
+    """Each move of ``FACE_MOVES`` a frame, from its first frame with a face (NaN where no face was found)."""
+    import numpy as np  # noqa: PLC0415
+
+    rows = {}
+    for name, a, b, c, d in FACE_MOVES:
+        rows[name] = np.array([np.nan if p is None else float(np.linalg.norm(p[a] - p[b]) / max(1.0, np.linalg.norm(p[c] - p[d])))
+                               for p in points])
+    turn = [np.nan if p is None else float((p[1, 0] - (p[234, 0] + p[454, 0]) / 2) / max(1.0, abs(p[454, 0] - p[234, 0])))
+            for p in points]
+    nod = [np.nan if p is None else float((p[1, 1] - (p[10, 1] + p[152, 1]) / 2) / max(1.0, abs(p[152, 1] - p[10, 1])))
+           for p in points]
+    rows["turn"], rows["nod"] = np.array(turn), np.array(nod)
+    for name, row in rows.items():
+        seen = row[~np.isnan(row)]
+        rows[name] = row - (seen[0] if len(seen) else 0.0)
+    return rows
+
+
+def follow_moves(driver: Mapping[str, Any], made: Mapping[str, Any]) -> dict[str, Any]:
+    """How each of the made face's moves follows the driver's: the mean gap as a share of the driver's range, and the
+    correlation; a move the driver hardly makes (under ``MOVE_FLOOR``) is listed but not scored."""
+    import numpy as np  # noqa: PLC0415
+
+    rows = {}
+    for name in driver:
+        both = ~np.isnan(driver[name]) & ~np.isnan(made[name])
+        d, m = driver[name][both], made[name][both]
+        span = float(np.ptp(d)) if len(d) else 0.0
+        row: dict[str, Any] = {"driver_range": round(span, 4), "made_range": round(float(np.ptp(m)) if len(m) else 0.0, 4),
+                               "frames": int(both.sum())}
+        if span >= MOVE_FLOOR and len(d) > 2:
+            row["error"] = round(float(np.mean(np.abs(d - m))) / span, 4)
+            row["correlation"] = round(float(np.corrcoef(d, m)[0, 1]) if np.std(m) > 0 else 0.0, 4)
+        rows[name] = row
+    return rows
+
+
+def brightness_spikes(frames: list[Any]) -> list[float]:
+    """Each inner frame's face brightness off the line between its neighbours, in 8-bit levels: the middle half of a
+    face crop, so a flicker shows and a steady change of light does not."""
+    import numpy as np  # noqa: PLC0415
+
+    levels = [float(np.mean(f[f.shape[0] // 4: 3 * f.shape[0] // 4, f.shape[1] // 4: 3 * f.shape[1] // 4])) for f in frames]
+    return [abs(levels[i] - (levels[i - 1] + levels[i + 1]) / 2) for i in range(1, len(levels) - 1)]
+
+
+def portrait_animate(spec: Mapping[str, Any]) -> None:
+    """LivePortrait (MIT) drives one still face with a performance clip: the face is found with YuNet and placed with
+    LivePortrait's own 203-point landmark model, the motion of each driving frame is carried to the still relative to
+    the driver's first frame, and the animated face is pasted back into the still. Every check is measured on the
+    frames written."""
+    import cv2  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+
+    p, started, dev = spec["params"], time.time(), device()
+    seconds: dict[str, float] = {}
+    sys.path.insert(0, spec["tools"]["liveportrait"])
+    from src.config.inference_config import InferenceConfig  # noqa: PLC0415 - the pinned code, its human parts only
+    from src.live_portrait_wrapper import LivePortraitWrapper  # noqa: PLC0415
+    from src.utils.camera import get_rotation_matrix  # noqa: PLC0415
+    from src.utils.crop import (crop_image, crop_image_by_bbox, parse_bbox_from_landmark,  # noqa: PLC0415
+                                paste_back, prepare_paste_back)
+    from src.utils.human_landmark_runner import LandmarkRunner  # noqa: PLC0415
+
+    weights = Path(model(spec, "liveportrait"))
+    cfg = InferenceConfig()
+    for key, name in PORTRAIT_WEIGHTS.items():
+        setattr(cfg, key, str(weights / name))
+    cfg.flag_use_half_precision, cfg.flag_force_cpu = dev == "cuda", dev != "cuda"
+    cfg.animation_region = PORTRAIT_MOTION[p.get("motion", "all")]
+    strength = float(p.get("strength", 1.0))
+    net = LivePortraitWrapper(cfg)
+    marks = LandmarkRunner(ckpt_path=str(weights / "landmark.onnx"), onnx_provider="cuda" if dev == "cuda" else "cpu")
+    finder_path = model(spec, YUNET)
+    seconds["load"] = round(time.time() - started, 2)
+
+    def five_points(rgb: Any) -> Any:
+        """The largest face's five points (eyes, nose, mouth corners), spread about their middle to the size of its
+        box: the landmark model's first crop is made from the points' extent, which InsightFace's 106 contour points
+        give as the whole face and five inner points would give as a third of it."""
+        height, width = rgb.shape[:2]
+        _, faces = cv2.FaceDetectorYN.create(finder_path, "", (width, height), 0.6, 0.3, 5000).detect(
+            cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+        if faces is None:
+            return None
+        face = max(faces, key=lambda f: f[2] * f[3])
+        five = face[4:14].reshape(5, 2).astype(np.float32)
+        middle = five.mean(axis=0)
+        return middle + (five - middle) * (max(face[2], face[3]) / max(1.0, float(np.ptp(five, axis=0).max())))
+
+    def landmarks(rgb: Any, near: Any) -> Any:
+        """LivePortrait's 203 points, placed from ``near`` (five points or the last frame's) and read again once."""
+        return marks.run(rgb, marks.run(rgb, near))
+
+    # the source: one still, its face cropped as LivePortrait was trained
+    source = picture(p["source"])
+    shrink = min(1.0, PORTRAIT_MAX_SIDE / max(source.shape[:2]))
+    if shrink < 1:
+        source = cv2.resize(source, (round(source.shape[1] * shrink), round(source.shape[0] * shrink)), interpolation=cv2.INTER_AREA)
+    source = source[: source.shape[0] // 2 * 2, : source.shape[1] // 2 * 2]
+    five = five_points(source)
+    if five is None:
+        fail(f"no face was found in {p['source']}: send a still where one face is seen from the front")
+    source_marks = landmarks(source, five)
+    crop = crop_image(source, source_marks, **SOURCE_CROP)
+    source_256 = cv2.resize(crop["img_crop"], (256, 256), interpolation=cv2.INTER_AREA)
+
+    # the driver: its face followed from the first frame, one box for the whole clip
+    clip = Clip(spec["tools"], p["driving"])
+    raw = [cv2.cvtColor(f, cv2.COLOR_BGR2RGB) for f in clip.load(int(p.get("max_frames", 750)))]
+    first = five_points(raw[0])
+    if first is None:
+        fail(f"no face was found in the first frame of {p['driving']}: cut the clip to start on the performer's face")
+    tracked, boxes = [], []
+    for k, frame in enumerate(raw):
+        tracked.append(landmarks(frame, first) if k == 0 else marks.run(frame, tracked[-1]))   # as LivePortrait tracks
+        box = parse_bbox_from_landmark(tracked[-1], **DRIVER_CROP)["bbox"]
+        boxes.append([box[0, 0], box[0, 1], box[2, 0], box[2, 1]])
+    box = np.mean(np.array(boxes), axis=0).tolist()
+    driver_512 = [crop_image_by_bbox(f, box, lmk=m, dsize=512, flag_rot=False, borderValue=(0, 0, 0))["img_crop"]
+                  for f, m in zip(raw, tracked)]
+    seconds["driver"] = round(time.time() - started - sum(seconds.values()), 2)
+
+    # the motion: LivePortrait's implicit keypoints, the driver's in batches
+    with torch.no_grad():
+        motion: dict[str, Any] = {}
+        for at in range(0, len(driver_512), 64):
+            batch = np.stack([cv2.resize(f, (256, 256), interpolation=cv2.INTER_AREA) for f in driver_512[at: at + 64]])
+            info = net.get_kp_info(torch.from_numpy(batch.astype(np.float32) / 255).permute(0, 3, 1, 2).to(net.device))
+            info["R"] = get_rotation_matrix(info["pitch"], info["yaw"], info["roll"])
+            for key in ("R", "exp", "t", "scale"):
+                motion.setdefault(key, []).append(info[key])
+        motion = {key: torch.cat(parts) for key, parts in motion.items()}
+        x_s_info = net.get_kp_info(net.prepare_source(source_256))
+        r_s = get_rotation_matrix(x_s_info["pitch"], x_s_info["yaw"], x_s_info["roll"])
+        f_s = net.extract_feature_3d(net.prepare_source(source_256))
+        x_s = net.transform_keypoint(x_s_info)
+        lip_zero = net.calc_combined_lip_ratio([0.0], source_marks)
+        lip_delta = net.retarget_lip(x_s, lip_zero) if lip_zero[0][0] >= cfg.lip_normalize_threshold else None
+        mask = prepare_paste_back(cfg.mask_crop, crop["M_c2o"], dsize=(source.shape[1], source.shape[0]))
+        outside = mask[..., 0] == 0
+        r_0, exp_0, t_0, scale_0 = motion["R"][0:1], motion["exp"][0:1], motion["t"][0:1], motion["scale"][0:1]
+        region = cfg.animation_region
+        writer = Writer(spec, video_name(spec, "animated"), source.shape[1], source.shape[0], clip.rate, clip.matrix,
+                        p["driving"] if clip.sound else None)
+        face_writer = Writer(spec, video_name(spec, "face"), 512, 512, clip.rate, clip.matrix)
+        made_512, made_full, outside_diff = [], [], 0
+        # every frame's driving keypoints at once, relative to the driver's first frame
+        count = len(driver_512)
+        delta = x_s_info["exp"].repeat(count, 1, 1)
+        moved = x_s_info["exp"] + (motion["exp"] - exp_0)
+        if region in ("all", "exp"):
+            delta = moved
+        elif region == "lip":
+            delta[:, [6, 12, 14, 17, 19, 20], :] = moved[:, [6, 12, 14, 17, 19, 20], :]
+        elif region == "eyes":
+            delta[:, [11, 13, 15, 16, 18], :] = moved[:, [11, 13, 15, 16, 18], :]
+        turned = region in ("all", "pose")
+        r_new = (motion["R"] @ r_0.permute(0, 2, 1)) @ r_s if turned else r_s.repeat(count, 1, 1)
+        scale_new = x_s_info["scale"] * (motion["scale"] / scale_0) if region == "all" else x_s_info["scale"].repeat(count, 1)
+        t_new = x_s_info["t"] + (motion["t"] - t_0) if turned else x_s_info["t"].repeat(count, 1)
+        t_new[..., 2] = 0
+        x_ss = x_s.repeat(count, 1, 1)
+        x_d = scale_new[..., None] * (x_s_info["kp"] @ r_new + delta) + t_new[:, None, :]
+        x_d = net.stitching(x_ss, x_d) + (lip_delta if lip_delta is not None else 0)
+        x_d = x_ss + (x_d - x_ss) * strength
+        faces: list[Any] = []
+        for i in range(count):
+            if i % PORTRAIT_BATCH == 0:   # the warp and decode, a batch of frames at a time on the GPU
+                n = min(PORTRAIT_BATCH, count - i)
+                faces = list(net.parse_output(net.warp_decode(f_s.expand(n, -1, -1, -1, -1), x_ss[i: i + n], x_d[i: i + n])["out"]))
+            face = faces[i % PORTRAIT_BATCH]
+            whole = paste_back(face, crop["M_c2o"], source, mask)
+            outside_diff = max(outside_diff, int(np.abs(whole[outside].astype(np.int16) - source[outside]).max()) if outside.any() else 0)
+            face_bgr, whole_bgr = cv2.cvtColor(face, cv2.COLOR_RGB2BGR), cv2.cvtColor(whole, cv2.COLOR_RGB2BGR)
+            writer.put(whole_bgr)
+            face_writer.put(face_bgr)
+            made_512.append(face_bgr)
+            if i % 5 == 0:
+                made_full.append(whole_bgr)
+        writer.close()
+        face_writer.close()
+    seconds["animate"] = round(time.time() - started - sum(seconds.values()), 2)
+
+    # the checks, on the frames written
+    matcher = cv2.FaceRecognizerSF.create(model(spec, SFACE), "")
+
+    def identity(bgr: Any) -> Any:
+        height, width = bgr.shape[:2]
+        _, faces = cv2.FaceDetectorYN.create(finder_path, "", (width, height), 0.6, 0.3, 5000).detect(bgr)
+        return None if faces is None else matcher.feature(matcher.alignCrop(bgr, max(faces, key=lambda f: f[2] * f[3])))
+
+    held = identity(cv2.cvtColor(source, cv2.COLOR_RGB2BGR))
+    performer = identity(cv2.cvtColor(raw[0], cv2.COLOR_RGB2BGR))
+    cosines = [float(matcher.match(found, held, cv2.FaceRecognizerSF_FR_COSINE)) for found in map(identity, made_full)
+               if found is not None and held is not None]
+    driver_bgr = [cv2.cvtColor(f, cv2.COLOR_RGB2BGR) for f in driver_512]
+    with ThreadPoolExecutor(2) as pool:   # the two readings side by side: MediaPipe works outside the interpreter's lock
+        read_driver, read_made = pool.submit(face_points, spec, driver_bgr), pool.submit(face_points, spec, made_512)
+        follows = follow_moves(face_moves(read_driver.result()), face_moves(read_made.result()))
+    scored = {k: v for k, v in follows.items() if "error" in v}
+    read = min(v["frames"] for v in follows.values()) >= len(made_512) / 2   # both faces read in half the frames at least
+    # a driver that makes no move past the floor has nothing to stray from; a face not read is not measured
+    error = (float(np.mean([v["error"] for v in scored.values()])) if scored else 0.0) if read else float("nan")
+    correlation = float(np.mean([v["correlation"] for v in scored.values()])) if scored else float("nan")
+    made_spike, driver_spike = brightness_spikes(made_512), brightness_spikes(driver_bgr)
+    flicker = max(made_spike, default=0.0) - max(driver_spike, default=0.0)
+    seconds["checks"] = round(time.time() - started - sum(seconds.values()), 2)
+
+    vd, lim = voice_direction(), PORTRAIT_LIMITS
+    median_cos = float(np.median(cosines)) if cosines else float("nan")
+
+    def row(id: str, kind: str, ok: bool, value: Any, limit: Any, reason: str) -> dict[str, Any]:
+        measured = value is not None and not (isinstance(value, float) and math.isnan(value))
+        return vd.rr.check(id, kind, "pass" if ok and measured else "fail", round(value, 4) if measured else vd.rr.NOT_MEASURED,
+                           limit, tool="video.portrait_animate", reason=None if ok and measured else reason)
+    checks = [
+        row("identity_cosine", "blocker", median_cos >= lim["identity_min_cosine"], median_cos,
+            {"min": lim["identity_min_cosine"]}, "the animated face does not read as the source's person (SFace, the "
+            "median over every fifth frame): a turn past what the still shows, or a source face too small or soft"),
+        row("expression_error", "blocker", error <= lim["expression_max_error"], error, {"max": lim["expression_max_error"]},
+            "the face's moves stray from the driver's (MediaPipe, a share of each move's range): read follows in the "
+            "report for the move that strays"),
+        row("expression_correlation", "warning", correlation >= lim["expression_min_correlation"], correlation,
+            {"min": lim["expression_min_correlation"]}, "the face's moves keep the driver's timing only loosely"),
+        row("flicker_levels", "blocker", flicker <= lim["flicker_max_levels"], flicker, {"max": lim["flicker_max_levels"]},
+            "the face's brightness jumps between frames more than the driver's own does"),
+        row("outside_face_unchanged", "blocker", outside_diff == 0, float(outside_diff), {"max": 0},
+            "a pixel outside the pasted face changed from the source"),
+    ]
+    vd.write_metrics("video.portrait_animate", inputs={name: vd.sha256_file(p[name]) for name in ("source", "driving")},
+                     thresholds=dict(lim), checks=checks,
+                     quality={"identity_cosine": min(1.0, max(0.0, (median_cos - lim["identity_min_cosine"]) /
+                                                              (1 - lim["identity_min_cosine"]))) if cosines else 0.0},
+                     extra={"facts": {"frames": len(made_512), "fps": round(clip.fps, 4), "follows": follows,
+                                      "identity": {"median": round(median_cos, 4) if cosines else None,
+                                                   "worst": round(min(cosines), 4) if cosines else None,
+                                                   "stills": len(cosines),
+                                                   "driver_against_source": None if held is None or performer is None else
+                                                   round(float(matcher.match(performer, held, cv2.FaceRecognizerSF_FR_COSINE)), 4)},
+                                      "flicker": {"made_max_levels": round(max(made_spike, default=0.0), 3),
+                                                  "driver_max_levels": round(max(driver_spike, default=0.0), 3)}}})
+    print(json.dumps({"portrait_seconds": seconds}), flush=True)
+    report({"op": "video.portrait_animate", "frames": len(made_512), "width": source.shape[1], "height": source.shape[0],
+            "fps": round(clip.fps, 4), "motion": p.get("motion", "all"), "strength": strength,
+            "face_box": [round(float(v), 1) for v in cv2.boundingRect(np.argwhere(mask[..., 0] > 0)[:, ::-1].astype(np.int32))],
+            "sound": "the driver's" if clip.sound else None,
+            "model": "LivePortrait (MIT), KlingTeam/LivePortrait, its human weights; faces found by YuNet (MIT)",
+            "note": "the still's person with the driver's moves; read out/metrics.json before using the take"}, started)
+
+
+# -- mocap ------------------------------------------------------------------------------------------------------------
+
+def beside(name: str) -> Any:
+    """A module beside this file, loaded by path once (``-I`` keeps this folder off ``sys.path``)."""
+    import importlib.util  # noqa: PLC0415
+
+    stem = name.removesuffix(".py")
+    if stem not in sys.modules:
+        found = importlib.util.spec_from_file_location(stem, Path(__file__).with_name(name))
+        module = importlib.util.module_from_spec(found)
+        sys.modules[stem] = module
+        found.loader.exec_module(module)
+    return sys.modules[stem]
+
+
+def mocap_retarget(spec: Mapping[str, Any], bvh: Path, p: Mapping[str, Any]) -> dict[str, Any]:
+    """The BVH on ``params.figure`` by ``motion_build.py`` in the image's Blender, the step ``motion.retarget`` runs,
+    its outputs under ``out/retarget/``; its report's bone map, scale, limb errors and cleanup scores come back."""
+    options = {}
+    if p.get("options"):
+        try:
+            options = json.loads(Path(p["options"]).read_text())
+        except (OSError, ValueError) as error:
+            fail(f"options is not a JSON file: {error}")
+        if not isinstance(options, dict):
+            fail("options is a JSON object {schema?, bone_map?, cleanup?}")
+    folder = (OUT / "retarget").resolve()
+    folder.mkdir(parents=True, exist_ok=True)
+    build = {"figure": str(Path(p["figure"]).resolve()), "options": options, "name": p.get("name", "mocap"),
+             "animation": None, "fps": None, "out": str(folder), "source": str(bvh.resolve())}
+    Path(".motion_build.json").write_text(json.dumps(build))
+    done = subprocess.run([spec["tools"]["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3",
+                           "--python", str(Path(__file__).with_name("motion_build.py")), "--",
+                           str(Path(".motion_build.json").resolve())], capture_output=True, text=True)
+    if done.returncode or not (folder / "report.json").is_file():
+        fail(f"the retarget onto {p['figure']} did not finish: {(done.stderr or done.stdout)[-300:]}")
+    facts = json.loads((folder / "report.json").read_text())
+    return {key: facts[key] for key in ("bone_map", "scale", "limbs", "cleanup") if key in facts}
+
+
+def mocap(spec: Mapping[str, Any]) -> None:
+    """MoCapAnything V2 (MIT) on a filmed body, checked, and optionally put on a figure (``mocap.py``)."""
+    started = time.time()
+    mo, mc = beside("mocap.py"), beside("motion_core.py")
+    try:
+        facts = mo.run(spec, mc, lambda bvh, p: mocap_retarget(spec, bvh, p))
+    except mo.MocapRefusal as refusal:
+        mo.note_refusal(refusal)
+        fail(str(refusal))
+    report({"op": "video.mocap", **facts,
+            "models": {"motion": "MoCapAnything V2 (MIT), kehong/MoCapAnythingV2-weights",
+                       "image": "DINOv2-L (Apache-2.0), facebook/dinov2-large, half precision",
+                       "matte": "BiRefNet lite (MIT), the image's rembg birefnet-general-lite",
+                       "check": "MediaPipe Pose Landmarker full (Apache-2.0)"},
+            "note": "the travel is read from the subject's box in a still camera: a crouch reads as a step away, and a "
+                    "moving camera moves the figure"}, started)
+
+
 VERBS: dict[str, Callable[[Mapping[str, Any]], None]] = {
     "speak": speak, "direct": direct, "lip_sync": lip_sync, "grade_match": grade_match, "relight": relight, "interpolate": interpolate,
-    "upscale": upscale, "from_audio": from_audio, "geometry": geometry, "lift_to_splat": lift_to_splat}
+    "upscale": upscale, "from_audio": from_audio, "geometry": geometry, "lift_to_splat": lift_to_splat,
+    "portrait_animate": portrait_animate, "mocap": mocap}
 
 
 def main(argv: list[str]) -> int:

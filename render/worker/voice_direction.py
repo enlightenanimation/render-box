@@ -92,6 +92,9 @@ STRETCH = (0.5, 2.0)
 SLOT_FIT = (0.8, 1.25)
 #: Sound kept before a phrase's first word and after its last, and the crossfade between words, in seconds.
 LEAD_S, TAIL_S, JOIN_S = 0.02, 0.06, 0.008
+#: The silence whisper.cpp hears after every sound it times (``transcribe``), so the last words are not timed at the
+#: end of the file.
+HEARD_PAD_S = 1.0
 FPS = 24
 #: The check's default limits: starting points to calibrate on live renders.
 MAX_WER = 0.1
@@ -489,14 +492,18 @@ def whisper_words(doc: Mapping[str, Any]) -> list[dict[str, Any]]:
 
 def transcribe(tools: Mapping[str, str], path: str | Path, language: str = "auto", start_s: float = 0.0,
                length_s: float | None = None) -> list[dict[str, Any]]:
-    """The timed words whisper.cpp hears in ``path`` (from ``start_s``, for ``length_s``), times from ``start_s``."""
+    """The timed words whisper.cpp hears in ``path`` (from ``start_s``, for ``length_s``), times from ``start_s``. The
+    sound is heard with ``HEARD_PAD_S`` of silence after it: whisper.cpp times the words of a segment that ends at the
+    end of its file toward that end (11 Dec 2026, film 3's L01: "last" and "one?" both heard at 1.99 s of a 2.0 s line,
+    and on the raw phrase the words after "Did" squeezed late), and the padding moves no time it reports."""
     whisper, model = tools.get("whisper"), Path(str(tools.get("models"))) / "ggml-small.bin"
     if not whisper or not Path(whisper).is_file() or not model.is_file():
         raise DialogueAbsent("this image has no whisper.cpp with its ggml-small model")
     with tempfile.TemporaryDirectory() as scratch:
         wav, base = Path(scratch) / "heard.wav", Path(scratch) / "heard"
-        ffmpeg(tools, *LOCAL, "-ss", f"{start_s:.4f}", "-i", path, *(["-t", f"{length_s:.4f}"] if length_s else []),
-               "-vn", "-map", "0:a:0", "-ac", 1, "-ar", 16000, "-c:a", "pcm_s16le", wav)
+        ffmpeg(tools, *LOCAL, "-ss", f"{start_s:.4f}", *(["-t", f"{length_s:.4f}"] if length_s else []), "-i", path,
+               "-vn", "-map", "0:a:0", "-ac", 1, "-ar", 16000, "-af", f"apad=pad_dur={HEARD_PAD_S}", "-c:a", "pcm_s16le",
+               wav)
         done = subprocess.run([whisper, "-m", str(model), "-f", str(wav), "-l", language, "-t", str(os.cpu_count() or 4),
                                "-ojf", "-of", str(base), "-np"], capture_output=True, text=True)
         if done.returncode:
@@ -866,6 +873,40 @@ def env_span(env: Any, below_peak_db: float = 30.0) -> tuple[float, float] | Non
     return round(float(loud[0]) * HOP_S, 4), round(float(loud[-1] + 1) * HOP_S, 4)
 
 
+#: A phrase's words are where its loudness comes within ``SPEECH_DB`` of its loudest hop; each end is carried outward
+#: over the touching hops still within ``env_span``'s 30 dB, at most ``EDGE_S`` (a soft first or last consonant).
+SPEECH_DB, EDGE_S = 20.0, 0.12
+
+
+def voiced_span(env: Any, near_db: float = SPEECH_DB, below_peak_db: float = 30.0, edge_s: float = EDGE_S) -> tuple[float, float] | None:
+    """Where a phrase's words are, in seconds: from the first to the last hop within ``near_db`` of the loudest, each
+    end carried outward over the hops that touch it and stay within ``below_peak_db``, for at most ``edge_s``. A breath
+    before the first word stays out of it: on film 3's L01 (11 Dec 2026) Qwen3-TTS gave half a second of unvoiced
+    breath 25 dB under the voice, then silence, then the words; ``env_span`` took the breath for speech, whisper.cpp
+    timed "Did we miss" inside it, and the breath was cut as the first word, so "Did" sounded 0.86 s after its plan."""
+    import numpy as np  # noqa: PLC0415
+
+    if not len(env) or float(np.max(env)) < -60:
+        return None
+    top = float(np.max(env))
+    loud = np.nonzero(env >= top - near_db)[0]
+    first, last, edge, floor = int(loud[0]), int(loud[-1]), int(round(edge_s / HOP_S)), top - below_peak_db
+    lo, hi = first, last
+    while lo > 0 and first - lo < edge and env[lo - 1] >= floor:
+        lo -= 1
+    while hi < len(env) - 1 and hi - last < edge and env[hi + 1] >= floor:
+        hi += 1
+    return round(lo * HOP_S, 4), round((hi + 1) * HOP_S, 4)
+
+
+def heard_speech(tools: Mapping[str, str], path: str | Path, span: tuple[float, float]) -> list[dict[str, Any]]:
+    """whisper.cpp's timed words over only the speech ``span`` of ``path``, timed in the file. What comes before the
+    words is not heard: whisper.cpp times its first word from the start of what it hears, and on film 3's L01 it laid
+    "Did we miss" over the breath and the silence before them (0.0, 0.26 and 0.42 s, where the voice starts at 0.88)."""
+    return [{**w, "start": round(w["start"] + span[0], 4), "end": round(w["end"] + span[0], 4)}
+            for w in transcribe(tools, path, "auto", span[0], span[1] - span[0])]
+
+
 def best_shift(guide: Any, line: Any, most: int) -> tuple[int, float | None]:
     """The hop shift (``-most`` to ``most``) at which ``line``'s envelope best matches ``guide``'s, and the correlation:
     positive moves the line later."""
@@ -1052,6 +1093,31 @@ def shape_word(segment: Any, rate: int, length: int, pitch_st: float, gain_db: f
     return np.pad(y, (0, max(0, length - len(y))))[:length]
 
 
+#: The shortest time a letter of a word is given when its start comes from whisper.cpp (seconds).
+MIN_LETTER_S = 0.04
+
+
+def heard_in_raw(heard: Sequence[float | None], starts: Sequence[float], ends: Sequence[float],
+                 onsets: Sequence[float], planned_ends: Sequence[float]) -> list[float | None]:
+    """Each heard onset of a performed phrase (seconds in the line) carried back into the phrase's raw take: a word
+    placed at ``[onsets[k], planned_ends[k])`` was cut from ``[starts[k], ends[k])`` of the take and stretched evenly,
+    so a sound heard at ``h`` inside it is at the same fraction of that raw piece. A word heard inside another word's
+    place was cut into that word (11 Dec 2026, film 3's L01: "we" heard at 0.82 s inside "Did"'s 0.02 to 1.04 s); one
+    heard outside every place, or not heard, is None."""
+    out: list[float | None] = []
+    for h in heard:
+        raw = None
+        if h is not None and onsets and h < onsets[0]:   # heard in the lead before the first word: its start
+            raw = round(float(starts[0]), 4)
+        elif h is not None:
+            for t0, t1, a, b in zip(onsets, planned_ends, starts, ends):
+                if t0 <= h < t1 and t1 > t0:
+                    raw = round(a + (h - t0) / (t1 - t0) * (b - a), 4)
+                    break
+        out.append(raw)
+    return out
+
+
 def word_bounds(heard: Sequence[Mapping[str, Any]], words: Sequence[str], span: tuple[float, float]) -> tuple[list[float], str]:
     """Each word's start in a generated phrase (seconds): whisper.cpp's timed words aligned to the script where it heard
     the word as itself (inside the speech ``span`` and in order), and the words between two known starts given the
@@ -1061,12 +1127,42 @@ def word_bounds(heard: Sequence[Mapping[str, Any]], words: Sequence[str], span: 
     for i, t in enumerate(heard_onsets(words, heard)):
         if t is not None and span[0] - 0.1 <= t < span[1] and (not known or t > known[-1][1] + 0.02):
             known.append((i, max(t, span[0])))
-    anchors = known if known and known[0][0] == 0 else [(0, span[0]), *known]
-    anchors.append((len(words), span[1]))
-    out: list[float] = [0.0] * len(words)
+    # whisper.cpp times a phrase's last word late, which left "one?" 0.09 s and stretched "last" over most of it on
+    # the cinematic short (heard 9.6 frames from its plan). A start that leaves its words under MIN_LETTER_S a letter
+    # before the next anchor is not trusted; the letters share that time instead.
+    while True:
+        ends = [t for _, t in known[1:]] + [span[1]]
+        nexts = [j for j, _ in known[1:]] + [len(words)]
+        bad = [k for k, ((i, t), j, end) in enumerate(zip(known, nexts, ends))
+               if end - t < MIN_LETTER_S * sum(chars[i:j])]
+        if not bad:
+            break
+        del known[bad[-1]]
+    return anchored_starts(known, chars, span), "whisper" if known else "letters"
+
+
+def recut_starts(raw: Sequence[float | None], words: Sequence[str], span: tuple[float, float]) -> list[float]:
+    """Each word's start in a phrase's raw take from where the performance was heard (``heard_in_raw``): a carried
+    onset is kept where it falls inside the speech ``span``, after the last one kept, and the words between share the
+    time by their letters. These starts were measured on the performed sound, so none is dropped for its length (the
+    ``MIN_LETTER_S`` guard is for whisper.cpp's own times on the raw take)."""
+    chars = [max(1, len(norm_word(w))) for w in words]
+    known: list[tuple[int, float]] = []
+    for i, t in enumerate(raw):
+        if t is not None and span[0] <= t < span[1] and (not known or t > known[-1][1] + 0.02):
+            known.append((i, t))
+    return anchored_starts(known, chars, span)
+
+
+def anchored_starts(known: Sequence[tuple[int, float]], chars: Sequence[int], span: tuple[float, float]) -> list[float]:
+    """Each word's start from the ``known`` ``(word, start)`` anchors, in order: the words between two anchors (and
+    before the first, from ``span``'s start, and after the last, to its end) share that time by their letters."""
+    anchors = list(known) if known and known[0][0] == 0 else [(0, span[0]), *known]
+    anchors.append((len(chars), span[1]))
+    out: list[float] = [0.0] * len(chars)
     for (i0, t0), (i1, t1) in zip(anchors, anchors[1:]):
         total, at = sum(chars[i0:i1]) or 1, t0
         for i in range(i0, i1):
             out[i] = round(at, 4)
             at += (t1 - t0) * chars[i] / total
-    return out, "whisper" if known else "letters"
+    return out

@@ -21,3 +21,7 @@ Split a sample with alpha 0.75 at its midpoint. Compare the composed halves with
 ## Provenance
 
 [Pinned upstream reference](https://github.com/AcademySoftwareFoundation/OpenEXR/blob/56ad82230525d0e47ba4e89ac1ec9864359c620f/website/InterpretingDeepPixels.rst#L424) · [Upstream terms](https://github.com/AcademySoftwareFoundation/OpenEXR/blob/56ad82230525d0e47ba4e89ac1ec9864359c620f/LICENSE.md) (BSD-3-Clause).
+
+## Links
+
+- uses [openexr](../tool/openexr.md) (`tool:openexr`): docs/methods-compositing-vfx.md#preserve-extinction-when-subdividing-a-deep-fog-sample names openexr

@@ -326,7 +326,9 @@ Permissive licence with an explicit patent grant; keep the notice and state chan
 - [Kokoro](../tool/kokoro.md) (`tool:kokoro`) requires this
 - [lama-fp32](../tool/lama-fp32.md) (`tool:lama-fp32`) requires this
 - [libtbb12](../tool/libtbb12.md) (`tool:libtbb12`) requires this
+- [manifold3d](../tool/manifold3d.md) (`tool:manifold3d`) requires this
 - [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`) requires this
+- [mink](../tool/mink.md) (`tool:mink`) requires this
 - [MuJoCo](../tool/mujoco.md) (`tool:mujoco`) requires this
 - [Newton](../tool/newton-physics.md) (`tool:newton-physics`) requires this
 - [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`) requires this

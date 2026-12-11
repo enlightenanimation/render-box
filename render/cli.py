@@ -19,9 +19,10 @@ engine's ``verbs.py`` and ``protocol.py`` (the one splitting rule) it uses the s
 The installed command ``render`` is ``entry``: local commands come first, ``render serve`` (``serve.main``, the
 same as ``python3 -m render.serve``), ``render setup`` (``toolchain.main``: find and fetch the host's tools),
 ``render key`` (prints the local tenant key from the data folder), ``render world pack`` and ``render world fetch``
-(``download.main``: a compressed ``.rwb.gz`` world download, made from an export and checked on the way back in) and
-``render --version``; every other word goes to ``main``, the remote client above. No verb is named ``serve``,
-``setup`` or ``key``, nor ``world_pack`` or ``world_fetch``. Each is imported only when named, so the client stays
+(``download.main``: a compressed ``.rwb.gz`` world download, made from an export and checked on the way back in),
+``render ale export`` and ``render ale lint`` (``ale.main``: an ALE task folder from a world export, and its lint)
+and ``render --version``; every other word goes to ``main``, the remote client above. No verb is named ``serve``,
+``setup``, ``key`` or ``ale``, nor ``world_pack`` or ``world_fetch``. Each is imported only when named, so the client stays
 standard-library only.
 """
 from __future__ import annotations
@@ -187,7 +188,7 @@ def main(argv: Sequence[str], env: Mapping[str, str] | None = None, out: TextIO 
 
 
 #: The commands that run on this host instead of calling an engine.
-LOCAL = ("serve", "setup", "key")
+LOCAL = ("serve", "setup", "key", "ale")
 #: The ``world`` commands that run on this host (``download.main``); every other ``world`` word is a verb.
 LOCAL_WORLD = ("pack", "fetch")
 
@@ -217,7 +218,7 @@ def _key(out: TextIO, err: TextIO) -> int:
 
 def entry(argv: Sequence[str] | None = None) -> int:
     """The ``render`` console script: ``render serve``, ``render setup``, ``render key``, ``render world pack``,
-    ``render world fetch``, ``render --version``, else the remote client (``main``)."""
+    ``render world fetch``, ``render ale``, ``render --version``, else the remote client (``main``)."""
     words = list(sys.argv[1:] if argv is None else argv)
     if words == ["--version"]:
         sys.stdout.write(f"render {_version()}\n")
@@ -232,6 +233,10 @@ def entry(argv: Sequence[str] | None = None) -> int:
         from . import toolchain  # noqa: PLC0415
 
         return toolchain.main(words[1:])
+    if words and words[0] == "ale":
+        from . import ale  # noqa: PLC0415
+
+        return ale.main(words[1:])
     if words[:1] == ["world"] and words[1:2] and words[1] in LOCAL_WORLD:
         from . import download  # noqa: PLC0415
 

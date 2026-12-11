@@ -10,6 +10,7 @@ Polygon file format for meshes and point clouds with per-vertex attributes.
 ## Linked from
 
 - [Read a room layout as structured language from a point cloud](../method/read-a-room-layout-as-structured-language-from-a-point-cloud.md) (`method:read-a-room-layout-as-structured-language-from-a-point-cloud`) uses this
+- [splat.train](../op/splat.train.md) (`op:splat.train`) uses this
 - [Arbor constraint benchmark](../verifier/arbor-constraint-benchmark.md) (`verifier:arbor-constraint-benchmark`) verifies this
 - [CAD example snapshots per export format](../verifier/cad-example-snapshots-per-export-format.md) (`verifier:cad-example-snapshots-per-export-format`) verifies this
 - [LingBot-Map 3D reconstruction benchmark](../verifier/lingbot-map-3d-reconstruction-benchmark.md) (`verifier:lingbot-map-3d-reconstruction-benchmark`) verifies this

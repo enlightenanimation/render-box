@@ -1,0 +1,80 @@
+---
+name: render-box-robotics-export
+description: Package a finished Render Box world (a Real2Sim scene, robot model or hardware design) as an ALE robotics task folder, with the agent-visible files apart from the verifier's ground truth and hidden instances from forks, then lint it. Use when a world is ready to become a benchmark task.
+---
+
+# Export a world as an ALE task
+
+ALE (Agent's Last Exam) runs a task from a folder: `task.toml`, `instruction.md`, `environment/` (what the agent's
+machine is built from and sees), `tests/` (the verifier, run apart from the agent) and `solution/` (the oracle).
+`render ale export` writes that folder from a world export, and `render ale lint` checks it. Both run on your own
+computer from the `.rwb` that `world_export` answers: every byte is checked against the world's SHA-256 manifest,
+and the same world always gives the same folder, byte for byte. Read `render-box-worlds` first.
+
+## Lay the world out
+
+One version of the task world holds:
+
+| Path | Becomes | Holds |
+| --- | --- | --- |
+| `ale/task.json` | `task.toml`, `tests/assets/metric.json` | `render.ale_task.v1`: `platform`, `slug`, `keywords`, `notes`, `metric`, `budgets` |
+| `ale/instruction.md` | `instruction.md` | What the agent must do and where it writes: `/home/user/submission/` |
+| `visible/**` | `environment/assets/**` | Calibrated photos, spec and drawing PDFs, a practice scene |
+| `hidden/verify.py` | `tests/verify.py` | The verifier: writes `{"reward": r}` with `r` in [0, 1] |
+| `hidden/**` | `tests/assets/**` | Ground truth: reference meshes, MJCF, poses, tolerances |
+| `solution/solve.sh`, `solution/**` | `solution/` | The oracle, which must score 1 |
+
+Every other path (work files, `.blend` scenes, X-Ray renders, logs) stays out of the task, so keep working files
+anywhere else in the world. `ale/task.json`:
+
+```json
+{"kind": "render.ale_task.v1", "platform": "robotics", "slug": "mug-pose-twin",
+ "keywords": ["real2sim", "pose"], "notes": "One AHa-3D pose pass; physics check stable.",
+ "metric": {"name": "pose_within_tolerance", "lo": 0, "hi": 1},
+ "budgets": {"agent_timeout_s": 3600, "verifier_timeout_s": 600, "build_timeout_s": 1800,
+             "cpus": 4, "memory_mb": 8192, "storage_mb": 16384, "gpus": 0}}
+```
+
+The metric scores the outcome (pose error inside tolerance, joints that reach, a part that fits). Never a time.
+
+## Make the hidden instances
+
+A hidden instance is the same task with something the agent never saw changed: another object pose, mass, light or
+seed. Make each one as a fork of the task version (`world_create {fork: {world, version}}`, or `world_branch`), write
+its files under `instance/` in the fork, and name the forks `i0`, `i1`, ... with no gap. The verifier reads
+`tests/assets/instances/<id>/` and scores the submission on each. Run the physics check (`physics.run`,
+`physics.measure`) on every instance before you export: an instance whose scene explodes or interpenetrates
+scores the simulator, not the agent.
+
+## Export and lint
+
+1. `world_export {world_id, versions: "head"}` for the task world and for each fork; fetch each `.rwb` from its link.
+2. `render ale export task.rwb --instance i0=f0.rwb --instance i1=f1.rwb ... --out <ale checkout>`. It writes
+   `tasks/<platform>/<slug>/` and answers `{task, files, assets, instances, provenance}`. `--version N` exports an
+   earlier version.
+3. `render ale lint tasks/<platform>/<slug>` answers `{pass, faults: [{code, message}]}`. Export already lints what
+   it writes and leaves the last good folder in place on a fault.
+4. Prove the verifier: run `tests/verify.py` once on an empty submission (reward 0) and once on the oracle's output
+   (reward 1), each in a fresh `sandbox.run` with the task folder as input. Both are what `ale validate` checks.
+
+## Refusals
+
+| Code | Fix |
+| --- | --- |
+| `ALE_WORLD_INVALID` | The version lacks `ale/task.json`, `ale/instruction.md`, `hidden/verify.py` or `solution/solve.sh`, or `task.json` is not a whole `render.ale_task.v1`. |
+| `ALE_INSTANCE_NOT_A_FORK` | An instance bundle's first version does not have the task world as parent: fork it from the task world. |
+| `ALE_INSTANCES` | Instances are not `i0..iN` with no gap, or there are none. |
+| `ALE_METRIC_RANGE` | The metric is not over [0, 1]. Normalise it. |
+| `ALE_WALL_CLOCK_METRIC` | The metric names a time, or `verify.py` reads a clock. Score the result, not the speed. |
+| `ALE_BUDGET` | A budget is outside its bounds (`ale.BUDGET_BOUNDS`). |
+| `ALE_HIDDEN_LEAK` | A visible file equals a verifier or oracle file, or names a hidden path. Move it under `hidden/`. |
+| `ALE_ASSET_HASH_MISMATCH` | `environment/assets.sha256` and the asset bytes differ. Export again; never edit a task by hand. |
+| `ALE_UNKNOWN_KEY`, `ALE_TASK_INVALID`, `ALE_SCHEMA_VERSION`, `ALE_ARTIFACTS`, `ALE_VERIFIER_NOT_SEPARATE`, `ALE_BASE_UNPINNED`, `ALE_VERIFIER_MISSING`, `ALE_SOLUTION_MISSING`, `ALE_UNEXPECTED_FILE` | The folder was edited by hand. Export it again from the world. |
+
+## What is fixed
+
+`schema_version = "1.4+ale.1"`, `artifacts = ["/home/user/submission"]`, `[verifier] environment_mode =
+"separate"`, the agent without network, `FROM ghcr.io/agentslastexam/container-ubuntu22-base:0.1.1`, and
+`tests/test.sh` running `python3 verify.py`. ALE's robotics task repository is private: these follow its public base
+task repository and its engine's documented lint, so check a first task with ALE's own `ale lint` and `ale validate`
+before you send a batch, and add what they find to `lessons.md`.

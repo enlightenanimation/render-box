@@ -18,7 +18,12 @@ __pycache__/
 /render/worker/motion_build.py
 /render/worker/blender_facts.py
 /render/worker/blender_trace.py
+/render/worker/blender_passes.py
 /render/worker/blender_splats.py
+/render/worker/blender_molecules.py
+/render/images/ml/portrait_face.py
+/render/worker/blender_liquid.py
+/render/worker/liquid_smoke_scene.py
 /render/worker/pb_material.py
 /render/worker/camera_solve_blend.py
 /render/ci/passlist_scene.py

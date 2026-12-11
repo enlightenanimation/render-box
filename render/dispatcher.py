@@ -67,6 +67,9 @@ by the work of the last two days.
 
 Admission. ``max_workers`` caps the number of worker units the dispatcher can grant. A call can hold one or
 more units depending on its items and the operation's seats per worker. A session holds a unit for its lifetime.
+With several gateways ``max_workers`` is the fleet they share: each counts, beside its own units, the CPU units the
+other gateways' open work holds as their ledgers last said (``_peer_units``, read every ``PEER_REFRESH_S``), but only
+for work whose lease its gateway still holds, so a stopped gateway's rows free their units once its leases lapse.
 The tier may report fewer units than the configured cap. The GPU tier accounts for its allocated nodes separately.
 The host supplies a priority reserve through ``reserved()``. The dispatcher reads it before each admission and
 preserves unused higher-priority reserves. A tenant's ``max_running`` caps its units, sessions and queued calls.
@@ -508,6 +511,10 @@ SESSION_LOAD_S = 900
 #: ``resume`` deletes a render worker no open call names only once it is this old, so a worker another replica made
 #: after this one read the ledger is never taken from under its call.
 RESUME_SWEEP_GRACE_S = 60
+#: After a restart a running call with no handle starts again; that start ends inside the tier's ``lead_s`` (a GPU
+#: node's ``allocate_s + boot_s``), and never before this, or the call settles ``WORKER_LOST`` (10 Dec 2026: a start
+#: that found its machine deleted waited 12 hours as ``WORKER_STARTING`` and held every deploy's drain).
+RESUME_START_MIN_S = 600
 #: A split capture's part output, the file its join reads as ``parts/<index>.mp4``.
 JOIN_PART = "out/capture.mp4"
 #: The file a scene session's ``save`` writes (``worker/session_blender.py``), which a world's writing session commits
@@ -1454,6 +1461,14 @@ class Dispatcher:
         self.peers = peers
         self._peer_seen: Any = None
         self._peer_calls: dict[str, _Call] = {}
+        #: The CPU units the other gateways' live open work holds (``_peer_held``), by the holder's name there: a
+        #: top-level call's id, or ``host:<worker>`` for a session host. Admission counts them against ``max_workers``.
+        self._peer_units: dict[str, int] = {}
+        #: After ``resume``, the one check that settles the open calls whose machines are gone (``_settle_gone``);
+        #: a resumed start waits for it, so it never makes a second machine for a call that check settles.
+        self._gone_check: asyncio.Task | None = None
+        #: The bound on a resumed start (``_resumed_start_s``); None reads it from the tier.
+        self.resume_start_s: float | None = None
         self.tenants = {t.name: t for t in tenants.values()}
         self.images, self.clock, self.poll_interval_s = dict(images), clock, poll_interval_s
         self.max_workers = max_workers
@@ -1667,7 +1682,11 @@ class Dispatcher:
     # -- admission ----------------------------------------------------------------------------------------------
 
     def _aca_running(self) -> int:
-        return sum(h[2] for h in self._held.values() if not h[3])
+        """The CPU units in use across the fleet: this engine's, and those another gateway's live open work holds
+        (none it holds itself, such as a call it adopted)."""
+        own = sum(h[2] for h in self._held.values() if not h[3])
+        return own + sum(units for holder, units in self._peer_units.items()
+                         if holder not in self._held and holder not in self._calls)
 
     def _gpu_busy(self) -> int:
         return sum(h[2] for h in self._held.values() if h[3])
@@ -2694,10 +2713,39 @@ class Dispatcher:
             return False
         try:
             seen = await self._off(self.peers.fold)
+            units = await self._off(self._peer_held, seen) if self.leases is not None else {}
         except Exception:  # noqa: BLE001 - the last read stands until the next
             return False
-        self._peer_seen, self._peer_calls = seen, {}
+        freed = sum(units.values()) < sum(self._peer_units.values())
+        self._peer_seen, self._peer_calls, self._peer_units = seen, {}, units
+        if freed:
+            self._room_changed()   # another gateway freed machines: the first in line here may take one
         return True
+
+    def _peer_held(self, seen: Any) -> dict[str, int]:
+        """The CPU units the other gateways' open work holds (blocking: it reads leases), by the name each is held
+        under there: each open top-level call's ``units`` as its last row wrote them, and one unit for each machine
+        their open sessions run on. Only work whose lease its own gateway still holds counts, so the rows a stopped
+        gateway left open stop counting once its leases lapse (and its work is adopted here)."""
+        held: dict[str, int] = {}
+        for cid, (holder, row) in seen.calls.items():
+            units = int(row.get("units") or 0)
+            if (units and row.get("parent") is None and not row.get("gpu")
+                    and (row.get("result") or {}).get("state") not in TERMINAL_STATES
+                    and self._peer_holds(holder, "call", cid)):
+                held[cid] = units
+        for sid, (holder, row) in seen.sessions.items():
+            worker = (row.get("handle") or {}).get("worker")
+            if (worker and not row.get("gpu") and (row.get("record") or {}).get("state") in ("starting", "ready")
+                    and self._peer_holds(holder, "session", sid)):
+                held[f"host:{worker}"] = 1
+        return held
+
+    def _peer_holds(self, holder: str, kind: str, unit: str) -> bool:
+        """Whether gateway ``holder`` still holds the unit's lease (blocking), allowing the clocks' ``SKEW_S``."""
+        current = self.leases.current(kind, unit)
+        return (current is not None and current.holder == holder and not current.released
+                and self.clock() < current.until + SKEW_S)
 
     async def _peer_watch(self) -> None:
         while True:
@@ -3759,15 +3807,23 @@ class Dispatcher:
     async def _continue(self, rec: _Call, tier: Any) -> None:
         """A running call after a restart: regain the handle when none was recorded, then poll on."""
         spec = self.ops[rec.call.op]
+        if self._gone_check is not None and not self._gone_check.done():
+            await asyncio.shield(self._gone_check)
+        if rec.result.terminal:   # its machine was gone: settled WORKER_LOST by the check
+            return
         if rec.handle is None:
             if rec.worker_call is None:
                 await self._attempts(rec, tier)
                 return
             try:
-                await self._start(rec, spec, tier)
+                await asyncio.wait_for(self._start(rec, spec, tier), self._resumed_start_s(tier))
             except CreateRefused as refusal:   # nothing was made: back to the line, then a fresh start
                 if await self._back_in_line(rec, refusal):
                     await self._attempts(rec, tier)
+                return
+            except asyncio.TimeoutError:
+                await self._settle(rec, "failed", {"code": "WORKER_LOST", "message": (
+                    "the worker did not start again after the gateway restarted")})
                 return
         outcome = await self._poll_loop(rec, tier)
         if outcome == "preempted":
@@ -3775,6 +3831,13 @@ class Dispatcher:
             await self._settle(rec, "failed", {"code": "GPU_PREEMPTED", "message": "preempted after a restart"})
         elif outcome == "exited":
             await self._collect(rec, spec, tier)
+
+    def _resumed_start_s(self, tier: Any) -> float:
+        """How long a resumed call's start may take before it settles ``WORKER_LOST``: the tier's ``lead_s`` (a GPU
+        node's ``allocate_s + boot_s``), never under ``RESUME_START_MIN_S``."""
+        if self.resume_start_s is not None:
+            return self.resume_start_s
+        return float(max(int(getattr(tier, "lead_s", 0) or 0), RESUME_START_MIN_S))
 
     async def _after_wall(self, rec: _Call, tier: Any) -> None:
         """A resumed call whose wall has passed: the result is read once, and a result the worker left is collected;
@@ -6030,6 +6093,9 @@ class Dispatcher:
                                              tag=rec.call.tag)
         for rec in recs.values():
             self._adopt_machine(rec, folded["worker"])
+        deleted = {name for name, row in folded["worker"].items() if row.get("deleted_at") is not None}
+        placed = {rec.call_id: self._placed(rec) for rec in recs.values() if not rec.result.terminal}
+        self._gone_check = self._spawn_free(self._settle_gone(placed, deleted))
         for rec in recs.values():
             if rec.parent is not None:
                 if rec.result.terminal:
@@ -6047,6 +6113,53 @@ class Dispatcher:
             self._spawn_free(self._peer_watch())
         self._spawn_free(self._sweep({"purpose": "render"}, older_than=self.clock() - RESUME_SWEEP_GRACE_S))
         return counts
+
+    def _placed(self, rec: _Call) -> tuple[str | None, str | None]:
+        """The machine a call or item was put on, as the ledger read back: ``(name, sandbox id)``."""
+        if rec.handle is not None:
+            return rec.handle.worker, rec.handle.ref
+        return rec.machine, rec.machine_ref
+
+    async def _settle_gone(self, placed: Mapping[str, tuple[str | None, str | None]], deleted: set[str]) -> int:
+        """After a restart, each open top-level call whose every open part sits on a machine that is gone settles
+        ``WORKER_LOST``, its open items with it: its machine's worker row says it was deleted, or the tier's listing
+        of render machines lacks its sandbox id (another instance's sweep may delete it and write nothing, as on 10
+        Dec 2026, when two Cloud Run instances overlapped). A call with no machine yet, one that exited, one on a GPU
+        or in a session, and one whose machine changed since the ledger was read are left to run; an unread listing
+        settles only what the ledger proves. Returns how many calls settled."""
+        listed: set[str] | None = None
+        tier = self.tiers.get("aca")
+        if tier is not None:
+            try:
+                listed = {box["sandbox_id"] for box in await tier.list_workers({"purpose": "render"})}
+            except Exception:  # noqa: BLE001 - an unread listing proves nothing gone
+                listed = None
+
+        def gone(part: _Call) -> bool:
+            was = placed.get(part.call_id)
+            if was is None or was != self._placed(part) or was == (None, None):
+                return False
+            if part.handle is not None and "exit_code" in part.handle.data:
+                return False
+            name, ref = was
+            return name in deleted or (listed is not None and ref is not None and ref not in listed)
+
+        settled = 0
+        for rec in list(self._open.values()):
+            if rec.result.terminal or rec.gpu or rec.call.session_id or rec.call_id not in placed:
+                continue
+            parts = [self._calls[c] for c in rec.children if c in self._calls and not self._calls[c].result.terminal]
+            if not all(gone(part) for part in (parts or [rec])):
+                continue
+            task = rec.task
+            if task is not None and not task.done() and task is not asyncio.current_task():
+                task.cancel()   # its run was waiting on the gone machine; nothing else will end it
+                await asyncio.gather(task, return_exceptions=True)
+            doc = {"code": "WORKER_LOST", "message": "the worker's machine was gone when the gateway restarted"}
+            await self._settle_open_items(rec, "failed", doc)
+            await self._settle(rec, "failed", doc)
+            settled += 1
+        return settled
 
     def _start_resumed(self, rec: _Call) -> str:
         """An open top-level call read back from a ledger (this engine's after a restart, or a lapsed gateway's it

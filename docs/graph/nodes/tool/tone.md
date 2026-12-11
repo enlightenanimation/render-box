@@ -21,6 +21,7 @@ Tone.js, a Web Audio framework for synthesising, scheduling and processing sound
 - [Mux the measured mix instead of the placeholder track](../method/mux-the-measured-mix-instead-of-the-placeholder-track.md) (`method:mux-the-measured-mix-instead-of-the-placeholder-track`) uses this
 - [audio.clean](../op/audio.clean.md) (`op:audio.clean`) uses this
 - [audio.voice_convert](../op/audio.voice_convert.md) (`op:audio.voice_convert`) uses this
+- [measure.audio_match](../op/measure.audio_match.md) (`op:measure.audio_match`) uses this
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

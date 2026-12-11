@@ -1,22 +1,26 @@
 {
  "kind": "gpu",
- "image": "render-gce-20261210-095045",
+ "image": "render-gce-20261211-132226",
  "labels": {
   "audio2face": "v3-0",
+  "brush": "0-3-0",
+  "clap": "general-fp16",
   "dialogue": "v1",
   "gpu-l4": "proved",
-  "grown-from": "render-gce-20261210-085736",
+  "grown-from": "render-gce-20261211-124053",
+  "liveportrait": "v1",
+  "mocap": "v2",
   "moge": "2-vitb",
   "mujoco-warp": "4-1-0",
   "newton": "1-8-0",
   "pe-core": "s16-384",
   "simlayers": "v1",
   "splatlift": "v1",
-  "warm-script": "0977cef5656c2d40"
+  "warm-script": "bf92e6908c614447"
  },
  "rows": {
-  "begin": "e9a0a354bc45fc064b08a6e9c5ee503247307c96fdb6e95f6fc00d7645fbf9b4",
-  "apt": "8403404082043c13ece5a65c5d63ed269bade866bfccd7e14dd99abbc3f2f97e",
+  "begin": "1178156a7e6c82ca8bccfb512daad885f8f63a5b6f4233ebccaace20a970193b",
+  "apt": "b9fb50c42e2499e828dea7244ebd897405cbff865aa8c3439d3dca973bf315f4",
   "user-and-layout": "1d15ef5ba2f573a24153cc329835e5d89b9933a96402fe8b33cfad31ef0b92bb",
   "uv-python-and-the-plain-venv": "14852752aa6286ece2875834cff17fd617e23d112fd81b7bfcb763836625a083",
   "the-tool-venv-numpy-pillow-mediapipe-als": "44c925e487a5c8c75f7c5c15b1a65f8a93b9beed1122c1d694011ca72295afee",
@@ -36,14 +40,14 @@
   "the-ml-weights-pinned": "2712b1eb2efba112a8d45f6c057e8bf2f9f96ad9a072d4402e1d5f9e3abc2cbd",
   "openvoice-v2-s-converter-weights-pinned-": "6b92cd9b69c70d41bd51b1909b814750d5868bbdbe15ac2ac88980841c2b206f",
   "deepfilternet-s-deep-filter-the-pinned-r": "c95ee07ced99cbceeccabbbbe68c07a47b31c1a50efa1f2f5998c7813ff29510",
-  "alicevision-alicevision-version-the-pinn": "734c27544b5b45b9e966c5dd4aafd818672339370ac61da42252d83b67814335",
+  "alicevision-alicevision-version-the-pinn": "4ca676f7e44f5341f85e4a72610c71432bfca1647daca93ec09ece55c5cbd8e9",
   "fonts": "1fda9e4c4702512dbd1225062bae947fcac0dfb9ffa5a49fb0f6c62704928c2c",
   "the-scorecard-s-two-outside-tools": "5ed677d55904b21d5e0eb1ad4b3e9349ef9e0deabd46b49395d1af343aeb2f72",
-  "the-worker": "666f51b76ac6375047d5e43aecfe9d5d57f3f44d71be3a43bd77a431942d9d46",
-  "motion-match-the-motion-library-opt-tool": "14ef18216127e32d60db4293f62b6af2407e08c6662cbc0957065ba60a9468c7",
+  "the-worker": "adeac209e5363423a0cca391d312758e1088d0eabff44dceea9055daec7f0f1d",
+  "motion-match-the-motion-library-opt-tool": "2e96faf9a2d8f933f872132542176150f491473d1c2177efc41afdcd968043a8",
   "ownership": "283176c9d779b8c7db07445f90b293e0e75a053e1fbb958bfe322a0d3e4dd62c",
   "check-as-uid-1000-with-the-worker-s-home": "c9aefd34e71b5c2e271e868073a075f090ff0b8751e5bfeab7bd29a1a71ed81d",
-  "the-tool-ops-on-fixtures": "2a710a51a968d063465276e17b470b8911b56865ca545a2351418280bb345849",
+  "the-tool-ops-on-fixtures": "70f2bd0f7195a1a5ac9fcea229303ec32c814b9e4b3c9f74ddb5e86b481e11df",
   "the-served-transcription-against-whisper": "bcddee89ca5475e34c83631cfa9c190649a5033c4d295a3872313d0b2fabc753",
   "the-webgpu-probe": "91239f286545fb595252cc12d180425ad411a4e209a2483794c43ecf594a4bcd",
   "versions-and-image-report": "2b743ff7d81e7ac4eb22c886098c9367c28312cad7ad406858449ceafbe4ba1f"
@@ -89,10 +93,13 @@
    "6b974bd0c53c778c3c941fe99e1af2b182f566419afaedbac540668bbc13b6c3"
   ],
   "physics.run": [
-   "55c73ed136f6b213245eba74db2116fb2a52870fdfdc010c95d5998b8ff02de9"
+   "1e31d01823423a9f7c4e324df58459060d840aac93679fdb790f92b275a40bfa"
+  ],
+  "physics.control": [
+   "4998b9784a0ab84d272832d7cf4f9e917036c5b8dad6ba003d89bac8f07a2386"
   ],
   "physics.measure": [
-   "ada36f584f87393bf214599eff12b135299bfd0e270ede8708dd2a2a6bdae0eb"
+   "bf13d233b9d9ca4cdef699f743abeacb5a531ad8af8f16b0423caa36e65007d7"
   ],
   "physics.fit": [
    "058de4fa6e706af0673cbef5c2ea3d2e6bc2fc76d8495678409c36b7dd407775"
@@ -264,6 +271,7 @@
   "interactive.play": [
    "11e6fee27234c57ed7f906a034f215e4a26318d4af1396ddd16eedc24c97d720",
    "35fa7dac11173a1caa026cc500145bf95fbb0de90445333264f5d953a5fb5fe5",
+   "90034a4855b88b0650113362196fdf8d51f0db1fbb325121ddadc803512c0dbc",
    "b6e65e037cd7d36722bf29c76623f0ed38b9e1ef0196dffdbc52f274548cd6b7",
    "ec1f199750f5bb1aa3e7d7fe5f8f3ecc6b0970828e1d075cd9b292fed079e633"
   ],
@@ -281,6 +289,18 @@
   ],
   "video.camera_solve": [
    "9c441c741861f0dbb97e78450b67830ddcfacae41b827fc0cb2771c2ceb9fb8a"
+  ],
+  "real2sim.reconstruct": [
+   "7551a76216f8d8d28758b0718ae1d52f8cb1ee1dafac8cc15902a059e2d4580a"
+  ],
+  "measure.xray": [
+   "06893953e06a92a99e6d4c879fb30d57a0f375ab24e690d17840ee9ed4fa370c"
+  ],
+  "real2sim.fit_pose": [
+   "bf89bfb0d571f85216010c4ddc0d7893ffce0beb08953e6dd285413ab221932b"
+  ],
+  "real2sim.fit_light": [
+   "fb5ab1f5b9ebfa984add83405b61148c8ccd53fa0042a387d729b1511f48d07d"
   ],
   "puppet.render": [
    "0761441967e924f00744939ad643d7e3b6d71edf4bffa673537f7801d0d9d81b"
@@ -305,7 +325,9 @@
   ],
   "blender.render": [
    "3ebca9b721e591f3fae8a440fb4b758b157bd3ca5713e385237aa74b0d5872ce",
+   "7a35dabc9c473659c2e8263ea1dbb652ea956d44c4e1bceb108cde4f45ef9b2c",
    "998c81f379bfa4af65d227850ab1ca0fda6d666f8425c943a09b061a5b77b071",
+   "a6554592831fdb84e795ab1bc3b3e2c1f11bf04fb6386d0a79e2562cddd36ec9",
    "ebdd0191d85130fa86a9ab29dbafddc41bea66acbc3dc63e60c7d0f6d75e7348"
   ]
  },
@@ -337,6 +359,7 @@
   "render/images/licenses/mediapipe-models/LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "render/images/licenses/mediapipe-models/NOTICE.txt": "b4f0815cb68b8a2ee3f03ecde822182f87aecfbd4269ecaa67c050671d6b20df",
   "render/images/licenses/mlt/NOTICE.txt": "7c0b49cb533180f3a4f596c3d4d4c149ed9c8e90fb5262643eb26b70193f4132",
+  "render/images/licenses/molnodes/NOTICE.txt": "3cd9245ed9485a530f899d670240b0b783943b423e733cb8cebcb9fa5de4a1f0",
   "render/images/licenses/motion-library/NOTICE.txt": "2fa1ac3a8d2eb1033fbf02d8dc1cdcd5800c65cb7ee1240368e461eda7b9f6a3",
   "render/images/licenses/mpfb/NOTICE.txt": "5eb2bab573fc2cbc460ff8550f304cc71f33fc41328e51d1e5553dc1cdf6a5fd",
   "render/images/licenses/mve-texrecon/NOTICE.txt": "ea1c6fe791249b145768224049cb0b0e4c3364fbaa317da29f33da8eb7c0a543",
@@ -349,10 +372,12 @@
   "render/images/licenses/pp-ocrv5/LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "render/images/licenses/pp-ocrv5/NOTICE.txt": "9d720d08d51320d077fae4b3440eacebe343263b17c554590fd6c06dc11caba2",
   "render/images/licenses/puredata/NOTICE.txt": "801345c674271e1ef8cd6583cb4a7e2335716e1fe034a8184c8577fd955986dd",
+  "render/images/licenses/real2sim/NOTICE.txt": "0d83aa9120dda36fed2a2831c8798c3b022ae5fedb51f81431bb6908b8b9f10c",
   "render/images/licenses/resvg-js/NOTICE.txt": "cd5ea22105f132011d39297f31d3c76cd28f8d38a7befe566152d478e7502438",
   "render/images/licenses/rf-detr/LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "render/images/licenses/rf-detr/NOTICE.txt": "b7935b4c438882470031a7b72332a918cee09c5ec4932a3cdf5c993f15426b66",
   "render/images/licenses/rhubarb/NOTICE.txt": "33db8634789be5e7d746cec2c66e27aaaf1bc03335c5c9347d9162a6fa9785a9",
+  "render/images/licenses/robotics/NOTICE.txt": "800630d62f85e58de1a5d9f87a6c23e76adafd843e9d8c17ad90edc1c224ce6b",
   "render/images/licenses/sadie/LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "render/images/licenses/sadie/NOTICE.txt": "d2e07e80ca3c0a73d03ca4e82f771906f42877892a7cf0eb1409888b976223ed",
   "render/images/licenses/sfizz/NOTICE.txt": "43250785fb73d8784e8f9b8f329864ca1044786f144fb08185b6b97d7a2aebb5",
@@ -377,7 +402,7 @@
   "render/images/licenses/vmaf/NOTICE.txt": "3b6bb2134f2f8dc3d485c2899297e3bc9e71c33b3ab4da059a7e6bc914834e89",
   "render/images/licenses/web-libs/NOTICE.txt": "0dbe90babdbf9fcdd24e2102fbe2e756b5e68149fe46d2f54b2c2820b2b34fb1",
   "render/images/motion_library.json": "b43fc94ff35506863491d1f574c98bbba78dfde499e68189b598b461c144243d",
-  "render/images/open/MANIFEST.json": "52dbe06b6b93ef9918c8dbc790e008cfbb4696d3742c5cf1e3154df0f7fcf5b8",
+  "render/images/open/MANIFEST.json": "38938daed3bdf41f61e37a7516db150bd77503ab7f577d3047e349500e780e5d",
   "render/images/open/blender.sh": "9772a626444bc209d571965a06dccf6cf43608b428143436348020a07a54f700",
   "render/images/open/chrome-headless-shell": "0d0acdab91edef607af210595f5a4d1d5adf907ecfa0099a252d83c3e9d29059",
   "render/images/open/chromium.sh": "d842584392a3706754cc4a24db6889ed5631603104e62c5d9b6a75e81fd59ad4",
@@ -389,18 +414,21 @@
   "render/images/open/wave2/godot.sh": "580e3bc1c804ce61fede54d3ccc39e8a95c000cf155bff3ed9a9e931e03303df",
   "render/images/open/wave2/python_media.sh": "f6b2ed16b7a9e7dcfe75b7188ac4372637a177e8634a14de58583396b8dcf990",
   "render/images/open/wave2/threed-npm-tree.txt": "aed5605731ee255860a329df2e8999c4da9b6d0dba65a204c971e1ffdbbe8f06",
-  "render/images/open/wave2/threed.sh": "1240fc44d56ab3ddc8f6bf54e4edf4e3f06a444b6d8997ef9c89f65f3938720b",
+  "render/images/open/wave2/threed.sh": "7bedb981c3918195939ba9c085d739e80b26c7b628a653b3bf1cdd75b7b74c99",
   "render/images/open/wave2/web_libs-trees.txt": "27c269f0f173363d2beff44a03e7c08fe7770f26d7ef4eeb392afba86ef50940",
   "render/images/open/wave2/web_libs-vendor.txt": "73145f4f1af898cc6c5f78a79dbf60bb6f7a3d1fe9e267e150fdc37d5606d926",
-  "render/images/open/wave2/web_libs.sh": "c6163105d396b20f92153b37fccc8f4e7d08a604dcf52c1fc14d1c802ac32301",
+  "render/images/open/wave2/web_libs.sh": "f3c00a71089cafb000c5a6a7e0028eb1c79a5f90d63ed9d281499790ce3702fe",
   "render/images/pb_materials.json": "13a244225e532d1fe44f07f184a9f2ed0cfd3b410bea47dc499013eddd2f1197",
-  "render/ops.py": "d74d7f8159110f3cc3b81a37895c49e8fe8abc625686f6f4ed43616220d51b00",
+  "render/ops.py": "c27c16988c27eb351fc06da173744fc9218d19de06f6a7154d5e5fec466e88d1",
   "render/perf.py": "c74e1e20d5e5b6083c744938aa8863e9ce9800f633ac51a2844d424fa28071c5",
   "render/processes.py": "bb1935fad5c3747ff43e78f21c9891d460b266eb8483c1117257de3bf26090d2",
-  "render/protocol.py": "cc46445a53ec02281e0a0ddff8a97dfce4108a8fe3c52bd4cbb07a5a463d5134",
-  "render/run_record.py": "12bde107d7b518dc4151e3d5b2fb422c66d4f89b960f2ccc6bde822e3646ddad",
+  "render/protocol.py": "030dd4a3ecc9d1ad1513b6e9c9cc896b828c8ea7596cf2fba7902f87e9782125",
+  "render/run_record.py": "04e93544481809e23cd39fed2d7660b6b3bf2561ad6240de96bd70b7a1541369",
   "render/worker/__init__.py": "8c00f615b623b99a7a4e4129936f206d9b6e14ecda8415fdd711ae5492707c0c",
   "render/worker/blender_facts.py": "088cfcc4a4b610bc25d2ee8d3166659e52e4711f5bf713a79c004bf273c594fb",
+  "render/worker/blender_liquid.py": "1b7600595f55eb0c5352e42e09069959c6b25fb687dfe12224fed363753d60cf",
+  "render/worker/blender_molecules.py": "20297f062d132b4cc0f82e6f8d26a9b89e829444308082bc208d6b8daa80c52e",
+  "render/worker/blender_passes.py": "43c3c28f78d18b1fe66da2ab9da49d220ad4a884ef77fa7aafbbb1e5823c15e3",
   "render/worker/blender_probe.py": "01c906dcc213f70a6ed8fb4e02500cc432d7380ab99e5f9c5e87087ae3e105d8",
   "render/worker/blender_scene.py": "37a06b870b3082a9962677c862bc0facf2c84f0f708dcd600efe7be362e1e166",
   "render/worker/blender_splats.py": "a14e5ccf1b382f4aff58185b561a099765f00915a7f95d91ff866d2f8065a3a1",
@@ -413,6 +441,7 @@
   "render/worker/camera_solve_blend.py": "acee20d8ef2eead4e4508304344ec08a8ed30c8cd451e95d665c358919eaaf8c",
   "render/worker/chem.py": "b899ac40682729bcbd8d5c8050c56a5c2c4acd2c48813f4334b1eb057acfd883",
   "render/worker/chem_run.py": "d73b1aeca13bf729fda5f9ade945aecd9edd936ca2c70e2fcc4682c731c288b3",
+  "render/worker/collision_check.py": "ed8f8cd24e761c7d9a88869de3a7d173f321910d7f6815b782c0f7fff25982af",
   "render/worker/crowd.py": "37332417c560913ac5941aa6fe1af75ea842ca72d6d14abb96e3cc3e3740c2ba",
   "render/worker/dialogue_clean.py": "295b265da30496b413d2c03cdcbc7f998c6bec671c0d78aa80cf8b36658f449c",
   "render/worker/face_replace.py": "9379b69a79b31ac6d0185eec89437991a83bc35f08bf0a51dc19df14e261d28c",
@@ -421,13 +450,19 @@
   "render/worker/human_build.py": "bb8a76163f5807036ae689761d75fe3e5176ce695f820ac86fdad77c134c9d8c",
   "render/worker/human_cast.py": "f1f155fde9a674f3a395011606e0b111fe009149c67a96fd0465dbee48acd2c5",
   "render/worker/ink_play.mjs": "51a0dc3eac9a07701eab96dd1d23e1d9a34ebc6df446c6d3f292e9b03d03a84b",
+  "render/worker/liquid_check.py": "2827bb8b50fe4946c5c2d1efb16675bb3b719cc2ed01f2a6787a1b7ef2b20548",
+  "render/worker/liquid_smoke_scene.py": "2ff4df1fc5d917082b4c76c1d794feaff4fcda376905009be60948110e226c18",
   "render/worker/manim_trace.py": "545460fa776b3f1905988c40c76f326eb75d90a50d13be7c6892f355c776047e",
   "render/worker/material.py": "6f898199075167157ee50003396f864c34b622826c47c4d0300a11852625f9b9",
-  "render/worker/measure.py": "f3c10188d97c7a31f4bc2c29b32026f2352eeb1ce123c6fbc9b8bf41d81300fd",
+  "render/worker/measure.py": "71d57004a964da2ba3465ad9a206d4e202e910a6b89b8f921cfed5fa6cb15549",
   "render/worker/media_match.py": "de0a2a4f94816c0b76e29d6e51128bfc6ae36ca5ebd7a4107e209c599fd09232",
   "render/worker/media_measure.py": "e0692d1a7544a045182e61143bd28a5046fa6e3e97c5dd232362466ac0e8bf8e",
   "render/worker/media_verify.py": "13d66d85129971ed8a7405aa8439d4b170c73ddb3b2aa13a2b196f308fdd4974",
-  "render/worker/ml_media.py": "8407e41e21b2052ab40b04e72c56f2122e46c590ef6d8199188adeddf1466cec",
+  "render/worker/mesh_collision.py": "77f3008c57ff48d6d71d2bc9cfb88eb3ed8b40bdfb950b363c56c9d49908b554",
+  "render/worker/ml_media.py": "c1f6d70745addefd2d627f563caf1e464ecef54ee279a484d3fefe7739d37201",
+  "render/worker/mocap.py": "120c3ac6aa749f6e4b6acfddc1f0987df3146321c2c20ad302672c0a648d84d7",
+  "render/worker/mocap_human.json": "f32d9ab2707cd7e2a53907f96f3d29a20315d2f7977d689675ec595c13946851",
+  "render/worker/molecule_check.py": "34c56b12c135fd19e5d82b1332e82d267f384b3fc217128a71b1fe5e67351e00",
   "render/worker/motion_build.py": "6fe501dbf8fdc459ab8addc8973cc5021e2801e533229fa2bbb95403ea0ac51b",
   "render/worker/motion_core.py": "ee6995a6257f8a7e96ad2e4c0923225fda61b9f1f9f8aa99927fbb671349c05d",
   "render/worker/motion_library.py": "07dff5530de2d25d41ec6c4c8a1f7339b1ecbb598cb0821ca32340a308db4e24",
@@ -438,13 +473,13 @@
   "render/worker/openvoice_lite/mel_processing.py": "8e9746b73897d0108a9ea8d23004e0957c8c7d0b4632664cb2522709241e97d6",
   "render/worker/openvoice_lite/models.py": "df5b5299ff035098de5f113d5ac4f2af234573101691c8996cb33885ae65f8d3",
   "render/worker/openvoice_lite/modules.py": "6f471045c2de58c58b4016bf1b63ba7d96df4fc319b013aa0f9e0ce44e8f858c",
-  "render/worker/ops_cpu.py": "84400b43cfd49da27a3fad617cd3aedae4b15bfec38e315e9682882c1e4f0ca0",
-  "render/worker/ops_gpu.py": "04ac6083de502c94b7fa2d438c94224c7d21be5175acaa81ee2e8cbc5334ea16",
+  "render/worker/ops_cpu.py": "85aa7cb45a0a4be28e6302e32d765146cafc46d2b48d6362717b0a96ff5b000f",
+  "render/worker/ops_gpu.py": "ebd0966ba98bb27954282dba3cf41dbfeb425da2ea2f1da8842fa8e26aa9c0be",
   "render/worker/ops_media.py": "c5edc9bd0c7f20ec1713bfc2e9cedeb92b34dc55b64bc6aad3dfef72489e4129",
-  "render/worker/ops_tools.py": "25da17c4b53aaa5e03a8427432b3bdfd079278f4ed169f0d2e7d78a28f66683f",
+  "render/worker/ops_tools.py": "573406ea38e9612363fe2b63b1fbbd80e7c4bbdc64a4ef56e9e02f8d20bcf9ac",
   "render/worker/particles.py": "677ab6c0b29f40945f8316d9026140e811d57be1c3ef97f271348c2dff8c6525",
   "render/worker/pb_material.py": "d7dcf38df804d5b8203ce5bb60c80807b24fdbac042eb07f7bcd53aad452036b",
-  "render/worker/physics.py": "f6f1e8b813c0ba4d790ec9b79401a2921f7f0af12655589d188a0a04e2e07d78",
+  "render/worker/physics.py": "b6b3f4a8ded9c7354eceab8fae4fc0f6d5efd635b8f2e845e19d99329d91fc5f",
   "render/worker/physics_fit.py": "8ede2a2a4284c4e07b4921b8251d05ca8e994788805e6108a6a5e06fe1bbbc90",
   "render/worker/pixel_clean.mjs": "ad3745a9bc3dc67f2549a48cc7b9086f32c093af20623867c5cdc5255a1772f3",
   "render/worker/play.py": "0fb1cc20b6a9c06569327dd8af7158a83e55562d9ad4aad610ed7b0174e19b33",
@@ -453,23 +488,26 @@
   "render/worker/previs.py": "f6bf18c7a6542e291745543c30e1bc4147a7e134fd69794abea585c26d014b12",
   "render/worker/previs_build.py": "f4484bcacc66702dcbf4c79be2327e58e353cbd1c871f730a2ca6cd57145b748",
   "render/worker/puppet.py": "0ca1bc903d268d817c54e8b1416ba4356563ac863159a92e9def9fd8aeb6285f",
+  "render/worker/real2sim.py": "94e5939289dd4c83e8d2bfac09a417a04b3f273ca8de1fc05b208645b0b4eeff",
   "render/worker/scene_facts.py": "edb21249c6fb0d41bb6544fe24be67c25295e4c00e8b2df37ac6ec41800c5e9b",
   "render/worker/scene_rule.py": "9137225ed4179b7a60845ca06fc375ea01fcb1e00026ddea8c85fbf364c68aa9",
   "render/worker/session_blender.py": "31fd65aedce4201903d9d230b8607fba53420899f08f91a502069787521c62e1",
+  "render/worker/session_mujoco.py": "b11e0ced37593030c01565b42c1d9abbe6876ba64a59e46679e047dbfb52adc7",
   "render/worker/session_reload_check.py": "a462c80d28f97e8d560d8b4f821e0162d6305b92ea39679ad6f6a4e5c7de56e4",
   "render/worker/sim_cache.py": "6918dacbd76a63a6869fc4bdd27c16f9c2c5ecc4fbef1519a3f1517bc17d3b43",
   "render/worker/sound_music.py": "ccd09c4cf92eaf66bfc576335c6bc5e415d7fbbf447bbcf9aadf8f677a6de9d7",
+  "render/worker/splat_train.py": "bc43c90c4599ec86be4c33674283eed08dd4d5869770d0a0ac3799d42156648a",
   "render/worker/story.py": "31d684d5f1de0d7545fd3ede8f9787889d330405367bbdd0d1fe67bf59736632",
   "render/worker/surge_xt_render.py": "c41cdffb9e030dc936f02f44a597ae2073f1c046a4728adccd630c55806801a9",
-  "render/worker/tool_run.py": "9b503fe0699e0ada40e9526d15d3b5cceea57717530fe009f0d04ba6286fd11e",
+  "render/worker/tool_run.py": "22269aff3e61a46b8e880c5f4773d50f4314bb5b04dada2246ee18aad7555740",
   "render/worker/voice_convert.py": "a08de699b9f22139ce81903738112189b61be01a53953bdfb8db7c9e0934e42a",
-  "render/worker/voice_direction.py": "616badc5e156e7e73df75c5584ddae6296b879fc2dbf216ebdaa103c52de6739",
-  "render/worker/web_play.mjs": "7729e65ed19c4afeaa04ea7578c4f4d52566efbca45f4c346709199aa9bae11f",
+  "render/worker/voice_direction.py": "26768258bd94a1a4374ff69d442c97baaebc59ef4f80aecfb1149aaf1463c25a",
+  "render/worker/web_play.mjs": "13374af4a3308770a29694244864fb040bced164d42103bd803312b3a1d2cbb3",
   "render/worldtypes.py": "6a6c616481049f9fdad1c2cf27c986d8a73a887f5257cd6e110551c97c672fc4"
  },
  "steps": {
-  "ml": "80ae8728c2e4c8f51a0d9bc436b9f15b75edfbc8878fd96c2d22617ab7b96037",
-  "gpu": "cdb5f0a118b9e4f0f4c14d9051f0c80caa471dafff453c83655f70750985a9af"
+  "ml": "994e7bf8843671d86be5d1cf44a1e90386e595e6ede2a023ef701547b6a511bf",
+  "gpu": "90175194829d8d03d2384c49a69da1ee234eaaf6d100ad56b01ab498434a770c"
  },
  "warm": {
   "mjwarp_humanoid": "13cd6b3ef84563bd008448f48f63e156b55c9b7288956a7a9dfdc87098431a57",
@@ -478,10 +516,13 @@
   "triton_add": "10ea2114251533be15c99cfae7b685f2ff234d8165bfc5e2ec6721c680c1f1d4",
   "openmm_cuda": "6857aff71d4daf11c72d6d4e0c22a54f66fe0f6d8fc77072aa5b9d38a293620e",
   "a2f_cuda": "630c7510b349889ef065c4a42ab5563838cce6f58f1f367075dd56c0a0ac9d6e",
+  "portrait_cuda": "531adaab11f047acb19f0e28a1a300bb42a78320fad6ef86c0e7d763e535f2ed",
   "physics_batch": "d0af09ba86330ce46475e0ffe1d565f9c64283fe3089cc2685e2939072067a8a",
   "hair_batch": "ecd4dfdaeffd4adf4517dc3123222ae9318a029ce5ce3bf65fd8e2eeb48a4017",
   "text_match": "9ad14a59b438c4e910e5b2af32c678264bf715fd187dba1feb7b840cf11f0656",
+  "audio_match": "8aac8a8929b2f0383745cb291a98a657062ac38d52b23381edb1c30600d91565",
   "particles_batch": "44e7e0351b37b418badababc71c400ade99725b71ca5cb5b71639bb47854f848",
-  "chem_mace": "83346396d7c04be69dcdf037d4829bb168972ce258167345062392d986a34ab1"
+  "chem_mace": "83346396d7c04be69dcdf037d4829bb168972ce258167345062392d986a34ab1",
+  "splat_train": "8d8981d3dcfa1758644c82d27f3a4e6d5587ea7539ca6b2fd3f26de9d087b790"
  }
 }

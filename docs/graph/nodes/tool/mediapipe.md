@@ -21,6 +21,8 @@ Google on-device ML tasks (face, pose, hand landmarks); used for webcam face tra
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`) uses this
 - [video.lip_sync](../op/video.lip_sync.md) (`op:video.lip_sync`) uses this
+- [video.mocap](../op/video.mocap.md) (`op:video.mocap`) uses this
+- [video.portrait_animate](../op/video.portrait_animate.md) (`op:video.portrait_animate`) uses this
 - [video.pose_track](../op/video.pose_track.md) (`op:video.pose_track`) uses this
 - [XR Animator (SystemAnimatorOnline)](../repo/butzyung--systemanimatoronline.md) (`repo:butzyung/systemanimatoronline`) uses this
 - [MediaPipe](../repo/google-ai-edge--mediapipe.md) (`repo:google-ai-edge/mediapipe`) part of this

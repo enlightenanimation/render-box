@@ -54,6 +54,7 @@ Structured text data used for effect, scene and atlas descriptions.
 - [interactive.play](../op/interactive.play.md) (`op:interactive.play`) uses this
 - [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
 - [matte.render](../op/matte.render.md) (`op:matte.render`) uses this
+- [measure.audio_match](../op/measure.audio_match.md) (`op:measure.audio_match`) uses this
 - [measure.cuts](../op/measure.cuts.md) (`op:measure.cuts`) uses this
 - [measure.layout](../op/measure.layout.md) (`op:measure.layout`) uses this
 - [measure.motion](../op/measure.motion.md) (`op:measure.motion`) uses this
@@ -62,14 +63,17 @@ Structured text data used for effect, scene and atlas descriptions.
 - [measure.trace](../op/measure.trace.md) (`op:measure.trace`) uses this
 - [measure.trajectory](../op/measure.trajectory.md) (`op:measure.trajectory`) uses this
 - [measure.visual](../op/measure.visual.md) (`op:measure.visual`) uses this
+- [measure.xray](../op/measure.xray.md) (`op:measure.xray`) uses this
 - [media.probe](../op/media.probe.md) (`op:media.probe`) uses this
 - [media.verify](../op/media.verify.md) (`op:media.verify`) uses this
+- [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
 - [mix.build](../op/mix.build.md) (`op:mix.build`) uses this
 - [model.preview](../op/model.preview.md) (`op:model.preview`) uses this
 - [music.midi](../op/music.midi.md) (`op:music.midi`) uses this
 - [music.render](../op/music.render.md) (`op:music.render`) uses this
 - [particles.batch](../op/particles.batch.md) (`op:particles.batch`) uses this
 - [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
+- [physics.control](../op/physics.control.md) (`op:physics.control`) uses this
 - [physics.fit](../op/physics.fit.md) (`op:physics.fit`) uses this
 - [physics.measure](../op/physics.measure.md) (`op:physics.measure`) uses this
 - [physics.run](../op/physics.run.md) (`op:physics.run`) uses this
@@ -80,6 +84,7 @@ Structured text data used for effect, scene and atlas descriptions.
 - [sound.patch](../op/sound.patch.md) (`op:sound.patch`) uses this
 - [sound.resample](../op/sound.resample.md) (`op:sound.resample`) uses this
 - [sound.spatial](../op/sound.spatial.md) (`op:sound.spatial`) uses this
+- [splat.train](../op/splat.train.md) (`op:splat.train`) uses this
 - [story.compile](../op/story.compile.md) (`op:story.compile`) uses this
 - [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`) uses this
 - [VFX.LAB](../repo/spellbound-labs--vfx.lab.md) (`repo:spellbound-labs/vfx.lab`) uses this

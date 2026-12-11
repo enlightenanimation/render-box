@@ -97,6 +97,7 @@ PY
   for row in "${builds[@]}"; do
     set -- $row
     key="$1"; shift
+    rm -rf "$B/$key"   # an empty prefix: npm run again over its own lockfile resolves another tree
     _wl_npm "$B/$key" "$@"
     _wl_tree "$B/$key" "build/$key"
     python3 -I "$W/wl.py" licences "$B/$key" "$B/$key/THIRD-PARTY-LICENSES.txt" || render_fail "no licence texts for build/$key"
@@ -244,6 +245,7 @@ JS
   # not on npm), fetched by git as Bone-2D is, and npm adds their one dependency, @resvg/resvg-js, from their lockfile.
   # skia-canvas measured fine but is left out: its native module statically holds Skia and the libraries Skia builds
   # in, and the package ships neither a list of them nor their notices.
+  rm -rf /opt/tools/svgo
   _wl_npm /opt/tools/svgo svgo@4.1.0
   _wl_tree /opt/tools/svgo /opt/tools/svgo
   printf '#!/bin/sh\nexec /opt/tools/svgo/node_modules/.bin/svgo "$@"\n' > /opt/tools/bin/svgo

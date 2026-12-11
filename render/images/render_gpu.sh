@@ -17,6 +17,9 @@
 #                        cuEquivariance's Apache-2.0 layer, never NVIDIA's proprietary kernels: gpu/mace.txt. Its own venv,
 #                        so the ML set's interpreters keep theirs.
 #   /opt/tools/models    MACE-MPA-0 medium (MIT, 79 MB), by its pinned size and sha256: gpu/weights.txt.
+#   /opt/tools/brush     splat.train's trainer: Brush 0.3.0's Linux release (Apache-2.0, one 171 MB binary linked to
+#                        glibc alone, no weights), by the release archive's sha256; it trains on Vulkan through the
+#                        driver's own ICD (libnvidia-gl), so it needs no CUDA library of a venv. Proved by gpu_warm.py.
 #   bin/python-gpu       a launcher in each venv that puts that venv's nvidia/cu13/lib first on LD_LIBRARY_PATH: NVRTC
 #                        opens libnvrtc-builtins.so.13.x by name, and OpenMM failed without it (measured).
 #   /etc/render/gpu.env  the kernel caches' folders (WARP_CACHE_PATH, JAX_COMPILATION_CACHE_DIR, TRITON_CACHE_DIR,
@@ -36,6 +39,9 @@ SIM=/opt/tools/gpusim
 OMM=/opt/tools/openmm
 MACE=/opt/tools/mace
 MODELS=/opt/tools/models
+BRUSH=/opt/tools/brush
+BRUSH_VERSION=v0.3.0   # ArthurBrussee/brush, Apache-2.0
+BRUSH_SHA256=4f0f9a8785d1951c62df26aae247c02c5bba32b00f40b06df4e1c9b867399e20
 CACHE=/opt/render/cache
 ENVFILE=/etc/render/gpu.env
 
@@ -87,6 +93,17 @@ while read -r file bytes sha licence url; do
   echo "$sha  $MODELS/$file" | sha256sum -c --strict --quiet - || gpu_fail "$file is not the pinned sha256"
 done < "$SET/weights.txt"
 
+echo "== Brush (splat.train): the release binary, by the archive's sha256"
+curl -fsSL --retry 5 --retry-all-errors -o /var/tmp/brush.tar.xz \
+  "https://github.com/ArthurBrussee/brush/releases/download/$BRUSH_VERSION/brush-app-x86_64-unknown-linux-gnu.tar.xz"
+echo "$BRUSH_SHA256  /var/tmp/brush.tar.xz" | sha256sum -c --strict --quiet - || gpu_fail "Brush is not the pinned release"
+mkdir -p "$BRUSH"
+tar xJf /var/tmp/brush.tar.xz --strip-components 1 -C "$BRUSH"
+rm -f /var/tmp/brush.tar.xz
+[ -x "$BRUSH/brush_app" ] && [ -s "$BRUSH/LICENSE" ] || gpu_fail "Brush's release is incomplete"
+"$BRUSH/brush_app" --version | grep -x "brush-cli ${BRUSH_VERSION#v}" >/dev/null || gpu_fail "Brush is not $BRUSH_VERSION"
+! ldd "$BRUSH/brush_app" | grep "not found" >/dev/null || gpu_fail "Brush lacks a library: $(ldd "$BRUSH/brush_app" | grep 'not found')"
+
 echo "== the scenes the caches are warmed with"
 mkdir -p /opt/render/gpu/models
 cp "$SET"/models/*.xml /opt/render/gpu/models/
@@ -133,9 +150,9 @@ UNIT
 # nvidia-cuda-mps-control comes with the driver's compute utilities, which build_gce_image.sh installs after this set.
 systemctl enable render-mps.service >/dev/null
 
-python3 - "$SET" "$SIM" "$OMM" "$INCLUDE" "$MACE" <<'PY'
+python3 - "$SET" "$SIM" "$OMM" "$INCLUDE" "$MACE" "$BRUSH" "$BRUSH_VERSION" "$BRUSH_SHA256" <<'PY'
 import json, re, subprocess, sys
-folder, sim, omm, include, mace = sys.argv[1:6]
+folder, sim, omm, include, mace, brush, brush_version, brush_sha256 = sys.argv[1:9]
 pins = lambda name: re.findall(r"(?m)^([a-z0-9_.-]+)==([^ \\\n]+)", open(f"{folder}/{name}").read())
 used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
 doc = {"gpusim": {"python": f"{sim}/bin/python-gpu", "packages": dict(pins("sim.txt"))},
@@ -143,6 +160,8 @@ doc = {"gpusim": {"python": f"{sim}/bin/python-gpu", "packages": dict(pins("sim.
        "mace": {"python": f"{mace}/bin/python-gpu", "packages": dict(pins("mace.txt"))},
        "weights": [dict(zip(("file", "bytes", "sha256", "licence", "url"), line.split()))
                    for line in open(f"{folder}/weights.txt") if line.strip() and not line.startswith("#")],
+       "brush": {"binary": f"{brush}/brush_app", "version": brush_version, "archive_sha256": brush_sha256,
+                 "licence": "Apache-2.0"},
        "python_include": include, "env": "/etc/render/gpu.env", "mps_unit": "render-mps.service",
        "disk_used_mib": used}
 json.dump(doc, open("/opt/render/GPU.json", "w"), indent=1)

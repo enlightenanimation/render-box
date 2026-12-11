@@ -86,7 +86,10 @@ def report(kind: str, machine: str, row: str, text: str) -> dict[str, Any]:
     if kind == "gpu":
         gpu = re.search(r"VERIFY_GPU (.*)", text)
         warm = re.search(r"VERIFY_WARM_MJWARP_S ([0-9.]+)", text)
+        first = re.search(r"VERIFY_FIRST_MJWARP_S ([0-9.]+)", text)
         entry["gpu"] = gpu.group(1) if gpu else None
+        # The gate is the second load in the same process (a warm call); the first load on a just-booted disk is a fact.
+        entry["first_load_s"] = float(first.group(1)) if first else None
         entry["warm_mjwarp_s"] = float(warm.group(1)) if warm else None
         checks["gpu_listed"] = bool(gpu)
         checks["mps_active"] = "VERIFY_MPS active" in text

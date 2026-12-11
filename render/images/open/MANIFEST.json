@@ -533,6 +533,94 @@
    "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
   },
   {
+   "name": "coacd",
+   "version": "1.0.14",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:coacd==1.0.14",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: the mesh.collision operation's convex decomposition; in /opt/tools/gfx"
+  },
+  {
+   "name": "manifold3d",
+   "version": "3.5.5",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:manifold3d==3.5.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: the mesh.collision operation's watertight union; in /opt/tools/gfx"
+  },
+  {
+   "name": "rtree",
+   "version": "1.4.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:rtree==1.4.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: trimesh's spatial index for mesh.collision; in /opt/tools/gfx; the wheel bundles libspatialindex (MIT)"
+  },
+  {
+   "name": "scipy",
+   "version": "1.18.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:scipy==1.18.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: trimesh's graph and hull routines for mesh.collision; in /opt/tools/gfx (the wheel bundles OpenBLAS, BSD-3-Clause, and libgfortran, GPL-3.0-or-later WITH GCC-exception-3.1)"
+  },
+  {
+   "name": "networkx",
+   "version": "3.7",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:networkx==3.7",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: trimesh's hole filling for mesh.collision; in /opt/tools/gfx"
+  },
+  {
+   "name": "jsonschema",
+   "version": "4.26.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:jsonschema==4.26.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx, with jsonschema-specifications 2025.9.1 (MIT), referencing 0.37.0 (MIT), rpds-py 2026.9.1 (MIT), attrs 26.1.0 (MIT) and typing-extensions 4.16.0 (PSF-2.0)"
+  },
+  {
+   "name": "tomlkit",
+   "version": "0.15.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:tomlkit==0.15.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
+  },
+  {
+   "name": "pyyaml",
+   "version": "6.0.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyyaml==6.0.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
+  },
+  {
    "name": "scenedetect",
    "version": "0.7.3",
    "sha256": null,
@@ -1476,6 +1564,77 @@
    ]
   },
   {
+   "name": "open3d",
+   "version": "0.20.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:open3d-cpu==0.20.0 (arm64: pypi:open3d==0.20.0)",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; open3d-cpu on amd64 (no CUDA; wheel 104,986,306 bytes, sha256 cee9c7686a794de792070f029f8b81913aff1269154ee43de9cc4af72fa5e087), open3d on arm64 (CPU-only; 48,462,058 bytes, sha256 4acfb34e2841dfac9f5a8681eca01abe4c219da5657e8cac4e2d0d88c70135b8); measured 308 MB installed (amd64), 0.95 s to import; ICP, voxel grids and statistical outlier removal; the wheel bundles its third-party libraries with their notices",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt",
+    "/opt/tools/venv/lib/python3.12/site-packages/open3d_cpu-0.20.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "scikit-image",
+   "version": "0.26.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:scikit-image==0.26.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with networkx 3.6, imageio 2.38.2, tifffile 2025.12.12 and lazy-loader 0.4; measured 30 MB; measure.xray's Canny edges",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "openexr",
+   "version": "3.5.5",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:openexr==3.5.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; the OpenEXR library's Python binding with the library compiled in (4.7 MB); reads blender.render's depth passes and linear renders, since the tool venv's OpenCV 5 wheel carries no EXR codec",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "plotly",
+   "version": "7.2.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:plotly==7.2.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with narwhals 2.31.0; present only because Open3D's package import loads its Plotly viewer; measured 39 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "dash",
+   "version": "4.5.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:dash==4.5.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with Flask, Werkzeug, Jinja2, MarkupSafe, itsdangerous, blinker, pydantic, retrying, janus, comm, nest-asyncio and the rest the note lists; present only because Open3D's Plotly viewer imports it; no page is served; measured 39 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+   ]
+  },
+  {
    "name": "mpfb",
    "version": "2.0.18",
    "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
@@ -1500,6 +1659,104 @@
     "/opt/tools/alicevision/share/licenses/COPYING.md",
     "/opt/tools/alicevision/share/licenses/LICENSE-MPL2.md",
     "/opt/tools/alicevision/share/licenses/LICENSE-MIT-libmv.md"
+   ]
+  },
+  {
+   "name": "pin",
+   "version": "4.1.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:pin==4.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; Pinocchio's Python package, rigid-body kinematics and dynamics; with libpinocchio 4.1.0, coal and libcoal 3.0.3 (BSD-3-Clause), eigenpy 3.13.0 and cmeel 0.62.0 (BSD-2-Clause)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-boost",
+   "version": "1.90.0",
+   "sha256": null,
+   "spdx": "BSL-1.0",
+   "source": "pypi:cmeel-boost==1.90.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the C++ libraries Pinocchio's cmeel wheels carry: Boost; with cmeel-urdfdom 6.0.0, cmeel-assimp 6.0.5 and cmeel-octomap 1.10.0 (BSD-3-Clause), cmeel-console-bridge 1.0.2.3, cmeel-tinyxml2 11.0.0 and cmeel-zlib 1.3.2 (Zlib), cmeel-qhull 8.0.2.1 (Qhull); the cmeel prefix measured 388 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "mink",
+   "version": "1.4.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:mink==1.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; differential inverse kinematics on MuJoCo models; with qpsolvers 4.13.0 (LGPL-3.0-or-later, an unmodified separate package) and daqp 0.12.0 (MIT)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "gymnasium",
+   "version": "1.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:gymnasium==1.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the environment interface; with cloudpickle 3.1.3 (BSD-3-Clause), farama-notifications 0.0.6 (MIT) and typing-extensions 4.16.0 (PSF-2.0)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "yourdfpy",
+   "version": "0.0.60",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:yourdfpy==0.0.60",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; URDF loading and forward kinematics; with lxml 6.2.1 (BSD-3-Clause) and six 1.17.0 (MIT)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "robosuite",
+   "version": "1.5.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:robosuite==1.5.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; carried for its MJCF robot and object assets and never imported (its numba, OpenCV and input-device dependencies are not installed); measured 540 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "mesa-vulkan-drivers",
+   "version": "apt (measured 25.2.8-0ubuntu0.24.04.5)",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "apt:mesa-vulkan-drivers",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): from Ubuntu's archive; Mesa's lavapipe, the CPU Vulkan driver MuJoCo's Filament renderer runs on (EGL's llvmpipe is the base image's); its copyright at /usr/share/doc/mesa-vulkan-drivers/copyright",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   }
  ],

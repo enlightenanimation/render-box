@@ -907,6 +907,18 @@ CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
 #: wheels only, so a native host elsewhere has no engine xtb.
 CHEM_PINS = ["rdkit==2026.9.3", "selfies==2.2.0", "ase==3.30.0", "pyscf==2.15.1", "cantera==3.2.0",
              "pymatgen==2026.10.24", "posebusters==0.6.5", "spyrmsd==0.9.0", "mdanalysis==2.11.0"]
+#: PySCF 2.15.1 has no macOS arm64 wheel on PyPI (2.15.0 has one), and its source build fails at libxcfun's cmake patch
+#: step, so a native Mac on Apple silicon takes 2.15.0; the image and every other native host keep CHEM_PINS.
+CHEM_MACOS_ARM64_PYSCF = "pyscf==2.15.0"
+
+
+def chem_pins(os_name: str = OS, arch: str = ARCH) -> list[str]:
+    """The chemistry venv's pins on a native host of this OS and architecture."""
+    if (os_name, arch) != ("macos", "arm64"):
+        return list(CHEM_PINS)
+    return [CHEM_MACOS_ARM64_PYSCF if pin.startswith("pyscf==") else pin for pin in CHEM_PINS]
+
+
 MANIM_PINS = ["manim==0.22.1", "manimpango==0.7.1", "pycairo==1.29.2", "av==19.0.2"]
 
 
@@ -1053,6 +1065,19 @@ def _find_mpfb(cache: Path) -> Found | None:
             Path(folder) / "assets" / "targets" / "faceunits").is_dir():
         return None
     return Found(MPFB_VERSION, {"mpfb": folder})
+
+
+#: ``blender.render``'s molecules: Molecular Nodes installed as a Blender extension into its own user resources folder
+#: (``extensions/user_default/molecularnodes`` and the wheels under ``extensions/.local``; the image's
+#: ``/opt/tools/molnodes``, ``molnodes/*`` in the tools cache on a native host, which ``render setup`` does not fetch).
+MOLNODES_VERSION = "520.3.0"
+
+
+def _find_molnodes(cache: Path) -> Found | None:
+    folder = _cached(cache, "molnodes/*")
+    if folder is None or not (Path(folder) / "extensions" / "user_default" / "molecularnodes" / "blender_manifest.toml").is_file():
+        return None
+    return Found(MOLNODES_VERSION, {"molnodes": folder})
 
 
 #: ``video.camera_solve``'s AliceVision: the release's own Linux build (the image's /opt/tools/alicevision, trimmed to
@@ -1202,7 +1227,7 @@ TOOLS: tuple[Tool, ...] = (
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
          ("image.sheet", "image.edit", "image.cutout", "image.pixel_clean", "svg.trace", "media.evidence", "sandbox.run",
-          "audio.clean", "audio.measure", "motion.match", "puppet.render"), ("python.gfx",),
+          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
     Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
@@ -1216,7 +1241,27 @@ TOOLS: tuple[Tool, ...] = (
          "LGPL (ASE, MDAnalysis, tblite)",
          ("chem.run", "chem.measure"), ("python.chem",),
          _find_venv("chem", "python.chem", "import rdkit, ase, pyscf, cantera; print(rdkit.__version__)"),
-         _fetch_venv(CHEM_PINS, "2026.9.3", 900)),
+         _fetch_venv(chem_pins(), "2026.9.3", 900)),
+    # The physics family's needs inside interpreters other rows provide: each row's key names the need, its path is that
+    # interpreter, and its probe imports what the ops load, so a native host without them lists the ops unavailable
+    # instead of failing the call. The render image carries all three (images/render_cpu.sh), gated by its labels.
+    Tool("mujoco", "MuJoCo C's Python bindings in the graphics Python", "4.1.0", "Apache-2.0",
+         ("physics.run", "physics.measure", "physics.control", "physics.fit", "measure.trajectory"), ("mujoco",),
+         _find_venv("gfx", "mujoco", "import mujoco; print(mujoco.__version__)"),
+         hint={OS: "install mujoco==4.1.0 into the graphics Python that render setup made, or use the Docker image, which "
+                   "carries it in /opt/tools/gfx"}),
+    Tool("physics-libs", "mesh.collision's libraries in the graphics Python (CoACD, manifold3d, trimesh, rtree, SciPy, "
+         "NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause", ("mesh.collision",), ("physics-libs",),
+         _find_venv("gfx", "physics-libs", "import coacd, manifold3d, trimesh, rtree, scipy, networkx; "
+                    "print(coacd.__version__)"),
+         hint={OS: "use the Docker image, which carries them in /opt/tools/gfx (images/render_cpu.sh's mesh.collision "
+                   "rows name each version)"}),
+    Tool("real2sim-libs", "Real2Sim's libraries in the vision Python (Open3D, OpenCV, scikit-image, OpenEXR)", "pins",
+         "MIT / Apache-2.0 / BSD-3-Clause", ("real2sim.reconstruct", "real2sim.fit_pose", "real2sim.fit_light",
+                                             "measure.xray"), ("real2sim-libs",),
+         _find_venv("vision", "real2sim-libs", "import open3d, cv2, skimage, OpenEXR; print(open3d.__version__)"),
+         hint={OS: "use the Docker image, which carries them in /opt/tools/venv (images/render_cpu.sh's real2sim rows "
+                   "name each version)"}),
     Tool("python.manim", "Manim Python", "0.22.1", "MIT", ("manim.render",), ("python.manim",),
          _find_venv("manim", "python.manim", "import manim; print(manim.__version__)"), _fetch_manim,
          {"macos": "brew install cairo pango pkg-config, then render setup --only python.manim",
@@ -1231,6 +1276,12 @@ TOOLS: tuple[Tool, ...] = (
     Tool("mpfb", "MPFB2 and the MakeHuman CC0 assets with the faceunits01 targets", MPFB_VERSION,
          "GPL-3.0-or-later (MPFB2) / CC0-1.0 (assets)", ("human.build",), ("mpfb",), _find_mpfb,
          hint={OS: "use the Docker image, which carries MPFB2 and the MakeHuman assets at /opt/tools/mpfb"}),
+    # No ops: blender.render runs without it, and a call that names molecules refuses NOT_IN_IMAGE by name.
+    Tool("molnodes", "Molecular Nodes (blender.render's molecules)", MOLNODES_VERSION, "GPL-3.0-or-later", (),
+         ("molnodes",), _find_molnodes,
+         hint={OS: "install molecularnodes-520.3.0 with blender --command extension install-file -r user_default -e "
+                   "<zip> under BLENDER_USER_RESOURCES=<tools cache>/molnodes/520.3.0, or use the Docker image, which "
+                   "carries it at /opt/tools/molnodes"}),
     # motion.match's library: library.npz and index.json, built from the pinned CC0 and CMU clips by
     # worker/motion_library.py (the image's /opt/tools/motion; motion/* in the tools cache on a native host). A
     # motion.retarget from strips reads it too, and refuses NOT_IN_IMAGE without it; from a source it does not need it.

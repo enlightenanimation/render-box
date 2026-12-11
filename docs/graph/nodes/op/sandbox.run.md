@@ -36,6 +36,7 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - uses [resvg](../tool/resvg.md) (`tool:resvg`): ops.py row sandbox.run: its guidance names resvg
 - uses [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`): ops.py row sandbox.run: its guidance runs rhubarb: "…at /opt/tools/models/depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted…"
 - uses [scenedetect](../tool/scenedetect.md) (`tool:scenedetect`): ops.py row sandbox.run: its guidance names PySceneDetect
+- uses [scipy](../tool/scipy.md) (`tool:scipy`): ops.py row sandbox.run: its guidance names scipy
 - uses [soundfile](../tool/soundfile.md) (`tool:soundfile`): ops.py row sandbox.run: its guidance names soundfile
 - uses [torchaudio](../tool/torchaudio.md) (`tool:torchaudio`): ops.py row sandbox.run: its guidance names torchaudio
 - uses [trackers](../tool/trackers.md) (`tool:trackers`): ops.py row sandbox.run: its guidance runs trackers: "…The light set adds, by venv: PySceneDetect, mido, pysubs2, OpenTimelineIO, trackers and scipy in /opt/tools/venv, whose MediaPipe reads the face, pose and hand bun…"
@@ -58,6 +59,7 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
 - [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this

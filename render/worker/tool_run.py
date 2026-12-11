@@ -71,7 +71,7 @@ IMAGE_TOOLS = {
     "caption-font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "python.vision": "/opt/tools/venv/bin/python", "face-landmarker": "/opt/tools/models/face_landmarker.task",
     "deep-filter": "/opt/tools/bin/deep-filter", "openvoice": "/opt/tools/models/openvoice-v2-converter",
-    "mpfb": "/opt/tools/mpfb",
+    "mpfb": "/opt/tools/mpfb", "molnodes": "/opt/tools/molnodes",
     "fluidsynth": "/usr/bin/fluidsynth", "soundfont.gm": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "sfizz_render": "/opt/tools/bin/sfizz_render", "pd": "/usr/bin/puredata", "instruments": "/opt/tools/instruments",
     "motion": "/opt/tools/motion", "inkjs": "/opt/tools/inkjs", "godot": "/opt/tools/bin/godot",
@@ -84,8 +84,9 @@ IMAGE_TOOLS = {
 #: ``protocol.ML_TOOLS``, copied: what the hosted image's ML set adds.
 HOSTED_IMAGE = "render-cpu-film"
 ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "moge": "/opt/tools/moge",
+            "liveportrait": "/opt/tools/liveportrait", "mocap": "/opt/tools/mocap",
             "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
-            "python.mace": "/opt/tools/mace/bin/python-gpu"}
+            "python.mace": "/opt/tools/mace/bin/python-gpu", "brush": "/opt/tools/brush/brush_app"}
 
 
 def record_tools(report: Any) -> dict[str, str]:
@@ -2543,7 +2544,7 @@ def verb_story_compile(spec: Mapping[str, Any]) -> None:
 
 
 #: interactive.play's engines whose drivers only an image's own bake proves: each is refused ``NOT_IN_IMAGE`` on an
-#: image whose recipe smoke did not pass its case (``images/render_cpu.sh``, ``FIRST_RUN_ENGINES``).
+#: image whose recipe smoke did not pass its case (``images/render_cpu.sh``'s smoke reads this list).
 BAKE_PROVEN_ENGINES = ("web", "godot")
 
 
@@ -2661,15 +2662,82 @@ class PeCoreEncoder:
             return self.net.encode_text(self.tokenizer(texts).to(self.device), normalize=True).float().cpu().tolist()
 
 
+#: LAION CLAP larger_clap_general (Apache-2.0), its weights stripped to fp16 at bake time (``images/render_ml.sh``),
+#: ``measure.audio_match``'s model.
+CLAP = "clap-general-fp16"
+
+
+def clap() -> Any:
+    """CLAP loaded once: ``(model, processor, device, dtype)`` from the image's folder, offline, in fp16 on the GPU
+    when PyTorch sees one (the hosted ML set's machines) and in fp32 on the CPU otherwise."""
+    def load() -> Any:
+        torch = offline_torch()
+        root = (MODELS or Path("/opt/tools/models")) / CLAP
+        if not (root / "model.safetensors").is_file():
+            refuse_in_image(f"this image has no CLAP weights ({CLAP}) for measure.audio_match")
+        try:
+            from transformers import ClapModel, ClapProcessor  # noqa: PLC0415 - the ml interpreter's
+        except ImportError:
+            refuse_in_image("this image has no transformers CLAP for measure.audio_match")
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        dtype = torch.float16 if device == "cuda" else torch.float32
+        model = ClapModel.from_pretrained(str(root)).to(device=device, dtype=dtype).eval()
+        return model, ClapProcessor.from_pretrained(str(root)), device, dtype
+    return loaded("clap", load)
+
+
+def _features(out: Any) -> Any:
+    """``get_*_features``' embeddings: a tensor (transformers 4) or the output's pooled projection (transformers 5)."""
+    import torch  # noqa: PLC0415 - the ml interpreter's
+    return out if isinstance(out, torch.Tensor) else out.pooler_output
+
+
+class ClapEncoder:
+    """``measure.audio_match``'s encoder: unit embeddings of 10 s windows of 48 kHz mono float samples (shorter ones
+    repeat-padded by CLAP's own feature extractor) and of texts, and the model's logit scale."""
+    model = "LAION CLAP larger_clap_general (fp16)"
+    rate = 48000
+    window_s = 10.0
+    batch = 16
+
+    def __init__(self) -> None:
+        self.net, self.processor, self.device, self.dtype = clap()
+        self.scale = float(self.net.logit_scale_a.exp())
+
+    def audio(self, windows: list[bytes]) -> list[list[float]]:
+        import numpy as np  # noqa: PLC0415 - the ml interpreter's
+        torch = offline_torch()
+        found: list[list[float]] = []
+        for k in range(0, len(windows), self.batch):
+            arrays = [np.frombuffer(w, dtype="<f4").astype(np.float32) if w else np.zeros(self.rate // 10, np.float32)
+                      for w in windows[k:k + self.batch]]
+            f = self.processor.feature_extractor(arrays, sampling_rate=self.rate, return_tensors="pt")
+            extra = {"is_longer": f["is_longer"].to(self.device)} if "is_longer" in f else {}
+            with torch.inference_mode():
+                e = _features(self.net.get_audio_features(input_features=f["input_features"].to(self.device, self.dtype), **extra))
+            found.extend(torch.nn.functional.normalize(e.float(), dim=-1).cpu().tolist())
+        return found
+
+    def texts(self, texts: list[str]) -> list[list[float]]:
+        torch = offline_torch()
+        tokens = self.processor.tokenizer(texts, padding=True, return_tensors="pt")
+        with torch.inference_mode():
+            e = _features(self.net.get_text_features(**{k: v.to(self.device) for k, v in tokens.items()}))
+        return torch.nn.functional.normalize(e.float(), dim=-1).cpu().tolist()
+
+
 def verb_measure(op: str) -> Callable[[Mapping[str, Any]], None]:
-    """``measure.py``'s ``op`` (``measure.replay``, ``.motion``, ``.cuts``, ``.layout``, ``.visual``, ``.text_match``):
-    ``out/metrics.json``, and its copy and step events in the op's own folder (``RENDER_OP_RUN``) for the call's run
-    record. ``measure.text_match`` also gets PE-Core (``PeCoreEncoder``)."""
+    """``measure.py``'s ``op`` (``measure.replay``, ``.motion``, ``.cuts``, ``.layout``, ``.visual``, ``.text_match``,
+    ``.audio_match``): ``out/metrics.json``, and its copy and step events in the op's own folder (``RENDER_OP_RUN``) for
+    the call's run record. ``measure.text_match`` also gets PE-Core (``PeCoreEncoder``), ``measure.audio_match`` CLAP
+    (``ClapEncoder``)."""
     def go(spec: Mapping[str, Any]) -> None:
         mm = measure_module()
         tools: dict[str, Any] = {"ffmpeg": FFMPEG, "ffprobe": FFPROBE, "caption-font": TOOLS.get("caption-font")}
         if op == "measure.text_match":
             tools["text_encoder"] = PeCoreEncoder()
+        if op == "measure.audio_match":
+            tools["audio_encoder"] = ClapEncoder()
         try:
             doc = mm.run(op, spec, tools, os.environ.get("RENDER_OP_RUN"))
         except mm.MeasureFailure as failure:
@@ -3170,6 +3238,50 @@ def verb_model_preview(spec: Mapping[str, Any]) -> None:
         fail("F3D drew no out/preview.png")
 
 
+# -- mesh.collision: a mesh repaired, split into convex hulls and dropped in MuJoCo, then judged --------------------
+
+MESH_ABSENT = ("this image's graphics interpreter has no mesh preparation set (CoACD, manifold3d, rtree, SciPy and "
+               "NetworkX beside trimesh and MuJoCo in /opt/tools/gfx): it arrives with the next image bake")
+
+
+def verb_mesh_collision(spec: Mapping[str, Any]) -> None:
+    """The call's mesh made collision geometry and measured (``worker/mesh_collision.py`` in the graphics
+    interpreter), then ``collision_check.metrics``: ``out/metrics.json`` (and its copy in the op's own folder). A mesh
+    the script refused by name fails the call with that name (``NOT_IN_IMAGE`` as a refusal)."""
+    params = own_params(spec)
+    script = Path(__file__).resolve().parent / "mesh_collision.py"
+    python = _folder("python.gfx")
+    if python is None or not python.is_file() or not script.is_file():
+        refuse_in_image(MESH_ABSENT)
+    OUT.mkdir(exist_ok=True)
+    run([str(python), "-I", str(script), params["mesh"], str(OUT.resolve()),
+         json.dumps({k: params[k] for k in ("scale", "threshold", "max_hulls") if k in params})])
+    facts_file = OUT / "facts.json"
+    if not facts_file.is_file():
+        fail("mesh_collision.py wrote no out/facts.json")
+    facts = json.loads(facts_file.read_text())
+    refused_by = facts.get("refused") if isinstance(facts, Mapping) else None
+    if isinstance(refused_by, Mapping):
+        if refused_by.get("code") == "NOT_IN_IMAGE":
+            refuse_in_image(f"{MESH_ABSENT} ({refused_by.get('reason')})")
+        fail(f"{refused_by.get('code')}: {refused_by.get('reason')}")
+    check = _beside(Path(__file__).with_name("collision_check.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    try:
+        doc = check.metrics("mesh.collision", facts, params, rr,
+                            inputs={params["mesh"]: hashlib.sha256(Path(params["mesh"]).read_bytes()).hexdigest()},
+                            code_digest=hashlib.sha256(Path(check.__file__).read_bytes() + script.read_bytes()).hexdigest())
+    except (check.CollisionFactsError, ValueError) as error:
+        fail(f"the collision facts do not read: {error}")
+    text = json.dumps(doc, sort_keys=True, indent=1) + "\n"
+    (OUT / "metrics.json").write_text(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc["score"], doc["verdict"]
+    NOTES["blockers_failed"] = doc["blockers_failed"]
+
+
 # -- chem.run and chem.measure: RDKit, ASE, tblite, PySCF, Cantera and pymatgen in the chemistry interpreter ----------
 
 CHEM_ABSENT = ("this image has no chemistry interpreter (RDKit, ASE, tblite, PySCF, Cantera, pymatgen, PoseBusters, "
@@ -3449,12 +3561,12 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
          "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"),
          "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"),
          **{f"measure_{name}": verb_measure(f"measure.{name}") for name in ("replay", "motion", "cuts", "layout", "visual",
-                                                                             "text_match", "trace")},
+                                                                             "text_match", "audio_match", "trace")},
          "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
          "pose_track": verb_pose_track, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
          "video_camera_solve": verb_camera_solve,
          "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
-         "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
+         "mesh_collision": verb_mesh_collision, "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
                                                 "sound_resample", "sound_measure", "sound_design", "foley_events",
                                                 "mix_build", "sound_spatial", "score_from_cuts")},

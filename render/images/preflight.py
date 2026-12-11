@@ -263,10 +263,15 @@ def package_hashes(tar: bytes | None = None) -> dict[str, str]:
         return {m.name: hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t.getmembers() if m.isfile()}
 
 
-#: The canary's payload goes in the machine's metadata, which holds at most 512 KB in all (256 KB a value).
+#: The canary's payload goes in the machine's metadata, which holds at most 512 KB in all (256 KB a value), counted
+#: here as 512,000 bytes. The payload is every value but the startup script (build_gce_image.sh's canary boot, about
+#: 4.3 KB) and the key list, for which CANARY_STARTUP_ROOM is kept. 11 Dec 2026: the old 440,000-byte line, 72 KB
+#: short of the real one, skipped pair 6's canary at 468,117 bytes, and the bake went on without it.
+METADATA_MAX = 512_000
+CANARY_STARTUP_ROOM = 8_000
 # smoke.py's fixtures made from /tmp/whisper-speech.wav, which only the build has (render_cpu.sh removes it).
 BUILD_ONLY_FIXTURES = {"speech.wav", "speech_a.wav", "speech_b.wav"}
-CANARY_PAYLOAD_MAX = 440_000
+CANARY_PAYLOAD_MAX = METADATA_MAX - CANARY_STARTUP_ROOM
 CANARY_VALUE = 200_000
 
 
@@ -538,8 +543,9 @@ def serial_faults(build: str | None = None) -> list[str]:
     """A machine's answer is read whole from its serial port. The port has other writers (the startup-script runner's
     copy of each line, the journal's console records), and a record can land inside a line (8 Dec 2026: a verify's
     VERIFY_DONE cut by "kernel: fbcon: Taking over console"). So every startup script the bake writes lowers the
-    kernel's console level (``dmesg -n 1``) before its first line, and the Mac reads a JSON answer only through
-    verify_report (``last_json``, ``--json``), never with a regex or sed of its own."""
+    kernel's console level (``dmesg -n 1``) before its first line, one that writes through ``tee`` and exits waits for
+    tee on its way out (10 Dec 2026: pair 4's verify lost VERIFY_DONE when the startup service ended tee first), and the
+    Mac reads a JSON answer only through verify_report (``last_json``, ``--json``), never with a regex or sed of its own."""
     build = build if build is not None else BUILD.read_text()
     faults = []
     started = {m.group(1) for m in re.finditer(r'startup-script=([^,"\s]+)', build)}
@@ -550,6 +556,14 @@ def serial_faults(build: str | None = None) -> list[str]:
         if not re.search(r"^\s*dmesg -n 1\b", body, re.M):
             faults.append(f"build_gce_image.sh {delim} (line {number}): a startup script without `dmesg -n 1`: a console "
                           "record can land inside its answer on the serial port")
+        tees = re.search(r"^\s*exec > >\(tee\b", body, re.M)
+        waits = re.search(r"^\s*tee_pid=\$!\s*$", body, re.M) and \
+            re.search(r"""^\s*trap 'exec >&- 2>&-; wait "\$tee_pid"' EXIT\s*$""", body, re.M)
+        endless = re.search(r"^\s*while :; do sleep \d+; done\s*$", body, re.M)
+        if tees and not waits and not endless:
+            faults.append(f"build_gce_image.sh {delim} (line {number}): a startup script that writes through tee and "
+                          "exits without waiting for it: its last line can be lost when the startup service ends tee "
+                          "(tee_pid=$!, then trap 'exec >&- 2>&-; wait \"$tee_pid\"' EXIT)")
     readers = re.findall(r"sed -n 's/\.\*[A-Z_]+ //p'", build)
     readers += [line.strip() for line in build.split("\n") if r"(\{.*\})" in line]
     faults += [f"build_gce_image.sh: `{r[:80]}` reads a JSON answer off the serial port itself; read it with "
@@ -822,8 +836,8 @@ def main(argv: list[str]) -> int:
         if plan["image"] and plan["smoke"]:
             try:
                 plan["keys"] = canary_payload(plan, Path(argv[1]))
-            except ValueError as error:
-                plan.update(image=None, why=str(error))
+            except ValueError as error:   # a canary that cannot carry the package is a named fault, not a skip
+                plan.update(image=None, why=str(error), fault=str(error))
         print(json.dumps(plan))
         return 0
     if argv[:1] == ["--proven-image"] and len(argv) == 2:

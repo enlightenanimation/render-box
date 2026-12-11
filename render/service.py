@@ -171,8 +171,12 @@ class Engine:
     def __init__(self, dispatcher: Dispatcher, staging: Any, tenants: Mapping[str, Tenant], *,
                  images: Mapping[str, str], kept: Mapping[str, Sequence[str]] | None = None, mode: str = "live",
                  library: Library | None = None, worlds: Worlds | None = None, host: Mapping[str, Any] | None = None,
-                 unavailable: Mapping[str, str] | None = None) -> None:
+                 unavailable: Mapping[str, str] | None = None, build: str | None = None,
+                 boots: Mapping[str, str] | None = None) -> None:
         self.dispatcher, self.staging, self.mode, self.worlds = dispatcher, staging, mode, worlds
+        #: The build of the code this engine runs (a hosted gateway's ``GW_CODE_SHA``), and the machine image each
+        #: machine kind boots here (``{cpu, l4, g4}``, Google's): both are in every row's ``runs_on``.
+        self.build, self.boots = (build or None), {str(k): str(v) for k, v in (boots or {}).items() if v}
         #: Each world's group admission as last read, ``(tenant, scope, world) -> (read at, answer)``
         #: (``admission``); a monotonic clock, since it only ages entries.
         self._admissions: dict[tuple[str, Any, str], tuple[float, Any]] = {}
@@ -243,9 +247,20 @@ class Engine:
             why = self.unavailable.get(spec.name)
             keys = getattr(self.dispatcher.tiers.get(spec.tier), "rate_keys", None)
             rows.append({**spec.public(), **(keys(spec.name) if keys is not None else {}), "slot_count": spec.slot_count,
+                         "runs_on": self.runs_on(spec),
                          "available": spec.tier in self.dispatcher.tiers and why is None,
                          **({"unavailable": why} if why is not None else {})})
         return rows
+
+    def runs_on(self, spec: Any) -> dict[str, Any]:
+        """What a call of ``spec`` runs on now: the engine's contract and build (the code that builds and settles the
+        call), the row's image and the id this deploy holds for it, and the machine images the row's machine kinds
+        boot here. The Runtime's output cache files an earlier result again only while this is unchanged (canvas
+        ``render.output_key``): a new worker image or a new build of the op's code makes a new result (11 Dec 2026, an
+        audio.direct repeat on a new gateway was answered with the old gateway's take)."""
+        kinds = tuple(getattr(spec, "machines", None) or ("cpu",))
+        return {"contract": CONTRACT, "build": self.build, "image": spec.image, "image_id": self.images.get(spec.image),
+                "boots": sorted({self.boots[kind] for kind in kinds if kind in self.boots})}
 
     def _runnable(self, op: Any) -> None:
         why = self.unavailable.get(op) if isinstance(op, str) else None
@@ -336,6 +351,7 @@ class Engine:
                                         world_inputs=files, issued=self.issued)
         if isinstance(request, RenderRefusal):
             raise request
+        self._runnable(request.op)   # a session of an op this engine's image lacks is refused as its call would be
         self._own_links(tenant, request.inputs, request.scope)
         return self.dispatcher.session(self.dispatcher.open_session(tenant, request, admission=admission))
 
@@ -450,15 +466,16 @@ class Engine:
 
     async def world_diff(self, tenant: Tenant, world_id: str, query: Mapping[str, str]) -> dict[str, Any]:
         """Two versions compared from their records (``world.Worlds.diff``): ``?version=`` (a) of this world against
-        ``?to_world=&to_version=`` (b; the same world and its head when absent), ``prefix``, and ``hunks=1`` for
-        line hunks of text files."""
+        ``?to_world=&to_version=`` (b; the same world and its head when absent), ``prefix``, and ``hunks`` (``true``
+        or ``1`` for line hunks of text files, ``false`` or ``0`` without; the verb layer sends a boolean as ``1``)."""
         if not set(query) <= {"scope", "version", "to_world", "to_version", "prefix", "hunks"}:
             raise RenderRefusal("BAD_REQUEST", "compare by ?scope=&version=&to_world=&to_version=&prefix=&hunks=")
-        if query.get("hunks", "0") not in ("0", "1"):
-            raise RenderRefusal("BAD_REQUEST", "hunks is true or false")
+        hunks = {"1": True, "true": True, "0": False, "false": False}.get(query.get("hunks", "0"))
+        if hunks is None:
+            raise RenderRefusal("BAD_REQUEST", "hunks is true or false (or 1 or 0)")
         return await self._world_store().diff(tenant.name, query.get("scope"), world_id, _version_arg(query.get("version")),
                                               query.get("to_world"), _version_arg(query.get("to_version")),
-                                              prefix=query.get("prefix", ""), text=query.get("hunks") == "1")
+                                              prefix=query.get("prefix", ""), text=hunks)
 
     async def world_perf_check(self, tenant: Tenant, world_id: str, query: Mapping[str, str]) -> dict[str, Any]:
         """The cheap checks of one performance timeline (``world.Worlds.perf_check``): ``?timeline=&version=``."""
