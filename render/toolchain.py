@@ -907,6 +907,18 @@ CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
 #: wheels only, so a native host elsewhere has no engine xtb.
 CHEM_PINS = ["rdkit==2026.9.3", "selfies==2.2.0", "ase==3.30.0", "pyscf==2.15.1", "cantera==3.2.0",
              "pymatgen==2026.10.24", "posebusters==0.6.5", "spyrmsd==0.9.0", "mdanalysis==2.11.0"]
+#: PySCF 2.15.1 has no macOS arm64 wheel on PyPI (2.15.0 has one), and its source build fails at libxcfun's cmake patch
+#: step, so a native Mac on Apple silicon takes 2.15.0; the image and every other native host keep CHEM_PINS.
+CHEM_MACOS_ARM64_PYSCF = "pyscf==2.15.0"
+
+
+def chem_pins(os_name: str = OS, arch: str = ARCH) -> list[str]:
+    """The chemistry venv's pins on a native host of this OS and architecture."""
+    if (os_name, arch) != ("macos", "arm64"):
+        return list(CHEM_PINS)
+    return [CHEM_MACOS_ARM64_PYSCF if pin.startswith("pyscf==") else pin for pin in CHEM_PINS]
+
+
 MANIM_PINS = ["manim==0.22.1", "manimpango==0.7.1", "pycairo==1.29.2", "av==19.0.2"]
 
 
@@ -1229,7 +1241,7 @@ TOOLS: tuple[Tool, ...] = (
          "LGPL (ASE, MDAnalysis, tblite)",
          ("chem.run", "chem.measure"), ("python.chem",),
          _find_venv("chem", "python.chem", "import rdkit, ase, pyscf, cantera; print(rdkit.__version__)"),
-         _fetch_venv(CHEM_PINS, "2026.9.3", 900)),
+         _fetch_venv(chem_pins(), "2026.9.3", 900)),
     # The physics family's needs inside interpreters other rows provide: each row's key names the need, its path is that
     # interpreter, and its probe imports what the ops load, so a native host without them lists the ops unavailable
     # instead of failing the call. The render image carries all three (images/render_cpu.sh), gated by its labels.
