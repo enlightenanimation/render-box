@@ -184,11 +184,6 @@ code, and the music is made from free samples. All sources are credited in
 
 Unlike the films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
 
-**Stage by stage** — one rooftop shot, the same six seconds at each stage, playing side by side: 1. **3D outline**
-(`blender.preview`), 2. **Lit in Blender** (`blender.render`), 3. **Footage** (MiniMax H3, driven by the clay clip).
-
-<img src="docs/media/tut-previs-stages-loop.webp" width="960" alt="The same rooftop shot three ways, in step: the grey 3D outline, the shot lit in Blender, and the footage; a woman in a mustard sweater walks to a wooden chair and sits">
-
 <table>
 <tr>
 <td width="33%" valign="top"><a href="docs/previs-to-footage.md"><img src="docs/media/tut-previs-loop.webp" width="100%" alt="Six seconds of four small pictures (grey clay previs, route A in Blender colour, route C, route B), then route B full frame: a woman in a mustard sweater walks across a dusk rooftop to a wooden chair and sits"></a><br><b>3D previs to footage</b><br>A shot blocked on a 3D roof, made into footage three ways and measured against the plan.<br><a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/previs-to-footage.mp4">Watch</a> · <a href="docs/previs-to-footage.md">Tutorial</a></td>

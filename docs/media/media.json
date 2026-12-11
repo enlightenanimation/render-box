@@ -536,12 +536,6 @@
    "cut": "0 to 12 s, every frame of the film's full-quality file at 960 px, picture only",
    "render": "hosted Render Box, 5 December 2026"
   },
-  "tut-previs-stages-loop.webp": {
-   "sha256": "e0856e92a6ece3b1bd9d2a396b7d185c847a36d1aa7f7e74a93256b34cb09c34",
-   "film": "previs-to-footage",
-   "cut": "0 to 6 s, every frame: clay previs, route A and route B side by side at 320 px each, picture only",
-   "render": "hosted Render Box, 11 December 2026: renders/run_db53ebef9c574f69189c4b38"
-  },
   "tut-talking-1.webp": {
    "sha256": "0e62c041de0b064a34c3a6ee244aa37b6b78561d347b38b4a00a631e9d366ca2",
    "film": "talking-to-camera",
