@@ -1,0 +1,14 @@
+# eigenpy
+
+Tool or engine · `tool:eigenpy`
+
+Bindings between the Eigen C++ linear-algebra library and NumPy, used by Pinocchio and coal.
+
+- Source: pypi:eigenpy==3.13.0
+- Pinned at: 3.13.0
+- Licence: BSD-2-Clause
+- Status: in the open image
+
+## Links
+
+- requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause

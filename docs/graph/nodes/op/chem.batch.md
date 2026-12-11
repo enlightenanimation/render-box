@@ -16,6 +16,7 @@ Runs many replicas (rows) of one molecular system at once on a GPU and samples t
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row chem.batch: writes out/measures.json
+- uses [ase](../tool/ase.md) (`tool:ase`): ops.py row chem.batch: its guidance names ase
 
 ## Linked from
 

@@ -43,4 +43,4 @@ github.com/autonomous-ai/openharness store/agents/rdkit
 ## Links
 
 - part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:design-molecule-series-with-named-parents-and-property-checks provenance names 'autonomous ai openharness'
-- uses [RDKit](../tool/rdkit.md) (`tool:rdkit`): method:design-molecule-series-with-named-parents-and-property-checks summary names 'rdkit'
+- uses [rdkit](../tool/rdkit.md) (`tool:rdkit`): method:design-molecule-series-with-named-parents-and-property-checks summary names 'rdkit'

@@ -1990,6 +1990,12 @@ class RenderResult:
     #: (``Dispatcher._call_row``): a restarted engine reads the call without it, and its ``run/record/`` files on the
     #: machine are gone with the machine. Left out when absent.
     run_record: Mapping[str, Any] | None = None
+    #: The call's attempts that ended without it, in order (``dispatcher`` module docstring, Takeover): ``{attempt,
+    #: outcome, signal, worker, sandbox_id, provisioning, started_at, ended_at, charged}``, ``outcome`` ``reclaimed``
+    #: (the provider took its machine back, by ``signal``: ``compute.instances.preempted`` or ``spot machine <status>``)
+    #: or ``lost``; ``charged`` is always false, since a call's meters are its last attempt's. Left out when every
+    #: attempt was the call's.
+    attempts: tuple[Mapping[str, Any], ...] = ()
 
     def __post_init__(self) -> None:
         if self.state not in STATES:
@@ -2009,6 +2015,10 @@ class RenderResult:
         for key in ("world", "internal", "exec_error", "run_record"):
             if doc[key] is None:
                 del doc[key]
+        if self.attempts:
+            doc["attempts"] = [dict(a) for a in self.attempts]
+        else:
+            del doc["attempts"]
         return {"schema": RESULT_SCHEMA, **doc}
 
     @classmethod
@@ -2017,7 +2027,8 @@ class RenderResult:
             raise ValueError(f"not {RESULT_SCHEMA}")
         body = {k: v for k, v in doc.items() if k != "schema"}
         return cls(**{**body, "outputs": tuple(body.get("outputs") or ()), "ignored": tuple(body.get("ignored") or ()),
-                      "items": tuple(body.get("items") or ()), "library": tuple(body.get("library") or ())})
+                      "items": tuple(body.get("items") or ()), "library": tuple(body.get("library") or ()),
+                      "attempts": tuple(body.get("attempts") or ())})
 
 
 @dataclass(frozen=True)

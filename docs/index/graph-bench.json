@@ -1,13 +1,13 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "bb0d5b1550f47d50",
+ "graph_version": "bbe56a7b6d69a974",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "a68f4272903e6c376216d0d02709ad288e3ce4b43181f5c5891017103cd50b89",
  "systems": {
   "agent": {
    "all": {
-    "mrr@10": 0.8226,
+    "mrr@10": 0.8225,
     "n": 149,
     "recall@1": 0.7852,
     "recall@5": 0.8591
@@ -20,7 +20,7 @@
      "recall@5": 1.0
     },
     "legacy": {
-     "mrr@10": 0.6803,
+     "mrr@10": 0.6794,
      "n": 21,
      "recall@1": 0.619,
      "recall@5": 0.7143
@@ -126,9 +126,9 @@
   },
   "bm25": {
    "all": {
-    "mrr@10": 0.5947,
+    "mrr@10": 0.5914,
     "n": 149,
-    "recall@1": 0.5302,
+    "recall@1": 0.5235,
     "recall@5": 0.6711
    },
    "by_stratum": {
@@ -139,7 +139,7 @@
      "recall@5": 0.5
     },
     "legacy": {
-     "mrr@10": 0.5407,
+     "mrr@10": 0.5412,
      "n": 21,
      "recall@1": 0.4762,
      "recall@5": 0.5714
@@ -181,9 +181,9 @@
      "recall@5": 0.0
     },
     "op": {
-     "mrr@10": 0.821,
+     "mrr@10": 0.8037,
      "n": 29,
-     "recall@1": 0.7586,
+     "recall@1": 0.7241,
      "recall@5": 0.931
     },
     "paper": {

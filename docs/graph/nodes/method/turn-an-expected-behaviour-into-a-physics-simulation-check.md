@@ -44,4 +44,4 @@ partcad/partcad ai-agents/common/skills/qual-sim-add, cae-fea-from-sim, cae-add 
 
 - part of [partcad](../repo/partcad--partcad.md) (`repo:partcad/partcad`): method:turn-an-expected-behaviour-into-a-physics-simulation-check provenance names 'partcad partcad'
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
-- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): read in partcad/partcad at 79ccf448fb07: docs/design/cmf.md names 'mujoco'
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): read in partcad/partcad at 79ccf448fb07: docs/design/cmf.md names 'mujoco'

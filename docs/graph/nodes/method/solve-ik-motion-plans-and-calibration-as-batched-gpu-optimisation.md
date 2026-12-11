@@ -43,7 +43,7 @@ openrobokit/robokit examples/ik, motion_plan, opt, grasp, hand_eye_calibration, 
 ## Links
 
 - part of [robokit](../repo/openrobokit--robokit.md) (`repo:openrobokit/robokit`): method:solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisation provenance names 'openrobokit robokit'
-- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): read in openrobokit/robokit at 057139f679c0: docs/concepts/conventions.md names 'mujoco'
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): read in openrobokit/robokit at 057139f679c0: docs/concepts/conventions.md names 'mujoco'
 
 ## Linked from
 

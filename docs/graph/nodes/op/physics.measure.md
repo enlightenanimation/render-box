@@ -16,7 +16,7 @@ Measures a physics.batch or physics.run result again (its out/rows.npz as trace,
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.measure: writes out/measures.json
-- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.measure: its guidance runs MuJoCo: "Each sampled state is replayed in MuJoCo C."
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.measure: its guidance names mujoco
 
 ## Linked from
 

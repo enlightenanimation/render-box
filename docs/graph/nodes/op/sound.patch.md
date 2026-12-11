@@ -17,3 +17,4 @@ Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster th
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row sound.patch: writes out/report.json
 - uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row sound.patch: writes out/patch.wav
+- uses [pd](../tool/pd.md) (`tool:pd`): ops.py row sound.patch: its guidance names pd

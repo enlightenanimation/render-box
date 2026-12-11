@@ -13,7 +13,7 @@ NVIDIA GPU framework for physics-based digital humans and humanoid robots traine
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
-- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): repo:nvlabs/protomotions summary names 'mujoco'
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): repo:nvlabs/protomotions summary names 'mujoco'
 
 ## Linked from
 

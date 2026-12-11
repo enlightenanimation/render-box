@@ -923,12 +923,22 @@ def release_ops(text: str, index: Mapping[str, Any]) -> str:
             f"`{op['name']}`" + ("" if op["carried"] else " (waits for an image)"))
     lines = [OPS_BEGIN, "## The operations today", "",
              f"Render Box lists {len(ops)} operations, and {len(ops) - len(waiting)} of them run on a proven image."
-             + (f" The other {len(waiting)} wait for an image that carries them: "
-                + ", ".join(f"`{n}`" for n in waiting) + "." if waiting else ""),
+             + waiting_sentence(waiting),
              "", "| Family | Operations |", "| --- | --- |",
              *(f"| `{family}` | {', '.join(names)} |" for family, names in sorted(families.items())), OPS_END]
     head, rest = text.split(OPS_BEGIN, 1)
     return head + "\n".join(lines) + rest.split(OPS_END, 1)[1]
+
+
+def waiting_sentence(waiting: list[str]) -> str:
+    """The sentence after the count that names the operations no proven image carries yet, in plain grammar for one
+    and for several; empty when every operation runs."""
+    if not waiting:
+        return ""
+    if len(waiting) == 1:
+        return f" The other one, `{waiting[0]}`, waits for an image that carries it."
+    return (f" The other {len(waiting)} wait for an image that carries them: "
+            + ", ".join(f"`{n}`" for n in waiting) + ".")
 
 
 def counted_guides(tree: Tree, index: Mapping[str, Any]) -> dict[str, str]:

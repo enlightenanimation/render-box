@@ -44,4 +44,4 @@ github.com/autonomous-ai/openharness store/agents/mujoco
 
 - alternative to [physics.run](../op/physics.run.md) (`op:physics.run`): replays the recorded state in a live viewer
 - part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator provenance names 'autonomous ai openharness'
-- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator summary names 'mujoco'
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator summary names 'mujoco'

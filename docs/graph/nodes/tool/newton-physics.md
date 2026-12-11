@@ -13,7 +13,7 @@ GPU physics simulation engine built on Warp for robotics and Physical AI, with s
 
 ## Links
 
-- alternative to [MuJoCo](mujoco.md) (`tool:mujoco`): both are robot physics engines; Newton is GPU-first on Warp
+- alternative to [mujoco](mujoco.md) (`tool:mujoco`): both are robot physics engines; Newton is GPU-first on Warp
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 - uses [NVIDIA Warp](nvidia-warp.md) (`tool:nvidia-warp`): tool:newton-physics summary names 'warp'
 

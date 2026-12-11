@@ -14,7 +14,9 @@ Convert, shrink, validate and build 3D models on Render Box with sandbox.run (tr
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-3d-assets/SKILL.md:9 names web.capture
 - uses [assimp](../tool/assimp.md) (`tool:assimp`): skills/render-box-3d-assets/SKILL.md:3 names assimp
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-3d-assets/SKILL.md:23 names Blender
+- uses [build123d](../tool/build123d.md) (`tool:build123d`): skills/render-box-3d-assets/SKILL.md:48 names build123d
 - uses [draco3dgltf](../tool/draco3dgltf.md) (`tool:draco3dgltf`): skills/render-box-3d-assets/SKILL.md:3 names draco3dgltf
+- uses [f3d](../tool/f3d.md) (`tool:f3d`): skills/render-box-3d-assets/SKILL.md:50 names f3d
 - uses [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`): skills/render-box-3d-assets/SKILL.md:3 names glTF Transform
 - uses [gltf-validator](../tool/gltf-validator.md) (`tool:gltf-validator`): skills/render-box-3d-assets/SKILL.md:3 names gltf-validator
 - uses [gltfpack](../tool/gltfpack.md) (`tool:gltfpack`): skills/render-box-3d-assets/SKILL.md:3 names gltfpack

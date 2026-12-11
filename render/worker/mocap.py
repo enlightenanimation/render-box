@@ -10,7 +10,8 @@ Loaded by path from ``ml_media.py mocap`` (``-I`` keeps this folder off ``sys.pa
 3. MoCapAnything's crop (Otsu on the matte, small blobs dropped, the largest blob's box padded 10 % to a square on
    white), DINOv2-L (Apache-2.0, half precision) on it;
 4. the model (MIT): video to joint positions, positions to each joint's rotation, on the reference skeleton
-   ``mocap_human.json`` (human.build's game_engine rig, built once by MoCapAnything's own custom-rig steps);
+   ``mocap_human.json`` (human.build's game_engine rig, built once by MoCapAnything's own custom-rig steps); the arm
+   bones then take their swing from the joint positions (``AIMED``, ``aim_arms``), which keep a raised arm's height;
 5. the root's travel from the matte's box (a still camera of ``hfov_deg``), written as BVH on that skeleton;
 6. the check (``verify``): the skeleton projected back onto the picture against MediaPipe's body landmarks (pixels),
    foot slide while a foot is down (centimetres), and joints turned past a human range (``LIMITS_DEG``). A motion that
@@ -78,6 +79,15 @@ REPROJECTION_SHARE, SLIDE_CM_S, LIMIT_SHARE = 0.12, 20.0, 0.02
 #: under 2 m/s, eased over 4 frames), because the read feet shake: on the synthetic walk (10 Dec 2026) this took the
 #: planted slide from 54 to 7 cm/s against the true walk's 5.3.
 CLEANUP = {"jitter_hz": 3.0, "plant_height": 0.15, "plant_speed": 2.0, "lock_blend": 4}
+#: The arm bones whose swing comes from the model's own joint positions, each aimed at the joint below it. The model
+#: reads the picture into joint positions first and turns those into rotations second, and the second step pulls large
+#: swings back towards the reference pose: on a rendered raise of both arms from -72 to +70 degrees (11 Dec 2026) the
+#: positions read the arms at 55 and 41 degrees at the top and -74 and -68 at rest, the rotations 28 and 28, and -83
+#: and -64. So each of these bones takes the least turn that lays it along its read positions, and keeps the rotations'
+#: own twist about it. The legs keep the rotations: on the same clip the read positions bent the straight knees 22 to
+#: 29 degrees, the rotations 11, and the feet are planted by leg IK after. Hands, fingers, spine and head keep the
+#: rotations too (fingers read 25 cm off on the synthetic walk).
+AIMED = {"upperarm_l": "lowerarm_l", "lowerarm_l": "hand_l", "upperarm_r": "lowerarm_r", "lowerarm_r": "hand_r"}
 #: The picture check reads every second frame (15 a second is plenty for a body's shape, and halves MediaPipe's time).
 CHECK_EVERY = 2
 REFUSALS = {
@@ -596,6 +606,60 @@ def lowpass(x: Any, hz: float, fps: float) -> Any:
     return np.stack([np.convolve(padded[:, k], kernel, mode="valid") for k in range(x.shape[1])], 1)
 
 
+def turns_between(a: Any, b: Any) -> Any:
+    """The least rotation taking each direction of ``a`` onto the same row of ``b`` (F x 3 each, any length): F x 3 x 3,
+    the identity where either is zero."""
+    import numpy as np  # noqa: PLC0415
+
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    la, lb = np.linalg.norm(a, axis=1, keepdims=True), np.linalg.norm(b, axis=1, keepdims=True)
+    ok = (la[:, 0] > 1e-9) & (lb[:, 0] > 1e-9)
+    a, b = a / np.maximum(la, 1e-9), b / np.maximum(lb, 1e-9)
+    v, c = np.cross(a, b), np.einsum("fi,fi->f", a, b)
+    k = np.zeros((len(a), 3, 3))
+    k[:, 0, 1], k[:, 0, 2], k[:, 1, 2] = -v[:, 2], v[:, 1], -v[:, 0]
+    k[:, 1, 0], k[:, 2, 0], k[:, 2, 1] = v[:, 2], -v[:, 1], v[:, 0]
+    out = np.eye(3) + k + k @ k / np.maximum(1 + c, 1e-9)[:, None, None]
+    back = c < -1 + 1e-6                     # opposite: half a turn about an axis square to a
+    if back.any():
+        axis = np.cross(a[back], [1.0, 0.0, 0.0])
+        flat = np.linalg.norm(axis, axis=1) < 1e-6
+        axis[flat] = np.cross(a[back][flat], [0.0, 1.0, 0.0])
+        axis /= np.linalg.norm(axis, axis=1, keepdims=True)
+        out[back] = 2 * np.einsum("fi,fj->fij", axis, axis) - np.eye(3)
+    out[~ok] = np.eye(3)
+    return out
+
+
+def aim_arms(ref: Mapping[str, Any], local: Any, points: Any) -> tuple[Any, dict[str, Any]]:
+    """The model's local rotations (F x J x 3 x 3) with each ``AIMED`` bone turned onto the model's own joint positions
+    (``points``, F x J x 3 in the reference BVH's frame, any scale): parents first, each bone's world rotation takes the
+    least turn that lays its child's offset along the read line from it to its child, so the twist about the bone stays
+    the rotations' own and every bone below follows. Returns the new local rotations and how far the bones turned
+    (degrees: the median and 95th percentile over frames, and the most, each bone)."""
+    import numpy as np  # noqa: PLC0415
+
+    parents, offsets = ref["parents"].astype(int), ref["offsets"].astype(float)
+    names = [str(n) for n in ref["names"]]
+    aims = {names.index(b): names.index(c) for b, c in AIMED.items() if b in names and c in names}
+    out, rot = np.array(local, float), np.zeros(np.shape(local))
+    turned = {}
+    for k in range(len(names)):
+        p = parents[k]
+        rot[:, k] = out[:, k] if p < 0 else rot[:, p] @ out[:, k]
+        if k not in aims:
+            continue
+        c = aims[k]
+        turn = turns_between(np.einsum("fij,j->fi", rot[:, k], offsets[c]), points[:, c] - points[:, k])
+        rot[:, k] = turn @ rot[:, k]
+        out[:, k] = rot[:, k] if p < 0 else np.swapaxes(rot[:, p], -1, -2) @ rot[:, k]
+        deg = np.degrees(np.arccos(np.clip((np.trace(turn, axis1=-2, axis2=-1) - 1) / 2, -1, 1)))
+        turned[names[k]] = {"median": round(float(np.median(deg)), 1), "p95": round(float(np.percentile(deg, 95)), 1),
+                            "max": round(float(deg.max()), 1)}
+    return out, turned
+
+
 def world(ref: Mapping[str, Any], local: Any, root: Any) -> tuple[Any, Any]:
     """Forward kinematics on the reference BVH (Y up, metres): each joint's world rotation and position every frame."""
     import numpy as np  # noqa: PLC0415
@@ -792,7 +856,8 @@ def run(spec: Mapping[str, Any], mc: Any, retarget: Callable[[Path, Mapping[str,
     with torch.inference_mode():
         tokens = embed(nets, [c if c is not None else blank for c in crops])
     lap("dinov2")
-    local, _ = local_rotations(nets, ref, tokens)
+    local, points = local_rotations(nets, ref, tokens)
+    local, arms = aim_arms(ref, local, points)
     lap("model")
     standing = float(ref["standing_m"])
     hfov = float(p.get("hfov_deg", 60))
@@ -825,6 +890,7 @@ def run(spec: Mapping[str, Any], mc: Any, retarget: Callable[[Path, Mapping[str,
     facts = {"frames": len(frames), "fps": FPS, "source_fps": round(rate, 4), "size": [width, height],
              "subject_missing_frames": missing, "person_frames": found, "hfov_deg": hfov,
              "travel": p.get("travel", "image"), "skeleton": {"joints": len(names), "standing_m": round(standing, 4)},
+             "arms_aimed_deg": arms,
              "cleanup": [{"pass": row["pass"], "skate_before_m_s": row["before"]["skate_mean"],
                           "skate_after_m_s": row["after"]["skate_mean"], "detail": row["detail"]}
                          for row in cleaned["passes"]],

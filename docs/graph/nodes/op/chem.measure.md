@@ -16,7 +16,11 @@ Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope 
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row chem.measure: writes out/metrics.json
-- uses [RDKit](../tool/rdkit.md) (`tool:rdkit`): ops.py row chem.measure: its guidance runs RDKit: "…Blockers: sanitize (VALENCE_INVALID; RDKit, bonds found from the geometry at charge when the file has none), posebusters.<…"
+- uses [mdanalysis](../tool/mdanalysis.md) (`tool:mdanalysis`): ops.py row chem.measure: its guidance names mdanalysis
+- uses [posebusters](../tool/posebusters.md) (`tool:posebusters`): ops.py row chem.measure: its guidance names posebusters
+- uses [pymatgen](../tool/pymatgen.md) (`tool:pymatgen`): ops.py row chem.measure: its guidance names pymatgen
+- uses [rdkit](../tool/rdkit.md) (`tool:rdkit`): ops.py row chem.measure: its guidance names rdkit
+- uses [spyrmsd](../tool/spyrmsd.md) (`tool:spyrmsd`): ops.py row chem.measure: its guidance names spyrmsd
 
 ## Linked from
 

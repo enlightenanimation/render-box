@@ -17,6 +17,7 @@ One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, 
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row model.preview: writes out/preview.json
 - uses [PNG](../format/png.md) (`format:png`): ops.py row model.preview: writes out/preview.png
+- uses [f3d](../tool/f3d.md) (`tool:f3d`): ops.py row model.preview: its guidance names f3d
 
 ## Linked from
 

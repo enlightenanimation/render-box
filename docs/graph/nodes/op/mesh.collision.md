@@ -20,5 +20,6 @@ Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a ca
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row mesh.collision: its guidance names Blender
 - uses [coacd](../tool/coacd.md) (`tool:coacd`): ops.py row mesh.collision: its guidance names coacd
 - uses [manifold3d](../tool/manifold3d.md) (`tool:manifold3d`): ops.py row mesh.collision: its guidance names manifold3d
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row mesh.collision: its guidance names mujoco
 - uses [rtree](../tool/rtree.md) (`tool:rtree`): ops.py row mesh.collision: its guidance names rtree
 - uses [trimesh](../tool/trimesh.md) (`tool:trimesh`): ops.py row mesh.collision: its guidance names trimesh

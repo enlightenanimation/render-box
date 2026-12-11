@@ -16,3 +16,4 @@ Compiles one story source into the forms the other ops take, and checks it on ev
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row story.compile: writes out/paths.json
+- uses [inkjs](../tool/inkjs.md) (`tool:inkjs`): ops.py row story.compile: its guidance names inkjs

@@ -9,7 +9,7 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 110 operations, and 109 of them run on a proven image. The other 1 wait for an image that carries them: `chem.batch`.
+Render Box lists 110 operations, and 109 of them run on a proven image. The other one, `chem.batch`, waits for an image that carries it.
 
 | Family | Operations |
 | --- | --- |

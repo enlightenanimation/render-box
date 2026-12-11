@@ -5,8 +5,6 @@ Format · `format:aseprite`
 Layered sprite animation file (.aseprite/.ase).
 
 - Source: https://github.com/aseprite/aseprite/blob/main/docs/ase-file-specs.md
-- Also called: ase
-- 'ase' also names, in rank order: `repo:aseprite/aseprite`
 
 ## Linked from
 
