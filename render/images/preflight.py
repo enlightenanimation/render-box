@@ -263,10 +263,15 @@ def package_hashes(tar: bytes | None = None) -> dict[str, str]:
         return {m.name: hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t.getmembers() if m.isfile()}
 
 
-#: The canary's payload goes in the machine's metadata, which holds at most 512 KB in all (256 KB a value).
+#: The canary's payload goes in the machine's metadata, which holds at most 512 KB in all (256 KB a value), counted
+#: here as 512,000 bytes. The payload is every value but the startup script (build_gce_image.sh's canary boot, about
+#: 4.3 KB) and the key list, for which CANARY_STARTUP_ROOM is kept. 11 Dec 2026: the old 440,000-byte line, 72 KB
+#: short of the real one, skipped pair 6's canary at 468,117 bytes, and the bake went on without it.
+METADATA_MAX = 512_000
+CANARY_STARTUP_ROOM = 8_000
 # smoke.py's fixtures made from /tmp/whisper-speech.wav, which only the build has (render_cpu.sh removes it).
 BUILD_ONLY_FIXTURES = {"speech.wav", "speech_a.wav", "speech_b.wav"}
-CANARY_PAYLOAD_MAX = 440_000
+CANARY_PAYLOAD_MAX = METADATA_MAX - CANARY_STARTUP_ROOM
 CANARY_VALUE = 200_000
 
 
@@ -831,8 +836,8 @@ def main(argv: list[str]) -> int:
         if plan["image"] and plan["smoke"]:
             try:
                 plan["keys"] = canary_payload(plan, Path(argv[1]))
-            except ValueError as error:
-                plan.update(image=None, why=str(error))
+            except ValueError as error:   # a canary that cannot carry the package is a named fault, not a skip
+                plan.update(image=None, why=str(error), fault=str(error))
         print(json.dumps(plan))
         return 0
     if argv[:1] == ["--proven-image"] and len(argv) == 2:

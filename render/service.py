@@ -171,8 +171,12 @@ class Engine:
     def __init__(self, dispatcher: Dispatcher, staging: Any, tenants: Mapping[str, Tenant], *,
                  images: Mapping[str, str], kept: Mapping[str, Sequence[str]] | None = None, mode: str = "live",
                  library: Library | None = None, worlds: Worlds | None = None, host: Mapping[str, Any] | None = None,
-                 unavailable: Mapping[str, str] | None = None) -> None:
+                 unavailable: Mapping[str, str] | None = None, build: str | None = None,
+                 boots: Mapping[str, str] | None = None) -> None:
         self.dispatcher, self.staging, self.mode, self.worlds = dispatcher, staging, mode, worlds
+        #: The build of the code this engine runs (a hosted gateway's ``GW_CODE_SHA``), and the machine image each
+        #: machine kind boots here (``{cpu, l4, g4}``, Google's): both are in every row's ``runs_on``.
+        self.build, self.boots = (build or None), {str(k): str(v) for k, v in (boots or {}).items() if v}
         #: Each world's group admission as last read, ``(tenant, scope, world) -> (read at, answer)``
         #: (``admission``); a monotonic clock, since it only ages entries.
         self._admissions: dict[tuple[str, Any, str], tuple[float, Any]] = {}
@@ -243,9 +247,20 @@ class Engine:
             why = self.unavailable.get(spec.name)
             keys = getattr(self.dispatcher.tiers.get(spec.tier), "rate_keys", None)
             rows.append({**spec.public(), **(keys(spec.name) if keys is not None else {}), "slot_count": spec.slot_count,
+                         "runs_on": self.runs_on(spec),
                          "available": spec.tier in self.dispatcher.tiers and why is None,
                          **({"unavailable": why} if why is not None else {})})
         return rows
+
+    def runs_on(self, spec: Any) -> dict[str, Any]:
+        """What a call of ``spec`` runs on now: the engine's contract and build (the code that builds and settles the
+        call), the row's image and the id this deploy holds for it, and the machine images the row's machine kinds
+        boot here. The Runtime's output cache files an earlier result again only while this is unchanged (canvas
+        ``render.output_key``): a new worker image or a new build of the op's code makes a new result (11 Dec 2026, an
+        audio.direct repeat on a new gateway was answered with the old gateway's take)."""
+        kinds = tuple(getattr(spec, "machines", None) or ("cpu",))
+        return {"contract": CONTRACT, "build": self.build, "image": spec.image, "image_id": self.images.get(spec.image),
+                "boots": sorted({self.boots[kind] for kind in kinds if kind in self.boots})}
 
     def _runnable(self, op: Any) -> None:
         why = self.unavailable.get(op) if isinstance(op, str) else None

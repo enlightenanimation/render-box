@@ -1107,8 +1107,12 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   light_held /opt/tools/ml/bin/python /tmp/light/ml.held
   [ "$(/opt/tools/ml/bin/python -c 'import torch; print(torch.__version__)')" = "${TORCH_VERSION}+cpu" ] || render_fail "the light set moved the ml venv's torch"
   [ "$(/opt/tools/ml/bin/python -c 'import importlib.metadata as m; print(m.version("torchaudio"))')" = "${TORCHAUDIO_VERSION}+cpu" ] || render_fail "the ml venv's torchaudio is not ${TORCHAUDIO_VERSION}+cpu"
+  # Wave two's python_media group puts pretty_midi in the ml venv (a resumed builder already holds it there), and its
+  # own check keeps the GPL SoundFont and pyfluidsynth out; everywhere else none of the three may be installed.
   for py in /opt/tools/venv/bin/python /opt/tools/gfx/bin/python /opt/tools/ml/bin/python /opt/tools/manim/bin/python; do
-    ! uv pip freeze --python "$py" | grep -Ei '^(pyfluidsynth|pretty[-_]midi|madmom)==' >/dev/null || render_fail "$py holds pyfluidsynth, pretty_midi or madmom"
+    banned='pyfluidsynth|pretty[-_]midi|madmom'
+    [ "$py" != /opt/tools/ml/bin/python ] || banned='pyfluidsynth|madmom'
+    ! uv pip freeze --python "$py" | grep -Ei "^($banned)==" >/dev/null || render_fail "$py holds one of $banned"
   done
   render_record_pip /opt/tools/ml/bin/python librosa ISC
   render_record_pip /opt/tools/ml/bin/python scikit-learn BSD-3-Clause
@@ -1117,7 +1121,9 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/ml/bin/python beat-this MIT
   render_record_pip /opt/tools/ml/bin/python torchaudio BSD-2-Clause
 
-  # glTF Transform with the image's Node.js; the tree must be the measured one, package by package.
+  # glTF Transform with the image's Node.js; the tree must be the measured one, package by package. The prefix starts
+  # empty: npm run again over its own package-lock.json adds sharp's musl packages, which a fresh resolve leaves out.
+  rm -rf /opt/tools/gltf
   npm_config_before="$LIGHT_PIN_TIME" npm install --prefix /opt/tools/gltf "@gltf-transform/cli@${GLTF_TRANSFORM_VERSION}" --omit=dev --no-audit --no-fund
   [ -x /opt/tools/gltf/node_modules/.bin/gltf-transform ] || render_fail "@gltf-transform/cli installed no gltf-transform"
   # sharp's WebAssembly build compiles libvips (LGPL-3.0) statically into one module. On Linux sharp loads the native

@@ -38,7 +38,7 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Callable, Iterable, Iterator, Mapping
+from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
 OUT = Path("out")
 #: The face oval of MediaPipe's 478 landmarks, in order around the face.
@@ -354,20 +354,78 @@ def direct(spec: Mapping[str, Any]) -> None:
         fail(str(failure))
 
 
+def _perform(vd: Any, np: Any, plan: Sequence[Mapping[str, Any]], groups: Sequence[Sequence[int]],
+             phrase_of: Sequence[int], pieces: Sequence[tuple], line: Mapping[str, Any], rate: int) -> tuple:
+    """One line performed from its phrases' raw takes cut at ``pieces``' word starts: ``(voice, onsets, scale,
+    shifts)``, each word stretched to its planned length, shifted and lifted (``voice_direction.py``)."""
+    join, lead, tail = int(vd.JOIN_S * rate), int(vd.LEAD_S * rate), int(vd.TAIL_S * rate)
+    raw_lengths = [e - s for _audio, starts, ends, _span, _words in pieces for s, e in zip(starts, ends)]
+    targets = vd.word_targets(plan, raw_lengths)
+    pauses = [r["pause_s"] for r in plan]
+    fixed = len(groups) * (vd.LEAD_S + vd.TAIL_S)
+    scale, _ = vd.slot_scale(sum(targets) + sum(pauses), (line["slot_s"] - fixed) if line["slot_s"] else None)
+    targets, pauses = [t * scale for t in targets], [x * scale for x in pauses]
+    onsets = vd.placed_onsets(targets, pauses, phrase_of)
+    out, shifts = [], []
+    for g, idx in enumerate(groups):
+        audio, starts, ends, _span, _words = pieces[g]
+        first = int(starts[0] * rate)
+        # The lead and one join before the first word: the first crossfade spends the join, so the word starts
+        # exactly LEAD_S into its phrase, as the plan says.
+        body = audio[max(0, first - lead - join): first].astype(np.float32)
+        body = np.pad(body, (lead + join - len(body), 0))
+        gain_of = lambda r: (r["energy_db"] or 0.0) + vd.EMPHASIS_DB * r["emphasis"]  # noqa: E731
+        for j, i in enumerate(idx):
+            r = plan[i]
+            a, b = int(starts[j] * rate), int(ends[j] * rate)
+            size = int(round(targets[i] * rate))
+            shift = (r["pitch_st"] or 0.0) + vd.EMPHASIS_ST * r["emphasis"]
+            shaped = vd.shape_word(audio[a: b + join], rate, size + join, shift, gain_of(r))
+            shifts.append({"i": i, "asked_st": round(shift, 3), "raw_hz": median_f0(audio[a:b], rate),
+                           "made_hz": median_f0(shaped[:size], rate)})
+            if join and len(body) >= join:   # a crossfade across the join, so no word starts with a click
+                ramp = np.linspace(0, 1, join, dtype=np.float32)
+                body[-join:] = body[-join:] * (1 - ramp) + shaped[:join] * ramp
+                body = np.concatenate([body, shaped[join: size + join]])
+            else:
+                body = np.concatenate([body, shaped[:size]])
+        last = plan[idx[-1]]
+        end = int(ends[-1] * rate)
+        after = audio[end + join: end + join + tail] * 10 ** (gain_of(last) / 20)
+        body = np.concatenate([body[: len(body) - join] if join else body, np.pad(after, (0, tail - len(after)))])
+        out.append(body)
+        out.append(np.zeros(int(round(pauses[idx[-1]] * rate)), np.float32))
+    voice = np.concatenate(out)
+    peak = float(np.max(np.abs(voice))) if voice.size else 0.0
+    if peak > 0.99:
+        voice *= 0.99 / peak
+    return voice, onsets, scale, shifts
+
+
+def _heard(vd: Any, tools: Mapping[str, str], wav: Path, voice: Any, line: Mapping[str, Any],
+           onsets: Sequence[tuple[float, float]], fps: int, rate: int) -> tuple:
+    """A performed line written to ``wav`` and heard back: ``(heard, checks, quality, facts, length_s)``."""
+    vd.write_wav(wav, voice)
+    length = round(len(voice) / rate, 4)
+    heard = vd.transcribe(tools, wav, "auto")
+    got, got_quality, facts = vd.line_checks(line["text"], heard, fps, planned=[o for o, _ in onsets],
+                                             slot=(length, float(line["slot_s"])) if line["slot_s"] else None)
+    return heard, got, got_quality, facts, length
+
+
 def _direct(spec: Mapping[str, Any], vd: Any, np: Any, torch: Any) -> None:
     p, started, tools, rate = spec["params"], time.time(), spec["tools"], vd.RATE
     lines, fps = vd.read_direction(json.loads(Path(p["script"]).read_text("utf-8")))
     if len(lines) + 3 > int(spec["room"]):
         fail(f"{len(lines)} lines and their plan, report and metrics are more files than one call writes")
     language, seed = str(p.get("language", "English")), int(p.get("seed", 0))
-    voices, join = Voices(spec, language), int(vd.JOIN_S * rate)
-    lead, tail = int(vd.LEAD_S * rate), int(vd.TAIL_S * rate)
+    voices = Voices(spec, language)
     planned_lines, report_lines, checks, quality, events = [], [], [], {}, []
     for k, line in enumerate(lines, start=1):
         plan, drawn = vd.word_plan(line), line["seed"] if line["seed"] is not None else seed + k - 1
         groups = vd.phrases(plan)
         phrase_of = [g for g, idx in enumerate(groups) for _ in idx]
-        pieces, raw_lengths, said = [], [], []
+        pieces, said = [], []
         for g, idx in enumerate(groups):
             rows = [plan[i] for i in idx]
             words = [r["word"] for r in rows]
@@ -381,56 +439,37 @@ def _direct(spec: Mapping[str, Any], vd: Any, np: Any, torch: Any) -> None:
             if span is None:
                 fail(f"line {line['id']}'s phrase {g + 1} came out silent: take another seed")
             starts, source = vd.word_bounds(vd.transcribe(tools, phrase), words, span)
-            ends = [*starts[1:], span[1]]
-            raw_lengths += [e - s for s, e in zip(starts, ends)]
-            pieces.append((audio, starts, ends))
+            pieces.append((audio, starts, [*starts[1:], span[1]], span, words))
             said.append({"words": words, "instruction": told, "bounds_from": source, "model": name,
                          "ran_on": len(samples) / model_rate >= 0.98 * most / STEPS_A_SECOND})
-        targets = vd.word_targets(plan, raw_lengths)
-        pauses = [r["pause_s"] for r in plan]
-        fixed = len(groups) * (vd.LEAD_S + vd.TAIL_S)
-        scale, _ = vd.slot_scale(sum(targets) + sum(pauses), (line["slot_s"] - fixed) if line["slot_s"] else None)
-        targets, pauses = [t * scale for t in targets], [x * scale for x in pauses]
-        onsets = vd.placed_onsets(targets, pauses, phrase_of)
-        out, shifts = [], []
-        for g, idx in enumerate(groups):
-            audio, starts, ends = pieces[g]
-            first = int(starts[0] * rate)
-            # The lead and one join before the first word: the first crossfade spends the join, so the word starts
-            # exactly LEAD_S into its phrase, as the plan says.
-            body = audio[max(0, first - lead - join): first].astype(np.float32)
-            body = np.pad(body, (lead + join - len(body), 0))
-            gain_of = lambda r: (r["energy_db"] or 0.0) + vd.EMPHASIS_DB * r["emphasis"]
-            for j, i in enumerate(idx):
-                r = plan[i]
-                a, b = int(starts[j] * rate), int(ends[j] * rate)
-                size = int(round(targets[i] * rate))
-                shift = (r["pitch_st"] or 0.0) + vd.EMPHASIS_ST * r["emphasis"]
-                shaped = vd.shape_word(audio[a: b + join], rate, size + join, shift, gain_of(r))
-                shifts.append({"i": i, "asked_st": round(shift, 3), "raw_hz": median_f0(audio[a:b], rate),
-                               "made_hz": median_f0(shaped[:size], rate)})
-                if join and len(body) >= join:   # a crossfade across the join, so no word starts with a click
-                    ramp = np.linspace(0, 1, join, dtype=np.float32)
-                    body[-join:] = body[-join:] * (1 - ramp) + shaped[:join] * ramp
-                    body = np.concatenate([body, shaped[join: size + join]])
-                else:
-                    body = np.concatenate([body, shaped[:size]])
-            last = plan[idx[-1]]
-            end = int(ends[-1] * rate)
-            after = audio[end + join: end + join + tail] * 10 ** (gain_of(last) / 20)
-            body = np.concatenate([body[: len(body) - join] if join else body, np.pad(after, (0, tail - len(after)))])
-            out.append(body)
-            out.append(np.zeros(int(round(pauses[idx[-1]] * rate)), np.float32))
-        voice = np.concatenate(out)
-        peak = float(np.max(np.abs(voice))) if voice.size else 0.0
-        if peak > 0.99:
-            voice *= 0.99 / peak
         wav = OUT / f"line_{k:02d}.wav"
-        vd.write_wav(wav, voice)
-        length = round(len(voice) / rate, 4)
-        heard = vd.transcribe(tools, wav, "auto")
-        got, got_quality, facts = vd.line_checks(line["text"], heard, fps, planned=[o for o, _ in onsets],
-                                                 slot=(length, float(line["slot_s"])) if line["slot_s"] else None)
+        voice, onsets, scale, shifts = _perform(vd, np, plan, groups, phrase_of, pieces, line, rate)
+        heard, got, got_quality, facts, length = _heard(vd, tools, wav, voice, line, onsets, fps, rate)
+        first_p90 = (facts.get("onsets") or {}).get("p90_frames")
+        if first_p90 is not None and first_p90 > vd.MAX_ONSET_FRAMES:
+            # Once, the words are cut again where they were heard: each heard onset carried back into its phrase's raw
+            # take (``vd.heard_in_raw``) gives that take's word starts as the performance showed them, and the take
+            # that is heard closer to its plan is kept (11 Dec 2026, film 3's L01 failed 11.91 frames on raw starts
+            # whisper.cpp had timed late).
+            rows = {r["i"]: r["heard_s"] for r in facts["onsets"]["rows"]}
+            recut = []
+            for g, idx in enumerate(groups):
+                audio, starts, ends, span, words = pieces[g]
+                raw = vd.heard_in_raw([rows.get(i) for i in idx], starts, ends, [onsets[i][0] for i in idx],
+                                      [onsets[i][1] for i in idx])
+                again = vd.recut_starts(raw, words, span)
+                recut.append((audio, again, [*again[1:], span[1]], span, words))
+            second = _perform(vd, np, plan, groups, phrase_of, recut, line, rate)
+            tried = _heard(vd, tools, wav, second[0], line, second[1], fps, rate)
+            p90 = (tried[3].get("onsets") or {}).get("p90_frames")
+            kept = p90 is not None and p90 < first_p90
+            for entry in said:
+                entry["recut"] = {"first_p90_frames": first_p90, "recut_p90_frames": p90, "kept": kept}
+            if kept:
+                voice, onsets, scale, shifts = second
+                heard, got, got_quality, facts, length = tried
+            else:   # the first take stays: its file is written again over the trial's
+                vd.write_wav(wav, voice)
         measured = [abs(12 * math.log2(s["made_hz"] / s["raw_hz"]) - s["asked_st"]) for s in shifts
                     if s["raw_hz"] and s["made_hz"]]
         worst = round(max(measured), 3) if measured else None

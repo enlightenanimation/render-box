@@ -1215,7 +1215,7 @@ TOOLS: tuple[Tool, ...] = (
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
          ("image.sheet", "image.edit", "image.cutout", "image.pixel_clean", "svg.trace", "media.evidence", "sandbox.run",
-          "audio.clean", "audio.measure", "motion.match", "puppet.render"), ("python.gfx",),
+          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
     Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
@@ -1230,6 +1230,26 @@ TOOLS: tuple[Tool, ...] = (
          ("chem.run", "chem.measure"), ("python.chem",),
          _find_venv("chem", "python.chem", "import rdkit, ase, pyscf, cantera; print(rdkit.__version__)"),
          _fetch_venv(CHEM_PINS, "2026.9.3", 900)),
+    # The physics family's needs inside interpreters other rows provide: each row's key names the need, its path is that
+    # interpreter, and its probe imports what the ops load, so a native host without them lists the ops unavailable
+    # instead of failing the call. The render image carries all three (images/render_cpu.sh), gated by its labels.
+    Tool("mujoco", "MuJoCo C's Python bindings in the graphics Python", "4.1.0", "Apache-2.0",
+         ("physics.run", "physics.measure", "physics.control", "physics.fit", "measure.trajectory"), ("mujoco",),
+         _find_venv("gfx", "mujoco", "import mujoco; print(mujoco.__version__)"),
+         hint={OS: "install mujoco==4.1.0 into the graphics Python that render setup made, or use the Docker image, which "
+                   "carries it in /opt/tools/gfx"}),
+    Tool("physics-libs", "mesh.collision's libraries in the graphics Python (CoACD, manifold3d, trimesh, rtree, SciPy, "
+         "NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause", ("mesh.collision",), ("physics-libs",),
+         _find_venv("gfx", "physics-libs", "import coacd, manifold3d, trimesh, rtree, scipy, networkx; "
+                    "print(coacd.__version__)"),
+         hint={OS: "use the Docker image, which carries them in /opt/tools/gfx (images/render_cpu.sh's mesh.collision "
+                   "rows name each version)"}),
+    Tool("real2sim-libs", "Real2Sim's libraries in the vision Python (Open3D, OpenCV, scikit-image, OpenEXR)", "pins",
+         "MIT / Apache-2.0 / BSD-3-Clause", ("real2sim.reconstruct", "real2sim.fit_pose", "real2sim.fit_light",
+                                             "measure.xray"), ("real2sim-libs",),
+         _find_venv("vision", "real2sim-libs", "import open3d, cv2, skimage, OpenEXR; print(open3d.__version__)"),
+         hint={OS: "use the Docker image, which carries them in /opt/tools/venv (images/render_cpu.sh's real2sim rows "
+                   "name each version)"}),
     Tool("python.manim", "Manim Python", "0.22.1", "MIT", ("manim.render",), ("python.manim",),
          _find_venv("manim", "python.manim", "import manim; print(manim.__version__)"), _fetch_manim,
          {"macos": "brew install cairo pango pkg-config, then render setup --only python.manim",

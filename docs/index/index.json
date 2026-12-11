@@ -3421,7 +3421,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "mesh.collision",
    "name": "mesh.collision",
@@ -3614,7 +3614,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "real2sim.reconstruct",
    "name": "real2sim.reconstruct",
@@ -3640,7 +3640,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "measure.xray",
    "name": "measure.xray",
@@ -3661,7 +3661,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "real2sim.fit_pose",
    "name": "real2sim.fit_pose",
@@ -3684,7 +3684,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "real2sim.fit_light",
    "name": "real2sim.fit_light",
@@ -4414,7 +4414,7 @@
    "version": 1
   },
   {
-   "carried": false,
+   "carried": true,
    "examples": [],
    "family": "physics.control",
    "name": "physics.control",

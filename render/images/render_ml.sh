@@ -266,3 +266,13 @@ json.dump({"torch": torch, "packages": packages, "seedvr2": seedvr2, "moge": mog
 print(json.dumps({"ml_weights": len(rows), "ml_bytes": sum(int(r[2]) for r in rows), "disk_used_mib": used}))
 PY
 rm -rf /var/tmp/uv-ml /var/tmp/torch-gpu.txt /var/tmp/seedvr2.tgz /var/tmp/moge.tgz /var/tmp/utils3d.tgz /var/tmp/liveportrait.tgz /var/tmp/mocap.tgz /var/tmp/ml-proven.txt
+
+# Every file the set wrote is read at run time by the agent's uid, never root. render_cpu.sh opens /opt/tools to all
+# readers as its last step, but this set runs after it, and the files made here (CLAP's fp16 weights, video.mocap's
+# BiRefNet and DINOv2 halves) came out readable by root alone: the set's own checks and the GPU warm run as root and
+# passed, while the first hosted calls refused (11 Dec 2026: measure.audio_match and video.mocap on
+# render-gce-20261210-174047, reported as "No such file or directory", safetensors' word for any open that fails).
+chmod -R a+rX /opt/tools /opt/render
+unread="$(su agent -s /bin/bash -c 'find /opt/tools /opt/render -type f ! -readable -print -quit' 2>&1)" \
+  || ml_fail "the agent could not walk /opt/tools and /opt/render: $unread"
+[ -z "$unread" ] || ml_fail "the agent cannot read $unread, which the ML set wrote"
