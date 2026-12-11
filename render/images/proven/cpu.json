@@ -1,6 +1,6 @@
 {
  "kind": "cpu",
- "image": "render-gce-20261211-193011",
+ "image": "render-gce-20261211-221202",
  "labels": {
   "cad": "v1",
   "camsolve": "v1",
@@ -467,7 +467,7 @@
   "render/worker/media_verify.py": "13d66d85129971ed8a7405aa8439d4b170c73ddb3b2aa13a2b196f308fdd4974",
   "render/worker/mesh_collision.py": "77f3008c57ff48d6d71d2bc9cfb88eb3ed8b40bdfb950b363c56c9d49908b554",
   "render/worker/ml_media.py": "c1f6d70745addefd2d627f563caf1e464ecef54ee279a484d3fefe7739d37201",
-  "render/worker/mocap.py": "873ae2daddce26105c92e70d780ebaca8775affa9098eb56d4ba3cc4aed5c047",
+  "render/worker/mocap.py": "de0ee65aa63a2e4ef5a5df23176d803a84a08a26bbf021078c4fe24d9c5ac571",
   "render/worker/mocap_human.json": "f32d9ab2707cd7e2a53907f96f3d29a20315d2f7977d689675ec595c13946851",
   "render/worker/molecule_check.py": "34c56b12c135fd19e5d82b1332e82d267f384b3fc217128a71b1fe5e67351e00",
   "render/worker/motion_build.py": "6fe501dbf8fdc459ab8addc8973cc5021e2801e533229fa2bbb95403ea0ac51b",

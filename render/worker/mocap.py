@@ -12,7 +12,8 @@ Loaded by path from ``ml_media.py mocap`` (``-I`` keeps this folder off ``sys.pa
 4. the model (MIT): video to joint positions, positions to each joint's rotation, on the reference skeleton
    ``mocap_human.json`` (human.build's game_engine rig, built once by MoCapAnything's own custom-rig steps); the arm
    bones then take their swing from the joint positions (``AIMED``, ``aim_arms``), which keep a raised arm's height;
-5. the root's travel from the matte's box (a still camera of ``hfov_deg``), written as BVH on that skeleton;
+5. the root's travel from the matte's box (a still camera of ``hfov_deg``) against the posed skeleton's own height that
+   frame (``pose_heights``), so raised arms or a crouch never read as a step, written as BVH on that skeleton;
 6. the check (``verify``): the skeleton projected back onto the picture against MediaPipe's body landmarks (pixels),
    foot slide while a foot is down (centimetres), and joints turned past a human range (``LIMITS_DEG``). A motion that
    fails one is refused by name (``REFUSALS``);
@@ -577,16 +578,38 @@ def reference(path: Path = HUMAN) -> dict[str, Any]:
     return ref
 
 
-def travel(boxes: Any, width: int, height: int, hfov_deg: float, standing_m: float, fps: float) -> Any:
+def pose_heights(ref: Mapping[str, Any], local: Any) -> Any:
+    """How tall the posed skeleton stands each frame (F, metres), from its lowest joint to its highest point: the joints'
+    and end sites' top along the reference's up axis (Y), or the top of the head, which sits ``standing_m`` above the
+    lowest joint at rest (past the head joint, the rest pose's highest joint) and moves with it. Raised arms make it
+    taller and a crouch shorter, as they make the matte's box."""
+    import numpy as np  # noqa: PLC0415
+
+    def heights(rotations: Any) -> Any:
+        rot, pos = world(ref, rotations, np.zeros((len(rotations), 3)))
+        ends = [pos[:, int(k), 1:2] + np.einsum("fij,j->fi", rot[:, int(k)], np.asarray(e, float))[:, 1:2]
+                for k, e in zip(ref["end_joints"], ref["end_offsets"])]
+        return pos[:, :, 1], np.concatenate([pos[:, :, 1], *ends], 1)
+
+    joints, points = heights(np.tile(np.eye(3), (1, local.shape[1], 1, 1)))
+    crown = int(np.argmax(joints[0]))
+    above = float(ref["standing_m"]) - float(points[0].max() - points[0].min())
+    joints, points = heights(local)
+    return np.maximum(points.max(1), joints[:, crown] + above) - points.min(1)
+
+
+def travel(boxes: Any, width: int, height: int, hfov_deg: float, tall_m: Any, fps: float) -> Any:
     """The root's travel (F x 3, metres, the BVH's Y-up frame with the camera looking down -Z) from the subject's box in
-    a still camera of ``hfov_deg``: its depth from its height in the picture against the skeleton's standing height,
-    across from its box's middle, low-passed at 2 Hz and starting at the origin. A crouch or a cut-off box reads as a
-    step away; the report says so."""
+    a still camera of ``hfov_deg``: its depth from its height in the picture against how tall the posed skeleton stands
+    that frame (``tall_m``, one number or one a frame: ``pose_heights``), across from its box's middle, low-passed at
+    2 Hz and starting at the origin. With one standing height a raise of the arms grows the box and reads as a step
+    towards the camera (0.31 m on the rendered arm-raise, 11 Dec 2026); the pose's own height keeps it still. A box cut
+    off by the frame still reads as a step away; the report says so."""
     import numpy as np  # noqa: PLC0415
 
     f = (width / 2) / math.tan(math.radians(hfov_deg) / 2)
     b = np.asarray(boxes, float)
-    depth = f * standing_m / np.maximum(b[:, 3], 1.0)
+    depth = f * np.broadcast_to(np.asarray(tall_m, float), (len(b),)) / np.maximum(b[:, 3], 1.0)
     across = (b[:, 0] + b[:, 2] / 2 - width / 2) * depth / f
     path = np.stack([across, np.zeros_like(across), -depth], 1)
     path = lowpass(path, 2.0, fps)
@@ -861,7 +884,7 @@ def run(spec: Mapping[str, Any], mc: Any, retarget: Callable[[Path, Mapping[str,
     lap("model")
     standing = float(ref["standing_m"])
     hfov = float(p.get("hfov_deg", 60))
-    root = travel(boxes, width, height, hfov, standing, FPS) if p.get("travel", "image") == "image" else \
+    root = travel(boxes, width, height, hfov, pose_heights(ref, local), FPS) if p.get("travel", "image") == "image" else \
         np.zeros((len(local), 3))
     rot, pos = world(ref, local, root)
     raw = as_motion(mc, ref, rot, pos)
