@@ -790,9 +790,23 @@ def pose_residuals(points: np.ndarray, tree: Any, surface: np.ndarray, normals: 
     return np.minimum(np.sqrt(along ** 2 + (0.25 * across) ** 2), cap)
 
 
+def obj_polygons(path: str | Path) -> int:
+    """How many faces of an OBJ have more than three corners. Open3D reads OBJ through Assimp, which skips such a face
+    without a word (a quad box came back with no triangles, 11 Dec 2026), so a quad mesh would fit on what is left."""
+    if Path(path).suffix.lower() != ".obj":
+        return 0
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        return sum(1 for line in fh if line.startswith("f ") and len(line.split()) > 4)
+
+
 def load_model(path: str) -> tuple[np.ndarray, np.ndarray]:
     """The model's surface in world coordinates: a mesh sampled evenly (``MODEL_SAMPLES``, seed 0) with its triangles'
-    normals, or a point cloud with normals estimated."""
+    normals, or a point cloud with normals estimated. An OBJ with any face of more than three corners is refused by
+    name (``obj_polygons``)."""
+    polygons = obj_polygons(path)
+    if polygons:
+        fail(f"{path} has {polygons} faces with more than three corners, which the OBJ reader drops: export it "
+             "triangulated (Blender: Triangulate Faces in the OBJ export, or a Triangulate modifier)")
     import open3d as o3d  # noqa: PLC0415
 
     o3d.utility.random.seed(0)

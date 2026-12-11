@@ -1,6 +1,6 @@
 {
  "kind": "cpu",
- "image": "render-gce-20261211-100619",
+ "image": "render-gce-20261211-124053",
  "labels": {
   "cad": "v1",
   "camsolve": "v1",
@@ -466,7 +466,7 @@
   "render/worker/media_measure.py": "e0692d1a7544a045182e61143bd28a5046fa6e3e97c5dd232362466ac0e8bf8e",
   "render/worker/media_verify.py": "13d66d85129971ed8a7405aa8439d4b170c73ddb3b2aa13a2b196f308fdd4974",
   "render/worker/mesh_collision.py": "77f3008c57ff48d6d71d2bc9cfb88eb3ed8b40bdfb950b363c56c9d49908b554",
-  "render/worker/ml_media.py": "d2aee0df5478a7d4beba960fd9f5ec1ca84aff9b6cd6be5c6678cf567dc493d4",
+  "render/worker/ml_media.py": "c1f6d70745addefd2d627f563caf1e464ecef54ee279a484d3fefe7739d37201",
   "render/worker/mocap.py": "120c3ac6aa749f6e4b6acfddc1f0987df3146321c2c20ad302672c0a648d84d7",
   "render/worker/mocap_human.json": "f32d9ab2707cd7e2a53907f96f3d29a20315d2f7977d689675ec595c13946851",
   "render/worker/molecule_check.py": "34c56b12c135fd19e5d82b1332e82d267f384b3fc217128a71b1fe5e67351e00",
@@ -495,7 +495,7 @@
   "render/worker/previs.py": "f6bf18c7a6542e291745543c30e1bc4147a7e134fd69794abea585c26d014b12",
   "render/worker/previs_build.py": "f4484bcacc66702dcbf4c79be2327e58e353cbd1c871f730a2ca6cd57145b748",
   "render/worker/puppet.py": "0ca1bc903d268d817c54e8b1416ba4356563ac863159a92e9def9fd8aeb6285f",
-  "render/worker/real2sim.py": "f682566d75e515ac68c9f74aa6c968269588b32c681632f435cfc8c191e280a3",
+  "render/worker/real2sim.py": "94e5939289dd4c83e8d2bfac09a417a04b3f273ca8de1fc05b208645b0b4eeff",
   "render/worker/scene_facts.py": "edb21249c6fb0d41bb6544fe24be67c25295e4c00e8b2df37ac6ec41800c5e9b",
   "render/worker/scene_rule.py": "9137225ed4179b7a60845ca06fc375ea01fcb1e00026ddea8c85fbf364c68aa9",
   "render/worker/session_blender.py": "31fd65aedce4201903d9d230b8607fba53420899f08f91a502069787521c62e1",
@@ -508,7 +508,7 @@
   "render/worker/surge_xt_render.py": "c41cdffb9e030dc936f02f44a597ae2073f1c046a4728adccd630c55806801a9",
   "render/worker/tool_run.py": "22269aff3e61a46b8e880c5f4773d50f4314bb5b04dada2246ee18aad7555740",
   "render/worker/voice_convert.py": "a08de699b9f22139ce81903738112189b61be01a53953bdfb8db7c9e0934e42a",
-  "render/worker/voice_direction.py": "9bd3e69d38ef25a0398fa2db36b3d073904f05a702a463797beca50c2584f034",
+  "render/worker/voice_direction.py": "26768258bd94a1a4374ff69d442c97baaebc59ef4f80aecfb1149aaf1463c25a",
   "render/worker/web_play.mjs": "13374af4a3308770a29694244864fb040bced164d42103bd803312b3a1d2cbb3",
   "render/worldtypes.py": "6a6c616481049f9fdad1c2cf27c986d8a73a887f5257cd6e110551c97c672fc4"
  }

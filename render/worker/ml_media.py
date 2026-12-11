@@ -407,7 +407,8 @@ def _heard(vd: Any, tools: Mapping[str, str], wav: Path, voice: Any, line: Mappi
     """A performed line written to ``wav`` and heard back: ``(heard, checks, quality, facts, length_s)``."""
     vd.write_wav(wav, voice)
     length = round(len(voice) / rate, 4)
-    heard = vd.transcribe(tools, wav, "auto")
+    span = vd.voiced_span(vd.envelope(voice))
+    heard = vd.heard_speech(tools, wav, span) if span else vd.transcribe(tools, wav, "auto")
     got, got_quality, facts = vd.line_checks(line["text"], heard, fps, planned=[o for o, _ in onsets],
                                              slot=(length, float(line["slot_s"])) if line["slot_s"] else None)
     return heard, got, got_quality, facts, length
@@ -435,10 +436,10 @@ def _direct(spec: Mapping[str, Any], vd: Any, np: Any, torch: Any) -> None:
             phrase = Path(f"phrase_{k:02d}_{g:02d}.wav")
             to_take(spec, samples, model_rate, Path(f"raw_{k:02d}_{g:02d}.wav"), phrase)
             audio = vd.read_mono(tools, phrase)
-            span = vd.env_span(vd.envelope(audio))
+            span = vd.voiced_span(vd.envelope(audio))
             if span is None:
                 fail(f"line {line['id']}'s phrase {g + 1} came out silent: take another seed")
-            starts, source = vd.word_bounds(vd.transcribe(tools, phrase), words, span)
+            starts, source = vd.word_bounds(vd.heard_speech(tools, phrase, span), words, span)
             pieces.append((audio, starts, [*starts[1:], span[1]], span, words))
             said.append({"words": words, "instruction": told, "bounds_from": source, "model": name,
                          "ran_on": len(samples) / model_rate >= 0.98 * most / STEPS_A_SECOND})

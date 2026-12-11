@@ -873,6 +873,40 @@ def env_span(env: Any, below_peak_db: float = 30.0) -> tuple[float, float] | Non
     return round(float(loud[0]) * HOP_S, 4), round(float(loud[-1] + 1) * HOP_S, 4)
 
 
+#: A phrase's words are where its loudness comes within ``SPEECH_DB`` of its loudest hop; each end is carried outward
+#: over the touching hops still within ``env_span``'s 30 dB, at most ``EDGE_S`` (a soft first or last consonant).
+SPEECH_DB, EDGE_S = 20.0, 0.12
+
+
+def voiced_span(env: Any, near_db: float = SPEECH_DB, below_peak_db: float = 30.0, edge_s: float = EDGE_S) -> tuple[float, float] | None:
+    """Where a phrase's words are, in seconds: from the first to the last hop within ``near_db`` of the loudest, each
+    end carried outward over the hops that touch it and stay within ``below_peak_db``, for at most ``edge_s``. A breath
+    before the first word stays out of it: on film 3's L01 (11 Dec 2026) Qwen3-TTS gave half a second of unvoiced
+    breath 25 dB under the voice, then silence, then the words; ``env_span`` took the breath for speech, whisper.cpp
+    timed "Did we miss" inside it, and the breath was cut as the first word, so "Did" sounded 0.86 s after its plan."""
+    import numpy as np  # noqa: PLC0415
+
+    if not len(env) or float(np.max(env)) < -60:
+        return None
+    top = float(np.max(env))
+    loud = np.nonzero(env >= top - near_db)[0]
+    first, last, edge, floor = int(loud[0]), int(loud[-1]), int(round(edge_s / HOP_S)), top - below_peak_db
+    lo, hi = first, last
+    while lo > 0 and first - lo < edge and env[lo - 1] >= floor:
+        lo -= 1
+    while hi < len(env) - 1 and hi - last < edge and env[hi + 1] >= floor:
+        hi += 1
+    return round(lo * HOP_S, 4), round((hi + 1) * HOP_S, 4)
+
+
+def heard_speech(tools: Mapping[str, str], path: str | Path, span: tuple[float, float]) -> list[dict[str, Any]]:
+    """whisper.cpp's timed words over only the speech ``span`` of ``path``, timed in the file. What comes before the
+    words is not heard: whisper.cpp times its first word from the start of what it hears, and on film 3's L01 it laid
+    "Did we miss" over the breath and the silence before them (0.0, 0.26 and 0.42 s, where the voice starts at 0.88)."""
+    return [{**w, "start": round(w["start"] + span[0], 4), "end": round(w["end"] + span[0], 4)}
+            for w in transcribe(tools, path, "auto", span[0], span[1] - span[0])]
+
+
 def best_shift(guide: Any, line: Any, most: int) -> tuple[int, float | None]:
     """The hop shift (``-most`` to ``most``) at which ``line``'s envelope best matches ``guide``'s, and the correlation:
     positive moves the line later."""
