@@ -46,10 +46,36 @@ and ``contacts``) and reduces it per row (``MEASURES``):
 - ``penetration``: the deepest contact (negative distance) over the samples and the time it was seen;
 - ``contacts``: one event a contact pair begins at a sample: time, the two bodies and geoms, the normal force (N) and
   its impulse over one step (force times the model's timestep, N s), and the point, at most ``EVENTS_PER_ROW`` a row.
-  Events are at the sample resolution (``stride`` steps); a sound driven by them (Foley) wants ``stride`` 1.
+  Events are at the sample resolution (``stride`` steps); a sound driven by them (Foley) wants ``stride`` 1;
+- ``limits``: every limited hinge or slide joint's overshoot past its range (radians or metres) over the samples: the
+  largest, its joint and time, and each joint past ``LIMIT_TOLERANCE`` (MuJoCo's limits are soft, so a joint pressed
+  against its stop sits a little past it; a call may name ``limit_tolerance``), at most ``LIMITS_PER_ROW`` a row,
+  largest first;
+- ``speed``: the largest absolute generalized velocity (any one coordinate of ``qvel``: m/s or rad/s) and its time,
+  and ``exploded``: a sample that is not finite, or that speed past ``explode_above`` (default ``EXPLODE_ABOVE``).
+
+**The stability report.** ``report.json``'s ``stability`` reads every row against what the call measured: a row is
+unstable when its state stopped being finite (``diverged``), when it ``exploded`` (``speed``), when a joint went past
+its limit by more than ``limit_tolerance`` (``limits``), or when a contact sank deeper than ``penetration_tolerance``
+(default ``PENETRATION_TOLERANCE``; ``penetration``); energy drift (``energy``) is reported, never judged, since actuators, damping and contacts move it
+on purpose. It counts the stable rows and names up to ``UNSTABLE_LISTED`` unstable ones with their reasons. A
+robotics scene check asks for ``penetration``, ``energy``, ``limits`` and ``speed`` together.
+
+**Verification frames.** ``frames`` (a count) renders that many samples, evenly spaced from the first to the last, of
+row ``frame_row`` (default 0) from each camera of ``cameras`` (the model's own cameras by name, default all of them,
+at most ``FRAME_CAMERAS_MAX``; a model without one is seen from MuJoCo's free camera, named ``free``), at
+``frame_size`` [width, height] (default ``FRAME_SIZE``). MuJoCo's own renderer draws each one offscreen through EGL
+(Mesa's llvmpipe on a CPU machine, the GPU's driver on a GPU machine): an RGB picture and its depth, metres along the
+camera's axis from its near plane's eye. They are written as ``out/frames/<camera>.png`` (each camera's frames side
+by side, ``FRAME_SHEET_COLUMNS`` to a row, in time order), ``out/frames/frames.npz`` (``<camera>.rgb`` uint8
+[frame, height, width, 3], ``<camera>.depth`` float32 [frame, height, width], ``sample`` and ``t``) and
+``out/frames/frames.json`` (the row, the size, each camera's vertical field of view, its focal length in pixels and,
+at every frame, its position and its rotation as a 3 x 3 matrix whose columns are the camera's x, y and z axes in
+the world, MuJoCo's ``cam_xmat``: a camera looks down its -z), so a picture can be checked against the scene it shows.
 
 A GPU row's sampled state is float32; its measures are MuJoCo C's reading of that state, so the solver's contact force
-there is MuJoCo C's, not Warp's. ``fallen_rows``, ``diverged_rows`` (a non-finite state) and every measure are
+there is MuJoCo C's, not Warp's. ``fallen_rows``, ``diverged_rows`` (a non-finite state, or on CPU a row MuJoCo C reset
+itself after a bad position, velocity or acceleration, whose later samples restart calm) and every measure are
 results, not failures.
 
 Outputs: ``out/rows.npz`` (``row_id``, ``t``, ``qpos`` and ``qvel`` as [row, sample, coordinate], ``final_qpos``,
@@ -71,24 +97,34 @@ image without the engine (``NOT_IN_IMAGE``), are refusals by name through ``op/n
 """
 from __future__ import annotations
 
+import ctypes.util
 import hashlib
 import io
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import tarfile
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 import numpy as np
 
+# MuJoCo's renderer picks its GL platform when it is first imported: EGL, the headless one (verification frames), where
+# this machine has libEGL (every render image does: Mesa's llvmpipe on CPU, the NVIDIA driver's on a GPU). Without it,
+# MuJoCo set to EGL fails at import (its EGL binding is None), so a machine with MuJoCo and no EGL (the build queue's)
+# keeps MuJoCo's default and only a call that asks for frames fails, with the renderer's own reason.
+if "MUJOCO_GL" not in os.environ and ctypes.util.find_library("EGL"):
+    os.environ["MUJOCO_GL"] = "egl"
+
 OUT = Path("out")
 #: The measures a call may ask for, in the order ``measures.json`` lists them.
-MEASURES = ("upright", "displacement", "energy", "penetration", "contacts", "strain")
+MEASURES = ("upright", "displacement", "energy", "penetration", "contacts", "strain", "limits", "speed")
 #: The measures a call gets when it names none: the cheap ones (kinematics only).
 DEFAULT_MEASURES = ("upright", "displacement")
 #: Measures that need ``mj_forward`` (collision and the constraint solver) at every sample.
@@ -102,6 +138,21 @@ PROBE_STEPS = 500
 NCON_FLOOR, NEFC_FLOOR = 8, 32
 UPRIGHT_DEG = 45.0
 EVENTS_PER_ROW = 64
+#: The stability report's default bounds (module docstring), each a call's to change: a joint this far past its range
+#: (radians or metres, ``limit_tolerance``), a contact this deep (metres, ``penetration_tolerance``: a dropped body's
+#: first impact sinks about 1.5 cm into MuJoCo's soft contact), a coordinate's velocity past this (m/s or rad/s,
+#: ``explode_above``).
+LIMIT_TOLERANCE = 0.02    # the stock humanoid presses a knee 0.017 rad past its stop as it falls
+PENETRATION_TOLERANCE = 0.02
+EXPLODE_ABOVE = 100.0
+LIMITS_PER_ROW = 16
+UNSTABLE_LISTED = 16
+#: Verification frames: the default size, the bounds, and how many frames sit side by side in a camera's sheet.
+FRAME_SIZE = (320, 240)
+FRAME_SIZE_MAX = (1280, 1024)
+FRAMES_MAX = 16
+FRAME_CAMERAS_MAX = 4
+FRAME_SHEET_COLUMNS = 4
 #: The largest sampled trace a call may hold (rows x samples x (nq + nv) x bytes): raise ``stride`` for more.
 TRACE_MAX_BYTES = 1 << 30
 #: The bounds a call's rows and steps keep (the builders refuse past them before any machine starts).
@@ -365,11 +416,26 @@ def kernel_dirs(env: dict[str, str], scratch: Path, gpu_env: Path = GPU_ENV, bak
 
 # -- measures ----------------------------------------------------------------------------------------------------
 
+def limit_overshoot(qpos: np.ndarray, joints: Sequence[tuple[str, int, float, float]]) -> np.ndarray:
+    """How far past its range each limited joint is at every sample, [row, sample, joint] (0 inside it, NaN where the
+    state is not finite). ``joints``: (name, qpos address, lower, upper). Pure NumPy."""
+    if not joints:
+        return np.zeros(qpos.shape[:2] + (0,))
+    adr = np.asarray([j[1] for j in joints], dtype=np.int64)
+    lo, hi = np.asarray([j[2] for j in joints]), np.asarray([j[3] for j in joints])
+    q = qpos[:, :, adr]
+    with np.errstate(invalid="ignore"):
+        return np.maximum(np.maximum(lo - q, q - hi), 0.0)
+
+
 def reduce_measures(names: Sequence[str], t: np.ndarray, facts: Mapping[str, np.ndarray], *,
-                    fallen_below: float | None, events: Sequence[Sequence[Mapping[str, Any]]] | None = None
-                    ) -> list[dict[str, Any]]:
+                    fallen_below: float | None, events: Sequence[Sequence[Mapping[str, Any]]] | None = None,
+                    limit_names: Sequence[str] = (), explode_above: float = EXPLODE_ABOVE,
+                    limit_tolerance: float = LIMIT_TOLERANCE) -> list[dict[str, Any]]:
     """Per row, the asked measures from per-sample facts (each [row, sample]): ``height``, ``tilt_deg``, ``com``
-    (x, y, z), ``energy``, ``min_dist`` (the most negative contact distance, 0 for none). Pure NumPy."""
+    (x, y, z), ``energy``, ``min_dist`` (the most negative contact distance, 0 for none), ``limit_over`` ([row,
+    sample, joint], ``limit_overshoot``, its joints named by ``limit_names``) and ``qvel`` ([row, sample, coordinate]).
+    Pure NumPy."""
     n = next(iter(facts.values())).shape[0] if facts else len(events or ())
     rows: list[dict[str, Any]] = [{} for _ in range(n)]
     for i, row in enumerate(rows):
@@ -398,10 +464,62 @@ def reduce_measures(names: Sequence[str], t: np.ndarray, facts: Mapping[str, np.
             peak = facts["strain_max"][i]
             row.update(strain_max=_f(np.nanmax(peak)) if peak.size else None,
                        strain_final_p95=_f(facts["strain_p95"][i][-1]) if peak.size else None)
+        if "limits" in names:
+            over = facts["limit_over"][i]
+            worst = np.nan_to_num(over, nan=0.0)
+            peak = worst.max(axis=0) if worst.size else np.zeros(0)
+            if peak.size and peak.max() > 0:
+                j = int(peak.argmax())
+                k = int(worst[:, j].argmax())
+                row.update(limit_violation_max=_f(peak[j]), limit_joint=limit_names[j], limit_t=_f(t[k]))
+            else:
+                row.update(limit_violation_max=0.0, limit_joint=None, limit_t=None)
+            past = [j for j in np.argsort(-peak, kind="stable") if peak[j] > limit_tolerance]
+            row.update(limits_checked=len(limit_names), limit_violations=[
+                {"joint": limit_names[j], "past_m_or_rad": _f(peak[j]), "t": _f(t[int(worst[:, j].argmax())])}
+                for j in past[:LIMITS_PER_ROW]], limit_violations_dropped=max(0, len(past) - LIMITS_PER_ROW))
+        if "speed" in names:
+            v = np.abs(facts["qvel"][i])
+            finite = bool(np.isfinite(v).all())
+            per = np.nanmax(v, axis=1) if v.shape[1] else np.zeros(len(t))
+            k = int(np.nanargmax(per)) if np.isfinite(per).any() else 0
+            top = float(per[k]) if per.size else 0.0
+            row.update(qvel_max=_f(top), qvel_max_t=_f(t[k]) if per.size else None,
+                       exploded=bool(not finite or top > explode_above), explode_above=_f(explode_above))
         if "contacts" in names and events is not None:
             kept = list(events[i])[:EVENTS_PER_ROW]
             row.update(contact_events=kept, contact_events_dropped=max(0, len(events[i]) - len(kept)))
     return rows
+
+
+def stability(names: Sequence[str], ids: Sequence[str], rows: Sequence[Mapping[str, Any]], diverged: np.ndarray,
+              params: Mapping[str, Any]) -> dict[str, Any]:
+    """``report.json``'s ``stability`` (module docstring): each row read against the measures the call asked for."""
+    tolerance = float(params.get("penetration_tolerance", PENETRATION_TOLERANCE))
+    unstable, worst = [], {}
+    for i, (rid, row) in enumerate(zip(ids, rows)):
+        why = []
+        if bool(diverged[i]):
+            why.append("diverged")
+        if "speed" in names and row.get("exploded"):
+            why.append(f"exploded: qvel {row.get('qvel_max')}")
+        if "limits" in names and row.get("limit_violations"):
+            why.append(f"joint {row['limit_violations'][0]['joint']} past its limit by "
+                       f"{row['limit_violations'][0]['past_m_or_rad']}")
+        if "penetration" in names and (row.get("penetration_max_m") or 0.0) > tolerance:
+            why.append(f"penetration {row['penetration_max_m']} m")
+        if why:
+            unstable.append({"id": rid, "why": why})
+        for key in ("penetration_max_m", "limit_violation_max", "qvel_max"):
+            if isinstance(row.get(key), float):
+                worst[key] = max(worst.get(key, 0.0), row[key])
+        if isinstance(row.get("energy_drift"), float):
+            worst["energy_drift_abs"] = max(worst.get("energy_drift_abs", 0.0), abs(row["energy_drift"]))
+    return {"judged": [m for m in ("limits", "speed", "penetration") if m in names] + ["diverged"],
+            "rows": len(ids), "stable_rows": len(ids) - len(unstable), "unstable": unstable[:UNSTABLE_LISTED],
+            "unstable_dropped": max(0, len(unstable) - UNSTABLE_LISTED), "worst": worst,
+            "tolerances": {"limit": float(params.get("limit_tolerance", LIMIT_TOLERANCE)), "penetration_m": tolerance,
+                           "explode_above": float(params.get("explode_above", EXPLODE_ABOVE))}}
 
 
 def contact_onsets(t: np.ndarray, samples: Sequence[Mapping[tuple[str, str, str, str], Mapping[str, Any]]],
@@ -523,6 +641,13 @@ class MujocoC:
         warn = self.mj.mjtWarning
         return any(data.warning[w].number > 0 for w in (warn.mjWARN_CONTACTFULL, warn.mjWARN_CNSTRFULL))
 
+    def _reset(self, data: Any) -> bool:
+        """MuJoCo C reset the row itself: its position, velocity or acceleration stopped being finite or bounded
+        (``mjWARN_BADQPOS``, ``BADQVEL``, ``BADQACC``), so its later samples restart from the model's initial state
+        and look calm. Such a row is ``diverged``."""
+        warn = self.mj.mjtWarning
+        return any(data.warning[w].number > 0 for w in (warn.mjWARN_BADQPOS, warn.mjWARN_BADQVEL, warn.mjWARN_BADQACC))
+
     def probe(self, model: Any, rows: Mapping[str, Any], steps: int) -> tuple[int, int]:
         """The largest contact and constraint-row counts the probe rows reach in ``steps`` steps."""
         ncon = nefc = 0
@@ -539,7 +664,7 @@ class MujocoC:
         n, nsample = len(rows["ids"]), steps // stride + 1
         qpos = np.zeros((n, nsample, model.nq))
         qvel = np.zeros((n, nsample, model.nv))
-        full = np.zeros(n, dtype=bool)
+        full, reset = np.zeros(n, dtype=bool), np.zeros(n, dtype=bool)
 
         def one(i: int) -> None:
             data = self._data(model, rows, i)
@@ -548,12 +673,12 @@ class MujocoC:
                 self.mj.mj_step(model, data)
                 if step % stride == 0:
                     qpos[i, step // stride], qvel[i, step // stride] = data.qpos, data.qvel
-            full[i] = self._full(data)
+            full[i], reset[i] = self._full(data), self._reset(data)
 
         with ThreadPoolExecutor(max_workers=min(n, os.cpu_count() or 1)) as pool:
             list(pool.map(one, range(n)))
         return {"qpos": qpos, "qvel": qvel, "final_qpos": qpos[:, -1].copy(), "final_qvel": qvel[:, -1].copy(),
-                "overflow": full, "device": {"cpu_threads": os.cpu_count()}}
+                "overflow": full, "reset": reset, "device": {"cpu_threads": os.cpu_count()}}
 
     def body_id(self, model: Any, name: str | None) -> int:
         if name:
@@ -663,6 +788,86 @@ class MujocoC:
             written.append("tracks.json")
         return [{"path": f"out/cache/{n}", "sha256": _sha(folder / n)} for n in written]
 
+    def limited_joints(self, model: Any) -> list[tuple[str, int, float, float]]:
+        """Every hinge and slide joint with a range: (name, qpos address, lower, upper)."""
+        obj = self.mj.mjtObj
+        return [(self.mj.mj_id2name(model, obj.mjOBJ_JOINT, j) or f"joint{j}", int(model.jnt_qposadr[j]),
+                 float(model.jnt_range[j][0]), float(model.jnt_range[j][1]))
+                for j in range(model.njnt)
+                if int(model.jnt_type[j]) in (JNT_SLIDE, JNT_HINGE) and bool(model.jnt_limited[j])]
+
+    def frames(self, model: Any, qpos: np.ndarray, qvel: np.ndarray, samples: Sequence[int], cameras: Sequence[str],
+               size: tuple[int, int]) -> dict[str, Any]:
+        """RGB and depth of each sample (``qpos``/``qvel`` [sample, coordinate]) from each camera through MuJoCo's
+        offscreen renderer, and each camera's pose at each: ``{names, fovy, rgb [camera, frame, h, w, 3], depth
+        [camera, frame, h, w], poses [camera][frame] = (pos, xmat)}``."""
+        mj, obj = self.mj, self.mj.mjtObj
+        width, height = size
+        if cameras:
+            ids = []
+            for name in cameras:
+                found = mj.mj_name2id(model, obj.mjOBJ_CAMERA, name)
+                if found < 0:
+                    fail(f"params.cameras names {name}: the model has no camera of that name")
+                ids.append(int(found))
+        else:
+            ids = list(range(min(int(model.ncam), FRAME_CAMERAS_MAX))) or [-1]
+        names = []
+        for cid in ids:
+            own = mj.mj_id2name(model, obj.mjOBJ_CAMERA, cid) if cid >= 0 else "free"
+            name = own if own and FRAME_NAME.fullmatch(own) and own not in names else f"camera{cid}"
+            names.append(name)
+        glob = model.vis.global_
+        renderer = self._renderer(model, width, height)
+        rgb = np.zeros((len(ids), len(samples), height, width, 3), dtype=np.uint8)
+        depth = np.zeros((len(ids), len(samples), height, width), dtype=np.float32)
+        poses: list[list[tuple[list[float], list[list[float]]]]] = [[] for _ in ids]
+        data = mj.MjData(model)
+        try:
+            for k, sample in enumerate(samples):
+                if not (np.isfinite(qpos[sample]).all() and np.isfinite(qvel[sample]).all()):
+                    fail(f"sample {sample} of the frames' row is not finite: render a row that did not diverge")
+                data.qpos[:], data.qvel[:] = qpos[sample], qvel[sample]
+                mj.mj_forward(model, data)
+                for c, cid in enumerate(ids):
+                    renderer.update_scene(data, camera=cid)
+                    rgb[c, k] = renderer.render()
+                    renderer.enable_depth_rendering()
+                    renderer.update_scene(data, camera=cid)
+                    depth[c, k] = renderer.render()
+                    renderer.disable_depth_rendering()
+                    if cid >= 0:
+                        pos, xmat = np.asarray(data.cam_xpos[cid]), np.asarray(data.cam_xmat[cid]).reshape(3, 3)
+                    else:   # the free camera: the scene's two eyes' middle, its axes from forward and up
+                        eyes = renderer.scene.camera
+                        pos = (np.asarray(eyes[0].pos) + np.asarray(eyes[1].pos)) / 2
+                        z, y = -np.asarray(eyes[0].forward, dtype=np.float64), np.asarray(eyes[0].up, dtype=np.float64)
+                        xmat = np.stack([np.cross(y, z), y, z], axis=1)
+                    poses[c].append(([_f(v) for v in pos], [[_f(v) for v in r] for r in xmat]))
+        finally:
+            renderer.disable_depth_rendering()
+        fovy = [float(model.cam_fovy[cid]) if cid >= 0 else float(glob.fovy) for cid in ids]
+        return {"names": names, "fovy": fovy, "rgb": rgb, "depth": depth, "poses": poses}
+
+    def _renderer(self, model: Any, width: int, height: int) -> Any:
+        """The offscreen renderer of ``model`` at this size, kept for the next frames of the same model and size (a
+        ``physics.control`` session renders a frame a call; making the EGL context is most of a frame's 0.3 s)."""
+        held = getattr(self, "_held_renderer", None)
+        if held is not None and held[0] is model and held[1:3] == (width, height):
+            return held[3]
+        if held is not None:
+            held[3].close()
+            self._held_renderer = None
+        glob = model.vis.global_
+        glob.offwidth, glob.offheight = max(int(glob.offwidth), width), max(int(glob.offheight), height)
+        try:
+            renderer = self.mj.Renderer(model, height, width)
+        except Exception as e:  # noqa: BLE001 - no GL platform here; the renderer's own message is the reason
+            fail(f"this machine has no offscreen renderer for the frames (MUJOCO_GL={os.environ.get('MUJOCO_GL')}): "
+                 f"{str(e)[:300]}")
+        self._held_renderer = (model, width, height, renderer)
+        return renderer
+
     def _names(self, model: Any) -> dict[str, list[str]]:
         obj = self.mj.mjtObj
         return {"body": [self.mj.mj_id2name(model, obj.mjOBJ_BODY, i) or f"body{i}" for i in range(model.nbody)],
@@ -737,6 +942,85 @@ class MujocoWarp(MujocoC):
                 "device": {"gpu": dev.name, "arch": self.arch(), "cuda_driver": wp.get_cuda_driver_version()}}
 
 
+# -- verification frames -----------------------------------------------------------------------------------------
+
+#: A camera's name as a file name; any other name is written as ``camera<id>``.
+FRAME_NAME = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+
+
+def png_bytes(rgb: np.ndarray) -> bytes:
+    """An RGB picture ([height, width, 3] uint8) as PNG bytes: the standard library's zlib, no imaging library."""
+    height, width = rgb.shape[:2]
+    raw = b"".join(b"\x00" + np.ascontiguousarray(rgb[y]).tobytes() for y in range(height))
+
+    def chunk(tag: bytes, body: bytes) -> bytes:
+        return len(body).to_bytes(4, "big") + tag + body + zlib.crc32(tag + body).to_bytes(4, "big")
+
+    head = width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, 2, 0, 0, 0))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b"")
+
+
+def sheet(frames: np.ndarray, columns: int = FRAME_SHEET_COLUMNS) -> np.ndarray:
+    """A camera's frames ([frame, h, w, 3]) side by side, ``columns`` to a row in time order, black where none."""
+    count, height, width = frames.shape[:3]
+    cols = min(columns, count)
+    rows = -(-count // cols)
+    out = np.zeros((rows * height, cols * width, 3), dtype=np.uint8)
+    for k in range(count):
+        r, c = divmod(k, cols)
+        out[r * height:(r + 1) * height, c * width:(c + 1) * width] = frames[k]
+    return out
+
+
+def frame_samples(count: int, nsample: int) -> list[int]:
+    """``count`` sample indices evenly spaced from the first to the last."""
+    if not 1 <= count <= min(FRAMES_MAX, nsample):
+        fail(f"params.frames is 1 to {min(FRAMES_MAX, nsample)} (the samples, at most {FRAMES_MAX})")
+    return [int(round(v)) for v in np.linspace(0, nsample - 1, count)] if count > 1 else [nsample - 1]
+
+
+def render_frames(engine: Any, model: Any, params: Mapping[str, Any], ids: Sequence[str], t: np.ndarray,
+                  qpos: np.ndarray, qvel: np.ndarray) -> dict[str, Any] | None:
+    """``params.frames``' verification frames in ``out/frames/`` (module docstring), or None when the call asks none."""
+    count = params.get("frames")
+    if count is None:
+        return None
+    row = params.get("frame_row", 0)
+    if not isinstance(row, int) or isinstance(row, bool) or not 0 <= row < len(ids):
+        fail(f"params.frame_row is a row index from 0 to {len(ids) - 1}")
+    cameras = list(params.get("cameras") or ())
+    if len(cameras) > FRAME_CAMERAS_MAX or len(set(cameras)) != len(cameras):
+        fail(f"params.cameras names at most {FRAME_CAMERAS_MAX} different cameras")
+    size = tuple(int(v) for v in params.get("frame_size") or FRAME_SIZE)
+    if len(size) != 2 or not all(16 <= v <= m for v, m in zip(size, FRAME_SIZE_MAX)):
+        fail(f"params.frame_size is [width, height], 16 to {FRAME_SIZE_MAX[0]} by 16 to {FRAME_SIZE_MAX[1]}")
+    samples = frame_samples(int(count), int(qpos.shape[1]))
+    t0 = time.perf_counter()
+    got = engine.frames(model, np.asarray(qpos[row], dtype=np.float64), np.asarray(qvel[row], dtype=np.float64),
+                        samples, cameras, size)
+    folder = OUT / "frames"
+    folder.mkdir(parents=True, exist_ok=True)
+    arrays: dict[str, np.ndarray] = {"sample": np.asarray(samples, dtype=np.int64), "t": t[samples]}
+    doc: dict[str, Any] = {"schema": "render.physics_frames.v1", "row": row, "id": str(ids[row]),
+                           "size": list(size), "samples": samples, "t": [_f(t[s]) for s in samples],
+                           "depth": "metres along the camera's axis", "cameras": []}
+    files = []
+    for c, name in enumerate(got["names"]):
+        (folder / f"{name}.png").write_bytes(png_bytes(sheet(got["rgb"][c])))
+        files.append(f"frames/{name}.png")
+        arrays[f"{name}.rgb"], arrays[f"{name}.depth"] = got["rgb"][c], got["depth"][c]
+        fovy = got["fovy"][c]
+        doc["cameras"].append({"name": name, "fovy_deg": _f(fovy), "sheet": f"out/frames/{name}.png",
+                               "focal_px": _f(size[1] / 2 / math.tan(math.radians(fovy) / 2)),
+                               "poses": [{"pos": pos, "xmat": xmat} for pos, xmat in got["poses"][c]]})
+    write_trace(arrays, folder / "frames.npz")
+    (folder / "frames.json").write_text(json.dumps(doc, sort_keys=True, indent=1))
+    files += ["frames/frames.npz", "frames/frames.json"]
+    return {"row": row, "cameras": got["names"], "samples": samples, "size": list(size),
+            "files": [{"path": f"out/{n}", "sha256": _sha(OUT / n)} for n in files],
+            "s_render": round(time.perf_counter() - t0, 4)}
+
+
 # -- the verbs ---------------------------------------------------------------------------------------------------
 
 def _measure_names(params: Mapping[str, Any]) -> list[str]:
@@ -754,10 +1038,16 @@ def _sha(path: Path) -> str:
 def measure(engine: Any, model: Any, t: np.ndarray, qpos: np.ndarray, qvel: np.ndarray, names: Sequence[str],
             params: Mapping[str, Any], timestep: float) -> list[dict[str, Any]]:
     body = engine.body_id(model, params.get("body"))
-    facts, pairs = engine.facts(model, np.asarray(qpos, dtype=np.float64), np.asarray(qvel, dtype=np.float64), names, body)
+    qpos, qvel = np.asarray(qpos, dtype=np.float64), np.asarray(qvel, dtype=np.float64)
+    facts, pairs = engine.facts(model, qpos, qvel, names, body)
     events = [contact_onsets(t, row, timestep) for row in pairs] if "contacts" in names else None
+    joints = engine.limited_joints(model) if "limits" in names else []
+    facts = {**facts, "limit_over": limit_overshoot(qpos, joints), "qvel": qvel}
     fallen = params.get("fallen_below")
-    return reduce_measures(names, t, facts, fallen_below=float(fallen) if fallen is not None else None, events=events)
+    return reduce_measures(names, t, facts, fallen_below=float(fallen) if fallen is not None else None, events=events,
+                           limit_names=[j[0] for j in joints],
+                           explode_above=float(params.get("explode_above", EXPLODE_ABOVE)),
+                           limit_tolerance=float(params.get("limit_tolerance", LIMIT_TOLERANCE)))
 
 
 def export_row(engine: Any, model: Any, params: Mapping[str, Any], ids: Sequence[str], t: np.ndarray,
@@ -820,7 +1110,9 @@ def simulate(spec: Mapping[str, Any], engine: Any, *, gpu: bool, kernel_dir: Pat
     s_measure = time.perf_counter() - t0
     OUT.mkdir(exist_ok=True)
     exported = export_row(engine, model, params, rows["ids"], t, ran["qpos"])
+    framed = render_frames(engine, model, params, rows["ids"], t, ran["qpos"], ran["qvel"])
     diverged = ~(np.isfinite(ran["final_qpos"]).all(axis=1) & np.isfinite(ran["final_qvel"]).all(axis=1))
+    diverged |= np.asarray(ran.get("reset", np.zeros(len(diverged), dtype=bool)), dtype=bool)   # MuJoCo C reset it
     arrays = {"row_id": np.asarray(rows["ids"]), "t": t, "qpos": ran["qpos"], "qvel": ran["qvel"],
               "final_qpos": ran["final_qpos"], "final_qvel": ran["final_qvel"], "diverged": diverged}
     measures_doc = measures_bytes(names, rows["ids"], measured_rows)
@@ -840,7 +1132,8 @@ def simulate(spec: Mapping[str, Any], engine: Any, *, gpu: bool, kernel_dir: Pat
                                                     "structure_hash": structure_hash(model), **{k: facts[k] for k in ("nq", "nv", "nu", "nbody", "timestep")}},
         "rows": n, "steps": steps, "stride": stride, "samples": nsample, "determinism": determinism,
         "buffers": sizes, "measures": names, "fallen_rows": int(sum(r.get("fallen", False) for r in measured_rows)),
-        "diverged_rows": int(diverged.sum()), "cache": cache, "export": exported,
+        "diverged_rows": int(diverged.sum()), "cache": cache, "export": exported, "frames": framed,
+        "stability": stability(names, rows["ids"], measured_rows, diverged, params),
         "flex": {"count": int(getattr(model, "nflex", 0)), "vertices": int(getattr(model, "nflexvert", 0))},
         "timings": {**{k: round(v, 4) if isinstance(v, float) else v for k, v in (ran.get("timings") or {}).items()},
                     "s_probe": round(s_probe, 4), "s_measure": round(s_measure, 4),
@@ -878,7 +1171,10 @@ def verb_measure(spec: Mapping[str, Any], engine: Any = None) -> dict[str, Any]:
     OUT.mkdir(exist_ok=True)
     (OUT / "measures.json").write_bytes(doc)
     exported = export_row(engine, model, params, ids, trace["t"], qpos)
+    framed = render_frames(engine, model, params, ids, trace["t"], qpos, qvel)
+    diverged = ~(np.isfinite(qpos).all(axis=(1, 2)) & np.isfinite(qvel).all(axis=(1, 2)))
     report = {"op": "physics.measure", "engine": engine.name, "versions": engine.versions(), "measures": names,
+              "frames": framed, "stability": stability(names, ids, rows, diverged, params),
               "model": {"path": str(model_path), "sha256": _sha(model_path), "structure_hash": structure_hash(model)},
               "trace": {"path": str(trace_path), "sha256": _sha(trace_path)}, "rows": len(ids), "samples": int(qpos.shape[1]),
               "fallen_rows": int(sum(r.get("fallen", False) for r in rows)), "export": exported,

@@ -162,6 +162,25 @@ NETWORKX_VERSION=3.7
 JSONSCHEMA_VERSION=4.26.0
 TOMLKIT_VERSION=0.15.3
 PYYAML_VERSION=6.0.3
+# The robotics tools (in /opt/tools/gfx beside MuJoCo, with the light set), for scripts run by sandbox.run and for the
+# physics ops' verification frames and physics.control: Pinocchio (BSD-3-Clause; rigid-body kinematics and dynamics,
+# with the C++ libraries its cmeel wheels carry), mink (Apache-2.0; differential IK on MuJoCo) with qpsolvers
+# (LGPL-3.0-or-later) and DAQP (MIT), Gymnasium (MIT), yourdfpy (MIT; URDF) and robosuite (MIT), carried for its MJCF
+# robot and object assets and never imported. Mesa's CPU Vulkan driver (lavapipe, apt) runs MuJoCo's Filament renderer.
+# Measured on a render-cpu-film bench machine (render-gce-20261210-085736, 10 Dec 2026): every distribution installed
+# with --no-deps into the gfx venv in 3.2 s and ran its check as uid 1000; the gfx venv grows by about 1 GB (robosuite's
+# assets 540 MB, the cmeel prefix 388 MB). Every package has wheels for linux/amd64 and linux/arm64. SciPy,
+# typing-extensions and PyYAML come from mesh.collision's set above, which installs first.
+ROBOTICS_PIN_TIME=2026-12-09T00:00:00Z
+PINOCCHIO_VERSION=4.1.0
+COAL_VERSION=3.0.3
+EIGENPY_VERSION=3.13.0
+MINK_VERSION=1.4.0
+QPSOLVERS_VERSION=4.13.0
+DAQP_VERSION=0.12.0
+GYMNASIUM_VERSION=1.4.0
+YOURDFPY_VERSION=0.0.60
+ROBOSUITE_VERSION=1.5.2
 # chem.run and chem.measure (/opt/tools/chem): RDKit (BSD-3-Clause), SELFIES (Apache-2.0), ASE (LGPL-2.1-or-later),
 # PySCF (Apache-2.0), Cantera (BSD-3-Clause), pymatgen (MIT), PoseBusters (BSD-3-Clause), spyrmsd (MIT) and MDAnalysis
 # (LGPL-3.0-or-later), each imported as a library, and tblite (LGPL-3.0-or-later, GFN2-xTB), which has no Linux arm64
@@ -240,6 +259,10 @@ if [ "$RENDER_ARCH" = arm64 ]; then
 fi
 
 echo "== apt"
+# A builder stopped in the middle of this row (the canary or a bake stop ends it at once) leaves dpkg half-configured, and
+# every apt-get after that refuses ("dpkg was interrupted"): pair 6's resume on 11 Dec failed here four times. Finishing
+# the interrupted configuration first makes the row safe to run again; on a fresh builder it does nothing.
+dpkg --configure -a
 apt-get update -y
 # apt_install PKG...: apt's own per-file retries (common.sh) are not enough when snapshot.ubuntu.com answers 503 and 502
 # for minutes (the 22:4xZ bake on 11-11 lost 13 archives after 8 retries each; the same URLs answered 206 ten minutes
@@ -998,6 +1021,42 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/gfx/bin/python tomlkit MIT
   render_record_pip /opt/tools/gfx/bin/python pyyaml MIT
 
+  # The robotics tools in the graphics venv (pins at the top), each at its measured version and with --no-deps, so the
+  # venv's MuJoCo, NumPy, SciPy, trimesh and Pillow cannot move; light_held proves it. robosuite is carried for its MJCF
+  # assets and never imported: its simulation stack (numba, OpenCV, input devices) is not installed, and it pins an
+  # older mink than the image's (uv pip check's own sentence for a version it does not accept, passed through as it is).
+  apt-get update -y
+  apt_install mesa-vulkan-drivers
+  ls /usr/share/vulkan/icd.d/lvp_icd*.json >/dev/null 2>&1 || render_fail "mesa-vulkan-drivers installed no lavapipe ICD"
+  render_record_binary mesa-vulkan-drivers "$(dpkg-query -W -f '${Version}' mesa-vulkan-drivers)" MIT \
+    "apt:mesa-vulkan-drivers" /usr/share/doc/mesa-vulkan-drivers/copyright
+  light_hold /opt/tools/gfx/bin/python /tmp/light/robotics.held
+  UV_EXCLUDE_NEWER="$ROBOTICS_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "pin==${PINOCCHIO_VERSION}" "libpinocchio==${PINOCCHIO_VERSION}" "coal==${COAL_VERSION}" "libcoal==${COAL_VERSION}" "eigenpy==${EIGENPY_VERSION}" "cmeel==0.62.0" "cmeel-boost==1.90.0" "cmeel-urdfdom==6.0.0" "cmeel-console-bridge==1.0.2.3" "cmeel-tinyxml2==11.0.0" "cmeel-assimp==6.0.5" "cmeel-octomap==1.10.0" "cmeel-qhull==8.0.2.1" "cmeel-zlib==1.3.2" "mink==${MINK_VERSION}" "qpsolvers==${QPSOLVERS_VERSION}" "daqp==${DAQP_VERSION}" "gymnasium==${GYMNASIUM_VERSION}" "cloudpickle==3.1.3" "farama-notifications==0.0.6" "yourdfpy==${YOURDFPY_VERSION}" "lxml==6.2.1" "six==1.17.0" "robosuite==${ROBOSUITE_VERSION}"
+  light_held /opt/tools/gfx/bin/python /tmp/light/robotics.held "robosuite>numba>=0.49.1" "robosuite>opencv-python" \
+    "robosuite>pynput" "robosuite>termcolor" "robosuite>pytest" "robosuite>tqdm" \
+    'The package `robosuite` requires `mink==0.0.5`, but `1.4.0` is installed'
+  [ "$(/opt/tools/gfx/bin/python -I -c 'import mujoco; print(mujoco.__version__)')" = "${MUJOCO_VERSION}" ] \
+    || render_fail "the robotics tools moved the gfx venv's MuJoCo off ${MUJOCO_VERSION}"
+  # One MuJoCo: no second simulator or renderer binding rides in with the assets.
+  bad="$(uv pip freeze --python /opt/tools/gfx/bin/python | grep -Ei '^(mujoco-mjx|mujoco-python-viewer|dm-control|pybullet|numba|opencv-python)==' || true)"
+  [ -z "$bad" ] || render_fail "the gfx venv holds a second simulator or robosuite's runtime: $bad"
+  render_record_pip /opt/tools/gfx/bin/python pin BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python libpinocchio BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python coal BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python eigenpy BSD-2-Clause
+  render_record_pip /opt/tools/gfx/bin/python cmeel-boost BSL-1.0
+  render_record_pip /opt/tools/gfx/bin/python cmeel-urdfdom BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python cmeel-assimp BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python cmeel-octomap BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python cmeel-qhull Qhull
+  render_record_pip /opt/tools/gfx/bin/python mink Apache-2.0
+  render_record_pip /opt/tools/gfx/bin/python qpsolvers LGPL-3.0-or-later
+  render_record_pip /opt/tools/gfx/bin/python daqp MIT
+  render_record_pip /opt/tools/gfx/bin/python gymnasium MIT
+  render_record_pip /opt/tools/gfx/bin/python yourdfpy MIT
+  render_record_pip /opt/tools/gfx/bin/python lxml BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python robosuite MIT
+
   # The tool venv: PySceneDetect and Roboflow's trackers with supervision on the venv's own opencv-contrib-python (they
   # ask for opencv-python, which would overwrite cv2; this is the one venv that holds OpenCV), mido, pysubs2 and
   # OpenTimelineIO. supervision goes without PyAV: PyPI's av wheel bundles an FFmpeg with x264, which this image carries
@@ -1017,13 +1076,14 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   # Jupyter widget and its command-line argument reader, which no import of the package reaches. Open3D's library loads
   # libGL and libEGL (it links its viewer in; nothing opens a window) and on arm64 libgfortran: the hosted amd64 image
   # holds the first two already, Ubuntu's arm64 minimal image none of them (a t2a, 10 Dec 2026: ImportError
-  # libgfortran.so.5, then libGL.so.1). ldd's answer is captured, as the 3D group checks MVE: a grep -q cut short under
-  # pipefail reads as a pass.
+  # libgfortran.so.5, then libGL.so.1). The amd64 open3d-cpu wheel also links libusb-1.0 (its RealSense reader), which the
+  # open image lacks (render-box#26's amd64 Docker door, 11 Dec 2026: libusb-1.0.so.0 => not found). ldd's answer is
+  # captured, as the 3D group checks MVE: a grep -q cut short under pipefail reads as a pass.
   light_hold /opt/tools/venv/bin/python /tmp/light/r2s.held
   UV_EXCLUDE_NEWER="$REALSIM_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scikit-image==${SKIMAGE_VERSION}" "networkx==3.6" "imageio==2.38.2" "tifffile==2025.12.12" "lazy-loader==0.4" "openexr==${OPENEXR_VERSION}" "plotly==7.2.0" "narwhals==2.31.0" "dash==4.5.2" "flask==3.1.3" "werkzeug==3.1.9" "jinja2==3.1.6" "markupsafe==3.0.4" "itsdangerous==2.2.0" "blinker==1.9.0" "importlib-metadata==10.2.0" "zipp==4.1.2" "retrying==1.4.2" "nest-asyncio==1.6.0" "comm==0.2.3" "janus==2.1.1" "lazy-importer==0.1.0" "pydantic==2.14.4" "pydantic-core==2.50.5" "annotated-types==0.8.0" "typing-inspection==0.4.5" "typing-extensions==4.16.0" "setuptools==84.2.1"
   if [ "$RENDER_ARCH" = amd64 ]; then
     UV_EXCLUDE_NEWER="$REALSIM_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "open3d-cpu==${OPEN3D_VERSION}"
-    R2S_OPEN3D=open3d-cpu R2S_APT="libgl1 libegl1"
+    R2S_OPEN3D=open3d-cpu R2S_APT="libgl1 libegl1 libusb-1.0-0"
   else
     UV_EXCLUDE_NEWER="$REALSIM_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "open3d==${OPEN3D_VERSION}"
     R2S_OPEN3D=open3d R2S_APT="libgl1 libegl1 libgfortran5"
@@ -1307,7 +1367,7 @@ VCSL
               depth-anything-v2-small:/opt/tools/models/depth-anything-v2-small opencv-zoo:/opt/tools/models/opencv-zoo \
               beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb \
               openimageio:/opt/tools/share/licenses/openimageio real2sim:/opt/tools/share/licenses/real2sim \
-              $WAVE2_LICENCES; do
+              robotics:/opt/tools/share/licenses/robotics $WAVE2_LICENCES; do
     name="${pair%%:*}" dest="${pair#*:}"
     [ "$name" != rhubarb ] || [ "$RENDER_ARCH" = amd64 ] || continue
     [ -s "$LIGHT/licenses/$name/NOTICE.txt" ] || render_fail "images/licenses/$name/NOTICE.txt is missing"
@@ -1778,7 +1838,11 @@ def fixture(folder):
         sh(FFMPEG, "-y", "-v", "error", "-framerate", "24", "-i", str(f / "camplate" / "f%03d.png"), "-c:v",
            FLAVOUR["fixture_video"], "-crf", "12", "-pix_fmt", "yuv420p", str(f / "camplate.mp4"))
         shutil.copyfile(f / "camplate" / "truth.json", f / "camplate_truth.json")
-    sh(protocol.IMAGE_TOOLS["python.vision"], "-I", "-c", R2S_FIXTURE, str(f))
+    # The Real2Sim room, drawn only where the tool venv carries OpenCV and OpenEXR: the canary runs this smoke on the
+    # previous proven image, which has neither, and leaves the Real2Sim cases out there (they are new ops).
+    if subprocess.run([protocol.IMAGE_TOOLS["python.vision"], "-I", "-c", "import cv2, OpenEXR"],
+                      capture_output=True).returncode == 0:
+        sh(protocol.IMAGE_TOOLS["python.vision"], "-I", "-c", R2S_FIXTURE, str(f))
     (f / "crowd.json").write_text(json.dumps({"schema": "render.crowd.v1", "area": [-10, -10, 10, 10],
         "obstacles": [{"center": [0, 0], "radius": 1}],
         "groups": [{"id": g, "count": 20, "spawn": a, "goal": b, "speed": [1.3, 0.2], "radius": 0.25,
@@ -2084,13 +2148,21 @@ CASES = [
     ("measure.layout", {"layout": "shape.svg"}, ["shape.svg"], ["metrics.json"]),
     ("measure.visual", {"candidate": ["clip.mp4"], "reference": ["clip.mp4"]}, ["clip.mp4"], ["metrics.json", "heatmap.png"]),
     ("measure.trace", {"trace": "a.trace.json", "reference": "a.trace.json"}, ["a.trace.json"], ["metrics.json"]),
-    # MuJoCo C: 16 humanoid rows x 1,000 steps with every measure, then the same measures again from its rows.npz
-    # (copied in as trace.npz below), which must give the same measures.json byte for byte.
+    # MuJoCo C: 16 humanoid rows x 1,000 steps with every measure and four verification frames of row 0 from its
+    # camera (EGL on llvmpipe, as uid 1000), then the same measures again from its rows.npz (copied in as trace.npz
+    # below), which must give the same measures.json byte for byte.
     ("physics.run", {"model": "humanoid.xml", "steps": 1000, "stride": 10, "count": 16, "seed": 1,
-                     "measures": ["upright", "displacement", "energy", "penetration", "contacts"]},
-     ["humanoid.xml"], ["rows.npz", "measures.json", "report.json"]),
+                     "measures": ["upright", "displacement", "energy", "penetration", "contacts", "limits", "speed"],
+                     "frames": 4},
+     ["humanoid.xml"], ["rows.npz", "measures.json", "report.json", "frames/back.png", "frames/frames.npz",
+                        "frames/frames.json"]),
+    # physics.control (worker/session_mujoco.py, the robotics label): 200 steps of the humanoid from its initial state
+    # with one frame from its side camera; below, the same runner as a session process answers two calls, the second
+    # continuing the first's state.
+    ("physics.control", {"model": "humanoid.xml", "steps": 200, "frames": True, "cameras": ["side"]},
+     ["humanoid.xml"], ["obs.json", "frames/side.png", "frames/frames.npz", "frames/frames.json"]),
     ("physics.measure", {"model": "humanoid.xml", "trace": "trace.npz",
-                         "measures": ["upright", "displacement", "energy", "penetration", "contacts"]},
+                         "measures": ["upright", "displacement", "energy", "penetration", "contacts", "limits", "speed"]},
      ["humanoid.xml", "trace.npz"], ["measures.json", "report.json"]),
     # physics.fit finds the gravity the humanoid trace fell under from -9; measure.trajectory scores the trace
     # against itself (a pass at zero residual); crowd.run walks two groups through each other and exports row 0
@@ -2621,6 +2693,62 @@ def main():
             report[-1]["physics"] = {k: facts.get(k) for k in ("rows", "steps", "buffers", "state_hash", "output_hash")}
             if facts.get("rows") != 16 or not facts.get("state_hash") or not facts.get("output_hash"):
                 missing.append(f"physics.run report: {report[-1]['physics']}")
+            # The stability report judged all 16 rows, and the frames are pictures, not a blank framebuffer: the
+            # humanoid stands lit against the black sky, so each frame's pixels vary.
+            judged = facts.get("stability") or {}
+            report[-1]["stability"] = {k: judged.get(k) for k in ("rows", "stable_rows", "worst")}
+            if judged.get("rows") != 16:
+                missing.append(f"physics.run stability: {report[-1]['stability']}")
+            # (this harness has no NumPy: the PNG's rows and the depth's .npy are read with the standard library)
+            import array, statistics, zipfile, zlib
+            png = (work / "out" / "frames" / "back.png").read_bytes()
+            width, height = int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
+            at, idat = 8, b""
+            while at < len(png):
+                size, tag = int.from_bytes(png[at:at + 4], "big"), png[at + 4:at + 8]
+                idat += png[at + 8:at + 8 + size] if tag == b"IDAT" else b""
+                at += 12 + size
+            raw = zlib.decompress(idat)
+            stride = 1 + 3 * width
+            quarter = width // 4   # four frames side by side: each one's own spread
+            spread = [statistics.pstdev([raw[y * stride + 1 + x] for y in range(0, height, 4)
+                                         for x in range(3 * k * quarter, 3 * (k + 1) * quarter, 7)]) for k in range(4)]
+            with zipfile.ZipFile(work / "out" / "frames" / "frames.npz") as z:
+                blob = z.read("back.depth.npy")
+            depth = array.array("f", blob[10 + int.from_bytes(blob[8:10], "little"):])
+            near = statistics.median(depth[:len(depth) // 4])
+            report[-1]["frames"] = {"rgb_std": [round(v, 2) for v in spread], "depth_median_m": round(near, 3),
+                                    "size": [width, height], "s_render": (facts.get("frames") or {}).get("s_render")}
+            if (width, height) != (4 * 320, 240) or min(spread) < 2 or not 0.5 < near < 1000:
+                missing.append(f"physics.run frames: {report[-1]['frames']}")
+        if op == "physics.control" and done.returncode == 0 and not missing:
+            # The one-shot call ran 200 steps from the initial state; then the session process (the same runner,
+            # serve control) holds the state: its second call continues where its first ended.
+            facts = json.loads((work / "out" / "obs.json").read_text())
+            want_t = round(200 * facts["timestep"], 9)
+            served = subprocess.Popen([argv[0], "-I", argv[2], "serve", "control"], cwd=work, stdin=subprocess.PIPE,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+            asked = {"params": {"model": "humanoid.xml", "steps": 100}, "inputs": [{"name": "humanoid.xml"}], "room": 8}
+            hello = json.loads(served.stdout.readline())
+            answers = []
+            for seq in (1, 2):
+                served.stdin.write(json.dumps({"seq": seq, "verb": "control", "spec": asked, "cwd": str(work)}) + "\n")
+                served.stdin.flush()
+                answers.append(json.loads(served.stdout.readline()))
+                answers[-1]["obs"] = json.loads((work / "out" / "obs.json").read_text())
+            served.stdin.write(json.dumps({"quit": True}) + "\n")
+            served.stdin.close()
+            served.wait(timeout=60)
+            first, second = answers[0]["obs"], answers[1]["obs"]
+            report[-1]["control"] = {"time": facts.get("time"), "diverged": facts.get("diverged"),
+                                     "hello": hello.get("models"), "exits": [a.get("exit_code") for a in answers],
+                                     "continued": [first.get("continued"), second.get("continued")],
+                                     "session_time": second.get("time"), "s_step": second.get("timings", {}).get("s_step")}
+            if (round(facts.get("time") or 0, 9) != want_t or facts.get("continued") or facts.get("diverged")
+                    or not hello.get("hello") or [a.get("exit_code") for a in answers] != [0, 0]
+                    or [first.get("continued"), second.get("continued")] != [False, True]
+                    or second.get("from_state") != first.get("state") or round(second.get("time") or 0, 9) != want_t):
+                missing.append(f"physics.control: {report[-1]['control']}")
         if op == "physics.measure" and done.returncode == 0 and not missing:
             ran = sorted(ROOT.glob("*-physics.run/out/measures.json"))
             if not ran or (work / "out" / "measures.json").read_bytes() != ran[-1].read_bytes():
@@ -3067,6 +3195,140 @@ print(json.dumps({"venv": "tools-real2sim", "tool": "open3d", "version": o3d.__v
                   "scikit_image": md.version("scikit-image"), "canny_edges": edges, "openexr": md.version("openexr"),
                   "apriltag": ids.ravel().tolist()}))
 PY
+# The robotics tools: MuJoCo's EGL and Filament (lavapipe) frames, SciPy, Pinocchio and yourdfpy on one URDF, mink's IK,
+# Gymnasium's checker on a MuJoCo environment and robosuite's Panda MJCF.
+cat > /tmp/lightcheck/robotics.py <<'PY'
+"""The light set's robotics tools: one small real task per tool, run as the worker's user; prints one JSON line."""
+import importlib.metadata as md, json, os, sys, tempfile, time
+os.environ["MUJOCO_GL"] = "egl"
+# Filament prints to stdout from C++ (flushed at exit, after this report): native output goes to stderr, the report to a copy
+report = os.fdopen(os.dup(1), "w")
+os.dup2(2, 1)
+import numpy as np
+work = tempfile.mkdtemp()
+URDF = """<robot name="arm2">
+ <link name="base"><visual><geometry><box size="0.1 0.1 0.1"/></geometry></visual></link>
+ <link name="l1"><inertial><mass value="1"/><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/></inertial>
+  <visual><origin xyz="0 0 0.25"/><geometry><cylinder radius="0.03" length="0.5"/></geometry></visual></link>
+ <link name="l2"><inertial><mass value="1"/><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/></inertial>
+  <visual><origin xyz="0 0 0.25"/><geometry><cylinder radius="0.03" length="0.5"/></geometry></visual></link>
+ <link name="tip"/>
+ <joint name="j1" type="revolute"><parent link="base"/><child link="l1"/><axis xyz="0 1 0"/><limit lower="-3" upper="3" effort="10" velocity="5"/></joint>
+ <joint name="j2" type="revolute"><parent link="l1"/><child link="l2"/><origin xyz="0 0 0.5"/><axis xyz="0 1 0"/><limit lower="-3" upper="3" effort="10" velocity="5"/></joint>
+ <joint name="jt" type="fixed"><parent link="l2"/><child link="tip"/><origin xyz="0 0 0.5"/></joint>
+</robot>"""
+MJCF = """<mujoco model="arm2"><compiler angle="radian"/><option timestep="0.002"/><worldbody><light pos="0 0 3" dir="0 0 -1"/>
+ <geom name="floor" type="plane" size="2 2 .1" rgba=".7 .7 .7 1"/>
+ <body name="l1" pos="0 0 0.1"><joint name="j1" axis="0 1 0" range="-3 3"/><geom type="capsule" fromto="0 0 0 0 0 0.5" size="0.03"/>
+  <body name="l2" pos="0 0 0.5"><joint name="j2" axis="0 1 0" range="-3 3"/><geom type="capsule" fromto="0 0 0 0 0 0.5" size="0.03"/>
+   <site name="tip" pos="0 0 0.5"/></body></body>
+ <body name="box" pos="0.6 0 0.3"><freejoint/><geom type="box" size=".05 .05 .05" rgba="1 0 0 1"/></body>
+ <camera name="front" pos="0 -2 0.6" xyaxes="1 0 0 0 0 1"/><camera name="top" pos="0 0 3" xyaxes="1 0 0 0 1 0"/>
+</worldbody><actuator><motor joint="j1"/><motor joint="j2"/></actuator></mujoco>"""
+open(f"{work}/arm2.urdf", "w").write(URDF)
+open(f"{work}/arm2.xml", "w").write(MJCF)
+r = {"venv": "gfx-robotics"}
+v = lambda p: md.version(p)
+
+# MuJoCo: load, step 10x, EGL offscreen RGB + depth from each camera (llvmpipe on CPU)
+import mujoco
+m = mujoco.MjModel.from_xml_path(f"{work}/arm2.xml"); d = mujoco.MjData(m)
+for _ in range(10):
+    mujoco.mj_step(m, d)
+t = time.perf_counter()
+ren = mujoco.Renderer(m, 240, 320)
+ren.update_scene(d, camera="front"); rgb = ren.render()
+ren.enable_depth_rendering(); ren.update_scene(d, camera="front"); depth = ren.render(); ren.close()
+assert rgb.shape == (240, 320, 3) and rgb.std() > 1, rgb.std()
+assert depth.shape == (240, 320) and np.isfinite(depth).all() and 0.5 < float(np.median(depth)) < 100, float(np.median(depth))
+r["mujoco"] = {"version": mujoco.__version__, "egl_s": round(time.perf_counter() - t, 3), "rgb_mean": round(float(rgb.mean()), 2),
+               "depth_median_m": round(float(np.median(depth)), 3)}
+
+# MuJoCo's Filament renderer on Vulkan, lavapipe (Mesa's CPU Vulkan driver)
+from mujoco import mjrf
+from mujoco.rendering.filament.model_scene import ModelScene
+from mujoco.rendering.filament.renderer import Renderer, View
+t = time.perf_counter()
+ctx = mjrf.Context(mjrf.ContextConfig(graphics_api=mjrf.GraphicsApi.GRAPHICS_API_VULKAN, software_rendering=True))
+scene = ModelScene(ctx, m); scene.update(d)
+fr = Renderer(ctx); fr._scenes["s"] = scene.scene
+frgb = np.zeros((240, 320, 3), np.uint8); fr.target("t", frgb)
+cam = mujoco.MjvCamera(); cam.type = mujoco.mjtCamera.mjCAMERA_FIXED; cam.fixedcamid = 0
+vs = mujoco.MjvScene(m, 1000); mujoco.mjv_updateScene(m, d, mujoco.MjvOption(), None, cam, mujoco.mjtCatBit.mjCAT_ALL, vs)
+fr.render([View(scene="s", target="t", camera=vs.camera[0])])
+assert frgb.std() > 1, frgb.std()
+r["filament"] = {"api": "vulkan-lavapipe", "s": round(time.perf_counter() - t, 3), "rgb_mean": round(float(frgb.mean()), 2)}
+
+# SciPy: a least-squares fit
+from scipy.optimize import least_squares
+x = np.linspace(0, 1, 50); y = 2.0 * x + 0.5
+fit = least_squares(lambda p: p[0] * x + p[1] - y, [0.0, 0.0])
+assert np.allclose(fit.x, [2.0, 0.5], atol=1e-6), fit.x
+r["scipy"] = {"version": v("scipy")}
+
+# Pinocchio: the URDF's forward kinematics and the tip's Jacobian
+import pinocchio as pin
+pm = pin.buildModelFromUrdf(f"{work}/arm2.urdf"); pd = pm.createData()
+q = np.array([0.3, -0.5]); pin.forwardKinematics(pm, pd, q); pin.updateFramePlacements(pm, pd)
+tip = pm.getFrameId("tip"); pos = pd.oMf[tip].translation
+want = np.array([0.5 * np.sin(0.3) + 0.5 * np.sin(-0.2), 0.0, 0.5 * np.cos(0.3) + 0.5 * np.cos(-0.2)])
+assert np.allclose(pos, want, atol=1e-9), (pos, want)
+J = pin.computeFrameJacobian(pm, pd, q, tip, pin.LOCAL_WORLD_ALIGNED)
+assert J.shape == (6, 2)
+r["pinocchio"] = {"version": pin.__version__, "tip": [round(float(a), 6) for a in pos]}
+
+# yourdfpy: load and validate the same URDF, and its forward kinematics agrees with Pinocchio's
+import yourdfpy
+u = yourdfpy.URDF.load(f"{work}/arm2.urdf", build_scene_graph=True, load_meshes=False)
+assert u.validate(), "yourdfpy says the URDF is not valid"
+u.update_cfg({"j1": 0.3, "j2": -0.5})
+assert np.allclose(u.get_transform("tip", "base")[:3, 3], want, atol=1e-9)
+r["yourdfpy"] = {"version": v("yourdfpy"), "joints": len(u.actuated_joint_names)}
+
+# mink: differential IK on the MJCF arm drives its tip site to a pose the arm reaches at a known configuration
+import mink
+cfg = mink.Configuration(m)
+want_q = m.qpos0.copy(); want_q[:2] = (0.4, 0.6)
+cfg.update(want_q); goal = cfg.get_transform_frame_to_world("tip", "site")
+start = m.qpos0.copy(); start[1] = 0.2   # bent a little: a straight arm is a singular start
+cfg.update(start)
+task = mink.FrameTask("tip", "site", position_cost=1.0, orientation_cost=1.0)
+task.set_target(goal)
+for _ in range(300):
+    vel = mink.solve_ik(cfg, [task], 0.05, solver="daqp", damping=1e-3)
+    cfg.integrate_inplace(vel, 0.05)
+err = float(np.linalg.norm(cfg.get_transform_frame_to_world("tip", "site").translation() - goal.translation()))
+assert err < 1e-4, err
+r["mink"] = {"version": v("mink"), "qpsolvers": v("qpsolvers"), "daqp": v("daqp"), "ik_error_m": float(f"{err:.3g}")}
+
+# Gymnasium: a minimal environment on MuJoCo passes the library's own checker
+import gymnasium as gym
+from gymnasium.utils.env_checker import check_env
+class Arm(gym.Env):
+    def __init__(self):
+        self.observation_space = gym.spaces.Box(-np.inf, np.inf, (4,), np.float64)
+        self.action_space = gym.spaces.Box(-1.0, 1.0, (2,), np.float32)
+        self.d = mujoco.MjData(m)
+    def _obs(self):
+        return np.concatenate([self.d.qpos[:2], self.d.qvel[:2]]).astype(np.float64)
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed); mujoco.mj_resetData(m, self.d); return self._obs(), {}
+    def step(self, a):
+        self.d.ctrl[:] = a; mujoco.mj_step(m, self.d); return self._obs(), 0.0, False, False, {}
+import warnings
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")   # the checker's note on an unbounded Box
+    check_env(Arm(), skip_render_check=True)
+r["gymnasium"] = {"version": v("gymnasium")}
+
+# robosuite's robot assets (the package is installed without its dependencies and never imported): Panda's MJCF compiles
+root = os.path.dirname(str(md.distribution("robosuite").locate_file("robosuite/__init__.py")))
+panda = os.path.join(root, "models", "assets", "robots", "panda", "robot.xml")
+assert os.path.isfile(panda), panda
+pm2 = mujoco.MjModel.from_xml_path(panda)
+r["robosuite"] = {"version": v("robosuite"), "panda_njnt": int(pm2.njnt), "panda_nmesh": int(pm2.nmesh)}
+print(json.dumps(r), file=report, flush=True)
+PY
 chmod a+r /tmp/lightcheck/*.py
 LIGHT_ENV=". /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; cd /tmp/lightcheck"
 GFX_PINS="$(jq -cn --arg a "$THORVG_PYTHON_VERSION" --arg b "$TRIMESH_VERSION" --arg c "$OPENIMAGEIO_VERSION" --arg d "$OPENCOLORIO_VERSION" --arg e "$COLOUR_SCIENCE_VERSION" \
@@ -3087,6 +3349,7 @@ light_run() {  # NAME COMMAND: one check as uid 1000; its last stdout line is it
 }
 light_run gfx "/opt/tools/gfx/bin/python -I gfx.py '$GFX_PINS'"
 light_run mesh "/opt/tools/gfx/bin/python -I mesh.py '$MESH_PINS'"
+light_run robotics "/opt/tools/gfx/bin/python -I robotics.py"
 # The libraries compiled into this OpenImageIO, as it reports them, beside its licence note.
 jq -er '.[] | select(.venv == "gfx") | .openimageio.library_list | gsub(";"; "\n")' <<<"$LIGHT_REPORT" \
   > /opt/tools/share/licenses/openimageio/library_list.txt || render_fail "the gfx check reported no OpenImageIO library list"

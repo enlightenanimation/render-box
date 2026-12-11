@@ -1333,7 +1333,8 @@ SESSION_FAMILIES: dict[str, dict[str, Any]] = {
                        "patch": (*_SCENE_PATCH, "denoise", "format")},
     "work": {"kind": "world", "ops": {"cpu": "sandbox.run"}, "idle_s": {"cpu": 300}, "max_s": 1800},
     **{op: {"kind": "model", "ops": {"cpu": op}, "idle_s": {"cpu": 300}}
-       for op in ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.transcribe")},
+       for op in ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.transcribe",
+                  "physics.control")},
 }
 SESSION_MAX_S = 3600
 #: A Blender session call's two scene actions, each alone in ``params``: ``exec`` runs its Python text against the live

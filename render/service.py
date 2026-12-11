@@ -336,6 +336,7 @@ class Engine:
                                         world_inputs=files, issued=self.issued)
         if isinstance(request, RenderRefusal):
             raise request
+        self._runnable(request.op)   # a session of an op this engine's image lacks is refused as its call would be
         self._own_links(tenant, request.inputs, request.scope)
         return self.dispatcher.session(self.dispatcher.open_session(tenant, request, admission=admission))
 

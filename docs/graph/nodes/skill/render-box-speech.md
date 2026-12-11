@@ -21,6 +21,7 @@ Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp t
 - uses [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`): skills/render-box-speech/SKILL.md:23 names DeepFilterNet
 - uses [librosa](../tool/librosa.md) (`tool:librosa`): skills/render-box-speech/SKILL.md:20 names librosa
 - uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): skills/render-box-speech/SKILL.md:88 names MediaPipe
+- uses [pin](../tool/pin.md) (`tool:pin`): skills/render-box-speech/SKILL.md:21 names pin
 - uses [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`): skills/render-box-speech/SKILL.md:3 names Rhubarb
 - uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): skills/render-box-speech/SKILL.md:28 names speechbrain
 - uses [spkrec-ecapa-voxceleb](../tool/spkrec-ecapa-voxceleb.md) (`tool:spkrec-ecapa-voxceleb`): skills/render-box-speech/SKILL.md:29 names spkrec-ecapa-voxceleb

@@ -894,6 +894,12 @@ def _face_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
     return (*sorted(paths), "out/")
 
 
+#: The physics ops' stability bounds and verification frames (``worker/physics.py``: the stability report, frames).
+_PHYSICS_CHECK = {"explode_above": Param("float", minimum=0.001, maximum=1e9),
+                  "limit_tolerance": Param("float", minimum=0, maximum=100),
+                  "penetration_tolerance": Param("float", minimum=0, maximum=100),
+                  "frames": Param("int", minimum=1, maximum=16), "frame_row": Param("int", minimum=0, maximum=65_535),
+                  "cameras": Param("argv"), "frame_size": Param("numbers", minimum=16, maximum=1280, max_items=2)}
 #: ``physics.batch`` and ``physics.run``'s params (``worker/physics.py``) and the files they write.
 _PHYSICS_RUN = {"model": Param("input", required=True), "rows": Param("input"), "kernel_cache": Param("input"),
                 "steps": Param("int", required=True, minimum=1, maximum=100_000),
@@ -903,8 +909,16 @@ _PHYSICS_RUN = {"model": Param("input", required=True), "rows": Param("input"), 
                 "determinism": Param("enum", choices=("ALL", "NONE")), "buffer_margin": Param("float", minimum=1, maximum=16),
                 "nconmax": Param("int", minimum=1, maximum=100_000), "njmax": Param("int", minimum=1, maximum=1_000_000),
                 "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
-                "export_row": Param("int", minimum=0, maximum=65_535)}
+                "export_row": Param("int", minimum=0, maximum=65_535), **_PHYSICS_CHECK}
 _PHYSICS_OUTPUTS = ("out/rows.npz", "out/measures.json", "out/report.json", "out/")
+#: ``physics.control``'s params (``worker/session_mujoco.py``): one held MuJoCo state, reset, set, driven and observed.
+_PHYSICS_CONTROL = {"model": Param("input", required=True), "reset": Param("bool"),
+                    "keyframe": Param("int", minimum=0, maximum=10_000),
+                    "qpos": Param("numbers", minimum=-1e6, maximum=1e6, max_items=4096),
+                    "qvel": Param("numbers", minimum=-1e6, maximum=1e6, max_items=4096),
+                    "ctrl": Param("numbers", minimum=-1e6, maximum=1e6, max_items=4096),
+                    "steps": Param("int", minimum=0, maximum=100_000), "frames": Param("bool"),
+                    "cameras": Param("argv"), "frame_size": Param("numbers", minimum=16, maximum=1280, max_items=2)}
 _CHEM_BATCH = {"engine": Param("enum", choices=("openmm", "mace")), "system": Param("input"), "state": Param("input"),
                "structure": Param("input"), "kernel_cache": Param("input"),
                "steps": Param("int", required=True, minimum=1, maximum=1_000_000),
@@ -2885,7 +2899,7 @@ CORE = Pack("core", (
                       "FAD, and the model named. A learned similarity is a weak judge: use it as a minor reward term "
                       "beside measured checks (sound.measure), never alone.")),
     # -- physics: rows of start states stepped through one MJCF model, sampled, measured (worker/physics.py) ------
-    cpu_row("physics.batch", image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1),
+    cpu_row("physics.batch", image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(4),
             machines=GPU_MACHINES, vram_gib=6.0,
             command=_ops_tools("physics_batch_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
             est=estimate(3.4, "call", "estimate from a G4 measurement of the same steps, 8 Dec 2026: MuJoCo Warp 4.1 in "
@@ -2907,7 +2921,19 @@ CORE = Pack("core", (
                       "bodies, force, impulse; at the stride's resolution), of the body named by body (default the "
                       "first free-jointed one); fallen is a final height under fallen_below metres, or half the start; "
                       "strain, for a model with flex (cloth, rope: MJCF flexcomp), each edge's length over its rest "
-                      "length (strain_max, strain_final_p95). export_row (a row index) writes that row as caches previs "
+                      "length (strain_max, strain_final_p95); limits, every limited hinge or slide joint's overshoot "
+                      "past its range (the largest, its joint and time, each joint past limit_tolerance, default 0.01 "
+                      "rad or m); speed, the largest |qvel| and exploded (not finite, or past explode_above, default "
+                      "100). report.json's stability judges every row: unstable when it diverged, exploded, went past "
+                      "a joint limit, or sank a contact past penetration_tolerance (default 0.02 m), with the stable "
+                      "count and each unstable row's reasons; a robotics scene check asks for penetration, energy, "
+                      "limits and speed. frames (1 to 16) renders that many samples, evenly spaced, of row frame_row "
+                      "(default 0) from cameras (the model's cameras by name, default all, at most 4; the free camera "
+                      "for a model with none) at frame_size [width, height] (default 320x240, at most 1280x1024) "
+                      "with MuJoCo's own renderer, offscreen through EGL: out/frames/<camera>.png (the frames side by "
+                      "side, four to a row), out/frames/frames.npz (each camera's rgb and depth in metres) and "
+                      "out/frames/frames.json (each camera's field of view, focal length in pixels and pose at every "
+                      "frame). export_row (a row index) writes that row as caches previs "
                       "and matte load: out/cache/<flex>.obj and <flex>.pc2 (Blender's Mesh Cache PC2, every sample) for "
                       "each flex, and out/cache/tracks.json (render.tracks.v1) of the free bodies. "
                       "Writes out/rows.npz (row_id, t, qpos and qvel as [row, sample, coordinate], final_qpos, "
@@ -2917,7 +2943,7 @@ CORE = Pack("core", (
                       "time (report.json's cache.key says what it is for: the model's structure, the GPU, the versions "
                       "and the determinism mode; a mass or size change keeps it, an added body does not), and the call "
                       "starts in under a second. physics.run steps the same rows on CPU.")),
-    cpu_row("physics.run", state=DERIVED, wall=1800, default_wall=300, max_files=room(1), user_sized=True,
+    cpu_row("physics.run", state=DERIVED, wall=1800, default_wall=300, max_files=room(4), user_sized=True,
             command=_ops_tools("physics_run_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
             est=estimate(10.0, "call", "design estimate: MuJoCo C steps a humanoid at tens of thousands of steps a "
                          "second a core, one row a thread on 16 vCPU"),
@@ -2927,11 +2953,30 @@ CORE = Pack("core", (
                       "no determinism switch (each row steps alone, so the same call gives the same bits). A row whose "
                       "contacts or constraints fill MuJoCo's arena fails the call PHYSICS_OVERFLOW. Use it to try a "
                       "model before a sweep, and physics.batch for many rows.")),
-    cpu_row("physics.measure", state=READS, wall=900, default_wall=120, max_files=2,
-            command=_ops_tools("physics_measure_command"), declared=("out/measures.json", "out/report.json"),
+    cpu_row("physics.control", image_label=("robotics", "v1"), state=READS, seats=SEATS_LIGHT, wall=900, default_wall=120,
+            max_files=room(4), command=_ops_tools("physics_control_command"), declared=("out/obs.json", "out/"),
+            params=_PHYSICS_CONTROL,
+            est=estimate(1.0, "call", "design estimate: MuJoCo C steps a 2-link arm and a box thousands of steps a "
+                         "second, and one EGL frame of 320 x 240 takes about 0.13 s on a render-cpu-film machine"),
+            guidance=("Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by step with MuJoCo C "
+                      "(Apache-2.0), for a controller, a policy or an agent that acts on what it sees. A call may reset "
+                      "(reset true, or keyframe), set qpos and qvel, holds ctrl (one number an actuator) for steps steps "
+                      "(default 1, 0 only observes), and writes out/obs.json: time, qpos, qvel, act, ctrl, sensordata by "
+                      "sensor name, contacts (geoms, distance, normal force), the largest velocity over the steps, "
+                      "MuJoCo's warnings and diverged (an unstable or non-finite state, after which the next call starts "
+                      "from the model's initial state); frames true renders the state after the steps from cameras "
+                      "(the model's own, by name, or free; at most 4) at frame_size into out/frames/ (RGB and depth, as "
+                      "physics.run's verification frames). For many calls, open a session of this op (op_family "
+                      "physics.control): it keeps the model compiled and its state between calls, so each call continues "
+                      "where the last one ended while it names the same model files, and starts again when they change "
+                      "or reset is true. Every answer carries the whole state and names it (from_state, state), so any "
+                      "call can be repeated from it; close the session when done, since it holds a machine. A session "
+                      "that declares limits.memory_gib 4 shares its host.")),
+    cpu_row("physics.measure", state=READS, wall=900, default_wall=120, max_files=room(4),
+            command=_ops_tools("physics_measure_command"), declared=("out/measures.json", "out/report.json", "out/"),
             params={"model": Param("input", required=True), "trace": Param("input", required=True),
                     "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
-                    "export_row": Param("int", minimum=0, maximum=65_535)},
+                    "export_row": Param("int", minimum=0, maximum=65_535), **_PHYSICS_CHECK},
             est=estimate(5.0, "call", "design estimate: MuJoCo C's kinematics, or its forward pass for energy, "
                          "penetration and contacts, at each sampled state"),
             guidance=("Measures a physics.batch or physics.run result again (its out/rows.npz as trace, with the same "
@@ -2942,8 +2987,10 @@ CORE = Pack("core", (
                       "contact and its time), contacts (one event a contact pair begins: time, the two bodies and "
                       "geoms, normal force, impulse over one step, point; at most 64 a row; for sound, sample with "
                       "stride 1), strain (a flex model's cloth or rope: each edge's length over its rest length, "
-                      "largest and 95th percentile). export_row writes that row's caches, as physics.run does. Writes "
-                      "out/measures.json and out/report.json.")),
+                      "largest and 95th percentile), limits and speed (physics.run's). report.json's stability judges "
+                      "every row against the measures asked, and frames, frame_row, cameras and frame_size render "
+                      "verification frames into out/frames/, all as physics.run does, as does export_row with its "
+                      "caches. Writes out/measures.json and out/report.json.")),
     # -- cloth, hair and crowds as caches previs and matte load; fitting a model to a motion (worker/hair.py,
     # worker/crowd.py, worker/physics_fit.py; the caches' forms are worker/sim_cache.py's) ---------------------------
     cpu_row("hair.batch", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=2.0,

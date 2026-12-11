@@ -647,6 +647,7 @@ Permissive licence allowing commercial use with attribution.
 - [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`) requires this
 - [gltfpack](../tool/gltfpack.md) (`tool:gltfpack`) requires this
 - [godot](../tool/godot.md) (`tool:godot`) requires this
+- [gymnasium](../tool/gymnasium.md) (`tool:gymnasium`) requires this
 - [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`) requires this
 - [jsonschema](../tool/jsonschema.md) (`tool:jsonschema`) requires this
 - [kaplay](../tool/kaplay.md) (`tool:kaplay`) requires this
@@ -656,6 +657,7 @@ Permissive licence allowing commercial use with attribution.
 - [manimpango](../tool/manimpango.md) (`tool:manimpango`) requires this
 - [melonJS](../tool/melonjs.md) (`tool:melonjs`) requires this
 - [mermaid-cli](../tool/mermaid-cli.md) (`tool:mermaid-cli`) requires this
+- [mesa-vulkan-drivers](../tool/mesa-vulkan-drivers.md) (`tool:mesa-vulkan-drivers`) requires this
 - [meshoptimizer](../tool/meshoptimizer.md) (`tool:meshoptimizer`) requires this
 - [mido](../tool/mido.md) (`tool:mido`) requires this
 - [MLX](../tool/mlx.md) (`tool:mlx`) requires this
@@ -680,6 +682,7 @@ Permissive licence allowing commercial use with attribution.
 - [rembg](../tool/rembg.md) (`tool:rembg`) requires this
 - [resvg](../tool/resvg.md) (`tool:resvg`) requires this
 - [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`) requires this
+- [robosuite](../tool/robosuite.md) (`tool:robosuite`) requires this
 - [rtree](../tool/rtree.md) (`tool:rtree`) requires this
 - [silero-vad](../tool/silero-vad.md) (`tool:silero-vad`) requires this
 - [supervision](../tool/supervision.md) (`tool:supervision`) requires this
@@ -699,6 +702,7 @@ Permissive licence allowing commercial use with attribution.
 - [whisper.cpp-server](../tool/whisper-cpp-server.md) (`tool:whisper-cpp-server`) requires this
 - [Xberg](../tool/xberg.md) (`tool:xberg`) requires this
 - [xvfb](../tool/xvfb.md) (`tool:xvfb`) requires this
+- [yourdfpy](../tool/yourdfpy.md) (`tool:yourdfpy`) requires this
 - [yunet-2023mar](../tool/yunet-2023mar.md) (`tool:yunet-2023mar`) requires this
 - [Blender asset QA gate](../verifier/blender-asset-qa-gate.md) (`verifier:blender-asset-qa-gate`) requires this
 - [CAD command scripts with expected geometry queries](../verifier/cad-command-script-with-expected-geometry-queries.md) (`verifier:cad-command-script-with-expected-geometry-queries`) requires this

@@ -9,7 +9,7 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 109 operations, and 103 of them run on a proven image. The other 6 wait for an image that carries them: `chem.batch`, `measure.xray`, `mesh.collision`, `real2sim.fit_light`, `real2sim.fit_pose`, `real2sim.reconstruct`.
+Render Box lists 110 operations, and 103 of them run on a proven image. The other 7 wait for an image that carries them: `chem.batch`, `measure.xray`, `mesh.collision`, `physics.control`, `real2sim.fit_light`, `real2sim.fit_pose`, `real2sim.reconstruct`.
 
 | Family | Operations |
 | --- | --- |
@@ -41,7 +41,7 @@ Render Box lists 109 operations, and 103 of them run on a proven image. The othe
 | `motion` | `motion.match`, `motion.retarget` |
 | `music` | `music.midi`, `music.render` |
 | `particles` | `particles.batch` |
-| `physics` | `physics.batch`, `physics.fit`, `physics.measure`, `physics.run` |
+| `physics` | `physics.batch`, `physics.control` (waits for an image), `physics.fit`, `physics.measure`, `physics.run` |
 | `previs` | `previs.render` |
 | `puppet` | `puppet.render` |
 | `real2sim` | `real2sim.fit_light` (waits for an image), `real2sim.fit_pose` (waits for an image), `real2sim.reconstruct` (waits for an image) |

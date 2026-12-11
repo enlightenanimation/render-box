@@ -1660,6 +1660,104 @@
     "/opt/tools/alicevision/share/licenses/LICENSE-MPL2.md",
     "/opt/tools/alicevision/share/licenses/LICENSE-MIT-libmv.md"
    ]
+  },
+  {
+   "name": "pin",
+   "version": "4.1.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:pin==4.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; Pinocchio's Python package, rigid-body kinematics and dynamics; with libpinocchio 4.1.0, coal and libcoal 3.0.3 (BSD-3-Clause), eigenpy 3.13.0 and cmeel 0.62.0 (BSD-2-Clause)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-boost",
+   "version": "1.90.0",
+   "sha256": null,
+   "spdx": "BSL-1.0",
+   "source": "pypi:cmeel-boost==1.90.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the C++ libraries Pinocchio's cmeel wheels carry: Boost; with cmeel-urdfdom 6.0.0, cmeel-assimp 6.0.5 and cmeel-octomap 1.10.0 (BSD-3-Clause), cmeel-console-bridge 1.0.2.3, cmeel-tinyxml2 11.0.0 and cmeel-zlib 1.3.2 (Zlib), cmeel-qhull 8.0.2.1 (Qhull); the cmeel prefix measured 388 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "mink",
+   "version": "1.4.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:mink==1.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; differential inverse kinematics on MuJoCo models; with qpsolvers 4.13.0 (LGPL-3.0-or-later, an unmodified separate package) and daqp 0.12.0 (MIT)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "gymnasium",
+   "version": "1.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:gymnasium==1.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the environment interface; with cloudpickle 3.1.3 (BSD-3-Clause), farama-notifications 0.0.6 (MIT) and typing-extensions 4.16.0 (PSF-2.0)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "yourdfpy",
+   "version": "0.0.60",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:yourdfpy==0.0.60",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; URDF loading and forward kinematics; with lxml 6.2.1 (BSD-3-Clause) and six 1.17.0 (MIT)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "robosuite",
+   "version": "1.5.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:robosuite==1.5.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; carried for its MJCF robot and object assets and never imported (its numba, OpenCV and input-device dependencies are not installed); measured 540 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "mesa-vulkan-drivers",
+   "version": "apt (measured 25.2.8-0ubuntu0.24.04.5)",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "apt:mesa-vulkan-drivers",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): from Ubuntu's archive; Mesa's lavapipe, the CPU Vulkan driver MuJoCo's Filament renderer runs on (EGL's llvmpipe is the base image's); its copyright at /usr/share/doc/mesa-vulkan-drivers/copyright",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
   }
  ],
  "weights": [

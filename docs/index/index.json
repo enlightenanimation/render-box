@@ -784,6 +784,7 @@
     "mediapipe",
     "numpy",
     "opencv-contrib-python",
+    "pin",
     "pose_landmarker_full.task",
     "pose_landmarker_lite.task",
     "python"
@@ -879,9 +880,9 @@
     "duplicate_of": 2,
     "implements": 90,
     "part_of": 2145,
-    "requires": 1884,
+    "requires": 1891,
     "supersedes": 3,
-    "uses": 2144,
+    "uses": 2150,
     "verifies": 427
    },
    "by_type": {
@@ -889,25 +890,25 @@
     "licence": 35,
     "method": 1723,
     "model": 191,
-    "op": 109,
+    "op": 110,
     "paper": 159,
     "project": 238,
     "repo": 1317,
     "skill": 56,
-    "tool": 247,
+    "tool": 254,
     "verifier": 522
    },
-   "edges": 6992,
-   "isolated": 421,
-   "nodes": 4700,
+   "edges": 7005,
+   "isolated": 418,
+   "nodes": 4708,
    "shared_aliases": 588
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "42c1604d543a9bbb20141d46917b77a58e18fc754c81fa30999e13049d4fd72e",
+  "sha256": "994dc821e6e3e9754a3a2982934095a3a01e00b71fd6d00dd70335ee10f6afcf",
   "sources": "docs/index/graph-sources.json",
-  "version": "5e43fb9668de43c9"
+  "version": "bb0d5b1550f47d50"
  },
  "kit": {
   "checks": [
@@ -4344,16 +4345,23 @@
    "params": [
     "body",
     "buffer_margin",
+    "cameras",
     "count",
     "determinism",
+    "explode_above",
     "export_row",
     "fallen_below",
+    "frame_row",
+    "frame_size",
+    "frames",
     "kernel_cache",
     "keyframe",
+    "limit_tolerance",
     "measures",
     "model",
     "nconmax",
     "njmax",
+    "penetration_tolerance",
     "qpos_noise",
     "qvel_noise",
     "rows",
@@ -4374,16 +4382,23 @@
    "params": [
     "body",
     "buffer_margin",
+    "cameras",
     "count",
     "determinism",
+    "explode_above",
     "export_row",
     "fallen_below",
+    "frame_row",
+    "frame_size",
+    "frames",
     "kernel_cache",
     "keyframe",
+    "limit_tolerance",
     "measures",
     "model",
     "nconmax",
     "njmax",
+    "penetration_tolerance",
     "qpos_noise",
     "qvel_noise",
     "rows",
@@ -4399,16 +4414,45 @@
    "version": 1
   },
   {
+   "carried": false,
+   "examples": [],
+   "family": "physics.control",
+   "name": "physics.control",
+   "params": [
+    "cameras",
+    "ctrl",
+    "frame_size",
+    "frames",
+    "keyframe",
+    "model",
+    "qpos",
+    "qvel",
+    "reset",
+    "steps"
+   ],
+   "skills": [],
+   "state": "reads",
+   "summary": "Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by step with MuJoCo C (Apache-2.0), for a controller, a policy or an agent that acts on what it sees.",
+   "version": 1
+  },
+  {
    "carried": true,
    "examples": [],
    "family": "physics.measure",
    "name": "physics.measure",
    "params": [
     "body",
+    "cameras",
+    "explode_above",
     "export_row",
     "fallen_below",
+    "frame_row",
+    "frame_size",
+    "frames",
+    "limit_tolerance",
     "measures",
     "model",
+    "penetration_tolerance",
     "trace"
    ],
    "skills": [
@@ -5730,6 +5774,7 @@
     "mediapipe",
     "numpy",
     "pillow",
+    "pin",
     "python",
     "rhubarb",
     "speechbrain",
@@ -6044,6 +6089,7 @@
    "stages": [],
    "tools": [
     "hyperframes",
+    "pin",
     "thorvg-python"
    ]
   },
@@ -9130,6 +9176,93 @@
    "status": "no skill yet",
    "taught_by": [],
    "version": "3.3.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "pin",
+   "source": "pypi:pin==4.1.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-speech",
+    "render-studio"
+   ],
+   "version": "4.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSL-1.0",
+   "name": "cmeel-boost",
+   "source": "pypi:cmeel-boost==1.90.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.90.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "mink",
+   "source": "pypi:mink==1.4.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.4.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "gymnasium",
+   "source": "pypi:gymnasium==1.4.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.4.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "yourdfpy",
+   "source": "pypi:yourdfpy==0.0.60",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.0.60"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "robosuite",
+   "source": "pypi:robosuite==1.5.2",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.5.2"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "mesa-vulkan-drivers",
+   "source": "apt:mesa-vulkan-drivers",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "apt (measured 25.2.8-0ubuntu0.24.04.5)"
   },
   {
    "images": [

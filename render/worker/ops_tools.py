@@ -506,16 +506,19 @@ def _object_room(call: Any, default: int) -> None:
 #: The model ops' ``tool_run.py`` verbs; a model session (``session_server.py``) runs ``serve_command(op, tools)`` once
 #: and hands it each call's verb and spec, as the builders below make them.
 MODEL_VERBS = {"image.remove_background": "rembg", "image.detect": "detect", "image.segment": "segment",
-               "video.segment": "video_segment", "audio.transcribe": "transcribe"}
+               "video.segment": "video_segment", "audio.transcribe": "transcribe", "physics.control": "control"}
 #: The interpreter a model session's resident process runs in, by its record name: the one its op's one-shot builder
 #: names, so a session call runs the verb exactly as a one-shot call does (the ML interpreter unless named here).
-SERVE_PYTHON = {"audio.transcribe": "python"}
+SERVE_PYTHON = {"audio.transcribe": "python", "physics.control": "python.gfx"}
+#: The runner a model session's resident process is, when it is not ``tool_run.py``: ``physics.control`` holds a MuJoCo
+#: state in ``session_mujoco.py``, which speaks ``tool_run.py serve``'s protocol.
+SERVE_RUNNER = {"physics.control": os.path.join(os.path.dirname(os.path.abspath(__file__)), "session_mujoco.py")}
 
 
 def serve_command(op: str, tools: Mapping[str, str | None]) -> list[str]:
     """The resident process of a model session for ``op``: ``tool_run.py serve <verb>`` in its op's interpreter, from
     the session's record ``tools`` (``protocol.image_carries``)."""
-    return [tools[SERVE_PYTHON.get(op, "python.ml")], "-I", TOOL_RUN, "serve", MODEL_VERBS[op]]
+    return [tools[SERVE_PYTHON.get(op, "python.ml")], "-I", SERVE_RUNNER.get(op, TOOL_RUN), "serve", MODEL_VERBS[op]]
 
 
 def remove_background_command(call: Any) -> list[str]:
@@ -1168,7 +1171,9 @@ def from_audio_command(call: Any) -> list[str]:
 PHYSICS_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "physics.py")
 #: ``physics.py``'s ``MEASURES``, ``*_ROWS_MAX`` and ``*_WORK_MAX``, copied: that file imports NumPy, which the engine
 #: that builds a command need not have (the contract test checks each copy).
-PHYSICS_MEASURES = ("upright", "displacement", "energy", "penetration", "contacts", "strain")
+PHYSICS_MEASURES = ("upright", "displacement", "energy", "penetration", "contacts", "strain", "limits", "speed")
+#: ``physics.py``'s ``FRAME_CAMERAS_MAX`` and ``FRAME_SIZE_MAX``, copied (that file runs in the op's interpreter).
+PHYSICS_FRAME_CAMERAS_MAX, PHYSICS_FRAME_SIZE_MAX = 4, (1280, 1024)
 PHYSICS_BOUNDS = {"batch": (65_536, 40_000_000), "step": (256, 20_000_000)}
 
 
@@ -1179,6 +1184,16 @@ def _physics(verb: str, call: Any, python: str) -> list[str]:
     unknown = sorted(set(call.params.get("measures") or ()) - set(PHYSICS_MEASURES))
     if unknown:
         raise refuse(f"params.measures names {', '.join(unknown)}; the measures are {', '.join(PHYSICS_MEASURES)}")
+    framing = [k for k in ("frame_row", "cameras", "frame_size") if k in call.params]
+    if framing and "frames" not in call.params:
+        raise refuse(f"params.{framing[0]} shapes the verification frames: name params.frames too")
+    cameras = call.params.get("cameras") or []
+    if len(cameras) > PHYSICS_FRAME_CAMERAS_MAX or len(set(cameras)) != len(cameras):
+        raise refuse(f"params.cameras names at most {PHYSICS_FRAME_CAMERAS_MAX} different cameras")
+    size = call.params.get("frame_size")
+    if size is not None and (len(size) != 2 or any(v != int(v) or v > m for v, m in zip(size, PHYSICS_FRAME_SIZE_MAX))):
+        raise refuse(f"params.frame_size is [width, height] in whole pixels, at most {PHYSICS_FRAME_SIZE_MAX[0]} by "
+                     f"{PHYSICS_FRAME_SIZE_MAX[1]}")
     if verb == "measure":
         _suffix(call, "trace", (".npz",))
         return [python, "-I", PHYSICS_RUN, verb, _spec(call)]
@@ -1256,6 +1271,24 @@ def physics_run_command(call: Any) -> list[str]:
 
 def physics_measure_command(call: Any) -> list[str]:
     return _physics("measure", call, tool(call, "python.gfx"))
+
+
+def physics_control_command(call: Any) -> list[str]:
+    """``session_mujoco.py control`` in the gfx venv: the same runner a ``physics.control`` session holds."""
+    _suffix(call, "model", (".xml",))
+    if "keyframe" in call.params and call.params.get("reset") is False:
+        raise refuse("params.keyframe resets the state to that keyframe: leave reset out or make it true")
+    framing = [k for k in ("cameras", "frame_size") if k in call.params]
+    if framing and not call.params.get("frames"):
+        raise refuse(f"params.{framing[0]} shapes the frame: name params.frames true too")
+    cameras = call.params.get("cameras") or []
+    if len(cameras) > PHYSICS_FRAME_CAMERAS_MAX or len(set(cameras)) != len(cameras):
+        raise refuse(f"params.cameras names at most {PHYSICS_FRAME_CAMERAS_MAX} different cameras")
+    size = call.params.get("frame_size")
+    if size is not None and (len(size) != 2 or any(v != int(v) or v > m for v, m in zip(size, PHYSICS_FRAME_SIZE_MAX))):
+        raise refuse(f"params.frame_size is [width, height] in whole pixels, at most {PHYSICS_FRAME_SIZE_MAX[0]} by "
+                     f"{PHYSICS_FRAME_SIZE_MAX[1]}")
+    return [tool(call, "python.gfx"), "-I", SERVE_RUNNER["physics.control"], "control", _spec(call)]
 
 
 # -- chemistry on CPU: chem.run and chem.measure (worker/chem_run.py in python.chem) --------------------------------

@@ -73,6 +73,7 @@ Structured text data used for effect, scene and atlas descriptions.
 - [music.render](../op/music.render.md) (`op:music.render`) uses this
 - [particles.batch](../op/particles.batch.md) (`op:particles.batch`) uses this
 - [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
+- [physics.control](../op/physics.control.md) (`op:physics.control`) uses this
 - [physics.fit](../op/physics.fit.md) (`op:physics.fit`) uses this
 - [physics.measure](../op/physics.measure.md) (`op:physics.measure`) uses this
 - [physics.run](../op/physics.run.md) (`op:physics.run`) uses this

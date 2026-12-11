@@ -44,6 +44,7 @@ Permissive three-clause BSD licence: keep the notice and do not use the authors'
 - [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`) requires this
 - [openexr](../tool/openexr.md) (`tool:openexr`) requires this
 - [NVIDIA PhysX](../tool/physx.md) (`tool:physx`) requires this
+- [pin](../tool/pin.md) (`tool:pin`) requires this
 - [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`) requires this
 - [pypdfium2](../tool/pypdfium2.md) (`tool:pypdfium2`) requires this
 - [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this

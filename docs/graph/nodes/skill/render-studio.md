@@ -13,6 +13,7 @@ Run a staged animation-studio film on Render Box, from brief to delivery, and pi
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio/SKILL.md:71 names sandbox.run
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-studio/SKILL.md:70 names web.capture
 - uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-studio/SKILL.md:70 names HyperFrames
+- uses [pin](../tool/pin.md) (`tool:pin`): skills/render-studio/SKILL.md:124 names pin
 - uses [thorvg-python](../tool/thorvg-python.md) (`tool:thorvg-python`): skills/render-studio/SKILL.md:70 names ThorVG
 
 ## Linked from

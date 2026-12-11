@@ -25,3 +25,7 @@ Compare two stiffness settings with the same pins and run a control that removes
 ## Provenance
 
 [PositionBasedDynamics cloth example](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/pyPBD/examples/cloth_collision.py) · [MIT notice](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/LICENSE)
+
+## Links
+
+- uses [pin](../tool/pin.md) (`tool:pin`): docs/methods-simulation-physics.md#compare-cloth-sag-with-its-pin-and-stretch-constraints names pin

@@ -1,13 +1,13 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "5e43fb9668de43c9",
+ "graph_version": "bb0d5b1550f47d50",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "a68f4272903e6c376216d0d02709ad288e3ce4b43181f5c5891017103cd50b89",
  "systems": {
   "agent": {
    "all": {
-    "mrr@10": 0.8225,
+    "mrr@10": 0.8226,
     "n": 149,
     "recall@1": 0.7852,
     "recall@5": 0.8591
@@ -86,7 +86,7 @@
      "recall@5": 0.75
     },
     "skill": {
-     "mrr@10": 0.8234,
+     "mrr@10": 0.8238,
      "n": 40,
      "recall@1": 0.775,
      "recall@5": 0.875

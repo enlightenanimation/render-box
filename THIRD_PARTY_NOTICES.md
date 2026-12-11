@@ -626,3 +626,25 @@ The image recipe adds this for `image.pixel_clean`, recorded with its declared l
 | Name | Kind | Version | Licence (SPDX) |
 | --- | --- | --- | --- |
 | @xprite/pixelate (`image.pixel_clean`; its WebAssembly is built from the same package) | tool or library | 0.2.3 | MIT |
+
+The light set's robotics tools (`render/images/render_cpu.sh`) add these beside the image's one MuJoCo, in the same
+venv, with `--no-deps` (SciPy and typing-extensions are mesh.collision's rows above); their note is
+`/opt/tools/share/licenses/robotics/NOTICE.txt` and each wheel's licence text is in its `.dist-info` folder:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| pin, libpinocchio (Pinocchio) | tool or library, light set | 4.1.0 | BSD-3-Clause |
+| coal, libcoal | tool or library, light set | 3.0.3 | BSD-3-Clause |
+| eigenpy, cmeel | tool or library, light set | 3.13.0, 0.62.0 | BSD-2-Clause |
+| cmeel-boost | tool or library, light set | 1.90.0 | BSL-1.0 |
+| cmeel-urdfdom, cmeel-assimp, cmeel-octomap | tool or library, light set | 6.0.0, 6.0.5, 1.10.0 | BSD-3-Clause |
+| cmeel-console-bridge, cmeel-tinyxml2, cmeel-zlib | tool or library, light set | 1.0.2.3, 11.0.0, 1.3.2 | Zlib |
+| cmeel-qhull | tool or library, light set | 8.0.2.1 | Qhull |
+| mink | tool or library, light set | 1.4.0 | Apache-2.0 |
+| qpsolvers | tool or library, light set | 4.13.0 | LGPL-3.0-or-later |
+| daqp | tool or library, light set | 0.12.0 | MIT |
+| gymnasium, farama-notifications | tool or library, light set | 1.4.0, 0.0.6 | MIT |
+| cloudpickle, lxml | tool or library, light set | 3.1.3, 6.2.1 | BSD-3-Clause |
+| yourdfpy, six | tool or library, light set | 0.0.60, 1.17.0 | MIT |
+| robosuite (its robot and object assets; never imported) | tool or library, light set | 1.5.2 | MIT |
+| mesa-vulkan-drivers (lavapipe, for MuJoCo's Filament renderer) | tool or library, light set | apt (measured 25.2.8-0ubuntu0.24.04.5) | MIT |
