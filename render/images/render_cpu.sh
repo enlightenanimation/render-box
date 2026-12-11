@@ -2728,7 +2728,7 @@ def main():
             want_t = round(200 * facts["timestep"], 9)
             served = subprocess.Popen([argv[0], "-I", argv[2], "serve", "control"], cwd=work, stdin=subprocess.PIPE,
                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-            asked = {"params": {"model": "humanoid.xml", "steps": 100}, "inputs": [{"name": "humanoid.xml"}], "room": 8}
+            asked = {"params": {"model": "humanoid.xml", "steps": 100}, "inputs": ["humanoid.xml"], "room": 8}
             hello = json.loads(served.stdout.readline())
             answers = []
             for seq in (1, 2):

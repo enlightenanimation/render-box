@@ -91,7 +91,7 @@ def control(spec: Mapping[str, Any], engine: Any = None) -> dict[str, Any]:
     HELD["engine"] = engine
     mj = engine.mj
     cwd = Path.cwd()
-    names = [str(item.get("name")) for item in spec.get("inputs") or () if isinstance(item, Mapping)]
+    names = [str(name) for name in spec.get("inputs") or ()]   # ops_tools._spec carries the input names as plain strings
     model_name = str(params.get("model") or "")
     if model_name not in names:
         physics.fail("params.model names the call's MJCF input")
