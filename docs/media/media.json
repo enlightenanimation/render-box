@@ -483,10 +483,10 @@
    "render": "hosted Render Box, 5 December 2026"
   },
   "tut-performance-wide-loop.webp": {
-   "sha256": "a0926349536b58f7d1d294c8126c13fc4498fe710f38490fd9cd64b93bde0891",
+   "sha256": "5473872627ad09f31e3f09105fd7910a229511fbe11844f7192f27fdbc15d195",
    "film": "performance-footage",
-   "cut": "0 to 6 s, every frame: the keyed step (perform.bpy.py) lit in Blender (look_a.bpy.py), camera 5.8 m back, Cycles, at 960 px, picture only",
-   "render": "hosted Render Box, 11 December 2026: renders/run_b3b419504823c8e3b9698e05"
+   "cut": "0 to 6 s, every frame at 960 px, picture only: a driven take (gemini-omni-1.2-flash, reference video) of the keyed step rendered lit in Blender with the camera 5.8 m back",
+   "render": "hosted Render Box, 11 December 2026: the Blender pass renders/run_b3b419504823c8e3b9698e05, the encode renders/run_bd43c59bd9bb9a0d31484ff1"
   },
   "tut-previs-1.webp": {
    "sha256": "d9a5dcd0f13136a9794370f699521b5440886f0297472b5287dd90029b76ba6d",
