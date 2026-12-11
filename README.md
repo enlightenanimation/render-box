@@ -182,7 +182,7 @@ code, and the music is made from free samples. All sources are credited in
 
 ### Pre-vis and real-person workflow
 
-Unlike the films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
+Unlike the films above, these workflows pair Render Box (3D blocking, clay previs, lighting, audio, captions and frame-by-frame measurement) with an outside video model (the tutorials used MiniMax H3; the wide whole-body take, Gemini Omni) for the one thing the box does not do: make a still picture move. The woman in these tutorials is invented — nobody real; using a real person's face or voice requires documented consent (see the [identity skill](skills/render-box-identity/SKILL.md)).
 
 <table>
 <tr>
