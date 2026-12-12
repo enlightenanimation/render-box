@@ -9,7 +9,7 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 111 operations, and 108 of them run on a proven image. The other 3 wait for an image that carries them: `chem.batch`, `measure.mesh_match`, `measure.visual`.
+Render Box lists 111 operations, and 110 of them run on a proven image. The other one, `chem.batch`, waits for an image that carries it.
 
 | Family | Operations |
 | --- | --- |
@@ -32,7 +32,7 @@ Render Box lists 111 operations, and 108 of them run on a proven image. The othe
 | `manim` | `manim.render` |
 | `material` | `material.synth` |
 | `matte` | `matte.render` |
-| `measure` | `measure.audio_match`, `measure.cuts`, `measure.layout`, `measure.mesh_match` (waits for an image), `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual` (waits for an image), `measure.xray` |
+| `measure` | `measure.audio_match`, `measure.cuts`, `measure.layout`, `measure.mesh_match`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
 | `media` | `media.concat`, `media.evidence`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
 | `mermaid` | `mermaid.render` |
 | `mesh` | `mesh.collision` |
