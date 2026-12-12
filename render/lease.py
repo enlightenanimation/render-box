@@ -29,14 +29,27 @@ With one gateway every claim succeeds and every renewal holds, so this changes n
 Every operation blocks (a store read, list or write); callers on the event loop run them off it. A store that cannot
 answer raises ``world.StoreError``.
 
-Public API: ``Lease``; ``Leases(store, holder, clock=, ttl_s=)`` with ``current``, ``claim``, ``renew``, ``give_up``,
-``end``, ``holds``, ``forget``, ``reserve``, ``unreserve``, ``ask``, ``asked``; ``TTL_S``, ``SKEW_S``.
+The ledger's own writer (11 Dec 2026). A gateway's ledger directory has one writer: the process that last took the lease
+``ledger/<gateway id>`` (``Fence``). During a Cloud Run rollout two processes of one gateway (one name, ``gw-1``) briefly
+overlap; on 10 Dec 2026 they both wrote one ledger, and one's restart sweep deleted machines the other had just placed
+calls on. ``take`` writes the next epoch whoever holds it, so the newest process wins at its start; it then waits
+``FENCE_GRACE_S`` when another process held it, so every write the old one had begun is on disk before the new one reads
+the ledger. Every write of the old one checks first (``Fence.check``, a store read at most every ``FENCE_CHECK_S``) and
+is refused ``LEDGER_FENCED`` (``LedgerFenced``) once a higher epoch is written: its rows, its compaction and every act
+that waits for its rows (``dispatcher.AfterLedger``: a machine made, reattached or deleted) stop by name. A check the
+store cannot answer keeps the last verdict, so a store outage stops no gateway; the grace covers the checks' age.
+
+Public API: ``Lease``; ``Leases(store, holder, clock=, ttl_s=)`` with ``current``, ``claim``, ``take``, ``renew``,
+``give_up``, ``end``, ``holds``, ``forget``, ``reserve``, ``unreserve``, ``ask``, ``asked``; ``Fence(leases, unit,
+check_s=, grace_s=, monotonic=, sleep=)`` with ``take``, ``check``, ``fenced``; ``LedgerFenced``; ``TTL_S``, ``SKEW_S``,
+``FENCE_KIND``, ``FENCE_CHECK_S``, ``FENCE_GRACE_S``.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+import threading
 import time
 from dataclasses import dataclass
 from typing import Any, Callable
@@ -45,6 +58,12 @@ from typing import Any, Callable
 TTL_S = 60
 #: The clock difference two gateways are allowed: a claimer treats another's lease as held until ``until + SKEW_S``.
 SKEW_S = 5
+#: The lease kind of a gateway's ledger directory (``Fence``), its id the gateway's name.
+FENCE_KIND = "ledger"
+#: How old a fence's last read may be when a write trusts it, and how long a new writer waits after taking the ledger
+#: from another process: longer than a check's age and a write's time on a mounted bucket together.
+FENCE_CHECK_S = 2.0
+FENCE_GRACE_S = 8.0
 PREFIX = "leases/"
 KEYS = "keys/"
 ASKS = "asks/"
@@ -149,6 +168,18 @@ class Leases:
             self._tidy(kind, unit, lease.epoch - 1)
         return lease
 
+    def take(self, kind: str, unit: str) -> Lease:
+        """The next epoch for this holder whoever holds the lease now (``Fence``: the newest process of a gateway takes
+        its ledger at its start). A writer that loses the race for an epoch takes the next."""
+        for _ in range(16):
+            current = self.current(kind, unit)
+            lease = self._write(kind, unit, (current.epoch if current else 0) + 1)
+            if lease is not None:
+                if lease.epoch > 2:
+                    self._tidy(kind, unit, lease.epoch - 1)
+                return lease
+        raise RuntimeError(f"{kind}/{unit}: no epoch could be written in 16 tries")
+
     def renew(self, lease: Lease) -> Lease | None:
         """The next epoch of a lease this gateway holds, or None when it lost it: another gateway claimed it after it
         lapsed, or it was released. A None is final for that unit: stop acting for it."""
@@ -234,3 +265,61 @@ class Leases:
         except ValueError:
             return None
         return what if isinstance(what, str) else None
+
+
+class LedgerFenced(RuntimeError):
+    """A write of a gateway process whose ledger lease another process of the same gateway took since (``Fence``)."""
+
+    code = "LEDGER_FENCED"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(f"LEDGER_FENCED: {message}")
+
+
+class Fence:
+    """The one writer of one gateway's ledger (module docstring, The ledger's own writer): ``take`` at the start, then
+    ``check`` before every write. Safe from any thread."""
+
+    def __init__(self, leases: Leases, unit: str, *, check_s: float = FENCE_CHECK_S, grace_s: float = FENCE_GRACE_S,
+                 monotonic: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep) -> None:
+        self.leases, self.unit = leases, unit
+        self.check_s, self.grace_s, self.monotonic, self.sleep = check_s, grace_s, monotonic, sleep
+        self.lease: Lease | None = None
+        #: Why this process may write no more (sticky), or None while it holds the newest epoch.
+        self.fenced: str | None = None
+        self._checked = float("-inf")
+        self._lock = threading.Lock()
+
+    def take(self) -> Lease:
+        """The ledger taken for this process: the next epoch written whoever held it; when another process held it,
+        a wait of ``grace_s`` before the caller reads or writes the ledger."""
+        before = self.leases.current(FENCE_KIND, self.unit)
+        lease = self.leases.take(FENCE_KIND, self.unit)
+        with self._lock:
+            self.lease, self.fenced, self._checked = lease, None, self.monotonic()
+        if before is not None and before.holder != self.leases.holder:
+            self.sleep(self.grace_s)
+        return lease
+
+    def check(self) -> None:
+        """Nothing while this process holds the newest epoch (read at most every ``check_s``); ``LedgerFenced`` once
+        another process took the ledger, and from then on. A fence never taken checks nothing."""
+        with self._lock:
+            if self.fenced is not None:
+                raise LedgerFenced(self.fenced)
+            if self.lease is None or self.monotonic() - self._checked < self.check_s:
+                return
+            mine = self.lease
+            try:
+                current = self.leases.current(FENCE_KIND, self.unit)
+            except Exception:  # noqa: BLE001 - an unread store keeps the last verdict (module docstring)
+                return
+            self._checked = self.monotonic()
+            if current is None or (current.epoch == mine.epoch and current.holder == mine.holder):
+                return
+            self.fenced = (f"{self.unit}'s ledger was taken by {current.holder} (epoch {current.epoch}) after this "
+                           f"process ({mine.holder}, epoch {mine.epoch}): it writes no more")
+            # once, when this process is first fenced: the log shows the refusal by name (every later refusal is
+            # this same verdict, raised to its writer)
+            print(f"ledger: LEDGER_FENCED: {self.fenced}", flush=True)
+            raise LedgerFenced(self.fenced)

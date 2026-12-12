@@ -302,6 +302,7 @@ Permissive licence with an explicit patent grant; keep the notice and state chan
 - [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`) requires this
 - [build123d](../tool/build123d.md) (`tool:build123d`) requires this
 - [CadQuery](../tool/cadquery.md) (`tool:cadquery`) requires this
+- [cadquery-ocp-novtk](../tool/cadquery-ocp-novtk.md) (`tool:cadquery-ocp-novtk`) requires this
 - [CesiumJS](../tool/cesium.md) (`tool:cesium`) requires this
 - [ch_PP-OCRv5_det_mobile](../tool/ch-pp-ocrv5-det-mobile.md) (`tool:ch-pp-ocrv5-det-mobile`) requires this
 - [ch_PP-OCRv5_rec_mobile](../tool/ch-pp-ocrv5-rec-mobile.md) (`tool:ch-pp-ocrv5-rec-mobile`) requires this
@@ -329,7 +330,7 @@ Permissive licence with an explicit patent grant; keep the notice and state chan
 - [manifold3d](../tool/manifold3d.md) (`tool:manifold3d`) requires this
 - [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`) requires this
 - [mink](../tool/mink.md) (`tool:mink`) requires this
-- [MuJoCo](../tool/mujoco.md) (`tool:mujoco`) requires this
+- [mujoco](../tool/mujoco.md) (`tool:mujoco`) requires this
 - [Newton](../tool/newton-physics.md) (`tool:newton-physics`) requires this
 - [NVIDIA Warp](../tool/nvidia-warp.md) (`tool:nvidia-warp`) requires this
 - [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`) requires this
@@ -341,6 +342,7 @@ Permissive licence with an explicit patent grant; keep the notice and state chan
 - [pose_landmarker_full.task](../tool/pose-landmarker-full-task.md) (`tool:pose-landmarker-full-task`) requires this
 - [pose_landmarker_lite.task](../tool/pose-landmarker-lite-task.md) (`tool:pose-landmarker-lite-task`) requires this
 - [pypdfium2](../tool/pypdfium2.md) (`tool:pypdfium2`) requires this
+- [pyscf](../tool/pyscf.md) (`tool:pyscf`) requires this
 - [python-doctr](../tool/python-doctr.md) (`tool:python-doctr`) requires this
 - [rapidocr](../tool/rapidocr.md) (`tool:rapidocr`) requires this
 - [rapier2d-compat](../tool/rapier2d-compat.md) (`tool:rapier2d-compat`) requires this
@@ -352,9 +354,12 @@ Permissive licence with an explicit patent grant; keep the notice and state chan
 - [rf-detr-seg-small](../tool/rf-detr-seg-small.md) (`tool:rf-detr-seg-small`) requires this
 - [rf-detr-small](../tool/rf-detr-small.md) (`tool:rf-detr-small`) requires this
 - [rfdetr](../tool/rfdetr.md) (`tool:rfdetr`) requires this
+- [sadie-ii-d2-48k](../tool/sadie-ii-d2-48k.md) (`tool:sadie-ii-d2-48k`) requires this
 - [sam2.1-hiera-small](../tool/sam2-1-hiera-small.md) (`tool:sam2-1-hiera-small`) requires this
+- [selfies](../tool/selfies.md) (`tool:selfies`) requires this
 - [sentencepiece](../tool/sentencepiece.md) (`tool:sentencepiece`) requires this
 - [sface-2021dec](../tool/sface-2021dec.md) (`tool:sface-2021dec`) requires this
+- [sfizz_render](../tool/sfizz-render.md) (`tool:sfizz-render`) requires this
 - [sharp](../tool/sharp.md) (`tool:sharp`) requires this
 - [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`) requires this
 - [spkrec-ecapa-voxceleb](../tool/spkrec-ecapa-voxceleb.md) (`tool:spkrec-ecapa-voxceleb`) requires this

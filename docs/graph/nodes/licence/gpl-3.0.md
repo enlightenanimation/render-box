@@ -85,3 +85,4 @@ GNU GPL v3: copyleft with patent and anti-tivoisation terms; run as a separate p
 - [KiCad](../tool/kicad.md) (`tool:kicad`) requires this
 - [mpfb](../tool/mpfb.md) (`tool:mpfb`) requires this
 - [supercollider-scsynth](../tool/supercollider-scsynth.md) (`tool:supercollider-scsynth`) requires this
+- [surgepy](../tool/surgepy.md) (`tool:surgepy`) requires this

@@ -1,11 +1,13 @@
-# MuJoCo
+# mujoco
 
 Tool or engine · `tool:mujoco`
 
 Open physics engine for articulated bodies and contact, headless, used for robot and character simulation.
 
-- Source: https://github.com/google-deepmind/mujoco
+- Source: pypi:mujoco==4.1.0
+- Pinned at: 4.1.0
 - Licence: Apache-2.0
+- Status: in the open image
 - Also called: mjlab, mujoco, physics simulation
 - 'mujoco' also names, in rank order: `repo:google-deepmind/mujoco`
 
@@ -19,7 +21,9 @@ Open physics engine for articulated bodies and contact, headless, used for robot
 - [Record MuJoCo rollouts as qpos for a live browser simulator](../method/record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator.md) (`method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`) uses this
 - [Solve IK, motion plans and calibration as batched GPU optimisation](../method/solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisation.md) (`method:solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisation`) uses this
 - [Turn an expected behaviour into a physics simulation check](../method/turn-an-expected-behaviour-into-a-physics-simulation-check.md) (`method:turn-an-expected-behaviour-into-a-physics-simulation-check`) uses this
+- [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
 - [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
+- [physics.control](../op/physics.control.md) (`op:physics.control`) uses this
 - [physics.fit](../op/physics.fit.md) (`op:physics.fit`) uses this
 - [physics.measure](../op/physics.measure.md) (`op:physics.measure`) uses this
 - [physics.run](../op/physics.run.md) (`op:physics.run`) uses this

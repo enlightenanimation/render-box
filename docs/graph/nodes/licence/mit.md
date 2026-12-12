@@ -639,6 +639,7 @@ Permissive licence allowing commercial use with attribution.
 - [bone-2d](../tool/bone-2d.md) (`tool:bone-2d`) requires this
 - [chirp](../tool/chirp.md) (`tool:chirp`) requires this
 - [coacd](../tool/coacd.md) (`tool:coacd`) requires this
+- [daqp](../tool/daqp.md) (`tool:daqp`) requires this
 - [dash](../tool/dash.md) (`tool:dash`) requires this
 - [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`) requires this
 - [Excalidraw](../tool/excalidraw.md) (`tool:excalidraw`) requires this
@@ -648,6 +649,7 @@ Permissive licence allowing commercial use with attribution.
 - [gltfpack](../tool/gltfpack.md) (`tool:gltfpack`) requires this
 - [godot](../tool/godot.md) (`tool:godot`) requires this
 - [gymnasium](../tool/gymnasium.md) (`tool:gymnasium`) requires this
+- [inkjs](../tool/inkjs.md) (`tool:inkjs`) requires this
 - [jolt-physics](../tool/jolt-physics.md) (`tool:jolt-physics`) requires this
 - [jsonschema](../tool/jsonschema.md) (`tool:jsonschema`) requires this
 - [kaplay](../tool/kaplay.md) (`tool:kaplay`) requires this
@@ -675,6 +677,7 @@ Permissive licence allowing commercial use with attribution.
 - [plotly](../tool/plotly.md) (`tool:plotly`) requires this
 - [pretty-midi](../tool/pretty-midi.md) (`tool:pretty-midi`) requires this
 - [pyloudnorm](../tool/pyloudnorm.md) (`tool:pyloudnorm`) requires this
+- [pymatgen](../tool/pymatgen.md) (`tool:pymatgen`) requires this
 - [pysubs2](../tool/pysubs2.md) (`tool:pysubs2`) requires this
 - [pyyaml](../tool/pyyaml.md) (`tool:pyyaml`) requires this
 - [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
@@ -684,7 +687,9 @@ Permissive licence allowing commercial use with attribution.
 - [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`) requires this
 - [robosuite](../tool/robosuite.md) (`tool:robosuite`) requires this
 - [rtree](../tool/rtree.md) (`tool:rtree`) requires this
+- [sfizz_render](../tool/sfizz-render.md) (`tool:sfizz-render`) requires this
 - [silero-vad](../tool/silero-vad.md) (`tool:silero-vad`) requires this
+- [spyrmsd](../tool/spyrmsd.md) (`tool:spyrmsd`) requires this
 - [supervision](../tool/supervision.md) (`tool:supervision`) requires this
 - [svgo](../tool/svgo.md) (`tool:svgo`) requires this
 - [theatre-core](../tool/theatre-core.md) (`tool:theatre-core`) requires this
@@ -701,6 +706,7 @@ Permissive licence allowing commercial use with attribution.
 - [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`) requires this
 - [whisper.cpp-server](../tool/whisper-cpp-server.md) (`tool:whisper-cpp-server`) requires this
 - [Xberg](../tool/xberg.md) (`tool:xberg`) requires this
+- [xprite-pixelate](../tool/xprite-pixelate.md) (`tool:xprite-pixelate`) requires this
 - [xvfb](../tool/xvfb.md) (`tool:xvfb`) requires this
 - [yourdfpy](../tool/yourdfpy.md) (`tool:yourdfpy`) requires this
 - [yunet-2023mar](../tool/yunet-2023mar.md) (`tool:yunet-2023mar`) requires this

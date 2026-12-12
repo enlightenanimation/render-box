@@ -17,3 +17,4 @@ Permissive zlib licence: do not misrepresent the origin, mark altered versions.
 - [postprocessing](../tool/postprocessing.md) (`tool:postprocessing`) requires this
 - [PyBullet](../tool/pybullet.md) (`tool:pybullet`) requires this
 - [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
+- [sfizz_render](../tool/sfizz-render.md) (`tool:sfizz-render`) requires this

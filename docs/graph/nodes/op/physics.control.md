@@ -16,3 +16,4 @@ Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by s
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.control: writes out/obs.json
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.control: its guidance names mujoco

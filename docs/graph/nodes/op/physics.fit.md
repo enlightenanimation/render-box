@@ -16,4 +16,4 @@ Move like this: finds the values of a MuJoCo model's parameters, within bounds, 
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.fit: writes out/fit.json
-- uses [MuJoCo](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.fit: its guidance runs MuJoCo: "Move like this: finds the values of a MuJoCo model's parameters, within bounds, that make its own run match a target motion, by bounded least squares (MuJoCo's minimize, Levenberg-Marquardt), on CPU."
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.fit: its guidance names mujoco

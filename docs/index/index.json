@@ -710,6 +710,7 @@
    "tools": [
     "blender",
     "musescore-general-soundfont",
+    "pd",
     "python"
    ]
   },
@@ -784,6 +785,7 @@
     "mediapipe",
     "numpy",
     "opencv-contrib-python",
+    "pd",
     "pin",
     "pose_landmarker_full.task",
     "pose_landmarker_lite.task",
@@ -880,14 +882,14 @@
     "duplicate_of": 2,
     "implements": 90,
     "part_of": 2145,
-    "requires": 1891,
+    "requires": 1929,
     "supersedes": 3,
-    "uses": 2150,
+    "uses": 2179,
     "verifies": 427
    },
    "by_type": {
     "format": 103,
-    "licence": 35,
+    "licence": 37,
     "method": 1723,
     "model": 191,
     "op": 110,
@@ -895,20 +897,20 @@
     "project": 238,
     "repo": 1317,
     "skill": 56,
-    "tool": 254,
+    "tool": 283,
     "verifier": 522
    },
-   "edges": 7005,
+   "edges": 7072,
    "isolated": 418,
-   "nodes": 4708,
-   "shared_aliases": 588
+   "nodes": 4739,
+   "shared_aliases": 587
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "994dc821e6e3e9754a3a2982934095a3a01e00b71fd6d00dd70335ee10f6afcf",
+  "sha256": "dd3a70339ab1883cf82b1eba4693f9b1d8a64753d4b20b827236b9f2a8111cf0",
   "sources": "docs/index/graph-sources.json",
-  "version": "bb0d5b1550f47d50"
+  "version": "bbe56a7b6d69a974"
  },
  "kit": {
   "checks": [
@@ -4991,7 +4993,9 @@
    "tools": [
     "assimp",
     "blender",
+    "build123d",
     "draco3dgltf",
+    "f3d",
     "gltf-transform",
     "gltf-validator",
     "gltfpack",
@@ -5106,9 +5110,19 @@
    "path": "skills/render-box-chemistry/SKILL.md",
    "stages": [],
    "tools": [
+    "ase",
     "blender",
+    "cantera",
+    "mdanalysis",
     "numpy",
+    "posebusters",
+    "pymatgen",
+    "pyscf",
     "python",
+    "rdkit",
+    "selfies",
+    "spyrmsd",
+    "tblite",
     "torch",
     "transformers"
    ]
@@ -5145,6 +5159,7 @@
    "stages": [],
    "tools": [
     "ffmpeg",
+    "pd",
     "python"
    ]
   },
@@ -9268,6 +9283,392 @@
    "images": [
     "render-box"
    ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "inkjs",
+   "source": "npm:inkjs@2.4.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "2.4.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "xprite-pixelate",
+   "source": "npm:@xprite/pixelate@0.2.3",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.2.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "mujoco",
+   "source": "pypi:mujoco==4.1.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "4.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "build123d",
+   "source": "pypi:build123d==0.14.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "0.14.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0",
+   "name": "cadquery-ocp-novtk",
+   "source": "pypi:cadquery-ocp-novtk==8.0.1.1.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "8.0.1.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "f3d",
+   "source": "pypi:f3d==4.0.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-3d-assets"
+   ],
+   "version": "4.0.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-3.0-or-later",
+   "name": "tblite",
+   "source": "pypi:tblite==0.8.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "0.8.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "rdkit",
+   "source": "pypi:rdkit==2026.9.3",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "2026.9.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "selfies",
+   "source": "pypi:selfies==2.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "2.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-2.1-or-later",
+   "name": "ase",
+   "source": "pypi:ase==3.30.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "3.30.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Apache-2.0",
+   "name": "pyscf",
+   "source": "pypi:pyscf==2.15.1",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "2.15.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "cantera",
+   "source": "pypi:cantera==3.2.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "3.2.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "pymatgen",
+   "source": "pypi:pymatgen==2026.10.24",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "2026.10.24"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "posebusters",
+   "source": "pypi:posebusters==0.6.5",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "0.6.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "spyrmsd",
+   "source": "pypi:spyrmsd==0.9.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "0.9.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-3.0-or-later",
+   "name": "mdanalysis",
+   "source": "pypi:mdanalysis==2.11.0",
+   "status": "taught",
+   "taught_by": [
+    "render-box-chemistry"
+   ],
+   "version": "2.11.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "libpinocchio",
+   "source": "pypi:libpinocchio==4.1.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "4.1.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "coal",
+   "source": "pypi:coal==3.0.3",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.0.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-2-Clause",
+   "name": "eigenpy",
+   "source": "pypi:eigenpy==3.13.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.13.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "cmeel-urdfdom",
+   "source": "pypi:cmeel-urdfdom==6.0.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "6.0.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "cmeel-assimp",
+   "source": "pypi:cmeel-assimp==6.0.5",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "6.0.5"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "cmeel-octomap",
+   "source": "pypi:cmeel-octomap==1.10.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.10.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "Qhull",
+   "name": "cmeel-qhull",
+   "source": "pypi:cmeel-qhull==8.0.2.1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "8.0.2.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "LGPL-3.0-or-later",
+   "name": "qpsolvers",
+   "source": "pypi:qpsolvers==4.13.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "4.13.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "MIT",
+   "name": "daqp",
+   "source": "pypi:daqp==0.12.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "0.12.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "lxml",
+   "source": "pypi:lxml==6.2.1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "6.2.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "h5py",
+   "source": "pypi:h5py==3.16.0",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "3.16.0"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-3-Clause",
+   "name": "pd",
+   "source": "apt:puredata-core",
+   "status": "taught",
+   "taught_by": [
+    "render-box-cinematic-short"
+   ],
+   "version": "0.55.2 (apt puredata-core)"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL",
+   "name": "sfizz_render",
+   "source": "https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3.tar.gz",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.2.3"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "binary",
+   "licence": "GPL-3.0-or-later",
+   "name": "surgepy",
+   "source": "git+https://github.com/surge-synthesizer/surge@f7b97c682ade0b87da85ca5968b63d5c7c98e68d",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "1.3.4"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
    "kind": "weights",
    "licence": "Apache-2.0",
    "name": "face_landmarker.task",
@@ -9753,6 +10154,30 @@
    "status": "no skill yet",
    "taught_by": [],
    "version": "1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "sadie-ii-d2-48k",
+   "source": "https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip?download=1",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "zenodo 12092466"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "CC0-1.0",
+   "name": "vcsl-instruments",
+   "source": "https://github.com/sgossner/VCSL/tree/b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "v1.2.2-RC"
   }
  ]
 }

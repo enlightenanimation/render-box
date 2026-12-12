@@ -16,9 +16,15 @@ Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB),
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row chem.run: writes out/result.json
+- uses [ase](../tool/ase.md) (`tool:ase`): ops.py row chem.run: its guidance names ase
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row chem.run: its guidance names Blender
+- uses [cantera](../tool/cantera.md) (`tool:cantera`): ops.py row chem.run: its guidance names cantera
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): ops.py row chem.run: its guidance names numpy
-- uses [RDKit](../tool/rdkit.md) (`tool:rdkit`): ops.py row chem.run: its guidance runs RDKit: "Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB), PySCF, Cantera and pymatgen."
+- uses [pymatgen](../tool/pymatgen.md) (`tool:pymatgen`): ops.py row chem.run: its guidance names pymatgen
+- uses [pyscf](../tool/pyscf.md) (`tool:pyscf`): ops.py row chem.run: its guidance names pyscf
+- uses [rdkit](../tool/rdkit.md) (`tool:rdkit`): ops.py row chem.run: its guidance names rdkit
+- uses [selfies](../tool/selfies.md) (`tool:selfies`): ops.py row chem.run: its guidance names selfies
+- uses [tblite](../tool/tblite.md) (`tool:tblite`): ops.py row chem.run: its guidance names tblite
 
 ## Linked from
 

@@ -9,6 +9,8 @@ GNU Lesser GPL v2.1: weak copyleft; linking from other code is allowed, changes 
 ## Linked from
 
 - [CoqPilot](../repo/jetbrains-research--coqpilot.md) (`repo:jetbrains-research/coqpilot`) requires this
+- [ase](../tool/ase.md) (`tool:ase`) requires this
+- [cadquery-ocp-novtk](../tool/cadquery-ocp-novtk.md) (`tool:cadquery-ocp-novtk`) requires this
 - [csound](../tool/csound.md) (`tool:csound`) requires this
 - [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`) requires this
 - [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`) requires this

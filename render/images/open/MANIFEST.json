@@ -1670,7 +1670,7 @@
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; Pinocchio's Python package, rigid-body kinematics and dynamics; with libpinocchio 4.1.0, coal and libcoal 3.0.3 (BSD-3-Clause), eigenpy 3.13.0 and cmeel 0.62.0 (BSD-2-Clause)",
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; Pinocchio's Python package, rigid-body kinematics and dynamics; libpinocchio, coal, eigenpy and the cmeel wheels the recipe records each have their own row; with libcoal 3.0.3 (BSD-3-Clause) and cmeel 0.62.0 (BSD-2-Clause)",
    "licence_files": [
     "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
@@ -1758,6 +1758,366 @@
    "licence_files": [
     "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
+  },
+  {
+   "name": "inkjs",
+   "version": "2.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:inkjs@2.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "story.compile and interactive.play compile and play ink with it, in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "xprite-pixelate",
+   "version": "0.2.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@xprite/pixelate@0.2.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "image.pixel_clean recovers pixel art's grid and palette with it (its WASM inside), in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "mujoco",
+   "version": "4.1.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:mujoco==4.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "physics.run, physics.measure, physics.control, physics.fit and measure.trajectory: MuJoCo C's Python bindings in /opt/tools/gfx, resolved at its own cutoff 2026-12-02T00:00:00Z (MUJOCO_PIN_TIME) with mujoco-core, mujoco-studio, glfw and pyopengl; the robotics and mesh.collision sets install beside it with --no-deps and the recipe fails if they move it; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "build123d",
+   "version": "0.14.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:build123d==0.14.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "cad.build and model.preview: in /opt/tools/cad, resolved at CAD_PIN_TIME 2026-12-05T00:00:00Z; amd64 only (F3D has no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "cadquery-ocp-novtk",
+   "version": "8.0.1.1.0",
+   "sha256": null,
+   "spdx": "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0",
+   "source": "pypi:cadquery-ocp-novtk==8.0.1.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "cad.build and model.preview: OCP's no-VTK wheel, build123d's OCCT bindings (Apache-2.0) with OCCT itself (LGPL-2.1 with its exception), in /opt/tools/cad; amd64 only; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "f3d",
+   "version": "4.0.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:f3d==4.0.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "model.preview: F3D's wheel in /opt/tools/cad (it bundles VTK and an LGPL FFmpeg with OpenH264 only); amd64 only, as it has no Linux arm64 wheel; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "tblite",
+   "version": "0.8.0",
+   "sha256": null,
+   "spdx": "LGPL-3.0-or-later",
+   "source": "pypi:tblite==0.8.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run's engine xtb (GFN2-xTB), imported as a library in /opt/tools/chem; amd64 only (no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "rdkit",
+   "version": "2026.9.3",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:rdkit==2026.9.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run and chem.measure: in /opt/tools/chem, resolved at CHEM_PIN_TIME 2026-12-01T00:00:00Z; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "selfies",
+   "version": "2.2.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:selfies==2.2.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "ase",
+   "version": "3.30.0",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later",
+   "source": "pypi:ase==3.30.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: the Atomic Simulation Environment, imported as a library in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "pyscf",
+   "version": "2.15.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:pyscf==2.15.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "cantera",
+   "version": "3.2.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cantera==3.2.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "pymatgen",
+   "version": "2026.10.24",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pymatgen==2026.10.24",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run and chem.measure: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "posebusters",
+   "version": "0.6.5",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:posebusters==0.6.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.measure's pose checks: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "spyrmsd",
+   "version": "0.9.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:spyrmsd==0.9.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.measure's symmetry-corrected RMSD: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "mdanalysis",
+   "version": "2.11.0",
+   "sha256": null,
+   "spdx": "LGPL-3.0-or-later",
+   "source": "pypi:mdanalysis==2.11.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.measure: imported as a library in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "libpinocchio",
+   "version": "4.1.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:libpinocchio==4.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Pinocchio's C++ library, as its cmeel wheel; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "coal",
+   "version": "3.0.3",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:coal==3.0.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Coal, Pinocchio's collision library (with libcoal 3.0.3, BSD-3-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "eigenpy",
+   "version": "3.13.0",
+   "sha256": null,
+   "spdx": "BSD-2-Clause",
+   "source": "pypi:eigenpy==3.13.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Eigen's NumPy bindings Pinocchio loads (with cmeel 0.62.0, BSD-2-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-urdfdom",
+   "version": "6.0.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmeel-urdfdom==6.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; urdfdom, Pinocchio's URDF parser (with cmeel-console-bridge 1.0.2.3 and cmeel-tinyxml2 11.0.0, Zlib); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-assimp",
+   "version": "6.0.5",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmeel-assimp==6.0.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Assimp, Coal's mesh loader (with cmeel-zlib 1.3.2, Zlib); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-octomap",
+   "version": "1.10.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmeel-octomap==1.10.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; OctoMap, Coal's occupancy trees; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-qhull",
+   "version": "8.0.2.1",
+   "sha256": null,
+   "spdx": "Qhull",
+   "source": "pypi:cmeel-qhull==8.0.2.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Qhull, Coal's convex hulls; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "qpsolvers",
+   "version": "4.13.0",
+   "sha256": null,
+   "spdx": "LGPL-3.0-or-later",
+   "source": "pypi:qpsolvers==4.13.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; mink's quadratic-program front end, an unmodified separate package; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "daqp",
+   "version": "0.12.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:daqp==0.12.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; the quadratic-program solver mink calls through qpsolvers; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "lxml",
+   "version": "6.2.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:lxml==6.2.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; yourdfpy's XML parser; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "h5py",
+   "version": "3.16.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:h5py==3.16.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "sound.spatial reads SOFA files (HDF5) with it in /opt/tools/venv; the wheel bundles libhdf5 (BSD-3-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "pd",
+   "version": "0.55.2 (apt puredata-core)",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "apt:puredata-core",
+   "images": [
+    "render-box"
+   ],
+   "note": "sound.patch: Pure Data vanilla, puredata-core alone with --no-install-recommends; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "sfizz_render",
+   "version": "1.2.3",
+   "sha256": null,
+   "spdx": "BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL",
+   "source": "https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "music.render's lib: instruments: built in the image from the release tarball (sha256 a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822), static; bundled code and texts in images/licenses/sfizz/NOTICE.txt; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "surgepy",
+   "version": "1.3.4",
+   "sha256": null,
+   "spdx": "GPL-3.0-or-later",
+   "source": "git+https://github.com/surge-synthesizer/surge@f7b97c682ade0b87da85ca5968b63d5c7c98e68d",
+   "images": [
+    "render-box"
+   ],
+   "note": "music.render's surge: instruments: Surge XT's Python module built from release_xt_1.3.4 with its submodules (common.sh render_stage_surge, the surgepy target only) into /opt/tools/surge; run only as its own program (worker/surge_xt_render.py); bundles JUCE 7.0.12 (ISC core, GPL-3.0 dsp and audio_formats, not AGPL) and MIT, BSD and 0BSD libraries, texts in /opt/tools/surge/licenses; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   }
  ],
  "weights": [
@@ -2277,6 +2637,30 @@
     "render-box"
    ],
    "note": "motion.match's library at /opt/tools/motion (library.npz and index.json, about 14 MB): 236 clips from the two Universal Animation Libraries (CC0-1.0) and 149 CMU Graphics Lab motion-capture takes (free for any use, not to be resold as data), each pinned by size and sha256 in images/motion_library.json; built at bake time, so its own sha256 is the image's record. Notice in images/licenses/motion-library/NOTICE.txt"
+  },
+  {
+   "name": "sadie-ii-d2-48k",
+   "version": "zenodo 12092466",
+   "sha256": "bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7",
+   "spdx": "Apache-2.0",
+   "source": "https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip?download=1",
+   "size_bytes": 36310650,
+   "images": [
+    "render-box"
+   ],
+   "note": "sound.spatial's hrtf sadie_kemar: SADIE II's KEMAR (D2) 48 kHz HRIRs (University of York), the member D2_HRIR_SOFA/D2_48K_24bit_256tap_FIR_SOFA.sofa of the pinned zip (38,042,020 bytes, sha256 2561af2c09688c95f3909303cd2ac51cb8c15abb574903f17f635e1376cbce94), at /opt/tools/hrtf/sadie_d2_48k.sofa"
+  },
+  {
+   "name": "vcsl-instruments",
+   "version": "v1.2.2-RC",
+   "sha256": "608742b493c75027a1bf9377df2311c8ffd3b2a978831d5a2deaa764a2269086",
+   "spdx": "CC0-1.0",
+   "source": "https://github.com/sgossner/VCSL/tree/b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+   "size_bytes": 158500571,
+   "images": [
+    "render-box"
+   ],
+   "note": "music.render's lib:<name> instruments, twelve VCSL instruments under /opt/tools/instruments; the sha256 is images/licenses/vcsl/FILES.tsv's, which pins every file by size and sha256"
   }
  ]
 }

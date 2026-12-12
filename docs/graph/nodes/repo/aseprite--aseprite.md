@@ -7,6 +7,5 @@ Pixel-art editor and animator with a command-line batch mode for exporting sprit
 - Source: https://github.com/aseprite/aseprite
 - Pinned at: 83d394b3ef422217504cd378a7dddffc8a250c48
 - Licence: LicenseRef-Aseprite-EULA
-- Also called: Aseprite, ase
-- 'ase' also names, in rank order: `format:aseprite`
+- Also called: Aseprite
 - 'aseprite' also names, in rank order: `tool:aseprite`

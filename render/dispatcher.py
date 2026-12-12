@@ -188,7 +188,29 @@ call ``WORKER_LOST`` on attempt 1 and no attempt 2 ran), goes to the next attemp
 cancelled and deleted, never reused, the next attempt's worker has its own name (``-a2``), and it writes only to the
 staging slots and result slot minted for that attempt, so nothing the lost attempt wrote is read and no caller's slot
 is written twice. A worker lost on the last attempt settles ``WORKER_LOST``; a call resumed after a restart polls its
-attempt to its end with no further one.
+attempt to its end with no further one, unless its machine is reclaimed (below).
+
+Takeover (Bell, 11 Dec 2026: "the Spot machine is good but we need mechanics to handle takeover"). A machine the provider
+takes back mid-call (a Google Spot CPU or L4 machine preempted) is noticed by the tier within one alive check, about
+15 s, from Google's own word (``tiers/gce.py`` ``GceBox.reclaim_signal``: the zone's ``compute.instances.preempted``
+operation on it, else a Spot machine Google lists stopping or no more that this process never deleted), and the
+attempt ends ``reclaimed`` (``_poll_loop``, the one owner of this transition). A ``result.json`` the worker left first
+is still its outcome. Otherwise the attempt is recorded on the call (``RenderResult.attempts``: attempt, ``outcome``
+``reclaimed`` or ``lost``, the provider's ``signal``, worker, sandbox id, provisioning, its start and end,
+``charged: false``), its machine leaves the warm set as a lost one does (``_leave_lost``), and the next attempt runs
+the call's frozen request (inputs by signed link and hash) on a new machine under the same call id, its own slots and
+its own worker name. Reclaims take a call to at most ``RECLAIM_ATTEMPTS`` (3) attempts; a lost attempt still only
+reaches ``MAX_ATTEMPTS``. The attempt after the first reclaim asks for Spot first again, on demand allowed as on every
+create; after ``RECLAIMS_TO_ON_DEMAND`` (2) reclaims the last attempt asks only for an on-demand machine (worker label
+``provisioning: standard``) and takes no idle machine, so a call cannot be taken back in a loop. The call bills once:
+its meters are its last attempt's, and a reclaimed attempt's machine time is only on that machine's ``worker`` row. A
+call with its own slots or in a session still has one attempt and settles ``WORKER_LOST``, its attempt row saying it
+was reclaimed. A resumed call whose machine is reclaimed is taken over the same way. So is a running call or item a
+restart finds on a machine that is gone (``_settle_gone``): the restart check marks it, its resumed run notes the
+attempt ``lost`` with why (``machine deleted before the restart`` or ``machine not listed at the restart``) and takes
+it over on a new machine under the lost rule (``MAX_ATTEMPTS``). It still settles ``WORKER_LOST`` only where no next
+attempt can run: its own slots or a session, its attempts spent, a cancel asked, no handle recorded, or its wall
+already passed. A Spot stockout is no reclaim: it waits in the line as before.
 
 Batching. A call with ``items`` (or a frame range longer than ``protocol.FRAME_CHUNK``) has one child call per item,
 each with its own slots and outputs; one item's failure never fails its siblings, and the call settles when every
@@ -446,6 +468,11 @@ RESULT_GRACE_S = 300
 LINK_MARGIN_S = 300
 WAIT_MAX_S = 180
 MAX_ATTEMPTS = 2
+#: A call whose machine the provider took back (``reclaimed``: a Google Spot machine preempted) is taken over on a new
+#: machine up to this many attempts in all (module docstring, Attempts); a lost one keeps ``MAX_ATTEMPTS``.
+RECLAIM_ATTEMPTS = 3
+#: After this many reclaims of one call its next attempt runs on demand only, which Google never takes back.
+RECLAIMS_TO_ON_DEMAND = 2
 WARM_IDLE_MAX = 4
 #: An idle warm worker is offered to a new call only this long after its last call: the sandbox suspends after 300 s
 #: idle and deletes itself 1800 s after that (``tiers/aca.py``), and a stored sandbox id that is gone is refused by
@@ -648,7 +675,12 @@ class LedgerFiles:
     ``settled``; ``AfterLedger`` makes a thread pool's every task wait so), and ``flush`` commits now, in the caller's
     thread. Every reader (``lines``, ``tidy``, a rewrite's ``commit``) flushes first, so it reads every row appended
     before it. A failed write keeps the rows queued (the next commit writes them again, never a row twice: a file
-    already written is not written again) and fails every act waiting on them, as a failed append failed its caller."""
+    already written is not written again) and fails every act waiting on them, as a failed append failed its caller.
+
+    Fencing (``fence``, ``lease.Fence.check``): one process writes a ledger. With a fence set, every write, a rewrite's
+    commit, a start's tidy and every ``AfterLedger`` act check it first, and a process another process of the same
+    gateway has taken the ledger from is refused ``LEDGER_FENCED`` (``lease.LedgerFenced``): its rows stay unwritten
+    and every act waiting on them fails by that name."""
 
     def __init__(self, directory: str | Path, segment_bytes: int | None = None, *,
                  commit_s: float | None = None, reader: bool = False) -> None:
@@ -679,6 +711,14 @@ class LedgerFiles:
         #: failed midway (the one-file layout ends its line first).
         self._unsynced: set[Path] = set()
         self._torn = False
+        #: The ledger's fence (class docstring, Fencing): raises ``lease.LedgerFenced`` once this process may write no
+        #: more; None checks nothing (one process, the tests, a reader).
+        self.fence: Callable[[], None] | None = None
+
+    def check_fence(self) -> None:
+        """Raise ``lease.LedgerFenced`` when another process of this gateway has taken the ledger."""
+        if self.fence is not None:
+            self.fence()
 
     # -- the layout's names -----------------------------------------------------------------------------------------
 
@@ -734,16 +774,24 @@ class LedgerFiles:
                     yield line
             if read_to is not None:
                 read_to[path] = read
-            if torn and self.segment_bytes is None and not self.reader:
+            if torn and self.segment_bytes is None and not self.reader and self._may_write():
                 with self.lock, open(path, "ab") as f:   # ended, so the next row is a row of its own
                     f.write(b"\n")
                 if read_to is not None:
                     read_to[path] = read + 1
 
+    def _may_write(self) -> bool:
+        try:
+            self.check_fence()
+        except Exception:  # noqa: BLE001 - fenced: the newest process ends the line itself
+            return False
+        return True
+
     def tidy(self) -> None:
         """A start's clean-up (segments only): the generations a finished rewrite left behind and a rewrite a crash
         stopped are removed, and the next append opens a new segment."""
         self._writer()
+        self.check_fence()
         if self.segment_bytes is None:
             return
         with self.lock:
@@ -790,6 +838,10 @@ class LedgerFiles:
         were written at all (a failed fsync leaves its rows written, never to be written again; a failed write leaves
         its rows and every later one to be written again, after a line end in the one-file layout and in a new
         segment)."""
+        try:
+            self.check_fence()   # class docstring, Fencing: before a byte is written
+        except BaseException as error:
+            raise _Unwritten(0, 0, error) from error
         self.directory.mkdir(parents=True, exist_ok=True)
         for path in sorted(self._unsynced):
             try:
@@ -936,7 +988,8 @@ class _Unwritten(Exception):
 class AfterLedger(ThreadPoolExecutor):
     """A thread pool whose every task first waits until every ledger row appended before it was submitted is on disk
     (``LedgerFiles.durable``), so an act run there (a machine made, a command sent, a job submitted) never comes before
-    the row that records it; a failed write fails the task, as a failed append failed the act before group commit."""
+    the row that records it; a failed write fails the task, as a failed append failed the act before group commit. A
+    process fenced from its ledger (``LedgerFiles``, Fencing) runs no act: each task fails ``LEDGER_FENCED``."""
 
     def __init__(self, files: LedgerFiles, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
@@ -947,6 +1000,7 @@ class AfterLedger(ThreadPoolExecutor):
 
         def after() -> Any:
             ready.result()
+            self.files.check_fence()
             return fn(*args, **kwargs)
         return super().submit(after)
 
@@ -990,6 +1044,7 @@ class Rewrite:
         """The rows appended after ``read_to`` copied on, then the copy in the ledger's place, under the writers' lock."""
         files = self.files
         with files.lock:
+            files.check_fence()   # a fenced process never puts its copy in the ledger's place
             files._commit_locked()   # the rows still queued are appended rows too
             for path in files.files():
                 start = read_to.get(path, 0)
@@ -1467,6 +1522,9 @@ class Dispatcher:
         #: After ``resume``, the one check that settles the open calls whose machines are gone (``_settle_gone``);
         #: a resumed start waits for it, so it never makes a second machine for a call that check settles.
         self._gone_check: asyncio.Task | None = None
+        #: The running calls and items that check found on a gone machine and left to be taken over, with why
+        #: (module docstring, Takeover); their resumed run (``_continue``) takes each over once.
+        self._gone_over: dict[str, str] = {}
         #: The bound on a resumed start (``_resumed_start_s``); None reads it from the tier.
         self.resume_start_s: float | None = None
         self.tenants = {t.name: t for t in tenants.values()}
@@ -3716,7 +3774,10 @@ class Dispatcher:
         self._record(rec, with_grants=True)
         self._record_batch_job(rec)
 
-    async def _attempts(self, rec: _Call, tier: Any) -> None:
+    async def _attempts(self, rec: _Call, tier: Any, first: int = 1) -> None:
+        """The call's attempts from ``first``: each minted and started (back to the line while the provider has no
+        room), then polled; a lost or reclaimed attempt goes to the next one (module docstring, Attempts and
+        Takeover), and the outcome is collected."""
         if rec.cancel_requested or rec.result.terminal:
             if not rec.result.terminal:
                 await self._settle(rec, "cancelled", None)
@@ -3725,8 +3786,8 @@ class Dispatcher:
         # A caller's own slots can be written once, so a call that brings them has one attempt; its caller sends
         # the next one under ``:a2`` with fresh slots.
         attempts = 1 if rec.call.slots is not None or rec.call.session_id else MAX_ATTEMPTS
-        outcome = "settled"
-        for attempt in range(1, attempts + 1):
+        attempt = first
+        while True:
             rec.attempt = attempt
             while True:   # a create Azure refuses for room or rate is no attempt: back to the line, then again
                 await self._mint(rec, spec, tier)
@@ -3740,19 +3801,46 @@ class Dispatcher:
                     if not await self._back_in_line(rec, refusal):
                         return
             outcome = await self._poll_loop(rec, tier, retry_lost=attempt < attempts)
-            if outcome == "lost":
+            if outcome in ("lost", "reclaimed"):
                 if not await self._leave_lost(rec, spec):
                     return
+                attempt += 1
                 continue
             if outcome != "preempted":
                 break
             self._record_batch_job(rec)
-        else:
-            await self._settle(rec, "failed", {"code": "GPU_PREEMPTED",
-                                               "message": f"{attempts} attempt(s) were preempted"})
-            return
+            if attempt >= attempts:
+                await self._settle(rec, "failed", {"code": "GPU_PREEMPTED",
+                                                   "message": f"{attempts} attempt(s) were preempted"})
+                return
+            attempt += 1
         if outcome == "exited":
             await self._collect(rec, spec, tier)
+
+    def _reclaims(self, rec: _Call) -> int:
+        """How many of the call's attempts the provider took back."""
+        return sum(1 for row in rec.result.attempts if row.get("outcome") == "reclaimed")
+
+    def _takes_over(self, rec: _Call) -> bool:
+        """Whether a reclaimed attempt goes to a next one: never for a cancelled call, one with its own slots or one in
+        a session, and at most ``RECLAIM_ATTEMPTS`` attempts in all."""
+        return (not rec.cancel_requested and rec.call.slots is None and not rec.call.session_id
+                and rec.attempt < RECLAIM_ATTEMPTS)
+
+    def _note_attempt(self, rec: _Call, outcome: str, signal: str | None = None) -> None:
+        """An attempt that ended without its call (``reclaimed`` or ``lost``) on the call's record and its ledger row:
+        it is never charged, since a call's meters are its last attempt's (module docstring, Takeover)."""
+        handle = rec.handle
+        placed = (handle.data.get("placed") or {}) if handle is not None else {}
+        row = {"attempt": rec.attempt, "outcome": outcome, "signal": signal,
+               "worker": handle.worker if handle is not None else None,
+               "sandbox_id": handle.ref if handle is not None else None,
+               "provisioning": placed.get("provisioning"),
+               "started_at": iso(handle.started_at) if handle is not None and handle.started_at else None,
+               "ended_at": iso(handle.finished_at if handle is not None and handle.finished_at else self.clock()),
+               "charged": False}
+        rec.result = _replace(rec.result, attempts=(*rec.result.attempts, row))
+        self.ledger.append(self._call_row(rec))
 
     async def _leave_lost(self, rec: _Call, spec: OpSpec) -> bool:
         """A worker lost under an attempt that has another (module docstring, Attempts; 21 Nov 2026: a deleted
@@ -3809,7 +3897,13 @@ class Dispatcher:
         spec = self.ops[rec.call.op]
         if self._gone_check is not None and not self._gone_check.done():
             await asyncio.shield(self._gone_check)
-        if rec.result.terminal:   # its machine was gone: settled WORKER_LOST by the check
+        if rec.result.terminal:   # its machine was gone and no next attempt could run: settled WORKER_LOST
+            return
+        signal = self._gone_over.pop(rec.call_id, None)
+        if signal is not None:   # its machine was gone at the restart: taken over (module docstring, Takeover)
+            self._note_attempt(rec, "lost", signal)
+            if await self._leave_lost(rec, spec):
+                await self._attempts(rec, tier, first=rec.attempt + 1)
             return
         if rec.handle is None:
             if rec.worker_call is None:
@@ -3829,6 +3923,9 @@ class Dispatcher:
         if outcome == "preempted":
             self._record_batch_job(rec)
             await self._settle(rec, "failed", {"code": "GPU_PREEMPTED", "message": "preempted after a restart"})
+        elif outcome == "reclaimed":   # taken over as before the restart (module docstring, Takeover)
+            if await self._leave_lost(rec, spec):
+                await self._attempts(rec, tier, first=rec.attempt + 1)
         elif outcome == "exited":
             await self._collect(rec, spec, tier)
 
@@ -3992,7 +4089,8 @@ class Dispatcher:
             rec.handle = await tier.submit_session_call(sess.handle, dict(rec.worker_call or {}))
         elif not await self._start_on_state(rec, spec, tier):
             tenant = self._tenant(rec.tenant)
-            reuse = True
+            on_demand = self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND   # module docstring, Takeover
+            reuse = not on_demand
             while True:
                 await self._machine_up(rec)
                 name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
@@ -4008,6 +4106,8 @@ class Dispatcher:
                     worker = self._scoped(self._reused(rec, tier.worker_spec(
                         rec.call, spec, rec.call_id, tenant=tenant.name, name=name, image_id=self._image(rec.call, spec),
                         hosts=self._hosts(tenant), hold_s=rec.call.hold_s, sandbox_id=sandbox_id)), rec.scope)
+                    if on_demand and sandbox_id is None:
+                        worker = dc_replace(worker, labels={**worker.labels, "provisioning": "standard"})
                     rec.handle = await tier.submit(rec.call, worker, dict(rec.worker_call or {}))
                     break
                 except ValueError as error:
@@ -4403,9 +4503,10 @@ class Dispatcher:
         return name, None
 
     async def _poll_loop(self, rec: _Call, tier: Any, *, retry_lost: bool = False) -> str:
-        """``exited`` when the tier reports the attempt done; ``preempted`` for the next attempt, and ``lost`` for it
-        too when ``retry_lost`` (a lost worker that left no result, its worker cancelled); the other ends (lost on the
-        last attempt, failed, the wall, a cancel) settle here."""
+        """``exited`` when the tier reports the attempt done; ``preempted`` for the next attempt, ``lost`` for it too
+        when ``retry_lost`` (a lost worker that left no result, its worker cancelled), and ``reclaimed`` when the
+        provider took the machine back and the call may be taken over (``_takes_over``); the other ends (lost on the
+        last attempt, a reclaim with no attempt left, failed, the wall, a cancel) settle here."""
         handle = rec.handle
         while True:
             if rec.cancel_requested:
@@ -4423,8 +4524,24 @@ class Dispatcher:
                     return "exited"   # the worker left its result before it went silent: that is its outcome
                 await tier.cancel(handle)
                 if retry_lost and not rec.cancel_requested:
+                    self._note_attempt(rec, "lost")
                     return "lost"
                 await self._settle(rec, "failed", {"code": "WORKER_LOST", "message": "the worker answered no poll"})
+                return "settled"
+            if state.kind == "reclaimed":   # module docstring, Takeover
+                if rec.grants and await self._result_doc(rec) is not None:
+                    return "exited"   # the worker left its result before its machine was taken: that is its outcome
+                await tier.cancel(handle)
+                self._note_attempt(rec, "reclaimed", state.error)
+                if self._takes_over(rec):
+                    return "reclaimed"
+                why = ("it was cancelled" if rec.cancel_requested else
+                       "a call with its own slots or in a session has one attempt"
+                       if rec.call.slots is not None or rec.call.session_id else
+                       f"it had its {RECLAIM_ATTEMPTS} attempts")
+                await self._settle(rec, "failed", {"code": "WORKER_LOST", "message": (
+                    f"the provider took the attempt's machine back ({state.error}) and the call was not run again: "
+                    f"{why}")})
                 return "settled"
             if state.kind == "failed":
                 await tier.cancel(handle)
@@ -6121,12 +6238,14 @@ class Dispatcher:
         return rec.machine, rec.machine_ref
 
     async def _settle_gone(self, placed: Mapping[str, tuple[str | None, str | None]], deleted: set[str]) -> int:
-        """After a restart, each open top-level call whose every open part sits on a machine that is gone settles
-        ``WORKER_LOST``, its open items with it: its machine's worker row says it was deleted, or the tier's listing
-        of render machines lacks its sandbox id (another instance's sweep may delete it and write nothing, as on 10
-        Dec 2026, when two Cloud Run instances overlapped). A call with no machine yet, one that exited, one on a GPU
-        or in a session, and one whose machine changed since the ledger was read are left to run; an unread listing
-        settles only what the ledger proves. Returns how many calls settled."""
+        """After a restart, each open top-level call whose every open part sits on a machine that is gone: its
+        machine's worker row says it was deleted, or the tier's listing of render machines lacks its sandbox id
+        (another instance's sweep may delete it and write nothing, as on 10 Dec 2026, when two Cloud Run instances
+        overlapped). When every such part can run a next attempt (``_retakes``) each is marked to be taken over by its
+        resumed run (module docstring, Takeover); otherwise the call settles ``WORKER_LOST``, its open items with it. A
+        call with no machine yet, one that exited, one on a GPU or in a session, and one whose machine changed since
+        the ledger was read are left to run; an unread listing settles only what the ledger proves. Returns how many
+        calls settled."""
         listed: set[str] | None = None
         tier = self.tiers.get("aca")
         if tier is not None:
@@ -6135,21 +6254,29 @@ class Dispatcher:
             except Exception:  # noqa: BLE001 - an unread listing proves nothing gone
                 listed = None
 
-        def gone(part: _Call) -> bool:
+        def gone(part: _Call) -> str | None:
             was = placed.get(part.call_id)
             if was is None or was != self._placed(part) or was == (None, None):
-                return False
+                return None
             if part.handle is not None and "exit_code" in part.handle.data:
-                return False
+                return None
             name, ref = was
-            return name in deleted or (listed is not None and ref is not None and ref not in listed)
+            if name in deleted:
+                return "machine deleted before the restart"
+            if listed is not None and ref is not None and ref not in listed:
+                return "machine not listed at the restart"
+            return None
 
         settled = 0
         for rec in list(self._open.values()):
             if rec.result.terminal or rec.gpu or rec.call.session_id or rec.call_id not in placed:
                 continue
             parts = [self._calls[c] for c in rec.children if c in self._calls and not self._calls[c].result.terminal]
-            if not all(gone(part) for part in (parts or [rec])):
+            why = {part.call_id: gone(part) for part in (parts or [rec])}
+            if not all(why.values()):
+                continue
+            if all(self._retakes(part) for part in (parts or [rec])):
+                self._gone_over.update(why)
                 continue
             task = rec.task
             if task is not None and not task.done() and task is not asyncio.current_task():
@@ -6160,6 +6287,15 @@ class Dispatcher:
             await self._settle(rec, "failed", doc)
             settled += 1
         return settled
+
+    def _retakes(self, part: _Call) -> bool:
+        """Whether a call or item a restart found on a gone machine can be taken over by its resumed run: it was
+        running with its handle recorded (so ``_continue`` runs it), its wall has not passed, and it may run a next
+        attempt under the lost rule (no cancel asked, no slots of its own, no session, fewer than ``MAX_ATTEMPTS``)."""
+        past = part.wall_deadline is not None and self.clock() >= part.wall_deadline + WALL_GRACE_S
+        return (part.result.state == "running" and part.handle is not None and part.worker_call is not None
+                and not part.lined and not past and not part.cancel_requested and part.call.slots is None
+                and not part.call.session_id and part.attempt < MAX_ATTEMPTS)
 
     def _start_resumed(self, rec: _Call) -> str:
         """An open top-level call read back from a ledger (this engine's after a restart, or a lapsed gateway's it

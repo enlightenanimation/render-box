@@ -572,6 +572,7 @@ class SessionServer:
         self.current = log
         self.facts_metrics = None
         exit_code, outputs, ignored, failure, lost, verified, raised = WORKER_FAILED, [], [], None, None, 0, None
+        op_run: rw.OpRun | None = None   # a work call's op run: its exit and the tail of what it printed
         doc = raw if isinstance(raw, dict) else {}
         try:
             try:
@@ -591,7 +592,8 @@ class SessionServer:
                 if call.inputs or call.removed:
                     self._push(call.call_id, list(call.inputs), call.removed, meter, log)
                     verified = len(call.inputs)
-                outputs, ignored, exit_code = self._work_call(call, paths, meter, log)
+                op_run = rw.OpRun()
+                outputs, ignored, exit_code = self._work_call(call, paths, meter, log, op_run)
             elif self.models is not None:
                 outputs, exit_code, lost = self._model_call(call, paths, meter, log)
                 verified = len(call.inputs)
@@ -644,7 +646,8 @@ class SessionServer:
             log.line(f"{error.code}: {error.message}")
         self.current = None
         rw.finish(doc, paths, meter, log, exit_code=exit_code, started_at=started, outputs=outputs, ignored=ignored,
-                  error=failure, inputs_verified=verified, exec_error=raised, metrics=self.facts_metrics)
+                  error=failure, inputs_verified=verified, exec_error=raised, metrics=self.facts_metrics,
+                  op_run=op_run)
         _write_atomic(self.paths.exit(call_id), f"{exit_code}\n")
         self.done.add(call_id)
         if self.report is not None:
@@ -758,8 +761,9 @@ class SessionServer:
         return pushed
 
     def _work_call(self, call: WorkerCall, paths: rw.Paths, meter: rw.Meter,
-                   log: rw.Log) -> tuple[list[dict], list[str], int]:
-        """One call in a ``work`` session, directly on the mounted world tree ``self.paths.project``."""
+                   log: rw.Log, op_run: rw.OpRun) -> tuple[list[dict], list[str], int]:
+        """One call in a ``work`` session, directly on the mounted world tree ``self.paths.project``. ``op_run``
+        keeps the op's exit and output tail, so a failed call's result carries ``stderr_tail`` as a one-shot's does."""
         self._remove_links(self.paths.project)
         paths.project = self.paths.project
         paths.scratch = self.paths.project
@@ -806,7 +810,7 @@ class SessionServer:
             rw._hand_tree(self.paths.project)
         env = rw.op_environment(mounted, paths)
         deadline = min(float(call.deadline_unix), self.clock() + call.wall_s)
-        op_code = rw.run_op(mounted, self.paths.project, env, deadline, log, paths, rw.OpRun())
+        op_code = rw.run_op(mounted, self.paths.project, env, deadline, log, paths, op_run)
         outputs, ignored = rw.collect(call, paths, before)
         after_state = dict(before)
         for row in outputs:

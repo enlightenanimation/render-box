@@ -1164,29 +1164,48 @@ def _find_bash(_cache: Path) -> Found | None:
 PAGE_OPS = ("web.capture", "web.capture.join", "web.snapshot", "glsl.render", "lottie.render")
 FFMPEG_OPS = ("audio.process", "audio.transcribe", "ffmpeg.run", "media.concat", "media.evidence", "media.join",
               "media.probe", "media.transcode", "media.verify", "video.frames", "video.segment", "video.face_replace",
-              "audio.clean", "audio.measure", *PAGE_OPS)
-ML_OPS = ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert")
+              "audio.clean", "audio.measure", *PAGE_OPS,
+              # the measures that decode media (worker/measure.py), and the GPU image's NVENC rows on its LGPL build
+              "measure.cuts", "measure.visual", "measure.text_match", "measure.audio_match",
+              "ffmpeg.nvenc", "media.transcode.gpu")
+ML_OPS = ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert",
+          # tool_run.py's verbs in the ML venv (ops_tools: _run("python.ml", ...)); audio.line_check reads whisper's
+          # ggml-small.bin from the models folder this row provides
+          "audio.dialogue_time", "audio.speaker_match", "audio.voice_consistency", "image.inpaint", "video.depth",
+          "measure.text_match", "measure.audio_match", "audio.line_check")
+#: The blender rows' ops: blender.render.gpu runs the same scene rule (blender_scene.py) on the GPU image's Blender.
+BLENDER_OPS = ("blender.preview", "blender.render", "human.build", "previs.render", "matte.render", "motion.retarget",
+               "blender.check", "blender.render.gpu")
+
+
+def _hosted_only(_cache: Path) -> Found | None:
+    """A row only the hosted Render Box image carries (the ML set, the GPU image's simulators and Brush): no native host
+    has it, so render setup lists it missing and its ops unavailable, never fetched."""
+    return None
+
+
+#: Where a hosted-only row's tools are, for its hint.
+HOSTED_ONLY = ("only the hosted Render Box's Google GPU image carries it ({recipe}, grown from the CPU image); use the "
+               "hosted engine for these ops")
 #: The one step that puts Blender on the open image (images/open/blender.sh), the reason its rows are unavailable on an
 #: image whose Blender is not there yet.
 BLENDER_ENABLE = ("this image carries no Blender yet: run {script} enable-blender (docker exec <container> {script} "
                   "enable-blender), then restart the engine")
 
 TOOLS: tuple[Tool, ...] = (
-    Tool("python", "Python", "3.12", "PSF-2.0", (), ("python",), _find_python),
+    # The engine's own Python runs tool_run.py's standard-library verbs: the line check (with whisper.cpp), the story
+    # compiler and the player (with Node).
+    Tool("python", "Python", "3.12", "PSF-2.0", ("audio.line_check", "story.compile", "interactive.play"), ("python",),
+         _find_python),
     Tool("ffmpeg", "FFmpeg", "9.0", "LGPL-2.1+ (fetched on Linux and Windows; on macOS a GPL-3.0 build, on the "
          "person's yes); the person's own build otherwise", FFMPEG_OPS,
          ("ffmpeg", "ffprobe", "ffmpeg.lgpl"), _find_ffmpeg, _fetch_ffmpeg,
          {"macos": "brew install ffmpeg", "linux": "sudo apt install ffmpeg", "windows": "winget install Gyan.FFmpeg"}),
-    Tool("blender", "Blender", BLENDER_VERSION, "GPL-3.0+", ("blender.preview", "blender.render", "human.build",
-                                                          "previs.render", "matte.render", "motion.retarget",
-                                                          "blender.check"),
-         ("blender",),
+    Tool("blender", "Blender", BLENDER_VERSION, "GPL-3.0+", BLENDER_OPS, ("blender",),
          _find_blender, _fetch_blender, {"linux": "sudo apt install blender"}, first_use=BLENDER_ENABLE),
     # Our own scripts that run inside Blender: GPL-3.0-or-later, so they live in render-box-blender and are fetched
     # with Blender (``render setup --only blender`` takes this row too).
-    Tool("blender-files", "Render Box's Blender scripts (render-box-blender)", "pinned", "GPL-3.0-or-later",
-         ("blender.preview", "blender.render", "human.build", "previs.render", "matte.render", "motion.retarget",
-          "blender.check"),
+    Tool("blender-files", "Render Box's Blender scripts (render-box-blender)", "pinned", "GPL-3.0-or-later", BLENDER_OPS,
          ("blender-files",),
          _find_blender_files,
          _fetch_blender_files,
@@ -1195,7 +1214,8 @@ TOOLS: tuple[Tool, ...] = (
          ("chrome",), _find_chrome, _fetch_chrome,
          {"linux": "sudo apt install chromium-headless-shell (Debian); a full Chrome or Chromium does not run the page ops "
                    "on Linux"}),
-    Tool("node", "Node.js", NODE_VERSION, "MIT", (*PAGE_OPS, "web.pdf", "mermaid.render", "image.pixel_clean"), ("node",),
+    Tool("node", "Node.js", NODE_VERSION, "MIT", (*PAGE_OPS, "web.pdf", "mermaid.render", "image.pixel_clean",
+                                                 "story.compile", "interactive.play"), ("node",),
          _find_node, _fetch_node),
     Tool("hyperframes", "HyperFrames", HF_VERSION, "Apache-2.0", PAGE_OPS, ("hyperframes",), _find_hyperframes,
          _fetch_hyperframes, exact=True),
@@ -1219,7 +1239,7 @@ TOOLS: tuple[Tool, ...] = (
                "windows": "winget install Graphviz.Graphviz"}),
     Tool("vips", "libvips", "8", "LGPL-2.1+", ("image.convert", "web.pdf"), ("vips", "vipsthumbnail"), _find_vips,
          _fetch_vips, {"macos": "brew install vips", "linux": "sudo apt install libvips-tools"}),
-    Tool("whisper", "whisper.cpp", "v1.9.5", "MIT", ("audio.transcribe",), ("whisper", "whisper-server"),
+    Tool("whisper", "whisper.cpp", "v1.9.5", "MIT", ("audio.transcribe", "audio.line_check"), ("whisper", "whisper-server"),
          _find_whisper, hint={"macos": "brew install whisper-cpp",
                               "linux": "build whisper.cpp v1.9.5 (no release binaries) or use the Docker image",
                               "windows": "build whisper.cpp v1.9.5 (no release binaries) or use the Docker image"}),
@@ -1227,7 +1247,9 @@ TOOLS: tuple[Tool, ...] = (
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
          ("image.sheet", "image.edit", "image.cutout", "image.pixel_clean", "svg.trace", "media.evidence", "sandbox.run",
-          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run"), ("python.gfx",),
+          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run", "board.from_previs",
+          "material.synth", "measure.replay", "measure.motion", "measure.cuts", "measure.layout", "measure.visual",
+          "measure.trace"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
     Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
@@ -1270,7 +1292,8 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.ml", "ML Python and its weights", "pins", "BSD-3 / Apache-2.0 / MIT", ML_OPS, ("python.ml", "models"),
          _find_ml, hint={OS: "use the Docker image, which carries PyTorch, rembg, SAM 2.1 and their weights"}),
     Tool("python.vision", "vision Python (numpy, Pillow, MediaPipe) and the Face Landmarker model", "pins",
-         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", *SOUND_OPS),
+         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", *SOUND_OPS,
+                                       "audio.adr", "score.from_cuts", "video.face_match"),
          ("python.vision", "face-landmarker"),
          _find_vision, _fetch_vision),
     Tool("mpfb", "MPFB2 and the MakeHuman CC0 assets with the faceunits01 targets", MPFB_VERSION,
@@ -1343,6 +1366,23 @@ TOOLS: tuple[Tool, ...] = (
                        "x86_64 Linux only, so video.camera_solve needs an amd64 engine")),
     Tool("bash", "bash (sandbox.run's bash runtime)", "any", "GPL-3.0+", (), ("bash",), _find_bash,
          hint={"windows": "install Git for Windows (Git Bash)"}),
+    # The hosted image's GPU rows (images/render_ml.sh, images/render_gpu.sh): no native host carries them, so each row's
+    # find is _hosted_only and its ops are unavailable here with the row's hint. On an image record the gate is
+    # protocol.ML_SET_ABSENT and ops.GPU_SET_OPS, by the interpreter each names, so these rows change nothing there.
+    Tool("ml-set", "the ML set (worker/ml_media.py's Python: PyTorch 2.14.1 with CUDA 13.0, SeedVR2, MoGe-2, "
+         "LivePortrait and MoCapAnything V2's code)", "pins",
+         "each model's own licence (docs/ml-models.md); PyTorch's CUDA wheels under NVIDIA's licences",
+         (*ops.ML_SET_OPS, "splat.train"), ("python.mlg", "seedvr2", "moge", "liveportrait", "mocap"), _hosted_only,
+         hint={OS: HOSTED_ONLY.format(recipe="images/render_ml.sh")}),
+    Tool("gpu-sim", "the GPU image's simulation Python (Warp 1.20.0, MuJoCo Warp 4.1, MJX on JAX 0.12.1, Newton 1.8.0)",
+         "1.20.0", "Apache-2.0", ("physics.batch", "particles.batch", "hair.batch"), ("python.gpusim",), _hosted_only,
+         hint={OS: HOSTED_ONLY.format(recipe="images/render_gpu.sh")}),
+    Tool("gpu-chem", "chem.batch's engines (OpenMM 8.6.1 on CUDA 13.0; MACE: mace-torch 0.3.17 with TorchSim 0.7.0 and "
+         "the MACE-MPA-0 medium weights)", "8.6.1", "MIT and LGPL-3.0 (OpenMM) / MIT (mace-torch, TorchSim, MACE-MPA-0)",
+         ("chem.batch",), ("python.openmm", "python.mace"), _hosted_only,
+         hint={OS: HOSTED_ONLY.format(recipe="images/render_gpu.sh")}),
+    Tool("brush", "Brush (splat.train's trainer, on the GPU image's Vulkan driver)", "0.3.0", "Apache-2.0",
+         ("splat.train",), ("brush",), _hosted_only, hint={OS: HOSTED_ONLY.format(recipe="images/render_gpu.sh")}),
 )
 BY_NAME = {tool.name: tool for tool in TOOLS}
 #: Rows ``--only`` takes along with another, and whose missing ops name that one's command: Blender and the scripts it

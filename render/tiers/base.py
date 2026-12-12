@@ -43,7 +43,9 @@ Public API:
   then gives each host one session from the start, and ``/health``'s ``shared_hosts`` says so for that tier.
 - ``TierHandle``: the tier's record of one attempt (or one session), JSON round-trippable so the ledger can fold it
   and ``resume`` can poll it again after a restart; ``worker_record()`` is the ledger's ``worker`` kind.
-- ``TierState``: ``queued | running | exited(code) | preempted(n) | lost | failed(code)``.
+- ``TierState``: ``queued | running | exited(code) | preempted(n) | reclaimed(signal) | lost | failed(code)``.
+  ``reclaimed``: the provider took the attempt's machine back (a Google Spot machine preempted), by the signal
+  named in ``error``; the engine takes the call over on a new machine (``dispatcher``, Attempts).
 - ``Meters``: the record's ``meters`` block, from the tier's own timestamps; an unknown value is ``None``, never 0.
 - ``settle_action(handle) -> "delete" | "hold" | "keep"``: the one retention rule every tier applies.
 - ``worker_spec(op_spec, call_id, *, tenant, tag, name, image_id, hosts, hold_s, sandbox_id=None, session=False)``:
@@ -63,7 +65,7 @@ from typing import Any, Callable, Mapping, Protocol, Sequence
 from ..ops import OpSpec, shares
 from ..protocol import RenderCall, RenderRefusal
 
-TIER_STATES = ("queued", "running", "exited", "preempted", "lost", "failed")
+TIER_STATES = ("queued", "running", "exited", "preempted", "reclaimed", "lost", "failed")
 #: A CPU worker's lifetime rules (``worker_spec``): it suspends after this long idle, and is deleted this long after it
 #: stops, by its kind.
 WORKER_SUSPEND_S = 300
@@ -151,6 +153,10 @@ class TierState:
     @classmethod
     def preempted(cls, n: int) -> "TierState":
         return cls("preempted", preemptions=n)
+
+    @classmethod
+    def reclaimed(cls, signal: str) -> "TierState":
+        return cls("reclaimed", error=signal)
 
     @classmethod
     def lost(cls) -> "TierState":

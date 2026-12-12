@@ -10,3 +10,4 @@ Boost Software License 1.0: permissive; binaries need no notice.
 
 - [assimp](../tool/assimp.md) (`tool:assimp`) requires this
 - [cmeel-boost](../tool/cmeel-boost.md) (`tool:cmeel-boost`) requires this
+- [sfizz_render](../tool/sfizz-render.md) (`tool:sfizz-render`) requires this
