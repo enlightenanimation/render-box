@@ -324,6 +324,10 @@ def _terms(text: str) -> dict[str, str]:
 # ambiguous word such as "bank", "score", "clone" or "face". Include unspaced Chinese
 # text and keep the user's words in the explanation. Each route needs an installed file.
 _TOPICS = {
+    "identity/portrait_matte.py": (
+        "modnet 人像抠图 人像分割 头发抠图 发丝抠图",
+        "portrait hair headshot person silhouette 人像 发丝 头发 人物",
+        "matte matting cutout alpha extraction foreground 抠图 提取 透明 前景"),
     "identity/face_swap.py": (
         "faceswap 换脸 人脸替换 人脸一致性 人脸对齐 身份对齐 角色一致性",
         "face facial portrait likeness actor performer cast person eyes 人脸 人像 演员 面部 脸部 角色",

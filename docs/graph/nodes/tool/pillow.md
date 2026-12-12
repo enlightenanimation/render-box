@@ -17,6 +17,7 @@ Python imaging library for opening, editing, drawing on and saving raster images
 
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
 - [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this
