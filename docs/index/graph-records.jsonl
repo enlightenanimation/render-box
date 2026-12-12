@@ -3802,6 +3802,7 @@
 {"edges": [], "id": "tool:deep-filter", "name": "deep-filter", "summary": "DeepFilterNet speech enhancement tool that removes background noise from voice recordings in real time.", "type": "tool"}
 {"edges": [], "id": "tool:depth-anything-v2-small", "name": "depth-anything-v2-small", "status": "named, not yet described", "summary": "Small Depth Anything V2 model that estimates relative depth from a single image.", "type": "tool"}
 {"aliases": ["diffusers"], "edges": [], "id": "tool:diffusers", "licence": "Apache-2.0", "locator": "https://github.com/huggingface/diffusers", "name": "Diffusers", "summary": "Hugging Face library for running diffusion models.", "type": "tool"}
+{"edges": [], "id": "tool:dinov2-small", "name": "dinov2-small", "summary": "DINOv2 ViT-S/14, Meta's small self-supervised image encoder; measure.visual's dino lane compares two frames by the cosine of its embeddings.", "type": "tool"}
 {"edges": [], "id": "tool:doctr-crnn-mobilenet-v3-small-pt", "name": "doctr-crnn-mobilenet-v3-small-pt", "summary": "docTR small CRNN text recognition model on MobileNetV3, in PyTorch form.", "type": "tool"}
 {"edges": [], "id": "tool:doctr-crnn-vgg16-bn", "name": "doctr-crnn-vgg16-bn", "summary": "docTR CRNN text recognition model with a VGG16 backbone that reads cropped words.", "type": "tool"}
 {"edges": [], "id": "tool:doctr-db-mobilenet-v3-large", "name": "doctr-db-mobilenet-v3-large", "summary": "docTR text detection model using a DBNet head on a MobileNetV3 backbone.", "type": "tool"}
@@ -3864,6 +3865,7 @@
 {"aliases": [], "edges": [], "id": "tool:live2d", "licence": "proprietary", "locator": "https://www.live2d.com/en/", "name": "Live2D", "summary": "Proprietary 2D puppet runtime and model format for layered illustrated characters.", "type": "tool"}
 {"aliases": [], "edges": [], "id": "tool:live2d-cubism", "licence": "proprietary", "locator": "https://www.live2d.com", "name": "Live2D Cubism", "summary": "Proprietary 2D puppet animation suite; its motion files are JSON keyframe curves per parameter, writable as text.", "type": "tool"}
 {"edges": [], "id": "tool:lottie-web", "name": "lottie-web", "status": "named, not yet described", "summary": "Airbnb's JavaScript player that renders Lottie JSON vector animations exported from After Effects.", "type": "tool"}
+{"edges": [], "id": "tool:lpips-alex-lin", "name": "lpips-alex-lin", "summary": "LPIPS v0.1's learned linear heads for AlexNet features; with them measure.visual's lpips lane reads a perceptual distance between two frames.", "type": "tool"}
 {"edges": [], "id": "tool:lxml", "name": "lxml", "summary": "Fast XML and HTML parsing and writing on libxml2 and libxslt.", "type": "tool"}
 {"edges": [], "id": "tool:makehuman-system-assets", "name": "makehuman-system-assets", "summary": "MakeHuman base assets such as meshes, targets and clothing that MPFB needs to build human characters.", "type": "tool"}
 {"edges": [], "id": "tool:manifold3d", "name": "manifold3d", "summary": "Mesh boolean library that unites overlapping solids into one guaranteed-manifold watertight mesh.", "type": "tool"}
@@ -4008,6 +4010,7 @@
 {"edges": [], "id": "tool:torch", "name": "torch", "status": "named, not yet described", "summary": "PyTorch, the deep learning framework used to run and train neural network models.", "type": "tool"}
 {"edges": [], "id": "tool:torchaudio", "name": "torchaudio", "summary": "PyTorch audio library for loading sound, transforms and audio models.", "type": "tool"}
 {"edges": [], "id": "tool:torchvision", "name": "torchvision", "summary": "PyTorch companion library with image models, datasets and image transforms for vision tasks.", "type": "tool"}
+{"edges": [], "id": "tool:torchvision-alexnet", "name": "torchvision-alexnet", "summary": "torchvision's ImageNet-trained AlexNet weights, the feature network behind measure.visual's lpips lane.", "type": "tool"}
 {"aliases": ["td", "touch designer"], "edges": [], "id": "tool:touchdesigner", "licence": "proprietary", "locator": "https://derivative.ca", "name": "TouchDesigner", "summary": "Node-based real-time visual programming environment (Windows/macOS) scriptable with Python.", "type": "tool"}
 {"edges": [], "id": "tool:trackers", "name": "trackers", "summary": "Roboflow's Python library of multi-object tracking algorithms that follow detections across video frames.", "type": "tool"}
 {"edges": [], "id": "tool:transformers", "name": "transformers", "status": "named, not yet described", "summary": "Hugging Face library that loads and runs pretrained language, vision and audio models.", "type": "tool"}

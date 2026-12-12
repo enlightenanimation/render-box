@@ -30,8 +30,9 @@ Cases (scripts given to the interpreters ``gpu.env`` names, ``CASES``):
   ``render_ml.sh`` can only list the provider on a builder with no GPU, and the op falls back to the CPU in silence, so
   this is the one check that it really loads on each architecture;
 - ``portrait_cuda``: the image's own ``video.portrait_animate`` (``worker/ml_media.py``) on the ML set's check face (human.build's)
-  driven by itself for 25 frames, which passes only when it reports ``"device": "cuda"``: LivePortrait in half
-  precision and its landmark model on ONNX Runtime's CUDA provider;
+  driven by itself for 25 frames, which passes only when it reports ``"device": "cuda"`` (LivePortrait in half
+  precision) and ``"landmarks_device": "cuda"``, its landmark model's session on ``CUDAExecutionProvider``: the torch
+  device alone passed the 10 Dec 2026 L4 bake while the landmarks ran on the CPU;
 - ``physics_batch``: the image's own ``physics.batch`` (``worker/physics.py batch``) on the humanoid, 1,024 rows x 100
   steps, which must report the ``mujoco_warp`` engine. ``gpu.env``'s ``WARP_CACHE_PATH`` is set here, so the runner
   compiles into the baked cache itself: the op's own kernels (its determinism and sizes, not only the plain step's) are
@@ -164,8 +165,11 @@ done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/ml_media
 assert done.returncode == 0, done.stderr[-600:]
 said = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{") and '"device"' in line]
 assert said and said[-1]["device"] == "cuda", f"video.portrait_animate ran on {said[-1]['device'] if said else 'nothing'}"
+marks = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{") and '"landmarks_device"' in line]
+assert marks and marks[-1]["landmarks_device"] == "cuda", \
+    f"video.portrait_animate's landmark model ran on {marks[-1]['landmarks_device'] if marks else 'nothing'}, not CUDAExecutionProvider"
 assert os.path.getsize(os.path.join(work, "out", "animated.mp4")) > 0
-print("OK", said[-1])
+print("OK", said[-1], marks[-1])
 """
 
 _PHYSICS = """

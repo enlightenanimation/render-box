@@ -21,6 +21,7 @@ Python array library for fast numerical arrays and maths, the base for most imag
 - [crowd.run](../op/crowd.run.md) (`op:crowd.run`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this

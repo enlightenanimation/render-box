@@ -310,6 +310,7 @@ Permissive licence with an explicit patent grant; keep the notice and state chan
 - [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`) requires this
 - [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`) requires this
 - [Diffusers](../tool/diffusers.md) (`tool:diffusers`) requires this
+- [dinov2-small](../tool/dinov2-small.md) (`tool:dinov2-small`) requires this
 - [doctr-crnn_mobilenet_v3_small_pt](../tool/doctr-crnn-mobilenet-v3-small-pt.md) (`tool:doctr-crnn-mobilenet-v3-small-pt`) requires this
 - [doctr-crnn_vgg16_bn](../tool/doctr-crnn-vgg16-bn.md) (`tool:doctr-crnn-vgg16-bn`) requires this
 - [doctr-db_mobilenet_v3_large](../tool/doctr-db-mobilenet-v3-large.md) (`tool:doctr-db-mobilenet-v3-large`) requires this

@@ -34,9 +34,12 @@ inside the same script (`-vf fps=24` to PNG) rather than through Python video re
 | OpenCV Farneback flow, warp residual (recipe 8) | flicker and warping between frames | a frame over 3x the shot's median residual flags |
 | Tesseract (`tesseract` on PATH) | text in frame (the not-slide OCR check) | any word of 3 or more letters at confidence 80 or more, not on the diegetic list |
 
-Not installed yet: DINOv2 (look-dev and anchor similarity), RAFT, SyncNet, CLIP. When a gate names one, report
-`not_measured` with that reason; never substitute another score under its name. Depth Anything V2 Base, Large and
-Giant are non-commercial and are never used.
+Learned likeness is an op, not a script: `measure.visual` with `lanes` naming `lpips` (LPIPS v0.1 on AlexNet, 0 the
+same picture, about 0.1 a visible change; limit `max_lpips`) and `dino` (cosine of DINOv2 ViT-S/14 embeddings, 1 the
+same look; limit `min_dino`) for look-dev and anchor similarity. DINO holds through small moves and relights that sink
+SSIM and drops when subject, style or layout changes; pair it with a pixel lane, never let it gate alone. Not installed
+yet: RAFT, SyncNet, CLIP. When a gate names one, report `not_measured` with that reason; never substitute another
+score under its name. Depth Anything V2 Base, Large and Giant are non-commercial and are never used.
 
 ## Object logs: measure.trace and measure.layout
 

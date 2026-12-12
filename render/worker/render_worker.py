@@ -51,7 +51,7 @@ reaches each builder as the call's ``carries`` (``protocol.CarriedCall``), so an
 defaults and refusals. An op may leave notes on how it ran in ``op/notes.json`` (the runner writes the timeline and
 the video encoder): the worker keeps them, bounded (``protocol.op_notes``), in ``result.json``'s ``notes``, and a
 note ``refused`` naming ``NOT_IN_IMAGE``, ``PHYSICS_OVERFLOW``, ``CAMERA_SOLVE_UNRELIABLE``, ``PIXEL_GRID_UNRELIABLE``,
-``SPLAT_TRAIN_UNRELIABLE``, ``REAL2SIM_UNRELIABLE`` or ``XRAY_UNPAIRED`` (``OP_REFUSALS``) with its ``message`` makes a
+``SPLAT_TRAIN_UNRELIABLE``, ``REAL2SIM_UNRELIABLE``, ``XRAY_UNPAIRED`` or ``MOLECULE_MISMATCH`` (``OP_REFUSALS``) with its ``message`` makes a
 failed op that code.
 
 ``--root`` (default ``/``) is where the worker's ``work/`` and ``opt/`` folders are; the op's environment carries
@@ -1326,7 +1326,7 @@ def image_carries(paths: Paths) -> dict[str, Any]:
 
 #: The codes an op may answer with through its notes' ``refused`` (``read_op_notes``): a refusal by name, not a crash.
 OP_REFUSALS = frozenset({"NOT_IN_IMAGE", "PHYSICS_OVERFLOW", "CAMERA_SOLVE_UNRELIABLE", "PIXEL_GRID_UNRELIABLE",
-                         "SPLAT_TRAIN_UNRELIABLE", "REAL2SIM_UNRELIABLE", "XRAY_UNPAIRED"})
+                         "SPLAT_TRAIN_UNRELIABLE", "REAL2SIM_UNRELIABLE", "XRAY_UNPAIRED", "MOLECULE_MISMATCH"})
 #: The largest ``op/notes.json`` the worker reads.
 NOTES_MAX_BYTES = 16384
 

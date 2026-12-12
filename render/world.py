@@ -101,7 +101,9 @@ total, *, actor)``; ``open_range`` and ``copy_bytes``, a ranged read for the sto
 ``RECLAIM_FULL_S``; ``tree_of`` and ``tree_summary``; ``wait(tenant, scope, world, until, wait_s)``, one held request
 with no session; the groups, ``group_open``, ``group_members``, ``group_get`` and ``group_close``, and
 ``admission(tenant, scope, world)``, what the dispatcher reads of a member branch's group; ``read_files(tenant,
-scope, world, version, paths, *, max_bytes)``, a few small files' bytes (``world_compare``'s reports).
+scope, world, version, paths, *, max_bytes)``, a few small files' bytes (``world_compare``'s reports); and for the
+merge queue (``worldqueue``), ``blocking(fn)``, ``merge_base``, ``blob`` and ``compose(tenant, scope, world, files, *,
+if_head, by, images, actor)``, a version written from held bytes on the head it names.
 """
 from __future__ import annotations
 
@@ -158,6 +160,9 @@ BRANCHES = "branches/"
 TAGS = "tags/"
 BRANCH_KIND = "render.world_branch.v1"
 TAG_KIND = "render.world_tag.v1"
+PIN_BUMP_KIND = "render.world_pin_bump.v1"
+#: The consumers one ``world_pin_bump`` moves.
+PIN_BUMP_MAX = 32
 GROUPS = "groups/"
 GROUP_KIND = "render.group.v1"
 WAIT_KIND = "render.world_wait.v1"
@@ -1328,10 +1333,12 @@ class Worlds:
 
     async def tag(self, tenant: str, scope: Any, world: str, version: Any, name: Any, *, checks: Any = None,
                   actor: Any = None) -> dict[str, Any]:
-        """``render.world_tag.v1`` ``{kind, world, version, name, checks, at, actor, already}``: an immutable name for
-        one version (``tags/<name>.json``, create-only), a target children rebase onto. ``checks`` are what passed
-        before the tag, ``[{id, status: pass, fail or not_measured, report_sha256?}]``. The same name on the same
-        version answers the first tag, ``already: true``; on another version it is ``WORLD_TAG_EXISTS``."""
+        """``render.world_tag.v1`` ``{kind, world, version, name, checks, interface, at, actor, already}``: an
+        immutable name for one version (``tags/<name>.json``, create-only), a target children rebase onto. ``checks``
+        are what passed before the tag, ``[{id, status: pass, fail or not_measured, report_sha256?}]``; ``interface``
+        is that version's ``worldmerge.interface_of`` (``{sha256, paths}``, null when its ``world.types.json`` marks
+        no interface), which ``world_pin_bump`` compares. The same name on the same version answers the first tag,
+        ``already: true``; on another version it is ``WORLD_TAG_EXISTS``."""
         scope, actor = scope_of(scope), actor_of(actor)
         if not isinstance(name, str) or not TAG_RE.fullmatch(name):
             raise RenderRefusal("BAD_REQUEST", "a tag name is 1-63 of [A-Za-z0-9_.-]")
@@ -1349,9 +1356,11 @@ class Worlds:
                                 "not_measured, report_sha256?}")
 
         def make() -> dict[str, Any]:
-            self._record(tenant, scope, world, version)
+            record = self._record(tenant, scope, world, version)
+            rules = worldmerge.types_of(self._control(tenant, scope, record["files"], worldmerge.TYPES_FILE))
             doc = {"kind": TAG_KIND, "world": world, "version": version, "name": name, "checks": checks,
-                   "at": iso(self.clock()), "actor": actor}
+                   "interface": worldmerge.interface_of(record["files"], rules), "at": iso(self.clock()),
+                   "actor": actor}
             name_of = f"worlds/{tenant}/{scope}/{world}/{TAGS}{name}.json"
             if self.store.write_once(name_of, _canonical(doc)):
                 return {**doc, "already": False}
@@ -1363,6 +1372,83 @@ class Worlds:
         answer = await self._run(make)
         self.wake(tenant, scope, world)   # a wait on this tag answers now
         return answer
+
+    async def pin_bump(self, tenant: str, scope: Any, world: str, tag: Any, consumers: Any, *,
+                       images: Mapping[str, str], actor: Any = None) -> dict[str, Any]:
+        """``render.world_pin_bump.v1``: move each consumer's pin on this asset world to its tag ``tag``, one branch a
+        consumer (part 5 number 15; the blast-radius rule: a shared asset goes out one consumer at a time, and a
+        consumer that regresses stays on its old pin). ``consumers`` is ``[{world, pin}]``, at most
+        ``PIN_BUMP_MAX``: each world's head must hold a ``pins.json`` (``worldtypes`` type ``pins``) whose pin
+        ``pin`` names this world. All are checked before anything is written. For each, a branch
+        ``pin-<pin>-<tag>`` of the consumer's head is made and its ``pins.json`` rewritten with that pin alone moved
+        to ``{name, world, version, tag, interface?}`` (``if_version`` 0, ``by: {pin_bump}``). It answers per
+        consumer ``{world, pin, from, branch, interface_changed, already}``: ``interface_changed`` compares the pin's
+        recorded interface hash with the tag's (null when either has none), ``already`` when the pin stands at the
+        tag (no branch) or the branch exists (its record). It never merges or promotes: the consumer's owner checks
+        the branch and lands it with ``world_promote``. A tag not on this world is ``WORLD_TAG_NOT_FOUND``."""
+        scope, actor = scope_of(scope), actor_of(actor)
+        if not isinstance(tag, str) or not TAG_RE.fullmatch(tag):
+            raise RenderRefusal("BAD_REQUEST", "tag is a tag name of this world, 1-63 of [A-Za-z0-9_.-]")
+        if (not isinstance(consumers, list) or not 1 <= len(consumers) <= PIN_BUMP_MAX
+                or not all(isinstance(c, dict) and set(c) == {"world", "pin"} and isinstance(c["world"], str)
+                           and isinstance(c["pin"], str) and TAG_RE.fullmatch(c["pin"])
+                           and TAG_RE.fullmatch(f"pin-{c['pin']}-{tag}") for c in consumers)
+                or len({(c["world"], c["pin"]) for c in consumers}) != len(consumers)):
+            raise RenderRefusal("BAD_REQUEST", f"consumers lists 1 to {PIN_BUMP_MAX} distinct {{world, pin}}, each pin "
+                                "a name of [A-Za-z0-9_.-] short enough that pin-<pin>-<tag> is at most 63")
+
+        def check() -> tuple[dict[str, Any], list[tuple[dict, dict, dict[str, str], dict]]]:
+            raw = self.store.read(f"worlds/{tenant}/{scope}/{world}/{TAGS}{tag}.json")
+            if raw is None:
+                raise RenderRefusal("WORLD_TAG_NOT_FOUND", f"world {world} has no tag {tag}", 404)
+            held, rows = json.loads(raw), []
+            for c in consumers:
+                head = self._record(tenant, scope, c["world"], None)
+                data = self._control(tenant, scope, head["files"], worldmerge.PINS_FILE)
+                pins = worldtypes.pins_of(data) if data is not None else None
+                if pins is None:
+                    raise RenderRefusal("BAD_REQUEST", f"world {c['world']} holds no {worldmerge.PINS_FILE} of "
+                                        "{pins: [{name, world, version, tag?, interface?}]}")
+                if c["pin"] not in pins:
+                    raise RenderRefusal("BAD_REQUEST", f"{worldmerge.PINS_FILE} of world {c['world']} has no pin "
+                                        f"{c['pin']}")
+                now = json.loads(pins[c["pin"]])
+                if now["world"] != world:
+                    raise RenderRefusal("BAD_REQUEST", f"pin {c['pin']} of world {c['world']} names world "
+                                        f"{now['world']}, not {world}")
+                rows.append((c, head, pins, now))
+            return held, rows
+        held, rows = await self._run(check)
+        interface = held.get("interface")
+        moved = {"world": world, "version": held["version"], "tag": tag,
+                 **({"interface": interface["sha256"]} if interface else {})}
+        answers = []
+        for c, head, pins, now in rows:
+            row: dict[str, Any] = {"world": c["world"], "pin": c["pin"], "from": now, "branch": None,
+                                   "interface_changed": (now["interface"] != interface["sha256"]
+                                                         if interface and now.get("interface") else None),
+                                   "already": False}
+            if now["version"] == held["version"] and now.get("tag") == tag:
+                answers.append({**row, "already": True})
+                continue
+            name = f"pin-{c['pin']}-{tag}"
+            try:
+                branch = await self.branch(tenant, scope, c["world"], head["version"], name, images=images,
+                                           actor=actor)
+            except RenderRefusal as refusal:
+                if refusal.code != "WORLD_BRANCH_EXISTS":
+                    raise
+                answers.append({**row, "branch": refusal.details.get("branch"), "already": True})
+                continue
+            pins = {**pins, c["pin"]: json.dumps({"name": c["pin"], **moved}, sort_keys=True)}
+            written = await self.change(tenant, scope, branch["world"],
+                                        write=[{"path": worldmerge.PINS_FILE,
+                                                "content": worldtypes.pins_bytes(pins).decode("utf-8")}],
+                                        if_version=0, images=images, actor=actor,
+                                        by={"pin_bump": {"world": world, "tag": tag, "pin": c["pin"]}})
+            answers.append({**row, "branch": {"world": branch["world"], "name": name, "version": written["version"]}})
+        return {"kind": PIN_BUMP_KIND, "world": world, "tag": tag, "version": held["version"], "interface": interface,
+                "consumers": answers}
 
     async def diff(self, tenant: str, scope: Any, world: str, version: Any, to_world: Any, to_version: Any, *,
                    prefix: Any = "", text: bool = True) -> dict[str, Any]:
@@ -2271,3 +2357,46 @@ class Worlds:
             return {"world": world, "head": head, "since": start, "events": rows, "more": len(later) > EVENTS_MAX}
         return await self._run(read)
 
+
+    # -- what the merge queue (``worldqueue``) reads and writes, on the caller's thread except ``blocking`` --------
+
+    async def blocking(self, fn: Callable[[], Any]) -> Any:
+        """``fn`` off the loop on the store's pool, a store failure answered ``STAGING_UNAVAILABLE``."""
+        return await self._run(fn)
+
+    def merge_base(self, tenant: str, scope: Any, a: tuple[str, int], b: tuple[str, int]) -> dict[str, Any] | None:
+        """The nearest common version of two ``(world, version)`` nodes, with its files; None for unrelated ones."""
+        return self._merge_base(tenant, scope_of(scope), a, b)
+
+    def blob(self, tenant: str, scope: Any, sha256: str) -> bytes | None:
+        """A held file's bytes by hash, None when the tenant and scope hold none."""
+        return self._blob(tenant, scope_of(scope), sha256)
+
+    def compose(self, tenant: str, scope: Any, world: str, files: Sequence[Mapping[str, Any]], *, if_head: int,
+                by: Mapping[str, Any], images: Mapping[str, str], actor: Any = None) -> dict[str, Any]:
+        """The world's version ``if_head + 1`` listing exactly ``files``, ``by`` as given: each row ``{path, sha256,
+        bytes}`` held at that size here, or ``{path, content}``, bytes the caller made (merged text), written once at
+        their hash. ``WORLD_MOVED`` when the head is not ``if_head`` or another writer took the version;
+        ``INPUT_UNREADABLE`` for a row not held. It copies nothing and applies no owner or lock rule: its caller, the
+        queue, checks them first, as ``promote`` lands a branch whose writes were checked when they were made."""
+        scope, actor = scope_of(scope), actor_of(actor)
+        head = self._record(tenant, scope, world, None)
+        if head["version"] != if_head:
+            raise self._moved(tenant, scope, world, if_head, head=head["version"])
+        listed = []
+        for f in sorted(files, key=lambda row: row["path"]):
+            if "content" in f:
+                made = {"path": f["path"], **_bytes_of(f["content"])}
+                self.store.write_once(f"blobs/{tenant}/{scope}/{made['sha256']}", made["content"])
+                listed.append({k: made[k] for k in ("path", "sha256", "bytes")})
+                continue
+            if self.store.held(f"blobs/{tenant}/{scope}/{f['sha256']}") != f["bytes"]:
+                raise unreadable(f["path"])
+            listed.append({k: f[k] for k in ("path", "sha256", "bytes")})
+        if len(listed) > MAX_FILES or len({f["path"] for f in listed}) != len(listed):
+            raise RenderRefusal("BAD_REQUEST", f"a version lists at most {MAX_FILES} files, each path once")
+        record = version_record(world, if_head + 1, _ref(head), listed, images, iso(self.clock()), actor=actor,
+                                by=by, branch=head.get("branch"))
+        if not self._put(tenant, scope, record):
+            raise self._moved(tenant, scope, world, if_head)
+        return record

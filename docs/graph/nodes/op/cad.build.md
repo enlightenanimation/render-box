@@ -33,5 +33,6 @@ A parametric CAD part from code: the call's Python script runs build123d (Apache
 - [nurb](../repo/shpigford--nurb.md) (`repo:shpigford/nurb`) alternative to this
 - [csgrs (Hyper geometry stack)](../repo/timschmidt--csgrs.md) (`repo:timschmidt/csgrs`) alternative to this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
 - [CadQuery](../tool/cadquery.md) (`tool:cadquery`) alternative to this
 - [FreeCAD](../tool/freecad.md) (`tool:freecad`) alternative to this

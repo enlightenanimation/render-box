@@ -147,7 +147,8 @@
             "enum": [
               "high",
               "normal",
-              "low"
+              "low",
+              "training"
             ],
             "type": "string"
           },
@@ -405,7 +406,8 @@
             "enum": [
               "high",
               "normal",
-              "low"
+              "low",
+              "training"
             ],
             "type": "string"
           },
@@ -1327,6 +1329,64 @@
       "world": true
     },
     {
+      "description": "Moves the pin each consumer world holds on this asset world to the asset's tag, one branch a consumer, so a shared asset goes out a world at a time and a world that regresses stays on its old pin. Each consumer's head must hold pins.json ({pins: [{name, world, version, tag?, interface?}]}) with that pin naming this world. For each it makes the branch pin-<pin>-<tag> with only that pin moved, and answers from (the pin as it stood), branch and interface_changed: whether the tag's interface hash (world.types.json's interface: true paths, recorded by world_tag) differs from the pin's, null when either has none. It never merges or promotes: check the branch, then world_promote it. A pin already at the tag, or a branch already made, answers already: true.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "consumers": {
+            "items": {
+              "properties": {
+                "pin": {
+                  "description": "1-63 of [A-Za-z0-9_.-].",
+                  "type": "string"
+                },
+                "world": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "world",
+                "pin"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "1-63 of [A-Za-z0-9_.-].",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id",
+          "tag",
+          "consumers"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_pin_bump",
+      "output": "render.world_pin_bump.v1",
+      "path": "/render/worlds/{world_id}/pin-bumps",
+      "query": [],
+      "state": "world_write",
+      "world": true
+    },
+    {
       "description": "Lands a branch (its world id) as this world's next version, its files exactly the branch head's, by: {promote}. if_head is this world's head as you read it: if the head moved, WORLD_MOVED with head, and of two promotes on one head only one lands. A branch that does not hold that head is WORLD_MOVED with merge: true (world_merge this world into the branch first); one that still holds conflicts/ is MERGE_CONFLICTED.",
       "destructive": false,
       "grant": "write",
@@ -1476,7 +1536,8 @@
                 "enum": [
                   "high",
                   "normal",
-                  "low"
+                  "low",
+                  "training"
                 ],
                 "type": "string"
               }
@@ -1804,7 +1865,8 @@
             "enum": [
               "high",
               "normal",
-              "low"
+              "low",
+              "training"
             ],
             "type": "string"
           },
@@ -1942,6 +2004,309 @@
       "path": "/render/worlds/{world_id}/compare",
       "query": [],
       "state": "world_read",
+      "world": true
+    },
+    {
+      "description": "Queues a branch (its world id, at version or its head) to land in this world, the target, with the next train. Its spend is measured from the engine's records of the calls and sessions its versions name and those listed here; spend counts, marked reported, only where no record exists. A spend that takes the member's, the group's or the queue's budget over trips the breaker: QUEUE_SPEND_BREAKER. resolutions are how the branch settled conflicts ({path, base, ours, theirs: sha256, choice}); once it lands, the queue replays each on the same conflict as a suggestion. QUEUE_FROZEN while the queue is frozen. Answers the entry and its place in line; then world_queue_run.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "calls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resolutions": {
+            "items": {
+              "properties": {
+                "base": {
+                  "type": "string"
+                },
+                "choice": {
+                  "type": "string"
+                },
+                "ours": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "theirs": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "choice"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "sessions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "spend": {
+            "properties": {
+              "credits": {
+                "type": "number"
+              },
+              "machine_s": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id",
+          "branch"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_queue_submit",
+      "output": "render.world_queue_entry.v1",
+      "path": "/render/worlds/{world_id}/queue",
+      "query": [],
+      "state": "world_write",
+      "world": true
+    },
+    {
+      "description": "The queue of this world: its config (checks, batch size, frozen paths, budgets), every entry with its state (queued, testing, landed, refused, escalated with its owner, reverted) and reason, the trains and their tags, the open train's continuation (work) and the revert bisect's (revert_work), the breakers and the recorded resolutions.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_queue_get",
+      "output": "render.world_queue.v1",
+      "path": "/render/worlds/{world_id}/queue",
+      "query": [],
+      "state": "world_read",
+      "world": true
+    },
+    {
+      "description": "Moves the queue on by at most max_steps checks (default 4, at most 16) and answers more: true while work is left: call it again. A train takes up to 8 queued entries; each is refused alone for what tier 0 finds (conflicts/ files, paths another branch owns, derived files edited by hand, frozen paths), the rest merge in order and are checked against the target head: tier 0, tier 1 non-regression (the configured timelines and render.env.v1 rubric) and the rebuild check. A green train lands as the target's next version, tagged queue-<n> with its checks. A red one bisects; the culprit is refused, or escalated to its owner when it worsens a blocker lane, and never lands; the entries before it land. QUEUE_BUSY while another run holds the queue. It holds no machine and starts nothing.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "max_steps": {
+            "type": "integer"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_queue_run",
+      "output": "render.world_queue_run.v1",
+      "path": "/render/worlds/{world_id}/queue/run",
+      "query": [],
+      "state": "world_write",
+      "world": true
+    },
+    {
+      "description": "Takes back a landed entry as the target's next version: each path it changed returns to its bytes before it. A path changed since is QUEUE_REVERT_CONFLICT, escalated, and nothing is written. With bisect {good, bad, check} instead of entry, the landed trains between the two versions and then that train's entries are bisected by the check against version good, a few steps a call (more: true: call again with neither), and the culprit is reverted. A path reverted 3 times in an hour is frozen and escalated to its owner.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "bisect": {
+            "properties": {
+              "bad": {
+                "type": "integer"
+              },
+              "check": {
+                "enum": [
+                  "all",
+                  "tier1",
+                  "rebuild"
+                ],
+                "type": "string"
+              },
+              "good": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "good",
+              "bad"
+            ],
+            "type": "object"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "max_steps": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_queue_revert",
+      "output": "render.world_queue_revert.v1",
+      "path": "/render/worlds/{world_id}/queue/revert",
+      "query": [],
+      "state": "world_write",
+      "world": true
+    },
+    {
+      "description": "Sets the queue's checks (timelines: studio.timeline.v1 paths; env: {path of a render.env.v1 rubric, reports: {verifier id: path of its metrics.json}}), batch_max (1 to 8), frozen globs (freeze, unfreeze) or the whole queue (frozen), and budgets: budget for the queue, budgets {group: budget or null} over a group's own. if_rev is the revision you read: QUEUE_MOVED when another write landed first.",
+      "destructive": false,
+      "grant": "write",
+      "input": {
+        "properties": {
+          "actor": {
+            "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made this, kept on the version it makes; never an identity (the key is).",
+            "type": "string"
+          },
+          "batch_max": {
+            "type": "integer"
+          },
+          "budget": {
+            "properties": {
+              "credits": {
+                "type": "number"
+              },
+              "machine_s": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "budgets": {
+            "type": "object"
+          },
+          "checks": {
+            "properties": {
+              "env": {
+                "type": "object"
+              },
+              "timelines": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "freeze": {
+            "items": {
+              "properties": {
+                "glob": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "glob"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "if_rev": {
+            "type": "integer"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "unfreeze": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_queue_config",
+      "output": "render.world_queue.v1",
+      "path": "/render/worlds/{world_id}/queue/config",
+      "query": [],
+      "state": "world_write",
       "world": true
     },
     {

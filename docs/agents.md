@@ -46,7 +46,7 @@ What your agent then holds: Claude Code, given Render Box as its only server, re
 Each folder in `skills/` is one skill: a `SKILL.md` your agent reads when the task fits. Copy the whole folder into
 your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's `.claude/skills/`). One skill's Blender
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
-`python3 render/blender_files.py examples` first to put it beside its page. There are 56; these are the core ones:
+`python3 render/blender_files.py examples` first to put it beside its page. There are 57; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |

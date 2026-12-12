@@ -46,6 +46,7 @@ Lossless raster image format with alpha; sprite sheets and frames.
 - [cad.build](../op/cad.build.md) (`op:cad.build`) uses this
 - [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
 - [matte.render](../op/matte.render.md) (`op:matte.render`) uses this
+- [measure.mesh_match](../op/measure.mesh_match.md) (`op:measure.mesh_match`) uses this
 - [measure.visual](../op/measure.visual.md) (`op:measure.visual`) uses this
 - [model.preview](../op/model.preview.md) (`op:model.preview`) uses this
 - [splat.train](../op/splat.train.md) (`op:splat.train`) uses this

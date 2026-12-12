@@ -18,6 +18,7 @@ Permissive two-clause BSD licence: keep the copyright notice in source and binar
 - [openreality](../repo/reality-opened--openreality.md) (`repo:reality-opened/openreality`) requires this
 - [assimp](../tool/assimp.md) (`tool:assimp`) requires this
 - [eigenpy](../tool/eigenpy.md) (`tool:eigenpy`) requires this
+- [lpips-alex-lin](../tool/lpips-alex-lin.md) (`tool:lpips-alex-lin`) requires this
 - [mediainfo](../tool/mediainfo.md) (`tool:mediainfo`) requires this
 - [mve](../tool/mve.md) (`tool:mve`) requires this
 - [mvs-texturing](../tool/mvs-texturing.md) (`tool:mvs-texturing`) requires this

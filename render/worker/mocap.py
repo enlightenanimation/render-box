@@ -12,8 +12,10 @@ Loaded by path from ``ml_media.py mocap`` (``-I`` keeps this folder off ``sys.pa
 4. the model (MIT): video to joint positions, positions to each joint's rotation, on the reference skeleton
    ``mocap_human.json`` (human.build's game_engine rig, built once by MoCapAnything's own custom-rig steps); the arm
    bones then take their swing from the joint positions (``AIMED``, ``aim_arms``), which keep a raised arm's height;
-5. the root's travel from the matte's box (a still camera of ``hfov_deg``) against the posed skeleton's own height that
-   frame (``pose_heights``), so raised arms or a crouch never read as a step, written as BVH on that skeleton;
+5. the root's travel in a still camera of ``hfov_deg``: its depth from how large the legs stand in the picture
+   (MediaPipe's hips, knees and ankles against the posed skeleton's, ``leg_scale``), which the arms never touch; the
+   matte's box against the posed skeleton's own height (``pose_heights``) where the legs are not seen. Written as BVH
+   on that skeleton;
 6. the check (``verify``): the skeleton projected back onto the picture against MediaPipe's body landmarks (pixels),
    foot slide while a foot is down (centimetres), and joints turned past a human range (``LIMITS_DEG``). A motion that
    fails one is refused by name (``REFUSALS``);
@@ -62,6 +64,9 @@ BAKED_SHA256 = {MATTE_WEIGHTS: "392bd8e39a17da4cb159aa431ddb482a819b041765bed535
 LANDMARKS = {11: "upperarm_l", 12: "upperarm_r", 13: "lowerarm_l", 14: "lowerarm_r", 15: "hand_l", 16: "hand_r",
              23: "thigh_l", 24: "thigh_r", 25: "calf_l", 26: "calf_r", 27: "foot_l", 28: "foot_r"}
 FEET = ("ball_l", "ball_r")
+#: The landmarks the root's depth is read from (``leg_scale``): the hips and the ankles, which raised arms, hands,
+#: sleeves, hair and a shrug never move. A frame needs one of each pair seen (visibility over 0.5).
+LEGS = ((23, 24), (27, 28))
 #: The most a joint turns from its rest, in degrees, before it is past a human range (a generous cap per joint; the
 #: model's own joints beyond these names are not checked).
 LIMITS_DEG = {"spine_01": 60, "spine_02": 45, "spine_03": 45, "neck_01": 70, "head": 80, "clavicle_l": 45,
@@ -598,18 +603,56 @@ def pose_heights(ref: Mapping[str, Any], local: Any) -> Any:
     return np.maximum(points.max(1), joints[:, crown] + above) - points.min(1)
 
 
-def travel(boxes: Any, width: int, height: int, hfov_deg: float, tall_m: Any, fps: float) -> Any:
-    """The root's travel (F x 3, metres, the BVH's Y-up frame with the camera looking down -Z) from the subject's box in
-    a still camera of ``hfov_deg``: its depth from its height in the picture against how tall the posed skeleton stands
-    that frame (``tall_m``, one number or one a frame: ``pose_heights``), across from its box's middle, low-passed at
-    2 Hz and starting at the origin. With one standing height a raise of the arms grows the box and reads as a step
-    towards the camera (0.31 m on the rendered arm-raise, 11 Dec 2026); the pose's own height keeps it still. A box cut
-    off by the frame still reads as a step away; the report says so."""
+def leg_scale(pos: Any, names: list[str], marks: Any, seen: Any) -> Any:
+    """How many pixels a metre of the legs' height spans in the picture each frame (NaN where a pair of ``LEGS`` was
+    not seen): MediaPipe's hips over its ankles (the middle of each pair seen) against the posed skeleton's (``pos``,
+    F x J x 3, Y up, any root), both upright heights. A turn from the camera, raised arms or a shrug change neither; a
+    crouch or spread legs shorten both. (A 3D weak-perspective fit of six leg landmarks was tried: the legs are nearly
+    flat, so two pixels of noise stretched its scale up to 13 per cent.)"""
+    import numpy as np  # noqa: PLC0415
+
+    marks, seen, pos = np.asarray(marks, float), np.asarray(seen, float), np.asarray(pos, float)
+
+    def middle(pair: tuple[int, int]) -> tuple[Any, Any]:
+        ok = (seen[:, list(pair)] > 0.5) & np.isfinite(marks[:, list(pair), 1])
+        y = np.where(ok, marks[:, list(pair), 1], 0.0).sum(1) / np.maximum(ok.sum(1), 1)
+        ks = [names.index(LANDMARKS[m]) for m in pair]
+        tall = np.where(ok, pos[:, ks, 1], 0.0).sum(1) / np.maximum(ok.sum(1), 1)
+        return np.where(ok.any(1), y, np.nan), tall
+
+    (hip_px, hip_m), (ankle_px, ankle_m) = middle(LEGS[0]), middle(LEGS[1])
+    span_px, span_m = ankle_px - hip_px, hip_m - ankle_m
+    return np.where((span_px > 0) & (span_m > 0.1), span_px / np.where(span_m > 0.1, span_m, 1.0), np.nan)
+
+
+def legs_read(scale: Any) -> bool:
+    """Whether ``scale`` (``leg_scale`` a frame, NaN where unread) has a reading for at least half the frames."""
+    import numpy as np  # noqa: PLC0415
+
+    if scale is None:
+        return False
+    s = np.asarray(scale, float)
+    return bool(len(s)) and int((np.isfinite(s) & (s > 0)).sum()) * 2 >= len(s)
+
+
+def travel(boxes: Any, width: int, height: int, hfov_deg: float, tall_m: Any, fps: float, scale: Any = None) -> Any:
+    """The root's travel (F x 3, metres, the BVH's Y-up frame with the camera looking down -Z) in a still camera of
+    ``hfov_deg``, across from the subject's box's middle, low-passed at 2 Hz and starting at the origin. Its depth comes
+    from ``scale`` (F, pixels a metre of the legs, NaN where unread: ``leg_scale``) when at least half the frames have
+    one, the gaps filled between their neighbours: legs a metre long at depth d span f / d pixels whatever the arms do.
+    Otherwise from the box's height against how tall the posed skeleton stands that frame (``tall_m``, one number or one
+    a frame: ``pose_heights``); the box's top is the hands when they are up, and hands, sleeves or hair the skeleton does
+    not reach still read as a step towards the camera (0.16 m on the rendered arm-raise, 12 Dec 2026), which the legs
+    do not. A box or legs cut off by the frame still read as a step away."""
     import numpy as np  # noqa: PLC0415
 
     f = (width / 2) / math.tan(math.radians(hfov_deg) / 2)
     b = np.asarray(boxes, float)
     depth = f * np.broadcast_to(np.asarray(tall_m, float), (len(b),)) / np.maximum(b[:, 3], 1.0)
+    if legs_read(scale):
+        s = np.asarray(scale, float)
+        known = np.flatnonzero(np.isfinite(s) & (s > 0))
+        depth = f / np.interp(np.arange(len(b)), known, s[known])
     across = (b[:, 0] + b[:, 2] / 2 - width / 2) * depth / f
     path = np.stack([across, np.zeros_like(across), -depth], 1)
     path = lowpass(path, 2.0, fps)
@@ -884,8 +927,16 @@ def run(spec: Mapping[str, Any], mc: Any, retarget: Callable[[Path, Mapping[str,
     lap("model")
     standing = float(ref["standing_m"])
     hfov = float(p.get("hfov_deg", 60))
-    root = travel(boxes, width, height, hfov, pose_heights(ref, local), FPS) if p.get("travel", "image") == "image" else \
+    step = CHECK_EVERY
+    marks, seen = body_landmarks(tools["models"], list(frames[::step]), FPS / step)
+    scale = np.full(len(local), np.nan)
+    scale[::step] = leg_scale(world(ref, local, np.zeros((len(local), 3)))[1][::step], [str(n) for n in ref["names"]],
+                              marks, seen)
+    moving = p.get("travel", "image") == "image"
+    depth_from = ("legs" if legs_read(scale) else "box") if moving else None
+    root = travel(boxes, width, height, hfov, pose_heights(ref, local), FPS, scale) if moving else \
         np.zeros((len(local), 3))
+    lap("landmarks")
     rot, pos = world(ref, local, root)
     raw = as_motion(mc, ref, rot, pos)
     names = list(raw.names)
@@ -896,8 +947,6 @@ def run(spec: Mapping[str, Any], mc: Any, retarget: Callable[[Path, Mapping[str,
     (OUT / f"{name}.bvh").write_text(mc.write_bvh(motion))
     (OUT / "motion.json").write_text(json.dumps(mc.source_doc(motion, feet=FEET), separators=(",", ":")) + "\n")
     lap("bvh")
-    step = CHECK_EVERY
-    marks, seen = body_landmarks(tools["models"], list(frames[::step]), FPS / step)
     found = int((seen.max(1) > 0).sum()) * step
     rep = reprojection(motion.pos[::step], names, marks, seen, boxes[::step])
     scores = mc.motion_scores(posed)
@@ -912,7 +961,8 @@ def run(spec: Mapping[str, Any], mc: Any, retarget: Callable[[Path, Mapping[str,
                       if dev == "cuda" else None}), flush=True)
     facts = {"frames": len(frames), "fps": FPS, "source_fps": round(rate, 4), "size": [width, height],
              "subject_missing_frames": missing, "person_frames": found, "hfov_deg": hfov,
-             "travel": p.get("travel", "image"), "skeleton": {"joints": len(names), "standing_m": round(standing, 4)},
+             "travel": p.get("travel", "image"), "travel_depth_from": depth_from,
+             "skeleton": {"joints": len(names), "standing_m": round(standing, 4)},
              "arms_aimed_deg": arms,
              "cleanup": [{"pass": row["pass"], "skate_before_m_s": row["before"]["skate_mean"],
                           "skate_after_m_s": row["after"]["skate_mean"], "detail": row["detail"]}

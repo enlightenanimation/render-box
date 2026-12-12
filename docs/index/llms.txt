@@ -128,6 +128,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 
 - `skills/render-box/SKILL.md`: Render video, images, 3D, documents and diagrams with Render Box (MCP at /render/mcp, REST under /render) with ops_list, call_start, call_wait and call_get. Tools: blender, ffmpeg, graphviz, hyperframes, manim, mermaid-cli, typst.
 - `skills/render-box-3d-assets/SKILL.md`: Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE... Tools: assimp, blender, build123d, draco3dgltf, f3d, gltf-transform, gltf-validator, gltfpack, kiln, libtbb12, meshoptimizer, mve, mvs-texturing, numpy, three, trimesh, usd-core.
+- `skills/render-box-3d-code-eval/SKILL.md`: Score any LLM-written 3D program (build123d CAD, Blender Python, a mesh-writing script) against a reference shape on Render Box - run it, check it executed, measure six silhouettes and the Chamfer... Tools: blender, build123d, numpy, trimesh.
 - `skills/render-box-audio/SKILL.md`: Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with... Tools: beat-this, beat_this-final0, beat_this-small0, ffmpeg, fluidsynth, librosa, mido, musescore-general-soundfont, numpy, opentimelineio, pyloudnorm, tone.
 - `skills/render-box-blender/SKILL.md`: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Tools: blender.
 - `skills/render-box-chemistry/SKILL.md`: Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with... Tools: ase, blender, cantera, mdanalysis, numpy, posebusters, pymatgen, pyscf, python, rdkit, selfies, spyrmsd, tblite, torch, transformers.
@@ -144,7 +145,7 @@ Each package skill teaches one kind of work; load it before you use the tools it
 - `skills/render-box-lottie-thorvg/SKILL.md`: Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it... Tools: blender, chrome-headless-shell, lottie-web, thorvg-python.
 - `skills/render-box-manim/SKILL.md`: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and... Tools: blender, manim, manimpango, pycairo.
 - `skills/render-box-materials/SKILL.md`: Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0... Tools: blender.
-- `skills/render-box-merge/SKILL.md`: Settle a Render Box merge that world_merge could not finish (conflicts/ records, a derived file to rebuild, a .blend or generated media changed on both sides), recording every decision with its... Tools: blender.
+- `skills/render-box-merge/SKILL.md`: Settle a Render Box merge that world_merge could not finish (conflicts/ records, a derived file to rebuild, a .blend or generated media changed on both sides), recording every decision with its... Tools: blender, mujoco, pin.
 - `skills/render-box-pages/SKILL.md`: Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Tools: babylonjs, chrome-headless-shell, d3, hyperframes, lottie-web, p5, three.
 - `skills/render-box-procedural/SKILL.md`: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader,... Tools: blender, numpy, pillow, python, three.
 - `skills/render-box-read-text/SKILL.md`: Read text out of images and PDFs on Render Box with rapidocr, python-doctr and pypdfium2 in sandbox.run (tesseract on both images), and prove the reading against a known sentence. Tools: numpy, pillow, pypdfium2, python, python-doctr, rapidocr, typst.
@@ -181,7 +182,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - blender.check: `blender.check` (render-box-blender)
 - blender.render: `blender.render` (render-box-blender, render-box-chemistry, render-box-manim)
 - board.from_previs: `board.from_previs` (render-box-cinematic-short, render-studio-storyboard)
-- cad.build: `cad.build` (render-box-3d-assets)
+- cad.build: `cad.build` (render-box-3d-assets, render-box-3d-code-eval)
 - chem.batch: `chem.batch` (render-box-chemistry)
 - chem.measure: `chem.measure` (render-box-chemistry)
 - chem.run: `chem.run` (render-box-chemistry)
@@ -213,6 +214,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - measure.audio_match: `measure.audio_match` (no skill yet)
 - measure.cuts: `measure.cuts` (no skill yet)
 - measure.layout: `measure.layout` (render-box-vision-measure)
+- measure.mesh_match: `measure.mesh_match` (render-box-3d-code-eval)
 - measure.motion: `measure.motion` (render-studio-animation)
 - measure.replay: `measure.replay` (no skill yet)
 - measure.text_match: `measure.text_match` (no skill yet)
@@ -245,7 +247,7 @@ Call `ops_list` for the live list and every parameter; this is the offered open 
 - real2sim.fit_light: `real2sim.fit_light` (render-box-real2sim)
 - real2sim.fit_pose: `real2sim.fit_pose` (render-box-real2sim)
 - real2sim.reconstruct: `real2sim.reconstruct` (render-box-real2sim)
-- sandbox.run: `sandbox.run` (render-box-3d-assets, render-box-audio, render-box-cutout-inpaint)
+- sandbox.run: `sandbox.run` (render-box-3d-assets, render-box-3d-code-eval, render-box-audio)
 - score.from_cuts: `score.from_cuts` (render-studio-score-sound)
 - sound.cues: `sound.cues` (render-box-cinematic-short)
 - sound.design: `sound.design` (no skill yet)
@@ -320,7 +322,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version bbe56a7b6d69a974): 4739 nodes (103 format, 37 licence, 1723 method, 191 model, 110 op, 159 paper, 238 project, 1317 repo, 56 skill, 283 tool, 522 verifier) and 7072 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version 5a7a698eba9f84c0): 4744 nodes (103 format, 37 licence, 1723 method, 191 model, 111 op, 159 paper, 238 project, 1317 repo, 57 skill, 286 tool, 522 verifier) and 7090 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 
@@ -368,7 +370,6 @@ Tools in the open image that no skill teaches yet:
 - mesa-vulkan-drivers apt (measured 25.2.8-0ubuntu0.24.04.5) (MIT)
 - inkjs 2.4.0 (MIT)
 - xprite-pixelate 0.2.3 (MIT)
-- mujoco 4.1.0 (Apache-2.0)
 - cadquery-ocp-novtk 8.0.1.1.0 (Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0)
 - libpinocchio 4.1.0 (BSD-3-Clause)
 - coal 3.0.3 (BSD-3-Clause)
@@ -383,6 +384,9 @@ Tools in the open image that no skill teaches yet:
 - h5py 3.16.0 (BSD-3-Clause)
 - sfizz_render 1.2.3 (BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL)
 - surgepy 1.3.4 (GPL-3.0-or-later)
+- dinov2-small ed25f3a31f01632728cabb09d1542f84ab7b0056 (Apache-2.0)
+- lpips-alex-lin v0.1 (BSD-2-Clause)
+- torchvision-alexnet owt-7be5be79 (BSD-3-Clause)
 - openvoice-v2-converter fd981100305a0e4291f93a9ad169c6d9f7bed54a (MIT)
 - ch_PP-OCRv5_det_mobile rapidocr-v3.10.0 (Apache-2.0)
 - ch_PP-OCRv5_rec_mobile rapidocr-v3.10.0 (Apache-2.0)
