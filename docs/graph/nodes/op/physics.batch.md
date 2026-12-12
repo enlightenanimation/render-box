@@ -7,6 +7,8 @@ Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU 
 - Source: ops.py (OPS['physics.batch'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: parallel simulation, physics replicas, physics.batch, 批量物理模拟
 
 ## Guidance

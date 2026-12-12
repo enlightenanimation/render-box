@@ -7,6 +7,8 @@ A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by
 - Source: ops.py (OPS['image.cutout'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: alpha cutout, apply a mask, image.cutout, 透明抠图
 
 ## Guidance

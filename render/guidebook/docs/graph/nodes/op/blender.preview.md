@@ -7,6 +7,8 @@ Blender Cycles (on a GPU where the machine has one: the hosted engine asks for a
 - Source: ops.py (OPS['blender.preview'])
 - Status: offered
 - State: world_derived
+- Operation version 2
+- Eligible workers in preference order · g4, l4, cpu
 - Also called: blender, playblast, viewport preview, 视口预览
 - 'blender' also names, in rank order: `tool:blender`, `repo:blender/blender`
 

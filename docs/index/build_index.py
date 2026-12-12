@@ -14,7 +14,7 @@ It also sets the counts the guides state (the operations and skills in ``README.
 Everything comes from the source tree, so the map never says more than the files do: the documents under ``docs/``,
 the skills under ``skills/`` (their front matter, the stage line each stage skill carries, and the kit commands,
 check ids, operations and tools their text names), the engine's offered and open operations (``ops.py``, the rows
-``GET /render/ops`` shows, never an internal or GPU row), the tools of the open image (``images/open/MANIFEST.json``)
+``GET /render/ops`` shows, excluding internal and unoffered legacy rows), the tools of the open image (``images/open/MANIFEST.json``)
 and the examples under ``examples/``. The output is deterministic: sorted, no clock, no host details, so a stale file
 shows up as a diff. In a git checkout only tracked files count (``git ls-files``), so a local leftover never changes
 the index; elsewhere, as in an exported copy with no history, the folders are walked.
@@ -153,8 +153,8 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "face in three-quarter view a spoken line gave 0.73 at no lag, where its own mouth already scored 0.79 three frames "
      "early, and its teeth were soft. A whispered line gave 0.26 on the lit face and 0.32 on the dark one: the whisper "
      "measured low, not the face. Not judged by a person yet."),
-    ("perform a line to a direction (voice acting)", ("audio.speak",), "render-studio-voice", "CPU, GPU", True,
-     "Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in "
+    ("perform a line to a direction (voice acting)", ("audio.speak",), "render-studio-voice", "GPU", True,
+     "Hosted service, 1 Dec 2026. A GPU produced 9.5 s of speech in 94 s and 7.7 s in "
      "92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from "
      "run to run. Not listened to by a person yet."),
     ("direct a line word by word and check it back", ("audio.direct", "audio.line_check", "audio.dialogue_time",
@@ -163,11 +163,11 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "the spoken direction are real controls, and pitch, energy and stress are applied afterwards. audio.line_check, "
      "audio.dialogue_time, audio.voice_consistency and audio.adr read the result back (word error rate, word timing, "
      "turn gaps, same voice, a replaced line's fit)."),
-    ("relight filmed footage", ("video.relight",), "render-studio-lighting", "CPU", True,
+    ("relight filmed footage", ("video.relight",), "render-studio-lighting", "GPU", True,
      "Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast "
      "shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own "
      "can be rendered again under other lamps."),
-    ("grade from a reference picture with a learned model", ("video.grade_match",), "render-studio-grade-deliver", "CPU",
+    ("grade from a reference picture with a learned model", ("video.grade_match",), "render-studio-grade-deliver", "GPU",
      True, "Hosted service, 1 Dec 2026: 4 s of 720p in 19 s. Colour only. The result's mean is held to the share of the "
      "way that strength asks for: a dark shot of lightness 27.4 came out at 22.2 for a reference of 22.9 at strength 1, "
      "where the first image's model alone went to 17.8, darker than both. Check skin."),
@@ -457,8 +457,8 @@ def carried(spec: Any, labels: Mapping[str, Mapping[str, str]] | None) -> bool:
 
 
 def public_ops(tree: Tree) -> list[dict[str, Any]]:
-    """The operations a caller may call and that install nothing, as ``GET /render/ops`` shows them, minus every row
-    that is internal or runs on a GPU, each marked ``carried`` when a proven image carries it."""
+    """Offered public rows with the legacy cpu selector. The machines field describes worker eligibility.
+    The carried flag records image proof where available."""
     ops = load_engine_module(tree, "ops")
     labels = proven_labels(tree)
     rows = []
@@ -468,7 +468,7 @@ def public_ops(tree: Tree) -> list[dict[str, Any]]:
             continue
         rows.append({"name": name, "version": spec.version, "family": spec.family, "state": spec.state,
                      "summary": first_sentence(spec.guidance), "params": sorted(spec.params),
-                     "carried": carried(spec, labels)})
+                     "machines": list(spec.machines), "carried": carried(spec, labels)})
     return rows
 
 
@@ -753,9 +753,8 @@ def render_llms(index: Mapping[str, Any]) -> str:
     out += [f"- `{row['path']}`: {row['why']}" for row in index["start_here"]]
     out += ["", "## Machine learning, by what you want", "",
             "`has run` means the work has completed and passed a check, in the open image or, where the row says so, on "
-            "the hosted service; `not run yet` means nothing here is claimed to work. A row that says GPU ran on the "
-            "hosted service's NVIDIA L4. A service may carry fewer operations: one that `ops_list` does not show is not "
-            "there."]
+            "the hosted service. `not run yet` marks unverified work. CPU and GPU describe worker requirements. "
+            "Historical timings may use different hardware. Check `ops_list` for availability on your host."]
     for state in (HAS_RUN, NOT_RUN):
         out += ["", f"{state.capitalize()}:", ""]
         for row in (r for r in index["ml"] if r["state"] == state):
@@ -793,7 +792,9 @@ def render_llms(index: Mapping[str, Any]) -> str:
             "Check `ops_list` for available operations and parameters. Entries waiting for an image are indexed for discovery.", ""]
     families: dict[str, list[str]] = {}
     for op in index["ops"]:
-        where = ", ".join(op["skills"][:3]) or "no skill yet"
+        machines = op["machines"]
+        hardware = "GPU required" if "cpu" not in machines else "CPU or GPU" if len(machines) > 1 else "CPU"
+        where = hardware + ", " + (", ".join(op["skills"][:3]) or "no skill yet")
         if not op["carried"]:
             where += ", waiting for a proven image"
         families.setdefault(op["family"], []).append(f"`{op['name']}` ({where})")

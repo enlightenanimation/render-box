@@ -7,6 +7,8 @@ Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters
 - Source: ops.py (OPS['ffmpeg.run'])
 - Status: offered
 - State: files
+- Operation version 2
+- Eligible workers in preference order · cpu
 - Also called: FFmpeg command, ffmpeg, filter graph, 音视频命令
 - 'ffmpeg' also names, in rank order: `tool:ffmpeg`
 

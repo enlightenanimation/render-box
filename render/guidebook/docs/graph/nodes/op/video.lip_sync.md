@@ -7,6 +7,8 @@ Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe
 - Source: ops.py (OPS['video.lip_sync'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: lip sync, lipsync, mouth alignment, video.lip_sync, 口型同步
 
 ## Guidance

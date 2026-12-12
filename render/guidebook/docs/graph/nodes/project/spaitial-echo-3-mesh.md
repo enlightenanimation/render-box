@@ -2,9 +2,9 @@
 
 Project · `project:spaitial-echo-3-mesh`
 
-App and API that turns phone captures of whole rooms or buildings into photoreal metric-scale meshes, relightable, exported as GLB, FBX, USDZ or OBJ.
+Echo-3 Mesh reconstructs textured meshes at real-world scale from iPhone scans and supports GLB, FBX, USDZ and OBJ export.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://spaitial.ai/echo-3-mesh
 - Licence: proprietary
 - Also called: echo-3, phone scan to mesh, spaitial
 

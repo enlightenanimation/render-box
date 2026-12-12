@@ -7,6 +7,8 @@ Picks and joins clips from the image's open motion library along a path.
 - Source: ops.py (OPS['motion.match'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: match motion, motion library search, motion.match, 动作匹配
 
 ## Guidance

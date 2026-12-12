@@ -7,6 +7,8 @@ Designed sounds made by code, with no samples: a .design.json input {sounds: [{i
 - Source: ops.py (OPS['sound.design'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: sound design, sound.design, synthesize effects, 音效设计
 
 ## Guidance

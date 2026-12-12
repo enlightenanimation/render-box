@@ -68,5 +68,11 @@ cannot establish age, approval or consent. Neither is a way to build a fresh lik
   Keep the strongest current view first and a complementary view next. Describe each role. Do not invent
   a fidelity switch. Use one low-cost proof within budget. Have the subject approve age, hairline,
   proportions and texture before animation. Stop on rejection. Keep the originals available.
+* Keep originals unchanged. If a phone JPEG contains multiple pictures, export each intended view
+  as one upright RGB PNG before submission. Preserve the view order. Recheck mask dimensions,
+  alpha and orientation against the first view. Never guess which picture a mask covers.
+* For a new shot with an approved likeness, check for reference-to-video and count all subject views.
+  Use a motion clip as a video reference only when the model supports that combination. A required
+  first frame is a separate role. Stop if a view does not fit. Check identity across the entire shot.
 * For expression transfer use an approved source and a compatible motion driver. For a new fictional
   person, start from text. For a continuity question, compare only. A cleanup request needs no new voice.

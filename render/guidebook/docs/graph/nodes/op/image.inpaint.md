@@ -7,6 +7,8 @@ Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.
 - Source: ops.py (OPS['image.inpaint'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: fill missing pixels, image.inpaint, object removal, 图像修复
 
 ## Guidance

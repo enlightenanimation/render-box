@@ -7,6 +7,8 @@ Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU
 - Source: ops.py (OPS['image.geometry'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: image to geometry, image.geometry, monocular geometry, 单目几何
 
 ## Guidance

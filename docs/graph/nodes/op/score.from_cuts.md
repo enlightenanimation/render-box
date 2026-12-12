@@ -7,6 +7,8 @@ Solves the music's tempo from the cut, so the score follows the edit: hits lists
 - Source: ops.py (OPS['score.from_cuts'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: music hit points, score to picture, score.from_cuts, spotting session, 配乐对齐剪辑
 
 ## Guidance

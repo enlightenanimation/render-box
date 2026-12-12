@@ -7,6 +7,8 @@ Checks that a call replays: record and rerun are two records of the same call, t
 - Source: ops.py (OPS['measure.replay'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: measure.replay, replay comparison, verify replay, 回放对比
 
 ## Guidance

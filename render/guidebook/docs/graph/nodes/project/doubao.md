@@ -2,9 +2,9 @@
 
 Project · `project:doubao`
 
-ByteDance assistant and model suite used to produce stick-figure explainer videos.
+Doubao is an AI assistant from ByteDance.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://www.doubao.com/
 - Licence: proprietary
 - Also called: ByteDance Doubao, 豆包
 

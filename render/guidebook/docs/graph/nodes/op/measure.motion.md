@@ -7,6 +7,8 @@ Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (
 - Source: ops.py (OPS['measure.motion'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: measure.motion, motion quality, motion verification, 运动质量评估
 
 ## Guidance

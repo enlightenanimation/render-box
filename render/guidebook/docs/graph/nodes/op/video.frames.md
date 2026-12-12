@@ -7,6 +7,8 @@ Samples frames from a video: every_s seconds, count frames spread evenly, or one
 - Source: ops.py (OPS['video.frames'])
 - Status: offered
 - State: files
+- Operation version 2
+- Eligible workers in preference order · cpu
 - Also called: extract frames, frame sampling, video.frames, 提取视频帧, 视频抽帧
 
 ## Guidance

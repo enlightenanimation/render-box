@@ -7,6 +7,8 @@ Compiles one story source into the forms the other ops take, and checks it on ev
 - Source: ops.py (OPS['story.compile'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: Ink script, branching story, story.compile, 分支剧情
 
 ## Guidance

@@ -7,6 +7,8 @@ Measures whether a clip or picture (subject) shows the face of a reference clip 
 - Source: ops.py (OPS['video.face_match'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: character likeness, face matching, facial identity consistency, human identity alignment, identity alignment, identity drift, same person across shots, video.face_match, 人脸一致性, 身份对齐
 
 ## Guidance

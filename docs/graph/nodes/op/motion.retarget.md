@@ -7,6 +7,8 @@ Puts motion on a figure (figure: a .blend with one armature, such as human.build
 - Source: ops.py (OPS['motion.retarget'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: motion.retarget, retarget skeleton, transfer animation, 动作重定向
 
 ## Guidance

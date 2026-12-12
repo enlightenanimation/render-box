@@ -7,6 +7,8 @@ Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B
 - Source: ops.py (OPS['audio.speak'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: TTS, audio.speak, speech synthesis, synthetic narration, text to speech, 语音合成
 - 'tts' also names, in rank order: `method:elevenlabs-tts`
 

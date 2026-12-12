@@ -7,6 +7,8 @@ Checks a video's hard cuts against its planned cut list: cuts lists the planned 
 - Source: ops.py (OPS['measure.cuts'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: edit timing, measure.cuts, shot boundaries, 镜头切点检测
 
 ## Guidance

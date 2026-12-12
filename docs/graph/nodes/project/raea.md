@@ -2,9 +2,9 @@
 
 Project · `project:raea`
 
-Open project rendering pages plus 3D natively with Bevy and Blitz rather than HTML through a headless browser.
+Raea renders graphics and 3D scenes using Bevy and includes Blitz components for page rendering.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/shinyobjectz/raea
 - 'raea' also names, in rank order: `repo:shinyobjectz/raea`
 
 ## Links

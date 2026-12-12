@@ -38,6 +38,10 @@ the frame. Keep dialogue to the script's spoken share (30% or less of a story fi
 This stage writes no dialogue stem and no `sound/cues.json`: the mix builds the stem on the locked cut, and
 score-sound owns `sound/cues.json`.
 
+Hosted `audio.speak` requires a GPU worker. A legacy `compute` selector of `cpu` can still identify this row.
+Omit `compute` when requesting a quote, then keep the quoted request unchanged. Check `requiresGpu` and
+`eligibleMachines` in SuperDirector's `render_ops` when present. A past CPU benchmark offers no fallback.
+
 ## The loop
 
 1. **Cast once per character.** Write a voice description from the bible (never a real person's name or voice).

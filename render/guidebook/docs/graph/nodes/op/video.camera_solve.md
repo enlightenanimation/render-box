@@ -7,6 +7,8 @@ A filmed plate's camera, solved from its own pictures so CG can be laid on it (w
 - Source: ops.py (OPS['video.camera_solve'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: camera tracking, matchmove, video.camera_solve, 相机解算
 
 ## Guidance

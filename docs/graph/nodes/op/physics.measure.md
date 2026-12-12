@@ -7,6 +7,8 @@ Measures a physics.batch or physics.run result again (its out/rows.npz as trace,
 - Source: ops.py (OPS['physics.measure'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: physics checks, physics.measure, simulation stability, 物理验证
 
 ## Guidance

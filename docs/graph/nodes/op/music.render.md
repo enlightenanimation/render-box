@@ -7,6 +7,8 @@ Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then
 - Source: ops.py (OPS['music.render'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: electronic music, electronic music composition, mini music production, music production, music.render, orchestra, orchestra composition, orchestral arrangement, orchestral composition, orchestration, render stems, synth, synthesiser, synthesizer, virtual instrument, 合成器, 电子音乐, 管弦乐, 管弦乐编曲, 音乐制作
 
 ## Guidance

@@ -7,6 +7,8 @@ A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Sha
 - Source: ops.py (OPS['glsl.render'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: fragment shader, glsl.render, shader animation, 片元着色器
 
 ## Guidance

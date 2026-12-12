@@ -7,6 +7,8 @@ Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, 
 - Source: ops.py (OPS['mix.build'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio mixing, mix stems, mix.build, mixdown, 混音
 
 ## Guidance

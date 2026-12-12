@@ -7,6 +7,8 @@ Places a scene's lines on one clock by their turn timing and reads it back.
 - Source: ops.py (OPS['audio.dialogue_time'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio.dialogue_time, dialogue timing, time a line, 对白时长
 
 ## Guidance

@@ -352,6 +352,7 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
                               "optional": True})
         nodes.append({"id": f"op:{op['name']}", "type": "op", "name": op["name"],
                       "summary": clean(op.get("summary") or op.get("description")), "status": "offered" if op["carried"] else "waiting for a proven image", "state": op["state"],
+                      "machines": list(spec.machines), "version": spec.version,
                       "guidance": clean(spec.guidance), "locator": f"ops.py (OPS[{op['name']!r}])",
                       "aliases": [op.get("family") or "", *OP_ALIASES.get(op["name"], ())], "edges": edges})
     for tool in tools:
@@ -448,7 +449,7 @@ def merge(rows: Iterable[dict[str, Any]], public: bool) -> tuple[dict[str, dict]
         if public and kind not in PUBLIC_TYPES:
             continue
         node = nodes.setdefault(node_id, {"id": node_id, "type": kind})
-        for field in (*NODE_FIELDS, *(METHOD_FIELDS if kind == "method" else ("guidance",) if kind == "op" else ())):
+        for field in (*NODE_FIELDS, *(METHOD_FIELDS if kind == "method" else ("guidance", "machines", "version") if kind == "op" else ())):
             value = row.get(field)
             if field in ("aliases", "formerly"):
                 merged = sorted({a for a in [*node.get(field, []), *(value or [])] if clean(a)})
@@ -633,6 +634,9 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
                                                            ("Licence", "licence"), ("Weights (GB)", "weights_gb"),
                                                            ("Status", "status"), ("State", "state"))]
     lines += [f"- {label}: {value}" for label, value in facts if value not in (None, "")]
+    if node["type"] == "op" and node.get("machines"):
+        lines.append(f"- Operation version {node['version']}")
+        lines.append("- Eligible workers in preference order · " + ", ".join(node["machines"]))
     if node.get("aliases"):
         lines.append("- Also called: " + ", ".join(node["aliases"]))
     if node.get("formerly"):

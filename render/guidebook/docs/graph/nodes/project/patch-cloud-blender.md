@@ -2,9 +2,9 @@
 
 Project · `project:patch-cloud-blender`
 
-Hosted Blender sessions and GPU renders that agents can spawn, up to 16 at once.
+Patch offers hosted Blender sessions, parallel simulations and GPU rendering for agents.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://patch.gg/blender
 - Licence: proprietary
 - Also called: patch cloud blender
 

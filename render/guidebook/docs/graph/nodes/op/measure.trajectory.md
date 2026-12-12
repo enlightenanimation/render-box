@@ -7,6 +7,8 @@ Measures how far a candidate motion is from a target motion, as a run record (ou
 - Source: ops.py (OPS['measure.trajectory'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: compare paths, measure.trajectory, trajectory error, 运动轨迹比较
 
 ## Guidance

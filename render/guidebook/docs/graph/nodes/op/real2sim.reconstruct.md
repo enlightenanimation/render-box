@@ -7,6 +7,8 @@ A filmed room as a metric reference world (World v0), on CPU in a few seconds: i
 - Source: ops.py (OPS['real2sim.reconstruct'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: real to simulation, real2sim.reconstruct, scene reconstruction, 场景重建
 
 ## Guidance

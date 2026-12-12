@@ -7,6 +7,8 @@ Scores sounds with LAION CLAP larger_clap_general (Apache-2.0, its weights in fp
 - Source: ops.py (OPS['measure.audio_match'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: audio similarity, match reference sound, measure.audio_match, 音频相似度
 
 ## Guidance

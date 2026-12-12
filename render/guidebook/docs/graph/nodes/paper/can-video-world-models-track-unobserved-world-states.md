@@ -2,7 +2,7 @@
 
 Paper · `paper:can-video-world-models-track-unobserved-world-states`
 
-Shell-game style tests show autoregressive video diffusion transformers fail to keep hidden object state; recurrent architectures track it better. Known failure for video-model world simulation.
+A video shell game tests hidden state tracking. Several models that predict the ball location after five swaps fail to generalize to longer sequences.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/abs/2608.30692
 - Also called: ar-dit failure, video world model state tracking

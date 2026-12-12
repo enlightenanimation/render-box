@@ -7,6 +7,8 @@ Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images,
 - Source: ops.py (OPS['image.sheet'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: contact sheet, image.sheet, thumbnail grid, 缩略图集
 - 'contact sheet' also names, in rank order: `verifier:animation-contact-hook-phone-sheet-qa`, `method:cut-a-mod-showcase-video-from-contact-sheets`, `method:read-a-screen-capture-through-its-contact-sheet-and-transcript`
 

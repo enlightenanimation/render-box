@@ -7,6 +7,8 @@ Rasterises an SVG to out/image.png with resvg (width, height or zoom), or conver
 - Source: ops.py (OPS['svg.render'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: SVG to PNG, rasterize vector, svg.render, 矢量图栅格化
 
 ## Guidance

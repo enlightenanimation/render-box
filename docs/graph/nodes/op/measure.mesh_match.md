@@ -7,6 +7,8 @@ Scores a 3D program's output against a reference shape: one reward for any progr
 - Source: ops.py (OPS['measure.mesh_match'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: measure.mesh_match, mesh similarity, shape comparison, 网格形状比较
 
 ## Guidance

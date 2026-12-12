@@ -93,8 +93,9 @@ visible part, brought back head and coat.
 
 ## The ML set
 
-These operations need learned models and a GPU build of PyTorch or ONNX Runtime. The hosted Render Box carries them. The open image does
-not, so there `ops_list` shows each one unavailable, with the reason.
+These operations use GPU workers on the hosted service. Earlier CPU benchmark timings below describe historical
+experiments. They do not establish a CPU fallback. Check `machines` in `ops_list` for eligible workers and check
+availability separately. The open image lacks this ML set.
 
 | You want | Operation | Model | Measured, 1 December 2026 |
 | --- | --- | --- | --- |
@@ -103,8 +104,8 @@ not, so there `ops_list` shows each one unavailable, with the reason.
 | A shot graded to a reference, as a LUT | `video.grade_match` | ModFlows | 4 s of 720p in 20 s on CPU |
 | One light added to a shot | `video.relight` | Depth Anything V2 Small | 48 frames of 720p in 43 s on CPU |
 | A higher frame rate | `video.interpolate` | FILM | 47 new 720p frames in 38 s on an L4 |
-| More pixels | `video.upscale` | SeedVR2 3B, L4 only | 30 frames of 360p to 1080p in 208 s on an L4 |
-| A still face that performs a filmed performance | `video.portrait_animate` | LivePortrait (MIT, 0.64 GB, its human weights; faces found by YuNet, never InsightFace), from the next bake | A 5 s 512x512 driver on a 512x512 still in 23 s a call on an L4, 35 s the first on a cold machine (10 Dec); identity 0.91, expression off by 0.17 of each move's range |
+| More pixels | `video.upscale` | SeedVR2 3B | 30 frames of 360p to 1080p in 208 s on an L4 |
+| A still face that performs a filmed performance | `video.portrait_animate` | LivePortrait (MIT, 0.64 GB, its human weights, faces found by YuNet) | A 5 s 512x512 driver on a 512x512 still in 23 s a call on an L4, 35 s the first on a cold machine (10 Dec); identity 0.91, expression off by 0.17 of each move's range |
 | A still's metric depth, normals and field of view | `image.geometry` | MoGe-2 ViT-B (MIT, 0.42 GB), from the next bake | A 1024x768 still in 8 s a call on an L4 (10 Dec); field of view within 5 degrees from 85 degrees up, wider than truth below |
 | How well sounds match a text, or sound like a reference set | `measure.audio_match` | LAION CLAP larger_clap_general (Apache-2.0), stripped to fp16 (0.39 GB), from the next bake | A cold call in 7.4 to 16.8 s on an L4, FAD over 20 against 20 clips in 13 s (10 Dec); the same instrument at 0.97 cosine, another at 0.40 |
 | A still as Gaussian splats for `blender.render` | `image.lift_to_splat` | None of its own: `image.geometry`'s depth, or Depth Anything V2 Small scaled by you | 786,432 splats in 1.1 s from `image.geometry`'s file, 11 s with Depth Anything (L4, 10 Dec); rendered back, match 0.977 |

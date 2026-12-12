@@ -7,6 +7,8 @@ Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.
 - Source: ops.py (OPS['hair.batch'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: hair simulation, hair.batch, strand dynamics, 毛发模拟
 
 ## Guidance

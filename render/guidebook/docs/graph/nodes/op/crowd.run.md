@@ -7,6 +7,8 @@ Walks many simple agents to their goals around each other and around obstacles (
 - Source: ops.py (OPS['crowd.run'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: crowd simulation, crowd.run, pedestrian movement, 人群模拟
 
 ## Guidance

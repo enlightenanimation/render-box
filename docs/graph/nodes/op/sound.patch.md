@@ -7,6 +7,8 @@ Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster th
 - Source: ops.py (OPS['sound.patch'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: Pure Data synthesis, build a synthesizer, modular synthesis, sound.patch, synth patch, 模块化合成
 
 ## Guidance

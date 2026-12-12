@@ -7,6 +7,8 @@ Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by s
 - Source: ops.py (OPS['physics.control'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: controller rollout, physics.control, simulate a controller, 控制器仿真
 
 ## Guidance

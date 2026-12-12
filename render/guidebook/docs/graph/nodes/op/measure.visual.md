@@ -7,6 +7,8 @@ Compares a candidate render with a reference: each of candidate and reference li
 - Source: ops.py (OPS['measure.visual'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: measure.visual, perceptual similarity, visual difference, 视觉相似度
 
 ## Guidance

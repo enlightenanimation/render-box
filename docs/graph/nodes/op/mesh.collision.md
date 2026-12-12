@@ -7,6 +7,8 @@ Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a ca
 - Source: ops.py (OPS['mesh.collision'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: collision geometry, collision mesh, mesh.collision, 碰撞网格
 
 ## Guidance

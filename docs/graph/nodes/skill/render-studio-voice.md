@@ -8,11 +8,11 @@ Cast, direct, generate and pick dialogue takes for a staged film (stage 13, voic
 
 ## Links
 
-- uses [audio.speak](../op/audio.speak.md) (`op:audio.speak`): skills/render-studio-voice/SKILL.md:51 names audio.speak
-- uses [audio.speaker_match](../op/audio.speaker_match.md) (`op:audio.speaker_match`): skills/render-studio-voice/SKILL.md:95 names audio.speaker_match
+- uses [audio.speak](../op/audio.speak.md) (`op:audio.speak`): skills/render-studio-voice/SKILL.md:41 names audio.speak
+- uses [audio.speaker_match](../op/audio.speaker_match.md) (`op:audio.speaker_match`): skills/render-studio-voice/SKILL.md:99 names audio.speaker_match
 - uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`): skills/render-studio-voice/SKILL.md:32 names audio.transcribe
-- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-studio-voice/SKILL.md:59 names ffmpeg.run
-- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-voice/SKILL.md:65 names sandbox.run
-- uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): skills/render-studio-voice/SKILL.md:95 names speechbrain
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-voice/SKILL.md:77 names tone
-- uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): skills/render-studio-voice/SKILL.md:63 names whisper.cpp
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-studio-voice/SKILL.md:63 names ffmpeg.run
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-voice/SKILL.md:69 names sandbox.run
+- uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): skills/render-studio-voice/SKILL.md:99 names speechbrain
+- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-voice/SKILL.md:81 names tone
+- uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): skills/render-studio-voice/SKILL.md:67 names whisper.cpp

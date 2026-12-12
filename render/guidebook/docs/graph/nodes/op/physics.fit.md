@@ -7,6 +7,8 @@ Move like this: finds the values of a MuJoCo model's parameters, within bounds, 
 - Source: ops.py (OPS['physics.fit'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: fit physical parameters, physics.fit, system identification, 物理参数拟合
 
 ## Guidance

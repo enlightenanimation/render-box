@@ -2,9 +2,9 @@
 
 Model · `model:ben3`
 
-ComfyUI nodes for BEN3 background removal on images and frame sequences to RGBA
+Prama LLC's BEN3 segments foregrounds in images and video. ComfyUI integrations can return RGBA images.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://huggingface.co/PramaLLC/BEN3
 - Also called: ben3
 
 ## Linked from

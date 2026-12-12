@@ -7,6 +7,8 @@ A storyboard from previs (worker/board.py's docstring): panels is a studio.panel
 - Source: ops.py (OPS['board.from_previs'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: board.from_previs, previs boards, storyboard panels, 分镜生成
 
 ## Guidance

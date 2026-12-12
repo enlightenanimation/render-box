@@ -7,6 +7,8 @@ Scores how well pictures, or a video's frames, match a text prompt (one text, as
 - Source: ops.py (OPS['measure.text_match'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: match a prompt, measure.text_match, text image similarity, 图文相似度
 
 ## Guidance

@@ -2,7 +2,7 @@
 
 Project · `project:paperclip-mcp`
 
-paperclip MCP: 8M papers indexed for agents, faster literature search than deep research
+Paperclip provides an MCP interface for searching and reading biomedical literature.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/GXL-ai/paperclip
 - Also called: paperclip mcp

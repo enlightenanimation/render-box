@@ -7,6 +7,8 @@ Draws a tileable physically based material from a graph of real material names a
 - Source: ops.py (OPS['material.synth'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: PBR texture, material.synth, procedural material, 程序化材质
 
 ## Guidance
