@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from importlib import metadata
 import importlib.util
 import json
 import os
@@ -21,6 +22,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from identity_common import check_consent, consent_template  # noqa: E402
 
 REVISION = "71ccd1d0081b430592cea481f4307e764e07bc64"
+CHATTERBOX = "ab55923c27757c90cfcc407baa57dc25a7d25217"
+PERTH = "ff1c8ac55a976971245cdd53c18d6131ca00d993"
+RUNTIME = {"torch": "2.6.0", "torchaudio": "2.6.0", "transformers": "5.2.0",
+           "safetensors": "0.5.3", "s3tokenizer": "0.3.0", "diffusers": "0.29.0"}
 # ResembleAI/chatterbox-nano. LFS SHA-256 for tensors, Git blob IDs for tokenizer files.
 MODEL = {
     "added_tokens.json": (418, "fd85325cdfafc690469b6f0e8aeb5cf4649c1450"),
@@ -45,7 +50,7 @@ ROLES = ("voice_owner", "script_rights", "others", "non_deceptive")
 
 def verify_file(path: Path, pin: tuple[int, str]) -> None:
     size, digest = pin
-    if not path.is_file() or path.stat().st_size != size:
+    if path.is_symlink() or not path.is_file() or path.stat().st_size != size:
         raise ValueError(f"Check the size of {path.name}.")
     h = hashlib.sha256() if len(digest) == 64 else hashlib.sha1(f"blob {size}\0".encode())
     with path.open("rb") as stream:
@@ -57,7 +62,8 @@ def verify_file(path: Path, pin: tuple[int, str]) -> None:
 
 def verify_folder(folder: Path, pins: dict) -> int:
     # Refuse unreviewed conditionals (notably conds.pt), alternate checkpoints and tokenizer overrides.
-    if {p.name for p in folder.iterdir() if p.name != ".cache" or not p.is_dir()} != set(pins):
+    if folder.is_symlink() or {p.name for p in folder.iterdir() if p.name != ".cache" or
+                               p.is_symlink() or not p.is_dir()} != set(pins):
         raise ValueError("Use a dedicated directory containing only the pinned files.")
     for name, pin in pins.items():
         verify_file(folder / name, pin)
@@ -68,10 +74,19 @@ def package(name: str) -> Path:
     spec = importlib.util.find_spec(name)
     if not spec or not spec.origin:
         raise ValueError(f"Install the pinned {name} package in the isolated environment first.")
-    return Path(spec.origin).parent
+    root = Path(spec.origin).parent
+    if name == "perth":
+        loader = root / "perth_net/perth_net_implicit"
+        verify_file(loader / "perth_watermarker.py", (2730, "e0edc841f26d38c0ee217698b0f2295b1f2011a3"))
+        verify_file(loader / "checkpoint_manager.py", (2224, "ed66c14a95cb3fb704795cbda5c67055216e2aa6"))
+    else:
+        for dist, wanted in RUNTIME.items():
+            if metadata.version(dist).split("+", 1)[0] != wanted:
+                raise ValueError(f"Expected {dist} {wanted}.")
+    return root
 
 
-def load_local(folder: Path):
+def verify_bundle(folder: Path) -> int:
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
                       HF_HUB_DISABLE_TELEMETRY="1")
     size = verify_folder(folder, MODEL)
@@ -79,6 +94,34 @@ def load_local(folder: Path):
     if size > 2_000_000_000:
         raise ValueError("Voice bundle exceeds the size limit.")
     verify_file(package("chatterbox") / "tts_turbo.py", LOADER)
+    return size
+
+
+def check_bundle(folder: Path) -> dict:
+    """Exercise imports and local text tokenization without constructing any speech or watermark model."""
+    size = verify_bundle(folder)
+    from chatterbox.tts_turbo import ChatterboxTurboTTS
+    from perth import PerthImplicitWatermarker
+    from transformers import AutoTokenizer
+
+    if not callable(ChatterboxTurboTTS.from_local) or not callable(PerthImplicitWatermarker):
+        raise ValueError("Missing Nano or Perth loader.")
+    tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
+    if len(tokenizer) != 50276:
+        raise ValueError("Unexpected Nano tokenizer vocabulary.")
+    return {"bundle_bytes": size, "model_revision": REVISION, "chatterbox": CHATTERBOX,
+            "perth": PERTH, "tokenizer_size": len(tokenizer), "inference_checked": False}
+
+
+def check_watermark(marker, pcm, rate: int) -> None:
+    """Require a positive upstream detection on the exact quantized samples to be written."""
+    detected = marker.get_watermark(pcm.astype("float32") / 32768.0, sample_rate=rate)
+    if detected.item() != 1:
+        raise ValueError("Perth could not confirm the watermark on the PCM output.")
+
+
+def load_local(folder: Path):
+    size = verify_bundle(folder)
     import torch
     from chatterbox.tts_turbo import ChatterboxTurboTTS
 
@@ -95,9 +138,12 @@ def load_local(folder: Path):
                 or not torch.isfinite(samples).all() or samples.abs().max() < 1e-6):
             raise ValueError("Missing or invalid mono audio.")
         pcm = (samples[0].clamp(-1, 1) * 32767).round().to(torch.int16).numpy().astype("<i2", copy=False)
+        with torch.inference_mode():
+            check_watermark(model.watermarker, pcm, model.sr)
         return model.sr, pcm.tobytes()
 
-    return generate, {"bundle_bytes": size, "torch": str(torch.__version__), "threads": torch.get_num_threads()}
+    return generate, {"bundle_bytes": size, "torch": str(torch.__version__), "threads": torch.get_num_threads(),
+                      "chatterbox": CHATTERBOX, "perth": PERTH, "watermark": "Perth implicit detected on PCM"}
 
 
 def read_inputs(files: dict) -> str:
@@ -141,15 +187,23 @@ def synthesize(generate, text: str, target: Path, measure: bool, out: Path) -> d
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--project", required=True)
-    p.add_argument("--target", type=Path, required=True)
-    p.add_argument("--script", type=Path, required=True)
+    p.add_argument("--project")
+    p.add_argument("--target", type=Path)
+    p.add_argument("--script", type=Path)
+    p.add_argument("--check-bundle", action="store_true", help="check the local install without voice files or inference")
     p.add_argument("--consent", type=Path)
     p.add_argument("--model-dir", type=Path)
     p.add_argument("--out", type=Path, default=Path("out/nano-review"))
     p.add_argument("--execute", action="store_true")
     p.add_argument("--measure", action="store_true", help="one warmup and three timed generations of the same line")
     a = p.parse_args(argv)
+    if a.check_bundle:
+        if not a.model_dir or any((a.project, a.target, a.script, a.consent, a.measure, a.execute)):
+            p.error("Use --check-bundle with --model-dir alone.")
+        print(json.dumps(check_bundle(a.model_dir), indent=2))
+        return 0
+    if not all((a.project, a.target, a.script)):
+        p.error("Supply --project, --target and --script for the consent template or a take.")
     files = {"target": a.target, "script": a.script}
     scope = {"workflow": "voice_nano", "revision": REVISION, "measure": a.measure}
     if not a.execute:
@@ -182,6 +236,9 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except (ImportError, metadata.PackageNotFoundError) as exc:
+        print(f"Nano dependency missing or incompatible ({exc.name or type(exc).__name__}). See voice_nano.md.", file=sys.stderr)
+        sys.exit(1)
     except Exception as exc:
         print(f"Nano stopped ({type(exc).__name__}). Check consent, the pinned files and the audio.", file=sys.stderr)
         sys.exit(1)

@@ -16,4 +16,5 @@ PyTorch audio library for loading sound, transforms and audio models.
 ## Linked from
 
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this

@@ -16,3 +16,4 @@ Python implementation of ITU-R BS.1770 loudness measurement and normalisation fo
 ## Linked from
 
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this

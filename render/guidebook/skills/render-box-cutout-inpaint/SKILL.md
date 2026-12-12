@@ -9,6 +9,13 @@ Read `render-box` first for the call flow. A cut-out is the picture plus a mask 
 that, `image.cutout`, makes no mask itself: a mask comes from another op, or from you. Frames are film, not slides:
 these steps make plates and props that a shot is built from, not text or interface on a frame.
 
+## Keep a real portrait intact
+
+For a person against a new background, keep the approved foreground. The optional
+[portrait package](portrait_pack.md) uses [portrait_pack.py](portrait_pack.py) to prepare files for
+`sandbox.run`. It needs consent and a pinned MODNet checkpoint. Review hair edges and flicker.
+Use a tracked mask when continuity matters. Repainting a face can change apparent age and likeness.
+
 ## Where each piece comes from
 
 | Piece | Op or tool | You get |

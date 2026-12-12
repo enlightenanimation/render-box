@@ -963,7 +963,7 @@
     "part_of": 2145,
     "requires": 1932,
     "supersedes": 3,
-    "uses": 2353,
+    "uses": 2362,
     "verifies": 427
    },
    "by_type": {
@@ -979,7 +979,7 @@
     "tool": 286,
     "verifier": 522
    },
-   "edges": 7249,
+   "edges": 7258,
    "isolated": 418,
    "nodes": 4744,
    "shared_aliases": 599
@@ -987,9 +987,9 @@
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "f81cd5f08abbb6c806c2608737ed178a3441f66a4594293f3fc4416441e70980",
+  "sha256": "7af069374a9329fbd68b9ad4b1db18ea386dcea1a105e9dbd3702e7ed6f8516a",
   "sources": "docs/index/graph-sources.json",
-  "version": "e15dcb953c196615"
+  "version": "3ed3dedbed105b68"
  },
  "kit": {
   "checks": [
@@ -3329,6 +3329,7 @@
     "video"
    ],
    "skills": [
+    "render-box-cutout-inpaint",
     "render-box-detect-track-depth",
     "render-box-identity",
     "render-box-real2sim",
@@ -5421,6 +5422,8 @@
     "skills/render-box-cutout-inpaint/SKILL.md",
     "skills/render-box-cutout-inpaint/SOURCES.md",
     "skills/render-box-cutout-inpaint/lessons.md",
+    "skills/render-box-cutout-inpaint/portrait_pack.md",
+    "skills/render-box-cutout-inpaint/portrait_pack.py",
     "skills/render-box-cutout-inpaint/recipes.md"
    ],
    "kind": "package",
@@ -5432,7 +5435,8 @@
     "image.remove_background",
     "image.segment",
     "media.probe",
-    "sandbox.run"
+    "sandbox.run",
+    "video.segment"
    ],
    "path": "skills/render-box-cutout-inpaint/SKILL.md",
    "stages": [],
@@ -5443,6 +5447,7 @@
     "numpy",
     "onnxruntime",
     "pillow",
+    "python",
     "rembg",
     "rembg-isnet-general-use",
     "rembg-u2net",
@@ -5651,6 +5656,8 @@
     "skills/render-box-identity/face_swap.md",
     "skills/render-box-identity/face_swap.py",
     "skills/render-box-identity/identity_common.py",
+    "skills/render-box-identity/portrait_matte.md",
+    "skills/render-box-identity/portrait_matte.py",
     "skills/render-box-identity/voice_clone.md",
     "skills/render-box-identity/voice_clone.py",
     "skills/render-box-identity/voice_nano.md",
@@ -5676,15 +5683,22 @@
    "stages": [],
    "tools": [
     "deep-filter",
+    "librosa",
     "mediapipe",
+    "numpy",
+    "onnxruntime",
     "openvoice-lite",
     "openvoice-v2-converter",
+    "pillow",
     "pin",
+    "pyloudnorm",
     "python",
     "sface-2021dec",
     "speechbrain",
     "tone",
     "torch",
+    "torchaudio",
+    "transformers",
     "yunet-2023mar"
    ]
   },
@@ -8008,6 +8022,7 @@
     "render-box-audio",
     "render-box-chemistry",
     "render-box-cutout-inpaint",
+    "render-box-identity",
     "render-box-image-convert-vector",
     "render-box-procedural",
     "render-box-read-text",
@@ -8031,7 +8046,8 @@
    "source": "pypi:onnxruntime==1.31.1",
    "status": "taught",
    "taught_by": [
-    "render-box-cutout-inpaint"
+    "render-box-cutout-inpaint",
+    "render-box-identity"
    ],
    "version": "1.31.1"
   },
@@ -8089,6 +8105,7 @@
    "status": "taught",
    "taught_by": [
     "render-box-cutout-inpaint",
+    "render-box-identity",
     "render-box-image-convert-vector",
     "render-box-procedural",
     "render-box-read-text",
@@ -8124,6 +8141,7 @@
    "taught_by": [
     "render-box-chemistry",
     "render-box-cinematic-short",
+    "render-box-cutout-inpaint",
     "render-box-identity",
     "render-box-procedural",
     "render-box-read-text",
@@ -8253,6 +8271,7 @@
    "status": "taught",
    "taught_by": [
     "render-box-chemistry",
+    "render-box-identity",
     "render-box-sound-synthesis",
     "render-box-vision-measure"
    ],
@@ -8610,6 +8629,7 @@
    "status": "taught",
    "taught_by": [
     "render-box-audio",
+    "render-box-identity",
     "render-box-sound-synthesis",
     "render-box-speech",
     "render-box-vision-measure",
@@ -8684,6 +8704,7 @@
    "source": "https://download.pytorch.org/whl/cpu/torchaudio-2.11.1%2Bcpu-py3-none-manylinux_2_28_x86_64.whl (arm64: the same version's manylinux_2_28_aarch64 wheel)",
    "status": "taught",
    "taught_by": [
+    "render-box-identity",
     "render-box-speech-recognition-detail"
    ],
    "version": "2.11.1+cpu"
@@ -8874,7 +8895,8 @@
    "source": "pypi:pyloudnorm==0.2.0",
    "status": "taught",
    "taught_by": [
-    "render-box-audio"
+    "render-box-audio",
+    "render-box-identity"
    ],
    "version": "0.2.0"
   },

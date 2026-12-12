@@ -25,6 +25,7 @@ Python array library for fast numerical arrays and maths, the base for most imag
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
 - [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this

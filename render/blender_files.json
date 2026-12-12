@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "8c9ccd87192c81fdb25a4a0cdebe35dfc4b12e25",
+ "commit": "8e0c70e2dbbd89f21a9a3a7581552e3aa98867ee",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",

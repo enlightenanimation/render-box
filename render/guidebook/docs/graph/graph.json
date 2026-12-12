@@ -2561,7 +2561,7 @@
    "part_of": 2145,
    "requires": 1932,
    "supersedes": 3,
-   "uses": 2353,
+   "uses": 2362,
    "verifies": 427
   },
   "by_type": {
@@ -2577,7 +2577,7 @@
    "tool": 286,
    "verifier": 522
   },
-  "edges": 7249,
+  "edges": 7258,
   "isolated": 418,
   "nodes": 4744,
   "shared_aliases": 599
@@ -34811,7 +34811,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:19 names image.inpaint",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:26 names image.inpaint",
    "from": "skill:render-box-cutout-inpaint",
    "to": "op:image.inpaint",
    "type": "uses"
@@ -34829,7 +34829,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:57 names media.probe",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:64 names media.probe",
    "from": "skill:render-box-cutout-inpaint",
    "to": "op:media.probe",
    "type": "uses"
@@ -34841,13 +34841,19 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:23 names birefnet-general",
+   "evidence": "skills/render-box-cutout-inpaint/portrait_pack.md:7 names video.segment",
+   "from": "skill:render-box-cutout-inpaint",
+   "to": "op:video.segment",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:30 names birefnet-general",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:birefnet-general",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:24 names birefnet-general-lite",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:31 names birefnet-general-lite",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:birefnet-general-lite",
    "type": "uses"
@@ -34859,43 +34865,49 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:50 names numpy",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:57 names numpy",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:numpy",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/recipes.md:33 names onnxruntime",
+   "evidence": "skills/render-box-cutout-inpaint/portrait_pack.md:40 names ONNX Runtime",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:onnxruntime",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:50 names Pillow",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:57 names Pillow",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:pillow",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:74 names rembg",
+   "evidence": "skills/render-box-cutout-inpaint/portrait_pack.md:15 names python3",
+   "from": "skill:render-box-cutout-inpaint",
+   "to": "tool:python",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:81 names rembg",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:rembg",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:24 names isnet-general-use",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:31 names isnet-general-use",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:rembg-isnet-general-use",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:24 names u2net",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:31 names u2net",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:rembg-u2net",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:28 names SAM 2.1",
+   "evidence": "skills/render-box-cutout-inpaint/SKILL.md:35 names SAM 2.1",
    "from": "skill:render-box-cutout-inpaint",
    "to": "tool:sam2-1-hiera-small",
    "type": "uses"
@@ -35393,7 +35405,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:57 names measure.motion",
+   "evidence": "skills/render-box-identity/SKILL.md:62 names measure.motion",
    "from": "skill:render-box-identity",
    "to": "op:measure.motion",
    "type": "uses"
@@ -35411,7 +35423,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:133 names video.lip_sync",
+   "evidence": "skills/render-box-identity/SKILL.md:138 names video.lip_sync",
    "from": "skill:render-box-identity",
    "to": "op:video.lip_sync",
    "type": "uses"
@@ -35423,33 +35435,51 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:137 names video.portrait_animate",
+   "evidence": "skills/render-box-identity/SKILL.md:142 names video.portrait_animate",
    "from": "skill:render-box-identity",
    "to": "op:video.portrait_animate",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:58 names video.pose_track",
+   "evidence": "skills/render-box-identity/SKILL.md:63 names video.pose_track",
    "from": "skill:render-box-identity",
    "to": "op:video.pose_track",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:88 names video.segment",
+   "evidence": "skills/render-box-identity/SKILL.md:93 names video.segment",
    "from": "skill:render-box-identity",
    "to": "op:video.segment",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:125 names deep-filter",
+   "evidence": "skills/render-box-identity/SKILL.md:130 names deep-filter",
    "from": "skill:render-box-identity",
    "to": "tool:deep-filter",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/voice_nano.md:47 names librosa",
+   "from": "skill:render-box-identity",
+   "to": "tool:librosa",
    "type": "uses"
   },
   {
    "evidence": "skills/render-box-identity/face_swap.md:9 names MediaPipe",
    "from": "skill:render-box-identity",
    "to": "tool:mediapipe",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/portrait_matte.md:9 names numpy",
+   "from": "skill:render-box-identity",
+   "to": "tool:numpy",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/portrait_matte.md:9 names ONNX Runtime",
+   "from": "skill:render-box-identity",
+   "to": "tool:onnxruntime",
    "type": "uses"
   },
   {
@@ -35465,9 +35495,21 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/voice_nano.md:19 names pin",
+   "evidence": "skills/render-box-identity/portrait_matte.md:9 names Pillow",
+   "from": "skill:render-box-identity",
+   "to": "tool:pillow",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/voice_nano.md:29 names pin",
    "from": "skill:render-box-identity",
    "to": "tool:pin",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/voice_nano.md:49 names pyloudnorm",
+   "from": "skill:render-box-identity",
+   "to": "tool:pyloudnorm",
    "type": "uses"
   },
   {
@@ -35495,9 +35537,21 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/voice_nano.md:13 names PyTorch",
+   "evidence": "skills/render-box-identity/voice_nano.md:23 names PyTorch",
    "from": "skill:render-box-identity",
    "to": "tool:torch",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/voice_nano.md:46 names torchaudio",
+   "from": "skill:render-box-identity",
+   "to": "tool:torchaudio",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-identity/voice_nano.md:47 names transformers",
+   "from": "skill:render-box-identity",
+   "to": "tool:transformers",
    "type": "uses"
   },
   {
@@ -124404,5 +124458,5 @@
  ],
  "public": true,
  "schema": "render.graph.v1",
- "version": "e15dcb953c196615"
+ "version": "3ed3dedbed105b68"
 }

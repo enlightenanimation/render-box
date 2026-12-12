@@ -31,6 +31,11 @@ pipeline.
 the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The
 sample values change: that is the cleaning.
 
+For a rejected presenter, discard the old base and history. Use current approved photos.
+[Keep age and likeness](portrait_matte.md) covers fresh multi-reference GPT Image or Gemini edits,
+[MODNet](portrait_matte.py) to preserve original pixels and the [offline package](../render-box-cutout-inpaint/portrait_pack.md).
+Approve one still before motion. A patch or match score cannot fix age or prove identity.
+
 ## Identity workflows
 
 For a consented face swap, facial landmark alignment or human identity continuity across shots, read
