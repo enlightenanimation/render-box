@@ -4,7 +4,7 @@ Project · `project:100-year-decay-short-prompt`
 
 Claude Code prompt and build script for Blender Shorts showing an object (a pickup truck) aging over 100 years; decay series outperformed other ideas on views.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: after 100 years, decay time-lapse
 
 ## Links

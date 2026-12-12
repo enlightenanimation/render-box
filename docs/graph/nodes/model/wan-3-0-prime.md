@@ -2,10 +2,11 @@
 
 Model · `model:wan-3-0-prime`
 
-Video generation model used in the reverse-prompt workflow to regenerate a reference clip with a new character.
+Alibaba Cloud names wan3.0-video-prime and wan3.0-video separately in its video generation guide.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
+- [Provider documentation](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide) · Check weights, terms and access separately.
 - Also called: Wan 3
 
 ## Links

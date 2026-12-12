@@ -4094,9 +4094,9 @@
    "sha256": "14c55ad2a8e552accb715fbee13981fdf033e45ac7631e5200e6b818bf46f066"
   },
   "method:dress-a-fixed-base-body-for-a-sprite-set": {
-   "locator": "post:2126306627548852665",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:drive-2d-puppet-head-and-eye-direction-from-word-span-json": {
    "locator": "https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb/core/brain_requests/prompts.py",
@@ -6896,9 +6896,9 @@
    "sha256": "d703a7a3bf8d7048dc53f37d71a6d6a6cdcf38a7cbcd6623351dada28b47f2dd"
   },
   "method:make-synthetic-voice-sound-recorded-in-the-room": {
-   "locator": "post:2012132833200873871",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:make-tests-reliable-under-ci-concurrency-and-shared-resources": {
    "locator": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/dsh-ci-test-reliability/SKILL.md",
@@ -9215,9 +9215,9 @@
    "sha256": "41a21ecfc708211bc14f02d83fa03c5aa5d6a2a997e29ed01486690bb1e3d24a"
   },
   "method:render-an-sdf-scene-as-prelit-pixel-art-points": {
-   "locator": "post:2122891141062574124",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:render-annotated-synthetic-training-images-with-blenderproc": {
    "locator": "https://github.com/dlr-rm/blenderproc/blob/76bd8b82ee19489843578ff045298642197bf883/change_log.md",
@@ -12256,9 +12256,9 @@
    "sha256": "d502a888935f4f56b04317dcc1ed9e07a102085d6abaf5fcdca60601b72f26e2"
   },
   "method:weight-judge-scores-by-their-logprobs": {
-   "locator": "post:2044614999545712893",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:wire-simulated-values-into-shader-material-parameters": {
    "locator": "https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/visualize-physics-with-shaders/SKILL.md",

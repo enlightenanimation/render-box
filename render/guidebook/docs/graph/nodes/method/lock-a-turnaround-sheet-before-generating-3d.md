@@ -4,7 +4,7 @@ Method · `method:lock-a-turnaround-sheet-before-generating-3d`
 
 Generate aligned front, side and back views (or a four-quadrant sheet) first and fix proportions in 2D; then feed the sheet to image-to-3D or first/last-frame video so the back view and scale do not drift.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: four quadrant reference, three view sheet, turnaround first
 
 ## When to use
@@ -37,7 +37,7 @@ Back of the model invented or scaled differently: the views were not aligned.
 
 ## Provenance
 
-post:2129523752644100415; project:blender-skills-local-h3-study
+saved reference; project:blender-skills-local-h3-study
 
 ## Linked from
 

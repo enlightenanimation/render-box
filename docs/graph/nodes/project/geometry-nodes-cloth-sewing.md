@@ -4,7 +4,7 @@ Project · `project:geometry-nodes-cloth-sewing`
 
 Blender Geometry Nodes setup that builds sewing springs between garment panels automatically before a cloth sim.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: cloth sewing geometry nodes, garment sim blender
 
 ## Links

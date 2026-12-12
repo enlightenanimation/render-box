@@ -39,7 +39,7 @@ All candidates fail the same check: fix the input, not the sampling.
 
 ## Provenance
 
-repo:7err4/fumika (renders three, keeps cleanest); post:2119301388857745593
+repo:7err4/fumika (renders three, keeps cleanest); saved reference
 
 ## Links
 

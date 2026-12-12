@@ -4,7 +4,7 @@ Project · `project:geometry-nodes-garment-details`
 
 Geometry Nodes generators for seams, zippers, straps, buckles and wrinkle masks.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: garment geometry nodes
 
 ## Links

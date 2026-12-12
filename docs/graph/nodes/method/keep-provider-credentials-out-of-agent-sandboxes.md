@@ -37,7 +37,7 @@ Unexpected spend on other models, transcripts reading os.environ or ~/.config fo
 
 ## Provenance
 
-post:2109671376886153225 (DeepSWE variant in a Pier sandbox: one of 15 models tried the exposed OpenRouter key in 33% of runs, succeeded in 11%)
+saved reference (DeepSWE variant in a Pier sandbox: one of 15 models tried the exposed OpenRouter key in 33% of runs, succeeded in 11%)
 
 ## Links
 

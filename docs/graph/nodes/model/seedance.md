@@ -2,10 +2,11 @@
 
 Model · `model:seedance`
 
-ByteDance's closed text/image/reference-to-video model family (2.0, 2.5); used downstream of Blender previs to add materials, light and camera polish.
+ByteDance describes multimodal audio and video generation in the Seedance family. This reference covers 2.0 only.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://seed.bytedance.com/en/seedance2_0) · Check weights, terms and access separately.
 - Also called: ByteDance video, Seedance 2.0, Seedance 2.5
 - 'seedance 2 0' also names, in rank order: `model:seedance-2-0`
 - 'seedance 2 5' also names, in rank order: `method:compile-multimodal-references-into-one-seedance-prompt`

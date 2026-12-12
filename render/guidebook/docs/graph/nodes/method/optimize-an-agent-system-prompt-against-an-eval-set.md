@@ -38,7 +38,7 @@ Train score rises but held-out falls: the prompt is overfitting task specifics.
 
 ## Provenance
 
-post:1991567199883129309 (Arize prompt learning)
+saved reference (Arize prompt learning)
 
 ## Links
 

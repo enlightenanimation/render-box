@@ -39,7 +39,7 @@ Reflection breaks the pixel grid when distortion is sub-pixel.
 
 ## Provenance
 
-post:2122714537824825660 (Kimo pond comparison)
+saved reference (Kimo pond comparison)
 
 ## Links
 

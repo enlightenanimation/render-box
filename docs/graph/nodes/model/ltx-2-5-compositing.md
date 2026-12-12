@@ -4,7 +4,7 @@ Model · `model:ltx-2-5-compositing`
 
 Lightricks model that matches a tracked 3D render's lighting, colour, shadows and reflections to live-action footage; served on fal.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
 - Also called: 3D to plate relight, LTX compositing
 

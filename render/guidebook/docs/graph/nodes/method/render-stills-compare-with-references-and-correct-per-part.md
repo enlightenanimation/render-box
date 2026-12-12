@@ -38,7 +38,7 @@ Fixes keep moving other parts: parts are not independent objects.
 
 ## Provenance
 
-github.com/Nyxera0x/blueprint; post:2128413940720042228
+github.com/Nyxera0x/blueprint; saved reference
 
 ## Links
 

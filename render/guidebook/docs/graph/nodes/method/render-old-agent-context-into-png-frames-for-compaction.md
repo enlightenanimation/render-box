@@ -36,7 +36,7 @@ Model misreads small glyphs or tables in the frames; facts from compacted turns 
 
 ## Provenance
 
-post:2100807120614834655; post:2100815992079446431; https://omp.sh
+saved reference; saved reference; https://omp.sh
 
 ## Links
 

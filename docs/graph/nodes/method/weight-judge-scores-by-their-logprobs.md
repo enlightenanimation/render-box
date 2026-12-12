@@ -4,7 +4,7 @@ Method · `method:weight-judge-scores-by-their-logprobs`
 
 Ask the judge model for a single score token, read the logprobs of every score value, and use the probability-weighted mean as the score.
 
-- Source: post:2044614999545712893
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: g-eval weighting, llm-as-a-verifier, logprob scoring
 
 ## When to use
@@ -37,4 +37,4 @@ Score tokens split across tokenisations, or the API returns too few logprobs, so
 
 ## Provenance
 
-x.com post 2044614999545712893 (@webbigdata on LLM-as-a-Verifier)
+saved reference (LLM-as-a-Verifier)

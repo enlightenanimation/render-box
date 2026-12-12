@@ -38,7 +38,7 @@ Re-render differs: the renderer is not deterministic or the spec was stripped by
 
 ## Provenance
 
-github.com/Tolgrim-arch/pixelai-tools; post:2124699205591503220
+github.com/Tolgrim-arch/pixelai-tools; saved reference
 
 ## Links
 

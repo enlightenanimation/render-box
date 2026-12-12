@@ -4,7 +4,7 @@ Method · `method:choose-3d-film-route-clone-vs-previs-v2v-vs-pure-render`
 
 Three routes to AI 3D film differ in control: a video model cloning a source looks best but cannot change camera or story; Blender previs restyled by V2V holds camera but drifts on fast moves; full 3D render holds everything.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: ai 3d film tiers, v2v restyle previs
 
 ## When to use
@@ -37,4 +37,4 @@ Restyled shot drifts during fast pans: move that shot to pure render.
 
 ## Provenance
 
-post:2128710889452851423
+saved reference

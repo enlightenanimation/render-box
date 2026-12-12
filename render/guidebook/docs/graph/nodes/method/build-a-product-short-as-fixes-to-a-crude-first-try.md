@@ -4,7 +4,7 @@ Method · `method:build-a-product-short-as-fixes-to-a-crude-first-try`
 
 Structure a vertical product video as an object built on a desk from a crude first attempt, where each part or feature appears as the fix to a visible problem.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: build-up short, crude prototype to product, stapler short format
 
 ## When to use
@@ -37,7 +37,7 @@ Features appear without a preceding problem; beats run longer than the voice lin
 
 ## Provenance
 
-post:2128882545064624130 (prompt adapted from a 1.4M-view stapler Short; three.js, Playwright, Kokoro, faster-whisper)
+saved reference (prompt adapted from a 1.4M-view stapler Short; three.js, Playwright, Kokoro, faster-whisper)
 
 ## Links
 

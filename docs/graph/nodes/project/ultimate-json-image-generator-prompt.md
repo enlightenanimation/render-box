@@ -4,5 +4,5 @@ Project · `project:ultimate-json-image-generator-prompt`
 
 System prompt making a model emit a JSON spec (style, effects, composition) before an image model renders a logo or product treatment.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: json image prompt, structured prompt

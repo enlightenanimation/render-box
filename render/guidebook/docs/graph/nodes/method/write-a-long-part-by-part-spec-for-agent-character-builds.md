@@ -4,7 +4,7 @@ Method · `method:write-a-long-part-by-part-spec-for-agent-character-builds`
 
 For an agent building a character in Blender, a detailed spec naming every part, proportion, rig and motion requirement beats a short prompt; one test got a usable walking character versus a mannequin.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: long prompt blender character, spec prompt 3d
 
 ## When to use
@@ -37,4 +37,4 @@ A plain mannequin or sliding feet: the spec left parts or contact rules unstated
 
 ## Provenance
 
-post:2128978521850520035 (21-word vs 824-word prompt comparison)
+saved reference (21-word vs 824-word prompt comparison)

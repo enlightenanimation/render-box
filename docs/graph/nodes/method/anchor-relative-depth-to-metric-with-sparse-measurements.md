@@ -38,9 +38,9 @@ Good fit near anchors but bent planes far from them, a sign the scale-shift mode
 
 ## Provenance
 
-post:1923421094385537521
+saved reference
 
 ## Links
 
-- cites [Sparse-plus-relative depth fusion](../paper/sparse-plus-relative-depth-fusion.md) (`paper:sparse-plus-relative-depth-fusion`): paper:sparse-plus-relative-depth-fusion summary names 'metric depth'
+- cites [Depth Anything with Any Prior](../paper/sparse-plus-relative-depth-fusion.md) (`paper:sparse-plus-relative-depth-fusion`): paper:sparse-plus-relative-depth-fusion summary names 'metric depth'
 - uses [video.depth](../op/video.depth.md) (`op:video.depth`): method:anchor-relative-depth-to-metric-with-sparse-measurements trigger names 'video depth'

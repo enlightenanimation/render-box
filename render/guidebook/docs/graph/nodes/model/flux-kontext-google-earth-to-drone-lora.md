@@ -4,7 +4,7 @@ Model · `model:flux-kontext-google-earth-to-drone-lora`
 
 Community LoRA that turns low-detail Google Earth screenshots into photoreal low-altitude drone frames, so a shot can be framed in Google Earth first.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
 - Also called: Google Earth upscaling, satellite to drone LoRA
 

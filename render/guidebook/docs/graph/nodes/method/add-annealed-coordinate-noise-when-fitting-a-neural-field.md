@@ -38,7 +38,7 @@ Over-smooth result: sigma decayed too late.
 
 ## Provenance
 
-paper:stochastic-preconditioning-for-neural-field-optimization (SIGGRAPH 2025); post:1927764145383887107
+paper:stochastic-preconditioning-for-neural-field-optimization (SIGGRAPH 2025); saved reference
 
 ## Links
 

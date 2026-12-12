@@ -39,7 +39,7 @@ Detail differs between views: the upscaler hallucinated inconsistently.
 
 ## Provenance
 
-paper:supergaussian; post:1796444258783949012
+paper:supergaussian; saved reference
 
 ## Links
 

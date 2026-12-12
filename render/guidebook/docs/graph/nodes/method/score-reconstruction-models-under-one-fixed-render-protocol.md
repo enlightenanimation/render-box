@@ -37,7 +37,7 @@ A model wins only because of scale or orientation, visible as misaligned silhoue
 
 ## Provenance
 
-repo:dreamers-laboratory/image-to-3d-pipeline; post:2129629443039932467
+repo:dreamers-laboratory/image-to-3d-pipeline; saved reference
 
 ## Links
 

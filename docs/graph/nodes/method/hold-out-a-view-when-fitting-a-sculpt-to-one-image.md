@@ -36,7 +36,7 @@ Good fitting loss but poor held-out score means the surface overfits generated v
 
 ## Provenance
 
-repo:gokayfem/image-to-sculpt; post:2128119494795309057; post:2119654304135176583
+repo:gokayfem/image-to-sculpt; saved reference; saved reference
 
 ## Links
 

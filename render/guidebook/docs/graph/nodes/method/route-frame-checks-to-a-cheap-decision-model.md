@@ -37,7 +37,7 @@ Screener misses seeded defects; nearly every frame flagged; frontier reviewer di
 
 ## Provenance
 
-post:2112104872451756348 (SageCut with Sage by Levanto Labs, Remotion videos)
+saved reference (SageCut with Sage by Levanto Labs, Remotion videos)
 
 ## Links
 

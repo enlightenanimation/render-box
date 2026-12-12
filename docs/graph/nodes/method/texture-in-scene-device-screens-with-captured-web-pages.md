@@ -4,7 +4,7 @@ Method · `method:texture-in-scene-device-screens-with-captured-web-pages`
 
 When a 3D shot shows laptops or phones, build real web pages for each screen and map their captures onto the screen meshes.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: UI on 3D screens, screen replacement
 
 ## When to use
@@ -37,7 +37,7 @@ Stretched or mirrored UI, unreadable text from wrong capture size, screens that 
 
 ## Provenance
 
-post:2125093111869120831 (Fable 5.2 Blender film workflow)
+saved reference (Fable 5.2 Blender film workflow)
 
 ## Links
 

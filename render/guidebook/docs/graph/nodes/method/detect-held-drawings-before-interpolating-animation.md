@@ -36,7 +36,7 @@ Wobble or blend ghosts during holds; threshold catching slow camera pans as hold
 
 ## Provenance
 
-repo:monzikwastaken/framegen; post:2126586901322928497
+repo:monzikwastaken/framegen; saved reference
 
 ## Links
 

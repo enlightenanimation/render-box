@@ -37,7 +37,7 @@ An image in the cut lacks a manifest row.
 
 ## Provenance
 
-repo:moh4696/cinematic-skill (post:2127658969220940224)
+repo:moh4696/cinematic-skill (saved reference)
 
 ## Linked from
 

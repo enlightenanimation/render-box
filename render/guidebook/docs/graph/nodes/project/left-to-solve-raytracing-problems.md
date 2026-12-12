@@ -4,7 +4,7 @@ Project · `project:left-to-solve-raytracing-problems`
 
 Eight open graphics and ray-tracing problems listed on the Left to Solve site, worked on with AI assistance; methods described in the thread.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
 - Also called: Left to Solve, open graphics problems
 

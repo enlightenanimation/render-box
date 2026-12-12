@@ -37,7 +37,7 @@ Shimmering edges when the camera moves: snap camera to whole texels.
 
 ## Provenance
 
-post:2119608429899907490; repo:jacobkulberg/fish-gen; repo:lucasjramos/spritekiln
+saved reference; repo:jacobkulberg/fish-gen; repo:lucasjramos/spritekiln
 
 ## Links
 

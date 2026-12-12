@@ -39,7 +39,7 @@ Doubled or half-width pixels along one axis, or colour bleeding at cell borders.
 
 ## Provenance
 
-repo:rhinoc/xprite-pixelate; https://outtascope.com/writing/pixel-art-restoration/; post:2120361238303854789
+repo:rhinoc/xprite-pixelate; https://outtascope.com/writing/pixel-art-restoration/; saved reference
 
 ## Links
 

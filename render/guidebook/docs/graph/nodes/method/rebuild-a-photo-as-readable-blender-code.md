@@ -38,7 +38,7 @@ New views reveal missing back sides or flat cards, since only the photographed s
 
 ## Provenance
 
-post:2129598778407551175; github.com/chingswy/unrender
+saved reference; github.com/chingswy/unrender
 
 ## Links
 

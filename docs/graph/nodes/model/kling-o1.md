@@ -2,10 +2,11 @@
 
 Model · `model:kling-o1`
 
-Kuaishou hosted video model that edits and inpaints several regions of a video in one pass.
+Kuaishou describes Kling O1 video generation and editing with text, image, video and subject inputs.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://ir.kuaishou.com/news-releases/news-release-details/kling-o1-launches-worlds-first-unified-multimodal-video-model-0/) · Check weights, terms and access separately.
 
 ## Links
 

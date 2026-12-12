@@ -39,7 +39,7 @@ Score rises but images degrade: the objective is being hacked; add a quality ter
 
 ## Provenance
 
-repo:vineetjain96/diffusion-tree-sampling; post:1940048188708167726
+repo:vineetjain96/diffusion-tree-sampling; saved reference
 
 ## Links
 

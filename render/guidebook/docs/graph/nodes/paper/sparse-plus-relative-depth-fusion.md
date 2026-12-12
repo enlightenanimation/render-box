@@ -1,11 +1,11 @@
-# Sparse-plus-relative depth fusion
+# Depth Anything with Any Prior
 
 Paper · `paper:sparse-plus-relative-depth-fusion`
 
-Combines a few precise depth measurements with dense but relative network depth to produce accurate metric depth maps.
+Wang et al. estimate metric depth from relative depth and sparse measurements. This paper documents the technique. The original attribution for this graph entry is unknown.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
-- Also called: metric depth from sparse points
+- Source: https://arxiv.org/abs/2505.10565
+- Also called: Sparse-plus-relative depth fusion, metric depth from sparse points
 
 ## Linked from
 

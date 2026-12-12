@@ -37,4 +37,4 @@ Quality loss that appears only at certain aspect ratios or sizes.
 
 ## Provenance
 
-post:2112786645326172316; llama.cpp b11774 LFM2 tiling fix
+saved reference; llama.cpp b11774 LFM2 tiling fix

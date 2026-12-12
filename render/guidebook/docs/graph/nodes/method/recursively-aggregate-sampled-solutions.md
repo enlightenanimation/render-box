@@ -38,4 +38,4 @@ Population collapses to copies of one wrong answer: raise N or diversity.
 
 ## Provenance
 
-post:1971757618852253927 (RSA description)
+saved reference (RSA description)

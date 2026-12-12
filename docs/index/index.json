@@ -1148,9 +1148,9 @@
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "5f716ac2dee5854bf497a702ab4be87fca4c6e125150f711153dcacef6f14130",
+  "sha256": "1c853f123e82ef5656e77e5d77fc72ce49aa2f70a46fd1ebebc912ed08215c58",
   "sources": "docs/index/graph-sources.json",
-  "version": "abeb6247aaec7f8e"
+  "version": "dcc6ea91f6623a87"
  },
  "kit": {
   "checks": [

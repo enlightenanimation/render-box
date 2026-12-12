@@ -4,7 +4,7 @@ Method · `method:clean-agent-trajectories-with-a-verifier-before-training`
 
 Before saved agent steps become training data, a verifier model checks each trajectory and fine-grained rejection sampling drops steps that game the reward.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
 - Also called: rejection sampling, reward hacking, trajectory filtering
 - 'reward hacking' also names, in rank order: `method:debug-rl-training-one-variable-at-a-time-against-task-metrics`
@@ -39,4 +39,4 @@ High final scores with rejected steps: the grader is being gamed and needs fixin
 
 ## Provenance
 
-post:2043344463976870209 (Zhihu article on Anthropic reward-hacking mitigation)
+saved reference (Zhihu article on Anthropic reward-hacking mitigation)

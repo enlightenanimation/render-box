@@ -4,7 +4,7 @@ Method · `method:rig-cloth-with-bone-chains-for-follow-through`
 
 Give skirts, scarves, ribbons and hat brims their own short bone chains with lagged rotation, so a code-built character's cloth trails motion without a cloth simulation.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: cloth bone chain, follow through rig, secondary motion bones
 
 ## When to use
@@ -37,7 +37,7 @@ Cloth snaps or jitters at loop seams: the lag is not cyclic over the walk.
 
 ## Provenance
 
-post:2121281423848194302; post:2120489276764983724
+saved reference; saved reference
 
 ## Links
 

@@ -61,7 +61,7 @@ METHOD_FIELDS = ("trigger", "decision", "inputs", "method", "expected_artifact",
 NODE_FIELDS = ("name", "summary", "locator", "locator_note", "licence", "pin", "weights_gb", "status", "state", "aliases",
                "formerly", "source")
 #: Why a node read only from saved posts has no locator: the public graph never names a saved post.
-POST_ONLY = "known only from saved posts, which the public graph never names; no public page was found"
+POST_ONLY = "no primary locator meeting the rule for this node type has been verified"
 #: The fields whose words say what a node is and does: where an edge's evidence is looked for.
 #: Where a node declares what it depends on: a method in its inputs and its procedure, a verifier in what it checks.
 #: ``requires`` (to anything but a licence) holds only where these name the target; a thing named anywhere else, or
@@ -504,6 +504,13 @@ def merge(rows: Iterable[dict[str, Any]], public: bool) -> tuple[dict[str, dict]
                     node[field] = merged
             elif node.get(field) in (None, "") and value not in (None, "", []):
                 node[field] = clean(value) if isinstance(value, str) else value
+        # Provider documentation supports identity only. A model locator still requires a weights page.
+        if "provider_doc" in row:
+            url = row["provider_doc"]
+            if (kind != "model" or not isinstance(url, str) or len(url) > 1024 or
+                    not re.fullmatch(r"https://(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?:/[-A-Za-z0-9./_~+]*)?", url)
+                    or node.setdefault("provider_doc", url) != url):
+                raise ValueError(f"invalid or conflicting provider documentation for {node_id}")
         for edge in row.get("edges") or ():
             if edge["to"].startswith("licence:"):
                 raise ValueError(f"edge {node_id} {edge['type']} {edge['to']}: a licence comes from the licence "
@@ -743,6 +750,8 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
                                                            ("Licence", "licence"), ("Weights (GB)", "weights_gb"),
                                                            ("Status", "status"), ("State", "state"))]
     lines += [f"- {label}: {value}" for label, value in facts if value not in (None, "")]
+    if node.get("provider_doc"):
+        lines.append(f"- [Provider documentation]({node['provider_doc']}) · Check weights, terms and access separately.")
     if node["type"] == "op" and node.get("machines"):
         lines.append(f"- Operation version {node['version']}")
         lines.append("- Eligible workers in preference order · " + ", ".join(node["machines"]))

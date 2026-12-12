@@ -39,7 +39,7 @@ Seams or ghosting where the video model moved silhouettes away from the clay ren
 
 ## Provenance
 
-github.com/lovisdotio/video-to-texture; post:2118871058363343263
+github.com/lovisdotio/video-to-texture; saved reference
 
 ## Links
 

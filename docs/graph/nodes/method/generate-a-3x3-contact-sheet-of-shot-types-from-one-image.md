@@ -4,7 +4,7 @@ Method · `method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image`
 
 Feed one approved still and a prompt asking for a 3x3 grid of different shot types of the same scene; pick panels as keyframes and only then spend on video.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: cinematic contact sheet, coverage grid prompt, nine shot grid
 
 ## When to use
@@ -37,7 +37,7 @@ Panels repeat the same framing, identity drifts across panels, grid lines bleed 
 
 ## Provenance
 
-post:1994964808761053690 (Nano Banana Pro grid then Sora 2)
+saved reference (Nano Banana Pro grid then Sora 2)
 
 ## Links
 

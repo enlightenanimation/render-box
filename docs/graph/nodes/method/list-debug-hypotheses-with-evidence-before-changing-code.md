@@ -39,7 +39,7 @@ All hypotheses have contrary evidence: the list is incomplete, collect more obse
 
 ## Provenance
 
-post:2043469166418735204; repo:lichamnesia/lich-skills skills/debug-hypothesis
+saved reference; repo:lichamnesia/lich-skills skills/debug-hypothesis
 
 ## Links
 

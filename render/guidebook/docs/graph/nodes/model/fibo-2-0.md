@@ -2,7 +2,8 @@
 
 Model · `model:fibo-2-0`
 
-Bria image generation model; base of the 2-step edit LoRA.
+Bria documents image generation and editing for the FIBO 2.0 family. Dev and Edit Turbo have separate weight records.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
+- [Provider documentation](https://docs.bria.ai/whats-new/fibo-2) · Check weights, terms and access separately.
 - Also called: bria fibo

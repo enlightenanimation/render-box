@@ -327,7 +327,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version abeb6247aaec7f8e): 4744 nodes (103 format, 37 licence, 1723 method, 191 model, 111 op, 159 paper, 238 project, 1317 repo, 57 skill, 286 tool, 522 verifier) and 7320 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source with `docs_list` (hosted `render_docs`). Put the brief in `q`. Inspect `matches` and `skills`. Use `kind=node` to narrow to graph pages. Read a relevant SKILL.md with `docs_get` (hosted `render_docs` with path alone) before submitting work over MCP. Use the returned skill receipt for that operation. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version dcc6ea91f6623a87): 4744 nodes (103 format, 37 licence, 1723 method, 191 model, 111 op, 159 paper, 238 project, 1317 repo, 57 skill, 286 tool, 522 verifier) and 7320 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source with `docs_list` (hosted `render_docs`). Put the brief in `q`. Inspect `matches` and `skills`. Use `kind=node` to narrow to graph pages. Read a relevant SKILL.md with `docs_get` (hosted `render_docs` with path alone) before submitting work over MCP. Use the returned skill receipt for that operation. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 

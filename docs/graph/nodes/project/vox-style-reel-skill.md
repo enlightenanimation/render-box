@@ -4,7 +4,7 @@ Project · `project:vox-style-reel-skill`
 
 Skill making Vox-style documentary reels: script, Nano Banana images, code-animated scenes; compared side by side with plain Remotion.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: documentary reel skill
 
 ## Links

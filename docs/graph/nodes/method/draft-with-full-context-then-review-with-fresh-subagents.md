@@ -39,7 +39,7 @@ Reviewers echo the drafter's wording, a sign context leaked into them.
 
 ## Provenance
 
-repo:google/elephant-goldfish-model; post:2117119514454172050
+repo:google/elephant-goldfish-model; saved reference
 
 ## Links
 

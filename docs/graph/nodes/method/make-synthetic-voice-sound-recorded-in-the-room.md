@@ -4,7 +4,7 @@ Method · `method:make-synthetic-voice-sound-recorded-in-the-room`
 
 For casual UGC video, make generated speech sound captured on location rather than studio clean.
 
-- Source: post:2012132833200873871
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: de-polish tts, room tone voice, ugc audio realism
 
 ## When to use
@@ -37,4 +37,4 @@ Bone-dry, full-band, perfectly even delivery over a small room picture.
 
 ## Provenance
 
-x.com post 2012132833200873871 (@georgesttock)
+saved reference
