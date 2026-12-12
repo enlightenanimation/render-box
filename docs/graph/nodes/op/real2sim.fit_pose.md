@@ -7,7 +7,7 @@ Snaps one object's model onto its reference points: the move (and, asked, the sc
 - Source: ops.py (OPS['real2sim.fit_pose'])
 - Status: offered
 - State: world_source
-- Also called: real2sim.fit_pose
+- Also called: align object pose, pose fitting, real2sim.fit_pose, 姿态拟合
 
 ## Guidance
 

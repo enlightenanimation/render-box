@@ -12,3 +12,7 @@ Python machine learning library for classical methods such as clustering, regres
 ## Links
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
+
+## Linked from
+
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this

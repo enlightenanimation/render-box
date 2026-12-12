@@ -7,7 +7,7 @@ Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by s
 - Source: ops.py (OPS['physics.control'])
 - Status: offered
 - State: reads
-- Also called: physics.control
+- Also called: controller rollout, physics.control, simulate a controller, 控制器仿真
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by s
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.control: writes out/obs.json
 - uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.control: its guidance names mujoco
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

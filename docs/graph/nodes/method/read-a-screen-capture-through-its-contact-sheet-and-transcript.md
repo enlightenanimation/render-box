@@ -6,7 +6,7 @@ Have an agent read a narrated screen recording via its summary, contact sheet, t
 
 - Source: https://github.com/anomalyco/hex/blob/7736c0df33b93770abafb91aa322b92cd5975477/docs/cli.md
 - Also called: annotated capture, contact sheet, screen recording for agents
-- 'contact sheet' also names, in rank order: `verifier:animation-contact-hook-phone-sheet-qa`, `method:cut-a-mod-showcase-video-from-contact-sheets`
+- 'contact sheet' also names, in rank order: `verifier:animation-contact-hook-phone-sheet-qa`, `method:cut-a-mod-showcase-video-from-contact-sheets`, `op:image.sheet`
 
 ## When to use
 

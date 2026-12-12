@@ -6,6 +6,7 @@ Generated pixel art is drawn off-grid; estimate the true cell grid from several 
 
 - Source: https://github.com/jenissimo/unfake.js/blob/663686899e8394dfda25efd7f2a947f008c6f676/README.md
 - Also called: clean pixel art, downscale pixel art, pixel grid
+- 'clean pixel art' also names, in rank order: `op:image.pixel_clean`
 - 'pixel grid' also names, in rank order: `method:state-the-pixel-cell-size-and-sprite-height-when-asking-for-pixel-art`
 
 ## When to use

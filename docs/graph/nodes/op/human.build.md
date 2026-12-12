@@ -7,7 +7,7 @@ Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later
 - Source: ops.py (OPS['human.build'])
 - Status: offered
 - State: world_derived
-- Also called: human.build
+- Also called: digital human, human.build, parametric character, 数字人建模
 
 ## Guidance
 
@@ -20,4 +20,5 @@ Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later
 ## Linked from
 
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this

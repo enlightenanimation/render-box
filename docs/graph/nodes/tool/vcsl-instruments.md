@@ -12,3 +12,7 @@ Twelve sampled instruments from the Versilian Community Sample Library, as SFZ.
 ## Links
 
 - requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0
+
+## Linked from
+
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

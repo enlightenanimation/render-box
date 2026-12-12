@@ -12,3 +12,7 @@ Google's subword tokenizer library used by many language and speech models.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+
+## Linked from
+
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this

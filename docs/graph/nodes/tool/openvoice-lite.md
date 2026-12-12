@@ -16,3 +16,5 @@ Lightweight packaging of OpenVoice-style voice conversion, restyling a speaker's
 ## Linked from
 
 - [audio.voice_convert](../op/audio.voice_convert.md) (`op:audio.voice_convert`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this

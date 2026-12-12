@@ -17,6 +17,7 @@ SFace face recognition model, used through OpenCV to compare face identity.
 
 - [video.face_match](../op/video.face_match.md) (`op:video.face_match`) uses this
 - [video.portrait_animate](../op/video.portrait_animate.md) (`op:video.portrait_animate`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this

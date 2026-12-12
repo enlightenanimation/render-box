@@ -7,7 +7,7 @@ Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, 
 - Source: ops.py (OPS['mix.build'])
 - Status: offered
 - State: world_derived
-- Also called: mix.build
+- Also called: audio mixing, mix stems, mix.build, mixdown, 混音
 
 ## Guidance
 
@@ -21,3 +21,4 @@ Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, 
 ## Linked from
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

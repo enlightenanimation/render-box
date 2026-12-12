@@ -16,3 +16,4 @@ Python library of colour science algorithms such as colour space conversions and
 ## Linked from
 
 - [Culori](../repo/danburzo--culori.md) (`repo:danburzo/culori`) alternative to this
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this

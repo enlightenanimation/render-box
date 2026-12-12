@@ -14,6 +14,7 @@ Call outside generation models (MiniMax H3 video in first/last-frame or referenc
 - uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-box-generators/SKILL.md:25 names HyperFrames
 - uses [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`): skills/render-box-generators/SKILL.md:104 names OCIO
 - uses [thorvg-python](../tool/thorvg-python.md) (`tool:thorvg-python`): skills/render-box-generators/SKILL.md:25 names ThorVG
+- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-box-generators/prompt-skeletons.md:18 names tone
 
 ## Linked from
 

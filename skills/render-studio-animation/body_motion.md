@@ -21,7 +21,10 @@ polish passes then work on top of it.
 
 ## From a filmed person
 
-- **Capture.** `video.pose_track {video}` reads one person on CPU with MediaPipe's Pose and Face Landmarkers
+- **Body and hands on GPU.** Read `render-box-identity` for consent and `video.mocap`. Check leg visibility
+  and `travel_depth_from` in `out/report.json` before using root motion. Measure the resulting `out/motion.json`
+  with `measure.motion` and check planted feet on the target rig.
+- **Face and body on CPU.** `video.pose_track {video}` reads one person on CPU with MediaPipe's Pose and Face Landmarkers
   (Apache-2.0; nothing that needs SMPL or InsightFace). Film the whole body, still camera, plain light. It writes
   `track.bvh` (CMU bone names: `motion.retarget {figure, source: "track.bvh"}` maps it by itself), `face.json` (the 52
   ARKit curves, `face.from_audio`'s schema, so `face-derive` takes it as a voice's face) and `motion.json`.

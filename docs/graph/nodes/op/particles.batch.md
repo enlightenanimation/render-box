@@ -7,7 +7,7 @@ Steps many copies (rows) of a block of fluid particles at once on a GPU and samp
 - Source: ops.py (OPS['particles.batch'])
 - Status: offered
 - State: world_derived
-- Also called: particles.batch
+- Also called: fluid simulation, particle dynamics, particles.batch, 流体模拟
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Steps many copies (rows) of a block of fluid particles at once on a GPU and samp
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row particles.batch: writes out/measures.json
 - uses [Newton](../tool/newton-physics.md) (`tool:newton-physics`): ops.py row particles.batch: its guidance runs Newton: "…engine mpm (default): Newton's implicit MPM (Apache-2.0), water, metres and seconds, z up, a ground plane, e…"
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

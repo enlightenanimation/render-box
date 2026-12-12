@@ -17,9 +17,15 @@ Convert, resize and blur images with image.convert (libvips), lay many pictures 
 - uses [svg.render](../op/svg.render.md) (`op:svg.render`): skills/render-box-image-convert-vector/SKILL.md:3 names svg.render
 - uses [svg.trace](../op/svg.trace.md) (`op:svg.trace`): skills/render-box-image-convert-vector/SKILL.md:3 names svg.trace
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-box-image-convert-vector/SKILL.md:75 names ffprobe
+- uses [imagemagick](../tool/imagemagick.md) (`tool:imagemagick`): skills/render-box-image-convert-vector/SKILL.md:104 names imagemagick
 - uses [librsvg](../tool/librsvg.md) (`tool:librsvg`): skills/render-box-image-convert-vector/SKILL.md:3 names librsvg
 - uses [libvips](../tool/libvips.md) (`tool:libvips`): skills/render-box-image-convert-vector/SKILL.md:3 names libvips
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-box-image-convert-vector/SKILL.md:82 names numpy
 - uses [pillow](../tool/pillow.md) (`tool:pillow`): skills/render-box-image-convert-vector/SKILL.md:3 names Pillow
 - uses [resvg](../tool/resvg.md) (`tool:resvg`): skills/render-box-image-convert-vector/SKILL.md:3 names resvg
+- uses [resvg-js](../tool/resvg-js.md) (`tool:resvg-js`): skills/render-box-image-convert-vector/SKILL.md:104 names resvg-js
+- uses [sharp](../tool/sharp.md) (`tool:sharp`): skills/render-box-image-convert-vector/SKILL.md:104 names sharp
+- uses [sharp-libvips](../tool/sharp-libvips.md) (`tool:sharp-libvips`): skills/render-box-image-convert-vector/SKILL.md:104 names sharp-libvips
+- uses [svgo](../tool/svgo.md) (`tool:svgo`): skills/render-box-image-convert-vector/SKILL.md:104 names svgo
 - uses [vtracer](../tool/vtracer.md) (`tool:vtracer`): skills/render-box-image-convert-vector/SKILL.md:3 names vtracer
+- uses [xprite-pixelate](../tool/xprite-pixelate.md) (`tool:xprite-pixelate`): skills/render-box-image-convert-vector/SKILL.md:104 names xprite-pixelate

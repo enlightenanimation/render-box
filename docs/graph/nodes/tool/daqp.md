@@ -12,3 +12,7 @@ A dual active-set solver for small dense quadratic programs.
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

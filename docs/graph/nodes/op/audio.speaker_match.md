@@ -7,7 +7,8 @@ Measures whether a recording (subject) sounds like the speaker of a reference: S
 - Source: ops.py (OPS['audio.speaker_match'])
 - Status: offered
 - State: reads
-- Also called: audio.speaker_match
+- Also called: audio.speaker_match, speaker similarity, speaker verification, voice identity, 声纹匹配
+- 'speaker similarity' also names, in rank order: `verifier:tts-wer-utmos-and-speaker-similarity-eval`, `verifier:likeness-stage-gates`
 
 ## Guidance
 

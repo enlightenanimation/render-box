@@ -36,8 +36,11 @@ fail). A failed blocker scores 0, and every op has a blocker that a no-op fails,
   the null test (no frame changes more than ``max_changed`` of its pixels), for ``expect changed`` some frame changes
   (a no-op fails); with an object-ID pass of the reference (``ids``) and the ``edited`` objects' colours, no changed
   pixel on an object no edit names (``unexplained_px``). Lanes per frame: block SSIM on luma, PSNR, L2, CIE76 colour
-  difference, and FLIP when NVIDIA's ``flip_evaluator`` (BSD-3-Clause) is in the image (else ``not_measured``); each
-  is a warning against its declared limit or, with none, a reading. Writes ``out/heatmap.png`` of the worst frame
+  difference, and FLIP when NVIDIA's ``flip_evaluator`` (BSD-3-Clause) is in the image (else ``not_measured``); when
+  asked, ``lpips`` (LPIPS v0.1 on AlexNet, BSD-2-Clause, lower is closer) and ``dino`` (the cosine of DINOv2 ViT-S/14's
+  image embeddings, Apache-2.0, higher is closer), which the worker passes in as ``tools["perceptual"]``
+  (``tool_run.PerceptualModels``, the ML interpreter's PyTorch); each is a warning against its declared limit or, with
+  none, a reading. Writes ``out/heatmap.png`` of the worst frame
   (changed pixels red, unexplained magenta) and per-frame stats, the noise floor and changed pixels by object.
   ``expect match`` grades likeness instead, for inverse rendering: no null test, and the score is the mean over frames
   of SSIM (below 0 counts 0) times ``1 - colour difference / MATCH_DE_SCALE`` (check ``V05_match``), so the reference
@@ -838,9 +841,13 @@ def measure_layout(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
 # -- measure.visual ----------------------------------------------------------------------------------------------------
 
 #: The lanes ``measure.visual`` reads when ``lanes`` names none; ``flip`` runs only when asked and its package is in
-#: the image (``flip_evaluator``, NVIDIA's FLIP, BSD-3-Clause), else it is ``not_measured``.
+#: the image (``flip_evaluator``, NVIDIA's FLIP, BSD-3-Clause), else it is ``not_measured``. ``lpips`` and ``dino`` run
+#: only when asked, on learned models (``LEARNED``) the worker loads only then.
 VISUAL_LANES = ("ssim", "psnr", "l2", "delta_e")
-VISUAL_ALL = (*VISUAL_LANES, "flip")
+#: The learned lanes, read by ``tools["perceptual"]`` for every frame pair at once: LPIPS v0.1 (AlexNet, a distance)
+#: and DINOv2 ViT-S/14 (a cosine similarity).
+LEARNED = ("lpips", "dino")
+VISUAL_ALL = (*VISUAL_LANES, "flip", *LEARNED)
 
 
 def decode_rgb(path: str, ffmpeg: str, size: tuple[int, int], *, exact: bool = False) -> list[bytes]:
@@ -984,8 +991,10 @@ def heatmap(reference: bytes, diffs: Sequence[int], threshold: int, unexplained:
 
 def visual_checks(candidate: Sequence[bytes], reference: Sequence[bytes], noise: Sequence[bytes] | None,
                   ids: Sequence[bytes] | None, edited: Sequence[tuple[int, int, int]], size: tuple[int, int],
-                  th: Mapping[str, Any], lanes: Sequence[str], fps: float) -> tuple[list, dict, list, dict, bytes]:
-    """The checks of ``measure.visual`` over decoded frames: ``(checks, quality, events, per_frame, heatmap png)``."""
+                  th: Mapping[str, Any], lanes: Sequence[str], fps: float,
+                  learned: Mapping[str, Sequence[float]] | None = None) -> tuple[list, dict, list, dict, bytes]:
+    """The checks of ``measure.visual`` over decoded frames: ``(checks, quality, events, per_frame, heatmap png)``.
+    ``learned`` holds the ``LEARNED`` lanes' per-frame readings, made beforehand by the models."""
     w, h = size
     tool = TOOL
     checks: list[dict] = []
@@ -1047,6 +1056,8 @@ def visual_checks(candidate: Sequence[bytes], reference: Sequence[bytes], noise:
             elif lane == "flip":
                 value = flip_mean(reference[k], candidate[k], w, h)
                 per_frame[lane].append(None if value is None else round(value, 5))
+            elif lane in LEARNED:
+                per_frame[lane].append(round(float((learned or {})[lane][k]), 5))
         score = unexplained if ids is not None else changed
         if score > worst:
             worst, worst_k, worst_diffs, worst_unexplained = score, k, diffs, unexplained_flags
@@ -1074,7 +1085,8 @@ def visual_checks(candidate: Sequence[bytes], reference: Sequence[bytes], noise:
                                tool=tool, where=where_of(bad),
                                reason="pixels changed on objects no edit names" if bad else None))
     limits = {"ssim": ("min_ssim", "min"), "psnr": ("min_psnr", "min"), "l2": ("max_l2", "max"),
-              "delta_e": ("max_delta_e", "max"), "flip": ("max_flip", "max")}
+              "delta_e": ("max_delta_e", "max"), "flip": ("max_flip", "max"), "lpips": ("max_lpips", "max"),
+              "dino": ("min_dino", "min")}
     for lane in lanes:
         values = per_frame[lane]
         key, side = limits[lane]
@@ -1132,16 +1144,23 @@ def measure_visual(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
           "noise_margin": float(p.get("noise_margin", 1.5)), "max_changed": float(p.get("max_changed", 0.0)),
           "min_changed": float(p.get("min_changed", 0.001)), "max_unexplained_px": int(p.get("max_unexplained_px", 0)),
           **VISUAL_DEFAULTS[expect]}
-    for key in ("min_ssim", "min_psnr", "max_l2", "max_delta_e", "max_flip"):
+    for key in ("min_ssim", "min_psnr", "max_l2", "max_delta_e", "max_flip", "max_lpips", "min_dino"):
         if p.get(key) is not None:
             th[key] = float(p[key])
+    models = tools.get("perceptual")
+    if any(lane in LEARNED for lane in lanes) and models is None:
+        raise MeasureFailure("NOT_IN_IMAGE this engine has no LPIPS or DINOv2 weights for measure.visual's lpips and dino lanes")
     candidate = frames_of(p["candidate"], ffmpeg, size)
     reference = frames_of(p["reference"], ffmpeg, size)
     noise = frames_of(p["noise"], ffmpeg, size) if p.get("noise") else None
     ids = frames_of(p["ids"], ffmpeg, size, exact=True) if p.get("ids") else None
     edited = [_hex_rgb(c) for c in p.get("edited") or []]
     fps = float(p.get("fps") or 24.0)
-    checks, quality, events, extra, picture = visual_checks(candidate, reference, noise, ids, edited, size, th, lanes, fps)
+    learned = {}
+    if len(candidate) == len(reference) and reference:
+        learned = {lane: getattr(models, lane)(reference, candidate, size) for lane in LEARNED if lane in lanes}
+    checks, quality, events, extra, picture = visual_checks(candidate, reference, noise, ids, edited, size, th, lanes, fps,
+                                                            learned)
     OUT.mkdir(exist_ok=True)
     (OUT / "heatmap.png").write_bytes(picture)
     return checks, quality, {k: v for k, v in th.items()}, {"visual": extra}, events

@@ -78,7 +78,7 @@ The line. An ACA call, plain or with items, that cannot have a unit now is accep
 ``queued`` and waits in the engine's line, and its record's ``waiting`` says so in plain words
 (``RENDER_MACHINES_BUSY``, how many jobs are ahead of it, ``ahead``). It starts the moment it is the first in line that
 a unit can be granted to. The line is ordered by priority, highest first (the tiers: ``high`` customer, ``normal``
-interactive, ``low`` batch; a higher tier passes lower tiers' waiting work, never running work); then fair queueing:
+interactive, ``low`` batch, ``training`` the preemptible training batch (Training); a higher tier passes lower tiers' waiting work, never running work); then fair queueing:
 the job whose tenant holds the fewest units now, then whose group holds the fewest (a session host's ``group``), then
 whose tenant and scope (``_scope``) hold the fewest; then the call that itself holds the fewest units; then arrival.
 Every job in line says ``expected_wait_s`` (``_expected_wait``: its place times the measured mean time a holder keeps
@@ -98,6 +98,17 @@ It keeps at least one and can take more in normal queue order once the newcomer 
 unit back to a queued call of its own workspace that the reserve then keeps from starting: the freed machine waits
 for the higher priority, which is what the reserve is for, and that call's ``waiting`` says its own batch gives it a
 machine.
+Training (map part 5 decision 5, 12 Dec 2026). ``training`` (``protocol.TRAINING``) is the preemptible batch for
+training, the lowest priority, so every other priority's waiting work passes it in the line; only a key that lists it
+may use it, and it is never a default. Its own ceiling (``training_usd_h``, the deploy's ``RENDER_GCE_TRAINING_USD_H``)
+bounds the machine dollars an hour its calls and session hosts hold at once, each unit priced at its op's machine at
+Spot (``unit_usd_h``): a unit past it is ``RENDER_CAPACITY_FULL``, so a queued training call waits in line for a
+training unit to free; with no prices (Azure) nothing bounds it but C. A training call's own worker asks for Spot only
+(worker label ``provisioning: spot``, ``gce.GceGroup._places``), and a reclaimed one is taken over on Spot again however
+often Google takes it back, never on demand. It takes no idle machine of its workspace (one may be an earlier call's
+on-demand last attempt), so each training call makes its own Spot machine; a session host follows the tier's own order.
+Warm spares (map part 5 #22, 12 Dec 2026). Each non-GPU unit granted asks the CPU tier's ``keep_spares`` (at most every
+``SPARES_EVERY_S``) with the units C still has free; a tier that keeps none ignores it (``tiers/gce.py``, How many).
 The express rule. A call whose finished items (succeeded or failed, worker start to finish) average more than ``EXPRESS_PIECE_S``
 (120 s) is long; with none finished it is not (each run on one clock, the worker's start and finish when it
 reported both; a failed item that never ran counts near zero; GPU calls are never long). A long call takes a unit through the line only when at least one
@@ -408,8 +419,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterator, Mapping, Sequence
 
 from .ops import OPS, OpSpec, image_carries_of, reuses, shares
-from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
-                       SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
+from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, TRAINING, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
+                       SHA256_RE, SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
                        TERMINAL_STATES, UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
                        request_sha256, unix_of, upload_scope)
 from .tiers.base import SHARED_DELETE_S, CreateRefused, Slot, TierHandle, batch_job_record
@@ -506,6 +517,8 @@ STATE_LOAD_POLL_S = 1.0
 #: 10 of 10 calls 2 s apart on new machines); the hold is now kept short instead, at most 15 s of one idle machine a
 #: call. An idle machine holds no unit and is the first thing deleted when a create needs its room (``_trim_warm``).
 MACHINE_IDLE_S = 15
+#: The tier's warm spares are asked for at most this often (``_ask_spares``).
+SPARES_EVERY_S = 10.0
 #: Idle machines one tenant can keep under one scope.
 MACHINE_IDLE_MAX = 3
 #: A machine that frees this soon after Azure refused a create is deleted rather than kept idle: the refusal means an
@@ -535,6 +548,10 @@ OUTPUT_LINK_S = 24 * 3600
 #: A session that has not loaded in this long after its worker may start (the tier's ``lead_s`` is added: a GPU node
 #: takes minutes to allocate and boot before the scene starts to load) fails ``SESSION_LOAD_FAILED``.
 SESSION_LOAD_S = 900
+#: How long a ``work`` session's home snapshot is offered after it was taken (``_snapshot_offer``): within the day
+#: every staging file lives, so an offered link never names a file the staging rule already removed. A cache: tenant,
+#: scope, world and image scoped, expiring, never authority (``worker/session_snapshot.py``).
+SNAPSHOT_TTL_S = 20 * 3600
 #: ``resume`` deletes a render worker no open call names only once it is this old, so a worker another replica made
 #: after this one read the ledger is never taken from under its call.
 RESUME_SWEEP_GRACE_S = 60
@@ -1393,6 +1410,10 @@ class _Session:
     #: Whether its host was made in line when the session opened (``open_session``): its life then starts when the host
     #: takes its unit, even if that happens before its open task first looks (``_wait_for_host``).
     lined: bool = False
+    #: A ``work`` session's snapshot offer as it goes into ``work/snapshot.json`` (``_snapshot_offer``) and the staging
+    #: name of the slot its own snapshot is put in; memory only, like the session.
+    offer: dict[str, Any] | None = None
+    snapshot_blob: str | None = None
     #: Its world's group (module docstring, Group admission): ``(tenant, scope, base world, group)`` and the group's
     #: ``admission`` as the service read it at open; None for a session on no group's member. ``admitting`` while the
     #: group's limits hold it before it takes a slot or a unit, and since when.
@@ -1498,7 +1519,8 @@ class Dispatcher:
                  clock: Callable[[], float] = time.time,
                  poll_interval_s: float = POLL_INTERVAL_S, library: Any = None, worlds: Any = None,
                  carries: Callable[[str], Mapping[str, Any]] = image_carries_of, leases: Any = None,
-                 peers: Any = None) -> None:
+                 peers: Any = None, training_usd_h: float | None = None,
+                 unit_usd_h: Callable[[str], float | None] | None = None) -> None:
         self.tiers, self.staging, self.ledger, self.ops = dict(tiers), staging, ledger, dict(ops)
         self.carries = carries
         #: The render library (``library.store.Library``): ``sign_file(sha256, ttl_s, ref=)`` gives each attempt's library
@@ -1530,6 +1552,11 @@ class Dispatcher:
         self.tenants = {t.name: t for t in tenants.values()}
         self.images, self.clock, self.poll_interval_s = dict(images), clock, poll_interval_s
         self.max_workers = max_workers
+        #: The training ceiling (module docstring, Training): the machine dollars an hour ``training`` may hold at once,
+        #: each unit at ``unit_usd_h(op)`` (its op's machine at Spot); None for no ceiling.
+        self.training_usd_h, self.unit_usd_h = training_usd_h, unit_usd_h
+        #: When the tier's warm spares were last asked for (``_ask_spares``).
+        self._spares_at = float("-inf")
         #: The host's ``() -> {priority: units}``: how many units each priority above the lowest keeps from lower ones
         #: now, read at every decision (module docstring, Admission). None reserves nothing.
         self.reserved = reserved
@@ -1787,11 +1814,44 @@ class Dispatcher:
                 refuse("RENDER_CAPACITY_FULL", f"every GPU node the quotas hold is busy ({self._gpu_busy()} held)",
                        GPU_RETRY_AFTER_S, self._gpu_busy(), self._gpu_busy() + max(0, free))
             return min(grant, free)
+        if priority == TRAINING and self.training_usd_h is not None and self.unit_usd_h is not None:
+            rate = self.unit_usd_h(spec.name)
+            if rate:
+                spent = self._training_usd_h_held()
+                allowed = int((self.training_usd_h - spent) / rate + 1e-9)
+                if allowed < 1:
+                    refuse("RENDER_CAPACITY_FULL", f"training holds {spent:.2f} of its {self.training_usd_h:.2f} USD an "
+                           f"hour of machines, and one more costs {rate:.2f}", RETRY_AFTER_S, self._held_by(priority),
+                           self._held_by(priority))
+                grant = min(grant, allowed)
         free = self._pool_free(priority)
         if free < 1:
             refuse("RENDER_CAPACITY_FULL", f"{self._aca_running()} of {self.max_workers} render workers are taken or "
                    f"reserved for priorities above {priority}", RETRY_AFTER_S, self._aca_running(), self.max_workers)
         return min(grant, free)
+
+    def _training_usd_h_held(self) -> float:
+        """The machine dollars an hour training calls and session hosts hold now (``unit_usd_h`` of each holder's op)."""
+        total = 0.0
+        for holder, (priority, _tenant, units, gpu) in self._held.items():
+            if priority != TRAINING or gpu:
+                continue
+            rec, host = self._calls.get(holder), self._session_hosts.get(holder)
+            op = rec.call.op if rec is not None else host.op if host is not None else None
+            total += units * ((self.unit_usd_h(op) if op is not None else None) or 0.0)
+        return total
+
+    def _ask_spares(self) -> None:
+        """A unit was granted: the tier's warm spares (``AcaTier.keep_spares``) are asked for, at most every
+        ``SPARES_EVERY_S``, with the units C still has free. A tier with no spares ignores it."""
+        keep = getattr(self.tiers.get("aca"), "keep_spares", None)
+        if keep is None or self.clock() - self._spares_at < SPARES_EVERY_S:
+            return
+        self._spares_at = self.clock()
+        try:
+            keep(max(0, self.max_workers - self._aca_running()))
+        except Exception:  # noqa: BLE001 - a spare is never a call's failure; the next grant asks again
+            pass
 
     def _pool_free(self, priority: str) -> int:
         """The ACA units this priority may still take: ``C`` less every unit held and the higher priorities' unused
@@ -1851,6 +1911,8 @@ class Dispatcher:
         if holder not in self._held and not gpu:
             self._held_since[holder] = self.clock()
         self._held[holder] = (priority, tenant, units, gpu)
+        if not gpu:
+            self._ask_spares()
 
     def _free(self, holder: str) -> None:
         held = self._held.pop(holder, None)
@@ -4089,8 +4151,10 @@ class Dispatcher:
             rec.handle = await tier.submit_session_call(sess.handle, dict(rec.worker_call or {}))
         elif not await self._start_on_state(rec, spec, tier):
             tenant = self._tenant(rec.tenant)
-            on_demand = self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND   # module docstring, Takeover
-            reuse = not on_demand
+            # module docstring, Takeover; training stays on Spot (Training)
+            training = rec.call.priority == TRAINING
+            on_demand = self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND and not training
+            reuse = not on_demand and not training   # an idle machine may be an on-demand one
             while True:
                 await self._machine_up(rec)
                 name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
@@ -4106,8 +4170,9 @@ class Dispatcher:
                     worker = self._scoped(self._reused(rec, tier.worker_spec(
                         rec.call, spec, rec.call_id, tenant=tenant.name, name=name, image_id=self._image(rec.call, spec),
                         hosts=self._hosts(tenant), hold_s=rec.call.hold_s, sandbox_id=sandbox_id)), rec.scope)
-                    if on_demand and sandbox_id is None:
-                        worker = dc_replace(worker, labels={**worker.labels, "provisioning": "standard"})
+                    if sandbox_id is None and (on_demand or training):
+                        worker = dc_replace(worker, labels={**worker.labels,
+                                                            "provisioning": "standard" if on_demand else "spot"})
                     rec.handle = await tier.submit(rec.call, worker, dict(rec.worker_call or {}))
                     break
                 except ValueError as error:
@@ -5375,7 +5440,7 @@ class Dispatcher:
         sess.opening = True
         try:
             handle = await tier.open_session(dc_replace(worker, name=host.name, sandbox_id=host.handle.ref, slot=slot),
-                                             doc.to_json(), sess.session_id)
+                                             self._session_json(sess, doc), sess.session_id)
         except BaseException:
             host.draining = True   # a slot start that failed: the host takes no new slot
             sess.opening = False
@@ -5386,6 +5451,71 @@ class Dispatcher:
         if host.fenced is not None and not handle.data.get("fenced"):
             host.draining = True
         return handle
+
+    # -- a work session's home snapshot (a cache: worker/session_snapshot.py) ----------------------------------------
+
+    @staticmethod
+    def _session_json(sess: _Session, doc: WorkerSession) -> dict[str, Any]:
+        """The session file, with the snapshot offer under ``snapshot`` for the tier to write apart as
+        ``work/snapshot.json`` (never into ``session.json``, which an image without snapshots would refuse)."""
+        body = doc.to_json()
+        return body if sess.offer is None else {**body, "snapshot": sess.offer}
+
+    def _snapshot_for(self, sess: _Session, image_id: str | None) -> tuple[_Session, Mapping[str, Any]] | None:
+        """The newest unexpired snapshot another ``work`` session of the same tenant, scope, world and image took."""
+        world, now, best = sess.rec.world or {}, self.clock(), None
+        for other in self._sessions.values():
+            snap = other.rec.snapshot
+            if (other is sess or not snap or other.tenant != sess.tenant or other.rec.op_family != sess.rec.op_family
+                    or scope_of(other.request.scope) != scope_of(sess.request.scope)
+                    or (other.rec.world or {}).get("id") != world.get("id") or snap.get("image_id") != image_id
+                    or (unix_of(snap.get("expires_at")) or 0) <= now):
+                continue
+            if best is None or (unix_of(snap.get("taken_at")) or 0) > (unix_of(best[1].get("taken_at")) or 0):
+                best = (other, snap)
+        return best
+
+    async def _snapshot_offer(self, sess: _Session, image_id: str | None) -> dict[str, Any] | None:
+        """A ``work`` session's offer: the newest snapshot of its tenant, scope, world and image to restore (a read link
+        and its hash), and a staging slot for its own. None for any other session, or when staging signs nothing: a
+        cache that is not there is a cold open, never a failed one."""
+        if (SESSION_FAMILIES.get(sess.rec.op_family) or {}).get("kind") != "world" or not sess.rec.world:
+            return None
+        ttl = sess.rec.max_s + LINK_MARGIN_S
+        try:
+            slot = (await self.staging.output_slots(sess.tenant, f"{sess.session_id}-snapshot", 1, 1, ttl,
+                                                    scope=upload_scope(sess.request.scope)))[0]
+            put = {"url": slot["url"], "kind": slot["kind"], "max_bytes": int(slot["max_bytes"])}
+            sess.snapshot_blob = slot["blob"]
+            restore = None
+            found = self._snapshot_for(sess, image_id)
+            if found is not None:
+                snap = found[1]
+                link = (await self.staging.read_links({snap["blob"]: SESSION_LOAD_S + LINK_MARGIN_S}))[snap["blob"]][0]
+                restore = {"url": link, "sha256": snap["sha256"], "bytes": int(snap["archive_bytes"]),
+                           "session_id": found[0].session_id}
+        except Exception:  # noqa: BLE001 - staging that signs nothing: the session opens cold, as with no snapshot
+            sess.snapshot_blob = None
+            return None
+        return {"restore": restore, "put": put}
+
+    def _snapshot_taken(self, sess: _Session, state: Mapping[str, Any] | None) -> None:
+        """A snapshot the worker reported taken (``snapshot_taken`` in its ready state), recorded on the session with
+        the image it ran on and when its offer ends. A report that is not well formed, or with no slot of ours, is left."""
+        taken = (state or {}).get("snapshot_taken")
+        if not isinstance(taken, dict) or sess.snapshot_blob is None:
+            return
+        digest, size, held = taken.get("sha256"), taken.get("archive_bytes"), taken.get("bytes")
+        if (not isinstance(digest, str) or not SHA256_RE.fullmatch(digest) or not isinstance(size, int)
+                or not isinstance(held, int) or not 0 < size <= OUTPUT_MAX_BYTES or held < 0
+                or (sess.rec.snapshot or {}).get("sha256") == digest):
+            return
+        now = self.clock()
+        snapshot = {"blob": sess.snapshot_blob, "sha256": digest, "archive_bytes": size, "bytes": held,
+                    "image_id": sess.handle.image_id if sess.handle else sess.rec.image_id,
+                    "taken_at": iso(now), "expires_at": iso(now + SNAPSHOT_TTL_S)}
+        sess.rec = dc_replace(sess.rec, snapshot=snapshot)
+        self._record_session(sess)
 
     async def _leave_host(self, sess: _Session) -> None:
         """The ended session's slot leaves its host: its index and reserve are released when the slot is proved gone
@@ -6052,16 +6182,17 @@ class Dispatcher:
                 if not sess.rec.open:   # closed while its inputs were staged: no worker is made for it
                     return
                 hosts = self._hosts(tenant)
+                image_id = sess.rec.image_id or self.images.get(spec.image)
+                sess.offer = await self._snapshot_offer(sess, image_id)
                 worker = self._scoped(tier.session_spec(spec, sess.session_id, tenant=tenant.name, tag=sess.rec.tag,
-                                                        image_id=sess.rec.image_id or self.images.get(spec.image),
-                                                        hosts=hosts), upload_scope(request.scope))
+                                                        image_id=image_id, hosts=hosts), upload_scope(request.scope))
                 doc = WorkerSession(session_id=sess.session_id, op_family=sess.rec.op_family, op=sess.rec.op,
                                     compute=sess.rec.compute, inputs=tuple(inputs), idle_s=sess.rec.idle_s,
                                     max_s=sess.rec.max_s, deadline_unix=int(opened + sess.rec.max_s),
                                     created_at=opened,
                                     egress_expected=egress_triple(hosts) if tier.egress_wall else None)
                 if sess.host is None:   # a GPU session: its own node
-                    sess.handle = await tier.open_session(worker, doc.to_json(), sess.session_id)
+                    sess.handle = await tier.open_session(worker, self._session_json(sess, doc), sess.session_id)
                 else:
                     sess.handle = await self._open_slot(sess, worker, doc)
                     if sess.handle is None:   # closed while its host was made: no slot is started for it
@@ -6114,6 +6245,7 @@ class Dispatcher:
                     return
                 if sess.rec.busy is None:
                     state = await tier.session_state(sess.handle)
+                    self._snapshot_taken(sess, state)
                     if sess.host is not None:   # an unanswered read of a ready slot keeps new slots off its host
                         (sess.host.quiet.add if state is None else sess.host.quiet.discard)(sess.session_id)
                         if (state or {}).get("state") == "lost":

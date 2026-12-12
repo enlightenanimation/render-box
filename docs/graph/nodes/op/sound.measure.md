@@ -7,7 +7,7 @@ Checks one render (any audio or video input; WAV read directly) and writes out/m
 - Source: ops.py (OPS['sound.measure'])
 - Status: offered
 - State: reads
-- Also called: sound.measure
+- Also called: beat analysis, check pitch, measure tempo, sound.measure, 节拍检测
 
 ## Guidance
 
@@ -19,4 +19,6 @@ Checks one render (any audio or video input; WAV read directly) and writes out/m
 
 ## Linked from
 
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

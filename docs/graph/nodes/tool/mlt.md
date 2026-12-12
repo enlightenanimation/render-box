@@ -13,3 +13,7 @@ MLT multimedia framework for building and rendering video edits from timelines o
 
 - requires [GPL-2.0](../licence/gpl-2.0.md) (`licence:gpl-2.0`): licence field: LGPL-2.1-or-later AND GPL-2.0-or-later
 - requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`): licence field: LGPL-2.1-or-later AND GPL-2.0-or-later
+
+## Linked from
+
+- [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this

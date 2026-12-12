@@ -7,7 +7,7 @@ Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (
 - Source: ops.py (OPS['measure.motion'])
 - Status: offered
 - State: reads
-- Also called: measure.motion
+- Also called: measure.motion, motion quality, motion verification, 运动质量评估
 
 ## Guidance
 
@@ -20,3 +20,5 @@ Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (
 ## Linked from
 
 - [Solve character motion from a JSON rhythm, style and program](../method/solve-character-motion-from-a-json-rhythm-and-program.md) (`method:solve-character-motion-from-a-json-rhythm-and-program`) verifies this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

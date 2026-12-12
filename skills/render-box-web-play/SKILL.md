@@ -1,6 +1,6 @@
 ---
 name: render-box-web-play
-description: Test a web page by playing it on Render Box with interactive.play's page drive - a JSON script of clicks, typing, key presses and scrolls on a seeded clock, DOM assertions at set ticks, and screenshots diffed against reference images. Load it when you have built or changed a site, a form, an app screen or a web game and want proof that it behaves, before you call a page done.
+description: Compile branching Ink stories, check narrative continuity and explore reachable endings. Test a web page by playing it on Render Box with interactive.play's page drive - a JSON script of clicks, typing, key presses and scrolls on a seeded clock, DOM assertions at set ticks, and screenshots diffed against reference images. Load it when you have built or changed a site, a form, an app screen or a web game and want proof that it behaves, before you call a page done.
 ---
 
 # Playing a page on Render Box
@@ -9,6 +9,19 @@ Read `render-box` first for the call flow and `render-box-pages` for how a page 
 This skill is the map's `web.play`: it is `interactive.play` with `engine: "web"` and `"drive": "page"` in the input
 script, not a second op. The same engine plays a game that exposes `window.__game`; that drive is described in the
 op's guidance (`render_ops`).
+
+## Branching dialogue and Ink
+
+Call `story.compile` with `story` pointing to a `studio.story.v1` JSON file. Give each character an initial
+place, possessions and knowledge in `start`. Describe the cast and places, then each scene's beats, needs,
+effects and exits. Give each terminal scene an ending id. Read `out/paths.json` for the first failing beat
+and the choices that reach it. Fix the missing move, handoff or information in the source on that path.
+Check `out/metrics.json` for continuity, dead ends, reachable endings and Ink compilation. A truncated walk
+leaves paths unverified even when the first path produced usable previs and direction files.
+
+Pass `out/story.ink` as `project` to `interactive.play` with `engine` set to `ink`, `policy` to `explore` and
+the source as `story` for continuity. Inspect `out/play.json` and `out/metrics.json` for softlocks and endings.
+Use a scripted choice sequence to isolate a broken branch. The sections below cover the web page drive.
 
 ## What it does
 
@@ -71,3 +84,7 @@ page unchanged), `runtime_errors`, `dom_assertions` and `reference_diff`. `out/p
 
 The web engine runs on an image whose bake passed both of its smoke cases (the game and the page); elsewhere the call
 is refused `NOT_IN_IMAGE`. Workers, `<video>` playback and the network are not driven by the player's clock.
+
+## Choosing and checking image components
+
+Use `inkjs` to compile and step through a branching script. Record the choices and state at each branch. If replay reaches a different ending, compare the first divergent variable and the seed before changing the prose.

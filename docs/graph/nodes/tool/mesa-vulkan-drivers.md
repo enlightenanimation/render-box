@@ -12,3 +12,7 @@ Mesa's lavapipe, a Vulkan driver that runs on the CPU, so MuJoCo's Filament rend
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

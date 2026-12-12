@@ -18,7 +18,9 @@ Cut a subject out of a picture with image.cutout from a mask (made by image.remo
 - uses [birefnet-general-lite](../tool/birefnet-general-lite.md) (`tool:birefnet-general-lite`): skills/render-box-cutout-inpaint/SKILL.md:24 names birefnet-general-lite
 - uses [lama-fp32](../tool/lama-fp32.md) (`tool:lama-fp32`): skills/render-box-cutout-inpaint/SKILL.md:3 names lama-fp32
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-box-cutout-inpaint/SKILL.md:50 names numpy
+- uses [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`): skills/render-box-cutout-inpaint/recipes.md:33 names onnxruntime
 - uses [pillow](../tool/pillow.md) (`tool:pillow`): skills/render-box-cutout-inpaint/SKILL.md:50 names Pillow
+- uses [rembg](../tool/rembg.md) (`tool:rembg`): skills/render-box-cutout-inpaint/SKILL.md:74 names rembg
 - uses [rembg-isnet-general-use](../tool/rembg-isnet-general-use.md) (`tool:rembg-isnet-general-use`): skills/render-box-cutout-inpaint/SKILL.md:24 names isnet-general-use
 - uses [rembg-u2net](../tool/rembg-u2net.md) (`tool:rembg-u2net`): skills/render-box-cutout-inpaint/SKILL.md:24 names u2net
 - uses [sam2.1-hiera-small](../tool/sam2-1-hiera-small.md) (`tool:sam2-1-hiera-small`): skills/render-box-cutout-inpaint/SKILL.md:28 names SAM 2.1

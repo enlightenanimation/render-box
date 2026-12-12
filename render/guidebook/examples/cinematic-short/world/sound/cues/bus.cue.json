@@ -1,0 +1,14 @@
+{
+ "schema": "studio.cue.v2",
+ "id": "bus",
+ "kind": "hit",
+ "at": {
+  "t_s": 8.75
+ },
+ "length_s": 1.25,
+ "intent": "a bus far off, the answer to her question",
+ "level_db": -20,
+ "track": "fx",
+ "source": "sound/bus.wav",
+ "onset": true
+}

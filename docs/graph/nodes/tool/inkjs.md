@@ -16,3 +16,4 @@ ink's JavaScript compiler and runtime: branching interactive stories compiled an
 ## Linked from
 
 - [story.compile](../op/story.compile.md) (`op:story.compile`) uses this
+- [render-box-web-play](../skill/render-box-web-play.md) (`skill:render-box-web-play`) uses this

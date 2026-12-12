@@ -7,7 +7,8 @@ A parametric CAD part from code: the call's Python script runs build123d (Apache
 - Source: ops.py (OPS['cad.build'])
 - Status: offered
 - State: world_derived
-- Also called: cad.build
+- Also called: cad.build, parametric CAD, solid modeling, 参数化建模
+- 'parametric cad' also names, in rank order: `tool:freecad`, `repo:materializr-cad/materializr`
 
 ## Guidance
 
@@ -33,5 +34,6 @@ A parametric CAD part from code: the call's Python script runs build123d (Apache
 - [nurb](../repo/shpigford--nurb.md) (`repo:shpigford/nurb`) alternative to this
 - [csgrs (Hyper geometry stack)](../repo/timschmidt--csgrs.md) (`repo:timschmidt/csgrs`) alternative to this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
 - [CadQuery](../tool/cadquery.md) (`tool:cadquery`) alternative to this
 - [FreeCAD](../tool/freecad.md) (`tool:freecad`) alternative to this

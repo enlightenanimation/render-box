@@ -7,7 +7,7 @@ Final Blender frames, on a GPU where the machine has one (the hosted engine asks
 - Source: ops.py (OPS['blender.render'])
 - Status: offered
 - State: world_derived
-- Also called: blender.render
+- Also called: Cycles render, blender.render, render a blend file, 三维场景渲染
 
 ## Guidance
 
@@ -24,10 +24,12 @@ Final Blender frames, on a GPU where the machine has one (the hosted engine asks
 - [Build bpy scenes headless and export glTF before rendering](../method/build-bpy-scenes-headless-and-export-gltf-before-rendering.md) (`method:build-bpy-scenes-headless-and-export-gltf-before-rendering`) uses this
 - [Produce a Blender story video in cost-increasing stages with verified delivery](../method/staged-blender-story-video-with-verified-delivery.md) (`method:staged-blender-story-video-with-verified-delivery`) uses this
 - [patch cloud Blender](../project/patch-cloud-blender.md) (`project:patch-cloud-blender`) alternative to this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
 - [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-studio](../skill/render-studio.md) (`skill:render-studio`) uses this

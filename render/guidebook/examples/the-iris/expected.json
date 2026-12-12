@@ -1,0 +1,12 @@
+{
+ "schema": "the-iris.expected.v2",
+ "sizes": {
+  "ci": {"width": 640, "height": 360, "samples": 4},
+  "film": {"width": 1920, "height": 1080, "samples": 80}
+ },
+ "v1": {
+  "edit": {"from": "\"close_frame\": 442", "to": "\"close_frame\": 462"},
+  "shots": [13, 14, 15, 16],
+  "ran": ["photo", "frames", "sound", "finish"]
+ }
+}

@@ -13,10 +13,10 @@ The merge rule (Bell, 8 Dec 2026): merge the source, then rebuild what derives f
     conflict of rule ``never_merge``, the base's bytes left at the path;
   - one side deleted what the other changed: ``delete_modify``, the base's bytes left at the path;
   - a typed file (``world.types.json`` gives it a type of ``worldtypes.TYPES``: curves, cues, MIDI regions,
-    panels, timelines, any keyed JSON) is merged by its units (``worldtypes.merge3``): different channels, notes,
-    panels or clips always merge, and units changed differently on both sides are a conflict of rule ``typed``, the
-    file holding ours at each and the record listing base, ours and theirs per unit; a side that does not parse as its
-    type falls back to the line merge;
+    panels, timelines, any keyed JSON, MuJoCo XML, Ink stories, pins) is merged by its units
+    (``worldtypes.merge3``): different channels, notes, elements, knots or pins always merge, and units changed
+    differently on both sides are a conflict of rule ``typed``, the file holding ours at each and the record listing
+    base, ours and theirs per unit; a side that does not parse as its type falls back to the line merge;
   - text (UTF-8, no NUL, at most ``TEXT_MAX_BYTES``) is merged line by line (``merge3``, diff3): disjoint hunks land,
     and hunks that overlap or touch are a conflict of rule ``diff3``, the file written with conflict markers;
   - any other bytes are ``never_merge``.
@@ -24,19 +24,24 @@ The merge rule (Bell, 8 Dec 2026): merge the source, then rebuild what derives f
   (``derived_from`` globs; with none declared, any path that is not derived): a parent's build of other sources is
   never copied into the merge.
 
-``world.types.json`` is a JSON list ``[{glob, type, derived?, derived_from?: [glob], recipe?, merge?}]``, the first
-matching entry deciding, before the built-in types by extension. ``merge: false`` marks a type never merged.
+``world.types.json`` is a JSON list ``[{glob, type, derived?, derived_from?: [glob], recipe?, merge?, interface?}]``,
+the first matching entry deciding, before the built-in types by extension. ``merge: false`` marks a type never merged.
+``interface: true`` marks paths an asset world offers the worlds that pin it (a rig, its channel names, a cue sheet's
+keys, never its renders): ``interface_of`` hashes them, ``world_tag`` records that hash and ``world_pin_bump`` says
+whether a bump changed it.
 ``owners.json`` is ``{owners: [{glob, branch}], shared?: [glob]}``: the first matching ``owners`` entry names the
 branch that owns a path (``owns``), and a ``shared`` path (and both control files themselves) is changed only with
 ``if_version``. ``inbox/`` is never owned and never shared: anyone drops requests there.
 
 Public API: ``TYPES_FILE``, ``OWNERS_FILE``, ``CONTROL``, ``INBOX``, ``LOCKS``, ``CONFLICTS``, ``DERIVED``,
-``CONFLICT_KIND``, ``CHOICES``, ``NEVER_TYPES``, ``TEXT_MAX_BYTES``; ``glob_match``, ``types_of``, ``owners_of``,
-``kind_of``, ``owner_of``, ``owns``, ``shared``, ``text_of``, ``merge3``, ``hunks``, ``plan``, ``Plan``.
+``CONFLICT_KIND``, ``CHOICES``, ``NEVER_TYPES``, ``TEXT_MAX_BYTES``, ``PINS_FILE``; ``glob_match``, ``types_of``,
+``owners_of``, ``kind_of``, ``owner_of``, ``owns``, ``shared``, ``text_of``, ``interface_of``, ``merge3``, ``hunks``,
+``plan``, ``Plan``.
 """
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
@@ -46,6 +51,8 @@ from . import worldtypes
 from .protocol import RenderRefusal
 
 TYPES_FILE = "world.types.json"
+#: The asset versions a world builds on (``worldtypes`` type ``pins``; ``world_pin_bump`` writes it).
+PINS_FILE = "pins.json"
 OWNERS_FILE = "owners.json"
 CONTROL = (OWNERS_FILE, TYPES_FILE)
 INBOX = "inbox/"
@@ -100,16 +107,32 @@ def types_of(raw: bytes | None) -> list[dict[str, Any]]:
     rules = []
     for entry in doc:
         if (not isinstance(entry, dict) or not set(entry) <= {"glob", "type", "derived", "derived_from", "recipe",
-                                                               "merge"}
+                                                               "merge", "interface"}
+                or not isinstance(entry.get("interface", False), bool)
                 or not isinstance(entry.get("glob"), str) or not isinstance(entry.get("type"), str)
                 or not isinstance(entry.get("derived", False), bool) or not isinstance(entry.get("merge", True), bool)
                 or not isinstance(entry.get("recipe", ""), str)):
             raise RenderRefusal("WORLD_CONTROL_INVALID", f"each entry of {TYPES_FILE} is {{glob, type, derived?: "
-                                "bool, derived_from?: [glob], recipe?: path, merge?: bool}")
+                                "bool, derived_from?: [glob], recipe?: path, merge?: bool, interface?: bool}")
         rules.append({"glob": entry["glob"], "type": entry["type"], "derived": entry.get("derived", False),
                       "derived_from": _globs(entry.get("derived_from", []), "derived_from"),
-                      "recipe": entry.get("recipe"), "merge": entry.get("merge", True)})
+                      "recipe": entry.get("recipe"), "merge": entry.get("merge", True),
+                      "interface": entry.get("interface", False)})
     return rules
+
+
+def interface_of(files: Sequence[Mapping[str, Any]], rules: Sequence[Mapping[str, Any]]) -> dict[str, Any] | None:
+    """``{sha256, paths}`` for the interface of a version: the paths whose first matching ``world.types.json`` rule
+    says ``interface: true``, hashed as the sorted ``path NUL sha256`` lines. None when no rule declares an interface;
+    a declared interface with no file yet hashes the empty list."""
+    if not any(rule.get("interface") for rule in rules):
+        return None
+    chosen = []
+    for f in files:
+        rule = next((r for r in rules if glob_match(r["glob"], f["path"])), None)
+        if rule is not None and rule.get("interface"):
+            chosen.append(f"{f['path']}\0{f['sha256']}\n")
+    return {"sha256": hashlib.sha256("".join(sorted(chosen)).encode("utf-8")).hexdigest(), "paths": len(chosen)}
 
 
 def owners_of(raw: bytes | None) -> dict[str, Any]:
@@ -265,9 +288,10 @@ def _suggestion(rule: str, kind: Mapping[str, Any]) -> tuple[str, list[str]]:
                 "side and state what the other wanted; never keep both hunks just to clear the markers",
                 ["take_ours", "take_theirs", "take_both", "recompute", "escalate"])
     if rule == "typed":
-        return ("units (channels and frame spans, notes, fields of panels, cues or clips) changed differently on both "
-                "sides: the file holds ours at each unit in keys, with base, ours and theirs beside it; settle each "
-                "unit by intent and write the file", ["take_ours", "take_theirs", "take_both", "recompute", "escalate"])
+        return ("units (channels and frame spans, notes, fields of panels, cues or clips, XML elements and attributes, "
+                "Ink knots and stitches, pins) changed differently on both sides: the file holds ours at each unit in "
+                "keys, with base, ours and theirs beside it (and a pin's own suggestion); settle each unit by intent "
+                "and write the file", ["take_ours", "take_theirs", "take_both", "recompute", "escalate"])
     if rule == "delete_modify":
         return ("one side deleted the file the other changed: take_ours or take_theirs, stating what the dropped side "
                 "wanted", ["take_ours", "take_theirs", "escalate"])

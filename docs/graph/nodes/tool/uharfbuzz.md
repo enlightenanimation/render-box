@@ -13,3 +13,7 @@ Python bindings for HarfBuzz, the text shaping engine that turns characters into
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0 AND MIT-Modern-Variant
 - requires [MIT-Modern-Variant](../licence/mit-modern-variant.md) (`licence:mit-modern-variant`): licence field: Apache-2.0 AND MIT-Modern-Variant
+
+## Linked from
+
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

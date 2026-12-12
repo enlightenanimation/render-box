@@ -12,3 +12,7 @@ High-quality audio sample-rate conversion library with Python bindings.
 ## Links
 
 - requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`): licence field: LGPL-2.1-or-later
+
+## Linked from
+
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this

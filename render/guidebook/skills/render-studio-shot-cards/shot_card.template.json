@@ -1,0 +1,110 @@
+{
+ "schema": "studio.shot.v1",
+ "scene": "SC2",
+ "fps": 24,
+ "kind": "shot",
+ "diegetic_text": [],
+ "prop_ids": [],
+ "exempt": [],
+ "takes": 1,
+ "id": "S08",
+ "order": 8,
+ "duration_frames": 96,
+ "handles_frames": 0,
+ "carrier": "light",
+ "route": "A",
+ "size": "MCU",
+ "angle": "eye level",
+ "lens": 50,
+ "mount": "dolly, 1.5 m lens height",
+ "move": "push_in",
+ "move_detail": "0.4 m over 4 s",
+ "move_reason": "she realises the beam has stopped turning",
+ "axis_side": "A",
+ "screen_direction": "keeper faces frame right",
+ "eyeline": "frame right, just above lens",
+ "action": "The keeper looks up as the beam stops on her face",
+ "beats": [
+  {
+   "t": [
+    0,
+    1.5
+   ],
+   "seen": "she winds the clockwork, head down",
+   "heard": "gear ratchet"
+  },
+  {
+   "t": [
+    1.5,
+    4
+   ],
+   "seen": "the beam halts across her face; she looks up",
+   "heard": "the wind drops out; one tick at 3.0 s"
+  }
+ ],
+ "light_kit": {
+  "kit": "night_practical",
+  "key": {
+   "source": "lamp beam through the lens",
+   "motivated_by": "the lighthouse lamp",
+   "kelvin": 2800,
+   "side": "frame right"
+  },
+  "fill": {
+   "source": "storm sky through glass",
+   "kelvin": 7500
+  },
+  "key_to_fill": 6,
+  "practicals": [
+   "oil lamp on the desk, 2400 K"
+  ]
+ },
+ "light_change": "the beam halts on her face at 1.5 s and stops sweeping",
+ "wardrobe": {
+  "keeper": "soaked yellow oilskin, hood up, wet fringe"
+ },
+ "palette_token": "SC2",
+ "colour_target": "S08",
+ "depth_layers": [
+  "brass gear rim, out of focus, frame left",
+  "the keeper at the clockwork",
+  "rain-streaked lamp glass, storm beyond"
+ ],
+ "sound_line": "The wind cuts out the instant the beam stops; only the clock ticks.",
+ "sound": {
+  "ambience": "gale on glass, cut at 1.5 s",
+  "music": "none",
+  "effects": [
+   "gear ratchet 0.2 s",
+   "tick 3.0 s"
+  ],
+  "silences": [
+   {
+    "t": [
+     1.5,
+     4.0
+    ],
+    "floor_dbfs": [
+     -70,
+     -55
+    ]
+   }
+  ],
+  "hierarchy": [
+   "effects",
+   "ambience",
+   "music"
+  ]
+ },
+ "holds": [
+  [
+   60,
+   95
+  ]
+ ],
+ "prohibited": [
+  "text or lettering",
+  "UI graphics",
+  "camera shake"
+ ]
+}

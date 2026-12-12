@@ -7,7 +7,8 @@ A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in C
 - Source: ops.py (OPS['mermaid.render'])
 - Status: offered
 - State: world_derived
-- Also called: mermaid.render
+- Also called: Mermaid flowchart, mermaid.render, sequence diagram, 流程图渲染
+- 'sequence diagram' also names, in rank order: `method:sanitize-mermaid-source-before-calling-a-diagram-renderer`
 
 ## Guidance
 

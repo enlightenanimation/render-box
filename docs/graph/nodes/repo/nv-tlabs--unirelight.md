@@ -9,6 +9,7 @@ Relights a video to a target lighting while jointly predicting albedo; code and 
 - Licence: unknown
 - Also called: albedo, video relighting
 - 'unirelight' also names, in rank order: `model:nvidia/unirelight`
+- 'video relighting' also names, in rank order: `op:video.relight`
 
 ## Links
 

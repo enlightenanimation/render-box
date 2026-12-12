@@ -7,7 +7,7 @@ Turns a still and its depth into Gaussian splats, one flat splat a pixel with th
 - Source: ops.py (OPS['image.lift_to_splat'])
 - Status: offered
 - State: world_derived
-- Also called: image.lift_to_splat
+- Also called: image.lift_to_splat, photo to splats, single image splat, 单图高斯重建
 
 ## Guidance
 
@@ -16,3 +16,7 @@ Turns a still and its depth into Gaussian splats, one flat splat a pixel with th
 ## Links
 
 - uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row image.lift_to_splat: its guidance names Depth Anything
+
+## Linked from
+
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

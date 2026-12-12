@@ -72,4 +72,5 @@ Permissive three-clause BSD licence: keep the notice and do not use the authors'
 - [svgo](../tool/svgo.md) (`tool:svgo`) requires this
 - [torch](../tool/torch.md) (`tool:torch`) requires this
 - [torchvision](../tool/torchvision.md) (`tool:torchvision`) requires this
+- [torchvision-alexnet](../tool/torchvision-alexnet.md) (`tool:torchvision-alexnet`) requires this
 - [Two-alternative forced-choice realism study with binomial confidence](../verifier/two-alternative-forced-choice-realism-study-with-binomial-ci.md) (`verifier:two-alternative-forced-choice-realism-study-with-binomial-ci`) requires this

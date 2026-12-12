@@ -12,3 +12,7 @@ Plotly's web-app framework, in the tool venv only because Open3D's package impor
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
+## Linked from
+
+- [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this

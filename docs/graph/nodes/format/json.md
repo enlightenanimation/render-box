@@ -57,6 +57,7 @@ Structured text data used for effect, scene and atlas descriptions.
 - [measure.audio_match](../op/measure.audio_match.md) (`op:measure.audio_match`) uses this
 - [measure.cuts](../op/measure.cuts.md) (`op:measure.cuts`) uses this
 - [measure.layout](../op/measure.layout.md) (`op:measure.layout`) uses this
+- [measure.mesh_match](../op/measure.mesh_match.md) (`op:measure.mesh_match`) uses this
 - [measure.motion](../op/measure.motion.md) (`op:measure.motion`) uses this
 - [measure.replay](../op/measure.replay.md) (`op:measure.replay`) uses this
 - [measure.text_match](../op/measure.text_match.md) (`op:measure.text_match`) uses this

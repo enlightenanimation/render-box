@@ -4,7 +4,7 @@ A tool's name, description and input schema are its row's ``name``, ``descriptio
 filled in, as the manifest has them) and ``input``, and its annotations its row's ``grant`` and ``destructive``
 (``readOnlyHint`` for a ``read`` row, ``destructiveHint`` for a destructive one). A tool call sends one flat object of arguments, which
 ``verbs.split_args`` splits the way the row's route takes them, and runs the row's ``call``: the same code, the same
-answer and the same refusal as the route. Nothing here holds a verb by name.
+answer and the same refusal as the route. The MCP transport checks a skill receipt before compute and removes it before dispatch.
 
 Public API:
 
@@ -22,10 +22,15 @@ that is not JSON -32700 and a message that is not one JSON-RPC request -32600 (b
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
+import secrets
+import time
 from typing import Any, Callable, Mapping, Sequence
 
-from .protocol import CONTRACT, RenderRefusal
+from .guides import GUIDES
+from .protocol import CONTRACT, SESSION_FAMILIES, RenderRefusal
 from .verbs import Verb, manifest, split_args
 
 #: The MCP revisions this endpoint answers; each is served the same way, newest first.
@@ -38,6 +43,66 @@ def _dumps(doc: Any) -> str:
     return json.dumps(doc, default=str)
 
 
+# A receipt proves retrieval through this endpoint, never authorization or payment.
+# Polls, cancellation and closing a session must still work if the receipt expires.
+NEEDS_SKILL = frozenset({"call_start", "session_open", "session_call", "world_call", "world_render_diff"})
+SKILL_TTL = 3600
+
+
+def tool_schema(name: str, schema: Mapping[str, Any]) -> Mapping[str, Any]:
+    if name not in NEEDS_SKILL:
+        return schema
+    receipt = {"type": "string", "maxLength": 512, "description":
+               "Read a relevant SKILL.md with docs_get first. Copy its skill_receipt here. Valid for one hour."}
+    return {**schema, "properties": {**schema["properties"], "skill_receipt": receipt},
+            "required": [*schema.get("required", ()), "skill_receipt"]}
+
+
+# Legacy compute rows use the public operation's skill. Availability is still
+# checked by the engine. Unknown suffixes never inherit another row's receipt.
+_SKILL_ALIASES = {"blender.render.gpu": "blender.render", "media.transcode.gpu": "media.transcode",
+                  "ffmpeg.nvenc": "ffmpeg.run"}
+
+
+def target_op(name: str, args: Mapping[str, Any]) -> str:
+    if name == "world_render_diff":
+        return "measure.visual"
+    if name == "session_open":
+        family = args.get("op_family")
+        if not isinstance(family, str):
+            return ""
+        op = SESSION_FAMILIES.get(family, {}).get("ops", {}).get(str(args.get("compute")), family)
+    else:
+        op = args.get("op")
+    return _SKILL_ALIASES.get(op, op) if isinstance(op, str) else ""
+
+
+class SkillReceipts:
+    """Stateless, key-bound receipts. Restarting the endpoint invalidates old reads."""
+
+    def __init__(self) -> None:
+        self.key = secrets.token_bytes(32)
+
+    def issue(self, caller: str, page: Mapping[str, Any], expires: int | None = None) -> str:
+        until = int(time.time()) + SKILL_TTL if expires is None else expires
+        fields = [caller, page["path"], page["sha256"], page["skill_ops"], until]
+        signature = hmac.digest(self.key, _dumps(fields).encode(), "sha256").hex()
+        return f"{until}:{page['path']}:{signature}"
+
+    def require(self, caller: str, op: str, token: Any) -> None:
+        parts = token.split(":") if isinstance(token, str) and len(token) <= 512 and token.isascii() else []
+        if len(parts) == 3 and parts[0].isdigit() and len(parts[0]) <= 12:
+            expires, path = int(parts[0]), parts[1]
+            if expires > time.time() and op in GUIDES.skill_ops(path):
+                if hmac.compare_digest(token, self.issue(caller, GUIDES.get(path), expires)):
+                    return
+        names = next((row["skills"] for row in GUIDES.index["ops"] if row["name"] == op), [])
+        paths = [f"skills/{s}/SKILL.md" for s in names]
+        raise RenderRefusal("SKILL_REQUIRED", "Search docs_list with q set to the operation. Read a listed "
+                            "SKILL.md with docs_get and pass its skill_receipt. No work started.",
+                            details={"op": op, "skills": paths, "work_started": False})
+
+
 def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[Any], Any], host: Any,
             refusal_parts: Callable[[RenderRefusal], tuple[int, Any, Mapping[str, str]]], instructions: str,
             facts: Mapping[str, Any]) -> None:
@@ -45,8 +110,9 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
     ``read()``; ``host`` is passed to every ``call`` as given, as the routes pass it."""
     from aiohttp import web  # noqa: PLC0415 - the protocol's other importers never load aiohttp
 
+    receipts = SkillReceipts()
     rows = {row.name: row for row in table}
-    tools = [{"name": entry["name"], "description": entry["description"], "inputSchema": entry["input"],
+    tools = [{"name": entry["name"], "description": entry["description"], "inputSchema": tool_schema(entry["name"], entry["input"]),
               "annotations": {"readOnlyHint": entry["grant"] == "read", "destructiveHint": entry["destructive"]}}
              for entry in manifest(table, facts)["verbs"]]
 
@@ -62,13 +128,21 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
             doc["error"] = {"code": error[0], "message": error[1]}
         return web.json_response(doc, status=status, dumps=_dumps)
 
-    async def tool_call(tenant: Any, params: Mapping[str, Any]) -> dict[str, Any] | None:
+    async def tool_call(tenant: Any, caller: str, params: Mapping[str, Any]) -> dict[str, Any] | None:
         row = rows.get(params.get("name"))
         if row is None:
             return None
         try:
-            path_args, query_args, body = split_args(row, params.get("arguments") or {})
+            args = params.get("arguments", {})
+            if not isinstance(args, Mapping):
+                raise RenderRefusal("BAD_REQUEST", "Tool arguments must be an object")
+            if row.name in NEEDS_SKILL:
+                args = dict(args)
+                receipts.require(caller, target_op(row.name, args), args.pop("skill_receipt", None))
+            path_args, query_args, body = split_args(row, args)
             answer = await row.call(host, tenant, path_args, query_args, body)
+            if row.name == "docs_get" and answer.get("skill_ops"):
+                answer = {**answer, "skill_receipt": receipts.issue(caller, answer)}
         except RenderRefusal as refusal:
             return {"content": [{"type": "text", "text": _dumps(refusal_parts(refusal)[1])}], "isError": True}
         return {"content": [{"type": "text", "text": _dumps(answer)}], "isError": False}
@@ -101,7 +175,8 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
         if method == "tools/list":
             return reply(ident, {"tools": tools})
         if method == "tools/call":
-            result = await tool_call(tenant, params)
+            identity = _dumps([tenant.name, request.headers.get("Authorization", "")])
+            result = await tool_call(tenant, hashlib.sha256(identity.encode()).hexdigest(), params)
             if result is None:
                 return reply(ident, error=(-32602, f"there is no tool {params.get('name')}"))
             return reply(ident, result)

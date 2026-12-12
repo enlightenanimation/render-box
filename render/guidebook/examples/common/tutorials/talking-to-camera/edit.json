@@ -1,0 +1,31 @@
+{
+ "op": "ffmpeg.run",
+ "opVersion": 2,
+ "params": {
+  "args": [
+   "-i",
+   "in/ls.mp4",
+   "-i",
+   "in/line.wav",
+   "-filter_complex",
+   "[0:v]drawtext=text='Before I film anything,':fontsize=64:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=18:x=(w-text_w)/2:y=h*0.80:enable='between(t,0.64,2.00)',drawtext=text='I block the scene in grey boxes.':fontsize=64:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=18:x=(w-text_w)/2:y=h*0.80:enable='between(t,2.00,4.68)',drawtext=text='It shows me where the camera goes':fontsize=64:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=18:x=(w-text_w)/2:y=h*0.80:enable='between(t,4.68,6.65)',drawtext=text='and where I sit.':fontsize=64:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=18:x=(w-text_w)/2:y=h*0.80:enable='between(t,6.65,8.29)',drawtext=text='Then on the day,':fontsize=64:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=18:x=(w-text_w)/2:y=h*0.80:enable='between(t,8.29,9.71)',drawtext=text='I just think about the light.':fontsize=64:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=18:x=(w-text_w)/2:y=h*0.80:enable='between(t,9.71,11.40)',format=yuv420p[v];[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a]",
+   "-map",
+   "[v]",
+   "-map",
+   "[a]",
+   "-c:v",
+   "libopenh264",
+   "-b:v",
+   "25M",
+   "-c:a",
+   "aac",
+   "-b:a",
+   "192k",
+   "-t",
+   "12",
+   "-movflags",
+   "+faststart",
+   "out/film.mp4"
+  ]
+ }
+}

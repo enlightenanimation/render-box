@@ -6,7 +6,7 @@ Record only the game window with its own audio, pick moments from contact sheets
 
 - Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.agents/skills/showcase-video/SKILL.md
 - Also called: contact sheet, gameplay clip, mod trailer, showcase video
-- 'contact sheet' also names, in rank order: `verifier:animation-contact-hook-phone-sheet-qa`, `method:read-a-screen-capture-through-its-contact-sheet-and-transcript`
+- 'contact sheet' also names, in rank order: `verifier:animation-contact-hook-phone-sheet-qa`, `op:image.sheet`, `method:read-a-screen-capture-through-its-contact-sheet-and-transcript`
 
 ## When to use
 

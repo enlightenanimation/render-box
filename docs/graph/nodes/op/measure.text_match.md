@@ -7,7 +7,7 @@ Scores how well pictures, or a video's frames, match a text prompt (one text, as
 - Source: ops.py (OPS['measure.text_match'])
 - Status: offered
 - State: reads
-- Also called: measure.text_match
+- Also called: match a prompt, measure.text_match, text image similarity, 图文相似度
 
 ## Guidance
 
@@ -16,3 +16,7 @@ Scores how well pictures, or a video's frames, match a text prompt (one text, as
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row measure.text_match: writes out/metrics.json
+
+## Linked from
+
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

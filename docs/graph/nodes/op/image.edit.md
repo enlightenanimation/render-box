@@ -7,7 +7,7 @@ Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BM
 - Source: ops.py (OPS['image.edit'])
 - Status: offered
 - State: files
-- Also called: image.edit
+- Also called: edit pixels, image.edit, photo adjustments, 图像编辑
 
 ## Guidance
 

@@ -1,12 +1,12 @@
 ---
 name: render-box-identity
-description: Replace a face in a shot (video.face_replace), convert a performance to another voice (audio.voice_convert) or clean a dialogue take (audio.clean) on Render Box, with consent and with every part kept separately editable. Use before any face or voice replacement, and when a take needs noise or hum removed without changing its length.
+description: Face swap, voice cloning from recorded performances, human identity alignment and motion capture. Use video.face_replace, video.face_match, audio.voice_convert, audio.speaker_match and video.mocap with documented consent. Clean dialogue with audio.clean and review continuity before delivery.
 ---
 
 # Faces and voices on Render Box
 
 Read `render-box` first for the flow (`ops_list`, `call_start`, `call_wait`). This skill covers what is different
-for the three identity ops. It also sets out where they may be used.
+for performance capture, face and voice changes, and cleanup. It also sets out where they may be used.
 
 ## Consent comes first
 
@@ -30,6 +30,32 @@ pipeline.
 `audio.clean` changes no identity. It removes steady noise, hum and room tone from a take and gives back a take with
 the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The
 sample values change: that is the cleaning.
+
+## Identity workflows
+
+For a consented face swap, facial landmark alignment or human identity continuity across shots, read
+[Face swap and human identity alignment](face_swap.md). The [checkout helper](face_swap.py) combines
+`video.face_replace`, `video.face_match` and optional LivePortrait expressions. It starts in offline planning mode.
+
+For speech-to-speech voice cloning, read [Voice conversion and speaker review](voice_clone.md).
+Use [voice_clone.py](voice_clone.py) with a recorded performance and a cleared reference. Check timing,
+sample count and identity with `audio.speaker_match`. Neither a match nor a signed file proves consent.
+
+For English text plus an approved reference WAV, the [optional Chatterbox Nano adapter](voice_nano.md)
+runs in a separately provisioned offline CPU environment. It is outside the hosted operation list.
+Use its measurement mode to record a warm median before judging speed.
+
+## Whole-body motion capture from video
+
+For body and finger rotations use `video.mocap` on GPU with a single consenting performer, whole body visible,
+camera still, at least eight frames and up to ten seconds of `video`. Set `hfov_deg` to the camera field of view.
+Choose `travel` as `in_place` if the rig's path is already keyed. Otherwise inspect `travel_depth_from` in
+`out/report.json`. Depth comes from leg scale when readable on at least half the frames. A `box` result uses
+the subject box and posed skeleton height, so inspect raised hands and cropped feet for false travel.
+
+Check reprojection, planted-foot slide and joint limits. For poor tracking, correct framing or occlusion
+before retargeting. Use `measure.motion` on `out/motion.json` and keep the Y-up BVH in metres. Pass a single
+armature `figure` for direct retargeting. For face curves and CPU body tracking use `video.pose_track`.
 
 ## Keep every part separately editable
 

@@ -12,3 +12,7 @@ Surge XT's synthesizer as a Python module: patches played to audio without a hos
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-or-later
+
+## Linked from
+
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

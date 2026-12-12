@@ -12,3 +12,7 @@ Prebuilt libvips binaries that the sharp image module loads for its processing.
 ## Links
 
 - requires [LGPL-3.0](../licence/lgpl-3.0.md) (`licence:lgpl-3.0`): licence field: LGPL-3.0-or-later
+
+## Linked from
+
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this

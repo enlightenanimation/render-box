@@ -78,3 +78,9 @@ scores the simulator, not the agent.
 `tests/test.sh` running `python3 verify.py`. ALE's robotics task repository is private: these follow its public base
 task repository and its engine's documented lint, so check a first task with ALE's own `ale lint` and `ale validate`
 before you send a batch, and add what they find to `lessons.md`.
+
+## Choosing and checking image components
+
+Read URDF structure with `yourdfpy` and inspect XML with `lxml`. When exporting structured parameters, preserve TOML values with `tomlkit` and read plain YAML data with `pyyaml` safe loading. Compare the resolved mesh paths, joint axes and limits to the source before stepping.
+
+For rigid-body transforms the native dependencies include `libpinocchio`, `cmeel-boost` and `eigenpy`. If the module cannot load, check the matched native versions first. For a mesh that disappears, separate description parsing (`cmeel-urdfdom`) from asset loading (`cmeel-assimp`). Compare a known joint pose before debugging collision distances in `coal`. For occupancy data check `cmeel-octomap` resolution. With `cmeel-qhull`, inspect nearly coplanar points if convex hull construction fails.

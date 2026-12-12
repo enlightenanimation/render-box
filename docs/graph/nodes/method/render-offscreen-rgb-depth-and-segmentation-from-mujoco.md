@@ -6,6 +6,7 @@ Headless camera rendering of a MuJoCo simulation for datasets and visual observa
 
 - Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/doc/skills/rendering/SKILL.md
 - Also called: MUJOCO_GL egl, depth map, mujoco renderer, offscreen render, segmentation mask
+- 'depth map' also names, in rank order: `op:video.depth`
 
 ## When to use
 

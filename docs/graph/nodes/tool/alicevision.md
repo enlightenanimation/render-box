@@ -17,3 +17,4 @@ AliceVision's command-line programs (SIFT features, sequential matching, global 
 ## Linked from
 
 - [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`) uses this
+- [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this

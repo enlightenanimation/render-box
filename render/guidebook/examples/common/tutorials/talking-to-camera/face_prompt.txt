@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, the woman shown in <Picture 1> stays seated on the wooden chair on the flat concrete rooftop at dusk, preserving her face, short dark curly hair, mustard-yellow knit sweater, seat position, framing, warm light from the left and the soft city skyline behind her. The camera is locked off at eye level and does not move. She looks straight into the lens the whole time with a relaxed, neutral, attentive face: no smile, no grin, cheeks soft, lips lightly together and still. She gives two small slow nods spread across the shot, blinks normally, and breathes slowly so her shoulders rise a little. Her hands stay resting on her knees and her head keeps facing the camera, turning no more than a few degrees. She does not speak and does not smile; her mouth stays closed and relaxed from start to end.
+
+overall_soundscape: A light wind passes over the rooftop with a faint distant city hum far below.
+
+non_diegetic_music: N/A

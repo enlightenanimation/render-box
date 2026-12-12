@@ -12,3 +12,7 @@ MPFB, the MakeHuman plugin for Blender that builds and customises human characte
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0-or-later
+
+## Linked from
+
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

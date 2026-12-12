@@ -18,6 +18,15 @@ call renders the loaded file plus that call's own patch (``blender_scene.py``: e
 and nothing about a session is needed to reproduce a result. What it saves is the start-up a stateless call pays every
 time: Blender's start, the file and its textures, the BVH and the compiled Cycles kernels or EEVEE shaders.
 
+**Work sessions' home snapshots** (``session_snapshot``, map part 5 #24). When the gateway writes
+``/work/snapshot.json`` beside the session file, a ``work`` session unpacks the offered ``home`` archive (hash-checked,
+every member checked before any is written; a refusal opens cold and the log says why) before its world is
+materialized, and its ready state carries ``snapshot: {restored, bytes, restore_s}`` or ``{restored: false, reason}``.
+Once quiet after a call it packs ``home`` on its own thread, uploads it to the offered slot within
+``session_snapshot.UPLOAD_S`` and adds ``snapshot_taken: {sha256, bytes, archive_bytes, at}`` to the ready state; a
+call arriving abandons the pack, and an end, a loss or a failed upload is no snapshot. The snapshot is a cache: the
+world wins, and nothing waits for it.
+
 **serve** (``session_server.py serve [--root /]``). On CPU ``worker_launch.sh --session --slot <id>`` starts it in
 an ACA sandbox as the slot's uid with ``--root /work/slots/<id>``, after the gateway wrote that root's
 ``work/session.json``; on a GPU node ``gpu`` below runs it in-process, uid 1000. The paths below are under the root.
@@ -63,6 +72,7 @@ change and finished call appended to the events blob as one JSON line, ``{"event
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import queue
@@ -83,7 +93,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render_worker as rw  # noqa: E402 - beside this file: /opt/render in the image, worker/ in the repository
 from render import protocol  # noqa: E402
 from render.protocol import RenderRefusal, WorkerCall, WorkerSession  # noqa: E402
-from render.worker import scene_facts, scene_rule  # noqa: E402
+from render.worker import scene_facts, scene_rule, session_snapshot  # noqa: E402
 from render.worker.ops_tools import MODEL_VERBS, SERVE_PYTHON, serve_command  # noqa: E402
 
 #: The session script Blender runs (GPL-3.0-or-later, from render-box-blender, absent until ``render setup --only
@@ -125,6 +135,12 @@ class SessionPaths:
         self.scratch = self.work / "scratch"
         self.run = self.work / "run"
         self.log = self.run / "session.log"
+        #: The gateway's snapshot offer for a ``work`` session, beside ``session.json`` and apart from it (an image
+        #: before snapshots never reads it): ``{restore: {url, sha256, bytes} | null, put: {url, kind, max_bytes} |
+        #: null}`` (``session_snapshot``).
+        self.snapshot_offer = self.work / "snapshot.json"
+        #: Where the server packs and fetches a snapshot: its own folder, which no op's user writes.
+        self.snapshot_pack = self.dir / "snapshot.tgz"
 
     def folders(self) -> tuple[Path, ...]:
         return (self.inbox, self.project, self.scratch, self.run, self.work / "home", self.work / "tmp")
@@ -338,11 +354,23 @@ class SessionServer:
         self.done: set[str] = set()
         #: Why this state ends after its current call (a scripted call's reset; ``session_blender.py``, Scripts).
         self.retire: str | None = None
+        #: A ``work`` session's snapshot (``session_snapshot``): the gateway's offer, the ready state written last
+        #: (a taken snapshot is added to it), whether a call ran since the last pack, the pack under way and its stop.
+        self.offer: dict[str, Any] | None = None
+        self.ready: dict[str, Any] | None = None
+        self.changed = False
+        self.packing: threading.Thread | None = None
+        self.pack_stop = threading.Event()
+        self.state_lock = threading.RLock()
+        self.serving = False
 
     # -- reporting ---------------------------------------------------------------------------------------------
 
     def _state(self, doc: dict) -> None:
-        _write_atomic(self.paths.state, json.dumps(doc, sort_keys=True))
+        with self.state_lock:
+            if doc.get("state") != "ready":
+                self.serving = False   # ended, lost or failed: a pack that finishes later reports nothing
+            _write_atomic(self.paths.state, json.dumps(doc, sort_keys=True))
         if self.report is not None:
             self.report({"event": "state", **doc, "at": round(self.clock(), 3)})
 
@@ -384,6 +412,7 @@ class SessionServer:
             if self._model_kind():
                 self.models = self._start_models(self.session)
             elif self._world_kind():
+                restored = self._restore()
                 self._materialize_world(self.session)
             else:
                 blend = self.blend = self._materialize(self.session)
@@ -396,9 +425,13 @@ class SessionServer:
             self._state({"state": "failed", "error": error})
             return False
         if self._world_kind():
-            self._state({"state": "ready", "load_s": round(time.monotonic() - started, 3),
-                         "versions": {"family": self.session.op_family, "files": len(self.session.inputs),
-                                      "compute": self.session.compute}})
+            ready = {"state": "ready", "load_s": round(time.monotonic() - started, 3),
+                     "versions": {"family": self.session.op_family, "files": len(self.session.inputs),
+                                  "compute": self.session.compute}}
+            if restored is not None:
+                ready["snapshot"] = restored
+            self.ready, self.serving = ready, True
+            self._state(ready)
             return True
         if self.models is not None:
             hello = self.models.hello
@@ -431,6 +464,97 @@ class SessionServer:
         if rw.isolated():
             rw._hand_tree(self.paths.project)
         self._line(f"work world: {len(session.inputs)} inputs, {meter.bytes_in} bytes")
+
+    # -- a work session's home as a cache (session_snapshot) -------------------------------------------------------
+
+    def _restore(self) -> dict[str, Any] | None:
+        """The gateway's snapshot unpacked into ``home`` before the world is materialized; the ready state's
+        ``snapshot`` fact: ``{restored: true, bytes, restore_s}``, or ``{restored: false, reason}`` (none offered, its
+        bytes not the declared ones, or an archive refused: the session opens cold and the log says why). None when
+        the gateway made no offer (no ``snapshot.json``)."""
+        try:
+            offer = json.loads(self.paths.snapshot_offer.read_text())
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError) as error:
+            self._line(f"snapshot offer unreadable ({type(error).__name__}): opening cold, taking none")
+            return {"restored": False, "reason": "the snapshot offer is unreadable"}
+        self.offer = offer if isinstance(offer, dict) else {}
+        item = self.offer.get("restore")
+        if not isinstance(item, dict):
+            return {"restored": False, "reason": "no snapshot"}
+        started, archive = time.monotonic(), self.paths.snapshot_pack
+        try:
+            rw.download({"name": "snapshot.tgz", "url": item.get("url"), "sha256": item.get("sha256"),
+                         "bytes": int(item.get("bytes") or 0)}, archive, rw.Meter())
+            held = session_snapshot.unpack(archive, self.paths.work)
+        except rw.WorkerFailure as failure:
+            reason = f"{failure.code}: {failure.message}"[:300]
+        except (session_snapshot.Refused, OSError, ValueError, TypeError) as error:
+            reason = f"refused: {error}"[:300]
+        else:
+            if rw.isolated():
+                rw._hand_tree(self.paths.work / session_snapshot.TOP)
+            seconds = round(time.monotonic() - started, 3)
+            self._line(f"snapshot restored: {held} bytes of home in {seconds} s")
+            return {"restored": True, "bytes": held, "restore_s": seconds}
+        finally:
+            archive.unlink(missing_ok=True)
+        shutil.rmtree(self.paths.work / ".snapshot-restore", ignore_errors=True)
+        self._line(f"snapshot not restored ({reason}): opening cold")
+        return {"restored": False, "reason": reason}
+
+    def _maybe_pack(self, quiet_for: float) -> None:
+        """Pack ``home`` on its own thread once the session has been quiet after a call for ``quiet_s``: never while a
+        call runs, never twice for the same calls, never after the session ended."""
+        put = (self.offer or {}).get("put")
+        if (not self.changed or self.packing is not None or not isinstance(put, dict)
+                or quiet_for < session_snapshot.quiet_s(self.session.idle_s)):
+            return
+        self.changed = False
+        self.pack_stop = stop = threading.Event()
+        self.packing = threading.Thread(target=self._pack, args=(put, stop), name="snapshot-pack", daemon=True)
+        self.packing.start()
+
+    def _pack(self, put: Mapping[str, Any], stop: threading.Event) -> None:
+        """One snapshot: packed, hashed, uploaded within ``UPLOAD_S``, then added to the ready state as
+        ``snapshot_taken`` (``{sha256, bytes, archive_bytes, at}``) for the gateway to record. A call that arrives
+        while packing abandons it; a home past ``MAX_BYTES``, a failed or slow upload, or a session that ended
+        meanwhile is no snapshot, and the log says why. The session's close and its meters wait for none of it."""
+        archive = self.paths.snapshot_pack
+        try:
+            held = session_snapshot.pack(self.paths.work, archive, stop)
+            if held is None:
+                self._line("snapshot abandoned: a call arrived while home was packed")
+                return
+            digest, size = hashlib.sha256(), 0
+            with archive.open("rb") as stream:
+                for block in iter(lambda: stream.read(1 << 20), b""):
+                    digest.update(block)
+                    size += len(block)
+            if stop.is_set():
+                self._line("snapshot abandoned: the session moved on before it was sent")
+                return
+            failed = session_snapshot.bounded(lambda: rw.write_slot(put, archive, rw.Meter()),
+                                              session_snapshot.UPLOAD_S)
+            if failed is not None:
+                self._line(f"no snapshot: the upload did not finish ({failed})")
+                return
+            taken = {"sha256": digest.hexdigest(), "bytes": held, "archive_bytes": size, "at": round(self.clock(), 3)}
+            with self.state_lock:
+                if not self.serving or self.ready is None:
+                    self._line("no snapshot: the session ended before it was sent")
+                    return
+                self.ready = {**self.ready, "snapshot_taken": taken}
+                self._state(self.ready)   # under the lock: an end written meanwhile is never overwritten
+            self._line(f"snapshot taken: {held} bytes of home, {size} bytes packed")
+        except (session_snapshot.Refused, OSError, ValueError, EOFError) as error:
+            self._line(f"no snapshot: {type(error).__name__}: {error}"[:300])
+        except Exception as error:  # noqa: BLE001 - a cache never fails the session
+            self._line(f"no snapshot: {type(error).__name__}: {error}"[:300])
+        finally:
+            archive.unlink(missing_ok=True)
+            self.packing = None
 
     def _resident(self) -> Blender | Models:
         return self.models if self.models is not None else self.blender
@@ -523,15 +647,20 @@ class SessionServer:
                         return self._lost(f"{what} exited {resident.proc.poll()} between calls")
                 taken = self._next_call()
                 if taken is None:
+                    if self._world_kind():
+                        self._maybe_pack(now - last)
                     time.sleep(self.tick_s)
                     continue
+                self.pack_stop.set()   # a pack under way stops: the call may change home while it is read
                 lost = self.run_call(*taken)
                 last = self.clock()
+                self.changed = True
                 if lost:
                     return self._lost(lost)
                 if self.retire:
                     return self._end(f"recycled: {self.retire}")
         finally:
+            self.pack_stop.set()   # ended or lost: a pack under way stops, and nothing waits for it
             for resident in (self.blender, self.models):
                 if resident is not None:
                     resident.stop()

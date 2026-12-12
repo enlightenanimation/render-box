@@ -7,7 +7,7 @@ How far a Blender scene sits from the filmed room, frame by frame and object by 
 - Source: ops.py (OPS['measure.xray'])
 - Status: offered
 - State: reads
-- Also called: measure.xray
+- Also called: inspect occlusion, measure.xray, xray comparison, 透视比对
 
 ## Guidance
 

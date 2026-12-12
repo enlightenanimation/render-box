@@ -7,7 +7,7 @@ Move like this: finds the values of a MuJoCo model's parameters, within bounds, 
 - Source: ops.py (OPS['physics.fit'])
 - Status: offered
 - State: world_source
-- Also called: physics.fit
+- Also called: fit physical parameters, physics.fit, system identification, 物理参数拟合
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Move like this: finds the values of a MuJoCo model's parameters, within bounds, 
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row physics.fit: writes out/fit.json
 - uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row physics.fit: its guidance names mujoco
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

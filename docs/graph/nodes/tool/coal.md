@@ -12,3 +12,7 @@ Collision and distance queries between convex shapes and meshes (the successor o
 ## Links
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
+
+## Linked from
+
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this

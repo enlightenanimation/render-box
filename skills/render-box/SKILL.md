@@ -23,6 +23,21 @@ its Links and Linked from sections list. On a sealed set of such questions that 
 For `video.face_replace`, `audio.voice_convert` or `audio.clean`, read `render-box-identity` first: face and voice
 replacement need the documented consent of everyone whose face or voice is used or replaced.
 
+For orchestral or electronic composition and sample chopping, read `render-box-sound-synthesis` for
+the editable score writer. Search `face swap`, `voice clone` or `human identity alignment` to find the
+performance tools. On SuperDirector, read the relevant skill through `render_docs` before quoting or
+starting an operation. A search result alone does not count as a read.
+
+## Model selection
+
+For proposed additions, [model_budget.py](model_budget.py) checks the 2 GB limit on the sum of required
+weights and the 300-second median of warm calls on the intended device. Run it on a JSON file with
+`weights` mapping each checkpoint to its byte count, `warm_seconds` listing measured times for one workload,
+and `rights_checked` true only after checking both code and weight permissions. Count the decoder,
+encoder and any additional required checkpoints. Use an empty weights object for weightless tools.
+Keep cold starts separate. Include failed workloads in review. Missing evidence stays unresolved.
+Existing image pins are recorded separately. Check availability on the current host before planning work.
+
 ## 2. Put the inputs in
 
 An input is `{name, url, sha256, bytes}`: `name` is the path the op sees, and params name inputs by that name. Three ways:
@@ -108,3 +123,7 @@ A refusal that carries `retry_after_s` started nothing: send the same body again
 | `RENDER_TENANT_BUSY` | Your key has too many calls open. Wait `retry_after_s`. |
 | `RENDER_CAPACITY_FULL` | The call waited an hour for a machine; nothing ran. Send it again. |
 | `UNKNOWN_OUTCOME` or `WORKER_LOST` | The machine vanished. Send the same call again with a new `idempotency_key`. |
+
+## Choosing and checking image components
+
+The host uses `aiohttp` for HTTP. If two reads return different statuses, record the request ID and HTTP status before retrying. Preserve idempotency keys for writes. The installer uses `uv` for Python environments and the worker uses `setpriv` to drop privileges. For missing imports check the chosen image and package pins. For permission errors check the input and output paths inside the world. These are infrastructure dependencies, never extra operation names.

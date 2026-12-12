@@ -7,7 +7,7 @@ Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) 
 - Source: ops.py (OPS['video.segment'])
 - Status: offered
 - State: files
-- Also called: video.segment
+- Also called: track a mask, video rotoscoping, video.segment, 视频分割, 跟踪遮罩
 
 ## Guidance
 

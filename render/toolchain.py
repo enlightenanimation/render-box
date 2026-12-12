@@ -1172,7 +1172,9 @@ ML_OPS = ("image.remove_background", "image.detect", "image.segment", "video.seg
           # tool_run.py's verbs in the ML venv (ops_tools: _run("python.ml", ...)); audio.line_check reads whisper's
           # ggml-small.bin from the models folder this row provides
           "audio.dialogue_time", "audio.speaker_match", "audio.voice_consistency", "image.inpaint", "video.depth",
-          "measure.text_match", "measure.audio_match", "audio.line_check")
+          "measure.text_match", "measure.audio_match", "audio.line_check",
+          # measure.visual's lpips and dino lanes run LPIPS and DINOv2 on this venv's PyTorch (tool_run.PerceptualModels)
+          "measure.visual")
 #: The blender rows' ops: blender.render.gpu runs the same scene rule (blender_scene.py) on the GPU image's Blender.
 BLENDER_OPS = ("blender.preview", "blender.render", "human.build", "previs.render", "matte.render", "motion.retarget",
                "blender.check", "blender.render.gpu")
@@ -1248,7 +1250,7 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
          ("image.sheet", "image.edit", "image.cutout", "image.pixel_clean", "svg.trace", "media.evidence", "sandbox.run",
           "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run", "board.from_previs",
-          "material.synth", "measure.replay", "measure.motion", "measure.cuts", "measure.layout", "measure.visual",
+          "material.synth", "measure.replay", "measure.motion", "measure.cuts", "measure.layout",
           "measure.trace"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
@@ -1272,8 +1274,9 @@ TOOLS: tuple[Tool, ...] = (
          _find_venv("gfx", "mujoco", "import mujoco; print(mujoco.__version__)"),
          hint={OS: "install mujoco==4.1.0 into the graphics Python that render setup made, or use the Docker image, which "
                    "carries it in /opt/tools/gfx"}),
-    Tool("physics-libs", "mesh.collision's libraries in the graphics Python (CoACD, manifold3d, trimesh, rtree, SciPy, "
-         "NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause", ("mesh.collision",), ("physics-libs",),
+    Tool("physics-libs", "mesh.collision's and measure.mesh_match's libraries in the graphics Python (CoACD, manifold3d, "
+         "trimesh, rtree, SciPy, NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause",
+         ("mesh.collision", "measure.mesh_match"), ("physics-libs",),
          _find_venv("gfx", "physics-libs", "import coacd, manifold3d, trimesh, rtree, scipy, networkx; "
                     "print(coacd.__version__)"),
          hint={OS: "use the Docker image, which carries them in /opt/tools/gfx (images/render_cpu.sh's mesh.collision "

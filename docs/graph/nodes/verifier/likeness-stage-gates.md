@@ -6,7 +6,7 @@ Each twin stage passes only on held-out landmark comparison, blind-judge ranking
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/digital-twin/SKILL.md
 - Also called: speaker similarity, twin likeness gate
-- 'speaker similarity' also names, in rank order: `verifier:tts-wer-utmos-and-speaker-similarity-eval`
+- 'speaker similarity' also names, in rank order: `op:audio.speaker_match`, `verifier:tts-wer-utmos-and-speaker-similarity-eval`
 
 ## Links
 

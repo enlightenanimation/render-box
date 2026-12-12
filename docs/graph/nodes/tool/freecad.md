@@ -8,7 +8,7 @@ Open parametric CAD modeller with full Python scripting and headless use, export
 - Licence: LGPL-2.0-or-later
 - Also called: CAD, parametric CAD
 - 'freecad' also names, in rank order: `repo:freecad/freecad`, `method:model-a-measured-part-with-fit-and-interference-checks`
-- 'parametric cad' also names, in rank order: `repo:materializr-cad/materializr`
+- 'parametric cad' also names, in rank order: `op:cad.build`, `repo:materializr-cad/materializr`
 
 ## Links
 

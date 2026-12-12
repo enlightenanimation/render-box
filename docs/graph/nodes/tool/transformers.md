@@ -17,4 +17,5 @@ Hugging Face library that loads and runs pretrained language, vision and audio m
 
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

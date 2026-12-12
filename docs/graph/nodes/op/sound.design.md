@@ -7,7 +7,7 @@ Designed sounds made by code, with no samples: a .design.json input {sounds: [{i
 - Source: ops.py (OPS['sound.design'])
 - Status: offered
 - State: world_derived
-- Also called: sound.design
+- Also called: sound design, sound.design, synthesize effects, 音效设计
 
 ## Guidance
 
@@ -16,3 +16,7 @@ Designed sounds made by code, with no samples: a .design.json input {sounds: [{i
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row sound.design: writes out/metrics.json
+
+## Linked from
+
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

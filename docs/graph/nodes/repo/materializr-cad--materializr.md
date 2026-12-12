@@ -8,7 +8,7 @@ Parametric CAD with constrained sketches and replayable feature history; threads
 - Pinned at: 9a15d4ef6a923947e57d792e16ee8c41f92ff879
 - Licence: GPL-3.0
 - Also called: parametric cad
-- 'parametric cad' also names, in rank order: `tool:freecad`
+- 'parametric cad' also names, in rank order: `op:cad.build`, `tool:freecad`
 
 ## Links
 

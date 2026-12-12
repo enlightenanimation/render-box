@@ -7,7 +7,7 @@ The electronic-music resampling loop on one bounce (a music.render or sound.patc
 - Source: ops.py (OPS['sound.resample'])
 - Status: offered
 - State: files
-- Also called: sound.resample
+- Also called: pitch shifting, resampling, sample bank, sample chopping, sample slicing, sampler, sampling, sound.resample, time stretching, 切片采样, 采样
 
 ## Guidance
 
@@ -18,3 +18,7 @@ The electronic-music resampling loop on one bounce (a music.render or sound.patc
 - uses [JSON](../format/json.md) (`format:json`): ops.py row sound.resample: writes out/slices.json
 - uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row sound.resample: writes out/resampled.wav
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row sound.resample: its guidance names ffmpeg
+
+## Linked from
+
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

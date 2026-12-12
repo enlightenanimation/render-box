@@ -9,7 +9,7 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 110 operations, and 109 of them run on a proven image. The other one, `chem.batch`, waits for an image that carries it.
+Render Box lists 111 operations, and 111 of them run on a proven image.
 
 | Family | Operations |
 | --- | --- |
@@ -17,7 +17,7 @@ Render Box lists 110 operations, and 109 of them run on a proven image. The othe
 | `blender` | `blender.check`, `blender.preview`, `blender.render` |
 | `board` | `board.from_previs` |
 | `cad` | `cad.build` |
-| `chem` | `chem.batch` (waits for an image), `chem.measure`, `chem.run` |
+| `chem` | `chem.batch`, `chem.measure`, `chem.run` |
 | `crowd` | `crowd.run` |
 | `face` | `face.from_audio`, `face.readback` |
 | `ffmpeg` | `ffmpeg.run` |
@@ -32,7 +32,7 @@ Render Box lists 110 operations, and 109 of them run on a proven image. The othe
 | `manim` | `manim.render` |
 | `material` | `material.synth` |
 | `matte` | `matte.render` |
-| `measure` | `measure.audio_match`, `measure.cuts`, `measure.layout`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
+| `measure` | `measure.audio_match`, `measure.cuts`, `measure.layout`, `measure.mesh_match`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
 | `media` | `media.concat`, `media.evidence`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
 | `mermaid` | `mermaid.render` |
 | `mesh` | `mesh.collision` |

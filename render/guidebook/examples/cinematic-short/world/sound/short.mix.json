@@ -1,0 +1,67 @@
+{
+ "schema": "studio.mix.v1",
+ "profile": "film",
+ "duration_s": 10,
+ "lanes": {
+  "dialogue": {
+   "clips": [
+    {
+     "src": "voice/dialogue.wav",
+     "at_s": 0
+    }
+   ]
+  },
+  "music": {
+   "gain_db": -10,
+   "clips": [
+    {
+     "src": "music/pad.wav",
+     "at_s": 0,
+     "fade_out_s": 1.0
+    }
+   ]
+  },
+  "ambience": {
+   "gain_db": -14,
+   "clips": [
+    {
+     "src": "sound/rain.wav",
+     "at_s": 0,
+     "fade_in_s": 1.5,
+     "fade_out_s": 1.0
+    }
+   ]
+  },
+  "foley": {
+   "clips": [
+    {
+     "src": "sound/bus.wav",
+     "at_s": 8.75,
+     "pan": -0.6,
+     "gain_db": -8,
+     "fade_in_s": 0.3
+    }
+   ]
+  }
+ },
+ "duck": {
+  "depth_db": 20,
+  "hold_ms": 200,
+  "lanes": [
+   "music",
+   "ambience",
+   "foley"
+  ]
+ },
+ "room": {
+  "ir": {
+   "rt60_s": 0.5,
+   "predelay_ms": 12,
+   "seed": 7
+  },
+  "sends": {
+   "dialogue": -22,
+   "foley": -14
+  }
+ }
+}

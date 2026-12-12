@@ -7,7 +7,7 @@ Puts motion on a figure (figure: a .blend with one armature, such as human.build
 - Source: ops.py (OPS['motion.retarget'])
 - Status: offered
 - State: world_derived
-- Also called: motion.retarget
+- Also called: motion.retarget, retarget skeleton, transfer animation, 动作重定向
 
 ## Guidance
 
@@ -23,3 +23,4 @@ Puts motion on a figure (figure: a .blend with one armature, such as human.build
 - [SMF: template-free, rig-free animation transfer](../paper/smf-animation-transfer.md) (`paper:smf-animation-transfer`) alternative to this
 - [prompt2rig](../repo/blendi-remade--prompt2rig.md) (`repo:blendi-remade/prompt2rig`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

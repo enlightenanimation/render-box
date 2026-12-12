@@ -7,7 +7,7 @@ Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster th
 - Source: ops.py (OPS['sound.patch'])
 - Status: offered
 - State: world_derived
-- Also called: sound.patch
+- Also called: Pure Data synthesis, build a synthesizer, modular synthesis, sound.patch, synth patch, 模块化合成
 
 ## Guidance
 
@@ -18,3 +18,8 @@ Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster th
 - uses [JSON](../format/json.md) (`format:json`): ops.py row sound.patch: writes out/report.json
 - uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row sound.patch: writes out/patch.wav
 - uses [pd](../tool/pd.md) (`tool:pd`): ops.py row sound.patch: its guidance names pd
+
+## Linked from
+
+- [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

@@ -7,7 +7,7 @@ Reads a .blend's facts without rendering it, in the image's Blender (worker/blen
 - Source: ops.py (OPS['blender.check'])
 - Status: offered
 - State: reads
-- Also called: blender.check
+- Also called: Blender validation, blender.check, inspect blend file, 场景文件检查
 
 ## Guidance
 

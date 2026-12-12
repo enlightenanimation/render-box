@@ -7,7 +7,7 @@ Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then
 - Source: ops.py (OPS['music.render'])
 - Status: offered
 - State: world_derived
-- Also called: music.render
+- Also called: electronic music, electronic music composition, mini music production, music production, music.render, orchestra, orchestra composition, orchestral arrangement, orchestral composition, orchestration, render stems, synth, synthesiser, synthesizer, virtual instrument, 合成器, 电子音乐, 管弦乐, 管弦乐编曲, 音乐制作
 
 ## Guidance
 
@@ -23,3 +23,4 @@ Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then
 ## Linked from
 
 - [Generate game music from a typed score or composition definition](../method/generate-game-music-from-a-typed-score-or-composition-definition.md) (`method:generate-game-music-from-a-typed-score-or-composition-definition`) alternative to this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

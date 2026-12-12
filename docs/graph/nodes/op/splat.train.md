@@ -7,7 +7,7 @@ Trains a scene's Gaussian splats from its pictures and solved cameras with Brush
 - Source: ops.py (OPS['splat.train'])
 - Status: offered
 - State: world_derived
-- Also called: splat.train
+- Also called: multi view splats, splat.train, train Gaussian splats, 高斯泼溅训练
 
 ## Guidance
 
@@ -18,3 +18,7 @@ Trains a scene's Gaussian splats from its pictures and solved cameras with Brush
 - uses [JSON](../format/json.md) (`format:json`): ops.py row splat.train: writes out/metrics.json
 - uses [PLY](../format/ply.md) (`format:ply`): ops.py row splat.train: writes out/splats.ply
 - uses [PNG](../format/png.md) (`format:png`): ops.py row splat.train: writes out/preview.png
+
+## Linked from
+
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

@@ -14,3 +14,7 @@ OCP, the Python bindings to the OpenCASCADE geometry kernel that build123d model
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0
 - requires [LGPL-2.1](../licence/lgpl-2.1.md) (`licence:lgpl-2.1`): licence field: Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0
 - requires [OCCT-exception-1.0](../licence/occt-exception-1.0.md) (`licence:occt-exception-1.0`): licence field: Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0
+
+## Linked from
+
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

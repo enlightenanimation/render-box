@@ -131,32 +131,22 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "Steady noise, hum and room tone."),
     ("time the mouth shapes of a drawn or 3D character", (), "render-box-speech", "CPU, amd64 only", True,
      "Rhubarb's mouth cues. No finished film uses them yet."),
-    ("animate a 3D face from a line (ARKit curves)", (), "render-studio-animation", "CPU, GPU", False,
-     "face.from_audio, NVIDIA Audio2Face-3D v3.0, hosted service only: 52 ARKit skin curves, tongue, jaw and eyes at 60 fps. The same steps "
-     "on a G4, 8 Dec 2026: a 10 s line's network in 0.19 s on the GPU and 2.4 to 4 s on CPU, its solve 1 s. Not yet run "
-     "as an operation on a live engine; no film uses it yet."),
-    ("build an open 3D person with an ARKit face", (), "render-box-speech", "CPU", False,
-     "human.build: MPFB2 and the MakeHuman CC0 assets in Blender, from a small cast file; a .blend, a GLB and its facts. "
-     "Waits for the image that carries MPFB2; not yet run."),
-    ("put mocap or a library walk on a 3D figure", (), "render-studio-animation", "CPU", False,
-     "motion.retarget: a BVH, FBX or glTF source, or motion.match's strips, onto a human.build figure in Blender, with "
-     "foot locking, jitter, drift and joint-limit cleanup each scored before and after. Not yet run on a live engine."),
-    ("walk a figure along a path from words", (), "render-studio-animation", "CPU", False,
-     "motion.match: clips from the open motion library (CC0 and CMU mocap) picked by intent and speed, joined along "
-     "the path, with how far it ends from each point. Waits for the image that carries the library; not yet run."),
-    ("capture a filmed person's body and face motion", (), "render-studio-animation", "CPU", False,
-     "video.pose_track: MediaPipe's Pose and Face Landmarkers (Apache-2.0) to a CMU-named BVH clip for motion.retarget "
-     "and ARKit face curves, with a motion file for measure.motion. Not yet run on a live engine."),
-    ("solve a filmed plate's camera to lay CG on it", (), "render-box-detect-track-depth", "CPU, amd64 only", False,
-     "video.camera_solve: AliceVision 3.3 (MPL-2.0, no weights) to a camera a frame, a Blender camera, points and a "
-     "reprojection report; refuses CAMERA_SOLVE_UNRELIABLE. Bench 12-09: sub-pixel on 8 of 10 test plates, about 30 s "
-     "for 120 frames. Waits for the image that carries AliceVision; not yet run on a live engine."),
-    ("animate a 2D cut-out puppet from curves, mocap or a voice", (), "render-studio-animation", "CPU", False,
-     "puppet.render: picture layers with pivots driven by keyed curves, a motion file or BVH, and a face file that "
-     "swaps the mouth; a clip and a motion file for measure.motion. Not yet run on a live engine."),
-    ("check a rendered face moves with its line", (), "render-box-speech", "CPU", False,
-     "face.readback: MediaPipe's Face Landmarker reads the render back and reports the mouth's lag behind the sound. "
-     "Not yet run on a live engine."),
+    ("animate a 3D face from a line (ARKit curves)", ("face.from_audio",), "render-studio-animation", "GPU", True,
+     "Hosted service, Audio2Face-3D on L4. A line produces facial curves, jaw, tongue and eye motion. Check lip timing with face.readback."),
+    ("build an open 3D person with an ARKit face", ("human.build",), "render-studio-animation", "CPU", True,
+     "MPFB2 and MakeHuman assets build a Blender figure from a cast file. Check the exported face keys before animation."),
+    ("put mocap or a library walk on a 3D figure", ("motion.retarget",), "render-studio-animation", "CPU", True,
+     "Retarget BVH, FBX or glTF motion to a figure. Check foot locking, jitter, drift and joint limits."),
+    ("walk a figure along a path from words", ("motion.match",), "render-studio-animation", "CPU", True,
+     "Choose and join motion clips by intent and speed, then compare the result to the requested path."),
+    ("capture a filmed person's body and face motion", ("video.pose_track",), "render-studio-animation", "CPU", True,
+     "Read pose and facial landmarks. Check the exported motion with measure.motion."),
+    ("solve a filmed plate's camera to lay CG on it", ("video.camera_solve",), "render-box-detect-track-depth", "CPU, amd64 only", True,
+     "AliceVision produces camera poses, points and reprojection errors. Check CAMERA_SOLVE_UNRELIABLE before compositing."),
+    ("animate a 2D cut-out puppet from curves, mocap or a voice", ("puppet.render",), "render-studio-animation", "CPU", True,
+     "Drive layers and pivots with curves or motion. Inspect mouth swaps and check the motion trace."),
+    ("check a rendered face moves with its line", ("face.readback",), "render-box-speech", "CPU", True,
+     "Read the rendered landmarks and compare mouth motion to the soundtrack."),
     ("make a filmed face say a new line (lip sync)", ("video.lip_sync",), "render-box-identity", "GPU", True,
      "Hosted service, 1 Dec 2026: 81 frames of 720p in 65 s; before the encode nothing outside the lower face changed, and the mouth "
      "followed the line at 0.62 (-0.03 before), one frame early, on an invented face that was lit and front on. On a dark "
@@ -167,11 +157,12 @@ ML_WORKFLOWS: tuple[tuple[str, tuple[str, ...], str, str, bool, str], ...] = (
      "Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in "
      "92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from "
      "run to run. Not listened to by a person yet."),
-    ("direct a line word by word and check it back", (), "render-studio-voice", "CPU, GPU", False,
-     "audio.direct speaks each phrase, then stretches, shifts and lifts each word to its direction; only pauses, pace and "
+    ("direct a line word by word and check it back", ("audio.direct", "audio.line_check", "audio.dialogue_time",
+     "audio.voice_consistency", "audio.adr"), "render-studio-voice", "CPU, GPU", True,
+     "Hosted service, audio.direct speaks each phrase, then stretches, shifts and lifts each word to its direction; only pauses, pace and "
      "the spoken direction are real controls, and pitch, energy and stress are applied afterwards. audio.line_check, "
      "audio.dialogue_time, audio.voice_consistency and audio.adr read the result back (word error rate, word timing, "
-     "turn gaps, same voice, a replaced line's fit). Waits for the image that carries them; not yet run."),
+     "turn gaps, same voice, a replaced line's fit)."),
     ("relight filmed footage", ("video.relight",), "render-studio-lighting", "CPU", True,
      "Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast "
      "shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own "
@@ -303,6 +294,26 @@ class Tree:
         if self.tracked is not None:
             found = [f for f in found if self.file(f).relative_to(self.base).as_posix() in self.tracked]
         return sorted(found)
+
+    @functools.cached_property
+    def companion(self) -> dict[str, dict[str, list[str]]]:
+        """Public exports keep names and catalogue references for the separately licensed Blender scripts.
+        No network or installed copy of the scripts is needed to reproduce their index entries.
+        """
+        pin = self.engine / "blender_files.json"
+        if self.source or not pin.is_file():
+            return {}
+        manifest = json.loads(pin.read_text(encoding="utf-8"))
+        paths = {p for p in manifest["files"] if p.startswith(("examples/", "skills/"))}
+        refs = manifest["guide_refs"]
+        if set(refs) != paths or any(".." in Path(p).parts or not p.endswith(".py") for p in paths):
+            raise ValueError("Blender guide references differ from the pinned companion files")
+        return refs
+
+    def guide_files(self, folder: str) -> tuple[list[str], list[str]]:
+        """Only the core files supply local text, even after Blender setup has installed its scripts."""
+        external = sorted(f for f in self.companion if f.startswith(folder + "/"))
+        return [f for f in self.walk(folder) if f not in self.companion], external
 
     def children(self, rel: str, leaf: str) -> list[str]:
         """The names of the folders directly under ``rel`` that hold a listed file ``leaf`` (``SKILL.md``), sorted."""
@@ -578,10 +589,12 @@ def skill_own_checks(tree: Tree, files: Sequence[str], kit_ids: Iterable[str]) -
 def docs_section(tree: Tree) -> list[dict[str, Any]]:
     """Every document under ``docs/`` except this index's own folder."""
     rows = []
-    for rel in tree.walk("docs"):
+    for rel in [*tree.walk("docs"), *(p for p in tree.top[1] if p.endswith(".md")), "examples/README.md"]:
         if rel.startswith((INDEX_DIR + "/", GRAPH_DIR + "/")) or not rel.endswith(".md"):
             continue
         text = tree.read(rel)
+        if not text:
+            continue
         rows.append({"path": rel, "title": title_of(text), "summary": first_sentence(lead_paragraph(text)),
                      "sections": headings_of(text)})
     return rows
@@ -597,7 +610,7 @@ def skills_section(tree: Tree, ops: Sequence[str], commands: Sequence[str], kit_
     """Every skill, with what its text names, and the check ids the skills' own scripts define (id to script)."""
     rows, owned = [], {}
     for name in tree.children("skills", "SKILL.md"):
-        files = tree.walk(f"skills/{name}")
+        files, external = tree.guide_files(f"skills/{name}")
         main = tree.read(f"skills/{name}/SKILL.md")
         teaching = "\n".join(tree.read(f) for f in files if f.endswith(".md") and not f.endswith("/SOURCES.md"))
         every_text = "\n".join(tree.read(f) for f in files if not f.endswith("/SOURCES.md"))
@@ -611,7 +624,7 @@ def skills_section(tree: Tree, ops: Sequence[str], commands: Sequence[str], kit_
             "stages": stage_lines(main),
             "kit_commands": commands_named(every_text, commands),
             "checks": sorted(set(checks_named(every_text, kit_ids)) | set(checks_named(every_text, own))),
-            "ops": ops_named(teaching, ops), "tools": tools_named(teaching, tools), "files": files})
+            "ops": ops_named(teaching, ops), "tools": tools_named(teaching, tools), "files": sorted(files + external)})
     return rows, owned
 
 
@@ -640,15 +653,19 @@ def examples_section(tree: Tree, ops: Sequence[str], tools: Sequence[str]) -> li
     order = list(taught) + [name for name in folders if name not in taught]
     rows = []
     for name in (n for n in order if n in folders):
-        files = tree.walk(f"examples/{name}")
+        files, external = tree.guide_files(f"examples/{name}")
         text = "\n".join(tree.read(f) for f in files)
+        used_ops, used_tools = set(ops_named(text, ops)), set(tools_named(text, tools))
+        for rel in external:
+            used_ops.update(set(tree.companion[rel]["ops"]).intersection(ops))
+            used_tools.update(set(tree.companion[rel]["tools"]).intersection(tools))
         doc = tree.read(f"examples/{name}/README.md")
         is_tutorial = f"examples/{name}/build.py" in files
         rows.append({"name": name, "kind": "tutorial" if is_tutorial else "helpers", "title": title_of(doc),
                      "path": f"examples/{name}/README.md", "summary": EXAMPLE_SUMMARIES[name],
                      "teaches": taught.get(name) or first_sentence(lead_paragraph(doc)),
-                     "stages": list(EXAMPLE_STAGES.get(name, ())), "ops": ops_named(text, ops),
-                     "tools": tools_named(text, tools), "files": files})
+                     "stages": list(EXAMPLE_STAGES.get(name, ())), "ops": sorted(used_ops),
+                     "tools": sorted(used_tools), "files": sorted(files + external)})
     return rows
 
 
@@ -773,10 +790,12 @@ def render_llms(index: Mapping[str, Any]) -> str:
             tools = ", ".join(skill["tools"]) or "the engine's ops only"
             out.append(f"{skill_line(skill)} Tools: {tools}.")
     out += ["", "## Operations, by family", "",
-            "Call `ops_list` for the live list and every parameter; this is the offered open set.", ""]
+            "Check `ops_list` for available operations and parameters. Entries waiting for an image are indexed for discovery.", ""]
     families: dict[str, list[str]] = {}
     for op in index["ops"]:
         where = ", ".join(op["skills"][:3]) or "no skill yet"
+        if not op["carried"]:
+            where += ", waiting for a proven image"
         families.setdefault(op["family"], []).append(f"`{op['name']}` ({where})")
     out += [f"- {family}: {'; '.join(names)}" for family, names in sorted(families.items())]
     out += ["", "## Examples", "",
@@ -795,12 +814,18 @@ def render_llms(index: Mapping[str, Any]) -> str:
         out += ["", "## Knowledge graph", "",
                 f"`{graph['path']}` (version {graph['version']}): {graph['counts']['nodes']} nodes ({kinds}) and "
                 f"{graph['counts']['edges']} typed edges, one page per node under `{graph['pages']}`. Find a method, "
-                "tool, format, model or source by describing the task: `docs_list` with `kind` `node` and your own "
-                "words in `q`; when no page holds every word, `candidates` ranks the closest. Each page names what it "
+                "tool, format, model or source with `docs_list` (hosted `render_docs`). Put the brief in `q`. "
+                "Inspect `matches` and `skills`. Use `kind=node` to narrow to graph pages. Read a relevant SKILL.md "
+                "with `docs_get` (hosted `render_docs` with path alone) before submitting work over MCP. "
+                "Use the returned skill receipt for that operation. Each page names what it "
                 "uses, requires, implements or verifies, its alternatives and anything better, with the evidence."]
     out += ["", "## Gaps", "", "Tools in the open image that no skill teaches yet:", ""]
     out += [f"- {t['name']} {t['version']} ({t['licence']})" for t in index["tools"] if t["status"] == "no skill yet"]
+    if not any(t["status"] == "no skill yet" for t in index["tools"]):
+        out.append("Every pinned component has a skill reference. Dependencies are not callable operations.")
     out += ["", "Operations no skill names yet:", ""]
+    if not any(not op["skills"] for op in index["ops"]):
+        out.append("Every listed operation has a skill reference. Check availability separately.")
     out += [f"- `{op['name']}`" + (f" (example: {', '.join(op['examples'])})" if op["examples"] else "")
             for op in index["ops"] if not op["skills"]]
     return "\n".join(out) + "\n"

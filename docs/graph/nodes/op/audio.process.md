@@ -7,7 +7,7 @@ Audio from any audio or video input: resample (SoX resampler), channels, trim (s
 - Source: ops.py (OPS['audio.process'])
 - Status: offered
 - State: files
-- Also called: audio.process
+- Also called: audio processing, audio.process, edit audio, 音频处理
 
 ## Guidance
 

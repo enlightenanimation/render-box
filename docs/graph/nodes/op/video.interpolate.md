@@ -7,7 +7,8 @@ Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, A
 - Source: ops.py (OPS['video.interpolate'])
 - Status: offered
 - State: files
-- Also called: video.interpolate
+- Also called: frame interpolation, slow motion, video.interpolate, 视频插帧
+- 'frame interpolation' also names, in rank order: `repo:monzikwastaken/framegen`
 
 ## Guidance
 

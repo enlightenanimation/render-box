@@ -68,3 +68,7 @@ mermaid-cli; Typst and Graphviz do not. A wrong suffix is refused by name before
 - Do not put a rendered diagram or page on a film frame as content.
 - Do not import from the network in a Typst file. The call has no internet, so the call fails.
 - Do not loop one call per page. A PDF is one call.
+
+## Choosing and checking image components
+
+For a static chart, save a fixed-size figure with `matplotlib`. For an explorable chart use `plotly` and verify a still at the required viewport before capture. For a score, `vex` draws notation. For equations use TeX Live with a fixed font set. If glyphs drift between a proof and final export, compare the font file and `uharfbuzz` shaping at the same size. Inspect the final page at 100% for clipping.

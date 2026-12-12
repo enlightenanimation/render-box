@@ -7,7 +7,7 @@ Manim Community: renders one Scene class of a Python script to out/<scene>.<form
 - Source: ops.py (OPS['manim.render'])
 - Status: offered
 - State: world_derived
-- Also called: manim.render
+- Also called: animate equations, manim.render, math explainer, 数学动画
 
 ## Guidance
 

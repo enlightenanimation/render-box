@@ -6,6 +6,7 @@ Decide whether a diagram tool fits the request, pick the diagram type, then stri
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-generate-diagram/SKILL.md
 - Also called: flowchart, generate diagram, sequence diagram
+- 'sequence diagram' also names, in rank order: `op:mermaid.render`
 
 ## When to use
 

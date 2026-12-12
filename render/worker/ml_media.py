@@ -1761,7 +1761,14 @@ def portrait_animate(spec: Mapping[str, Any]) -> None:
     cfg.animation_region = PORTRAIT_MOTION[p.get("motion", "all")]
     strength = float(p.get("strength", 1.0))
     net = LivePortraitWrapper(cfg)
+    if dev == "cuda":
+        import onnxruntime as ort  # noqa: PLC0415
+        # ONNX Runtime looks for CUDA and cuDNN on the system path, where the image has none: without the wheels PyTorch's
+        # lock pins loaded first, its CUDA provider finds no device and the landmark model runs on the CPU in silence
+        # (the 10 Dec 2026 L4 live row's "CUDA EP device not found")
+        ort.preload_dlls(cuda=True, cudnn=True, msvc=False)
     marks = LandmarkRunner(ckpt_path=str(weights / "landmark.onnx"), onnx_provider="cuda" if dev == "cuda" else "cpu")
+    landmarks_on = "cuda" if marks.session.get_providers()[0] == "CUDAExecutionProvider" else "cpu"
     finder_path = model(spec, YUNET)
     seconds["load"] = round(time.time() - started, 2)
 
@@ -1931,7 +1938,7 @@ def portrait_animate(spec: Mapping[str, Any]) -> None:
                                                    round(float(matcher.match(performer, held, cv2.FaceRecognizerSF_FR_COSINE)), 4)},
                                       "flicker": {"made_max_levels": round(max(made_spike, default=0.0), 3),
                                                   "driver_max_levels": round(max(driver_spike, default=0.0), 3)}}})
-    print(json.dumps({"portrait_seconds": seconds}), flush=True)
+    print(json.dumps({"portrait_seconds": seconds, "landmarks_device": landmarks_on}), flush=True)
     report({"op": "video.portrait_animate", "frames": len(made_512), "width": source.shape[1], "height": source.shape[0],
             "fps": round(clip.fps, 4), "motion": p.get("motion", "all"), "strength": strength,
             "face_box": [round(float(v), 1) for v in cv2.boundingRect(np.argwhere(mask[..., 0] > 0)[:, ::-1].astype(np.int32))],

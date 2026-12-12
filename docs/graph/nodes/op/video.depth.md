@@ -7,7 +7,8 @@ Estimates relative depth for each frame of a clip with Video Depth Anything Smal
 - Source: ops.py (OPS['video.depth'])
 - Status: offered
 - State: files
-- Also called: video.depth
+- Also called: depth estimation, depth map, video.depth, 深度估计
+- 'depth map' also names, in rank order: `method:render-offscreen-rgb-depth-and-segmentation-from-mujoco`
 
 ## Guidance
 

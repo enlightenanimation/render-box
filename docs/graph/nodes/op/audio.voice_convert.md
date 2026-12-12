@@ -7,7 +7,8 @@ Converts the voice identity of one performance to a cleared reference voice with
 - Source: ops.py (OPS['audio.voice_convert'])
 - Status: offered
 - State: files
-- Also called: audio.voice_convert
+- Also called: audio.voice_convert, clone a voice, speech to speech, timbre transfer, voice clone, voice cloning, voice conversion, 声音克隆, 语音克隆, 音色转换
+- 'voice clone' also names, in rank order: `project:elevenlabs`
 
 ## Guidance
 

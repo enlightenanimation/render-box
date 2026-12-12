@@ -7,7 +7,7 @@ Makes one still face perform a filmed performance, with LivePortrait (MIT, its h
 - Source: ops.py (OPS['video.portrait_animate'])
 - Status: offered
 - State: world_derived
-- Also called: video.portrait_animate
+- Also called: facial reenactment, portrait animation, talking portrait, transfer expressions, video.portrait_animate, 肖像驱动, 表情迁移
 
 ## Guidance
 

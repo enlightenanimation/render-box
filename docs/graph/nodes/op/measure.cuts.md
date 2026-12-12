@@ -7,7 +7,7 @@ Checks a video's hard cuts against its planned cut list: cuts lists the planned 
 - Source: ops.py (OPS['measure.cuts'])
 - Status: offered
 - State: reads
-- Also called: measure.cuts
+- Also called: edit timing, measure.cuts, shot boundaries, 镜头切点检测
 
 ## Guidance
 
@@ -16,3 +16,7 @@ Checks a video's hard cuts against its planned cut list: cuts lists the planned 
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row measure.cuts: writes out/metrics.json
+
+## Linked from
+
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

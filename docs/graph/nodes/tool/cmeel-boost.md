@@ -12,3 +12,7 @@ Boost's C++ libraries packaged as a wheel, which Pinocchio's wheels load.
 ## Links
 
 - requires [BSL-1.0](../licence/bsl-1.0.md) (`licence:bsl-1.0`): licence field: BSL-1.0
+
+## Linked from
+
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this

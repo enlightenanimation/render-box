@@ -16,3 +16,4 @@ Command-line suite for converting, resizing and compositing raster images.
 ## Linked from
 
 - [Composite PBR texture sets per map into one GLB material](../method/composite-pbr-texture-sets-per-map-into-one-glb-material.md) (`method:composite-pbr-texture-sets-per-map-into-one-glb-material`) uses this
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this

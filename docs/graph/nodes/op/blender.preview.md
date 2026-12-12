@@ -7,7 +7,7 @@ Blender Cycles (on a GPU where the machine has one: the hosted engine asks for a
 - Source: ops.py (OPS['blender.preview'])
 - Status: offered
 - State: world_derived
-- Also called: blender
+- Also called: blender, playblast, viewport preview, 视口预览
 - 'blender' also names, in rank order: `tool:blender`, `repo:blender/blender`
 
 ## Guidance

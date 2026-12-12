@@ -18,3 +18,4 @@ Tool or engine · `tool:open3d`
 ## Linked from
 
 - [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`) uses this
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this

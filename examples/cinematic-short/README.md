@@ -56,15 +56,17 @@ frame). Today's plan:
 | voice | 181 s |
 | face | 514 s |
 | motion | 246 s |
-| previs | 1,270 s (1,116 s of it the lit frames, at the measured 3.9 s a frame on a 16 vCPU CPU machine) |
+| previs | 2,150 s (1,116 s of it the lit frames, at the measured 3.9 s a frame on a 16 vCPU CPU machine; the clay call at the op's own estimate, 985 s) |
 | board | 48 s |
 | sound | 279 s |
 | mix | 95 s |
-| the closing render diff | 154 s |
-| **All stages** | **2,957 s, 49.3 machine-minutes** |
+| the closing render diff | 1,034 s |
+| **All stages** | **4,717 s, 78.6 machine-minutes** |
 
 These are machine-seconds on 16 vCPU machines. The lit frames' figure is measured (each stage's own measured
-times are in `plan.json` under `measured`); the other calls are priced from their ops' design estimates.
+times are in `plan.json` under `measured`); the other calls are priced from their ops' estimates. `previs.render`'s
+is film 3's measured lit call of four 60-frame shots (985 s), so it overstates the clay call and its re-render in
+the closing diff, which render three key frames grey.
 `audio.direct` and `face.from_audio` take a GPU machine when one is free. Wall time is much shorter, because calls
 of one stage run side by side and a warm machine skips most of its 45 s start. The lit frames dominate the total;
 on a G4 they should be several times faster, still unmeasured. Ask `render_quote` for the real figure before a

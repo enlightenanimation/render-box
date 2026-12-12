@@ -7,7 +7,7 @@ Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB),
 - Source: ops.py (OPS['chem.run'])
 - Status: offered
 - State: world_derived
-- Also called: chem.run
+- Also called: chem.run, chemistry simulation, molecular modeling, 分子建模
 
 ## Guidance
 

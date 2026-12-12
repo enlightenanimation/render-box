@@ -88,8 +88,9 @@ are exactly clip in, clip out and the middle's rounded frame; one first, one las
 `anchor.edges` (at least 60% of the source's strong edges have an anchor edge within 3 px at 512 px width),
 `anchor.pair` (first and last median luma within 0.03 and hue within 10 degrees, unless the card's `light_change`
 gives a reason), the kit's colour targets and not-slide. Warnings to justify in the gate: `anchor.clay` (more than half of a
-subject box still clay grey), low face similarity. DINOv2 similarity against the board (0.85 in the design) is not
-installed (`render-box-vision-measure`), so no check stands for it; the vote judges identity.
+subject box still clay grey), low face similarity. Use `measure.visual` with the board as `reference`, the anchor as
+`candidate` (each a one-picture list), `expect` set to `match`, `lanes` set to `["ssim", "dino"]` and `min_dino`
+set to 0.85. Read the DINOv2 warning beside edge recall and pixel scores. The vote judges identity.
 
 Then 3 voters from 3 model families see, per candidate, the side-by-side, the crop sheet and the numbers, and score:
 staging matches the source (positions, camera, horizon); the character matches the sheet (face, wardrobe, colour);

@@ -16,3 +16,4 @@ Spatial index (libspatialindex bindings) trimesh uses for fast containment and n
 ## Linked from
 
 - [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

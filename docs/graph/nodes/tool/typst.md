@@ -20,3 +20,4 @@ Modern typesetting system that compiles markup to PDF and images, an alternative
 - [typst.compile](../op/typst.compile.md) (`op:typst.compile`) uses this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
+- [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this

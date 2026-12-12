@@ -12,3 +12,7 @@ docTR FAST text detection model that finds text regions in documents.
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+
+## Linked from
+
+- [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this

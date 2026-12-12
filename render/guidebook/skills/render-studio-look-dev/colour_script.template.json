@@ -1,0 +1,28 @@
+{
+  "schema": "studio.colour_script.v1",
+  "fps": 24,
+  "scenes": [
+    {
+      "scene": "SC1",
+      "beat": "dusk: the keeper climbs to the lamp, routine and warm",
+      "tokens": {"sky_grey": "#5C6E82", "beam_amber": "#E8A13A", "skin_warm": "#C58C6C"},
+      "signature": ["beam_amber"],
+      "target": {"luma_p2": [0.02, 0.06], "luma_p98": [0.80, 0.92], "hue_median_deg": [25, 45]},
+      "light": {"key_kelvin": [3000, 3400], "fill_kelvin": [6500, 7500], "key_to_fill": [3, 5]}
+    },
+    {
+      "scene": "SC2",
+      "beat": "night storm: the beam stops, the room goes cold",
+      "tokens": {"storm_slate": "#2E3A4A", "sky_grey": "#5C6E82", "beam_amber": "#E8A13A"},
+      "signature": ["storm_slate", "beam_amber"],
+      "target": {"luma_p2": [0.0, 0.03], "luma_p98": [0.70, 0.85], "hue_median_deg": [200, 225]},
+      "light": {"key_kelvin": [2400, 3200], "fill_kelvin": [6500, 9000], "key_to_fill": [6, 10]}
+    }
+  ],
+  "shots": {"S08": {"scene": "SC2", "target": {"luma_p98": [0.74, 0.85]}, "note": "the beam on her face is the brightest point"}},
+  "targets": {
+    "SC1": {"luma_p2": 10, "luma_p98": 219, "hue_deg": 35},
+    "SC2": {"luma_p2": 4, "luma_p98": 198, "hue_deg": 212},
+    "S08": {"luma_p2": 4, "luma_p98": 203, "hue_deg": 212}
+  }
+}

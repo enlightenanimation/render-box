@@ -6,6 +6,7 @@ Stamp every generated prompt or media artifact with a hash of exactly the inputs
 
 - Source: https://github.com/openstory-so/openstory/blob/27df9b25ff10ead41eb4c17d7fb844a011f80af0/docs/architecture/workflow-snapshots-and-content-hash-staleness.md
 - Also called: content hash, dependency graph, regenerate only changed, staleness
+- 'dependency graph' also names, in rank order: `op:graphviz.render`
 
 ## When to use
 

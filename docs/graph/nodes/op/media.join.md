@@ -7,7 +7,7 @@ Joins 2 to 64 inputs in order into out/join.<container> (default mp4).
 - Source: ops.py (OPS['media.join'])
 - Status: offered
 - State: files
-- Also called: media.join
+- Also called: combine audio and video, join media, media.join, 音画合成
 
 ## Guidance
 

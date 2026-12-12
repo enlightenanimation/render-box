@@ -7,7 +7,7 @@ Checks a rendered line: it is heard back with whisper.cpp (the image's transcrib
 - Source: ops.py (OPS['audio.line_check'])
 - Status: offered
 - State: reads
-- Also called: audio.line_check
+- Also called: audio.line_check, check spoken words, dialogue accuracy, 台词校对
 
 ## Guidance
 
@@ -21,3 +21,4 @@ Checks a rendered line: it is heard back with whisper.cpp (the image's transcrib
 ## Linked from
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this

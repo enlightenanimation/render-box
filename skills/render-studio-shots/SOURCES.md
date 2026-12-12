@@ -14,5 +14,5 @@ Every sentence in this skill is our own. Nothing below was copied; each line say
 - OpenCV, https://github.com/opencv/opencv, Apache-2.0: corner tracking, pyramidal Lucas-Kanade flow and RANSAC similarity fits for the camera check, in the image's tool venv.
 - MediaPipe, https://github.com/google-ai-edge/mediapipe, Apache-2.0: the Face Landmarker (core) and pose and hand landmarkers (light set) behind S06 and S08.
 - OpenCV Zoo YuNet and SFace, https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface, MIT and Apache-2.0: face detection and identity cosine, with 0.363 as the real-face starting cut.
-- DINOv2, https://github.com/facebookresearch/dinov2, Apache-2.0 (main weights only): the embedding the anchor check should use once installed; not installed yet.
+- DINOv2, https://github.com/facebookresearch/dinov2, Apache-2.0 (main weights only): ViT-S/14 embeddings in the `measure.visual` lane `dino` supplement the anchor check.
 - THEval, https://arxiv.org/html/2511.04520, arXiv paper: SyncNet-style sync scores track human ratings poorly, so lip sync here is checked by onsets and closures instead.

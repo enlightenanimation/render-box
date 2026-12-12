@@ -7,7 +7,7 @@ ffprobe's JSON of each input named in files (format, streams, chapters: duration
 - Source: ops.py (OPS['media.probe'])
 - Status: offered
 - State: reads
-- Also called: media.probe
+- Also called: inspect streams, media metadata, media.probe, 媒体流信息
 
 ## Guidance
 
@@ -28,4 +28,5 @@ ffprobe's JSON of each input named in files (format, streams, chapters: duration
 - [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this
 - [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
+- [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this

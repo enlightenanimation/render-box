@@ -1,6 +1,6 @@
 ---
 name: render-box-vision-measure
-description: Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf, OpenCV optical flow, Tesseract). Load it before any gate needs a number about a picture: acting and limb quality, identity, depth layers, cuts, camera moves, flicker or encode quality.
+description: Compare render replays, hard cuts, DINOv2 likeness and image-text alignment. Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf, OpenCV optical flow, Tesseract). Load it before any gate needs a number about a picture: acting and limb quality, identity, depth layers, cuts, camera moves, flicker or encode quality.
 ---
 
 # Vision instruments on Render Box
@@ -34,9 +34,25 @@ inside the same script (`-vf fps=24` to PNG) rather than through Python video re
 | OpenCV Farneback flow, warp residual (recipe 8) | flicker and warping between frames | a frame over 3x the shot's median residual flags |
 | Tesseract (`tesseract` on PATH) | text in frame (the not-slide OCR check) | any word of 3 or more letters at confidence 80 or more, not on the diegetic list |
 
-Not installed yet: DINOv2 (look-dev and anchor similarity), RAFT, SyncNet, CLIP. When a gate names one, report
-`not_measured` with that reason; never substitute another score under its name. Depth Anything V2 Base, Large and
-Giant are non-commercial and are never used.
+Learned likeness is an op, not a script: `measure.visual` with `lanes` naming `lpips` (LPIPS v0.1 on AlexNet, 0 the
+same picture, about 0.1 a visible change; limit `max_lpips`) and `dino` (cosine of DINOv2 ViT-S/14 embeddings, 1 the
+same look; limit `min_dino`) for look-dev and anchor similarity. DINO holds through small moves and relights that sink
+SSIM and drops when subject, style or layout changes; pair it with a pixel lane, never let it gate alone. Not installed
+yet: RAFT, SyncNet, CLIP. When a gate names one, report `not_measured` with that reason; never substitute another
+score under its name. Depth Anything V2 Base, Large and Giant are non-commercial and are never used.
+
+## Replay, editing rhythm and prompt alignment
+
+- `measure.replay` takes `record` and `rerun`, two distinct uncached records of the same inputs, op and version.
+  Compare hashes for deterministic output. With `mode` set to `tolerance`, pair each changed output in `first`
+  and `second` in the same order and declare tolerances up front. Inspect `replay.first_divergence` in
+  `out/metrics.json`. A cache hit supplies no replay evidence.
+- `measure.cuts` takes `video` and hard cut times in seconds as `cuts`. Leave dissolves out. Read missed and
+  spurious frames in `out/metrics.json` against the timeline. A brief flash that returns within two frames is
+  spurious. Check the source edit before changing the default two-frame tolerance.
+- `measure.text_match` takes one video or ordered pictures as `candidate`, a one-item `prompt` list and optional
+  `negatives`. Inspect each sampled frame's nearest text in `out/metrics.json`. Reject flat frames and caption
+  shortcuts. A high prompt share ranks candidates only alongside measured visual checks.
 
 ## Object logs: measure.trace and measure.layout
 

@@ -7,7 +7,7 @@ Replaces one person's face in one shot with an approved donor plate, on CPU.
 - Source: ops.py (OPS['video.face_replace'])
 - Status: offered
 - State: files
-- Also called: video.face_replace
+- Also called: donor face, face replacement, face swap, face swapping, faceswap, facial compositing, swap faces, video.face_replace, 人脸替换, 换脸
 
 ## Guidance
 

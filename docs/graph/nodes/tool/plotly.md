@@ -14,3 +14,7 @@ Plotting library, in the tool venv only because Open3D's package import loads it
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 - uses [plotly.js](../repo/plotly--plotly.js.md) (`repo:plotly/plotly.js`): tool:plotly summary names 'plotly'
+
+## Linked from
+
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

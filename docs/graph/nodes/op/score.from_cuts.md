@@ -7,7 +7,7 @@ Solves the music's tempo from the cut, so the score follows the edit: hits lists
 - Source: ops.py (OPS['score.from_cuts'])
 - Status: offered
 - State: world_derived
-- Also called: score.from_cuts
+- Also called: music hit points, score to picture, score.from_cuts, spotting session, 配乐对齐剪辑
 
 ## Guidance
 
@@ -19,4 +19,5 @@ Solves the music's tempo from the cut, so the score follows the edit: hits lists
 
 ## Linked from
 
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
 - [render-studio-score-sound](../skill/render-studio-score-sound.md) (`skill:render-studio-score-sound`) uses this

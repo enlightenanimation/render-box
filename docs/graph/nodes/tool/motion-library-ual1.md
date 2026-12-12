@@ -12,3 +12,7 @@ Universal Animation Library pack one, a set of ready-made character animation cl
 ## Links
 
 - requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0
+
+## Linked from
+
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

@@ -464,8 +464,12 @@ class LocalTier:
         engine's own user."""
         handle = self._handle(session_id, 1, worker, self.clock())
         root = self._open(worker, handle)
+        session_json = dict(session_json)
+        offer = session_json.pop("snapshot", None)   # written apart: an image without snapshots refuses an unknown field
         try:
             self._session_write(root, "session.json", json.dumps(session_json, separators=(",", ":")))
+            if offer is not None:
+                self._session_write(root, "snapshot.json", json.dumps(offer, separators=(",", ":")))
             if self.op_uid is None:
                 (root / "work" / "session" / "inbox").mkdir(parents=True, exist_ok=True)
             else:

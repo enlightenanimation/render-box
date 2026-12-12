@@ -1,6 +1,6 @@
 ---
 name: render-box-game-engines-physics
-description: Capture a Godot scene, a 2D game engine scene (Phaser, PixiJS, KAPLAY, PlayCanvas) or a physics toy (Rapier, Jolt) as film frames on Render Box through sandbox.run and web.capture. Load it when a person wants game-engine or physics motion rendered to video, before you pick an engine, and before you let any engine run on its own clock.
+description: Simulate MuJoCo controllers, fit motion trajectories, and generate hair, crowd and fluid caches. Capture a Godot scene, a 2D game engine scene (Phaser, PixiJS, KAPLAY, PlayCanvas) or a physics toy (Rapier, Jolt) as film frames on Render Box through sandbox.run and web.capture. Load it when a person wants game-engine or physics motion rendered to video, before you pick an engine, and before you let any engine run on its own clock.
 ---
 
 # Game engines and physics on Render Box
@@ -9,7 +9,8 @@ Read `render-box` first for the call flow, `render-box-timefunc` for the rule th
 number, and `render-box-pages` before you capture a page. Frames are film, not slides: an engine draws a place, a
 body and light, never a score, a health bar, a menu or any other interface on a frame.
 
-No op of its own. Everything here runs in `sandbox.run`, or in a page given to `web.capture`, on the **open image only**.
+Check the host's operation list for the simulation calls below. The game engine tools in the table run in
+`sandbox.run` or a page given to `web.capture` on the **open image only**.
 The image's second tool group carries these tools, and its build runs one small check of each; the recipes here have
 not been run. Probe first: `ls /opt/tools/bin/godot /opt/tools/vendor`.
 
@@ -48,6 +49,42 @@ files in the capture. Whether `web.capture` then loads them as modules is **not 
    `game.step(t, dt)` with `t` from a fixed clock. PixiJS: `autoStart: false` in `app.init`, then `app.render()`
    for frame n. PlayCanvas: `app.autoRender = false`, then `app.update(1 / 30)`, `app.frameStart()`, `app.render()`, `app.frameEnd()` (the image check did exactly this) for frame n.
 
+## MuJoCo simulation, control and parameter fitting
+
+Choose by when the action is known. Keep the MJCF model, its meshes, timestep, units and seed with every result.
+
+- **Fixed actions across many initial states.** Use `physics.batch` on GPU. Supply `model`, `steps`, `stride`
+  and either a `rows` JSON file of initial positions, velocities and controls or a seeded `count` with noise.
+  Controls stay fixed. Leave `determinism` at `ALL` for repeatability. Include penetration, energy, limits and
+  speed in `measures`. A `PHYSICS_OVERFLOW` needs larger buffers or a smaller batch. Inspect `out/report.json`
+  for unstable rows before selecting `export_row`. Request `frames` and `frame_row` to inspect the chosen state.
+- **Actions chosen from observations.** Use `physics.control` with the same model and mesh files across a
+  session of that family. Begin with `reset`, observe with zero `steps`, then send one `ctrl` value per actuator
+  for the next interval. Check `out/obs.json` for time, sensors, contacts, warnings and divergence. Compare
+  `from_state` with the prior `state`. A changed model or a diverged state restarts the run. Close the session.
+- **Recover unknown parameters.** Give `physics.fit` the `model`, a `target` and a `fit` file listing parameter
+  names, bounds (`lo`, `hi`) and initial values (`init`). Targets can be `rows.npz` from a simulation or named
+  points in `render.tracks.v1`. Align sample times to the model timestep. Read `out/fit.json` for values at
+  bounds. Inspect `dt_half_m` before accepting `out/model_fit.xml`, since a coarse step can hide a poor fit.
+- **Compare motions.** Pass `target` and `candidate` to `measure.trajectory`. Include `model` for NPZ replay,
+  select the appropriate rows and match point names and units. In `out/metrics.json` verify finite positions,
+  matched points and `rms_m` within `tolerance_m` (default 0.01 m). Inspect `max_m` for a short excursion the
+  mean hides. Use the score as a reward only after the correspondence is valid.
+
+## Motion for strands, crowds and particles
+
+Choose a seed, steps and sampling stride. Inspect `out/measures.json` by row before using a cache.
+
+- `hair.batch` pins strand roots to a spherical head. Set `center`, `radius`, `length`, `wind` and `head_sway`.
+  Check root drift, head penetration and stretch. Raise `iterations` for stretch above 0.1. Set `export_row`
+  to save the matching `hair.obj` and `hair.pc2` in `out/cache/`.
+- `crowd.run` takes a `render.crowd.v1` file in `crowd`. Give each group spawn and goal rectangles, speeds,
+  radii and variants. Check reached and stuck shares, collisions and obstacle penetration. Widen blocked
+  routes before increasing steps. Select `export_row` for `out/cache/tracks.json`.
+- `particles.batch` takes a three-count `block`, `spacing`, `height` and initial `velocity`. Use `mpm` for
+  water in metres with Z up. The `sph` solver uses its own units with Y up. Check divergence in `out/rows.npz`
+  and floor leakage and spread in the measurements before sending sampled positions to a renderer.
+
 ## Mistakes people make
 
 - **Letting an engine run on real time.** KAPLAY starts its own animation-frame loop on the wall clock, so a capture
@@ -80,3 +117,7 @@ Godot cannot render here without `xvfb-run`, and its audio is what the project p
 - Do not leave a menu, a counter or a debug overlay on any frame.
 - Do not run an engine you have not checked for a fixed clock: seek order is not play order.
 - Do not claim a physics scene is accurate: it is repeatable, which is all the build checked.
+
+## Choosing and checking image components
+
+`mink` expresses differential inverse kinematics tasks. `qpsolvers` supplies the solver interface and `daqp` can solve small dense quadratic programs. If a target stalls, check bounds and residuals before increasing gains. Keep reset seeds and action ranges explicit when comparing a `gymnasium` environment with a `robosuite` task. Compare joint states separately from pictures. `mesa-vulkan-drivers` supplies software Vulkan for CPU rendering, so a slow frame alone tells you little about physics stability.

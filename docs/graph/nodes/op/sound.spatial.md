@@ -7,7 +7,7 @@ Places sounds around a listener and renders them for headphones (binaural) and a
 - Source: ops.py (OPS['sound.spatial'])
 - Status: offered
 - State: world_derived
-- Also called: sound.spatial
+- Also called: ambisonics, binaural mix, sound.spatial, spatial audio, 空间音频
 
 ## Guidance
 
@@ -16,3 +16,7 @@ Places sounds around a listener and renders them for headphones (binaural) and a
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row sound.spatial: writes out/metrics.json
+
+## Linked from
+
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

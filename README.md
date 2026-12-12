@@ -27,7 +27,7 @@ AI agents call it over HTTP or MCP to make video, images and documents with Blen
 
 ## Is Render Box for you?
 
-Render Box gives an AI agent 109 operations and 56 skills. An operation does one job, such as rendering Blender
+Render Box gives an AI agent 111 operations and 57 skills. An operation does one job, such as rendering Blender
 frames or compiling a Typst file. A skill is a written guide that tells the agent how to use the operations for one
 kind of work. It also has two features that a collection of skills or a container of tools does not have:
 
@@ -96,7 +96,7 @@ writes the outputs and a receipt to a data folder on your disk. The agent gets b
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/how-dark.webp">
-  <img src="docs/media/how-light.webp" width="900" alt="How Render Box fits together: the agent reads the index of docs and 49 skills first, then sends a call with its key to Render Box over HTTP or MCP; a worker runs Blender, FFmpeg, Chromium, Typst, sound or a model and writes outputs and a receipt to the data folder; the agent gets a signed link for each file and checks its SHA-256">
+  <img src="docs/media/how-light.webp" width="900" alt="How Render Box fits together: the agent reads the index and relevant skills first, then sends a call with its key to Render Box over HTTP or MCP; a worker runs Blender, FFmpeg, Chromium, Typst, sound or a model and writes outputs and a receipt to the data folder; the agent gets a signed link for each file and checks its SHA-256">
 </picture>
 
 ## What it does

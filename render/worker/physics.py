@@ -66,7 +66,11 @@ row ``frame_row`` (default 0) from each camera of ``cameras`` (the model's own c
 at most ``FRAME_CAMERAS_MAX``; a model without one is seen from MuJoCo's free camera, named ``free``), at
 ``frame_size`` [width, height] (default ``FRAME_SIZE``). MuJoCo's own renderer draws each one offscreen through EGL
 (Mesa's llvmpipe on a CPU machine, the GPU's driver on a GPU machine): an RGB picture and its depth, metres along the
-camera's axis from its near plane's eye. They are written as ``out/frames/<camera>.png`` (each camera's frames side
+camera's axis from its near plane's eye. ``frame_renderer`` ``filament`` draws the RGB with MuJoCo's Filament renderer
+instead (physically based, on Vulkan through Mesa's lavapipe, its CPU driver, on every machine), while the depth stays
+EGL's: Filament's depth read crashes its process on lavapipe (``PIXEL_FORMAT_DEPTH32F`` is unsupported there; a live
+probe on the CPU image, 12 Dec 2026), so ``frames.json`` names each picture's renderer. They are written as
+``out/frames/<camera>.png`` (each camera's frames side
 by side, ``FRAME_SHEET_COLUMNS`` to a row, in time order), ``out/frames/frames.npz`` (``<camera>.rgb`` uint8
 [frame, height, width, 3], ``<camera>.depth`` float32 [frame, height, width], ``sample`` and ``t``) and
 ``out/frames/frames.json`` (the row, the size, each camera's vertical field of view, its focal length in pixels and,
@@ -153,6 +157,9 @@ FRAME_SIZE_MAX = (1280, 1024)
 FRAMES_MAX = 16
 FRAME_CAMERAS_MAX = 4
 FRAME_SHEET_COLUMNS = 4
+#: The verification frames' RGB renderers (``frame_renderer``, default the first): MuJoCo's own OpenGL renderer on EGL,
+#: or its Filament renderer on Vulkan (lavapipe, software), whose depth the EGL renderer still draws.
+FRAME_RENDERERS = ("egl", "filament")
 #: The largest sampled trace a call may hold (rows x samples x (nq + nv) x bytes): raise ``stride`` for more.
 TRACE_MAX_BYTES = 1 << 30
 #: The bounds a call's rows and steps keep (the builders refuse past them before any machine starts).
@@ -797,10 +804,11 @@ class MujocoC:
                 if int(model.jnt_type[j]) in (JNT_SLIDE, JNT_HINGE) and bool(model.jnt_limited[j])]
 
     def frames(self, model: Any, qpos: np.ndarray, qvel: np.ndarray, samples: Sequence[int], cameras: Sequence[str],
-               size: tuple[int, int]) -> dict[str, Any]:
+               size: tuple[int, int], renderer_name: str = FRAME_RENDERERS[0]) -> dict[str, Any]:
         """RGB and depth of each sample (``qpos``/``qvel`` [sample, coordinate]) from each camera through MuJoCo's
-        offscreen renderer, and each camera's pose at each: ``{names, fovy, rgb [camera, frame, h, w, 3], depth
-        [camera, frame, h, w], poses [camera][frame] = (pos, xmat)}``."""
+        offscreen renderer (the RGB through Filament when ``renderer_name`` is ``filament``), and each camera's pose at
+        each: ``{names, fovy, rgb [camera, frame, h, w, 3], depth [camera, frame, h, w], poses [camera][frame] = (pos,
+        xmat)}``."""
         mj, obj = self.mj, self.mj.mjtObj
         width, height = size
         if cameras:
@@ -819,6 +827,7 @@ class MujocoC:
             names.append(name)
         glob = model.vis.global_
         renderer = self._renderer(model, width, height)
+        filament = self._filament(model, width, height) if renderer_name == "filament" else None
         rgb = np.zeros((len(ids), len(samples), height, width, 3), dtype=np.uint8)
         depth = np.zeros((len(ids), len(samples), height, width), dtype=np.float32)
         poses: list[list[tuple[list[float], list[list[float]]]]] = [[] for _ in ids]
@@ -829,9 +838,11 @@ class MujocoC:
                     fail(f"sample {sample} of the frames' row is not finite: render a row that did not diverge")
                 data.qpos[:], data.qvel[:] = qpos[sample], qvel[sample]
                 mj.mj_forward(model, data)
+                if filament is not None:
+                    filament.update(data)
                 for c, cid in enumerate(ids):
                     renderer.update_scene(data, camera=cid)
-                    rgb[c, k] = renderer.render()
+                    rgb[c, k] = renderer.render() if filament is None else filament.render(data, cid)
                     renderer.enable_depth_rendering()
                     renderer.update_scene(data, camera=cid)
                     depth[c, k] = renderer.render()
@@ -868,10 +879,67 @@ class MujocoC:
         self._held_renderer = (model, width, height, renderer)
         return renderer
 
+    def _filament(self, model: Any, width: int, height: int) -> "FilamentFrames":
+        """The Filament renderer of ``model`` at this size, kept for the next frames of the same model and size (its
+        first frame compiles the shaders, about 1 s on a CPU machine; later ones take milliseconds)."""
+        held = getattr(self, "_held_filament", None)
+        if held is not None and held.model is model and held.size == (width, height):
+            return held
+        self._held_filament = FilamentFrames(self.mj, model, width, height)
+        return self._held_filament
+
     def _names(self, model: Any) -> dict[str, list[str]]:
         obj = self.mj.mjtObj
         return {"body": [self.mj.mj_id2name(model, obj.mjOBJ_BODY, i) or f"body{i}" for i in range(model.nbody)],
                 "geom": [self.mj.mj_id2name(model, obj.mjOBJ_GEOM, i) or f"geom{i}" for i in range(model.ngeom)]}
+
+
+class FilamentFrames:
+    """MuJoCo's Filament renderer (``mujoco.mjrf``, MuJoCo 4.1's physically based renderer) on Vulkan in software, so
+    the same pictures come from Mesa's lavapipe on a CPU or a GPU machine. One context, one model scene and one RGB
+    target, drawn from a camera's ``MjvGLCamera`` as ``mjv_updateScene`` places it. A Filament render reads one target
+    (a second read in the same render stops the process), its rows come top first, as MuJoCo's own renderer gives them
+    (a live probe, 12 Dec 2026: upright correlation 0.81 with EGL's picture of the same scene, flipped -0.35), and its
+    C++ side prints to stdout, so the native stdout is pointed at stderr for the process before the first context."""
+
+    def __init__(self, mj: Any, model: Any, width: int, height: int) -> None:
+        try:
+            from mujoco import mjrf  # noqa: PLC0415
+            from mujoco.rendering.filament.model_scene import ModelScene  # noqa: PLC0415
+            from mujoco.rendering.filament.renderer import Renderer, View  # noqa: PLC0415
+        except ImportError as e:
+            fail(f"this image's MuJoCo has no Filament renderer (mujoco.mjrf): {e}", NOT_IN_IMAGE)
+        sys.stdout.flush()
+        os.dup2(2, 1)
+        try:
+            self.ctx = mjrf.Context(mjrf.ContextConfig(graphics_api=mjrf.GraphicsApi.GRAPHICS_API_VULKAN,
+                                                       software_rendering=True))
+            self.scene = ModelScene(self.ctx, model)
+        except Exception as e:  # noqa: BLE001 - no Vulkan device here; Filament's own message is the reason
+            fail(f"MuJoCo's Filament renderer could not start on Vulkan (lavapipe): {str(e)[:300]}")
+        self.mj, self.model, self.size, self.View = mj, model, (width, height), View
+        self.renderer = Renderer(self.ctx)
+        self.renderer._scenes["scene"] = self.scene.scene   # the model scene, by the name a View names
+        self.rgb = np.zeros((height, width, 3), dtype=np.uint8)
+        self.renderer.target("rgb", self.rgb)
+        self.vscene = mj.MjvScene(model, 1000)
+        self.option = mj.MjvOption()
+
+    def update(self, data: Any) -> None:
+        """The scene's bodies and lights at ``data``'s state."""
+        self.scene.update(data)
+
+    def render(self, data: Any, cid: int) -> np.ndarray:
+        """One RGB picture of the updated scene from camera ``cid`` (-1: MuJoCo's default free camera)."""
+        mj = self.mj
+        cam = mj.MjvCamera()
+        if cid >= 0:
+            cam.type, cam.fixedcamid = mj.mjtCamera.mjCAMERA_FIXED, cid
+        else:
+            mj.mjv_defaultFreeCamera(self.model, cam)
+        mj.mjv_updateScene(self.model, data, self.option, None, cam, mj.mjtCatBit.mjCAT_ALL, self.vscene)
+        self.renderer.render([self.View(scene="scene", target="rgb", camera=self.vscene.camera[0])])
+        return self.rgb.copy()
 
 
 class MujocoWarp(MujocoC):
@@ -994,16 +1062,20 @@ def render_frames(engine: Any, model: Any, params: Mapping[str, Any], ids: Seque
     size = tuple(int(v) for v in params.get("frame_size") or FRAME_SIZE)
     if len(size) != 2 or not all(16 <= v <= m for v, m in zip(size, FRAME_SIZE_MAX)):
         fail(f"params.frame_size is [width, height], 16 to {FRAME_SIZE_MAX[0]} by 16 to {FRAME_SIZE_MAX[1]}")
+    renderer = params.get("frame_renderer", FRAME_RENDERERS[0])
+    if renderer not in FRAME_RENDERERS:
+        fail(f"params.frame_renderer is one of {', '.join(FRAME_RENDERERS)}")
     samples = frame_samples(int(count), int(qpos.shape[1]))
     t0 = time.perf_counter()
     got = engine.frames(model, np.asarray(qpos[row], dtype=np.float64), np.asarray(qvel[row], dtype=np.float64),
-                        samples, cameras, size)
+                        samples, cameras, size, renderer)
     folder = OUT / "frames"
     folder.mkdir(parents=True, exist_ok=True)
     arrays: dict[str, np.ndarray] = {"sample": np.asarray(samples, dtype=np.int64), "t": t[samples]}
     doc: dict[str, Any] = {"schema": "render.physics_frames.v1", "row": row, "id": str(ids[row]),
                            "size": list(size), "samples": samples, "t": [_f(t[s]) for s in samples],
-                           "depth": "metres along the camera's axis", "cameras": []}
+                           "depth": "metres along the camera's axis", "renderer": {"rgb": renderer, "depth": "egl"},
+                           "cameras": []}
     files = []
     for c, name in enumerate(got["names"]):
         (folder / f"{name}.png").write_bytes(png_bytes(sheet(got["rgb"][c])))
@@ -1016,7 +1088,7 @@ def render_frames(engine: Any, model: Any, params: Mapping[str, Any], ids: Seque
     write_trace(arrays, folder / "frames.npz")
     (folder / "frames.json").write_text(json.dumps(doc, sort_keys=True, indent=1))
     files += ["frames/frames.npz", "frames/frames.json"]
-    return {"row": row, "cameras": got["names"], "samples": samples, "size": list(size),
+    return {"row": row, "cameras": got["names"], "samples": samples, "size": list(size), "renderer": renderer,
             "files": [{"path": f"out/{n}", "sha256": _sha(OUT / n)} for n in files],
             "s_render": round(time.perf_counter() - t0, 4)}
 

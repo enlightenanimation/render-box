@@ -7,7 +7,8 @@ Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.
 - Source: ops.py (OPS['web.capture'])
 - Status: offered
 - State: world_derived
-- Also called: web.capture
+- Also called: record a website, screen recording, web.capture, 网页录屏
+- 'screen recording' also names, in rank order: `method:browser-video-recording`
 
 ## Guidance
 

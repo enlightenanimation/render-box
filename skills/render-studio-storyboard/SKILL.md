@@ -46,8 +46,9 @@ approval covers a stated budget.
    - Not-slide pixel checks and depth bands (`render-studio-frames-are-film`, steps 4–5).
    - Crops for identity: `image.detect {image, labels: ["the keeper"]}`, then `sheets crop` with the crops
      beside the character's front view and the expression for the state in the continuity table.
-   - Identity by embedding (DINOv2) is not installed (`render-box-vision-measure`), so `same_character` is
-     decided by the vote on the crop sheet.
+   - Compare each character crop with the matching approved expression via `measure.visual` with `expect`
+     set to `match` and `lanes` set to `["ssim", "dino"]`. Review low DINOv2 matches on the crop sheet.
+     The vote still decides `same_character`.
 5. **Pick** by the ballot (gate below). The chosen thumbnail is remade at 2K with itself as the composition
    reference and the same seed and references; run the not-slide check again on the 2K keeper.
 6. **Fix by annotation, never by re-prompting from scratch.** Copy the keeper, draw the change in magenta with

@@ -7,7 +7,7 @@ Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe
 - Source: ops.py (OPS['video.pose_track'])
 - Status: offered
 - State: world_source
-- Also called: video.pose_track
+- Also called: body landmarks, skeleton tracking, video.pose_track, 骨骼跟踪
 
 ## Guidance
 
@@ -28,3 +28,5 @@ Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe
 - [ComfyUI-InstantHMR](../repo/jtydhr88--comfyui-instanthmr.md) (`repo:jtydhr88/comfyui-instanthmr`) alternative to this
 - [MoCapAnything](../repo/phongdaot--mocapanything.md) (`repo:phongdaot/mocapanything`) alternative to this
 - [SMPLest-X](../repo/wqyin--smplest-x.md) (`repo:wqyin/smplest-x`) alternative to this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

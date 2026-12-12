@@ -1,0 +1,30 @@
+{
+  "schema": "studio.board.v1",
+  "shot": "S08",
+  "version": 2,
+  "size": "MCU",
+  "angle": "eye level",
+  "lens": 50,
+  "screen_direction": "keeper faces frame right",
+  "eyeline": "frame right, just above lens",
+  "axis_side": "A",
+  "duration_frames": 96,
+  "moment_s": 4.0,
+  "continuity": {"location": "lamp_room", "characters": {"keeper": "soaked"}, "props": {"clock_gear": "broken"}},
+  "anchors": [
+    {"role": "A", "path": "look/characters/keeper/front.png", "sha256": "<sha256 of the file>"},
+    {"role": "C", "path": "look/locations/lamp_room/reverse_a.png", "sha256": "<sha256 of the file>"},
+    {"role": "D", "path": "look/locations/lamp_room/wide.png", "sha256": "<sha256 of the file>"}
+  ],
+  "candidates": ["boards/thumbs/S08_c1.png", "boards/thumbs/S08_c2.png", "boards/thumbs/S08_c3.png"],
+  "chosen": "boards/thumbs/S08_c3.png",
+  "history": ["boards/history/S08/v1.png", "boards/history/S08/v1_marks.png"],
+  "provider": "<the generation gateway's provider for this call>",
+  "model": "<model id as the gateway returned it>",
+  "provider_job_id": "<the gateway's job id, also in this stage's studio.stage.v1 receipts>",
+  "seed": 4127,
+  "resolution": "2K",
+  "prompt_sha256": "<sha256 of the prompt text>",
+  "watermark": "provider watermark present",
+  "reports": ["checks/boards/S08/not_slide.json", "checks/boards/S08/leak_v2.json"]
+}

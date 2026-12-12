@@ -34,7 +34,7 @@ render = "render.cli:entry"
 Repository = "https://github.com/enlightenanimation/render-box"
 
 [tool.setuptools]
-# Include the runtime packages explicitly. Documentation and image build files stay in the repository.
+# Include the runtime packages explicitly. Include the public guidebook from the export.
 packages = ["render", "render.tiers", "render.library", "render.worker", "render.worker.openvoice_lite",
             "render.studio"]
 include-package-data = false
@@ -42,7 +42,7 @@ include-package-data = false
 [tool.setuptools.package-data]
 # Every other file the package ships. The tools, IMAGE.json and the tenant keys are never in the package: render setup
 # writes them per person, in the data folder.
-render = ["VERBS.json"]
+render = ["VERBS.json", "guidebook/**/*", "guidebook/*"]
 # The vendored OpenVoice/VITS code ships with its MIT licence texts (THIRD_PARTY_NOTICES.md).
 "render.worker.openvoice_lite" = ["LICENSE", "LICENSE-VITS"]
 

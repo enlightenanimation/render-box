@@ -21,3 +21,4 @@ Python parametric CAD library on the OCCT kernel; parts and assemblies as code.
 - [Project an engineering drawing from the 3D part](../method/project-an-engineering-drawing-from-the-3d-part.md) (`method:project-an-engineering-drawing-from-the-3d-part`) requires this
 - [cad.build](../op/cad.build.md) (`op:cad.build`) uses this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this

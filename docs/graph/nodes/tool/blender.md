@@ -106,6 +106,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [hair.batch](../op/hair.batch.md) (`op:hair.batch`) uses this
 - [human.build](../op/human.build.md) (`op:human.build`) uses this
 - [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
+- [measure.mesh_match](../op/measure.mesh_match.md) (`op:measure.mesh_match`) uses this
 - [measure.xray](../op/measure.xray.md) (`op:measure.xray`) uses this
 - [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
 - [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`) uses this
@@ -202,6 +203,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`) uses this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
 - [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this

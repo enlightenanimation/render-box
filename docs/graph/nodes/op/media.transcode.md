@@ -7,7 +7,7 @@ Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, Pro
 - Source: ops.py (OPS['media.transcode'])
 - Status: offered
 - State: files
-- Also called: media.transcode
+- Also called: change codec, media.transcode, video conversion, 视频转码
 
 ## Guidance
 
