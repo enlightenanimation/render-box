@@ -24,6 +24,7 @@ import hashlib
 import json
 import math
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Mapping
 from pathlib import Path, PurePosixPath
@@ -375,6 +376,309 @@ def _topic_matches(query: str, words: set[str], columns: tuple[str, ...]) -> lis
     return []
 
 
+# Natural instructions can omit indexed names. Require evidence from every
+# column. Never infer an operation from a subject (or a shared verb) alone.
+_BRIEFS = (
+    # Model fitting, simulation, control and geometry.
+    ('physics.control',
+     'gripper|actuator|robot|robotic arm|end effector|mjcf|mujoco|夹爪|机械手|末端执行器|机械臂|执行器|仿真',
+     'feedback|closed loop|controller|contact force|feedback loop|contact readings|joint torque|force sensor|torque sensor|反馈|闭环|控制器|受力|触觉|接触力',
+     'step|steps|policy|control|per tick|每步|一步|迭代|策略|实时|逐步'),
+    ('physics.batch',
+     'mujoco|mjcf|robot|gripper|rigid body|physics|initial states|机械手|刚体|物理仿真|机械臂|夹爪|初始状态',
+     'parallel|batched|batch|many simulations|vectorized|并行|批量|多组|同时模拟',
+     'gpu|rollouts|initial conditions|initial velocities|initial poses|starting positions|starting states|starting poses|状态向量|初始速度|初始角度|初始姿态|多次仿真'),
+    ('physics.fit',
+     'damping|friction|stiffness|joint inertia|mass distribution|joint parameters|阻尼|摩擦|刚度|惯量|关节参数',
+     'fit|estimate|identify|infer|calibrate|recover|辨识|反算|反推|估计|估算|标定|拟合|反求'),
+    ('physics.measure',
+     'saved state|simulation run|simulation results|simulation trace|rows npz|rollout|仿真结果|仿真轨迹|仿真记录|模拟轨迹',
+     'measure|remeasure|recompute|evaluate|metrics|calculate|测量|测一下|重算|计算|指标|重新评估',
+     'existing|without stepping|no rerun|reuse|again|offline|已有|原来|之前|保存|无需重跑|不重跑'),
+    ('measure.trajectory',
+     'trajectory|trajectories|tracked path|motion path|轨迹|运动路径|运动路线',
+     'deviation|deviates|error|compare|displacement|score|偏差|偏离|误差|对比|打分|打个分',
+     'target|reference|desired|planned|actual|目标|参考|计划|实际|预定'),
+    ('mesh.collision',
+     'mesh|obj|stl|triangles|concave|网格|三角面|多边形|凹形',
+     'collider|collision|convex decomposition|convex hulls|碰撞体|碰撞网格|碰撞几何|凸分解|凸包'),
+    ('measure.mesh_match',
+     'mesh|meshes|surfaces|网格|模型表面',
+     'geometric deviation|shape error|chamfer distance|hausdorff distance|surface error|几何偏差|形状误差|表面距离'),
+    ('real2sim.fit_pose',
+     'point cloud|reference points|scanned points|scan points|point set|点云|参考点|扫描点|对应点',
+     'fit|alignment|align|register|snap|line up|lines up|match|对齐|配准|重合|拟合',
+     'pose|rigid|mesh|rotate|rotation|transform|object model|模型|位姿|旋转|平移|刚体'),
+    ('real2sim.fit_light',
+     'lighting|light power|lamps|lamp power|灯光|灯的功率|光源强度',
+     'fit|estimate|recover|match|inverse|反推|拟合|估算|还原',
+     'reference frame|footage|photograph|render|frame|实拍|照片|参考图|渲染'),
+    ('cad.build',
+     'parametric|cad|build123d|occt|参数化|机械制图|零件建模',
+     'solid|extrude|extrusion|bore|fillet|holes|step file|bevel|实体|拉伸|孔位|螺栓孔|通孔'),
+    # Facial motion, likeness and speech.
+    ('video.face_replace',
+     'stand in|body double|stunt double|understudy|face donor|替身|替演|代演',
+     'face|features|facial|likeness|脸|五官|容貌',
+     'put|composite|transfer|swap|replace|paste|替换|换成|合成|贴到|换上|贴回'),
+    ('video.face_match',
+     'headshot|casting photo|casting still|cast photo|stunt performer|actor|actress|reference face|facial identity|定妆照|证件照|角色照|演员|主角',
+     'look like|looks like|resemble|resembling|same person|identity drift|consistency|comparison|比对|像不像|同一个人|同一人|长相|人脸比对|容貌|认得出'),
+    ('video.portrait_animate',
+     'portrait|headshot|photograph|still image|单张照片|头像|肖像|静态人像',
+     'wink|blink|blinks|nod|nods|eyebrow|expressions|expressive|表情|点头|眨眼|抬眉|微笑|摇头',
+     'performer|drive|clip|webcam|video|copy|animate|动作|驱动|视频|带动|表演'),
+    ('video.lip_sync',
+     'lips|lip movement|mouth|lip sync|嘴|口型|嘴型|唇形|唇动|唇部动作',
+     'dub|dubbed|dubbing|dialogue|voiceover|synced|new line|配音|录音|新台词|对白|口播'),
+    ('audio.speaker_match',
+     'recordings|voice sample|voiceprint|speaker identity|speaker|narrator|说话人|试音|样音|声纹|旁白|两段录音|声音样本',
+     'same person|same speaker|same voice|similarity|match voices|voice match|声音对比|相似度|比对|同一人|同一个人|同一位|同一把嗓'),
+    ('audio.voice_consistency',
+     'dialogue|lines|episodes|takes|character|台词|对白|角色|配音|跨镜头',
+     'different actor|different voice|sounds different|voice drift|sounding different|consistency|changes voice|声线变|音色变|声线不一|声音变|换了配音|换了演员|音色不同|像换了人|声音不一|声音漂移'),
+    ('audio.adr',
+     'finished mix|soundtrack|movie|film mix|final cut|成片|原片|电影里|混音',
+     'line|dialogue|voiceover|dialog|台词|口误|错词|说错|对白|一句',
+     'retake|replace|swap|new take|rerecorded|punch in|新录|补录|重配|重录|替换'),
+    ('audio.speak',
+     'script|text|story|narration|paragraph|文稿|稿子|文案|文章|旁白稿|解说词',
+     'aloud|read out|stock voice|english voice|spoken narration|synthetic voice|朗读|念出|读出|念一遍|合成语音|配成旁白'),
+    ('audio.direct',
+     'narrator|voiceover|narration|speech|voice actor|旁白|配音|台词|念白|广告词|朗读',
+     'emphasis|stress|whisper|intonation|emphasize|emphasise|prosody|重读|读重|强调|重音|语调|轻声'),
+    ('audio.line_check',
+     'script|dialogue|scripted words|scripted line|文案|脚本|台词|台本|对白|原稿',
+     'misread|omissions|word error|missing words|漏读|错词|错读|读错|念成|说错|漏念|念错|逐字核对|逐句核对'),
+    ('audio.clean',
+     'interview|speech|recording|voiceover|dialogue|采访|录音|人声|对白',
+     'buzz|buzzing|hiss|humming|hum|background noise|denoise|底噪|噪声|杂音|电流声|降噪|嗡嗡'),
+    ('audio.transcribe',
+     'speech|recording|interview|discussion|podcast|旁白|录音|采访|语音',
+     'transcribe|transcript|srt|timestamped text|speech to text|subtitles|转写|逐字稿|转成文字|时间标记|生成字幕'),
+    # Music and sound.
+    ('score.from_cuts',
+     'bpm|tempo|tempo map|速度曲线|曲速|节奏',
+     'cuts|scene changes|hit frames|edit points|picture edit|卡点|切点|转场|切镜|重拍'),
+    ('music.midi',
+     'midi|mid|smf|音序|多轨乐谱|音符文件',
+     'compose|write|export|compile|merge|save|edit|音符|写成|写一段|编写|编译|导出|编曲',
+     'notes|drums|snare|bass line|melody|parts|woodwind|cello|旋律|钢琴|电子鼓|弦乐|大提琴|声部|和弦'),
+    ('music.midi',
+     'controller lanes|tempo track|conductor track|control change|音序控制器|速度轨|变速轨',
+     'compile|merge|export|diagnostic|combine|write|编译|合并|导出|跳变|写成'),
+    ('music.render',
+     'midi|note file|note files|instrument|instruments|orchestral|synth|音符轨|声部|音序|乐器',
+     'stems|stem|separate tracks|audio track|wav|recording|bounce|分轨|声音文件|音频文件|试听|音轨'),
+    ('sound.resample',
+     'sample|sampler|percussion loop|drum loop|audio clip|采样|鼓循环|音频片段',
+     'pitch drop|semitones|octave|varispeed|slice map|onsets|pitch shift|半音|八度|变速|起音|切片|变调'),
+    ('sound.patch',
+     'pure data|puredata|pd vanilla|pd file|pd|纯数据补丁|调频振荡器',
+     'patch|synth|oscillator|fm|offline|process audio|补丁|合成|离线|滤波器'),
+    ('sound.design',
+     'sound|sound effect|sfx|thunder|whoosh|boom|音效|雷声|呼啸声',
+     'procedural|from scratch|without samples|noise synthesis|no recordings|程序化|不使用采样|合成音效|纯合成|噪声生成'),
+    ('sound.cues',
+     'bar|bars|measure number|小节',
+     'beat|beats|拍点|节拍',
+     'picture time|timecode|cue sheet|timeline|时间码|时间线|提示表'),
+    ('sound.measure', 'beat rate|tempo|bpm|每分钟几拍|节拍速度', 'transients|onsets|beat positions|节拍位置|起音|瞬态'),
+    ('audio.measure', 'peak|rms|dbfs|峰值|响度|均方根', 'frequency bands|band energy|spectral energy|频段|频带|频谱能量'),
+    ('measure.audio_match',
+     'audio|sound cue|cue|sound effects|sounds|音效|声音|配乐',
+     'closest|semantic match|similarity|最像|最接近|最符合',
+     'brief|description|prompt|描述|提示词|文案'),
+    ('foley.events',
+     'collision events|contact events|footsteps|impacts|碰撞事件|碰撞记录|接触点|接触事件|脚步',
+     'foley|sounds|sound effect|响声|拟音|脚步声|音效'),
+    # Images and moving pictures.
+    ('video.pose_track',
+     'dancer|pose|performer|人体|舞者|关节',
+     'elbow|shoulder|knee|wrist|膝盖|手肘|手腕|肩膀',
+     'track|positions|coordinates|keypoints|坐标|位置|轨迹|关键点'),
+    ('video.camera_solve',
+     'camera|lens|相机|摄影机|机位',
+     'tracking|camera move|motion|trajectory|运动轨迹|跟踪|移动路径',
+     'recover|solve|estimate|calibrate|反推|还原|解算|标定'),
+    ('video.segment', 'footage|each frame|every frame|video|视频|每帧|逐帧', 'mask|rotoscope|matte|segmentation|蒙版|遮罩|抠像|分割'),
+    ('video.relight', 'footage|video|shot|视频|镜头', 'relight|directional light|fill light|补光|方向光|重新打光'),
+    ('video.interpolate', 'fps|frame rate|帧率|帧每秒', 'interpolate|intermediate frames|between|slow motion|插帧|慢动作|补帧'),
+    ('image.inpaint',
+     'photo|image|texture|photograph|照片|图片|纹理',
+     'masked|mask|hole|蒙版|遮罩|选区',
+     'restore|repair|erase|fill|remove|去掉|填补|补齐|补全|补起|擦掉'),
+    ('image.remove_background', 'background|backdrop|白底|背景|底色', 'remove|erase|transparent|抠掉|透明|去背|去掉背景'),
+    ('image.lift_to_splat',
+     'depth map|pixel depth|深度图|像素深度',
+     'gaussian splats|gaussian splatting|colored point cloud|高斯点|高斯泼溅|彩色点云'),
+    ('human.build',
+     'human model|human mesh|makehuman|mpfb|人体|人物模型|人形角色',
+     'body shape|body proportions|parametric|底模|体型|身体比例|身形|体态'),
+    ('web.capture',
+     'browser|html|webpage|web page|网页|页面动画',
+     'record|capture|video|帧率|录制|录成视频|录成',
+     'fps|frame rate|transparent|animation|动效|透明通道|动画'),
+    ('svg.trace', 'bitmap|raster image|位图|点阵图', 'vectorize|vectorise|trace|tracing|outline|矢量|描成|描摹'),
+)
+_SIGNALS = tuple((op, tuple(tuple(term if not term.isascii() else " " + term + " " for term in group.split("|"))
+                            for group in columns)) for op, *columns in _BRIEFS)
+_HAN = re.compile(r"([一-鿿]+)")
+_OTHER = re.compile(
+    r"\b(?:bank account|(?:checking|savings) account|credit (?:score|rating)|return key|keyboard shortcut|"
+    r"library (?:branch|hours|card)|(?:passive|active) voice|grammar|meeting agenda|library fines?|wall outlet|"
+    r"watch face|clock face|(?:football|basketball|soccer) (?:game|match)|pitch (?:a |the )?tent|election poll(?:s|"
+    r"ing)?|hotel rooms?|book a room|crop rotation)\b")
+_ADMIN = re.compile(
+    r"\b(?:navigation app|directions app|change my ringtone|buying advice|should i buy|where to buy|respondents|"
+    r"planting season|harvest season|fundraiser|fundraising|likeness release|release form|purchase order|"
+    r"loan agreement|hotel reservation|booking fee|travel itinerary)\b|酒店|订房|住宿|订票|机票|订餐|订午饭|采购单|开发票|排班|签合同|签署授权|授权费|"
+    r"会议议程|\b(?:crop|crops)\b.{0,80}\b(?:harvest|season|rotation)\b|\b(?:random sample|sample size|"
+    r"sample of)\b.{0,80}\b(?:rows|spreadsheet|population|survey)\b|\b(?:teacher|instructor|lessons|tutor|"
+    r"class)\b.{0,80}\b(?:near me|nearby|in my area)\b")
+_PRODUCTION = re.compile(
+    r"\b(?:render|animate|illustrate|compose|transcribe|animation|graphic|video|audio|movie|image|photo|photograph|"
+    r"recording|footage|clip|soundtrack|scene|mesh|poster|sprite|drawing|texture|svg|blender|midi|synthesize|dubbed|"
+    r"music|frames?)\b|拍摄|渲染|对齐|视频|动画|录音|配音轨|照片|画面|合成|音效|换脸|抠图|仿真")
+
+
+def _brief(text: str) -> tuple[str, list[str]] | None:
+    """Prefer the most independently supported operation. A tie leaves the lexical results alone."""
+    padded = " " + text + " "
+    best: dict[str, list[str]] = {}
+    for op, columns in _SIGNALS:
+        found = []
+        for column in columns:
+            term = next((t.strip() for t in column if t in padded and t.strip() not in found), None)
+            if not term:
+                break
+            found.append(term)
+        else:
+            if len(found) > len(best.get(op, ())):
+                best[op] = found
+    choices = sorted(best.items(), key=lambda row: -len(row[1]))
+    if choices and (len(choices) == 1 or len(choices[0][1]) > len(choices[1][1])):
+        return choices[0]
+    return None
+
+
+# Share concepts across the operation catalogue, never across user sessions.
+# Each column maps surface forms to ONE semantic vote. An action on its own
+# or two synonyms for the same subject cannot select an operation.
+_ACTIONS = (
+    "adjust edit change modify tweak 编辑 改动 调整 修改", "align alignment register registration 配准 对齐 校准",
+    "animate animation animated 驱动 动画 动起来", "build create generate make construct 生成 创建 搭建 制作 建模",
+    "clean cleanup denoise denoising 清理 降噪 去噪 消噪", "combine join merge concatenate stitch 拼接 合并 串联",
+    "compare match matching comparison similarity 相似 相似度 比较 对比 比对 匹配 对照",
+    "convert conversion transcode transcoding 转换 转码 转成 换格式", "detect detection locate find identify 检测 识别 找出 定位",
+    "extract export save isolate 提取 导出 抽取 分离", "fit fitting estimate estimation solve recover 拟合 估计 估算 解算 反求",
+    "interpolate interpolation 插帧 补帧", "measure analysis analyze analyse measurement 测量 评估 分析",
+    "preview thumbnail 预览 缩略图", "reconstruct reconstruction rebuild restore 重建 还原 复原",
+    "remove removal delete erase clear 去掉 去除 删除 擦除 移除", "render rendering rasterize rasterise 渲染 出图 栅格化",
+    "replace substitute swap replacement swapping 替换 更换 换成 互换", "resample resampling 采样 重采样",
+    "segment segmentation mask matte rotoscope 分割 遮罩 蒙版 掩码 抠图 抠出",
+    "simulate simulation dynamics 仿真 模拟 动力学", "sync synchronization synchronize synchronise 同步 卡点",
+    "synthesize synthesise synthesis synthetic 合成", "track tracking 跟踪 追踪 追随", "train training optimize 训练 优化",
+    "transfer copy retarget retargeting 迁移 复制 重定向 转移", "transcribe transcription transcript 转录 转写 听写",
+    "upscale upscaling enlarge 放大 超分 超分辨率", "verify validation validate check inspect verification 检查 校验 验证 核对",
+)
+_OBJECTS = (
+    "audio sound recording 音频 声音 录音 音响", "body figure 身体 人体 全身", "camera lens 摄像机 摄影机 相机 机位",
+    "clip video footage movie film 视频 影片 片段 成片 素材", "color colour 颜色 色彩 色调", "depth 深度 景深",
+    "face facial 人脸 面部 脸部 五官", "frame frames 帧 画面", "geometry geometric 几何", "hair strand 发丝 头发 毛发",
+    "image picture photo still photograph 图片 照片 相片 图像 静帧", "light lighting illumination 灯光 光照 光源 照明",
+    "mesh 网格 三角网", "motion movement 动作 运动 姿态", "music musical soundtrack 配乐 音乐 乐曲",
+    "object subject 物体 物件 对象", "path trajectory 路径 轨迹", "pose 位姿 姿势", "scene 场景 镜头",
+    "speech dialogue dialog 语音 台词 对白 口播", "text words 文字 字幕 文本", "voice speaker vocal 声线 嗓音 说话人 音色",
+    "web website webpage html browser 页面 网页 浏览器",
+)
+_VOCAB = {w: group.split()[0] for group in (*_OBJECTS, *_ACTIONS) for w in group.split()}
+_VERBS = frozenset(group.split()[0] for group in _ACTIONS)
+_DISCARD = _IGNORED | set("any all after against call first file from has have inside out input into keep last "
+                          "machine model new old only over output read same take through two up using whether".split())
+_LEXEMES = re.compile(r"[a-z0-9]{2,40}|[一-鿿]{1,128}")
+
+
+def _root(word: str) -> str:
+    # Apply the same light inflection handling to documents and requests.
+    for suffix in ("ing", "ed", "es", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            root = word[:-len(suffix)]
+            if root in _VOCAB or root + "e" in _VOCAB:
+                return _VOCAB.get(root, _VOCAB.get(root + "e", word))
+    return word[:-1] if len(word) > 4 and word.endswith("s") and not word.endswith(("ss", "is", "us")) else word
+
+
+def _units(text: str) -> dict[str, str]:
+    found = {}
+    for token in _LEXEMES.findall(text.casefold()):
+        if token.isascii():
+            if (token in _VOCAB or token not in _DISCARD) and not token.isdigit():
+                found.setdefault(_VOCAB.get(token) or _root(token), token)
+            continue
+        # Longest non-overlapping Mandarin segments. Unmapped bigrams can
+        # still match an exact script fragment in a published alias.
+        i = 0
+        while i < len(token):
+            word = next((token[i:i+n] for n in range(min(6, len(token)-i), 0, -1) if token[i:i+n] in _VOCAB), None)
+            if word:
+                found.setdefault(_VOCAB[word], word)
+                i += len(word)
+            else:
+                if i + 1 < len(token) and not any(token[i+1:i+1+n] in _VOCAB for n in range(1, 7)):
+                    found.setdefault(token[i:i+2], token[i:i+2])
+                i += 1
+    return found
+
+
+class _Capabilities:
+    """A small inverse index over installed operations. Score names and aliases above descriptions."""
+
+    def __init__(self, nodes: list[dict], taught: dict) -> None:
+        self.postings: dict[str, dict[str, float]] = defaultdict(dict)
+        for node in nodes:
+            op = node.get("name")
+            if node.get("type") != "op" or op not in taught:
+                continue
+            for weight, source in ((0.45, node.get("summary", "")), (1.0, " ".join([op, *node.get("aliases", ())]))):
+                for term in _units(source):
+                    self.postings[term][op] = weight
+        self.idf = {t: math.log1p(len(taught) / len(ops)) for t, ops in self.postings.items()}
+
+    def match(self, text: str) -> tuple[str, list[str]] | None:
+        if len(text) > 1024:
+            return None
+        units = _units(text)
+        if _VERBS.isdisjoint(units):
+            return None
+        scores: dict[str, float] = defaultdict(float)
+        matched: dict[str, set[str]] = defaultdict(set)
+        for term in units:
+            for op, weight in self.postings.get(term, {}).items():
+                scores[op] += self.idf[term] * weight
+                matched[op].add(term)
+        ranking = sorted(scores, key=scores.__getitem__, reverse=True)
+        if not ranking or (len(ranking) > 1 and scores[ranking[0]] < scores[ranking[1]] * 1.25):
+            return None
+        op = ranking[0]
+        terms = matched[op]
+        # A specific alias subject plus an action, supported by independent tokens.
+        actions = terms & _VERBS
+        subjects = terms - _VERBS
+        distinct = any(self.postings[t][op] == 1 and self.idf[t] >= 1.5 for t in subjects)
+        if not actions or not distinct:
+            return None
+        # Two clues must both be backed by names or aliases. Weak summary
+        # matches need at least one further piece of evidence.
+        if len(terms) == 2:
+            # Long requests need more context. Approximate one word per
+            # pair of Han characters, or per English word.
+            tokens = re.findall(r"[a-z0-9]{2,40}|[一-鿿]{1,2}", text)
+            if len(tokens) > 10 or any(self.postings[t][op] != 1 for t in terms):
+                return None
+        return op, [word for t, word in units.items() if t in terms][:12]
+
+
 class Search:
     """One inverted index per installed corpus. Markdown companions count for their own guide. Graph pages are
     indexed from the same structured records as their text, avoiding thousands of file opens on a cold query."""
@@ -445,6 +749,12 @@ class Search:
                     self.exact[op["name"].casefold()].add(self.skills[name])
                     self.taught[op["name"].casefold()].add(self.skills[name])
 
+        self.capabilities = _Capabilities(guides.graph["nodes"], self.taught)
+
+    def breadth(self, path: str) -> tuple[int, str]:
+        """Prefer the more specialized teacher if lexical evidence cannot decide."""
+        return sum(path in teachers for teachers in self.taught.values()), path
+
     def add(self, path: str, text: str, weight: int) -> None:
         for term in _terms(text):
             posting = self.postings[term]
@@ -469,6 +779,31 @@ class Search:
             matched = _topic_matches(key, words, columns)
             if matched:
                 routing.append((file, matched))
+        # Preserve exact aliases, indexed titles, attachments, and the literal guides/candidates lists.
+        intent = None
+        if kind in (None, "skill", "node") and key not in self.exact and key not in self.filenames:
+            text = _alias_key(_HAN.sub(r" \1 ", unicodedata.normalize("NFKC", key)))
+            if text not in self.aliases:
+                if not kind and (_OTHER.search(text) or _ADMIN.search(text)) and not _PRODUCTION.search(text):
+                    return [], []
+                intent = _brief(text)
+                # Avoid displacing existing choices, including lessons. Only a
+                # previously empty shortlist needs the operation index.
+                if not intent and not skills and not routing:
+                    intent = self.capabilities.match(text)
+        if intent:
+            op, evidence = intent
+            teachers = self.taught.get(op)
+            page = next((p for p in self.exact.get(op, ()) if self.rows[p].get("node") == "op:" + op), None)
+            if teachers and page:
+                # The operation and its teacher must both exist in this installation.
+                teacher_path = next((s for s in skills if s in teachers), None) or min(teachers, key=self.breadth)
+                skills = list(dict.fromkeys([teacher_path, *skills]))[:5]
+                order = [teacher_path] if kind == "skill" else [page] if kind == "node" else [page, teacher_path]
+                head = [{**shown(self.rows[p]), "matched": evidence, "via": [] if p == page else [page]} for p in order]
+                hits = (head + [hit for hit in hits if hit["path"] not in order])[:CANDIDATES]
+            else:
+                intent = None
         # File names are exact lookups. No code is imported or read during search.
         files = self.filenames.get(key, ())
         if files:
@@ -489,7 +824,7 @@ class Search:
         # An exact operation keeps its own teacher. Descriptive briefs can still
         # point straight to a lesson attached to the corresponding skill.
         first_op = hits[0]["title"].casefold() if hits and hits[0].get("type") == "op" else ""
-        teacher = self.taught.get(key)
+        teacher = self.taught.get(intent[0] if intent else key)
         if first_op and _alias_key(query) in self.aliases:
             teacher = self.taught.get(first_op)
         if teacher and parent not in teacher:
