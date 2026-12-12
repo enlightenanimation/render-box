@@ -2,9 +2,9 @@
 
 Model · `model:anima`
 
-Open anime-style image model that ComfyUI reference adapters target.
+Anima is an illustration model from CircleStone Labs and Comfy Org focused on anime imagery. Check the weight terms before use.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://huggingface.co/circlestone-labs/Anima
 - Also called: anima image model
 - 'anima' also names, in rank order: `repo:garinmckayl/anima`, `repo:atomicptr/anima`
 

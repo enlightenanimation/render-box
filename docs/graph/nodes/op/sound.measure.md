@@ -7,6 +7,8 @@ Checks one render (any audio or video input; WAV read directly) and writes out/m
 - Source: ops.py (OPS['sound.measure'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: beat analysis, check pitch, measure tempo, sound.measure, 节拍检测
 
 ## Guidance

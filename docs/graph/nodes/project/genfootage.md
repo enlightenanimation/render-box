@@ -2,7 +2,7 @@
 
 Project · `project:genfootage`
 
-Library of thousands of AI-generated 4K stock video masters, free daily, aimed at creators and agents.
+GenFootage offers searchable 4K stock footage and an MCP interface for agents. Check usage terms for each master.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://genfootage.com/
 - Also called: ai stock footage

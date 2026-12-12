@@ -7,6 +7,8 @@ Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's d
 - Source: ops.py (OPS['previs.render'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: blocking render, previs.render, previsualization, 动态预演
 
 ## Guidance

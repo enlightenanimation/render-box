@@ -2,7 +2,7 @@
 
 Paper · `paper:i2vt-image-to-video-transfer`
 
-Teaches a video editing model new edit types from image edit pairs alone, without new video training data.
+I2VT uses an image editor to guide a pretrained video editor on individual images, extending its editing capabilities without new training videos.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/abs/2611.34941
 - Also called: I2VT, image to video transfer

@@ -7,6 +7,8 @@ A parametric CAD part from code: the call's Python script runs build123d (Apache
 - Source: ops.py (OPS['cad.build'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: cad.build, parametric CAD, solid modeling, 参数化建模
 - 'parametric cad' also names, in rank order: `tool:freecad`, `repo:materializr-cad/materializr`
 

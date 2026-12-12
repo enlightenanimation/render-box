@@ -2,9 +2,9 @@
 
 Project · `project:autopose`
 
-Blender posing add-on; version 2.5 adds contact-aware hand posing.
+Blaze AutoPose 2.5 is a Blender posing add-on with finger posing and object grasp controls.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://blazeanimation.com/blaze-autopose
 - Licence: proprietary
 - Also called: hand posing blender
 

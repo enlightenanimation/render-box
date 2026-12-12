@@ -7,6 +7,8 @@ Replaces one line inside a finished mix or a video's sound with a new take and m
 - Source: ops.py (OPS['audio.adr'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio.adr, automatic dialogue replacement, dialogue replacement, 对白替换
 
 ## Guidance

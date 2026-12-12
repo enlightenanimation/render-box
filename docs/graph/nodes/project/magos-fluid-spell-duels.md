@@ -2,9 +2,9 @@
 
 Project · `project:magos-fluid-spell-duels`
 
-Pixel-art wizard dueling game in which every spell injects into one shared fluid simulation.
+MAGOS is a pixel-art dueling game in which spells interact through a fluid simulation.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://store.steampowered.com/app/5585310/
 - Licence: proprietary
 - Also called: magos game
 

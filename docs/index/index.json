@@ -987,9 +987,9 @@
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "7af069374a9329fbd68b9ad4b1db18ea386dcea1a105e9dbd3702e7ed6f8516a",
+  "sha256": "688394fcc537ad047904ad435f30c3ce14d15b1ecdaf9709b79379f6fb9ae1c0",
   "sources": "docs/index/graph-sources.json",
-  "version": "3ed3dedbed105b68"
+  "version": "2250016c5db4b133"
  },
  "kit": {
   "checks": [
@@ -2301,8 +2301,8 @@
   },
   {
    "examples": [],
-   "needs": "CPU, GPU",
-   "note": "Hosted service, 1 Dec 2026: 9.5 s of speech in 94 s on a GPU (152 s on CPU in the image's own test), and 7.7 s in 92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from run to run. Not listened to by a person yet.",
+   "needs": "GPU",
+   "note": "Hosted service, 1 Dec 2026. A GPU produced 9.5 s of speech in 94 s and 7.7 s in 92 s; a transcript read back every word. Invented voices only; a voice described in words differs a little from run to run. Not listened to by a person yet.",
    "ops": [
     "audio.speak"
    ],
@@ -2329,7 +2329,7 @@
   },
   {
    "examples": [],
-   "needs": "CPU",
+   "needs": "GPU",
    "note": "Hosted service, 1 Dec 2026: 48 frames of 720p in 38 s and in 40 s. It adds one light from estimated depth: no cast shadows, and the light in the shot stays, so on a very dark wide shot it changes little. A 3D scene of your own can be rendered again under other lamps.",
    "ops": [
     "video.relight"
@@ -2340,7 +2340,7 @@
   },
   {
    "examples": [],
-   "needs": "CPU",
+   "needs": "GPU",
    "note": "Hosted service, 1 Dec 2026: 4 s of 720p in 19 s. Colour only. The result's mean is held to the share of the way that strength asks for: a dark shot of lightness 27.4 came out at 22.2 for a reference of 22.9 at strength 1, where the first image's model alone went to 17.8, darker than both. Check skin.",
    "ops": [
     "video.grade_match"
@@ -2504,6 +2504,9 @@
     "common"
    ],
    "family": "web.capture",
+   "machines": [
+    "cpu"
+   ],
    "name": "web.capture",
    "params": [
     "fps",
@@ -2532,6 +2535,9 @@
    "carried": true,
    "examples": [],
    "family": "web.snapshot",
+   "machines": [
+    "cpu"
+   ],
    "name": "web.snapshot",
    "params": [
     "at"
@@ -2551,6 +2557,9 @@
    "carried": true,
    "examples": [],
    "family": "web.pdf",
+   "machines": [
+    "cpu"
+   ],
    "name": "web.pdf",
    "params": [
     "page"
@@ -2566,6 +2575,9 @@
    "carried": true,
    "examples": [],
    "family": "glsl.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "glsl.render",
    "params": [
     "fps",
@@ -2587,6 +2599,9 @@
    "carried": true,
    "examples": [],
    "family": "lottie.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "lottie.render",
    "params": [
     "animation",
@@ -2606,6 +2621,9 @@
    "carried": true,
    "examples": [],
    "family": "manim.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "manim.render",
    "params": [
     "format",
@@ -2628,6 +2646,9 @@
    "carried": true,
    "examples": [],
    "family": "mermaid.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "mermaid.render",
    "params": [
     "background",
@@ -2648,6 +2669,9 @@
    "carried": true,
    "examples": [],
    "family": "graphviz.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "graphviz.render",
    "params": [
     "dpi",
@@ -2666,6 +2690,9 @@
    "carried": true,
    "examples": [],
    "family": "typst.compile",
+   "machines": [
+    "cpu"
+   ],
    "name": "typst.compile",
    "params": [
     "document",
@@ -2695,6 +2722,9 @@
     "the-last-train-nyc"
    ],
    "family": "sandbox.run",
+   "machines": [
+    "cpu"
+   ],
    "name": "sandbox.run",
    "params": [
     "argv",
@@ -2760,6 +2790,11 @@
     "common"
    ],
    "family": "blender",
+   "machines": [
+    "g4",
+    "l4",
+    "cpu"
+   ],
    "name": "blender.preview",
    "params": [
     "blend",
@@ -2801,6 +2836,11 @@
     "the-last-train-nyc"
    ],
    "family": "blender.render",
+   "machines": [
+    "g4",
+    "l4",
+    "cpu"
+   ],
    "name": "blender.render",
    "params": [
     "blend",
@@ -2846,6 +2886,9 @@
     "common"
    ],
    "family": "ffmpeg",
+   "machines": [
+    "cpu"
+   ],
    "name": "ffmpeg.run",
    "params": [
     "args"
@@ -2879,6 +2922,9 @@
    "carried": true,
    "examples": [],
    "family": "media.transcode",
+   "machines": [
+    "cpu"
+   ],
    "name": "media.transcode",
    "params": [
     "audio",
@@ -2914,6 +2960,9 @@
    "carried": true,
    "examples": [],
    "family": "video.frames",
+   "machines": [
+    "cpu"
+   ],
    "name": "video.frames",
    "params": [
     "columns",
@@ -2946,6 +2995,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.process",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.process",
    "params": [
     "audio",
@@ -2973,6 +3025,9 @@
    "carried": true,
    "examples": [],
    "family": "media.probe",
+   "machines": [
+    "cpu"
+   ],
    "name": "media.probe",
    "params": [
     "files"
@@ -3001,6 +3056,9 @@
     "common"
    ],
    "family": "media.verify",
+   "machines": [
+    "cpu"
+   ],
    "name": "media.verify",
    "params": [
     "audio",
@@ -3026,6 +3084,9 @@
    "carried": true,
    "examples": [],
    "family": "media.join",
+   "machines": [
+    "cpu"
+   ],
    "name": "media.join",
    "params": [
     "container",
@@ -3046,6 +3107,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.transcribe",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.transcribe",
    "params": [
     "audio",
@@ -3070,6 +3134,9 @@
    "carried": true,
    "examples": [],
    "family": "media.evidence",
+   "machines": [
+    "cpu"
+   ],
    "name": "media.evidence",
    "params": [
     "audio_window_samples",
@@ -3091,6 +3158,9 @@
    "carried": true,
    "examples": [],
    "family": "media.concat",
+   "machines": [
+    "cpu"
+   ],
    "name": "media.concat",
    "params": [
     "clips",
@@ -3111,6 +3181,9 @@
    "carried": true,
    "examples": [],
    "family": "image.convert",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.convert",
    "params": [
     "blur_sigma",
@@ -3132,6 +3205,9 @@
    "carried": true,
    "examples": [],
    "family": "svg.trace",
+   "machines": [
+    "cpu"
+   ],
    "name": "svg.trace",
    "params": [
     "color_precision",
@@ -3156,6 +3232,9 @@
    "carried": true,
    "examples": [],
    "family": "svg.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "svg.render",
    "params": [
     "format",
@@ -3176,6 +3255,9 @@
    "carried": true,
    "examples": [],
    "family": "image.sheet",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.sheet",
    "params": [
     "cell",
@@ -3196,6 +3278,9 @@
    "carried": true,
    "examples": [],
    "family": "image.edit",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.edit",
    "params": [
     "format",
@@ -3215,6 +3300,9 @@
    "carried": true,
    "examples": [],
    "family": "image.pixel_clean",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.pixel_clean",
    "params": [
     "cells",
@@ -3234,6 +3322,9 @@
    "carried": true,
    "examples": [],
    "family": "image.cutout",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.cutout",
    "params": [
     "feather",
@@ -3252,6 +3343,9 @@
    "carried": true,
    "examples": [],
    "family": "image.remove_background",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.remove_background",
    "params": [
     "alpha_matting",
@@ -3273,6 +3367,9 @@
     "common"
    ],
    "family": "image.detect",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.detect",
    "params": [
     "box_threshold",
@@ -3294,6 +3391,9 @@
    "carried": true,
    "examples": [],
    "family": "image.segment",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.segment",
    "params": [
     "box_threshold",
@@ -3317,6 +3417,11 @@
    "carried": true,
    "examples": [],
    "family": "video.segment",
+   "machines": [
+    "g4",
+    "l4",
+    "cpu"
+   ],
    "name": "video.segment",
    "params": [
     "box_threshold",
@@ -3345,6 +3450,9 @@
     "common"
    ],
    "family": "video.face_replace",
+   "machines": [
+    "cpu"
+   ],
    "name": "video.face_replace",
    "params": [
     "colour_strength",
@@ -3381,6 +3489,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.voice_convert",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.voice_convert",
    "params": [
     "seed",
@@ -3401,6 +3512,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.clean",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.clean",
    "params": [
     "atten_limit_db",
@@ -3428,6 +3542,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.measure",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.measure",
    "params": [
     "audio",
@@ -3446,6 +3563,9 @@
    "carried": true,
    "examples": [],
    "family": "video.face_match",
+   "machines": [
+    "cpu"
+   ],
    "name": "video.face_match",
    "params": [
     "every_s",
@@ -3465,6 +3585,9 @@
    "carried": true,
    "examples": [],
    "family": "face.readback",
+   "machines": [
+    "cpu"
+   ],
    "name": "face.readback",
    "params": [
     "audio",
@@ -3484,6 +3607,9 @@
    "carried": true,
    "examples": [],
    "family": "blender.check",
+   "machines": [
+    "cpu"
+   ],
    "name": "blender.check",
    "params": [
     "blend",
@@ -3500,6 +3626,9 @@
    "carried": true,
    "examples": [],
    "family": "cad.build",
+   "machines": [
+    "cpu"
+   ],
    "name": "cad.build",
    "params": [
     "height",
@@ -3524,6 +3653,9 @@
    "carried": true,
    "examples": [],
    "family": "model.preview",
+   "machines": [
+    "cpu"
+   ],
    "name": "model.preview",
    "params": [
     "height",
@@ -3542,6 +3674,9 @@
    "carried": true,
    "examples": [],
    "family": "mesh.collision",
+   "machines": [
+    "cpu"
+   ],
    "name": "mesh.collision",
    "params": [
     "coverage_tolerance",
@@ -3562,6 +3697,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.mesh_match",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.mesh_match",
    "params": [
     "align",
@@ -3586,6 +3724,9 @@
     "cinematic-short"
    ],
    "family": "human.build",
+   "machines": [
+    "cpu"
+   ],
    "name": "human.build",
    "params": [
     "cast"
@@ -3605,6 +3746,9 @@
     "cinematic-short"
    ],
    "family": "previs.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "previs.render",
    "params": [
     "frames",
@@ -3626,6 +3770,9 @@
    "carried": true,
    "examples": [],
    "family": "matte.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "matte.render",
    "params": [
     "render",
@@ -3646,6 +3793,9 @@
     "cinematic-short"
    ],
    "family": "board.from_previs",
+   "machines": [
+    "cpu"
+   ],
    "name": "board.from_previs",
    "params": [
     "frames",
@@ -3669,6 +3819,9 @@
     "cinematic-short"
    ],
    "family": "motion.retarget",
+   "machines": [
+    "cpu"
+   ],
    "name": "motion.retarget",
    "params": [
     "animation",
@@ -3693,6 +3846,9 @@
     "cinematic-short"
    ],
    "family": "motion.match",
+   "machines": [
+    "cpu"
+   ],
    "name": "motion.match",
    "params": [
     "path"
@@ -3709,6 +3865,9 @@
    "carried": true,
    "examples": [],
    "family": "video.pose_track",
+   "machines": [
+    "cpu"
+   ],
    "name": "video.pose_track",
    "params": [
     "fps",
@@ -3733,6 +3892,9 @@
    "carried": true,
    "examples": [],
    "family": "video.camera_solve",
+   "machines": [
+    "cpu"
+   ],
    "name": "video.camera_solve",
    "params": [
     "count",
@@ -3761,6 +3923,9 @@
    "carried": true,
    "examples": [],
    "family": "real2sim.reconstruct",
+   "machines": [
+    "cpu"
+   ],
    "name": "real2sim.reconstruct",
    "params": [
     "cameras",
@@ -3787,6 +3952,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.xray",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.xray",
    "params": [
     "min_iou",
@@ -3808,6 +3976,9 @@
    "carried": true,
    "examples": [],
    "family": "real2sim.fit_pose",
+   "machines": [
+    "cpu"
+   ],
    "name": "real2sim.fit_pose",
    "params": [
     "dof",
@@ -3831,6 +4002,9 @@
    "carried": true,
    "examples": [],
    "family": "real2sim.fit_light",
+   "machines": [
+    "cpu"
+   ],
    "name": "real2sim.fit_light",
    "params": [
     "ambient",
@@ -3854,6 +4028,9 @@
    "carried": true,
    "examples": [],
    "family": "puppet.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "puppet.render",
    "params": [
     "audio",
@@ -3877,6 +4054,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.speaker_match",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.speaker_match",
    "params": [
     "reference",
@@ -3895,6 +4075,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.line_check",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.line_check",
    "params": [
     "audio",
@@ -3922,6 +4105,9 @@
     "cinematic-short"
    ],
    "family": "audio.dialogue_time",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.dialogue_time",
    "params": [
     "turns"
@@ -3937,6 +4123,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.voice_consistency",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.voice_consistency",
    "params": [
     "min_cosine",
@@ -3954,6 +4143,9 @@
    "carried": true,
    "examples": [],
    "family": "audio.adr",
+   "machines": [
+    "cpu"
+   ],
    "name": "audio.adr",
    "params": [
     "bed",
@@ -3976,6 +4168,9 @@
    "carried": true,
    "examples": [],
    "family": "story.compile",
+   "machines": [
+    "cpu"
+   ],
    "name": "story.compile",
    "params": [
     "story"
@@ -3991,6 +4186,9 @@
    "carried": true,
    "examples": [],
    "family": "interactive.play",
+   "machines": [
+    "cpu"
+   ],
    "name": "interactive.play",
    "params": [
     "engine",
@@ -4014,6 +4212,9 @@
    "carried": true,
    "examples": [],
    "family": "material.synth",
+   "machines": [
+    "cpu"
+   ],
    "name": "material.synth",
    "params": [
     "graph",
@@ -4030,6 +4231,9 @@
    "carried": true,
    "examples": [],
    "family": "video.depth",
+   "machines": [
+    "cpu"
+   ],
    "name": "video.depth",
    "params": [
     "max_frames",
@@ -4047,6 +4251,9 @@
    "carried": true,
    "examples": [],
    "family": "image.inpaint",
+   "machines": [
+    "cpu"
+   ],
    "name": "image.inpaint",
    "params": [
     "grow",
@@ -4064,6 +4271,10 @@
    "carried": true,
    "examples": [],
    "family": "image.geometry",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "image.geometry",
    "params": [
     "fov_x_deg",
@@ -4082,6 +4293,10 @@
    "carried": true,
    "examples": [],
    "family": "image.lift_to_splat",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "image.lift_to_splat",
    "params": [
     "depth_scale",
@@ -4102,6 +4317,10 @@
    "carried": true,
    "examples": [],
    "family": "video.mocap",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.mocap",
    "params": [
     "figure",
@@ -4124,6 +4343,9 @@
    "carried": true,
    "examples": [],
    "family": "splat.train",
+   "machines": [
+    "l4"
+   ],
    "name": "splat.train",
    "params": [
     "cameras",
@@ -4152,6 +4374,10 @@
     "common"
    ],
    "family": "audio.speak",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "audio.speak",
    "params": [
     "language",
@@ -4175,6 +4401,10 @@
     "cinematic-short"
    ],
    "family": "audio.direct",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "audio.direct",
    "params": [
     "language",
@@ -4192,6 +4422,10 @@
    "carried": true,
    "examples": [],
    "family": "video.lip_sync",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.lip_sync",
    "params": [
     "audio",
@@ -4210,6 +4444,10 @@
    "carried": true,
    "examples": [],
    "family": "video.portrait_animate",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.portrait_animate",
    "params": [
     "driving",
@@ -4229,6 +4467,10 @@
    "carried": true,
    "examples": [],
    "family": "video.grade_match",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.grade_match",
    "params": [
     "reference",
@@ -4246,6 +4488,10 @@
    "carried": true,
    "examples": [],
    "family": "video.relight",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.relight",
    "params": [
     "ambient",
@@ -4270,6 +4516,10 @@
    "carried": true,
    "examples": [],
    "family": "video.interpolate",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.interpolate",
    "params": [
     "factor",
@@ -4287,6 +4537,10 @@
    "carried": true,
    "examples": [],
    "family": "video.upscale",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "video.upscale",
    "params": [
     "height",
@@ -4307,6 +4561,10 @@
     "cinematic-short"
    ],
    "family": "face.from_audio",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "face.from_audio",
    "params": [
     "audio",
@@ -4327,6 +4585,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.replay",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.replay",
    "params": [
     "first",
@@ -4348,6 +4609,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.motion",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.motion",
    "params": [
     "contact_height",
@@ -4369,6 +4633,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.cuts",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.cuts",
    "params": [
     "cuts",
@@ -4387,6 +4654,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.layout",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.layout",
    "params": [
     "background",
@@ -4408,6 +4678,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.trace",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.trace",
    "params": [
     "max_delta_e",
@@ -4432,6 +4705,9 @@
     "cinematic-short"
    ],
    "family": "measure.visual",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.visual",
    "params": [
     "candidate",
@@ -4472,6 +4748,10 @@
    "carried": true,
    "examples": [],
    "family": "measure.text_match",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "measure.text_match",
    "params": [
     "allow_text",
@@ -4493,6 +4773,10 @@
    "carried": true,
    "examples": [],
    "family": "measure.audio_match",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "measure.audio_match",
    "params": [
     "candidate",
@@ -4515,6 +4799,10 @@
    "carried": true,
    "examples": [],
    "family": "physics.batch",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "physics.batch",
    "params": [
     "body",
@@ -4555,6 +4843,9 @@
    "carried": true,
    "examples": [],
    "family": "physics.run",
+   "machines": [
+    "cpu"
+   ],
    "name": "physics.run",
    "params": [
     "body",
@@ -4595,6 +4886,9 @@
    "carried": true,
    "examples": [],
    "family": "physics.control",
+   "machines": [
+    "cpu"
+   ],
    "name": "physics.control",
    "params": [
     "cameras",
@@ -4619,6 +4913,9 @@
    "carried": true,
    "examples": [],
    "family": "physics.measure",
+   "machines": [
+    "cpu"
+   ],
    "name": "physics.measure",
    "params": [
     "body",
@@ -4647,6 +4944,10 @@
    "carried": true,
    "examples": [],
    "family": "hair.batch",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "hair.batch",
    "params": [
     "bend_compliance",
@@ -4683,6 +4984,9 @@
    "carried": true,
    "examples": [],
    "family": "crowd.run",
+   "machines": [
+    "cpu"
+   ],
    "name": "crowd.run",
    "params": [
     "count",
@@ -4705,6 +5009,9 @@
    "carried": true,
    "examples": [],
    "family": "physics.fit",
+   "machines": [
+    "cpu"
+   ],
    "name": "physics.fit",
    "params": [
     "fit",
@@ -4725,6 +5032,9 @@
    "carried": true,
    "examples": [],
    "family": "measure.trajectory",
+   "machines": [
+    "cpu"
+   ],
    "name": "measure.trajectory",
    "params": [
     "candidate",
@@ -4747,6 +5057,9 @@
     "cinematic-short"
    ],
    "family": "sound.cues",
+   "machines": [
+    "cpu"
+   ],
    "name": "sound.cues",
    "params": [
     "cues",
@@ -4765,6 +5078,9 @@
    "carried": true,
    "examples": [],
    "family": "score.from_cuts",
+   "machines": [
+    "cpu"
+   ],
    "name": "score.from_cuts",
    "params": [
     "bpm",
@@ -4794,6 +5110,9 @@
     "cinematic-short"
    ],
    "family": "music.midi",
+   "machines": [
+    "cpu"
+   ],
    "name": "music.midi",
    "params": [
     "regions",
@@ -4813,6 +5132,9 @@
     "cinematic-short"
    ],
    "family": "music.render",
+   "machines": [
+    "cpu"
+   ],
    "name": "music.render",
    "params": [
     "gain_db",
@@ -4834,6 +5156,9 @@
     "cinematic-short"
    ],
    "family": "sound.patch",
+   "machines": [
+    "cpu"
+   ],
    "name": "sound.patch",
    "params": [
     "patch",
@@ -4853,6 +5178,9 @@
    "carried": true,
    "examples": [],
    "family": "sound.resample",
+   "machines": [
+    "cpu"
+   ],
    "name": "sound.resample",
    "params": [
     "audio",
@@ -4883,6 +5211,9 @@
     "cinematic-short"
    ],
    "family": "sound.measure",
+   "machines": [
+    "cpu"
+   ],
    "name": "sound.measure",
    "params": [
     "audio",
@@ -4921,6 +5252,9 @@
    "carried": true,
    "examples": [],
    "family": "chem.run",
+   "machines": [
+    "cpu"
+   ],
    "name": "chem.run",
    "params": [
     "charge",
@@ -4951,6 +5285,9 @@
    "carried": true,
    "examples": [],
    "family": "chem.measure",
+   "machines": [
+    "cpu"
+   ],
    "name": "chem.measure",
    "params": [
     "charge",
@@ -4980,6 +5317,9 @@
    "carried": true,
    "examples": [],
    "family": "chem.batch",
+   "machines": [
+    "g4"
+   ],
    "name": "chem.batch",
    "params": [
     "count",
@@ -5010,6 +5350,10 @@
    "carried": true,
    "examples": [],
    "family": "particles.batch",
+   "machines": [
+    "g4",
+    "l4"
+   ],
    "name": "particles.batch",
    "params": [
     "block",
@@ -5039,6 +5383,9 @@
    "carried": true,
    "examples": [],
    "family": "sound.design",
+   "machines": [
+    "cpu"
+   ],
    "name": "sound.design",
    "params": [
     "design",
@@ -5055,6 +5402,9 @@
    "carried": true,
    "examples": [],
    "family": "foley.events",
+   "machines": [
+    "cpu"
+   ],
    "name": "foley.events",
    "params": [
     "duration_s",
@@ -5078,6 +5428,9 @@
     "cinematic-short"
    ],
    "family": "mix.build",
+   "machines": [
+    "cpu"
+   ],
    "name": "mix.build",
    "params": [
     "bits",
@@ -5096,6 +5449,9 @@
    "carried": true,
    "examples": [],
    "family": "sound.spatial",
+   "machines": [
+    "cpu"
+   ],
    "name": "sound.spatial",
    "params": [
     "dump",

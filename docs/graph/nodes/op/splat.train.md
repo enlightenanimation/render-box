@@ -7,6 +7,8 @@ Trains a scene's Gaussian splats from its pictures and solved cameras with Brush
 - Source: ops.py (OPS['splat.train'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · l4
 - Also called: multi view splats, splat.train, train Gaussian splats, 高斯泼溅训练
 
 ## Guidance

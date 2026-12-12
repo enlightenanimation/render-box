@@ -7,6 +7,8 @@ Turns a still and its depth into Gaussian splats, one flat splat a pixel with th
 - Source: ops.py (OPS['image.lift_to_splat'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: image.lift_to_splat, photo to splats, single image splat, 单图高斯重建
 
 ## Guidance

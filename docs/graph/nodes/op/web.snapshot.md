@@ -7,6 +7,8 @@ One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (defaul
 - Source: ops.py (OPS['web.snapshot'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: browser still, web.snapshot, webpage screenshot, 网页截图
 
 ## Guidance

@@ -7,6 +7,8 @@ A matte painting with people in it (render.matte.v1, worker/previs.py's docstrin
 - Source: ops.py (OPS['matte.render'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: matte painting, matte.render, painted backdrop, 数字绘景
 
 ## Guidance

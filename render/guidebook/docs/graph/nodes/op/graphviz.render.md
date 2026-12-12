@@ -7,6 +7,8 @@ A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierar
 - Source: ops.py (OPS['graphviz.render'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: DOT diagram, dependency graph, graphviz.render, 关系图绘制
 - 'dependency graph' also names, in rank order: `method:hash-the-inputs-each-artifact-reads-to-mark-staleness`
 

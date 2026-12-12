@@ -7,6 +7,8 @@ Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time wi
 - Source: ops.py (OPS['audio.measure'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio metering, audio.measure, measure loudness, 响度测量
 
 ## Guidance

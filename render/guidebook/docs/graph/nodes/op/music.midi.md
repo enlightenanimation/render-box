@@ -7,6 +7,8 @@ Compiles MIDI regions to one Standard MIDI File and checks them, with no audio.
 - Source: ops.py (OPS['music.midi'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: MIDI composition, MIDI sequencing, arrange chords, compose a melody, music.midi, note editing, piano roll, 作曲, 编曲
 
 ## Guidance

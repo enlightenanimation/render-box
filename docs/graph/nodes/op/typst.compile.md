@@ -7,6 +7,8 @@ A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at 
 - Source: ops.py (OPS['typst.compile'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: Typst PDF, typeset document, typst.compile, 文档排版
 
 ## Guidance

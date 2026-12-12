@@ -7,6 +7,8 @@ Steps many copies (rows) of a block of fluid particles at once on a GPU and samp
 - Source: ops.py (OPS['particles.batch'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: fluid simulation, particle dynamics, particles.batch, 流体模拟
 
 ## Guidance

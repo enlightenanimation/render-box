@@ -2,9 +2,9 @@
 
 Model · `model:ernie-unlimited-svg`
 
-Open Baidu model that reads objects, outlines and relations in an image and redraws it as layered SVG strokes with exact coordinates.
+The Baidu ERNIE team's Unlimited-SVG model turns an image into structured, editable SVG.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://huggingface.co/baidu/Unlimited-SVG
 - Also called: ernie unlimited svg
 
 ## Links

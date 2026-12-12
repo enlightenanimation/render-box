@@ -2,9 +2,9 @@
 
 Project · `project:icity`
 
-Paid Blender add-on generating procedural cities (roads, blocks, buildings) in a SimCity-like interactive way.
+iCity is a Blender add-on for procedurally generating streets, blocks and buildings.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://parametra.net/superhive/icity.html
 - Licence: proprietary
 - Also called: iCity Blender
 

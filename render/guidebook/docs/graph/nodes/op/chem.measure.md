@@ -7,6 +7,8 @@ Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope 
 - Source: ops.py (OPS['chem.measure'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: check molecular geometry, chem.measure, molecule validation, 分子几何检查
 
 ## Guidance

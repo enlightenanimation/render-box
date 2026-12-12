@@ -288,6 +288,8 @@ def resolve_cues(cues: Sequence[tuple[str, Mapping[str, Any]]], tempo: TempoMap,
 # -- MIDI regions --------------------------------------------------------------------------------------------
 
 def _vlq(value: int) -> bytes:
+    if not 0 <= value <= 0x0FFFFFFF:
+        raise SoundRefusal("a MIDI delta or length must fit in four variable-length bytes")
     out = [value & 0x7F]
     value >>= 7
     while value:
@@ -365,7 +367,10 @@ def check_region(name: str, region: Mapping[str, Any]) -> dict[str, Any]:
             number = _int(lane.get("cc"), 0, 127, f"{name}: cc lane {lid} cc") if key == "cc" else None
             points = sorted(((beat(b, f"{name}: lane {lid} beat"), _int(v, lo, hi, f"{name}: lane {lid} value"))
                              for b, v in lane["points"]), key=lambda p: p[0])
-            if not points or any(b < 0 or b > length for b, _ in points):
+            # An empty lane has no final point. Negative beats can produce a negative MIDI delta.
+            if not points or points[0][0] < 0:
+                raise SoundRefusal(f"{name}: {key} lane {lid}: supply points at nonnegative beats")
+            if any(b > length for b, _ in points):
                 problems.append({"kind": "LANE_OUTSIDE_REGION", "region": rid, "lane": lid})
             lanes.append({"id": lid, "kind": key, "cc": number, "points": points,
                           "step": lane.get("step", "ramp") if lane.get("step") in ("ramp", "hold") else "ramp"})
@@ -429,7 +434,9 @@ def compile_regions(regions: Sequence[Mapping[str, Any]], tempo: TempoMap,
                     raw = v + 8192
                     events.append((tick, 0, bytes((0xE0 | ch, raw & 0x7F, raw >> 7))))
             lanes_report.append({"id": lane["id"], "kind": lane["kind"], "events": len(written), "max_step": jump})
-            if lane["kind"] == "cc" and jump > CC_ZIPPER:
+            # A held pedal or switch (CC64–69) changes state discretely. Its jump is still reported.
+            switch = lane["kind"] == "cc" and 64 <= lane["cc"] <= 69 and lane["step"] == "hold"
+            if lane["kind"] == "cc" and not switch and jump > CC_ZIPPER:
                 problems.append({"kind": "CC_ZIPPER", "region": r["id"], "lane": lane["id"], "max_step": jump})
         tracks.append(_track(events))
         problems += r["problems"]

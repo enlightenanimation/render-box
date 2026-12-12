@@ -7,6 +7,8 @@ Reads one person's body motion from footage (video: one person, whole body in fr
 - Source: ops.py (OPS['video.mocap'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: body mocap, motion capture, video to BVH, video.mocap, 动作捕捉
 
 ## Guidance

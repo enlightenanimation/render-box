@@ -2,9 +2,9 @@
 
 Project · `project:lux3d`
 
-Manycore hosted image or text to 3D model with material redraw, retopology and rigging.
+Manycore's Aholo Lux3D suite generates 3D assets from text or images and supports material processing, retopology and character rigging.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://lux3d.aholo.ai/
 - Licence: proprietary
 
 ## Links

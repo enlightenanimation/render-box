@@ -7,6 +7,8 @@ Speech to text with whisper.cpp (the small multilingual model) from any audio or
 - Source: ops.py (OPS['audio.transcribe'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio.transcribe, automatic transcription, speech to text, 语音转文字
 
 ## Guidance

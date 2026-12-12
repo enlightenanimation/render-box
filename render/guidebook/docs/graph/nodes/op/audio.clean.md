@@ -7,6 +7,8 @@ Takes steady noise, hum and room tone out of a speech recording and gives back a
 - Source: ops.py (OPS['audio.clean'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio.clean, denoise speech, remove hiss, 语音降噪
 
 ## Guidance

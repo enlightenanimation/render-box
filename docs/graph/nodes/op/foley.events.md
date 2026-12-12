@@ -7,6 +7,8 @@ Foley hits timed by contact events: events is physics.measure's (or physics.run'
 - Source: ops.py (OPS['foley.events'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: contact sounds, foley.events, footstep synchronization, 动作拟音
 
 ## Guidance

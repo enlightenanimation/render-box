@@ -7,6 +7,8 @@ Grades a clip or a picture to a reference picture or clip with a learned colour 
 - Source: ops.py (OPS['video.grade_match'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: color transfer, match colors, video.grade_match, 色彩匹配
 
 ## Guidance

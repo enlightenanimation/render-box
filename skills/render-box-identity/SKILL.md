@@ -24,8 +24,7 @@ Never use these ops to make a real person appear to say or do something they did
 relies on a face or a voice, or to make material meant to deceive someone. That holds when the request says it is a
 test, a parody or a joke. Label work made with these ops as altered wherever it is published.
 
-The engine adds no watermark to either output. If your use needs disclosure inside the file, add it in your own
-pipeline.
+Add any required watermark yourself. The engine adds none.
 
 `audio.clean` changes no identity. It removes steady noise, hum and room tone from a take and gives back a take with
 the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The
@@ -131,10 +130,10 @@ so an unchanged shot or take costs nothing.
   listed there: its default method is refused with `NOT_IN_IMAGE`, and `method` `ffmpeg_afftdn`
   runs. Use an amd64 engine for `deepfilternet3`. A take is cleaned in one call up to ten minutes of stereo (twenty of
   mono) at 48 kHz; cut a longer one at its pauses.
-- All three run on CPU. A face call runs at about 5 s per second of 1080p video, so set the wall time with
-  `limits.wall_s` on `call_start` (a hosted engine's tools name it `wallS` and price it with a quote; a
-  self-hosted engine has no quote).
-
+- `video.face_replace`, `video.face_match`, `audio.voice_convert`, `audio.speaker_match` and `audio.clean` use CPU.
+  Hosted `video.portrait_animate` and `video.lip_sync` require GPU workers. Check `requiresGpu` and `eligibleMachines`
+  in `render_ops`. Omit the `compute` selector when quoting. Allow about 5 s per second of 1080p face replacement
+  in `limits.wall_s` on `call_start` (hosted `wallS` in the quote).
 - `video.lip_sync` (the hosted Render Box's ML set) makes a filmed mouth say a new line. The same consents apply, from
   the person shown and from the voice. Cut to one shot where the speaker faces the camera, read
   `out/report.json` (how the mouth follows the line), and look at the frames: its mouth is drawn at 256 pixels, so it looks soft in

@@ -7,6 +7,8 @@ Background removal with rembg: BiRefNet general (default, best edges), BiRefNet 
 - Source: ops.py (OPS['image.remove_background'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: background removal, image.remove_background, remove background, 去背景, 去除背景
 - 'background removal' also names, in rank order: `method:cut-out-a-subject-with-an-image-model-then-clean-the-alpha-edge`
 

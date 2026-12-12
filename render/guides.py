@@ -679,6 +679,171 @@ class _Capabilities:
         return op, [word for t, word in units.items() if t in terms][:12]
 
 
+# Extra multilingual concept index. Every returned row must still be installed
+# and have at least one public guide. One page contributes once per concept.
+_CROSS_LANGUAGE = (
+    "image imagen imagenes foto fotografia 画像 写真 静止画",
+    "clip pelicula video secuencia metraje 映像 動画 正片 片子",
+    "frame cuadro fotograma fotogramas フレーム 逐帧 每帧",
+    "camera camara 视角 カメラ", "depth profundidad distance 远近 深さ 奥行",
+    "voice voz voces 音声 声優 说话声音", "narration narracion narrador ナレーション 旁白 解说",
+    "speech dialogo conversacion 口播 セリフ 台詞", "line sentence frase 一文 一句",
+    "replace cambiar sustituir reemplazar 差し替え 入れ替え 替掉 换掉",
+    "text subtitulo subtitulos 文本 原稿", "word palabra 单词 逐字",
+    "interview entrevista 访谈 采访 インタビュー", "timestamp tiempo instante 时间戳 時刻",
+    "sample muestra 样本 样音 采样 サンプル", "music musica partitura 音楽",
+    "note nota notas 音符", "combine combinar unir juntar 一起 合成曲 一括",
+    "audio sonido grabado 音源 声音 音效 人声", "noise ruido 雑音 ノイズ 噪声 杂音 噪音",
+    "play reproducir tocar 播放 再生", "pause pausa 停顿 間隔", "convert convertir 换成 変換",
+    "simulate simulator simulacion simulation シミュレーション", "collision collide 衝突 碰撞",
+    "shape forma 形状 外形", "robot robotica ロボット 机器人",
+    "estimate estimar 算出 推定", "check confirmar comprobar 確認 検査", "script codigo 脚本 稿子 台本",
+    "light lamp lamps 光线 灯具 打光 布光 明かり", "trajectory recorrido 迹线 軌道 轨道 运动路径",
+    "color tono tonalidad 色调 カラー", "pixel pixeles 像素 画素 像素画", "surface superficie 表面",
+    "direction orientation 朝向 方向", "position ubicacion posicion 位置 座標",
+    "reference referencia 标准 参考 参照", "control controller 控制 控制器 制御",
+    "material 材料 材质 素材库 素材球 材質", "batch parallel 并行 平行 批量 大量 並列",
+    "skeleton skeletal 骨骼 骨架 骨格", "arm brazo 机械臂 手臂 アーム", "joint articulation 关节 関節",
+    "step advance 推进 步进 ステップ", "mask silhouette 遮罩 轮廓 マスク",
+    "score rating grade rank 评分 打分 评判 採点", "error deviation 偏差 误差 误差值 誤差",
+    "benchmark challenge 评测 基准 测评 ベンチマーク 竞赛 比赛 参赛 机器人评测", "animated animacion 动画 アニメーション",
+    "remove borrar quitar eliminar 消除 抑制 抑え 移除 除去", "fill rellenar 填充 补上",
+    "backdrop background fondo 背景 背后 後ろ", "rotate rotation 旋转 回転",
+    "file archivo 文件 ファイル", "format formato 格式 形式", "render dibujar 绘制 描画",
+    "join stitch connect 接上 接合 连接 连起来 結合", "output entregar 输出 交付 出力",
+    "geometry geometria 几何 形体 幾何", "motion desplazamiento 身体动作 モーション 运动轨迹",
+    "recording grabacion captured recorder 录制 实拍 拍摄", "identity likeness 身份 肖像 分身 相貌",
+    "consent authorization 授权 许可", "world workcell 世界 虚拟世界", "production produce 制作 制片",
+    "real2sim 数字孪生", "task 任务 题目",
+    "hidden secret private 隐藏 保密", "verify verifier verificar 校验 验收 验证 审查 查验 検証", "package 包装 打包 导出包",
+    "branch fork 分支 变体 分叉", "solution answer 答案 解答", "presenter host 主播 主持人 讲解员",
+    "take takes 片次 条次 录音版本", "character 角色 人物", "storyboard 分镜 故事板",
+    "encode encoding encoded reencoded 编码 重编码", "time timing 时序 时间",
+    "chemistry molecular molecule 化学 分子", "contact 接触 触碰", "energy 能量 能耗",
+    "drift 偏移 漂移", "stability 稳定 稳定性", "initial 初始 初态 起始", "policy 策略",
+    "crowd pedestrian pedestrians 人群 人流 行人", "avoid 避让 避开 绕开", "particle 粒子 微粒",
+    "fluid liquid 水 液体 流体", "robotics 机器人学", "state 状态",
+    "tileable seamless tiling 平铺 无缝 重复纹理", "texture 贴图 纹理", "painting 绘景 绘画",
+    "resolution 清晰度 分辨率", "art 艺术 美术 画作", "grid 方格 排列",
+    "column columns 列数 分列", "thumbnail 缩略图 小样", "screenshot 截屏 截图 快照",
+    "puppet puppetry 木偶 纸偶 人偶", "layer layered 分层 图层 层次", "curve 曲线",
+    "expression 表情 神态", "mouth lip lips 嘴 嘴唇 口型", "facial 五官 面部", "portrait 肖像照 人像",
+    "human humanoid 人形 人体 数字人", "capture 捕捉 捕获", "move moved moving 移动",
+    "blend blender", "preview 试看 预览图", "lut 查色表 查找表", "transfer 套用 转移 套到",
+    "similarity resemble 相似度 相似", "visual 视觉 画质", "contrast 对比度 反差", "edge 边缘 边界",
+    "story 剧本 剧情 故事", "node 节点", "diagram 图表 图示", "dependency 依赖性 依赖 依赖图",
+    "vector 矢量 矢量图 向量", "typst typ", "bodymovin lottie", "mermaid mmd",
+    "caption subtitle captions 字幕 标题", "clean 干净 整理", "mix mixing mixdown 混音",
+    "beats beat 节拍 拍点", "binaural 双耳", "ambisonics 环绕声 全景声", "headphones 耳机",
+    "spatial 空间 三维音频", "gain 增益", "pitch 音高 音调", "peak 峰值 峰值电平",
+    "microphone mic 话筒 麦克风",
+    "track tracks 音轨 声轨", "codec 编码器 编解码器", "fps 帧率", "delivery 成品 交片",
+    "duration 长度 时长", "cut cuts 剪辑 剪切 切点", "stream streams 码流 媒体流",
+    "face rostro cara 脸部 人脸 顔",
+)
+_CROSS = {word: _VOCAB.get(row.split()[0], row.split()[0])
+          for row in _CROSS_LANGUAGE for word in row.split()}
+_LATIN = re.compile(r"[a-z0-9]{2,40}|[一-鿿ぁ-ヿ]{1,128}")
+_NEUTRAL = frozenset(("does could our now here where already these those right please want like file "
+                      "using need needs about show through all without at for our their across each very re no other before after "
+                      "also ask asks tell send que por los las una del para con sin entre como esta este 一下 帮我 我想 需要").split())
+_ADMIN_TASK = re.compile(
+    r"\b(?:billing|payment|refund|purchase|purchasing|registration fee|renewal|subscription|invoice|"
+    r"appointments?|reschedule|meeting|permissions? to (?:access|view|see|open)|postage|rental|admission|conference|fee|post[ -]?code|customer support|warranty)\b|"
+    r"值班|档期|课程安排|改课|请假|邮件|排期|财务|租金|预算|续费|转授权|保修|报修|报名|授权书|通告|采购|签约|订阅|预约|予約|請求書")
+_MEDIA_TASK = re.compile(
+    r"\b(?:animate|generate|render|editing|synthesi[sz]e|simulate|transcribe|compose|record|"
+    r"mask|replace|compare|extract|align|measure|convert|visuali[sz]e)\b|制作|动画|生成|渲染|提取|"
+    r"替换|转写|合成|录制|换脸|克隆|对齐|测量|绘制|转成")
+
+
+_HELP = re.compile(r"\b(?:workflow|guide|instructions|tutorial|steps|checklist|manual)\b|流程|指南|教程|步骤|说明|清单")
+_ACCENTS = str.maketrans("áéíóúüñ", "aeiouun")
+
+
+def _concepts(text: str) -> dict[str, str]:
+    source = unicodedata.normalize("NFKC", text.casefold())
+    normalized = source.translate(_ACCENTS)
+    result = {}
+    for m in _LATIN.finditer(normalized):
+        token = m[0]
+        if token.isascii():
+            if token.isdigit() or token in _NEUTRAL:
+                continue
+            if token in _DISCARD and token not in _VOCAB:
+                continue
+            stem = _VOCAB.get(token) or _root(token)
+            concept = _CROSS.get(token) or _CROSS.get(stem) or stem
+            if concept not in _NEUTRAL:
+                result.setdefault(concept, source[m.start():m.end()])
+            continue
+        start = 0
+        while start < len(token):
+            word = next((token[start:start+n] for n in range(min(10, len(token)-start), 0, -1)
+                         if token[start:start+n] in _CROSS or token[start:start+n] in _VOCAB), None)
+            if word:
+                result.setdefault(_CROSS.get(word) or _VOCAB[word], word)
+                start += len(word)
+            else:
+                if start + 1 < len(token) and not any(token[start+1:start+1+n] in _VOCAB or
+                                                      token[start+1:start+1+n] in _CROSS for n in range(1, 11)):
+                    raw = token[start:start+2]
+                    if raw not in _NEUTRAL:
+                        result.setdefault(raw, raw)
+                start += 1
+    return result
+
+
+class _Profiles:
+    """Combine operation aliases, runtime descriptions and multilingual cue groups."""
+
+    def __init__(self, nodes: list[dict], taught: dict, category: str = "op") -> None:
+        self.post = defaultdict(dict)
+        self.weights = {}
+
+        def add(op: str, text: str, weight: float) -> None:
+            for term in _concepts(text):
+                self.post[term][op] = max(weight, self.post[term].get(op, 0))
+
+        for node in nodes:
+            op = node.get("name")
+            if node.get("type") != category or op not in taught:
+                continue
+            add(op, " ".join([op, *node.get("aliases", ())]), 1.3)
+            add(op, node.get("summary", ""), 1)
+            add(op, node.get("guidance", "")[:720], .6)
+        for op, *groups in _BRIEFS:
+            if op in taught:
+                add(op, "|".join(groups), 1)
+        for term, matches in self.post.items():
+            self.weights[term] = math.log1p(len(taught) / len(matches))
+
+    def match(self, query: str) -> tuple[str, list[str]] | None:
+        if not 2 <= len(query) <= 768:
+            return None
+        terms = _concepts(query)
+        aligned = defaultdict(dict)
+        for term in terms:
+            for op, quality in self.post.get(term, {}).items():
+                aligned[op][term] = self.weights[term] * quality
+        # Limit correlated evidence and reduce the impact of long briefs.
+        ranked = sorted(((sum(sorted(e.values(), reverse=True)[:6]), op) for op, e in aligned.items()),
+                        reverse=True)
+        if not ranked:
+            return None
+        score, op = ranked[0]
+        clues = aligned[op]
+        # The score floor rises for diffuse queries, and a close rival vetoes.
+        runner = ranked[1][0] if len(ranked) > 1 else 0
+        if (score < 4 + min(len(terms), 24) * .08 or score < 1.15 * runner or len(clues) < 2
+                or not any(self.weights[t] >= 2 and self.post[t][op] >= .9 for t in clues)):
+            return None
+        # Two clues in a longer sentence must both be high-quality aliases.
+        if len(clues) == 2 and len(terms) > 6 and any(self.post[t][op] < 1.3 for t in clues):
+            return None
+        return op, [word for t, word in terms.items() if t in clues][:12]
+
+
 class Search:
     """One inverted index per installed corpus. Markdown companions count for their own guide. Graph pages are
     indexed from the same structured records as their text, avoiding thousands of file opens on a cold query."""
@@ -750,6 +915,8 @@ class Search:
                     self.taught[op["name"].casefold()].add(self.skills[name])
 
         self.capabilities = _Capabilities(guides.graph["nodes"], self.taught)
+        self.profiles = _Profiles(guides.graph["nodes"], self.taught)
+        self.lessons = _Profiles(guides.graph["nodes"], self.skills, "skill")
 
     def breadth(self, path: str) -> tuple[int, str]:
         """Prefer the more specialized teacher if lexical evidence cannot decide."""
@@ -791,6 +958,20 @@ class Search:
                 # previously empty shortlist needs the operation index.
                 if not intent and not skills and not routing:
                     intent = self.capabilities.match(text)
+                if not kind and _ADMIN_TASK.search(text) and not _MEDIA_TASK.search(text):
+                    return [], []
+                if not intent and not routing and not (hits and hits[0].get("type") == "op"):
+                    if _HELP.search(key) and kind != "node" and not skills:
+                        advice = self.lessons.match(key)
+                        if advice:
+                            name, evidence = advice
+                            path = self.skills[name]
+                            row = {**shown(self.rows[path]), "matched": evidence, "via": []}
+                            return [row, *[h for h in hits if h["path"] != path]][:CANDIDATES], [path]
+                    elif not _HELP.search(key):
+                        candidate = self.profiles.match(key)
+                        if candidate and (not skills or skills[0] in self.taught[candidate[0]]):
+                            intent = candidate
         if intent:
             op, evidence = intent
             teachers = self.taught.get(op)

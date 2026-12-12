@@ -7,6 +7,8 @@ Final Blender frames, on a GPU where the machine has one (the hosted engine asks
 - Source: ops.py (OPS['blender.render'])
 - Status: offered
 - State: world_derived
+- Operation version 3
+- Eligible workers in preference order · g4, l4, cpu
 - Also called: Cycles render, blender.render, render a blend file, 三维场景渲染
 
 ## Guidance

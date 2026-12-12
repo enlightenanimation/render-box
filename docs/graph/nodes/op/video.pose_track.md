@@ -7,6 +7,8 @@ Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe
 - Source: ops.py (OPS['video.pose_track'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: body landmarks, skeleton tracking, video.pose_track, 骨骼跟踪
 
 ## Guidance

@@ -2,7 +2,7 @@
 
 Project · `project:superastra`
 
-SuperAstra: live-edit SNES games with an LLM reverse engineering machine code
+SuperAstra supports AI-assisted changes to SNES games during play.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/ScottStevenson/SuperAstra
 - Also called: superastra

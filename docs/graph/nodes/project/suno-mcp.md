@@ -2,9 +2,9 @@
 
 Project · `project:suno-mcp`
 
-Official Suno MCP beta letting ChatGPT, Claude, Cursor and others generate songs, covers and extensions.
+Suno MCP lets connected AI assistants create, cover and extend songs.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://suno.com/mcp
 - Licence: proprietary
 - Also called: suno mcp
 

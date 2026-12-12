@@ -7,6 +7,8 @@ Text-prompted object detection with Grounding DINO tiny: labels are short phrase
 - Source: ops.py (OPS['image.detect'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: find objects, image.detect, object detection, 目标检测
 
 ## Guidance

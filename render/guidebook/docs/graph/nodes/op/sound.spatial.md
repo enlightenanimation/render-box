@@ -7,6 +7,8 @@ Places sounds around a listener and renders them for headphones (binaural) and a
 - Source: ops.py (OPS['sound.spatial'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: ambisonics, binaural mix, sound.spatial, spatial audio, 空间音频
 
 ## Guidance

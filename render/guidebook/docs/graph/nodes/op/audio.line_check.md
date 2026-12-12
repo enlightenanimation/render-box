@@ -7,6 +7,8 @@ Checks a rendered line: it is heard back with whisper.cpp (the image's transcrib
 - Source: ops.py (OPS['audio.line_check'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: audio.line_check, check spoken words, dialogue accuracy, 台词校对
 
 ## Guidance

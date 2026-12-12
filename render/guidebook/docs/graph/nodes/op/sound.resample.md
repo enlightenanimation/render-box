@@ -7,6 +7,8 @@ The electronic-music resampling loop on one bounce (a music.render or sound.patc
 - Source: ops.py (OPS['sound.resample'])
 - Status: offered
 - State: files
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: pitch shifting, resampling, sample bank, sample chopping, sample slicing, sampler, sampling, sound.resample, time stretching, 切片采样, 采样
 
 ## Guidance

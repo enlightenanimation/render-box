@@ -7,6 +7,8 @@ Long job on a whole G4.
 - Source: ops.py (OPS['chem.batch'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · g4
 - Also called: GPU chemistry, MACE simulations, OpenMM replicas, batched molecular dynamics, chem.batch, 批量分子动力学
 
 ## Guidance

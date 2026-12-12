@@ -2,9 +2,9 @@
 
 Project · `project:nvidia-sim-ready-deformable-objects-dataset`
 
-761 everyday objects in OpenUSD (cloth, soft solids, cables, rigid parts) with physics parameters, each validated by PhysX drop, fold and squeeze tests; on Hugging Face.
+NVIDIA's USDCraft-Daily-10K provides OpenUSD assets for simulating deformable and rigid objects. The initial December 2026 release listed 761 objects tested with PhysX.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K
 - Licence: unknown
 - Also called: OpenUSD physics dataset, deformable objects dataset, sim-ready assets
 

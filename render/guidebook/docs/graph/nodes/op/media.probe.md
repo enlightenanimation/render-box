@@ -7,6 +7,8 @@ ffprobe's JSON of each input named in files (format, streams, chapters: duration
 - Source: ops.py (OPS['media.probe'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: inspect streams, media metadata, media.probe, 媒体流信息
 
 ## Guidance

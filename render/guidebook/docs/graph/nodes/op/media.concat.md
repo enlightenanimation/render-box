@@ -7,6 +7,8 @@ Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, 
 - Source: ops.py (OPS['media.concat'])
 - Status: offered
 - State: files
+- Operation version 2
+- Eligible workers in preference order · cpu
 - Also called: concatenate clips, media.concat, stitch footage, 拼接视频
 
 ## Guidance

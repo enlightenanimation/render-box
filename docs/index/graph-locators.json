@@ -17222,9 +17222,9 @@
    "sha256": "40b3cb99d8e9b84a84d59195b16c733594a22d40e3453cd0ccd23eebec737deb"
   },
   "verifier:wm-abench": {
-   "locator": "",
+   "locator": "https://wm-abench.maitrix.org/",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "verifier:word-ngram-prompt-overlap": {
    "locator": "https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/THIRD_PARTY.md",

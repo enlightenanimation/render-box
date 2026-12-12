@@ -7,6 +7,8 @@ Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later
 - Source: ops.py (OPS['human.build'])
 - Status: offered
 - State: world_derived
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: digital human, human.build, parametric character, 数字人建模
 
 ## Guidance

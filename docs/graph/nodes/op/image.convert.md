@@ -7,6 +7,8 @@ Converts and resamples one image with libvips: format, a width and/or height box
 - Source: ops.py (OPS['image.convert'])
 - Status: offered
 - State: files
+- Operation version 2
+- Eligible workers in preference order · cpu
 - Also called: change image format, image conversion, image.convert, 图片格式转换
 
 ## Guidance

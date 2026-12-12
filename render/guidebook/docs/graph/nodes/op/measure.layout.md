@@ -7,6 +7,8 @@ Checks the text layout of a frame: layout is an .svg frame (its rect and text el
 - Source: ops.py (OPS['measure.layout'])
 - Status: offered
 - State: reads
+- Operation version 1
+- Eligible workers in preference order · cpu
 - Also called: check alignment, layout verification, measure.layout, 布局对齐检查
 
 ## Guidance

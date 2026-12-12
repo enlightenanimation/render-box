@@ -7,6 +7,8 @@ Animates a 3D face from a spoken line with NVIDIA Audio2Face-3D v3.0 (NVIDIA Ope
 - Source: ops.py (OPS['face.from_audio'])
 - Status: offered
 - State: world_source
+- Operation version 1
+- Eligible workers in preference order · g4, l4
 - Also called: audio driven face, face.from_audio, speech to facial curves, 音频驱动表情
 
 ## Guidance
