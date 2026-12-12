@@ -987,9 +987,9 @@
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "68309fc0499051e13c1ee3e1d1182ffd8176d23139d6a3c4e8e942bca3f9adc6",
+  "sha256": "7af069374a9329fbd68b9ad4b1db18ea386dcea1a105e9dbd3702e7ed6f8516a",
   "sources": "docs/index/graph-sources.json",
-  "version": "8f7b7ab7012f170e"
+  "version": "3ed3dedbed105b68"
  },
  "kit": {
   "checks": [

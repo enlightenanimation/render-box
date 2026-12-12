@@ -31,22 +31,10 @@ pipeline.
 the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The
 sample values change: that is the cleaning.
 
-## Keep the person and their present age
-
-Start with current, approved photos. If a presenter looked wrong, retire the rejected still, clip and job
-history as inputs. A face patch retains the surrounding skull, hair, build and motion. A similarity score
-cannot establish age, approval or consent. Neither is a way to build a fresh likeness.
-
-* If the original pose works, preserve those pixels. For hair and clothing edges use the optional
-  [MODNet portrait matte](portrait_matte.md) and [checkout helper](portrait_matte.py).
-  The [offline package recipe](../render-box-cutout-inpaint/portrait_pack.md) requires its own skill.
-* For a new pose or scene from photos alone, check the host's image editing catalogue first. Look for
-  multiple reference images. If available, compare a GPT Image edit with a Gemini image edit on paper.
-  Keep the strongest current view first and a complementary view next. Describe each role. Do not invent
-  a fidelity switch. Use one low-cost proof within budget. Have the subject approve age, hairline,
-  proportions and texture before animation. Stop on rejection. Keep the originals available.
-* For expression transfer use an approved source and a compatible motion driver. For a new fictional
-  person, start from text. For a continuity question, compare only. A cleanup request needs no new voice.
+For a rejected presenter, discard the old base and history. Use current approved photos.
+[Keep age and likeness](portrait_matte.md) covers fresh multi-reference GPT Image or Gemini edits,
+[MODNet](portrait_matte.py) to preserve original pixels and the [offline package](../render-box-cutout-inpaint/portrait_pack.md).
+Approve one still before motion. A patch or match score cannot fix age or prove identity.
 
 ## Identity workflows
 

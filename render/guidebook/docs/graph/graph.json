@@ -35405,7 +35405,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:74 names measure.motion",
+   "evidence": "skills/render-box-identity/SKILL.md:62 names measure.motion",
    "from": "skill:render-box-identity",
    "to": "op:measure.motion",
    "type": "uses"
@@ -35423,7 +35423,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:150 names video.lip_sync",
+   "evidence": "skills/render-box-identity/SKILL.md:138 names video.lip_sync",
    "from": "skill:render-box-identity",
    "to": "op:video.lip_sync",
    "type": "uses"
@@ -35435,25 +35435,25 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:154 names video.portrait_animate",
+   "evidence": "skills/render-box-identity/SKILL.md:142 names video.portrait_animate",
    "from": "skill:render-box-identity",
    "to": "op:video.portrait_animate",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:75 names video.pose_track",
+   "evidence": "skills/render-box-identity/SKILL.md:63 names video.pose_track",
    "from": "skill:render-box-identity",
    "to": "op:video.pose_track",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:105 names video.segment",
+   "evidence": "skills/render-box-identity/SKILL.md:93 names video.segment",
    "from": "skill:render-box-identity",
    "to": "op:video.segment",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:142 names deep-filter",
+   "evidence": "skills/render-box-identity/SKILL.md:130 names deep-filter",
    "from": "skill:render-box-identity",
    "to": "tool:deep-filter",
    "type": "uses"
@@ -124458,5 +124458,5 @@
  ],
  "public": true,
  "schema": "render.graph.v1",
- "version": "8f7b7ab7012f170e"
+ "version": "3ed3dedbed105b68"
 }
