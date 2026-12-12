@@ -7,7 +7,7 @@ Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a ca
 - Source: ops.py (OPS['mesh.collision'])
 - Status: offered
 - State: world_derived
-- Also called: mesh.collision
+- Also called: collision geometry, collision mesh, mesh.collision, 碰撞网格
 
 ## Guidance
 
@@ -23,3 +23,7 @@ Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a ca
 - uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): ops.py row mesh.collision: its guidance names mujoco
 - uses [rtree](../tool/rtree.md) (`tool:rtree`): ops.py row mesh.collision: its guidance names rtree
 - uses [trimesh](../tool/trimesh.md) (`tool:trimesh`): ops.py row mesh.collision: its guidance names trimesh
+
+## Linked from
+
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

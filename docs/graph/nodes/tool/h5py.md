@@ -12,3 +12,7 @@ Reads and writes HDF5 files from Python (here the SOFA files that hold measured 
 ## Links
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
+
+## Linked from
+
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this

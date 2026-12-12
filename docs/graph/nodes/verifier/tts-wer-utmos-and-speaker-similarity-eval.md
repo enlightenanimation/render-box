@@ -6,7 +6,7 @@ Scores generated speech three ways: transcribe it and compute word error rate ag
 
 - Source: https://github.com/debpalash/VoiceStudio/blob/c66647814ff2231c1cc3bb41f601afcc373eb1d2/docs/evaluation.md
 - Also called: SIM-o, TTS evaluation, UTMOS, WER, speaker similarity
-- 'speaker similarity' also names, in rank order: `verifier:likeness-stage-gates`
+- 'speaker similarity' also names, in rank order: `op:audio.speaker_match`, `verifier:likeness-stage-gates`
 
 ## Links
 

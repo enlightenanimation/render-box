@@ -7,7 +7,7 @@ Text-prompted object detection with Grounding DINO tiny: labels are short phrase
 - Source: ops.py (OPS['image.detect'])
 - Status: offered
 - State: reads
-- Also called: image.detect
+- Also called: find objects, image.detect, object detection, 目标检测
 
 ## Guidance
 
@@ -21,5 +21,6 @@ Text-prompted object detection with Grounding DINO tiny: labels are short phrase
 
 - [WeVisOne-VL](../model/tencent--wevisone-vl-4b.md) (`model:tencent/wevisone-vl-4b`) alternative to this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`) uses this
 - [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this

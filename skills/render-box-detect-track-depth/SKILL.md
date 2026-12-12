@@ -80,3 +80,7 @@ measured by the repository: its numbers come from synthetic frames.
 
 - Do not report a score as accuracy. Report the threshold, the counts and the frames you looked at.
 - Do not look for the larger depth models or `rfdetr_plus`: they are not installed, because their licences are non-commercial or not permissive.
+
+## Choosing and checking image components
+
+For a moving camera, `alicevision` finds and matches features across frames before solving poses. Check reprojection error and the number of registered views. Tracks confined to a moving subject can give a plausible camera path that slides against the background.

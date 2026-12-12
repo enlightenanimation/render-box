@@ -7,7 +7,7 @@ Compiles MIDI regions to one Standard MIDI File and checks them, with no audio.
 - Source: ops.py (OPS['music.midi'])
 - Status: offered
 - State: world_derived
-- Also called: music.midi
+- Also called: MIDI composition, MIDI sequencing, arrange chords, compose a melody, music.midi, note editing, piano roll, 作曲, 编曲
 
 ## Guidance
 
@@ -21,3 +21,4 @@ Compiles MIDI regions to one Standard MIDI File and checks them, with no audio. 
 
 - [ABC music notation](../format/abc.md) (`format:abc`) alternative to this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

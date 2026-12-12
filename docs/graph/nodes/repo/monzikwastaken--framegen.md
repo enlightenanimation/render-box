@@ -8,6 +8,7 @@ Browser extension interpolating 24-30 fps video to 60-240 fps on WebGPU; anime m
 - Pinned at: 237337e572b5d40084c2504a407be3d1cd0c7c76
 - Licence: MIT
 - Also called: frame interpolation
+- 'frame interpolation' also names, in rank order: `op:video.interpolate`
 
 ## Links
 

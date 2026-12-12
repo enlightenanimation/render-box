@@ -7,7 +7,7 @@ Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only
 - Source: ops.py (OPS['video.upscale'])
 - Status: offered
 - State: files
-- Also called: video.upscale
+- Also called: increase video resolution, video upscaling, video.upscale, 视频超分辨率
 
 ## Guidance
 

@@ -69,8 +69,9 @@ approval covers a stated budget.
    - Plates: the kit's `picture` command (`studio.picture_in.v1`: `video`, `fps`, `shots: [{card, first_frame}]`,
      `colour_script`), checks `colour_luma_p2:<shot>`, `colour_luma_p98:<shot>` and `colour_hue:<shot>` (luma
      within 12 levels, circular hue median within 20 degrees of the card's target). Then `not-slide`.
-   - Identity across views: DINOv2 is not installed (`render-box-vision-measure`), so identity is a voted
-     criterion on a crop sheet: `image.detect {image, labels: ["the keeper"]}` writes `out/detections.json`
+   - For identity across views, compare matched crops against the locked reference with `measure.visual`,
+     `expect` set to `match` and `lanes` set to `["ssim", "dino"]`. Review weak DINOv2 matches beside their
+     pixel scores. Keep the identity vote on the crop sheet. `image.detect {image, labels: ["the keeper"]}` writes `out/detections.json`
      (`{image, size, detections: [{box: [x0, y0, x1, y1] in pixels, score, label}]}`); pass the top box of each to
      `sheets crop`, with all views and expressions side by side.
 5. **Adjust one variable at a time** and log it in `look/changes.jsonl`. Check it with

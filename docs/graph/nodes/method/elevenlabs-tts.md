@@ -6,6 +6,7 @@ Generate TTS audio from scripts using request-level settings while reading keys 
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/elevenlabs-tts/SKILL.md
 - Also called: narration, tts, voiceover
+- 'tts' also names, in rank order: `op:audio.speak`
 
 ## When to use
 
@@ -42,4 +43,4 @@ https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/a
 ## Links
 
 - part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): method:elevenlabs-tts provenance names 'mengto skills'
-- uses [audio.speak](../op/audio.speak.md) (`op:audio.speak`): op:audio.speak summary names 'tts'
+- uses [audio.speak](../op/audio.speak.md) (`op:audio.speak`): method:elevenlabs-tts summary names 'tts'

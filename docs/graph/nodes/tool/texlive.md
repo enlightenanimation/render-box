@@ -16,3 +16,4 @@ The TeX Live distribution of LaTeX and TeX, used to typeset documents and mathem
 ## Linked from
 
 - [manim.render](../op/manim.render.md) (`op:manim.render`) uses this
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

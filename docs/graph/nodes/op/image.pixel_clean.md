@@ -7,7 +7,8 @@ Turns a picture into clean pixel art with @xprite/pixelate (MIT), on CPU.
 - Source: ops.py (OPS['image.pixel_clean'])
 - Status: offered
 - State: files
-- Also called: image.pixel_clean
+- Also called: clean pixel art, image.pixel_clean, pixel grid cleanup, 像素画清理
+- 'clean pixel art' also names, in rank order: `method:recover-the-native-grid-of-generated-pixel-art`
 
 ## Guidance
 

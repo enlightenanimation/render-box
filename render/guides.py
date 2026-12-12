@@ -13,7 +13,7 @@ the start pages and the two files of the map itself. Paths are engine-relative, 
 engine folder itself, and the public repository, whose ``docs``, ``skills``, ``examples`` and top pages sit above
 ``render/``). Any tenant key may read, nothing is metered, and no file changes while a process runs, so each one is
 read from disk once. A guide's own page (a document, a ``SKILL.md``, an example's README) also names its other files,
-so the list stays short. An install without the files (the published Python package) answers ``DOCS_NOT_INSTALLED``.
+so the list stays short. An install without the files (an incomplete install) answers ``DOCS_NOT_INSTALLED``.
 
 Nothing here needs an engine: a host that holds the same source (the Studio Runtime) reads ``GUIDES`` itself.
 """
@@ -23,6 +23,8 @@ import functools
 import hashlib
 import json
 import math
+import re
+from collections import defaultdict
 from collections.abc import Mapping
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -70,7 +72,9 @@ class Guides:
 
     def __init__(self, engine: Path) -> None:
         self.engine = engine
-        self.top = engine if (engine / INDEX).is_file() else engine.parent
+        # Source tree, public checkout, or the exact allowlisted export carried by an installed wheel/image.
+        self.top = next((base for base in (engine, engine.parent, engine / "guidebook")
+                         if (base / INDEX).is_file()), engine)
         self.files: dict[str, bytes] = {}
 
     def locate(self, path: str) -> Path:
@@ -153,6 +157,16 @@ class Guides:
                 raise RenderRefusal("DOCS_NOT_FOUND", f"this engine does not hold {path}", 404) from None
         return self.files[path]
 
+    @functools.cached_property
+    def search(self) -> Search:
+        return Search(self)
+
+    def skill_ops(self, path: str) -> list[str]:
+        """The explicit associations of this skill in the committed map. Never expand a dotted prefix."""
+        skill = next((s["name"] for s in self.index["skills"] if s["path"] == path and path.endswith("/SKILL.md")), None)
+        return sorted({name for op in self.index.get("ops", ()) if skill and skill in op.get("skills", ())
+                       for name in (op["name"], op.get("family")) if name})
+
     def listing(self, kind: str | None, words: str | None) -> dict[str, Any]:
         if kind and kind not in KINDS:
             raise RenderRefusal("BAD_REQUEST", f"kind is one of {', '.join(KINDS)}")
@@ -168,15 +182,21 @@ class Guides:
                   "index": [MAP, INDEX], "guides": [shown(row) for row in found]}
         if wanted and not found:
             answer["candidates"] = [shown(row) for row in ranked(pool, wanted, replaces=self.replaces, floor=FLOOR)]
+        if wanted:
+            primary = answer["guides"] or answer.get("candidates", ())
+            answer["matches"], answer["skills"] = self.search.find(kind, " ".join(wanted), primary)
         return answer
 
     def get(self, path: str | None) -> dict[str, Any]:
         path = path or MAP
         data = self.read(path)
         suffix = PurePosixPath(path).suffix
-        return {"schema": "render.docs_get.v1", "path": path, "media_type": MEDIA_TYPES.get(suffix, "text/plain"),
-                "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "text": data.decode("utf-8"),
-                "files": self.beside.get(path, [])}
+        answer = {"schema": "render.docs_get.v1", "path": path, "media_type": MEDIA_TYPES.get(suffix, "text/plain"),
+                  "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "text": data.decode("utf-8"),
+                  "files": self.beside.get(path, [])}
+        if path.endswith("/SKILL.md") and any(s["path"] == path for s in self.index["skills"]):
+            answer["skill_ops"] = self.skill_ops(path)
+        return answer
 
 
 def shown(row: dict[str, Any]) -> dict[str, Any]:
@@ -184,7 +204,7 @@ def shown(row: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in row.items() if k != "more"}
 
 
-@functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=32768)
 def stems(text: str) -> frozenset[str]:
     """The content words of ``text``, lower-cased and crudely stemmed, so a brief in a reader's own words meets a
     guide written in other forms of the same words. Remembered per text: the guides never change while a process
@@ -253,6 +273,333 @@ def ranked(rows: list[dict[str, Any]], wanted: list[str], need: int = 2, limit: 
     return [row for _, _, row in order][:limit]
 
 
+# Keep the literal listing contract. Search also indexes the text behind it, normalises vocabulary and follows
+# typed links. Terms and scores stay local to the immutable public corpus. No request is sent to a model.
+_WORDS = re.compile(r"[^\W_]+")
+_IGNORED = STOPWORDS | set("please help need find using would like could should which where does".split())
+_CONCEPTS = (
+    "audio sound soundtrack", "speech spoken dialogue dialog", "transcribe transcription transcript",
+    "subtitle caption", "dubbing dub adr", "mocap retargeting", "rigging rig skeleton skeletal",
+    "simulate simulation physics", "image picture photo", "movie film video", "mesh geometry",
+    "material shader", "color colour", "center centre", "license licence", "remove removal erase",
+    "segment segmentation cutout matte masking", "upscale upscaling superresolution",
+    "render rendering", "verify validate verification validation check verifier", "measure measurement score",
+    "require requirement", "compare comparison match", "replace replacement alternative substitute",
+    "animate animation animated", "reconstruct reconstruction",
+    "clone cloning cloned", "swap swapping swapped", "align alignment aligned",
+    "orchestra orchestral orchestration", "synth synthesizer synthesiser",
+    "compose composing composition", "sample sampling sampler sampled", "melody melodic",
+    "instrument instrumentation", "chop chopping chopped", "sequence sequencing sequencer",
+)
+_SYNONYM = {word: group.split()[0] for group in _CONCEPTS for word in group.split()}
+
+
+_PHRASES = {"motion capture": "mocap", "motion tracking": "tracking", "voice over": "voiceover",
+            "depth of field": "dof", "lip sync": "lipsync", "super resolution": "superresolution",
+            "high dynamic range": "hdr", "point cloud": "pointcloud", "three dimensional": "3d",
+            "sound effects": "sfx", "inverse kinematics": "ik", "forward kinematics": "fk"}
+_PHRASE = re.compile(r"\b(?:" + "|".join(_PHRASES) + r")\b")
+
+
+def _alias_key(text: str) -> str:
+    """Treat case, hyphens and extra spaces alike for curated graph aliases."""
+    return " ".join(_WORDS.findall(text.casefold()))
+
+
+def _terms(text: str) -> dict[str, str]:
+    """A distinct concept casts one vote. Keep the reader's spelling for the explanation."""
+    result = {}
+    words = " ".join(_WORDS.findall(text.casefold()))
+    for word in _PHRASE.sub(lambda m: _PHRASES[m.group()], words).split():
+        if len(word) < 2 or word in _IGNORED:
+            continue
+        singular = word
+        if word not in _SYNONYM and len(word) > 4 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+            singular = word[:-1]
+        result.setdefault(_SYNONYM.get(singular, singular), word)
+    return result
+
+
+# Match a distinctive name or a subject and an action together. This helps with an
+# ambiguous word such as "bank", "score", "clone" or "face". Include unspaced Chinese
+# text and keep the user's words in the explanation. Each route needs an installed file.
+_TOPICS = {
+    "identity/face_swap.py": (
+        "faceswap 换脸 人脸替换 人脸一致性 人脸对齐 身份对齐 角色一致性",
+        "face facial portrait likeness actor performer cast person eyes 人脸 人像 演员 面部 脸部 角色",
+        "swap replace donor transfer match alignment align compare consistency drift recognizable continuity "
+        "same stunt stand 眼睛 换脸 替换 对齐 一致 漂移 相似 同一 匹配"),
+    "identity/voice_clone.py": (
+        "openvoice 变声 声音克隆 语音克隆 人声克隆 音色转换 音色迁移 声纹匹配",
+        "voice speaker timbre dub dubbed speech dialogue narrator voiceover 声音 声线 音色 声纹 配音 台词",
+        "clone cloning transfer conversion convert change copy match reference timing sound identity speaker "
+        "克隆 参考 模仿 转换 替换 换成 迁移 匹配 保留 节奏"),
+    "identity/voice_nano.py": (
+        "chatterbox 参考音频 语音合成 文本转语音",
+        "voice speech wav tts speaker 声音 语音 音频 录音",
+        "script text english synthesize synthesise watermark read tts 文本 朗读 合成 英文 文字 台词"),
+    "sound-synthesis/compose.py": (
+        "配乐 音乐创作 音乐制作 音乐合成 编曲 电子乐 电子音乐 管弦乐 交响乐 合成器",
+        "music string strings synth synthesizer orchestra orchestral chord melody electronic midi bass "
+        "乐曲 音乐 旋律 弦乐 和弦 乐器",
+        "compose composition production arrange arrangement midi bar bars cue progression track write synth "
+        "orchestral score voicing edit 小节 作曲 编写 编曲 写作 制作 生成 混合"),
+    "sound-synthesis/amt.py": (
+        "旋律续写 旋律补全 音符补全",
+        "music piano melody chord midi bar bars musical phrase 音乐 钢琴 旋律 音符 乐谱",
+        "infill anticipatory missing empty fill continuation gap middle interpolate answering complete extend 续写 补全 缺失 空缺 填充"),
+    "sound-synthesis/sample_bank.py": (
+        "sfz 采样乐器 采样器 采样库",
+        "sample samples sampling recording recordings piano keyboard wav instrument 音频 采样 钢琴 录音",
+        "layer layered bank velocity playable map key keys instrument pitched keyboard loud soft mapping "
+        "力度 乐器 键盘 音色 分层 可弹奏"),
+    "sound-synthesis/score_review.py": (
+        "music21 调性分析 音符比对 乐谱校验",
+        "music musical piece score note notes midi transcription pitch onset 乐谱 曲子 音乐 音符 音高",
+        "accuracy accurately transcription compare comparison precision recall evaluate key disagree errors "
+        "tonality verify review 调性 识别 核对 转录 校验 比对"),
+}
+
+
+def _topic_matches(query: str, words: set[str], columns: tuple[str, ...]) -> list[str]:
+    def hits(column):
+        return [w for w in column.split() if (w in words if w.isascii() else w in query)]
+
+    named, subject, action = map(hits, columns)
+    if named or (subject and action and len(set(subject + action)) >= 2):
+        return list(dict.fromkeys(named + subject + action))
+    return []
+
+
+class Search:
+    """One inverted index per installed corpus. Markdown companions count for their own guide. Graph pages are
+    indexed from the same structured records as their text, avoiding thousands of file opens on a cold query."""
+
+    def __init__(self, guides: Guides) -> None:
+        self.rows = {row["path"]: row for row in (*guides.rows, *guides.node_rows)}
+        self.postings: dict[str, dict[str, int]] = defaultdict(dict)
+        self.parent: dict[str, str] = {}
+        self.links: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        self.skills = {s["name"]: s["path"] for s in guides.index["skills"]}
+        self.exact: dict[str, set[str]] = defaultdict(set)
+        self.aliases: dict[str, set[str]] = defaultdict(set)
+        self.phrases: set[str] = set()
+        self.taught: dict[str, set[str]] = defaultdict(set)
+        self.companions: dict[str, str] = {}
+        self.filenames: dict[str, list[str]] = defaultdict(list)
+        for parent, files in guides.beside.items():
+            if self.rows[parent]["kind"] != "skill":
+                continue
+            for file in files:
+                if file.endswith(".py"):
+                    self.companions[file] = parent
+                    self.filenames[PurePosixPath(file).name.casefold()].append(file)
+                    self.filenames[file.casefold()].append(file)
+        for entry in guides.index["start_here"]:
+            path = entry["path"]
+            self.rows.setdefault(path, {"kind": "doc", "path": path, "title": path,
+                                        "description": entry.get("why", "")})
+        for path, row in self.rows.items():
+            self.add(path, row["title"], 5)
+            self.add(path, row["description"], 3)
+            self.add(path, path, 2)
+            self.exact[row["title"].casefold()].add(path)
+            if row["kind"] == "node":
+                continue
+            for file in (path, *guides.beside.get(path, ())):
+                if not file.lower().endswith((".md", ".markdown")):
+                    continue
+                try:
+                    body = guides.read(file).decode("utf-8")
+                except (RenderRefusal, UnicodeDecodeError):
+                    continue  # missing companion in a partial checkout, never read outside the map
+                self.parent[file] = path
+                self.add(file, body, 1)
+                self.add(file, " ".join(line for line in body.splitlines() if line.startswith("#")), 3)
+        pages = {row["node"]: row["path"] for row in guides.node_rows}
+        for node in guides.graph["nodes"]:
+            path = pages.get(node["id"])
+            if path:
+                for alias in node.get("aliases", ()):
+                    self.add(path, alias, 5)
+                    self.exact[alias.casefold()].add(path)
+                    if len(alias) >= 2 and any("一" <= c <= "鿿" for c in alias):
+                        self.phrases.add(alias.casefold())
+                    if alias and node.get("type") == "op":
+                        self.aliases[_alias_key(alias)].add(path)
+                self.add(path, " ".join(v for v in node.values() if isinstance(v, str)), 2)
+        for edge in guides.graph["edges"]:
+            src, dst = pages.get(edge["from"]), pages.get(edge["to"])
+            if src and dst:
+                relation = edge["type"]
+                self.links[src].append((relation, dst))
+                self.links[dst].append(("inverse:" + relation, src))
+        for op in guides.index.get("ops", ()):
+            for name in op.get("skills", ()):
+                if name in self.skills:
+                    self.add(self.skills[name], op["name"], 3)
+                    self.exact[op["name"].casefold()].add(self.skills[name])
+                    self.taught[op["name"].casefold()].add(self.skills[name])
+
+    def add(self, path: str, text: str, weight: int) -> None:
+        for term in _terms(text):
+            posting = self.postings[term]
+            posting[path] = max(weight, posting.get(path, 0))
+
+    def find(self, kind: str | None, query: str, primary=()) -> tuple[list[dict], list[str]]:
+        """Resolve companion names and purpose before presenting the skill shortlist."""
+        hits, skills = self._rank(kind, query, primary)
+        key = query.strip().casefold()
+        # A Chinese sentence often has no whitespace. Recover the longest
+        # indexed expression without splitting every character into a term.
+        if not hits and key not in self.exact and not key.isascii():
+            phrase = max((s for s in self.phrases if s in key), default="", key=lambda s: (len(s), s))
+            if phrase:
+                hits, skills = self._rank(kind, phrase, ())
+        words = set(_WORDS.findall(key))
+        routing = []
+        for script, columns in _TOPICS.items():
+            file = "skills/render-box-" + script
+            if file not in self.companions:
+                continue
+            matched = _topic_matches(key, words, columns)
+            if matched:
+                routing.append((file, matched))
+        # File names are exact lookups. No code is imported or read during search.
+        files = self.filenames.get(key, ())
+        if files:
+            routing = [(file, [key]) for file in files]
+        elif not routing:
+            # A different sense of a shared term should not recommend a
+            # production skill. Preserve the literal catalogue lookup.
+            incompatible = False
+            if words & {"clone", "cloning", "fork"} and words & {"git", "repository", "github", "repo"}:
+                incompatible = True
+            if "bank" in words and words & {"balance", "account", "statement", "transaction"}:
+                incompatible = True
+            if incompatible and not words & {"audio", "video", "voice", "music", "sound", "render", "animation"}:
+                return [], []
+            return hits, skills
+        file, matched = max(routing, key=lambda row: len(row[1]))
+        parent = self.companions[file]
+        # An exact operation keeps its own teacher. Descriptive briefs can still
+        # point straight to a lesson attached to the corresponding skill.
+        first_op = hits[0]["title"].casefold() if hits and hits[0].get("type") == "op" else ""
+        teacher = self.taught.get(key)
+        if first_op and _alias_key(query) in self.aliases:
+            teacher = self.taught.get(first_op)
+        if teacher and parent not in teacher:
+            return hits, skills
+        if not kind or kind == "skill":
+            row = {**shown(self.rows[parent]), "via": [file], "matched": matched[:12]}
+            hits = [hit for hit in hits if hit["path"] != parent]
+            at = int(parent in self.taught.get(first_op, ()))
+            hits.insert(at, row)
+        return hits[:CANDIDATES], list(dict.fromkeys([parent, *skills]))[:5]
+
+    def _rank(self, kind: str | None, query: str, primary) -> tuple[list[dict], list[str]]:
+        """Rank independent pages by weighted term coverage, then propagate evidence a single typed hop.
+        Keep the best passage per guide, expose supporting paths and never treat suggested skills as read."""
+        terms = _terms(query)
+        known = {w: math.log1p(len(self.rows) / len(self.postings[w])) for w in terms if w in self.postings}
+        if not known or len(terms) - len(known) >= max(2, len(terms) * UNKNOWN):
+            return [], []
+        scores: dict[str, float] = defaultdict(float)
+        covered: dict[str, float] = defaultdict(float)
+        matched: dict[str, list[str]] = defaultdict(list)
+        for word, weight in known.items():
+            for path, boost in self.postings[word].items():
+                scores[path] += weight * boost
+                covered[path] += weight
+                matched[path].append(terms[word])
+        total = sum(known.values())
+        named_ops = self.aliases.get(_alias_key(query), set())
+        direct = self.exact.get(query.casefold(), set()) | named_ops
+        # A rare missing term (often the name of a product or format) is
+        # evidence too. Long briefs need 30% of the query's total weight
+        # together on one page before borrowing a lexical suggestion.
+        missing_weight = (len(terms) - len(known)) * math.log1p(len(self.rows))
+        if len(terms) >= 5 and not direct and max(covered.values(), default=0) < 0.30 * (total + missing_weight):
+            return [], []
+        best: dict[str, tuple[float, str]] = {}
+        for path, score in scores.items():
+            if path not in direct and (covered[path] < FLOOR * total or len(matched[path]) < min(2, len(known))):
+                continue
+            parent = self.parent.get(path, path)
+            score *= covered[path] / total
+            if path in direct:
+                score += 5 * total
+            if self.rows[parent]["kind"] == "skill":
+                score *= GUIDE_WEIGHT
+            elif self.rows[parent].get("type") == "op":
+                score *= 1.15  # break close ties in favour of an engine operation
+            best[parent] = max(best.get(parent, (0.0, "")), (score, path))
+
+        # Follow a verifier, replacement or requirement when the brief asks for one. A linked skill is a route
+        # to the operation it teaches. Generic hub nodes should not recommend every skill that uses a common tool.
+        intent = {"inverse:verifies": "verify" in terms or "measure" in terms,
+                  "alternative_to": "replace" in terms, "inverse:alternative_to": "replace" in terms,
+                  "inverse:supersedes": "replace" in terms, "requires": "require" in terms or "license" in terms}
+        ranked_paths: dict[str, tuple[float, str]] = {}
+        for path, (score, source) in best.items():
+            row = self.rows[path]
+            target = self.skills.get(row["title"], path) if row.get("type") == "skill" and kind != "node" else path
+            ranked_paths[target] = max(ranked_paths.get(target, (0.0, "")), (score, source))
+        for path in sorted(best, key=lambda p: (-best[p][0], p))[:CANDIDATES]:
+            score, source = best[path]
+            for relation, other in self.links.get(path, ()):
+                row = self.rows[other]
+                teaches = (relation == "inverse:uses" and row.get("type") == "skill"
+                           and self.rows[path].get("type") == "op")
+                if teaches or intent.get(relation):
+                    target = self.skills.get(row["title"], other) if row.get("type") == "skill" and kind != "node" else other
+                    # "Face replacement" already names the operation. Only promote a
+                    # linked alternative above it for a separate replacement request.
+                    value = score * (0.85 if teaches else 0.8 if path in named_ops else 1.1)
+                    ranked_paths[target] = max(ranked_paths.get(target, (0.0, "")), (value, source))
+
+        results, skills = [], []
+        teachers = self.taught.get(query.casefold())
+        for path in sorted(ranked_paths, key=lambda p: (-ranked_paths[p][0], p)):
+            row = self.rows[path]
+            if row["kind"] == "skill" and len(skills) < 5 and (not teachers or path in teachers):
+                skills.append(path)
+            if len(results) < CANDIDATES and (not kind or row["kind"] == kind):
+                source = ranked_paths[path][1]
+                results.append({**shown(row), "matched": matched[source][:12], "via": [source] if source != path else []})
+        # In longer briefs the original field-length-normalized ranker is the stronger
+        # signal. Keep its leading answers and use reciprocal ranks to fill the tail.
+        # When that ranker abstains, require a strong match in a single passage.
+        if len(terms) >= 5 and not direct:
+            if not primary:
+                if len(known) < len(terms) or max(covered.values(), default=0) < 0.80 * total:
+                    return [], []
+            else:
+                by_path = {row["path"]: row for row in results}
+                priority = {}
+                for i, row in enumerate(primary[:CANDIDATES]):
+                    path = row["path"]
+                    evidence = stems(" ".join(str(row.get(key) or "") for key in ("title", "path", "description")))
+                    by_path.setdefault(path, {**row, "matched": sorted(stems(query) & evidence)[:12], "via": []})
+                    priority[path] = 1 / (3 + i)
+                for i, row in enumerate(results):
+                    path = row["path"]
+                    priority[path] = priority.get(path, 0) + 0.7 / (3 + i)
+                head = [row["path"] for row in primary[:3]]
+                tail = sorted((p for p in priority if p not in head), key=lambda p: (-priority[p], p))
+                results = [by_path[p] for p in (head + tail)[:CANDIDATES]]
+                skills = list(dict.fromkeys([row["path"] for row in results if row["kind"] == "skill"] + skills))[:5]
+        # The primary ranker can restore an operation that had no lexical skill
+        # hit. Keep a direct teacher for its first result ahead of unrelated guides.
+        # Merely recommending this path still grants no read receipt.
+        if results and results[0].get("type") == "op":
+            routes = self.taught.get(results[0]["title"].casefold())
+            if routes:
+                first = next((s for s in skills if s in routes), min(routes))
+                skills = list(dict.fromkeys([first, *skills]))[:5]
+        return results, skills
+
+
 #: The guides beside this file.
 GUIDES = Guides(Path(__file__).resolve().parent)
 
@@ -268,13 +615,13 @@ async def _get(host: Any, tenant: Any, path: dict, query: Mapping[str, str], bod
 VERBS = (
     Verb("docs_list", "GET", "/render/docs",
          arguments(kind={"type": "string", "enum": list(KINDS)},
-                   q={"type": "string", "description": "Words that must all appear in a guide's path, title or "
-                      "description; when none holds them all, candidates ranks the guides that hold the most."}),
+                   q={"type": "string", "description": "A task, keyword or operation. Search titles, aliases, "
+                      "lessons and linked concepts. Inspect matches and skills for relevant reading."}),
          "render.docs_list.v1",
          "Lists the engine's own skills, documents and worked examples as {start_here, index, guides: [{kind, path, "
          "title, description}]}; kind is doc, skill, example or node (a knowledge-graph node: a method, tool, "
          "format, model, source or verifier, with its typed links). Nodes are listed when asked for by kind or by words. "
-         "Describe the task in your own words: when no guide holds every word, candidates ranks the closest. "
+         "Search with q for ranked matches with evidence paths and suggested skills. Read a relevant SKILL.md before MCP compute. "
          "start_here is the reading order for an agent that is new here. Read any listed path with docs_get. Any key may read, and nothing is metered.",
          "read", "none", call=_list),
     Verb("docs_get", "GET", "/render/docs/get",
@@ -282,6 +629,6 @@ VERBS = (
          "render.docs_get.v1",
          "One file of the engine's guides as {path, media_type, bytes, sha256, text, files}: a document, a skill's "
          "SKILL.md or another of its files, or a file of a worked example; files names the rest of a guide's files when "
-         "the path is the guide's own page. Without a path it answers the short map of them all.",
+         "the path is the guide's own page. Skills list skill_ops. MCP returns skill_receipt for compute. Without a path it answers the short map of them all.",
          "read", "none", call=_get),
 )

@@ -7,7 +7,7 @@ Probes the file and attempts a full decode of its first video and first audio st
 - Source: ops.py (OPS['media.verify'])
 - Status: offered
 - State: reads
-- Also called: media.verify
+- Also called: check media format, media.verify, verify delivery, 交付规格检查
 
 ## Guidance
 

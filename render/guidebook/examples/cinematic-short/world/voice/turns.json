@@ -1,0 +1,18 @@
+{
+ "schema": "studio.turns.v1",
+ "fps": 24,
+ "turns": [
+  {
+   "id": "L01",
+   "take": "voice/takes/L01.wav",
+   "speaker": "ada",
+   "at_s": 3.8333
+  },
+  {
+   "id": "L02",
+   "take": "voice/takes/L02.wav",
+   "speaker": "ben",
+   "at_s": 7.1667
+  }
+ ]
+}

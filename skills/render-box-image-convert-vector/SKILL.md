@@ -98,3 +98,7 @@ Frames are film, not slides: these ops move pixels and paths; they do not decide
 - Do not send one call per image when `items` takes up to 64 in one call.
 - Do not convert from an earlier conversion when the original is on hand. Convert once, from the original.
 - Do not claim a trace "matches" before you have looked at the two side by side.
+
+## Choosing and checking image components
+
+Use `sharp` and its `sharp-libvips` dependency for a repeatable raster resize, or `imagemagick` for a command-line composite. Compare dimensions and alpha. For SVG, keep the original viewBox and references through `svgo`, then rasterize with `resvg-js` to catch missing symbols. Use `xprite-pixelate` on enlarged pixel art and inspect the recovered cell size at corners and center before accepting the palette.

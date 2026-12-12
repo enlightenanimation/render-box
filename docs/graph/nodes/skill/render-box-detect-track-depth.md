@@ -13,6 +13,7 @@ Find objects, follow one through a clip and measure relative depth on Render Box
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-detect-track-depth/SKILL.md:3 names sandbox.run
 - uses [video.depth](../op/video.depth.md) (`op:video.depth`): skills/render-box-detect-track-depth/SKILL.md:15 names video.depth
 - uses [video.segment](../op/video.segment.md) (`op:video.segment`): skills/render-box-detect-track-depth/SKILL.md:16 names video.segment
+- uses [alicevision](../tool/alicevision.md) (`tool:alicevision`): skills/render-box-detect-track-depth/SKILL.md:86 names alicevision
 - uses [av](../tool/av.md) (`tool:av`): skills/render-box-detect-track-depth/SKILL.md:30 names PyAV
 - uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-box-detect-track-depth/SKILL.md:3 names Depth Anything
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-box-detect-track-depth/SKILL.md:40 names ffmpeg

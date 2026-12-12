@@ -7,7 +7,7 @@ Measures how far a candidate motion is from a target motion, as a run record (ou
 - Source: ops.py (OPS['measure.trajectory'])
 - Status: offered
 - State: reads
-- Also called: measure.trajectory
+- Also called: compare paths, measure.trajectory, trajectory error, 运动轨迹比较
 
 ## Guidance
 
@@ -20,3 +20,4 @@ Measures how far a candidate motion is from a target motion, as a run record (ou
 ## Linked from
 
 - [Draw motion diagrams on the start image](../method/draw-motion-diagrams-on-the-start-image.md) (`method:draw-motion-diagrams-on-the-start-image`) uses this
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

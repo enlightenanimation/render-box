@@ -7,7 +7,7 @@ A filmed plate's camera, solved from its own pictures so CG can be laid on it (w
 - Source: ops.py (OPS['video.camera_solve'])
 - Status: offered
 - State: world_source
-- Also called: video.camera_solve
+- Also called: camera tracking, matchmove, video.camera_solve, 相机解算
 
 ## Guidance
 
@@ -20,5 +20,6 @@ A filmed plate's camera, solved from its own pictures so CG can be laid on it (w
 
 ## Linked from
 
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [alicevision](../tool/alicevision.md) (`tool:alicevision`) uses this

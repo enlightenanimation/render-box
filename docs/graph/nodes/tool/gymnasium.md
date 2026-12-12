@@ -12,3 +12,7 @@ The standard Python interface for reinforcement-learning environments: reset, st
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

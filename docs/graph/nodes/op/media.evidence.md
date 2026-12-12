@@ -7,7 +7,7 @@ Reads one video or audio source for analysis with the distribution FFmpeg: out/p
 - Source: ops.py (OPS['media.evidence'])
 - Status: offered
 - State: reads
-- Also called: media.evidence
+- Also called: black frame detection, media.evidence, video evidence, 黑帧检测
 
 ## Guidance
 

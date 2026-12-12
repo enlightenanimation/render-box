@@ -1,0 +1,17 @@
+{
+  "schema": "deliver.qc (this skill's own summary; each value points at the report that holds it)",
+  "delivered": {"path": "deliver/final.webm", "sha256": "<sha256 of the delivered bytes>", "bytes": 0},
+  "brief": {"width": 1920, "height": 1080, "fps": 24, "frames": 1800, "duration_s": 75.0, "lufs": -16, "true_peak_dbtp": -1},
+  "checks": [
+    {"id": "D01", "what": "media.verify passed: full decode, size, fps, duration within 1 frame, audio present", "report": "out/verify.json", "status": "pass|fail"},
+    {"id": "D02", "what": "frames counted in the delivered file equal the master and the brief", "report": "out/frame_count.json", "value": 1800, "status": "pass|fail"},
+    {"id": "D03", "what": "VMAF against the master: every 10 s window mean >= 93 and 1st percentile >= 85", "report": "out/qc_<start>.json", "value": {"worst_mean": 0, "worst_p1": 0}, "status": "pass|fail"},
+    {"id": "D04", "what": "mix-gate with delivery: B01, B02, B03, B14, B19, B20 pass on the delivered audio", "report": "mix_report_delivered.json", "status": "pass|fail"},
+    {"id": "D05", "what": "not-slide on the delivered frames at 1 fps and freezes over 24 frames outside holds", "report": "not_slide_delivered.json", "status": "pass|fail"},
+    {"id": "D06", "what": "E01 conform: the delivered file's cuts match edit/r3.otio within 2 frames", "report": "edit_check_delivered.json", "status": "pass|fail"},
+    {"id": "D07", "what": "colour targets per shot from colour_script.json (kit picture colour_targets): the only check across scenes and light states", "report": "colour_targets_delivered.json", "status": "pass|fail"},
+    {"id": "D08", "what": "grade match G01-G05 of delivered frames against the reference frames of the same scene and light state (never across states)", "report": "grade_check_delivered.json", "status": "pass|fail"},
+    {"id": "D09", "what": "hue follow, only when a light's hue is driven by the score (kit picture hue_follow)", "report": "hue_follow_delivered.json", "status": "pass|fail|not_applicable"}
+  ],
+  "verdict": "pass only when every check passes; any not_measured is a fail"
+}

@@ -7,7 +7,7 @@ Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.
 - Source: ops.py (OPS['hair.batch'])
 - Status: offered
 - State: world_derived
-- Also called: hair.batch
+- Also called: hair simulation, hair.batch, strand dynamics, 毛发模拟
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row hair.batch: writes out/measures.json
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row hair.batch: its guidance names Blender
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

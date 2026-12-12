@@ -7,7 +7,7 @@ A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to
 - Source: ops.py (OPS['lottie.render'])
 - Status: offered
 - State: world_derived
-- Also called: lottie.render
+- Also called: Bodymovin animation, Lottie export, lottie.render, 矢量动画渲染
 
 ## Guidance
 

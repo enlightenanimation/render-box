@@ -1490,7 +1490,9 @@ INSTRUCTIONS = (
     "session holds one warm machine for many quick calls on one scene. Its held time is metered until it is "
     "closed or reaches its idle or time limit, so close it when done. ops_list and /health report the machine "
     "size and the limits that apply. docs_list and docs_get are the engine's skills, documents and worked "
-    "examples: read the skill for a tool before the first call that uses it. The engine charges nothing itself; a "
+    "examples. Before compute, search docs_list with q set to the task or operation. Read one of the returned "
+    "skills with docs_get and send its skill_receipt on call_start, session_open, session_call, world_call or "
+    "world_render_diff (measure.visual). Refresh after one hour or a restart. The engine charges nothing itself; a "
     "service in front of it may, and says so itself. A refusal is "
     "{error: {code, message}}; retry_after_s, when present, says when to try again.")
 

@@ -359,6 +359,14 @@ class Walk:
         body = {"schema": "render.call.v2", "op": op, "op_version": self.ops[op]["version"], "idempotency_key": f"door-{RUN}-{tag}",
                 "inputs": inputs, "params": params}
         if via_mcp:
+            results = self.tool("docs_list", {"q": op})
+            for path in results.get("skills", []):
+                skill = self.tool("docs_get", {"path": path})
+                if op in skill.get("skill_ops", []) and skill.get("skill_receipt"):
+                    body["skill_receipt"] = skill["skill_receipt"]
+                    break
+            else:
+                raise Fail(f"No skill for {op} in the installed guidebook")
             rec = self.tool("call_start", body)
         else:
             status, rec = self.e.json("POST", "/render/calls", body)

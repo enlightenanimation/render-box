@@ -7,7 +7,7 @@ Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU
 - Source: ops.py (OPS['image.geometry'])
 - Status: offered
 - State: reads
-- Also called: image.geometry
+- Also called: image to geometry, image.geometry, monocular geometry, 单目几何
 
 ## Guidance
 
@@ -19,4 +19,5 @@ Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU
 
 ## Linked from
 
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this

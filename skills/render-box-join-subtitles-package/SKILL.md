@@ -73,3 +73,7 @@ file next to the picture; they are never drawn onto a frame.
 - Do not join before you have looked at each part: one bad part makes the whole file bad.
 - Do not trust the `join` call's success as proof of sync. Verify and probe the output.
 - Do not run `media.join` per pair to build a long file. Send all parts in one call (2 to 64).
+
+## Choosing and checking image components
+
+Adjust subtitle times with `pysubs2` and check the last cue as well as the first. Drift growing over the cut usually means a frame-rate conversion. Inspect clip boundaries on an `mlt` timeline before encoding. For segmented delivery with `shaka-packager`, compare timestamps and track durations across renditions. An error that first appears at a switch points to segment alignment.

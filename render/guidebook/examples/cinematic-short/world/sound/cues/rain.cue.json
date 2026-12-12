@@ -1,0 +1,14 @@
+{
+ "schema": "studio.cue.v2",
+ "id": "rain",
+ "kind": "ambience",
+ "at": {
+  "t_s": 0
+ },
+ "length_s": 10,
+ "intent": "steady rain on a thin roof, the room of the shot",
+ "level_db": -22,
+ "track": "amb",
+ "source": "sound/rain.wav",
+ "onset": false
+}

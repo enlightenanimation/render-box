@@ -16,6 +16,11 @@ Make documents and diagrams on Render Box with typst.compile (PDF or page images
 - uses [typst.compile](../op/typst.compile.md) (`op:typst.compile`): skills/render-box-documents-diagrams/SKILL.md:3 names typst.compile
 - uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): skills/render-box-documents-diagrams/SKILL.md:21 names Chrome
 - uses [graphviz](../tool/graphviz.md) (`tool:graphviz`): skills/render-box-documents-diagrams/SKILL.md:22 names Graphviz
+- uses [matplotlib](../tool/matplotlib.md) (`tool:matplotlib`): skills/render-box-documents-diagrams/SKILL.md:74 names matplotlib
 - uses [mermaid-cli](../tool/mermaid-cli.md) (`tool:mermaid-cli`): skills/render-box-documents-diagrams/SKILL.md:52 names Mermaid
+- uses [plotly](../tool/plotly.md) (`tool:plotly`): skills/render-box-documents-diagrams/SKILL.md:74 names plotly
 - uses [pypdfium2](../tool/pypdfium2.md) (`tool:pypdfium2`): skills/render-box-documents-diagrams/SKILL.md:50 names pypdfium2
+- uses [texlive](../tool/texlive.md) (`tool:texlive`): skills/render-box-documents-diagrams/SKILL.md:74 names TeX Live
 - uses [typst](../tool/typst.md) (`tool:typst`): skills/render-box-documents-diagrams/SKILL.md:22 names Typst
+- uses [uharfbuzz](../tool/uharfbuzz.md) (`tool:uharfbuzz`): skills/render-box-documents-diagrams/SKILL.md:74 names uharfbuzz
+- uses [vex](../tool/vex.md) (`tool:vex`): skills/render-box-documents-diagrams/SKILL.md:74 names vex

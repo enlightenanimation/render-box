@@ -7,7 +7,7 @@ Plays an interactive piece headless and reports what a player can reach.
 - Source: ops.py (OPS['interactive.play'])
 - Status: offered
 - State: reads
-- Also called: interactive.play
+- Also called: exercise an interactive scene, interactive playback, interactive.play, 交互场景回放
 
 ## Guidance
 

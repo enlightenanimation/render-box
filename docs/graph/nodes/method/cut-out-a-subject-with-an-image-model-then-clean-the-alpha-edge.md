@@ -6,6 +6,7 @@ Two separate image-model edit passes: first extract the exact subject onto trans
 
 - Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/packages/brand/public/iterate-fast-portraits/processing-prompts.txt
 - Also called: alpha matte cleanup, background removal, thumbnail cutout, transparent portrait
+- 'background removal' also names, in rank order: `op:image.remove_background`
 
 ## When to use
 

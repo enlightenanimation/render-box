@@ -7,7 +7,8 @@ Adds one directional light to a clip from depth it estimates (Depth Anything V2 
 - Source: ops.py (OPS['video.relight'])
 - Status: offered
 - State: files
-- Also called: video.relight
+- Also called: change lighting, video relighting, video.relight, 视频重打光
+- 'video relighting' also names, in rank order: `repo:nv-tlabs/unirelight`
 
 ## Guidance
 

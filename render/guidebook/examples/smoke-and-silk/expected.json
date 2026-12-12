@@ -1,0 +1,12 @@
+{
+ "schema": "smoke-and-silk.expected.v2",
+ "sizes": {
+  "ci": {"width": 640, "height": 360, "samples": 4},
+  "film": {"width": 1920, "height": 1080, "samples": 80}
+ },
+ "v1": {
+  "edit": {"from": "\"peak\": 40", "to": "\"peak\": 12"},
+  "shots": [9, 10, 11, 12, 13, 14],
+  "ran": ["frames", "sound", "finish"]
+ }
+}

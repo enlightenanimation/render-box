@@ -7,7 +7,7 @@ Replaces one line inside a finished mix or a video's sound with a new take and m
 - Source: ops.py (OPS['audio.adr'])
 - Status: offered
 - State: files
-- Also called: audio.adr
+- Also called: audio.adr, automatic dialogue replacement, dialogue replacement, 对白替换
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Replaces one line inside a finished mix or a video's sound with a new take and m
 
 - uses [face_landmarker.task](../tool/face-landmarker-task.md) (`tool:face-landmarker-task`): ops.py row audio.adr: its guidance names Face Landmarker
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row audio.adr: its guidance names ffmpeg
+
+## Linked from
+
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this

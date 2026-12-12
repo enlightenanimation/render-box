@@ -1,0 +1,8 @@
+# VideoFrom3D
+
+Source repository · `repo:kimgeonung/videofrom3d`
+
+Generates video from a coarse 3D scene by pairing an image diffusion model for detail with a video model for consistency.
+
+- Source: https://github.com/kimgeonung/videofrom3d
+- Also called: videofrom3d

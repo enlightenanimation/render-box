@@ -7,6 +7,7 @@ Commercial voice cloning and TTS.
 - Source: https://elevenlabs.io/
 - Licence: proprietary
 - Also called: voice clone
+- 'voice clone' also names, in rank order: `op:audio.voice_convert`
 
 ## Links
 

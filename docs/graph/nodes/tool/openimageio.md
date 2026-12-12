@@ -12,3 +12,7 @@ Library and tools for reading, writing and converting many image formats, includ
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+
+## Linked from
+
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this

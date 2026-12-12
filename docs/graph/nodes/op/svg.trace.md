@@ -7,7 +7,7 @@ Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, 
 - Source: ops.py (OPS['svg.trace'])
 - Status: offered
 - State: files
-- Also called: svg.trace
+- Also called: raster to vector, svg.trace, vectorize bitmap, 位图矢量化
 
 ## Guidance
 

@@ -56,3 +56,7 @@ set from the measured row with no maps.
 - Keep `relief_mm` true to the surface: brick joints 5 to 10 mm, polished stone under 1 mm.
 - Look at `preview.png` before you use a material, even when `seamless` passes: a large feature that repeats every
   tile reads as a pattern from far away; raise `size` or `tile_m` instead.
+
+## Choosing and checking image components
+
+Inspect the channel names and linear values with OpenImageIO before reading an `openexr` pass. Use `colour-science` to compare primaries and white points. If a neutral patch shifts, verify the input space and apply the display transform once, after compositing.

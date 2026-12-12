@@ -7,7 +7,7 @@ Object segmentation and separation with SAM 2.1 small: prompt by labels (Groundi
 - Source: ops.py (OPS['image.segment'])
 - Status: offered
 - State: files
-- Also called: image.segment
+- Also called: image.segment, object mask, still segmentation, 图像分割
 
 ## Guidance
 

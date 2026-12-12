@@ -67,3 +67,7 @@ The image's build runs one small check of each, but the scripts here have not be
 - Do not report a recognised price, name, date or legal wording as fact until it has passed the spot check.
 - Do not use these readers on a person's private documents you were not sent.
 - Do not run them per frame over a whole film; sample frames with `video.frames` and read those.
+
+## Choosing and checking image components
+
+Check detection before recognition. On a missing line inspect the boxes from `ch_PP-OCRv5_det_mobile`, `doctr-fast_base` or `doctr-db_mobilenet_v3_large`. On a correct crop with wrong letters compare `en_PP-OCRv5_rec_mobile` for English and `ch_PP-OCRv5_rec_mobile` for mixed Chinese text. For docTR compare the recognizer pins `doctr-crnn_vgg16_bn` and `doctr-crnn_mobilenet_v3_small_pt`. Keep the crop fixed and score punctuation as well as words.

@@ -7,7 +7,8 @@ Resolves a cue sheet on the shared timeline: each cue is a small text file, soun
 - Source: ops.py (OPS['sound.cues'])
 - Status: offered
 - State: world_derived
-- Also called: sound.cues
+- Also called: cue sheet, sound.cues, time sound cues, 音效提示表
+- 'cue sheet' also names, in rank order: `method:drive-picture-and-procedural-sound-from-one-timeline-file`
 
 ## Guidance
 

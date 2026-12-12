@@ -17,3 +17,7 @@ Node tool that optimises and minifies SVG files by removing redundant markup.
 - requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause
 - requires [ISC](../licence/isc.md) (`licence:isc`): licence field: MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause
+
+## Linked from
+
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this

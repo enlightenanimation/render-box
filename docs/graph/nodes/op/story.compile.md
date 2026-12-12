@@ -7,7 +7,7 @@ Compiles one story source into the forms the other ops take, and checks it on ev
 - Source: ops.py (OPS['story.compile'])
 - Status: offered
 - State: world_derived
-- Also called: story.compile
+- Also called: Ink script, branching story, story.compile, 分支剧情
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Compiles one story source into the forms the other ops take, and checks it on ev
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row story.compile: writes out/paths.json
 - uses [inkjs](../tool/inkjs.md) (`tool:inkjs`): ops.py row story.compile: its guidance names inkjs
+
+## Linked from
+
+- [render-box-web-play](../skill/render-box-web-play.md) (`skill:render-box-web-play`) uses this

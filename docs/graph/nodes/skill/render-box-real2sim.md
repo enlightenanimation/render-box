@@ -18,4 +18,7 @@ Turn a filmed room into a metric Blender world and keep the model honest against
 - uses [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`): skills/render-box-real2sim/SKILL.md:14 names video.camera_solve
 - uses [video.segment](../op/video.segment.md) (`op:video.segment`): skills/render-box-real2sim/SKILL.md:19 names video.segment
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-real2sim/SKILL.md:3 names Blender
+- uses [open3d](../tool/open3d.md) (`tool:open3d`): skills/render-box-real2sim/SKILL.md:89 names open3d
 - uses [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`): skills/render-box-real2sim/SKILL.md:72 names OpenCV
+- uses [scikit-learn](../tool/scikit-learn.md) (`tool:scikit-learn`): skills/render-box-real2sim/SKILL.md:89 names scikit-learn
+- uses [scipy](../tool/scipy.md) (`tool:scipy`): skills/render-box-real2sim/SKILL.md:89 names scipy

@@ -7,7 +7,7 @@ A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's d
 - Source: ops.py (OPS['puppet.render'])
 - Status: offered
 - State: world_derived
-- Also called: puppet.render
+- Also called: 2D puppetry, puppet animation, puppet.render, 木偶动画
 
 ## Guidance
 

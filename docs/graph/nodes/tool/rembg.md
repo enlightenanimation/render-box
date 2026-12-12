@@ -17,3 +17,4 @@ Python tool that removes image backgrounds with neural segmentation models and r
 
 - [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this

@@ -7,7 +7,8 @@ Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C 
 - Source: ops.py (OPS['physics.run'])
 - Status: offered
 - State: world_derived
-- Also called: physics.run
+- Also called: physics simulation, physics.run, simulate dynamics, 动力学仿真
+- 'physics simulation' also names, in rank order: `tool:mujoco`
 
 ## Guidance
 

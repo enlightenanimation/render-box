@@ -12,3 +12,7 @@ Node.js bindings to resvg for rendering SVG to PNG without a browser.
 ## Links
 
 - requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`): licence field: MPL-2.0
+
+## Linked from
+
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this

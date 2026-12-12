@@ -6,7 +6,7 @@ Each animation run emits a contact sheet of frames, a hook sheet of the opening,
 
 - Source: https://github.com/miles990/video-gif-studio/blob/68ca4f142d96ea7ff3e7ba148734cc52c716bc3f/scripts/qa_media.py
 - Also called: animation qa, contact sheet
-- 'contact sheet' also names, in rank order: `method:cut-a-mod-showcase-video-from-contact-sheets`, `method:read-a-screen-capture-through-its-contact-sheet-and-transcript`
+- 'contact sheet' also names, in rank order: `method:cut-a-mod-showcase-video-from-contact-sheets`, `op:image.sheet`, `method:read-a-screen-capture-through-its-contact-sheet-and-transcript`
 
 ## Links
 

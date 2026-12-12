@@ -7,7 +7,7 @@ Performs written lines to a direction word by word, with Qwen3-TTS 1.7B (Apache-
 - Source: ops.py (OPS['audio.direct'])
 - Status: offered
 - State: world_derived
-- Also called: audio.direct
+- Also called: audio.direct, direct a voice, prosody direction, 语音表演指导
 
 ## Guidance
 

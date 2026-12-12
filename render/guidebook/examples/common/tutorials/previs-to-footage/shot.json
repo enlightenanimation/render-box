@@ -1,0 +1,19 @@
+{
+ "id": "S01",
+ "what": "At dusk she crosses the roof to the chair and sits down; the camera pushes in slowly.",
+ "fps": 24, "frame_start": 1, "frame_end": 144, "resolution": [1280, 720],
+ "units": "metres, Z up, origin at the roof centre (shared/set v1)",
+ "lens_mm": 35, "sensor_mm": 36,
+ "camera": {"object": "CAM_S01", "move": "push_in", "start": [-0.4, -5.2, 1.5], "end": [0.272, -1.756, 1.29],
+            "aim": [1.2, 3.0, 1.0], "keys": [1, 144], "interpolation": "bezier ease in and out"},
+ "actor": {
+  "object": "ACT_standin_root", "start": [3.3, 1.4], "chair_front": [0.9, 2.95], "seated": [0.9, 3.42, -0.405],
+  "beats": [
+   {"from": 1, "to": 8, "do": "stands by the stair hut, facing the chair"},
+   {"from": 8, "to": 74, "do": "walks 2.86 m to the front of the chair, two stride cycles"},
+   {"from": 74, "to": 92, "do": "turns 124 degrees to face the camera"},
+   {"from": 92, "to": 120, "do": "sits: pelvis from 0.95 m to 0.545 m, hips to -90, knees to 90"},
+   {"from": 120, "to": 144, "do": "sits still, hands on knees"}
+  ]
+ }
+}

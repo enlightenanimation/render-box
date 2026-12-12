@@ -62,7 +62,10 @@ about $0.07. Prompt skeletons are in [prompts.md](prompts.md).
    `sandbox.run` of `ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of
    json take_2.mkv > out/frames.json`: `media.probe` reads no frame count from Matroska.
 5. **Measure** (checks below). Extract frame 0 and the last frame (`video.frames`), run `shot_check.py anchors`
-   (spec `mode`: `first_frame`, `first_last` or `reference`); for a camera move, run `shot_check.py measure` on
+   (spec `mode` of `first_frame`, `first_last` or `reference`). Alongside S02 compare each applicable frame and its
+   anchor in `measure.visual` as one-item `candidate` and `reference` lists with `expect` set to `match` and
+   `lanes` set to `["ssim", "dino"]`. Review DINOv2 outliers against the crops and keep `out/metrics.json`
+   with the shot report. For a camera move run `shot_check.py measure` on
    the take and on the previs clay render (bash entry, `/opt/tools/venv/bin/python`), then `shot_check.py follow`
    ([shot_check.py](shot_check.py), always with `shot_check.py` itself among the inputs). Run the kit:
    `sandbox.run {runtime: "python", entry: "studio_main.py", argv: ["not-slide", "not_slide.json"]}`, then one
@@ -80,7 +83,7 @@ about $0.07. Prompt skeletons are in [prompts.md](prompts.md).
 | Id | Kind | Rule (starting values; calibrate on approved shots) |
 |---|---|---|
 | S01 | blocker | `media.verify` (24 fps, size as briefed) plus `ffprobe -count_frames`: the asked frame count after conform (`final.mkv`: exactly `duration_frames`) |
-| S02 | blocker | First-frame and first/last-frame takes: `shot_check.py anchors`, frame 0 (and the last frame on C) against its anchor: layout ≥ 0.80, edges ≥ 0.60, colour gap ≤ 0.12. Reference-mode B takes: `not_applicable` (no first frame); S07 carries identity and S12 warns on layout. DINOv2 is not installed |
+| S02 | blocker | First-frame and first/last-frame takes: `shot_check.py anchors`, frame 0 (and the last frame on C) against its anchor: layout ≥ 0.80, edges ≥ 0.60, colour gap ≤ 0.12. Reference-mode B takes: `not_applicable` (no first frame); S07 carries identity and S12 warns on layout. Keep the separate DINOv2 reading as supporting evidence |
 | S03 | blocker | Camera moves: `shot_check.py follow`, r ≥ 0.9, endpoint error ≤ 5% of width, lag ≤ 3 frames; inlier median under 0.5 is `not_measured` |
 | S04 | blocker | Kit `not-slide`: prompt lint, `drawtext`, `subtitles`, `ass` and `tile` banned in receipts, OCR, flat rectangles, depth bands, freezes over 24 frames outside `holds`; decided with the ballot's slide question |
 | S05 | blocker | Kit `picture` `colour_luma_p2:<shot>`, `colour_luma_p98:<shot>`, `colour_hue:<shot>`: within 12 luma levels and 20° of the card's `colour_target`, never global limits |

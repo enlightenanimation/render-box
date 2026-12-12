@@ -64,5 +64,241 @@
   "render/worker/session_blender.py": "31fd65aedce4201903d9d230b8607fba53420899f08f91a502069787521c62e1",
   "render/worker/session_reload_check.py": "a462c80d28f97e8d560d8b4f821e0162d6305b92ea39679ad6f6a4e5c7de56e4",
   "skills/render-box-procedural/gn_seed.py": "6a3a6c736c266c3e8ed5f3bbd46a299000897807029c6c0a837683e7ddc159bd"
+ },
+ "guide_refs": {
+  "examples/chain-reaction/world/bake.py": {
+   "ops": [],
+   "tools": [
+    "blender",
+    "numpy"
+   ]
+  },
+  "examples/chain-reaction/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": [
+    "numpy"
+   ]
+  },
+  "examples/chain-reaction/world/mouse.py": {
+   "ops": [],
+   "tools": [
+    "tone"
+   ]
+  },
+  "examples/chain-reaction/world/shots.py": {
+   "ops": [],
+   "tools": [
+    "ffmpeg"
+   ]
+  },
+  "examples/common/film/kit.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/common/film/lib.py": {
+   "ops": [],
+   "tools": [
+    "blender",
+    "ffmpeg",
+    "numpy"
+   ]
+  },
+  "examples/common/tutorials/performance/perform.bpy.py": {
+   "ops": [
+    "blender.preview"
+   ],
+   "tools": []
+  },
+  "examples/common/tutorials/previs-to-footage/look_a.bpy.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/common/tutorials/previs-to-footage/previs_shot.bpy.py": {
+   "ops": [],
+   "tools": [
+    "pd"
+   ]
+  },
+  "examples/common/tutorials/roof-set/build_set.bpy.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/courtyard-portal/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/courtyard-portal/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/hover-rally/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/hover-rally/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/one-day-of-tides/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/one-day-of-tides/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/rain/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": [
+    "ffmpeg"
+   ]
+  },
+  "examples/seed-world/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/seed-world/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/smoke-and-silk/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/smoke-and-silk/world/moth.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/smoke-and-silk/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/storm-front/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/storm-front/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-iris/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/the-iris/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-last-train-nyc/world/cast.py": {
+   "ops": [],
+   "tools": [
+    "tone"
+   ]
+  },
+  "examples/the-last-train-nyc/world/dress.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-last-train-nyc/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/the-last-train-nyc/world/go.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-last-train-nyc/world/lib.py": {
+   "ops": [],
+   "tools": [
+    "blender",
+    "ffmpeg",
+    "numpy"
+   ]
+  },
+  "examples/the-last-train-nyc/world/mouse.py": {
+   "ops": [],
+   "tools": [
+    "tone"
+   ]
+  },
+  "examples/the-last-train-nyc/world/porter.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-last-train-nyc/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-last-train-nyc/world/train.py": {
+   "ops": [],
+   "tools": []
+  },
+  "examples/the-last-train/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": [
+    "dash"
+   ]
+  },
+  "examples/the-last-train/world/mouse.py": {
+   "ops": [],
+   "tools": [
+    "tone"
+   ]
+  },
+  "examples/the-last-train/world/shots.py": {
+   "ops": [],
+   "tools": [
+    "dash"
+   ]
+  },
+  "examples/weather-in-a-jar/world/film.py": {
+   "ops": [
+    "blender.render"
+   ],
+   "tools": []
+  },
+  "examples/weather-in-a-jar/world/mouse.py": {
+   "ops": [],
+   "tools": [
+    "tone"
+   ]
+  },
+  "examples/weather-in-a-jar/world/shots.py": {
+   "ops": [],
+   "tools": []
+  },
+  "skills/render-box-procedural/gn_seed.py": {
+   "ops": [],
+   "tools": [
+    "blender",
+    "numpy"
+   ]
+  }
  }
 }

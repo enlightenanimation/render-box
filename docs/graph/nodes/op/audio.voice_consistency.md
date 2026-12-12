@@ -7,7 +7,7 @@ Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-
 - Source: ops.py (OPS['audio.voice_consistency'])
 - Status: offered
 - State: reads
-- Also called: audio.voice_consistency
+- Also called: audio.voice_consistency, speaker continuity, voice consistency, voice drift, 声线一致性
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row audio.voice_consistency: writes out/metrics.json
 - uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): ops.py row audio.voice_consistency: its guidance names speechbrain
+
+## Linked from
+
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this

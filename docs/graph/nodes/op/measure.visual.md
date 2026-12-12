@@ -7,7 +7,7 @@ Compares a candidate render with a reference: each of candidate and reference li
 - Source: ops.py (OPS['measure.visual'])
 - Status: offered
 - State: reads
-- Also called: measure.visual
+- Also called: measure.visual, perceptual similarity, visual difference, 视觉相似度
 
 ## Guidance
 
@@ -23,6 +23,10 @@ Compares a candidate render with a reference: each of candidate and reference li
 - [Rebuild a photo as readable Blender code](../method/rebuild-a-photo-as-readable-blender-code.md) (`method:rebuild-a-photo-as-readable-blender-code`) uses this
 - [Swap a background through a green intermediate](../method/swap-backgrounds-through-a-green-intermediate.md) (`method:swap-backgrounds-through-a-green-intermediate`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+- [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`) uses this
+- [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`) uses this
+- [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+- [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this
 - [dinov2-small](../tool/dinov2-small.md) (`tool:dinov2-small`) uses this
 - [lpips-alex-lin](../tool/lpips-alex-lin.md) (`tool:lpips-alex-lin`) uses this
 - [torchvision-alexnet](../tool/torchvision-alexnet.md) (`tool:torchvision-alexnet`) uses this

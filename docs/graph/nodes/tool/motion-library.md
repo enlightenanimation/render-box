@@ -12,3 +12,7 @@ Bundled library of ready-made character motion clips that can be retargeted onto
 ## Links
 
 - requires [CC0-1.0](../licence/cc0-1.0.md) (`licence:cc0-1.0`): licence field: CC0-1.0 AND LicenseRef-CMU-Mocap
+
+## Linked from
+
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

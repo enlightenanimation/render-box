@@ -18,3 +18,7 @@ sfizz's command-line renderer: plays a MIDI file through an SFZ sample instrumen
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL
 - requires [WTFPL](../licence/wtfpl.md) (`licence:wtfpl`): licence field: BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL
 - requires [Zlib](../licence/zlib.md) (`licence:zlib`): licence field: BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL
+
+## Linked from
+
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this

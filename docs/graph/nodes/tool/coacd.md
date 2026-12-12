@@ -16,3 +16,4 @@ Approximate convex decomposition: splits a solid mesh into a few convex hulls a 
 ## Linked from
 
 - [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this

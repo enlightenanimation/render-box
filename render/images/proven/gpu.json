@@ -1,14 +1,16 @@
 {
  "kind": "gpu",
- "image": "render-gce-20261212-112451",
+ "image": "render-gce-20261212-150059",
  "labels": {
   "audio2face": "v3-0",
   "brush": "0-3-0",
   "clap": "general-fp16",
   "dialogue": "v1",
+  "gpu-g4": "proved",
   "gpu-l4": "proved",
   "grown-from": "render-gce-20261212-104551",
   "liveportrait": "v1",
+  "mace": "mpa-0",
   "mocap": "v2",
   "moge": "2-vitb",
   "mujoco-warp": "4-1-0",

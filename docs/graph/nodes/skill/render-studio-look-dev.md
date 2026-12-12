@@ -10,7 +10,8 @@ Lock a studio film's look before any board is drawn - a style preset (palette he
 
 - uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): skills/render-studio-look-dev/SKILL.md:58 names blender.preview
 - uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-studio-look-dev/SKILL.md:59 names blender.render
-- uses [image.detect](../op/image.detect.md) (`op:image.detect`): skills/render-studio-look-dev/SKILL.md:73 names image.detect
+- uses [image.detect](../op/image.detect.md) (`op:image.detect`): skills/render-studio-look-dev/SKILL.md:74 names image.detect
 - uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`): skills/render-studio-look-dev/SKILL.md:62 names image.remove_background
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): skills/render-studio-look-dev/SKILL.md:72 names measure.visual
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-look-dev/SKILL.md:39 names sandbox.run
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-look-dev/SKILL.md:101 names tone
+- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-look-dev/SKILL.md:102 names tone

@@ -7,7 +7,7 @@ Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time wi
 - Source: ops.py (OPS['audio.measure'])
 - Status: offered
 - State: reads
-- Also called: audio.measure
+- Also called: audio metering, audio.measure, measure loudness, 响度测量
 
 ## Guidance
 
@@ -16,3 +16,7 @@ Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time wi
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row audio.measure: writes out/audio_measure.json
+
+## Linked from
+
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this

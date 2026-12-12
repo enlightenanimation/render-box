@@ -13,3 +13,7 @@ Fast Python package and environment manager that installs dependencies and runs 
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: MIT OR Apache-2.0
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT OR Apache-2.0
+
+## Linked from
+
+- [render-box](../skill/render-box.md) (`skill:render-box`) uses this

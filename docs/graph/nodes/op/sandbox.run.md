@@ -7,7 +7,7 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - Source: ops.py (OPS['sandbox.run'])
 - Status: offered
 - State: world_source
-- Also called: sandbox.run
+- Also called: custom code, run a script, sandbox.run, 沙箱脚本
 
 ## Guidance
 

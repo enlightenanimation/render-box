@@ -7,7 +7,7 @@ Checks that a call replays: record and rerun are two records of the same call, t
 - Source: ops.py (OPS['measure.replay'])
 - Status: offered
 - State: reads
-- Also called: measure.replay
+- Also called: measure.replay, replay comparison, verify replay, 回放对比
 
 ## Guidance
 
@@ -20,5 +20,6 @@ Checks that a call replays: record and rerun are two records of the same call, t
 
 ## Linked from
 
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [Blender build determinism digest with golden files per bpy version](../verifier/bpy-determinism-digest-harness.md) (`verifier:bpy-determinism-digest-harness`) alternative to this
 - [Exact deterministic physics checkpoint reference](../verifier/exact-deterministic-physics-checkpoint-reference.md) (`verifier:exact-deterministic-physics-checkpoint-reference`) alternative to this

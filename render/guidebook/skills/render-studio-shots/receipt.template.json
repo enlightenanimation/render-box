@@ -1,0 +1,20 @@
+{
+ "schema": "shots.receipt.v1",
+ "shot": "s07",
+ "take": "take_2",
+ "tier": "draft",
+ "route": "C",
+ "op": "hosted:gemini-omni",
+ "provider": "google",
+ "model": "gemini-omni-1.2-flash",
+ "request": {"mode": "first_last_frame", "duration_s": 6, "resolution": "360p", "aspect": "16:9",
+             "prompt_sha256": "fill in", "inputs": {"anchors/s07_first.png": "sha256", "anchors/s07_last.png": "sha256"}},
+ "provider_job_id": "fill in",
+ "quote_usd": 0.14,
+ "charged": "yes",
+ "approved_by_quote": "id of the quote the owner approved",
+ "downloaded_at": "fill in",
+ "output": {"path": "shots/s07/take_2.mp4", "sha256": "fill in", "bytes": 0},
+ "conformed": {"path": "shots/s07/take_2.mkv", "codec": "png", "frames": 144, "fps": 24, "audio": "stripped"},
+ "notes": "no secrets, keys or signed links in this file"
+}

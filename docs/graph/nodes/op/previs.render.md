@@ -7,7 +7,7 @@ Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's d
 - Source: ops.py (OPS['previs.render'])
 - Status: offered
 - State: world_derived
-- Also called: previs.render
+- Also called: blocking render, previs.render, previsualization, 动态预演
 
 ## Guidance
 
@@ -21,4 +21,5 @@ Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's d
 
 - [Cut several camera shots over one shared blocking timeline](../method/cut-several-camera-shots-over-one-shared-blocking-timeline.md) (`method:cut-several-camera-shots-over-one-shared-blocking-timeline`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this

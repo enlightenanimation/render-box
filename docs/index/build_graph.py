@@ -194,6 +194,137 @@ def _names_tools(text: str, tools: list[str]) -> list[tuple[str, str, int]]:
     return out
 
 
+# Search vocabulary for user intents. Keep names descriptive so an alias never
+# implies the host has installed a model or that a skill has already been read.
+OP_ALIASES = {
+    "web.capture": ["screen recording", "record a website", "网页录屏"],
+    "web.snapshot": ["webpage screenshot", "browser still", "网页截图"],
+    "web.pdf": ["print website", "page to PDF", "网页打印文档"],
+    "glsl.render": ["fragment shader", "shader animation", "片元着色器"],
+    "lottie.render": ["Bodymovin animation", "Lottie export", "矢量动画渲染"],
+    "manim.render": ["animate equations", "math explainer", "数学动画"],
+    "mermaid.render": ["Mermaid flowchart", "sequence diagram", "流程图渲染"],
+    "graphviz.render": ["DOT diagram", "dependency graph", "关系图绘制"],
+    "typst.compile": ["typeset document", "Typst PDF", "文档排版"],
+    "sandbox.run": ["run a script", "custom code", "沙箱脚本"],
+    "blender.preview": ["viewport preview", "playblast", "视口预览"],
+    "blender.render": ["Cycles render", "render a blend file", "三维场景渲染"],
+    "ffmpeg.run": ["FFmpeg command", "filter graph", "音视频命令"],
+    "media.transcode": ["video conversion", "change codec", "视频转码"],
+    "video.frames": ["extract frames", "frame sampling", "提取视频帧", "视频抽帧"],
+    "audio.process": ["edit audio", "audio processing", "音频处理"],
+    "media.probe": ["inspect streams", "media metadata", "媒体流信息"],
+    "media.verify": ["verify delivery", "check media format", "交付规格检查"],
+    "media.join": ["join media", "combine audio and video", "音画合成"],
+    "audio.transcribe": ["speech to text", "automatic transcription", "语音转文字"],
+    "media.evidence": ["black frame detection", "video evidence", "黑帧检测"],
+    "media.concat": ["concatenate clips", "stitch footage", "拼接视频"],
+    "image.convert": ["image conversion", "change image format", "图片格式转换"],
+    "svg.trace": ["vectorize bitmap", "raster to vector", "位图矢量化"],
+    "svg.render": ["rasterize vector", "SVG to PNG", "矢量图栅格化"],
+    "image.sheet": ["contact sheet", "thumbnail grid", "缩略图集"],
+    "image.edit": ["edit pixels", "photo adjustments", "图像编辑"],
+    "image.pixel_clean": ["clean pixel art", "pixel grid cleanup", "像素画清理"],
+    "image.cutout": ["alpha cutout", "apply a mask", "透明抠图"],
+    "image.remove_background": ["background removal", "remove background", "去除背景", "去背景"],
+    "image.detect": ["object detection", "find objects", "目标检测"],
+    "image.segment": ["object mask", "still segmentation", "图像分割"],
+    "video.segment": ["track a mask", "video rotoscoping", "视频分割", "跟踪遮罩"],
+    "video.face_replace": ["face swap", "faceswap", "swap faces", "face swapping", "face replacement", "facial compositing", "donor face", "换脸", "人脸替换"],
+    "audio.voice_convert": ["voice clone", "voice cloning", "clone a voice", "voice conversion", "speech to speech", "timbre transfer", "声音克隆", "语音克隆", "音色转换"],
+    "audio.clean": ["denoise speech", "remove hiss", "语音降噪"],
+    "audio.measure": ["audio metering", "measure loudness", "响度测量"],
+    "video.face_match": ["face matching", "identity alignment", "human identity alignment", "facial identity consistency", "character likeness", "same person across shots", "identity drift", "人脸一致性", "身份对齐"],
+    "face.readback": ["facial landmarks", "face motion check", "人脸关键点"],
+    "blender.check": ["inspect blend file", "Blender validation", "场景文件检查"],
+    "cad.build": ["parametric CAD", "solid modeling", "参数化建模"],
+    "model.preview": ["turntable preview", "inspect 3D asset", "模型转台预览"],
+    "mesh.collision": ["collision mesh", "collision geometry", "碰撞网格"],
+    "measure.mesh_match": ["shape comparison", "mesh similarity", "网格形状比较"],
+    "human.build": ["digital human", "parametric character", "数字人建模"],
+    "previs.render": ["previsualization", "blocking render", "动态预演"],
+    "matte.render": ["matte painting", "painted backdrop", "数字绘景"],
+    "board.from_previs": ["storyboard panels", "previs boards", "分镜生成"],
+    "motion.retarget": ["transfer animation", "retarget skeleton", "动作重定向"],
+    "motion.match": ["match motion", "motion library search", "动作匹配"],
+    "video.pose_track": ["skeleton tracking", "body landmarks", "骨骼跟踪"],
+    "video.camera_solve": ["camera tracking", "matchmove", "相机解算"],
+    "real2sim.reconstruct": ["scene reconstruction", "real to simulation", "场景重建"],
+    "measure.xray": ["xray comparison", "inspect occlusion", "透视比对"],
+    "real2sim.fit_pose": ["pose fitting", "align object pose", "姿态拟合"],
+    "real2sim.fit_light": ["light fitting", "estimate illumination", "光照拟合"],
+    "puppet.render": ["puppet animation", "2D puppetry", "木偶动画"],
+    "audio.speaker_match": ["speaker similarity", "voice identity", "speaker verification", "声纹匹配"],
+    "audio.line_check": ["dialogue accuracy", "check spoken words", "台词校对"],
+    "audio.dialogue_time": ["dialogue timing", "time a line", "对白时长"],
+    "audio.voice_consistency": ["speaker continuity", "voice consistency", "voice drift", "声线一致性"],
+    "audio.adr": ["dialogue replacement", "automatic dialogue replacement", "对白替换"],
+    "story.compile": ["branching story", "Ink script", "分支剧情"],
+    "interactive.play": ["exercise an interactive scene", "interactive playback", "交互场景回放"],
+    "material.synth": ["procedural material", "PBR texture", "程序化材质"],
+    "video.depth": ["depth estimation", "depth map", "深度估计"],
+    "image.inpaint": ["fill missing pixels", "object removal", "图像修复"],
+    "image.geometry": ["monocular geometry", "image to geometry", "单目几何"],
+    "image.lift_to_splat": ["single image splat", "photo to splats", "单图高斯重建"],
+    "video.mocap": ["motion capture", "video to BVH", "body mocap", "动作捕捉"],
+    "splat.train": ["train Gaussian splats", "multi view splats", "高斯泼溅训练"],
+    "audio.speak": ["text to speech", "speech synthesis", "synthetic narration", "TTS", "语音合成"],
+    "audio.direct": ["direct a voice", "prosody direction", "语音表演指导"],
+    "video.lip_sync": ["lip sync", "lipsync", "mouth alignment", "口型同步"],
+    "video.portrait_animate": ["facial reenactment", "portrait animation", "transfer expressions", "talking portrait", "肖像驱动", "表情迁移"],
+    "video.grade_match": ["match colors", "color transfer", "色彩匹配"],
+    "video.relight": ["change lighting", "video relighting", "视频重打光"],
+    "video.interpolate": ["frame interpolation", "slow motion", "视频插帧"],
+    "video.upscale": ["video upscaling", "increase video resolution", "视频超分辨率"],
+    "face.from_audio": ["audio driven face", "speech to facial curves", "音频驱动表情"],
+    "measure.replay": ["replay comparison", "verify replay", "回放对比"],
+    "measure.motion": ["motion quality", "motion verification", "运动质量评估"],
+    "measure.cuts": ["shot boundaries", "edit timing", "镜头切点检测"],
+    "measure.layout": ["check alignment", "layout verification", "布局对齐检查"],
+    "measure.trace": ["compare traces", "trace verification", "运行轨迹对比"],
+    "measure.visual": ["perceptual similarity", "visual difference", "视觉相似度"],
+    "measure.text_match": ["text image similarity", "match a prompt", "图文相似度"],
+    "measure.audio_match": ["audio similarity", "match reference sound", "音频相似度"],
+    "physics.batch": ["parallel simulation", "physics replicas", "批量物理模拟"],
+    "physics.run": ["simulate dynamics", "physics simulation", "动力学仿真"],
+    "physics.control": ["controller rollout", "simulate a controller", "控制器仿真"],
+    "physics.measure": ["physics checks", "simulation stability", "物理验证"],
+    "hair.batch": ["hair simulation", "strand dynamics", "毛发模拟"],
+    "crowd.run": ["crowd simulation", "pedestrian movement", "人群模拟"],
+    "physics.fit": ["fit physical parameters", "system identification", "物理参数拟合"],
+    "measure.trajectory": ["compare paths", "trajectory error", "运动轨迹比较"],
+    "sound.cues": ["cue sheet", "time sound cues", "音效提示表"],
+    "score.from_cuts": ["score to picture", "music hit points", "spotting session", "配乐对齐剪辑"],
+    "music.midi": ["MIDI composition", "MIDI sequencing", "note editing", "compose a melody", "arrange chords", "piano roll", "作曲", "编曲"],
+    "music.render": ["mini music production", "music production", "orchestral arrangement", "orchestra", "orchestration", "orchestra composition", "orchestral composition", "electronic music composition", "electronic music", "synthesizer", "synthesiser", "synth", "virtual instrument", "render stems", "管弦乐", "管弦乐编曲", "电子音乐", "音乐制作", "合成器"],
+    "sound.patch": ["modular synthesis", "Pure Data synthesis", "synth patch", "build a synthesizer", "模块化合成"],
+    "sound.resample": ["sampling", "sample chopping", "sampler", "sample slicing", "sample bank", "time stretching", "pitch shifting", "resampling", "采样", "切片采样"],
+    "sound.measure": ["measure tempo", "beat analysis", "check pitch", "节拍检测"],
+    "chem.run": ["molecular modeling", "chemistry simulation", "分子建模"],
+    "chem.measure": ["check molecular geometry", "molecule validation", "分子几何检查"],
+    "chem.batch": ["batched molecular dynamics", "GPU chemistry", "MACE simulations", "OpenMM replicas", "批量分子动力学"],
+    "particles.batch": ["fluid simulation", "particle dynamics", "流体模拟"],
+    "sound.design": ["sound design", "synthesize effects", "音效设计"],
+    "foley.events": ["contact sounds", "footstep synchronization", "动作拟音"],
+    "mix.build": ["mix stems", "audio mixing", "mixdown", "混音"],
+    "sound.spatial": ["spatial audio", "binaural mix", "ambisonics", "空间音频"],
+}
+
+
+# These terms refer to skill attachments, including offline helpers. They must
+# not produce a fictitious hosted operation or an availability claim.
+SKILL_ALIASES = {
+    "render-box": ["model selection", "combined model weights", "warm runtime budget", "model eligibility"],
+    "render-box-identity": ["Chatterbox Nano", "OpenVoice V2 conversion", "LivePortrait expression transfer",
+                            "consented voice transfer", "facial landmark alignment", "cast continuity",
+                            "人声克隆", "人脸对齐", "角色一致性"],
+    "render-box-sound-synthesis": ["Anticipatory Music Transformer", "MIDI infill", "music21 key detection",
+                                   "mir_eval note comparison", "note onset precision", "score review", "SFZ mapping",
+                                   "sampler velocity layers", "Surge XT patch", "electronic arrangement",
+                                   "orchestral voicing", "旋律续写", "调性分析", "音符比对", "乐谱校验", "交响乐编曲"],
+}
+
+
 def engine_nodes(engine: Path) -> list[dict[str, Any]]:
     """The engine's operations, skills and open-image tools, each with its locator in the tree, and the edges their
     own text and rows state: the operations and tools a skill names (``uses``, evidence: the SKILL.md line), the tools
@@ -220,8 +351,9 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
                 edges.append({"type": "uses", "to": f"format:{ext}", "evidence": f"ops.py row {op['name']}: writes {out}",
                               "optional": True})
         nodes.append({"id": f"op:{op['name']}", "type": "op", "name": op["name"],
-                      "summary": clean(op.get("summary") or op.get("description")), "status": "offered", "state": op["state"],
-                      "guidance": clean(spec.guidance), "locator": f"ops.py (OPS[{op['name']!r}])", "aliases": [op.get("family") or ""], "edges": edges})
+                      "summary": clean(op.get("summary") or op.get("description")), "status": "offered" if op["carried"] else "waiting for a proven image", "state": op["state"],
+                      "guidance": clean(spec.guidance), "locator": f"ops.py (OPS[{op['name']!r}])",
+                      "aliases": [op.get("family") or "", *OP_ALIASES.get(op["name"], ())], "edges": edges})
     for tool in tools:
         nodes.append({"id": tool_id[tool["name"]], "type": "tool", "name": tool["name"],
                       "summary": clean(tool.get("summary") or tool.get("purpose") or tool.get("description")),
@@ -232,11 +364,20 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
         head = bi.front_matter(text)
         name = skill_md.parent.name
         where = f"skills/{name}/SKILL.md"
-        edges = [{"type": "uses", "to": f"op:{op}", "evidence": f"{where}:{line} names {op}"}
-                 for op, line in _names_ops(text, op_names)]
-        edges += [{"type": "uses", "to": tool_id[tool], "evidence": f"{where}:{line} names {said}"}
-                  for tool, said, line in _names_tools(text, tool_names)]
+        # The index also counts companion lessons. Prefer a citation in the main skill,
+        # then the first chapter that teaches the operation or names the tool.
+        citations = {}
+        for chapter in dict.fromkeys([where, *tree.walk(f"skills/{name}")]):
+            if not chapter.endswith(".md") or chapter.endswith("/SOURCES.md"):
+                continue
+            lesson = text if chapter == where else tree.read(chapter)
+            for op, line in _names_ops(lesson, op_names):
+                citations.setdefault(f"op:{op}", f"{chapter}:{line} names {op}")
+            for tool, said, line in _names_tools(lesson, tool_names):
+                citations.setdefault(tool_id[tool], f"{chapter}:{line} names {said}")
+        edges = [{"type": "uses", "to": key, "evidence": evidence} for key, evidence in citations.items()]
         nodes.append({"id": f"skill:{name}", "type": "skill", "name": name,
+                      **({"aliases": SKILL_ALIASES[name]} if name in SKILL_ALIASES else {}),
                       "summary": clean(head.get("description")), "locator": where, "edges": edges})
     return nodes
 

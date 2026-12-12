@@ -7,7 +7,7 @@ Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to ou
 - Source: ops.py (OPS['web.pdf'])
 - Status: offered
 - State: world_derived
-- Also called: web.pdf
+- Also called: page to PDF, print website, web.pdf, 网页打印文档
 
 ## Guidance
 

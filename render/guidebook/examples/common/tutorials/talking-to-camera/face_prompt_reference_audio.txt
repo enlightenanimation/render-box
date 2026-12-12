@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, in her early thirties, with short dark curly hair, olive skin and a mustard-yellow knit sweater, seated on a plain wooden chair on a flat concrete rooftop at dusk, with a low parapet and a soft out-of-focus city skyline behind her.
+<Audio 1> is the complete spoken line of <Subject 1> (S1), a calm warm female voice, and is the target video's whole soundtrack.
+
+summary:
+[reference generation + audio reuse] The target video is one locked-off eye-level shot of <Subject 1> sitting on the rooftop chair and speaking straight into the lens. <Audio 1> is reused 1:1 as the final soundtrack and her lips move exactly with its words.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, short dark curly hair, mustard-yellow sweater, seated pose, framing, warm light from the left and the rooftop and skyline behind her are retained as in <Picture 1>.
+<Audio 1>: fully_copy - <Audio 1> is reused 1:1 as the target video's complete final audio track, with no added voice, music or effects.
+
+detailed_description:
+The target video uses a live-action, natural photographic style with soft dusk light.
+[Shot 1] A locked-off, eye-level medium shot frames <Subject 1> from the waist up, exactly as in <Picture 1>, seated on the wooden chair with her hands resting on her knees, the concrete parapet and the soft city skyline behind her. The camera does not move. For the first half second she looks into the lens with her lips closed. Then <Subject 1> (S1), in the calm warm voice of <Audio 1>, speaks to the camera in a relaxed, friendly way, her lips, jaw and teeth forming each word in time with <Audio 1>: <d>[English] before i film anything, i block the scene in grey boxes. it shows me where the camera goes and where i sit. then on the day, i just think about the light.</d> She pauses briefly between the sentences with small natural nods and normal blinks, keeps facing the camera, and after the last word closes her lips and holds a calm look into the lens until the end.
+
+overall_soundscape:
+N/A
+
+non_diegetic_music:
+N/A

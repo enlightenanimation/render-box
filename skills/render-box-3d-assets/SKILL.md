@@ -1,14 +1,14 @@
 ---
 name: render-box-3d-assets
-description: Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE with mvs-texturing for models built from photos). Load it when a person gives you an OBJ, glTF, GLB or USD file to convert, make smaller or check, or asks for a model made from photographs.
+description: Prepare MuJoCo collision hulls and Gaussian splats from depth or solved views. Convert, shrink, validate and build 3D models on Render Box with sandbox.run (trimesh, assimp, glTF Transform with gltf-validator, meshoptimizer and draco3dgltf, gltfpack, usd-core, kiln, and MVE with mvs-texturing for models built from photos). Load it when a person gives you an OBJ, glTF, GLB or USD file to convert, make smaller or check, or asks for a model made from photographs.
 ---
 
 # 3D assets on Render Box
 
 Read `render-box` first for the call flow. These tools handle model files; they never draw a shot. A model becomes
 picture through `render-box-blender`: send the uncompressed `out/model.glb` (never `out/packed.glb`) and import it in the script with `bpy.ops.import_scene.gltf` (not run here). A `web.capture` page cannot load a GLB, because no GLTFLoader is vendored. And frames are film, not slides: no label, panel or
-caption goes on a frame. Apart from `cad.build` and `model.preview` (below), every tool here runs inside `sandbox.run` with a `bash` entry, on the **open
-image only**. They come from the image's second tool group, and `docs/ml-models.md` says both open images were built with that
+caption goes on a frame. Check the host's operation list before selecting a method. The command-line tools in the table run
+inside `sandbox.run` with a `bash` entry on the **open image only**. They come from the image's second tool group, and `docs/ml-models.md` says both open images were built with that
 group (28 November 2026) and each tool's check passed; those checks ran one small task per tool, so the commands below were not run as written. Probe first: `ls /opt/tools/bin /usr/bin/assimp /opt/tools/gfx/bin/python`.
 
 ## Where the tools are
@@ -56,6 +56,27 @@ before you say the part is right, and draw it from another side with `model.prev
 `front`, `side`, `top`), which also draws any STEP, STL, OBJ, PLY, glTF or 3MF you were given. Both arrive with the
 next image bake, on amd64 images only; until then they are refused `NOT_IN_IMAGE`.
 
+## Collision meshes for physics
+
+Use `mesh.collision` on one triangulated `mesh` before simulation. Set `scale` to convert source units to metres
+(0.001 for millimetres). Close open holes in the source on `MESH_NOT_WATERTIGHT`. Inspect `out/metrics.json` for
+watertightness, convexity, coverage and the contact drop test. If hulls fill important gaps, lower `threshold`
+and check that the hull count still fits `max_hulls`. Keep `out/collision.xml` beside its `hulls/` directory.
+Use the hulls for contact and the original surface for appearance.
+
+## Gaussian splats from a photograph or a moving camera
+
+- For a small move near one view, pass `image.lift_to_splat` the perspective `image` and its own `image.geometry`
+  output `geometry.npz` as `geometry`. With relative depth only, supply `depth_scale` in metres and `fov_x_deg`.
+  Match the camera in `out/report.json` to the source, then inspect the furthest intended view for holes.
+  A single view cannot supply hidden surfaces or panoramic depth.
+- For parallax, train on multiple views with `splat.train`. Send `cameras` from `video.camera_solve`, the same
+  `video` or 8–600 ordered `frames`, and a coloured `points` PLY if available. Budget minutes on GPU. Compare
+  withheld views in `out/preview.png` and inspect `out/metrics.json`. On `SPLAT_TRAIN_UNRELIABLE` check camera
+  alignment and view coverage before spending more steps. Default minima are 22 dB PSNR and 0.70 SSIM.
+
+Both paths produce `out/splats.ply`. Give it to `blender.render` as `splats`, using Standard for the original colours.
+
 ## Mistakes people make
 
 - **Trusting a convert because the file exists.** Run `gltf-transform validate` on the output and read it; an empty
@@ -88,3 +109,7 @@ bugs on hostile files: it runs only inside the sandbox, on files you were given,
 - Do not run a long chain in separate calls. Put it in one `bash` script and one call.
 - Do not claim a model is "clean" or "optimised" without the validate output and the two face counts.
 - Do not use `kiln render`: it needs Blender fetched at first use, so use `render-box-blender`.
+
+## Choosing and checking image components
+
+For intersecting solids, try `manifold3d` for a watertight union. Use `rtree` to narrow triangle candidates and check the actual surface before declaring contact. For a collision proxy, `coacd` splits a concave solid into convex parts. Compare volume and clearance to the original. A blocked doorway signals an over-coarse proxy. For CAD via `cadquery-ocp-novtk`, compare the exported shape's units and bounding box before triangulating.

@@ -13,3 +13,7 @@ torchvision's ImageNet-trained AlexNet weights, the feature network behind measu
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
 - uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): tool:torchvision-alexnet summary names measure.visual
+
+## Linked from
+
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

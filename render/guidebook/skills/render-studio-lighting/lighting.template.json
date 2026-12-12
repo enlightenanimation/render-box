@@ -1,0 +1,26 @@
+{
+  "schema": "studio.lighting_plan.v1",
+  "fps": 24,
+  "shots": [
+    {
+      "id": "S08",
+      "camera": "CAM_S08",
+      "kit": "storm_dusk",
+      "card_key_to_fill": 6,
+      "frame_in": 1105,
+      "frame_out": 1200,
+      "handles_frames": 0,
+      "frames": [1105, 1152, 1200],
+      "subjects": ["ACT_keeper_body"],
+      "practical_shades": ["PRP_desk_lamp_shade"],
+      "world_fill": true,
+      "ratio_band": [6, 10],
+      "key_level": [0.25, 0.45],
+      "shadow_level": [0.04, 0.09],
+      "emission": [8, 16],
+      "display_mean": [0.14, 0.26],
+      "p1_min": 0.01,
+      "crushed_ok": false
+    }
+  ]
+}

@@ -13,3 +13,7 @@ Image processing library whose Canny edges measure.xray draws under the depth re
 
 - requires [BSD-3-Clause](../licence/bsd-3-clause.md) (`licence:bsd-3-clause`): licence field: BSD-3-Clause
 - uses [measure.xray](../op/measure.xray.md) (`op:measure.xray`): tool:scikit-image summary names measure.xray
+
+## Linked from
+
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

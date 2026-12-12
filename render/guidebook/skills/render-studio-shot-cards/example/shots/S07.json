@@ -1,0 +1,92 @@
+{
+ "schema": "studio.shot.v1",
+ "scene": "SC2",
+ "fps": 24,
+ "kind": "shot",
+ "diegetic_text": [],
+ "prop_ids": [],
+ "exempt": [],
+ "takes": 2,
+ "id": "S07",
+ "order": 7,
+ "duration_frames": 96,
+ "handles_frames": 24,
+ "carrier": "composition",
+ "route": "C",
+ "size": "WS",
+ "angle": "low, 0.6 m lens height",
+ "lens": 24,
+ "mount": "tripod",
+ "move": "static",
+ "move_detail": "none",
+ "move_reason": "the tower holds still against the storm; stillness is the point",
+ "axis_side": "A",
+ "screen_direction": "sea frame right, tower frame left",
+ "eyeline": "none",
+ "action": "Waves break over the rocks below the lit tower",
+ "beats": [
+  {
+   "t": [
+    0,
+    2
+   ],
+   "seen": "a wave rises frame right",
+   "heard": "gale, rising"
+  },
+  {
+   "t": [
+    2,
+    4
+   ],
+   "seen": "spray covers the lower windows; the beam sweeps once",
+   "heard": "wave impact at 2.4 s"
+  }
+ ],
+ "light_kit": {
+  "kit": "night_practical",
+  "key": {
+   "source": "lamp beam",
+   "motivated_by": "the lighthouse lamp",
+   "kelvin": 2800,
+   "side": "from the tower top"
+  },
+  "fill": {
+   "source": "storm sky",
+   "kelvin": 8000
+  },
+  "key_to_fill": 8,
+  "practicals": [
+   "lit keeper's window, 2600 K"
+  ]
+ },
+ "light_change": false,
+ "wardrobe": {},
+ "palette_token": "SC2",
+ "colour_target": "SC2",
+ "depth_layers": [
+  "wet black rocks, bottom third",
+  "the tower and breaking wave",
+  "low cloud lit from below by the beam"
+ ],
+ "sound_line": "The gale is the scene; one wave impact lands as the spray hits the windows.",
+ "sound": {
+  "ambience": "gale and surf, full",
+  "music": "none",
+  "effects": [
+   "wave impact 2.4 s"
+  ],
+  "silences": [],
+  "hierarchy": [
+   "ambience",
+   "effects",
+   "music"
+  ]
+ },
+ "holds": [],
+ "prohibited": [
+  "text or lettering",
+  "UI graphics",
+  "a second tower or ship",
+  "camera shake"
+ ]
+}

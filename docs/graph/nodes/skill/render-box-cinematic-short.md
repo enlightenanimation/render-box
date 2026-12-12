@@ -20,4 +20,7 @@ Coordinate a short scene with people in it as a swarm on one world. Each stage i
 - uses [previs.render](../op/previs.render.md) (`op:previs.render`): skills/render-box-cinematic-short/SKILL.md:91 names previs.render
 - uses [sound.cues](../op/sound.cues.md) (`op:sound.cues`): skills/render-box-cinematic-short/SKILL.md:93 names sound.cues
 - uses [sound.measure](../op/sound.measure.md) (`op:sound.measure`): skills/render-box-cinematic-short/SKILL.md:93 names sound.measure
+- uses [sound.patch](../op/sound.patch.md) (`op:sound.patch`): skills/render-box-cinematic-short/lessons.md:13 names sound.patch
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-box-cinematic-short/lessons.md:13 names ffmpeg
+- uses [pd](../tool/pd.md) (`tool:pd`): skills/render-box-cinematic-short/lessons.md:13 names pd
 - uses [python](../tool/python.md) (`tool:python`): skills/render-box-cinematic-short/SKILL.md:19 names python3

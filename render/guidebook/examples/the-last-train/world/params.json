@@ -1,0 +1,7 @@
+{"frames": 624, "grip": 0.12,
+ "train": {"v": 8.0, "a_max": 1.3, "share": 0.9, "board_x": 14.2, "board_frame": 110, "doors": [4.0, 16.0], "length": 20.0,
+           "open_after": 0.8, "close_s": 1.4, "go_after": 0.6, "pull": 1.1, "floor_z": 0.02, "in_y": 0.6},
+ "dwell": 4.5,
+ "rat": {"x": 0.0, "y": 0.18, "bench_x": 1.2, "bench_y": 1.4, "come_frame": 40, "edge_frame": 90,
+         "react": 0.6, "speed": 1.9, "reach": 0.35, "jump_s": 0.5},
+ "lamps_off": 600, "haze": 0.006, "sky": 0.3, "sky_turn": 140, "exposure": 0.8}

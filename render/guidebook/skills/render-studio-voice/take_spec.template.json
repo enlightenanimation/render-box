@@ -1,0 +1,19 @@
+{
+ "line": {"id": "L07", "speaker": "ai", "text": "Same time tomorrow?", "scene": "S10"},
+ "direction": {
+  "style": "warm, a little hopeful, half a breath after 'time'; she knows the answer is probably no",
+  "subtext": "asking for more than tomorrow",
+  "pace_wps": 2.5,
+  "pauses": [{"after": "time", "s": 0.35}],
+  "contour": "rise",
+  "emphasis": ["tomorrow"],
+  "tags": ["breath"],
+  "window_s": 1.6
+ },
+ "reference": {"voice_spec": "voice/spec/ai.json", "f0_median_hz": 208.0},
+ "takes": [
+  {"id": "take_1", "wav": "take_1.wav", "transcript": "take_1.transcript.json"},
+  {"id": "take_2", "wav": "take_2.wav", "transcript": "take_2.transcript.json"}
+ ],
+ "thresholds": {}
+}

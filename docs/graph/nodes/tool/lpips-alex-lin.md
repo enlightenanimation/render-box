@@ -13,3 +13,7 @@ LPIPS v0.1's learned linear heads for AlexNet features; with them measure.visual
 
 - requires [BSD-2-Clause](../licence/bsd-2-clause.md) (`licence:bsd-2-clause`): licence field: BSD-2-Clause
 - uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): tool:lpips-alex-lin summary names measure.visual
+
+## Linked from
+
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

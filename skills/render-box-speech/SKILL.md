@@ -1,6 +1,6 @@
 ---
 name: render-box-speech
-description: Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp transcripts with word times, words per second and pauses, pitch contours, Rhubarb mouth cues, audio.clean and consented audio.voice_convert, the lip-sync check). Load it before you pick a take, cut a line into the dialogue stem, drive a mouth, or claim a line says or sounds like what the script asks.
+description: Check speaker consistency across takes and align replacement dialogue (ADR). Measure and gate spoken dialogue on Render Box without hearing it (whisper.cpp transcripts with word times, words per second and pauses, pitch contours, Rhubarb mouth cues, audio.clean and consented audio.voice_convert, the lip-sync check). Load it before you pick a take, cut a line into the dialogue stem, drive a mouth, or claim a line says or sounds like what the script asks.
 ---
 
 # Speech on Render Box
@@ -93,6 +93,15 @@ it, and `render-box-speech-recognition-detail` uses it in a script. Do not claim
     (`render-box-vision-measure`, recipe 6: mouth curve against RMS).
 11. **Place** the take on the dialogue stem with 20 to 40 ms fades at word boundaries, room tone under every gap (never
     digital zero), and the next line's start pulled 80 to 250 ms earlier where the direction asks for overlap.
+
+## Match a speaker and replace a line
+
+Use `audio.voice_consistency` with parallel `takes` and `speakers` lists, 2–32 clips with at least two per character.
+In `out/metrics.json`, review each take below `min_cosine` (default 0.25) against its peers. Check labels and
+reselect drifting takes. To replace a line, pass `audio.adr` the `mix`, new `line`, `start_s`, `end_s` and `fps`.
+Supply aligned `guide` dialogue and `bed` effects/music stems to preserve the background. Without a bed it drops out.
+Read onset (within two frames) and visible lip lag (within one) in `out/metrics.json`. If stretching clamps,
+choose a closer duration. Verify the words with `audio.line_check` on `out/mix.wav`.
 
 ## The gate
 

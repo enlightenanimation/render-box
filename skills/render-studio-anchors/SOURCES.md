@@ -9,6 +9,6 @@ All text in this skill is our own. Sources were read for method only; nothing wa
 - MiniMax video generation API reference, https://platform.minimax.io/docs/api-reference/video-generation-v2-create, vendor documentation: up to 9 reference images, reference video and audio limits, and that reference mode and first/last-frame mode cannot be combined.
 - Gemini Omni Flash skill in Google's gemini-skills repository, https://github.com/google-gemini/gemini-skills, licence not checked (paraphrased only): two-frame interpolation from 3 to 10 s, first frame required for a last frame, references attached at the start.
 - Morphic's Omni guide, https://morphic.com/resources/how-to/gemini-omni-flash-1-2-guide, no licence stated (paraphrased only): stylised guide frames tend to be repainted toward photoreal, so the look must be named.
-- DINOv2, https://github.com/facebookresearch/dinov2, Apache-2.0 (not installed yet): the planned frame-similarity check at 0.85.
+- DINOv2, https://github.com/facebookresearch/dinov2, Apache-2.0 (ViT-S/14). The `dino` lane of `measure.visual` compares board and anchor at a warning threshold of 0.85.
 - OpenCV Zoo YuNet and SFace, https://github.com/opencv/opencv_zoo, MIT and Apache-2.0 (in the open image's light set): face detection and face similarity for identity evidence.
 - Previs-to-final, storyboard-consistency and previs-following-video reports (this project's research folder, our own text): best-of-3 anchors, fixed reference packs, verbatim wardrobe phrases, chaining last frames forward.

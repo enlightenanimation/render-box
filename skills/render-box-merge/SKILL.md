@@ -98,9 +98,9 @@ A type not listed is handled as generated media.
 | `merge.replay` | A fresh rebuild from merged sources matches the merged outputs under the env's determinism. |
 | `merge.record_valid` | The record accounts for every change and every hash resolves; no `conflicts/` file is left. |
 
-A check that could not run is `not_measured`, and it fails. Until the engine has `world_render_diff`, render the base,
-each side and the merge with one op and one set of params and difference them with `ffmpeg.run`; record the report's
-hash.
+Missing checks fail as `not_measured`. Render base, parents and merge identically. Use `world_render_diff` with ordered `frames`,
+optional `ids` and `edited` colours, and a fresh `idempotency_key`. Set `expect` to `changed` for visual edits. Follow with `call_wait`, inspect `out/metrics.json` and
+`out/heatmap.png` for unexplained changes and record report hashes.
 
 ## The merge record
 

@@ -7,7 +7,7 @@ Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters
 - Source: ops.py (OPS['ffmpeg.run'])
 - Status: offered
 - State: files
-- Also called: ffmpeg
+- Also called: FFmpeg command, ffmpeg, filter graph, 音视频命令
 - 'ffmpeg' also names, in rank order: `tool:ffmpeg`
 
 ## Guidance
@@ -30,7 +30,6 @@ Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters
 - [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this
 - [render-box-lottie-thorvg](../skill/render-box-lottie-thorvg.md) (`skill:render-box-lottie-thorvg`) uses this
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
-- [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
 - [render-box-studio](../skill/render-box-studio.md) (`skill:render-box-studio`) uses this
 - [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
 - [render-studio-edit](../skill/render-studio-edit.md) (`skill:render-studio-edit`) uses this

@@ -20,3 +20,4 @@ The OpenEXR library's Python binding, which reads blender.render's depth passes 
 
 - [Compare EXR sample order independently of scanline storage order](../method/compare-exr-sample-order-independently-of-scanline-storage-order.md) (`method:compare-exr-sample-order-independently-of-scanline-storage-order`) uses this
 - [Preserve extinction when subdividing a deep fog sample](../method/preserve-extinction-when-subdividing-a-deep-fog-sample.md) (`method:preserve-extinction-when-subdividing-a-deep-fog-sample`) uses this
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this

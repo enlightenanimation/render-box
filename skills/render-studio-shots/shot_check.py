@@ -13,7 +13,8 @@ rows carry ``where`` in take seconds and the take id as ``cue``; ``measure`` wri
 run it from a bash entry with the tool venv's python; it has not been run on the engine yet, so check its first output
 against a clip whose move you know (a pure pan gives tx only). Measure the take and the previs clay render of the same
 shot (conformed to the same fps and size), then compare them with ``follow``. Thresholds are starting values to
-calibrate on approved shots; DINOv2 is not installed yet, so S02 is a layout and edge correlation, not an embedding.
+calibrate on approved shots. S02 measures layout, edge correlation and colour. Run ``measure.visual`` separately
+with the ``ssim`` and ``dino`` lanes for DINOv2 evidence on the same anchor pairs.
 """
 
 from __future__ import annotations

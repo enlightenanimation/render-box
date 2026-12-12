@@ -12,3 +12,7 @@ Qhull's convex hulls and Delaunay triangulations, as a cmeel wheel.
 ## Links
 
 - requires [Qhull](../licence/qhull.md) (`licence:qhull`): licence field: Qhull
+
+## Linked from
+
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this

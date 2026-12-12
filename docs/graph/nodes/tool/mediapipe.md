@@ -27,7 +27,9 @@ Google on-device ML tasks (face, pose, hand landmarks); used for webcam face tra
 - [XR Animator (SystemAnimatorOnline)](../repo/butzyung--systemanimatoronline.md) (`repo:butzyung/systemanimatoronline`) uses this
 - [MediaPipe](../repo/google-ai-edge--mediapipe.md) (`repo:google-ai-edge/mediapipe`) part of this
 - [LivLiv Player](../repo/livliv-dev--player.md) (`repo:livliv-dev/player`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
 - [Identity Shape Error (ISE)](../verifier/identity-shape-error-for-face-reconstruction.md) (`verifier:identity-shape-error-for-face-reconstruction`) uses this

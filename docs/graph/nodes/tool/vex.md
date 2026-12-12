@@ -13,3 +13,7 @@ VexFlow-style music notation library that draws sheet music as SVG or canvas.
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT AND MPL-2.0
 - requires [MPL-2.0](../licence/mpl-2.0.md) (`licence:mpl-2.0`): licence field: MIT AND MPL-2.0
+
+## Linked from
+
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

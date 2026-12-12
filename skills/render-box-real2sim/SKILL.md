@@ -83,3 +83,7 @@ and correct the scale by that ratio. A solve with the wrong focal shows as pictu
 - Do not fit a pose to an object the queue shows occluded in every frame; film it from where it is visible.
 - Do not let an X-ray picture or its edges into a delivered frame: they are evidence under `qc/`, never film.
 - Do not use Pi3, VGGT or SAM 3 (licences); there is no second depth or segmentation model.
+
+## Choosing and checking image components
+
+Use `open3d` to compare registered point clouds and inspect distance outliers. Use `scipy` for a numerical fit and `scikit-learn` for outlier-resistant estimation. Reserve unseen points to check the transform. A fit that looks good on its inputs and fails elsewhere often needs a wider baseline or a corrected coordinate convention.

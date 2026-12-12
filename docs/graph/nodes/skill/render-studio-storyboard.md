@@ -10,6 +10,7 @@ Draw the studio film's boards - three 1K thumbnails per shot from the locked loo
 
 - uses [board.from_previs](../op/board.from_previs.md) (`op:board.from_previs`): skills/render-studio-storyboard/SKILL.md:12 names board.from_previs
 - uses [image.detect](../op/image.detect.md) (`op:image.detect`): skills/render-studio-storyboard/SKILL.md:47 names image.detect
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): skills/render-studio-storyboard/SKILL.md:49 names measure.visual
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-storyboard/SKILL.md:30 names sandbox.run
 
 ## Linked from

@@ -7,7 +7,7 @@ Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU 
 - Source: ops.py (OPS['physics.batch'])
 - Status: offered
 - State: world_derived
-- Also called: physics.batch
+- Also called: parallel simulation, physics replicas, physics.batch, 批量物理模拟
 
 ## Guidance
 
@@ -22,3 +22,4 @@ Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU 
 ## Linked from
 
 - [Size static contact buffers for batched MuJoCo GPU rollouts](../method/size-static-contact-buffers-for-batched-mujoco-gpu-rollouts.md) (`method:size-static-contact-buffers-for-batched-mujoco-gpu-rollouts`) uses this
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

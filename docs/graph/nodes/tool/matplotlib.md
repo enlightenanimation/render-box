@@ -12,3 +12,4 @@ Python plotting library for charts, figures and simple data graphics saved as im
 ## Linked from
 
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this

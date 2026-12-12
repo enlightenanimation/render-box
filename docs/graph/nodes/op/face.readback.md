@@ -7,7 +7,7 @@ Reads a rendered face back, the cheap check that a 3D or drawn face moves with i
 - Source: ops.py (OPS['face.readback'])
 - Status: offered
 - State: reads
-- Also called: face.readback
+- Also called: face motion check, face.readback, facial landmarks, 人脸关键点
 
 ## Guidance
 

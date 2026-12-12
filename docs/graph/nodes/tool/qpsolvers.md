@@ -12,3 +12,7 @@ One Python interface to many quadratic-programming solvers.
 ## Links
 
 - requires [LGPL-3.0](../licence/lgpl-3.0.md) (`licence:lgpl-3.0`): licence field: LGPL-3.0-or-later
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

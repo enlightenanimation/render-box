@@ -6,3 +6,6 @@ two cues, voice gate d07 r1"). Keep only rules that still hold, and prune the li
 
 ## Rules
 
+## Choosing and checking image components
+
+With an authorized voice reference, OpenVoice V2 uses the converter weights to transfer timbre. Match levels and check both the words and speaker similarity. If the result drops a word, compare the source read, the `sentencepiece` tokenization where used and the final alignment before changing the reference.

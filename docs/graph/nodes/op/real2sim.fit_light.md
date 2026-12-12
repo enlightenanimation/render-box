@@ -7,7 +7,7 @@ Each light's power, and optionally its colour, that make the scene's render matc
 - Source: ops.py (OPS['real2sim.fit_light'])
 - Status: offered
 - State: world_source
-- Also called: real2sim.fit_light
+- Also called: estimate illumination, light fitting, real2sim.fit_light, 光照拟合
 
 ## Guidance
 

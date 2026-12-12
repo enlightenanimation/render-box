@@ -1,0 +1,21 @@
+{
+ "schema": "studio.tempo_map.v1",
+ "bpm": [
+  [
+   0,
+   72
+  ]
+ ],
+ "meter": [
+  [
+   0,
+   "4/4"
+  ]
+ ],
+ "key": [
+  [
+   0,
+   "D minor"
+  ]
+ ]
+}

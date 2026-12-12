@@ -7,7 +7,7 @@ One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, 
 - Source: ops.py (OPS['model.preview'])
 - Status: offered
 - State: reads
-- Also called: model.preview
+- Also called: inspect 3D asset, model.preview, turntable preview, 模型转台预览
 
 ## Guidance
 

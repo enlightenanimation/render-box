@@ -7,7 +7,7 @@ Measures a physics.batch or physics.run result again (its out/rows.npz as trace,
 - Source: ops.py (OPS['physics.measure'])
 - Status: offered
 - State: reads
-- Also called: physics.measure
+- Also called: physics checks, physics.measure, simulation stability, 物理验证
 
 ## Guidance
 

@@ -7,7 +7,7 @@ Scores what a program drew against what the golden program drew, from their obje
 - Source: ops.py (OPS['measure.trace'])
 - Status: offered
 - State: reads
-- Also called: measure.trace
+- Also called: compare traces, measure.trace, trace verification, 运行轨迹对比
 
 ## Guidance
 

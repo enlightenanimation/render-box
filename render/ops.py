@@ -81,9 +81,8 @@ Public API:
 - ``OpSpec.default_wall_s`` (None keeps the ceiling), ``OpSpec.default_wall(params, items=())`` (the wall of a call
   that names none, ``protocol.default_wall_s``) and ``OpSpec.wall_guidance()``; ``public()``
   lists ``default_wall_s`` (one frame's, for a frame op) and ``join``.
-- ``OpSpec.long_job``: None for every row but a declared long job, which may run past the 30-second rule
-  (``LONG_JOB_RULE_S``) only on a dated ruling (``Bell, <d> <Mon> <yyyy>: <reason>``, ``LONG_JOB_RULING``, checked at
-  load); ``public()`` lists it. Today only ``splat.train`` (Bell, 10 Dec 2026).
+- ``OpSpec.long_job``: dated guidance for work planned in minutes. ``public()`` lists it for ``splat.train`` and
+  ``chem.batch``. The median warm budget for new model selection is separate from the wall of an individual call.
 - ``room(seen) -> int``: the ``max_output_files`` of an op whose output count was measured live.
 - What the image carries (the open image flavour, ``protocol.image_carries``): ``image_carries_of(image)`` reads an
   image's MANIFEST.json row (its ``carries``, written by the bake); ``IMAGE_CARRIES`` is ``CPU_IMAGE``'s, which this
@@ -218,9 +217,9 @@ class MachineType:
 SEAT_CORES, GPU_RESERVE_GIB = 4, 2
 #: Above this an op runs only on a G4 (an L4 has 24 GB); so does an op that misses 30 s on an L4.
 G4_ONLY_VRAM_GIB = 20
-#: The 30 s rule (Bell, 8 Dec 2026): a call takes under this on the GPU; a row past it declares Bell's ruling
-#: (``OpSpec.long_job``), whose form this pattern checks.
-LONG_JOB_RULE_S = 30
+#: Bell, 12 Dec 2026. Inclusive budgets for new candidates. Retain existing image pins and dated long-job notes.
+MODEL_WEIGHT_BYTES = 2_000_000_000
+LONG_JOB_RULE_S = 300
 LONG_JOB_RULING = re.compile(r"Bell, [0-9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20[0-9]{2}: .+")
 MACHINE_TYPES: dict[str, MachineType] = {
     "g4": MachineType("g4", "g4-standard-48", 48, 180, "NVIDIA RTX PRO 6000", "sm_120", 96, 8, True,
@@ -505,9 +504,8 @@ class OpSpec:
     #: runners only some images hold. The gateway lists the op unavailable on an image without it (``gce.ImageGate``);
     #: None for a row every image runs.
     image_label: tuple[str, str] | None = None
-    #: Bell's ruling that lets this row's calls run past the 30 s rule (``LONG_JOB_RULE_S``: a call takes under 30 s on
-    #: the GPU, and exceptions are Bell's), as he gave it, with its date: "Bell, 10 Dec 2026: ...". None for every row
-    #: held to the rule. A long job keeps its wall and its estimate like any row; its guidance says it is long and why,
+    #: A dated long-job ruling, for instance "Bell, 10 Dec 2026: ...". A long job keeps its wall and its estimate
+    #: like any row. Its guidance says it is long and why,
     #: and ``public()`` lists the ruling, so a call is planned in minutes, not seconds.
     long_job: str | None = None
 
@@ -2546,8 +2544,9 @@ CORE = Pack("core", (
                       "(render.motion.v1 for measure.motion) and out/report.json. Before they are written, motion.retarget's "
                       "clean-up runs on the read motion (a 3 Hz low-pass, the feet put on the ground, each plant held "
                       "by leg IK). The root travels as the subject's box "
-                      "moves in a still camera of hfov_deg (default 60): across from the box's middle, depth from its "
-                      "height; travel in_place keeps the root still. Then the motion is checked, and refused by name when "
+                      "moves in a still camera of hfov_deg (default 60): across from the box's middle, depth from hip-to-ankle "
+                      "scale when legs are seen in at least half the frames, otherwise from box height. The report's "
+                      "travel_depth_from names legs or box. travel in_place keeps the root still. Then the motion is checked, and refused by name when "
                       "it fails: MOCAP_REPROJECTION_HIGH (the skeleton, seen by the best weak-perspective camera each "
                       "frame, misses MediaPipe's body landmarks by more than 12 per cent of the body's height, median), "
                       "MOCAP_FOOT_SLIDE_HIGH (a planted foot, within 5 cm of the ground and steady in height, slides "
@@ -2560,7 +2559,7 @@ CORE = Pack("core", (
                       "on an L4: 5 s of 1080p takes about 25 s a call warm (33 s with a figure); the first call on a fresh "
                       "machine takes about 39 s, while the weights load from disk.")),
     # splat.train: a scene's Gaussian splats trained from its pictures and solved cameras with Brush (Apache-2.0) on
-    # Vulkan, the one long job (Bell, 10 Dec 2026). Its runner is worker/splat_train.py in the ML interpreter.
+    # Vulkan, a long job (Bell, 10 Dec 2026). Its runner is worker/splat_train.py in the ML interpreter.
     cpu_row("splat.train", image_label=("brush", "0-3-0"), state=DERIVED, machines=("l4",), vram_gib=SPLAT_TRAIN_VRAM_GIB,
             wall=SPLAT_TRAIN_WALL_S, default_wall=SPLAT_TRAIN_DEFAULT_WALL_S, max_files=3,
             declared=("out/splats.ply", "out/preview.png", "out/metrics.json"),
@@ -3356,18 +3355,18 @@ CORE = Pack("core", (
                       "(CHARGE_UNBALANCED). A check with nothing to read is not_applicable with its reason. readings "
                       "holds the formula, the closest approach, the energies, the RMSD series and the space group.")),
     # -- molecules and fluids: rows of one system stepped at once on a GPU (worker/chem.py, worker/particles.py) ------
-    # MACE with cuEquivariance's Apache layer fit 32 rows of 1,000 atoms in 30 GiB on a G4 (8 Dec 2026), under 1 GiB a
-    # row, so one L4 slot (10 GiB) holds a call of about eight; a larger one fails PHYSICS_OVERFLOW by name. The GPU
-    # bake's chem_mace case reads the peak of 8 rows x 1,008 atoms on each type it warms (CACHES.json, its "said").
-    # G4 only (10 Dec 2026): the L4 warm's sizing, 8 rows x 1,008 atoms x 50 MACE steps, took 52.5 s at a 22,514 MiB
-    # peak of the L4's 24 GiB and exited 1; the plan put chem.batch on the G4 alone past 10 GiB or 30 s.
-    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=("g4",), vram_gib=24.0,
+    # 12 Dec 2026 GPU image, chem_mace.said.sizing. Eight rows of 1,008 copper atoms for 50 MACE steps
+    # used 82,405 MiB on a G4. Seven of its 11.7 GiB slots leave just 1.4 GiB of margin. Reserve all eight
+    # for this op and leave the driver reserve untouched. The L4 ran out of memory at 22,514 MiB.
+    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=("g4",), vram_gib=90.0,
             command=_ops_tools("chem_batch_command"), declared=_SIM_OUTPUTS, params=_CHEM_BATCH,
-            est=estimate(10.0, "call", "estimate from G4 measurements of the same engines, 8 Dec 2026: OpenMM 8.6.1 "
-                         "ran a 1,000-atom system at about 4,000 ns/day alone and eight at 15,633 together under MPS; "
-                         "MACE-MPA-0 with cuEquivariance's Apache layer stepped eight 1,000-atom systems 24 times a "
-                         "second; first use compiles kernels"),
-            guidance=("Runs many replicas (rows) of one molecular system at once on a GPU and samples their energies "
+            long_job="Bell, 12 Dec 2026: allow full G4 chemistry batches as long jobs with the whole GPU reserved.",
+            est=estimate(100.0, "call", "estimate from the 12 Dec 2026 Spot G4 image check. MACE-MPA-0, mace-torch "
+                         "0.3.17, torch-sim-atomistic 0.7.0, torch 2.14.1+cu130 and cuEquivariance 0.10.0 took 97.4 s "
+                         "for 8 rows of 1,008 copper atoms over 50 steps. Time varies with engine and structure."),
+            guidance=("Long job on a whole G4. Plan for minutes. The 8-row MACE image check took 97.4 s and peaked "
+                      "at 82,405 MiB. Reduce count if a batch exceeds GPU memory. "
+                      "Runs many replicas (rows) of one molecular system at once on a GPU and samples their energies "
                       "and positions. engine openmm (default): OpenMM 8.6.1 on CUDA from a system and a state input, an "
                       "OpenMM System and State saved with openmm.XmlSerializer (build the force field, solvent and box "
                       "first, for example in sandbox.run), a Langevin integrator at temperature_k (300), "

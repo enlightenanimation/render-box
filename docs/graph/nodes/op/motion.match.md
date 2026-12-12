@@ -7,7 +7,7 @@ Picks and joins clips from the image's open motion library along a path.
 - Source: ops.py (OPS['motion.match'])
 - Status: offered
 - State: world_derived
-- Also called: motion.match
+- Also called: match motion, motion library search, motion.match, 动作匹配
 
 ## Guidance
 
@@ -16,3 +16,4 @@ Picks and joins clips from the image's open motion library along a path. path is
 ## Linked from
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this

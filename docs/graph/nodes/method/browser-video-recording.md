@@ -6,6 +6,7 @@ Separate browser control (real screenshots and states), a local renderer that co
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/browser-video-recording/SKILL.md
 - Also called: cursor animation, demo video, screen recording, zoom follow
+- 'screen recording' also names, in rank order: `op:web.capture`
 
 ## When to use
 

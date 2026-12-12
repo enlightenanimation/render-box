@@ -68,3 +68,7 @@ these steps make plates and props that a shot is built from, not text or interfa
 
 - Do not ask the model to invent a missing person's face or a real person's likeness.
 - Do not trust a cut-out you have not looked at on two backgrounds.
+
+## Choosing and checking image components
+
+Use `rembg` for a foreground matte when one subject dominates. Check the alpha edge over both white and black. Lost strands against both backgrounds point to the matte, while a colored fringe on just one background suggests premultiplication or spill.

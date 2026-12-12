@@ -7,7 +7,7 @@ Walks many simple agents to their goals around each other and around obstacles (
 - Source: ops.py (OPS['crowd.run'])
 - Status: offered
 - State: world_derived
-- Also called: crowd.run
+- Also called: crowd simulation, crowd.run, pedestrian movement, 人群模拟
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Walks many simple agents to their goals around each other and around obstacles (
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row crowd.run: writes out/measures.json
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): ops.py row crowd.run: its guidance names numpy
+
+## Linked from
+
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

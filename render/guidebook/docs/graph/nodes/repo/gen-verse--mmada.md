@@ -1,0 +1,15 @@
+# MMaDA
+
+Source repository · `repo:gen-verse/mmada`
+
+8B diffusion language model unifying image and text understanding and generation, aligned with chain-of-thought and UniGRPO.
+
+- Source: https://github.com/Gen-Verse/MMaDA
+- Pinned at: 3cdb8709635beb29f66e4e23cd66060872ac3996
+- Licence: MIT
+- Also called: mmada
+
+## Links
+
+- alternative to [BAGEL](bytedance-seed--bagel.md) (`repo:bytedance-seed/bagel`): both unified understand-and-generate models named in the same trend post
+- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT

@@ -33,3 +33,4 @@ Python library for programmatically building mathematical explainer animations.
 - [Manim (Community)](../repo/manimcommunity--manim.md) (`repo:manimcommunity/manim`) part of this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
+- [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this

@@ -118,6 +118,8 @@ ERROR_CODES = frozenset({
     # (``worker/molecule_check.py``: atoms, elements, positions, declared bonds, backbone): no frame rendered, and
     # ``out/molecules.json`` names the file and the check.
     "MOLECULE_MISMATCH",
+    "MOCAP_NO_SUBJECT", "MOCAP_CLIP_TOO_SHORT", "MOCAP_NO_PERSON",
+    "MOCAP_REPROJECTION_HIGH", "MOCAP_FOOT_SLIDE_HIGH", "MOCAP_JOINT_LIMITS",
     # Library refusals when accepting a call or retrying one whose input was removed.
     "LIBRARY_ADDRESS_INVALID", "LIBRARY_QUERY_INVALID", "LIBRARY_QUERY_TOO_DEEP", "LIBRARY_NOT_FOUND",
     "LIBRARY_REF_CHANGED", "LIBRARY_TAKEN_DOWN", "LIBRARY_RATE_LIMITED", "LIBRARY_LOADING",

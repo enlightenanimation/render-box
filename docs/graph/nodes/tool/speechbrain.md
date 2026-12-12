@@ -17,6 +17,7 @@ Open-source speech toolkit with models for recognition, speaker identification a
 
 - [audio.speaker_match](../op/audio.speaker_match.md) (`op:audio.speaker_match`) uses this
 - [audio.voice_consistency](../op/audio.voice_consistency.md) (`op:audio.voice_consistency`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this
 - [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this

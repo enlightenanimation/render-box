@@ -6,9 +6,12 @@ description: Build, relax and move molecules and crystals on Render Box's CPU ma
 # Chemistry on Render Box
 
 Read `render-box` first for the call flow. Two CPU ops carry chemistry; `chem.batch` (OpenMM, MACE-MPA-0) stays on the
-hosted service's GPU machines and is a separate op.
+hosted service's G4 machines. Treat it as a long job. Check `render_ops` for availability before quoting a batch.
 
-Both ops run in the chemistry interpreter `/opt/tools/chem`, from the next image bake. Until then, and on an image
+OpenMM takes system and state XML files. MACE takes a structure such as extended XYZ. Reduce `count` on GPU memory errors.
+Check energy drift in `out/measures.json` and diverged rows in `out/rows.npz`. See [G4 measurements](batch.md).
+
+The two CPU ops run in the chemistry interpreter `/opt/tools/chem`. On an image
 without it, they refuse `NOT_IN_IMAGE`; `render setup --only python.chem` fetches it on a native host. tblite
 (GFN2-xTB) has Linux x86_64 wheels only, so an arm64 image has no `engine: "xtb"`.
 
@@ -139,7 +142,5 @@ thousand atoms a molecule and cartoon for proteins. 4HHB in cartoon at 1280x720 
 
 ## Next work
 
-- `chem.run` engines `openmm` and `mace` on the G4. A model enters an image only after a G4 timing under 30 s with at
-  most 1 GB of weights; until then this stays the GPU's `chem.batch`.
 - RXNMapper (MIT) for reaction atom mapping: it needs PyTorch and transformers, so it waits for a timed GPU or CPU row.
 - Packmol (MIT) to pack solvent boxes before MD.

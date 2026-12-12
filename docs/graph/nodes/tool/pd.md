@@ -16,3 +16,4 @@ Pure Data: a visual dataflow language for audio, run headless from patches.
 ## Linked from
 
 - [sound.patch](../op/sound.patch.md) (`op:sound.patch`) uses this
+- [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this

@@ -6,6 +6,7 @@ Put every beat time in one timeline JSON that both the video components and a pr
 
 - Source: https://github.com/whaleyxbt/claude-motion/blob/6f80380b91858dad66524a5b34e027dad656d538/.claude/skills/motion-design/SKILL.md
 - Also called: cue sheet, procedural sfx, timeline.json
+- 'cue sheet' also names, in rank order: `op:sound.cues`
 - 'timeline json' also names, in rank order: `method:assemble-a-game-capture-edit-from-one-timeline-file`
 
 ## When to use

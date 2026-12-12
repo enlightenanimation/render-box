@@ -1,6 +1,6 @@
 ---
 name: render-box-audio
-description: Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with FFmpeg, the audio sheet and the mix gate). Load it before you write a music cue, render or mix a stem, or claim anything about how a film sounds.
+description: Check RMS, peak level, band energy and CLAP reference similarity. Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with FFmpeg, the audio sheet and the mix gate). Load it before you write a music cue, render or mix a stem, or claim anything about how a film sounds.
 ---
 
 # Sound on Render Box, for an agent that cannot hear
@@ -11,7 +11,7 @@ does not land in picture and sound is not fixed by a caption, a card or text on 
 
 ## Where the tools are
 
-mido, FluidSynth, librosa and beat_this run inside `sandbox.run` with a `bash` entry (no dedicated op), on the
+mido, FluidSynth, librosa and beat_this run inside `sandbox.run` with a `bash` entry for custom analysis, on the
 open and the hosted image, which carry the light set. `ffmpeg` and the `audio.process` op need no group. Probe first
 with a one-line script: `ls /opt/tools/ml/bin/python /usr/bin/fluidsynth`.
 
@@ -26,6 +26,18 @@ with a one-line script: `ls /opt/tools/ml/bin/python /usr/bin/fluidsynth`.
 
 Not installed: pyfluidsynth, madmom (non-commercial models), any audio captioner. pretty_midi (`/opt/tools/ml`) and pyloudnorm (`/opt/tools/venv`) are in the light set. Never use
 `media.evidence` for sound gates: it gives 24 kHz mono windows, so stereo and anything above 12 kHz cannot be measured.
+
+## Measure a passage or compare timbre
+
+- To locate a quiet line or a masking instrument, call `audio.measure` with `audio` and the same `start_s` and
+  `end_s` on the mix and the isolated stem. The end must follow the start. Set `bands` to the frequency ranges
+  you need in `name:low-high` Hz. Compare RMS, peak dBFS and band energy in `out/audio_measure.json`. Check the
+  first audio stream and the time window before raising gain. Keep the EBU loudness check for delivery.
+- For likeness, give `measure.audio_match` a `candidate` list and either a one-element `prompt` list with optional
+  `negatives`, or a `reference` list, or both. Use recordings for similar percussion and short notes. GPU CLAP
+  confuses close instruments by text. Read `out/metrics.json` for silence blockers, reference cosine and prompt
+  share. Resolve silence first. Compare FAD only across similarly sized sets of windows. Pair the ranking with
+  `sound.measure` for signal quality. A high cosine cannot clear a failed signal check.
 
 ## Inputs
 
@@ -132,3 +144,7 @@ music -3 dB in that span; KEEP the downbeat swell at 16.0 s. Rerun: 11.8 LU, B12
 - Use beat_this with `dbn=True` (it needs madmom) or install madmom, pyfluidsynth or a GPL SoundFont.
 - Trust a whisper transcript as proof of speech: it writes `[MUSIC]` over music.
 - Loosen a threshold to pass. Thresholds are starting values calibrated on the first 20 artefacts, then frozen.
+
+## Choosing and checking image components
+
+Resample once with `soxr` and check sample count against duration at the new rate. For binaural work, `sadie-ii-d2-48k` supplies measured responses. Inspect SOFA axes and rate with `h5py`. Check a stationary source on each side before automating movement. Reversed direction often signals a swapped channel or azimuth convention.

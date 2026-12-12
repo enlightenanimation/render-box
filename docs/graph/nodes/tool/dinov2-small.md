@@ -13,3 +13,7 @@ DINOv2 ViT-S/14, Meta's small self-supervised image encoder; measure.visual's di
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
 - uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): tool:dinov2-small summary names measure.visual
+
+## Linked from
+
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this

@@ -7,7 +7,7 @@ Scores sounds with LAION CLAP larger_clap_general (Apache-2.0, its weights in fp
 - Source: ops.py (OPS['measure.audio_match'])
 - Status: offered
 - State: reads
-- Also called: measure.audio_match
+- Also called: audio similarity, match reference sound, measure.audio_match, 音频相似度
 
 ## Guidance
 
@@ -17,3 +17,7 @@ Scores sounds with LAION CLAP larger_clap_general (Apache-2.0, its weights in fp
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row measure.audio_match: writes out/metrics.json
 - uses [tone](../tool/tone.md) (`tool:tone`): ops.py row measure.audio_match: its guidance names tone
+
+## Linked from
+
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this

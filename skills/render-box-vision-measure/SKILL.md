@@ -1,6 +1,6 @@
 ---
 name: render-box-vision-measure
-description: Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf, OpenCV optical flow, Tesseract). Load it before any gate needs a number about a picture: acting and limb quality, identity, depth layers, cuts, camera moves, flicker or encode quality.
+description: Compare render replays, hard cuts, DINOv2 likeness and image-text alignment. Use Render Box's CPU vision tools as measuring instruments with thresholds (MediaPipe pose, hands and face, Depth Anything V2 Small, YuNet and SFace, ByteTrack trackers, PySceneDetect, vmaf, OpenCV optical flow, Tesseract). Load it before any gate needs a number about a picture: acting and limb quality, identity, depth layers, cuts, camera moves, flicker or encode quality.
 ---
 
 # Vision instruments on Render Box
@@ -40,6 +40,19 @@ same look; limit `min_dino`) for look-dev and anchor similarity. DINO holds thro
 SSIM and drops when subject, style or layout changes; pair it with a pixel lane, never let it gate alone. Not installed
 yet: RAFT, SyncNet, CLIP. When a gate names one, report `not_measured` with that reason; never substitute another
 score under its name. Depth Anything V2 Base, Large and Giant are non-commercial and are never used.
+
+## Replay, editing rhythm and prompt alignment
+
+- `measure.replay` takes `record` and `rerun`, two distinct uncached records of the same inputs, op and version.
+  Compare hashes for deterministic output. With `mode` set to `tolerance`, pair each changed output in `first`
+  and `second` in the same order and declare tolerances up front. Inspect `replay.first_divergence` in
+  `out/metrics.json`. A cache hit supplies no replay evidence.
+- `measure.cuts` takes `video` and hard cut times in seconds as `cuts`. Leave dissolves out. Read missed and
+  spurious frames in `out/metrics.json` against the timeline. A brief flash that returns within two frames is
+  spurious. Check the source edit before changing the default two-frame tolerance.
+- `measure.text_match` takes one video or ordered pictures as `candidate`, a one-item `prompt` list and optional
+  `negatives`. Inspect each sampled frame's nearest text in `out/metrics.json`. Reject flat frames and caption
+  shortcuts. A high prompt share ranks candidates only alongside measured visual checks.
 
 ## Object logs: measure.trace and measure.layout
 
