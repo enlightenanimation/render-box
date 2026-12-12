@@ -4,6 +4,7 @@
     python3 docs/index/graph_bench.py --probes F --engine DIR  # another probe file, or another copy of the engine
     python3 docs/index/graph_bench.py --json                   # the scores as JSON (what build_index.py records)
     python3 docs/index/graph_bench.py --version 1              # round 1's scoring: answerable probes only
+    python3 docs/index/graph_bench.py --surface matches        # score the ranked shortlist separately
 
 A probe is ``{name, stratum, brief, expected, path?}``. ``expected`` lists the right answers: a node id
 (``method:...``, ``op:...``) or a guide path (``skills/<name>/SKILL.md``); any one counts. A skill's node and its
@@ -17,6 +18,10 @@ Three systems answer every brief, each a ranked list of pages:
   word, else the ranked candidates, in the order served;
 - ``docs_only``: the same call with the knowledge graph taken away (skills, documents and examples only);
 - ``bm25``: plain Okapi BM25 (k1 1.2, b 0.75) over the full text of every page both lists can serve.
+
+The default surface is the historical guide list. With --surface matches, agent and docs_only instead use the
+ranked matches exactly as served, including an empty shortlist. Missing ranks stay empty even when there are
+literal guide hits. BM25 is unchanged. Compare results only within one surface and one version.
 
 Two versions score the same files (``VERSION`` is the current one, recorded in every result). Version 2 adds the
 no-answer probe: ``stratum`` ``no_answer`` and ``expected`` ``[]``, a brief nothing in the tree answers. It counts
@@ -55,6 +60,13 @@ NO_ANSWER = "no_answer"
 K1, B = 1.2, 0.75
 
 
+def engine_dir(root: Path) -> Path:
+    """Accept the source engine directory and either the root or render/ in a public checkout."""
+    if not (root / "guides.py").is_file() and (root / "render" / "guides.py").is_file():
+        return root / "render"
+    return root
+
+
 def load_guides(engine: Path):
     """``guides.py`` of ``engine`` as served, imported under its own package name so two copies never mix."""
     name = "graph_bench_engine_" + hashlib.sha256(str(engine.resolve()).encode()).hexdigest()[:8]
@@ -79,7 +91,11 @@ def norm(text: str) -> str:
 
 
 class Bench:
-    def __init__(self, engine: Path) -> None:
+    def __init__(self, engine: Path, surface: str = "legacy") -> None:
+        if surface not in ("legacy", "matches"):
+            raise ValueError(f"unknown search surface {surface!r}")
+        self.surface = surface
+        engine = engine_dir(engine)
         self.module = load_guides(engine)
         self.guides = self.module.Guides(engine)
         graph = self.guides.graph
@@ -89,8 +105,10 @@ class Bench:
         for e in graph["edges"]:
             self.linked |= {(e["from"], e["to"]), (e["to"], e["from"])}
         self.bare = self.module.Guides(engine)
-        self.bare.__dict__["node_rows"] = ()  # the same guides with the knowledge graph taken away
+        self.bare.__dict__["graph"] = {"nodes": [], "edges": []}  # no graph-derived aliases or profiles either
+        self.bare.__dict__["node_rows"] = ()
         self._bm25 = None
+        self.guide_pages = {row["path"] for row in self.guides.rows} | {n["page"] for n in self.nodes.values()}
 
     # -- answers --------------------------------------------------------------------------------------------------
 
@@ -99,13 +117,14 @@ class Bench:
 
     def pages(self, ref: str) -> set[str]:
         """Every page that is the answer ``ref`` names."""
-        if "/" in ref.split(":", 1)[0] or ref.endswith(".md"):
+        # Repository and project IDs may themselves end in ".md". Resolve IDs before file suffixes.
+        node = self.node(ref)
+        if node is None and ref in self.guide_pages:
             m = re.fullmatch(r"skills/([^/]+)/SKILL\.md", ref)
             node = self.node(f"skill:{m.group(1)}") if m else None
             return {ref, *([node["page"]] if node else [])}
-        node = self.node(ref)
         if node is None:
-            raise SystemExit(f"graph_bench: no node {ref!r}")
+            raise SystemExit(f"graph_bench: no node or standalone guide {ref!r}")
         out = {node["page"]}
         if node["type"] == "skill":
             out.add(f"skills/{node['name']}/SKILL.md")
@@ -117,7 +136,7 @@ class Bench:
         found = []
         for ref in [*probe["expected"], *(probe.get("path") or ())]:
             node = self.node(ref)
-            names = [ref.split(":", 1)[-1].rsplit("/", 1)[-1]] if node else [ref.split("/")[-2]]
+            names = [ref.split(":", 1)[-1].rsplit("/", 1)[-1]] if node else [Path(ref).parent.name or Path(ref).stem]
             if node:
                 names.append(node["name"])
             found += [n for n in names if len(norm(n)) >= 4 and f" {norm(n)} " in brief]
@@ -127,6 +146,10 @@ class Bench:
 
     def served(self, guides, brief: str) -> list[str]:
         answer = guides.listing(None, brief)
+        if self.surface == "matches":
+            if "matches" not in answer:
+                raise SystemExit("graph_bench: this engine does not expose ranked matches")
+            return [row["path"] for row in answer["matches"]]
         return [row["path"] for row in answer["guides"] or answer.get("candidates") or ()]
 
     def bm25(self, brief: str) -> list[str]:
@@ -187,19 +210,23 @@ def validate(bench: Bench, probes: list[dict], version: int = VERSION) -> None:
             bad.append(f"{p.get('name')}: only a version-2 no_answer probe has expected [] (and no path)")
         for ref in [*p.get("expected", ()), *(p.get("path") or ())]:
             bench.pages(ref)  # an unknown id stops here
+        if any(bench.node(ref) is None for ref in (p.get("path") or ())):
+            bad.append(f"{p.get('name')}: a path must contain only node IDs")
         if bench.leaks(p):
             bad.append(f"{p['name']}: brief names its answer {bench.leaks(p)}")
     if bad:
         raise SystemExit("graph_bench: probes that cannot be scored: " + "; ".join(map(str, bad[:20])))
 
 
-def score(engine: Path, probes: list[dict], version: int = VERSION) -> dict[str, Any]:
+def score(engine: Path, probes: list[dict], version: int = VERSION, surface: str = "legacy") -> dict[str, Any]:
     """Each system's scores on ``probes``; version 1 leaves the no-answer probes out."""
     if version == 1:
         probes = [p for p in probes if p.get("stratum") != NO_ANSWER]
-    bench = Bench(engine)
+    bench = Bench(engine, surface)
     validate(bench, probes, version)
     out: dict[str, Any] = {"version": version, "probes": len(probes), "systems": {}}
+    if surface != "legacy":
+        out["surface"] = surface
     for system in SYSTEMS:
         per: dict[str, list] = {}
         misses = []
@@ -244,6 +271,8 @@ def table(result: dict) -> str:
         n = result["systems"]["agent"]["all" if key == "all" else "by_stratum"]
         n = n["n"] if key == "all" else n[key]["n"]
         lines.append(f"{key:<12} {n:>4}  " + "  ".join(cells))
+    if result.get("surface"):
+        lines.insert(0, f"Search surface {result['surface']}")
     return "\n".join(lines)
 
 
@@ -253,10 +282,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--engine", type=Path, default=ENGINE, help="the engine folder to score (default: this one)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--version", type=int, choices=(1, 2), default=VERSION)
+    ap.add_argument("--surface", choices=("legacy", "matches"), default="legacy")
     args = ap.parse_args(argv)
     probes = read_probes(args.probes)
     result = {"scorer_sha256": scorer_sha256(), "probes_sha256": hashlib.sha256(args.probes.read_bytes()).hexdigest(),
-              **score(args.engine, probes, args.version)}
+              **score(args.engine, probes, args.version, args.surface)}
     print(json.dumps(result, indent=1, sort_keys=True) if args.json else table(result))
     return 0
 

@@ -20,4 +20,3 @@ Write a film's theme and tempo map after the script (stage 4), then its score as
 - uses [mido](../tool/mido.md) (`tool:mido`): skills/render-studio-score-sound/SKILL.md:20 names mido
 - uses [musescore-general-soundfont](../tool/musescore-general-soundfont.md) (`tool:musescore-general-soundfont`): skills/render-studio-score-sound/SKILL.md:42 names MuseScore General
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-studio-score-sound/SKILL.md:86 names numpy
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-score-sound/SKILL.md:60 names tone

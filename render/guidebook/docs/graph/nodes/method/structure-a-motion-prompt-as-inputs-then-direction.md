@@ -41,6 +41,7 @@ joeseesun/opus-video-prompts prompts/15-ui-morph-loop.md and prompts/16-high-end
 
 ## Links
 
+- part of [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`): graph-locators.json: definition read in charlie947/motion-graphics-skills at 229022ebca76972e119e36ada23a1648d51665ab, skills/motion-prompt-writer/SKILL.md
 - part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`): method:structure-a-motion-prompt-as-inputs-then-direction provenance names 'joeseesun opus video prompts'
 
 ## Linked from

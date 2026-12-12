@@ -37,7 +37,7 @@ A speed gain with one differing output means the change altered numerics, not ju
 
 ## Provenance
 
-post:2112264559562285200 (Strata 0.2.0-beta release, github.com/Niko1221/Strata)
+saved reference (Strata 0.2.0-beta release, github.com/Niko1221/Strata)
 
 ## Links
 

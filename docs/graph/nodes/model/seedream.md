@@ -2,10 +2,11 @@
 
 Model · `model:seedream`
 
-ByteDance image model used for plates and keyframes in start/end-frame recipes.
+ByteDance lists the Seedream image generation family in its model catalogue. This entry selects no specific release.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://seed.bytedance.com/en/models/) · Check weights, terms and access separately.
 
 ## Links
 

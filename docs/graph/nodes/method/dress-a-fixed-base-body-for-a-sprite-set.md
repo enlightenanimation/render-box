@@ -4,7 +4,7 @@ Method · `method:dress-a-fixed-base-body-for-a-sprite-set`
 
 Keep a single unclothed base-body sprite (pose, size, outline) and have an image model or artist draw each character's outfit and hair over it, so every character shares proportions, anchor points and animation frames.
 
-- Source: post:2126306627548852665
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: base body template, character set from doll, paper doll sprites
 
 ## When to use
@@ -37,4 +37,4 @@ Feet or head shift between characters, or outfits change body proportions, so sh
 
 ## Provenance
 
-x.com post 2126306627548852665 (@benchmark_lb900, Gemini Carbon demo)
+saved reference (Gemini Carbon demo)

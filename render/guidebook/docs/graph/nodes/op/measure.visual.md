@@ -35,3 +35,16 @@ Compares a candidate render with a reference: each of candidate and reference li
 - [Blender reference visual-match checklist (8 of 10 categories)](../verifier/blender-reference-visual-match-checklist.md) (`verifier:blender-reference-visual-match-checklist`) alternative to this
 - [Pixel compare of two live WebGL pages under a held frame loop](../verifier/held-frame-loop-pixel-compare.md) (`verifier:held-frame-loop-pixel-compare`) alternative to this
 - [SSIM](../verifier/ssim.md) (`verifier:ssim`) alternative to this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [NVIDIA FLIP evaluation implementation](https://github.com/NVlabs/flip) · Reviewed 2026-12-12 · measure.visual defines an optional flip lane for mean FLIP error on low-dynamic-range frames. max_flip sets a warning limit when the evaluator is present.
+  **Limit** · The documented images omit flip_evaluator. A requested lane then reports not_measured. Other visual checks can still run.
+- [Wang et al. structural similarity paper](https://www.cns.nyu.edu/pub/lcv/wang03-reprint.pdf) · Reviewed 2026-12-12 · measure.visual computes block SSIM on luminance. With expect set to match, it combines a nonnegative structural score with a CIE76 color penalty and averages over frames.
+  **Limit** · The block implementation and composite match score are local choices. A threshold from a different SSIM implementation needs recalibration.
+- [Learned perceptual image patch similarity paper](https://arxiv.org/abs/1801.03924) · Reviewed 2026-12-12 · measure.visual can compare reference and candidate frames using LPIPS v0.1 on AlexNet. Lower distance indicates greater similarity and max_lpips can flag a large frame error.
+  **Limit** · The optional weights must be present. Human patch judgments in the paper cannot set a universal threshold for a whole rendered shot.
+- [DINOv2 visual representation paper](https://arxiv.org/abs/2304.07193) · Reviewed 2026-12-12 · measure.visual can compare DINOv2 ViT-S/14 image embeddings by cosine similarity. min_dino can warn on a low similarity frame.
+  **Limit** · This optional representation can miss local pixel changes. Downstream benchmark results do not certify an edit or establish identity.

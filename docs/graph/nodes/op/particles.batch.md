@@ -23,3 +23,14 @@ Steps many copies (rows) of a block of fluid particles at once on a GPU and samp
 ## Linked from
 
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Sequential dam-break experiment and SPH comparison](https://www.mdpi.com/2077-1312/8/11/905) · For particles.batch, compare the simulated and filmed water fronts at synchronized times using a common length scale and release instant.
+  **Limit** · The paper uses a different sequential dam-break setup. Collect matched reference footage for this geometry before drawing conclusions about MPM or SPH.
+- [Newton SolverImplicitMPM API](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverImplicitMPM.html) · Reviewed 2026-12-12 · particles.batch with engine mpm uses Newton’s implicit material-point solver with separate worlds. Record spacing, voxel_size, dt, max_iterations and viscosity when comparing runs.
+  **Limit** · This path uses metres and seconds. Particle counts, grid resolution and solver iterations jointly affect convergence. The alternative SPH engine has different units.
+- [NVIDIA Warp SPH example kernels](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/examples/core/example_sph.py) · Reviewed 2026-12-12 · particles.batch with engine sph adapts Warp’s neighbour-query kernels. The worker keeps seeded copies in separate boxes with a smoothing-length gap and uses spacing to set the smoothing length.
+  **Limit** · The example uses its own unit system. Equal numeric dt or velocity across the two engines does not give an equivalent physical test.

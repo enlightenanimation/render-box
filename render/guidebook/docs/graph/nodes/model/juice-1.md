@@ -2,10 +2,11 @@
 
 Model · `model:juice-1`
 
-Model trained to reason as a designer; vendor benchmark claims it beats frontier LLMs on design taste. Candidate reviewer for layout gates.
+Juice documents the juice-1 identifier in a design request. Design quality needs independent evaluation.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://tryjuice.ai/platform/docs/quick-start) · Check weights, terms and access separately.
 - Also called: design taste model
 
 ## Links

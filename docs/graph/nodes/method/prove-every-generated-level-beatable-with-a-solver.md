@@ -38,7 +38,7 @@ Solver uses simplified physics and passes rooms the real game cannot clear.
 
 ## Provenance
 
-repo:nearbycoder/jeste; post:2129433153462833328
+repo:nearbycoder/jeste; saved reference
 
 ## Linked from
 

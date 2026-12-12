@@ -39,7 +39,7 @@ Drift of the subject or a camera that keeps moving past the stated stop means th
 
 ## Provenance
 
-github.com/AustinZ21/cinematic-skills; post:2129923891623510067
+github.com/AustinZ21/cinematic-skills; saved reference
 
 ## Links
 

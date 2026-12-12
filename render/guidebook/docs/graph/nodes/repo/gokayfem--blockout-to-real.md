@@ -18,3 +18,4 @@ Rebuilds grey Blender blockouts with PBR materials and fitted lights against gen
 ## Linked from
 
 - [Make a grey blockout photoreal by a target image and UV back-projection](../method/make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection.md) (`method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`) part of this
+- [LPIPS](../verifier/lpips.md) (`verifier:lpips`) part of this

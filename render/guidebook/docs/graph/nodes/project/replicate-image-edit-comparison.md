@@ -2,7 +2,7 @@
 
 Project · `project:replicate-image-edit-comparison`
 
-Replicate thread comparing current image editing models side by side on object removal, text editing and style transfer.
+Replicate compares image editing models side by side on object removal, lettering and style transfer. Results are example-specific.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://replicate.com/blog/compare-image-editing-models
 - Also called: image edit model comparison

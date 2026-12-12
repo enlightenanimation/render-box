@@ -15,4 +15,5 @@ Small Video Depth Anything checkpoint that estimates temporally consistent depth
 
 ## Linked from
 
+- [video.depth](../op/video.depth.md) (`op:video.depth`) uses this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this

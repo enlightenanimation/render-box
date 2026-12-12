@@ -36,10 +36,11 @@ Model misreads small glyphs or tables in the frames; facts from compacted turns 
 
 ## Provenance
 
-post:2100807120614834655; post:2100815992079446431; https://omp.sh
+saved reference; saved reference; https://omp.sh
 
 ## Links
 
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): graph-locators.json: definition read in can1357/oh-my-pi at 28d999a1b096beb5f5790340038ef2549b40b13c, packages/snapcompact/README.md
 - uses [omp agent harness](../project/omp.md) (`project:omp`): method:render-old-agent-context-into-png-frames-for-compaction provenance names 'omp'
 
 ## Linked from

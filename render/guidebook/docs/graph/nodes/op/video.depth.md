@@ -18,7 +18,7 @@ Estimates relative depth for each frame of a clip with Video Depth Anything Smal
 
 ## Links
 
-- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row video.depth: its guidance names Depth Anything
+- uses [video-depth-anything-small](../tool/video-depth-anything-small.md) (`tool:video-depth-anything-small`): ops.py row video.depth: its guidance names Video Depth Anything Small
 
 ## Linked from
 
@@ -28,3 +28,10 @@ Estimates relative depth for each frame of a clip with Video Depth Anything Smal
 - [ViPE](../repo/nv-tlabs--vipe.md) (`repo:nv-tlabs/vipe`) alternative to this
 - [VisionDepth3D](../repo/visiondepth--visiondepth3d.md) (`repo:visiondepth/visiondepth3d`) uses this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Video Depth Anything paper](https://arxiv.org/abs/2501.12375) · For video.depth, compare relative depth ordering against labeled pairs and measure drift on tracked surfaces.
+  **Limit** · Framewise renormalization can conceal flicker. Relative depth results cannot justify claims about absolute distances.

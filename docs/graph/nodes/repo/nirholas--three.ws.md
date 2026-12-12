@@ -68,11 +68,17 @@ Large monorepo for an agent platform with a text- and image-to-3D generation ser
 - [Write self-contained agent work orders](../method/write-self-contained-agent-work-orders.md) (`method:write-self-contained-agent-work-orders`) part of this
 - [Yield batch generation to interactive jobs with a resumable manifest](../method/yield-batch-generation-to-interactive-jobs-with-a-resumable-manifest.md) (`method:yield-batch-generation-to-interactive-jobs-with-a-resumable-manifest`) part of this
 - [3D viewer diverse-model corpus check](../verifier/3d-viewer-diverse-model-corpus-check.md) (`verifier:3d-viewer-diverse-model-corpus-check`) part of this
+- [Agent turn eval with failure reasons and latency SLA](../verifier/agent-turn-eval-with-failure-reasons-and-latency-sla.md) (`verifier:agent-turn-eval-with-failure-reasons-and-latency-sla`) part of this
+- [Frozen text-to-3D prompt bench](../verifier/frozen-text-to-3d-prompt-bench.md) (`verifier:frozen-text-to-3d-prompt-bench`) part of this
+- [GLB asset budget gate](../verifier/glb-asset-budget-gate.md) (`verifier:glb-asset-budget-gate`) part of this
 - [GLB structural diff with a severity gate](../verifier/glb-structural-diff-severity-gate.md) (`verifier:glb-structural-diff-severity-gate`) part of this
 - [Hash-chained agent action ledger verification](../verifier/hash-chained-agent-action-ledger.md) (`verifier:hash-chained-agent-action-ledger`) part of this
 - [Hostile skill import scan](../verifier/hostile-skill-import-pattern-scan.md) (`verifier:hostile-skill-import-pattern-scan`) part of this
+- [Identity Shape Error (ISE)](../verifier/identity-shape-error-for-face-reconstruction.md) (`verifier:identity-shape-error-for-face-reconstruction`) part of this
 - [Idle and walk limb-motion sweep across bone conventions](../verifier/idle-walk-limb-motion-sweep-across-bone-conventions.md) (`verifier:idle-walk-limb-motion-sweep-across-bone-conventions`) part of this
 - [MCP tool schema portability gate](../verifier/mcp-tool-schema-portability-gate.md) (`verifier:mcp-tool-schema-portability-gate`) part of this
 - [Multi-view physical plausibility VLM judge](../verifier/multiview-physical-plausibility-vlm-judge.md) (`verifier:multiview-physical-plausibility-vlm-judge`) part of this
 - [Rigged result check: skeleton, weights, retarget](../verifier/rigged-result-skeleton-weights-retarget-check.md) (`verifier:rigged-result-skeleton-weights-retarget-check`) part of this
+- [Seeded text-to-motion eval set](../verifier/seeded-text-to-motion-prompt-eval-set.md) (`verifier:seeded-text-to-motion-prompt-eval-set`) part of this
 - [Sim-ready drop-settle and sensor label check](../verifier/simready-drop-settle-and-sensor-label-check.md) (`verifier:simready-drop-settle-and-sensor-label-check`) part of this
+- [usdchecker and asset validator on every USD export](../verifier/usdchecker-and-asset-validator-on-every-usd-export.md) (`verifier:usdchecker-and-asset-validator-on-every-usd-export`) part of this

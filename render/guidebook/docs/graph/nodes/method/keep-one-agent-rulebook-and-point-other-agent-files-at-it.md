@@ -41,6 +41,7 @@ https://github.com/New-Altitude/Oddboro/blob/653d92456fc8970c562beaccd250a87470a
 
 ## Links
 
+- part of [bambu-printer-mcp](../repo/dmontgomery40--bambu-printer-mcp.md) (`repo:dmontgomery40/bambu-printer-mcp`): graph-locators.json: definition read in dmontgomery40/bambu-printer-mcp at 8d48dff8466b58dd7db7684f090d8e5e2023f3a5, AGENTS.md
 - part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): method:keep-one-agent-rulebook-and-point-other-agent-files-at-it provenance names 'new altitude oddboro'
 
 ## Linked from

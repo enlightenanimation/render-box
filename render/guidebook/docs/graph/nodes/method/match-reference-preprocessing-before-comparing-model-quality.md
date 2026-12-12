@@ -2,9 +2,9 @@
 
 Method · `method:match-reference-preprocessing-before-comparing-model-quality`
 
-Before judging a ported model as worse, check that image tiling, resizing and rounding match the reference implementation exactly.
+Check LFM2 image preprocessing against the reference implementation. Compare image size, resize, grid, tiles, width and height before attributing a difference to the model.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/ggml-org/llama.cpp/blob/4a45de4f2c68f3d144f6c2431ad7c1da7e53c99e/tests/test-mtmd-impl.cpp
 - Also called: preprocessing parity, tiling rounding mismatch
 
 ## When to use
@@ -37,4 +37,4 @@ Quality loss that appears only at certain aspect ratios or sizes.
 
 ## Provenance
 
-post:2112786645326172316; llama.cpp b11774 LFM2 tiling fix
+saved reference; llama.cpp b11774 LFM2 tiling fix

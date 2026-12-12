@@ -28,3 +28,12 @@ Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, Pro
 - [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this
 - [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg stream copying and transcoding](https://ffmpeg.org/ffmpeg.html#Streamcopy) · Reviewed 2026-12-12 · media.transcode can copy a compatible stream without decoding and encoding it. Select a video codec instead of copy to change image size or frame rate.
+  **Limit** · Container and codec combinations depend on the engine. Verify the output streams and timestamps. A successful remux alone says nothing about the quality of a separate encode.
+- [Structural similarity index by Wang and colleagues](https://www.cns.nyu.edu/~lcv/ssim/) · For media.transcode, pin luma conversion, dynamic range, window and scale before comparing frame pairs at matched delivery bitrate.
+  **Limit** · A frame average can conceal dropped frames, brief corruption and temporal flicker. Check timeline alignment and inspect worst frames.

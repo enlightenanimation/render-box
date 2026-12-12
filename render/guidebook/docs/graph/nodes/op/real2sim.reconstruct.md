@@ -24,3 +24,12 @@ A filmed room as a metric reference world (World v0), on CPU in a few seconds: i
 
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [open3d](../tool/open3d.md) (`tool:open3d`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MoGe upstream repository and MoGe-2 metric geometry outputs](https://github.com/microsoft/MoGe) · Reviewed 2026-12-12 · real2sim.reconstruct consumes cameras, sparse points, frames and geometry. Metric depth at solved points supplies scale ratios. Check min_pairs, max_scale_spread and max_depth_error.
+  **Limit** · The reconstruction worker combines existing measurements. A monocular estimate is not an independent scale reference. A known tag_size_m seen in multiple frames provides a separate anchor.
+- [AprilTag authors on the physical side-length convention](https://github.com/AprilRobotics/apriltag) · Reviewed 2026-12-12 · real2sim.reconstruct accepts tag_size_m for a 36h11 AprilTag observed in at least two views. Use the physical distance between detection corners. Supply tag_id when several tags qualify.
+  **Limit** · This reference defines the measurement convention. Render Box uses OpenCV detection and its own triangulation. Measuring the printed sheet instead of the detection edge biases the scale.

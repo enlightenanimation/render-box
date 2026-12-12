@@ -26,12 +26,14 @@ MIT TypeScript terminal coding agent harness: provider fallback, MCP credential 
 - [Fan out bounded reviewers and reconcile structured findings](../method/fan-out-bounded-reviewers-and-reconcile-structured-findings.md) (`method:fan-out-bounded-reviewers-and-reconcile-structured-findings`) part of this
 - [Freeze a rubric, then bulk-classify with a judge](../method/freeze-a-rubric-then-bulk-classify-with-a-judge.md) (`method:freeze-a-rubric-then-bulk-classify-with-a-judge`) part of this
 - [Interrupt repeated tool-call loops](../method/interrupt-repeated-tool-call-loops.md) (`method:interrupt-repeated-tool-call-loops`) part of this
+- [Optimize an agent system prompt against an eval set](../method/optimize-an-agent-system-prompt-against-an-eval-set.md) (`method:optimize-an-agent-system-prompt-against-an-eval-set`) part of this
 - [Patch files with hash-anchored line edits](../method/patch-files-with-hash-anchored-line-edits.md) (`method:patch-files-with-hash-anchored-line-edits`) part of this
 - [Plan read-only, then execute the approved plan](../method/plan-read-only-then-execute-the-approved-plan.md) (`method:plan-read-only-then-execute-the-approved-plan`) part of this
 - [Prompt small models with examples and code-enforced format](../method/prompt-small-models-with-examples-and-code-enforced-format.md) (`method:prompt-small-models-with-examples-and-code-enforced-format`) part of this
 - [Prune tool prompts by probing what the schema already implies](../method/prune-tool-prompts-by-probing-what-the-schema-already-implies.md) (`method:prune-tool-prompts-by-probing-what-the-schema-already-implies`) part of this
 - [Recover stalled or malformed model turns with targeted steers](../method/recover-stalled-or-malformed-model-turns-with-targeted-steers.md) (`method:recover-stalled-or-malformed-model-turns-with-targeted-steers`) part of this
 - [Recreate a program from its observable behaviour](../method/recreate-a-program-from-its-observable-behaviour.md) (`method:recreate-a-program-from-its-observable-behaviour`) part of this
+- [Render old agent context into PNG frames for compaction](../method/render-old-agent-context-into-png-frames-for-compaction.md) (`method:render-old-agent-context-into-png-frames-for-compaction`) part of this
 - [Render tool calls in each model family's native dialect](../method/render-tool-calls-in-each-model-familys-native-dialect.md) (`method:render-tool-calls-in-each-model-familys-native-dialect`) part of this
 - [Run an autonomous experiment loop against a frozen benchmark script](../method/run-an-autonomous-experiment-loop-against-a-frozen-benchmark-script.md) (`method:run-an-autonomous-experiment-loop-against-a-frozen-benchmark-script`) part of this
 - [Shadow a working agent with a read-only advisor](../method/shadow-a-working-agent-with-a-read-only-advisor.md) (`method:shadow-a-working-agent-with-a-read-only-advisor`) part of this

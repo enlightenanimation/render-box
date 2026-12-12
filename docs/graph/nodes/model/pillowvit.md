@@ -2,7 +2,8 @@
 
 Model · `model:pillowvit`
 
-Vision encoder named alongside Inkling-2-Small; details not yet read.
+Cartwheel describes PillowViT as a tracking component built on the Inkling-2-Small vision encoder. The encoder alone cannot reproduce the tracker.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
+- [Provider documentation](https://getcartwheel.com/blog/the-soft-half-of-physical-ai) · Check weights, terms and access separately.
 - Also called: pillowvit

@@ -23,3 +23,10 @@ Each light's power, and optionally its colour, that make the scene's render matc
 
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [openexr](../tool/openexr.md) (`tool:openexr`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [SciPy bounded-variable linear least squares](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.lsq_linear.html) · Reviewed 2026-12-12 · real2sim.fit_light solves nonnegative gains up to max_gain with method bvls from aligned basis renders. With colour enabled it solves each channel separately. Keep mask and min_pixels with the result.
+  **Limit** · Light contributions must add in the working space. Correlated light bases can fit the same pixels with different powers. Check conditioning and residuals before trusting individual gains.

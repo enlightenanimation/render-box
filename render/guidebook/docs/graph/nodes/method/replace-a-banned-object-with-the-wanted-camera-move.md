@@ -4,7 +4,7 @@ Method · `method:replace-a-banned-object-with-the-wanted-camera-move`
 
 When a generation prompt names an object only to exclude it, rewrite the line as the motion or framing you want, because naming the object makes it appear.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: negative prompt backfire, say what you want
 
 ## When to use
@@ -37,7 +37,7 @@ The prop returns whenever its word is present in any clause, including negations
 
 ## Provenance
 
-post:2128365798414766387 (XinWEN2001 SOP article)
+saved reference (SOP article)
 
 ## Links
 

@@ -15,4 +15,6 @@ Smaller, faster BiRefNet model for general foreground masks.
 
 ## Linked from
 
+- [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`) uses this
+- [video.mocap](../op/video.mocap.md) (`op:video.mocap`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this

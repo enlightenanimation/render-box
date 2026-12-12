@@ -41,5 +41,6 @@ nexu-io/open-design design-templates/video-shortform/SKILL.md @cfd8c4fa
 
 ## Links
 
+- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`): graph-locators.json: definition read in kadobot/comfyui-h3-continuity-studio at acb407ee6e223e92c61f5e73d703f41c550c6c88, docs/H3-PROMPT-WRITING.md
 - part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): method:prompt-one-shot-one-idea-per-short-video-call provenance names 'nexu io open design'
 - uses [MP4](../format/mp4.md) (`format:mp4`): method:prompt-one-shot-one-idea-per-short-video-call decision names 'mp4'

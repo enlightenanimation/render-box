@@ -4,7 +4,7 @@ Method · `method:write-image-prompts-as-structured-json-with-locked-fields`
 
 Give an image model a JSON prompt whose keys name camera, lens, exposure, composition and which properties must be preserved, instead of free prose.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
 - Also called: JSON prompting, camera metadata prompt, shape lock retexture
 
@@ -38,4 +38,4 @@ Shape drift in a retexture means the lock was not expressed or the model ignores
 
 ## Provenance
 
-post:1949499872861700544; post:1944780395373064469
+saved reference; saved reference

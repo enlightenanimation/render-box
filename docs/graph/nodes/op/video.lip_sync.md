@@ -23,3 +23,10 @@ Makes a filmed face's mouth say a new line, with MuseTalk 1.5 (MIT) on MediaPipe
 
 - [Sync lipsync-2-pro](../model/sync-lipsync-2-pro.md) (`model:sync-lipsync-2-pro`) alternative to this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MuseTalk](https://arxiv.org/pdf/2410.10122) · Reviewed 2026-12-12 · video.lip_sync uses MuseTalk 1.5 and an approved replacement performance to animate the mouth region. Obtain documented consent from everyone whose face or voice is used or replaced.
+  **Limit** · This hosted ML route requires a GPU worker. Check phonemes, seams and continuity. Published speed does not predict the complete runtime or establish reuse rights.

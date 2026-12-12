@@ -23,3 +23,12 @@ Compiles one story source into the forms the other ops take, and checks it on ev
 ## Linked from
 
 - [render-box-web-play](../skill/render-box-web-play.md) (`skill:render-box-web-play`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [W3C State Chart XML specification](https://www.w3.org/TR/scxml/) · For story.compile, use an independent state diagram with guarded transitions to represent acquisition of the key and permission to open the door.
+  **Limit** · The state chart is a reference model. Check valid and invalid paths independently and avoid assuming the compiler implements SCXML.
+- [Ink conditional choices and variables](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md) · Reviewed 2026-12-12 · story.compile writes branching Ink with conditions on location, held props and knowledge. It carries these facts as variables and tags choices and beats for later playback.
+  **Limit** · Only the canonical path drives film outputs. Softlock conclusions require a complete walk of the reachable state graph.

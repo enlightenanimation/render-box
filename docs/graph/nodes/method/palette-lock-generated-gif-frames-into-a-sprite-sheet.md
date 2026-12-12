@@ -36,7 +36,7 @@ Frames jitter vertically or show halo pixels of the key colour.
 
 ## Provenance
 
-repo:kasperzackgames/chatgpt-pixel-effects; post:2126692339271819748
+repo:kasperzackgames/chatgpt-pixel-effects; saved reference
 
 ## Links
 

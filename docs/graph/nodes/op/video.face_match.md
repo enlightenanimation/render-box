@@ -24,3 +24,12 @@ Measures whether a clip or picture (subject) shows the face of a reference clip 
 
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [YuNet](https://link.springer.com/article/10.1007/s11633-023-1423-y) · Reviewed 2026-12-12 · video.face_match uses YuNet to locate the largest face in each sampled image before SFace comparison. Check the selected faces and use approved material.
+  **Limit** · A larger bystander can displace the intended subject. Crop to one approved face before comparing, and treat the result as a continuity aid.
+- [SFace](https://arxiv.org/pdf/2205.12010) · Reviewed 2026-12-12 · video.face_match — Use aligned crops to compare approved views for continuity. Review multiple frames and angles.
+  **Limit** · The research network and split cannot set a threshold for a different checkpoint or prove identity. A score does not establish consent.

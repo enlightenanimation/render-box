@@ -2,10 +2,11 @@
 
 Model · `model:tripo-h3-1`
 
-Closed image-to-3D model producing ~2M-face meshes in about a minute, 4K textures, automatic retopology.
+Tripo maps H3.1 to v3.1-20260211 in its 3D model version table. No asset-specific latency measurement is available here.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://developers.tripo3d.com/en/docs/models-and-versions) · Check weights, terms and access separately.
 
 ## Links
 

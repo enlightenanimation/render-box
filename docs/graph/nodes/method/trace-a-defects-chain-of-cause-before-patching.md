@@ -6,7 +6,7 @@ Walk from the visible fault to the proximate cause, to the contract that was bro
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.agents/skills/etiology/SKILL.md
 - Also called: bandaid fix, diagnostic ladder, etiology, root cause
-- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`, `method:list-debug-hypotheses-with-evidence-before-changing-code`
+- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:list-debug-hypotheses-with-evidence-before-changing-code`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`
 
 ## When to use
 

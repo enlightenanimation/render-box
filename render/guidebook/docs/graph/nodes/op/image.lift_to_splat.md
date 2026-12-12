@@ -17,8 +17,19 @@ Turns a still and its depth into Gaussian splats, one flat splat a pixel with th
 
 ## Links
 
-- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row image.lift_to_splat: its guidance names Depth Anything
+- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row image.lift_to_splat: its guidance names Depth Anything V2 Small
 
 ## Linked from
 
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [WorldGen RGB-D conversion to Gaussian splats](https://github.com/ZiYang-xie/WorldGen/blob/main/src/worldgen/utils/splat_utils.py) · Reviewed 2026-12-12 · image.lift_to_splat adapts convert_rgbd_to_gs to a perspective camera. It places one flat splat per valid depth pixel, uses depth over focal length for spread, stores logit opacity and changes to Z-up coordinates.
+  **Limit** · The wrapper rejects equirect projection. Supply geometry for the same image or provide depth_scale and fov_x_deg for relative depth. Hidden surfaces remain unknown.
+- [Depth Anything V2 relative depth paper](https://arxiv.org/abs/2406.09414) · Reviewed 2026-12-12 · image.lift_to_splat uses Depth Anything V2 Small for relative depth when no geometry input is supplied. The caller establishes near distance with depth_scale and supplies fov_x_deg.
+  **Limit** · Relative depth lacks an absolute distance anchor. Published depth benchmarks cannot measure the scale of this reconstruction.
+- [3D Gaussian Splatting radiance field paper](https://arxiv.org/abs/2308.04079) · Reviewed 2026-12-12 · image.lift_to_splat writes a 3D Gaussian PLY with position, orientation, scale, opacity and constant color coefficients. The paper provides context for this representation.
+  **Limit** · The worker lifts one view directly. It performs no multiview optimization or density refinement, so paper quality and speed results do not transfer.

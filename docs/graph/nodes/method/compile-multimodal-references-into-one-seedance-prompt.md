@@ -43,6 +43,7 @@ github.com/openstory-so/openstory .agents/skills/sd25-pe
 ## Links
 
 - alternative to [Write Seedance 2 prompts with @ reference roles](write-seedance-2-prompts-with-at-reference-roles.md) (`method:write-seedance-2-prompts-with-at-reference-roles`): covers 2.5 keyframes, storyboards, blockouts and edits
+- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`): graph-locators.json: definition read in kadobot/comfyui-h3-continuity-studio at acb407ee6e223e92c61f5e73d703f41c550c6c88, guide/build/prompts.md
 - part of [OpenStory](../repo/openstory-so--openstory.md) (`repo:openstory-so/openstory`): method:compile-multimodal-references-into-one-seedance-prompt provenance names 'openstory so openstory'
 
 ## Linked from

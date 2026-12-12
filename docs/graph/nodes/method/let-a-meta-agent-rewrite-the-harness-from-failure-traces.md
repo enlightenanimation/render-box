@@ -39,7 +39,7 @@ Gains on the tuning tasks but flat or worse on held-out tasks means the meta-age
 
 ## Provenance
 
-github.com/kevinrgu/autoagent; post:2040411682355511646
+github.com/kevinrgu/autoagent; saved reference
 
 ## Links
 

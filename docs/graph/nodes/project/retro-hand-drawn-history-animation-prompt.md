@@ -4,5 +4,5 @@ Project · `project:retro-hand-drawn-history-animation-prompt`
 
 Detailed style prompt (shot rhythm, expressions, paper texture) for history Shorts drawn entirely as Claude-written code animation.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: code animation history shorts

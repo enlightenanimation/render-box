@@ -42,6 +42,7 @@ whaleyxbt/claude-motion .claude/skills/review-loop/SKILL.md
 ## Links
 
 - alternative to [Grade agent-built effects from filmstrips with a second agent](grade-agent-built-vfx-from-filmstrips.md) (`method:grade-agent-built-vfx-from-filmstrips`): self-review at authored beats rather than a second-agent grade
+- part of [papercut-explainer](../repo/0xs4n4tg--papercut-explainer.md) (`repo:0xs4n4tg/papercut-explainer`): graph-locators.json: definition read in 0xs4n4tg/papercut-explainer at 8d791944453f4e4b2d79322016762464173b1829, skills/papercut-qa/SKILL.md
 - part of [claude-motion](../repo/whaleyxbt--claude-motion.md) (`repo:whaleyxbt/claude-motion`): method:review-renders-as-contact-sheets-at-timeline-beats provenance names 'whaleyxbt claude motion'
 - uses [Remotion](../tool/remotion.md) (`tool:remotion`): read in 0xs4n4tg/papercut-explainer at 8d791944453f: skills/papercut-qa/SKILL.md names 'remotion'
 

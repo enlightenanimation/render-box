@@ -2,9 +2,9 @@
 
 Project · `project:sume-remix`
 
-Closed clone-any-video product priced below Higgsfield Genjutsu.
+Sume demonstrates a remix workflow for restyling an existing video.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://www.sume.com/videos/genjutsu
 - Licence: proprietary
 - Also called: sume remix
 

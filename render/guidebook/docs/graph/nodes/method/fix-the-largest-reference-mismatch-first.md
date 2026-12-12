@@ -38,7 +38,7 @@ Many assets added while the base palette or lighting still differs, so every ass
 
 ## Provenance
 
-https://github.com/gokayfem/reference-to-game; x.com post 2124805160673165671
+https://github.com/gokayfem/reference-to-game; saved reference
 
 ## Linked from
 

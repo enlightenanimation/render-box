@@ -10,4 +10,5 @@ Each twin stage passes only on held-out landmark comparison, blind-judge ranking
 
 ## Links
 
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): graph-locators.json: definition read in MengTo/Skills at 6f5ed48224e2ae56f5f9b18cbbd804dbfc233076, agent-skills/media/digital-twin/SKILL.md
 - verifies [Build a photoreal digital twin that people who know you accept](../method/digital-twin.md) (`method:digital-twin`): verifier:likeness-stage-gates locator names 'digital twin'

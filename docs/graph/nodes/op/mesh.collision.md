@@ -29,3 +29,14 @@ Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a ca
 ## Linked from
 
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [CoACD paper and project](https://colin97.github.io/CoACD/) · For mesh.collision, compare the decomposition with a single hull at a fixed occupancy grid resolution and record the hull count.
+  **Limit** · Overall overlap can remain high when a narrow opening is blocked. Require an independent object to pass through the channel.
+- [Manifold mesh boolean library](https://github.com/elalish/manifold) · Reviewed 2026-12-12 · mesh.collision uses Manifold to unite repaired components before convex decomposition. Confirm scale and inspect the repaired solid alongside coverage_tolerance and excess_tolerance.
+  **Limit** · Simple repairs can change the shape. The operation refuses meshes that still enclose no valid volume. A solid union alone says nothing about hull fidelity.
+- [CoACD author implementation and parameter descriptions](https://github.com/SarahWeiii/CoACD) · Reviewed 2026-12-12 · mesh.collision passes threshold and max_hulls to CoACD. Evaluate the generated hulls against both solid coverage and excess volume.
+  **Limit** · The upstream tool also offers a real-metric mode. The worker does not expose that switch. Avoid treating its concavity threshold as metres.

@@ -17,3 +17,5 @@ Three.js city generated from a seed on a coastline and simulated live in the bro
 ## Linked from
 
 - [Build the screenshot loop first, then gate module waves with critics](../method/build-the-screenshot-loop-first-then-gate-module-waves-with-critics.md) (`method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`) part of this
+- [Blind A/B screenshot judging against a reference product](../verifier/blind-ab-screenshot-judging-against-a-reference-product.md) (`verifier:blind-ab-screenshot-judging-against-a-reference-product`) part of this
+- [Dusk luminance monotonic sweep](../verifier/dusk-luminance-monotonic-sweep.md) (`verifier:dusk-luminance-monotonic-sweep`) part of this

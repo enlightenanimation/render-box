@@ -22,3 +22,10 @@ Measures loudness (RMS dBFS, peak dBFS) and frequency-band energy over a time wi
 ## Linked from
 
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [NumPy real-input Fourier transform](https://numpy.org/doc/stable/reference/generated/numpy.fft.rfft.html) · Reviewed 2026-12-12 · audio.measure computes sample peak and RMS on a mono 48 kHz window. It applies a Hann window before rfft and sums squared magnitudes in each frequency band. Check bin placement and band boundaries with known tones.
+  **Limit** · The band definitions, RMS scaling and mono downmix are worker choices. These values do not measure integrated programme loudness or intersample peaks.

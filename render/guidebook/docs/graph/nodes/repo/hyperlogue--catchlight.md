@@ -20,3 +20,4 @@ Simulates 3D movement by deforming 2D character parts; own format plus inochi2d 
 - [Catchlight model (.clm)](../format/clm.md) (`format:clm`) part of this
 - [Film a rigged model as shots of lossless passes](../method/film-a-rigged-model-as-shots-of-lossless-passes.md) (`method:film-a-rigged-model-as-shots-of-lossless-passes`) part of this
 - [Rig a 2D character from one illustration via layer split](../method/rig-a-2d-character-from-one-illustration-via-layer-split.md) (`method:rig-a-2d-character-from-one-illustration-via-layer-split`) part of this
+- [Golden image PSNR and percentile tolerance](../verifier/golden-image-psnr-and-percentile-tolerance.md) (`verifier:golden-image-psnr-and-percentile-tolerance`) part of this

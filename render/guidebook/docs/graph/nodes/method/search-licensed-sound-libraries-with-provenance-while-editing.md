@@ -4,7 +4,7 @@ Method · `method:search-licensed-sound-libraries-with-provenance-while-editing`
 
 While an agent edits video, it searches open-licensed sound and music libraries by keyword, keeps only allowed licences and records the source and licence beside each cue.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
 - Also called: Openverse, SFX search, free sound effects
 - 'sfx search' also names, in rank order: `method:source-film-media-from-own-library-before-generating`
@@ -39,7 +39,7 @@ Cue sounds right but manifest shows unknown licence: replace it.
 
 ## Provenance
 
-post:2111140116572049485 (Openverse API, Freesound, Jamendo)
+saved reference (Openverse API, Freesound, Jamendo)
 
 ## Links
 

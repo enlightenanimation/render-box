@@ -41,6 +41,7 @@ https://github.com/mromidev/claude-animated-shorts/blob/e3b817b6afc6cd413466d43f
 
 ## Links
 
+- part of [claude-shorts-skills](../repo/fahniazz--claude-shorts-skills.md) (`repo:fahniazz/claude-shorts-skills`): graph-locators.json: definition read in fahniazz/claude-shorts-skills at a40095fcc78212956e11fb8a742fe028e1f6f7ac, skills/cartoon-3d-short/SKILL.md
 - part of [claude-animated-shorts](../repo/mromidev--claude-animated-shorts.md) (`repo:mromidev/claude-animated-shorts`): method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion provenance names 'mromidev claude animated shorts'
 - uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion summary names 'remotion'
 - uses [three](../tool/three.md) (`tool:three`): method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion summary names 'three'

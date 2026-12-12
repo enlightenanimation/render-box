@@ -41,4 +41,5 @@ vercel-labs/agent-browser skill-data/derive-client/SKILL.md
 
 ## Links
 
+- part of [OpenCLI](../repo/jackwener--opencli.md) (`repo:jackwener/opencli`): graph-locators.json: definition read in jackwener/opencli at 5ee6512a74cb67cad88e2e5f41c31dac0e22effa, skills/opencli-adapter-author/SKILL.md
 - part of [agent-browser](../repo/vercel-labs--agent-browser.md) (`repo:vercel-labs/agent-browser`): method:derive-an-api-client-from-a-recorded-har provenance names 'vercel labs agent browser'

@@ -16,3 +16,4 @@ Starter kit and agent skill drawing sprite-stacked characters on 2D canvas with 
 ## Linked from
 
 - [Animate a sprite-stack character with a two-bone IK walk rig](../method/animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig.md) (`method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`) part of this
+- [Render pseudo-3D objects by sprite stacking](../method/render-pseudo-3d-objects-by-sprite-stacking.md) (`method:render-pseudo-3d-objects-by-sprite-stacking`) part of this

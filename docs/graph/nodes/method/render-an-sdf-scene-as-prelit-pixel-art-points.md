@@ -4,7 +4,7 @@ Method · `method:render-an-sdf-scene-as-prelit-pixel-art-points`
 
 Describe every shape as a signed distance function and bake light into surface points instead of shading per frame.
 
-- Source: post:2122891141062574124
+- Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
 - Also called: render an sdf scene as prelit pixel-art points
 
@@ -38,4 +38,4 @@ Gaps between points at close zoom, or shading that turns with the camera.
 
 ## Provenance
 
-post:2122891141062574124
+saved reference

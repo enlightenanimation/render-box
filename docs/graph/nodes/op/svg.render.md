@@ -25,3 +25,12 @@ Rasterises an SVG to out/image.png with resvg (width, height or zoom), or conver
 - [SVG](../format/svg.md) (`format:svg`) uses this
 - [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [resvg static SVG rasterization](https://github.com/linebender/resvg) · Reviewed 2026-12-12 · svg.render uses resvg for default PNG output. The wrapper points resources at the working directory and accepts width or height sizing, or zoom alone.
+  **Limit** · Zoom cannot be combined with explicit dimensions. PDF uses a different renderer, so compare fonts and filters separately.
+- [librsvg rsvg-convert PDF backend](https://github.com/GNOME/librsvg/blob/main/rsvg_convert/src/main.rs) · Reviewed 2026-12-12 · svg.render with format pdf invokes rsvg-convert -f pdf on the supplied SVG. The worker forwards the chosen size or zoom.
+  **Limit** · The PDF path has no animation controls or selectable export backend. A PDF can contain rasterized content.

@@ -447,9 +447,12 @@ not carry them, so there those operations are unavailable:
 | openmm, openmm-cuda-13 | tool or library, hosted GPU set | 8.6.1 | MIT AND LGPL-3.0-or-later |
 | NVIDIA CUDA runtime wheels (`nvidia-*`) | tool or library, hosted GPU set | as pinned | LicenseRef-NVIDIA-Software-License |
 
-The NVIDIA CUDA wheels come under NVIDIA's own licences, which is why they are in the hosted image only. MACE-MPA-0
-for `chem.batch` and Newton for `particles.batch`'s MPM engine are not in the GPU image's recipe yet; while an image
-lacks them, the hosted service lists those two operations unavailable.
+The NVIDIA CUDA wheels come under NVIDIA's own licences, which is why they are in the hosted image only.
+The hosted GPU recipe also pins Newton 1.8.0 (Apache-2.0) for the MPM engine in `particles.batch` and the
+MACE-MPA-0 medium weights (MIT) for `chem.batch`. See `render/images/gpu/sim.txt` and `render/images/gpu/weights.txt`.
+The separate MACE interpreter uses mace-torch 0.3.17 and TorchSim 0.7.0. Its dependency lock
+`render/images/gpu/mace.txt` records additional licences including LGPL for ASE and matscipy and
+GPL-2.0-or-later for python-hostlist. Check the selected worker's capabilities before relying on either engine.
 
 Surge XT's Python binding (`surgepy` 1.3.4, GPL-3.0-or-later, built from `release_xt_1.3.4` with its submodules,
 including JUCE 7.0.12's ISC and GPL-3.0 modules) plays `music.render`'s `surge:` input and runs only as its own program;

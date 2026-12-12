@@ -17,5 +17,6 @@ MCP server connecting coding agents to a live Unity editor to create and edit sc
 
 ## Linked from
 
+- [Check build, runtime and visuals after every game edit](../method/check-build-runtime-and-visuals-after-every-game-edit.md) (`method:check-build-runtime-and-visuals-after-every-game-edit`) part of this
 - [Hand off a Blender model to Unity through a file seam](../method/hand-off-a-blender-model-to-unity-through-a-file-seam.md) (`method:hand-off-a-blender-model-to-unity-through-a-file-seam`) part of this
 - [Natural-language tool suite run by an agent in CI](../verifier/natural-language-tool-suite-run-by-an-agent-in-ci.md) (`verifier:natural-language-tool-suite-run-by-an-agent-in-ci`) part of this

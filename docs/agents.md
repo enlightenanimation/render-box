@@ -4,7 +4,10 @@ Render Box speaks MCP, so your agent can use every engine verb as a tool, and th
 
 This page is about the open engine you run yourself. The hosted Superdirector Cloud Render Box is a separate service
 with its own MCP tools (`render_ops`, `render_quote`, `render_start`, `render_job`, and file tools that name paths in
-your storage), limits and price, described in its own documentation.
+your storage), limits and price, described in its own documentation. If SuperDirector also exposes Generative Media,
+read [Choose a generator](../skills/render-box-generators/SKILL.md) before choosing a model. The self-hosted engine
+does not provide those generation tools. The hosted `image.edit` modality in `gen_models` and the Render Box
+`image.edit` operation have separate inputs and capabilities. Check each in its own catalogue.
 
 ## Add Render Box to your client
 

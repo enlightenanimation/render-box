@@ -9,6 +9,7 @@ CI gate for GLB files: valid container, zero Khronos validator errors, triangle 
 
 ## Links
 
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): graph-locators.json: definition read in nirholas/three.ws at 3c76d2481b49acd7e9072aab8da4246ec7d6ea6e, docs/cookbook/asset-quality-gate.md
 - verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): verifier:glb-asset-budget-gate summary names 'glb'
 
 ## Linked from

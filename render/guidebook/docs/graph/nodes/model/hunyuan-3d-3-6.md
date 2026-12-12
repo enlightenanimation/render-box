@@ -2,10 +2,11 @@
 
 Model · `model:hunyuan-3d-3-6`
 
-Tencent image-to-3D model (Pro and Multiview) producing dense meshes with 4K PBR maps; hosted on Scenario.
+Tencent Cloud documents the hy-3d-3.6 model identifier for its Hunyuan 3D API. Other services can expose different settings.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://www.tencentcloud.com/document/product/1300/86390) · Check weights, terms and access separately.
 - Also called: hunyuan 3.6, image to 3d
 - 'image to 3d' also names, in rank order: `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui`, `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`, `model:microsoft/trellis`, `method:game-dev-character-model`
 

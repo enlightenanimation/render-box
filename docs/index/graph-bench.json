@@ -1,13 +1,13 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "2250016c5db4b133",
+ "graph_version": "dcc6ea91f6623a87",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
- "scorer_sha256": "a68f4272903e6c376216d0d02709ad288e3ce4b43181f5c5891017103cd50b89",
+ "scorer_sha256": "5f8a2502965628fb072147fa0ec4b141e805ce6c64e21bf80b399c790daef95f",
  "systems": {
   "agent": {
    "all": {
-    "mrr@10": 0.8262,
+    "mrr@10": 0.8273,
     "n": 149,
     "recall@1": 0.7919,
     "recall@5": 0.8591
@@ -80,16 +80,16 @@
      "recall@5": 0.6667
     },
     "repo": {
-     "mrr@10": 0.75,
+     "mrr@10": 1.0,
      "n": 4,
-     "recall@1": 0.75,
-     "recall@5": 0.75
+     "recall@1": 1.0,
+     "recall@5": 1.0
     },
     "skill": {
-     "mrr@10": 0.8202,
+     "mrr@10": 0.7994,
      "n": 40,
-     "recall@1": 0.775,
-     "recall@5": 0.875
+     "recall@1": 0.75,
+     "recall@5": 0.85
     },
     "tool": {
      "mrr@10": 1.0,
@@ -118,7 +118,6 @@
     "no_answer-render-rig-overheating",
     "no_answer-sd-card-recovery",
     "project-hundred-looks-for-code-films",
-    "repo-visual-identity-spec-for-agents",
     "skill-rain-on-tin-roof",
     "skill-refine-the-cut",
     "skill-swap-actor-face",
@@ -127,10 +126,10 @@
   },
   "bm25": {
    "all": {
-    "mrr@10": 0.6089,
+    "mrr@10": 0.609,
     "n": 149,
-    "recall@1": 0.5503,
-    "recall@5": 0.6913
+    "recall@1": 0.5436,
+    "recall@5": 0.698
    },
    "by_stratum": {
     "format": {
@@ -140,13 +139,13 @@
      "recall@5": 0.5
     },
     "legacy": {
-     "mrr@10": 0.5163,
+     "mrr@10": 0.5169,
      "n": 21,
      "recall@1": 0.4286,
      "recall@5": 0.5714
     },
     "licence": {
-     "mrr@10": 0.0556,
+     "mrr@10": 0.0714,
      "n": 2,
      "recall@1": 0.0,
      "recall@5": 0.0
@@ -182,9 +181,9 @@
      "recall@5": 0.0
     },
     "op": {
-     "mrr@10": 0.9006,
+     "mrr@10": 0.8833,
      "n": 29,
-     "recall@1": 0.8621,
+     "recall@1": 0.8276,
      "recall@5": 1.0
     },
     "paper": {
@@ -200,13 +199,13 @@
      "recall@5": 0.6667
     },
     "repo": {
-     "mrr@10": 0.75,
+     "mrr@10": 0.875,
      "n": 4,
      "recall@1": 0.75,
-     "recall@5": 0.75
+     "recall@5": 1.0
     },
     "skill": {
-     "mrr@10": 0.6842,
+     "mrr@10": 0.6834,
      "n": 40,
      "recall@1": 0.575,
      "recall@5": 0.85
@@ -259,7 +258,6 @@
     "no_answer-webinar-hosting",
     "no_answer-wordpress-host-move",
     "project-hundred-looks-for-code-films",
-    "repo-visual-identity-spec-for-agents",
     "skill-bouncing-boxes-clip",
     "skill-boxes-and-follow-point",
     "skill-what-does-scan-say"

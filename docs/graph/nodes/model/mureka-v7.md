@@ -2,10 +2,11 @@
 
 Model · `model:mureka-v7`
 
-Skywork hosted song generation model with realistic vocals plus TTS, reachable through an MCP server.
+Mureka records the release of the mureka-7 music model and its replacement by mureka-7.5. This is a historical entry.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://platform.mureka.ai/docs/en/changelog.html) · Check weights, terms and access separately.
 
 ## Links
 

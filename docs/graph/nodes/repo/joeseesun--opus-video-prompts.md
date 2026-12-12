@@ -21,3 +21,4 @@ Collection of 18 sourced prompts and 54 cases where a model writes code (Canvas,
 - [Storyboard a code video before writing code](../method/storyboard-a-code-video-before-writing-code.md) (`method:storyboard-a-code-video-before-writing-code`) part of this
 - [Structure a motion prompt as inputs, then direction](../method/structure-a-motion-prompt-as-inputs-then-direction.md) (`method:structure-a-motion-prompt-as-inputs-then-direction`) part of this
 - [Code-video prompt set (18 sourced prompts)](../verifier/code-video-prompt-set.md) (`verifier:code-video-prompt-set`) part of this
+- [Single-file Three.js scene prompt](../verifier/single-file-threejs-scene-prompt.md) (`verifier:single-file-threejs-scene-prompt`) part of this

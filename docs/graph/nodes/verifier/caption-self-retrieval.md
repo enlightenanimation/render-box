@@ -2,7 +2,7 @@
 
 Verifier · `verifier:caption-self-retrieval`
 
-Score a caption by whether it retrieves its own image among near-duplicate images; rewards distinguishing detail.
+TrueMatch tests whether a caption retrieves its own image among visually similar distractors. This measures discriminative detail.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/html/2409.03025v1
 - Also called: caption retrieval reward

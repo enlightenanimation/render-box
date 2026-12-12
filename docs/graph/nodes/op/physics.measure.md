@@ -23,3 +23,10 @@ Measures a physics.batch or physics.run result again (its out/rows.npz as trace,
 ## Linked from
 
 - [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MuJoCo forward computation without integration](https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html) · Reviewed 2026-12-12 · physics.measure takes the same model and a saved rows.npz as trace. Select measures and set penetration_tolerance or limit_tolerance for a new analysis of recorded states.
+  **Limit** · Kinematics or forward computation recovers quantities at stored samples. Contact events between samples cannot be reconstructed by changing thresholds.

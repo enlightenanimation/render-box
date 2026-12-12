@@ -1,8 +1,8 @@
-# Measuring data diversity for LLM reasoning
+# Prismatic Synthesis: Gradient-based Data Diversification Boosts Generalization in LLM Reasoning
 
 Paper · `paper:data-diversity-predicts-reasoning-generalization`
 
-Shows a correctly measured diversity of fine-tuning data predicts generalisation; relevant when curating harness traces as training data.
+Jung et al. compare data diversity measures on language and maths benchmarks. The observed association with generalisation has not been tested on Render Box traces.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
-- Also called: data diversity
+- Source: https://arxiv.org/abs/2505.20161
+- Also called: Measuring data diversity for LLM reasoning, data diversity

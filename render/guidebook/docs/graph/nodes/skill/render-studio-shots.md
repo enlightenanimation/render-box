@@ -19,7 +19,7 @@ Make each shot of a staged film by its route (A in-engine Cycles, B MiniMax H3 w
 - uses [video.face_match](../op/video.face_match.md) (`op:video.face_match`): skills/render-studio-shots/SKILL.md:91 names video.face_match
 - uses [video.frames](../op/video.frames.md) (`op:video.frames`): skills/render-studio-shots/SKILL.md:64 names video.frames
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-studio-shots/SKILL.md:41 names web.capture
-- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-studio-shots/SKILL.md:40 names Depth Anything
+- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-studio-shots/SKILL.md:40 names Depth Anything V2 Small
 - uses [face_landmarker.task](../tool/face-landmarker-task.md) (`tool:face-landmarker-task`): skills/render-studio-shots/SKILL.md:92 names Face Landmarker
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-studio-shots/SKILL.md:62 names ffprobe
 - uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): skills/render-studio-shots/SKILL.md:90 names MediaPipe

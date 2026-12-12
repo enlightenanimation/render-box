@@ -37,7 +37,7 @@ Different model build, seed or scheduler at the decoder produces a different cli
 
 ## Provenance
 
-https://wenhaochai.com/blogs/ddcm-video.html; x.com post 2129040561889763553
+https://wenhaochai.com/blogs/ddcm-video.html; saved reference
 
 ## Links
 

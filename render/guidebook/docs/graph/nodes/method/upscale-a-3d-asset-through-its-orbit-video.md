@@ -4,7 +4,7 @@ Method · `method:upscale-a-3d-asset-through-its-orbit-video`
 
 Render an orbit video of a low-detail 3D asset, upscale it with a video super-resolution model, then refit the 3D representation to the sharper frames.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/html/2406.00609v1
 - Status: proposed
 - Also called: 3D super resolution, SuperGaussian
 - 'supergaussian' also names, in rank order: `paper:supergaussian`
@@ -39,7 +39,7 @@ Detail differs between views: the upscaler hallucinated inconsistently.
 
 ## Provenance
 
-paper:supergaussian; post:1796444258783949012
+paper:supergaussian; saved reference
 
 ## Links
 

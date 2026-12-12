@@ -2,10 +2,11 @@
 
 Model · `model:happywan`
 
-Alibaba video model accepting up to 70 omni-modal references, including clay renders, blocking sketches and storyboard grids, to control framing, blocking and camera.
+Alibaba Cloud describes HappyWan video generation with image, audio and video references. Check regional availability separately.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
+- [Provider documentation](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) · Check weights, terms and access separately.
 - Also called: happy wan, wan clay reference
 
 ## Links

@@ -33,3 +33,10 @@ Blender Cycles (on a GPU where the machine has one: the hosted engine asks for a
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
 - [Blender asset QA ship verdict with required screenshot angles](../verifier/blender-asset-qa-ship-verdict-with-required-angles.md) (`verifier:blender-asset-qa-ship-verdict-with-required-angles`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Blender Cycles render sample properties](https://raw.githubusercontent.com/blender/blender/main/intern/cycles/blender/addon/properties.py) · Reviewed 2026-12-12 · blender.preview uses Cycles render samples over an inclusive frame_start to frame_end interval. Supply a blend or script and a samples value from 1 to 16.
+  **Limit** · The preview is a rendered frame. The viewport preview sample setting is separate. Sampling noise can conceal thin geometry.

@@ -204,9 +204,9 @@
    "sha256": "09ed135a72d80c81e1105eb325a2c2c8f9de30111430ad4f735f08cd3aea2c19"
   },
   "method:add-annealed-coordinate-noise-when-fitting-a-neural-field": {
-   "locator": "",
+   "locator": "https://arxiv.org/pdf/2505.20473#page=4",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "method:add-event-justified-game-feel-per-object-category": {
    "locator": "https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/.agents/skills/maximizing-game-feel/SKILL.md",
@@ -348,9 +348,9 @@
    "sha256": "ee3ef4033f20925fc2890ec97c4bbf7970f9c83d47aac5f5635460387a80569b"
   },
   "method:anchor-relative-depth-to-metric-with-sparse-measurements": {
-   "locator": "",
+   "locator": "https://arxiv.org/html/2412.14103v1",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "method:anchor-video-events-to-script-moments-so-a-new-delivery-retimes-the-edit": {
    "locator": "https://github.com/hypit-ai/hypit/blob/3297121b44aec2483d73b9f9615dfd25d85e875a/skills/hypit/SKILL.md",
@@ -4094,9 +4094,9 @@
    "sha256": "14c55ad2a8e552accb715fbee13981fdf033e45ac7631e5200e6b818bf46f066"
   },
   "method:dress-a-fixed-base-body-for-a-sprite-set": {
-   "locator": "post:2126306627548852665",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:drive-2d-puppet-head-and-eye-direction-from-word-span-json": {
    "locator": "https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb/core/brain_requests/prompts.py",
@@ -6896,9 +6896,9 @@
    "sha256": "d703a7a3bf8d7048dc53f37d71a6d6a6cdcf38a7cbcd6623351dada28b47f2dd"
   },
   "method:make-synthetic-voice-sound-recorded-in-the-room": {
-   "locator": "post:2012132833200873871",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:make-tests-reliable-under-ci-concurrency-and-shared-resources": {
    "locator": "https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/dsh-ci-test-reliability/SKILL.md",
@@ -6981,9 +6981,11 @@
    "sha256": "3d43bbb8d05c0219a965b033012995efa62d3f6b85fb25dbffe6bdd44f48aa14"
   },
   "method:match-reference-preprocessing-before-comparing-model-quality": {
-   "locator": "",
-   "read": false,
-   "reason": "no locator"
+   "locator": "https://github.com/ggml-org/llama.cpp/blob/4a45de4f2c68f3d144f6c2431ad7c1da7e53c99e/tests/test-mtmd-impl.cpp",
+   "pinned": "4a45de4f2c68f3d144f6c2431ad7c1da7e53c99e",
+   "read": true,
+   "score": 0.533,
+   "sha256": "3ce16f7c690ba05171799a60c6ff5b6cd4d1b457aeb48a794a9fa83ba4fa669d"
   },
   "method:matterjs": {
    "locator": "https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/matterjs/SKILL.md",
@@ -8978,9 +8980,9 @@
    "sha256": "7b63deb4550c04fba85b594309dffc14eb3455896fd8294de023967a70c66a8e"
   },
   "method:recursively-aggregate-sampled-solutions": {
-   "locator": "",
+   "locator": "https://arxiv.org/pdf/2509.26626#page=4",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite": {
    "locator": "https://github.com/sunghwan0112/spritecast/blob/5b39369b87b1ee58a6c4501a35e5414f2cb79f21/CHANGELOG.md",
@@ -9213,9 +9215,9 @@
    "sha256": "41a21ecfc708211bc14f02d83fa03c5aa5d6a2a997e29ed01486690bb1e3d24a"
   },
   "method:render-an-sdf-scene-as-prelit-pixel-art-points": {
-   "locator": "post:2122891141062574124",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:render-annotated-synthetic-training-images-with-blenderproc": {
    "locator": "https://github.com/dlr-rm/blenderproc/blob/76bd8b82ee19489843578ff045298642197bf883/change_log.md",
@@ -9972,9 +9974,11 @@
    "sha256": "679891fa8e3b3ebf062a0a63e1ccd69588f5db498b379dbec7316f6f57aeaf76"
   },
   "method:route-frame-checks-to-a-cheap-decision-model": {
-   "locator": "",
-   "read": false,
-   "reason": "no locator"
+   "locator": "https://github.com/levantolabs/sagecut-release/blob/549f745959d29e0452b238ac23d98b1cc2cdcfb3/README.md",
+   "pinned": "549f745959d29e0452b238ac23d98b1cc2cdcfb3",
+   "read": true,
+   "score": 0.733,
+   "sha256": "e3ae8cd7a317b192216d16db9a633f61649c9440fa4ecaacddcf8ee62ac4bd84"
   },
   "method:route-media-generation-api-then-local-cli-then-code-art": {
    "locator": "https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/generate2dmedia/SKILL.md",
@@ -12088,9 +12092,9 @@
    "sha256": "bc96ddc77589ad6bd67868bbbc01e9cc881bb13e9b267c77f93aa79d15e32948"
   },
   "method:upscale-a-3d-asset-through-its-orbit-video": {
-   "locator": "",
+   "locator": "https://arxiv.org/html/2406.00609v1",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "method:upscale-a-plate-in-temporal-windows-then-join": {
    "locator": "https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/upscale.json",
@@ -12252,9 +12256,9 @@
    "sha256": "d502a888935f4f56b04317dcc1ed9e07a102085d6abaf5fcdca60601b72f26e2"
   },
   "method:weight-judge-scores-by-their-logprobs": {
-   "locator": "post:2044614999545712893",
+   "locator": "",
    "read": false,
-   "reason": "not a GitHub file (a post or a web page)"
+   "reason": "no locator"
   },
   "method:wire-simulated-values-into-shader-material-parameters": {
    "locator": "https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/visualize-physics-with-shaders/SKILL.md",
@@ -13353,9 +13357,9 @@
    "sha256": "b80bceac01ffc8c466e5acb6fad1a96fd8355044de265fdeb61680e3dc6b42fa"
   },
   "verifier:caption-self-retrieval": {
-   "locator": "",
+   "locator": "https://arxiv.org/html/2409.03025v1",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "verifier:category-balanced-text-to-image-prompt-bench": {
    "locator": "https://github.com/tky-27/iris-3b-metal/blob/53fd0c38e9a5208c2f53d17a6793a30653a624ea/benchmarks/prompts.json",
@@ -14189,9 +14193,9 @@
    "sha256": "79bdcd72ebbf43d60f6698bcfc87621d3344e184db0a7b222c551681fd7e7892"
   },
   "verifier:gemini-decisions-batch-judge": {
-   "locator": "",
+   "locator": "https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "verifier:generated-clip-qa-av-drift-lipsync-and-temporal-strip": {
    "locator": "https://github.com/ffroliva/gflow-cli/blob/cc0d79749fc4cc9283fa17442827ce07a70fd57c/plugins/gflow/skills/video-production/SKILL.md",
@@ -14850,9 +14854,9 @@
    "reason": "no locator"
   },
   "verifier:llm-synthetic-consumer-panel": {
-   "locator": "",
+   "locator": "https://arxiv.org/html/2510.08338v1",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "verifier:llm-written-three-js-compat-corpus": {
    "locator": "https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/tests/three-compat/README.md",

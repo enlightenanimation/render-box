@@ -2,10 +2,11 @@
 
 Model · `model:kling-3-0`
 
-Kuaishou hosted video generation model, used with realism prompting.
+Kuaishou describes multi-shot video generation with Kling Video 3.0 and lists Video 3.0 Omni separately.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be) · Check weights, terms and access separately.
 
 ## Links
 

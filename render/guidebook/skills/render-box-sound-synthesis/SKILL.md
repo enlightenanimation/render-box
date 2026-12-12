@@ -28,6 +28,13 @@ SuperCollider voice needs a hand-written SynthDef file and a binary OSC score, a
 `synthesize` and `fluidsynth` methods do not work: render its MIDI with the `fluidsynth` program as `render-box-audio`
 describes.
 
+## Tone.js in a browser
+
+On the open image, check for `/opt/tools/vendor/tone/Tone.js` from the npm package `tone`.
+Serve a copy beside your page and load `<script src="./Tone.js"></script>`. Check `window.Tone.Offline`,
+render the cue with `Tone.Offline` and read the buffer with `getChannelData(0)`. Save the audio separately
+for the mix. Frame capture does not record Web Audio. The package includes no sample sets.
+
 ## Fast paths
 
 1. **A Csound cue** ([`recipe.sh`](recipe.sh)): `sandbox.run {runtime: "bash", entry: "recipe.sh", argv: ["10"]}` with

@@ -24,3 +24,10 @@ Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (
 - [Solve character motion from a JSON rhythm, style and program](../method/solve-character-motion-from-a-json-rhythm-and-program.md) (`method:solve-character-motion-from-a-json-rhythm-and-program`) verifies this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Zheng et al. on joint jitter, ground distance and foot skating, ICCV 2023](https://openaccess.thecvf.com/content/ICCV2023/papers/Zheng_Realistic_Full-Body_Tracking_from_Sparse_Observations_via_Joint-Level_Modeling_ICCV_2023_paper.pdf) · Reviewed 2026-12-12 · measure.motion checks joint smoothness and planted-foot slip. Record frame rate, contact_height, max_skate and max_jerk. Compare the paper’s use of jerk and skating as motion diagnostics.
+  **Limit** · The paper reports average jerk. The worker checks the 99th percentile of third-difference magnitudes and needs four pose frames. Paper scores and local thresholds are not interchangeable.

@@ -37,7 +37,11 @@ Gaps between layers at steep angles; tall thin features breaking up.
 
 ## Provenance
 
-post:2122596922645213379
+saved reference
+
+## Links
+
+- part of [sprite-stack-animation](../repo/loktar00--sprite-stack-animation.md) (`repo:loktar00/sprite-stack-animation`): graph-locators.json: definition read in loktar00/sprite-stack-animation at db7b2bb10ddc41c0d5c9539015062a24c3b1ac30, skills/animated-sprite-stacks/SKILL.md
 
 ## Linked from
 

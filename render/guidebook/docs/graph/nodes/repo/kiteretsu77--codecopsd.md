@@ -16,5 +16,6 @@ Uses H.264 motion and residual data to prune redundant reference tokens before v
 
 ## Linked from
 
+- [Append deterministic guard sentences to a no-negative-prompt video model](../method/append-deterministic-guard-sentences-to-a-no-negative-prompt-video-model.md) (`method:append-deterministic-guard-sentences-to-a-no-negative-prompt-video-model`) part of this
 - [Compose an image from role-tagged references](../method/compose-an-image-from-role-tagged-references.md) (`method:compose-an-image-from-role-tagged-references`) part of this
 - [Write a ref2va prompt with subject definitions and retention analysis](../method/write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis.md) (`method:write-a-ref2va-prompt-with-subject-definitions-and-retention-analysis`) part of this

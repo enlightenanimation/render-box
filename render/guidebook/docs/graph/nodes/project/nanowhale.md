@@ -2,9 +2,9 @@
 
 Project · `project:nanowhale`
 
-100M-parameter DeepSeek-style MoE pretrained and post-trained end to end by the ml-intern agent.
+Hugging Face documents a small DeepSeek V4 implementation and a base checkpoint. AlphaSignal attributes its training to ml-intern.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/huggingface/nanowhale
 - Also called: agent-trained model, nanowhale
 
 ## Links

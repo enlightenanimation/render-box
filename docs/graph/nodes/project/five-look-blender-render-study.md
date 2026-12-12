@@ -4,7 +4,7 @@ Project · `project:five-look-blender-render-study`
 
 One code-built bus stop rendered as clay, film emulation with weathering and Portra colour, miniature and ink-wash looks by changing only materials, lights and render style.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: look dev presets
 
 ## Links

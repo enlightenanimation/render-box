@@ -38,7 +38,7 @@ Smears on surfaces seen at grazing angles, or doubled shadows once engine lights
 
 ## Provenance
 
-repo:patch-gg/trompe; post:2119806969301360663
+repo:patch-gg/trompe; saved reference
 
 ## Linked from
 

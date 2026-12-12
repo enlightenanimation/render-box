@@ -9,4 +9,5 @@ Judge prompt that matches each ground-truth intermediate step of a video reasoni
 
 ## Links
 
+- part of [MMaDA](../repo/gen-verse--mmada.md) (`repo:gen-verse/mmada`): graph-locators.json: definition read in gen-verse/mmada at 3cdb8709635beb29f66e4e23cd66060872ac3996, evaluation/VLMEvalKit/vlmeval/dataset/utils/vcrbench/prompt.py
 - part of [VLMEvalKit](../repo/open-compass--vlmevalkit.md) (`repo:open-compass/vlmevalkit`): verifier:vcrbench-reasoning-step-recall locator names 'vlmevalkit'

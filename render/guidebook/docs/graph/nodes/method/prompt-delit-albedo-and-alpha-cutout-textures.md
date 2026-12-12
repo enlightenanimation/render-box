@@ -41,5 +41,6 @@ github.com/samg-coder/bakedvoxellighting docs/*-prompts.md
 
 ## Links
 
+- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`): graph-locators.json: definition read in julian-adv/openmmo at c3ef8b4c163437315e144c67138a77e9f07f42b8, doc/assets/dungeon-cave-prompts.json
 - part of [BakedVoxelLighting](../repo/samg-coder--bakedvoxellighting.md) (`repo:samg-coder/bakedvoxellighting`): method:prompt-delit-albedo-and-alpha-cutout-textures provenance names 'samg coder bakedvoxellighting'
 - uses [PNG](../format/png.md) (`format:png`): read in julian-adv/openmmo at c3ef8b4c1634: doc/assets/dungeon-cave-prompts.json names 'png'

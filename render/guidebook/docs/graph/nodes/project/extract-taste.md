@@ -2,8 +2,8 @@
 
 Project · `project:extract-taste`
 
-Tool that derives a visual language from reference footage and rebuilds it in code on a canvas.
+A skill for deriving a visual language and a coded layout from design references, including video.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/ibelick/skills/blob/main/skills/extract-taste/SKILL.md
 - Also called: style extraction
 - 'style extraction' also names, in rank order: `method:extract-a-reusable-style-config-from-reference-media`

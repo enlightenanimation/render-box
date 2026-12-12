@@ -21,7 +21,3 @@ Make a short picture with an existing silent track and an independent mix contai
 ## Provenance
 
 [Animation and audio delivery workflow](https://github.com/mromidev/claude-animated-shorts/blob/e3b817b6afc6cd413466d43f11ba31209e034bbf/SKILL.md) · [MIT notice](https://github.com/mromidev/claude-animated-shorts/blob/e3b817b6afc6cd413466d43f11ba31209e034bbf/LICENSE).
-
-## Links
-
-- uses [tone](../tool/tone.md) (`tool:tone`): docs/methods-pipeline-packaging.md#mux-the-measured-mix-instead-of-the-placeholder-track names tone

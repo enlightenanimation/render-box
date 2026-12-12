@@ -24,3 +24,10 @@ Checks a rendered line: it is heard back with whisper.cpp (the image's transcrib
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Whisper recognition limits](https://arxiv.org/pdf/2212.04356) · Reviewed 2026-12-12 · audio.line_check — Whisper can produce words unrelated to an input. Use the heard transcript to flag substitutions or omissions and inspect suspect audio directly.
+  **Limit** · The local wrapper uses whisper.cpp. Estimate onset error only with a plan. Recognition timing uncertainty can span multiple frames. A word score cannot establish speaker likeness.

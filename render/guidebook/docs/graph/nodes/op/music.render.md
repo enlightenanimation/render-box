@@ -18,6 +18,7 @@ Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row music.render: writes out/report.json
+- uses [MIDI](../format/midi.md) (`format:midi`): ops.py row music.render: writes out/score.mid
 - uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row music.render: writes out/render.wav
 - uses [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`): ops.py row music.render: its guidance names FluidSynth
 - uses [musescore-general-soundfont](../tool/musescore-general-soundfont.md) (`tool:musescore-general-soundfont`): ops.py row music.render: its guidance names MuseScore General
@@ -26,3 +27,14 @@ Renders MIDI regions (music.midi's text) to audio: one stem per instrument, then
 
 - [Generate game music from a typed score or composition definition](../method/generate-game-music-from-a-typed-score-or-composition-definition.md) (`method:generate-game-music-from-a-typed-score-or-composition-definition`) alternative to this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FluidSynth 2.3.4 command-line source](https://github.com/FluidSynth/fluidsynth/blob/v2.3.4/src/fluidsynth.c) · Reviewed 2026-12-12 · music.render sends each GM or supplied SoundFont part to FluidSynth’s fast file renderer with chorus and reverb disabled. Inspect the dry stem against the score and the selected sound bank.
+  **Limit** · The packaged FluidSynth runs as a separate program with GPL-linked components. Retain the MuseScore General credit when used and check rights for supplied sound banks. Verify the installed revision separately.
+- [sfizz 1.2.3 offline SFZ renderer](https://github.com/sfztools/sfizz/blob/1.2.3/clients/sfizz_render.cpp) · Reviewed 2026-12-12 · music.render invokes sfizz_render for SFZ and library instruments. Check the MIDI, sample map, output rate, note overlap and audible tails against the requested part.
+  **Limit** · The operation has no polyphony setting. Supply all referenced samples for a custom SFZ and verify their usage rights separately.
+- [Surge XT Python bindings](https://github.com/surge-synthesizer/surge/blob/main/README.md#building-and-using-the-python-bindings) · Reviewed 2026-12-12 · music.render sends a patch and timed events to a separate Python driver for Surge XT instruments. The project describes the surgepy binding used to control the synth.
+  **Limit** · Render Box runs the GPL-licensed Surge XT binding in a separate process. The upstream main branch can differ from the pinned 1.3.4 release. Verify the supplied patch and event timing.

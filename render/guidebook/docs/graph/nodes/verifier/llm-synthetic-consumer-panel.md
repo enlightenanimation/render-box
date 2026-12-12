@@ -2,7 +2,7 @@
 
 Verifier · `verifier:llm-synthetic-consumer-panel`
 
-Score an output (ad, video, product page) by having a model impersonate a panel of demographic personas, write reactions, and a separate rater map reactions to a rating scale; a cheap audience gate before real tests.
+An experimental rating method elicits free-text reactions from simulated consumers and separately scores those reactions on a five-point scale. Real audience response requires separate evidence.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/html/2510.08338v1
 - Also called: LLM focus group, audience simulation judge, persona panel

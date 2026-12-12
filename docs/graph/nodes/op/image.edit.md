@@ -21,3 +21,10 @@ Applies 1 to 32 deterministic edits in order to one picture (PNG, JPEG, WebP, BM
 - [Write image-edit grade prompts as layered masks](../method/layered-mask-cinematic-grade-prompt.md) (`method:layered-mask-cinematic-grade-prompt`) uses this
 - [Phrase same-place new-view edits as a description of the target view](../method/view-transform-edits-describe-the-target-view.md) (`method:view-transform-edits-describe-the-target-view`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Pillow EXIF orientation, contain and fit operations](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html) · Reviewed 2026-12-12 · image.edit applies EXIF orientation before 1 to 32 ordered steps. Resize uses Lanczos with contain for aspect-preserving bounds, cover for a centered fit or fill for direct resampling.
+  **Limit** · The default resize mode is fill. The centered cover crop has no subject detection, and later coordinates refer to the edited canvas.

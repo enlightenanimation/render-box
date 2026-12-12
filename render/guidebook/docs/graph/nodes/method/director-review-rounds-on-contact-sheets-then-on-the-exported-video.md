@@ -6,7 +6,7 @@ A fresh report-only reviewer ranks findings from contact sheets of every beat ag
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/core/review.md
 - Also called: contact sheet review, director pass, independent reviewer, review rounds
-- 'contact sheet review' also names, in rank order: `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `verifier:frame-sheet-review-per-timeline-beat`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`, `verifier:blender-animation-contact-sheet-acceptance-gate`
+- 'contact sheet review' also names, in rank order: `verifier:frame-sheet-review-per-timeline-beat`, `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`, `verifier:blender-animation-contact-sheet-acceptance-gate`
 - 'independent reviewer' also names, in rank order: `method:draft-with-full-context-then-review-with-fresh-subagents`
 
 ## When to use

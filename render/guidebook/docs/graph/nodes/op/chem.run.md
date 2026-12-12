@@ -31,3 +31,12 @@ Chemistry on CPU, in an interpreter with RDKit, SELFIES, ASE, tblite (GFN2-xTB),
 ## Linked from
 
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [RDKit force field helpers](https://www.rdkit.org/docs/source/rdkit.Chem.rdForceFieldHelpers.html) · For chem.run, fix seed and conformers before comparing MMFF94 and UFF. Record force-field parameter coverage and the outcome of the chosen relaxation.
+  **Limit** · The named-input route selects a conformer internally. Use a separate RDKit comparison to control individual conformer IDs and inspect every embedding and optimization attempt.
+- [RDKit distance geometry and ETKDGv3 embedding](https://www.rdkit.org/docs/source/rdkit.Chem.rdDistGeom.html) · Reviewed 2026-12-12 · chem.run uses ETKDGv3 to initialize molecular conformers on the named-input path. Record seed, conformers, engine and fmax to distinguish embedding from subsequent relaxation.
+  **Limit** · Initial conformer choice can affect the final local minimum. Script mode has a different contract. Embedding success does not validate energy or dynamics.

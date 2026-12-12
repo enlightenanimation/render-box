@@ -1,14 +1,35 @@
 ---
 name: render-box-generators
-description: Call outside generation models (MiniMax H3 video in first/last-frame or reference mode, Gemini Omni video, Gemini and MiniMax speech, image models with reference images) through their documented inputs, with prompt skeletons, a provenance record for every output, a spend ledger under the brief's cost cap, and measured checks before anything is accepted. Load it before any paid generation call, or before using a generated shot, take or frame.
+description: Choose between hosted SuperDirector generation, a direct provider such as MiniMax H3 and an engine pass. Use before making or editing a picture, shot, voice, sound effect or song. Check input roles, consent, price and provenance before spending.
 ---
 
-# Outside generators for the film pipeline
+# Choose a generator
 
-These models run **outside the image and outside the engine**; the engine never calls them. You call them through
-the client your host gives you, with the person's own key, which never goes into a world, a call input, a prompt
-file or a log. Every call costs money, so none is made without the person's yes. Limits, ids and prices are in
-[`providers.md`](providers.md); check them against the live pages before the first call of a project.
+## Hosted SuperDirector
+
+Identify what may change and what must stay exact. For an engine pass, read its skill by path with `render_docs` and inspect `render_ops`.
+For generation reuse this skill and send one anonymous brief to `gen_models`. Include the task and [input roles](providers.md#hosted-input-checks).
+Count approved views as `referenceImageCount`, excluding masks, videos and endpoint frames. Use only an `available: true` model listing the exact mode.
+If any input exceeds its limits, stop. Never drop references to fit.
+
+- **Still likeness.** Compare eligible GPT Image and Gemini editors for `r2i`. Use current approved photos, strongest view first. Drop rejected bases and history.
+  Keep existing pixels where possible. For a new pose, check age and likeness on one still before motion. For `inpaint` align one RGBA PNG mask to the first view.
+- **New video.** Use `t2v` for text, `i2v` for a fixed opening, `first_last` for both endpoints or `r2v` for identity and motion references.
+  Check both endpoints. A motion guide is a `reference_video`. Editing an existing shot needs `source_video`.
+- **Voice.** Use `audio.tts` for a script. Separate original voice design, authorized variation and [consented cloning](providers.md#hosted-input-checks).
+  To preserve an existing performance during cleanup or timbre conversion read [identity](../render-box-identity/SKILL.md).
+- **Sound.** Compare stock and `audio.sfx` for effects. For a mix check `music.generate`. For editable notes, samples or stems read [sound synthesis](../render-box-sound-synthesis/SKILL.md).
+
+For a plan, name one eligible model, mode and ordered input roles. Skip account, voice and quote calls.
+For execution, show the exact `gen_quote` credits. After approval use `gen_start` with the unchanged request, `quoteId`, `confirmed: true` and a stable `idempotencyKey`.
+Poll `gen_job`. Keep the output path, hash, receipt and watermark.
+
+## Direct provider film pipeline
+
+The H3 routes below use MiniMax H3 through a separate provider. Use the person's approved client. Keep the key out of worlds, inputs, prompts and logs.
+Check [provider notes](providers.md) against the live provider before spending.
+The film rules apply to every shot in this pipeline, including any hosted plate.
+The USD examples below apply only to direct providers.
 
 **Frames are film, not slides.** A generated frame carries the story by composition, performance, prop, light,
 sound or cut, never by cards, panels, bullet lists, captions as content or web-page chrome. Text appears only as a

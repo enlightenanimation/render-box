@@ -38,7 +38,7 @@ A new rule silently alters an older outcome, or the same action resolves differe
 
 ## Provenance
 
-repo:sihanxu/openworld; post:2119391988822753287
+repo:sihanxu/openworld; saved reference
 
 ## Linked from
 

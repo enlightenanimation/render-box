@@ -10,7 +10,7 @@ Measures whether a recording (subject) sounds like the speaker of a reference: S
 - Operation version 1
 - Eligible workers in preference order · cpu
 - Also called: audio.speaker_match, speaker similarity, speaker verification, voice identity, 声纹匹配
-- 'speaker similarity' also names, in rank order: `verifier:tts-wer-utmos-and-speaker-similarity-eval`, `verifier:likeness-stage-gates`
+- 'speaker similarity' also names, in rank order: `verifier:likeness-stage-gates`, `verifier:tts-wer-utmos-and-speaker-similarity-eval`
 
 ## Guidance
 
@@ -25,3 +25,12 @@ Measures whether a recording (subject) sounds like the speaker of a reference: S
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [ECAPA-TDNN](https://arxiv.org/pdf/2005.07143) · Reviewed 2026-12-12 · audio.speaker_match — Compare two authorized recordings with speaker embeddings. Include variation in text, microphone and acoustic conditions in the evaluation.
+  **Limit** · Benchmark error changes across VoxCeleb splits. A continuity score cannot establish identity, ownership, consent or synthesis quality.
+- [SpeechBrain ECAPA-TDNN VoxCeleb model card at the worker revision](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/blob/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/README.md) · Reviewed 2026-12-12 · audio.speaker_match encodes 16 kHz mono reference and subject audio with this model. Compare whole_cosine with the reported window scores to locate possible changes within a take.
+  **Limit** · The worker skips windows that are too short or quiet. A missing window carries no evidence of continuity. Review the source recording and use only authorized material.

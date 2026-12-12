@@ -41,5 +41,6 @@ github.com/yihui-dev/awesome-opus5-5-videos@92aee2f5 prompts/ (Kurzgesagt-style 
 
 ## Links
 
+- part of [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`): graph-locators.json: definition read in nexu-io/open-design at cfd8c4fa3a1eafcbc229808d1c55dd8de086924b, plugins/spec/examples/create-video-storyboard/SKILL.md
 - part of [awesome-opus5-5-videos](../repo/yihui-dev--awesome-opus5-5-videos.md) (`repo:yihui-dev/awesome-opus5-5-videos`): method:storyboard-file-before-scene-by-scene-build provenance names 'yihui dev awesome opus5 5 videos'
 - uses [Remotion](../tool/remotion.md) (`tool:remotion`): method:storyboard-file-before-scene-by-scene-build provenance names 'remotion'

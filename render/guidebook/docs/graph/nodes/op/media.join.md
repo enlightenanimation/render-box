@@ -18,3 +18,10 @@ Joins 2 to 64 inputs in order into out/join.<container> (default mp4). Parts tha
 ## Linked from
 
 - [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg concat demuxer](https://ffmpeg.org/ffmpeg-formats.html#concat) · Reviewed 2026-12-12 · media.join copies packets from compatible inputs. Set reencode with target dimensions and fps for mismatched parts that all contain audio.
+  **Limit** · Stream types, codecs and time bases constrain packet copying. Re-encoding requires an audio track in every part. Check timestamps and seams after joining.

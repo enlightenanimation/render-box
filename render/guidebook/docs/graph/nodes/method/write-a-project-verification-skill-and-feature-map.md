@@ -41,4 +41,5 @@ fei2411/deepseek-bot ds-bot/src/host/skills/catalog/verification-skill/SKILL.md
 
 ## Links
 
+- part of [3dstreet](../repo/3dstreet--3dstreet.md) (`repo:3dstreet/3dstreet`): graph-locators.json: definition read in 3dstreet/3dstreet at b20637533c8db7c27953c3304f5c0e799afc29ec, .claude/skills/verify/SKILL.md
 - part of [DeepSeek-Bot](../repo/fei2411--deepseek-bot.md) (`repo:fei2411/deepseek-bot`): method:write-a-project-verification-skill-and-feature-map provenance names 'fei2411 deepseek bot'

@@ -28,3 +28,10 @@ Samples frames from a video: every_s seconds, count frames spread evenly, or one
 - [render-studio-frames-are-film](../skill/render-studio-frames-are-film.md) (`skill:render-studio-frames-are-film`) uses this
 - [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg sampling and seeking](https://ffmpeg.org/ffmpeg.html#Main-options) · Reviewed 2026-12-12 · video.frames — Choose explicit source times, an interval or an evenly distributed count. Use a sheet to compare framing.
+  **Limit** · A sparse sheet cannot prove continuity or exact boundaries. Decode the relevant interval if a cut matters.

@@ -2,10 +2,11 @@
 
 Model · `model:sage-levanto-labs`
 
-Multimodal decision model used as a cheap frame screener in SageCut video QA.
+Levanto Labs describes a Sage API that returns decisions to a calling program. SageCut uses Sage to check video frames.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- [Provider documentation](https://levanto.ai/) · Check weights, terms and access separately.
 - Also called: sage decision model
 
 ## Links

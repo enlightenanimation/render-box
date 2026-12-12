@@ -37,7 +37,7 @@ Neon accents surviving in UI, uniform water colour regardless of depth, floating
 
 ## Provenance
 
-post:2129163298641772862; https://x.com/i/article/2128081180201197569
+saved reference; https://x.com/i/article/2128081180201197569
 
 ## Links
 

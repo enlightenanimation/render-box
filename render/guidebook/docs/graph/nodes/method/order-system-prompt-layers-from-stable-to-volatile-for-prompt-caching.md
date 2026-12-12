@@ -43,6 +43,7 @@ pireel/pireel packages/studio-engine/src/prompts/{assemble.ts,chat.ts,l0-editor.
 
 ## Links
 
+- part of [DeepTutor](../repo/hkuds--deeptutor.md) (`repo:hkuds/deeptutor`): graph-locators.json: definition read in hkuds/deeptutor at 2f3eada2f7e756d8ff1efa0045722357b6ecd3a6, deeptutor/agents/_shared/workspace_prompt.py
 - part of [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`): method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching provenance names 'pireel pireel'
 
 ## Linked from

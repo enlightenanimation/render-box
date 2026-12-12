@@ -23,3 +23,12 @@ Walks many simple agents to their goals around each other and around obstacles (
 ## Linked from
 
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Social Force Model for Pedestrian Dynamics](https://arxiv.org/abs/cond-mat/9805244) · For crowd.run, hold pedestrian objectives, preferred speeds and obstacle geometry fixed when varying interaction parameters.
+  **Limit** · Arrival totals can mask collisions and deadlocks. A synthetic corridor cannot establish real-world crowd behavior.
+- [Seyfried et al. on measured pedestrian flow through bottlenecks](https://arxiv.org/abs/physics/0702004) · Reviewed 2026-12-12 · crowd.run can export one row of agent tracks. Configure crowd groups and circular obstacles, record seed and stride, and derive passage flow at a fixed cross-section for an independent comparison.
+  **Limit** · The local model combines social-force steering with position correction. Check geometry, incoming density and individual speeds before comparing to the experiment. No calibrated flow or safety prediction is supplied.

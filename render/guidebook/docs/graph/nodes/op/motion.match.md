@@ -19,3 +19,10 @@ Picks and joins clips from the image's open motion library along a path. path is
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Simon Clavet on motion matching and trajectory selection, GDC 2016](https://media.gdcvault.com/gdc2016/Presentations/Clavet_Simon_MotionMatching.pdf) · Reviewed 2026-12-12 · motion.match takes path with ground points, intent, optional pace_mps, hold_s and blend. It filters clips using words and speed, chooses a pose-compatible entry and crossfades the strips.
+  **Limit** · The talk explains trajectory and motion matching. This local discrete library selector has its own scoring and joins. Inspect turn transitions and planted feet.

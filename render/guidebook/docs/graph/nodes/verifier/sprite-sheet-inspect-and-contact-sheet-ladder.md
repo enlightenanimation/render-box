@@ -6,7 +6,7 @@ Climb compile, export, measure, look, in-context: the inspect command reports op
 
 - Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/.agents/skills/diorama-review/SKILL.md
 - Also called: clipped sprite check, contact sheet review, pivot drift, sprite inspect
-- 'contact sheet review' also names, in rank order: `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `verifier:frame-sheet-review-per-timeline-beat`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`, `verifier:blender-animation-contact-sheet-acceptance-gate`
+- 'contact sheet review' also names, in rank order: `verifier:frame-sheet-review-per-timeline-beat`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`, `verifier:blender-animation-contact-sheet-acceptance-gate`
 
 ## Links
 

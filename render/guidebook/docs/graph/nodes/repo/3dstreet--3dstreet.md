@@ -12,3 +12,7 @@ Source repository · `repo:3dstreet/3dstreet`
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+
+## Linked from
+
+- [Write a project verification skill and feature map](../method/write-a-project-verification-skill-and-feature-map.md) (`method:write-a-project-verification-skill-and-feature-map`) part of this

@@ -25,3 +25,10 @@ Steps many start states (rows) of one MuJoCo model (MJCF .xml) at once on a GPU 
 
 - [Size static contact buffers for batched MuJoCo GPU rollouts](../method/size-static-contact-buffers-for-batched-mujoco-gpu-rollouts.md) (`method:size-static-contact-buffers-for-batched-mujoco-gpu-rollouts`) uses this
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MuJoCo Warp world allocation and overflows](https://mujoco.readthedocs.io/en/stable/mjwarp/index.html) · Reviewed 2026-12-12 · physics.batch runs multiple starts of one model. The worker passes nconmax and njmax to put_data. Check buffer_margin, determinism, steps and stride when comparing starts.
+  **Limit** · The hosted GPU worker sizes buffers from per-world values. The upstream API pools contact capacity across worlds and limits constraints per world. The worker refuses results on detected overflow.

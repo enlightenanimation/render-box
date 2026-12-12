@@ -41,5 +41,6 @@ joeseesun/opus-video-prompts prompts/17-pixel-wizard.md @7977c807
 
 ## Links
 
+- part of [awesome-ai-motion](../repo/guanmo-ai--awesome-ai-motion.md) (`repo:guanmo-ai/awesome-ai-motion`): graph-locators.json: definition read in guanmo-ai/awesome-ai-motion at 8c6f51d9a4d3ee7be573cc2bcfc065bdd33ae7df, prompts/2102476258948927543.txt
 - part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`): method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it provenance names 'joeseesun opus video prompts'
 - uses [HTML](../format/html.md) (`format:html`): method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it expected_artifact names 'html'

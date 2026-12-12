@@ -10,5 +10,5 @@ Open-weights DeepSeek model said to have RL training for 2D and 3D output; in a 
 
 ## Links
 
-- alternative to [Claude Opus 5.5](claude-opus-5-5.md) (`model:claude-opus-5-5`): post 2111751581645570133 compares its 2D/3D output against frontier closed models
+- alternative to [Claude Opus 5.5](claude-opus-5-5.md) (`model:claude-opus-5-5`): saved reference compares its 2D/3D output against frontier closed models
 - requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown

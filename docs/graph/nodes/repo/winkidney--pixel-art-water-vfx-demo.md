@@ -18,4 +18,5 @@ Godot 4 pixel-art water with seabed depth, refraction, caustics and shoreline fo
 
 - [Clean a concept into a shader-ready background plate](../method/clean-a-concept-into-a-shader-ready-background-plate.md) (`method:clean-a-concept-into-a-shader-ready-background-plate`) part of this
 - [Label image roles in multi-image edit prompts](../method/label-image-roles-in-multi-image-edit-prompts.md) (`method:label-image-roles-in-multi-image-edit-prompts`) part of this
+- [Layer pixel-art water effects in separate passes](../method/layer-pixel-art-water-effects-in-separate-passes.md) (`method:layer-pixel-art-water-effects-in-separate-passes`) part of this
 - [Per-effect ablation pixel diff](../verifier/per-effect-ablation-pixel-diff.md) (`verifier:per-effect-ablation-pixel-diff`) part of this

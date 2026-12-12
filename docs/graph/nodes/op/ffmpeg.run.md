@@ -42,3 +42,12 @@ Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters
 - [render-studio-score-sound](../skill/render-studio-score-sound.md) (`skill:render-studio-score-sound`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
 - [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg trim filters](https://ffmpeg.org/ffmpeg-filters.html#trim) · For ffmpeg.run, specify the video and audio cut boundaries and the shared presentation timestamp origin.
+  **Limit** · A trim can preserve original timestamps. Decode the final output and measure flash and click positions on a common clock.
+- [ffprobe reference](https://ffmpeg.org/ffprobe.html) · For ffmpeg.run, retain stream and frame reports from ffprobe to investigate timestamp differences and dropped frames.
+  **Limit** · Metadata cannot reveal which samples contain the click. Compare against the audible signal and visible flash.

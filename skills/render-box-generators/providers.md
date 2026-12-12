@@ -1,5 +1,49 @@
 # Outside models: documented inputs and limits
 
+## Hosted input checks
+
+For [SuperDirector](SKILL.md#hosted-superdirector), check live `gen_models`
+once for the current brief. The direct provider notes below cannot establish hosted support or pricing.
+
+- Compare eligible Omni and Veo rows by mode, resolution, duration and reference limits. Check video
+  reference capacity at the requested duration. Never drop inputs to fit. A reference cannot guarantee
+  a camera path or a particular first frame. Review the transition between endpoints.
+- For a new picture from words check `image.generate` with `t2i`. For edits from fresh photos omit
+  `previousJobId`. Inspect beyond the mask and composite original pixels where exact preservation matters.
+- Use stable voice IDs per speaker in dialogue. A fictional reusable voice uses `voice.design`.
+  An authorized profile variation uses `voice.remix` with `baseVoiceId`. For `voice.clone`, stop without
+  documented consent. Before authorized enrollment, fetch the locale script from `gen_voices` with `action: "consent_script"`. Require
+  distinct `reference_audio` and `consent_audio` recordings plus `consentAttestation`.
+- For music choose `instrumental` without lyrics or `vocal` with lyrics. Confirm duration and inspect the mix.
+
+### Examples for hosted tools
+
+For example, send an anonymous brief to `gen_models`. Count only `reference_image` views, excluding masks, endpoint frames and videos.
+
+```json
+{"brief":"Make an 8-second shot using both kettle photos for shape. Choose a new opening.","referenceImageCount":2}
+```
+
+- **Change the setting of a photo.** Compare eligible GPT Image and Gemini editors for `r2i`. Use current approved
+  photos, strongest view first, then complementary angles. Exclude a rejected base and its history.
+  For a new pose, inspect likeness and current age on one proposed still before proceeding.
+  For ambiguous multi-picture photos, select the intended view and export a single upright RGB PNG.
+  If the pose is already correct, preserve original pixels wherever possible. For local changes check `inpaint` with one
+  aligned RGBA PNG `mask` on the first image. Check edges and the preserved area.
+- **Make a new shot.** In `video.generate`, text alone uses `t2v`. An opening image uses `i2v` with
+  `first_frame`. Two endpoints use `first_last` with `first_frame` then `last_frame`. Inspect both ends.
+  The kettle example needs `r2v` with two `reference_image` views. Motion guidance uses `reference_video`.
+  To edit an existing clip use `video.edit` with `source_video`. To continue it check `extend`.
+- **Give this a voice.** Read [speech](../render-box-speech/SKILL.md) for a script. Compare `audio.tts`
+  in `tts_single` or `tts_dialogue` with engine takes. For noise removal or consented voice conversion
+  read [identity](../render-box-identity/SKILL.md). Check [voice requirements](#hosted-input-checks)
+  before creating a reusable voice.
+- **Add sound.** Check stock effects first. For a custom effect use `audio.sfx`, optionally with
+  `source_video`. For a mixed cue check `music.generate`. For editable notes, samples or stems read
+  [sound synthesis](../render-box-sound-synthesis/SKILL.md).
+
+## Direct provider notes
+
 All of these run **outside the image and outside the engine**: the engine never calls them. Figures were read from
 the providers' pages by this project's research on 27 November 2026. Model ids, limits and prices change without
 notice: before the first call of a project, open the provider's live page, compare it with this file, and record any

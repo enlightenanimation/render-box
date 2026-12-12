@@ -27,3 +27,12 @@ Tracks objects through a video with SAM 2.1 small: prompt one frame (default 0) 
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [SAM 2 video segmentation](https://arxiv.org/html/2408.00714v2) · Reviewed 2026-12-12 · video.segment — Memory attention conditions later predictions on earlier masks and prompted frames. Choose a representative frame and inspect propagation when the subject disappears or crosses another object.
+  **Limit** · The paper describes SAM 2. The worker targets SAM 2.1 Small and takes labels or a prompts file for one frame. The upstream interactive editor is separate.
+- [SAM 2.1 checkpoints and video predictor](https://github.com/facebookresearch/sam2) · Reviewed 2026-12-12 · video.segment — The upstream project supplies the 2.1 checkpoints and a video predictor. Confirm the local Small model name, prompt schema and frame bounds.
+  **Limit** · Check the available model and eligible machine types before estimating latency. The contract allows CPU and GPU workers, with up to eight objects and 240 frames.

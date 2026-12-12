@@ -39,8 +39,9 @@ All hypotheses have contrary evidence: the list is incomplete, collect more obse
 
 ## Provenance
 
-post:2043469166418735204; repo:lichamnesia/lich-skills skills/debug-hypothesis
+saved reference; repo:lichamnesia/lich-skills skills/debug-hypothesis
 
 ## Links
 
+- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`): graph-locators.json: definition read in forget-c/jellyfish at f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff, .agents/skills/diagnosing-bugs/SKILL.md
 - part of [lich-skills](../repo/lichamnesia--lich-skills.md) (`repo:lichamnesia/lich-skills`): method:list-debug-hypotheses-with-evidence-before-changing-code provenance names 'lichamnesia lich skills'

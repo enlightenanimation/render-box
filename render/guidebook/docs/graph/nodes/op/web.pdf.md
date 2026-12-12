@@ -23,3 +23,10 @@ Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to ou
 ## Linked from
 
 - [render-box-pages](../skill/render-box-pages.md) (`skill:render-box-pages`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Chrome Headless print and virtual time flags](https://developer.chrome.com/docs/automation-and-testing/headless-cli) · Reviewed 2026-12-12 · web.pdf prints the supplied HTML page via a loopback server. The worker suppresses Chrome headers and footers and sets a 15000 ms virtual time budget.
+  **Limit** · Only page is exposed. Virtual time gives no wall-clock completion guarantee for asynchronous page code.

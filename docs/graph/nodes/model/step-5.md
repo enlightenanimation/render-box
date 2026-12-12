@@ -4,7 +4,7 @@ Model · `model:step-5`
 
 StepFun language model with 1M context, used to read a whole project and write a C++ path tracer scene with frame-by-frame checks.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
 - Also called: hungerg, stepfun step 5
 

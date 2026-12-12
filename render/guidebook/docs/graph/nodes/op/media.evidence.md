@@ -22,3 +22,10 @@ Reads one video or audio source for analysis with the distribution FFmpeg: out/p
 ## Linked from
 
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg blackframe filter](https://ffmpeg.org/ffmpeg-filters.html#blackframe) · Reviewed 2026-12-12 · media.evidence uses the FFmpeg blackframe filter on frame differences. Preserve source timestamps and inspect dense windows near questionable cuts.
+  **Limit** · The standard open Docker image lacks this GPL filter. Check the active engine before use. Sampled frames and mono audio windows can miss defects.

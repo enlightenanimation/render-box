@@ -4,7 +4,7 @@ Method · `method:sun-driven-painterly-post-pass`
 
 Render a code-built 3D world normally, then run one brush-stroke post-pass whose style parameters follow the sun's elevation, so daylight reads as gouache and dusk as oil paint.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: brushstroke post process, gouache to oil, painterly shader
 
 ## When to use
@@ -37,7 +37,7 @@ Strokes swim or flicker between frames: the stroke field is not anchored to scen
 
 ## Provenance
 
-post:2122348505863967151 (rewind02, Opus + three.js painted world)
+saved reference (Opus + three.js painted world)
 
 ## Links
 

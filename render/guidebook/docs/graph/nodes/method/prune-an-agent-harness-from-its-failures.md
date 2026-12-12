@@ -4,7 +4,7 @@ Method · `method:prune-an-agent-harness-from-its-failures`
 
 Keep an agent harness small: each recorded failure becomes a short rule, rules that do not change outcomes are deleted, and rules that matter are enforced by scripts.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
 - Also called: agent rules, fewer tools, harness pruning
 
@@ -38,7 +38,7 @@ Success drops after pruning a tool: it was carrying an undocumented case; restor
 
 ## Provenance
 
-post:2116838490478649666 (Vercel agent tool reduction, summary of 57 papers)
+saved reference (Vercel agent tool reduction, summary of 57 papers)
 
 ## Linked from
 

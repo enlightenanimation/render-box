@@ -22,10 +22,16 @@ Converts the voice identity of one performance to a cleared reference voice with
 - uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row audio.voice_convert: writes out/converted.wav
 - uses [openvoice-lite](../tool/openvoice-lite.md) (`tool:openvoice-lite`): ops.py row audio.voice_convert: its guidance names OpenVoice
 - uses [openvoice-v2-converter](../tool/openvoice-v2-converter.md) (`tool:openvoice-v2-converter`): ops.py row audio.voice_convert: its guidance names OpenVoice V2
-- uses [tone](../tool/tone.md) (`tool:tone`): ops.py row audio.voice_convert: its guidance names tone
 
 ## Linked from
 
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [OpenVoice](https://arxiv.org/pdf/2312.01479) · Reviewed 2026-12-12 · audio.voice_convert uses the OpenVoice V2 converter on a recorded performance and a reference WAV. Obtain documented consent for this use from the performer and reference speaker.
+  **Limit** · The paper describes the earlier system. The call exports two speaker embeddings alongside the audio. Protect those files and review timing, pronunciation and artifacts.

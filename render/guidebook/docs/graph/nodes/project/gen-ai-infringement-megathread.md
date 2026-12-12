@@ -4,5 +4,5 @@ Project · `project:gen-ai-infringement-megathread`
 
 megathread of prompted images showing generative models reproduce copyrighted characters; IP risk evidence
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: no primary locator meeting the rule for this node type has been verified
 - Also called: gen ai infringement megathread

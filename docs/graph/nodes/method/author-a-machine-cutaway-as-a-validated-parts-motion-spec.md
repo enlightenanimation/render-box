@@ -6,7 +6,7 @@ To explain a mechanism, the model writes one JSON spec of real parts, moving joi
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/clawhub/three-ws/skills/anatomy/SKILL.md
 - Also called: exploded view, mechanism explainer
-- 'exploded view' also names, in rank order: `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`, `repo:elvarofficial/teardown`, `paper:bang-generative-exploded-dynamics`
+- 'exploded view' also names, in rank order: `repo:elvarofficial/teardown`, `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`, `paper:bang-generative-exploded-dynamics`
 - 'mechanism explainer' also names, in rank order: `method:build-an-interactive-mechanism-explainer-from-one-mechanism-file`, `method:explain-a-mechanism-from-one-shared-state-model`, `repo:wixette/leibniz-stepped-reckoner`
 
 ## When to use

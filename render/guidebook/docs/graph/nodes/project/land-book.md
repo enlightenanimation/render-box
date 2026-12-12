@@ -2,7 +2,7 @@
 
 Project · `project:land-book`
 
-list of design reference galleries for AI-assisted UI: landing pages, mobile UI animation
+Landbook curates website design references, including a landing page gallery.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://land-book.com/design/website/landing-page
 - Also called: land book

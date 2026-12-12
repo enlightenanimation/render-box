@@ -23,3 +23,10 @@ Drives one MuJoCo model (MJCF .xml, with its meshes as further inputs) step by s
 ## Linked from
 
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MuJoCo controls and forward dynamics](https://mujoco.readthedocs.io/en/stable/programming/simulation.html) · Reviewed 2026-12-12 · physics.control accepts one ctrl value per actuator, held for steps. Zero steps observes state. Check reset, keyframe and input identity when interpreting session continuity.
+  **Limit** · The worker refreshes derived data after integration. Position, velocity and sensor observations have different meanings. No per-step control sequence is consumed by a single call.

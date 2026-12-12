@@ -24,3 +24,10 @@ Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Khronos glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) · For human.build, check skins, morph target deltas and weight animation after GLB export in a second reader.
+  **Limit** · The required expression list belongs to the character contract. A valid GLB may have absent or ineffective controls.

@@ -26,3 +26,10 @@ Puts motion on a figure (figure: a .blend with one armature, such as human.build
 - [prompt2rig](../repo/blendi-remade--prompt2rig.md) (`repo:blendi-remade/prompt2rig`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/) · For motion.retarget, label contact intervals independently and measure world-space foot motion while each planted foot should stay still.
+  **Limit** · A rigid foot can conceal joint popping or leg stretching. Inspect transitions, pelvis continuity and intended pivots.
