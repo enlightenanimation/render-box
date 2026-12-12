@@ -17,7 +17,7 @@ Reads one person's body motion from footage (video: one person, whole body in fr
 
 ## Links
 
-- uses [birefnet-general](../tool/birefnet-general.md) (`tool:birefnet-general`): ops.py row video.mocap: its guidance names BiRefNet
+- uses [birefnet-general-lite](../tool/birefnet-general-lite.md) (`tool:birefnet-general-lite`): ops.py row video.mocap: its guidance names BiRefNet lite
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row video.mocap: its guidance names Blender
 - uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): ops.py row video.mocap: its guidance names MediaPipe
 
@@ -26,3 +26,12 @@ Reads one person's body motion from footage (video: one person, whole body in fr
 - [MoCapAnything](../repo/phongdaot--mocapanything.md) (`repo:phongdaot/mocapanything`) part of this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Gong et al. on MoCapAnything V2](https://arxiv.org/abs/2604.28130) · Reviewed 2026-12-12 · video.mocap uses a skeleton-conditioned pose and rotation model on video sampled at 30 fps. The local path uses a defined human rig and caps the sequence at 301 frames.
+  **Limit** · The worker uses a BiRefNet lite matte and its own projection, foot-slide and joint-range checks. The research scope of arbitrary skeletons does not imply a public custom-skeleton parameter.
+- [MoCapAnything V2 author checkpoint card](https://huggingface.co/kehong/MoCapAnythingV2-weights) · Reviewed 2026-12-12 · video.mocap pins video2pos2rot_epoch60.pt locally. Review hfov_deg, travel and max_seconds before interpreting an optional figure retarget.
+  **Limit** · The checkpoint alone omits the local matting, feature extractor, rig and assessment pipeline. The card does not verify the bytes on a running worker.

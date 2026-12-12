@@ -17,7 +17,9 @@ TypeScript AI short-drama factory: script to shots with character/scene/prop con
 ## Linked from
 
 - [Compile shot prompts only after production units are assembled](../method/compile-shot-prompts-only-after-production-units-are-assembled.md) (`method:compile-shot-prompts-only-after-production-units-are-assembled`) part of this
+- [List debug hypotheses with evidence before changing code](../method/list-debug-hypotheses-with-evidence-before-changing-code.md) (`method:list-debug-hypotheses-with-evidence-before-changing-code`) part of this
 - [Plan oversized work as tracer-bullet tickets with blocking edges](../method/plan-oversized-work-as-tracer-bullet-tickets-with-blocking-edges.md) (`method:plan-oversized-work-as-tracer-bullet-tickets-with-blocking-edges`) part of this
+- [Review a change against spec claims and their e2e coverage](../method/review-a-change-against-spec-claims-and-their-e2e-coverage.md) (`method:review-a-change-against-spec-claims-and-their-e2e-coverage`) part of this
 - [Review generated footage only from observed evidence](../method/review-generated-footage-only-from-observed-evidence.md) (`method:review-generated-footage-only-from-observed-evidence`) part of this
 - [Scope each reference image by its role in asset sheet prompts](../method/scope-reference-images-by-role-in-asset-sheet-prompts.md) (`method:scope-reference-images-by-role-in-asset-sheet-prompts`) part of this
 - [Stage a shot from what the viewer must see first](../method/stage-a-shot-from-what-the-viewer-must-see-first.md) (`method:stage-a-shot-from-what-the-viewer-must-see-first`) part of this

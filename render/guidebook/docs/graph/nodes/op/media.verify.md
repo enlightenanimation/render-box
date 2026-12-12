@@ -24,3 +24,10 @@ Probes the file and attempts a full decode of its first video and first audio st
 - [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this
 - [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg decoding and stream selection](https://ffmpeg.org/ffmpeg.html) · Reviewed 2026-12-12 · media.verify — Check the actual pass field after the decode and duration, dimensions or codec checks. Report completion can include a failed check.
+  **Limit** · The worker exercises the first video and audio streams, where present. Check alternate tracks independently.

@@ -83,9 +83,7 @@
   },
   "examples/chain-reaction/world/mouse.py": {
    "ops": [],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   "examples/chain-reaction/world/shots.py": {
    "ops": [],
@@ -213,9 +211,7 @@
   },
   "examples/the-last-train-nyc/world/cast.py": {
    "ops": [],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   "examples/the-last-train-nyc/world/dress.py": {
    "ops": [],
@@ -241,9 +237,7 @@
   },
   "examples/the-last-train-nyc/world/mouse.py": {
    "ops": [],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   "examples/the-last-train-nyc/world/porter.py": {
    "ops": [],
@@ -267,9 +261,7 @@
   },
   "examples/the-last-train/world/mouse.py": {
    "ops": [],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   "examples/the-last-train/world/shots.py": {
    "ops": [],
@@ -285,9 +277,7 @@
   },
   "examples/weather-in-a-jar/world/mouse.py": {
    "ops": [],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   "examples/weather-in-a-jar/world/shots.py": {
    "ops": [],

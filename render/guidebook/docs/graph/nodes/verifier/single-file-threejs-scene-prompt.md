@@ -9,6 +9,7 @@ Ask a model for a complete single-file HTML app with a Three.js scene and compar
 
 ## Links
 
+- part of [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`): graph-locators.json: definition read in joeseesun/opus-video-prompts at 7977c807781d4ba7c235247b8899a72575a30d00, prompts/18-prehistoric-island-threejs.md
 - uses [HTML](../format/html.md) (`format:html`): verifier:single-file-threejs-scene-prompt summary names 'single file html'
 - uses [three](../tool/three.md) (`tool:three`): verifier:single-file-threejs-scene-prompt summary names 'three'
 

@@ -17,6 +17,7 @@ The Python interpreter that runs the engine's scripts and most of its tool libra
 
 - [Composite stop motion from generated transparent asset sheets](../method/composite-stop-motion-from-generated-transparent-asset-sheets.md) (`method:composite-stop-motion-from-generated-transparent-asset-sheets`) uses this
 - [Prompt a model to write a grid transform program](../method/prompt-an-llm-to-write-a-grid-transform-program.md) (`method:prompt-an-llm-to-write-a-grid-transform-program`) uses this
+- [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this

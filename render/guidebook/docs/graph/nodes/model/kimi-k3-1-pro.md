@@ -2,9 +2,9 @@
 
 Model · `model:kimi-k3-1-pro`
 
-Moonshot 3T-class model; launch demos and some benchmarks put it near the top for 3D scene code, but a hands-on underwater scene test came out well below Opus 5.5; average on the Mario clone test.
+Moonshot publishes the Kimi K3.1 Pro weights and model card. This research link conveys no Render Box worker availability.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
 - Licence: unknown
 - Also called: Kimi K3.1, Moonshot Kimi
 

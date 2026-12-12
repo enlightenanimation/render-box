@@ -11,3 +11,7 @@ Unity C# terrain and water mesh generator combining noise with hydraulic erosion
 ## Links
 
 - requires [GPL-3.0](../licence/gpl-3.0.md) (`licence:gpl-3.0`): licence field: GPL-3.0
+
+## Linked from
+
+- [Erode a noise heightmap with simulated droplets](../method/erode-a-noise-heightmap-with-simulated-droplets.md) (`method:erode-a-noise-heightmap-with-simulated-droplets`) part of this

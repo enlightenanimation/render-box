@@ -47,4 +47,5 @@ github.com/autonomous-ai/openharness store/agents/text-to-cad/skills/urdf, srdf,
 - implements [SDFormat (Simulation Description Format)](../format/sdformat.md) (`format:sdformat`): method:author-and-validate-robot-description-files-before-simulator-handoff summary names 'sdformat'
 - implements [SRDF](../format/srdf.md) (`format:srdf`): method:author-and-validate-robot-description-files-before-simulator-handoff summary names 'srdf'
 - implements [urdf](../format/urdf.md) (`format:urdf`): method:author-and-validate-robot-description-files-before-simulator-handoff summary names 'urdf'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): graph-locators.json: definition read in autonomous-ai/openharness at 3a347819fc7c4cd2089b728e0cc3d3d3670b15a2, store/agents/text-to-cad/skills/sdf/SKILL.md
 - part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:author-and-validate-robot-description-files-before-simulator-handoff provenance names 'text to cad'

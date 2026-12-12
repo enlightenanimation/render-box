@@ -44,3 +44,4 @@ repo:rhinoc/xprite-pixelate; https://outtascope.com/writing/pixel-art-restoratio
 ## Links
 
 - cites [xprite-pixelate](../repo/rhinoc--xprite-pixelate.md) (`repo:rhinoc/xprite-pixelate`): method:recover-the-native-grid-of-generated-pixel-art provenance names 'rhinoc xprite pixelate'
+- part of [unfake.js](../repo/jenissimo--unfake.js.md) (`repo:jenissimo/unfake.js`): graph-locators.json: definition read in jenissimo/unfake.js at 663686899e8394dfda25efd7f2a947f008c6f676, README.md

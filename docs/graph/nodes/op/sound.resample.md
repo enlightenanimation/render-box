@@ -24,3 +24,10 @@ The electronic-music resampling loop on one bounce (a music.render or sound.patc
 ## Linked from
 
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg asetrate filter](https://ffmpeg.org/ffmpeg-filters.html#asetrate) · For sound.resample, independently check the varispeed relation between playback rate, pitch and duration using a known tone.
+  **Limit** · Time stretching can preserve pitch by design. Keep that mode separate and check aliasing and drum transients beyond tone frequency.

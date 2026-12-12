@@ -23,3 +23,10 @@ Measures how far a candidate motion is from a target motion, as a run record (ou
 
 - [Draw motion diagrams on the start image](../method/draw-motion-diagrams-on-the-start-image.md) (`method:draw-motion-diagrams-on-the-start-image`) uses this
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [NumPy one-dimensional interpolation and boundary values](https://numpy.org/doc/stable/reference/generated/numpy.interp.html) · Reviewed 2026-12-12 · measure.trajectory matches point names and linearly interpolates each candidate coordinate at target times. It computes RMS over per-sample mean matched-point distance in metres against tolerance_m.
+  **Limit** · NumPy holds endpoint values beyond the sampled interval by default. Check time overlap, matching IDs and the selected candidate_row and target_row. This is not time warping.

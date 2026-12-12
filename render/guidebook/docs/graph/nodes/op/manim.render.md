@@ -28,3 +28,12 @@ Manim Community: renders one Scene class of a Python script to out/<scene>.<form
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [Manim graphical unit frame tests](../verifier/manim-graphical-unit-frame-tests.md) (`verifier:manim-graphical-unit-frame-tests`) verifies this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Manim Axes reference](https://docs.manim.community/en/stable/reference/manim.mobject.graphing.coordinate_systems.Axes.html) · For manim.render, record axis ranges and lengths, then independently convert the analytic curve from plot coordinates into scene and frame coordinates.
+  **Limit** · The visible marker center also depends on camera framing and animation easing. Avoid using the renderer’s own coordinate conversion as the sole reference.
+- [Manim Community render configuration](https://docs.manim.community/en/stable/guides/configuration.html) · Reviewed 2026-12-12 · manim.render passes scene selection, quality, format, optional fps and transparency to the Manim CLI. The wrapper rejects transparent MP4 output.
+  **Limit** · The trace parameter is a Render Box extension. The CLI documentation alone cannot establish trace completeness.

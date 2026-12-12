@@ -22,3 +22,10 @@ Converts and resamples one image with libvips: format, a width and/or height box
 ## Linked from
 
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [libvips vipsthumbnail sizing and attention crop](https://www.libvips.org/API/current/using-vipsthumbnail.html) · Reviewed 2026-12-12 · image.convert uses vipsthumbnail when sized. contain preserves aspect ratio, cover asks for an attention crop and fill forces the requested shape. blur_sigma applies after resizing, in output pixels.
+  **Limit** · Unsized conversion uses vips copy. quality applies only to JPEG, WebP and AVIF, and an attention crop can still cut off the subject.

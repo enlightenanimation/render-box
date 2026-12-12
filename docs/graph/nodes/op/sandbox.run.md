@@ -21,7 +21,7 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - uses [beat_this-final0](../tool/beat-this-final0.md) (`tool:beat-this-final0`): ops.py row sandbox.run: its guidance names beat_this
 - uses [beat_this-small0](../tool/beat-this-small0.md) (`tool:beat-this-small0`): ops.py row sandbox.run: its guidance names beat_this
 - uses [blender](../tool/blender.md) (`tool:blender`): ops.py row sandbox.run: its guidance names Blender
-- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row sandbox.run: its guidance names Depth Anything
+- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row sandbox.run: its guidance names Depth Anything V2 Small
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row sandbox.run: its guidance names ffmpeg
 - uses [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`): ops.py row sandbox.run: its guidance runs fluidsynth: "…depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted and the open image both c…"
 - uses [librosa](../tool/librosa.md) (`tool:librosa`): ops.py row sandbox.run: its guidance names librosa
@@ -93,3 +93,10 @@ Runs your own script over the call's inputs: runtime python (numpy, Pillow, matp
 - [render-studio-story-bible](../skill/render-studio-story-bible.md) (`skill:render-studio-story-bible`) uses this
 - [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this
 - [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Python interpreter script arguments](https://docs.python.org/3/library/sys.html#sys.argv) · Reviewed 2026-12-12 · sandbox.run with runtime python invokes the graphics interpreter on the supplied .py entry. The script receives argv strings after the script name, each limited by the wrapper to 4096 characters.
+  **Limit** · Python argument semantics establish neither isolation nor installed packages. Node and Bash have separate entry rules, and local isolation depends on the engine.

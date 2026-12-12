@@ -2,7 +2,7 @@
 
 Project · `project:google-3d-tiles`
 
-3DStreet: browser urban design scenes from street templates and Streetmix sections
+A 3DStreet prototype combines a street design scene with Google Maps 3D Tiles. The article describes a proof of concept.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://www.3dstreet.com/blog/2024/03/25/dev-blog-geospatial-and-augmented-reality-feature-research/
 - Also called: google 3d tiles

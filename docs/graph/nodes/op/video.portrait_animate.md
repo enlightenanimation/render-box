@@ -24,3 +24,10 @@ Makes one still face perform a filmed performance, with LivePortrait (MIT, its h
 ## Linked from
 
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [LivePortrait](https://arxiv.org/html/2407.03168) · Reviewed 2026-12-12 · video.portrait_animate transfers motion from a driving clip to a still with LivePortrait. Secure permission for the source portrait and driving performance.
+  **Limit** · The hosted ML recipe uses human weights and YuNet, excluding the InsightFace detector weights. Check the face boundary, shoulders and motion over time.

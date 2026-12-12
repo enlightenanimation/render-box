@@ -2,9 +2,9 @@
 
 Project · `project:skyreels-agent`
 
-Closed agent producing script, storyboard, consistent characters, video, voice, lip sync and music from text.
+Kunlun Tech describes SkyReels script, storyboard, character, dialogue and music features in its launch announcement. No independent measurements.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://www.prnewswire.com/news-releases/introducing-skyreels-the-ai-powered-reel-platform-302225282.html
 - Licence: proprietary
 - Also called: SkyReels
 

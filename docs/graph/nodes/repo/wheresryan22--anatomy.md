@@ -15,3 +15,4 @@ Agent skill drawing detailed interactive isometric SVG illustrations of machines
 ## Linked from
 
 - [Explain a concept as a crafted isometric physical object](../method/explain-a-concept-as-a-crafted-isometric-physical-object.md) (`method:explain-a-concept-as-a-crafted-isometric-physical-object`) part of this
+- [Isometric figure geometry audit](../verifier/isometric-figure-geometry-audit.md) (`verifier:isometric-figure-geometry-audit`) part of this

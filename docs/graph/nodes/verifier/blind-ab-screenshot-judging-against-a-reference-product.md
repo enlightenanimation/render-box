@@ -9,4 +9,5 @@ Judges see one generated frame and one reference frame labelled only A and B in 
 
 ## Links
 
+- part of [fable-cities](../repo/rawprogress--fable-cities.md) (`repo:rawprogress/fable-cities`): graph-locators.json: definition read in rawprogress/fable-cities at aea8b1035030952555395de0c1de14ba693a1427, docs/JUDGE_FEEDBACK.md
 - verifies [PNG](../format/png.md) (`format:png`): read in rawprogress/fable-cities at aea8b1035030: docs/JUDGE_FEEDBACK.md names 'png'

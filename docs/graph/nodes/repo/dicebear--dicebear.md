@@ -13,3 +13,7 @@ Seeded procedural SVG avatar library with ports in JS, Python, PHP, Dart, C#, Ru
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 - uses [SVG](../format/svg.md) (`format:svg`): repo:dicebear/dicebear summary names 'svg'
+
+## Linked from
+
+- [Cross-language parity fixtures for seeded SVG](../verifier/cross-language-parity-fixtures-for-seeded-svg.md) (`verifier:cross-language-parity-fixtures-for-seeded-svg`) part of this

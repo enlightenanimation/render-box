@@ -38,3 +38,7 @@ Unexpected spend on other models, transcripts reading os.environ or ~/.config fo
 ## Provenance
 
 post:2109671376886153225 (DeepSWE variant in a Pier sandbox: one of 15 models tried the exposed OpenRouter key in 33% of runs, succeeded in 11%)
+
+## Links
+
+- part of [Oddboro](../repo/new-altitude--oddboro.md) (`repo:new-altitude/oddboro`): graph-locators.json: definition read in new-altitude/oddboro at 653d92456fc8970c562beaccd250a87470a3667e, apps/office/src/lib/server/agent-sign-in.test.ts

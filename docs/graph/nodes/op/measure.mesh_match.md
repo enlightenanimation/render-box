@@ -24,3 +24,10 @@ Scores a 3D program's output against a reference shape: one reward for any progr
 ## Linked from
 
 - [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [SciPy cKDTree nearest-neighbor queries](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.cKDTree.query.html) · Reviewed 2026-12-12 · measure.mesh_match averages unsquared nearest-neighbour distances in both directions on surface samples and normalizes by the reference diagonal. Record align, candidate_scale, samples and view_size together with max_chamfer and min_iou.
+  **Limit** · Six silhouette views complement the distance. Alignment can conceal scale or translation errors and sampled surfaces cannot guarantee manifold topology.

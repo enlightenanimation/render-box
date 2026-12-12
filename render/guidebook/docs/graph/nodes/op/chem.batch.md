@@ -23,3 +23,14 @@ Long job on a whole G4. Plan for minutes. The 8-row MACE image check took 97.4 s
 ## Linked from
 
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [OpenMM LangevinMiddleIntegrator API](https://docs.openmm.org/latest/api-python/generated/openmm.openmm.LangevinMiddleIntegrator.html) · Reviewed 2026-12-12 · chem.batch with engine openmm takes a serialized system and state. Record temperature_k, friction_per_ps, timestep_fs, seed and stride for each replica comparison.
+  **Limit** · The exported operation requires a hosted G4 worker. The thermostat exchanges energy, so interpret energy changes differently from constant-energy drift. Validate the supplied force field separately.
+- [MACE author registry of foundation potentials](https://github.com/ACEsuit/mace) · Reviewed 2026-12-12 · chem.batch with engine mace uses MACE-MPA-0 medium on structure inputs via TorchSim NVE. Check dtype and cueq when comparing the same start and seed.
+  **Limit** · The hosted G4 route targets materials. Initial velocities use temperature_k, then NVE dynamics proceed without a thermostat. Verify the exact checkpoint and chemistry domain.
+- [Batatia et al. on higher-order equivariant MACE force fields](https://arxiv.org/abs/2206.07697) · Reviewed 2026-12-12 · chem.batch uses the MACE model family for the materials branch. This paper describes the equivariant message-passing architecture underlying that branch.
+  **Limit** · The paper predates the MPA-0 checkpoint and worker integration. It does not establish accuracy for a particular structure or throughput on hosted hardware.

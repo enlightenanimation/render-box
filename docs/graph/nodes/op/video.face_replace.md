@@ -29,3 +29,12 @@ Replaces one person's face in one shot with an approved donor plate, on CPU. Use
 - [MoCha (Wan 2.1)](../model/mocha.md) (`model:mocha`) alternative to this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs](https://arxiv.org/pdf/1907.06724) · Reviewed 2026-12-12 · video.face_replace — Landmarks provide geometry for a donor warp. The paper discusses temporal jitter and the worker exposes smoothing and track selection.
+  **Limit** · Obtain documented consent from the donor and the person being replaced. Check the selected face track, warped features, matte edges, occlusion and temporal alignment.
+- [MediaPipe Face Landmarker output contract](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) · Reviewed 2026-12-12 · video.face_replace — The current upstream API exposes 478 normalized landmarks per detected face. The adapter uses tracked landmarks for geometric fitting.
+  **Limit** · Upstream blendshape or transformation output availability does not imply an exposed generation or recognition control. Inspect the chosen track on multi-person shots.

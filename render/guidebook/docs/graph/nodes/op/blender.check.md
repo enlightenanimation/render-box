@@ -24,3 +24,10 @@ Reads a .blend's facts without rendering it, in the image's Blender (worker/blen
 
 - [Rig a machine from measured joint axes, then check overlap and foot slip](../method/rig-a-machine-from-measured-joint-axes-and-check-overlap-and-foot-slip.md) (`method:rig-a-machine-from-measured-joint-axes-and-check-overlap-and-foot-slip`) uses this
 - [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Blender Scene.frame_set API source](https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_scene_api.cc) · Reviewed 2026-12-12 · blender.check takes a blend and optional frame. Blender sets the scene time before the companion gathers transforms, bounds and cameras for named checks.
+  **Limit** · These facts reflect a sampled scene state. They cannot establish rendered visibility, image quality or correct animation over all frames.

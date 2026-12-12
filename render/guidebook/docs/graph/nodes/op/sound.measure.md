@@ -24,3 +24,10 @@ Checks one render (any audio or video input; WAV read directly) and writes out/m
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [ITU-R BS.1770-4 programme loudness and true peak](https://www.itu.int/rec/R-REC-BS.1770-4-201510-S/en) · Reviewed 2026-12-12 · sound.measure uses K-weighting, gated 400 ms blocks and an oversampled true-peak estimate. Compare its mono and stereo readings against reference signals and an independent meter for the stated revision.
+  **Limit** · This is the revision cited by the worker. Its own interpolation filter, clipping limits, cue timing and verdict rules require separate checks. No meter certification is implied.

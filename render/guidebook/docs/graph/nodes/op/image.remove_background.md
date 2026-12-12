@@ -18,8 +18,11 @@ Background removal with rembg: BiRefNet general (default, best edges), BiRefNet 
 
 ## Links
 
-- uses [birefnet-general](../tool/birefnet-general.md) (`tool:birefnet-general`): ops.py row image.remove_background: its guidance names BiRefNet
+- uses [birefnet-general](../tool/birefnet-general.md) (`tool:birefnet-general`): ops.py row image.remove_background: its guidance names BiRefNet general
+- uses [birefnet-general-lite](../tool/birefnet-general-lite.md) (`tool:birefnet-general-lite`): ops.py row image.remove_background: its guidance names BiRefNet lite
 - uses [rembg](../tool/rembg.md) (`tool:rembg`): ops.py row image.remove_background: its guidance names rembg
+- uses [rembg-isnet-general-use](../tool/rembg-isnet-general-use.md) (`tool:rembg-isnet-general-use`): ops.py row image.remove_background: its guidance names IS-Net
+- uses [rembg-u2net](../tool/rembg-u2net.md) (`tool:rembg-u2net`): ops.py row image.remove_background: its guidance names U2-Net
 
 ## Linked from
 
@@ -30,3 +33,14 @@ Background removal with rembg: BiRefNet general (default, best edges), BiRefNet 
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
 - [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
 - [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [BiRefNet paper](https://arxiv.org/abs/2401.03407) · For image.remove_background, retain the exact segmentation checkpoint, resize policy and any alpha refinement in the baseline.
+  **Limit** · A binary foreground benchmark cannot establish the accuracy of fractional alpha on translucent hair. Compare against annotated alpha under identical processing.
+- [MODNet paper](https://arxiv.org/abs/2011.11961) · For image.remove_background, use MODNet as an external portrait-matting comparison on the same authorized images. The optional local helper processes each frame separately.
+  **Limit** · MODNet is unavailable as a model setting on this operation. Evaluate temporal stability and general-object performance separately.
+- [rembg model selection and alpha matting](https://github.com/danielgatis/rembg) · Reviewed 2026-12-12 · image.remove_background defaults to birefnet-general and passes alpha_matting to rembg. It postprocesses the mask and exports both an RGBA cutout and its alpha mask.
+  **Limit** · Only worker-approved model names are selectable. The larger upstream menu does not imply installed weights or proven hair detail.

@@ -16,3 +16,4 @@ Agent skills for code-only product motion shots (wireframe to glass to metal, 60
 ## Linked from
 
 - [Package one UI as a three-beat wireframe-to-glass reveal](../method/three-beat-ui-wireframe-reveal-clip.md) (`method:three-beat-ui-wireframe-reveal-clip`) part of this
+- [Rebuild the demo reveal from its own Figma export](../verifier/rebuild-reveal-demo-from-its-own-frame.md) (`verifier:rebuild-reveal-demo-from-its-own-frame`) part of this

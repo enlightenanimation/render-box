@@ -23,3 +23,10 @@ Places a scene's lines on one clock by their turn timing and reads it back. turn
 ## Linked from
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Silero VAD speech timestamps](https://github.com/snakers4/silero-vad) · Reviewed 2026-12-12 · audio.dialogue_time uses Silero’s get_speech_timestamps on 16 kHz speech to locate the edges of each turn. Compare gaps and overlaps with independently annotated starts and ends.
+  **Limit** · The interruption tail, fade and placement rules are local. Reusing the same detector for readback can repeat a boundary error.

@@ -42,4 +42,5 @@ github.com/autonomous-ai/openharness store/agents/text-to-cad/skills/step-parts
 ## Links
 
 - implements [STEP (ISO 10303)](../format/step.md) (`format:step`): method:pull-purchasable-step-parts-into-an-assembly summary names 'step'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): graph-locators.json: definition read in autonomous-ai/openharness at 3a347819fc7c4cd2089b728e0cc3d3d3670b15a2, store/agents/text-to-cad/skills/step-parts/SKILL.md
 - part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:pull-purchasable-step-parts-into-an-assembly provenance names 'text to cad'

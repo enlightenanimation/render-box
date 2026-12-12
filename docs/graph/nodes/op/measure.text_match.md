@@ -22,3 +22,12 @@ Scores how well pictures, or a video's frames, match a text prompt (one text, as
 ## Linked from
 
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [PE-Core S16 384 OpenCLIP model card](https://huggingface.co/timm/PE-Core-S-16-384) · Reviewed 2026-12-12 · measure.text_match compares sampled candidate frames to the prompt, negatives, fixed foils and a typography probe with PE-Core S16 384. The score averages the prompt share of the softmax across frames.
+  **Limit** · Unless allow_text is set, a majority favoring the typography probe blocks the result. Changing negatives changes the score. The score has no calibrated probability interpretation.
+- [Perception Encoder image and text training paper](https://arxiv.org/abs/2504.13181) · Reviewed 2026-12-12 · measure.text_match uses contrastive image-text embeddings from the PE family to rank descriptions of sampled frames. This explains why competing prompts affect the result.
+  **Limit** · Transfer results across model widths, layers and downstream tasks cannot validate a worker-specific threshold or establish factual correctness.

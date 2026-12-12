@@ -1,7 +1,7 @@
 """Check the full set of required weights and the median warm timing for one proposed model.
 
 Input is one JSON object containing weights (artifact name to byte count),
-warm_seconds (successful measurements on the same device and workload), and
+warm_seconds (at least two successful warm calls on the same device and workload), and
 rights_checked (true only after code and weight rights have been reviewed).
 This tool does not download, execute or publish a model.
 """
@@ -15,6 +15,7 @@ from statistics import median
 
 MAX_BYTES = 2_000_000_000
 MAX_WARM_S = 300
+MIN_WARM_RUNS = 2
 
 
 def evaluate(spec):
@@ -28,7 +29,8 @@ def evaluate(spec):
             type(s) not in (int, float) or not math.isfinite(s) or s <= 0 for s in warm)):
         raise ValueError("Warm times must be positive finite seconds")
     size = sum(weights.values()) if weights is not None else None
-    seconds = median(warm) if warm else None
+    runs = len(warm or [])
+    seconds = median(warm) if runs >= MIN_WARM_RUNS else None
     missing = []
     over = []
     if size is None:
@@ -41,7 +43,7 @@ def evaluate(spec):
         over.append("warm_seconds")
     if spec.get("rights_checked") is not True:
         missing.append("rights_review")
-    return {"weight_bytes": size, "median_warm_s": seconds, "warm_runs": len(warm or []),
+    return {"weight_bytes": size, "median_warm_s": seconds, "warm_runs": runs,
             "missing": missing, "over_budget": over,
             "decision": "over_budget" if over else "needs_evidence" if missing else "within_budget"}
 

@@ -43,6 +43,7 @@ post:1991567199883129309 (Arize prompt learning)
 ## Links
 
 - part of [Arize Prompt Learning](../project/arize-prompt-learning.md) (`project:arize-prompt-learning`): method:optimize-an-agent-system-prompt-against-an-eval-set provenance names 'arize prompt learning'
+- part of [oh-my-pi](../repo/can1357--oh-my-pi.md) (`repo:can1357/oh-my-pi`): graph-locators.json: definition read in can1357/oh-my-pi at 28d999a1b096beb5f5790340038ef2549b40b13c, packages/coding-agent/src/prompts/tools/ratchet.md
 
 ## Linked from
 

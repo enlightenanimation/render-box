@@ -23,3 +23,12 @@ Reads one still's 3D shape with MoGe-2 ViT-B (MIT, 0.42 GB of weights), on a GPU
 
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MoGe-2 paper](https://arxiv.org/abs/2507.02546) · For image.geometry, compare metric depth to calibrated surfaces and separately check normal angles and invalid regions.
+  **Limit** · Scale fitting can hide errors in metric depth. Disclose which pixels were rejected and preserve absolute units.
+- [MoGe-2 ViT-B normal model card](https://huggingface.co/Ruicheng/moge-2-vitb-normal) · Reviewed 2026-12-12 · image.geometry loads the ViT-B normal checkpoint and passes resolution_level and optional fov_x_deg to MoGe-2. It records estimated depth, a validity mask, normals and camera intrinsics.
+  **Limit** · A supplied field of view constrains the estimate. Single-image geometry still needs independent scale and camera checks.

@@ -41,4 +41,5 @@ mrbizarro/Phosphene h3_prompt_guards.py; docs/H3_ENGINE.md "Prompt guards"
 
 ## Links
 
+- part of [CodecOPSD](../repo/kiteretsu77--codecopsd.md) (`repo:kiteretsu77/codecopsd`): graph-locators.json: definition read in kiteretsu77/codecopsd at 9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad, src/codecopsd/configs/cosmos3.yaml
 - part of [phosphene](../repo/mrbizarro--phosphene.md) (`repo:mrbizarro/phosphene`): method:append-deterministic-guard-sentences-to-a-no-negative-prompt-video-model provenance names 'mrbizarro phosphene'

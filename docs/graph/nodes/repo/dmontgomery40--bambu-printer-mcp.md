@@ -15,4 +15,5 @@ MCP server letting agents orient, slice and print STL on Bambu printers
 
 ## Linked from
 
+- [Keep one agent rulebook and point other agent files at it](../method/keep-one-agent-rulebook-and-point-other-agent-files-at-it.md) (`method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`) part of this
 - [Printer safety and slicer profile gates](../verifier/printer-safety-and-slicer-profile-gates.md) (`verifier:printer-safety-and-slicer-profile-gates`) part of this

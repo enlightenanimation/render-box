@@ -2,9 +2,9 @@
 
 Project · `project:adobe-mcp`
 
-Adobe applications exposing Model Context Protocol servers so agents can drive them; closed software.
+Illustrator Beta exposes a desktop MCP server for connected agents. Check app version and tool access before planning a workflow.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://helpx.adobe.com/in/illustrator/desktop/connect-with-other-apps-and-tools/about-using-ai-tools-with-illustrator.html
 - Licence: proprietary
 - Also called: Adobe agent, Photoshop MCP
 

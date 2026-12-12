@@ -18,8 +18,16 @@ Scores sounds with LAION CLAP larger_clap_general (Apache-2.0, its weights in fp
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row measure.audio_match: writes out/metrics.json
-- uses [tone](../tool/tone.md) (`tool:tone`): ops.py row measure.audio_match: its guidance names tone
 
 ## Linked from
 
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [CLAP audio and language pretraining](https://arxiv.org/pdf/2211.06687) · Reviewed 2026-12-12 · measure.audio_match — The authors use representation alignment and a fusion mechanism for variable length audio. The worker compares the larger general checkpoint embeddings with prompt text or a reference set.
+  **Limit** · The local clip and reference scores do not establish clone fidelity. Silence, clip boundaries and the reference distribution affect interpretation. Use independent listening for artifacts.
+- [Kilgour et al. on Fréchet Audio Distance](https://arxiv.org/abs/1812.08466) · Reviewed 2026-12-12 · measure.audio_match compares distributions of CLAP window embeddings when a reference set is supplied. Check the window counts on both sides before using max_fad.
+  **Limit** · The paper used VGGish. Its numerical results do not transfer to CLAP. The worker needs at least two windows per side, and small samples can give unstable covariance estimates.

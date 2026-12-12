@@ -23,3 +23,10 @@ Move like this: finds the values of a MuJoCo model's parameters, within bounds, 
 ## Linked from
 
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MuJoCo bounded nonlinear least-squares implementation](https://github.com/google-deepmind/mujoco/blob/main/python/mujoco/minimize.py) · Reviewed 2026-12-12 · physics.fit reads parameter bounds from fit and matches target positions with mujoco.minimize.least_squares. Keep target_row, max_evals and tolerance_m with the fitted model.
+  **Limit** · A small residual can admit several parameter sets. The worker also compares a half-timestep run. Test a distinct trajectory before generalizing.

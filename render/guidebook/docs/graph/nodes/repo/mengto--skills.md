@@ -257,14 +257,25 @@ Open agent skills for three.js scenes, including scroll fisheye dolly zoom, endl
 - [Analytic assertions for camera and parallax invariants](../verifier/analytic-camera-invariant-assertions.md) (`verifier:analytic-camera-invariant-assertions`) part of this
 - [Anchored 0-10 rubric scored by a fresh critic](../verifier/anchored-rubric-fresh-critic.md) (`verifier:anchored-rubric-fresh-critic`) part of this
 - [Blind A/B against the last release](../verifier/blind-ab-against-last-release.md) (`verifier:blind-ab-against-last-release`) part of this
+- [Two fresh blind judges on contact sheets](../verifier/blind-sheet-judge-pair.md) (`verifier:blind-sheet-judge-pair`) part of this
 - [Blind two-judge scoring of contact strips](../verifier/blind-two-judge-contact-strip-scoring.md) (`verifier:blind-two-judge-contact-strip-scoring`) part of this
+- [Design removal test](../verifier/design-removal-test.md) (`verifier:design-removal-test`) part of this
+- [Device readback within tolerance](../verifier/device-readback-within-tolerance.md) (`verifier:device-readback-within-tolerance`) part of this
+- [Explainer film layout check](../verifier/explainer-film-layout-check.md) (`verifier:explainer-film-layout-check`) part of this
 - [Fixed-standard critic for attack animation sheets](../verifier/fixed-standard-attack-animation-critic.md) (`verifier:fixed-standard-attack-animation-critic`) part of this
 - [Game asset manifest validator](../verifier/game-asset-manifest-validator.md) (`verifier:game-asset-manifest-validator`) part of this
 - [Gate table checked by independent blind verifiers](../verifier/gate-table-independent-verifier.md) (`verifier:gate-table-independent-verifier`) part of this
 - [Headless render scorecard with baseline and per-layer ablation](../verifier/headless-render-scorecard-with-layer-ablation.md) (`verifier:headless-render-scorecard-with-layer-ablation`) part of this
 - [Level data consistency assertions](../verifier/level-data-consistency-assertions.md) (`verifier:level-data-consistency-assertions`) part of this
+- [Likeness stage gates](../verifier/likeness-stage-gates.md) (`verifier:likeness-stage-gates`) part of this
 - [Monster asset conformance check](../verifier/monster-asset-conformance-check.md) (`verifier:monster-asset-conformance-check`) part of this
+- [Open-the-live-post readback](../verifier/open-the-live-post-readback.md) (`verifier:open-the-live-post-readback`) part of this
+- [Per-part blind realism scorecard out of 10](../verifier/per-part-blind-realism-scorecard.md) (`verifier:per-part-blind-realism-scorecard`) part of this
 - [Playable game journey matrix](../verifier/playable-game-journey-matrix.md) (`verifier:playable-game-journey-matrix`) part of this
 - [PNG alpha transparency check](../verifier/png-alpha-transparency-check.md) (`verifier:png-alpha-transparency-check`) part of this
+- [Per-frame safe-area check for vertical reels](../verifier/reel-safe-area-per-frame.md) (`verifier:reel-safe-area-per-frame`) part of this
 - [Reference originality audit](../verifier/reference-originality-audit.md) (`verifier:reference-originality-audit`) part of this
+- [Scroll state signature replay](../verifier/scroll-state-signature-replay.md) (`verifier:scroll-state-signature-replay`) part of this
+- [Stacked mouth-crop comparison](../verifier/stacked-mouth-crop-comparison.md) (`verifier:stacked-mouth-crop-comparison`) part of this
 - [Zoomed render and five-criteria critique for SVG spot illustrations](../verifier/svg-spot-illustration-zoom-and-critique.md) (`verifier:svg-spot-illustration-zoom-and-critique`) part of this
+- [Vertical short export spec check](../verifier/vertical-short-export-spec.md) (`verifier:vertical-short-export-spec`) part of this

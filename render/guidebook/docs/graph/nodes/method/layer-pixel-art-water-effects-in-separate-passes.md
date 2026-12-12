@@ -41,6 +41,10 @@ Reflection breaks the pixel grid when distortion is sub-pixel.
 
 post:2122714537824825660 (Kimo pond comparison)
 
+## Links
+
+- part of [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`): graph-locators.json: definition read in winkidney/pixel-art-water-vfx-demo at ed07ad1e7790f2e3aa8f3b13c212928d58d64321, docs/water-vfx-design.md
+
 ## Linked from
 
 - [Pixel-art pond water layering](../project/pixel-art-pond-water-layering.md) (`project:pixel-art-pond-water-layering`) implements this

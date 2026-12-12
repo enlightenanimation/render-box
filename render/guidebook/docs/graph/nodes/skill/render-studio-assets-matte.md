@@ -15,7 +15,7 @@ Build the film's 3D assets (props, machines, characters, rigs, face shapes) as n
 - uses [matte.render](../op/matte.render.md) (`op:matte.render`): skills/render-studio-assets-matte/SKILL.md:13 names matte.render
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-assets-matte/SKILL.md:20 names sandbox.run
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-studio-assets-matte/SKILL.md:3 names Blender
-- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-studio-assets-matte/SKILL.md:95 names Depth Anything
+- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-studio-assets-matte/SKILL.md:95 names Depth Anything V2 Small
 - uses [gltf-transform](../tool/gltf-transform.md) (`tool:gltf-transform`): skills/render-studio-assets-matte/SKILL.md:67 names glTF Transform
 - uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-studio-assets-matte/SKILL.md:79 names HyperFrames
 - uses [numpy](../tool/numpy.md) (`tool:numpy`): skills/render-studio-assets-matte/SKILL.md:22 names numpy

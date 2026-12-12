@@ -25,3 +25,10 @@ A filmed plate's camera, solved from its own pictures so CG can be laid on it (w
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [alicevision](../tool/alicevision.md) (`tool:alicevision`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [AliceVision upstream project](https://github.com/alicevision/AliceVision) · For video.camera_solve, compare estimated camera paths against independent control points and retain the solved-frame fraction.
+  **Limit** · Small residuals on the fitted features can coexist with incorrect motion. Include low-parallax and moving-foreground cases.

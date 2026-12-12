@@ -26,3 +26,14 @@ Object segmentation and separation with SAM 2.1 small: prompt by labels (Groundi
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [SAM 2.1 Hiera Small checkpoint](https://huggingface.co/facebook/sam2.1-hiera-small) · Reviewed 2026-12-12 · image.segment uses SAM 2.1 Small on a still. Prompt objects accept boxes, positive or negative points, or both. The labels route gets boxes from Grounding DINO.
+  **Limit** · max_objects ranges from 1 to 16. A box on only a visible fragment can yield a partial mask. This call has no temporal tracking.
+- [Transformers SAM 2 prompt and mask interfaces](https://huggingface.co/docs/transformers/model_doc/sam2) · Reviewed 2026-12-12 · image.segment uses Sam2Processor and Sam2Model to turn supplied pixel coordinates into per-object masks and cutouts. point_labels use 1 for foreground and 0 for background.
+  **Limit** · The upstream automatic mask generator is outside this operation. The caller supplies either labels or a prompts file.
+- [SAM 2 promptable segmentation paper](https://arxiv.org/abs/2408.00714) · Reviewed 2026-12-12 · image.segment applies the paper’s promptable mask approach to single images. Separate foreground and background points can disambiguate the intended region.
+  **Limit** · The release uses the later SAM 2.1 Small checkpoint. Video memory and paper benchmark results are outside the evidence for this still-image call.

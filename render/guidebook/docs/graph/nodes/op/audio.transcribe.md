@@ -34,3 +34,12 @@ Speech to text with whisper.cpp (the small multilingual model) from any audio or
 - [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
 - [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Whisper paper](https://arxiv.org/abs/2212.04356) · For audio.transcribe, compare normalized transcripts with licensed human references by language and recording conditions.
+  **Limit** · Recognition accuracy can flag changes in words after conversion. Speaker similarity still needs independent listening tests.
+- [whisper.cpp implementation](https://github.com/ggml-org/whisper.cpp) · audio.transcribe uses whisper.cpp with the multilingual small model. The operation accepts audio and an optional language. Record the worker revision and model when comparing results.
+  **Limit** · The operation exposes no model or quantization selector. Verify word timings against manual alignments and measure this build separately.

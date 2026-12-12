@@ -6,7 +6,7 @@ Treat a model's critique of a downscaled contact sheet as a lead: crop the flagg
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/craft-qa.md
 - Also called: VLM critique triage, contact sheet review
-- 'contact sheet review' also names, in rank order: `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `verifier:frame-sheet-review-per-timeline-beat`, `verifier:blender-animation-contact-sheet-acceptance-gate`
+- 'contact sheet review' also names, in rank order: `verifier:frame-sheet-review-per-timeline-beat`, `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `verifier:blender-animation-contact-sheet-acceptance-gate`
 
 ## When to use
 

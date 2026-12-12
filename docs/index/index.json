@@ -2,6 +2,10 @@
  "docs": [
   {
    "path": "docs/agents.md",
+   "search_phrases": {
+    "en": "Connect an MCP client to a self-hosted engine and read the relevant skill before submitting a call",
+    "zh": "智能体接入、MCP 客户端、技能文档。用密钥连接自托管引擎，先读技能再提交任务。"
+   },
    "sections": [
     "Add Render Box to your client",
     "Give it the skills",
@@ -17,6 +21,10 @@
   },
   {
    "path": "docs/films.md",
+   "search_phrases": {
+    "en": "Browse the eleven code-driven films and compare alternate cuts where a single edit changes the story",
+    "zh": "短片展映、程序动画、版本对照。浏览十一部作品，看看改一个参数如何改变剧情。"
+   },
    "sections": [
     "Storm Front",
     "The Last Train, New York",
@@ -35,6 +43,10 @@
   },
   {
    "path": "docs/first-render.md",
+   "search_phrases": {
+    "en": "Install Typst and fonts locally, render a first poster on CPU and verify the downloaded file",
+    "zh": "本地安装、首次渲染、海报排版。用 Typst 和字体在 CPU 上制作单页海报并核对文件。"
+   },
    "sections": [
     "Install the engine",
     "Connect",
@@ -50,6 +62,10 @@
   },
   {
    "path": "docs/gpu-benchmark.md",
+   "search_phrases": {
+    "en": "Compare hardware for a rendering workload by job time, memory use and cost per job",
+    "zh": "显卡选型、显存占用、单次成本。按渲染任务比较不同硬件的耗时与费用。"
+   },
    "sections": [
     "What we found",
     "Seconds per job",
@@ -64,6 +80,10 @@
   },
   {
    "path": "docs/methods-3d-camera.md",
+   "search_phrases": {
+    "en": "Check camera keyframes for quaternion flips, abrupt turns and projection depth mismatches",
+    "zh": "摄像机姿态、四元数插值、投影矩阵。排查镜头关键帧之间的突转和裁剪深度错误。"
+   },
    "sections": [
     "Align quaternion signs before interpolating a pose",
     "Bind a projection to the target clip-depth range",
@@ -77,6 +97,10 @@
   },
   {
    "path": "docs/methods-animation-motion.md",
+   "search_phrases": {
+    "en": "Smooth a rigged character’s keyframe transitions with joint constraints, spring motion and loop holds",
+    "zh": "骨骼绑定、逆向运动学、弹簧动画。调整关节约束与循环停顿，让关键帧衔接更自然。"
+   },
    "sections": [
     "Author a motion repeat gap as a held sample",
     "Bind a mechanism joint to its parent frame",
@@ -94,6 +118,10 @@
   },
   {
    "path": "docs/methods-audio-video.md",
+   "search_phrases": {
+    "en": "Check caption margins, audio ramps and frame windows for time-based effects",
+    "zh": "双行字幕、音量渐变、时域特效。检查字幕边距、音频过渡和特效取帧范围。"
+   },
    "sections": [
     "Align each caption line within a common two-line region",
     "Change a live audio control with a continuous ramp",
@@ -107,6 +135,10 @@
   },
   {
    "path": "docs/methods-color-image.md",
+   "search_phrases": {
+    "en": "Align denoising passes and prevent clipped filter edges or unintended hue shifts in image edits",
+    "zh": "降噪辅助图、滤镜留边、色相过渡。对齐图层，排查滤镜边缘被裁和变色问题。"
+   },
    "sections": [
     "Align denoiser guide buffers with the color pass",
     "Allow spatial padding for an on-object filter",
@@ -120,6 +152,10 @@
   },
   {
    "path": "docs/methods-compositing-vfx.md",
+   "search_phrases": {
+    "en": "Use a depth matte to composite fog and scattered light while protecting uncertain depth edges",
+    "zh": "深度遮罩、雾效合成、大气散射。按场景深度叠加雾气和散射光，处理物体边缘的深度误差。"
+   },
    "sections": [
     "Carry far-depth uncertainty from a disparity quantizer",
     "Compose atmospheric transmittance and in-scattered light on a depth matte",
@@ -137,6 +173,10 @@
   },
   {
    "path": "docs/methods-geometry-mesh.md",
+   "search_phrases": {
+    "en": "Inspect mesh topology, curve fitting error and volume changes after smoothing or voxel operations",
+    "zh": "网格拓扑、曲线拟合、体素布尔运算。检查模型平滑后的体积变化与曲面连通性。"
+   },
    "sections": [
     "Align grid metrics before a voxel boolean",
     "Audit enclosed volume after area-preserving mesh smoothing",
@@ -154,6 +194,10 @@
   },
   {
    "path": "docs/methods-lighting-shading.md",
+   "search_phrases": {
+    "en": "Isolate how light size and surface roughness affect soft shadows and reflection blur",
+    "zh": "灯光布置、材质着色、反射模糊。分别调整光源大小与表面粗糙度，比较阴影和反射。"
+   },
    "sections": [
     "Change shadow edge width with light source extent",
     "Compare a procedural material across render backends",
@@ -173,6 +217,10 @@
   },
   {
    "path": "docs/methods-pipeline-packaging.md",
+   "search_phrases": {
+    "en": "Audit lossless caches, audio muxing and asset provenance before packaging a project for export",
+    "zh": "无损缓存、音视频封装、素材溯源。导出项目前核对缓存、音轨和来源清单。"
+   },
    "sections": [
     "Check directional color before reusing a viewer splat export",
     "Keep invisible RGB in a lossless edit cache",
@@ -189,6 +237,10 @@
   },
   {
    "path": "docs/methods-simulation-physics.md",
+   "search_phrases": {
+    "en": "Check rigid-body replay, cloth constraints and particle emission when the simulation time step changes",
+    "zh": "刚体回放、布料约束、粒子发射。改变仿真时间步长后检查运动与粒子数量是否一致。"
+   },
    "sections": [
     "Bind a navigation bake to the collision surface and agent",
     "Bind a rigid-body checkpoint to its replay inputs",
@@ -206,6 +258,10 @@
   },
   {
    "path": "docs/methods-typography-layout.md",
+   "search_phrases": {
+    "en": "Preserve shaped text clusters, SVG contours and fill rules when animating vector lettering",
+    "zh": "文字排版、字形簇、SVG 路径。制作逐笔显现动画时保留字形分组、轮廓和填充规则。"
+   },
    "sections": [
     "Carry contour breaks through a progressive stroke reveal",
     "Choose the fill rule for a nested vector emblem",
@@ -219,6 +275,10 @@
   },
   {
    "path": "docs/ml-models.md",
+   "search_phrases": {
+    "en": "Look up the models behind each operation and check which ones the selected engine actually offers",
+    "zh": "模型清单、机器学习工具、运行环境。查找操作依赖的模型，确认当前引擎是否提供。"
+   },
    "sections": [
     "Operations by area",
     "Find it, follow it, cut it out",
@@ -233,6 +293,10 @@
   },
   {
    "path": "docs/performance-footage.md",
+   "search_phrases": {
+    "en": "Drive an external video model with a full-body portrait and a keyed dance clip, then check pose timing",
+    "zh": "全身表演、动作参考、姿态跟踪。把全身照和白模舞步交给外部视频模型，再核对动作节拍。"
+   },
    "sections": [
     "What you need",
     "Steps",
@@ -244,6 +308,10 @@
   },
   {
    "path": "docs/previs-to-footage.md",
+   "search_phrases": {
+    "en": "Compare a finished Blender shot and external video takes against camera moves in a 3D previs",
+    "zh": "三维预演、白模分镜、运镜还原。对照预演镜头，比较 Blender 成片与外部生成视频的机位和节奏。"
+   },
    "sections": [
     "What you need",
     "Steps",
@@ -255,6 +323,10 @@
   },
   {
    "path": "docs/release-notes.md",
+   "search_phrases": {
+    "en": "Review changes by release and check known limitations before upgrading an existing installation",
+    "zh": "版本记录、更新日志、升级指南。升级现有引擎前逐版查看新增功能与已知限制。"
+   },
    "sections": [
     "The operations today",
     "Worlds that branch, and 47 new operations, 8 December 2026",
@@ -275,6 +347,10 @@
   },
   {
    "path": "docs/self-hosting.md",
+   "search_phrases": {
+    "en": "Size a self-hosted render server and configure TLS, access keys and capacity limits for a team",
+    "zh": "自托管部署、反向代理、资源配额。为团队配置渲染服务器、TLS、访问密钥和并发上限。"
+   },
    "sections": [
     "How it works",
     "Settings",
@@ -294,6 +370,10 @@
   },
   {
    "path": "docs/several-agents-one-box.md",
+   "search_phrases": {
+    "en": "Coordinate several agents in one versioned world and resolve overlapping edits to shared files",
+    "zh": "多智能体协作、共享场景、版本冲突。通过任务认领和版本记录协调同一项目中的并行修改。"
+   },
    "sections": [
     "The setup",
     "What happened",
@@ -308,6 +388,10 @@
   },
   {
    "path": "docs/talking-to-camera.md",
+   "search_phrases": {
+    "en": "Turn scripted lines and an externally animated portrait into a lip-synced presenter clip with checked speech",
+    "zh": "对镜口播、台词配音、口型同步。用外部制作的人像视频配合台词，逐字核对语音并对齐嘴型。"
+   },
    "sections": [
     "What you need",
     "Steps",
@@ -319,12 +403,20 @@
   },
   {
    "path": "docs/tool-state.md",
+   "search_phrases": {
+    "en": "Determine which calls change world source, rebuild derived files or only read a version",
+    "zh": "状态变更、源文件、派生文件。查清哪些调用会改写场景，哪些只读版本或生成可重建文件。"
+   },
    "sections": [],
    "summary": "Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are derived from it, only read it, or are plain files.",
    "title": "What each tool does to state"
   },
   {
    "path": "README.md",
+   "search_phrases": {
+    "en": "Explore how Render Box serves images, video and documents to agents over HTTP or MCP",
+    "zh": "项目概览、开源渲染引擎、智能体工具。了解 Render Box 如何通过 HTTP 或 MCP 制作图像、视频和文档。"
+   },
    "sections": [
     "Is Render Box for you?",
     "Quick start",
@@ -341,6 +433,10 @@
   },
   {
    "path": "CONTRIBUTING.md",
+   "search_phrases": {
+    "en": "Prepare a contribution adding an operation, model, skill or tutorial and find the relevant checks",
+    "zh": "开源贡献、开发规范、提交检查。为新增操作、模型、技能或教程找到对应的修改步骤与检查项。"
+   },
    "sections": [
     "Taking part",
     "Rules that apply to every change",
@@ -361,6 +457,10 @@
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
+   "search_phrases": {
+    "en": "Trace component licenses in the image and identify Blender scripts distributed in the companion repository",
+    "zh": "第三方声明、组件许可、开源授权。核对镜像依赖的许可证，查找在另一仓库分发的 Blender 脚本。"
+   },
    "sections": [
     "Components added for the identity ops",
     "Components added as the light set",
@@ -384,18 +484,30 @@
   },
   {
    "path": "SECURITY.md",
+   "search_phrases": {
+    "en": "Report an open-engine security issue privately with the affected release and redacted reproduction steps",
+    "zh": "安全披露、漏洞报告、信息脱敏。附上受影响的版本和脱敏复现步骤，私下报告开源引擎问题。"
+   },
    "sections": [],
    "summary": "Please report a security problem privately, never in a public issue, discussion or pull request.",
    "title": "Security"
   },
   {
    "path": "CODE_OF_CONDUCT.md",
+   "search_phrases": {
+    "en": "Check community conduct rules and report abusive comments through the content reporting menu",
+    "zh": "社区行为准则、协作礼仪、骚扰举报。查看讨论规范，通过评论菜单举报不当内容。"
+   },
    "sections": [],
    "summary": "People of every background and level of experience use and build Render Box.",
    "title": "Code of conduct"
   },
   {
    "path": "examples/README.md",
+   "search_phrases": {
+    "en": "Choose a worked example in learning order and fetch its pinned Blender scene scripts before building",
+    "zh": "示例目录、学习顺序、场景脚本。按推荐顺序选择教程，制作前获取指定版本的 Blender 脚本。"
+   },
    "sections": [
     "How the examples are built"
    ],
@@ -424,6 +536,10 @@
     "blender.render"
    ],
    "path": "examples/the-iris/README.md",
+   "search_phrases": {
+    "en": "Time a mechanical iris closure to capture a passing balloon and reuse the frame as a printed photo",
+    "zh": "机械光圈、快门时机、画面复用。调整光圈闭合帧拍下气球，把这一帧做成片中的照片。"
+   },
    "stages": [],
    "summary": "A 26.7 s photoreal film: an old camera on a market stall wants somebody to look at it, and a lost balloon finally does; it teaches one mechanism driven by one number, the frame the iris closes.",
    "teaches": "One mechanism and one frame number: an iris posed from one function, a frame drawn first and shown later as a print, and a consequence measured at that frame (is the balloon in front of the lens?); a photoreal market of pinned public scans",
@@ -458,6 +574,10 @@
     "sandbox.run"
    ],
    "path": "examples/one-day-of-tides/README.md",
+   "search_phrases": {
+    "en": "Combine recorded tide levels with a passing ship’s wake to decide when a stranded boat floats",
+    "zh": "潮汐数据、船行波、水位插值。用实测潮位和过船尾波判断搁浅的小船能否浮起。"
+   },
    "stages": [],
    "summary": "A 26 s photoreal film: a rowing boat left on a San Francisco mud bank at dawn, and a day's real tide that stops ten centimetres short of floating it until a passing ship's wake does; it teaches real data that decides, where one number takes the ship away and leaves the boat on the mud.",
    "teaches": "Real data decides: one day of NOAA water levels and the sun's real path move the water, the light and the three skies over a rowing boat left on a mud bank; a passing ship's wake, with its speed from the depth, is what floats it",
@@ -488,13 +608,16 @@
     "blender.render"
    ],
    "path": "examples/weather-in-a-jar/README.md",
+   "search_phrases": {
+    "en": "Steer a procedural rain cloud toward a mouse’s dish by changing a jar’s crack angle",
+    "zh": "瓶中风暴、程序化降雨、体积云。调整玻璃罐的裂口方向，让雨云移到小鼠的水碟上方。"
+   },
    "stages": [],
    "summary": "A 25 s photoreal film: a mouse on a hot windowsill wants a drink, and the only water is a storm shut in a jar; it teaches one angle that decides where the rain falls, the way the glass cracks.",
    "teaches": "One angle decides where the rain falls: a storm as code (a noise volume with a light inside it, rain placed from its underside), a mouse that acts, and every consequence read from the way the crack faces",
    "title": "Weather in a Jar",
    "tools": [
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -517,6 +640,10 @@
     "blender.render"
    ],
    "path": "examples/courtyard-portal/README.md",
+   "search_phrases": {
+    "en": "Move a doorway between winter and summer sets to test whether a column blocks sunlight from the cat",
+    "zh": "庭院传送门、分区布光、遮挡判断。移动冬夏两景之间的门，检查柱子是否挡住照向猫的阳光。"
+   },
    "stages": [],
    "summary": "A 26.7 s photoreal film: a stone cat on a winter step wants the warm light, and a door in the wall opens on summer; it teaches one number that moves a whole set, with a consequence decided by geometry.",
    "teaches": "One number that moves a whole set, and a consequence that is geometry (does the column keep the light off the cat?); a summer garden lit by its own sun behind a winter wall",
@@ -549,6 +676,10 @@
     "sandbox.run"
    ],
    "path": "examples/hover-rally/README.md",
+   "search_phrases": {
+    "en": "Replay a toy hovercraft race from an input log and synchronize chase cameras with fan sounds",
+    "zh": "气垫船竞速、游戏回放、追拍镜头。用操作日志重现两艘玩具气垫船的比赛，同步跟拍与风扇声。"
+   },
    "stages": [],
    "summary": "A 26 s photoreal film: two toy hovercraft race up a dune at sundown, and the old one's fan dies halfway; it teaches a game that decides and a film that draws, where one word of the input log moves the craft, the cameras and the sound.",
    "teaches": "A game decides, the film draws: an integer-only race played from an input log moves two toy hovercraft, the cameras that follow them and the sound of their fans; one word changes all three",
@@ -581,14 +712,17 @@
     "sandbox.run"
    ],
    "path": "examples/smoke-and-silk/README.md",
+   "search_phrases": {
+    "en": "Retime a moth’s leap and wingbeats together while the animated silk curtain keeps its own clock",
+    "zh": "飞蛾扑火、慢动作、变速曲线。让飞蛾的跃起和振翅声同步放慢，丝帘按独立节奏飘动。"
+   },
    "stages": [],
    "summary": "A 26.7 s photoreal film: a moth wants a candle flame and a silk curtain reaches it first; it teaches one clock for picture and sound, a forty-times slow motion whose wing sound slows on the same curve.",
    "teaches": "One clock for picture and sound: a moth's leap slows forty times and back on a speed ramp, its wings' sound slows and falls through the same curve, and the wind keeps its own clock; a photoreal set from pinned public scans, with the moth and the silk made by code",
    "title": "Smoke and Silk",
    "tools": [
     "d3",
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -616,6 +750,10 @@
     "sandbox.run"
    ],
    "path": "examples/chain-reaction/README.md",
+   "search_phrases": {
+    "en": "Drive domino poses and impact sounds across shots from one baked rigid-body simulation",
+    "zh": "多米诺骨牌、连锁反应、刚体烘焙。用同一份仿真数据同步各镜头中的骨牌姿态与碰撞声。"
+   },
    "stages": [],
    "summary": "A 26.8 s photoreal film: a mouse sends a lime into a run of dominoes to spring a cheese trap, and a second mouse finishes the job; it teaches one physics bake as the source of every movement and every knock.",
    "teaches": "A rigid-body bake as the single source of picture and sound: one run gives every shot's poses and every knock, on a clock each shot runs at its own speed; photoreal acting by code in a kitchen of pinned public scans",
@@ -625,8 +763,7 @@
     "d3",
     "ffmpeg",
     "numpy",
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -648,6 +785,10 @@
     "blender.render"
    ],
    "path": "examples/rain/README.md",
+   "search_phrases": {
+    "en": "Change the boots’ landing frame to redirect a rubber duck with a scripted gutter splash",
+    "zh": "雨天街景、橡皮鸭、程序化水花。调整雨靴落地的时机，让路边溅起的水花把小鸭推向另一边。"
+   },
    "stages": [],
    "summary": "A 25 s photoreal film: a rubber duck wants rain, the storm carries it to a drain, and two yellow boots land first; it teaches one frame number that decides the ending, with the water and the splash made by code.",
    "teaches": "One frame number decides the ending: water as code (a gutter height field, rings from every drop, a splash crown torn into ballistic drops), and every consequence read from the frame the boots land",
@@ -656,8 +797,7 @@
     "d3",
     "ffmpeg",
     "numpy",
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -683,6 +823,10 @@
     "sandbox.run"
    ],
    "path": "examples/seed-world/README.md",
+   "search_phrases": {
+    "en": "Animate a dandelion growing where a seed lands after a calculated gust",
+    "zh": "蒲公英、种子轨迹、植物生长。用风力公式算出种子落点，再按时间展开萌芽和开花动画。"
+   },
    "stages": [],
    "summary": "A 26 s photoreal film: a dandelion seed blown towards a puddle after rain, a gust that puts it down in a crack of soil instead, and the plant that grows there; it teaches a flight worked out once, where one number leaves the seed stuck in the water and nothing grows.",
    "teaches": "A flight worked out once: one dandelion seed carried by a breeze, a warm updraft and one gust, falling at its measured speed, decides where it lands; seeds, clocks and florets on the golden angle, and a plant whose every part is a curve of the day",
@@ -716,14 +860,17 @@
     "sandbox.run"
    ],
    "path": "examples/storm-front/README.md",
+   "search_phrases": {
+    "en": "Animate a rusted weather vane breaking free in a gust and delay thunder by its travel time",
+    "zh": "风暴锋面、风向标、雷声延迟。用阵风强度决定锈住的风向标何时转动，按距离推迟雷声。"
+   },
    "stages": [],
    "summary": "A 26 s photoreal film: an old weathercock on a barn has been rusted fast to east for years, and the gust behind a storm front breaks it free; it teaches stick and slip worked out once, where one number for the rust's hold leaves the cock pointing the wrong way.",
    "teaches": "Stick and slip worked out once: the wind of a storm front, veering and rising with a gust behind it, turns an old weathercock against the rust that has held it for years, and decides the frame it breaks free; a field of grass that leans with the wind where it stands, a barn and a vane built in code round pinned public scans",
    "title": "Storm Front",
    "tools": [
     "d3",
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -782,6 +929,10 @@
     "sound.patch"
    ],
    "path": "examples/cinematic-short/README.md",
+   "search_phrases": {
+    "en": "Plan a two-character dialogue short from a multi-agent template and estimate stage costs before rendering",
+    "zh": "双人对白、短片模板、多智能体分工。为正反打场景安排制作步骤，渲染前估算各阶段的机器用时。"
+   },
    "stages": [],
    "summary": "A 10 s template, not yet a film: two people at a night bus shelter and two lines, planned as eight stages that a coordinator runs as a world group (figures, voice, faces, motion, previs, board, sound, mix); its plan.py checks the plan against the engine and prices it in machine time.",
    "teaches": "A 10 s scene (16:9, 240 frames at 24 fps, 960x540) with two people and two lines.",
@@ -852,6 +1003,10 @@
     "web.capture"
    ],
    "path": "examples/common/README.md",
+   "search_phrases": {
+    "en": "Reuse the Python example client to submit batches and inspect PNG frames or PCM audio",
+    "zh": "示例客户端、批量提交、媒体检查。复用 Python 脚本管理任务，读取 PNG 画面或 PCM 音频。"
+   },
    "stages": [],
    "summary": "The helpers every example driver shares, standard library only: the engine client, the scheduler, the report, and readers for PNG, WAV and PDF.",
    "teaches": "`client.py` holds what every example's `build.py` needs and nothing specific to one tutorial.",
@@ -895,6 +1050,10 @@
     "sandbox.run"
    ],
    "path": "examples/the-last-train/README.md",
+   "search_phrases": {
+    "en": "Vary wet-rail grip in a braking model to time a train stop and a rat’s path to the doors",
+    "zh": "末班车、湿轨制动、站台走位。改变轨道附着力，算出停车位置并安排老鼠赶往车门的路线。"
+   },
    "stages": [],
    "summary": "A 26 s photoreal film: a street rat on a rainy night platform wants the last train, and it brakes in on the wet rails to stop with a door in front of it; it teaches a stop worked out once, where one number for the rail's grip slides the door past the rat.",
    "teaches": "A 26 s film (16:9, 624 frames at 24 fps, 1920x1080, with sound).",
@@ -902,8 +1061,7 @@
    "tools": [
     "d3",
     "dash",
-    "python",
-    "tone"
+    "python"
    ]
   },
   {
@@ -936,6 +1094,10 @@
     "sandbox.run"
    ],
    "path": "examples/the-last-train-nyc/README.md",
+   "search_phrases": {
+    "en": "Study how a New York subway short weaves three stories into one shot list and sound mix",
+    "zh": "纽约地铁、多线叙事、分镜混音。从分镜表看三条故事线如何在车站交汇，按帧号统一混音。"
+   },
    "stages": [],
    "summary": "An 84 s photoreal companion to The Last Train: three rats and a night porter in an invented New York station at 1:09 in the morning, each wanting something before the last train goes; it shows 24 shots and three plot lines that cross, all on one train schedule, made by Render Box calls its README lists.",
    "teaches": "An 84 s film (16:9, 2,016 frames at 24 fps, 1920x1080, with sound), a longer companion to [The Last Train](../the-last-train/README.md).",
@@ -946,8 +1108,7 @@
     "dash",
     "ffmpeg",
     "numpy",
-    "python",
-    "tone"
+    "python"
    ]
   }
  ],
@@ -960,10 +1121,10 @@
     "cites": 9,
     "duplicate_of": 2,
     "implements": 90,
-    "part_of": 2145,
+    "part_of": 2218,
     "requires": 1932,
     "supersedes": 3,
-    "uses": 2362,
+    "uses": 2351,
     "verifies": 427
    },
    "by_type": {
@@ -979,17 +1140,17 @@
     "tool": 286,
     "verifier": 522
    },
-   "edges": 7258,
-   "isolated": 418,
+   "edges": 7320,
+   "isolated": 412,
    "nodes": 4744,
    "shared_aliases": 599
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "688394fcc537ad047904ad435f30c3ce14d15b1ecdaf9709b79379f6fb9ae1c0",
+  "sha256": "5f716ac2dee5854bf497a702ab4be87fca4c6e125150f711153dcacef6f14130",
   "sources": "docs/index/graph-sources.json",
-  "version": "2250016c5db4b133"
+  "version": "abeb6247aaec7f8e"
  },
  "kit": {
   "checks": [
@@ -4481,7 +4642,7 @@
     "render-studio-grade-deliver"
    ],
    "state": "world_source",
-   "summary": "Grades a clip or a picture to a reference picture or clip with a learned colour model (ModFlows, MIT), on CPU, and gives the grade back as a LUT so it stays editable.",
+   "summary": "Grades a clip or a picture to a reference picture or clip with a learned colour model (ModFlows, MIT), using the CPU on a required GPU worker, and gives the grade back as a LUT so it stays editable.",
    "version": 1
   },
   {
@@ -4509,7 +4670,7 @@
     "render-studio-lighting"
    ],
    "state": "files",
-   "summary": "Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on CPU.",
+   "summary": "Adds one directional light to a clip from depth it estimates (Depth Anything V2 Small, Apache-2.0), on a GPU worker.",
    "version": 1
   },
   {
@@ -5530,6 +5691,7 @@
     "hyperframes",
     "manim",
     "mermaid-cli",
+    "python",
     "typst",
     "util-linux-setpriv",
     "uv"
@@ -5670,8 +5832,7 @@
     "opentimelineio",
     "pyloudnorm",
     "sadie-ii-d2-48k",
-    "soxr",
-    "tone"
+    "soxr"
    ]
   },
   {
@@ -5835,7 +5996,6 @@
    "tools": [
     "alicevision",
     "av",
-    "depth-anything-v2-small",
     "ffmpeg",
     "grounding-dino-tiny",
     "opencv-contrib-python",
@@ -5943,7 +6103,7 @@
     "pixel.rectangle",
     "pixel.static"
    ],
-   "description": "Call outside generation models (MiniMax H3 video in first/last-frame or reference mode, Gemini Omni video, Gemini and MiniMax speech, image models with reference images) through their documented inputs, with prompt skeletons, a provenance record for every output, a spend ledger under the brief's cost cap, and measured checks before anything is accepted. Load it before any paid generation call, or before using a generated shot, take or frame.",
+   "description": "Choose between hosted SuperDirector generation, a direct provider such as MiniMax H3 and an engine pass. Use before making or editing a picture, shot, voice, sound effect or song. Check input roles, consent, price and provenance before spending.",
    "files": [
     "skills/render-box-generators/SKILL.md",
     "skills/render-box-generators/SOURCES.md",
@@ -5969,8 +6129,7 @@
    "tools": [
     "hyperframes",
     "opencolorio",
-    "thorvg-python",
-    "tone"
+    "thorvg-python"
    ]
   },
   {
@@ -6051,7 +6210,6 @@
     "python",
     "sface-2021dec",
     "speechbrain",
-    "tone",
     "torch",
     "torchaudio",
     "transformers",
@@ -6520,7 +6678,6 @@
     "sentencepiece",
     "speechbrain",
     "spkrec-ecapa-voxceleb",
-    "tone",
     "whisper.cpp"
    ]
   },
@@ -6577,9 +6734,7 @@
    ],
    "path": "skills/render-box-studio/SKILL.md",
    "stages": [],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   {
    "checks": [],
@@ -7109,8 +7264,7 @@
    "tools": [
     "ffmpeg",
     "opentimelineio",
-    "scenedetect",
-    "tone"
+    "scenedetect"
    ]
   },
   {
@@ -7345,9 +7499,7 @@
      "number": 6
     }
    ],
-   "tools": [
-    "tone"
-   ]
+   "tools": []
   },
   {
    "checks": [
@@ -7414,8 +7566,7 @@
     }
    ],
    "tools": [
-    "ffmpeg",
-    "tone"
+    "ffmpeg"
    ]
   },
   {
@@ -7549,8 +7700,7 @@
     "librosa",
     "mido",
     "musescore-general-soundfont",
-    "numpy",
-    "tone"
+    "numpy"
    ]
   },
   {
@@ -7602,8 +7752,7 @@
     }
    ],
    "tools": [
-    "manim",
-    "tone"
+    "manim"
    ]
   },
   {
@@ -7829,7 +7978,6 @@
    ],
    "tools": [
     "speechbrain",
-    "tone",
     "whisper.cpp"
    ]
   }
@@ -8495,6 +8643,7 @@
    "source": "https://github.com/astral-sh/python-build-standalone",
    "status": "taught",
    "taught_by": [
+    "render-box",
     "render-box-chemistry",
     "render-box-cinematic-short",
     "render-box-cutout-inpaint",
@@ -9634,18 +9783,7 @@
    "source": "npm:tone@15.1.22",
    "status": "taught",
    "taught_by": [
-    "render-box-audio",
-    "render-box-generators",
-    "render-box-identity",
-    "render-box-sound-synthesis",
-    "render-box-speech",
-    "render-box-studio",
-    "render-studio-edit",
-    "render-studio-look-dev",
-    "render-studio-mix",
-    "render-studio-score-sound",
-    "render-studio-script",
-    "render-studio-voice"
+    "render-box-sound-synthesis"
    ],
    "version": "15.1.22"
   },
@@ -10773,7 +10911,6 @@
    "source": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
    "status": "taught",
    "taught_by": [
-    "render-box-detect-track-depth",
     "render-box-vision-measure",
     "render-studio-assets-matte",
     "render-studio-frames-are-film",

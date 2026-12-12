@@ -22,3 +22,12 @@ Checks a video's hard cuts against its planned cut list: cuts lists the planned 
 ## Linked from
 
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [PySceneDetect detector documentation](https://www.scenedetect.com/docs/latest/api/detectors.html) · measure.cuts compares successive grayscale frames with a fixed threshold and checks peaks against planned hard cuts. An independent PySceneDetect run can provide an adaptive baseline.
+  **Limit** · Adaptive detection is outside this operation. Use separate material for tuning and count false detections from flashes and pans.
+- [TransNet V2 paper](https://arxiv.org/abs/2008.04838) · For measure.cuts, this paper gives a learned shot transition method for a possible external comparison.
+  **Limit** · A shot transition can span several frames. Freeze a hard-cut labeling rule and check model rights and resource limits before any trial.

@@ -23,3 +23,10 @@ Replaces one line inside a finished mix or a video's sound with a new take and m
 ## Linked from
 
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg atempo filter](https://ffmpeg.org/ffmpeg-filters.html#atempo) · Reviewed 2026-12-12 · audio.adr fits a replacement take by adjusting tempo with atempo. Compare the measured speech interval before and after fitting, including lines near the worker’s 0.8 and 1.25 limits.
+  **Limit** · The clamp, onset alignment, bed replacement and lip checks belong to Render Box. A matching duration alone cannot establish synchrony.

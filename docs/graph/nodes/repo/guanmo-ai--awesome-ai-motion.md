@@ -15,4 +15,5 @@ Searchable gallery of 2,129 AI motion and interactive works (Blender, Three.js, 
 
 ## Linked from
 
+- [Draw pixel art on a fixed logical canvas and integer-scale it](../method/draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it.md) (`method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it`) part of this
 - [Write a tagged brief for a code-rendered motion video](../method/write-a-tagged-brief-for-a-code-rendered-motion-video.md) (`method:write-a-tagged-brief-for-a-code-rendered-motion-video`) part of this

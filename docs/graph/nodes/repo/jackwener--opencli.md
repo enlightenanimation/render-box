@@ -15,4 +15,5 @@ CLI an agent can use to read, post and reply on Xiaohongshu, Douyin, Bilibili, X
 
 ## Linked from
 
+- [Derive a direct API client from one recorded browser session](../method/derive-an-api-client-from-a-recorded-har.md) (`method:derive-an-api-client-from-a-recorded-har`) part of this
 - [Self-repair a broken site adapter from a captured trace](../method/self-repair-a-broken-site-adapter-from-a-trace.md) (`method:self-repair-a-broken-site-adapter-from-a-trace`) part of this

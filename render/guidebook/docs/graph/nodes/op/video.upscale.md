@@ -22,3 +22,10 @@ Restores and enlarges a clip with SeedVR2 3B (Apache-2.0), on a GPU machine only
 - [ComfyUI-Tessera](../repo/hashu786--comfyui-tessera.md) (`repo:hashu786/comfyui-tessera`) alternative to this
 - [DeltaSR](../repo/taruntomar122--deltasr.md) (`repo:taruntomar122/deltasr`) alternative to this
 - [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [SeedVR2 paper](https://arxiv.org/abs/2506.05301) · For video.upscale, downsample known high-resolution footage and compare restored output with the original and a fixed resize baseline.
+  **Limit** · Inspect text, texture drift and invented detail. This restoration paper leaves checkpoint size and latency on the target worker to be verified separately.

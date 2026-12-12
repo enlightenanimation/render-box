@@ -21,7 +21,6 @@ Takes steady noise, hum and room tone out of a speech recording and gives back a
 - uses [WAV audio](../format/wav.md) (`format:wav`): ops.py row audio.clean: writes out/cleaned.wav
 - uses [deep-filter](../tool/deep-filter.md) (`tool:deep-filter`): ops.py row audio.clean: its guidance names DeepFilterNet
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row audio.clean: its guidance names ffmpeg
-- uses [tone](../tool/tone.md) (`tool:tone`): ops.py row audio.clean: its guidance names tone
 
 ## Linked from
 
@@ -30,3 +29,14 @@ Takes steady noise, hum and room tone out of a speech recording and gives back a
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this
 - [render-studio-mix](../skill/render-studio-mix.md) (`skill:render-studio-mix`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Schröter et al. on DeepFilterNet3 speech enhancement](https://arxiv.org/abs/2305.08227) · Reviewed 2026-12-12 · audio.clean defaults to deepfilternet3 on supported engines. The paper describes frequency-domain filtering across successive frames. Compare consonant detail and residual noise with and without postfilter.
+  **Limit** · The paper evaluates a single-channel method. The Render Box wrapper handles channels, resampling and delay compensation. Check sample alignment and clipping on the returned file.
+- [FFmpeg afftdn noise reduction](https://ffmpeg.org/ffmpeg-filters.html#afftdn) · Reviewed 2026-12-12 · audio.clean also offers method ffmpeg_afftdn. The worker applies an optional high-pass filter before FFT denoising and maps reduction_db to the filter’s noise reduction control.
+  **Limit** · The operation limits reduction_db to 6–40 dB and selects its own noise tracking settings. Keep the input and compare intelligibility against the neural method.
+- [Scale-invariant signal-to-distortion ratio paper](https://arxiv.org/abs/1811.02508) · For audio.clean, use a clean, time-aligned reference to calculate SI-SDR separately for the noisy input and cleaned signal, then report the change.
+  **Limit** · Define a silence policy before scoring. Check absolute level, intelligibility and sample count separately because SI-SDR can miss gain changes.

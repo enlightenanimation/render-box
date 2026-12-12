@@ -19,4 +19,5 @@ Agent workflow to model, rig and animate machines in Blender from a reference im
 ## Linked from
 
 - [Generate a hard-surface reference kit: turnaround first, then edited detail sheets](../method/generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets.md) (`method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`) part of this
+- [Rig a machine from measured joint axes, then check overlap and foot slip](../method/rig-a-machine-from-measured-joint-axes-and-check-overlap-and-foot-slip.md) (`method:rig-a-machine-from-measured-joint-axes-and-check-overlap-and-foot-slip`) part of this
 - [GLB round-trip pose distance, clash and motion check](../verifier/glb-round-trip-pose-distance-clash-and-motion-check.md) (`verifier:glb-round-trip-pose-distance-clash-and-motion-check`) part of this

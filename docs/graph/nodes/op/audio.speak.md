@@ -38,3 +38,10 @@ Performs written lines in a synthetic voice, to a direction, with Qwen3-TTS 1.7B
 - [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this
 - [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this
 - [Kokoro](../tool/kokoro.md) (`tool:kokoro`) alternative to this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Qwen3-TTS](https://arxiv.org/pdf/2601.15621) · Reviewed 2026-12-12 · audio.speak performs a script using a preset voice or a voice description. The research paper measures first-packet latency at different concurrency levels.
+  **Limit** · The hosted route requires an eligible GPU worker. Measure delivery of the complete file separately. This operation has no reference-voice input.

@@ -19,3 +19,4 @@ ComfyUI nodes around a .char file holding reference images, a locked description
 
 - [Address character reference images in each model's own syntax](../method/address-reference-images-in-the-models-trained-syntax.md) (`method:address-reference-images-in-the-models-trained-syntax`) part of this
 - [Pack a character into one reference file and decode it per model](../method/pack-a-character-into-one-reference-file-for-image-and-video.md) (`method:pack-a-character-into-one-reference-file-for-image-and-video`) part of this
+- [Golden byte-for-byte prompt tests per model style](../verifier/golden-prompt-bytes-per-model-style.md) (`verifier:golden-prompt-bytes-per-model-style`) part of this

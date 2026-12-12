@@ -22,3 +22,10 @@ Checks the text layout of a frame: layout is an .svg frame (its rect and text el
 ## Linked from
 
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [W3C WCAG 2.2 minimum contrast rationale](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · Reviewed 2026-12-12 · measure.layout checks contrast using available text and background colors, including opacity. min_contrast defaults to 4.5, and the worker uses 3.0 from a fixed 24 px size.
+  **Limit** · The worker applies a simplified size rule to SVG or supplied layout data. These checks cannot certify WCAG compliance or judge every textured background.

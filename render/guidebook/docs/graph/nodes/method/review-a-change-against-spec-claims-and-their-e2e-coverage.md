@@ -41,4 +41,5 @@ piskelapp/piskel .claude/skills/piskel-review/SKILL.md; e2e-tests/SKILL.md
 
 ## Links
 
+- part of [Jellyfish](../repo/forget-c--jellyfish.md) (`repo:forget-c/jellyfish`): graph-locators.json: definition read in forget-c/jellyfish at f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff, .agents/skills/code-review/SKILL.md
 - part of [piskel](../repo/piskelapp--piskel.md) (`repo:piskelapp/piskel`): method:review-a-change-against-spec-claims-and-their-e2e-coverage provenance names 'piskelapp piskel'

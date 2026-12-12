@@ -22,3 +22,12 @@ Places sounds around a listener and renders them for headphones (binaural) and a
 ## Linked from
 
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [RFC 8486 Ambisonic channel conventions](https://www.rfc-editor.org/rfc/rfc8486.html#section-3.1) · Reviewed 2026-12-12 · sound.spatial writes first-order Ambisonics in W, Y, Z, X order. Use the RFC’s ACN and SN3D conventions to check channel order and normalization with isolated source directions.
+  **Limit** · The RFC covers Ogg Opus mappings. The worker’s four-channel audio, distance model and binaural path need separate checks. No Opus encoding is implied.
+- [University of York SADIE II database, D2 HRIR SOFA archive](https://zenodo.org/records/12092466) · Reviewed 2026-12-12 · sound.spatial offers a measured sadie_kemar option. The database lists the D2 head-related impulse responses in SOFA format. Compare the selected 48 kHz response and ear orientation to the dataset.
+  **Limit** · The default uses a spherical head model. The D2 archive does not establish a particular listener’s localization accuracy or verify the worker’s interpolation.

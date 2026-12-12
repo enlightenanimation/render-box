@@ -31,4 +31,3 @@ Check RMS, peak level, band energy and CLAP reference similarity. Compose, rende
 - uses [pyloudnorm](../tool/pyloudnorm.md) (`tool:pyloudnorm`): skills/render-box-audio/SKILL.md:27 names pyloudnorm
 - uses [sadie-ii-d2-48k](../tool/sadie-ii-d2-48k.md) (`tool:sadie-ii-d2-48k`): skills/render-box-audio/SKILL.md:150 names sadie-ii-d2-48k
 - uses [soxr](../tool/soxr.md) (`tool:soxr`): skills/render-box-audio/SKILL.md:150 names soxr
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-box-audio/SKILL.md:65 names tone

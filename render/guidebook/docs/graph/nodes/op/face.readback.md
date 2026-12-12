@@ -23,3 +23,10 @@ Reads a rendered face back, the cheap check that a 3D or drawn face moves with i
 ## Linked from
 
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MediaPipe Face Landmarker outputs for video](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/python) · Reviewed 2026-12-12 · face.readback compares measured mouth opening with audio loudness. An authored track and track_offset also permit comparisons of sufficiently varying blendshape channels.
+  **Limit** · A frame correlation is a timing diagnostic. It cannot identify a speaker or verify phonemes. When no face is seen, lag is unavailable.

@@ -14,3 +14,7 @@ Claude Code skills for vertical shorts: three.js stories in Remotion, word-synce
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
 - uses [Remotion](../tool/remotion.md) (`tool:remotion`): repo:fahniazz/claude-shorts-skills summary names 'remotion'
 - uses [three](../tool/three.md) (`tool:three`): repo:fahniazz/claude-shorts-skills summary names 'three'
+
+## Linked from
+
+- [Make a cartoon 3D story short with three.js inside Remotion](../method/make-a-cartoon-3d-story-short-with-threejs-inside-remotion.md) (`method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion`) part of this

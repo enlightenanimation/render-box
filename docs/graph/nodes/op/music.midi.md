@@ -18,9 +18,19 @@ Compiles MIDI regions to one Standard MIDI File and checks them, with no audio. 
 ## Links
 
 - uses [JSON](../format/json.md) (`format:json`): ops.py row music.midi: writes out/regions.json
+- uses [MIDI](../format/midi.md) (`format:midi`): ops.py row music.midi: writes out/score.mid
 
 ## Linked from
 
 - [ABC music notation](../format/abc.md) (`format:abc`) alternative to this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MIDI Association control change definitions](https://midi.org/midi-1-0-control-change-messages) · Reviewed 2026-12-12 · music.midi writes control changes alongside notes. Check expression on CC11 separately from sustain on CC64. For the damper switch, values below 64 mean off and values from 64 mean on.
+  **Limit** · The compiler exempts held CC64–69 switches from its zipper warning while retaining the measured step. Check lane events in the file. Audible note release also depends on the receiving instrument.
+- [mir_eval transcription matching](https://mir-eval.readthedocs.io/latest/api/transcription.html) · For music.midi, use one-to-one note matching with declared onset, offset and pitch tolerances and an explicit tempo map.
+  **Limit** · The basic interval-and-pitch matcher has no track or velocity arguments. Enforce both conditions before matching and define how sustain affects note endings.

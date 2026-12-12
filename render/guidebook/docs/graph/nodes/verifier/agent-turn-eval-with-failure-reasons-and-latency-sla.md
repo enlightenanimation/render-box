@@ -6,3 +6,7 @@ Scenario runner for conversational agents: per-turn first-chunk and total latenc
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/satellites/agent-evals/docs/metrics.md
 - Also called: agent evals, latency sla eval
+
+## Links
+
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): graph-locators.json: definition read in nirholas/three.ws at 3c76d2481b49acd7e9072aab8da4246ec7d6ea6e, satellites/agent-evals/docs/metrics.md

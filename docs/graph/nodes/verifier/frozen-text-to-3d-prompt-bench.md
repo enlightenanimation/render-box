@@ -9,6 +9,7 @@ Fixed prompt sets for text-to-3D quality: ids never edited once scored so runs c
 
 ## Links
 
+- part of [three.ws](../repo/nirholas--three.ws.md) (`repo:nirholas/three.ws`): graph-locators.json: definition read in nirholas/three.ws at 3c76d2481b49acd7e9072aab8da4246ec7d6ea6e, data/quality-bench/README.md
 - verifies [glTF binary (GLB)](../format/glb.md) (`format:glb`): read in nirholas/three.ws at 3c76d2481b49: data/evals/ref-image-prompts.json names 'glb'
 
 ## Linked from

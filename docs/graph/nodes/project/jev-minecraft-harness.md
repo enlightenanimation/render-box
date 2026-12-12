@@ -2,9 +2,9 @@
 
 Project · `project:jev-minecraft-harness`
 
-Open harness pairing a fast decision model with a planner and learned skills; beat the Ender Dragon in under 9 minutes for under $1.
+A Mineflayer agent harness uses Astra for planning and JEV for action selection.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/rmalde/minecraft-agent/blob/main/README.md
 - Also called: game agent harness
 
 ## Links

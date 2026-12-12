@@ -15,4 +15,5 @@ Learned queries connect a frozen multimodal LLM to a diffusion image generator, 
 
 ## Linked from
 
+- [DPG-Bench](../verifier/dpg-bench.md) (`verifier:dpg-bench`) part of this
 - [Frechet Inception Distance (FID)](../verifier/fid.md) (`verifier:fid`) part of this

@@ -6,7 +6,7 @@ Before accepting an animation, render a contact sheet and check subject dominanc
 
 - Source: https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/animation-quality-gate/SKILL.md
 - Also called: animation quality gate, contact sheet review
-- 'contact sheet review' also names, in rank order: `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `verifier:frame-sheet-review-per-timeline-beat`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`
+- 'contact sheet review' also names, in rank order: `verifier:frame-sheet-review-per-timeline-beat`, `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`
 
 ## Links
 

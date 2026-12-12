@@ -28,3 +28,10 @@ One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (defaul
 - [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
 - [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
 - [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [HyperFrames CLI snapshot command](https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx) · Reviewed 2026-12-12 · web.snapshot takes one PNG from the local index.html composition at the requested time in seconds. The worker checks the time reported by the CLI within 1 ms.
+  **Limit** · The at parameter selects one instant. A matching reported timestamp cannot verify that every animation updated its pixels.

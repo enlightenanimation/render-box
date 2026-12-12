@@ -42,4 +42,5 @@ repo:aidan-clyens/terraingenerator; repo:jaysmito101/terraforge3d
 
 ## Links
 
+- part of [TerrainGenerator](../repo/aidan-clyens--terraingenerator.md) (`repo:aidan-clyens/terraingenerator`): graph-locators.json: definition read in aidan-clyens/TerrainGenerator at 02799328a7b321d4ca5b22f603dfdabd12db2eeb, MgeeGames/ProceduralTerrainGenerator/Scripts/HydraulicErosion.cs
 - uses [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`): skill:render-box-procedural summary names 'terrain'

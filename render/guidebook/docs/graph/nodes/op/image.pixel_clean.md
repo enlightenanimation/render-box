@@ -19,3 +19,10 @@ Turns a picture into clean pixel art with @xprite/pixelate (MIT), on CPU. frames
 ## Linked from
 
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Xprite pixel grid recovery and palette snapping](https://github.com/rhinoc/xprite-pixelate) · Reviewed 2026-12-12 · image.pixel_clean uses recover to vote on native grid size across frames or convert to assign cells columns. It snaps the joined frames to a shared palette before splitting them again.
+  **Limit** · The worker refuses recovery without a reliable frame and a strict majority on size. Upstream examples give no accuracy guarantee for a sequence.

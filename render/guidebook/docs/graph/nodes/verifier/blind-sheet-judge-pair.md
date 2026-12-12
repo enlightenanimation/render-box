@@ -10,6 +10,7 @@ Two fresh agents each read only rendered contact sheets and a judge brief, score
 
 ## Links
 
+- part of [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`): graph-locators.json: definition read in MengTo/Skills at 6f5ed48224e2ae56f5f9b18cbbd804dbfc233076, agent-skills/media/url-to-motion-design/SKILL.md
 - verifies [Place a person's talking twin inside a game, three.js or Blender world](../method/genjutsu-scene.md) (`method:genjutsu-scene`): method:genjutsu-scene method names 'blind judges'
 - verifies [Make a 4-5 minute making-of film that is a demo, not a presentation](../method/making-of-film.md) (`method:making-of-film`): method:making-of-film summary names 'blind judges'
 - verifies [Make a long sponsored tutorial film drawn in HTML from the voice clock](../method/sponsored-tutorial-film.md) (`method:sponsored-tutorial-film`): method:sponsored-tutorial-film method names 'blind judges'

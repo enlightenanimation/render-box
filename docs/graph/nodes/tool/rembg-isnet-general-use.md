@@ -15,4 +15,5 @@ IS-Net general-purpose segmentation weights used by rembg for background removal
 
 ## Linked from
 
+- [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this

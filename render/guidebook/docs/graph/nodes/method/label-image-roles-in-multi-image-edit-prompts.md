@@ -41,6 +41,7 @@ github.com/winkidney/pixel-art-water-vfx-demo designs/*/prompt*.txt
 
 ## Links
 
+- part of [OpenMMO](../repo/julian-adv--openmmo.md) (`repo:julian-adv/openmmo`): graph-locators.json: definition read in julian-adv/openmmo at c3ef8b4c163437315e144c67138a77e9f07f42b8, doc/assets/linnea-portrait-prompt.txt
 - part of [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`): method:label-image-roles-in-multi-image-edit-prompts provenance names 'winkidney pixel art water vfx demo'
 
 ## Linked from

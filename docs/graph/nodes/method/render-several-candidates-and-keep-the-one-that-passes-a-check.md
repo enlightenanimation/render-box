@@ -40,3 +40,7 @@ All candidates fail the same check: fix the input, not the sampling.
 ## Provenance
 
 repo:7err4/fumika (renders three, keeps cleanest); post:2119301388857745593
+
+## Links
+
+- part of [Fumika](../repo/7err4--fumika.md) (`repo:7err4/fumika`): graph-locators.json: definition read in 7err4/fumika at 6e2af6398d110a951ea8a10557ef08809fe77597, src-tauri/resources/plugins/moss-doujin/nodes/ComfyUI-MOSS-Doujin/easy.py

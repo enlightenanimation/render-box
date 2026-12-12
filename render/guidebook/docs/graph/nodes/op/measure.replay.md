@@ -25,3 +25,10 @@ Checks that a call replays: record and rerun are two records of the same call, t
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [Blender build determinism digest with golden files per bpy version](../verifier/bpy-determinism-digest-harness.md) (`verifier:bpy-determinism-digest-harness`) alternative to this
 - [Exact deterministic physics checkpoint reference](../verifier/exact-deterministic-physics-checkpoint-reference.md) (`verifier:exact-deterministic-physics-checkpoint-reference`) alternative to this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Python hashlib SHA-256 digest API](https://docs.python.org/3/library/hashlib.html) · Reviewed 2026-12-12 · measure.replay compares recorded SHA-256 outputs in exact mode after checking operation, version, inputs and distinct executed calls. Parameter digests are compared when present in both records.
+  **Limit** · A cache hit cannot serve as a second run. Tolerance mode requires paired files for different digests. Matching bytes alone establish no creative correctness.

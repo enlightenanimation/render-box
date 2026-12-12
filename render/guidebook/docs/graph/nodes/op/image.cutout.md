@@ -18,3 +18,10 @@ A simple cut-out: the image with a mask (white keeps) as its alpha, feathered by
 ## Linked from
 
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Pillow channel multiplication](https://pillow.readthedocs.io/en/stable/reference/ImageChops.html) · Reviewed 2026-12-12 · image.cutout reads a supplied mask as grayscale, resizes it to the image if needed and applies optional invert and feather before multiplying by the existing alpha channel.
+  **Limit** · Multiplication cannot recover previously transparent pixels. This operation requires the caller to supply the mask.

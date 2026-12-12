@@ -33,7 +33,6 @@ Face swap, voice cloning from recorded performances, human identity alignment an
 - uses [python](../tool/python.md) (`tool:python`): skills/render-box-identity/face_swap.md:20 names python3
 - uses [sface-2021dec](../tool/sface-2021dec.md) (`tool:sface-2021dec`): skills/render-box-identity/face_swap.md:11 names SFace
 - uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): skills/render-box-identity/voice_clone.md:25 names speechbrain
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-box-identity/SKILL.md:29 names tone
 - uses [torch](../tool/torch.md) (`tool:torch`): skills/render-box-identity/voice_nano.md:23 names PyTorch
 - uses [torchaudio](../tool/torchaudio.md) (`tool:torchaudio`): skills/render-box-identity/voice_nano.md:46 names torchaudio
 - uses [transformers](../tool/transformers.md) (`tool:transformers`): skills/render-box-identity/voice_nano.md:47 names transformers

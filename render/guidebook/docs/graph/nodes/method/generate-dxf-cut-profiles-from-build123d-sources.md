@@ -43,5 +43,6 @@ github.com/autonomous-ai/openharness store/agents/text-to-cad/skills/dxf (from e
 ## Links
 
 - implements [DXF](../format/dxf.md) (`format:dxf`): method:generate-dxf-cut-profiles-from-build123d-sources summary names 'dxf'
+- part of [openharness](../repo/autonomous-ai--openharness.md) (`repo:autonomous-ai/openharness`): graph-locators.json: definition read in autonomous-ai/openharness at 3a347819fc7c4cd2089b728e0cc3d3d3670b15a2, store/agents/text-to-cad/skills/dxf/SKILL.md
 - part of [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`): method:generate-dxf-cut-profiles-from-build123d-sources provenance names 'earthtojake text to cad'
 - uses [build123d](../tool/build123d.md) (`tool:build123d`): method:generate-dxf-cut-profiles-from-build123d-sources summary names 'build123d'

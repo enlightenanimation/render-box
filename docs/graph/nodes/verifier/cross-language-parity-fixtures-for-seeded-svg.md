@@ -10,4 +10,5 @@ Shared JSON fixtures of seed, style and options with expected SVG output that ev
 
 ## Links
 
+- part of [DiceBear](../repo/dicebear--dicebear.md) (`repo:dicebear/dicebear`): graph-locators.json: definition read in dicebear/dicebear at e97a52e1323e7f94b226f9f21d5301c9ea2ab1d7, tests/fixtures/parity/generate.mjs
 - verifies [SVG](../format/svg.md) (`format:svg`): verifier:cross-language-parity-fixtures-for-seeded-svg summary names 'svg'

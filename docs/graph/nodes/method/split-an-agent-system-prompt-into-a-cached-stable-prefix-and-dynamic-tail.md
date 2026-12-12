@@ -6,7 +6,7 @@ Render the system prompt from a fixed section manifest; stable policy sections s
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
 - Also called: cache boundary, deferred tools, prompt caching, system prompt manifest
-- 'prompt caching' also names, in rank order: `method:append-system-prompt-changes-in-history-to-keep-the-cached-prefix`, `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`
+- 'prompt caching' also names, in rank order: `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`, `method:append-system-prompt-changes-in-history-to-keep-the-cached-prefix`
 
 ## When to use
 

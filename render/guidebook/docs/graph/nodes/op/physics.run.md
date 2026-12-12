@@ -26,3 +26,12 @@ Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C 
 - [Record MuJoCo rollouts as qpos for a live browser simulator](../method/record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator.md) (`method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`) alternative to this
 - [Gazebo Sim](../repo/gazebosim--gz-sim.md) (`repo:gazebosim/gz-sim`) alternative to this
 - [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MuJoCo computation guide](https://mujoco.readthedocs.io/en/stable/computation/index.html) · For physics.run, record the integrator and time step and compare the free trajectory against an analytic solution at identical timestamps.
+  **Limit** · End this test before contact. Collision response, friction and restitution require separate evidence.
+- [MuJoCo Python bindings and native simulation steps](https://mujoco.readthedocs.io/en/stable/python.html) · Reviewed 2026-12-12 · physics.run uses MuJoCo C on CPU with separate state per row. Compare the same model, rows, steps and stride, including sample zero.
+  **Limit** · A row holds its actuator input. A successful CPU run alone cannot validate GPU capacity or cross-engine numerical identity.

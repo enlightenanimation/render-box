@@ -42,4 +42,5 @@ kaomei/stickman-video-director references/a6-reference-prompts.md; omni-flash-pr
 
 ## Links
 
+- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`): graph-locators.json: definition read in kadobot/comfyui-h3-continuity-studio at acb407ee6e223e92c61f5e73d703f41c550c6c88, skills/h3-continuity-references/SKILL.md
 - part of [stickman-video-director](../repo/kaomei--stickman-video-director.md) (`repo:kaomei/stickman-video-director`): method:separate-style-identity-and-first-frame-references-for-shot-prompts provenance names 'kaomei stickman video director'

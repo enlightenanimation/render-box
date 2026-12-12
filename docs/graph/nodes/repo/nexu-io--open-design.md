@@ -37,6 +37,7 @@ Local design agent workbench: a daemon composes system prompts from a designer c
 - [Run per-frame compute in a Web Worker under cross-origin isolation](../method/run-per-frame-compute-in-a-web-worker-under-cross-origin-isolation.md) (`method:run-per-frame-compute-in-a-web-worker-under-cross-origin-isolation`) part of this
 - [Score a design on five independent dimensions with evidence bands](../method/score-a-design-on-five-dimensions-with-evidence-bands.md) (`method:score-a-design-on-five-dimensions-with-evidence-bands`) part of this
 - [Separate the planning turn from the production turn](../method/separate-the-planning-turn-from-the-production-turn.md) (`method:separate-the-planning-turn-from-the-production-turn`) part of this
+- [Write a storyboard file before building scene by scene](../method/storyboard-file-before-scene-by-scene-build.md) (`method:storyboard-file-before-scene-by-scene-build`) part of this
 - [Tweak a design through live CSS variable controls](../method/tweak-a-design-through-live-css-variable-controls.md) (`method:tweak-a-design-through-live-css-variable-controls`) part of this
 - [PPTX export vs HTML deck fidelity audit](../verifier/pptx-export-vs-html-deck-fidelity-audit.md) (`verifier:pptx-export-vs-html-deck-fidelity-audit`) part of this
 - [Per-skill eval prompts with assertions](../verifier/skill-eval-assertions.md) (`verifier:skill-eval-assertions`) part of this

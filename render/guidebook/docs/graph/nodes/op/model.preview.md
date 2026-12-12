@@ -24,3 +24,10 @@ One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, 
 ## Linked from
 
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [F3D upstream project](https://github.com/f3d-app/f3d) · For model.preview, fix model orientation, camera projection, framing and background before extracting a silhouette.
+  **Limit** · The open Docker image carries F3D only on amd64. A silhouette can hide thickness and surface errors. Check openings and fins from a second angle.

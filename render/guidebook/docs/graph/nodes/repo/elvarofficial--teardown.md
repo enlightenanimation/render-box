@@ -20,3 +20,4 @@ Agent skill that builds an offline interactive three.js simulator of a real mach
 ## Linked from
 
 - [Drive a mechanism simulator from one real-dimensioned input](../method/drive-a-mechanism-simulator-from-one-real-dimensioned-input.md) (`method:drive-a-mechanism-simulator-from-one-real-dimensioned-input`) part of this
+- [Frame-sheet review per timeline beat](../verifier/frame-sheet-review-per-timeline-beat.md) (`verifier:frame-sheet-review-per-timeline-beat`) part of this

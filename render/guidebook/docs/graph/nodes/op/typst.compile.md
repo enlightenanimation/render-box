@@ -23,3 +23,12 @@ A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at 
 
 - [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
 - [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Typst text and font fallback reference](https://typst.app/docs/reference/text/text/) · For typst.compile, freeze the font files, fallback order and language settings before comparing glyph positions against an approved proof.
+  **Limit** · Font substitution can change line breaks. Check missing glyphs and table overflow separately and align the PDF coordinate origin before scoring.
+- [Typst CLI PNG resolution and project root](https://github.com/typst/typst/blob/main/crates/typst-cli/src/args.rs) · Reviewed 2026-12-12 · typst.compile compiles a .typ document with a local project root and worker font path. PDF produces one file, while per-page exports use numbered filenames.
+  **Limit** · ppi applies only to PNG. The project root and font search flags are fixed by the wrapper.

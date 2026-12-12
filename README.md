@@ -103,8 +103,10 @@ writes the outputs and a receipt to a data folder on your disk. The agent gets b
 
 ### The index
 
-A server started from a clone of this repository, as in the quick start, serves its own documentation. A server
-installed from the Python package does not include the docs. `docs_list` returns the suggested reading
+A checkout serves its own documentation. Public Python packages and Docker images carry an allowlisted
+guidebook. An incomplete install reports `DOCS_NOT_INSTALLED`. The index also names separately licensed
+Blender scripts from the pinned [companion repository](https://github.com/enlightenanimation/render-box-blender).
+`docs_list` returns the suggested reading
 order for a new agent, the short index ([`docs/index/llms.txt`](docs/index/llms.txt)) and a list of every doc, skill
 and worked example. `docs_get` returns one of them with its SHA-256. Any key can read the docs, and reading them is
 not metered. `ops_list` returns each operation's parameters, limits and usage notes, and whether this server can run

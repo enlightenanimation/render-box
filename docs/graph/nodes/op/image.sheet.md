@@ -20,3 +20,10 @@ Lays 1 to 64 pictures (PNG, JPEG, WebP, BMP, GIF or TIFF inputs named in images,
 
 - [Grade agent-built effects from filmstrips with a second agent](../method/grade-agent-built-vfx-from-filmstrips.md) (`method:grade-agent-built-vfx-from-filmstrips`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Pillow font advances and kerning](https://pillow.readthedocs.io/en/stable/reference/ImageFont.html) · Reviewed 2026-12-12 · image.sheet fits 1 to 64 ordered images into cells. Label wrapping uses the larger of tabulated widths and getlength measurements, with two lines per label and label_cut in sheet.json.
+  **Limit** · Pairs need even counts and even columns. A borderline label can still be truncated because kerning changes advance width.

@@ -22,3 +22,10 @@ Performs written lines to a direction word by word, with Qwen3-TTS 1.7B (Apache-
 ## Linked from
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Qwen3-TTS](https://arxiv.org/pdf/2601.15621) · Reviewed 2026-12-12 · audio.direct uses the Qwen3-TTS CustomVoice or VoiceDesign model for directed lines. Compare the intended timing and prosody with the delivered words.
+  **Limit** · The hosted route requires an eligible GPU worker. First-packet latency excludes alignment, readback and delivery of the full performance.

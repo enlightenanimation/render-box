@@ -34,5 +34,4 @@ Check speaker consistency across takes and align replacement dialogue (ADR). Mea
 - uses [sentencepiece](../tool/sentencepiece.md) (`tool:sentencepiece`): skills/render-box-speech/lessons.md:11 names sentencepiece
 - uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): skills/render-box-speech/SKILL.md:28 names speechbrain
 - uses [spkrec-ecapa-voxceleb](../tool/spkrec-ecapa-voxceleb.md) (`tool:spkrec-ecapa-voxceleb`): skills/render-box-speech/SKILL.md:29 names spkrec-ecapa-voxceleb
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-box-speech/SKILL.md:94 names tone
 - uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): skills/render-box-speech/SKILL.md:3 names whisper.cpp

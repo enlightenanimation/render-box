@@ -2,9 +2,9 @@
 
 Method · `method:route-frame-checks-to-a-cheap-decision-model`
 
-Let a cheap multimodal decision model screen every frame of a generated video and send only flagged frames to the expensive model for review; reported 90% lower review cost and 75% less time.
+SageCut uses Sage to check video frames against binary questions, then sends selected frames for further review.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://github.com/levantolabs/sagecut-release/blob/549f745959d29e0452b238ac23d98b1cc2cdcfb3/README.md
 - Also called: SageCut, cheap screener, frame QA triage
 
 ## When to use

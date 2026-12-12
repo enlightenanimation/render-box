@@ -21,3 +21,12 @@ A 2D cut-out puppet driven by the files the 3D figures use (worker/puppet.py's d
 - [Inochi2D](../repo/inochi2d--inochi2d.md) (`repo:inochi2d/inochi2d`) alternative to this
 - [PSD2Live](../repo/tsunehimatoi--psd2live.md) (`repo:tsunehimatoi/psd2live`) alternative to this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [W3C CSS Transforms Level 1](https://www.w3.org/TR/css-transforms-1/) · For puppet.render, independently calculate a hinge position by composing translations around the pivot and the parent and child rotations.
+  **Limit** · Use the renderer’s declared axis and transform conventions. A zero joint gap can still hide reversed rotations or mistimed mouth sprites.
+- [Pillow inverse affine image transform](https://pillow.readthedocs.io/en/stable/reference/ImageTransform.html) · Reviewed 2026-12-12 · puppet.render inverts each part transform to sample its sprite with bicubic interpolation, then alpha-composites in z order. The rig defines parent pivots, and curves can control rotation and sprite swaps.
+  **Limit** · Projection of motion onto a 2D rig cannot recover occluded body geometry. Sprite coverage and pivot placement still require authoring.

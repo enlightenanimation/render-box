@@ -3,7 +3,7 @@
     python3 docs/index/build_index.py            # the one command: this graph, then the index that states its counts
     python3 docs/index/build_graph.py --records R --private --out DIR   # a private graph, on its own
 
-The source is the engine tree itself plus one record file:
+The source is the engine tree itself plus the following records.
 
 - operations, skills and the open image's tools come from the same readers ``build_index.py`` uses;
 - methods come from the published method pages (``docs/methods-*.md`` sections, and ``docs/methods/*.md`` pages when
@@ -11,6 +11,7 @@ The source is the engine tree itself plus one record file:
   failure clue and provenance;
 - ``docs/index/graph-records.jsonl`` holds every other node (repositories, papers, models, projects, tools, formats,
   verifiers, licences, and methods written from them) with its typed edges.
+- optional ``docs/index/operation-readings.json`` adds cited readings to operation nodes and their pages.
 
 Output: ``docs/graph/graph.json`` (``render.graph.v1``: version, counts, nodes, edges) and ``docs/graph/nodes/<type>/
 <name>.md``, a page per node naming its fields and its links both ways. The same source gives the same bytes. An edge to
@@ -22,10 +23,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import importlib.util
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -325,6 +328,54 @@ SKILL_ALIASES = {
 }
 
 
+# Some declared filenames use a conventional suffix distinct from their format ID.
+# Only unambiguous reviewed suffixes belong here. A generic .xml is not a declaration of MJCF.
+OUTPUT_FORMAT_IDS = {"mid": "midi"}
+
+
+def declared_format_edges(name: str, outputs: tuple[str, ...]) -> list[dict]:
+    """Retain the evidence for the actual filename. merge() drops unknown optional format nodes."""
+    result = []
+    for output in outputs:
+        tail = output.rsplit("/", 1)[-1]
+        ext = tail.rsplit(".", 1)[-1].lower() if "." in tail else ""
+        if re.fullmatch(r"[a-z0-9]{2,5}", ext):
+            target = OUTPUT_FORMAT_IDS.get(ext, ext)
+            result.append({"type": "uses", "to": f"format:{target}",
+                           "evidence": f"ops.py row {name}: writes {output}", "optional": True})
+    return result
+
+
+def verified_source_edges(nodes: dict[str, dict], edges: list[dict], record: dict) -> list[dict]:
+    """A definition read in an indexed repository at exactly its pin supports a provenance link only."""
+    linked = {(e["from"], e["to"]) for e in edges}
+    result = []
+    for key, seen in sorted((record.get("nodes") or {}).items()):
+        node = nodes.get(key) or {}
+        if node.get("type") not in ("method", "verifier"):
+            continue
+        locator = node.get("locator") or ""
+        match = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/blob/([0-9a-f]{40})/(.+)", locator)
+        if not match or seen.get("locator") != locator or seen.get("read") is not True:
+            continue
+        repo, pin, path = match.groups()
+        target = "repo:" + repo.lower()
+        source = nodes.get(target) or {}
+        if (key, target) in linked or (target, key) in linked:
+            continue
+        if (source.get("type") != "repo" or source.get("pin") != pin or seen.get("pinned") != pin
+                or (source.get("locator") or "").lower() != "https://github.com/" + repo.lower()
+                or not re.fullmatch("[0-9a-f]{64}", seen.get("sha256") or "")):
+            continue
+        reader = seen.get("reader") or {}
+        if not (seen.get("score", 0) >= record.get("floor", 1.0)
+                or (reader.get("locator") == locator and reader.get("verdict") == "defines")):
+            continue
+        result.append({"from": key, "type": "part_of", "to": target,
+                       "evidence": f"graph-locators.json: definition read in {repo} at {pin}, {path}"})
+    return result
+
+
 def engine_nodes(engine: Path) -> list[dict[str, Any]]:
     """The engine's operations, skills and open-image tools, each with its locator in the tree, and the edges their
     own text and rows state: the operations and tools a skill names (``uses``, evidence: the SKILL.md line), the tools
@@ -345,15 +396,11 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
         spec = rows[op["name"]]
         edges = [{"type": "uses", "to": tool_id[tool], "evidence": f"ops.py row {op['name']}: its guidance names {said}"}
                  for tool, said, _ in _names_tools(spec.guidance, tool_names)]
-        for out in spec.declared_outputs:
-            ext = out.rsplit(".", 1)[-1].lower() if "." in out.rsplit("/", 1)[-1] else ""
-            if re.fullmatch(r"[a-z0-9]{2,5}", ext):
-                edges.append({"type": "uses", "to": f"format:{ext}", "evidence": f"ops.py row {op['name']}: writes {out}",
-                              "optional": True})
+        edges.extend(declared_format_edges(op["name"], spec.declared_outputs))
         nodes.append({"id": f"op:{op['name']}", "type": "op", "name": op["name"],
                       "summary": clean(op.get("summary") or op.get("description")), "status": "offered" if op["carried"] else "waiting for a proven image", "state": op["state"],
                       "machines": list(spec.machines), "version": spec.version,
-                      "guidance": clean(spec.guidance), "locator": f"ops.py (OPS[{op['name']!r}])",
+                      "guidance": clean(bi.worker_guidance(spec)), "locator": f"ops.py (OPS[{op['name']!r}])",
                       "aliases": [op.get("family") or "", *OP_ALIASES.get(op["name"], ())], "edges": edges})
     for tool in tools:
         nodes.append({"id": tool_id[tool["name"]], "type": "tool", "name": tool["name"],
@@ -611,6 +658,68 @@ def audit(nodes: dict[str, dict], edges: list[dict], sources: dict | None) -> li
     return problems
 
 
+def operation_readings(path: Path, engine_rows: list[dict]) -> dict[str, tuple[str, list[dict]]]:
+    """Optional public reading notes, keyed by operation name. Only declared operation pages get a section.
+
+    Titles and URLs are searchable. They supply no aliases, edges, skills or new paths. Links are never fetched.
+    Keep each row to a public HTTPS reference, its relevance and limitation. Reviewed is an optional review date.
+    """
+    if not path.is_file():
+        return {}
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"{path.name}: repeated key")
+            result[key] = value
+        return result
+
+    def literal(text: str) -> str:
+        return re.sub(r"([\\*`\[\]])", r"\\\1", html.escape(text, quote=False))
+
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    ops = {op["name"]: op["id"] for op in engine_rows if op["type"] == "op"}
+    if not isinstance(data, dict) or data.keys() - ops.keys():
+        raise ValueError(f"{path.name}: expected an object keyed by exact operation names")
+    limits = {"name": 180, "url": 1024, "relevance": 800, "limitation": 800}
+    # A plain link only. No user information, query strings, raw HTML or Markdown delimiters.
+    link = re.compile(r"https://(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}"
+                      r"(?:/[-A-Za-z0-9./_~+@:]*)?(?:#[-A-Za-z0-9./_~+:]+)?")
+    sections = {}
+    for name, rows in data.items():
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 12:
+            raise ValueError(f"{path.name}: expected 1 to 12 readings for {name}")
+        lines = ["", "## Primary sources and limits", "",
+                 "These references explain methods and tools. Check the installed version and test your own output.", ""]
+        seen = set()
+        for number, row in enumerate(rows, 1):
+            where = f"{path.name}: {name} reading {number}"
+            if not isinstance(row, dict) or row.keys() - {"reviewed"} != limits.keys():
+                raise ValueError(f"{where}: expected {', '.join(limits)} and optional reviewed")
+            for field, limit in limits.items():
+                value = row[field]
+                if not isinstance(value, str) or not value.strip() or not value.isprintable() or len(value) > limit:
+                    raise ValueError(f"{where}: invalid {field}")
+            url = row["url"]
+            if not link.fullmatch(url) or url in seen:
+                raise ValueError(f"{where}: expected a unique public HTTPS link")
+            seen.add(url)
+            stamp = ""
+            if "reviewed" in row:
+                reviewed = row["reviewed"]
+                try:
+                    if date.fromisoformat(reviewed).isoformat() != reviewed:
+                        raise ValueError
+                except (TypeError, ValueError):
+                    raise ValueError(f"{where}: reviewed must be a YYYY-MM-DD date") from None
+                stamp = f" · Reviewed {reviewed}"
+            lines += [f"- [{literal(row['name'])}]({url}){stamp} · {literal(row['relevance'])}",
+                      f"  **Limit** · {literal(row['limitation'])}"]
+        sections[ops[name]] = ("\n".join(lines) + "\n", rows)
+    return sections
+
+
 def page_path(node_id: str) -> str:
     kind, name = node_id.split(":", 1)
     stem = re.sub(r"[^a-z0-9_.-]+", "--", name).strip("-.")[:120] or "x"
@@ -729,6 +838,7 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
     """Every output file (path relative to the engine folder) and its text. A graph that breaks a rule of ``audit``
     or ``alias_ranks`` stops here, so the committed graph always keeps them."""
     engine_rows = engine_nodes(engine)
+    readings = operation_readings(HERE / "operation-readings.json", engine_rows)
     methods = published_methods(engine / "docs")
     published_method_tools(methods, engine_rows)
     nodes, edges = merge([*engine_rows, *methods, *read_records([RECORDS, *extra])], public)
@@ -740,7 +850,10 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
             node["locator_note"] = POST_ONLY
     problems = audit(nodes, edges, sources)
     if public and not extra:
-        problems += locator_problems(nodes, json.loads(LOCATORS.read_text(encoding="utf-8")))
+        definitions = json.loads(LOCATORS.read_text(encoding="utf-8"))
+        problems += locator_problems(nodes, definitions)
+        additions = verified_source_edges(nodes, edges, definitions)
+        edges = sorted([*edges, *additions], key=lambda e: (e["from"], e["type"], e["to"]))
         problems += alternative_problems(edges, json.loads(ALTERNATIVES.read_text(encoding="utf-8")))
     if problems:
         raise ValueError(f"{len(problems)} problems: " + "; ".join(problems[:20]))
@@ -758,6 +871,10 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
     for e in edges:
         out_by.setdefault(e["from"], []).append(e)
         in_by.setdefault(e["to"], []).append(e)
+    # Attach after deriving links and aliases. Citing a method does not
+    # assert that the installed worker implements it. Version the readings too.
+    for key, (_, sources) in readings.items():
+        nodes[key]["readings"] = sources
     body = {"nodes": [nodes[i] for i in order], "edges": edges, "aliases": ranks}
     version = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
     counts = {"nodes": len(order), "edges": len(edges), "shared_aliases": len(ranks),
@@ -777,6 +894,8 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
     for node_id in order:
         files[pages[node_id]] = render_page(nodes[node_id], nodes, out_by.get(node_id, []), in_by.get(node_id, []),
                                             shared.get(node_id, []))
+        if node_id in readings:
+            files[pages[node_id]] += readings[node_id][0]
     return files
 
 

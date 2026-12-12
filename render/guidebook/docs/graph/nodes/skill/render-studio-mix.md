@@ -14,4 +14,3 @@ Mix a film's dialogue, music, effects and ambience stems into a master on Render
 - uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-studio-mix/SKILL.md:46 names ffmpeg.run
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-mix/SKILL.md:41 names sandbox.run
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-studio-mix/SKILL.md:45 names ffmpeg
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-mix/SKILL.md:31 names tone

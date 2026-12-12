@@ -22,3 +22,12 @@ Audio from any audio or video input: resample (SoX resampler), channels, trim (s
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
 - [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this
 - [render-studio-mix](../skill/render-studio-mix.md) (`skill:render-studio-mix`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg loudnorm filter](https://ffmpeg.org/ffmpeg-filters.html#loudnorm) · Reviewed 2026-12-12 · audio.process uses loudnorm when a loudness target is requested, with a true-peak target of −1.5 dBTP and loudness range of 11 LU. Measure the encoded output against the requested integrated loudness.
+  **Limit** · The worker issues one filter pass. The documented two-pass workflow and an independently verified broadcast result are separate matters.
+- [FFmpeg resampler options](https://ffmpeg.org/ffmpeg-resampler.html) · Reviewed 2026-12-12 · audio.process selects the SoX resampler through aresample when setting a sample rate. Verify the actual rate, channel count, length and format after trimming and conversion.
+  **Limit** · SoX resampling depends on the FFmpeg build. The worker sets 48 kHz after loudness processing when no rate was specified.

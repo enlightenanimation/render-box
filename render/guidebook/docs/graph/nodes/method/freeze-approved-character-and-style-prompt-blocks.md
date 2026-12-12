@@ -41,6 +41,7 @@ kaomei/stickman-video-director assets/a7/approved-prompt-lock.json; references/a
 
 ## Links
 
+- part of [H3 Continuity Studio](../repo/kadobot--comfyui-h3-continuity-studio.md) (`repo:kadobot/comfyui-h3-continuity-studio`): graph-locators.json: definition read in kadobot/comfyui-h3-continuity-studio at acb407ee6e223e92c61f5e73d703f41c550c6c88, h3_continuity/still_prompt_preparation.py
 - part of [stickman-video-director](../repo/kaomei--stickman-video-director.md) (`repo:kaomei/stickman-video-director`): method:freeze-approved-character-and-style-prompt-blocks provenance names 'kaomei stickman video director'
 
 ## Linked from

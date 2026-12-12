@@ -14,4 +14,5 @@ Local story-to-comic pipeline: one line per panel, lays out pages, renders three
 
 ## Linked from
 
+- [Render several candidates and keep the one that passes a check](../method/render-several-candidates-and-keep-the-one-that-passes-a-check.md) (`method:render-several-candidates-and-keep-the-one-that-passes-a-check`) part of this
 - [Ship ComfyUI workflows as templated app plugins](../method/ship-comfyui-workflows-as-templated-app-plugins.md) (`method:ship-comfyui-workflows-as-templated-app-plugins`) part of this

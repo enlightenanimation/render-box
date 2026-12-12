@@ -25,3 +25,10 @@ Runs a Pure Data vanilla patch (BSD-3, its own program) in batch mode, faster th
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Pure Data vanilla writesf~ reference patch](https://github.com/pure-data/pure-data/blob/master/doc/5.reference/writesf~-help.pd) · Reviewed 2026-12-12 · sound.patch runs a Pure Data patch in batch mode. The reference shows how writesf~ opens and records a stream. Check the resulting file’s channel count, sample rate and duration.
+  **Limit** · Render Box supplies its own path, rate and duration messages. The patch must start DSP, stop recording and quit. The upstream example cannot validate an arbitrary patch.

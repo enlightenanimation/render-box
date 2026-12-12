@@ -20,3 +20,10 @@ Cuts and joins clips into one video, out/output.mp4: each clip is {input, in_s, 
 - [Stitch stills, dialogue, music and video into one sequence](../method/stitch-stills-dialogue-music-and-video-into-one-sequence.md) (`method:stitch-stills-dialogue-music-and-video-into-one-sequence`) alternative to this
 - [render-studio-animatic](../skill/render-studio-animatic.md) (`skill:render-studio-animatic`) uses this
 - [render-studio-frames-are-film](../skill/render-studio-frames-are-film.md) (`skill:render-studio-frames-are-film`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [FFmpeg concat filter](https://ffmpeg.org/ffmpeg-filters.html#concat) · Reviewed 2026-12-12 · media.concat combines ordered clip ranges on one canvas. Inspect the output cadence, audio sample rate and stereo layout.
+  **Limit** · The worker can add silence for a clip with a known duration and no audio track. Converting sample rate and layout does not normalize loudness.

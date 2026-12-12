@@ -16,3 +16,4 @@ Agent skill reading a website's brand, developing a visual concept and animating
 ## Linked from
 
 - [Direct a motion-graphics film from a brand-owned idea with measured timing](../method/brand-owned-idea-motion-film-with-measured-curves.md) (`method:brand-owned-idea-motion-film-with-measured-curves`) part of this
+- [Look and lint gates for a code-built motion film](../verifier/motion-film-look-and-lint-gates.md) (`verifier:motion-film-look-and-lint-gates`) part of this

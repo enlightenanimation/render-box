@@ -26,3 +26,10 @@ Foley hits timed by contact events: events is physics.measure's (or physics.run'
 - [MMAudio](../repo/hkchengrex--mmaudio.md) (`repo:hkchengrex/mmaudio`) alternative to this
 - [WorldSonus](../repo/noizai--worldsonus.md) (`repo:noizai/worldsonus`) alternative to this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [mir_eval onset scoring for an independent timing check](https://mir-eval.readthedocs.io/latest/api/onset.html) · Reviewed 2026-12-12 · foley.events checks the nearest detected onset for hits within 24 dB of the loudest that are at least 60 ms after the preceding hit. For a separate onset score, convert tolerance_frames to seconds using fps.
+  **Limit** · The worker can reuse an onset for more than one hit. Report missed and extra attacks separately. The external metric defaults to 50 ms, which can differ from the requested frame tolerance.

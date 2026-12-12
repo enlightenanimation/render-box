@@ -17,3 +17,4 @@ Local browser studio turning an image into a rigged textured GLB character with 
 ## Linked from
 
 - [Pick the source picture for image-to-3D by single-variable tests](../method/pick-the-source-picture-for-image-to-3d-by-single-variable-tests.md) (`method:pick-the-source-picture-for-image-to-3d-by-single-variable-tests`) part of this
+- [Port a model with layer-by-layer parity fixtures](../method/port-a-model-with-layer-by-layer-parity-fixtures.md) (`method:port-a-model-with-layer-by-layer-parity-fixtures`) part of this

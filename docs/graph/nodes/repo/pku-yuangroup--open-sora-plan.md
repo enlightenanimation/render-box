@@ -16,3 +16,7 @@ Open Sora Plan 1.3 open video generation release
 ## Linked from
 
 - [Refine short video prompts into structured captions](../method/refine-short-video-prompts-into-structured-captions.md) (`method:refine-short-video-prompts-into-structured-captions`) part of this
+- [CLIP score](../verifier/clip-score.md) (`verifier:clip-score`) part of this
+- [Fréchet Video Distance (FVD)](../verifier/fvd.md) (`verifier:fvd`) part of this
+- [PSNR](../verifier/psnr.md) (`verifier:psnr`) part of this
+- [SSIM](../verifier/ssim.md) (`verifier:ssim`) part of this

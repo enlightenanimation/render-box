@@ -43,5 +43,6 @@ ZimengXiong/Hunyuan3D-Swift python/*/tests and Tests/*ParityTests
 
 ## Links
 
+- part of [AssetFurnace (image-to-3dlab)](../repo/bingeljell--image-to-3dlab.md) (`repo:bingeljell/image-to-3dlab`): graph-locators.json: definition read in bingeljell/image-to-3dlab at 019edc47351e8d0a5734517f1c286213456cfc9c, hunyuan_mlx/paint/README.md
 - part of [Hunyuan3D-Swift](../repo/zimengxiong--hunyuan3d-swift.md) (`repo:zimengxiong/hunyuan3d-swift`): method:port-a-model-with-layer-by-layer-parity-fixtures provenance names 'zimengxiong hunyuan3d swift'
 - uses [MLX](../tool/mlx.md) (`tool:mlx`): method:port-a-model-with-layer-by-layer-parity-fixtures trigger names 'mlx'

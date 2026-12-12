@@ -2,9 +2,9 @@
 
 Method · `method:anchor-relative-depth-to-metric-with-sparse-measurements`
 
-Turn a network's relative depth into metric depth by fitting scale and shift (or a smooth correction) to a few known distances.
+Use sparse sensor anchors to estimate scale and offset in relative disparity with a robust fit. Validate on separate measurements before using metric depth.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/html/2412.14103v1
 - Also called: metric depth, scale shift depth
 - 'metric depth' also names, in rank order: `repo:apple-aiml-research/ml-depth-pro-2`, `method:convert-focal-normalized-inverse-depth-to-metres`
 

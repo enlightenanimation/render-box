@@ -41,4 +41,5 @@ YeJe-cpu/easy-jianying skills/jyr-roughcut
 
 ## Links
 
+- part of [Herk Edit Kit (hyperframes-student-kit)](../repo/nateherkai--hyperframes-student-kit.md) (`repo:nateherkai/hyperframes-student-kit`): graph-locators.json: definition read in nateherkai/hyperframes-student-kit at 10511e5af86fc47756ea89803b397422e2d89284, .claude/skills/cut-mistakes/SKILL.md
 - part of [easy-jianying](../repo/yeje-cpu--easy-jianying.md) (`repo:yeje-cpu/easy-jianying`): method:rough-cut-talking-head-with-rules-then-agent-sentence-edits provenance names 'yeje cpu easy jianying'

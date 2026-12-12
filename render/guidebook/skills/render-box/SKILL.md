@@ -40,7 +40,11 @@ weights and the 300-second median of warm calls on the intended device. Run it o
 `weights` mapping each checkpoint to its byte count, `warm_seconds` listing measured times for one workload,
 and `rights_checked` true only after checking both code and weight permissions. Count the decoder,
 encoder and any additional required checkpoints. Use an empty weights object for weightless tools.
-Keep cold starts separate. Include failed workloads in review. Missing evidence stays unresolved.
+Record at least two successful warm calls on the same device and workload. Prefer three or more.
+Keep the first cold pass separate. Never repeat a single timing to fill the list. Review failures separately.
+A single warm time counts as one run and leaves the median unknown. Supply another measurement before
+using the timing for admission. Run `python3 skills/render-box/model_budget.py candidate.json` from the
+engine root. Only `within_budget` exits successfully.
 Existing image pins are recorded separately. Check availability on the current host before planning work.
 
 ## 2. Put the inputs in

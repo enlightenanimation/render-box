@@ -14,4 +14,3 @@ Lock a studio film's look before any board is drawn - a style preset (palette he
 - uses [image.remove_background](../op/image.remove_background.md) (`op:image.remove_background`): skills/render-studio-look-dev/SKILL.md:62 names image.remove_background
 - uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): skills/render-studio-look-dev/SKILL.md:72 names measure.visual
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-look-dev/SKILL.md:39 names sandbox.run
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-look-dev/SKILL.md:102 names tone

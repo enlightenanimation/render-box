@@ -23,3 +23,10 @@ Resolves a cue sheet on the shared timeline: each cue is a small text file, soun
 ## Linked from
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MusicXML 4.0 timing and meter conventions](https://www.w3.org/2021/06/musicxml40/tutorial/midi-compatible-part/) · Reviewed 2026-12-12 · sound.cues converts bar and beat positions through meter changes into quarter-note beats, then accumulates seconds across tempo changes. The MusicXML tutorial gives an independent reference for the units.
+  **Limit** · Render Box uses its own cue and tempo records. MusicXML import is not implied. Event offsets, duplicate IDs and exclusive-track collisions follow local rules.

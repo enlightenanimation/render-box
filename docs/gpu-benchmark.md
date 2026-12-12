@@ -1,13 +1,16 @@
 # What it runs on, and how fast
 
-The hosted Superdirector Cloud Render Box runs on Google Compute Engine. A GPU call gets one NVIDIA L4 (a
-`g2-standard-16` machine); every other call gets a 16-vCPU `t2d-standard-16`. On 4 December 2026 we ran the same
-operations, on the same inputs and the same image, on five kinds of NVIDIA GPU and on that CPU machine, three times each.
+The hosted Superdirector Cloud Render Box runs on Google Compute Engine. Check `render_ops`
+for each operation’s current worker types. A model or machine listing does not guarantee capacity.
+
+On 4 December 2026 the hosted GPU baseline used an NVIDIA L4 on a `g2-standard-16`.
+The CPU baseline used a 16-vCPU `t2d-standard-16`. We ran the same operations on the
+same inputs and image on five kinds of NVIDIA GPU and on that CPU machine, three times each.
 
 This page is about the hosted service's machines. The open engine you run yourself uses whatever host you give it; to
 size one, see [self-hosting](self-hosting.md#size-the-host).
 
-<img src="media/gpu-benchmark.svg" width="720" alt="Speed beside today's L4 (L4 = 1.0): CPU only 0.19, T4 0.66, L4 1.00, A100 40 GB 1.10, H100 80 GB 1.75, RTX PRO 6000 2.64">
+<img src="media/gpu-benchmark.svg" width="720" alt="Speed against the December 4 L4 baseline (L4 = 1.0): CPU only 0.19, T4 0.66, L4 1.00, A100 40 GB 1.10, H100 80 GB 1.75, RTX PRO 6000 2.64">
 
 ## What we found
 

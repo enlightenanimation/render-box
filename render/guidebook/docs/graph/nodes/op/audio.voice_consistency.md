@@ -23,3 +23,12 @@ Scores whether each character sounds the same across lines: SpeechBrain's ECAPA-
 ## Linked from
 
 - [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [ECAPA-TDNN](https://arxiv.org/pdf/2005.07143) · Reviewed 2026-12-12 · audio.voice_consistency — Compare speaker embeddings across the lines for each character. Review outliers alongside the actual lines.
+  **Limit** · A stable embedding can miss distortion, expression drift or incorrect words. Do not infer identity from this measure.
+- [SpeechBrain ECAPA-TDNN VoxCeleb model card at the worker revision](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/blob/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/README.md) · Reviewed 2026-12-12 · audio.voice_consistency uses these embeddings and compares each take to the mean of the other takes for its character. Keep takes and speakers in the same order.
+  **Limit** · The worker defines this grouping and the min_cosine check. A character with a single take has no within-character comparison. Check coverage before interpreting the report.

@@ -21,3 +21,12 @@ A GLSL ES 3.0 fragment shader rendered by headless WebGL (SwiftShader, CPU): Sha
 - [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`) uses this
 - [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Khronos OpenGL ES Shading Language 3.00 specification](https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf) · For glsl.render, use fragment coordinates and the known viewport to derive the expected pixel location of the moving disc.
+  **Limit** · Resolve vertical orientation and pixel-center conventions before scoring. Separate spatial error from an off-by-one frame clock.
+- [Khronos WebGL 2 context and shader pipeline](https://registry.khronos.org/webgl/specs/latest/2.0/) · Reviewed 2026-12-12 · glsl.render compiles a fragment shader on WebGL 2 with a worker vertex shader. It accepts GLSL ES 3.00 or wraps a Shadertoy mainImage entry.
+  **Limit** · Other declared versions are refused. The wrapper does not provide the complete Shadertoy runtime or arbitrary GPU features.

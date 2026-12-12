@@ -6,7 +6,7 @@ Declare what an agent needs as probed vitals with dependency edges and capabilit
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/agent-vitals/plugins/agent-vitals/skills/agent-vitals/SKILL.md
 - Also called: health check, readiness probe, root cause
-- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:fix-the-first-wrong-decision-not-the-symptom`, `method:list-debug-hypotheses-with-evidence-before-changing-code`
+- 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:list-debug-hypotheses-with-evidence-before-changing-code`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:fix-the-first-wrong-decision-not-the-symptom`
 
 ## When to use
 

@@ -32,3 +32,10 @@ ffprobe's JSON of each input named in files (format, streams, chapters: duration
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
 - [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this
 - [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [ffprobe stream and chapter inspection](https://ffmpeg.org/ffprobe.html) · Reviewed 2026-12-12 · media.probe — Inspect format, streams and chapters for each named input before choosing a transformation.
+  **Limit** · A valid header cannot establish decodability through the entire file. Check the intended streams and duration.

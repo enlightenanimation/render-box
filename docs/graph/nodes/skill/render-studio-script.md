@@ -13,4 +13,3 @@ Write, time and lock the script for a studio film (stage 3), as Fountain or a tw
 - uses [media.probe](../op/media.probe.md) (`op:media.probe`): skills/render-studio-script/content/documentary.md:65 names media.probe
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-script/SKILL.md:68 names sandbox.run
 - uses [manim](../tool/manim.md) (`tool:manim`): skills/render-studio-script/content/science-explainer.md:39 names Manim
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-script/content/documentary.md:27 names tone

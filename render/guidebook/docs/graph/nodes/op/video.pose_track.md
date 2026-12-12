@@ -32,3 +32,12 @@ Markerless motion capture from a filmed person (worker/pose_track.py): MediaPipe
 - [SMPLest-X](../repo/wqyin--smplest-x.md) (`repo:wqyin/smplest-x`) alternative to this
 - [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [MediaPipe Pose Landmarker video and world coordinates](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/python) · Reviewed 2026-12-12 · video.pose_track uses the full or lite pose model. Its 33 tracked landmarks are converted to skeleton motion. Set fps, smooth_hz, travel and hfov_deg with the source shot in mind.
+  **Limit** · The worker fills missing observations and filters the motion. Hip-relative estimates and a field-of-view assumption cannot establish a calibrated world trajectory.
+- [BlazePose on-device body pose tracking](https://arxiv.org/abs/2006.10204) · Reviewed 2026-12-12 · video.pose_track uses the 33-landmark pose representation described by BlazePose as an input to local skeletal conversion.
+  **Limit** · The original tracking paper does not evaluate the worker’s BVH conversion, smoothing or subject travel.

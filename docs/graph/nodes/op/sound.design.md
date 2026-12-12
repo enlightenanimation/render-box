@@ -22,3 +22,10 @@ Designed sounds made by code, with no samples: a .design.json input {sounds: [{i
 ## Linked from
 
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Modeling manner of contact in the synthesis of impact sounds for perceptual research](https://pmc.ncbi.nlm.nih.gov/articles/PMC3155581/) · Reviewed 2026-12-12 · sound.design builds impacts by summing decaying sinusoidal modes and a filtered noise transient. The paper’s plate model gives a reference for comparing resonance frequencies and decay envelopes.
+  **Limit** · The material presets and randomized mode parameters are local. The paper does not evaluate these presets or the worker’s whooshes, risers and booms.

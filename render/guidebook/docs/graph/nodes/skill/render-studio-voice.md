@@ -14,5 +14,4 @@ Cast, direct, generate and pick dialogue takes for a staged film (stage 13, voic
 - uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-studio-voice/SKILL.md:63 names ffmpeg.run
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-voice/SKILL.md:69 names sandbox.run
 - uses [speechbrain](../tool/speechbrain.md) (`tool:speechbrain`): skills/render-studio-voice/SKILL.md:99 names speechbrain
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-voice/SKILL.md:81 names tone
 - uses [whisper.cpp](../tool/whisper-cpp.md) (`tool:whisper-cpp`): skills/render-studio-voice/SKILL.md:67 names whisper.cpp

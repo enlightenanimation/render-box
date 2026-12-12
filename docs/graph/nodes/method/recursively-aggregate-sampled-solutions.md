@@ -4,7 +4,7 @@ Method · `method:recursively-aggregate-sampled-solutions`
 
 Test-time scaling: sample many full solutions, have the model merge random small subsets into improved solutions, and repeat for a few rounds.
 
-- Source: known only from saved posts, which the public graph never names; no public page was found
+- Source: https://arxiv.org/pdf/2509.26626#page=4
 - Status: proposed
 - Also called: RSA, self-aggregation, test-time scaling
 

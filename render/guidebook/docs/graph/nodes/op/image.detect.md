@@ -26,3 +26,14 @@ Text-prompted object detection with Grounding DINO tiny: labels are short phrase
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`) uses this
 - [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Grounding DINO Tiny checkpoint](https://huggingface.co/IDEA-Research/grounding-dino-tiny) · Reviewed 2026-12-12 · image.detect runs Grounding DINO Tiny on a still with short label phrases. The worker returns ranked pixel boxes, labels and scores in detections.json plus an annotated PNG.
+  **Limit** · The checkpoint identifies a detector. A box can contain background, and a query may yield no boxes.
+- [Transformers grounded object detection postprocessing](https://huggingface.co/docs/transformers/model_doc/grounding-dino) · Reviewed 2026-12-12 · image.detect passes box_threshold and text_threshold to grounded postprocessing, defaulting to 0.35 and 0.25. The supplied target size restores source-pixel coordinates.
+  **Limit** · These are detection and phrase thresholds. They do not calibrate the chance that a detected object is correct.
+- [Grounding DINO open-set detection paper](https://arxiv.org/abs/2303.05499) · Reviewed 2026-12-12 · image.detect uses language-conditioned object localization. The paper explains the link between image regions and text that supports querying with short phrases.
+  **Limit** · Published detection results depend on checkpoint, labels and benchmark. They do not measure the Tiny wrapper on a caller’s still.

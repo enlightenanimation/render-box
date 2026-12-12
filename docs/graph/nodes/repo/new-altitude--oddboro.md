@@ -19,5 +19,6 @@ Pixel office showing many Codex/Claude workers at stations with a manager agent 
 - [Compose a tile world from room stamps and floor plans](../method/compose-a-tile-world-from-room-stamps-and-floor-plans.md) (`method:compose-a-tile-world-from-room-stamps-and-floor-plans`) part of this
 - [Decide agent work transitions with pure deciders in one transaction](../method/decide-agent-work-transitions-with-pure-deciders-in-one-transaction.md) (`method:decide-agent-work-transitions-with-pure-deciders-in-one-transaction`) part of this
 - [Keep one agent rulebook and point other agent files at it](../method/keep-one-agent-rulebook-and-point-other-agent-files-at-it.md) (`method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`) part of this
+- [Keep provider keys out of an agent sandbox's environment](../method/keep-provider-credentials-out-of-agent-sandboxes.md) (`method:keep-provider-credentials-out-of-agent-sandboxes`) part of this
 - [Record each decision as a one-line file in a greppable ledger](../method/record-each-decision-as-a-one-line-file-in-a-greppable-ledger.md) (`method:record-each-decision-as-a-one-line-file-in-a-greppable-ledger`) part of this
 - [Repo lint guards for agent-written text and stack rules](../verifier/repo-lint-guards-for-agent-written-text-and-stack.md) (`verifier:repo-lint-guards-for-agent-written-text-and-stack`) part of this

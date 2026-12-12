@@ -23,3 +23,12 @@ A matte painting with people in it (render.matte.v1, worker/previs.py's docstrin
 ## Linked from
 
 - [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [OpenCV planar homography tutorial](https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html) · For matte.render, use each planar card’s pose and the calibrated camera to predict where its marked points project into the frame.
+  **Limit** · A single homography cannot describe a scene with arbitrary depth. Check occlusion order and ground contact separately for people on different planes.
+- [Blender lens and sensor to field-of-view conversion](https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_camera.cc) · Reviewed 2026-12-12 · matte.render takes one projection camera with focal_mm and sensor_mm inside the scene. A painted layer fills that camera at its specified depth_m. Check perspective using the same horizontal sensor fit.
+  **Limit** · Layer depth and camera placement are author inputs. One view cannot establish the geometry behind a projected card.

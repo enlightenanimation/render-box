@@ -19,3 +19,12 @@ A storyboard from previs (worker/board.py's docstring): panels is a studio.panel
 
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [OpenTimelineIO time range reference](https://opentimelineio.readthedocs.io/en/latest/api/python/opentimelineio.opentime.html) · For board.from_previs, use a frame rate and exclusive end frames to calculate the expected start and duration of every panel in an independent edit list.
+  **Limit** · Timeline arithmetic cannot establish that a panel shows the correct shot. Compare each frame reference, including deliberate repeats, and verify dialogue and cue offsets.
+- [Pillow ImageDraw text placement](https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html) · Reviewed 2026-12-12 · board.from_previs places labeled panels on a PNG sheet using Pillow. The worker pairs camera_ref shot and frame with a supplied previs picture and draws the panel text below its thumbnail.
+  **Limit** · The drawing API covers the sheet. Shot coverage, dialogue timing and continuity depend on the supplied scene, dump and panel data.

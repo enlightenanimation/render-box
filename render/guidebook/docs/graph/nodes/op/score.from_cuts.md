@@ -23,3 +23,10 @@ Solves the music's tempo from the cut, so the score follows the edit: hits lists
 
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
 - [render-studio-score-sound](../skill/render-studio-score-sound.md) (`skill:render-studio-score-sound`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [mir_eval beat timing for a separate comparison](https://mir-eval.readthedocs.io/latest/api/beat.html) · Reviewed 2026-12-12 · score.from_cuts fits a tempo map to hits given as frames. Check the worst grid error against tolerance_frames. For an independent timing check, convert frames to seconds with fps and retain hits from the opening frame.
+  **Limit** · The beat metrics evaluate beat sequences. The local solver targets selected cut frames. The trim_beats helper can drop the first five seconds and the default F-measure window is 70 ms. Neither setting defines the local tolerance.

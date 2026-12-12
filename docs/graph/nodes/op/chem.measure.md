@@ -27,3 +27,10 @@ Grades a chemistry run and writes out/metrics.json, a studio.report.v1 envelope 
 ## Linked from
 
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Meli and Biggin on symmetry-corrected molecular RMSD](https://pmc.ncbi.nlm.nih.gov/articles/PMC7457508/) · Reviewed 2026-12-12 · chem.measure uses spyrmsd on heavy atoms for a molecular reference. It removes hydrogens, aligns equivalent graphs and compares the result in angstroms with max_rmsd_a.
+  **Limit** · Non-isomorphic graphs can leave this check unmeasured. The crystal matching and frame-to-frame checks are separate.

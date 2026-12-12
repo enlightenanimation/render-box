@@ -28,4 +28,4 @@ Read the envelope on both sides of each event and inspect the decoded waveform f
 
 ## Links
 
-- uses [tone](../tool/tone.md) (`tool:tone`): docs/methods-audio-video.md#change-a-live-audio-control-with-a-continuous-ramp names tone
+- uses [tone](../tool/tone.md) (`tool:tone`): docs/methods-audio-video.md#change-a-live-audio-control-with-a-continuous-ramp names Tone.js

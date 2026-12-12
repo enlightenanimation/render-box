@@ -25,3 +25,12 @@ Plays an interactive piece headless and reports what a player can reach. project
 ## Linked from
 
 - [render-box-web-play](../skill/render-box-web-play.md) (`skill:render-box-web-play`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Ink runtime integration guide](https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md) · For interactive.play, enumerate the choices offered after each continuation and replay recorded choice sequences from a known initial state.
+  **Limit** · Two visits to the same passage can have different variables and choices. Bound loops and disclose unexplored states before claiming coverage.
+- [Godot headless, script and fixed-fps command options](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) · Reviewed 2026-12-12 · interactive.play with engine godot uses a headless script and a fixed frame clock. Scripted or seeded inputs drive ticks while the driver hashes reported game state or node positions.
+  **Limit** · The worker must carry proof for this engine. Position-only fallback can miss inventory, score and other hidden changes. Fixed frame cadence alone cannot prove determinism.

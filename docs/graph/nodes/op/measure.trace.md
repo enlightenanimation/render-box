@@ -22,3 +22,10 @@ Scores what a program drew against what the golden program drew, from their obje
 ## Linked from
 
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Manim Mobject bounds for recorded elements](https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html) · Reviewed 2026-12-12 · measure.trace compares timed object logs. The Manim recorder maps get_left, get_right, get_top and get_bottom to pixel boxes. The scorer pairs elements using overlap, type and text and checks min_iou and max_jump.
+  **Limit** · Only recorded elements participate. A matching trace can miss unlogged drawing or compositing changes. Inspect rendered pixels separately.

@@ -10,6 +10,7 @@ Procedural scenes rendered on CPU compared with committed PNGs (PSNR at least 45
 
 ## Links
 
+- part of [Catchlight](../repo/hyperlogue--catchlight.md) (`repo:hyperlogue/catchlight`): graph-locators.json: definition read in hyperlogue/catchlight at 6f9173dd2b4f44973f61d034c807065cedcb58d4, crates/visual-tests/src/lib.rs
 - part of [FilmCraft](../repo/storytold--filmcraft.md) (`repo:storytold/filmcraft`): read in storytold/filmcraft at 1ccb462c1277: crates/golden/tests/golden.rs
 
 ## Linked from

@@ -16,6 +16,7 @@ openharness: run coding agents across machines from one window, each in a tmux p
 ## Linked from
 
 - [Answer a data question with saved SQLite queries and checks](../method/answer-a-data-question-with-saved-sqlite-queries-and-checks.md) (`method:answer-a-data-question-with-saved-sqlite-queries-and-checks`) part of this
+- [Author and validate robot description files before simulator handoff](../method/author-and-validate-robot-description-files-before-simulator-handoff.md) (`method:author-and-validate-robot-description-files-before-simulator-handoff`) part of this
 - [Build a browser game in isolated versions with a state bridge](../method/build-a-browser-game-in-isolated-versions-with-a-state-bridge.md) (`method:build-a-browser-game-in-isolated-versions-with-a-state-bridge`) part of this
 - [Build bpy scenes headless and export glTF before rendering](../method/build-bpy-scenes-headless-and-export-gltf-before-rendering.md) (`method:build-bpy-scenes-headless-and-export-gltf-before-rendering`) part of this
 - [Build DOCX, XLSX and PDF from one structured source](../method/build-docx-xlsx-and-pdf-from-one-structured-source.md) (`method:build-docx-xlsx-and-pdf-from-one-structured-source`) part of this
@@ -32,12 +33,14 @@ openharness: run coding agents across machines from one window, each in a tmux p
 - [Draw seeded SVG art from named random streams](../method/draw-seeded-svg-art-from-named-random-streams.md) (`method:draw-seeded-svg-art-from-named-random-streams`) part of this
 - [Dry-run and statically check slicer output before printing](../method/dry-run-and-statically-check-slicer-output-before-printing.md) (`method:dry-run-and-statically-check-slicer-output-before-printing`) part of this
 - [Gate a browser game behind click-to-play with procedural art](../method/gate-a-browser-game-behind-click-to-play-with-procedural-art.md) (`method:gate-a-browser-game-behind-click-to-play-with-procedural-art`) part of this
+- [Generate DXF cut profiles from build123d sources](../method/generate-dxf-cut-profiles-from-build123d-sources.md) (`method:generate-dxf-cut-profiles-from-build123d-sources`) part of this
 - [Keep measured requirements apart from the parametric model](../method/keep-measured-requirements-apart-from-the-parametric-model.md) (`method:keep-measured-requirements-apart-from-the-parametric-model`) part of this
 - [Measure skill text against need and no-need scenarios](../method/measure-skill-text-against-need-and-no-need-scenarios.md) (`method:measure-skill-text-against-need-and-no-need-scenarios`) part of this
 - [Model a measured part with fit and interference checks](../method/model-a-measured-part-with-fit-and-interference-checks.md) (`method:model-a-measured-part-with-fit-and-interference-checks`) part of this
 - [Plan a drone survey from ground sampling and overlap](../method/plan-a-drone-survey-from-ground-sampling-and-overlap.md) (`method:plan-a-drone-survey-from-ground-sampling-and-overlap`) part of this
 - [Plan a randomized experiment and analyze measured runs](../method/plan-a-randomized-experiment-and-analyze-measured-runs.md) (`method:plan-a-randomized-experiment-and-analyze-measured-runs`) part of this
 - [Prove Godot mechanics with native assertions before web export](../method/prove-godot-mechanics-with-native-assertions-before-web-export.md) (`method:prove-godot-mechanics-with-native-assertions-before-web-export`) part of this
+- [Pull purchasable STEP parts into an assembly](../method/pull-purchasable-step-parts-into-an-assembly.md) (`method:pull-purchasable-step-parts-into-an-assembly`) part of this
 - [Record MuJoCo rollouts as qpos for a live browser simulator](../method/record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator.md) (`method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`) part of this
 - [Run a domain harness through one runner and a verdict file](../method/run-a-domain-harness-through-one-runner-and-a-verdict-file.md) (`method:run-a-domain-harness-through-one-runner-and-a-verdict-file`) part of this
 - [Run a sealed-openings panel of agents from different vendors](../method/run-a-sealed-openings-panel-of-agents-from-different-vendors.md) (`method:run-a-sealed-openings-panel-of-agents-from-different-vendors`) part of this
@@ -50,4 +53,5 @@ openharness: run coding agents across machines from one window, each in a tmux p
 - [Write marimo notebooks as reactive Python files](../method/write-marimo-notebooks-as-reactive-python-files.md) (`method:write-marimo-notebooks-as-reactive-python-files`) part of this
 - [Check a proposed memory against quoted source statements](../verifier/check-a-proposed-memory-against-quoted-source-statements.md) (`verifier:check-a-proposed-memory-against-quoted-source-statements`) part of this
 - [marimo WASM compatibility check](../verifier/marimo-wasm-compatibility-check.md) (`verifier:marimo-wasm-compatibility-check`) part of this
+- [Measure mesh printability per process before slicing](../verifier/measure-mesh-printability-per-process-before-slicing.md) (`verifier:measure-mesh-printability-per-process-before-slicing`) part of this
 - [Skill-trigger eval with a distractor crowd and sealed holdouts](../verifier/skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts.md) (`verifier:skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts`) part of this

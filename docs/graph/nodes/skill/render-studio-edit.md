@@ -15,4 +15,3 @@ Cut a staged film in three named rounds (assembly, rough, fine and lock) as Open
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-studio-edit/SKILL.md:61 names ffmpeg
 - uses [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`): skills/render-studio-edit/SKILL.md:3 names OpenTimelineIO
 - uses [scenedetect](../tool/scenedetect.md) (`tool:scenedetect`): skills/render-studio-edit/SKILL.md:60 names PySceneDetect
-- uses [tone](../tool/tone.md) (`tool:tone`): skills/render-studio-edit/SKILL.md:107 names tone

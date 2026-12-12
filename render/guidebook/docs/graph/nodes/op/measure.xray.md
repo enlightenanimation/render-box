@@ -25,3 +25,10 @@ How far a Blender scene sits from the filmed room, frame by frame and object by 
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [openexr](../tool/openexr.md) (`tool:openexr`) uses this
 - [scikit-image](../tool/scikit-image.md) (`tool:scikit-image`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Xu et al. on AHa-3D scene feedback and refinement](https://arxiv.org/abs/2612.15487) · Reviewed 2026-12-12 · measure.xray pairs rendered passes with reference world cameras and ranks object discrepancies. Use tolerance_m, min_iou, occlusion_m and top_k to inspect high-error views.
+  **Limit** · The local worker adapts the feedback logic to Render Box files. Camera mismatch or unseen surfaces limit the comparison. This is not an execution of the paper’s full benchmark.

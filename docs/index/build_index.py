@@ -229,14 +229,18 @@ TOOL_NAMES: Mapping[str, tuple[str, ...]] = {
     "sharp": ("`sharp`",), "sharp-libvips": ("sharp-libvips",), "rhubarb": ("Rhubarb",), "vmaf": ("vmaf", "libvmaf"),
     "fluidsynth": ("FluidSynth",), "musescore-general-soundfont": ("MuseScore General", "SoundFont"),
     "face_landmarker.task": ("Face Landmarker", "face_landmarker"),
-    "ggml-small.bin": ("ggml-small",), "rembg-u2net": ("u2net",), "rembg-isnet-general-use": ("isnet-general-use",),
-    "birefnet-general": ("birefnet-general", "BiRefNet"), "birefnet-general-lite": ("birefnet-general-lite",),
+    "ggml-small.bin": ("ggml-small",), "rembg-u2net": ("u2net", "U2-Net"), "rembg-isnet-general-use": ("isnet-general-use", "IS-Net"),
+    "birefnet-general": ("birefnet-general", "BiRefNet general"),
+    "birefnet-general-lite": ("birefnet-general-lite", "BiRefNet lite"),
     "sam2.1-hiera-small": ("SAM 2.1", "SAM 2", "sam2"), "grounding-dino-tiny": ("Grounding DINO", "grounding-dino"),
     "openvoice-v2-converter": ("OpenVoice V2", "OpenVoice"),
     "pose_landmarker_lite.task": ("Pose Landmarker", "pose_landmarker"),
     "pose_landmarker_full.task": ("Pose Landmarker", "pose_landmarker"),
     "hand_landmarker.task": ("Hand Landmarker", "hand_landmarker"),
-    "depth-anything-v2-small": ("Depth Anything",), "yunet-2023mar": ("YuNet",), "sface-2021dec": ("SFace",),
+    "depth-anything-v2-small": ("Depth Anything V2 Small", "depth-anything-v2-small"),
+    "video-depth-anything-small": ("Video Depth Anything Small", "video-depth-anything-small"),
+    "tone": ("Tone.js", "npm:tone", "`tone`"),
+    "yunet-2023mar": ("YuNet",), "sface-2021dec": ("SFace",),
     "beat_this-final0": ("beat_this",), "beat_this-small0": ("beat_this",),
 }
 
@@ -456,6 +460,17 @@ def carried(spec: Any, labels: Mapping[str, Mapping[str, str]] | None) -> bool:
     return (labels.get("cpu" if spec.machines[0] == "cpu" else "gpu") or {}).get(key) == value
 
 
+def worker_guidance(spec: Any) -> str:
+    """CPU processing inside a GPU image does not make the CPU image eligible."""
+    if not spec.machines or "cpu" in spec.machines:
+        return spec.guidance
+    if spec.name == "video.grade_match":
+        return spec.guidance.replace("on CPU,", "using the CPU on a required GPU worker,", 1)
+    if spec.name == "video.relight":
+        return spec.guidance.replace("on CPU.", "on a GPU worker.", 1)
+    return spec.guidance
+
+
 def public_ops(tree: Tree) -> list[dict[str, Any]]:
     """Offered public rows with the legacy cpu selector. The machines field describes worker eligibility.
     The carried flag records image proof where available."""
@@ -467,7 +482,7 @@ def public_ops(tree: Tree) -> list[dict[str, Any]]:
         if not spec.offered or spec.compute != "cpu":
             continue
         rows.append({"name": name, "version": spec.version, "family": spec.family, "state": spec.state,
-                     "summary": first_sentence(spec.guidance), "params": sorted(spec.params),
+                     "summary": first_sentence(worker_guidance(spec)), "params": sorted(spec.params),
                      "machines": list(spec.machines), "carried": carried(spec, labels)})
     return rows
 
@@ -697,6 +712,21 @@ def graph_section(tree: Tree) -> dict[str, Any] | None:
             "version": graph["version"], "generator": graph["generator"], "counts": graph["counts"]}
 
 
+def guide_language(tree: Tree, rows: list[dict]) -> None:
+    """Link curated task wording to the source path. Reject stale or missing coverage at build time."""
+    phrases = json.loads(tree.read(f"{INDEX_DIR}/guide-language.json"))
+    expected = {entry["path"] for entry in rows}
+    if set(phrases) != expected:
+        raise ValueError(f"guide-language.json and guide paths differ: {sorted(set(phrases) ^ expected)}")
+    for entry in rows:
+        pair = phrases[entry["path"]]
+        if (not isinstance(pair, dict) or set(pair) != {"en", "zh"} or
+                not all(isinstance(v, str) and v.strip() and len(v) <= 280 for v in pair.values()) or
+                not re.search("[a-zA-Z]", pair["en"]) or not re.search("[一-鿿]", pair["zh"])):
+            raise ValueError(f"invalid bilingual guide language for {entry['path']}")
+        entry["search_phrases"] = pair
+
+
 def build_index(tree: Tree) -> dict[str, Any]:
     """The whole index, from the tree alone."""
     ops = public_ops(tree)
@@ -708,6 +738,8 @@ def build_index(tree: Tree) -> dict[str, Any]:
     skills, owned = skills_section(tree, op_names, [c["name"] for c in commands], [c["id"] for c in checks],
                                    tool_names)
     examples = examples_section(tree, op_names, tool_names)
+    docs = docs_section(tree)
+    guide_language(tree, [*docs, *examples])
     checks += [{"id": i, "owner": p.split("/")[1], "path": p} for i, p in sorted(owned.items())]
     for row in checks:
         row["named_by"] = [s["name"] for s in skills if row["id"] in s["checks"]]
@@ -727,7 +759,7 @@ def build_index(tree: Tree) -> dict[str, Any]:
         "generator": f"{INDEX_DIR}/build_index.py", "llms_txt": f"{INDEX_DIR}/llms.txt",
         "start_here": [{"path": p, "why": w} for p, w in START_HERE],
         "ml": ml_section(ops, [s["name"] for s in skills]),
-        "docs": docs_section(tree), "stages": stages, "routes": routes, "skills": skills,
+        "docs": docs, "stages": stages, "routes": routes, "skills": skills,
         "kit": {"guide": "docs/agents.md", "commands": commands, "checks": checks},
         "ops": ops, "tools": tools, "examples": examples, "graph": graph_section(tree),
     }
