@@ -60,8 +60,9 @@ gaps are inside tolerance. Every step is an op with a scored `out/metrics.json`;
 MoGe's metres are a learned guess. On two TUM office plates with motion-capture cameras (10 Dec 2026) the world's
 scale was 14 and 10 per cent off with three pictures, and 11 per cent with eight. Put a printed AprilTag 36h11 in the
 room, measure its side and pass `tag_size_m`: its corners, triangulated from the solve's cameras in every picture
-that shows it, set the scale (a 0.5 m tag about 25 px wide in three 160x120 pictures came within 0.6 per cent,
-10 Dec 2026), and `depth_scale` in `world.json` keeps MoGe's reading for comparison. The larger the tag in the
+that shows it, set the scale (a 0.5 m tag about 25 to 30 px wide in three 160x120 pictures came within 0.6 per cent on a local
+run, 10 Dec 2026, and 1.8 per cent on the hosted engine with MoGe's depth 15 per cent high, 12 Dec 2026; a tag
+larger in the picture does better), and `depth_scale` in `world.json` keeps MoGe's reading for comparison. The larger the tag in the
 picture, the better. Without a tag, measure one thing you know in the reference cloud (a door 2.0 m, a table 0.75 m)
 and correct the scale by that ratio. A solve with the wrong focal shows as pictures disagreeing on the scale: one TUM plate solved at
 47.6 degrees for its true 61.7 gave a spread of 0.27 and refused.

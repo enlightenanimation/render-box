@@ -148,7 +148,7 @@ from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORI
                        RenderCall, RenderRefusal, RenderResult, SessionRecord, Tenant, WorldLoad, key_sha256,
                        request_sha256, sent_world, validate_call, validate_session_call, validate_session_open)
 from .verbs import Verb, add_verb_routes, arguments, build_verbs, manifest
-from . import measure_verbs
+from . import measure_verbs, worldqueue
 from .world import KIND as WORLD_VERSION_SCHEMA
 from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, StoreError, Worlds, unreadable,
                     version_number)
@@ -562,6 +562,42 @@ class Engine:
             rows.append({**cand, "world": where, "reports": reports})
         return {**measure_verbs.compare(verifiers, rows), "world": world_id}
 
+    # -- the merge queue of a target world (``worldqueue``) ------------------------------------------------------
+
+    def _receipted_s(self, tenant: str, scope: str, kind: str, ident: str) -> float | None:
+        """The machine seconds the engine's own record of a call (``meters.running_s``, else ``wall_s``) or a session
+        (``meters.held_s``) holds, None when it holds no record of it for this tenant and scope (forgotten after
+        ``RETAIN_S``, another key's, or never made)."""
+        try:
+            if kind == "session":
+                if self.dispatcher.session_owner(ident) != (tenant, upload_scope(scope)):
+                    return None
+                meters = self.dispatcher.session(ident).meters
+                value = meters.get("held_s")
+            else:
+                if self.dispatcher.owner(ident) != (tenant, upload_scope(scope)):
+                    return None
+                meters = self.dispatcher.record(ident).meters
+                value = meters.get("running_s") if meters.get("running_s") is not None else meters.get("wall_s")
+        except (RenderRefusal, KeyError, AttributeError):
+            return None
+        return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+    def _queue(self) -> worldqueue.Queue:
+        return worldqueue.Queue(self._world_store(), images=self.images, spend_of=self._receipted_s)
+
+    async def world_queue(self, tenant: Tenant, world_id: str, verb: str, body: Any) -> dict[str, Any]:
+        """One queue verb (``submit``, ``get``, ``run``, ``revert``, ``config``) on the target world; a landed or
+        reverted head is noted for the dispatcher, as a promote's is."""
+        body = {} if body is None else body
+        if not isinstance(body, dict):
+            raise RenderRefusal("BAD_REQUEST", "the body is a JSON object")
+        answer = await getattr(self._queue(), verb)(tenant.name, body.get("scope"), world_id, body)
+        head = answer.get("head")   # a landed train's or a revert's new version
+        if isinstance(head, dict) and head.get("files") is not None:
+            self.dispatcher.note_world_head(tenant.name, body.get("scope"), world_id, head.get("files") or ())
+        return answer
+
     @staticmethod
     def _body_of(body: Any, keys: set[str], shape: str) -> dict[str, Any]:
         if not isinstance(body, dict) or not set(body) <= keys:
@@ -582,6 +618,14 @@ class Engine:
                              "{scope?, version, name, checks?, actor?}")
         return await self._world_store().tag(tenant.name, body.get("scope"), world_id, body.get("version"),
                                              body.get("name"), checks=body.get("checks"), actor=body.get("actor"))
+
+    async def world_pin_bump(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """Each consumer's pin on this asset world moved to one of its tags, a branch a consumer
+        (``world.Worlds.pin_bump``)."""
+        body = self._body_of(body, {"scope", "tag", "consumers", "actor"}, "{scope?, tag, consumers: [{world, pin}], "
+                             "actor?}")
+        return await self._world_store().pin_bump(tenant.name, body.get("scope"), world_id, body.get("tag"),
+                                                  body.get("consumers"), images=self.images, actor=body.get("actor"))
 
     async def world_promote(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
         """A branch's head as the world's next version (``world.Worlds.promote``)."""
@@ -947,6 +991,10 @@ async def _world_tag(host: Any, tenant: Tenant, path: dict, query: dict, body: A
     return await host.world_tag(tenant, path["world_id"], body)
 
 
+async def _world_pin_bump(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_pin_bump(tenant, path["world_id"], body)
+
+
 async def _world_promote(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
     return await host.world_promote(tenant, path["world_id"], body)
 
@@ -958,6 +1006,16 @@ async def _world_merge(host: Any, tenant: Tenant, path: dict, query: dict, body:
 async def _world_call(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
     result = host.world_call(tenant, path["world_id"], body)
     return (await host.view(tenant, result.call_id, scope=body.get("scope"))).to_json()
+
+
+def _queue_call(name: str) -> Any:
+    verb = name.removeprefix("world_queue_")
+
+    async def call(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+        if name == "world_queue_get":
+            body = {"scope": query.get("scope")} if query.get("scope") else {}
+        return await host.world_queue(tenant, path["world_id"], verb, body)
+    return call
 
 
 async def _verb_list(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
@@ -1206,6 +1264,21 @@ VERBS = (
          "onto. A tag never moves: the same name on another version is WORLD_TAG_EXISTS, and on the same version it "
          "answers the first tag, already: true. world_history lists the tags.",
          "write", "world_write", call=_world_tag),
+    Verb("world_pin_bump", "POST", "/render/worlds/{world_id}/pin-bumps",
+         arguments(("world_id", "tag", "consumers"), world_id=_STR, scope=_SCOPE, tag=_TAG,
+                   consumers={"type": "array", "minItems": 1, "maxItems": 32, "items": {
+                       "type": "object", "properties": {"world": _STR, "pin": _TAG}, "required": ["world", "pin"]}},
+                   actor=_ACTOR),
+         "render.world_pin_bump.v1",
+         "Moves the pin each consumer world holds on this asset world to the asset's tag, one branch a consumer, so a "
+         "shared asset goes out a world at a time and a world that regresses stays on its old pin. Each consumer's "
+         "head must hold pins.json ({pins: [{name, world, version, tag?, interface?}]}) with that pin naming this "
+         "world. For each it makes the branch pin-<pin>-<tag> with only that pin moved, and answers from (the pin as it "
+         "stood), branch and interface_changed: whether the tag's interface hash (world.types.json's interface: true "
+         "paths, recorded by world_tag) differs from the pin's, null when either has none. It never merges or "
+         "promotes: check the branch, then world_promote it. A pin already at the tag, or a branch already made, "
+         "answers already: true.",
+         "write", "world_write", call=_world_pin_bump),
     Verb("world_promote", "POST", "/render/worlds/{world_id}/promote",
          arguments(("world_id", "branch", "if_head"), world_id=_STR, scope=_SCOPE, branch=_STR, if_head=_INT,
                    actor=_ACTOR),
@@ -1329,6 +1402,72 @@ VERBS = (
          "candidate's per-verifier scores, why one is unmeasured, its rank, and pairs: [better, worse] decided "
          "verifier by verifier.",
          "read", "world_read", call=_world_compare),
+    Verb("world_queue_submit", "POST", "/render/worlds/{world_id}/queue",
+         arguments(("world_id", "branch"), world_id=_STR, scope=_SCOPE, branch=_STR, version=_INT,
+                   calls={"type": "array", "items": _STR}, sessions={"type": "array", "items": _STR},
+                   spend={"type": "object", "properties": {"machine_s": _NUM, "credits": _NUM}},
+                   resolutions={"type": "array", "items": {"type": "object", "properties": {
+                       "path": _STR, "base": _STR, "ours": _STR, "theirs": _STR, "choice": _STR},
+                       "required": ["path", "choice"]}},
+                   actor=_ACTOR),
+         "render.world_queue_entry.v1",
+         "Queues a branch (its world id, at version or its head) to land in this world, the target, with the next "
+         "train. Its spend is measured from the engine's records of the calls and sessions its versions name and "
+         "those listed here; spend counts, marked reported, only where no record exists. A spend that takes the "
+         "member's, the group's or the queue's budget over trips the breaker: QUEUE_SPEND_BREAKER. resolutions are how "
+         "the branch settled conflicts ({path, base, ours, theirs: sha256, choice}); once it lands, the queue replays "
+         "each on the same conflict as a suggestion. QUEUE_FROZEN while the queue is frozen. Answers the entry and its "
+         "place in line; then world_queue_run.",
+         "write", "world_write", call=_queue_call("world_queue_submit")),
+    Verb("world_queue_get", "GET", "/render/worlds/{world_id}/queue",
+         arguments(("world_id",), world_id=_STR, scope=_SCOPE),
+         "render.world_queue.v1",
+         "The queue of this world: its config (checks, batch size, frozen paths, budgets), every entry with its state "
+         "(queued, testing, landed, refused, escalated with its owner, reverted) and reason, the trains and their "
+         "tags, the open train's continuation (work) and the revert bisect's (revert_work), the breakers and the "
+         "recorded resolutions.",
+         "read", "world_read", call=_queue_call("world_queue_get")),
+    Verb("world_queue_run", "POST", "/render/worlds/{world_id}/queue/run",
+         arguments(("world_id",), world_id=_STR, scope=_SCOPE, max_steps=_INT, actor=_ACTOR),
+         "render.world_queue_run.v1",
+         "Moves the queue on by at most max_steps checks (default 4, at most 16) and answers more: true while work "
+         "is left: call it again. A train takes up to 8 queued entries; each is refused alone for what tier 0 finds "
+         "(conflicts/ files, paths another branch owns, derived files edited by hand, frozen paths), the rest merge "
+         "in order and are checked against the target head: tier 0, tier 1 non-regression (the configured timelines "
+         "and render.env.v1 rubric) and the rebuild check. A green train lands as the target's next version, tagged "
+         "queue-<n> with its checks. A red one bisects; the culprit is refused, or escalated to its owner when it "
+         "worsens a blocker lane, and never lands; the entries before it land. QUEUE_BUSY while another run holds "
+         "the queue. It holds no machine and starts nothing.",
+         "write", "world_write", call=_queue_call("world_queue_run")),
+    Verb("world_queue_revert", "POST", "/render/worlds/{world_id}/queue/revert",
+         arguments(("world_id",), world_id=_STR, scope=_SCOPE, entry=_STR,
+                   bisect={"type": "object", "properties": {"good": _INT, "bad": _INT,
+                                                            "check": {"type": "string",
+                                                                      "enum": ["all", "tier1", "rebuild"]}},
+                           "required": ["good", "bad"]},
+                   reason=_STR, max_steps=_INT, actor=_ACTOR),
+         "render.world_queue_revert.v1",
+         "Takes back a landed entry as the target's next version: each path it changed returns to its bytes before "
+         "it. A path changed since is QUEUE_REVERT_CONFLICT, escalated, and nothing is written. With bisect {good, bad, "
+         "check} instead of entry, the landed trains between the two versions and then that train's entries are "
+         "bisected by the check against version good, a few steps a call (more: true: call again with neither), and "
+         "the culprit is reverted. A path reverted 3 times in an hour is frozen and escalated to its owner.",
+         "write", "world_write", call=_queue_call("world_queue_revert")),
+    Verb("world_queue_config", "POST", "/render/worlds/{world_id}/queue/config",
+         arguments(("world_id",), world_id=_STR, scope=_SCOPE, if_rev=_INT,
+                   checks={"type": "object", "properties": {"timelines": {"type": "array", "items": _STR},
+                                                            "env": _OBJ}},
+                   batch_max=_INT, freeze={"type": "array", "items": {"type": "object", "properties": {
+                       "glob": _STR, "reason": _STR}, "required": ["glob"]}},
+                   unfreeze={"type": "array", "items": _STR}, frozen=_BOOL,
+                   budget={"type": "object", "properties": {"machine_s": _NUM, "credits": _NUM}},
+                   budgets=_OBJ, actor=_ACTOR),
+         "render.world_queue.v1",
+         "Sets the queue's checks (timelines: studio.timeline.v1 paths; env: {path of a render.env.v1 rubric, reports: "
+         "{verifier id: path of its metrics.json}}), batch_max (1 to 8), frozen globs (freeze, unfreeze) or the whole "
+         "queue (frozen), and budgets: budget for the queue, budgets {group: budget or null} over a group's own. "
+         "if_rev is the revision you read: QUEUE_MOVED when another write landed first.",
+         "write", "world_write", call=_queue_call("world_queue_config")),
     Verb("verb_list", "GET", "/render/verbs", arguments(), "render.verbs.v1",
          "This list: every verb of the engine with its route, its arguments, the name of its answer and the grant a "
          "key needs, and the engine constants the descriptions quote. It is the same for every key and names no op; "
@@ -1346,7 +1485,8 @@ INSTRUCTIONS = (
     "from any version, call an op on it, read its events, delete it, and export or import it as a bundle; "
     "world_branch, world_diff, world_merge, world_promote and world_tag let many agents work on branches and join "
     "them; world_perf_check checks a performance timeline in milliseconds; world_group_open puts many members on "
-    "branches of one world, and world_wait holds one request until a head, a tag or those branches reach a state. A "
+    "branches of one world, and world_wait holds one request until a head, a tag or those branches reach a state; "
+    "world_queue_submit and world_queue_run land ready branches in checked trains, bisecting a red one. A "
     "session holds one warm machine for many quick calls on one scene. Its held time is metered until it is "
     "closed or reaches its idle or time limit, so close it when done. ops_list and /health report the machine "
     "size and the limits that apply. docs_list and docs_get are the engine's skills, documents and worked "

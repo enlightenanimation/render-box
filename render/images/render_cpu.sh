@@ -226,6 +226,17 @@ SAM_REPO=facebook/sam2.1-hiera-small
 SAM_REVISION=ee5bba1d82bb8749febdf90f45e84b687142ba03
 # file:bytes:sha256, the transformers files of each model at its revision.
 SAM_FILES="config.json:5698:97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183df289aaecde9 preprocessor_config.json:683:6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d processor_config.json:95:f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d video_preprocessor_config.json:705:9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95 model.safetensors:184305280:0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60"
+# measure.visual's learned lanes (tool_run.PerceptualModels): DINOv2 ViT-S/14 (Apache-2.0, 88 MB) for dino, and for
+# lpips LPIPS v0.1's AlexNet heads (richzhang/PerceptualSimilarity, BSD-2-Clause) on torchvision's AlexNet (BSD-3-Clause,
+# whose file name carries the first eight hex of the sha256 pinned here).
+DINOV2_REPO=facebook/dinov2-small
+DINOV2_REVISION=ed25f3a31f01632728cabb09d1542f84ab7b0056
+DINOV2_FILES="config.json:547:1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d model.safetensors:88249960:ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+LPIPS_REVISION=c33f89e9f46522a584cf41d8880eb0afa982708b
+LPIPS_LIN_URL=https://raw.githubusercontent.com/richzhang/PerceptualSimilarity/$LPIPS_REVISION/lpips/weights/v0.1/alex.pth
+LPIPS_LIN="6009:df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+ALEXNET_URL=https://download.pytorch.org/models/alexnet-owt-7be5be79.pth
+ALEXNET="244408911:7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
 DINO_REPO=IDEA-Research/grounding-dino-tiny
 DINO_REVISION=a2bb814dd30d776dcf7e30523b00659f4f141c71
 DINO_FILES="config.json:1644:eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a preprocessor_config.json:457:8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60 special_tokens_map.json:125:b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3 tokenizer.json:711396:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66 tokenizer_config.json:1237:d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56 vocab.txt:231508:07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3 added_tokens.json:82:909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2 model.safetensors:689359096:1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
@@ -687,6 +698,18 @@ hf_model "$SAM_REPO" "$SAM_REVISION" /opt/tools/models/sam2.1-hiera-small "$SAM_
 hf_model "$DINO_REPO" "$DINO_REVISION" /opt/tools/models/grounding-dino-tiny "$DINO_FILES"
 render_record_weight sam2.1-hiera-small "$SAM_REVISION" Apache-2.0 "https://huggingface.co/$SAM_REPO" /opt/tools/models/sam2.1-hiera-small/model.safetensors
 render_record_weight grounding-dino-tiny "$DINO_REVISION" Apache-2.0 "https://huggingface.co/$DINO_REPO" /opt/tools/models/grounding-dino-tiny/model.safetensors
+echo "== measure.visual's learned lanes: DINOv2 ViT-S/14 and LPIPS v0.1 on AlexNet, pinned"
+mkdir -p /opt/tools/models/dinov2-small /opt/tools/models/lpips-alex
+hf_model "$DINOV2_REPO" "$DINOV2_REVISION" /opt/tools/models/dinov2-small "$DINOV2_FILES"
+for entry in "$LPIPS_LIN_URL alex.pth $LPIPS_LIN" "$ALEXNET_URL alexnet-owt-7be5be79.pth $ALEXNET"; do
+  read -r url file pin <<<"$entry"
+  curl -fsSL --retry 5 --retry-all-errors -o "/opt/tools/models/lpips-alex/$file" "$url"
+  [ "$(stat -c %s "/opt/tools/models/lpips-alex/$file")" = "${pin%%:*}" ] || render_fail "$file is not ${pin%%:*} bytes"
+  echo "${pin##*:}  /opt/tools/models/lpips-alex/$file" | sha256sum -c --strict --quiet - || render_fail "$file is not the pinned sha256"
+done
+render_record_weight dinov2-small "$DINOV2_REVISION" Apache-2.0 "https://huggingface.co/$DINOV2_REPO" /opt/tools/models/dinov2-small/model.safetensors
+render_record_weight lpips-alex-lin v0.1 BSD-2-Clause "$LPIPS_LIN_URL" /opt/tools/models/lpips-alex/alex.pth
+render_record_weight torchvision-alexnet owt-7be5be79 BSD-3-Clause "$ALEXNET_URL" /opt/tools/models/lpips-alex/alexnet-owt-7be5be79.pth
 
 echo "== OpenVoice V2's converter weights, pinned (audio.voice_convert)"
 mkdir -p /opt/tools/models/openvoice-v2-converter
@@ -1918,6 +1941,10 @@ def fixture(folder):
         obj += [f"v {low[0] + c[0] * size[0]} {low[1] + c[1] * size[1]} {low[2] + c[2] * size[2]}" for c in corners]
         obj += ["f " + " ".join(str(8 * n + i + 1) for i in q) for q in quads]
     (f / "bracket.obj").write_text("\n".join(obj) + "\n")
+    # measure.mesh_match's candidate: the same bracket moved 0.02 units along x, so its six silhouettes and its Chamfer
+    # distance against the bracket are close but not exact.
+    (f / "bracket_shift.obj").write_text("\n".join(
+        " ".join(["v", str(float(v.split()[1]) + 0.02), *v.split()[2:]]) if v.startswith("v ") else v for v in obj) + "\n")
     (f / "scene.py").write_text("from manim import *\nclass Dot1(Scene):\n    def construct(self):\n        self.add(Dot())\n")
     # No Blender API here: an empty scene script renders Blender's factory startup scene as it is.
     (f / "startup.py").write_text("# Blender's startup scene, rendered as it is\n")
@@ -2152,7 +2179,10 @@ CASES = [
     ("measure.motion", {"motion": "motion.json"}, ["motion.json"], ["metrics.json"]),
     ("measure.cuts", {"video": "clip.mp4"}, ["clip.mp4"], ["metrics.json"]),
     ("measure.layout", {"layout": "shape.svg"}, ["shape.svg"], ["metrics.json"]),
-    ("measure.visual", {"candidate": ["clip.mp4"], "reference": ["clip.mp4"]}, ["clip.mp4"], ["metrics.json", "heatmap.png"]),
+    # every lane, the learned two included: LPIPS and DINOv2 load from the models folder and read the clip against itself
+    ("measure.visual", {"candidate": ["clip.mp4"], "reference": ["clip.mp4"],
+                        "lanes": ["ssim", "psnr", "l2", "delta_e", "lpips", "dino"], "max_lpips": 0.01, "min_dino": 0.99},
+     ["clip.mp4"], ["metrics.json", "heatmap.png"]),
     ("measure.trace", {"trace": "a.trace.json", "reference": "a.trace.json"}, ["a.trace.json"], ["metrics.json"]),
     # MuJoCo C: 16 humanoid rows x 1,000 steps with every measure and four verification frames of row 0 from its
     # camera (EGL on llvmpipe, as uid 1000), then the same measures again from its rows.npz (copied in as trace.npz
@@ -2167,9 +2197,13 @@ CASES = [
     # continuing the first's state.
     ("physics.control", {"model": "humanoid.xml", "steps": 200, "frames": True, "cameras": ["side"]},
      ["humanoid.xml"], ["obs.json", "frames/side.png", "frames/frames.npz", "frames/frames.json"]),
+    # physics.measure: the same measures from physics.run's trace, and the same four frames of row 0 drawn through
+    # MuJoCo's Filament renderer on lavapipe (Vulkan in software) instead of EGL, compared below with physics.run's.
     ("physics.measure", {"model": "humanoid.xml", "trace": "trace.npz",
-                         "measures": ["upright", "displacement", "energy", "penetration", "contacts", "limits", "speed"]},
-     ["humanoid.xml", "trace.npz"], ["measures.json", "report.json"]),
+                         "measures": ["upright", "displacement", "energy", "penetration", "contacts", "limits", "speed"],
+                         "frames": 4, "frame_renderer": "filament"},
+     ["humanoid.xml", "trace.npz"], ["measures.json", "report.json", "frames/back.png", "frames/frames.npz",
+                                     "frames/frames.json"]),
     # physics.fit finds the gravity the humanoid trace fell under from -9; measure.trajectory scores the trace
     # against itself (a pass at zero residual); crowd.run walks two groups through each other and exports row 0
     ("physics.fit", {"model": "humanoid.xml", "target": "trace.npz", "fit": "fit_gravity.json", "max_evals": 40},
@@ -2336,6 +2370,12 @@ CASES = [
     *([("mesh.collision", {"mesh": "bracket.obj", "scale": 0.01}, ["bracket.obj"],
         ["repaired.obj", "collision.xml", "facts.json", "metrics.json", "hulls/hull_000.obj", "hulls/hull_001.obj"])]
       if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/coacd")) else []),
+    # measure.mesh_match: the shifted bracket against the bracket, six views and Chamfer (read back below). trimesh,
+    # SciPy and Pillow are in the graphics venv wherever the light set's mesh set is.
+    *([("measure.mesh_match", {"candidate": "bracket_shift.obj", "reference": "bracket.obj"},
+        ["bracket_shift.obj", "bracket.obj"], ["views.png", "views/front.png", "views/bottom.png", "facts.json",
+                                               "metrics.json"])]
+      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/scipy")) else []),
     # chem.run: ethanol and benzene from SMILES, MMFF94-relaxed and moved 2000 Langevin steps at 10/ps (every row converged,
     # read back below), then the interpreter's own probes as a script; chem.measure grades ethanol's run (its
     # molecule against itself as reference: every blocker passes) and the probe's NaCl (space group 225).
@@ -2601,6 +2641,23 @@ def main():
                     or len(facts.get("hulls") or []) < 2
                     or abs(((facts.get("repaired") or {}).get("volume") or 0) - 5e-6) > 1e-8):
                 missing.append(f"collision: {report[-1]['collision']}")
+        if op == "measure.mesh_match" and done.returncode == 0 and not missing:
+            # Six views measured, each IoU high and their mean under 1 (the shift shows; a view along the shift may
+            # round to whole pixels), the mean surface distance a small positive share of the diagonal, and every
+            # blocker passed.
+            facts = json.loads((work / "out" / "facts.json").read_text())
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            views = facts.get("views") or []
+            report[-1]["mesh_match"] = {"verdict": metrics.get("verdict"), "iou_mean": metrics.get("iou_mean"),
+                                        "ious": [v.get("iou") for v in views],
+                                        "chamfer_rel": (facts.get("chamfer") or {}).get("mean_rel"),
+                                        "views_s": facts.get("views_s"), "chamfer_s": facts.get("chamfer_s")}
+            got = report[-1]["mesh_match"]
+            if (metrics.get("verdict") != "pass" or metrics.get("schema") != "studio.report.v1" or len(views) != 6
+                    or not all(isinstance(v, (int, float)) and 0.9 < v <= 1 for v in got["ious"])
+                    or not (isinstance(got["iou_mean"], float) and got["iou_mean"] < 1)
+                    or not (isinstance(got["chamfer_rel"], float) and 0 < got["chamfer_rel"] < 0.01)):
+                missing.append(f"mesh_match: {got}")
         if op == "chem.run" and done.returncode == 0 and not missing:
             result = json.loads((work / "out" / "result.json").read_text())
             if "smiles" in params:
@@ -2759,6 +2816,68 @@ def main():
             ran = sorted(ROOT.glob("*-physics.run/out/measures.json"))
             if not ran or (work / "out" / "measures.json").read_bytes() != ran[-1].read_bytes():
                 missing.append("physics.measure's measures.json differs from physics.run's on the same trace")
+            # Its frames came from Filament: pictures (each frame's pixels vary), named so in frames.json, and the
+            # right way up: their shapes line up with EGL's frames of the same samples (physics.run's back.png) better
+            # than with those frames turned upside down, by a clear margin. Shapes, not brightness: the two renderers
+            # light a classic model differently (EGL's spotlight pools on the floor under a dark sky; Filament's
+            # fallback lights spread evenly), and whole-picture brightness then follows that lighting, not the
+            # picture's orientation (12 Dec 2026: an upright Filament strip scored -0.22 upright and 0.29 flipped).
+            # So each grey grid loses its local mean over a 7-cell box first (a high-pass), which keeps the bodies'
+            # outlines and drops the lighting's slow gradients. (No NumPy here: the standard library reads the PNGs.)
+            # -- orientation measure (test_render_physics reads this block) --
+            import statistics, zlib
+
+            def png_grey(path):
+                data = path.read_bytes()
+                width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+                at, idat = 8, b""
+                while at < len(data):
+                    size, tag = int.from_bytes(data[at:at + 4], "big"), data[at + 4:at + 8]
+                    idat += data[at + 8:at + 8 + size] if tag == b"IDAT" else b""
+                    at += 12 + size
+                raw, stride = zlib.decompress(idat), 1 + 3 * width   # physics.png_bytes writes filter 0 rows
+                return width, height, [[sum(raw[y * stride + 1 + 3 * x:y * stride + 4 + 3 * x]) / 3 for x in range(0, width, 5)]
+                                       for y in range(0, height, 5)]
+
+            def highpass(grid, r=3):
+                rows, cols = len(grid), len(grid[0])
+                out = []
+                for y in range(rows):
+                    ys = range(max(0, y - r), min(rows, y + r + 1))
+                    line = []
+                    for x in range(cols):
+                        xs = range(max(0, x - r), min(cols, x + r + 1))
+                        line.append(grid[y][x] - sum(grid[j][i] for j in ys for i in xs) / (len(ys) * len(xs)))
+                    out.append(line)
+                return out
+
+            def corr(a, b):
+                fa, fb = [v for r in a for v in r], [v for r in b for v in r]
+                ma, mb = statistics.fmean(fa), statistics.fmean(fb)
+                num = sum((x - ma) * (y - mb) for x, y in zip(fa, fb))
+                den = (sum((x - ma) ** 2 for x in fa) * sum((y - mb) ** 2 for y in fb)) ** 0.5
+                return num / den if den else 0.0
+
+            def orientation(egl, fil):
+                ref, got = highpass(egl), highpass(fil)
+                return {"upright": round(corr(ref, got), 3), "flipped": round(corr(ref, got[::-1]), 3)}
+
+            def upright_enough(o):
+                return o["upright"] >= 0.15 and o["upright"] - o["flipped"] >= 0.1
+            # -- end orientation measure --
+
+            framed = json.loads((work / "out" / "frames" / "frames.json").read_text())
+            egl_png = sorted(ROOT.glob("*-physics.run/out/frames/back.png"))
+            fw, fh, fil = png_grey(work / "out" / "frames" / "back.png")
+            report[-1]["filament"] = {"renderer": framed.get("renderer"), "size": [fw, fh],
+                                      "grey_std": round(statistics.pstdev([v for r in fil for v in r]), 2)}
+            if egl_png:
+                ew, eh, egl = png_grey(egl_png[-1])
+                report[-1]["filament"].update(orientation(egl, fil))
+            got = report[-1]["filament"]
+            if (framed.get("renderer") != {"rgb": "filament", "depth": "egl"} or (fw, fh) != (4 * 320, 240)
+                    or got["grey_std"] < 2 or not egl_png or not upright_enough(got)):
+                missing.append(f"physics.measure Filament frames: {got}")
         if op == "physics.fit" and done.returncode == 0 and not missing:
             # The fitted gravity is the one the trace fell under, and its own run passes measure.trajectory.
             fitted = json.loads((work / "out" / "fit.json").read_text())

@@ -2726,11 +2726,109 @@ class ClapEncoder:
         return torch.nn.functional.normalize(e.float(), dim=-1).cpu().tolist()
 
 
+#: ``measure.visual``'s learned lanes' weights, under the image's models folder (``images/render_cpu.sh``): LPIPS v0.1's
+#: linear heads (BSD-2-Clause) on torchvision's AlexNet (BSD-3-Clause), and DINOv2 ViT-S/14 (Apache-2.0).
+LPIPS_ALEX, LPIPS_LIN, DINOV2 = "lpips-alex/alexnet-owt-7be5be79.pth", "lpips-alex/alex.pth", "dinov2-small"
+#: LPIPS v0.1's input scaling (``lpips.ScalingLayer``) and the AlexNet ReLUs it reads (``features`` indices).
+LPIPS_SHIFT, LPIPS_SCALE, LPIPS_TAPS = (-0.030, -0.088, -0.188), (0.458, 0.448, 0.450), (1, 4, 7, 9, 11)
+#: AlexNet's features shrink a side under this to nothing: a smaller frame is scaled up for LPIPS alone.
+LPIPS_MIN_SIDE = 64
+
+
+class PerceptualModels:
+    """``measure.visual``'s ``lpips`` and ``dino`` lanes: each frame pair's reading, every pair in one batch, on the GPU
+    when PyTorch sees one and the CPU otherwise. Nothing loads until a lane asks, so a call without them pays nothing.
+
+    LPIPS is v0.1 on AlexNet (Zhang et al. 2018, richzhang/PerceptualSimilarity): frames in [-1, 1], shifted and scaled,
+    five ReLU maps each unit-normalised over channels, their squared difference weighted by the learned linear head,
+    averaged over the map and summed; 0 is the same picture. DINO is the cosine of DINOv2 ViT-S/14's pooled embedding
+    (its layer-normed class token) of each frame at 224 x 224 with ImageNet's mean and deviation; 1 is the same look."""
+
+    def lpips(self, reference: list[bytes], candidate: list[bytes], size: tuple[int, int]) -> list[float]:
+        torch = offline_torch()
+        net, lins, device = loaded("lpips-alex", self._lpips)
+        shift = torch.tensor(LPIPS_SHIFT, device=device).view(1, 3, 1, 1)
+        scale = torch.tensor(LPIPS_SCALE, device=device).view(1, 3, 1, 1)
+        found: list[float] = []
+        for k in range(0, len(reference), 16):
+            a, b = (self._batch(torch, frames[k:k + 16], size, device) for frames in (reference, candidate))
+            if min(a.shape[-2:]) < LPIPS_MIN_SIDE:
+                grow = LPIPS_MIN_SIDE / min(a.shape[-2:])
+                a, b = (torch.nn.functional.interpolate(x, scale_factor=grow, mode="bilinear", align_corners=False)
+                        for x in (a, b))
+            a, b = ((x * 2 - 1 - shift) / scale for x in (a, b))
+            total = torch.zeros(a.shape[0], device=device)
+            with torch.inference_mode():
+                for k_tap, (fa, fb) in enumerate(zip(self._taps(net, a), self._taps(net, b))):
+                    fa = fa / (fa.pow(2).sum(1, keepdim=True).sqrt() + 1e-10)
+                    fb = fb / (fb.pow(2).sum(1, keepdim=True).sqrt() + 1e-10)
+                    total += ((fa - fb).pow(2) * lins[k_tap]).sum(1).mean((1, 2))
+            found.extend(float(v) for v in total.cpu())
+        return found
+
+    def dino(self, reference: list[bytes], candidate: list[bytes], size: tuple[int, int]) -> list[float]:
+        torch = offline_torch()
+        net, device = loaded("dinov2-small", self._dino)
+        mean = torch.tensor((0.485, 0.456, 0.406), device=device).view(1, 3, 1, 1)
+        std = torch.tensor((0.229, 0.224, 0.225), device=device).view(1, 3, 1, 1)
+        found: list[float] = []
+        for k in range(0, len(reference), 16):
+            pair = []
+            for frames in (reference, candidate):
+                x = torch.nn.functional.interpolate(self._batch(torch, frames[k:k + 16], size, device), size=(224, 224),
+                                                    mode="bicubic", align_corners=False).clamp(0, 1)
+                with torch.inference_mode():
+                    pair.append(net(pixel_values=(x - mean) / std).pooler_output.float())
+            found.extend(float(v) for v in torch.nn.functional.cosine_similarity(pair[0], pair[1], dim=-1).cpu())
+        return found
+
+    @staticmethod
+    def _batch(torch: Any, frames: list[bytes], size: tuple[int, int], device: str) -> Any:
+        w, h = size
+        x = torch.frombuffer(bytearray(b"".join(frames)), dtype=torch.uint8).view(len(frames), h, w, 3)
+        return (x.permute(0, 3, 1, 2).float() / 255.0).to(device)
+
+    @staticmethod
+    def _taps(net: Any, x: Any) -> list[Any]:
+        taps = []
+        for k, layer in enumerate(net):
+            x = layer(x)
+            if k in LPIPS_TAPS:
+                taps.append(x)
+            if k == LPIPS_TAPS[-1]:
+                break
+        return taps
+
+    @staticmethod
+    def _lpips() -> Any:
+        torch = offline_torch()
+        root = MODELS or Path("/opt/tools/models")
+        if not (root / LPIPS_ALEX).is_file() or not (root / LPIPS_LIN).is_file():
+            refuse_in_image("this image has no LPIPS weights (lpips-alex) for measure.visual's lpips lane")
+        from torchvision.models import alexnet  # noqa: PLC0415 - the ml interpreter's
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        model = alexnet()
+        model.load_state_dict(torch.load(root / LPIPS_ALEX, map_location="cpu", weights_only=True))
+        heads = torch.load(root / LPIPS_LIN, map_location="cpu", weights_only=True)
+        lins = [heads[f"lin{k}.model.1.weight"].view(1, -1, 1, 1).to(device) for k in range(len(LPIPS_TAPS))]
+        return model.features.eval().to(device), lins, device
+
+    @staticmethod
+    def _dino() -> Any:
+        torch = offline_torch()
+        root = (MODELS or Path("/opt/tools/models")) / DINOV2
+        if not (root / "model.safetensors").is_file():
+            refuse_in_image(f"this image has no DINOv2 weights ({DINOV2}) for measure.visual's dino lane")
+        from transformers import Dinov2Model  # noqa: PLC0415 - the ml interpreter's
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        return Dinov2Model.from_pretrained(str(root), local_files_only=True).eval().to(device), device
+
+
 def verb_measure(op: str) -> Callable[[Mapping[str, Any]], None]:
     """``measure.py``'s ``op`` (``measure.replay``, ``.motion``, ``.cuts``, ``.layout``, ``.visual``, ``.text_match``,
     ``.audio_match``): ``out/metrics.json``, and its copy and step events in the op's own folder (``RENDER_OP_RUN``) for
     the call's run record. ``measure.text_match`` also gets PE-Core (``PeCoreEncoder``), ``measure.audio_match`` CLAP
-    (``ClapEncoder``)."""
+    (``ClapEncoder``), ``measure.visual`` LPIPS and DINOv2 (``PerceptualModels``, loaded only by a lane that asks)."""
     def go(spec: Mapping[str, Any]) -> None:
         mm = measure_module()
         tools: dict[str, Any] = {"ffmpeg": FFMPEG, "ffprobe": FFPROBE, "caption-font": TOOLS.get("caption-font")}
@@ -2738,6 +2836,8 @@ def verb_measure(op: str) -> Callable[[Mapping[str, Any]], None]:
             tools["text_encoder"] = PeCoreEncoder()
         if op == "measure.audio_match":
             tools["audio_encoder"] = ClapEncoder()
+        if op == "measure.visual":
+            tools["perceptual"] = PerceptualModels()
         try:
             doc = mm.run(op, spec, tools, os.environ.get("RENDER_OP_RUN"))
         except mm.MeasureFailure as failure:
@@ -3282,6 +3382,51 @@ def verb_mesh_collision(spec: Mapping[str, Any]) -> None:
     NOTES["blockers_failed"] = doc["blockers_failed"]
 
 
+# -- measure.mesh_match: a candidate mesh against a reference, six silhouettes and Chamfer, then judged ------------------
+
+MATCH_ABSENT = ("this image's graphics interpreter has no mesh measuring set (trimesh, SciPy and Pillow in "
+                "/opt/tools/gfx): it arrives with the next image bake")
+
+
+def verb_mesh_match(spec: Mapping[str, Any]) -> None:
+    """The call's candidate measured against its reference (``worker/mesh_match.py`` in the graphics interpreter),
+    then ``mesh_match_check.metrics``: ``out/metrics.json`` (and its copy in the op's own folder). A mesh the script
+    refused by name fails the call with that name (``NOT_IN_IMAGE`` as a refusal)."""
+    params = own_params(spec)
+    script = Path(__file__).resolve().parent / "mesh_match.py"
+    python = _folder("python.gfx")
+    if python is None or not python.is_file() or not script.is_file():
+        refuse_in_image(MATCH_ABSENT)
+    OUT.mkdir(exist_ok=True)
+    run([str(python), "-I", str(script), params["candidate"], params["reference"], str(OUT.resolve()),
+         json.dumps({k: params[k] for k in ("align", "candidate_scale", "view_size", "samples") if k in params})])
+    facts_file = OUT / "facts.json"
+    if not facts_file.is_file():
+        fail("mesh_match.py wrote no out/facts.json")
+    facts = json.loads(facts_file.read_text())
+    refused_by = facts.get("refused") if isinstance(facts, Mapping) else None
+    if isinstance(refused_by, Mapping):
+        if refused_by.get("code") == "NOT_IN_IMAGE":
+            refuse_in_image(f"{MATCH_ABSENT} ({refused_by.get('reason')})")
+        fail(f"{refused_by.get('code')}: {refused_by.get('reason')}")
+    check = _beside(Path(__file__).with_name("mesh_match_check.py"))
+    rr = _beside(Path(__file__).resolve().parents[1] / "run_record.py")
+    names = (params["candidate"], params["reference"])
+    try:
+        doc = check.metrics("measure.mesh_match", facts, params, rr,
+                            inputs={n: hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in names},
+                            code_digest=hashlib.sha256(Path(check.__file__).read_bytes() + script.read_bytes()).hexdigest())
+    except (check.MeshMatchFactsError, ValueError) as error:
+        fail(f"the mesh match facts do not read: {error}")
+    text = json.dumps(doc, sort_keys=True, indent=1) + "\n"
+    (OUT / "metrics.json").write_text(text)
+    folder = os.environ.get("RENDER_OP_RUN")
+    if folder and Path(folder).is_dir():
+        (Path(folder) / "metrics.json").write_text(text)
+    NOTES["score"], NOTES["verdict"] = doc["score"], doc["verdict"]
+    NOTES["blockers_failed"] = doc["blockers_failed"]
+
+
 # -- chem.run and chem.measure: RDKit, ASE, tblite, PySCF, Cantera and pymatgen in the chemistry interpreter ----------
 
 CHEM_ABSENT = ("this image has no chemistry interpreter (RDKit, ASE, tblite, PySCF, Cantera, pymatgen, PoseBusters, "
@@ -3566,7 +3711,7 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
          "pose_track": verb_pose_track, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
          "video_camera_solve": verb_camera_solve,
          "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
-         "mesh_collision": verb_mesh_collision, "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
+         "mesh_collision": verb_mesh_collision, "mesh_match": verb_mesh_match, "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
                                                 "sound_resample", "sound_measure", "sound_design", "foley_events",
                                                 "mix_build", "sound_spatial", "score_from_cuts")},

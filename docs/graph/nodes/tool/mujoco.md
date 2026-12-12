@@ -29,4 +29,5 @@ Open physics engine for articulated bodies and contact, headless, used for robot
 - [physics.run](../op/physics.run.md) (`op:physics.run`) uses this
 - [ManiSkill 3](../repo/haosulab--maniskill.md) (`repo:haosulab/maniskill`) alternative to this
 - [ProtoMotions 3](../repo/nvlabs--protomotions.md) (`repo:nvlabs/protomotions`) uses this
+- [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
 - [Newton](newton-physics.md) (`tool:newton-physics`) alternative to this

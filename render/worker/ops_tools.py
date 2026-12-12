@@ -35,6 +35,8 @@ record on a native host), by these names:
   by ``tool_run.py`` in ``python``, which judges the part with ``worker/cad_check.py``;
 - ``python.gfx`` again for ``mesh.collision`` (``worker/mesh_collision.py``: trimesh, manifold3d, CoACD, rtree and
   MuJoCo C), started by ``tool_run.py`` in ``python``, which judges it with ``worker/collision_check.py``;
+- ``python.gfx`` again for ``measure.mesh_match`` (``worker/mesh_match.py``: trimesh, SciPy and Pillow), started by
+  ``tool_run.py`` in ``python``, which judges it with ``worker/mesh_match_check.py``;
 - ``mpfb``: MPFB2's Blender extension (``mpfb/``) and the MakeHuman CC0 assets with the faceunits01 targets
   (``assets/``), which ``human.build`` runs in ``blender``;
 - ``blender`` from ``python.gfx`` for ``previs.render`` and ``matte.render`` (``previs_build.py`` builds and renders,
@@ -644,9 +646,10 @@ def clean_command(call: Any) -> list[str]:
 # -- the measure.* ops (worker/measure.py): a report and a score, never a render -------------------------------------
 
 def measure_command(call: Any) -> list[str]:
-    """``measure.replay``, ``measure.motion``, ``measure.cuts``, ``measure.layout``, ``measure.visual`` or ``measure.trace`` through ``tool_run.py
+    """``measure.replay``, ``measure.motion``, ``measure.cuts``, ``measure.layout`` or ``measure.trace`` through ``tool_run.py
     measure_<name>`` on ``python.gfx`` (the standard library, Pillow for text widths, FFmpeg to decode);
-    ``measure.text_match`` and ``measure.audio_match`` on ``python.ml``, whose PyTorch runs PE-Core and CLAP."""
+    ``measure.text_match``, ``measure.audio_match`` and ``measure.visual`` on ``python.ml``, whose PyTorch runs PE-Core,
+    CLAP, and LPIPS and DINOv2 for ``measure.visual``'s ``lpips`` and ``dino`` lanes."""
     p = call.params
     name = call.op.partition(".")[2]
     if name == "replay":
@@ -677,9 +680,11 @@ def measure_command(call: Any) -> list[str]:
             raise refuse("params.edited names objects of an ID pass: give params.ids")
         if any(not re.fullmatch(r"#?[0-9a-fA-F]{6}", c) for c in p.get("edited") or []):
             raise refuse("params.edited lists RGB hex colours of the ID pass")
-        if any(lane not in ("ssim", "psnr", "l2", "delta_e", "flip") for lane in p.get("lanes") or []):
-            raise refuse("params.lanes are some of ssim, psnr, l2, delta_e and flip")
+        if any(lane not in ("ssim", "psnr", "l2", "delta_e", "flip", "lpips", "dino") for lane in p.get("lanes") or []):
+            raise refuse("params.lanes are some of ssim, psnr, l2, delta_e, flip, lpips and dino")
         refuse_overwrite(call, "out/heatmap.png")
+        refuse_overwrite(call, "out/metrics.json")
+        return _run("python.ml", "measure_visual", call)
     elif name == "text_match":
         names = input_names(call)
         listed = p.get("candidate") or []
@@ -793,6 +798,19 @@ def mesh_collision_command(call: Any) -> list[str]:
     if any(name.startswith("out/hulls/") for name in input_names(call)):
         raise refuse("out/hulls/ is where the hulls are written: name no input there")
     return _run("python", "mesh_collision", call)
+
+
+def mesh_match_command(call: Any) -> list[str]:
+    """The call's candidate mesh measured against its reference in six silhouettes and by Chamfer distance, in the
+    graphics interpreter (``worker/mesh_match.py``), then judged (``worker/mesh_match_check.py``) by ``tool_run.py
+    mesh_match``, which refuses ``NOT_IN_IMAGE`` on an image without trimesh and SciPy there."""
+    _suffix(call, "candidate", COLLISION_MESH_SUFFIXES)
+    _suffix(call, "reference", COLLISION_MESH_SUFFIXES)
+    tool(call, "python.gfx")
+    refuse_overwrite(call, "out/views.png", "out/facts.json", "out/metrics.json")
+    if any(name.startswith("out/views/") for name in input_names(call)):
+        raise refuse("out/views/ is where the six views are written: name no input there")
+    return _run("python", "mesh_match", call)
 
 
 def human_build_command(call: Any) -> list[str]:

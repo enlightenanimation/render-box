@@ -899,7 +899,8 @@ _PHYSICS_CHECK = {"explode_above": Param("float", minimum=0.001, maximum=1e9),
                   "limit_tolerance": Param("float", minimum=0, maximum=100),
                   "penetration_tolerance": Param("float", minimum=0, maximum=100),
                   "frames": Param("int", minimum=1, maximum=16), "frame_row": Param("int", minimum=0, maximum=65_535),
-                  "cameras": Param("argv"), "frame_size": Param("numbers", minimum=16, maximum=1280, max_items=2)}
+                  "cameras": Param("argv"), "frame_size": Param("numbers", minimum=16, maximum=1280, max_items=2),
+                  "frame_renderer": Param("enum", choices=("egl", "filament"))}
 #: ``physics.batch`` and ``physics.run``'s params (``worker/physics.py``) and the files they write.
 _PHYSICS_RUN = {"model": Param("input", required=True), "rows": Param("input"), "kernel_cache": Param("input"),
                 "steps": Param("int", required=True, minimum=1, maximum=100_000),
@@ -1876,6 +1877,40 @@ CORE = Pack("core", (
                       "triangles MESH_TOO_LARGE (decimate it), and one whose holes stay open MESH_NOT_WATERTIGHT "
                       "(close it in Blender or rebuild it with cad.build). Use it before physics.run, and before a "
                       "robotics task export.")),
+    cpu_row("measure.mesh_match", image_label=("meshmatch", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT,
+            wall=600, default_wall=120, max_files=9, command=_ops_tools("mesh_match_command"), encodes=False,
+            declared=("out/views/", "out/views.png", "out/facts.json", "out/metrics.json"),   # six views and three files
+            params={"candidate": Param("input", required=True), "reference": Param("input", required=True),
+                    "align": Param("enum", choices=("none", "centre", "normalize")),
+                    "candidate_scale": Param("float", minimum=1e-6, maximum=1e6),
+                    "view_size": Param("int", minimum=64, maximum=1024),
+                    "samples": Param("int", minimum=1000, maximum=200_000),
+                    "min_iou": Param("float", minimum=0, maximum=1),
+                    "max_chamfer": Param("float", minimum=0, maximum=1)},
+            est=estimate(3, "call", "design estimate: two meshes read, six 256-pixel silhouettes each filled a triangle "
+                         "at a time by Pillow, and 20,000 samples a surface through SciPy's KD-tree; a mesh of 100,000 "
+                         "triangles takes longer"),
+            guidance=("Scores a 3D program's output against a reference shape: one reward for any program that makes "
+                      "a mesh (a cad.build model.stl, a Blender script's export, a sandbox.run writer). candidate and "
+                      "reference are each " + ", ".join(COLLISION_MESH_SUFFIXES) + " (read as mesh.collision reads "
+                      "them; candidate_scale, default 1, scales the candidate first: 0.001 for millimetres against "
+                      "metres). align none (default: measured where it stands, as a part with real dimensions "
+                      "should be), centre (box centres together) or normalize (and the candidate's box diagonal made "
+                      "the reference's); nothing is rotated. Six views: a pinhole camera (30 degrees) on each side "
+                      "(front -Y, back +Y, left -X, right +X, top +Z, bottom -Z; Z up) framing both meshes alike, "
+                      "each mesh's silhouette at view_size pixels (default 256), and each view's silhouette IoU; "
+                      "out/views/<view>.png and the sheet out/views.png (three to a row in that order) show grey "
+                      "where both are, red where only the reference is (missing) and blue where only the candidate "
+                      "is (extra). Chamfer: samples (default 20,000) seeded area-weighted points a surface, the "
+                      "symmetric mean nearest distance as a share of the reference's box diagonal, its 95th "
+                      "percentile and the F-score at 1 per cent of the diagonal. Writes out/facts.json "
+                      "(render.mesh_match_facts.v1) and out/metrics.json (studio.report.v1): silhouette (the views' "
+                      "mean IoU at least min_iou, default 0.9) and chamfer (at most max_chamfer, default 0.01) are "
+                      "blockers, worst_view (every view at least min_iou) a warning; the score is the mean IoU and "
+                      "the Chamfer margin when both pass, else 0, and iou_mean and facts.chamfer.mean_rel stay "
+                      "beside it as graded values. The same meshes give the same numbers. Refusals as mesh.collision: "
+                      "MESH_UNREADABLE, MESH_EMPTY, MESH_NOT_FINITE, MESH_TOO_LARGE. The skill "
+                      "render-box-3d-code-eval runs the whole loop.")),
     cpu_row("human.build", image_label=("mpfb", "2-0-18"), state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
             command=_ops_tools("human_build_command"), encodes=False,
             params={"cast": Param("input", required=True)},
@@ -1894,15 +1929,17 @@ CORE = Pack("core", (
                       "which ARKit keys the body and the GLB carry, seconds); a body missing any key fails the call "
                       "FACE_KEYS_MISSING. An image without MPFB2 refuses NOT_IN_IMAGE.")),
     # -- previs, matte paintings and storyboards (worker/previs.py, previs_build.py, board.py) ---------------------
-    cpu_row("previs.render", state=DERIVED, wall=1800, default_wall=600, max_files=72,
+    # default wall: film 3's lit calls ran 954 and 1,011 s from dispatch (12-10), so 1,500 s holds them with half again
+    cpu_row("previs.render", state=DERIVED, wall=1800, default_wall=1500, max_files=72,
             command=_ops_tools("previs_render_command"), encodes=False,
             params={"scene": Param("input", required=True), "tier": Param("enum", choices=("clay", "fast", "lit")),
                     "render": Param("enum", choices=("keys", "all", "none")),
                     "samples": Param("int", minimum=1, maximum=256),
                     "frames": Param("numbers", minimum=0, maximum=1_000_000, max_items=64)},
-            est=estimate(60, "call", "design estimate: Blender's start, the build, every frame read back, and the three "
-                         "key frames of a shot at 960x540 (Cycles 16 to 32 samples about 0.5 to 1.5 s a frame on a G4, "
-                         "unmeasured; on 16 vCPU slower)"),
+            est=measured(940, "call", "live 12-10, film 3 on 16 vCPU (the 3XL class): lit calls of four shots, every frame rendered "
+                         "(60 a shot at 960x540, Cycles 24 samples with OpenImageDenoise), took 1,293 and 1,372 s wall, of "
+                         "which 339 and 361 s waited in the line, so 954 and 1,011 s from dispatch; the 60 s design "
+                         "estimate quoted them at 105 s. A clay or fast call, or render keys, takes far less"),
             guidance=("Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's docstring): set "
                       "pieces (plane, box, cylinder, sphere, card), figures (human.build's .blend, keyed by marks and "
                       "facing, with body curve layers {bone, ch, f, v} and a face (face-layers' face_track.json keyed onto its "
@@ -2112,7 +2149,9 @@ CORE = Pack("core", (
                       "2026). To fix the metres, put an AprilTag (36h11, printed at a size you measure) in the room and give its "
                       "side, the black square's outer edge, as tag_size_m (and tag_id when more than one tag shows): its "
                       "corners, found in every picture and triangulated from the solve's cameras, set the scale (a 0.5 m tag "
-                      "about 25 px wide in three 160x120 pictures: within 0.6 per cent, 10 Dec 2026), and "
+                      "about 25 to 30 px wide in three 160x120 pictures: 0.6 per cent off on a local run, 10 Dec 2026, "
+                      "and 1.8 per cent on the hosted engine with MoGe's depth 15 per cent high, where depth alone was "
+                      "15 per cent off, 12 Dec 2026; a larger tag in the picture does better), and "
                       "MoGe's own reading stays beside it as depth_scale; fewer than two pictures showing it fails "
                       "REAL2SIM_UNRELIABLE. Without a tag, check a size you know (a door, a table) before trusting "
                       "the metres. A solve with a "
@@ -2806,7 +2845,7 @@ CORE = Pack("core", (
                       "picture) escapes it: pair this with measure.visual. measure.layout reads the same log for text "
                       "cut off, overlap, safe area, size and contrast. Writes out/metrics.json with each lane's precision, "
                       "recall and F1 and where each problem is.")),
-    cpu_row("measure.visual", image_label=("measure-visual", "v2"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=300, max_files=2,
+    cpu_row("measure.visual", image_label=("measure-visual", "v3"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=300, max_files=2,
             command=_ops_tools("measure_command"), declared=("out/metrics.json", "out/heatmap.png"),
             params={"candidate": Param("argv", required=True), "reference": Param("argv", required=True),
                     "noise": Param("argv"), "ids": Param("argv"), "edited": Param("argv"), "lanes": Param("argv"),
@@ -2818,9 +2857,11 @@ CORE = Pack("core", (
                     "max_unexplained_px": Param("int", minimum=0),
                     "min_ssim": Param("float", minimum=-1, maximum=1), "min_psnr": Param("float", minimum=0, maximum=100),
                     "max_l2": Param("float", minimum=0, maximum=1), "max_delta_e": Param("float", minimum=0, maximum=100),
-                    "max_flip": Param("float", minimum=0, maximum=1)},
+                    "max_flip": Param("float", minimum=0, maximum=1), "max_lpips": Param("float", minimum=0, maximum=2),
+                    "min_dino": Param("float", minimum=-1, maximum=1)},
             est=estimate(1.5, "input_second", "design estimate: FFmpeg decodes both renders to 256x144 RGB, then one "
-                         "pure-Python pass a frame per lane"),
+                         "pure-Python pass a frame per lane; lpips and dino add one model load, a few seconds, then "
+                         "batches of 16 frame pairs"),
             guidance=("Compares a candidate render with a reference: each of candidate and reference lists one video or "
                       "the pictures in frame order, decoded at width x height (default 256 x 144). noise lists a second "
                       "render of the reference version: the double-render noise floor, so a pixel counts as changed "
@@ -2834,8 +2875,13 @@ CORE = Pack("core", (
                       "the objects the edit names: a changed pixel on any other object is unexplained, and more than "
                       "max_unexplained_px (default 0) in a frame fails. A candidate frame that is one flat colour where "
                       "the reference has a picture fails. lanes picks per-frame readings from ssim, psnr, l2, delta_e "
-                      "(the default four) and flip (NVIDIA FLIP, measured only where the image carries it); each is a "
-                      "warning against its declared limit, else a reading. Writes out/metrics.json with per-frame "
+                      "(the default four), flip (NVIDIA FLIP, measured only where the image carries it), lpips (LPIPS "
+                      "v0.1 on AlexNet, BSD-2-Clause: a learned perceptual distance, 0 the same picture, about 0.1 a "
+                      "visible change; limit max_lpips) and dino (the cosine of DINOv2 ViT-S/14's image embeddings, "
+                      "Apache-2.0: 1 the same look, it holds through small moves and relights that sink SSIM, and "
+                      "drops when the subject, style or layout changes; limit min_dino); lpips and dino run only when "
+                      "named, and a learned similarity is a minor term beside the pixel lanes, never the only one. Each "
+                      "is a warning against its declared limit, else a reading. Writes out/metrics.json with per-frame "
                       "stats, the noise floor and changed pixels by object, and out/heatmap.png of the worst frame "
                       "(changed red, unexplained magenta).")),
     cpu_row("measure.text_match", image_label=("pe-core", "s16-384"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
@@ -2930,7 +2976,9 @@ CORE = Pack("core", (
                       "limits and speed. frames (1 to 16) renders that many samples, evenly spaced, of row frame_row "
                       "(default 0) from cameras (the model's cameras by name, default all, at most 4; the free camera "
                       "for a model with none) at frame_size [width, height] (default 320x240, at most 1280x1024) "
-                      "with MuJoCo's own renderer, offscreen through EGL: out/frames/<camera>.png (the frames side by "
+                      "with MuJoCo's own renderer, offscreen through EGL (frame_renderer filament draws the RGB with "
+                      "MuJoCo's physically based Filament renderer on Vulkan in software instead, the depth still "
+                      "EGL's; its first frame compiles shaders, about 1 s): out/frames/<camera>.png (the frames side by "
                       "side, four to a row), out/frames/frames.npz (each camera's rgb and depth in metres) and "
                       "out/frames/frames.json (each camera's field of view, focal length in pixels and pose at every "
                       "frame). export_row (a row index) writes that row as caches previs "
@@ -2988,7 +3036,8 @@ CORE = Pack("core", (
                       "geoms, normal force, impulse over one step, point; at most 64 a row; for sound, sample with "
                       "stride 1), strain (a flex model's cloth or rope: each edge's length over its rest length, "
                       "largest and 95th percentile), limits and speed (physics.run's). report.json's stability judges "
-                      "every row against the measures asked, and frames, frame_row, cameras and frame_size render "
+                      "every row against the measures asked, and frames, frame_row, cameras, frame_size and "
+                      "frame_renderer render "
                       "verification frames into out/frames/, all as physics.run does, as does export_row with its "
                       "caches. Writes out/measures.json and out/report.json.")),
     # -- cloth, hair and crowds as caches previs and matte load; fitting a model to a motion (worker/hair.py,

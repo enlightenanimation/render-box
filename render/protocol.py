@@ -9,7 +9,7 @@ Public API (used by the dispatcher, the service routes, the tiers, the worker, `
 
 - Schemas: ``CALL_SCHEMA`` (``render.call.v2``), ``RESULT_SCHEMA`` (``render.result.v2``), ``WORKER_CALL_SCHEMA``,
   ``WORKER_RESULT_SCHEMA``, ``SESSION_OPEN_SCHEMA``, ``SESSION_SCHEMA``, ``SESSION_CALL_SCHEMA``,
-  ``WORKER_SESSION_SCHEMA``; ``STATES``, ``TERMINAL_STATES``, ``ERROR_CODES``, ``PRIORITIES``, ``MEDIA``.
+  ``WORKER_SESSION_SCHEMA``; ``STATES``, ``TERMINAL_STATES``, ``ERROR_CODES``, ``PRIORITIES``, ``TRAINING``, ``MEDIA``.
 - ``Tenant(name, ops, priorities, max_running, blob_hosts)`` and ``parse_tenants(raw, open_ops)``: the
   ``RENDER_TENANTS`` map ``{key: {tenant, ops, priorities, max_running, blob_hosts}}`` keyed by the sha256 of each key,
   so no key is held in the clear after start; ``open_ops`` is the host's default ``ops`` for an entry that names none. ``Tenant.allows(op)``, ``Tenant.lowest``.
@@ -114,6 +114,10 @@ ERROR_CODES = frozenset({
     "REAL2SIM_UNRELIABLE",
     # ``measure.xray`` given renders no reference frame shares a camera and lens with: there is nothing to compare.
     "XRAY_UNPAIRED",
+    # A molecule ``blender.render`` imported (``params.molecules``) whose scene object does not match its own file
+    # (``worker/molecule_check.py``: atoms, elements, positions, declared bonds, backbone): no frame rendered, and
+    # ``out/molecules.json`` names the file and the check.
+    "MOLECULE_MISMATCH",
     # Library refusals when accepting a call or retrying one whose input was removed.
     "LIBRARY_ADDRESS_INVALID", "LIBRARY_QUERY_INVALID", "LIBRARY_QUERY_TOO_DEEP", "LIBRARY_NOT_FOUND",
     "LIBRARY_REF_CHANGED", "LIBRARY_TAKEN_DOWN", "LIBRARY_RATE_LIMITED", "LIBRARY_LOADING",
@@ -122,8 +126,11 @@ ERROR_CODES = frozenset({
     "WORLD_NOT_OPEN", "WORLD_MOVED"})
 #: ``GPU_UNAVAILABLE:<reason>`` carries its reason after the colon; ``resize_error`` adds Batch's own code.
 GPU_UNAVAILABLE_REASONS = frozenset({"allocation_timeout", "start_task_failed", "node_unusable", "resize_error"})
-#: Admission priorities, highest first.
-PRIORITIES = ("high", "normal", "low")
+#: Admission priorities, highest first. ``training`` (map part 5 decision 5, 12 Dec 2026) is the preemptible batch for
+#: training, behind every other priority: only a key whose ``priorities`` list it may use it, it is never a key's
+#: default (``Tenant.lowest``), and the dispatcher runs it on Spot only under its own ceiling (dispatcher, Training).
+TRAINING = "training"
+PRIORITIES = ("high", "normal", "low", TRAINING)
 #: The longest an accepted call waits in the engine's line for a machine (``dispatcher`` module docstring, Admission):
 #: a call still waiting then fails with ``RENDER_CAPACITY_FULL``. Read links and write slots must outlive this
 #: wait plus the call's wall time.
@@ -633,8 +640,11 @@ class Tenant:
         return self.ops is None or op in self.ops
 
     @property
-    def lowest(self) -> str:
-        return self.priorities[-1]
+    def lowest(self) -> str | None:
+        """The priority a call or session that names none takes: the key's lowest but ``training``, which is never a
+        default; None for a key that may use only ``training``, whose calls must name it."""
+        usual = [p for p in self.priorities if p != TRAINING]
+        return usual[-1] if usual else None
 
 
 def parse_tenants(raw: str, open_ops: Sequence[str]) -> dict[str, Tenant]:
@@ -1151,6 +1161,8 @@ def _keep_warm(raw: Any, spec: Any, hold_s: int) -> int:
 
 def _priority(raw: Any, tenant: Tenant) -> str:
     if raw is None:
+        if tenant.lowest is None:
+            raise _bad(f"priority is required: this key may use only {TRAINING}, which is never a default")
         return tenant.lowest
     if raw not in PRIORITIES:
         raise _bad("priority is one of " + ", ".join(PRIORITIES))
@@ -2074,6 +2086,10 @@ class SessionRecord:
     #: expected_wait_s}``, ``GROUP_ADMISSION`` while its group's ``admission`` holds it (with ``group`` and ``limit``)
     #: or ``RENDER_MACHINES_BUSY`` while its host waits in the line (with ``ahead``); left out otherwise.
     waiting: Mapping[str, Any] | None = None
+    #: A ``work`` session's home snapshot, once its worker reported one taken: ``{blob, sha256, archive_bytes, bytes,
+    #: image_id, taken_at, expires_at}``. A cache the next ``work`` session on the same tenant, scope, world and image
+    #: is offered until ``expires_at`` (``dispatcher.SNAPSHOT_TTL_S``), never authority; left out when none was taken.
+    snapshot: Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         if self.state not in SESSION_STATES:
@@ -2094,6 +2110,8 @@ class SessionRecord:
             del doc["line"]
         if self.waiting is None:
             del doc["waiting"]
+        if self.snapshot is None:
+            del doc["snapshot"]
         return {"schema": SESSION_SCHEMA, **doc}
 
     @classmethod

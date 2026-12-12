@@ -882,9 +882,9 @@
     "duplicate_of": 2,
     "implements": 90,
     "part_of": 2145,
-    "requires": 1929,
+    "requires": 1932,
     "supersedes": 3,
-    "uses": 2179,
+    "uses": 2194,
     "verifies": 427
    },
    "by_type": {
@@ -892,25 +892,25 @@
     "licence": 37,
     "method": 1723,
     "model": 191,
-    "op": 110,
+    "op": 111,
     "paper": 159,
     "project": 238,
     "repo": 1317,
-    "skill": 56,
-    "tool": 283,
+    "skill": 57,
+    "tool": 286,
     "verifier": 522
    },
-   "edges": 7072,
+   "edges": 7090,
    "isolated": 418,
-   "nodes": 4739,
+   "nodes": 4744,
    "shared_aliases": 587
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "dd3a70339ab1883cf82b1eba4693f9b1d8a64753d4b20b827236b9f2a8111cf0",
+  "sha256": "7bc80fb8ad54860c3508ef4e2a936d31c3b15f4a68dd60ade43c34b3c69bd1a2",
   "sources": "docs/index/graph-sources.json",
-  "version": "bbe56a7b6d69a974"
+  "version": "5a7a698eba9f84c0"
  },
  "kit": {
   "checks": [
@@ -2594,6 +2594,7 @@
    ],
    "skills": [
     "render-box-3d-assets",
+    "render-box-3d-code-eval",
     "render-box-audio",
     "render-box-cutout-inpaint",
     "render-box-detect-track-depth",
@@ -3398,7 +3399,8 @@
     "width"
    ],
    "skills": [
-    "render-box-3d-assets"
+    "render-box-3d-assets",
+    "render-box-3d-code-eval"
    ],
    "state": "world_derived",
    "summary": "A parametric CAD part from code: the call's Python script runs build123d (Apache-2.0) on the OCCT kernel and binds result to what it made (a Part, Solid or Compound, a BuildPart, or a list of shapes); units are millimetres.",
@@ -3438,6 +3440,28 @@
    "skills": [],
    "state": "world_derived",
    "summary": "Turns one mesh (.obj, .stl, .ply, .glb, .off; a Blender or Real2Sim export, a cad.build model.stl) into collision geometry MuJoCo can trust, in the graphics interpreter.",
+   "version": 1
+  },
+  {
+   "carried": true,
+   "examples": [],
+   "family": "measure.mesh_match",
+   "name": "measure.mesh_match",
+   "params": [
+    "align",
+    "candidate",
+    "candidate_scale",
+    "max_chamfer",
+    "min_iou",
+    "reference",
+    "samples",
+    "view_size"
+   ],
+   "skills": [
+    "render-box-3d-code-eval"
+   ],
+   "state": "reads",
+   "summary": "Scores a 3D program's output against a reference shape: one reward for any program that makes a mesh (a cad.build model.stl, a Blender script's export, a sandbox.run writer).",
    "version": 1
   },
   {
@@ -4283,8 +4307,10 @@
     "max_delta_e",
     "max_flip",
     "max_l2",
+    "max_lpips",
     "max_unexplained_px",
     "min_changed",
+    "min_dino",
     "min_psnr",
     "min_ssim",
     "noise",
@@ -4353,6 +4379,7 @@
     "explode_above",
     "export_row",
     "fallen_below",
+    "frame_renderer",
     "frame_row",
     "frame_size",
     "frames",
@@ -4390,6 +4417,7 @@
     "explode_above",
     "export_row",
     "fallen_below",
+    "frame_renderer",
     "frame_row",
     "frame_size",
     "frames",
@@ -4448,6 +4476,7 @@
     "explode_above",
     "export_row",
     "fallen_below",
+    "frame_renderer",
     "frame_row",
     "frame_size",
     "frames",
@@ -5011,6 +5040,31 @@
    ]
   },
   {
+   "checks": [],
+   "description": "Score any LLM-written 3D program (build123d CAD, Blender Python, a mesh-writing script) against a reference shape on Render Box - run it, check it executed, measure six silhouettes and the Chamfer distance with measure.mesh_match, and keep every run in a world. Use when a model writes 3D as code and you need one reward for it.",
+   "files": [
+    "skills/render-box-3d-code-eval/SKILL.md",
+    "skills/render-box-3d-code-eval/SOURCES.md",
+    "skills/render-box-3d-code-eval/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-3d-code-eval",
+   "ops": [
+    "cad.build",
+    "measure.mesh_match",
+    "sandbox.run"
+   ],
+   "path": "skills/render-box-3d-code-eval/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "build123d",
+    "numpy",
+    "trimesh"
+   ]
+  },
+  {
    "checks": [
     "B01",
     "B03",
@@ -5566,7 +5620,9 @@
    "path": "skills/render-box-merge/SKILL.md",
    "stages": [],
    "tools": [
-    "blender"
+    "blender",
+    "mujoco",
+    "pin"
    ]
   },
   {
@@ -7312,6 +7368,7 @@
    "taught_by": [
     "render-box",
     "render-box-3d-assets",
+    "render-box-3d-code-eval",
     "render-box-blender",
     "render-box-chemistry",
     "render-box-glsl",
@@ -7619,6 +7676,7 @@
    "status": "taught",
    "taught_by": [
     "render-box-3d-assets",
+    "render-box-3d-code-eval",
     "render-box-audio",
     "render-box-chemistry",
     "render-box-cutout-inpaint",
@@ -7975,7 +8033,8 @@
    "source": "pypi:trimesh==5.2.2",
    "status": "taught",
    "taught_by": [
-    "render-box-3d-assets"
+    "render-box-3d-assets",
+    "render-box-3d-code-eval"
    ],
    "version": "5.2.2"
   },
@@ -9202,6 +9261,7 @@
    "source": "pypi:pin==4.1.0",
    "status": "taught",
    "taught_by": [
+    "render-box-merge",
     "render-box-speech",
     "render-studio"
    ],
@@ -9311,8 +9371,10 @@
    "licence": "Apache-2.0",
    "name": "mujoco",
    "source": "pypi:mujoco==4.1.0",
-   "status": "no skill yet",
-   "taught_by": [],
+   "status": "taught",
+   "taught_by": [
+    "render-box-merge"
+   ],
    "version": "4.1.0"
   },
   {
@@ -9325,7 +9387,8 @@
    "source": "pypi:build123d==0.14.0",
    "status": "taught",
    "taught_by": [
-    "render-box-3d-assets"
+    "render-box-3d-assets",
+    "render-box-3d-code-eval"
    ],
    "version": "0.14.0"
   },
@@ -9777,6 +9840,42 @@
     "render-box-detect-track-depth"
    ],
    "version": "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "Apache-2.0",
+   "name": "dinov2-small",
+   "source": "https://huggingface.co/facebook/dinov2-small",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "BSD-2-Clause",
+   "name": "lpips-alex-lin",
+   "source": "https://raw.githubusercontent.com/richzhang/PerceptualSimilarity/c33f89e9f46522a584cf41d8880eb0afa982708b/lpips/weights/v0.1/alex.pth",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "v0.1"
+  },
+  {
+   "images": [
+    "render-box"
+   ],
+   "kind": "weights",
+   "licence": "BSD-3-Clause",
+   "name": "torchvision-alexnet",
+   "source": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+   "status": "no skill yet",
+   "taught_by": [],
+   "version": "owt-7be5be79"
   },
   {
    "images": [
