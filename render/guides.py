@@ -1472,7 +1472,13 @@ class Search:
 
         results, skills = [], []
         teachers = self.taught.get(query.casefold())
-        for path in sorted(ranked_paths, key=lambda p: (-ranked_paths[p][0], p)):
+        order = sorted(ranked_paths, key=lambda p: (-ranked_paths[p][0], p))
+        # An installed operation ID leads a mixed lookup, even when its teachers fill the shortlist.
+        # A shortened sentence retried by the resolver has no original primary list.
+        if kind is None and teachers and primary:
+            operation = "op:" + query.casefold()
+            order.sort(key=lambda p: self.rows[p].get("node") != operation)
+        for path in order:
             row = self.rows[path]
             if row["kind"] == "skill" and len(skills) < 5 and (not teachers or path in teachers):
                 skills.append(path)
