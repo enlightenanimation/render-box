@@ -1,16 +1,16 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "3ddda5346d276e8e",
+ "graph_version": "e88db471d90b6481",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "5f8a2502965628fb072147fa0ec4b141e805ce6c64e21bf80b399c790daef95f",
  "systems": {
   "agent": {
    "all": {
-    "mrr@10": 0.8199,
+    "mrr@10": 0.8233,
     "n": 149,
     "recall@1": 0.7852,
-    "recall@5": 0.8591
+    "recall@5": 0.8658
    },
    "by_stratum": {
     "format": {
@@ -20,9 +20,9 @@
      "recall@5": 1.0
     },
     "legacy": {
-     "mrr@10": 0.6766,
+     "mrr@10": 0.6536,
      "n": 21,
-     "recall@1": 0.619,
+     "recall@1": 0.5714,
      "recall@5": 0.7619
     },
     "licence": {
@@ -56,10 +56,10 @@
      "recall@5": 0.8
     },
     "no_answer": {
-     "mrr@10": 0.8,
+     "mrr@10": 0.85,
      "n": 20,
-     "recall@1": 0.8,
-     "recall@5": 0.8
+     "recall@1": 0.85,
+     "recall@5": 0.85
     },
     "op": {
      "mrr@10": 0.9138,
@@ -116,7 +116,6 @@
     "no_answer-copyright-registration",
     "no_answer-git-history-shrink",
     "no_answer-render-rig-overheating",
-    "no_answer-sd-card-recovery",
     "op-photo-subject-isolate",
     "project-hundred-looks-for-code-films",
     "skill-rain-on-tin-roof",
@@ -127,7 +126,7 @@
   },
   "bm25": {
    "all": {
-    "mrr@10": 0.609,
+    "mrr@10": 0.6107,
     "n": 149,
     "recall@1": 0.5436,
     "recall@5": 0.698
@@ -140,7 +139,7 @@
      "recall@5": 0.5
     },
     "legacy": {
-     "mrr@10": 0.5169,
+     "mrr@10": 0.5237,
      "n": 21,
      "recall@1": 0.4286,
      "recall@5": 0.5714
@@ -206,7 +205,7 @@
      "recall@5": 1.0
     },
     "skill": {
-     "mrr@10": 0.6834,
+     "mrr@10": 0.6863,
      "n": 40,
      "recall@1": 0.575,
      "recall@5": 0.85
@@ -231,7 +230,6 @@
     "legacy-localized-cut",
     "legacy-quick-model-preview",
     "legacy-real-city-set",
-    "legacy-repeatable-state",
     "licence-permissive-commercial-attribution",
     "model-change-product-photo-lighting",
     "multihop-agent-team-city-sky-sweep",
@@ -266,10 +264,10 @@
   },
   "docs_only": {
    "all": {
-    "mrr@10": 0.2013,
+    "mrr@10": 0.2081,
     "n": 149,
-    "recall@1": 0.2013,
-    "recall@5": 0.2013
+    "recall@1": 0.2081,
+    "recall@5": 0.2081
    },
    "by_stratum": {
     "format": {
@@ -345,10 +343,10 @@
      "recall@5": 0.0
     },
     "skill": {
-     "mrr@10": 0.25,
+     "mrr@10": 0.275,
      "n": 40,
-     "recall@1": 0.25,
-     "recall@5": 0.25
+     "recall@1": 0.275,
+     "recall@5": 0.275
     },
     "tool": {
      "mrr@10": 0.0,
@@ -473,7 +471,6 @@
     "skill-spoken-line-checks",
     "skill-stitch-parts-captions",
     "skill-swap-actor-face",
-    "skill-take-by-route-pick",
     "skill-theme-and-tempo-cues",
     "skill-thumbnail-ladder-vectorise",
     "skill-typeset-report-flowchart",

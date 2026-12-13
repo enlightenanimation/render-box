@@ -88,7 +88,7 @@ Rules:
   repeat of the same bundle in the same tenant and scope answers the world the first made (``already: true``).
 
 Public API: ``WorldStore`` and ``StoreError``, the port; ``FolderStore(root)``; ``Worlds(store, *, clock=time.time,
-pool=None)`` with ``create(tenant, scope, files, images, *, actor)``, ``fork(tenant, scope, world, version, images,
+pool=None)`` with ``create(tenant, scope, files, images, *, actor, idempotency_key)``, ``fork(tenant, scope, world, version, images,
 *, actor)``, ``change(tenant, scope, world, *, write, move, delete, if_version, images, actor, by)``, ``files(tenant, scope, world, version,
 prefix)``, ``file(tenant, scope, world, version, path)``, ``version(tenant, scope, world, version)`` (None is the
 head everywhere) and ``history(tenant, scope, world)``; ``create`` takes files of either shape, so a world can start
@@ -126,8 +126,8 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Protocol, Sequence
 
 from . import bundle, perf, retention, worldmerge, worldtypes
-from .protocol import (INPUT_MAX_BYTES, PRIORITIES, SHA256_RE, TAG_RE, WORLD_MAX_FILES, RenderRefusal, https_host,
-                       iso, unix_of, valid_path)
+from .protocol import (IDEMPOTENCY_RE, INPUT_MAX_BYTES, PRIORITIES, SHA256_RE, TAG_RE, WORLD_MAX_FILES,
+                       RenderRefusal, https_host, iso, unix_of, valid_path)
 
 KIND = "render.world_version.v1"
 MAX_FILES = WORLD_MAX_FILES
@@ -333,11 +333,18 @@ class FolderStore:
     def write_once(self, name: str, body: bytes) -> bool:
         path = self.root / name
         path.parent.mkdir(parents=True, exist_ok=True)
+        # Publish the complete object atomically. A losing writer can read it immediately, including on another
+        # process. Opening the final path with "xb" exposed an empty or partial record before the write closed.
+        part = path.with_name(f"{path.name}.{secrets.token_hex(8)}.part")
+        out = open(part, "xb")
         try:
-            with open(path, "xb") as out:
+            with out:
                 out.write(body)
+            os.link(part, path)
         except FileExistsError:
             return False
+        finally:
+            part.unlink(missing_ok=True)
         return True
 
     def read(self, name: str) -> bytes | None:
@@ -1075,14 +1082,45 @@ class Worlds:
             await self._run(again)
 
     async def create(self, tenant: str, scope: Any, files: Any, images: Mapping[str, str], *,
-                     actor: Any = None) -> dict[str, Any]:
-        """A new world whose version 0 holds ``files``."""
+                     actor: Any = None, idempotency_key: str | None = None) -> dict[str, Any]:
+        """Make version 0. A keyed create uses that immutable record as its receipt, even after a restart or edit."""
         scope, files, actor = scope_of(scope), checked_files(files, "files", self.store.reads), actor_of(actor)
+        by: dict[str, Any] = {"create": True}
+        if idempotency_key is None:
+            world = new_world_id()
+        else:
+            if not isinstance(idempotency_key, str) or not IDEMPOTENCY_RE.fullmatch(idempotency_key):
+                raise RenderRefusal("BAD_REQUEST", "idempotency_key is 8-128 of [A-Za-z0-9_.:-]")
+            key_hash = hashlib.sha256(_canonical(["world_create.v1", tenant, scope, idempotency_key])).hexdigest()
+            world = "w_" + key_hash[:20]
+            by["keyHash"] = key_hash
+        record = version_record(world, 0, None, sorted(files, key=lambda f: f["path"]), images,
+                                iso(self.clock()), actor=actor, by=by)
+
+        def keyed(*, write: bool) -> dict[str, Any] | None:
+            # The tombstone survives reclaim, even when version 0 is gone. Never reuse a deleted id.
+            if not self._alive(tenant, scope, world):
+                raise RenderRefusal("WORLD_NOT_FOUND", f"no world {world}", 404)
+            if write:
+                if self._put(tenant, scope, record):
+                    return record
+                # A concurrent creator won. Compare its original files, never a later head.
+            elif self.store.held(self._name(tenant, scope, world, 0)) is None:
+                return None
+            first = self._get(tenant, scope, world, 0)
+            if any(first.get(k) != record[k] for k in ("world", "version", "files", "actor", "by", "parent")):
+                raise RenderRefusal("IDEMPOTENCY_CONFLICT", "the key already names another world creation", 409)
+            first.pop("tree", None)  # the storage manifest is absent from the public create answer
+            return first
+
+        earlier = await self._run(lambda: keyed(write=False)) if idempotency_key is not None else None
         sweeps = self._sweeps
+        # A repeat still checks link ownership, including for files already held at their hash.
         skipped = await self._hold_all(tenant, scope, files)
-        record = version_record(new_world_id(), 0, None, sorted(files, key=lambda f: f["path"]), images,
-                                iso(self.clock()), actor=actor, by={"create": True})
-        written = await self._run(lambda: self._write(tenant, scope, record))
+        if earlier is not None:
+            return earlier
+        written = await self._run(lambda: self._write(tenant, scope, record) if idempotency_key is None
+                                  else keyed(write=True))
         await self._held_still(tenant, scope, skipped, sweeps, [written])
         self.wake(tenant, scope, written["world"])
         return written

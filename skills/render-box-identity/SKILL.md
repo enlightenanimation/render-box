@@ -5,6 +5,8 @@ description: Face swap, voice cloning from recorded performances, human identity
 
 # Faces and voices on Render Box
 
+For repeated likeness or voice trials, read `skills/render-box-worlds/SKILL.md`. Keep approved inputs distinct from rejected takes and record the authorized uses and review decision with the project version. Do not store unapproved identity material.
+
 Read `render-box` first for the flow (`ops_list`, `call_start`, `call_wait`). This skill covers what is different
 for performance capture, face and voice changes, and cleanup. It also sets out where they may be used.
 
@@ -65,8 +67,7 @@ armature `figure` for direct retargeting. For face curves and CPU body tracking 
 
 ## Keep every part separately editable
 
-Each op writes its parts as separate files. Keep them as separate assets in your project, under names that say what
-they are:
+Each op writes its parts as separate files. Keep them as separate assets in your project, under names that say what they are:
 
 | Part | Where it comes from | Keep it because |
 | --- | --- | --- |
@@ -112,8 +113,7 @@ so an unchanged shot or take costs nothing.
 - **Voice.** `out/timing.json` gives the take's lag against the source. Its `global_lag_samples` should be within one
   frame (2,000 samples at 48 kHz). Listen to every converted take. The measured take has had no listening test.
 - **Clean.** Read the headers of `out/cleaned.wav` and of your input: they must agree on sample rate, channel count
-  and number of samples. Listen to the cleaned take: the measured numbers come from one 40 s take with synthetic
-  noise.
+  and number of samples. Listen to the cleaned take: the measured numbers come from one 40 s take with synthetic noise.
 
 - **Same face, same voice.** `video.face_match {subject, reference}` and `audio.speaker_match {subject, reference}` write
   a number for each still and each 3 s. They are measures with the model makers' own thresholds, never proof of who a

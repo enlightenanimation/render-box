@@ -5,6 +5,8 @@ description: Make an animated film on Render Box as studio stages (script, board
 
 # A staged film with the studio kit
 
+For a hosted film, read `skills/render-box-worlds/SKILL.md` before starting. Locate the project’s last checkpoint. At each handoff reconcile the complete file list before continuing.
+
 Start with `render-studio`, the router; it names each stage skill. This skill is the kit's short guide: read
 `render-box` first for calls and `render-box-worlds` for worlds. The full reference is `docs/agents.md#the-studio-kit`.
 

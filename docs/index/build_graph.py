@@ -317,6 +317,8 @@ OP_ALIASES = {
 # These terms refer to skill attachments, including offline helpers. They must
 # not produce a fictitious hosted operation or an availability claim.
 SKILL_ALIASES = {
+    "render-box-planning": ["media workflow planning", "choose a render tool", "plan a production",
+                            "map reference inputs", "制作流程规划", "选择渲染工具", "素材角色分配"],
     "render-box": ["model selection", "combined model weights", "warm runtime budget", "model eligibility"],
     "render-box-identity": ["Chatterbox Nano", "OpenVoice V2 conversion", "LivePortrait expression transfer",
                             "consented voice transfer", "facial landmark alignment", "cast continuity",

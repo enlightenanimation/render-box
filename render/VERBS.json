@@ -635,7 +635,7 @@
       "world": false
     },
     {
-      "description": "Makes a new world and answers its version 0. Send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. A world is read and changed only in the scope it was made in.",
+      "description": "Makes a new world and answers its version 0. Send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. Only a creation from files accepts idempotency_key. The same key, actor, paths, hashes and sizes return the original version 0 even with fresh links. A change conflicts and a deleted world stays deleted. A world is read and changed only in the scope it was made in.",
       "destructive": false,
       "grant": "write",
       "input": {
@@ -688,6 +688,10 @@
               "version"
             ],
             "type": "object"
+          },
+          "idempotency_key": {
+            "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record.",
+            "type": "string"
           },
           "scope": {
             "description": "The partition of this key's storage; absent is the default one.",

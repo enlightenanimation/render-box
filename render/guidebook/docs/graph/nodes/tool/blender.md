@@ -211,6 +211,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
 - [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
 - [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
+- [render-box-planning](../skill/render-box-planning.md) (`skill:render-box-planning`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
 - [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this

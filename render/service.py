@@ -102,7 +102,7 @@ retry_after_s?}``; a route with no body below reads none, whatever is sent):
 | ``session_get`` | ``GET /render/sessions/{id}?scope=`` | The session record. |
 | ``session_call`` | ``POST /render/sessions/{id}/calls?scope=&wait_s=`` | ``render.session_call.v1`` -> ``render.result.v2``. |
 | ``session_close`` | ``POST /render/sessions/{id}/close?scope=`` | Ends the session; answers its record. |
-| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; ``content`` is text, written as UTF-8. |
+| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; ``content`` is text, written as UTF-8. |
 | ``world_history`` | ``GET /render/worlds/{id}?scope=`` | ``{world, head, versions: [...]}``, each with ``actor`` and ``by``. |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&prefix=`` | ``{world, version, files: [{path, sha256, bytes}]}`` (``version`` a number or ``head``, the default). |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&path=`` | ``{world, version, path, sha256, bytes, url}``, a read link for an hour. |
@@ -439,12 +439,14 @@ class Engine:
         """A new world from ``files``, or a fork of ``{world, version}``."""
         store = self._world_store()
         keys = set(body) - {"scope", "actor"} if isinstance(body, dict) else None
-        if keys == {"files"}:
+        if keys in ({"files"}, {"files", "idempotency_key"}):
+            if "idempotency_key" in body and body["idempotency_key"] is None:
+                raise RenderRefusal("BAD_REQUEST", "idempotency_key must be a string")
             return await store.create(tenant.name, body.get("scope"), body["files"], self.images,
-                                      actor=body.get("actor"))
+                                      actor=body.get("actor"), idempotency_key=body.get("idempotency_key"))
         fork = body.get("fork") if keys == {"fork"} else None
         if not isinstance(fork, dict) or set(fork) != {"world", "version"} or not version_number(fork["version"]):
-            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, files: [{path, url, sha256, bytes}, "
+            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, "
                                 "{path, content_base64} or {path, content}]} or {scope?, actor?, fork: {world, version}}")
         return await store.fork(tenant.name, body.get("scope"), fork["world"], fork["version"], self.images,
                                 actor=body.get("actor"))
@@ -1127,13 +1129,15 @@ VERBS = (
          "was opened in.",
          "compute", "files", query=("scope",), call=_session_close),
     Verb("world_create", "POST", "/render/worlds",
-         arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES,
+         arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES, idempotency_key=_KEY,
                    fork={"type": "object", "properties": {"world": _STR, "version": _INT},
                          "required": ["world", "version"]}),
          WORLD_VERSION_SCHEMA,
          "Makes a new world and answers its version 0. Send exactly one of files (at most {WORLD_MAX_FILES}, each by "
          "link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves "
-         "its source alone. A world is read and changed only in the scope it was made in.",
+         "its source alone. Only a creation from files accepts idempotency_key. The same key, actor, paths, "
+         "hashes and sizes return the original version 0 even with fresh links. A change conflicts and a deleted "
+         "world stays deleted. A world is read and changed only in the scope it was made in.",
          "write", "world_write", call=_world_create),
     Verb("world_history", "GET", "/render/worlds/{world_id}", arguments(("world_id",), world_id=_STR, scope=_SCOPE),
          "render.world_history.v1",

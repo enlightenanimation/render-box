@@ -8,6 +8,7 @@
    },
    "sections": [
     "Add Render Box to your client",
+    "Keep a project across calls",
     "Give it the skills",
     "A first render as tool calls",
     "Worlds and sessions",
@@ -1124,7 +1125,7 @@
     "part_of": 2219,
     "requires": 1932,
     "supersedes": 3,
-    "uses": 2353,
+    "uses": 2355,
     "verifies": 427
    },
    "by_type": {
@@ -1136,21 +1137,21 @@
     "paper": 159,
     "project": 238,
     "repo": 1317,
-    "skill": 57,
+    "skill": 58,
     "tool": 286,
     "verifier": 522
    },
-   "edges": 7323,
+   "edges": 7325,
    "isolated": 412,
-   "nodes": 4744,
+   "nodes": 4745,
    "shared_aliases": 599
   },
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "aefa57569dbe98e1aad91e676b73efbd1b80b6b63fdac478ebd32566ebe8b19b",
+  "sha256": "086938a1117607ff44db0ae93789efdb4eb9cfeb55f07e5f3a2dc5543588e956",
   "sources": "docs/index/graph-sources.json",
-  "version": "3ddda5346d276e8e"
+  "version": "e88db471d90b6481"
  },
  "kit": {
   "checks": [
@@ -6428,6 +6429,25 @@
   },
   {
    "checks": [],
+   "description": "Choose a supported Render Box or SuperDirector MCP workflow for media production, identity or speech editing, render diagnostics, or simulated robotics tasks. Use when selecting a method, assigning source inputs or planning a run. Skip general explanations and writing tasks that only mention media.",
+   "files": [
+    "skills/render-box-planning/SKILL.md",
+    "skills/render-box-planning/SOURCES.md",
+    "skills/render-box-planning/lessons.md"
+   ],
+   "kind": "package",
+   "kit_commands": [],
+   "name": "render-box-planning",
+   "ops": [],
+   "path": "skills/render-box-planning/SKILL.md",
+   "stages": [],
+   "tools": [
+    "blender",
+    "ffmpeg"
+   ]
+  },
+  {
+   "checks": [],
    "description": "Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader, Blender) agrees; load it before any noise, Geometry Nodes or seeded generation on Render Box.",
    "files": [
     "skills/render-box-procedural/SKILL.md",
@@ -6950,7 +6970,7 @@
   },
   {
    "checks": [],
-   "description": "Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Use when work spans many calls or many agents.",
+   "description": "Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Use for multi-shot video production, ongoing projects, identity iterations, cloud migration, continuity across calls, rework, handoff and resuming an edit. 项目交接、分镜制作、云端迁移、版本存档和继续返工。",
    "files": [
     "skills/render-box-worlds/SKILL.md"
    ],
@@ -8220,6 +8240,7 @@
     "render-box-manim",
     "render-box-materials",
     "render-box-merge",
+    "render-box-planning",
     "render-box-procedural",
     "render-box-real2sim",
     "render-box-threejs",
@@ -8314,6 +8335,7 @@
     "render-box-detect-track-depth",
     "render-box-game-engines-physics",
     "render-box-image-convert-vector",
+    "render-box-planning",
     "render-box-sound-synthesis",
     "render-box-vision-measure",
     "render-box-web-motion-libraries",

@@ -18,8 +18,11 @@ Box, a separate service with its own tools, limits and price, which also carries
 
 Four frames of [Rain](films.md#rain), each through one model on the hosted Render Box, 1 December 2026.
 
-Your own engine has the last word: `render ops list` shows every operation, including the ones this host cannot run
-and why, and on a native install `render setup --json` reports the tools it found. Every licence and source is in the
+The catalogue includes hosted operations. On your own engine, `render ops list` reports availability and
+`render setup --json` shows the tools found on a native install. Check the requirements for your chosen
+method too. In SuperDirector, read the relevant skill with `render_docs`, then check `render_ops` for
+the allowed workers and current availability. A listed operation does not guarantee a free worker.
+For tool licences and sources, see the
 [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 ## Operations by area
@@ -32,36 +35,36 @@ and why, and on a native install `render setup --json` reports the tools it foun
 | Area | Operations | In the open Docker image | On a native install |
 | --- | --- | --- | --- |
 | Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.frames`, `audio.process`, `audio.measure` | An LGPL FFmpeg; VP9 in WebM by default; NumPy for `audio.measure` | Your FFmpeg; its build decides the encoders |
-| Media evidence | `media.evidence` | Not yet: needs FFmpeg's `blackframe` | With an FFmpeg that has it |
+| Media evidence | `media.evidence` | The bundled LGPL FFmpeg lacks the required `blackframe` filter. | With an FFmpeg that has it |
 | Transcription | `audio.transcribe` | whisper.cpp with `ggml-small` | Install whisper.cpp; setup fetches the model |
 | Pages and coded video | `web.capture`, `web.snapshot`, `web.pdf`, `glsl.render`, `lottie.render` | Chromium headless shell, HyperFrames, Three.js, lottie-web and more | Setup finds or fetches them |
 | Diagrams and documents | `mermaid.render`, `graphviz.render`, `typst.compile` | Mermaid, Graphviz, Typst and fonts | Setup fetches all but Graphviz |
 | Math animation | `manim.render` | Manim Community with TeX Live | Setup installs Manim |
 | Image and vector | `image.convert`, `image.sheet`, `image.edit`, `image.cutout`, `svg.trace`, `svg.render` | libvips, Pillow, VTracer, resvg, librsvg | Some from your package manager |
-| Pixel art | `image.pixel_clean` | @xprite/pixelate (MIT) in Node, Pillow to read and write, from the next image bake | `render setup` fetches the package; Node and Pillow |
+| Pixel art | `image.pixel_clean` | @xprite/pixelate (MIT) in Node, with Pillow for input and output | `render setup` fetches the package; Node and Pillow |
 | Vision | `image.remove_background`, `image.detect`, `image.segment`, `video.segment` | rembg, U²-Net, BiRefNet, Grounding DINO, SAM 2.1, on CPU | Docker is the packaged route |
 | Faces and voices | `video.face_replace`, `face.readback`, `audio.voice_convert`, `audio.clean` | Yes, see [below](#faces-and-voices) | Setup fetches most parts |
 | Matching and depth | `video.face_match`, `audio.speaker_match`, `video.depth`, `image.inpaint` | YuNet, SFace, ECAPA-TDNN, Video Depth Anything Small, LaMa | Refused `NOT_IN_IMAGE` without the models |
-| Directed dialogue | `audio.line_check`, `audio.dialogue_time`, `audio.voice_consistency`, `audio.adr` | whisper.cpp, Silero VAD, ECAPA-TDNN and MediaPipe, from the next image bake; each writes a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them |
+| Directed dialogue | `audio.line_check`, `audio.dialogue_time`, `audio.voice_consistency`, `audio.adr` | whisper.cpp, Silero VAD, ECAPA-TDNN and MediaPipe. Each operation writes scores to `out/metrics.json`. | Refused `NOT_IN_IMAGE` without them |
 | Measures | `measure.replay`, `measure.motion`, `measure.cuts`, `measure.layout`, `measure.visual`, `measure.trace` | Python's standard library, FFmpeg to decode and Pillow for text widths (NVIDIA FLIP, BSD-3, read only where the image carries it); each writes a scored `out/metrics.json` | Python and your FFmpeg |
-| Text and sound likeness | `measure.text_match`, `measure.audio_match` | Not carried: the hosted image's ML set runs PE-Core S16-384 (Apache-2.0, 0.35 GB) through open_clip (MIT), and LAION CLAP larger_clap_general (Apache-2.0, fp16, 0.39 GB) through transformers, on a GPU machine, from the next bake; a scored `out/metrics.json` (pictures against a text with a typographic probe; sounds against a text, a reference set with cosine and FAD, or both) | Refused `NOT_IN_IMAGE` without the models |
-| Sound and music | `sound.cues`, `score.from_cuts`, `music.midi`, `music.render`, `sound.patch`, `sound.resample`, `sound.measure`, `sound.design`, `foley.events`, `mix.build`, `sound.spatial` | NumPy and SciPy for cues, MIDI, designed sounds, foley, the mix and the measures, which synthesise their own sounds and rooms; rendering waits for sfizz, Pure Data and the open instruments in a later image | `music.render` with FluidSynth and a soundfont you install; the rest need only Python with NumPy |
+| Text and sound likeness | `measure.text_match`, `measure.audio_match` | Hosted GPU only. PE-Core S16-384 (Apache-2.0, 0.35 GB) scores pictures against text through open_clip (MIT). LAION CLAP larger_clap_general (Apache-2.0, fp16, 0.39 GB) scores sound against text or reference clips through transformers. Both write `out/metrics.json`. | The native setup does not install these model weights. |
+| Sound and music | `sound.cues`, `score.from_cuts`, `music.midi`, `music.render`, `sound.patch`, `sound.resample`, `sound.measure`, `sound.design`, `foley.events`, `mix.build`, `sound.spatial` | NumPy and SciPy for analysis and processing. The image includes FluidSynth, sfizz, the VCSL selection, Surge XT, Pure Data and SADIE II. | Install the renderer for each instrument type. FluidSynth needs a soundfont. SFZ uses sfizz and Surge uses surgepy. `sound.patch` requires Pure Data. The `sadie_kemar` option needs its HRIR file. |
 | The ML set | `audio.speak`, `audio.direct`, `video.lip_sync`, `video.portrait_animate`, `video.grade_match`, `video.relight`, `video.interpolate`, `video.upscale`, `face.from_audio`, `image.geometry`, `image.lift_to_splat`, `video.mocap` | Not carried | Not available; see [the ML set](#the-ml-set) |
-| 3D | `blender.preview`, `blender.render`, `blender.check` and Blender sessions (each session call reports its scene's facts) | Installed on first use | Setup offers the upstream build |
-| Materials | `material.synth` | NumPy and Pillow with Physically Based's measured table (CC0), from the next image bake; a scored `out/metrics.json` (seamless, physical range) and a Blender helper | Python with NumPy and Pillow |
-| CAD parts | `cad.build`, `model.preview` | build123d on OCCT and F3D, from the next image bake (amd64 images only); `cad.build` writes a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.cad` fetches them on macOS, Windows and Linux x86_64 with OpenSSL 3.2 or later (not Ubuntu 24.04, whose OpenSSL is 3.0) |
-| Chemistry on the CPU | `chem.run`, `chem.measure` | RDKit (MMFF94, UFF), tblite GFN2-xTB (amd64), ASE dynamics, PySCF, Cantera and pymatgen in a script, from the next image bake; `chem.measure` grades with PoseBusters, spyrmsd and pymatgen into a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without them; `render setup --only python.chem` fetches them on a native host |
-| 3D people | `human.build` | MPFB2 and the MakeHuman CC0 assets, from the next image bake | Refused `NOT_IN_IMAGE` without them |
+| 3D | `blender.preview`, `blender.render`, `blender.check` and Blender sessions (each session call reports its scene's facts) | Blender installs on first use. The amd64 image uses the pinned upstream build. The arm64 image uses Ubuntu’s build. | Setup offers the upstream build |
+| Materials | `material.synth` | NumPy and Pillow with the Physically Based table (CC0). Outputs include a Blender helper and scores for seams and physical range in `out/metrics.json`. | Python with NumPy and Pillow |
+| CAD parts | `cad.build`, `model.preview` | build123d on OCCT and F3D on amd64 only. `cad.build` writes scores to `out/metrics.json`. | Refused `NOT_IN_IMAGE` without them; `render setup --only python.cad` fetches them on macOS, Windows and Linux x86_64 with OpenSSL 3.2 or later (not Ubuntu 24.04, whose OpenSSL is 3.0) |
+| Chemistry on the CPU | `chem.run`, `chem.measure` | RDKit (MMFF94, UFF), ASE, PySCF, Cantera and pymatgen. GFN2-xTB via tblite requires amd64. `chem.measure` uses PoseBusters, spyrmsd and pymatgen to write scores to `out/metrics.json`. | Refused `NOT_IN_IMAGE` without them; `render setup --only python.chem` fetches them on a native host |
+| 3D people | `human.build` | MPFB2 and the MakeHuman CC0 assets. Blender installs separately on first use. | Refused `NOT_IN_IMAGE` without them |
 | Previs and boards | `previs.render`, `matte.render`, `board.from_previs` | Blender for the first two (clay and lit Cycles; EEVEE where the machine can start it), Pillow for the board; each writes a scored `out/metrics.json` | Blender from setup; Pillow |
 | Story and interactive | `story.compile`, `interactive.play` | inkjs in Node for ink; the image's Chrome through puppeteer-core for web builds and pages (DOM steps, DOM assertions, reference screenshots); Godot 4.7 where the image carries the second tool wave; each writes a scored `out/metrics.json` | `story.compile` needs only Python (Node and inkjs add the ink check); `interactive.play` needs Node with inkjs, Godot or Chrome |
-| 3D motion | `motion.retarget`, `motion.match` | Blender and NumPy; the open motion library (CC0 and CMU mocap) from the next image bake | `motion.retarget` from a file you give it needs only Blender; `motion.match` is refused `NOT_IN_IMAGE` without the library |
+| 3D motion | `motion.retarget`, `motion.match` | Blender, NumPy and the motion library (CC0 and CMU mocap) | `motion.retarget` from a file you give it needs only Blender; `motion.match` is refused `NOT_IN_IMAGE` without the library |
 | Motion capture and 2D puppets | `video.pose_track`, `puppet.render` | MediaPipe's Pose and Face Landmarkers (Apache-2.0, CPU) and NumPy; Pillow and FFmpeg draw the puppet | `video.pose_track` needs the image's pose models; `puppet.render` needs Pillow, NumPy and FFmpeg |
-| Camera solve | `video.camera_solve` | AliceVision 3.3 (MPL-2.0, no learned weights) on CPU, from the next image bake (amd64 images only); FFmpeg reads the plate and Blender writes the camera; a scored `out/metrics.json` | Refused `NOT_IN_IMAGE` without AliceVision; `render setup` names where to unpack its Linux release |
-| Real2Sim | `real2sim.reconstruct`, `measure.xray`, `real2sim.fit_pose`, `real2sim.fit_light` | Open3D, scikit-image and OpenEXR in the tool venv (the light set's rows in `render_cpu.sh`), from the next image bake; each writes a scored `out/metrics.json`; the camera, depth and masks come from `video.camera_solve`, `image.geometry` and `image.segment` | The tool venv with Open3D, scikit-image and OpenEXR; Docker is the packaged route |
-| Physics | `physics.run`, `physics.measure`, `physics.batch`, `physics.control`, `mesh.collision`, `measure.mesh_match` | MuJoCo C once the image carries it; `physics.batch` (MuJoCo Warp on a GPU) on the hosted service only; `physics.control` (a held state, step by step, alone or as a session) where the image carries the robotics tools; `mesh.collision` (CoACD, manifold3d and trimesh, amd64 and arm64) turns any mesh into convex hulls and a MuJoCo include with a scored `out/metrics.json`; `measure.mesh_match` scores a generated mesh against a reference by six silhouettes and Chamfer distance | Refused `NOT_IN_IMAGE` without MuJoCo or the mesh libraries; a mesh that cannot be made watertight is refused `MESH_NOT_WATERTIGHT` |
-| Molecules and fluids | `chem.batch`, `particles.batch` | On the hosted service's GPU machines only: OpenMM or MACE-MPA-0, Newton's MPM or Warp's SPH | Refused `NOT_IN_IMAGE` |
-| A scene as Gaussian splats | `splat.train` | On the hosted service's L4 machines only, from the next GPU image bake: Brush 0.3.0 (Apache-2.0, no learned weights) on Vulkan trains from `video.camera_solve`'s cameras and pictures; a declared long job (Bell, 10 Dec 2026), 7,000 steps on 120 pictures in 77 s; held-out views scored into `out/metrics.json` | Refused `NOT_IN_IMAGE` |
-| Cloth, hair, crowds and fitting | `hair.batch`, `crowd.run`, `physics.fit`, `measure.trajectory` | `hair.batch` (Warp strands on a GPU) on the hosted service only; the crowd (NumPy) and the fit and its measure (MuJoCo C) on CPU once the image carries their runners. Cloth is `physics.run` or `physics.batch` on a flex model | Refused `NOT_IN_IMAGE` |
+| Camera solve | `video.camera_solve` | AliceVision 3.3 (MPL-2.0, no learned weights) runs on CPU in the amd64 image. FFmpeg reads the plate, Blender writes the camera and the operation records quality in `out/metrics.json`. | Refused `NOT_IN_IMAGE` without AliceVision; `render setup` names where to unpack its Linux release |
+| Real2Sim | `real2sim.reconstruct`, `measure.xray`, `real2sim.fit_pose`, `real2sim.fit_light` | Open3D, scikit-image and OpenEXR in the tool environment. Supply camera data, masks and metric depth for reconstruction. The `image.geometry` depth route requires a hosted GPU. | The tool venv with Open3D, scikit-image and OpenEXR; Docker is the packaged route |
+| Physics | `physics.run`, `physics.measure`, `physics.batch`, `physics.control`, `mesh.collision`, `measure.mesh_match` | MuJoCo on CPU, including stepwise `physics.control`. Only the hosted service offers `physics.batch` with MuJoCo Warp on a GPU. `mesh.collision` uses CoACD, manifold3d and trimesh on amd64 and arm64. `measure.mesh_match` compares six silhouettes and Chamfer distance. | Refused `NOT_IN_IMAGE` without MuJoCo or the mesh libraries; a mesh that cannot be made watertight is refused `MESH_NOT_WATERTIGHT` |
+| Molecules and fluids | `chem.batch`, `particles.batch` | Hosted GPU only. `chem.batch` needs a G4 for OpenMM or MACE-MPA-0. `particles.batch` uses Newton MPM or Warp SPH on a G4 or L4. | Refused `NOT_IN_IMAGE` |
+| A scene as Gaussian splats | `splat.train` | Hosted L4 only. Brush 0.3.0 (Apache-2.0, no learned weights) trains with Vulkan using the cameras and pictures from `video.camera_solve`. One benchmark took 77 s for 7,000 steps on 120 pictures. Held-out scores are in `out/metrics.json`. | Refused `NOT_IN_IMAGE` |
+| Cloth, hair, crowds and fitting | `hair.batch`, `crowd.run`, `physics.fit`, `measure.trajectory` | `hair.batch` needs a hosted GPU. Crowds use NumPy, while fitting and trajectory checks use MuJoCo on CPU. Cloth uses a flex model with `physics.run` locally or `physics.batch` on a hosted GPU. | Check the required Python packages for the selected CPU operation. The hosted GPU operations are unavailable. |
 | Scripts | `sandbox.run` with Python, Node.js or Bash | Plus the [supporting tools](#supporting-tools-for-your-scripts) | Python 3.12+; Git Bash on Windows |
 
 </details>
@@ -94,10 +97,11 @@ visible part, brought back head and coat.
 ## The ML set
 
 These operations use GPU workers on the hosted service. Earlier CPU benchmark timings below describe historical
-experiments. They do not establish a CPU fallback. Check `machines` in `ops_list` for eligible workers and check
-availability separately. The open image lacks this ML set.
+experiments. They do not establish a CPU fallback. In SuperDirector, check `eligibleMachines` and
+`requiresGpu` in `render_ops` when available. The `compute` field selects a request row. Even a
+`cpu` row may need a GPU. The engine’s `ops_list` uses `machines`. The open image lacks this ML set.
 
-| You want | Operation | Model | Measured, 1 December 2026 |
+| You want | Operation | Model | Historical measurements from December 2026 |
 | --- | --- | --- | --- |
 | A written line performed to a direction | `audio.speak` | Qwen3-TTS 1.7B | 9.5 s of speech in 92 s on an L4, 152 s on 16 vCPU, mostly first load |
 | A filmed mouth that says a new line | `video.lip_sync` | MuseTalk 1.5 | 81 frames of 720p in 66 s on an L4; about 32 s per second of shot on CPU |
@@ -106,10 +110,10 @@ availability separately. The open image lacks this ML set.
 | A higher frame rate | `video.interpolate` | FILM | 47 new 720p frames in 38 s on an L4 |
 | More pixels | `video.upscale` | SeedVR2 3B | 30 frames of 360p to 1080p in 208 s on an L4 |
 | A still face that performs a filmed performance | `video.portrait_animate` | LivePortrait (MIT, 0.64 GB, its human weights, faces found by YuNet) | A 5 s 512x512 driver on a 512x512 still in 23 s a call on an L4, 35 s the first on a cold machine (10 Dec); identity 0.91, expression off by 0.17 of each move's range |
-| A still's metric depth, normals and field of view | `image.geometry` | MoGe-2 ViT-B (MIT, 0.42 GB), from the next bake | A 1024x768 still in 8 s a call on an L4 (10 Dec); field of view within 5 degrees from 85 degrees up, wider than truth below |
-| How well sounds match a text, or sound like a reference set | `measure.audio_match` | LAION CLAP larger_clap_general (Apache-2.0), stripped to fp16 (0.39 GB), from the next bake | A cold call in 7.4 to 16.8 s on an L4, FAD over 20 against 20 clips in 13 s (10 Dec); the same instrument at 0.97 cosine, another at 0.40 |
+| A still's metric depth, normals and field of view | `image.geometry` | MoGe-2 ViT-B (MIT, 0.42 GB) | A 1024x768 still in 8 s a call on an L4 (10 Dec); field of view within 5 degrees from 85 degrees up, wider than truth below |
+| How well sounds match a text, or sound like a reference set | `measure.audio_match` | LAION CLAP larger_clap_general (Apache-2.0), stripped to fp16 (0.39 GB) | A cold call in 7.4 to 16.8 s on an L4, FAD over 20 against 20 clips in 13 s (10 Dec); the same instrument at 0.97 cosine, another at 0.40 |
 | A still as Gaussian splats for `blender.render` | `image.lift_to_splat` | None of its own: `image.geometry`'s depth, or Depth Anything V2 Small scaled by you | 786,432 splats in 1.1 s from `image.geometry`'s file, 11 s with Depth Anything (L4, 10 Dec); rendered back, match 0.977 |
-| A filmed person's body motion as BVH on a 53-joint human skeleton, checked against the picture, optionally put on a figure | `video.mocap` | MoCapAnything V2 (MIT, 0.46 GB) with DINOv2-L (Apache-2.0, 0.61 GB in half precision) and the image's BiRefNet lite matte (MIT): 1.07 GB by Bell's exception of 10 Dec, from the next bake | 5 s of 1080p in 25 s a call with the weights in page cache, 39 s on an empty page cache, 33 s with a figure, on an L4 (10 Dec); body joints 10 cm from the truth on a rendered walk (fingers 25 cm) |
+| A filmed person's body motion as BVH on a 53-joint human skeleton, checked against the picture, optionally put on a figure | `video.mocap` | MoCapAnything V2 (MIT, 0.46 GB) with DINOv2-L (Apache-2.0, 0.61 GB in half precision) and the image's BiRefNet lite matte (MIT) | 5 s of 1080p in 25 s a call with the weights in page cache, 39 s on an empty page cache, 33 s with a figure, on an L4 (10 Dec); body joints 10 cm from the truth on a rendered walk (fingers 25 cm) |
 | A 3D face that speaks a line, as ARKit curves | `face.from_audio` | NVIDIA Audio2Face-3D v3.0 | The same steps on a G4, 8 December 2026: a 10 s line's network in 0.19 s on the GPU, 2.4 to 4 s on 48 CPU threads, and its solve in 1 s |
 
 <img src="media/ml-interpolate.webp" width="880" alt="The duck's head in two frames of Rain and in the frame made between them, its eye circled in each">
@@ -138,7 +142,7 @@ carried, so you write the mood. Key the curves onto shape keys of the same names
 small cast `.json` names the body's proportions, skin, hair, clothes and skeleton, and the figure always carries the 52
 ARKit shape keys under `face.from_audio`'s names. It writes a `.blend`, a GLB and a report of its height, joints and
 face keys. `face.readback` reads a rendered face back with MediaPipe's Face Landmarker and reports how many frames the
-mouth lags the sound. Both wait for the image that carries their parts, and neither is measured yet.
+mouth lags the sound. Both have CPU image checks. Those checks do not establish likeness or lip-sync quality.
 
 `motion.retarget` puts motion on a figure: a `.bvh`, `.fbx` or `.glb` (mocap or any animated skeleton), or the strips
 `motion.match` chose. Bones are matched by name, and each figure bone turns as its source bone turns from rest, so the
@@ -146,8 +150,7 @@ two rest poses need not agree. The cleanup passes (a low-pass for jitter, root d
 two-bone leg IK, joint clamps) are each scored with `measure.motion`'s jerk, skate and penetration before and after.
 `motion.match` walks a path of points and intents through the image's motion library: 236 clips from Quaternius's
 Universal Animation Libraries (CC0-1.0) and 149 CMU motion-capture takes, retargeted once onto one skeleton (about 14
-MB). Sets under non-commercial terms, such as AMASS, and Mixamo's animations are not in it. Neither op has been run on
-a live engine yet.
+MB). Sets under non-commercial terms, such as AMASS, and Mixamo's animations are not in it. The CPU image checks include both operations.
 
 `video.pose_track` is markerless capture from a filmed person: MediaPipe's Pose and Face Landmarkers (Apache-2.0, on
 CPU) read each frame, and the body becomes a BVH clip with CMU bone names that `motion.retarget` puts on any figure,
@@ -155,22 +158,20 @@ twist included; the face becomes the 52 ARKit curves in `face.from_audio`'s `fac
 SMPL, SMPL-X or InsightFace are non-commercial and are not used. Fingers are not tracked. `puppet.render` draws a 2D
 cut-out puppet (picture layers with pivots) from the same files: keyed curves, a motion file or BVH seen from the front
 or side, and a face file that swaps the mouth, so a drawn film reuses the voice, face and motion steps. Both write a
-`render.motion.v1` file for `measure.motion`; neither has been run on a live engine yet.
+`render.motion.v1` file for `measure.motion`. The CPU image checks cover both operations.
 
 `video.camera_solve` finds the camera that filmed a plate, so CG can be laid on it: AliceVision's SIFT features,
 matched along the plate, and its global structure-from-motion solve, with one lens (focal, principal point and a
 radial k1) for the whole plate. It writes every frame's camera, a Blender camera keyed on every frame, the points and a
 reprojection report, and refuses `CAMERA_SOLVE_UNRELIABLE` when too few frames solve, the points land off where they
 were seen, or too few points were tracked. In the 9 Dec 2026 bake-off it beat Depth Anything 3's camera head on every
-plate with a known camera (render-engine.md, Camera solve). A camera that only turns gives it nothing to solve. It has
-not been run on a live engine yet.
+plate with a known camera (render-engine.md, Camera solve). A camera that only turns provides no translation for triangulation.
 
 `image.pixel_clean` turns what an image model drew as pixel art into real pixel art: @xprite/pixelate (MIT, about
 1 MB, no model) finds the grid the model drew on, uneven cells included, takes one colour a cell and merges stray
 colours, so the result is the art at 1x. It won a bake-off on 10 Dec 2026 against pixel-art-fixer, Pixel Snapper and
 fast-pixelizer on pixel-bench's suites and on 57 pictures of our own. Several frames share one grid and one palette, so an animation does not shimmer; frames that disagree on the grid are
-refused `PIXEL_GRID_UNRELIABLE`. `convert` pixelates any picture at a chosen width instead. It has not been run on a
-live engine yet.
+refused `PIXEL_GRID_UNRELIABLE`. `convert` pixelates any picture at a chosen width instead. The CPU image checks include pixel cleanup.
 
 `audio.speak` makes synthetic voices only, from nine presets or a voice you describe. It copies no one. Send
 `takes: 3` to hear each line three ways, pick by ear, and read the pick back with `audio.transcribe`.
@@ -199,18 +200,18 @@ objects took 83 s on an L4.
   one in between. Check skin either way.
 - `video.relight` makes no cast shadows. `out/light.mp4` and `out/depth.mp4` let you composite it yourself.
 
-The set installs with `render/images/render_ml.sh render/images/ml`: about 22 GB of weights at pinned hashes, and a GPU
-build of PyTorch whose CUDA runtime and cuDNN come under NVIDIA's own licences. That is why the open image does not
-carry it, and the script does not work on the open image yet.
+The hosted GPU image uses `render/images/render_ml.sh` and a CUDA build of PyTorch. CUDA and cuDNN have
+their own NVIDIA licences. The open Docker image has no GPU tier.
 
 </details>
 
 ## Faces and voices
 
-`video.face_replace`, `audio.voice_convert` and `video.lip_sync` change who a person looks or sounds like. Use them only
-with the documented consent of everyone whose face or voice is used or replaced, and read the
-[identity skill](../skills/render-box-identity/SKILL.md) first. `audio.clean` cleans a dialogue take without changing
-its length. All three run on CPU.
+Read the [identity skill](../skills/render-box-identity/SKILL.md) first. Obtain documented consent from
+everyone whose face or voice is used or replaced. `video.face_replace` replaces a face in an existing shot.
+`audio.voice_convert` transfers a recorded performance to a reference voice. `audio.clean` reduces noise
+while keeping the take’s length. These three operations use CPU workers.
+To match mouth movements to a new line, `video.lip_sync` requires a hosted G4 or L4 worker.
 
 <img src="media/ml-clean.webp" width="880" alt="Two spectrograms of the same spoken line: with rain under it, and after cleaning">
 
@@ -248,8 +249,8 @@ two's Python group. On a native host, install them yourself.
 <details>
 <summary>Notes for using them in a script</summary>
 
-Both images (amd64 and arm64) were last built with every check passing on 28 November 2026. A build check tells you a
-tool runs, not that its output suits your footage. `render setup` does not offer them.
+The amd64 and arm64 builds check small fixtures. Check your own input separately for quality.
+Tools available through native setup depend on the host. Use `render setup --json` to inspect them.
 
 - Browser libraries load offline from `/opt/tools/vendor/<lib>/`. Map `three` to
   `/opt/tools/vendor/three-0.187.0/three.module.js`; the other Three.js, 0.147.0, is HyperFrames'.
@@ -274,15 +275,15 @@ Every tool, where it lives and what it was measured doing is in the [reference](
 | Candidate | Where it stands |
 | --- | --- |
 | FFmpeg 9.1, whisper.cpp 1.9.6, HyperFrames 0.9.102 | Held: each measured fine, but replaces a version the tutorials depend on. |
-| MPFB 2, sand3d | Held: they need Blender at build time, and MPFB 2 is GPL-3.0. |
+| sand3d | Held because it needs Blender at build time. The image already includes MPFB2 for `human.build`. |
 | auto-editor, KTX-Software, faustwasm, dragonbones-pixijs | Left out over licences: built-in x264 and x265, an OpenGL-only file, AGPL functions, no licence text. |
 | Real-ESRGAN, SwinIR, Crucible | Left out: too slow on CPU. |
 | Practical-RIFE, Kokoro, pyannote.audio, skia-canvas | Licence check first. |
 | More MediaPipe models, basic-pitch, TripoSR, COLMAP, GPAC, Rive and others | Measure again: the install or its task failed. |
-| `media.evidence` in the open image; Blender on CPU and on arm64 | Being evaluated. |
+| `media.evidence` in the open image | Requires FFmpeg’s GPL `blackframe` filter, missing from the bundled LGPL build. |
 | The timeline, audio, glTF, colour, game-engine and CPU vision tools in the image | Measured on synthetic fixtures or with nobody in frame; each needs a labelled real fixture. |
 | faster-whisper, WhisperX, Canary, RNNoise, Piper; Motion Canvas, Revideo, MoviePy, OpenToonz | Proposed. |
-| GPU render and media adapters; COLMAP, Nerfstudio, gsplat; TRELLIS, Wan, FLUX, ComfyUI | Deferred until there is a GPU runner and pinned images. |
+| GPU render and media adapters; COLMAP, Nerfstudio, gsplat; TRELLIS, Wan, FLUX, ComfyUI | Deferred for the self-hosted image, which has no GPU tier. |
 
 Nothing is planned for GSAP, Remotion, Unity, Unreal Engine, Havok, commercial renderers, or plug-ins without a clear
 distribution path.

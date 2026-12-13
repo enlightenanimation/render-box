@@ -5,6 +5,8 @@ description: Choose between hosted SuperDirector generation, a direct provider s
 
 # Choose a generator
 
+For a continuing production, read `skills/render-box-worlds/SKILL.md` before the first trial. Reconcile the references, choices and every finished batch output against the saved version. Resume from its verified files.
+
 ## Hosted SuperDirector
 
 Identify what may change and what must stay exact. For an engine pass, read its skill by path with `render_docs` and inspect `render_ops`.
@@ -88,8 +90,7 @@ lit, in-perspective prop listed in `props.json`; titles and credits are made in 
 6. **Submit, poll, download at once, hash.** Write the provenance file and move the ledger line from `pending` to
    `charged` with the provider's figure. Strip generated audio unless the shot is a lip-synced take; generated audio
    is reference only. Slots: no provider page this project read publishes a concurrent-task limit for these modes
-   (`providers.md`), so use the slots your host client sets, else at most two tasks in flight per provider, and
-   back off on a 429.
+   (`providers.md`), so use the slots your host client sets, else at most two tasks in flight per provider, and back off on a 429.
 7. **Measure every candidate** before anyone looks: duration within 1 frame of the request (`media.probe`); conform
    the frame rate to the card with `ffmpeg.run` (`-vf fps=24`); frame 0 and the last frame against the anchors
    (`sheets side-by-side`); camera move against `camera.json` and pose and identity checks
@@ -130,8 +131,7 @@ style wording and seed. **Images**: one frame a call, the same references for ev
 - **Provenance or it did not happen.** An output with no provenance file is not used: you cannot redo or license it.
 - **No real people, no imitation.** No real person's face or voice as a reference, voice or likeness, and no brand,
   franchise or named studio as a style to imitate: describe the look in plain terms (palette, line, light, lens).
-- **The request is authoritative for time.** Durations in the prompt are budgets; the request's value and the
-  probe decide.
+- **The request is authoritative for time.** Durations in the prompt are budgets; the request's value and the probe decide.
 - **Keep the keys out.** Request bodies in provenance files have every credential removed.
 
 ## Worked example (prices as read on 27 November 2026)

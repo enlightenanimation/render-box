@@ -68,6 +68,40 @@ MEDIA_TYPES = {".md": "text/markdown", ".json": "application/json", ".html": "te
                ".vtt": "text/vtt", ".py": "text/x-python"}
 
 
+# A continuing production needs a versioned file set in addition to the requested method.
+_PROJECT_WORK = re.compile(
+    r"\b(?:videos?|films?|footage|shots?|episodes?|productions?|storyboards?|renders?|clips?|animation|"
+    r"scenes?|cartoons?|rough cuts?|approved edits?|video edits?|narration|caption timings?|clean plates?|timelines?|"
+    r"project files|canvas files|project assets|media assets|scene files|voice takes?|portraits?|identity|likeness)\b|"
+    r"分镜|视频|影片|拍摄|镜头|项目素材|项目文件|人像|配音|动画|短片|片子|粗剪|成片|时间线|旁白|对白|片头|口播|机位|剪辑|素材")
+_CONTINUING = re.compile(
+    r"\b(?:multi[ -]?(?:shot|scene|episode|call)|ongoing|versions?|iterat(?:e|ion|ions|ing)|revisions?|"
+    r"checkpoint\w*|resum\w*|handoff|hand[ -]off|reopen\w*|rework\w*|another editor|later review|"
+    r"migrat\w*|over several calls|across calls|next session|continue tomorrow|pick up|in the cloud|cloud migration|move.{0,18}to the cloud)\b|"
+    r"\b(?:in stages|in phases|revisit|roll back|revert to|fork from|branch from|"
+    r"(?:come|go|switch) back to (?:the |this |that |my )?(?:it|edit|project|scene|cut|take|draft)|"
+    r"(?:leave|keep|preserve|save|retain) .{0,50}(?:editable|alternatives|variants|other takes)|"
+    r"(?:leave|keep|preserve) .{0,28}(?:approved|original|earlier) (?:edit|cut|take|draft) intact|"
+    r"(?:another|next|other|second) (?:artist|animator|collaborator) .{0,35}(?:take over|continue|finish)|"
+    r"(?:each|every) (?:week|month|episode).{0,95}(?:reuse|keep|carry over)|"
+    r"(?:resume|continue|finish editing|keep editing|keep working|take over|work on it|return to it)"
+    r".{0,32}(?:tomorrow|later|next (?:week|month|time|day))|"
+    r"(?:tomorrow|next (?:week|month|time|day)).{0,45}(?:finish editing|continue|take over|keep editing))\b|"
+    r"多镜头|多次调用|持续制作|迭代|交接|移交|返工|版本|存档|云端|迁移|重新打开|回滚|另存为|分支制作|"
+    r"(?:接着|继续)(?:做|制作|调|剪|改|编辑|加工|渲染|画|拍|配音)|分阶段|分批制作|陆续补|"
+    r"(?:这版|那版|原版|初版|上一版).{0,20}(?:退回|回退|分支|分出去|恢复|单独改)|"
+    r"(?:以后|下次|下集|下一集|每集|每次|下个月).{0,35}(?:沿用|复用|接手|接着|继续)|"
+    r"(?:同事|剪辑师|另一个人|其他人|另一位|美术师).{0,18}(?:接手|接班|继续做|继续剪)")
+_SAVE_PROJECT = re.compile(
+    r"\b(?:persistent world|versioned world|save (?:the |my |our )?project|project (?:continuity|handoff|checkpoint|rework)|persistent (?:media|project)|cloud migration of (?:a |my |the )?project|"
+    r"(?:resume|reopen|hand off) (?:the |this |my |our )?(?:edit|project)|world state)\b|项目交接|项目存档|持久世界")
+_SKIP_SAVE = re.compile(
+    r"^(?:please |can you |could you )?(?:explain|define|describe how|what (?:does|is)|how (?:does|do) .{0,32}usually)\b|"
+    r"\b(?:meeting agenda|one[ -]off|no (?:further|more) edits|only (?:a |the )?download)\b|"
+    r"会议议程|解释一下|只要成品|不用留|不用保存|无需保留|不要留|"
+    r"\b(?:never|do not|don['’]t|without) (?:save|saving|store|storing|checkpoint|checkpointing|keep|keeping)\b|不要保存|无需存档")
+
+
 class Guides:
     """The files ``index.json`` names, under ``engine`` (the folder that holds ``service.py``)."""
 
@@ -217,12 +251,30 @@ class Guides:
             if "candidates" in answer and (
                     (not kind and not matches and not skills and len(wanted) >= 5)
                     or (kind in (None, "node", "skill") and (
-                        _KEEP_VOICE.search(text) or _INQUIRY.search(text.casefold())
+                        _KEEP_VOICE.search(text) or _DECLINED_VOICE.search(text) or _INQUIRY.search(text.casefold())
+                        or (not kind and _off_topic(text.casefold()))
                         or _MISSING_MASK.search(text)
                         or (_PROVIDER_QUERY.search(text.casefold()) and _PROVIDER_TERMS.search(text.casefold()))))):
                 answer["candidates"] = []
             if answer.get("candidates") and _verification_only(kind, matches, text.casefold()):
                 answer["candidates"] = _without_face_edits(answer["candidates"])
+            if kind in (None, "skill") and not _SKIP_SAVE.search(text.casefold()):
+                key = text.casefold()
+                path = self.search.skills.get("render-box-worlds")
+                if (path in self.search.rows and key not in self.search.exact and not _INQUIRY.search(key)
+                        and not (_PROSE.search(key) and not _MEDIA_OUTPUT.search(key))
+                        and (_SAVE_PROJECT.search(key) or (_PROJECT_WORK.search(key) and _CONTINUING.search(key)))):
+                    # Preserve the task-specific teaching path and refrain from inventing an operation.
+                    hit = {**shown(self.search.rows[path]), "via": [], "matched": []}
+                    matches = ([hit] + [m for m in matches if m["path"] != path])[:CANDIDATES]
+                    skills = ([path] + [s for s in skills if s != path])[:5]
+            # Keep incidental mentions of production batches and preservation out of world suggestions.
+            if kind is None and skills and skills[0] == self.search.skills.get("render-box-worlds"):
+                key = text.casefold()
+                if (_SKIP_SAVE.search(key) or (not _CONTINUING.search(key) and not _SAVE_PROJECT.search(key)
+                        and re.search(r"\b(?:in batches|intact)\b", key) and not re.search(r"\bworlds?\b", key))):
+                    matches = [row for row in matches if row["path"] != skills[0]]
+                    skills = skills[1:]
             answer["matches"], answer["skills"] = matches, skills
         return answer
 
@@ -417,6 +469,32 @@ def _topic_matches(query: str, words: set[str], columns: tuple[str, ...]) -> lis
 # Natural instructions can omit indexed names. Require evidence from every
 # column. Never infer an operation from a subject (or a shared verb) alone.
 _BRIEFS = (
+    ('audio.transcribe', 'voice samples|voice clips|speech samples|spoken take|录音|人声', 'transcribe|transcription|转写|听写'),
+    ('audio.clean', 'recording|voice clips|voice samples|spoken take|录音|人声', 'hiss|hum|background noise|denoise|降噪|去噪'),
+    ('audio.voice_convert',
+     'spoken take|spoken recording|recorded speech|voice clip|vocal take|dialogue|录音|人声',
+     'sound like|sound more like|match the voice|match the speaker|像另一个人|换成', 'make|change|transform|convert|transfer|改成|转换|变成|替换|让',
+     'timing|delivery|pauses|rhythm|cadence|performance|停顿|节奏|语速'),
+    ('audio.speaker_match',
+     'voice clips|audio clips|voices|voice samples|speech samples|人声样本',
+     'voice similarity|same speaker|same voice|speaker similarity|同一说话人'),
+    ('motion.retarget',
+     'skeleton|armature|rig|骨架|骨骼',
+     'motion|animation|dance|动作|动画',
+     'different skeleton|another rig|another character|另一套|另一个角色|不同骨架|目标骨骼'),
+    ('video.camera_solve',
+     'camera|lens|相机|摄影机',
+     'focal length|extrinsics|orientation|焦距|外参|朝向',
+     'recover|estimate|calibrate|solve|反求|反推|标定|估算'),
+    ('measure.trajectory',
+     'measured path|reference path|实测路径|观测路径|参考路径',
+     'predicted path|candidate path|预测路径|候选路径|仿真路径',
+     'deviation|error|distance|误差|偏差|距离'),
+    ('media.probe',
+     'file|movie|clip|footage|文件|素材',
+     'codec|codecs|bitrate|编码器|码率',
+     'frame rate|duration|resolution|帧率|分辨率|时长'),
+
     # Model fitting, simulation, control and geometry.
     ('physics.control',
      'gripper|actuator|robot|simulated|robotic arm|end effector|mjcf|mujoco|夹爪|机械手|末端执行器|机械臂|执行器|仿真',
@@ -628,6 +706,58 @@ _BRIEFS = (
      'browser|html|webpage|web page|网页|页面动画',
      'record|capture|video|帧率|录制|录成视频|录成',
      'fps|frame rate|transparent|animation|动效|透明通道|动画'),
+    ('svg.render',
+     'svg',
+     'png|jpeg|jpg',
+     'rasterize|rasterise|render to|export at|输出成|导一张|导出为|渲染成|栅格化'),
+    ('audio.adr',
+     'finished mix|soundtrack|final cut|成片|混音|原片',
+     'line|voiceover|narration|dialogue|一句|那句|旁白|台词|对白',
+     'replacement take|new take|pickup|rerecorded|补录|重录|重配',
+     'replace|swap|align|替换|对齐|换进去|换掉'),
+    ('audio.clean',
+     'recording|interview|voiceover|dialogue|录音|人声|采访',
+     'buzz|hiss|hum|noise|噪音|杂音|底噪',
+     'reduce|quiet|denoise|remove|suppress|减轻|消除|去掉|降噪'),
+    ('svg.trace',
+     'scanned|scan|bitmap|raster|位图|扫描',
+     'vector|vectorize|vectorise|vector paths|矢量',
+     'svg|editable paths|paths|路径'),
+    ('sound.spatial',
+     'sound|audio|recording|source|声音|录音|声源',
+     'headphones|binaural|ambisonics|耳机|双耳|全景声',
+     'left|right|moving|move|motion|pass|passes|around|behind|distance|左右|左边|右边|绕过|身后|移动'),
+    ('physics.fit',
+     'damping|stiffness|friction|joint inertia|阻尼|刚度|摩擦|惯量',
+     'tune|tuning|optimize|optimise|adjust|调参|优化|调整',
+     'observed|measured|target motion|motion data|bounds|实测|观测|目标轨迹|参数范围'),
+    ('image.pixel_clean',
+     'pixel art|pixelated|sprite|像素风|像素画|像素图',
+     'grid|uneven cells|palette|limited colors|limited colours|格子|网格|调色板|颜色数量|格点'),
+    ('crowd.run',
+     'crowd|pedestrians|people|visitors|walkers|人群|行人|游客',
+     'walk|walking|steer|steering|move|simulate|行走|移动|模拟',
+     'obstacles|avoid|avoiding|around|exits|collisions|goals|避让|绕开|避障|出口|障碍物'),
+    ('video.camera_solve',
+     'camera|lens|相机|摄影机|机位',
+     'poses|positions|pose|position|orientations|path|extrinsics|位置|姿态|朝向|轨迹',
+     'recover|estimate|calibrate|solve|infer|反求|反推|标定|估算|解算'),
+    ('video.segment',
+     'clip|video|footage|视频|短片|录像|影片',
+     'isolate|cut out|track|rotoscope|separate|抠出|抠出来|分割|跟踪|抠像',
+     'alpha|transparent|mask|cutout|moving object|透明|遮罩|蒙版|运动物体'),
+    ('video.grade_match',
+     'reference|reference clip|reference image|sample clip|参考图|参考片|参考画面|样片',
+     'grade|grading|color|colour|look|色调|色彩|调色',
+     'cube|lut|color match|colour match|调色|匹配|色调一致|套用'),
+    ('media.concat',
+     'clips|clip|videos|footage|片段|素材|视频',
+     'seconds|time ranges|in points|subclips|秒|时间段|入点',
+     'one mp4|single mp4|one movie|one file|single file|single movie|combined clip|一个文件|一段视频|拼在一起|合成一条'),
+    ('video.lip_sync',
+     'lip movements|lip movement|mouth|口形|口型|嘴型|嘴形|唇形',
+     'recorded dialogue|replacement dialogue|dubbed|new line|配音|重录|新录|补录',
+     'align|sync|match|adjust|change|对齐|调整|改一下|同步|修改|改成'),
     ('svg.trace', 'bitmap|raster image|位图|点阵图', 'vectorize|vectorise|trace|tracing|outline|矢量|描成|描摹'),
 )
 _SIGNALS = tuple((op, tuple(tuple(term if not term.isascii() else " " + term + " " for term in group.split("|"))
@@ -638,7 +768,7 @@ _OTHER = re.compile(
     r"library (?:branch|hours|card)|(?:passive|active) voice|grammar|meeting agenda|"
     r"meeting rooms?|conference rooms?|expense reports?|business trips?|reimbursements?|in prose|"
     r"(?:enrolment|enrollment|registration|application) deadlines?|(?:what|which) size (?:fits|should i buy)|"
-    r"shampoos?|conditioners?|hair care products?|skin care products?|cosmetics?|"
+    r"shampoos?|(?<!air )conditioners?|hair care products?|skin care products?|cosmetics?|"
     r"library fines?|wall outlet|"
     r"watch face|clock face|(?:football|basketball|soccer) (?:game|match)|pitch (?:a |the )?tent|election poll(?:s|"
     r"ing)?|hotel rooms?|book a room|crop rotation)\b")
@@ -659,6 +789,25 @@ _PRODUCTION = re.compile(
 # Do not match an affirmative "with consent" or a request for an operation's docs.
 _PHYSICAL_LABEL = re.compile(
     r"\b(?:safety|hazard|warning|compliance) (?:label|sticker)s?\b|安全标贴|警告标签|合规贴纸")
+# Literary criticism can mention a media object as part of the phrase under discussion.
+_LOST_FILE = re.compile(r"\b(?:recover|restore|retrieve|get back|bring back|undelete)\b.{0,100}\b(?:deleted|erased|lost|trash|recycle bin)\b|\b(?:deleted|lost|erased)\b.{0,80}\b(?:recover|restore|retrieve|get back)\b|(?:找回|恢复).{0,16}(?:删除|丢失|误删)|(?:误删|删除).{0,16}(?:恢复|找回)")
+_FILE_NOUN = re.compile(r"\b(?:photos?|videos?|files?|pictures?|images?|recordings?|documents?|clips?|albums?)\b|照片|视频|图片|文件|录音")
+_SPEECH_BOUNDARY = re.compile(r"\b(?:voice activity|speech boundaries|speech spans|(?:speech|speaking|talking|dialogue) (?:begins?|starts?|stops?|ends?))\b|语音活动|说话起止|语音边界")
+_SPEECH_REVIEW = re.compile(r"\b(?:alternate transcript|second (?:transcript|opinion|pass)|compare voices|voices match|speaker similarity|speaker comparison)\b|第二份转写|复核转写|声纹比对")
+_PROSE = re.compile(
+    r"\b(?:what (?:does|do|did) .{1,42} mean by|what is meant by|(?:suggest|draft|write|prepare) .{0,35}interview questions?)\b|\b(?:line|slogan|tagline|headline|phrase|wording|copy|dialogue)\b.{0,80}\b(?:sound|feel|seem)s? too \w+|\b(?:why (?:does|do|is)|reviewing (?:a |the )?.{0,24}pitch)\b.{0,115}\b(?:feel|seem|dramatic|frustrating|confusing)\b|这个词.{0,8}什么意思|(?:片名|台词|标题).{0,16}(?:听起来|是否太|是不是太)|"
+    r"\b(?:writing|storytelling|screenwriting) (?:advice|tips|suggestions)\b|"
+    r"\b(?:written|literary|verbal) portrait\b|\b(?:film|book|movie) review\b.{0,75}\b(?:vague|phrasing|wording|redundant|clich[eé])\b|\b(?:brief|short|plain|simple) definition\b|(?:写作|行文|措辞)(?:建议|技巧|指导)|(?:文字|文章|文稿|小说|散文).{0,36}(?:修改意见|点评|润色|写作建议)|\b(?:critique|feedback|advice|suggestions)\b.{0,60}\b(?:prose|paragraph|essay|writing|written review|written film review|novel|wording)\b")
+_MEDIA_OUTPUT = re.compile(
+    r"\b(?:render|generate|animate|transcribe|extract|narrate|illustrate|subtitle|export)\b|制作|生成|渲染|导出|转写|\b(?:trim|denoise|dub|cut|caption|crop)\b|\b(?:remove|reduce|clean|suppress)\b.{0,32}\b(?:noise|hiss|hum|buzz|audio|recording)\b|降噪|去噪|剪辑|剪切|配音|加字幕")
+
+
+def _off_topic(key: str) -> bool:
+    if _LOST_FILE.search(key) and _FILE_NOUN.search(key):
+        return True
+    return bool(_PROSE.search(key) and not _MEDIA_OUTPUT.search(key))
+
+
 _INQUIRY = re.compile(
     r"\b(?:(?:not |\w+n['’]t )(?:yet )?(?:have|obtain(?:ed)?|received?|secured?|give[ns]?|grant(?:ed)?) "
     r"(?:[\w'’]+ ){0,5}(?:permission|consent)|"
@@ -678,6 +827,7 @@ _MISSING_MASK = re.compile(
     r"\b(?:no|without|missing)(?: a| any)? (?:mask|matte)\b|(?:没有|无|缺少)(?:蒙版|遮罩|掩码)", re.IGNORECASE)
 # Treat a request to protect the existing voice as a constraint, never as an
 # instruction to transfer it. Do not let the expression cross into a second clause.
+_DECLINED_VOICE = re.compile(r"\b(?:don['’ ]?t|do not|never|avoid|skip|not to) (?:make|making|change|changing|convert|converting|transform|transforming)\b.{0,65}\b(?:sound like|sound more like|voice|timbre)\b|(?:不要|别|不想).{0,14}(?:换声|变声|换成|音色)", re.IGNORECASE)
 _KEEP_VOICE = re.compile(
     r"\b(?:keep(?:ing)?|retain(?:ing)?|preserv(?:e|ing)|maintain(?:ing)?|protect(?:ing)?|"
     r"(?:without|not|never|don['’]t)\s+(?:chang\w*|alter\w*|replac\w*))"
@@ -711,6 +861,9 @@ def _brief(text: str) -> tuple[str, list[str]] | None:
         best.pop("blender.render", None)
     if "media.transcode" in best or "media.concat" in best:
         best.pop("media.probe", None)
+    if re.search(r"\b(?:transcribe|transcription|denoise|clean up|reduce noise|remove (?:the |background )?(?:noise|hum|hiss|buzz))\b|转写|听写|降噪|去噪", text):
+        best.pop("audio.speaker_match", None)
+        best.pop("audio.voice_convert", None)
     choices = sorted(best.items(), key=lambda row: -len(row[1]))
     if choices and (len(choices) == 1 or len(choices[0][1]) > len(choices[1][1])):
         return choices[0]
@@ -985,7 +1138,7 @@ _ADMIN_TASK = re.compile(
 _MEDIA_TASK = re.compile(
     r"\b(?:animate|generate|render|editing|synthesi[sz]e|simulate|transcribe|compose|record|"
     r"mask|replace|compare|extract|align|measure|convert|visuali[sz]e)\b|制作|动画|生成|渲染|提取|"
-    r"替换|转写|合成|录制|换脸|克隆|对齐|测量|绘制|转成")
+    r"替换|转写|合成|录制|换脸|克隆|对齐|测量|绘制|转成|(?:修改|调整|改一下|同步).{0,16}(?:嘴型|口型|唇形|嘴形)")
 
 
 _HELP = re.compile(r"\b(?:workflow|guide|instructions|tutorial|steps|checklist|manual)\b|流程|指南|教程|步骤|说明|清单")
@@ -1231,6 +1384,8 @@ class Search:
         key = query.strip().casefold()
         exact = key in self.exact or key in self.filenames or _alias_key(key) in self.aliases
         if kind in (None, "node", "skill") and not exact:
+            if not kind and _off_topic(key):
+                return [], []
             if _INQUIRY.search(key) or (_PHYSICAL_LABEL.search(key) and not _PRODUCTION.search(key)):
                 return [], []
             # A provider or input prerequisite belongs to a lesson, not a local job.
@@ -1249,9 +1404,9 @@ class Search:
                 if not path or kind == "node":
                     return [], []
                 return [{**shown(self.rows[path]), "via": [], "matched": []}], [path]
-        if kind in (None, "node", "skill") and not exact and _KEEP_VOICE.search(query):
+        if kind in (None, "node", "skill") and not exact and (_KEEP_VOICE.search(query) or _DECLINED_VOICE.search(query)):
             # Rank the requested edit without scoring the protected attribute.
-            hits, skills = self._resolve(kind, _KEEP_VOICE.sub(" ", query).strip(), ())
+            hits, skills = self._resolve(kind, _KEEP_VOICE.sub(" ", _DECLINED_VOICE.sub(" ", query)).strip(), ())
             teacher = self.companions.get("skills/render-box-identity/voice_clone.py")
             if hits and hits[0].get("type") == "op" and hits[0]["title"] != "audio.voice_convert":
                 if teacher in self.taught.get(hits[0]["title"], ()):
@@ -1260,6 +1415,14 @@ class Search:
                     and row["path"] != teacher and not (teacher and row.get("node") == "skill:render-box-identity")]
             return hits, [p for p in skills if p != teacher]
         hits, skills = self._resolve(kind, query, primary)
+        # Speech-boundary analysis plus transcript review spans several tools.
+        # Lead with the installed workflow while keeping individual operations discoverable.
+        if kind in (None, "skill") and not exact and _SPEECH_BOUNDARY.search(key) and _SPEECH_REVIEW.search(key):
+            teacher = self.skills.get("render-box-speech-recognition-detail")
+            if teacher:
+                lesson = {**shown(self.rows[teacher]), "matched": [], "via": []}
+                hits = [lesson, *(h for h in hits if h["path"] != teacher)][:CANDIDATES]
+                skills = list(dict.fromkeys([teacher, *skills]))[:5]
         if not exact and _verification_only(kind, hits, key):
             hits = _without_face_edits(hits)
         return hits, skills

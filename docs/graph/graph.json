@@ -2561,7 +2561,7 @@
    "part_of": 2219,
    "requires": 1932,
    "supersedes": 3,
-   "uses": 2353,
+   "uses": 2355,
    "verifies": 427
   },
   "by_type": {
@@ -2573,13 +2573,13 @@
    "paper": 159,
    "project": 238,
    "repo": 1317,
-   "skill": 57,
+   "skill": 58,
    "tool": 286,
    "verifier": 522
   },
-  "edges": 7323,
+  "edges": 7325,
   "isolated": 412,
-  "nodes": 4744,
+  "nodes": 4745,
   "shared_aliases": 599
  },
  "edge_types": [
@@ -35507,37 +35507,37 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-generators/SKILL.md:94 names ffmpeg.run",
+   "evidence": "skills/render-box-generators/SKILL.md:95 names ffmpeg.run",
    "from": "skill:render-box-generators",
    "to": "op:ffmpeg.run",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-generators/SKILL.md:74 names media.probe",
+   "evidence": "skills/render-box-generators/SKILL.md:76 names media.probe",
    "from": "skill:render-box-generators",
    "to": "op:media.probe",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-generators/SKILL.md:75 names media.transcode",
+   "evidence": "skills/render-box-generators/SKILL.md:77 names media.transcode",
    "from": "skill:render-box-generators",
    "to": "op:media.transcode",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-generators/SKILL.md:48 names HyperFrames",
+   "evidence": "skills/render-box-generators/SKILL.md:50 names HyperFrames",
    "from": "skill:render-box-generators",
    "to": "tool:hyperframes",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-generators/SKILL.md:127 names OCIO",
+   "evidence": "skills/render-box-generators/SKILL.md:128 names OCIO",
    "from": "skill:render-box-generators",
    "to": "tool:opencolorio",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-generators/SKILL.md:48 names ThorVG",
+   "evidence": "skills/render-box-generators/SKILL.md:50 names ThorVG",
    "from": "skill:render-box-generators",
    "to": "tool:thorvg-python",
    "type": "uses"
@@ -35597,7 +35597,7 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:63 names measure.motion",
+   "evidence": "skills/render-box-identity/SKILL.md:65 names measure.motion",
    "from": "skill:render-box-identity",
    "to": "op:measure.motion",
    "type": "uses"
@@ -35633,13 +35633,13 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:64 names video.pose_track",
+   "evidence": "skills/render-box-identity/SKILL.md:66 names video.pose_track",
    "from": "skill:render-box-identity",
    "to": "op:video.pose_track",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-identity/SKILL.md:94 names video.segment",
+   "evidence": "skills/render-box-identity/SKILL.md:95 names video.segment",
    "from": "skill:render-box-identity",
    "to": "op:video.segment",
    "type": "uses"
@@ -36170,6 +36170,18 @@
    "evidence": "skills/render-box-pages/SKILL.md:3 names three.js",
    "from": "skill:render-box-pages",
    "to": "tool:three",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-planning/lessons.md:6 names Blender",
+   "from": "skill:render-box-planning",
+   "to": "tool:blender",
+   "type": "uses"
+  },
+  {
+   "evidence": "skills/render-box-planning/lessons.md:6 names ffmpeg",
+   "from": "skill:render-box-planning",
+   "to": "tool:ffmpeg",
    "type": "uses"
   },
   {
@@ -36947,13 +36959,13 @@
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-studio/SKILL.md:66 names ffmpeg.run",
+   "evidence": "skills/render-box-studio/SKILL.md:68 names ffmpeg.run",
    "from": "skill:render-box-studio",
    "to": "op:ffmpeg.run",
    "type": "uses"
   },
   {
-   "evidence": "skills/render-box-studio/SKILL.md:27 names sandbox.run",
+   "evidence": "skills/render-box-studio/SKILL.md:29 names sandbox.run",
    "from": "skill:render-box-studio",
    "to": "op:sandbox.run",
    "type": "uses"
@@ -115701,6 +115713,23 @@
    "type": "skill"
   },
   {
+   "aliases": [
+    "choose a render tool",
+    "map reference inputs",
+    "media workflow planning",
+    "plan a production",
+    "制作流程规划",
+    "素材角色分配",
+    "选择渲染工具"
+   ],
+   "id": "skill:render-box-planning",
+   "locator": "skills/render-box-planning/SKILL.md",
+   "name": "render-box-planning",
+   "page": "docs/graph/nodes/skill/render-box-planning.md",
+   "summary": "Choose a supported Render Box or SuperDirector MCP workflow for media production, identity or speech editing, render diagnostics, or simulated robotics tasks. Use when selecting a method, assigning source inputs or planning a run. Skip general explanations and writing tasks that only mention media.",
+   "type": "skill"
+  },
+  {
    "id": "skill:render-box-procedural",
    "locator": "skills/render-box-procedural/SKILL.md",
    "name": "render-box-procedural",
@@ -115827,7 +115856,7 @@
    "locator": "skills/render-box-worlds/SKILL.md",
    "name": "render-box-worlds",
    "page": "docs/graph/nodes/skill/render-box-worlds.md",
-   "summary": "Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Use when work spans many calls or many agents.",
+   "summary": "Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Use for multi-shot video production, ongoing projects, identity iterations, cloud migration, continuity across calls, rework, handoff and resuming an edit. 项目交接、分镜制作、云端迁移、版本存档和继续返工。",
    "type": "skill"
   },
   {
@@ -126777,5 +126806,5 @@
  ],
  "public": true,
  "schema": "render.graph.v1",
- "version": "3ddda5346d276e8e"
+ "version": "e88db471d90b6481"
 }

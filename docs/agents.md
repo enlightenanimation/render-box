@@ -44,15 +44,23 @@ checked with `initialize`, `tools/list` and one Typst render through `tools/call
 
 What your agent then holds: Claude Code, given Render Box as its only server, receives one tool per engine verb (`VERBS.json` lists them; the picture, from 4 Dec 2026, shows the 31 there were then).
 
+## Keep a project across calls
+
+Before a multi-shot production, an identity review or a cloud handoff, open the [worlds skill](../skills/render-box-worlds/SKILL.md).
+Locate the accepted world and its numbered version. Verify every saved file against the manifest. A session, a
+temporary link and a collection of completed jobs cannot by themselves establish that the project will reopen.
+The skill includes a hosted save and restore example and separates the direct engine calls.
+
 ## Give it the skills
 
 Each folder in `skills/` is one skill: a `SKILL.md` your agent reads when the task fits. Copy the whole folder into
 your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's `.claude/skills/`). One skill's Blender
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
-`python3 render/blender_files.py examples` first to put it beside its page. There are 57; these are the core ones:
+`python3 render/blender_files.py examples` first to put it beside its page. There are 58; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |
+| [`render-box-planning`](../skills/render-box-planning/SKILL.md) | Choose a method, assign the supplied files and define a stop condition before spending a trial. Then read the skill for that method. |
 | `render-box` | Any render: read the ops, start a call, follow it, find the outputs, read an error. |
 | `render-box-blender` | A Blender scene or script: preview, final frames, frames to video. |
 | `render-box-pages` | A web page to video, a still or a PDF. |
