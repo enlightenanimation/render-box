@@ -11,6 +11,11 @@ machine is built from and sees), `tests/` (the verifier, run apart from the agen
 computer from the `.rwb` that `world_export` answers: every byte is checked against the world's SHA-256 manifest,
 and the same world always gives the same folder, byte for byte. Read `render-box-worlds` first.
 
+For a saved trace, use `physics.measure` with the unchanged model and assets. Keep collision filters intact.
+The penetration result gives the deepest contact across the scene and its time per row. Selecting a body does
+not limit that result to the body. If the question requires contact depths for one part, flag the missing
+measurement and keep the original trace for separate analysis.
+
 ## Lay the world out
 
 One version of the task world holds:
@@ -45,6 +50,8 @@ its files under `instance/` in the fork, and name the forks `i0`, `i1`, ... with
 `tests/assets/instances/<id>/` and scores the submission on each. Run the physics check (`physics.run`,
 `physics.measure`) on every instance before you export: an instance whose scene explodes or interpenetrates
 scores the simulator, not the agent.
+
+To attribute a sampled overlap to one body or geom, use the optional [local contact depth diagnostic](contact_depth.md) with the original model and trace. It cannot detect contacts between samples.
 
 ## Export and lint
 

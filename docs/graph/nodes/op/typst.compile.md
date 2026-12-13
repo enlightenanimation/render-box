@@ -28,7 +28,7 @@ A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at 
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Typst text and font fallback reference](https://typst.app/docs/reference/text/text/) · For typst.compile, freeze the font files, fallback order and language settings before comparing glyph positions against an approved proof.
-  **Limit** · Font substitution can change line breaks. Check missing glyphs and table overflow separately and align the PDF coordinate origin before scoring.
+- [Typst text and font fallback reference](https://typst.app/docs/reference/text/text/) · Reviewed 2026-12-12 · For typst.compile, pin the available fonts in the environment and set font order, fallback and language in the document. Compare glyph positions with an approved proof.
+  **Limit** · Disabling fallback can leave missing-glyph boxes. Check line breaks and table overflow and align the PDF coordinate origin before scoring.
 - [Typst CLI PNG resolution and project root](https://github.com/typst/typst/blob/main/crates/typst-cli/src/args.rs) · Reviewed 2026-12-12 · typst.compile compiles a .typ document with a local project root and worker font path. PDF produces one file, while per-page exports use numbered filenames.
   **Limit** · ppi applies only to PNG. The project root and font search flags are fixed by the wrapper.

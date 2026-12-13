@@ -31,5 +31,5 @@ Puts motion on a figure (figure: a .blend with one armature, such as human.build
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/) · For motion.retarget, label contact intervals independently and measure world-space foot motion while each planted foot should stay still.
+- [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/) · Reviewed 2026-12-12 · For motion.retarget, label contact intervals independently and measure world-space foot motion while each planted foot should stay still.
   **Limit** · A rigid foot can conceal joint popping or leg stretching. Inspect transitions, pelvis continuity and intended pivots.

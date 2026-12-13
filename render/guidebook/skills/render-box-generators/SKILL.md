@@ -8,6 +8,7 @@ description: Choose between hosted SuperDirector generation, a direct provider s
 ## Hosted SuperDirector
 
 Identify what may change and what must stay exact. For an engine pass, read its skill by path with `render_docs` and inspect `render_ops`.
+When a required input or permission is known to be missing, explain what is needed before selecting a model.
 For generation reuse this skill and send one anonymous brief to `gen_models`. Include the task and [input roles](providers.md#hosted-input-checks).
 Count approved views as `referenceImageCount`, excluding masks, videos and endpoint frames. Use only an `available: true` model listing the exact mode.
 If any input exceeds its limits, stop. Never drop references to fit.
@@ -20,7 +21,8 @@ If any input exceeds its limits, stop. Never drop references to fit.
   To preserve an existing performance during cleanup or timbre conversion read [identity](../render-box-identity/SKILL.md).
 - **Sound.** Compare stock and `audio.sfx` for effects. For a mix check `music.generate`. For editable notes, samples or stems read [sound synthesis](../render-box-sound-synthesis/SKILL.md).
 
-For a plan, name one eligible model, mode and ordered input roles. Skip account, voice and quote calls.
+Plan one result at final settings. Reserve drafts for film. Separate retries. Name the model, modality, mode, ordered aliases and any reused outputs.
+Skip profile and quote calls while planning. Before quoting, recheck live model and mode support. Stop if either is unavailable.
 For execution, show the exact `gen_quote` credits. After approval use `gen_start` with the unchanged request, `quoteId`, `confirmed: true` and a stable `idempotencyKey`.
 Poll `gen_job`. Keep the output path, hash, receipt and watermark.
 

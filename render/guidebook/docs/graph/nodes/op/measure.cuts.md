@@ -27,7 +27,7 @@ Checks a video's hard cuts against its planned cut list: cuts lists the planned 
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [PySceneDetect detector documentation](https://www.scenedetect.com/docs/latest/api/detectors.html) · measure.cuts compares successive grayscale frames with a fixed threshold and checks peaks against planned hard cuts. An independent PySceneDetect run can provide an adaptive baseline.
-  **Limit** · Adaptive detection is outside this operation. Use separate material for tuning and count false detections from flashes and pans.
-- [TransNet V2 paper](https://arxiv.org/abs/2008.04838) · For measure.cuts, this paper gives a learned shot transition method for a possible external comparison.
+- [PySceneDetect detector documentation](https://www.scenedetect.com/docs/latest/api/detectors.html) · Reviewed 2026-12-12 · measure.cuts compares successive grayscale frames with a fixed threshold and checks peaks against planned hard cuts. An independent PySceneDetect run can provide an adaptive baseline.
+  **Limit** · PySceneDetect is a separate comparator. Record its color features, window and scene-length rule, use a common matching tolerance and tune on other clips. Count false detections during flashes and pans.
+- [TransNet V2 paper](https://arxiv.org/abs/2008.04838) · Reviewed 2026-12-12 · For measure.cuts, this paper gives a learned shot transition method for a possible external comparison.
   **Limit** · A shot transition can span several frames. Freeze a hard-cut labeling rule and check model rights and resource limits before any trial.

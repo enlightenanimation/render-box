@@ -30,5 +30,5 @@ Lit previs from a small scene text (render.previs_scene.v1, worker/previs.py's d
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [OpenCV camera calibration and 3D reconstruction](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) · For previs.render, independently project surveyed marks using known camera intrinsics, extrinsics and the declared lens model.
+- [OpenCV camera calibration and 3D reconstruction](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) · Reviewed 2026-12-12 · For previs.render, independently project surveyed marks using known camera intrinsics, extrinsics and the declared lens model.
   **Limit** · Confirm coordinate axes, image crop and pixel origin first. Fitting a camera to the scoring marks would hide framing errors.

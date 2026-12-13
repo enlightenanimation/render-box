@@ -29,5 +29,5 @@ Trains a scene's Gaussian splats from its pictures and solved cameras with Brush
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [3D Gaussian Splatting paper and project](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · splat.train uses Brush to optimize Gaussian splats from calibrated views on a hosted GPU. The paper describes the representation. Freeze the training budget and compare held-out views.
-  **Limit** · Keep evaluation views out of training and initialization. Performance and licensing for the original research implementation do not transfer to Brush.
+- [3D Gaussian Splatting paper and project](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · Reviewed 2026-12-12 · splat.train uses Brush on a GPU. Fix steps and holdout_every, then compare validation views excluded from training. The paper describes the underlying representation.
+  **Limit** · Validation images may have influenced camera solving or initial points. Isolate those stages for a strict holdout. Assess Brush performance and licensing separately.

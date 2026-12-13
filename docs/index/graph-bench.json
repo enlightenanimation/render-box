@@ -1,15 +1,15 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "dcc6ea91f6623a87",
+ "graph_version": "3ddda5346d276e8e",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "5f8a2502965628fb072147fa0ec4b141e805ce6c64e21bf80b399c790daef95f",
  "systems": {
   "agent": {
    "all": {
-    "mrr@10": 0.8273,
+    "mrr@10": 0.8199,
     "n": 149,
-    "recall@1": 0.7919,
+    "recall@1": 0.7852,
     "recall@5": 0.8591
    },
    "by_stratum": {
@@ -20,10 +20,10 @@
      "recall@5": 1.0
     },
     "legacy": {
-     "mrr@10": 0.6806,
+     "mrr@10": 0.6766,
      "n": 21,
      "recall@1": 0.619,
-     "recall@5": 0.7143
+     "recall@5": 0.7619
     },
     "licence": {
      "mrr@10": 1.0,
@@ -62,10 +62,10 @@
      "recall@5": 0.8
     },
     "op": {
-     "mrr@10": 0.9483,
+     "mrr@10": 0.9138,
      "n": 29,
-     "recall@1": 0.8966,
-     "recall@5": 1.0
+     "recall@1": 0.8621,
+     "recall@5": 0.9655
     },
     "paper": {
      "mrr@10": 1.0,
@@ -86,7 +86,7 @@
      "recall@5": 1.0
     },
     "skill": {
-     "mrr@10": 0.7994,
+     "mrr@10": 0.7988,
      "n": 40,
      "recall@1": 0.75,
      "recall@5": 0.85
@@ -117,6 +117,7 @@
     "no_answer-git-history-shrink",
     "no_answer-render-rig-overheating",
     "no_answer-sd-card-recovery",
+    "op-photo-subject-isolate",
     "project-hundred-looks-for-code-films",
     "skill-rain-on-tin-roof",
     "skill-refine-the-cut",

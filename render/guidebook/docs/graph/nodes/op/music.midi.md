@@ -32,5 +32,5 @@ These references explain methods and tools. Check the installed version and test
 
 - [MIDI Association control change definitions](https://midi.org/midi-1-0-control-change-messages) · Reviewed 2026-12-12 · music.midi writes control changes alongside notes. Check expression on CC11 separately from sustain on CC64. For the damper switch, values below 64 mean off and values from 64 mean on.
   **Limit** · The compiler exempts held CC64–69 switches from its zipper warning while retaining the measured step. Check lane events in the file. Audible note release also depends on the receiving instrument.
-- [mir_eval transcription matching](https://mir-eval.readthedocs.io/latest/api/transcription.html) · For music.midi, use one-to-one note matching with declared onset, offset and pitch tolerances and an explicit tempo map.
+- [mir_eval transcription matching](https://mir-eval.readthedocs.io/latest/api/transcription.html) · Reviewed 2026-12-12 · For music.midi, use one-to-one note matching with declared onset, offset and pitch tolerances and an explicit tempo map.
   **Limit** · The basic interval-and-pitch matcher has no track or velocity arguments. Enforce both conditions before matching and define how sustain affects note endings.

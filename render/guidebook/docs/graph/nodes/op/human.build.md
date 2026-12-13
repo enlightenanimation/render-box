@@ -29,5 +29,5 @@ Builds one open human figure in the image's Blender with MPFB2 (GPL-3.0-or-later
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Khronos glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) · For human.build, check skins, morph target deltas and weight animation after GLB export in a second reader.
+- [Khronos glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) · Reviewed 2026-12-12 · For human.build, open the exported GLB in a second reader. Check joint and bind-matrix order, inspect target deltas and vary morph weights to test deformation.
   **Limit** · The required expression list belongs to the character contract. A valid GLB may have absent or ineffective controls.

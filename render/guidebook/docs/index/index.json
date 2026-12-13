@@ -1121,10 +1121,10 @@
     "cites": 9,
     "duplicate_of": 2,
     "implements": 90,
-    "part_of": 2218,
+    "part_of": 2219,
     "requires": 1932,
     "supersedes": 3,
-    "uses": 2351,
+    "uses": 2353,
     "verifies": 427
    },
    "by_type": {
@@ -1140,7 +1140,7 @@
     "tool": 286,
     "verifier": 522
    },
-   "edges": 7320,
+   "edges": 7323,
    "isolated": 412,
    "nodes": 4744,
    "shared_aliases": 599
@@ -1148,9 +1148,9 @@
   "generator": "docs/index/build_graph.py",
   "pages": "docs/graph/nodes/",
   "path": "docs/graph/graph.json",
-  "sha256": "1c853f123e82ef5656e77e5d77fc72ce49aa2f70a46fd1ebebc912ed08215c58",
+  "sha256": "aefa57569dbe98e1aad91e676b73efbd1b80b6b63fdac478ebd32566ebe8b19b",
   "sources": "docs/index/graph-sources.json",
-  "version": "dcc6ea91f6623a87"
+  "version": "3ddda5346d276e8e"
  },
  "kit": {
   "checks": [
@@ -6539,6 +6539,8 @@
    "files": [
     "skills/render-box-robotics-export/SKILL.md",
     "skills/render-box-robotics-export/SOURCES.md",
+    "skills/render-box-robotics-export/contact_depth.md",
+    "skills/render-box-robotics-export/contact_depth.py",
     "skills/render-box-robotics-export/lessons.md"
    ],
    "kind": "package",
@@ -6561,6 +6563,8 @@
     "eigenpy",
     "libpinocchio",
     "lxml",
+    "mujoco",
+    "numpy",
     "python",
     "pyyaml",
     "tomlkit",
@@ -8530,6 +8534,7 @@
     "render-box-image-convert-vector",
     "render-box-procedural",
     "render-box-read-text",
+    "render-box-robotics-export",
     "render-box-sound-synthesis",
     "render-box-speech",
     "render-box-speech-recognition-detail",
@@ -10306,7 +10311,8 @@
    "taught_by": [
     "render-box-3d-assets",
     "render-box-game-engines-physics",
-    "render-box-merge"
+    "render-box-merge",
+    "render-box-robotics-export"
    ],
    "version": "4.1.0"
   },

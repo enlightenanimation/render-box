@@ -38,9 +38,9 @@ Background removal with rembg: BiRefNet general (default, best edges), BiRefNet 
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [BiRefNet paper](https://arxiv.org/abs/2401.03407) · For image.remove_background, retain the exact segmentation checkpoint, resize policy and any alpha refinement in the baseline.
+- [BiRefNet paper](https://arxiv.org/abs/2401.03407) · Reviewed 2026-12-12 · For image.remove_background, retain the exact segmentation checkpoint, resize policy and any alpha refinement in the baseline.
   **Limit** · A binary foreground benchmark cannot establish the accuracy of fractional alpha on translucent hair. Compare against annotated alpha under identical processing.
-- [MODNet paper](https://arxiv.org/abs/2011.11961) · For image.remove_background, use MODNet as an external portrait-matting comparison on the same authorized images. The optional local helper processes each frame separately.
+- [MODNet paper](https://arxiv.org/abs/2011.11961) · Reviewed 2026-12-12 · For image.remove_background, use MODNet as an external portrait-matting comparison on the same authorized images. The optional local helper processes each frame separately.
   **Limit** · MODNet is unavailable as a model setting on this operation. Evaluate temporal stability and general-object performance separately.
 - [rembg model selection and alpha matting](https://github.com/danielgatis/rembg) · Reviewed 2026-12-12 · image.remove_background defaults to birefnet-general and passes alpha_matting to rembg. It postprocesses the mask and exports both an RGBA cutout and its alpha mask.
   **Limit** · Only worker-approved model names are selectable. The larger upstream menu does not imply installed weights or proven hair detail.

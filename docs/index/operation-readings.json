@@ -27,6 +27,7 @@
       "limitation": "Define a silence policy before scoring. Check absolute level, intelligibility and sample count separately because SI-SDR can miss gain changes.",
       "name": "Scale-invariant signal-to-distortion ratio paper",
       "relevance": "For audio.clean, use a clean, time-aligned reference to calculate SI-SDR separately for the noisy input and cleaned signal, then report the change.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/1811.02508"
     }
   ],
@@ -112,12 +113,14 @@
       "limitation": "Recognition accuracy can flag changes in words after conversion. Speaker similarity still needs independent listening tests.",
       "name": "Whisper paper",
       "relevance": "For audio.transcribe, compare normalized transcripts with licensed human references by language and recording conditions.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2212.04356"
     },
     {
       "limitation": "The operation exposes no model or quantization selector. Verify word timings against manual alignments and measure this build separately.",
       "name": "whisper.cpp implementation",
-      "relevance": "audio.transcribe uses whisper.cpp with the multilingual small model. The operation accepts audio and an optional language. Record the worker revision and model when comparing results.",
+      "relevance": "audio.transcribe uses whisper.cpp. The worker defaults to multilingual small and accepts audio and an optional language. Record the exact worker and model file when comparing timings.",
+      "reviewed": "2026-12-12",
       "url": "https://github.com/ggml-org/whisper.cpp"
     }
   ],
@@ -169,6 +172,7 @@
       "limitation": "The operation exposes a denoise switch. Auxiliary denoiser inputs belong to the independent test. Inspect thin and refractive detail separately.",
       "name": "Intel Open Image Denoise guide",
       "relevance": "For blender.render, compare the denoise setting on and off with the same camera and a converged reference. For a separate Open Image Denoise test, record linear color, albedo and normal passes.",
+      "reviewed": "2026-12-12",
       "url": "https://www.openimagedenoise.org/documentation.html"
     },
     {
@@ -184,6 +188,7 @@
       "limitation": "Timeline arithmetic cannot establish that a panel shows the correct shot. Compare each frame reference, including deliberate repeats, and verify dialogue and cue offsets.",
       "name": "OpenTimelineIO time range reference",
       "relevance": "For board.from_previs, use a frame rate and exclusive end frames to calculate the expected start and duration of every panel in an independent edit list.",
+      "reviewed": "2026-12-12",
       "url": "https://opentimelineio.readthedocs.io/en/latest/api/python/opentimelineio.opentime.html"
     },
     {
@@ -198,7 +203,8 @@
     {
       "limitation": "Volume alone cannot locate the holes. Check positions, diameters, units and exported solid validity.",
       "name": "build123d upstream project",
-      "relevance": "For cad.build, pin the CAD library and geometry kernel, then calculate plate volume independently by subtracting four cylinders.",
+      "relevance": "For cad.build, pin build123d and the geometry kernel. For four non-overlapping cylindrical through-holes entirely inside a plate, subtract each hole’s cross-sectional area times plate thickness from the uncut volume.",
+      "reviewed": "2026-12-12",
       "url": "https://github.com/build123d/build123d"
     },
     {
@@ -245,7 +251,8 @@
     {
       "limitation": "The named-input route selects a conformer internally. Use a separate RDKit comparison to control individual conformer IDs and inspect every embedding and optimization attempt.",
       "name": "RDKit force field helpers",
-      "relevance": "For chem.run, fix seed and conformers before comparing MMFF94 and UFF. Record force-field parameter coverage and the outcome of the chosen relaxation.",
+      "relevance": "For chem.run, compare MMFF94 and UFF on identical starting conformers in an independent RDKit run. Record the embedding seed, force-field coverage and convergence status for each conformer.",
+      "reviewed": "2026-12-12",
       "url": "https://www.rdkit.org/docs/source/rdkit.Chem.rdForceFieldHelpers.html"
     },
     {
@@ -261,6 +268,7 @@
       "limitation": "Arrival totals can mask collisions and deadlocks. A synthetic corridor cannot establish real-world crowd behavior.",
       "name": "Social Force Model for Pedestrian Dynamics",
       "relevance": "For crowd.run, hold pedestrian objectives, preferred speeds and obstacle geometry fixed when varying interaction parameters.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/cond-mat/9805244"
     },
     {
@@ -276,6 +284,7 @@
       "limitation": "The model uses the NVIDIA Open Model License. Obtain authorization for source material separately and use independent annotations to verify synchronization.",
       "name": "NVIDIA Audio2Face-3D v3.0 model card",
       "relevance": "face.from_audio maps a spoken line to facial animation on the hosted GPU route. The identity setting chooses a preset speaking style. Measure lip closure times on the destination rig.",
+      "reviewed": "2026-12-12",
       "url": "https://huggingface.co/nvidia/Audio2Face-3D-v3.0"
     }
   ],
@@ -290,15 +299,17 @@
   ],
   "ffmpeg.run": [
     {
-      "limitation": "A trim can preserve original timestamps. Decode the final output and measure flash and click positions on a common clock.",
+      "limitation": "trim and atrim preserve timestamps. If rebasing is needed, preserve the intended inter-stream offset and verify the decoded flash and click on one clock.",
       "name": "FFmpeg trim filters",
       "relevance": "For ffmpeg.run, specify the video and audio cut boundaries and the shared presentation timestamp origin.",
+      "reviewed": "2026-12-12",
       "url": "https://ffmpeg.org/ffmpeg-filters.html#trim"
     },
     {
       "limitation": "Metadata cannot reveal which samples contain the click. Compare against the audible signal and visible flash.",
       "name": "ffprobe reference",
-      "relevance": "For ffmpeg.run, retain stream and frame reports from ffprobe to investigate timestamp differences and dropped frames.",
+      "relevance": "For ffmpeg.run, inspect the finished file separately with ffprobe. Compare stream time bases and per-frame timestamps against the expected timeline when investigating gaps.",
+      "reviewed": "2026-12-12",
       "url": "https://ffmpeg.org/ffprobe.html"
     }
   ],
@@ -316,6 +327,7 @@
       "limitation": "Resolve vertical orientation and pixel-center conventions before scoring. Separate spatial error from an off-by-one frame clock.",
       "name": "Khronos OpenGL ES Shading Language 3.00 specification",
       "relevance": "For glsl.render, use fragment coordinates and the known viewport to derive the expected pixel location of the moving disc.",
+      "reviewed": "2026-12-12",
       "url": "https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf"
     },
     {
@@ -330,7 +342,8 @@
     {
       "limitation": "A crossing heuristic gives no guarantee of the global minimum. Measure the final routed curves and exclude shared endpoints consistently.",
       "name": "A Technique for Drawing Directed Graphs",
-      "relevance": "For graphviz.render, compare how changing rank direction affects crossings in a layered directed graph, using identical nodes and edges.",
+      "relevance": "For graphviz.render, use the dot layout and change rankdir within otherwise identical DOT inputs. Compare crossings on the final routed edges.",
+      "reviewed": "2026-12-12",
       "url": "https://graphviz.org/documentation/TSE93.pdf"
     },
     {
@@ -343,9 +356,10 @@
   ],
   "hair.batch": [
     {
-      "limitation": "The paper covers constrained simulation broadly. Strand stiffness, collisions and moving roots need separate checks on the hair fixture.",
+      "limitation": "XPBD describes a general solver. bend_compliance controls bending. Check strand stretch, moving roots and collisions independently, and distinguish output stride from solver steps.",
       "name": "XPBD paper by Macklin, Müller and Chentanez",
-      "relevance": "For hair.batch, record constraint compliance, substeps, solver iterations and rest lengths when testing stretch.",
+      "relevance": "For hair.batch, record dt, steps, iterations, bend_compliance and the segment rest length calculated from length and segments. Compare stretch over equal simulated durations.",
+      "reviewed": "2026-12-12",
       "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf"
     },
     {
@@ -360,7 +374,8 @@
     {
       "limitation": "The required expression list belongs to the character contract. A valid GLB may have absent or ineffective controls.",
       "name": "Khronos glTF 2.0 specification",
-      "relevance": "For human.build, check skins, morph target deltas and weight animation after GLB export in a second reader.",
+      "relevance": "For human.build, open the exported GLB in a second reader. Check joint and bind-matrix order, inspect target deltas and vary morph weights to test deformation.",
+      "reviewed": "2026-12-12",
       "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
     }
   ],
@@ -419,6 +434,7 @@
       "limitation": "Scale fitting can hide errors in metric depth. Disclose which pixels were rejected and preserve absolute units.",
       "name": "MoGe-2 paper",
       "relevance": "For image.geometry, compare metric depth to calibrated surfaces and separately check normal angles and invalid regions.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2507.02546"
     },
     {
@@ -434,6 +450,7 @@
       "limitation": "Plausible fills can differ from the original. Check edits outside the mask and conduct blinded review inside it.",
       "name": "LaMa paper",
       "relevance": "For image.inpaint, vary mask width and repetitive structure on pristine images with hidden reference pixels.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2109.07161"
     },
     {
@@ -481,12 +498,14 @@
       "limitation": "A binary foreground benchmark cannot establish the accuracy of fractional alpha on translucent hair. Compare against annotated alpha under identical processing.",
       "name": "BiRefNet paper",
       "relevance": "For image.remove_background, retain the exact segmentation checkpoint, resize policy and any alpha refinement in the baseline.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2401.03407"
     },
     {
       "limitation": "MODNet is unavailable as a model setting on this operation. Evaluate temporal stability and general-object performance separately.",
       "name": "MODNet paper",
       "relevance": "For image.remove_background, use MODNet as an external portrait-matting comparison on the same authorized images. The optional local helper processes each frame separately.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2011.11961"
     },
     {
@@ -533,7 +552,8 @@
     {
       "limitation": "Two visits to the same passage can have different variables and choices. Bound loops and disclose unexplored states before claiming coverage.",
       "name": "Ink runtime integration guide",
-      "relevance": "For interactive.play, enumerate the choices offered after each continuation and replay recorded choice sequences from a known initial state.",
+      "relevance": "For the Ink branch of interactive.play, continue until the story needs a choice or ends. Record the available choices and replay the same selections from a known saved state.",
+      "reviewed": "2026-12-12",
       "url": "https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md"
     },
     {
@@ -549,6 +569,7 @@
       "limitation": "Pin the specification revision and renderer subset. Unsupported masks and effects can disappear while most foreground pixels still overlap.",
       "name": "Lottie layer specification",
       "relevance": "For lottie.render, use known parent chains and layer timings to derive expected visible shapes at fixed frames.",
+      "reviewed": "2026-12-12",
       "url": "https://lottie.github.io/lottie-spec/latest/specs/layers/"
     },
     {
@@ -564,6 +585,7 @@
       "limitation": "The visible marker center also depends on camera framing and animation easing. Avoid using the renderer’s own coordinate conversion as the sole reference.",
       "name": "Manim Axes reference",
       "relevance": "For manim.render, record axis ranges and lengths, then independently convert the analytic curve from plot coordinates into scene and frame coordinates.",
+      "reviewed": "2026-12-12",
       "url": "https://docs.manim.community/en/stable/reference/manim.mobject.graphing.coordinate_systems.Axes.html"
     },
     {
@@ -579,6 +601,7 @@
       "limitation": "The paper studies tile mapping. Check normal maps, material plausibility and conspicuous repetition independently of the color seam score.",
       "name": "Tile-Based Texture Mapping on Graphics Hardware",
       "relevance": "For material.synth, inspect repeated texture boundaries both at full size and at lower resolutions where filtering can expose seams.",
+      "reviewed": "2026-12-12",
       "url": "https://graphics.stanford.edu/papers/tile_mapping_gh2004/"
     },
     {
@@ -594,6 +617,7 @@
       "limitation": "A single homography cannot describe a scene with arbitrary depth. Check occlusion order and ground contact separately for people on different planes.",
       "name": "OpenCV planar homography tutorial",
       "relevance": "For matte.render, use each planar card’s pose and the calibrated camera to predict where its marked points project into the frame.",
+      "reviewed": "2026-12-12",
       "url": "https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html"
     },
     {
@@ -622,15 +646,17 @@
   ],
   "measure.cuts": [
     {
-      "limitation": "Adaptive detection is outside this operation. Use separate material for tuning and count false detections from flashes and pans.",
+      "limitation": "PySceneDetect is a separate comparator. Record its color features, window and scene-length rule, use a common matching tolerance and tune on other clips. Count false detections during flashes and pans.",
       "name": "PySceneDetect detector documentation",
       "relevance": "measure.cuts compares successive grayscale frames with a fixed threshold and checks peaks against planned hard cuts. An independent PySceneDetect run can provide an adaptive baseline.",
+      "reviewed": "2026-12-12",
       "url": "https://www.scenedetect.com/docs/latest/api/detectors.html"
     },
     {
       "limitation": "A shot transition can span several frames. Freeze a hard-cut labeling rule and check model rights and resource limits before any trial.",
       "name": "TransNet V2 paper",
       "relevance": "For measure.cuts, this paper gives a learned shot transition method for a possible external comparison.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2008.04838"
     }
   ],
@@ -791,6 +817,7 @@
       "limitation": "A frame average can conceal dropped frames, brief corruption and temporal flicker. Check timeline alignment and inspect worst frames.",
       "name": "Structural similarity index by Wang and colleagues",
       "relevance": "For media.transcode, pin luma conversion, dynamic range, window and scale before comparing frame pairs at matched delivery bitrate.",
+      "reviewed": "2026-12-12",
       "url": "https://www.cns.nyu.edu/~lcv/ssim/"
     }
   ],
@@ -808,6 +835,7 @@
       "limitation": "Valid syntax cannot ensure legibility. Pin fonts and viewport width and check clipping and text overlap after layout.",
       "name": "Mermaid flowchart syntax guide",
       "relevance": "For mermaid.render, freeze the Unicode labels and subgraphs in the source and verify each expected label in the rendered diagram.",
+      "reviewed": "2026-12-12",
       "url": "https://mermaid.js.org/syntax/flowchart.html"
     },
     {
@@ -820,9 +848,10 @@
   ],
   "mesh.collision": [
     {
-      "limitation": "Overall overlap can remain high when a narrow opening is blocked. Require an independent object to pass through the channel.",
+      "limitation": "Fix threshold, max_hulls and grid resolution. High overlap can hide a blocked opening. Test passage through it separately.",
       "name": "CoACD paper and project",
-      "relevance": "For mesh.collision, compare the decomposition with a single hull at a fixed occupancy grid resolution and record the hull count.",
+      "relevance": "mesh.collision uses CoACD and estimates coverage by sampling. For an independent check, compare its hulls with a single hull on the same occupancy grid and record hull count.",
+      "reviewed": "2026-12-12",
       "url": "https://colin97.github.io/CoACD/"
     },
     {
@@ -842,23 +871,26 @@
   ],
   "mix.build": [
     {
-      "limitation": "A correct total level does not ensure dialogue clarity. Check ducking and the delivered channel layout separately.",
+      "limitation": "The built-in report does not establish revision 5 compliance. Check dialogue clarity, ducking and channel layout separately.",
       "name": "ITU-R BS.1770-5",
-      "relevance": "For mix.build, measure integrated programme loudness and true peak using a meter implementing the declared revision.",
+      "relevance": "For mix.build, check integrated programme loudness and true peak with an independent BS.1770-5 meter. The worker describes its own measurements against BS.1770-4.",
+      "reviewed": "2026-12-12",
       "url": "https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en"
     },
     {
-      "limitation": "Other destinations may have different targets. Declare the actual target and peak ceiling before mixing.",
+      "limitation": "The preset allows ±1 LU. R 128 limits that allowance to cases where the target is impractical. Linear production and distribution can require different peak ceilings.",
       "name": "EBU R 128",
-      "relevance": "For mix.build, this recommendation supplies a delivery profile when the destination explicitly uses EBU loudness normalization.",
+      "relevance": "For mix.build, the broadcast preset targets −23 LUFS with a −1 dBTP ceiling. Check the destination’s EBU R 128 requirements on the delivered mix.",
+      "reviewed": "2026-12-12",
       "url": "https://tech.ebu.ch/publications/r128"
     }
   ],
   "model.preview": [
     {
-      "limitation": "The open Docker image carries F3D only on amd64. A silhouette can hide thickness and surface errors. Check openings and fins from a second angle.",
+      "limitation": "The open Docker image carries F3D only on amd64. Projection and background are not call parameters. Use a second view to check depth and openings.",
       "name": "F3D upstream project",
-      "relevance": "For model.preview, fix model orientation, camera projection, framing and background before extracting a silhouette.",
+      "relevance": "For model.preview, fix the input orientation, view, width and height. F3D fits the camera to the model. Record the projection and background when comparing silhouettes.",
+      "reviewed": "2026-12-12",
       "url": "https://github.com/f3d-app/f3d"
     }
   ],
@@ -876,6 +908,7 @@
       "limitation": "A rigid foot can conceal joint popping or leg stretching. Inspect transitions, pelvis continuity and intended pivots.",
       "name": "Footskate Cleanup for Motion Capture Editing",
       "relevance": "For motion.retarget, label contact intervals independently and measure world-space foot motion while each planted foot should stay still.",
+      "reviewed": "2026-12-12",
       "url": "https://research.cs.wisc.edu/graphics/Gallery/kovar.vol/Cleanup/"
     }
   ],
@@ -891,6 +924,7 @@
       "limitation": "The basic interval-and-pitch matcher has no track or velocity arguments. Enforce both conditions before matching and define how sustain affects note endings.",
       "name": "mir_eval transcription matching",
       "relevance": "For music.midi, use one-to-one note matching with declared onset, offset and pitch tolerances and an explicit tempo map.",
+      "reviewed": "2026-12-12",
       "url": "https://mir-eval.readthedocs.io/latest/api/transcription.html"
     }
   ],
@@ -919,9 +953,10 @@
   ],
   "particles.batch": [
     {
-      "limitation": "The paper uses a different sequential dam-break setup. Collect matched reference footage for this geometry before drawing conclusions about MPM or SPH.",
+      "limitation": "Calibrate length and time and align the axes first. The study uses a different channel and sequential releases. Collect footage for the actual geometry.",
       "name": "Sequential dam-break experiment and SPH comparison",
-      "relevance": "For particles.batch, compare the simulated and filmed water fronts at synchronized times using a common length scale and release instant.",
+      "relevance": "For particles.batch, compare simulated and filmed fronts at matched release times and scales. Newton MPM uses metres and seconds with Z up. Warp SPH uses example units with Y up.",
+      "reviewed": "2026-12-12",
       "url": "https://www.mdpi.com/2077-1312/8/11/905"
     },
     {
@@ -977,9 +1012,10 @@
   ],
   "physics.run": [
     {
-      "limitation": "End this test before contact. Collision response, friction and restitution require separate evidence.",
+      "limitation": "Control passive forces and stop before contact. Collision response, friction and restitution require separate evidence.",
       "name": "MuJoCo computation guide",
-      "relevance": "For physics.run, record the integrator and time step and compare the free trajectory against an analytic solution at identical timestamps.",
+      "relevance": "For physics.run, read the integrator and timestep from the MuJoCo model. Account for sample stride when comparing free motion with an analytic solution.",
+      "reviewed": "2026-12-12",
       "url": "https://mujoco.readthedocs.io/en/stable/computation/index.html"
     },
     {
@@ -995,14 +1031,16 @@
       "limitation": "Confirm coordinate axes, image crop and pixel origin first. Fitting a camera to the scoring marks would hide framing errors.",
       "name": "OpenCV camera calibration and 3D reconstruction",
       "relevance": "For previs.render, independently project surveyed marks using known camera intrinsics, extrinsics and the declared lens model.",
+      "reviewed": "2026-12-12",
       "url": "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
     }
   ],
   "puppet.render": [
     {
-      "limitation": "Use the renderer’s declared axis and transform conventions. A zero joint gap can still hide reversed rotations or mistimed mouth sprites.",
+      "limitation": "CSS supplies the matrix convention for comparison. Check the rig’s axes, rotation signs and sprite timing even when the hinge stays connected.",
       "name": "W3C CSS Transforms Level 1",
-      "relevance": "For puppet.render, independently calculate a hinge position by composing translations around the pivot and the parent and child rotations.",
+      "relevance": "For puppet.render, independently map each local pivot to its attachment in the parent image. Include scale and rotation before composing with the parent transform.",
+      "reviewed": "2026-12-12",
       "url": "https://www.w3.org/TR/css-transforms-1/"
     },
     {
@@ -1027,6 +1065,7 @@
       "limitation": "The operation has no ICP variant switch. Symmetry and weak overlap can cause false alignment. Score withheld landmarks in physical units and retain failed fits.",
       "name": "Open3D ICP registration guide",
       "relevance": "real2sim.fit_pose initializes with point-to-plane ICP, then applies bounded refinement. An external point-to-point baseline can use the same initial transforms and observations.",
+      "reviewed": "2026-12-12",
       "url": "https://www.open3d.org/docs/release/tutorial/pipelines/icp_registration.html"
     },
     {
@@ -1112,6 +1151,7 @@
       "limitation": "Time stretching can preserve pitch by design. Keep that mode separate and check aliasing and drum transients beyond tone frequency.",
       "name": "FFmpeg asetrate filter",
       "relevance": "For sound.resample, independently check the varispeed relation between playback rate, pitch and duration using a known tone.",
+      "reviewed": "2026-12-12",
       "url": "https://ffmpeg.org/ffmpeg-filters.html#asetrate"
     }
   ],
@@ -1133,9 +1173,10 @@
   ],
   "splat.train": [
     {
-      "limitation": "Keep evaluation views out of training and initialization. Performance and licensing for the original research implementation do not transfer to Brush.",
+      "limitation": "Validation images may have influenced camera solving or initial points. Isolate those stages for a strict holdout. Assess Brush performance and licensing separately.",
       "name": "3D Gaussian Splatting paper and project",
-      "relevance": "splat.train uses Brush to optimize Gaussian splats from calibrated views on a hosted GPU. The paper describes the representation. Freeze the training budget and compare held-out views.",
+      "relevance": "splat.train uses Brush on a GPU. Fix steps and holdout_every, then compare validation views excluded from training. The paper describes the underlying representation.",
+      "reviewed": "2026-12-12",
       "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/"
     }
   ],
@@ -1144,6 +1185,7 @@
       "limitation": "The state chart is a reference model. Check valid and invalid paths independently and avoid assuming the compiler implements SCXML.",
       "name": "W3C State Chart XML specification",
       "relevance": "For story.compile, use an independent state diagram with guarded transitions to represent acquisition of the key and permission to open the door.",
+      "reviewed": "2026-12-12",
       "url": "https://www.w3.org/TR/scxml/"
     },
     {
@@ -1172,9 +1214,10 @@
   ],
   "svg.trace": [
     {
-      "limitation": "Boundary overlap can miss filled holes and merged components. Count gaps and enclosed regions separately.",
+      "limitation": "Fill rules and stroke joins are evaluation conditions. Boundary overlap can miss filled holes and merged components. Count gaps and enclosed regions separately.",
       "name": "W3C SVG 2 painting specification",
-      "relevance": "For svg.trace, pin fill rules, strokes, joins and rasterization scale when comparing vector output against the source contour.",
+      "relevance": "For svg.trace, inspect the SVG fill rules, strokes and joins and use a fixed rasterization scale to compare contours. The call exposes tracing settings such as path_precision.",
+      "reviewed": "2026-12-12",
       "url": "https://www.w3.org/TR/SVG2/painting.html"
     },
     {
@@ -1187,9 +1230,10 @@
   ],
   "typst.compile": [
     {
-      "limitation": "Font substitution can change line breaks. Check missing glyphs and table overflow separately and align the PDF coordinate origin before scoring.",
+      "limitation": "Disabling fallback can leave missing-glyph boxes. Check line breaks and table overflow and align the PDF coordinate origin before scoring.",
       "name": "Typst text and font fallback reference",
-      "relevance": "For typst.compile, freeze the font files, fallback order and language settings before comparing glyph positions against an approved proof.",
+      "relevance": "For typst.compile, pin the available fonts in the environment and set font order, fallback and language in the document. Compare glyph positions with an approved proof.",
+      "reviewed": "2026-12-12",
       "url": "https://typst.app/docs/reference/text/text/"
     },
     {
@@ -1202,9 +1246,10 @@
   ],
   "video.camera_solve": [
     {
-      "limitation": "Small residuals on the fitted features can coexist with incorrect motion. Include low-parallax and moving-foreground cases.",
+      "limitation": "Low reprojection error on fitted features cannot establish metric scale or correct motion. Include low-parallax shots and moving foregrounds.",
       "name": "AliceVision upstream project",
-      "relevance": "For video.camera_solve, compare estimated camera paths against independent control points and retain the solved-frame fraction.",
+      "relevance": "For video.camera_solve, align the estimated path to independent control points and retain the solved-frame fraction. The worker sets scene scale using depth_m.",
+      "reviewed": "2026-12-12",
       "url": "https://github.com/alicevision/AliceVision"
     }
   ],
@@ -1213,6 +1258,7 @@
       "limitation": "Framewise renormalization can conceal flicker. Relative depth results cannot justify claims about absolute distances.",
       "name": "Video Depth Anything paper",
       "relevance": "For video.depth, compare relative depth ordering against labeled pairs and measure drift on tracked surfaces.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2501.12375"
     }
   ],
@@ -1271,6 +1317,7 @@
       "limitation": "Inspect disocclusions, thin edges and shot boundaries separately. Averaging with unchanged input frames inflates apparent performance.",
       "name": "FILM paper",
       "relevance": "For video.interpolate, withhold true intermediate frames from high-frame-rate footage and score reconstruction at their timestamps.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2202.04901"
     }
   ],
@@ -1361,6 +1408,7 @@
       "limitation": "Inspect text, texture drift and invented detail. This restoration paper leaves checkpoint size and latency on the target worker to be verified separately.",
       "name": "SeedVR2 paper",
       "relevance": "For video.upscale, downsample known high-resolution footage and compare restored output with the original and a fixed resize baseline.",
+      "reviewed": "2026-12-12",
       "url": "https://arxiv.org/abs/2506.05301"
     }
   ],
@@ -1369,6 +1417,7 @@
       "limitation": "Advancing an animation clock alone does not demonstrate a painted frame. Check decoded output for repetition and stale content.",
       "name": "W3C Web Animations timing model",
       "relevance": "For web.capture, compare requested timeline times against a counter and the independent expected position of an animated marker.",
+      "reviewed": "2026-12-12",
       "url": "https://www.w3.org/TR/web-animations-1/"
     },
     {

@@ -26,6 +26,8 @@ test, a parody or a joke. Label work made with these ops as altered wherever it 
 
 Add any required watermark yourself. The engine adds none.
 
+Use one alias per approved file. Compare the edit with the same donor. Clarify uncertain references.
+Listen and check timing first. Convert only incompatible inputs. Transcribe only on request or to investigate a specific issue.
 `audio.clean` changes no identity. It removes steady noise, hum and room tone from a take and gives back a take with
 the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The
 sample values change: that is the cleaning.

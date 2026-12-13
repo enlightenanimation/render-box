@@ -39,7 +39,7 @@ Speech to text with whisper.cpp (the small multilingual model) from any audio or
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Whisper paper](https://arxiv.org/abs/2212.04356) · For audio.transcribe, compare normalized transcripts with licensed human references by language and recording conditions.
+- [Whisper paper](https://arxiv.org/abs/2212.04356) · Reviewed 2026-12-12 · For audio.transcribe, compare normalized transcripts with licensed human references by language and recording conditions.
   **Limit** · Recognition accuracy can flag changes in words after conversion. Speaker similarity still needs independent listening tests.
-- [whisper.cpp implementation](https://github.com/ggml-org/whisper.cpp) · audio.transcribe uses whisper.cpp with the multilingual small model. The operation accepts audio and an optional language. Record the worker revision and model when comparing results.
+- [whisper.cpp implementation](https://github.com/ggml-org/whisper.cpp) · Reviewed 2026-12-12 · audio.transcribe uses whisper.cpp. The worker defaults to multilingual small and accepts audio and an optional language. Record the exact worker and model file when comparing timings.
   **Limit** · The operation exposes no model or quantization selector. Verify word timings against manual alignments and measure this build separately.

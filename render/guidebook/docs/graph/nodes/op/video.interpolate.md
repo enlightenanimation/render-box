@@ -25,5 +25,5 @@ Doubles or quadruples a clip's frame rate by drawing the frames between (FILM, A
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [FILM paper](https://arxiv.org/abs/2202.04901) · For video.interpolate, withhold true intermediate frames from high-frame-rate footage and score reconstruction at their timestamps.
+- [FILM paper](https://arxiv.org/abs/2202.04901) · Reviewed 2026-12-12 · For video.interpolate, withhold true intermediate frames from high-frame-rate footage and score reconstruction at their timestamps.
   **Limit** · Inspect disocclusions, thin edges and shot boundaries separately. Averaging with unchanged input frames inflates apparent performance.

@@ -31,7 +31,7 @@ A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in C
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Mermaid flowchart syntax guide](https://mermaid.js.org/syntax/flowchart.html) · For mermaid.render, freeze the Unicode labels and subgraphs in the source and verify each expected label in the rendered diagram.
+- [Mermaid flowchart syntax guide](https://mermaid.js.org/syntax/flowchart.html) · Reviewed 2026-12-12 · For mermaid.render, freeze the Unicode labels and subgraphs in the source and verify each expected label in the rendered diagram.
   **Limit** · Valid syntax cannot ensure legibility. Pin fonts and viewport width and check clipping and text overlap after layout.
 - [Mermaid CLI input, theme and background options](https://github.com/mermaid-js/mermaid-cli) · Reviewed 2026-12-12 · mermaid.render invokes mmdc on the supplied diagram with theme and background, plus width and scale when provided. SVG is the default format.
   **Limit** · The worker selects browser configuration. A successful export alone does not establish label fit or legibility.

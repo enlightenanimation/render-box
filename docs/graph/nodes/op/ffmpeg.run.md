@@ -47,7 +47,7 @@ Raw ffmpeg arguments on the CPU, behind an allowlist of options, codecs, filters
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [FFmpeg trim filters](https://ffmpeg.org/ffmpeg-filters.html#trim) · For ffmpeg.run, specify the video and audio cut boundaries and the shared presentation timestamp origin.
-  **Limit** · A trim can preserve original timestamps. Decode the final output and measure flash and click positions on a common clock.
-- [ffprobe reference](https://ffmpeg.org/ffprobe.html) · For ffmpeg.run, retain stream and frame reports from ffprobe to investigate timestamp differences and dropped frames.
+- [FFmpeg trim filters](https://ffmpeg.org/ffmpeg-filters.html#trim) · Reviewed 2026-12-12 · For ffmpeg.run, specify the video and audio cut boundaries and the shared presentation timestamp origin.
+  **Limit** · trim and atrim preserve timestamps. If rebasing is needed, preserve the intended inter-stream offset and verify the decoded flash and click on one clock.
+- [ffprobe reference](https://ffmpeg.org/ffprobe.html) · Reviewed 2026-12-12 · For ffmpeg.run, inspect the finished file separately with ffprobe. Compare stream time bases and per-frame timestamps against the expected timeline when investigating gaps.
   **Limit** · Metadata cannot reveal which samples contain the click. Compare against the audible signal and visible flash.

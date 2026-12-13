@@ -9,6 +9,10 @@ Read `render-box` first for the call flow and `render-box-worlds` for worlds, ve
 reference world from a plate, edits a Blender scene against it, and measures the scene against the film until the
 gaps are inside tolerance. Every step is an op with a scored `out/metrics.json`; a failed blocker refuses by name.
 
+For inspection alone, reuse the existing world and matching comparison passes. Stop after reporting the object
+queue and suggested frames. A second pass with altered tolerances answers a different question. Propose it
+separately only if a specific discrepancy needs investigation.
+
 ## The loop
 
 1. **Solve the plate.** `video.camera_solve` on the frames (at least 30 with parallax). It gives `out/cameras.json`,

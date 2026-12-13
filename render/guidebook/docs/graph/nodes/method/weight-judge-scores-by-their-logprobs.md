@@ -2,9 +2,9 @@
 
 Method · `method:weight-judge-scores-by-their-logprobs`
 
-Ask the judge model for a single score token, read the logprobs of every score value, and use the probability-weighted mean as the score.
+LLM-as-a-Verifier computes a continuous score from the probabilities of allowed score tokens and can average across criteria and repeated checks.
 
-- Source: no primary locator meeting the rule for this node type has been verified
+- Source: https://arxiv.org/html/2607.05391v1
 - Also called: g-eval weighting, llm-as-a-verifier, logprob scoring
 
 ## When to use
@@ -17,15 +17,15 @@ Use the expected score over the judge's score-token distribution instead of the 
 
 ## Inputs
 
-Judge prompt, candidate output, an API exposing top logprobs for the score position.
+A judge prompt, candidate output and access to the scoring-token probabilities.
 
 ## Method
 
-Constrain the reply to one score token; request top-k logprobs; renormalise over valid score tokens; compute the weighted mean; optionally average over repeated prompts or criteria.
+Map each valid score token to a value. Check that every required token is represented. Compute the probability-weighted mean over the scoring vocabulary and record any missing support before averaging across criteria.
 
 ## Expected artifact
 
-A continuous score per candidate with fewer ties.
+A continuous score with a record of the scoring vocabulary and probability coverage.
 
 ## Check
 
@@ -37,4 +37,4 @@ Score tokens split across tokenisations, or the API returns too few logprobs, so
 
 ## Provenance
 
-saved reference (LLM-as-a-Verifier)
+Kwok et al., LLM-as-a-Verifier, equation 3.1. Incomplete score-token coverage requires separate review.

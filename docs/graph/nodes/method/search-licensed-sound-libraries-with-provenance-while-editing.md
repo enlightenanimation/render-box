@@ -2,9 +2,9 @@
 
 Method · `method:search-licensed-sound-libraries-with-provenance-while-editing`
 
-While an agent edits video, it searches open-licensed sound and music libraries by keyword, keeps only allowed licences and records the source and licence beside each cue.
+FableCut searches Openverse for music and sound effects. It stores source and licence details for each imported track and lists credits for media used in an edit.
 
-- Source: no primary locator meeting the rule for this node type has been verified
+- Source: https://github.com/ronak-create/fablecut/blob/4b8570074cc90f46316016120f11b6cf2d157944/music.js
 - Status: proposed
 - Also called: Openverse, SFX search, free sound effects
 - 'sfx search' also names, in rank order: `method:source-film-media-from-own-library-before-generating`
@@ -15,7 +15,7 @@ An edit needs whooshes, room tone or music and no generated or purchased audio i
 
 ## Decide
 
-Pick CC0, CC-BY or public domain results; refuse non-commercial or unknown licences.
+Check permitted use and attribution against the source for each cue. Hold items whose terms or permissions remain unclear.
 
 ## Inputs
 
@@ -23,7 +23,7 @@ Cue list with descriptions and durations.
 
 ## Method
 
-Query the open library API per cue; filter by licence; download; trim and loudness-match; write a provenance row with URL, author and licence.
+Review the source page, creator and licence for each result. Keep that metadata attached to the chosen media and check the credits against the final edit.
 
 ## Expected artifact
 
@@ -39,8 +39,9 @@ Cue sounds right but manifest shows unknown licence: replace it.
 
 ## Provenance
 
-saved reference (Openverse API, Freesound, Jamendo)
+FableCut music.js uses the Openverse API for search and attribution. Cue review remains a proposed check.
 
 ## Links
 
+- part of [FableCut](../repo/ronak-create--fablecut.md) (`repo:ronak-create/fablecut`): graph-locators.json: definition read in ronak-create/fablecut at 4b8570074cc90f46316016120f11b6cf2d157944, music.js
 - uses [Openverse API](../project/openverse-api.md) (`project:openverse-api`): method:search-licensed-sound-libraries-with-provenance-while-editing provenance names 'openverse api'
