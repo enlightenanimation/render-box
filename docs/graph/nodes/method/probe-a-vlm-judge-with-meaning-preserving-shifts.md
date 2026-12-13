@@ -2,9 +2,9 @@
 
 Method · `method:probe-a-vlm-judge-with-meaning-preserving-shifts`
 
-Before trusting a vision-language model as a gate, re-ask it on the same frame shifted by a pixel or re-encoded; unstable answers mean the vote is noise.
+Ask the same question about an image and slightly shifted copies. Compare the answers to test visual stability before relying on a verdict.
 
-- Source: no primary locator meeting the rule for this node type has been verified
+- Source: https://arxiv.org/html/2511.11206v1
 - Also called: model vote robustness, one pixel shift, vlm judge stability
 
 ## When to use
@@ -17,11 +17,11 @@ Accept the VLM verdict only if it holds across small meaning-preserving perturba
 
 ## Inputs
 
-The frame; the question; three to five perturbed copies (1 px shifts, a crop margin, a re-encode).
+An image, a fixed question with a limited answer set and image variants that preserve the question’s meaning.
 
 ## Method
 
-Ask the same question on each copy with the same prompt and seed; count agreement; record it with the verdict.
+Keep the question fixed and collect the answer for each variant, including the original. Record how often answers differ. Identical answers give zero answer entropy.
 
 ## Expected artifact
 
@@ -37,4 +37,4 @@ Different answers for frames a person cannot tell apart.
 
 ## Provenance
 
-saved reference
+Rosenfeld, Glazer and Fetaya, Questioning the Stability of Visual Question Answering, sections 3.1–3.2 and 4.1. The acceptance threshold is a local choice.

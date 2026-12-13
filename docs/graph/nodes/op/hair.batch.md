@@ -28,7 +28,7 @@ Steps many copies (rows) of a head of hair at once on a GPU with Warp (Apache-2.
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [XPBD paper by Macklin, Müller and Chentanez](https://matthias-research.github.io/pages/publications/XPBD.pdf) · For hair.batch, record constraint compliance, substeps, solver iterations and rest lengths when testing stretch.
-  **Limit** · The paper covers constrained simulation broadly. Strand stiffness, collisions and moving roots need separate checks on the hair fixture.
+- [XPBD paper by Macklin, Müller and Chentanez](https://matthias-research.github.io/pages/publications/XPBD.pdf) · Reviewed 2026-12-12 · For hair.batch, record dt, steps, iterations, bend_compliance and the segment rest length calculated from length and segments. Compare stretch over equal simulated durations.
+  **Limit** · XPBD describes a general solver. bend_compliance controls bending. Check strand stretch, moving roots and collisions independently, and distinguish output stride from solver steps.
 - [Müller, Chentanez and Kim on inextensible hair and fur](https://matthias-research.github.io/pages/publications/FTLHairFur.pdf) · Reviewed 2026-12-12 · hair.batch exposes bend_compliance, iterations, dt, strands and segments. The paper motivates a controlled comparison of stretch_max and root_drift_max_m for the same head motion and forcing.
   **Limit** · The paper introduces a different strand solver. The worker applies sequential XPBD constraints with head and floor projection. Do not assume exact inextensibility or full strand interaction.

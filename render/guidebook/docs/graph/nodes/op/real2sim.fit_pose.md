@@ -30,7 +30,7 @@ Snaps one object's model onto its reference points: the move (and, asked, the sc
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Open3D ICP registration guide](https://www.open3d.org/docs/release/tutorial/pipelines/icp_registration.html) · real2sim.fit_pose initializes with point-to-plane ICP, then applies bounded refinement. An external point-to-point baseline can use the same initial transforms and observations.
+- [Open3D ICP registration guide](https://www.open3d.org/docs/release/tutorial/pipelines/icp_registration.html) · Reviewed 2026-12-12 · real2sim.fit_pose initializes with point-to-plane ICP, then applies bounded refinement. An external point-to-point baseline can use the same initial transforms and observations.
   **Limit** · The operation has no ICP variant switch. Symmetry and weak overlap can cause false alignment. Score withheld landmarks in physical units and retain failed fits.
 - [AHa-3D author implementation of pose refinement](https://github.com/KevinXu02/aha-3d) · Reviewed 2026-12-12 · real2sim.fit_pose combines a point-to-plane ICP initialization with bounded least squares on the chosen dof. Check max_shift_m, max_rotation_deg, max_scale and min_fitness.
   **Limit** · The worker reimplements the approach. A low residual can correspond to the wrong symmetric orientation or an incomplete surface.

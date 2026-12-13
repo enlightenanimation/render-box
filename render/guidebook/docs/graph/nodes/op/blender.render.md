@@ -47,7 +47,7 @@ Final Blender frames, on a GPU where the machine has one (the hosted engine asks
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Intel Open Image Denoise guide](https://www.openimagedenoise.org/documentation.html) · For blender.render, compare the denoise setting on and off with the same camera and a converged reference. For a separate Open Image Denoise test, record linear color, albedo and normal passes.
+- [Intel Open Image Denoise guide](https://www.openimagedenoise.org/documentation.html) · Reviewed 2026-12-12 · For blender.render, compare the denoise setting on and off with the same camera and a converged reference. For a separate Open Image Denoise test, record linear color, albedo and normal passes.
   **Limit** · The operation exposes a denoise switch. Auxiliary denoiser inputs belong to the independent test. Inspect thin and refractive detail separately.
 - [Blender Cycles sampling and final-frame denoising](https://github.com/blender/blender/blob/main/intern/cycles/blender/addon/properties.py) · Reviewed 2026-12-12 · blender.render exposes samples, denoise, resolution_percentage and format. Compare like-sized final frames with the same camera and explicit denoise setting.
   **Limit** · Automatic denoising can alter detail. Render Box applies its own allowed settings and limits, irrespective of the full Blender property list.

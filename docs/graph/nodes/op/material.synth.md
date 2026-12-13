@@ -29,7 +29,7 @@ Draws a tileable physically based material from a graph of real material names a
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Tile-Based Texture Mapping on Graphics Hardware](https://graphics.stanford.edu/papers/tile_mapping_gh2004/) · For material.synth, inspect repeated texture boundaries both at full size and at lower resolutions where filtering can expose seams.
+- [Tile-Based Texture Mapping on Graphics Hardware](https://graphics.stanford.edu/papers/tile_mapping_gh2004/) · Reviewed 2026-12-12 · For material.synth, inspect repeated texture boundaries both at full size and at lower resolutions where filtering can expose seams.
   **Limit** · The paper studies tile mapping. Check normal maps, material plausibility and conspicuous repetition independently of the color seam score.
 - [Physically Based material table at the worker’s recorded revision](https://raw.githubusercontent.com/AntonPalmqvist/physically-based-api/bed520ab9800de4fc9800304f6557f85ce788e69/deploy/v2/materials.json) · Reviewed 2026-12-12 · material.synth takes graph and optional seed. Named base and secondary materials start from this data. Pattern, tile_m and relief_mm in the graph affect procedural map generation.
   **Limit** · The upstream table supplies material properties. The worker synthesizes detail and normal maps. A named material does not establish measured spatial texture or a calibrated response under arbitrary lights.

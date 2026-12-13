@@ -216,8 +216,13 @@ class Guides:
             # search abstained on a sentence. Literal listings stay intact.
             if "candidates" in answer and (
                     (not kind and not matches and not skills and len(wanted) >= 5)
-                    or (kind in (None, "node", "skill") and _KEEP_VOICE.search(text))):
+                    or (kind in (None, "node", "skill") and (
+                        _KEEP_VOICE.search(text) or _INQUIRY.search(text.casefold())
+                        or _MISSING_MASK.search(text)
+                        or (_PROVIDER_QUERY.search(text.casefold()) and _PROVIDER_TERMS.search(text.casefold()))))):
                 answer["candidates"] = []
+            if answer.get("candidates") and _verification_only(kind, matches, text.casefold()):
+                answer["candidates"] = _without_face_edits(answer["candidates"])
             answer["matches"], answer["skills"] = matches, skills
         return answer
 
@@ -443,8 +448,8 @@ _BRIEFS = (
      'fit|alignment|align|register|snap|line up|lines up|match|对齐|配准|重合|拟合',
      'pose|rigid|mesh|rotate|rotation|transform|object model|模型|位姿|旋转|平移|刚体'),
     ('real2sim.fit_light',
-     'lighting|light power|lamp|lamps|dimmer|lamp power|灯光|灯的功率|光源强度',
-     'fit|estimate|recover|match|inverse|solve|反推|拟合|估算|还原',
+     'lighting|light power|lamp|lamps|dimmer|lamp power|盏灯|灯光|灯的功率|光源强度',
+     'fit|estimate|recover|match|inverse|solve|反推|拟合|算出|估算|还原',
      'reference frame|footage|photograph|render|frame|实拍|照片|参考图|渲染'),
     ('cad.build',
      'parametric|cad|build123d|occt|参数化|机械制图|零件建模',
@@ -465,13 +470,49 @@ _BRIEFS = (
     ('audio.measure', 'mix|recording|audio|录音|混音|音频', 'loudness|louder|quieter|volume|响度|音量', 'measure|reading|levels|测量|读数|测一下'),
     ('sound.measure', 'mix|master|mastering|混音|母带', 'true peak|lufs|真峰值', 'compliance|limit|delivery|pass|验收|超标|达标|交付'),
     ('image.convert', 'image|picture|photo|jpeg|png|照片|图片|图像', 'resize|downsize|downsized|shrink|缩小|缩到|等比缩放|改尺寸'),
-    ('image.cutout', 'mask|matte|蒙版|掩码|遮罩', 'feather|soften|羽化|柔化', 'alpha|transparency|transparent|透明|抠图'),
+    ('image.cutout', 'mask|matte|蒙版|掩码|遮罩', 'feather|soften|羽化|柔化', 'alpha|transparency|transparent|cut out|cutout|透明|抠图'),
+    ('image.segment', 'photo|still|picture|image|照片|图片|静帧', 'objects|items|instances|物品|物体|对象|实例',
+     'masks|separate masks|each mask|蒙版|掩码|遮罩', 'separate|individual|each|per object|各|每个|逐个|分别'),
+    ('image.remove_background', 'prop|product|subject|photo|picture|道具|商品|物品|照片|主体',
+     'remove background|transparent cutout|去背|去掉背景|透明底'),
     ('image.geometry', 'image|photo|still|照片|图片|单图', 'normal map|normals|surface|法线|表面', 'pixel|distance|depth|像素|距离|深度'),
     ('video.mocap', 'actor|performer|dancer|dance|舞蹈|舞步|人物|演员', 'skeleton|skeletal|骨架|骨骼', 'rotation|rotations|bvh|joint angles|转动|旋转|关节角'),
     ('media.join', 'clips|segments|片段|视频', 'stream copy|without reencoding|lossless|码流|不重编码|无损', 'join|combine|merge|拼接|接成|合并'),
     ('media.concat', 'clips|segments|片段|短视频', 'concatenate|put together|join|assemble|拼接|拼成|合并'),
     ('media.evidence', 'scene changes|shot changes|cuts|场景切换|切点', 'timestamps|frame times|timing|时间戳|帧时间', 'audio|speech|音频|语音'),
-    ('web.snapshot', 'browser|webpage|html|web page|网页|浏览器', 'still|screenshot|snapshot|静帧|截图|快照'),
+    ('web.snapshot', 'browser|webpage|html|web page|网页|浏览器', 'still|screenshot|snapshot|静止|静态图|静帧|截图|快照'),
+    # Require the object and the requested transformation or measurement.
+    ('hair.batch', 'hair|strands|tresses|头发|发丝|毛发',
+     'stiffness|bending|damping|elasticity|刚度|阻尼|弯曲|弹性',
+     'simulate|simulation|sweep|compare|motion|solver|dynamics|parameters|variants|仿真|模拟|扫描|比较|对比|运动|动力学|参数|多组'),
+    ('measure.xray', 'scene|reconstruction|room|场景|重建|房间', 'object|objects|物体|物件|物品',
+     'discrepancy|disagreement|deviation|mismatch|误差|偏差|不一致|差异', 'frames|views|逐帧|几帧|视角'),
+    ('measure.visual', 'render|rendered|rerendered|frames|renders|渲染|成片|画面',
+     'compare|against|reference|对比|对照|比对|参考', 'drift|difference|differences|变化|差异|偏移'),
+    ('measure.replay', 'run records|render logs|render records|运行记录|渲染记录|调用记录',
+     'same settings|same parameters|repeat|rerun|同样设置|相同参数|同一参数|重跑|复现'),
+    ('media.transcode', 'video|movie|clip|footage|视频|影片|片源',
+     'convert|transcode|reencode|encode|转码|编码成|转成', 'hevc|h 264|h 265|h264|h265|vp9|av1|prores'),
+    ('media.concat', 'clip|video|clips|视频|片段', 'trim|cut|extract|剪切|截取|裁剪', 'join|combine|merge|拼接|合并'),
+    ('media.probe', 'clip|movie|film|video|media|视频|影片|成片|素材',
+     'duration|length|running time|runtime|时长|长度', 'resolution|dimensions|frame size|分辨率|画幅|尺寸'),
+    ('media.verify', 'media file|movie file|video file|footage|视频文件|素材文件|片源',
+     'check|validate|integrity|decodes|corrupted|readable|检查|校验|损坏|能否解码'),
+    ('blender.render', 'blend|blender', 'frame|frames|一帧|单帧|帧图',
+     'materials|textures|full quality|final quality|材质|贴图|成片质量'),
+    ('video.mocap', 'actor|dancer|performer|舞者|演员|人物',
+     'body motion|body movements|full body|全身动作|全身运动|身体动作',
+     'clip|video|footage|recording|录像|视频|实拍'),
+    ('image.inpaint', 'marked area|painted mask|white mask|涂白|刷白|白色蒙版|涂抹区域',
+     'erase|remove|擦掉|抹去|去除|擦除', 'restore|fill|repair|补齐|补全|修复|填补'),
+    ('audio.speak', 'sentences|lines|paragraph|句子|几句|两句|台词|一段话',
+     'narrator|voiceover|spoken|read aloud|朗读|念|读出', 'delivery|spoken take|tone|voice|语气|口气|语调|声线'),
+    ('audio.adr', 'line|sentence|phrase|句子|台词|对白',
+     'punch in|punch|new reading|retake|replace|补录|重录|替换', 'soundtrack|mix|audio track|混音|音轨|原声'),
+    ('measure.layout', 'svg|vector|矢量图', 'label|labels|text|caption|文字|标签',
+     'collide|overlap|safe area|safe edge|bounds|重叠|安全区|边界'),
+    ('video.face_match', 'actor|actress|performer|cast|演员|选角', 'face|facial|portrait|脸部|人脸|肖像',
+     'similarity|compare|compare faces|相似度|比对|比较'),
     # Facial motion, likeness and speech.
     ('video.face_replace',
      'stand in|body double|stunt double|understudy|face donor|donor|供体|替身|替演|代演',
@@ -504,8 +545,8 @@ _BRIEFS = (
      'narrator|voiceover|narration|speech|voice actor|旁白|配音|台词|念白|广告词|朗读',
      'emphasis|stress|whisper|intonation|emphasize|emphasise|prosody|word by word|逐词|逐字重音|重读|读重|强调|重音|语调|轻声'),
     ('audio.line_check',
-     'script|dialogue|written line|written script|scripted words|scripted line|文案|脚本|台词|台本|对白|原稿',
-     'misread|omissions|skipped|skipping|omitted|word error|missing words|漏读|错词|错读|读错|念成|说错|漏念|念错|逐字核对|逐句核对'),
+     'script|dialogue|lines|written line|written script|scripted words|scripted line|文案|脚本|台词|台本|对白|原稿',
+     'misread|omissions|skip|skipped|skipping|omitted|word error|missing words|漏读|错词|错读|读错|念成|说错|漏念|念错|逐字核对|逐句核对'),
     ('audio.clean',
      'interview|speech|recording|voiceover|dialogue|采访|录音|人声|对白',
      'buzz|buzzing|hiss|humming|hum|background noise|denoise|底噪|噪声|杂音|电流声|降噪|嗡嗡'),
@@ -546,8 +587,8 @@ _BRIEFS = (
      'closest|semantic match|similarity|最像|最接近|最符合',
      'brief|description|prompt|描述|提示词|文案'),
     ('foley.events',
-     'collision events|contact events|footsteps|impacts|碰撞事件|碰撞记录|接触点|接触事件|脚步',
-     'foley|sounds|sound effect|响声|拟音|脚步声|音效'),
+     'collision|collisions|collision events|contact events|footsteps|impacts|碰撞事件|碰撞记录|接触点|接触事件|脚步',
+     'foley|sounds|sound effect|clacks|thuds|clicks|clinks|响声|撞击声|咔嗒声|拟音|脚步声|音效'),
     ('audio.transcribe',
      'interview|speech|podcast|recording|录音|采访|访谈|语音',
      'each word|word level|individual words|every word|每个字|逐字|每个词|逐词',
@@ -576,10 +617,10 @@ _BRIEFS = (
      'photo|image|texture|photograph|照片|图片|纹理',
      'masked|mask|hole|蒙版|遮罩|选区',
      'restore|repair|erase|fill|remove|去掉|填补|补齐|补全|补起|擦掉'),
-    ('image.remove_background', 'background|backdrop|白底|背景|底色', 'remove|erase|transparent|抠掉|抠出|透明|去背|去掉背景'),
+    ('image.remove_background', 'background|backdrop|白底|透明底|背景|底色', 'remove|erase|transparent|抠掉|抠出|抠成|透明|去背|去掉背景'),
     ('image.lift_to_splat',
      'depth map|pixel depth|深度图|像素深度',
-     'gaussian splats|gaussian splatting|colored point cloud|高斯点|高斯泼溅|彩色点云'),
+     'gaussian splats|gaussian splatting|colored point cloud|gaussian points|高斯点|高斯泼溅|彩色点云'),
     ('human.build',
      'human model|human mesh|makehuman|mpfb|人体|人物模型|人形角色',
      'body shape|body proportions|parametric|底模|体型|身体比例|身形|体态'),
@@ -594,7 +635,11 @@ _SIGNALS = tuple((op, tuple(tuple(term if not term.isascii() else " " + term + "
 _HAN = re.compile(r"([一-鿿]+)")
 _OTHER = re.compile(
     r"\b(?:bank account|(?:checking|savings) account|credit (?:score|rating)|return key|keyboard shortcut|"
-    r"library (?:branch|hours|card)|(?:passive|active) voice|grammar|meeting agenda|library fines?|wall outlet|"
+    r"library (?:branch|hours|card)|(?:passive|active) voice|grammar|meeting agenda|"
+    r"meeting rooms?|conference rooms?|expense reports?|business trips?|reimbursements?|in prose|"
+    r"(?:enrolment|enrollment|registration|application) deadlines?|(?:what|which) size (?:fits|should i buy)|"
+    r"shampoos?|conditioners?|hair care products?|skin care products?|cosmetics?|"
+    r"library fines?|wall outlet|"
     r"watch face|clock face|(?:football|basketball|soccer) (?:game|match)|pitch (?:a |the )?tent|election poll(?:s|"
     r"ing)?|hotel rooms?|book a room|crop rotation)\b")
 _ADMIN = re.compile(
@@ -610,6 +655,27 @@ _PRODUCTION = re.compile(
     r"music|frames?)\b|拍摄|渲染|对齐|视频|动画|录音|配音轨|照片|画面|合成|音效|换脸|抠图|仿真")
 
 
+# Explicit rights and language inquiries do not request a media job.
+# Do not match an affirmative "with consent" or a request for an operation's docs.
+_PHYSICAL_LABEL = re.compile(
+    r"\b(?:safety|hazard|warning|compliance) (?:label|sticker)s?\b|安全标贴|警告标签|合规贴纸")
+_INQUIRY = re.compile(
+    r"\b(?:(?:not |\w+n['’]t )(?:yet )?(?:have|obtain(?:ed)?|received?|secured?|give[ns]?|grant(?:ed)?) "
+    r"(?:[\w'’]+ ){0,5}(?:permission|consent)|"
+    r"(?:no|without|needs?|lacks?|lacking|withdrew|revoked|withheld) (?:[\w'’]+ ){0,2}(?:permission|consent)|"
+    r"(?:permission|consent) (?:was |is |has been )?(?:denied|withdrawn|withheld|revoked)|"
+    r"(?:when|what)(?:['’]s| is| are) (?:the )?(?:enroll?ment|registration|application) deadlines?|"
+    r"who can authori[sz]e|which licen[cs]e|(?:am i|are we) allowed|can i (?:legally|redistribute)|submission policy|"
+    r"proofread|translate the words?|(?:do i|do we) have (?:consent|permission))\b|"
+    r"(?:未经|没有|未获|没签|拒绝|撤回).{0,10}(?:同意|授权)|(?:授权|许可)(?:已|被)?(?:撤回|撤销|过期)|法律上|法律许可|只问政策|需要授权|"
+    r"发行权|版权归|允许商用|只改语法|翻译成")
+_PROVIDER_QUERY = re.compile(
+    r"\b(?:(?<!self[ -])hosted|external provider|online model|superdirector)\b|(?<!自)托管|在线模型")
+_PROVIDER_TERMS = re.compile(
+    r"\b(?:providers?|online models?|generat(?:ion|ors?)|available|availability|pricing|bills?|quota|credits?|gemini|gpt image)\b|"
+    r"在线模型|生成模型|供应商|可用|上架|计费|额度|报价")
+_MISSING_MASK = re.compile(
+    r"\b(?:no|without|missing)(?: a| any)? (?:mask|matte)\b|(?:没有|无|缺少)(?:蒙版|遮罩|掩码)", re.IGNORECASE)
 # Treat a request to protect the existing voice as a constraint, never as an
 # instruction to transfer it. Do not let the expression cross into a second clause.
 _KEEP_VOICE = re.compile(
@@ -638,6 +704,13 @@ def _brief(text: str) -> tuple[str, list[str]] | None:
         else:
             if len(found) > len(best.get(op, ())):
                 best[op] = found
+    # Attributes of the source or output do not imply a request to inspect or create it.
+    if "audio.line_check" in best and re.search(r"check|verify|compare|recorded|missing|核对|检查|漏读|录好|错词", text):
+        best.pop("audio.speak", None)
+    if "measure.visual" in best and not re.search(r"\b(?:rerender|re render|render again)\b|重渲|重新渲染", text):
+        best.pop("blender.render", None)
+    if "media.transcode" in best or "media.concat" in best:
+        best.pop("media.probe", None)
     choices = sorted(best.items(), key=lambda row: -len(row[1]))
     if choices and (len(choices) == 1 or len(choices[0][1]) > len(choices[1][1])):
         return choices[0]
@@ -850,6 +923,7 @@ _CROSS_LANGUAGE = (
 )
 # Story vocabulary belongs to worked examples. Keep it out of operation routing.
 _STORIES = (
+    "curtain curtains 帘幕 窗帘 丝帘", "candle candlelight 烛光 烛火",
     "clip 录像", "train 列车 火车 地铁 末班车", "rat rats 老鼠", "station 车站 站台", "porter 搬运工",
     "tide tides tidal 潮汐 潮水", "boat 小船 划艇", "rain 雨水 雨滴 下雨", "duck 鸭子 橡皮鸭",
     "splash 水花 飞溅", "cat cats 猫 小猫", "snow 雪地 雪景", "summer 夏天 夏季", "weathercock weathervane 风向标", "wind 阵风 风力 大风", "storm 暴风雨 风暴",
@@ -860,7 +934,44 @@ _STORIES = (
 )
 _CROSS = {word: _VOCAB.get(row.split()[0], row.split()[0])
           for row in _CROSS_LANGUAGE for word in row.split()}
+# Navigation cues carry different meanings on a reference page than in a production brief.
+_PAGE_WORDS = {**_CROSS, **{w: row.split()[0] for row in (
+    "agent assistant agents assistants 助理 协作者", "shared sharing 共享 共用",
+    "overview introduction newcomer orientation 概览 入门 简介",
+    "contribution contributing contributor contribute patch 贡献 补丁 修复",
+    "install installed installing setup 安装 装好 本地安装", "download downloaded 下载",
+    "catalog collection catalogue inventory 汇总 目录 总览", "worked walkthrough sample 示范工程 范例工程",
+    "code coded program 代码 程序", "screening screenings 展映 放映",
+    "conflict conflicts overlapping collision 冲突 版本冲突", "coordinate parallel simultaneous 同时 并行 协调 协作",
+    "change changed changes update updates 改动 更新 变更", "note notes changelog 更新日志 更新记录",
+    "align lining aligned alignment 对齐", "line lines row rows 行 双行",
+) for w in row.split()}}
 _STORY_WORDS = {**_CROSS, **{w: row.split()[0] for row in _STORIES for w in row.split()}}
+# Pool technical synonyms within a secondary operation index. A word alone
+# supplies neither an operation nor a teacher.
+_DOMAIN = {**_CROSS, **{w: _VOCAB.get(group.split()[0], group.split()[0])
+                        for group in (
+    "image photos stills 静态图 静照 大图 原图",
+    "grid arrange arranging arranged 拼版 排成 排在",
+    "order ordered 顺序", "row rows 行数",
+    "normal normals 法线 法向 法向量", "depth distance 距离", "metre metres meters meter 米数 米",
+    "raster scanned scan 扫描 扫描件 栅格图",
+    "text wording 字样 字迹 小字", "overlap overlaps overlapping 重叠 叠压 压住",
+    "bounds bounding boundary border 边框 范围",
+    "animate 动效", "grade grading 调色", "color palette",
+    "interpolate inbetween", "between intermediate 之间 中间",
+    "slow 慢速 慢放 慢镜头", "play played playback 播放",
+    "clip excerpt excerpts shots shot 选段", "character protagonist 角色 主角 配角",
+    "speech lines 剧中对白",
+    "verify inspect 检验 复核 核实", "measure measurements 指标 测算",
+    "parameter parameters 参数", "estimate estimated 估算 估计", "result results 结果",
+    "surface surfaces 表面 曲面", "trajectory trajectories 轨迹", "match matched matching 吻合 匹配",
+    "solid 实体", "keyframe keyframes 关键帧",
+    "simulate simulated simulation 模拟 仿真", "sound sounds 声音", "audio recording recordings 录音",
+    "render rendered renderings 渲染", "draw drawing 绘图", "report reports 报告",
+    "switch switched switching changes 换了", "decode decodes decoder 解码",
+    "print printed 打印", "source sources 源文件", "log logs 日志",
+) for w in group.split()}}
 _LATIN = re.compile(r"[a-z0-9]{2,40}|[一-鿿ぁ-ヿ]{1,128}")
 _NEUTRAL = frozenset(("does could our now here where already these those right please want like file "
                       "using need needs about show through all without at for our their across each very re no other before after "
@@ -869,7 +980,7 @@ _ADMIN_TASK = re.compile(
     r"\b(?:billing|payment|refund|purchase|purchasing|registration fee|renewal|subscription|invoice|"
     r"(?:book|buy|reserve) (?:a |the )?(?:train|bus|plane) tickets?|(?:how|where) (?:do|can) i buy|"
     r"credit card|charged twice|(?:work from home|office|company) policy|email signature|"
-    r"appointments?|reschedule|meeting|permissions? to (?:access|view|see|open)|postage|rental|admission|conference|fee|post[ -]?code|customer support|warranty)\b|"
+    r"appointments?|reschedule|meeting|permissions? to (?:access|view|see|open)|postage|rental|admission|conference|room keys?|spare keys?|lost keys?|fee|post[ -]?code|customer support|warranty)\b|"
     r"值班|档期|课程安排|改课|请假|邮件|排期|财务|租金|预算|续费|转授权|保修|报修|报名|授权书|通告|采购|签约|订阅|预约|予約|請求書")
 _MEDIA_TASK = re.compile(
     r"\b(?:animate|generate|render|editing|synthesi[sz]e|simulate|transcribe|compose|record|"
@@ -879,7 +990,8 @@ _MEDIA_TASK = re.compile(
 
 _HELP = re.compile(r"\b(?:workflow|guide|instructions|tutorial|steps|checklist|manual)\b|流程|指南|教程|步骤|说明|清单")
 _EXAMPLE = re.compile(r"\b(?:examples?|demo|worked project|sample project)\b|示例|范例|样例|案例|例子|演示项目|示范片|哪部|哪一部")
-_DOCUMENT = re.compile(r"\b(?:docs?|documentation|manual|readme|release notes|methods?|cookbook|technical notes?|project overview|community rules|contributing)\b|文档|手册|版本更新|更新说明|技术指南|资料|笔记|对照表|分类表|片单|汇总表|贡献指南|协作指南")
+# A task benchmark can itself be the deliverable. Prefer a reference only for an explicit lookup.
+_DOCUMENT = re.compile(r"\b(?:docs?|documentation|manual|readme|release notes|methods?|cookbook|technical notes?|project overview|community rules|contributing|pull requests?|required reading|(?:cpu|gpu|hardware|performance) benchmarks?|benchmark results|inventory|catalogue|comparison table)\b|文档|手册|版本更新|更新说明|技术指南|资料|笔记|对照表|分类表|片单|汇总表|贡献指南|协作指南|示范工程|复盘|版本冲突")
 _ACCENTS = str.maketrans("áéíóúüñ", "aeiouun")
 
 
@@ -920,10 +1032,13 @@ class _Profiles:
     """Combine operation aliases, runtime descriptions and multilingual cue groups."""
 
     def __init__(self, nodes: list[dict], taught: dict, category: str = "op", *,
-                 inputs: Mapping[str, list[str]] | None = None) -> None:
+                 inputs: Mapping[str, list[str]] | None = None, fallback: bool = False) -> None:
         self.post = defaultdict(dict)
         self.weights = {}
-        self.words = _STORY_WORDS if category == "example" else _CROSS
+        self.words = {"doc": _PAGE_WORDS, "example": _STORY_WORDS}.get(category, _CROSS)
+        self.fallback = fallback
+        if fallback:
+            self.words = _DOMAIN
         self.page = category in ("doc", "example")
 
         def add(op: str, text: str, weight: float) -> None:
@@ -935,16 +1050,22 @@ class _Profiles:
             if node.get("type") != category or op not in taught:
                 continue
             add(op, " ".join([op, *node.get("aliases", ())]), 1.3)
+            if category == "doc":
+                add(op, node.get("purpose", ""), 1.7)
             add(op, node.get("summary", ""), 1)
-            add(op, node.get("guidance", "")[:720], .6)
+            if not fallback:
+                add(op, node.get("guidance", "")[:720], .6)
             if inputs:
                 add(op, " ".join(inputs.get(op, ())), .75)
+        # A short fallback must be corroborated by the indexed operation,
+        # independent of curated search cues and extra guidance.
+        self.catalogue = {t: frozenset(ms) for t, ms in self.post.items()} if fallback else {}
         for op, *groups in _BRIEFS:
             if op in taught:
                 add(op, "|".join(groups), 1)
         if self.page:
             # Asking for an example or guide is not itself subject evidence.
-            for hint in ("doc", "example", "guide", "md", "tutorial", "method", "project"):
+            for hint in ("doc", "example", "guide", "md", "tutorial", "method", "project", "文档", "手册", "资料"):
                 self.post.pop(hint, None)
         for term, matches in self.post.items():
             self.weights[term] = math.log1p(len(taught) / len(matches))
@@ -954,9 +1075,14 @@ class _Profiles:
             return None
         terms = _concepts(query, self.words)
         aligned = defaultdict(dict)
+        # Overlapping, untranslated Chinese bigrams can bridge grammatical words.
+        # Prefer recognized concepts when the request has enough of them.
+        mapped = self.words is _PAGE_WORDS and sum(t.isascii() and t in self.post for t in terms) >= 3
         for term in terms:
+            if self.fallback and (not term.isascii() or term in {"consent", "approved", "permission", "cleared"}):
+                continue
             for op, quality in self.post.get(term, {}).items():
-                aligned[op][term] = self.weights[term] * quality
+                aligned[op][term] = self.weights[term] * quality * (.8 if mapped and not term.isascii() else 1)
         # Limit correlated evidence and reduce the impact of long briefs.
         ranked = sorted(((sum(sorted(e.values(), reverse=True)[:6]), op) for op, e in aligned.items()),
                         reverse=True)
@@ -966,15 +1092,33 @@ class _Profiles:
         clues = aligned[op]
         # The score floor rises for diffuse queries, and a close rival vetoes.
         runner = ranked[1][0] if len(ranked) > 1 else 0
-        if (score < 4 + min(len(terms), 24) * .08 or score < 1.15 * runner or len(clues) < 2
+        count = sum(t in self.post for t in terms) if self.fallback else len(terms)
+        if (score < 4 + min(count, 24) * .08 or score < 1.15 * runner or len(clues) < 2
                 or not any(self.weights[t] >= 2 and self.post[t][op] >= .9 for t in clues)):
             return None
         # Long briefs need title or alias support for both clues. Page summaries
         # are also curated, unlike the opening paragraph of an arbitrary file.
         minimum = 1 if self.page else 1.3
+        if self.fallback:
+            if len(clues) < 3 and (
+                    score < 5.5 or score < 2 * runner
+                    or any(self.weights[t] < 2 or op not in self.catalogue.get(t, ()) for t in clues)):
+                return None
+            minimum = 1
         if len(clues) == 2 and len(terms) > 6 and any(self.post[t][op] < minimum for t in clues):
             return None
         return op, [word for t, word in terms.items() if t in clues][:12]
+
+
+def _verification_only(kind, hits, key) -> bool:
+    """A likeness check alone does not need an identity edit or new motion."""
+    return bool(kind in (None, "node") and hits and hits[0].get("node") == "op:video.face_match"
+                and not re.search(r"\b(?:replace\w*|swap\w*|paste|composite|transfer|animate\w*|motion|donor)\b|"
+                                  r"替换|供体|替身|换脸|合成|动作|驱动|动画", key))
+
+
+def _without_face_edits(rows):
+    return [r for r in rows if r.get("node") not in ("op:video.face_replace", "op:video.portrait_animate")]
 
 
 class Search:
@@ -1054,6 +1198,7 @@ class Search:
         self.capabilities = _Capabilities(guides.graph["nodes"], self.taught)
         params = {op["name"]: op.get("params") or () for op in guides.index.get("ops", ())}
         self.profiles = _Profiles(guides.graph["nodes"], self.taught, inputs=params)
+        self.fallback = _Profiles(guides.graph["nodes"], self.taught, inputs=params, fallback=True)
         # Docs and examples are separate from graph nodes. Use only the indexed
         # fields and the opening of an already-read Markdown page, once per guide.
         self.references = {}
@@ -1067,6 +1212,7 @@ class Search:
                 pages.append({"type": kind, "name": path, "aliases": [self.rows[path]["title"],
                               *(entry.get("sections") or ()), entry.get("teaches") or "",
                               *(entry.get("search_phrases") or {}).values()],
+                              "purpose": " ".join((entry.get("search_phrases") or {}).values()),
                               "summary": self.rows[path]["description"], "guidance": intro})
             self.references[kind] = _Profiles(pages, {page["name"]: True for page in pages}, kind)
         self.lessons = _Profiles(guides.graph["nodes"], self.skills, "skill")
@@ -1084,6 +1230,25 @@ class Search:
         """Resolve companion names and purpose before presenting the skill shortlist."""
         key = query.strip().casefold()
         exact = key in self.exact or key in self.filenames or _alias_key(key) in self.aliases
+        if kind in (None, "node", "skill") and not exact:
+            if _INQUIRY.search(key) or (_PHYSICAL_LABEL.search(key) and not _PRODUCTION.search(key)):
+                return [], []
+            # A provider or input prerequisite belongs to a lesson, not a local job.
+            lesson = None
+            if _PROVIDER_QUERY.search(key) and _PROVIDER_TERMS.search(key):
+                lesson = "render-box-generators"
+            # A missing mask cannot serve as an input for a cutout or inpainting.
+            cleaned = _MISSING_MASK.sub(" ", query)
+            if cleaned != query and not re.search(r"\b(?:mask|matte)\b|蒙版|掩码|遮罩", cleaned, re.I):
+                if _brief(_alias_key(_HAN.sub(r" \1 ", cleaned.casefold()))):
+                    query, primary = cleaned, ()
+                elif not lesson and re.search(r"\b(?:erase|fill|inpaint|feather)\b|擦掉|填补|补全|羽化", key):
+                    lesson = "render-box-cutout-inpaint"
+            if lesson:
+                path = self.skills.get(lesson)
+                if not path or kind == "node":
+                    return [], []
+                return [{**shown(self.rows[path]), "via": [], "matched": []}], [path]
         if kind in (None, "node", "skill") and not exact and _KEEP_VOICE.search(query):
             # Rank the requested edit without scoring the protected attribute.
             hits, skills = self._resolve(kind, _KEEP_VOICE.sub(" ", query).strip(), ())
@@ -1094,7 +1259,10 @@ class Search:
             hits = [row for row in hits if row.get("node") not in ("op:audio.voice_convert", "tool:openvoice-lite")
                     and row["path"] != teacher and not (teacher and row.get("node") == "skill:render-box-identity")]
             return hits, [p for p in skills if p != teacher]
-        return self._resolve(kind, query, primary)
+        hits, skills = self._resolve(kind, query, primary)
+        if not exact and _verification_only(kind, hits, key):
+            hits = _without_face_edits(hits)
+        return hits, skills
 
     def _resolve(self, kind: str | None, query: str, primary) -> tuple[list[dict], list[str]]:
         hits, skills = self._rank(kind, query, primary)
@@ -1108,7 +1276,11 @@ class Search:
                 hits, skills = self._rank(kind, phrase, ())
         if key not in self.exact and key not in self.filenames and _alias_key(key) not in self.aliases:
             resource = kind
-            if not resource and not (_OTHER.search(key) or _ADMIN.search(key) or _ADMIN_TASK.search(key)):
+            # A hardware cost comparison may mention a budget. Require an explicit
+            # documentation request and technical subject before relaxing the admin filter.
+            technical = _DOCUMENT.search(key) and re.search(r"\b(?:cpu|gpu|benchmark)\b|显卡|算力|硬件", key)
+            if not resource and not (_OTHER.search(key) or _ADMIN.search(key)
+                                     or (_ADMIN_TASK.search(key) and not technical)):
                 if _EXAMPLE.search(key):
                     resource = "example"
                 elif _DOCUMENT.search(key) or (_HELP.search(key) and not hits):
@@ -1116,7 +1288,7 @@ class Search:
                 elif not hits and not skills:
                     if re.search(r"\b(?:film|short|movie)\b|短片|电影|影片", key):
                         resource = "example"
-                    elif re.search(r"\b(?:agent|agents|assistant|assistants|install|deployment|hosting|tls|licensing)\b|智能体|助手|安装|部署|自托管|发版", key):
+                    elif re.search(r"\b(?:agent|agents|assistant|assistants|install|deployment|hosting|tls|licensing)\b|智能体|助手|助理|安装|装好|部署|自托管|发版", key):
                         resource = "doc"
             choice = None
             if resource in self.references:
@@ -1169,6 +1341,11 @@ class Search:
                         candidate = self.profiles.match(key)
                         if candidate and (not skills or skills[0] in self.taught[candidate[0]]):
                             intent = candidate
+                        # Preserve declared lessons, operations, and exact pages. A broad
+                        # method can yield to independent evidence for an installed op.
+                        elif ((not hits and not skills) or (hits and hits[0].get("type") == "method")) and not (
+                                _OTHER.search(key) or _ADMIN.search(key) or _ADMIN_TASK.search(key)):
+                            intent = self.fallback.match(key)
         if intent:
             op, evidence = intent
             teachers = self.taught.get(op)

@@ -29,7 +29,7 @@ Mixes a .mix.json over the timeline's lanes: {profile, lanes: {dialogue, music, 
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [ITU-R BS.1770-5](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en) · For mix.build, measure integrated programme loudness and true peak using a meter implementing the declared revision.
-  **Limit** · A correct total level does not ensure dialogue clarity. Check ducking and the delivered channel layout separately.
-- [EBU R 128](https://tech.ebu.ch/publications/r128) · For mix.build, this recommendation supplies a delivery profile when the destination explicitly uses EBU loudness normalization.
-  **Limit** · Other destinations may have different targets. Declare the actual target and peak ceiling before mixing.
+- [ITU-R BS.1770-5](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en) · Reviewed 2026-12-12 · For mix.build, check integrated programme loudness and true peak with an independent BS.1770-5 meter. The worker describes its own measurements against BS.1770-4.
+  **Limit** · The built-in report does not establish revision 5 compliance. Check dialogue clarity, ducking and channel layout separately.
+- [EBU R 128](https://tech.ebu.ch/publications/r128) · Reviewed 2026-12-12 · For mix.build, the broadcast preset targets −23 LUFS with a −1 dBTP ceiling. Check the destination’s EBU R 128 requirements on the delivered mix.
+  **Limit** · The preset allows ±1 LU. R 128 limits that allowance to cases where the target is impractical. Linear production and distribution can require different peak ceilings.

@@ -8208,9 +8208,9 @@
    "sha256": "42b4cc713d13fa4c7be87427085ecc8e6020157eb6e7dbd99038eb0a3b550168"
   },
   "method:probe-a-vlm-judge-with-meaning-preserving-shifts": {
-   "locator": "",
+   "locator": "https://arxiv.org/html/2511.11206v1",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "method:probe-every-numeric-option-with-zero-negative-and-huge-values": {
    "locator": "https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/tests/test_contract.py",
@@ -10513,9 +10513,11 @@
    "sha256": "7b0148f6af49e3b0ccb6dcb1f4ebe0481c40fa3b90b1a4572c71ec520c8cb95c"
   },
   "method:search-licensed-sound-libraries-with-provenance-while-editing": {
-   "locator": "",
-   "read": false,
-   "reason": "no locator"
+   "locator": "https://github.com/ronak-create/fablecut/blob/4b8570074cc90f46316016120f11b6cf2d157944/music.js",
+   "pinned": "4b8570074cc90f46316016120f11b6cf2d157944",
+   "read": true,
+   "score": 0.842,
+   "sha256": "5e91a6b4e422b0e86ee33801ceccbd0e08ffc116267cdfc92f15ec0c1c20eb90"
   },
   "method:search-player-input-routes-for-the-earliest-reproducible-staging-failure": {
    "locator": "https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/docs/staging-route-search.md",
@@ -12256,9 +12258,9 @@
    "sha256": "d502a888935f4f56b04317dcc1ed9e07a102085d6abaf5fcdca60601b72f26e2"
   },
   "method:weight-judge-scores-by-their-logprobs": {
-   "locator": "",
+   "locator": "https://arxiv.org/html/2607.05391v1",
    "read": false,
-   "reason": "no locator"
+   "reason": "not a GitHub file (a post or a web page)"
   },
   "method:wire-simulated-values-into-shader-material-parameters": {
    "locator": "https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/visualize-physics-with-shaders/SKILL.md",

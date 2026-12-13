@@ -30,7 +30,7 @@ Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, 
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [W3C SVG 2 painting specification](https://www.w3.org/TR/SVG2/painting.html) · For svg.trace, pin fill rules, strokes, joins and rasterization scale when comparing vector output against the source contour.
-  **Limit** · Boundary overlap can miss filled holes and merged components. Count gaps and enclosed regions separately.
+- [W3C SVG 2 painting specification](https://www.w3.org/TR/SVG2/painting.html) · Reviewed 2026-12-12 · For svg.trace, inspect the SVG fill rules, strokes and joins and use a fixed rasterization scale to compare contours. The call exposes tracing settings such as path_precision.
+  **Limit** · Fill rules and stroke joins are evaluation conditions. Boundary overlap can miss filled holes and merged components. Count gaps and enclosed regions separately.
 - [VTracer raster-to-SVG Python API](https://github.com/visioncortex/vtracer) · Reviewed 2026-12-12 · svg.trace forwards colormode, mode, filter_speckle and optional precision and curve controls to convert_image_to_svg_py. It fixes the hierarchy to stacked.
   **Limit** · A vectorized contour cannot restore the original font, object identities or scene hierarchy.

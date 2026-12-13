@@ -28,7 +28,7 @@ A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierar
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [A Technique for Drawing Directed Graphs](https://graphviz.org/documentation/TSE93.pdf) · For graphviz.render, compare how changing rank direction affects crossings in a layered directed graph, using identical nodes and edges.
+- [A Technique for Drawing Directed Graphs](https://graphviz.org/documentation/TSE93.pdf) · Reviewed 2026-12-12 · For graphviz.render, use the dot layout and change rankdir within otherwise identical DOT inputs. Compare crossings on the final routed edges.
   **Limit** · A crossing heuristic gives no guarantee of the global minimum. Measure the final routed curves and exclude shared endpoints consistently.
 - [Graphviz command-line layout and output selection](https://graphviz.org/doc/info/command.html) · Reviewed 2026-12-12 · graphviz.render maps layout to -K and format to -T on dot, defaulting to dot layout and SVG. The wrapper passes dpi as a graph attribute for PNG or PDF.
   **Limit** · The wrapper refuses dpi with SVG. Its supported layouts and formats are a subset of upstream combinations.

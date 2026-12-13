@@ -23,7 +23,7 @@ Removes what a mask marks from a picture and fills the hole with LaMa (Apache-2.
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [LaMa paper](https://arxiv.org/abs/2109.07161) · For image.inpaint, vary mask width and repetitive structure on pristine images with hidden reference pixels.
+- [LaMa paper](https://arxiv.org/abs/2109.07161) · Reviewed 2026-12-12 · For image.inpaint, vary mask width and repetitive structure on pristine images with hidden reference pixels.
   **Limit** · Plausible fills can differ from the original. Check edits outside the mask and conduct blinded review inside it.
 - [Carve LaMa FP32 ONNX model file and SHA-256](https://huggingface.co/Carve/LaMa-ONNX/blob/main/lama_fp32.onnx) · Reviewed 2026-12-12 · image.inpaint uses the FP32 ONNX file whose published SHA-256 matches the worker recipe. A same-size mask marks holes above 127 and grow defaults to four pixels before local crop inference.
   **Limit** · The recipe pins the file independently of the moving model page. The model must be present on the worker, and inferred fill cannot establish what was hidden.

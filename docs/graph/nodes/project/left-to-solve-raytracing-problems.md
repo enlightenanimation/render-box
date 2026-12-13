@@ -2,9 +2,9 @@
 
 Project · `project:left-to-solve-raytracing-problems`
 
-Eight open graphics and ray-tracing problems listed on the Left to Solve site, worked on with AI assistance; methods described in the thread.
+Following the Light documents AI-assisted Lean proofs for eight Left to Solve questions on rays, geometry, projections and sampling.
 
-- Source: no primary locator meeting the rule for this node type has been verified
+- Source: https://github.com/metavert-io/following-the-light
 - Licence: unknown
 - Also called: Left to Solve, open graphics problems
 

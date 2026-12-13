@@ -29,5 +29,5 @@ One 3D model file drawn to out/preview.png with F3D (BSD-3-Clause) in software, 
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [F3D upstream project](https://github.com/f3d-app/f3d) · For model.preview, fix model orientation, camera projection, framing and background before extracting a silhouette.
-  **Limit** · The open Docker image carries F3D only on amd64. A silhouette can hide thickness and surface errors. Check openings and fins from a second angle.
+- [F3D upstream project](https://github.com/f3d-app/f3d) · Reviewed 2026-12-12 · For model.preview, fix the input orientation, view, width and height. F3D fits the camera to the model. Record the projection and background when comparing silhouettes.
+  **Limit** · The open Docker image carries F3D only on amd64. Projection and background are not call parameters. Use a second view to check depth and openings.

@@ -33,4 +33,5 @@ Open physics engine for articulated bodies and contact, headless, used for robot
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
 - [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this
 - [Newton](newton-physics.md) (`tool:newton-physics`) alternative to this

@@ -30,5 +30,5 @@ A filmed plate's camera, solved from its own pictures so CG can be laid on it (w
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [AliceVision upstream project](https://github.com/alicevision/AliceVision) · For video.camera_solve, compare estimated camera paths against independent control points and retain the solved-frame fraction.
-  **Limit** · Small residuals on the fitted features can coexist with incorrect motion. Include low-parallax and moving-foreground cases.
+- [AliceVision upstream project](https://github.com/alicevision/AliceVision) · Reviewed 2026-12-12 · For video.camera_solve, align the estimated path to independent control points and retain the solved-frame fraction. The worker sets scene scale using depth_m.
+  **Limit** · Low reprojection error on fitted features cannot establish metric scale or correct motion. Include low-parallax shots and moving foregrounds.

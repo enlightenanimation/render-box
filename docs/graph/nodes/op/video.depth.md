@@ -33,5 +33,5 @@ Estimates relative depth for each frame of a clip with Video Depth Anything Smal
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [Video Depth Anything paper](https://arxiv.org/abs/2501.12375) · For video.depth, compare relative depth ordering against labeled pairs and measure drift on tracked surfaces.
+- [Video Depth Anything paper](https://arxiv.org/abs/2501.12375) · Reviewed 2026-12-12 · For video.depth, compare relative depth ordering against labeled pairs and measure drift on tracked surfaces.
   **Limit** · Framewise renormalization can conceal flicker. Relative depth results cannot justify claims about absolute distances.

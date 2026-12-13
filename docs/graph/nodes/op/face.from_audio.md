@@ -24,5 +24,5 @@ Animates a 3D face from a spoken line with NVIDIA Audio2Face-3D v3.0 (NVIDIA Ope
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [NVIDIA Audio2Face-3D v3.0 model card](https://huggingface.co/nvidia/Audio2Face-3D-v3.0) · face.from_audio maps a spoken line to facial animation on the hosted GPU route. The identity setting chooses a preset speaking style. Measure lip closure times on the destination rig.
+- [NVIDIA Audio2Face-3D v3.0 model card](https://huggingface.co/nvidia/Audio2Face-3D-v3.0) · Reviewed 2026-12-12 · face.from_audio maps a spoken line to facial animation on the hosted GPU route. The identity setting chooses a preset speaking style. Measure lip closure times on the destination rig.
   **Limit** · The model uses the NVIDIA Open Model License. Obtain authorization for source material separately and use independent annotations to verify synchronization.

@@ -18,3 +18,4 @@ Browser video editor whose timeline is a JSON document (clips, tracks, effects, 
 
 - [Edit video by patching a project file with live preview](../method/edit-video-by-patching-a-project-file-with-live-preview.md) (`method:edit-video-by-patching-a-project-file-with-live-preview`) part of this
 - [Remake a reference edit from its measured blueprint](../method/remake-a-reference-edit-from-its-measured-blueprint.md) (`method:remake-a-reference-edit-from-its-measured-blueprint`) part of this
+- [Search licensed sound libraries with provenance while editing](../method/search-licensed-sound-libraries-with-provenance-while-editing.md) (`method:search-licensed-sound-libraries-with-provenance-while-editing`) part of this

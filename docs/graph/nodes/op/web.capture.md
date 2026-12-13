@@ -59,7 +59,7 @@ Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [W3C Web Animations timing model](https://www.w3.org/TR/web-animations-1/) · For web.capture, compare requested timeline times against a counter and the independent expected position of an animated marker.
+- [W3C Web Animations timing model](https://www.w3.org/TR/web-animations-1/) · Reviewed 2026-12-12 · For web.capture, compare requested timeline times against a counter and the independent expected position of an animated marker.
   **Limit** · Advancing an animation clock alone does not demonstrate a painted frame. Check decoded output for repetition and stale content.
 - [HyperFrames rendering guide](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/rendering.mdx) · Reviewed 2026-12-12 · web.capture renders a supplied index.html composition through HyperFrames at the requested fps with browser GPU acceleration disabled. The page sets duration via data-duration.
   **Limit** · seconds informs distributed scheduling. It cannot trim the page or select a start time. Author scripts must support seeking.

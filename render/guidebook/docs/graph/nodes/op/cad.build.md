@@ -44,7 +44,7 @@ A parametric CAD part from code: the call's Python script runs build123d (Apache
 
 These references explain methods and tools. Check the installed version and test your own output.
 
-- [build123d upstream project](https://github.com/build123d/build123d) · For cad.build, pin the CAD library and geometry kernel, then calculate plate volume independently by subtracting four cylinders.
+- [build123d upstream project](https://github.com/build123d/build123d) · Reviewed 2026-12-12 · For cad.build, pin build123d and the geometry kernel. For four non-overlapping cylindrical through-holes entirely inside a plate, subtract each hole’s cross-sectional area times plate thickness from the uncut volume.
   **Limit** · Volume alone cannot locate the holes. Check positions, diameters, units and exported solid validity.
 - [Open CASCADE BRepCheck_Analyzer reference](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html) · Reviewed 2026-12-12 · cad.build uses the OCCT shape analyzer on the script result. Review solid count, volume and size against the requested checks, then inspect the exported STL independently.
   **Limit** · The open Docker CAD toolchain requires amd64. B-rep validity and watertight tessellation are separate checks. Neither establishes manufacturing tolerances or strength.
