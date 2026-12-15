@@ -143,6 +143,8 @@ SLOT_KINDS = ("azure_append", "put")
 #: Whether a link is one the engine's own staging issued: a local engine's staging serves links on the engine's own
 #: address, which no https check accepts. The hosted engine has none.
 Issued = Optional[Callable[[str], bool]]
+PROVISIONING_MODES = ("spot", "auto")
+MAX_GPUS = ("l4", "g4")
 COMPUTES = ("cpu", "gpu")
 
 IDEMPOTENCY_RE = re.compile(r"[A-Za-z0-9_.:-]{8,128}")
@@ -644,6 +646,7 @@ class Tenant:
     priorities: tuple[str, ...]
     max_running: int | None
     blob_hosts: tuple[str, ...]
+    max_group_in_flight: int | None = None
 
     def allows(self, op: str) -> bool:
         return self.ops is None or op in self.ops
@@ -688,9 +691,13 @@ def parse_tenants(raw: str, open_ops: Sequence[str]) -> dict[str, Tenant]:
         hosts = entry.get("blob_hosts", [])
         if not isinstance(hosts, list) or not all(isinstance(h, str) and HOST_RE.fullmatch(h) for h in hosts):
             raise ValueError(f"{name}: blob_hosts lists storage host names")
+        group_cap = entry.get("max_group_in_flight")
+        if group_cap is not None and (not _whole(group_cap) or group_cap < 1):
+            raise ValueError(f"{name}: max_group_in_flight is a whole number from 1")
         tenants[key_sha256(key)] = Tenant(name=name, ops=ops_set,
                                           priorities=tuple(p for p in PRIORITIES if p in priorities),
-                                          max_running=cap, blob_hosts=tuple(sorted(set(hosts))))
+                                          max_running=cap, blob_hosts=tuple(sorted(set(hosts))),
+                                          max_group_in_flight=group_cap)
     return tenants
 
 
@@ -986,6 +993,12 @@ class RenderCall:
     #: ``limits.deadline_s``: the most seconds the call waits in the engine's line, or None for the line's own hour
     #: (``LINE_MAX_S``). Written into the body only when set, so no other request hashes anew.
     deadline_s: int | None = None
+    #: ``limits.provisioning`` (``"spot"`` | ``"auto"``, default None): optional provisioning policy for dispatch margin
+    #: guardrails. Omitted from ``to_json`` / ``request_json`` when None so existing call hashes never change.
+    provisioning: str | None = None
+    #: ``limits.max_gpu`` (``"l4"`` | ``"g4"``, default None): optional GPU tier ceiling for dispatch margin guardrails.
+    #: Omitted from ``to_json`` / ``request_json`` when None so existing call hashes never change.
+    max_gpu: str | None = None
     #: The world version the call loads as inputs (``WorldLoad``), whose files are among ``inputs`` under their paths;
     #: None for a call that names none, whose body then carries no ``world`` at all.
     world: WorldLoad | None = None
@@ -1014,6 +1027,10 @@ class RenderCall:
             limits["keep_warm_s"] = self.keep_warm_s
         if self.deadline_s is not None:
             limits["deadline_s"] = self.deadline_s
+        if self.provisioning is not None:
+            limits["provisioning"] = self.provisioning
+        if self.max_gpu is not None:
+            limits["max_gpu"] = self.max_gpu
         body: dict[str, Any] = {
             "schema": CALL_SCHEMA, "op": self.op, "op_version": self.op_version, "idempotency_key": self.idempotency_key,
             "inputs": [i.to_json() for i in self.inputs], "params": dict(self.params), "members": dict(self.members),
@@ -1046,6 +1063,8 @@ class RenderCall:
                    items=tuple(doc.get("items") or ()), session_id=doc.get("session_id"), scope=doc.get("scope"),
                    keep_warm_s=int(limits.get("keep_warm_s", KEEP_WARM_S)),
                    deadline_s=None if limits.get("deadline_s") is None else int(limits["deadline_s"]),
+                   provisioning=limits.get("provisioning"),
+                   max_gpu=limits.get("max_gpu"),
                    world=WorldLoad.from_json(doc["world"]) if "world" in doc else None, actor=doc.get("actor"))
 
     def item_params(self, index: int) -> dict[str, Any]:
@@ -1125,9 +1144,9 @@ def _limits(raw: Any, spec: Any, pieces: Sequence[Mapping[str, Any]] | None, *, 
     call (``pieces`` None) gets the ceiling: its params need not tell how long it runs (an ``exec``, a ``save``, a
     render patch over the file's own range), and a session bills the seconds it is held, never its calls' walls."""
     raw = {} if raw is None else raw
-    allowed = {"wall_s", "hold_s", "keep_warm_s", "deadline_s"} if hold else {"wall_s"}
+    allowed = {"wall_s", "hold_s", "keep_warm_s", "deadline_s", "provisioning", "max_gpu"} if hold else {"wall_s"}
     if not isinstance(raw, dict) or set(raw) - allowed:
-        raise _bad("limits holds wall_s" + (", hold_s, keep_warm_s and deadline_s" if hold else ""))
+        raise _bad("limits holds wall_s" + (", hold_s, keep_warm_s, deadline_s, provisioning and max_gpu" if hold else ""))
     wall_s = raw["wall_s"] if "wall_s" in raw else spec.wall_s_max if pieces is None else default_wall_s(spec, pieces)
     if not _whole(wall_s) or wall_s < 1:
         raise _bad("limits.wall_s is a positive whole number of seconds")
@@ -1150,6 +1169,28 @@ def _deadline(raw: Any) -> int | None:
     if not _whole(deadline) or not 1 <= deadline <= LINE_MAX_S:
         raise _bad(f"limits.deadline_s is 1 to {LINE_MAX_S} seconds of waiting in the engine's line")
     return int(deadline)
+
+
+def _provisioning(raw: Any) -> str | None:
+    """``limits.provisioning``: ``spot`` or ``auto``, or None when omitted."""
+    raw = {} if raw is None else raw
+    value = raw.get("provisioning")
+    if value is None:
+        return None
+    if not isinstance(value, str) or value not in PROVISIONING_MODES:
+        raise _bad(f"limits.provisioning is one of {', '.join(PROVISIONING_MODES)}")
+    return value
+
+
+def _max_gpu(raw: Any) -> str | None:
+    """``limits.max_gpu``: ``l4`` or ``g4``, or None when omitted."""
+    raw = {} if raw is None else raw
+    value = raw.get("max_gpu")
+    if value is None:
+        return None
+    if not isinstance(value, str) or value not in MAX_GPUS:
+        raise _bad(f"limits.max_gpu is one of {', '.join(MAX_GPUS)}")
+    return value
 
 
 def _keep_warm(raw: Any, spec: Any, hold_s: int) -> int:
@@ -1305,7 +1346,8 @@ def _validate(body: Any, op_table: Mapping[str, Any], tenant: Tenant, staging_ho
                       params=dict(params), members=members, wall_s=wall_s, priority=_priority(body.get("priority"), tenant),
                       slots=slots, hold_s=hold_s, image_id=_image(body.get("image_id"), spec, images),
                       tag=_tag(body.get("tag")), items=items, scope=_tag(body.get("scope"), "scope"),
-                      keep_warm_s=keep_warm_s, deadline_s=_deadline(body.get("limits")), world=world,
+                      keep_warm_s=keep_warm_s, deadline_s=_deadline(body.get("limits")),
+                      provisioning=_provisioning(body.get("limits")), max_gpu=_max_gpu(body.get("limits")), world=world,
                       request_wall_s=None if "wall_s" in (body.get("limits") or {}) else int(spec.wall_s_max))
 
 

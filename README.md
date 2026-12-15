@@ -99,7 +99,20 @@ It is tested on Ubuntu 24.04, macOS and Windows with Python 3.12, and in Docker 
 
 ## Quick start
 
-**1 · Start the server.** Setup asks before each download and tells you the licence of what it fetches.
+**1 · Start the server in one command (via `uvx`).** Setup asks before each download and tells you the licence of what it fetches.
+
+```bash
+uvx render-box setup --only typst fonts && uvx render-box serve
+```
+
+Install the Render Box agent skills into your coding agent:
+
+```bash
+npx skills add enlightenanimation/render-box
+```
+
+<details>
+<summary>Or run from a git clone or Docker</summary>
 
 ```bash
 git clone https://github.com/enlightenanimation/render-box.git && cd render-box
@@ -108,6 +121,10 @@ python -m pip install aiohttp
 python -m render.cli setup --only typst fonts
 python -m render.cli serve
 ```
+
+See [Self-hosting](docs/self-hosting.md) for the Docker image and native setup options.
+
+</details>
 
 **2 · Get a key for your agent.** In a second terminal, in the same folder:
 

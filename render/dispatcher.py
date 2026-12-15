@@ -1354,10 +1354,27 @@ class _Warm:
     #: image a kind boots follows; empty when not known. An idle machine goes only to an op that runs on every one of
     #: them, so a GPU-only op never lands on a CPU machine that lacks its tools (``_idle_machine``).
     machines: tuple[str, ...] = ()
+    #: Provisioning and GPU ceiling this worker was created under, so a ``provisioning="spot"`` call never reuses an
+    #: idle ``standard`` worker and a ``max_gpu="l4"`` call never reuses an idle G4 worker.
+    provisioning: str | None = None
+    max_gpu: str | None = None
 
     def runs(self, spec: Any) -> bool:
         """Whether this machine can serve ``spec``: every kind it could be is one the op runs on (unknown: none)."""
         return bool(self.machines) and set(self.machines) <= set(spec.machines)
+
+    def matches_policy(self, call: RenderCall) -> bool:
+        """Whether this idle/shared worker satisfies ``call``'s ``provisioning`` and ``max_gpu`` guardrails."""
+        data = self.handle.get("data") if isinstance(self.handle, Mapping) else None
+        if call.provisioning == "spot":
+            prov = self.provisioning or (data.get("provisioning") if isinstance(data, Mapping) else None)
+            if prov == "standard" or prov != "spot":
+                return False
+        if call.max_gpu == "l4":
+            placed_kind = data.get("kind") if isinstance(data, Mapping) else None
+            if placed_kind == "g4" or ("g4" in self.machines and self.max_gpu != "l4" and placed_kind != "l4"):
+                return False
+        return True
     #: Its call gives it back once its items on it end, and seats no new one there (fair share, module docstring,
     #: Admission): its tenant and scope hold more than their share while another waits in line.
     draining: bool = False
@@ -3524,7 +3541,7 @@ class Dispatcher:
             if (warm.shared and warm.busy is None and warm.sandbox_id is not None and not warm.abandoned
                     and warm.tenant == tenant and warm.tag == scope and warm.image_id == image
                     and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= MACHINE_IDLE_S
-                    and warm.runs(spec)):
+                    and warm.runs(spec) and warm.matches_policy(call)):
                 return warm
         return None
 
@@ -3549,6 +3566,7 @@ class Dispatcher:
                     and not owner.result.terminal and not warm.abandoned
                     and warm.tenant == tenant and warm.tag == scope and warm.image_id == image and warm.cls == spec.cls
                     and warm.seats == spec.seats and len(warm.riders) < spec.seats and warm.runs(spec)
+                    and warm.matches_policy(call)
                     and all(r in self._calls and self._calls[r].call.op == call.op for r in warm.riders)):
                 found.append(warm)
         return min(found, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if found else None
@@ -4203,10 +4221,11 @@ class Dispatcher:
             rec.handle = await tier.submit_session_call(sess.handle, dict(rec.worker_call or {}))
         elif not await self._start_on_state(rec, spec, tier):
             tenant = self._tenant(rec.tenant)
-            # module docstring, Takeover; training stays on Spot (Training)
+            # module docstring, Takeover; training and limits.provisioning="spot" stay on Spot
             training = rec.call.priority == TRAINING
-            on_demand = self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND and not training
-            reuse = not on_demand and not training   # an idle machine may be an on-demand one
+            spot_only = training or rec.call.provisioning == "spot"
+            on_demand = self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND and not spot_only
+            reuse = not on_demand and not training   # spot_only checks warm.matches_policy(call) before reusing
             while True:
                 await self._machine_up(rec)
                 name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
@@ -4222,9 +4241,16 @@ class Dispatcher:
                     worker = self._scoped(self._reused(rec, tier.worker_spec(
                         rec.call, spec, rec.call_id, tenant=tenant.name, name=name, image_id=self._image(rec.call, spec),
                         hosts=self._hosts(tenant, spec), hold_s=rec.call.hold_s, sandbox_id=sandbox_id)), rec.scope)
-                    if sandbox_id is None and (on_demand or training):
-                        worker = dc_replace(worker, labels={**worker.labels,
-                                                            "provisioning": "standard" if on_demand else "spot"})
+                    if sandbox_id is None:
+                        policy_labels: dict[str, str] = {}
+                        if on_demand:
+                            policy_labels["provisioning"] = "standard"
+                        elif spot_only:
+                            policy_labels["provisioning"] = "spot"
+                        if rec.call.max_gpu == "l4":
+                            policy_labels["max_gpu"] = "l4"
+                        if policy_labels:
+                            worker = dc_replace(worker, labels={**worker.labels, **policy_labels})
                     rec.handle = await tier.submit(rec.call, worker, dict(rec.worker_call or {}))
                     break
                 except ValueError as error:
@@ -4253,6 +4279,15 @@ class Dispatcher:
             warm = self._warm.get(name)
             if warm is not None and (not spec.one_use or (warm.shared and not warm.handle)):
                 warm.sandbox_id, warm.handle = rec.handle.ref, rec.handle.to_json()
+                placed_prov = (rec.handle.data or {}).get("provisioning")
+                if placed_prov:
+                    warm.provisioning = str(placed_prov)
+                elif on_demand:
+                    warm.provisioning = "standard"
+                elif spot_only:
+                    warm.provisioning = "spot"
+                if rec.call.max_gpu is not None:
+                    warm.max_gpu = rec.call.max_gpu
                 if warm.shared:
                     self._room_changed()   # plain calls seated while it started go to it now (``_machine_up``)
         rec.full_tries, rec.full_since = 0, None   # a start ends a run of Azure's refusals, for its call too
@@ -4318,10 +4353,15 @@ class Dispatcher:
             blends = [i.name for i in call.inputs if i.name.endswith(".blend")]
             if not blends or blends[0] != call.params.get("blend"):
                 return None
-        key = "st_" + canonical_sha256({
+        key_doc: dict[str, Any] = {
             "tenant": rec.tenant, "scope": call.scope or call.tag, "family": name, "image": self._image(call, spec),
             "class": spec.cls, "inputs": sorted([i.name, i.sha256] for i in call.inputs
-                                                if i.name != call.params.get("script")) if kind == "scene" else []})[:32]
+                                                if i.name != call.params.get("script")) if kind == "scene" else []}
+        if call.max_gpu is not None:
+            key_doc["max_gpu"] = call.max_gpu
+        if call.provisioning == "spot":
+            key_doc["provisioning"] = "spot"
+        key = "st_" + canonical_sha256(key_doc)[:32]
         return key, name, kind, params
 
     def _take_state(self, rec: _Call, key: str) -> _Warm | None:
@@ -4459,6 +4499,13 @@ class Dispatcher:
         image_id, hosts, scope = self._image(rec.call, spec), self._hosts(tenant, spec), rec.call.scope or rec.call.tag
         worker = dc_replace(tier.session_spec(spec, state_id, tenant=tenant.name, tag=scope, image_id=image_id, hosts=hosts),
                             slot=Slot(id=state_id, index=1, memory_gib=self._host_budget(tier, spec.cls)))
+        state_labels: dict[str, str] = {}
+        if rec.call.priority == TRAINING or rec.call.provisioning == "spot":
+            state_labels["provisioning"] = "spot"
+        if rec.call.max_gpu == "l4":
+            state_labels["max_gpu"] = "l4"
+        if state_labels:
+            worker = dc_replace(worker, labels={**worker.labels, **state_labels})
         script = rec.call.params.get("script")   # a script comes with each call, never loaded with the scene
         inputs = tuple(i for i in (rec.worker_call or {}).get("inputs") or ()
                        if i.get("name") != script) if kind == "scene" else ()
@@ -4467,7 +4514,8 @@ class Dispatcher:
                             created_at=now, egress_expected=egress_triple(hosts) if tier.egress_wall else None)
         warm = _Warm(name=worker.name, tenant=tenant.name, image_id=image_id, cls=spec.cls, sandbox_id=None, handle={},
                      tier=spec.tier, busy=rec.call_id, tag=scope, state_key=key, state_id=state_id,
-                     deadline=now + STATE_MAX_S, machines=tuple(spec.machines))
+                     deadline=now + STATE_MAX_S, machines=tuple(spec.machines),
+                     provisioning=state_labels.get("provisioning"), max_gpu=rec.call.max_gpu)
         self._warm[warm.name] = warm
         self._trim_for_create()
         try:
@@ -4591,7 +4639,8 @@ class Dispatcher:
         for warm in self._warm.values():
             if (reuse and warm.prepared and warm.busy is None and warm.state_key is None and warm.tenant == rec.tenant
                     and warm.tag == rec.call.tag
-                    and warm.image_id == image_id and warm.cls == spec.cls and warm.runs(spec)):
+                    and warm.image_id == image_id and warm.cls == spec.cls and warm.runs(spec)
+                    and warm.matches_policy(rec.call)):
                 # made for this call while its caller minted the links: taken even while its create is in flight
                 warm.prepared, warm.busy, warm.idle_since = False, rec.call_id, None
                 rec.result = _replace(rec.result, worker={**rec.result.worker, "prepared": True})
@@ -4602,7 +4651,8 @@ class Dispatcher:
         for warm in self._warm.values():
             if (not reuse or warm.busy is not None or warm.state_key is not None or warm.tenant != rec.tenant
                     or warm.tag != rec.call.tag
-                    or warm.image_id != image_id or warm.cls != spec.cls or not warm.runs(spec) or warm.sandbox_id is None
+                    or warm.image_id != image_id or warm.cls != spec.cls or not warm.runs(spec)
+                    or not warm.matches_policy(rec.call) or warm.sandbox_id is None
                     or (warm.idle_since is not None and now - warm.idle_since > WARM_TTL_S)):
                 continue
             overlap = sum(max(1, b) for name, (sha, b) in wanted.items() if (warm.held.get(name) or ("",))[0] == sha)
