@@ -1329,25 +1329,25 @@ class Worlds:
         named create is keyed by its name (``named_world_id``): the same name and files answer the first version 0,
         other files ``WORLD_NAME_TAKEN`` naming the world, and ``named`` finds it by that name."""
         if name is not None:
-            if idempotency_key is not None:
-                raise RenderRefusal("BAD_REQUEST", "send a name or an idempotency_key, not both: a name is the key")
             check_world_name(name)
+        if idempotency_key is not None and (not isinstance(idempotency_key, str) or not IDEMPOTENCY_RE.fullmatch(idempotency_key)):
+            raise RenderRefusal("BAD_REQUEST", "idempotency_key is 8-128 of [A-Za-z0-9_.:-]")
         scope, files, actor = scope_of(scope), checked_files(files, "files", self.store.reads), actor_of(actor)
         if _project_paths(files):
             recipe = next(f for f in files if f["path"] == RECIPE)
             if "content" in recipe:
                 project_recipe(recipe["content"], files)
         by: dict[str, Any] = {"create": True}
+        key_hash = (hashlib.sha256(_canonical(["world_create.v1", tenant, scope, idempotency_key])).hexdigest()
+                    if idempotency_key is not None else None)
+        if key_hash is not None:
+            by["keyHash"] = key_hash
         if name is not None:
             world, by["name"] = named_world_id(tenant, scope, name), name
-        elif idempotency_key is None:
-            world = new_world_id()
-        else:
-            if not isinstance(idempotency_key, str) or not IDEMPOTENCY_RE.fullmatch(idempotency_key):
-                raise RenderRefusal("BAD_REQUEST", "idempotency_key is 8-128 of [A-Za-z0-9_.:-]")
-            key_hash = hashlib.sha256(_canonical(["world_create.v1", tenant, scope, idempotency_key])).hexdigest()
+        elif key_hash is not None:
             world = "w_" + key_hash[:20]
-            by["keyHash"] = key_hash
+        else:
+            world = new_world_id()
         record = version_record(world, 0, None, sorted(files, key=lambda f: f["path"]), images,
                                 iso(self.clock()), actor=actor, by=by)
 
@@ -1469,9 +1469,17 @@ class Worlds:
 
         def read() -> dict[str, Any]:
             record = self._record(tenant, scope, world, version)
-            recipe = None if prefix else self.recipe(tenant, scope, record["files"])
+            recipe, render_error = None, None
+            if not prefix:
+                try:
+                    recipe = self.recipe(tenant, scope, record["files"])
+                except RenderRefusal as error:
+                    if error.code == "STAGING_UNAVAILABLE":
+                        raise
+                    render_error = error.message
             return {"world": world, "version": record["version"],
                     **({"render": recipe} if recipe else {}),
+                    **({"render_error": render_error} if render_error else {}),
                     "files": [f for f in record["files"] if f["path"].startswith(prefix)]}
         return await self._run(read)
 

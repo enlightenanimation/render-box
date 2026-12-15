@@ -5,9 +5,15 @@ description: Choose a supported Render Box or SuperDirector MCP workflow for med
 
 # Plan from the requested result
 
+Start with the v0.2.1 discovery loop before proposing work:
+
+1. Search with `render_docs {q, budget: 800}` for plan-first cards with `plan` (`skill`, `style`/`system`, `ops`), `next` pointers and `published` dates.
+2. Follow linked pages with `render_docs {near}` when you need adjacent operations, verifiers or companion guides from a skill or doc path.
+3. Read the chosen `SKILL.md` and `docs/styles/<slug>.md` with `render_docs {path}` to obtain the exact recipe and private skill receipt before any quote or start.
+
 Describe the intended result in terms a reviewer can see or hear. Name the audience, framing, light, colour, movement, pace, sound and delivery format where relevant. Translate subjective words into testable choices. For “quietly luxurious” try one soft key, a restrained palette and a slow reveal. State assumptions. Give the smallest useful sequence of steps, the reason for each and a stopping condition. A planning request alone does not authorize writes.
 
-For an iterative creation, multi-shot job, revision or handoff, proactively read `skills/render-box-worlds/SKILL.md` before the first trial. Reopen the accepted version or start a source-only project when authorized. Preserve `world.render.json`, editable code and source assets remotely. Keep previews, intermediate results, exports and the review record outside the source tree. Respect one-off requests and instructions against saving.
+For an iterative creation, multi-shot job, revision or handoff, proactively read `skills/render-box-worlds/SKILL.md` before the first trial. Start a named source-only world with `world_create {name, idempotency_key}`, reopen it later by `world_named`, inspect paths with `world_files`, and isolate competing takes with `world_branch`. Use `world_pack_check` only on worlds that hold an identity pack (`packs/<name>/pack.json`), not on regular creative worlds. Preserve `world.render.json`, editable code and source assets remotely. Keep previews, intermediate results, exports and the review record outside the source tree. Skip worlds for one-off requests and instructions against saving.
 
 Identify what may change, what must survive unchanged and what the user already supplied. Treat the stated inputs as available for planning. Preserve any limits on filming, spending, attempts, reuse and execution. Stop if permission was revoked. If a required input is genuinely absent, identify the specific blocker and stop before selecting an executable action. Avoid requesting optional material or asking again for a supplied item.
 

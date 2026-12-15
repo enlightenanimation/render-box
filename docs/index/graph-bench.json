@@ -1,6 +1,6 @@
 {
  "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
- "graph_version": "597344680c68dbb5",
+ "graph_version": "10745a029f5350f0",
  "probes": 149,
  "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
  "scorer_sha256": "5f8a2502965628fb072147fa0ec4b141e805ce6c64e21bf80b399c790daef95f",
