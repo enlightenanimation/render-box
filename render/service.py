@@ -144,7 +144,7 @@ from .library.routes import VERBS as LIBRARY_VERBS
 from .library.routes import LibraryFace
 from .library.store import Library
 from .mcp import add_mcp, target_op
-from . import weightsets
+from . import ops, weightsets
 from .ops import ENGINE_NEEDS_GPU, gpu_bound
 from .weightsets import NotMirrored, WeightStore
 from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORITIES, RESULT_SCHEMA,
@@ -159,6 +159,8 @@ from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, RECIPE, 
                     version_number)
 from .protocol import output_blob, upload_scope
 
+#: Public landing page for Superdirector Cloud Render Box, surfaced on local hosts for unavailable GPU/hosted ops.
+HOSTED_RENDER_URL = "https://superdirector.app/render"
 #: A library input's link outlives the call's wall by this margin.
 LIBRARY_LINK_MARGIN_S = 600
 #: How long a group's ``admission`` read from the world store (``Worlds.admission``) answers a session open before it is
@@ -258,15 +260,28 @@ class Engine:
 
     def ops(self, tenant: Tenant | None = None) -> list[dict[str, Any]]:
         rows = []
+        is_local = isinstance(self.host, Mapping) and self.host.get("adapter") == "local"
         for spec in self.offered.values():
             if tenant is not None and not tenant.allows(spec.name):
                 continue
             why = self.unavailable.get(spec.name)
             keys = getattr(self.dispatcher.tiers.get(spec.tier), "rate_keys", None)
+            machines = tuple(getattr(spec, "machines", ()) or ())
+            gpu_or_hosted = (
+                spec.name in ops.ML_SET_OPS
+                or spec.name in ops.GPU_SET_OPS
+                or (any(m in ops.GPU_MACHINES for m in machines) and "cpu" not in machines)
+            )
+            upsell = is_local and why is not None and gpu_or_hosted
+            unavailable_msg = (
+                f"{why} Run it on Superdirector Cloud Render Box (NVIDIA L4 24GB): {HOSTED_RENDER_URL}"
+                if upsell else why
+            )
             rows.append({**spec.public(), **(keys(spec.name) if keys is not None else {}), "slot_count": spec.slot_count,
                          "runs_on": self.runs_on(spec), **self._weights_row(spec.name),
                          "available": spec.tier in self.dispatcher.tiers and why is None,
-                         **({"unavailable": why} if why is not None else {})})
+                         **({"unavailable": unavailable_msg} if why is not None else {}),
+                         **({"hosted_url": HOSTED_RENDER_URL} if upsell else {})})
         return rows
 
     def runs_on(self, spec: Any) -> dict[str, Any]:
@@ -661,15 +676,21 @@ class Engine:
         wait_s = seconds_query(body.get("wait_s"))
         return await self._world_store().wait(tenant.name, body.get("scope"), world_id, body.get("until"), wait_s)
 
-    async def world_group_open(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+    async def world_group_open(self, tenant: Tenant, world_id: str, body: Any, *,
+                               max_in_flight_cap: int | None = None) -> dict[str, Any]:
         """A group of members, each on its own branch of this world (``world.Worlds.group_open``)."""
         body = self._body_of(body, {"scope", "name", "version", "parent", "target", "budget", "admission", "members",
-                                    "actor"},
-                             "{scope?, name, version?, parent?, target?, budget?, admission?, members?, actor?}")
+                                    "actor", "max_in_flight_cap"},
+                             "{scope?, name, version?, parent?, target?, budget?, admission?, members?, actor?, max_in_flight_cap?}")
+        caps = [c for c in (tenant.max_group_in_flight, max_in_flight_cap, body.get("max_in_flight_cap")) if c is not None]
+        if any(not isinstance(c, int) or isinstance(c, bool) or c < 1 for c in caps):
+            raise RenderRefusal("BAD_REQUEST", "max_in_flight_cap is a whole number from 1", 422)
+        cap = min(caps) if caps else None
         return await self._world_store().group_open(
             tenant.name, body.get("scope"), world_id, body.get("name"), version=_version_arg(body.get("version")),
             parent=body.get("parent"), target=body.get("target"), budget=body.get("budget"),
-            admission=body.get("admission"), members=body.get("members"), images=self.images, actor=body.get("actor"))
+            admission=body.get("admission"), members=body.get("members"), images=self.images, actor=body.get("actor"),
+            max_in_flight_cap=cap)
 
     async def world_group_get(self, tenant: Tenant, world_id: str, group: str, query: Mapping[str, str]) -> dict[str, Any]:
         """The group with each member's state (``world.Worlds.group_get``)."""

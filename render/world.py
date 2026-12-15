@@ -811,10 +811,12 @@ def _budget(raw: Any, whose: str) -> dict[str, float]:
     return dict(raw)
 
 
-def _admission(raw: Any) -> dict[str, Any]:
+def _admission(raw: Any, *, max_in_flight_cap: int | None = None) -> dict[str, Any]:
     """How fast the dispatcher admits a group's sessions onto machines, declared on the group: ``per_minute``
     (sessions admitted a minute, 1 to 1000), ``max_in_flight`` (sessions open at once, null for no cap of the
-    group's own) and ``priority`` (``protocol.PRIORITIES``). Absent fields are null: the dispatcher's own rule."""
+    group's own) and ``priority`` (``protocol.PRIORITIES``). Absent fields are null: the dispatcher's own rule.
+    When ``max_in_flight_cap`` is set, an omitted ``max_in_flight`` defaults to the cap and a value above it is
+    refused with 422 ``BAD_REQUEST`` (``GROUP_PARALLEL_LIMIT``)."""
     raw = {} if raw is None else raw
     if not isinstance(raw, dict) or not set(raw) <= {"per_minute", "max_in_flight", "priority"}:
         raise RenderRefusal("BAD_REQUEST", "admission is {per_minute?, max_in_flight?, priority?}")
@@ -826,6 +828,18 @@ def _admission(raw: Any) -> dict[str, Any]:
             raise RenderRefusal("BAD_REQUEST", f"admission.{key} is a whole number from 1 to {top}")
     if out["priority"] is not None and out["priority"] not in PRIORITIES:
         raise RenderRefusal("BAD_REQUEST", f"admission.priority is one of {', '.join(PRIORITIES)}")
+    if max_in_flight_cap is not None:
+        if not isinstance(max_in_flight_cap, int) or isinstance(max_in_flight_cap, bool) or max_in_flight_cap < 1:
+            raise RenderRefusal("BAD_REQUEST", "max_in_flight_cap is a whole number from 1", 422)
+        if out["max_in_flight"] is None:
+            out["max_in_flight"] = min(max_in_flight_cap, GROUP_MEMBERS_MAX)
+        elif out["max_in_flight"] > max_in_flight_cap:
+            raise RenderRefusal(
+                "BAD_REQUEST",
+                f"GROUP_PARALLEL_LIMIT: admission.max_in_flight ({out['max_in_flight']}) exceeds cap ({max_in_flight_cap})",
+                422,
+                details={"reason": "GROUP_PARALLEL_LIMIT", "max_in_flight_cap": max_in_flight_cap},
+            )
     return out
 
 
@@ -2131,7 +2145,8 @@ class Worlds:
 
     async def group_open(self, tenant: str, scope: Any, world: str, name: Any, *, version: Any = None,
                          parent: Any = None, target: Any = None, budget: Any = None, admission: Any = None,
-                         members: Any = None, images: Mapping[str, str], actor: Any = None) -> dict[str, Any]:
+                         members: Any = None, images: Mapping[str, str], actor: Any = None,
+                         max_in_flight_cap: int | None = None) -> dict[str, Any]:
         """``render.group.v1`` at ``groups/<name>/<rev>.json`` in the base world, revision 0: the group's base
         (``world`` at ``version``, head when None), ``parent`` (``{world, name}`` of an open group, nesting it a level
         deeper, at most ``GROUP_LEVELS_MAX``), ``target`` (the world its results land in, the base world when absent),
@@ -2148,7 +2163,7 @@ class Worlds:
         if target is not None and (not isinstance(target, str) or not WORLD_ID_RE.fullmatch(target)):
             raise RenderRefusal("BAD_REQUEST", "target is a world id")
         added = self._checked_members([] if members is None else members)
-        budget, admission = _budget(budget, "the group's"), _admission(admission)
+        budget, admission = _budget(budget, "the group's"), _admission(admission, max_in_flight_cap=max_in_flight_cap)
 
         def make() -> dict[str, Any]:
             base = self._record(tenant, scope, world, version)
