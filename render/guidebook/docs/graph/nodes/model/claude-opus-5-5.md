@@ -6,6 +6,7 @@ Anthropic language model widely used to write Blender, Three.js and HTML video c
 
 - Source: https://anthropic.com/news/claude-opus-5-5
 - Licence: proprietary
+- First published 2026-09-22 (day; page byline: the date the page itself shows as published) · [source](https://anthropic.com/news/claude-opus-5-5)
 - Also called: Claude Opus, opus 5 5
 - Formerly: `model:opus-5-5`
 

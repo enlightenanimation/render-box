@@ -6,6 +6,7 @@ Build a model as separately named parts in a script, render stills from the refe
 
 - Source: https://github.com/Nyxera0x/blueprint/blob/2d3463e42de902bef64157fdfb0dc1d09790b740/SKILL.md
 - Status: proposed
+- First published 2026-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/Nyxera0x/blueprint)
 - Also called: blueprint skill, reference match loop, render compare correct loop
 
 ## When to use

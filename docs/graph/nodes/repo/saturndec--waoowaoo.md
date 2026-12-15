@@ -7,6 +7,7 @@ list of open AI short-drama pipelines: script to character, scene, storyboard, f
 - Source: https://github.com/saturndec/waoowaoo
 - Pinned at: dfec20e32298ed675050329e4a41477024148399
 - Licence: unknown
+- First published 2026-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/waooAI/waoowaoo)
 - Also called: waoowaoo
 
 ## Links

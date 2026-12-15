@@ -7,6 +7,7 @@ Curated index of 1,497+ agent skills from official teams and the community for C
 - Source: https://github.com/voltagent/awesome-agent-skills
 - Pinned at: 6a3d3a40155deeb34eaa7787d2f960e67171fbc3
 - Licence: MIT
+- First published 2025-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/VoltAgent/claude-code-skills)
 - Also called: agent skills list, skill index
 
 ## Links

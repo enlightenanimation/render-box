@@ -5,6 +5,7 @@ Method · `method:retrieve-a-bounded-set-of-component-schemas-and-patterns-per-g
 Index every registered component and design pattern with short bilingual terms, rank them against the current edit, and inject only a few schemas and recipes instead of the whole catalogue.
 
 - Source: https://github.com/pireel/pireel/blob/51fb48795c671411a9210b1c5b26038550270e54/packages/studio-engine/src/prompts/component-retrieval.ts
+- First published 2026-07-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/pireel/pireel)
 - Also called: component retrieval, dynamic tool catalogue, pattern retrieval, schema retrieval
 
 ## When to use

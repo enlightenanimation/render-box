@@ -7,6 +7,7 @@ Code for Object Images: 64x64 image representation of UV-mapped 3D objects gener
 - Source: https://github.com/3dlg-hcvc/omages
 - Pinned at: 9c2a398c2f23247233258560ebbaac17b7b5f88e
 - Licence: MIT
+- First published 2024-08-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/3dlg-hcvc/omages)
 - Also called: omages
 
 ## Links

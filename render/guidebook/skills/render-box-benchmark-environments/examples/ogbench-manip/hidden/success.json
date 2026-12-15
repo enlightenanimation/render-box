@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:cube",
+  "b": "site:goal",
+  "lt": 0.04
+ },
+ "native": {
+  "success": "the cube is within 0.04 m of its goal position"
+ }
+}

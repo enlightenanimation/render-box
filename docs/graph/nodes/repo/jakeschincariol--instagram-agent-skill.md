@@ -7,6 +7,7 @@ Thirteen open agent skills for Instagram research, scripting, carousels, profile
 - Source: https://github.com/jakeschincariol/instagram-agent-skill
 - Pinned at: d03c56bb598be770c60b201f94237e5d1a4268a6
 - Licence: MIT
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/Jakeschincariol/instagram-agent-skill)
 - Also called: instagram skill
 
 ## Links

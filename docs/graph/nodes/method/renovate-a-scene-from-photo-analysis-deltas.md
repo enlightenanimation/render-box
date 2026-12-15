@@ -5,6 +5,7 @@ Method · `method:renovate-a-scene-from-photo-analysis-deltas`
 Analyse each photo of the current room and each reference photo into walls, fixtures and dimensions, compare the two analyses into concrete deltas, and apply one minimal patch, never inventing dimensions.
 
 - Source: https://github.com/pascalorg/editor/blob/a0760e52f2de55944202a1d5e43e2fe1ba66b71a/packages/mcp/src/prompts/renovation-from-photos.ts
+- First published 2025-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pascalorg/editor)
 - Also called: photo to floor plan, reference image delta, renovation agent
 
 ## When to use

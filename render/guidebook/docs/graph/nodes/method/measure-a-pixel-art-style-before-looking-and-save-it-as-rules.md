@@ -5,6 +5,7 @@ Method · `method:measure-a-pixel-art-style-before-looking-and-save-it-as-rules`
 Measure the user's pixel art with a script first (scale, palette, outline, dithering, light; GIF timing and holds), look once only for what numbers cannot tell, and save a named style profile for later generations.
 
 - Source: https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f/claude-code/pga-analyze/SKILL.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/lexingel/pixellab-game-art)
 - Also called: palette extraction, pixel art style analysis, style profile
 
 ## When to use

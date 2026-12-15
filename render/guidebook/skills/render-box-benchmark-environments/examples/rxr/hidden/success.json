@@ -1,0 +1,19 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: ending within 3 m of the goal is the success; the benchmark ranks by nDTW against the reference path, which the form does not hold",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:base_link",
+  "b": "site:goal",
+  "lt": 3.0
+ },
+ "native": {
+  "metric": "nDTW and SDTW (the catalogue row)",
+  "success": "within 3 m of the goal (unverified)"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "nDTW and SDTW against the reference path"
+  }
+ ]
+}

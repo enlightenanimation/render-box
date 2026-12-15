@@ -5,6 +5,7 @@ Method · `method:apply-motion-craft-rules-to-generated-remotion-compositions`
 Rules that stop the generic AI-video look: never linear interpolation, springs for entrances, two or three properties animated together, staggered entrances of 3-6 frames, texture and depth instead of flat fills.
 
 - Source: https://github.com/haidrrrry/claude-remotion-skill/blob/f76b998b8835f4f5a89e2485b531497dffc0c407/remotion-motion-graphics/SKILL.md
+- First published 2026-06-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/haidrrrry/claude-remotion-skill)
 - Also called: easing rules, motion graphics skill, remotion motion design, stagger
 
 ## When to use

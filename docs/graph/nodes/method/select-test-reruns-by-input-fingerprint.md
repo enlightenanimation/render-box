@@ -5,6 +5,7 @@ Method · `method:select-test-reruns-by-input-fingerprint`
 Cache test results keyed by a hash of the lockfile, test config, test-support files and build defines, so a run repeats only tests whose inputs changed.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/src/test/cache/runner.test.ts
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: fingerprint selection, incremental tests, test cache
 
 ## When to use

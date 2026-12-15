@@ -20,9 +20,13 @@ training run reads.
 **physics.fit** finds the parameters within their bounds that make the model's own run match the target, by
 least squares (``mujoco.minimize.least_squares``, Levenberg-Marquardt with finite-difference Jacobians, bounded).
 ``params.fit`` names a ``.json`` input listing ``{name, lo, hi, init?}`` (a list, or ``{"params": [...]}``); a name is one of ``body_mass:<body>`` (a body with explicit inertia),
-``geom_friction:<geom>`` (sliding), ``joint_damping:<joint>``, ``joint_stiffness:<joint>``, ``joint_armature:<joint>``,
+``geom_friction:<geom>`` (sliding), ``geom_timeconst:<geom>`` and ``geom_dampratio:<geom>`` (the contact's
+``solref``: its stiffness time constant in seconds and its damping ratio, below 1 a bounce, the restitution a drop
+or a bounce shows), ``joint_damping:<joint>``, ``joint_stiffness:<joint>``, ``joint_armature:<joint>``,
 ``joint_frictionloss:<joint>``, ``gravity_z`` and ``qvel0:<joint>`` (the joint's first velocity at the start: a throw's
-speed). The run starts from the target's first state (``rows.npz``) or the model's keyframe 0, steps the model's own
+speed; ``qvel0:<joint>@<n>`` is recording n's own). ``params.logs`` adds up to seven more recordings, all robot logs
+or all motions: several tracked throws fit in one call with one parameter set, recording n starting from the
+model's keyframe n. The run starts from the target's first state (``rows.npz``) or the model's keyframe 0, steps the model's own
 timestep and samples at the target's times, which must fall on steps. Each evaluation compiles the model with the
 candidate values (``MjSpec``), so the written model is exactly what was scored.
 
@@ -64,8 +68,12 @@ PARAMS_MAX = 16
 EVALS_MAX = 2000
 SAMPLES_MAX = 20_000
 STEPS_MAX = 200_000
-KINDS = ("body_mass", "geom_friction", "joint_damping", "joint_stiffness", "joint_armature", "joint_frictionloss",
-         "gravity_z", "qvel0")
+KINDS = ("body_mass", "geom_friction", "geom_timeconst", "geom_dampratio", "joint_damping", "joint_stiffness",
+         "joint_armature", "joint_frictionloss", "gravity_z", "qvel0", "actuator_gain", "actuator_damping",
+         "actuator_gear", "actuator_timeconst", "tendon_stiffness", "tendon_damping", "tendon_frictionloss",
+         "equality_coef", "delay")
+#: Kinds named without a ``:<name>``.
+BARE = ("gravity_z", "delay")
 
 
 def code_digest() -> str:
@@ -96,6 +104,8 @@ def body_positions(mj: Any, model: Any, qpos: np.ndarray) -> np.ndarray:
 
 def motion(path: str, *, model: Any = None, row: int = 0) -> dict[str, Any]:
     """``{t, ids, pos [sample, point, 3], qpos?, qvel?}`` from a ``rows.npz`` (bodies, by name) or a tracks file."""
+    if str(path).endswith(".csv"):
+        P.fail(f"{Path(path).name} is a robot log: physics.fit replays it (measure.trajectory compares motions)")
     if str(path).endswith(".npz"):
         if model is None:
             P.fail("a rows.npz motion needs the model it ran (params.model)")
@@ -132,6 +142,27 @@ def residuals(candidate: Mapping[str, Any], target: Mapping[str, Any]) -> tuple[
     return np.linalg.norm(pos - target["pos"][:, ti], axis=2).mean(axis=1), ids
 
 
+def drift_reading(candidate: Mapping[str, Any], target: Mapping[str, Any], ids: Sequence[str],
+                  res: np.ndarray) -> str:
+    """Which way and how the candidate strays, for the next take: the mean signed offset (candidate minus target) a
+    world axis, the gap over the first and the last quarter of the samples (a gap that grows is a rate or a force; a
+    steady one a start value or an offset) and the worst sample's time and point."""
+    ci = [candidate["ids"].index(i) for i in ids]
+    ti = [target["ids"].index(i) for i in ids]
+    tt = target["t"]
+    pos = np.stack([np.stack([np.interp(tt, candidate["t"], candidate["pos"][:, c, a]) for a in range(3)], axis=1)
+                    for c in ci], axis=1)
+    d = pos - target["pos"][:, ti]
+    off = d.mean(axis=(0, 1))
+    q = max(1, len(res) // 4)
+    first, last = float(res[:q].mean()), float(res[-q:].mean())
+    worst = int(np.argmax(res))
+    point = ids[int(np.argmax(np.linalg.norm(d[worst], axis=1)))]
+    trend = "grows" if last > 2 * first + 1e-9 else "shrinks" if first > 2 * last + 1e-9 else "stays"
+    return (f"mean offset x {off[0]:+.4g} y {off[1]:+.4g} z {off[2]:+.4g} m (candidate minus target); the gap {trend} "
+            f"from {first:.4g} to {last:.4g} m over the motion; worst at t {float(tt[worst]):.4g} s on {point}")[:400]
+
+
 def trajectory_report(candidate: Mapping[str, Any], target: Mapping[str, Any], tolerance: float,
                       inputs: Mapping[str, str], extra: Mapping[str, Any] | None = None,
                       law: Mapping[str, Any] | None = None) -> dict[str, Any]:
@@ -146,11 +177,13 @@ def trajectory_report(candidate: Mapping[str, Any], target: Mapping[str, Any], t
     if ids and finite:
         rms, mx = float(np.sqrt(np.mean(res ** 2))), float(res.max())
         worst = int(np.argmax(res))
+        why = drift_reading(candidate, target, ids, res)
         checks.append(rr.check("rms_m", "blocker", "pass" if rms <= tolerance else "fail", round(rms, 6), tolerance,
-                               tool=TOOL))
+                               tool=TOOL, reason=why if rms > tolerance else None))
         checks.append(rr.check("max_m", "warning", "pass" if mx <= 3 * tolerance else "fail", round(mx, 6),
                                3 * tolerance, tool=TOOL, where=[{"t0": float(target["t"][worst]),
-                                                                  "t1": float(target["t"][worst])}]))
+                                                                  "t1": float(target["t"][worst])}],
+                               reason=why if mx > 3 * tolerance else None))
         quality = {"rms_m": max(0.0, 1.0 - rms / tolerance), "max_m": max(0.0, 1.0 - mx / (3 * tolerance))}
     else:
         checks.append(rr.not_measured("rms_m", "blocker", tolerance, tool=TOOL, reason="nothing to compare"))
@@ -212,6 +245,67 @@ def read_fit(value: Any) -> Any:
     return value
 
 
+LOG_ROLES = ("q", "ctrl", "tau")
+LOGS_MAX = 8
+RESIDUALS = ("points", "joints", "torque")
+
+
+def read_log(path: str, columns: Mapping[str, str] | None = None) -> dict[str, Any]:
+    """A robot log as ``{t, ids: [], pos [sample, 0, 3], log: {q, ctrl, tau}}``: a ``log.read`` table (.csv, ``t``
+    then one column a field) or an .npz of named arrays. A column named ``q:<joint>``, ``ctrl:<actuator>`` or
+    ``tau:<actuator>`` (or renamed so by ``columns``) is a joint position, a recorded command or a measured actuator
+    force; other columns are ignored."""
+    p = Path(path)
+    if p.suffix.lower() == ".csv":
+        import csv  # noqa: PLC0415
+        with p.open(newline="") as f:
+            rows = list(csv.reader(f))
+        if len(rows) < 3:
+            P.fail(f"{p.name}: a log table needs a header and at least two rows")
+        head = [h.strip() for h in rows[0]]
+        try:
+            data = np.asarray([[float(v) if v.strip() not in ("", "nan") else np.nan for v in r] for r in rows[1:]
+                               if len(r) == len(head)], dtype=np.float64)
+        except ValueError:
+            P.fail(f"{p.name}: every log cell is a number")
+        cols = {h: data[:, i] for i, h in enumerate(head)}
+    else:
+        z = np.load(p, allow_pickle=False)
+        cols = {k: np.asarray(z[k], dtype=np.float64).reshape(-1) for k in z.files}
+    if columns:
+        cols = {str(columns.get(k, k)): v for k, v in cols.items()}
+    if "t" not in cols:
+        P.fail(f"{p.name}: the log has no t column (seconds)")
+    t = cols["t"]
+    roles: dict[str, dict[str, np.ndarray]] = {r: {} for r in LOG_ROLES}
+    for key, arr in cols.items():
+        role, _, name = key.partition(":")
+        if role in roles and name:
+            if arr.shape != t.shape:
+                P.fail(f"{p.name}: column {key} is not as long as t")
+            roles[role][name] = arr
+    keep = np.isfinite(t)
+    for arr in (*roles["q"].values(), *roles["tau"].values()):
+        keep &= np.isfinite(arr)
+    t = t[keep]
+    roles = {r: {n: a[keep] for n, a in d.items()} for r, d in roles.items()}
+    if len(t) < 2 or (np.diff(t) <= 0).any():
+        P.fail(f"{p.name}: the log's t rises sample by sample over at least two finite samples")
+    if not roles["q"] and not roles["tau"]:
+        P.fail(f"{p.name}: the log has no q:<joint> or tau:<actuator> column to fit to")
+    return {"t": t, "ids": [], "pos": np.zeros((len(t), 0, 3)), "log": roles}
+
+
+def is_log(path: str) -> bool:
+    p = str(path).lower()
+    if p.endswith(".csv"):
+        return True
+    if p.endswith(".npz"):
+        with np.load(path, allow_pickle=False) as z:
+            return "row_id" not in z.files
+    return False
+
+
 def parse_fit(rows: Any) -> list[dict[str, Any]]:
     if not isinstance(rows, list) or not 1 <= len(rows) <= PARAMS_MAX:
         P.fail(f"params.fit lists 1 to {PARAMS_MAX} parameters {{name, lo, hi, init?}}")
@@ -219,67 +313,137 @@ def parse_fit(rows: Any) -> list[dict[str, Any]]:
     for k, r in enumerate(rows):
         name = r.get("name") if isinstance(r, dict) else None
         kind = str(name).split(":", 1)[0] if isinstance(name, str) else ""
-        if kind not in KINDS or (kind != "gravity_z" and ":" not in name) or name in names:
-            P.fail(f"params.fit[{k}].name is one of {', '.join(KINDS)} (with :<name> but gravity_z), once each")
+        if kind not in KINDS or ((kind not in BARE) != (":" in str(name))) or name in names:
+            P.fail(f"params.fit[{k}].name is one of {', '.join(KINDS)} (with :<name> but {' and '.join(BARE)}), once each")
         names.add(name)
+        target, recording = (name.split(":", 1)[1] if ":" in name else None), None
+        if target and "@" in target:
+            target, _, at = target.rpartition("@")
+            if kind != "qvel0" or not at.isdigit() or not 0 <= int(at) < LOGS_MAX or not target:
+                P.fail(f"params.fit[{k}]: only qvel0:<joint>@<n> is fitted for one recording (n 0 to {LOGS_MAX - 1}: "
+                       "0 the target, then each of params.logs)")
+            recording = int(at)
         lo, hi = r.get("lo"), r.get("hi")
         if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and np.isfinite(v) for v in (lo, hi)) or lo >= hi:
             P.fail(f"params.fit[{k}] has finite numbers lo < hi")
+        if kind == "delay" and (lo < 0 or hi > 1):
+            P.fail(f"params.fit[{k}]: a delay is fitted within 0 to 1 s")
         init = r.get("init", (lo + hi) / 2)
         if not isinstance(init, (int, float)) or not lo <= init <= hi:
             P.fail(f"params.fit[{k}].init is inside [lo, hi]")
-        out.append({"name": name, "kind": kind, "target": name.split(":", 1)[1] if ":" in name else None,
+        out.append({"name": name, "kind": kind, "target": target, "recording": recording,
                     "lo": float(lo), "hi": float(hi), "init": float(init)})
     return out
 
 
 def _set_first(obj: Any, field: str, value: float) -> None:
     """Set a spec field, or the first element of one MuJoCo keeps as an array (4.x keeps joint damping as three)."""
+    _set_slot(obj, field, 0, value)
+
+
+def _set_slot(obj: Any, field: str, slot: int, value: float) -> None:
     current = getattr(obj, field)
     if isinstance(current, (int, float)):
         setattr(obj, field, value)
     else:
         arr = np.array(current, dtype=np.float64)
-        arr.reshape(-1)[0] = value
+        arr.reshape(-1)[slot] = value
         setattr(obj, field, arr)
+
+
+#: An actuator kind's field, slot and sign: a position servo keeps kp in gainprm[0] and -kp in biasprm[1], kv as
+#: -biasprm[2]; a rotor's thrust coefficient is its gear; a motor's lag is dynprm[0] of a filter actuator.
+ACTUATOR_SLOTS = {"actuator_gain": ("gainprm", 0, 1.0), "actuator_damping": ("biasprm", 2, -1.0),
+                  "actuator_gear": ("gear", 0, 1.0), "actuator_timeconst": ("dynprm", 0, 1.0)}
 
 
 class Fitter:
     """Compiles the model with candidate values (``MjSpec``) and runs it from the start state, sampled at the target's
-    times."""
+    times. A robot log is replayed with its recorded commands (shifted by a fitted ``delay``) and compared joint by
+    joint or actuator by actuator."""
 
-    def __init__(self, model_path: str, fit: Sequence[Mapping[str, Any]], target: Mapping[str, Any]) -> None:
+    def __init__(self, model_path: str, fit: Sequence[Mapping[str, Any]], target: Mapping[str, Any],
+                 controls: Mapping[str, Any] | None = None, index: int = 0) -> None:
         self.mj = _mj()
         try:
             self.spec = self.mj.MjSpec.from_file(model_path)
             base = self.spec.compile()
         except Exception as e:  # noqa: BLE001 - the compiler's own message is the reason
             P.fail(f"the model did not compile: {str(e)[:300]}")
-        self.fit, self.target = list(fit), target
+        self.fit = list(fit)
+        #: Which recording this run replays: a ``qvel0:<joint>@<n>`` value belongs to recording n alone.
+        self.index = index
         self.timestep = float(base.opt.timestep)
         self.handles = [self._handle(row, base) for row in self.fit]
+        self.log = target.get("log")
         t = target["t"]
         steps = np.rint((t - t[0]) / self.timestep).astype(np.int64)
-        if np.abs(steps * self.timestep - (t - t[0])).max() > 1e-6 * max(1.0, float(t[-1])) or (np.diff(steps) <= 0).any():
+        if self.log is not None:
+            # A robot's clock jitters: each sample is read at its nearest step, and samples sharing a step are dropped.
+            keep = np.r_[True, np.diff(steps) > 0]
+            target = {**target, "t": t[keep], "pos": target["pos"][keep],
+                      "log": {r: {n: a[keep] for n, a in d.items()} for r, d in self.log.items()}}
+            self.log, t, steps = target["log"], t[keep], steps[keep]
+        elif np.abs(steps * self.timestep - (t - t[0])).max() > 1e-6 * max(1.0, float(t[-1])) or (np.diff(steps) <= 0).any():
             P.fail(f"the target's samples ({len(t)}) do not fall on the model's {self.timestep} s steps")
         if steps[-1] > STEPS_MAX:
             P.fail(f"the target lasts {int(steps[-1]):,} steps of the model, past {STEPS_MAX:,}")
-        self.steps = steps
+        self.target, self.steps = target, steps
         data = self.mj.MjData(base)
+        if index and "qpos" not in target and self.log is None:
+            # Several tracked throws: each starts from its own keyframe (recording n from keyframe n).
+            if base.nkey <= index:
+                P.fail(f"recording {index} of params.logs is tracks: the model needs keyframe {index}, its start "
+                       f"(it has {base.nkey})")
+            self.mj.mj_resetDataKeyframe(base, data, index)
+        elif base.nkey:
+            self.mj.mj_resetDataKeyframe(base, data, 0)
+        self.q0, self.v0 = data.qpos.copy(), data.qvel.copy()
         if "qpos" in target:
             self.q0, self.v0 = target["qpos"][0].copy(), target["qvel"][0].copy()
-        else:
-            if base.nkey:
-                self.mj.mj_resetDataKeyframe(base, data, 0)
-            self.q0, self.v0 = data.qpos.copy(), data.qvel.copy()
+        self.qmap: list[tuple[str, int]] = []
+        self.taumap: list[tuple[str, int]] = []
+        if self.log is not None:
+            for name, arr in self.log["q"].items():
+                j = self.mj.mj_name2id(base, self.mj.mjtObj.mjOBJ_JOINT, name)
+                if j < 0 or int(base.jnt_type[j]) not in (2, 3):
+                    P.fail(f"the log's q:{name} is not a hinge or slide joint of the model")
+                qa, da = int(base.jnt_qposadr[j]), int(base.jnt_dofadr[j])
+                self.q0[qa] = arr[0]
+                self.v0[da] = float(np.gradient(arr[:3], t[:3])[0]) if len(arr) >= 3 else 0.0
+                self.qmap.append((name, qa))
+            for name in self.log["tau"]:
+                self.taumap.append((name, self._actuator(base, name, "tau")))
+        sources = dict(self.log["ctrl"]) if self.log is not None else {}
+        ctrl_t = t
+        if controls is not None:
+            sources, ctrl_t = dict(controls["log"]["ctrl"]), controls["t"]
+            if not sources:
+                P.fail("params.controls has no ctrl:<actuator> column")
+        self.ctrl_src = [(self._actuator(base, n, "ctrl"), ctrl_t, a) for n, a in sources.items()]
+        if any(r["kind"] == "delay" for r in self.fit) and not self.ctrl_src:
+            P.fail("params.fit delay shifts recorded commands: give a log with ctrl:<actuator> columns or params.controls")
+        self.t0 = float(t[0])
         self.ids = [self.mj.mj_id2name(base, self.mj.mjtObj.mjOBJ_BODY, b) or f"body{b}" for b in range(1, base.nbody)]
         self.sites = {self.mj.mj_id2name(base, self.mj.mjtObj.mjOBJ_SITE, s): s for s in range(base.nsite)}
         self.evals = 0
+        #: Controls held through every run (``physics.optimize`` sets keyframe 0's); None leaves them at zero.
+        self.ctrl0: np.ndarray | None = None
 
-    def _handle(self, row: Mapping[str, Any], base: Any) -> Callable[[Any, float], None] | int:
+    def _actuator(self, base: Any, name: str, role: str) -> int:
+        a = self.mj.mj_name2id(base, self.mj.mjtObj.mjOBJ_ACTUATOR, name)
+        if a < 0:
+            P.fail(f"the log's {role}:{name} names no actuator of the model")
+        return int(a)
+
+    def _handle(self, row: Mapping[str, Any], base: Any) -> Callable[[Any, float], None] | int | str | None:
         kind, name, s = row["kind"], row["target"], self.spec
+        if row.get("recording") is not None and row["recording"] != self.index:
+            return None   # another recording's start speed: this run leaves it alone
         if kind == "gravity_z":
             return lambda spec, v: spec.option.gravity.__setitem__(2, v)
+        if kind == "delay":
+            return "delay"
         if kind == "qvel0":
             j = self.mj.mj_name2id(base, self.mj.mjtObj.mjOBJ_JOINT, name)
             if j < 0:
@@ -296,6 +460,36 @@ class Fitter:
             if s.geom(name) is None:
                 P.fail(f"params.fit {row['name']}: the model has no geom {name}")
             return lambda spec, v: spec.geom(name).friction.__setitem__(0, v)
+        if kind in ("geom_timeconst", "geom_dampratio"):
+            if s.geom(name) is None:
+                P.fail(f"params.fit {row['name']}: the model has no geom {name}")
+            slot = 0 if kind == "geom_timeconst" else 1
+            return lambda spec, v: spec.geom(name).solref.__setitem__(slot, v)
+        if kind in ACTUATOR_SLOTS:
+            a = self.mj.mj_name2id(base, self.mj.mjtObj.mjOBJ_ACTUATOR, name)
+            if a < 0:
+                P.fail(f"params.fit {row['name']}: the model has no actuator {name}")
+            if kind == "actuator_timeconst" and int(base.actuator_dyntype[a]) == 0:
+                P.fail(f"params.fit {row['name']}: the actuator has no activation dynamics; give it dyntype filter")
+            field, slot, sign = ACTUATOR_SLOTS[kind]
+            servo = kind == "actuator_gain" and float(base.actuator_biasprm[a][1]) != 0.0
+
+            def set_actuator(spec: Any, v: float) -> None:
+                act = spec.actuator(name)
+                _set_slot(act, field, slot, sign * v)
+                if servo:
+                    _set_slot(act, "biasprm", 1, -v)
+            return set_actuator
+        if kind.startswith("tendon_"):
+            if s.tendon(name) is None:
+                P.fail(f"params.fit {row['name']}: the model has no tendon {name}")
+            field = kind.split("_", 1)[1]
+            return lambda spec, v: _set_first(spec.tendon(name), field, v)
+        if kind == "equality_coef":
+            e = self.mj.mj_name2id(base, self.mj.mjtObj.mjOBJ_EQUALITY, name)
+            if e < 0 or int(base.eq_type[e]) != int(self.mj.mjtEq.mjEQ_JOINT):
+                P.fail(f"params.fit {row['name']}: the model has no joint equality {name}")
+            return lambda spec, v: _set_slot(spec.equality(name), "data", 1, v)
         if s.joint(name) is None:
             P.fail(f"params.fit {row['name']}: the model has no joint {name}")
         field = kind.split("_", 1)[1]
@@ -304,32 +498,47 @@ class Fitter:
     def compiled(self, x: np.ndarray, timestep: float | None = None) -> tuple[Any, np.ndarray]:
         qvel = self.v0.copy()
         for handle, v in zip(self.handles, x):
-            if isinstance(handle, int):
+            if isinstance(handle, int) and not isinstance(handle, bool):
                 qvel[handle] = float(v)
-            else:
+            elif callable(handle):
                 handle(self.spec, float(v))
         model = self.spec.compile()
         if timestep:
             model.opt.timestep = timestep
         return model, qvel
 
+    def delay(self, x: np.ndarray) -> float:
+        return next((float(v) for h, v in zip(self.handles, x) if h == "delay"), 0.0)
+
     def run(self, x: np.ndarray, *, half: bool = False) -> dict[str, Any]:
         """The model's run with ``x``: positions of the matched points at the target's samples, and the states."""
         model, qvel = self.compiled(x, self.timestep / 2 if half else None)
         data = self.mj.MjData(model)
         data.qpos[:], data.qvel[:] = self.q0, qvel
+        if self.ctrl0 is not None and len(self.ctrl0) == model.nu:
+            data.ctrl[:] = self.ctrl0
         steps = self.steps * (2 if half else 1)
+        commands = None
+        if self.ctrl_src:
+            dt = self.timestep / (2 if half else 1)
+            when = self.t0 + np.arange(int(steps[-1]) + 1) * dt - self.delay(x)
+            commands = np.zeros((len(when), model.nu))
+            for a, tc, arr in self.ctrl_src:
+                ok = np.isfinite(arr)
+                commands[:, a] = np.interp(when, tc[ok], arr[ok])
         n = len(steps)
-        qpos, qv = np.zeros((n, model.nq)), np.zeros((n, model.nv))
+        qpos, qv, tau = np.zeros((n, model.nq)), np.zeros((n, model.nv)), np.zeros((n, model.nu))
         done = 0
         for k, want in enumerate(steps):
             while done < want:
+                if commands is not None:
+                    data.ctrl[:] = commands[done]
                 self.mj.mj_step(model, data)
                 done += 1
             if not np.isfinite(data.qpos).all():
-                qpos[k:], qv[k:] = np.nan, np.nan
+                qpos[k:], qv[k:], tau[k:] = np.nan, np.nan, np.nan
                 break
-            qpos[k], qv[k] = data.qpos, data.qvel
+            qpos[k], qv[k], tau[k] = data.qpos, data.qvel, data.actuator_force
         self.evals += 1
         pos = body_positions(self.mj, model, np.nan_to_num(qpos))
         ids = list(self.ids)
@@ -345,7 +554,82 @@ class Fitter:
             ids += [names[i] for i in keep]
         if not np.isfinite(qpos).all():
             pos[:] = np.nan
-        return {"t": self.target["t"], "ids": ids, "pos": pos, "qpos": qpos, "qvel": qv, "model": model}
+        return {"t": self.target["t"], "ids": ids, "pos": pos, "qpos": qpos, "qvel": qv, "tau": tau, "model": model}
+
+    def residual(self, run: Mapping[str, Any], mode: str) -> np.ndarray:
+        """The run against the target: matched-point distance a sample (points), or the joint-position (rad or m)
+        or actuator-force differences, every sample and column flat (joints, torque)."""
+        if mode == "points":
+            return residuals(run, self.target)[0]
+        if mode == "joints":
+            if not self.qmap:
+                P.fail("residual joints needs q:<joint> columns in every log")
+            pred = run["qpos"][:, [a for _, a in self.qmap]]
+            meas = np.stack([self.log["q"][n] for n, _ in self.qmap], axis=1)
+        else:
+            if not self.taumap:
+                P.fail("residual torque needs tau:<actuator> columns in every log")
+            pred = run["tau"][:, [a for _, a in self.taumap]]
+            meas = np.stack([self.log["tau"][n] for n, _ in self.taumap], axis=1)
+        return (pred - meas).reshape(-1)
+
+
+def log_report(res: Sequence[np.ndarray], mode: str, tolerance: float, inputs: Mapping[str, str],
+               law: Mapping[str, Any], extra: Mapping[str, Any]) -> dict[str, Any]:
+    """The fitted replay of every log as ``studio.report.v1``: RMS within tolerance blocks, the largest difference
+    and the half-step check warn."""
+    unit = "joint" if mode == "joints" else "torque"
+    flat = np.concatenate([np.asarray(r, dtype=np.float64) for r in res]) if res else np.zeros(0)
+    finite = bool(len(flat) and np.isfinite(flat).all())
+    checks = [rr.check("finite", "blocker", "pass" if finite else "fail", finite, True, tool=TOOL)]
+    quality: dict[str, float] = {}
+    rms = mx = None
+    if finite:
+        rms, mx = float(np.sqrt(np.mean(flat ** 2))), float(np.abs(flat).max())
+        checks.append(rr.check(f"rms_{unit}", "blocker", "pass" if rms <= tolerance else "fail", round(rms, 6),
+                               tolerance, tool=TOOL))
+        checks.append(rr.check(f"max_{unit}", "warning", "pass" if mx <= 3 * tolerance else "fail", round(mx, 6),
+                               3 * tolerance, tool=TOOL))
+        quality = {f"rms_{unit}": max(0.0, 1.0 - rms / tolerance), f"max_{unit}": max(0.0, 1.0 - mx / (3 * tolerance))}
+    else:
+        checks.append(rr.not_measured(f"rms_{unit}", "blocker", tolerance, tool=TOOL, reason="the replay diverged"))
+    checks.append(rr.check("dt_half_m", "warning", "pass" if law["value"] <= tolerance else "fail",
+                           round(float(law["value"]), 6), tolerance, tool=TOOL))
+    doc = rr.metrics_doc(MEASURE_OP, inputs=inputs, thresholds={"tolerance": tolerance, "max": 3 * tolerance},
+                         checks=checks, code_digest=code_digest(), quality=quality,
+                         extra={"residual": {"mode": mode, "rms": rms, "max": mx, "logs": len(res),
+                                             "rms_by_log": [float(np.sqrt(np.mean(np.asarray(r) ** 2))) if len(r) else None
+                                                            for r in res]}, **extra})
+    problems = rr.metrics_problems(doc)
+    if problems:
+        raise P.PhysicsFailure(f"the report breaks its rules: {problems[0]}")
+    return doc
+
+
+def intervals(stack: Callable[[np.ndarray], np.ndarray], x: np.ndarray, lo: np.ndarray, hi: np.ndarray
+              ) -> list[dict[str, Any]]:
+    """Each fitted value's standard error and 95% interval from the residual's Jacobian at the fit (forward
+    differences): cov = s^2 (J^T J)^-1, s^2 the residual's sum of squares over its degrees of freedom. A parameter
+    the data cannot see shows as a wide interval or a strong correlation."""
+    r0 = stack(x)
+    cols = []
+    for i in range(len(x)):
+        h = 1e-4 * (hi[i] - lo[i])
+        xi = x.copy()
+        xi[i] = x[i] + h if x[i] + h <= hi[i] else x[i] - h
+        cols.append((stack(xi) - r0) / (xi[i] - x[i]))
+    jac = np.stack(cols, axis=1)
+    dof = max(1, len(r0) - len(x))
+    s2 = float(np.sum(r0 ** 2)) / dof
+    cov = s2 * np.linalg.pinv(jac.T @ jac)
+    std = np.sqrt(np.clip(np.diag(cov), 0, None))
+    corr = cov / np.outer(std, std) if (std > 0).all() else np.zeros_like(cov)
+    out = []
+    for i in range(len(x)):
+        others = [abs(float(corr[i, j])) for j in range(len(x)) if j != i]
+        out.append({"std": float(std[i]), "lo95": float(x[i] - 1.96 * std[i]), "hi95": float(x[i] + 1.96 * std[i]),
+                    "max_correlation": round(max(others), 4) if others else 0.0})
+    return out
 
 
 def verb_fit(spec: Mapping[str, Any]) -> dict[str, Any]:
@@ -358,17 +642,43 @@ def verb_fit(spec: Mapping[str, Any]) -> dict[str, Any]:
     max_evals = int(params.get("max_evals", 300))
     if not 1 <= max_evals <= EVALS_MAX:
         P.fail(f"params.max_evals is 1 to {EVALS_MAX}")
+    columns = read_fit(params["columns"]) if params.get("columns") else None
+    if columns is not None and not (isinstance(columns, dict) and all(isinstance(v, str) for v in columns.values())):
+        P.fail("params.columns maps a log's column names to q:<joint>, ctrl:<actuator> or tau:<actuator>")
     base = mj.MjModel.from_xml_path(model_path)
-    target = motion(params["target"], model=base, row=int(params.get("target_row", 0)))
-    if not 2 <= len(target["t"]) <= SAMPLES_MAX:
-        P.fail(f"the target has {len(target['t'])} samples: 2 to {SAMPLES_MAX:,}")
-    fitter = Fitter(model_path, fit, target)
+    paths = [params["target"], *list(params.get("logs") or [])]
+    if len(paths) > LOGS_MAX:
+        P.fail(f"params.target and params.logs are at most {LOGS_MAX} recordings together")
+    logs = [is_log(p) for p in paths]
+    if len(set(logs)) > 1:
+        P.fail("params.target and params.logs are all robot log tables, or all motions (rows.npz or tracks): not a mix")
+    late = [r["name"] for r in fit if r.get("recording") is not None and r["recording"] >= len(paths)]
+    if late:
+        P.fail(f"params.fit {late[0]} names a recording past the {len(paths)} given")
+    targets = [read_log(p, columns) if lg else motion(p, model=base, row=int(params.get("target_row", 0)))
+               for p, lg in zip(paths, logs)]
+    for p, target in zip(paths, targets):
+        if not 2 <= len(target["t"]) <= SAMPLES_MAX:
+            P.fail(f"{Path(p).name} has {len(target['t'])} samples: 2 to {SAMPLES_MAX:,}")
+    controls = read_log(params["controls"], columns) if params.get("controls") else None
+    if controls is not None and len(paths) > 1:
+        P.fail("params.controls goes with one target; with params.logs put each log's ctrl:<actuator> columns in it")
+    mode = str(params.get("residual") or ("points" if not logs[0] else "joints" if targets[0]["log"]["q"] else "torque"))
+    if mode not in RESIDUALS or (mode == "points") == logs[0]:
+        P.fail("params.residual is points for a rows.npz or tracks target, joints or torque for a robot log")
+    fitters = [Fitter(model_path, fit, tg, controls, index=k) for k, tg in enumerate(targets)]
     lo = np.asarray([r["lo"] for r in fit])
     hi = np.asarray([r["hi"] for r in fit])
     x0 = np.asarray([r["init"] for r in fit])
     history: list[float] = []
     #: The best values any evaluation found, and their cost: a fit stopped by max_evals keeps them.
     best_seen: list[Any] = [float("inf"), x0.copy()]
+
+    def stack(point: np.ndarray) -> np.ndarray:
+        """Every recording's residual, one after another (a diverged run counts 1e3 a term)."""
+        parts = [f.residual(f.run(point), mode) for f in fitters]
+        res = np.concatenate(parts) if parts else np.zeros(0)
+        return np.where(np.isfinite(res), res, 1e3)
 
     #: Each distinct point's residual: the solver asks the same point again (a step held at a bound, a refused step),
     #: and max_evals counts runs of the model, not questions.
@@ -382,53 +692,64 @@ def verb_fit(spec: Mapping[str, Any]) -> dict[str, Any]:
             if point.tobytes() in asked:
                 out.append(asked[point.tobytes()])
                 continue
-            if fitter.evals >= max_evals:
+            if sum(f.evals for f in fitters) >= max_evals:
                 raise StopIteration
-            res, _ids = residuals(fitter.run(point), target)
-            res = np.where(np.isfinite(res), res, 1e3)
+            res = stack(point)
             asked[point.tobytes()] = res
             cost = float(np.sum(res ** 2))
             if cost < best_seen[0]:
-                best_seen[:] = [cost, np.asarray(cols[:, c], dtype=np.float64).copy()]
+                best_seen[:] = [cost, point.copy()]
             out.append(res)
         return np.stack(out, axis=1)
 
     from mujoco import minimize  # noqa: PLC0415
-    x_fit, logs = x0.copy(), []
+    x_fit, logs_seen = x0.copy(), []
     stopped = "converged"
     try:
-        x_fit, logs = minimize.least_squares(x0, residual, bounds=[lo, hi], max_iter=100, verbose=0,
-                                             iter_callback=lambda log: history.extend(
-                                                 [float(log[-1].objective)] if log else []))
+        x_fit, logs_seen = minimize.least_squares(x0, residual, bounds=[lo, hi], max_iter=100, verbose=0,
+                                                  iter_callback=lambda log: history.extend(
+                                                      [float(log[-1].objective)] if log else []))
     except StopIteration:
         stopped = "max_evals"
         x_fit = best_seen[1]
-    searched = fitter.evals
+    searched = sum(f.evals for f in fitters)
     x_fit = np.clip(np.asarray(x_fit, dtype=np.float64), lo, hi)
-    best = fitter.run(x_fit)
-    half = fitter.run(x_fit, half=True)
-    law = {"value": float(np.nanmax(np.linalg.norm(half["pos"] - best["pos"], axis=2))) if np.isfinite(half["pos"]).all()
-           else float("inf")}
+    spread = intervals(stack, x_fit, lo, hi)
+    first = fitters[0]
+    best = first.run(x_fit)
+    half = first.run(x_fit, half=True)
+    law = {"value": float(np.nanmax(np.linalg.norm(half["pos"] - best["pos"], axis=2))) if best["pos"].shape[1]
+           and np.isfinite(half["pos"]).all() else
+           float(np.nanmax(np.abs(half["qpos"] - best["qpos"]))) if np.isfinite(half["qpos"]).all() else float("inf")}
     P.OUT.mkdir(exist_ok=True)
-    fitter.compiled(x_fit)
-    (P.OUT / "model_fit.xml").write_text(fitter.spec.to_xml())
-    arrays = {"row_id": np.asarray(["fit"]), "t": target["t"], "qpos": best["qpos"][None], "qvel": best["qvel"][None],
+    first.compiled(x_fit)
+    (P.OUT / "model_fit.xml").write_text(first.spec.to_xml())
+    arrays = {"row_id": np.asarray(["fit"]), "t": first.target["t"], "qpos": best["qpos"][None], "qvel": best["qvel"][None],
               "final_qpos": best["qpos"][-1][None], "final_qvel": best["qvel"][-1][None],
               "diverged": np.asarray([not np.isfinite(best["qpos"]).all()])}
     P.write_trace(arrays, P.OUT / "rows.npz")
-    res, ids = residuals(best, target)
+    per_log = [f.residual(f.run(x_fit), mode) for f in fitters]
+    flat = np.concatenate(per_log) if per_log else np.zeros(0)
+    ids = residuals(best, first.target)[1] if mode == "points" else \
+        [f"q:{n}" for n, _ in first.qmap] if mode == "joints" else [f"tau:{n}" for n, _ in first.taumap]
+    rms = float(np.sqrt(np.mean(flat ** 2))) if len(flat) else None
     doc = {"schema": "render.fit.v1", "params": [{**{k: r[k] for k in ("name", "lo", "hi", "init")},
-                                                   "value": round(float(v), 9)} for r, v in zip(fit, x_fit)],
+                                                   "value": round(float(v), 9), **s} for r, v, s in zip(fit, x_fit, spread)],
            "stopped": stopped, "evals": searched, "iterations": len(history), "cost_by_iteration": history,
-           "rms_m": float(np.sqrt(np.mean(res ** 2))) if len(res) else None, "matched": ids[:200],
-           "timestep": fitter.timestep, "samples": int(len(target["t"]))}
+           "residual": mode, "rms": rms, "rms_m": rms if mode == "points" else None, "matched": ids[:200],
+           "logs": [{"file": Path(p).name, "samples": int(len(f.target["t"])),
+                     "rms": float(np.sqrt(np.mean(r ** 2))) if len(r) else None} for p, f, r in zip(paths, fitters, per_log)],
+           "replayed_commands": bool(first.ctrl_src), "timestep": first.timestep, "samples": int(len(first.target["t"]))}
     (P.OUT / "fit.json").write_text(json.dumps(doc, sort_keys=True, indent=1))
-    inputs = {Path(p).name: P._sha(Path(p)) for p in (model_path, params["target"])}
-    metrics = trajectory_report(best, target, tolerance, inputs, extra={"produced_by": "physics.fit"}, law=law)
+    inputs = {Path(p).name: P._sha(Path(p)) for p in (model_path, *paths, params.get("controls")) if p}
+    if mode == "points":
+        metrics = trajectory_report(best, first.target, tolerance, inputs, extra={"produced_by": "physics.fit"}, law=law)
+    else:
+        metrics = log_report(per_log, mode, tolerance, inputs, law, {"produced_by": "physics.fit"})
     write_metrics(metrics)
     report = {"op": "physics.fit", "engine": "mujoco", "versions": {"mujoco": mj.__version__, "numpy": np.__version__},
-              "fit": doc["params"], "stopped": stopped, "evals": searched, "rms_m": doc["rms_m"],
-              "dt_half_m": law["value"], "score": metrics["score"], "verdict": metrics["verdict"],
+              "fit": doc["params"], "stopped": stopped, "evals": searched, "residual": mode, "rms": rms,
+              "rms_m": doc["rms_m"], "dt_half_m": law["value"], "score": metrics["score"], "verdict": metrics["verdict"],
               "s_call": round(time.perf_counter() - started, 4),
               "output_hash": P.arrays_hash(arrays).hexdigest()}
     (P.OUT / "report.json").write_text(json.dumps(report, sort_keys=True, indent=1, default=str))

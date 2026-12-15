@@ -24,6 +24,8 @@ Use a tracked mask when continuity matters. Repainting a face can change apparen
 | Masks for named things | `image.segment` | `out/mask_NN.png`, `out/object_NN.png`, `out/objects.json` |
 | Alpha from any mask you hold | `image.cutout` | `out/cutout.png` |
 | Fill a hole (remove an object) | `image.inpaint` | `out/filled.png`, every pixel outside the grown mask unchanged |
+| The subject cut out through a whole shot, no prompt | `video.remove_background` | `out/matte.mp4`, `out/cutout.mp4` (over green), `out/report.json` with `flicker`; give the source and the matte to `video.alpha` for alpha |
+| Remove an object from a whole shot | `video.inpaint` | `out/removed.mp4`, `out/report.json` with `flicker` and `outside_hole_max_abs_diff` |
 
 ## The fastest correct paths
 
@@ -69,7 +71,14 @@ Use a tracked mask when continuity matters. Repainting a face can change apparen
   try `alpha_matting` in the mask op.
 - `image.inpaint` runs `lama-fp32`, which the image's second tool group holds. On an image without it the call is
   refused `NOT_IN_IMAGE`: use a clean plate or a re-shoot.
-- It does not remove a moving object from video. It fills one picture.
+- It fills one picture. To remove something from a shot, use `video.inpaint` with the mask clip `video.segment`
+  writes (`out/mask_NN.mp4`), or one still mask for a fixed mark: it follows the hole through the clip, fills every
+  frame, steadies the fill over time, puts it back inside the hole only and reports `flicker`. Never run
+  `image.inpaint` on each frame: each fill is invented alone and the patch boils.
+- A fix for a shot is made on the shot. Masks: `video.segment`. Cut-outs with alpha: `video.remove_background`'s matte or
+  `video.segment`'s cutout, then `video.alpha`. Removal: `video.inpaint`. Hands: `video.hand_repair`. A face: `video.face_swap` or
+  `video.face_replace`, each with its consent record. The still operations are for stills; no recipe for a shot ends
+  at one repaired frame.
 
 ## Do not
 
@@ -79,3 +88,24 @@ Use a tracked mask when continuity matters. Repainting a face can change apparen
 ## Choosing and checking image components
 
 Use `rembg` for a foreground matte when one subject dominates. Check the alpha edge over both white and black. Lost strands against both backgrounds point to the matte, while a colored fringe on just one background suggests premultiplication or spill.
+
+More in this folder: [`lane-finger-and-hand-fix.md`](lane-finger-and-hand-fix.md) (finger and hand fix: today and not available yet), [`lane-vfx.md`](lane-vfx.md) (vfx: today and not available yet).
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the world with its target** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` with the picture and `world.render.json` · check: the target is written first, for example a subject cut with a clean edge and a hole filled with no seam; `world_files` lists every path the recipe names · search: "cut-out and inpaint", "cutout"
+2. **Mask** · ops `image.segment` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the mask covers the subject only · search: "mask", "segment"
+3. **Cut out** · ops `image.cutout` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the edge holds at 100 percent · search: "cutout", "edge"
+4. **Fill the hole** · ops `image.inpaint` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: no seam at the fill's border · search: "inpaint", "fill"
+5. **Lay out the parts on trunk** · ops `ffmpeg.run` (rerun for the check) · world `world_change {world_id, write, if_version}` · check: a stub per part that runs or renders alone, and `owners.json` giving each part's path to its branch; trunk still passes the step before · search: "owners.json", "assemble by merge"
+6. **Build the parts on branches** · ops `image.segment`, `image.cutout`, `image.inpaint` · world `world_branch {world_id, name}` per part: `subject`, `hands`, `fill` · check: `subject` writes `cut/subject.json` (subject mask); `hands` writes `cut/hands.json` (hands and fine parts); `fill` writes `cut/fill.json` (the hole's fill); each passes its own check alone · search: "inpaint", "mask"
+7. **Assemble by merge** · ops `ffmpeg.run` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` per part, in the order below · check: `merged`: rerun the step before on the head before the next merge; `conflicted`: settle with `render-box-merge`, then `world_promote` the merge branch · search: "merge parts", "merge masks"
+8. **Branch and compare** · ops `image.inpaint` · world `world_branch {world_id, name}` per alternative (two mask sources), then `world_compare {world_id, candidates, verifiers}` or `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` · check: both alternatives ran with one op, one seed and one set of params; the better is promoted with `world_promote` · search: "compare alternatives", "mask source"
+9. **Verify** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: every item of How to prove it above passes · search: "how it is verified", "prove it"
+10. **Finish and tag** · ops `ffmpeg.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}`, then `world_tag {world_id, version, name, checks}` · check: the tag names the version delivered and every check that passed · search: "cut-out and inpaint delivery", "delivery"
+### Assemble by merge
+Merge subject, then hands, then fill: the fill sees the final mask. Caches, bakes, renders and audio never merge: after the last merge the session reruns what derives from the merged sources on trunk (`recompute`). Clash rule: masks are images and never merge: two branches that wrote one mask is `escalate`. Nothing merges by itself: the session merges, in this order, and settles each clash.
+### Branch to compare
+Branch the alternatives (two mask sources) from one version; run each with the same op, seed and params; `world_compare` ranks them when each holds its measure report, `world_render_diff` shows pictures side by side; keep one with `world_promote`. Picking one of two is not a merge.

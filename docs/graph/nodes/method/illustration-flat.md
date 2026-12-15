@@ -5,7 +5,10 @@ Method · `method:illustration-flat`
 Flat outline-free SVG cards: slim long-limbed people (head about 1:7) with big hands and white sneakers, thin white fold strokes as the only shading, navy for hair and shoes, sparse confetti and no ground line.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-flat/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: confetti, flat vector, spot illustration, svg illustration
+- 'confetti' also names, in rank order: `style:memphis-design`
+- 'flat vector' also names, in rank order: `style:flat-vector`
 - 'spot illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`, `method:illustration-teal-spot`
 - 'svg illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`
 

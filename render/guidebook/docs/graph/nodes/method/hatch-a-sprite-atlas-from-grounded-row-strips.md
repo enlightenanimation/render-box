@@ -5,6 +5,7 @@ Method · `method:hatch-a-sprite-atlas-from-grounded-row-strips`
 Generate an animated character atlas by first making one canonical base image, then one generated row strip per animation state with the base attached as grounding, extracting frames deterministically into fixed transparent cells, and checking with contact sheets and preview videos.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/examples/hatch-pet/open-design.json
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: animation atlas, codex pet, sprite sheet generation
 
 ## When to use

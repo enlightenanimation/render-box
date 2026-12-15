@@ -5,6 +5,7 @@ Method · `method:staged-blender-story-video-with-verified-delivery`
 Lock style and storyboard as JSON, build scenes in Blender Python, render frames under a resumable supervisor, validate every frame, encode and edit, and finish only with a delivery report binding probe results and SHA-256.
 
 - Source: https://github.com/yoruuuchan/create-blender-story-video/blob/ac5a9d56f147cf449df5028e7da1a51a6e624f2d/README.md
+- First published 2026-07-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/yoruuuchan/create-blender-story-video)
 - Also called: blender story video, delivery report, resumable render supervisor
 
 ## When to use

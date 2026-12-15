@@ -8,6 +8,7 @@ BiRefNet general-purpose model that produces high-quality foreground masks for c
 - Pinned at: epoch_244
 - Licence: MIT
 - Status: in the open image
+- First published 2020-08-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/danielgatis/rembg)
 
 ## Links
 

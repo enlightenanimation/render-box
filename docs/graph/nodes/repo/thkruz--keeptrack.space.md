@@ -7,6 +7,7 @@ Browser 3D viewer tracking 50,000+ satellites with orbital mechanics, pass predi
 - Source: https://github.com/thkruz/keeptrack.space
 - Pinned at: 89245e25f5b212ab6dc9d73f42e5f3c0075adfc8
 - Licence: AGPL-3.0
+- First published 2016-12-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/thkruz/keeptrack.space)
 - Also called: satellite tracker
 
 ## Links

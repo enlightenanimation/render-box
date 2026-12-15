@@ -6,6 +6,7 @@ OpenAI closed video model with sound; used to animate panels from contact sheets
 
 - Source: https://openai.com/en-US/index/sora-2/
 - Licence: proprietary
+- First published 2025-09-30 (day; page byline: the date the page itself shows as published) · [source](https://openai.com/en-US/index/sora-2/)
 - Also called: sora
 
 ## Links

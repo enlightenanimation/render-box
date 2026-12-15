@@ -7,6 +7,7 @@ Turns one image into a 3D scene of separately movable objects: removes objects l
 - Source: https://github.com/SII-Hui/Unravel
 - Pinned at: efdc964cec509faec0c6022df3d6281f1dbb84fd
 - Licence: MIT
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/SII-Hui/Unravel)
 - Also called: image to movable 3d scene, unravel
 
 ## Links

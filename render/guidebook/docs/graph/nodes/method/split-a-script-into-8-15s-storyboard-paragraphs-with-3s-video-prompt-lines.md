@@ -5,6 +5,7 @@ Method · `method:split-a-script-into-8-15s-storyboard-paragraphs-with-3s-video-
 Make one storyboard paragraph one video generation: 8-15 s, 2-4 sub-shots in one scene, cut at narrative beats, length set from word count and dialogue speed; then write its video prompt as a header of @-referenced cast and set plus one line per 3 s.
 
 - Source: https://github.com/chatfire-ai/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/backend/workspace/prompts/storyboard_breaker.en.md
+- First published 2026-01-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/chatfire-AI/huobao-drama)
 - Also called: @character reference, multi-shot video prompt, storyboard breaker, video prompt per 3 seconds, 分镜拆解
 - 'character reference' also names, in rank order: `method:condition-anime-image-generation-on-a-reference-adapter-with-stitched-multi-character-refs`
 

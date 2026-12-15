@@ -5,6 +5,7 @@ Method · `method:generate-dxf-cut-profiles-from-build123d-sources`
 Write 2D outlines (panels, gaskets, flat patterns) as build123d Python, regenerate DXF from source, and validate it for laser, plasma or waterjet cutting.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/text-to-cad/skills/dxf/SKILL.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: build123d 2d, dxf, flat pattern, laser cut
 - 'dxf' also names, in rank order: `format:dxf`
 

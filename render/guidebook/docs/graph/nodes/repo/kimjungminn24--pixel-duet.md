@@ -7,6 +7,7 @@ Browser app where a model draws pixel art stroke by stroke; a person can pause, 
 - Source: https://github.com/kimjungminn24/pixel-duet
 - Pinned at: 8f514a75931569897c35dc50aed83692c1d431d4
 - Licence: MIT
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/kimjungminn24/pixel-duet)
 - Also called: pixel duet
 
 ## Links

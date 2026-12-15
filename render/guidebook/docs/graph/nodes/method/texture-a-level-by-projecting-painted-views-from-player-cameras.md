@@ -6,6 +6,7 @@ Paint from cameras a player could stand at, under flat overcast light, rather th
 
 - Source: https://github.com/patch-gg/trompe/blob/ba9ef76687f57eef157057c7592d26e59c805992/README.md
 - Status: proposed
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/patch-gg/trompe)
 - Also called: texture a level by projecting painted views from player cameras
 
 ## When to use

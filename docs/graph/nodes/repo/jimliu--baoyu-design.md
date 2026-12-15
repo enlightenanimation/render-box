@@ -7,6 +7,7 @@ Four agent skills (slides, design canvas, design system, dashboard) bringing art
 - Source: https://github.com/jimliu/baoyu-design
 - Pinned at: a6638c831954477a2369928c6a0b3deabf1e0084
 - Licence: Apache-2.0
+- First published 2026-11-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/openartifactsai/open-artifacts)
 
 ## Links
 

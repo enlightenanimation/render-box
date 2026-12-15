@@ -5,6 +5,7 @@ Method · `method:require-a-declared-generated-artifact-map-before-editing-outpu
 Before an agent edits a file, check whether the repository declares it generated (docs table, codegen config, regenerate-then-diff CI step, owned lockfile); if no map is declared say so and stop guessing from names.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-verification-gate/references/generated-artifact-provenance.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: codegen provenance, do not edit, generated files
 
 ## When to use

@@ -7,6 +7,7 @@ C++ multi-view stereo: dense point cloud, mesh, refinement and texturing from ca
 - Source: https://github.com/cdcseacave/openmvs
 - Pinned at: 8dad1e7ae3eb33cbaf6e34fbb409a9d99efa591d
 - Licence: AGPL-3.0-only
+- First published 2015-05-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/cdcseacave/openMVS)
 - Also called: openmvs
 
 ## Links

@@ -8,6 +8,7 @@ ViTTrack single-object tracking model run through OpenCV to follow a chosen targ
 - Pinned at: 868e4c941984c6363594ec34ee1c3ba0b75378a3
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2023-09-19 (day; first commit of the model repository) · [source](https://huggingface.co/opencv/object_tracking_vittrack/commits/main)
 
 ## Links
 

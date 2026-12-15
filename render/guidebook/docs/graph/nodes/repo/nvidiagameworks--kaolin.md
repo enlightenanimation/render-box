@@ -7,6 +7,7 @@ NVIDIA PyTorch library for differentiable rendering, 3D representation conversio
 - Source: https://github.com/nvidiagameworks/kaolin
 - Pinned at: f91764519949386a63f808a523441f1ff38f11d7
 - Licence: Apache-2.0
+- First published 2019-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIAGameWorks/kaolin)
 - Also called: differentiable rendering
 - 'differentiable rendering' also names, in rank order: `method:fit-3d-geometry-by-differentiable-rendering-against-target-views`
 

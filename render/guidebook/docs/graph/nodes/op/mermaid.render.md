@@ -14,7 +14,20 @@ A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in C
 
 ## Guidance
 
-A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them.
+A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome. State: world derived. Rebuild after a source change. Keep results outside source-only projects. Never merge or hand-edit a derived result. Best for Mermaid diagram text. Not for DOT graphs: use graphviz.render.
+
+## Choice
+
+- Best for: Mermaid diagram text
+- Not for: DOT graphs
+- Instead: `graphviz.render`
+- Costs: cpu on cpu, start 45.0 s, 6 s per call (estimate)
+- Limits: wall 300 s
+- Evidence (best_for, row): ops.py OPS['mermaid.render'] guidance
+- Evidence (costs, estimate): design estimate, not yet measured
+- Evidence (limits, row): ops.py OPS['mermaid.render'] params and guidance
+- Evidence (instead, row): ops.py OPS['graphviz.render'] guidance
+- Empty for want of evidence: model, costs_measured, practitioner_link
 
 ## Links
 
@@ -25,7 +38,13 @@ A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in C
 
 - [Draw Excalidraw diagrams from a bound scene script](../method/draw-excalidraw-diagrams-from-a-bound-scene-script.md) (`method:draw-excalidraw-diagrams-from-a-bound-scene-script`) alternative to this
 - [oh-my-mermaid](../repo/oh-my-mermaid--oh-my-mermaid.md) (`repo:oh-my-mermaid/oh-my-mermaid`) uses this
+- [render-box-course-lab-and-tutorial](../skill/render-box-course-lab-and-tutorial.md) (`skill:render-box-course-lab-and-tutorial`) uses this
 - [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
+- [render-box-engineering-report-with-plots](../skill/render-box-engineering-report-with-plots.md) (`skill:render-box-engineering-report-with-plots`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-infographic-and-diagram](../skill/render-box-infographic-and-diagram.md) (`skill:render-box-infographic-and-diagram`) uses this
+- [render-pipeline-data-infographic](../skill/render-pipeline-data-infographic.md) (`skill:render-pipeline-data-infographic`) uses this
 
 ## Primary sources and limits
 

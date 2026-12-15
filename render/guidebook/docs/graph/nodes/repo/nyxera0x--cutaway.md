@@ -7,6 +7,7 @@ Claude Code skill rebuilding a reference picture as a three.js object that comes
 - Source: https://github.com/Nyxera0x/cutaway
 - Pinned at: 5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a
 - Licence: MIT
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Nyxera0x/cutaway)
 - Also called: exploded view skill
 
 ## Links

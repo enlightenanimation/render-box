@@ -8,6 +8,7 @@ Netflix's video quality metric that scores how close an encoded video looks to i
 - Pinned at: 3.2.1
 - Licence: BSD-2-Clause-Patent
 - Status: in the open image
+- First published 2016-02-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/Netflix/vmaf)
 
 ## Links
 

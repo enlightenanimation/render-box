@@ -5,6 +5,7 @@ Method · `method:estimate-model-gpu-memory-before-downloading`
 Compute weights, KV cache and runtime overhead from the hub metadata for the intended context and batch, and check fit on the target GPUs before pulling weights.
 
 - Source: https://github.com/huggingface/skills/blob/8ab9f63527603e0422cbc81aa275a1c11dcffa64/skills/hf-mem/SKILL.md
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/huggingface/skills)
 - Also called: gpu memory estimate, hf-mem, will it fit vram
 
 ## When to use

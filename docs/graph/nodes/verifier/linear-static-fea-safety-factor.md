@@ -7,6 +7,7 @@ First-pass strength check of a part or bonded assembly: fix faces, load others, 
 - Source: https://github.com/earthtojake/text-to-cad/blob/f288a308c42cac6fcc26f9a41a4338e6e85a653b/skills/fea/SKILL.md
 - Licence: MIT
 - Also called: fea, stress analysis, will it break
+- 'fea' also names, in rank order: `system:structures-under-load`
 
 ## Links
 

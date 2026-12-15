@@ -5,6 +5,7 @@ Method · `method:generate-ui-concepts-and-cutout-assets-before-frontend-code`
 For vague UI briefs, read the design context into a mini DESIGN.md, set explicit style dials, generate visual concept mockups and cutout assets with an image model, then implement with objective gates (accessibility, performance) kept separate from style samples.
 
 - Source: https://github.com/lidge-ai/ima2-gen/tree/37592256f03469cb8ee1065ebca2764ef20a125b
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/lidge-ai/ima2-gen)
 - Also called: design dials, ui concept generation
 
 ## When to use

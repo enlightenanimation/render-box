@@ -5,7 +5,7 @@ description: Build the film's 3D assets (props, machines, characters, rigs, face
 
 # Assets and matte paintings
 
-**Stage 10, id `assets-matte`.** From `render-studio-previs` (camera and depth); hands to `render-studio-lighting`.
+**Stage 10, id `assets-matte`.** From `render-studio-previs` (camera and depth); hands to `render-studio-lighting`. More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides), [`lane-matte-painting.md`](lane-matte-painting.md) (matte painting today and not available yet; a painted or watercolour finish; a painting's camera by `image.perspective`).
 
 Two artefacts, two gates. An **asset** is a scene of named parts with its rig and shapes, exported to GLB and
 re-imported to prove the export. A **matte** is a painted plate split into depth layers and projected onto planes
@@ -135,7 +135,6 @@ impossible (a truck too long for any overlap), or to look development when the t
 - **Paint to the camera, not the camera to the paint.** Moving the camera to fit a plate breaks previs and the cut.
 
 ## Worked example (courtyard portal)
-
 Asset `gate_portal`, 7 parts, joint `open` 0 to 1 rotating the leaves 0 to 95 degrees. First check:
 `gate_portal_leaf_r` signed volume -0.042 m3 (mirrored with scale -1), and `asset.joint_sweep` hit leaf to frame at
 0.75. Applying scale and rebuilding the hinge as a coaxial barrel gave +0.042 m3, 0 sweep overlaps, 12,480 triangles
@@ -145,6 +144,7 @@ arcade at 6 m, tower at 40 m: gap = 2,638 x 0.08 x (1/6 - 1/40) = 29.9 px. The a
 Repainting it to 40 px passed; holes 0 on all 72 frames, stretch 1.06, horizon off by 0.8 px.
 
 ## Do not
-
 - Trust a generated mesh as a rig, or use EEVEE-only tools (not offered) or a splat add-on: `blender.render`'s `splats` imports them.
 - Grade or tone-map a plate inside Blender's view transform twice; see `render-studio-lighting`.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).

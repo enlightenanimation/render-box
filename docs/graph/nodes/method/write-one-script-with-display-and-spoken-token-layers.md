@@ -5,6 +5,7 @@ Method · `method:write-one-script-with-display-and-spoken-token-layers`
 Keep a single token script where each token has a display form for captions and an optional spoken form for TTS, grow a pronunciation lexicon, and map TTS word times back onto display tokens.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.claude/skills/changelog-video/references/script-voice.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: TTS phonetics, caption alignment, pronunciation lexicon, two-layer script
 
 ## When to use

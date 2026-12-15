@@ -1,0 +1,20 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ },
+ "not_in_the_form": [
+  {
+   "variable": {
+    "target": "state",
+    "dist": "choice",
+    "of": "frames of motions/walk.npz (qpos and qvel)"
+   }
+  }
+ ]
+}

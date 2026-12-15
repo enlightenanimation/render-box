@@ -5,6 +5,7 @@ Method · `method:verify-that-an-edit-provenance-manifest-binds-to-the-delivered
 Check that a valid provenance record describes the bytes being shown.
 
 - Source: docs/methods-pipeline-packaging.md#verify-that-an-edit-provenance-manifest-binds-to-the-delivered-asset
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#verify-that-an-edit-provenance-manifest-binds-to-the-delivered-asset)
 
 ## Decide
 

@@ -7,6 +7,7 @@ Agent runs See-through to split an anime still into layers, assembles a PSD, che
 - Source: https://github.com/shinshin86/still2rig-psd
 - Pinned at: 86bad72d2cc40e80c17af20720d6a3d55fd53ce0
 - Licence: MIT
+- First published 2026-08-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/shinshin86/still2rig-psd)
 
 ## Links
 

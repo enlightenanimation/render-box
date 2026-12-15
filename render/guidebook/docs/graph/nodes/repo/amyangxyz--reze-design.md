@@ -7,6 +7,7 @@ Browser MMD scene editor (characters, motions, physics) with an AI agent that se
 - Source: https://github.com/AmyangXYZ/reze-design
 - Pinned at: 7a642f08a8beaba11cedb34212ef9b9386a7df9b
 - Licence: AGPL-3.0
+- First published 2026-07-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/AmyangXYZ/reze-design)
 - Also called: miku miku dance, mmd
 - 'mmd' also names, in rank order: `format:pmx`
 

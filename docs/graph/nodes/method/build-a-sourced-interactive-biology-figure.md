@@ -5,6 +5,7 @@ Method · `method:build-a-sourced-interactive-biology-figure`
 Make an interactive isometric SVG (optional WebGL) figure of anatomy, cells or pharmacology: literal structure, or a clearly labelled mechanical metaphor for a process, every number cited, accessible motion, a framed card and a live readout.
 
 - Source: https://github.com/garinmckayl/anima/blob/ae5e5f98050cef7a7fb4cfdee3b4e3cc104e6f8b/SKILL.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/Garinmckayl/anima)
 - Also called: anatomy svg, biology visualization, pharmacology figure
 
 ## When to use

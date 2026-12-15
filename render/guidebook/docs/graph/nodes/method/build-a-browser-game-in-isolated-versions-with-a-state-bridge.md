@@ -5,6 +5,7 @@ Method · `method:build-a-browser-game-in-isolated-versions-with-a-state-bridge`
 Compile each save into an isolated version so a broken edit never replaces the last working game; the game exposes a bridge (mode, pause, restart, stats, capture/restore state) and signals ready after first render.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/godogen/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: babylon.js game, game state snapshot, progressive game build
 
 ## When to use

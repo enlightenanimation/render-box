@@ -5,6 +5,7 @@ Method · `method:emit-pointer-trail-particles-by-distance-not-time`
 Keep a cursor trail continuous at any hand speed by accumulating distance moved and spawning a mote per fixed step along the segment, with a small idle emission and coasting so the trail neither breaks into dots nor piles up.
 
 - Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/pointer-trail-emitter/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: comet tail, cursor trail, mouse particles, spark trail
 - 'cursor trail' also names, in rank order: `method:add-shader-cursor-trail`
 

@@ -5,6 +5,7 @@ Method · `method:specialize-a-baseline-harness-prompt-per-model-family`
 Keep one baseline agent system prompt holding harness rules, let each model family override or append to it, and inject tool-specific guidance only for tools the session actually has.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/core/src/plugin/system-prompt/AGENTS.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: model family prompt override, per-model system prompt, tool guidance placeholder
 
 ## When to use

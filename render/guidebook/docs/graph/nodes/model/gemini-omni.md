@@ -6,6 +6,7 @@ Closed Google any-to-any generation model starting with video creation and editi
 
 - Source: https://deepmind.google/models/gemini-omni/
 - Licence: proprietary
+- First published: unknown (the model page declares no date)
 - Also called: gemini omni
 
 ## Links

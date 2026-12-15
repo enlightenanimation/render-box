@@ -7,6 +7,7 @@ Planar-based Gaussian splatting: unbiased depth and per-pixel plane parameters w
 - Source: https://github.com/zju3dv/PGSR
 - Pinned at: de24f1a38b350387e8d8fe381b2cd70c1ae946e7
 - Licence: unknown
+- First published 2024-06-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/zju3dv/PGSR)
 - Also called: pgsr, planar gaussian splatting
 
 ## Links

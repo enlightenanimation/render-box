@@ -5,6 +5,7 @@ Method · `method:html-explainer-video`
 Write a hook-benefit-tutorial-try script, voice it, and draw every HTML scene from one clock whose times are the voice's word timestamps, render frame by frame at 2x, check the film, then edit with captions, music and effects.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/html-explainer-video/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: html explainer, voice clock animation, word-timed video
 
 ## When to use

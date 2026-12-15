@@ -7,6 +7,7 @@ Claude skill for Blender animation.
 - Source: https://github.com/DisturbedMediaGroup/claude-animation-skill
 - Pinned at: f7db48fb1ff26da363f0f3359834bf2d35915e32
 - Licence: MIT
+- First published 2026-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/DisturbedMediaGroup/claude-animation-skill)
 - Also called: blender animation skill
 
 ## Links

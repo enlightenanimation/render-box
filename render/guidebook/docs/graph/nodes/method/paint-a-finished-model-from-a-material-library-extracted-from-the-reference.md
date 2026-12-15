@@ -5,6 +5,7 @@ Method · `method:paint-a-finished-model-from-a-material-library-extracted-from-
 Extract a faithful inventory of colours and PBR materials from the reference image, assign one library material per part, add sub-part materials where a part contains a different material, then critique four renders and fix colours only.
 
 - Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/prompts/paint_assign_system.md
+- First published 2026-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/SpatiaOS/Procedura)
 - Also called: PBR from image, material assignment, reference paint
 - 'pbr from image' also names, in rank order: `repo:peter-kocsis/intrinsicimagediffusion`, `repo:zexinhe/neural-lightrig`
 

@@ -5,8 +5,9 @@ Method · `method:write-a-motion-thesis-before-animating-an-interface`
 Find the few places motion earns its place (acknowledge action, explain a state change, keep continuity, direct attention), write a short plan naming the focal moment, then implement with reduced-motion alternatives and review.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/animate.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: motion design, reduced motion, ui animation plan
-- 'motion design' also names, in rank order: `method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`
+- 'motion design' also names, in rank order: `style:motion-graphics`, `method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`
 
 ## When to use
 

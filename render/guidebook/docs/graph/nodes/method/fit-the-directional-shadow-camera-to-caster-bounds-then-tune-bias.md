@@ -5,6 +5,7 @@ Method · `method:fit-the-directional-shadow-camera-to-caster-bounds-then-tune-b
 Shadows need four switches on; after that most ugly shadows come from a wrong-sized orthographic shadow camera, so fit it to the casters' bounding sphere, pick a map size, then tune bias and normal bias against acne and peter-panning.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/shadows-that-look-right/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: peter panning, shadow acne, shadow map, three.js shadows
 
 ## When to use

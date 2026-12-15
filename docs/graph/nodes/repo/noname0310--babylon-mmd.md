@@ -7,6 +7,7 @@ Loads MMD PMX/PMD models and VMD/VPD motions into Babylon.js with physics, IK, m
 - Source: https://github.com/noname0310/babylon-mmd
 - Pinned at: 6ee0f5d1e2fd293901b916d618655b64ceddc2db
 - Licence: MIT
+- First published 2023-03-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/noname0310/babylon-mmd)
 - Also called: mmd babylon
 
 ## Links

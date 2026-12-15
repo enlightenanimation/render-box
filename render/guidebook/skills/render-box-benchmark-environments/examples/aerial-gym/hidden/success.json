@@ -1,0 +1,25 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: a bounded distance stands for the original's position, attitude and rate terms",
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "body:drone",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:drone",
+  "lt": 0.03
+ },
+ "native": {
+  "reward": "exponential terms on position error, attitude and angular rate; a crash ends the episode"
+ }
+}

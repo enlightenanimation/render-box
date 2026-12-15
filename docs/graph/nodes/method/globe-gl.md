@@ -5,6 +5,7 @@ Method · `method:globe-gl`
 Set up Globe.GL with points, arcs, polygons and labels layers in plain HTML or React, starting from a minimal quick-start and adding layers and interactions.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/globe-gl/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: globe.gl
 
 ## When to use

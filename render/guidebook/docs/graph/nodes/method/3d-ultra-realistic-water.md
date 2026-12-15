@@ -5,6 +5,7 @@ Method · `method:3d-ultra-realistic-water`
 Deep-water Gerstner waves shaded per pixel from analytic derivatives with per-wave footprint fade, Fresnel sky cube plus planar reflections, subsurface crests, HDR sun glitter, Jacobian foam, Kelvin wake, buoyancy and horizon haze.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-ultra-realistic-water/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: Gerstner waves, Kelvin wake, ocean shader, sun glitter
 
 ## When to use

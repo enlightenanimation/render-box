@@ -6,6 +6,7 @@ Open 7B image generation and editing model: Qwen3-VL conditioning, single-stream
 
 - Source: https://huggingface.co/Qwen/Qwen-Image-2.1
 - Licence: unknown
+- First published 2026-09-14 (day; first commit of the model repository) · [source](https://huggingface.co/Qwen/Qwen-Image-2.1/commits/main)
 - Also called: qwen-image 2.1, rgba image model
 - Formerly: `model:qwen-image-2.1`
 

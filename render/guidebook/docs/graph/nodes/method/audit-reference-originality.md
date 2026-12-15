@@ -5,6 +5,7 @@ Method · `method:audit-reference-originality`
 Build a registry of every reference and the shipped site, compare by category (copy, brands, numbers, images, layout, motion, code), pair each red flag with exact evidence on both sides, and never turn unchecked categories into passes.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/audit-reference-originality/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: originality check, plagiarism audit, reference overlap
 
 ## When to use

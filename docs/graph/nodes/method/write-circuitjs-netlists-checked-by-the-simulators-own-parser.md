@@ -5,6 +5,7 @@ Method · `method:write-circuitjs-netlists-checked-by-the-simulators-own-parser`
 Author analog/digital circuits in CircuitJS1 plain-text format (options header, element lines on a 16-px grid, scopes, sliders) and run a verdict that parses it as the simulator does, since bad lines vanish silently.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/circuitjs/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: circuit simulation, circuitjs text format, falstad circuit
 
 ## When to use

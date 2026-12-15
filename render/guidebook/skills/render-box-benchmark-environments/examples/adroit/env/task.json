@@ -1,0 +1,8 @@
+{
+ "instructions": [
+  "Undo the latch and swing the door open."
+ ],
+ "goal": {
+  "visible": true
+ }
+}

@@ -1,0 +1,199 @@
+{"group": "cutout", "brief": "Take this product photo and give me a transparent PNG of the shoe with the background gone, plus the black and white mask.", "right": "image.remove_background", "near": ["image.cutout", "image.segment"]}
+{"group": "cutout", "brief": "I already have a hand-painted white-on-black mask for my portrait; apply it as transparency with a slightly soft edge.", "right": "image.cutout", "near": ["image.remove_background", "image.segment"]}
+{"group": "cutout", "brief": "In this crowded street photo, separate only the man in the red coat and the dog from everything else, naming them by words.", "right": "image.segment", "near": ["image.remove_background", "image.cutout"]}
+{"group": "cutout", "brief": "Remove the background behind the dancer across a five second clip and give me a version on flat green with sound.", "right": "video.remove_background", "near": ["video.segment", "video.alpha", "image.remove_background"]}
+{"group": "cutout", "brief": "Follow the skateboarder through the whole shot after I point at them in the first frame, and save a mask video for each.", "right": "video.segment", "near": ["video.remove_background", "video.matte_refine"]}
+{"group": "cutout", "brief": "I have a rough grey matte clip; the hair and fur edges look hard and crunchy, so soften them with a proper matting model.", "right": "video.matte_refine", "near": ["video.remove_background", "video.segment", "video.alpha"]}
+{"group": "cutout", "brief": "Export my cut-out subject as a clip with transparency that I can drop over a web page or into an editor as ProRes.", "right": "video.alpha", "near": ["video.remove_background", "video.segment"]}
+{"group": "cutout", "brief": "Paint a still lit scene of a fantasy castle from a camera with layered backdrops, a shadow-catching ground and figures standing in front.", "right": "matte.render", "near": ["image.cutout", "video.alpha"]}
+{"group": "inpaint", "brief": "Erase the tourist from this single beach photo; I have a mask over him, and fill the gap naturally.", "right": "image.inpaint", "near": ["video.inpaint", "image.edit"]}
+{"group": "inpaint", "brief": "A watermark sits in the corner of every frame of my 8 second clip; remove it from all frames.", "right": "video.inpaint", "near": ["image.inpaint", "image.edit"]}
+{"group": "inpaint", "brief": "Crop this picture to a square, resize it to 1080, brighten it and stamp a caption on it, in that order.", "right": "image.edit", "near": ["image.paint", "image.inpaint"]}
+{"group": "inpaint", "brief": "Turn my photo into an oil painting made of brush strokes, big ones first and then fine detail, no neural network.", "right": "image.paint", "near": ["image.edit", "image.inpaint"]}
+{"group": "inpaint", "brief": "Remove the boom microphone that drifts through the shot, following it frame by frame using a moving mask.", "right": "video.inpaint", "near": ["image.inpaint"]}
+{"group": "talking", "brief": "Make the man in my filmed interview say a new sentence I recorded; his face is about 300 pixels wide and I want a quick try.", "right": "video.lip_sync", "near": ["video.lip_sync.sharp", "video.portrait_speak"]}
+{"group": "talking", "brief": "The close-up of the presenter fills the frame and the mouth from the quick method looks soft; redo the new line at higher mouth resolution.", "right": "video.lip_sync.sharp", "near": ["video.lip_sync", "video.portrait_speak"]}
+{"group": "talking", "brief": "I only have one painted portrait picture and a voice recording; make the face talk, with no driving video.", "right": "video.portrait_speak", "near": ["video.portrait_animate", "video.lip_sync"]}
+{"group": "talking", "brief": "Take a still photo of my friend and make it copy the expressions and head turns of a video of me acting.", "right": "video.portrait_animate", "near": ["video.portrait_speak", "video.lip_sync"]}
+{"group": "talking", "brief": "Drive a 3D character head from a spoken line, giving curves for its mouth and a mood like joy rising over time.", "right": "face.from_audio", "near": ["face.visemes", "video.portrait_speak"]}
+{"group": "talking", "brief": "For my cartoon, give me timed mouth shapes from the transcript words, closed, wide, puckered, without touching any audio model.", "right": "face.visemes", "near": ["face.from_audio", "video.lip_sync"]}
+{"group": "faces", "brief": "Put my own face onto the actor in this shot for every frame, using the clear selfie I have.", "right": "video.face_swap", "near": ["video.face_replace", "video.face_restore"]}
+{"group": "faces", "brief": "Swap the face in one shot for a donor plate, keep a hand in front of it, and give me the tracked landmarks too, on CPU.", "right": "video.face_replace", "near": ["video.face_swap", "video.face_restore"]}
+{"group": "faces", "brief": "After the mouth edit the face in my close-up looks blurry; sharpen the face through the whole clip with a consent record.", "right": "video.face_restore", "near": ["video.face_swap", "video.face_match"]}
+{"group": "faces", "brief": "Does the person in this clip look like the person in the reference photo? Give me a similarity score every second.", "right": "video.face_match", "near": ["face.readback", "video.face_restore"]}
+{"group": "faces", "brief": "My 3D render of a character talks; check cheaply that the mouth opening follows the sound and tell me the lag in frames.", "right": "face.readback", "near": ["video.face_match", "video.lip_sync"]}
+{"group": "track", "brief": "Capture the body motion of one person dancing on camera as a skeleton, on CPU, no special hardware.", "right": "video.pose_track", "near": ["video.mocap", "video.people_track"]}
+{"group": "track", "brief": "Follow two people walking together, with their fingers and faces, and give each an id across the clip.", "right": "video.people_track", "near": ["video.pose_track", "track.ground"]}
+{"group": "track", "brief": "Pin a drawn label to a spot on a moving car by following a couple of corners over a hundred frames.", "right": "video.point_track", "near": ["video.planar_track", "video.corner_pin"]}
+{"group": "track", "brief": "Follow the TV screen on the wall through the clip so I can replace what it displays, giving four corners per frame.", "right": "video.planar_track", "near": ["video.point_track", "video.corner_pin"]}
+{"group": "track", "brief": "Solve the camera move of this handheld plate so I can lay CG over it, including the lens focal length.", "right": "video.camera_solve", "near": ["video.planar_track", "video.point_track"]}
+{"group": "track", "brief": "Turn the tracked pedestrians into walking paths in metres on the floor using four marks I measured.", "right": "track.ground", "near": ["video.people_track", "video.pose_track"]}
+{"group": "track", "brief": "Read one person's whole body rotations at 30 fps into a BVH from footage with a still camera, ten seconds, on a GPU.", "right": "video.mocap", "near": ["video.pose_track", "video.people_track"]}
+{"group": "track", "brief": "Track the printed square markers on a cabinet door to get its hinge angle over time.", "right": "video.tag_poses", "near": ["video.planar_track", "video.point_track"]}
+{"group": "track", "brief": "Lay my new logo video onto the sign I already tracked, edges feathered.", "right": "video.corner_pin", "near": ["video.planar_track", "video.point_track"]}
+{"group": "grade", "brief": "Apply this .cube look file to my whole clip at half strength, keeping the sound.", "right": "video.grade", "near": ["video.grade_match", "image.film_look"]}
+{"group": "grade", "brief": "Match my clip's colours to the reference frame from the hero shot, and give me the LUT back so I can edit it.", "right": "video.grade_match", "near": ["video.grade", "image.palette_lut"]}
+{"group": "grade", "brief": "I need a LUT file converted from a camera log space to display colours using an OpenColorIO config.", "right": "color.ocio_lut", "near": ["video.grade", "video.grade_match"]}
+{"group": "grade", "brief": "Lock every shot of my film to one eight-colour palette by building a lookup table from it.", "right": "image.palette_lut", "near": ["image.palette_lock", "video.grade_match"]}
+{"group": "grade", "brief": "Check that all frames of my pixel animation stay within the same palette and snap stray pixels back.", "right": "image.palette_lock", "near": ["image.palette_lut", "image.film_look"]}
+{"group": "grade", "brief": "Give me a warm film-stock look with halation and grain on this picture, plus a cube I can reuse.", "right": "image.film_look", "near": ["video.grade", "video.grade_match"]}
+{"group": "grade", "brief": "Add a soft key light from the left to my footage after estimating its depth, no cast shadows needed.", "right": "video.relight", "near": ["video.grade", "image.film_look"]}
+{"group": "encode", "brief": "Convert this recording to H.264 in MP4 at a lower CRF and scale it to 720 high, one output.", "right": "media.transcode", "near": ["ffmpeg.run", "media.join"]}
+{"group": "encode", "brief": "I need a very specific ffmpeg filter chain with drawtext in a custom font that no simple converter offers.", "right": "ffmpeg.run", "near": ["media.transcode", "media.concat"]}
+{"group": "encode", "brief": "Cut three clips at given seconds and join them into one vertical video with captions on a dark box.", "right": "media.concat", "near": ["media.join", "video.transition"]}
+{"group": "encode", "brief": "Stitch the separately rendered chunks of my film back together in order, quickly by stream copy.", "right": "media.join", "near": ["media.concat", "video.transition"]}
+{"group": "encode", "brief": "Make a looping GIF from the clip with a palette made from the whole thing and sierra dithering.", "right": "video.gif", "near": ["media.transcode", "ffmpeg.run"]}
+{"group": "encode", "brief": "Turn my wide interview into a vertical 9:16 clip that keeps the speaker's face in frame.", "right": "video.reframe", "near": ["media.transcode", "media.concat"]}
+{"group": "encode", "brief": "Join four clips with a wipe and a dissolve between them and tell me when each transition starts.", "right": "video.transition", "near": ["media.concat", "media.join"]}
+{"group": "encode", "brief": "Run my own Python script over the uploaded files with numpy to do a one-off custom computation.", "right": "sandbox.run", "near": ["ffmpeg.run", "media.transcode"]}
+{"group": "inspect", "brief": "List the codecs, durations and frame rates of these files before I cut them; just the metadata.", "right": "media.probe", "near": ["media.verify", "media.evidence"]}
+{"group": "inspect", "brief": "Confirm the delivery file fully decodes, is 1080x1920 at 30 fps, and give me its sha256 as pass or fail.", "right": "media.verify", "near": ["media.probe", "media.evidence"]}
+{"group": "inspect", "brief": "Give me everything to analyse one source: scene changes, per-second thumbnails, frame JPEGs and audio windows.", "right": "media.evidence", "near": ["media.probe", "video.frames"]}
+{"group": "inspect", "brief": "Check that the hard cuts in my edit fall on the planned cut times with no extra flashes.", "right": "measure.cuts", "near": ["media.evidence", "media.verify"]}
+{"group": "inspect", "brief": "Pull one image at second 3, 7 and 12 from the video and give me a contact sheet.", "right": "video.frames", "near": ["media.evidence", "media.probe"]}
+{"group": "audioclean", "brief": "Take the hum and room noise out of my interview recording but keep it the same length and sample rate.", "right": "audio.clean", "near": ["audio.fx", "audio.process"]}
+{"group": "audioclean", "brief": "Resample this file to 48 kHz stereo, trim the first ten seconds and write a FLAC.", "right": "audio.process", "near": ["audio.loudness", "audio.fx"]}
+{"group": "audioclean", "brief": "Roll off the rumble, tame the harsh s sounds and add a compressor to my voice track.", "right": "audio.fx", "near": ["audio.clean", "audio.loudness"]}
+{"group": "audioclean", "brief": "Bring my podcast to -16 LUFS with a true-peak ceiling, measuring first and applying one gain.", "right": "audio.loudness", "near": ["audio.process", "audio.fx"]}
+{"group": "audioclean", "brief": "Pull the vocals out of this song so I have a separate instrumental track.", "right": "audio.separate", "near": ["audio.clean", "audio.fx"]}
+{"group": "audioclean", "brief": "Tell me the RMS level and the brightness of the spectrum between 10 and 20 seconds of this audio.", "right": "audio.measure", "near": ["sound.measure", "audio.loudness"]}
+{"group": "audioclean", "brief": "Check this finished mix for clipping, true peak above the limit and whether cue onsets land on time.", "right": "sound.measure", "near": ["audio.measure", "audio.loudness"]}
+{"group": "voice", "brief": "Perform these written lines in a synthetic voice, furious but holding back, and give me three takes of each to choose from.", "right": "audio.speak", "near": ["audio.direct", "audio.voice_clone"]}
+{"group": "voice", "brief": "Make the narrator's line speed up and rise in pitch word by word, following a curve I set, fitting a timed slot.", "right": "audio.direct", "near": ["audio.speak", "audio.adr"]}
+{"group": "voice", "brief": "Change this actor's recorded line so it sounds like a cleared reference voice but keeps the words and timing.", "right": "audio.voice_convert", "near": ["audio.voice_clone", "audio.speak"]}
+{"group": "voice", "brief": "Speak a new English sentence in my own voice from a thirty second sample of me, with my consent record.", "right": "audio.voice_clone", "near": ["audio.voice_convert", "audio.speak"]}
+{"group": "voice", "brief": "Replace one spoken line in a finished video mix with a new take, matching the old length and lips and keeping the music underneath.", "right": "audio.adr", "near": ["audio.voice_convert", "audio.speak"]}
+{"group": "voice", "brief": "Does this recording sound like the person in the reference clip? Give a similarity score per three seconds.", "right": "audio.speaker_match", "near": ["audio.voice_consistency", "audio.voice_clone"]}
+{"group": "voice", "brief": "Across all lines of my animated show, does each character keep sounding like themselves from take to take?", "right": "audio.voice_consistency", "near": ["audio.speaker_match", "audio.speak"]}
+{"group": "words", "brief": "Turn this video's speech into text with word times and caption files.", "right": "audio.transcribe", "near": ["audio.align", "audio.line_check"]}
+{"group": "words", "brief": "I have the exact lyrics; put each word on the sound so my captions use my spelling.", "right": "audio.align", "near": ["audio.transcribe", "audio.line_check"]}
+{"group": "words", "brief": "Put the lines of a recorded scene on one timeline using gaps and interruptions between speakers.", "right": "audio.dialogue_time", "near": ["audio.align", "audio.transcribe"]}
+{"group": "words", "brief": "Listen back to my rendered voice line and score how closely it says the script, plus word timing.", "right": "audio.line_check", "near": ["audio.transcribe", "audio.align"]}
+{"group": "music", "brief": "Compile my note regions into one Standard MIDI file and check them, without making any sound.", "right": "music.midi", "near": ["music.render", "sound.design"]}
+{"group": "music", "brief": "Play my MIDI regions through a soundfont and give one stem per instrument plus the sum.", "right": "music.render", "near": ["music.midi", "mix.build"]}
+{"group": "music", "brief": "Find the beat grid and tempo of this song and give me a click track to hear it.", "right": "music.beats", "near": ["music.sections", "score.from_cuts"]}
+{"group": "music", "brief": "Split this song into verse-like parts and tell me which parts repeat.", "right": "music.sections", "near": ["music.beats", "mix.build"]}
+{"group": "music", "brief": "Mix dialogue, music and ambience with the music ducking under speech to a streaming loudness target.", "right": "mix.build", "near": ["sound.cues", "music.render"]}
+{"group": "music", "brief": "Change the tempo of the score so it hits the picture's hard cut frames exactly.", "right": "score.from_cuts", "near": ["music.beats", "sound.cues"]}
+{"group": "music", "brief": "Resolve my cue sheet of music and hits onto the shared timeline using bars and events.", "right": "sound.cues", "near": ["score.from_cuts", "mix.build"]}
+{"group": "music", "brief": "Time impact sounds from the contacts a physics simulation measured, with levels from the impulse.", "right": "foley.events", "near": ["sound.design", "sound.cues"]}
+{"group": "music", "brief": "Make a whoosh, a riser and a glass hit by code, with no sample files at all.", "right": "sound.design", "near": ["foley.events", "music.render"]}
+{"group": "docs", "brief": "Draw this flowchart written in Mermaid text as a PNG.", "right": "mermaid.render", "near": ["graphviz.render", "typst.compile"]}
+{"group": "docs", "brief": "Lay out this DOT hierarchy graph as an SVG.", "right": "graphviz.render", "near": ["mermaid.render", "typst.compile"]}
+{"group": "docs", "brief": "Compile my Typst document into a PDF with its bundled fonts.", "right": "typst.compile", "near": ["report.build", "web.pdf"]}
+{"group": "docs", "brief": "Build an engineering report PDF where every number comes from a measured numbers file, never typed by hand.", "right": "report.build", "near": ["typst.compile", "web.pdf"]}
+{"group": "docs", "brief": "Write a PowerPoint deck from a JSON with slide titles, bullets and speaker notes that opens anywhere.", "right": "slides.write", "near": ["report.build", "web.pdf"]}
+{"group": "docs", "brief": "Print my HTML page with its CSS to PDF using the print settings and Chinese fonts.", "right": "web.pdf", "near": ["typst.compile", "report.build"]}
+{"group": "web", "brief": "Record my animated HTML page, drawn from the seek time, as a video file.", "right": "web.capture", "near": ["web.snapshot", "interactive.play"]}
+{"group": "web", "brief": "Give me one quick still picture of my page at second 4 so I can iterate before the full capture.", "right": "web.snapshot", "near": ["web.capture", "web.pdf"]}
+{"group": "web", "brief": "Save my styled web page as a printable PDF.", "right": "web.pdf", "near": ["web.snapshot", "web.capture"]}
+{"group": "web", "brief": "Play my branching ink story and report dead ends and states from which no ending can be reached.", "right": "interactive.play", "near": ["web.capture", "web.snapshot"]}
+{"group": "motioncode", "brief": "Render my Manim math animation scene at 1080p with LaTeX formulas.", "right": "manim.render", "near": ["lottie.render", "glsl.render"]}
+{"group": "motioncode", "brief": "Play this After Effects Bodymovin export and give me an MP4 of it.", "right": "lottie.render", "near": ["manim.render", "svg.render"]}
+{"group": "motioncode", "brief": "Run a Shadertoy-style fragment shader for four seconds and write the video.", "right": "glsl.render", "near": ["lottie.render", "manim.render"]}
+{"group": "motioncode", "brief": "Morph one SVG shape into another with matching points and no twisting.", "right": "svg.morph", "near": ["svg.render", "lottie.render"]}
+{"group": "motioncode", "brief": "Rasterise this SVG logo to a PNG at twice the size.", "right": "svg.render", "near": ["svg.morph", "lottie.render"]}
+{"group": "blender", "brief": "Make the final high-sample Cycles frames of my scene with denoising, as PNG files.", "right": "blender.render", "near": ["blender.preview", "previs.render"]}
+{"group": "blender", "brief": "Give me a quick low-sample look at my Blender scene to check the framing before the real render.", "right": "blender.preview", "near": ["blender.render", "previs.render"]}
+{"group": "blender", "brief": "Render a lit previz shot from a small scene text with proxy figures and a camera in lens terms.", "right": "previs.render", "near": ["blender.preview", "blender.render"]}
+{"group": "blender", "brief": "Show me one picture of this STEP part from the top, nothing else.", "right": "model.preview", "near": ["blender.preview", "model.bake"]}
+{"group": "blender", "brief": "Bake normal and ambient occlusion maps from a high detail sculpt onto a lighter model.", "right": "model.bake", "near": ["model.preview", "blender.render"]}
+{"group": "blender", "brief": "Draw the visible outlines of my 3D scene as vector lines for a plotter.", "right": "blender.lineart_svg", "near": ["blender.preview", "model.preview"]}
+{"group": "rigid", "brief": "Step one MuJoCo model from a few start states on CPU to try it before a big sweep.", "right": "physics.run", "near": ["physics.batch", "physics.control"]}
+{"group": "rigid", "brief": "Drop ten thousand variations of this model at once on a GPU for a fall-test sweep.", "right": "physics.batch", "near": ["physics.run", "physics.optimize"]}
+{"group": "rigid", "brief": "Let my controller act on the model step by step, reading sensors back after each call.", "right": "physics.control", "near": ["physics.run", "env.rollout"]}
+{"group": "rigid", "brief": "Which design parameters matter most and what are the best values within bounds for a target?", "right": "physics.optimize", "near": ["physics.batch", "physics.run"]}
+{"group": "rigid", "brief": "Put together a warehouse robot scene from a table, shelf and bins with random reset positions.", "right": "physics.compose", "near": ["physics.run", "physics.control"]}
+{"group": "rigid", "brief": "Run my policy file inside the robot environment package and score the episodes.", "right": "env.rollout", "near": ["physics.control", "policy.train"]}
+{"group": "rigid", "brief": "Drive a quadrotor through wind with its own controller and measure how it flew.", "right": "vehicle.run", "near": ["physics.run", "env.rollout"]}
+{"group": "learn", "brief": "Train a robot policy with PPO or SAC by trial and error in the environment.", "right": "rl.train", "near": ["policy.train", "policy.export"]}
+{"group": "learn", "brief": "Fit a small network to copy recorded expert episodes and write the policy file.", "right": "policy.train", "near": ["rl.train", "policy.export"]}
+{"group": "learn", "brief": "Convert the trained policy into an ONNX file for the robot and check it matches.", "right": "policy.export", "near": ["policy.train", "rl.train"]}
+{"group": "learn", "brief": "Teach a drone with reward over many rounds, using replay buffers, rather than copying demonstrations.", "right": "rl.train", "near": ["policy.train"]}
+{"group": "fluids", "brief": "Simulate water or sand in a 2D box with gates, drains and floating bodies on CPU.", "right": "particles.cpu", "near": ["particles.batch", "flow.lbm"]}
+{"group": "fluids", "brief": "Run many splash and dam-break variants at once on a GPU to choose from.", "right": "particles.batch", "near": ["particles.cpu", "liquid.surface"]}
+{"group": "fluids", "brief": "Study air flow past an obstacle in a wind tunnel and report the drag number.", "right": "flow.lbm", "near": ["particles.cpu", "heat.grid"]}
+{"group": "fluids", "brief": "Turn liquid particles into an OBJ mesh sequence for Blender.", "right": "liquid.surface", "near": ["particles.batch", "particles.cpu"]}
+{"group": "fluids", "brief": "Simulate ripples through slits and lenses with the wave equation.", "right": "waves.solve", "near": ["flow.lbm", "particles.cpu"]}
+{"group": "fluids", "brief": "Conduct heat from a chip through a heat sink and read probe temperatures.", "right": "heat.grid", "near": ["flow.lbm", "waves.solve"]}
+{"group": "crowd", "brief": "Walk twenty thousand agents through a station avoiding walls, with groups and goals.", "right": "crowd.run", "near": ["crowd.flow"]}
+{"group": "crowd", "brief": "Make wall and door segments into obstacle posts for the crowd and report peak density and door flow after the run.", "right": "crowd.flow", "near": ["crowd.run"]}
+{"group": "crowd", "brief": "Simulate a stadium emptying, with gates that close at set times.", "right": "crowd.run", "near": ["crowd.flow"]}
+{"group": "crowd", "brief": "Compute the Fruin level of service share and persons per metre per second at the exit door from recorded rows.", "right": "crowd.flow", "near": ["crowd.run"]}
+{"group": "fracture", "brief": "Pre-fracture a convex block into fifty Voronoi pieces clustered at the impact point for a destruction effect.", "right": "mesh.fracture", "near": ["fracture.crack"]}
+{"group": "fracture", "brief": "Show where a crack would actually start and run in a plate with a hole under tension, using the physics.", "right": "fracture.crack", "near": ["mesh.fracture"]}
+{"group": "fracture", "brief": "Sweep a range of toughness values to see when the plate cracks.", "right": "fracture.crack", "near": ["mesh.fracture"]}
+{"group": "fracture", "brief": "Break a statue mesh into game-ready chunk OBJs and a floor MJCF so I can simulate it falling.", "right": "mesh.fracture", "near": ["fracture.crack"]}
+{"group": "cloth", "brief": "Drape a cape mesh in my Blender file over a character with Blender's solver and bake it into the file.", "right": "cloth.drape", "near": ["cloth.sim"]}
+{"group": "cloth", "brief": "Simulate a hanging rope or a sheet pinned at corners with my own particle solver and judge it, no Blender.", "right": "cloth.sim", "near": ["cloth.drape"]}
+{"group": "cloth", "brief": "Make a silk skirt collide with the legs and give me the baked blend file to render.", "right": "cloth.drape", "near": ["cloth.sim"]}
+{"group": "cloth", "brief": "Drag a cloth sheet with scripted grips on a NumPy solver and read strain numbers.", "right": "cloth.sim", "near": ["cloth.drape"]}
+{"group": "geometry", "brief": "Fuse several depth maps from known camera poses into one closed mesh.", "right": "mesh.from_depth", "near": ["real2sim.reconstruct", "image.geometry"]}
+{"group": "geometry", "brief": "Combine the camera solve, depth and object masks of my filmed room into a metric reference world.", "right": "real2sim.reconstruct", "near": ["mesh.from_depth", "splat.train"]}
+{"group": "geometry", "brief": "Train Gaussian splats of a scene from its pictures and solved cameras; I accept a few minutes.", "right": "splat.train", "near": ["image.lift_to_splat", "mesh.from_depth"]}
+{"group": "geometry", "brief": "Lift this single photo with its depth into flat splats seen from its camera, instantly.", "right": "image.lift_to_splat", "near": ["splat.train", "image.geometry"]}
+{"group": "geometry", "brief": "From one photo, give me metric depth, normals and the camera's field of view.", "right": "image.geometry", "near": ["video.depth", "image.lift_to_splat"]}
+{"group": "geometry", "brief": "Estimate relative depth for every frame of a clip, steady over time, not in metres.", "right": "video.depth", "near": ["image.geometry", "mesh.from_depth"]}
+{"group": "lookjudge", "brief": "Compare my new render with the reference and fail if too many pixels changed beyond noise.", "right": "measure.visual", "near": ["measure.grade", "measure.text_match"]}
+{"group": "lookjudge", "brief": "Check that no text in my frame is cut off or overlapping and that contrast is enough.", "right": "measure.layout", "near": ["measure.tokens", "measure.visual"]}
+{"group": "lookjudge", "brief": "Does this picture actually show what my prompt describes, and not something else?", "right": "measure.text_match", "near": ["measure.visual", "measure.layout"]}
+{"group": "lookjudge", "brief": "Give me the luma, clipped shares and saturation of the picture as numbers and scopes.", "right": "measure.grade", "near": ["measure.visual", "measure.text_match"]}
+{"group": "lookjudge", "brief": "Tell me if any slide in my deck has too many words and too little empty space.", "right": "measure.slides", "near": ["measure.layout", "measure.tokens"]}
+{"group": "lookjudge", "brief": "Prove my bar chart's drawn lengths match the data and no axis is cut.", "right": "measure.chart_truth", "near": ["measure.visual", "measure.layout"]}
+{"group": "lookjudge", "brief": "Check my CSS only uses approved colours, sizes and spacing and that text contrast passes.", "right": "measure.tokens", "near": ["measure.layout", "measure.slides"]}
+{"group": "motionjudge", "brief": "How far is my simulated motion from the target motion, as an RMS distance in metres?", "right": "measure.trajectory", "near": ["measure.motion", "physics.measure"]}
+{"group": "motionjudge", "brief": "What torque at each joint did this recorded motion need, and can the motors deliver it?", "right": "measure.dynamics", "near": ["measure.mechanism", "physics.measure"]}
+{"group": "motionjudge", "brief": "Check my animation file for jerk, foot skate and ground penetration.", "right": "measure.motion", "near": ["measure.trajectory", "measure.dynamics"]}
+{"group": "motionjudge", "brief": "Prove that two runs of the same call gave identical output bytes.", "right": "measure.replay", "near": ["physics.measure", "measure.trajectory"]}
+{"group": "motionjudge", "brief": "Re-measure how far the object ended up and its energy drift from the saved trace without stepping again.", "right": "physics.measure", "near": ["measure.dynamics", "measure.trajectory"]}
+{"group": "motionjudge", "brief": "Do two parts of my mechanism keep their minimum clearance, and will the gearbox motor stall?", "right": "measure.mechanism", "near": ["measure.dynamics", "physics.measure"]}
+{"group": "vector", "brief": "Turn this raster logo into SVG paths with colour.", "right": "svg.trace", "near": ["image.streamlines", "svg.strokes"]}
+{"group": "vector", "brief": "Make my drawing draw itself on in pen order, for a whiteboard reveal.", "right": "svg.strokes", "near": ["svg.trace", "blender.lineart_svg"]}
+{"group": "vector", "brief": "Wrap hatch lines around the form of a shaded render so they follow its shape, for a plotter.", "right": "image.streamlines", "near": ["svg.trace", "blender.lineart_svg"]}
+{"group": "vector", "brief": "Pull silhouette and crease lines from my 3D scene's camera view as vectors.", "right": "blender.lineart_svg", "near": ["svg.trace", "image.streamlines"]}
+{"group": "stylize", "brief": "Repaint this photo as a watercolour wash with bleeding edges and paper grain.", "right": "image.watercolour", "near": ["image.hatch", "image.ink_flow"]}
+{"group": "stylize", "brief": "Give my render pen-and-ink hatching where darker tones get cross layers.", "right": "image.hatch", "near": ["image.watercolour", "image.dither"]}
+{"group": "stylize", "brief": "Simulate ink dropped in water over frames.", "right": "image.ink_flow", "near": ["image.watercolour", "image.boil"]}
+{"group": "stylize", "brief": "Add speed lines and impact flashes like manga to lay over my plate.", "right": "image.anime_fx", "near": ["image.boil", "image.ink_flow"]}
+{"group": "stylize", "brief": "Reduce this picture to a black-and-white halftone dot print look.", "right": "image.dither", "near": ["image.pixel_clean", "image.hatch"]}
+{"group": "stylize", "brief": "The AI drew pixel art on an uneven grid; recover clean one-pixel-per-cell art with merged colours.", "right": "image.pixel_clean", "near": ["image.dither", "image.palette_lock"]}
+{"group": "stylize", "brief": "Make my held drawing shimmer like hand-traced animation on twos.", "right": "image.boil", "near": ["image.anime_fx", "image.watercolour"]}
+{"group": "stylize", "brief": "Save this photo as a 16-bit TIFF for print with a LUT applied first at 300 dpi.", "right": "image.print_export", "near": ["image.film_look", "image.dither"]}
+{"group": "stylize", "brief": "Give my cut-out figure a torn paper rim with a soft drop shadow for a collage.", "right": "image.torn_edge", "near": ["image.watercolour", "image.pixel_clean"]}
+{"group": "stylize", "brief": "Build the face shadow threshold map for an anime shader from hand-painted masks at different light angles.", "right": "image.shadow_threshold", "near": ["image.hatch", "image.dither"]}
+{"group": "retime", "brief": "Enlarge and restore my 480p clip to 1080 with a GPU model, accepting invented detail.", "right": "video.upscale", "near": ["video.interpolate", "video.stabilize"]}
+{"group": "retime", "brief": "Double the frame rate of my clip by drawing in-between frames for slow motion.", "right": "video.interpolate", "near": ["video.upscale", "video.steady_style"]}
+{"group": "retime", "brief": "Steady my shaky handheld footage by shifting frames along a smoothed path.", "right": "video.stabilize", "near": ["video.steady_style", "video.interpolate"]}
+{"group": "retime", "brief": "My frame-by-frame watercolour filter flickers; carry the painted frames along the footage's motion so strokes stick.", "right": "video.steady_style", "near": ["video.stabilize", "video.interpolate"]}
+{"group": "sprites", "brief": "Pack all my character frames into one atlas with JSON for Phaser.", "right": "sprite.pack", "near": ["sprite.flipbook", "image.sheet"]}
+{"group": "sprites", "brief": "Lay my animation frames on a grid sheet and warn if the loop will pop or cells bleed.", "right": "sprite.flipbook", "near": ["sprite.pack", "image.sheet"]}
+{"group": "sprites", "brief": "Render my 3D model as isometric game sprites at a fixed pixel scale, eight directions.", "right": "model.sprite_sheet", "near": ["sprite.pack", "sprite.slices"]}
+{"group": "sprites", "brief": "Put these pictures side by side with labels so I can look at them quickly.", "right": "image.sheet", "near": ["sprite.pack", "sprite.flipbook"]}
+{"group": "sprites", "brief": "Slice my MagicaVoxel model into layers for a sprite-stacking renderer.", "right": "sprite.slices", "near": ["model.sprite_sheet", "sprite.pack"]}
+{"group": "sprites", "brief": "Make a Tiled map JSON with its tileset from a character legend and rows of text.", "right": "sprite.tilemap", "near": ["sprite.pack", "sprite.flipbook"]}
+{"group": "rigs", "brief": "Rig this humanoid mesh with Rigify and automatic weights.", "right": "rig.auto", "near": ["rig.build", "motion.retarget"]}
+{"group": "rigs", "brief": "Build a rig for my octopus creature from a bone list with IK constraints.", "right": "rig.build", "near": ["rig.auto", "rig.spring"]}
+{"group": "rigs", "brief": "Make the tail and ears of my 3D rig follow with lag and overshoot, keyed into the animation.", "right": "rig.spring", "near": ["motion.spring", "rig.build"]}
+{"group": "rigs", "brief": "Put a mocap BVH on my figure and clean it up.", "right": "motion.retarget", "near": ["motion.match", "rig.auto"]}
+{"group": "rigs", "brief": "Add follow-through to a 2D cape in screen pixels with a chain from an anchor.", "right": "motion.spring", "near": ["rig.spring", "motion.retarget"]}
+{"group": "rigs", "brief": "Choose and join clips from the motion library so a figure walks briskly along a path then sits.", "right": "motion.match", "near": ["motion.retarget", "rig.auto"]}
+{"group": "rigs", "brief": "Solve a tendon finger so its end joint follows the middle one when I move a target.", "right": "ik.coupled", "near": ["rig.build", "motion.retarget"]}
+{"group": "robotfile", "brief": "Convert my URDF robot into MuJoCo XML and prove it reads back.", "right": "robot.convert", "near": ["robot.check", "export.ros2"]}
+{"group": "robotfile", "brief": "Judge my robot file: self-collision, joint ranges, total mass and whether it holds still.", "right": "robot.check", "near": ["robot.convert", "robot.fetch"]}
+{"group": "robotfile", "brief": "Copy the Franka arm model and its licence from the pinned set.", "right": "robot.fetch", "near": ["robot.check", "robot.convert"]}
+{"group": "robotfile", "brief": "Turn my CAD assembly with a four-bar linkage into an MJCF that keeps the closed loop.", "right": "assembly.mjcf", "near": ["real2sim.mjcf", "robot.convert"]}
+{"group": "robotfile", "brief": "Assemble scanned parts of a cabinet into a scene with a drawer joint fitted from how it moved.", "right": "real2sim.mjcf", "near": ["assembly.mjcf", "robot.convert"]}
+{"group": "robotfile", "brief": "Write a powered roller conveyor as MuJoCo XML for a warehouse scene.", "right": "mjcf.conveyor", "near": ["physics.compose", "assembly.mjcf"]}
+{"group": "robotfile", "brief": "Make a ROS 2 description package with ros2_control and launch files for my robot.", "right": "export.ros2", "near": ["robot.convert", "robot.check"]}
+{"group": "puppet", "brief": "Turn my layered Krita drawing into a cut-out puppet rig with named parts and pivots.", "right": "puppet.from_layers", "near": ["puppet.render", "puppet.export"]}
+{"group": "puppet", "brief": "Animate the cut-out puppet from curves and draw out the frames.", "right": "puppet.render", "near": ["puppet.from_layers", "puppet.export"]}
+{"group": "puppet", "brief": "Export the puppet and its keyed curves to DragonBones for a game engine.", "right": "puppet.export", "near": ["puppet.render", "puppet.from_layers"]}
+{"group": "puppet", "brief": "Copy the 52 facial shape keys from my template head onto a different head model.", "right": "face.shapes_from_template", "near": ["puppet.from_layers", "puppet.render"]}
+{"group": "labels", "brief": "Find every red car in this picture from a text phrase and give boxes with scores.", "right": "image.detect", "near": ["dataset.labels", "labels.points"]}
+{"group": "labels", "brief": "Generate a labelled picture set for training a detector from my MuJoCo model with scattered bodies.", "right": "dataset.labels", "near": ["dataset.render", "image.detect"]}
+{"group": "labels", "brief": "Project my simulated particle positions into pixel keypoints and 3D boxes for a camera.", "right": "labels.points", "near": ["dataset.labels", "dataset.render"]}
+{"group": "labels", "brief": "Draw the recorded states of a rollout as images beside the record.", "right": "dataset.render", "near": ["dataset.labels", "labels.points"]}
+{"group": "hands", "brief": "Look at the hands in this clip and tell me which stills have implausible fingers.", "right": "video.hand_check", "near": ["video.hand_repair"]}
+{"group": "hands", "brief": "Fix the wrong hands across the whole clip, leaving good frames untouched.", "right": "video.hand_repair", "near": ["video.hand_check"]}
+{"group": "hands", "brief": "Just check whether a still shows two hands and flag any extra, no repair.", "right": "video.hand_check", "near": ["video.hand_repair"]}
+{"group": "hands", "brief": "The generated video has hands that melt on frames 40 to 60; repair them with an inpainting model.", "right": "video.hand_repair", "near": ["video.hand_check"]}

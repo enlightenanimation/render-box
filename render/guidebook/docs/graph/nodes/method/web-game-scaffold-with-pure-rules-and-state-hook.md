@@ -5,6 +5,7 @@ Method · `method:web-game-scaffold-with-pure-rules-and-state-hook`
 Lay out a Vite/TypeScript game so rules are plain functions tested in Node, the page owns screen, input and sound, and a small hook exposes game state for Playwright to drive a single-file build opened from disk.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/engines/web/README.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: game state hook, single file build, web game scaffold
 
 ## When to use

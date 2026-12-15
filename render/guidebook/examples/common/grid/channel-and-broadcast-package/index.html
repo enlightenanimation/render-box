@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Smallest channel kit piece: one lower third. A line draws on, the name slides out from
+     behind it, the role follows, and the exit is the entrance played backwards.
+     6 s, 1920x1080, transparent background. Text comes from kit.js so the same page serves
+     the shortest and the longest name. -->
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;background:transparent}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Inter",sans-serif}
+  @font-face{font-family:"Inter";src:url("fonts/Inter.woff2")}
+  #lt{position:absolute;left:96px;bottom:108px}                 /* inside the 5 % safe margin */
+  #line{position:absolute;left:0;top:0;width:8px;height:120px;background:var(--accent);transform-origin:top}
+  .clip{position:absolute;left:28px;overflow:hidden;white-space:nowrap}   /* the matte the text slides from */
+  #nameClip{top:0;height:72px} #roleClip{top:76px;height:44px}
+  #name{font-size:56px;font-weight:700;color:var(--ink);line-height:72px}
+  #role{font-size:30px;color:var(--ink);opacity:.85;line-height:44px}
+  #plate{position:absolute;left:16px;top:-12px;height:144px;background:var(--plate);border-radius:6px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="6">
+  <div id="lt"><div id="plate"></div><div id="line"></div>
+    <div class="clip" id="nameClip"><div id="name"></div></div>
+    <div class="clip" id="roleClip"><div id="role"></div></div></div>
+</div>
+<script src="timeline.js"></script>
+<script src="kit.js"></script>
+<script>
+// KIT = {name, role, colours: {accent, ink, plate}} from kit.js: the look file every piece shares.
+const $ = (id) => document.getElementById(id), root = $("root");
+for (const k in KIT.colours) root.style.setProperty("--" + k, KIT.colours[k]);
+$("name").textContent = KIT.name; $("role").textContent = KIT.role;
+// The plate sizes to the text: measure once, before any frame is drawn.
+const textW = Math.max($("name").scrollWidth, $("role").scrollWidth);
+$("plate").style.width = (textW + 48) + "px";
+[$("nameClip"), $("roleClip")].forEach((c) => c.style.width = (textW + 8) + "px");
+const IN = 0.8, HOLD_END = 5.5, OUT = 0.5;                      // in 0.8 s, out 0.5 s (the kit's rule)
+function draw(t) {
+  // One progress value p runs 0 to 1 on the way in and 1 to 0 on the way out: the exit is the entrance reversed.
+  const p = t < HOLD_END ? span(t, 0.2, IN) : 1 - span(t, HOLD_END, OUT);
+  const line = easeOut(clamp01(p / 0.4));                        // the line draws first
+  const name = easeOut(clamp01((p - 0.25) / 0.6));               // the name follows
+  const role = easeOut(clamp01((p - 0.45) / 0.55));              // the role a few frames later
+  $("line").style.transform = `scaleY(${line})`;
+  $("plate").style.opacity = 0.92 * name;
+  $("plate").style.transform = `scaleX(${name})`; $("plate").style.transformOrigin = "left";
+  $("name").style.transform = `translateX(${(name - 1) * 100}%)`;
+  $("role").style.transform = `translateX(${(role - 1) * 100}%)`;
+  window.__plate = {textW};                                      // read by hand into layout.json (see README)
+}
+registerTimeline("main", 6, draw);
+</script></body></html>

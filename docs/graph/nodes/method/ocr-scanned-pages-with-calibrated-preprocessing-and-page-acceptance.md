@@ -5,6 +5,7 @@ Method · `method:ocr-scanned-pages-with-calibrated-preprocessing-and-page-accep
 Run OCR only where native text is missing, preprocess at a fixed DPI, accept or reject whole pages, and never compare confidences or font sizes across backends as if they were one scale.
 
 - Source: https://github.com/xberg-io/xberg/blob/dfaf4e8e2fdbdc543046138d08cf65bd01a9013e/CHANGELOG.md
+- First published 2025-01-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/xberg-io/xberg)
 - Also called: ocr, ocr quality, paddleocr, scanned pdf, tesseract
 - 'ocr' also names, in rank order: `model:ath-maas/ovisocr3`
 

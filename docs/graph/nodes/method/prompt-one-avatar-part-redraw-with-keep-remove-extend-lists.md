@@ -5,6 +5,7 @@ Method · `method:prompt-one-avatar-part-redraw-with-keep-remove-extend-lists`
 Each image-model request for an avatar part names the attached reference, the output file, what to keep, what to erase to transparency and what hidden area to draw in, on the same canvas and style.
 
 - Source: https://github.com/rotejin/keshin2d/blob/ff2cfd99816e11b31e4f81f14c95241a310e6765/partsgen/chars/kurage02/prompts/prompt_11.txt
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/rotejin/Keshin2D)
 - Also called: layer inpaint prompt, occluded part completion, part redraw prompt
 
 ## When to use

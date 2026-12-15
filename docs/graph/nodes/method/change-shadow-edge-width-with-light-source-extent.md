@@ -5,6 +5,7 @@ Method · `method:change-shadow-edge-width-with-light-source-extent`
 Test a softer shadow by changing the light’s extent while keeping the set fixed.
 
 - Source: docs/methods-lighting-shading.md#change-shadow-edge-width-with-light-source-extent
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#change-shadow-edge-width-with-light-source-extent)
 
 ## Decide
 

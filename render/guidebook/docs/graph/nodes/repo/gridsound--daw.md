@@ -7,6 +7,7 @@ Browser DAW on the WebAudio API.
 - Source: https://github.com/gridsound/daw
 - Pinned at: b2ad752ba2340e802952452f8ba753a118fcae4c
 - Licence: AGPL-3.0
+- First published 2016-04-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridsound/daw)
 - Also called: gridsound
 
 ## Links

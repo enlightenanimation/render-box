@@ -5,6 +5,7 @@ Method · `method:promote-a-model-lane-only-on-a-measured-eval-win`
 Add a new model or provider behind a flag, run it on a committed task set beside the incumbent, and route traffic to it only for tasks where it measurably wins within latency limits.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/874-grok-startups-04-imagine-reference-image-lane.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: eval-gated rollout, model routing by eval
 
 ## When to use

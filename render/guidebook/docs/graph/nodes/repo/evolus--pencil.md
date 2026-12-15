@@ -7,6 +7,7 @@ Desktop wireframe and diagram app with a local MCP server so assistants create e
 - Source: https://github.com/evolus/pencil
 - Pinned at: d132b7e50aeff4c6c85f936eb3cf9cc79218fcd7
 - Licence: GPL-2.0
+- First published 2014-06-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/evolus/pencil)
 - Also called: pencil wireframes
 
 ## Links

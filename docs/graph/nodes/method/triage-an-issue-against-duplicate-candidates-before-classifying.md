@@ -5,6 +5,7 @@ Method · `method:triage-an-issue-against-duplicate-candidates-before-classifyin
 An issue bot reads the issue, opens every similar candidate from a local index and compares symptoms and cause (never titles), searches for merged fixes, classifies, then branches: reproduce and fix a bug, close a duplicate, or post one comment.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/python/robomp/src/prompts/kickoff_issue.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: issue bot, robomp
 
 ## When to use

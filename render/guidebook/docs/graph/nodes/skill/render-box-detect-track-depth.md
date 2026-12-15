@@ -9,12 +9,15 @@ Find objects, follow one through a clip and measure relative depth on Render Box
 ## Links
 
 - uses [image.detect](../op/image.detect.md) (`op:image.detect`): skills/render-box-detect-track-depth/SKILL.md:19 names image.detect
-- uses [image.segment](../op/image.segment.md) (`op:image.segment`): skills/render-box-detect-track-depth/SKILL.md:76 names image.segment
+- uses [image.segment](../op/image.segment.md) (`op:image.segment`): skills/render-box-detect-track-depth/SKILL.md:86 names image.segment
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-detect-track-depth/SKILL.md:3 names sandbox.run
+- uses [video.corner_pin](../op/video.corner_pin.md) (`op:video.corner_pin`): skills/render-box-detect-track-depth/SKILL.md:56 names video.corner_pin
 - uses [video.depth](../op/video.depth.md) (`op:video.depth`): skills/render-box-detect-track-depth/SKILL.md:15 names video.depth
+- uses [video.planar_track](../op/video.planar_track.md) (`op:video.planar_track`): skills/render-box-detect-track-depth/SKILL.md:51 names video.planar_track
 - uses [video.segment](../op/video.segment.md) (`op:video.segment`): skills/render-box-detect-track-depth/SKILL.md:16 names video.segment
-- uses [alicevision](../tool/alicevision.md) (`tool:alicevision`): skills/render-box-detect-track-depth/SKILL.md:86 names alicevision
+- uses [alicevision](../tool/alicevision.md) (`tool:alicevision`): skills/render-box-detect-track-depth/SKILL.md:96 names alicevision
 - uses [av](../tool/av.md) (`tool:av`): skills/render-box-detect-track-depth/SKILL.md:30 names PyAV
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): skills/render-box-detect-track-depth/SKILL.md:3 names boxes
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-box-detect-track-depth/SKILL.md:40 names ffmpeg
 - uses [grounding-dino-tiny](../tool/grounding-dino-tiny.md) (`tool:grounding-dino-tiny`): skills/render-box-detect-track-depth/SKILL.md:19 names Grounding DINO
 - uses [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`): skills/render-box-detect-track-depth/SKILL.md:3 names OpenCV

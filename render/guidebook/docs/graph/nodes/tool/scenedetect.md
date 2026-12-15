@@ -8,6 +8,7 @@ PySceneDetect, a tool that finds shot boundaries and cuts in a video.
 - Pinned at: 0.7.3
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2018-08-31 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/scenedetect/#history)
 
 ## Links
 

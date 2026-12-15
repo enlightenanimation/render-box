@@ -7,6 +7,7 @@ Defold native extension with the Spine C runtime and editor plugins for JSON and
 - Source: https://github.com/defold/extension-spine
 - Pinned at: 5f5c8c08c94fff48953b1f39092e5c6ce99b3693
 - Licence: unknown
+- First published 2021-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/defold/extension-spine)
 - Also called: Spine Defold
 
 ## Links

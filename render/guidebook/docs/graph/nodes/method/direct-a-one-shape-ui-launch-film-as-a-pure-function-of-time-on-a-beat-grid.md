@@ -5,6 +5,7 @@ Method · `method:direct-a-one-shape-ui-launch-film-as-a-pure-function-of-time-o
 Make a product launch film as one HTML page where every style is computed from t in a seek function: a single UI shape morphs through 8-12 product states without cuts, a cursor drives each change, springs shape motion, and events land on a measured music beat grid.
 
 - Source: https://github.com/abubakrchan/product-launch-motion/blob/edbfb105382f21507bad895d8b5f6e0faa67487c/SKILL.md
+- First published 2026-07-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/AbubakrChan/product-launch-motion)
 - Also called: UI motion reel, beat synced UI animation, one shape morph, product launch motion, seek(t) render
 - 'product launch motion' also names, in rank order: `repo:abubakrchan/product-launch-motion`
 

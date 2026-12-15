@@ -67,6 +67,12 @@ OPENVOICE_FILES="checkpoint.pth:131320490:9652c27e92b6b2a91632590ac9962ef7ae2b71
 # venv's new dists are all named below at their versions and installed with --no-deps, so nothing a venv already holds
 # (numpy, torch, OpenCV) can move; uv pip check must then report only the requirements left out on purpose.
 LIGHT_PIN_TIME=2026-11-27T08:56:00Z
+# yt-dlp (Unlicense) in the tool venv for media.fetch, the one op on the public-video egress class (YouTube and its
+# video hosts only). YouTube moves often, so it resolves at its own, later instant: the 2026.12.12 wheel (14 Dec 2026).
+YTDLP_PIN_TIME=2026-12-13T01:00:00Z
+YTDLP_VERSION=2026.12.12
+# yt-dlp-ejs: the challenge solver scripts yt-dlp runs in the image's Node for YouTube (no download at run time).
+YTDLP_EJS_VERSION=0.9.0
 THORVG_PYTHON_VERSION=1.1.3
 TRIMESH_VERSION=5.2.2
 OPENIMAGEIO_VERSION=3.2.2.0
@@ -91,6 +97,11 @@ RHUBARB_VERSION=1.14.0
 RHUBARB_URL=https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
 RHUBARB_BYTES=87225003
 RHUBARB_SHA256=a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667
+# ntsc-rs: the release's command line program (it loads GStreamer at run time); Linux x86-64 only, as rhubarb.
+NTSC_RS_VERSION=0.9.7
+NTSC_RS_URL=https://github.com/valadaptive/ntsc-rs/releases/download/v0.9.7/ntsc-rs-linux-standalone.zip
+NTSC_RS_BYTES=14568231
+NTSC_RS_SHA256=968fdb21d1d34d53004e7f822d941ba6a93b1cce067e492d2095f071d43567d1
 # libvmaf's static vmaf executable (arm64: open.env's VMAF_*_ARM64).
 VMAF_VERSION=3.2.1
 VMAF_URL=https://github.com/Netflix/vmaf/releases/download/v3.2.1/vmaf-linux-x86_64-clang.zip
@@ -112,6 +123,9 @@ SADIE_MEMBER=D2_HRIR_SOFA/D2_48K_24bit_256tap_FIR_SOFA.sofa
 SADIE_MEMBER_SHA256=bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7
 # h5py reads a SOFA file (HDF5) in the tool venv, where sound.spatial runs; its wheel bundles libhdf5 (BSD-3-Clause).
 H5PY_VERSION=3.16.0
+# pyarrow writes Parquet tables (LeRobot's episode tables, any table export) in the tool venv; its wheel bundles Arrow
+# C++ (Apache-2.0) and needs nothing else installed.
+PYARROW_VERSION=26.0.1
 # MediaPipe task bundles, path:bytes:sha256 under https://storage.googleapis.com/mediapipe-models/.
 MEDIAPIPE_TASKS="pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task:5777746:59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task:9398198:5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1 hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task:7819105:fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
 # Depth Anything V2 Small only (Apache-2.0; Base, Large and Giant are CC-BY-NC-4.0), file:bytes:sha256 at the revision.
@@ -134,10 +148,46 @@ TOOLS=/opt/render
 BLENDER_VERSION=5.3.0
 # The catalogue's tools (licences in MANIFEST.json, at the surface).
 MATPLOTLIB_VERSION=3.11.2
+# CMasher 1.9.4 (2026-10-09) and colorspacious 1.1.2, its one dependency the venv lacks, before RENDER_PIN_TIME
+CMASHER_VERSION=1.9.4
+COLORSPACIOUS_VERSION=1.1.2
+# Qiji (齊伋體, Lingdong Huang, OFL-1.1): release 0.0.4's qiji.ttf, the woodblock face alone (the combo and fallback
+# files add another font's glyphs and are left out)
+QIJI_VERSION=0.0.4
+QIJI_SHA256=2ee30738d37b102bfa90e56cd04fde2620ccef012b44390b77b0703cf995cf5b
+# vpype 1.15.0 (2025-08-04), the plotter path tool; boxes.py has no PyPI release, so its last commit before
+# RENDER_PIN_TIME (22 Oct 2026, version 1.2) is installed from git
+VPYPE_VERSION=1.15.0
+BOXES_VERSION=1.2
+BOXES_COMMIT=84e392b39191d81db6d381bf1c20a7fc6ae0c8ce
+BOXES_SHA256=41503d8a21d94ac6b1dfece2700505ec06899e2c12950affc2751f8c647478b4
 # physics.run and physics.measure: MuJoCo C's Python bindings (Apache-2.0) in the gfx venv, the version the G4 measured.
 MUJOCO_VERSION=4.1.0
 MUJOCO_PIN_TIME=2026-12-02T00:00:00Z
 VTRACER_VERSION=0.6.15
+PYTHON_PPTX_VERSION=1.0.2   # slides.write (MIT); pure Python over lxml
+SGP4_VERSION=2.27           # orbit.tle (MIT); Vallado's SGP4 with its C++ core, no dependencies
+# media.credentials (MIT OR Apache-2.0): the CAI's c2pa-rs binding, 0.39.1 published 3 Dec 2026, so it resolves under
+# its own cutoff, after RENDER_PIN_TIME
+C2PA_PYTHON_VERSION=0.39.1
+# audio.stretch (MIT): python-stretch 0.3.1 (14 Feb 2025), the binding of Signalsmith Stretch, a cp312 abi3 wheel
+PYTHON_STRETCH_VERSION=0.3.1
+PYTHON_STRETCH_PIN_TIME=2025-02-15T00:00:00Z
+C2PA_PIN_TIME=2026-12-04T00:00:00Z
+# image.calibrate (code Apache-2.0; its weights are pulled on demand, never baked): GeoCalib at its main commit of
+# 14 Oct 2026 and kornia 0.9.2 (Apache-2.0, published 16 Nov 2026), under their own cutoff
+GEOCALIB_COMMIT=1dedb29f94fc11b896c5f572005978aeebccd67f
+# The commit's archive from GitHub (pyproject: geocalib 1.0), measured 14 Dec 2026; not on PyPI.
+GEOCALIB_ARCHIVE_BYTES=24574434
+GEOCALIB_ARCHIVE_SHA256=3b5248537a13d25a3de450fbb362b3ceed7fef0b2f17143a4fa6f4750921f6a3
+KORNIA_VERSION=0.9.2
+GEOCALIB_PIN_TIME=2026-11-17T00:00:00Z
+# color.film_lut (Jan Lohse spectral_film_lut, MIT; 8 Nov 2026), its own venv with no GUI, on numba's JIT
+# (BSD-2-Clause) and llvmlite (BSD-2-Clause, its LLVM Apache-2.0 WITH LLVM-exception).
+FILMLUT_VERSION=0.18.14
+NUMBA_VERSION=0.68.1
+LLVMLITE_VERSION=0.50.0
+QRCODE_VERSION=8.2          # image.qrcode (lincolnloop python-qrcode, BSD-3-Clause; 1 May 2025); pure Python over Pillow
 MANIM_VERSION=0.22.1
 MANIMPANGO_VERSION=0.7.1
 PYCAIRO_VERSION=1.29.2
@@ -154,6 +204,13 @@ F3D_VERSION=4.0.1
 # dependencies (MIT; typing-extensions PSF-2.0), tomlkit and PyYAML (MIT). Measured 2026-12-10 on an amd64 and an arm64
 # bench machine with the gfx venv's pins: every wheel exists for both, nothing the venv held moved, uv pip check clean.
 MESH_PIN_TIME=2026-12-05T00:00:00Z
+# fmu.run's runner in the graphics venv: FMPy (BSD-2-Clause, its LICENSE.txt), Lark (MIT), msgpack (Apache-2.0),
+# Jinja2 and MarkupSafe (BSD-3-Clause); lxml and attrs are already pinned above. FMPy's cmake and nbformat serve only
+# compiling source FMUs and writing notebooks and are left out (--no-deps). Read from PyPI's JSON 14 Dec 2026, not yet
+# installed in an image: the first bake is its first trial. fmpy-0.3.32-py3-none-any.whl sha256
+# b379deb9417b842028003a288d00c1c5f138d1580e1ff12cc6c42a98719cecf0.
+FMU_PIN_TIME=2026-12-05T00:00:00Z
+FMPY_VERSION=0.3.32
 COACD_VERSION=1.0.14
 MANIFOLD3D_VERSION=3.5.5
 RTREE_VERSION=1.4.1
@@ -162,6 +219,58 @@ NETWORKX_VERSION=3.7
 JSONSCHEMA_VERSION=4.26.0
 TOMLKIT_VERSION=0.15.3
 PYYAML_VERSION=6.0.3
+# The toolkits (in /opt/tools/gfx, with the light set), for scripts run by sandbox.run: py360convert (MIT; panoramas
+# to cube faces and back), skia-pathops (BSD-3-Clause; path booleans), svgpathtools with svgwrite (MIT; path lengths
+# and points along a path), pyroomacoustics (MIT; a room's impulse response from its size and materials), noisereduce
+# (MIT; spectral-gate noise reduction) with tqdm (MPL-2.0 AND MIT), joblib and cloudpickle (BSD-3-Clause), pillow-lut
+# (MIT; .cube and Hald LUTs on stills) and pmtiles (BSD-3-Clause; offline map tile archives). Read from PyPI's JSON
+# pages on 2026-12-14: each version's release time is in pin_dates.json; every one has a py3-none-any wheel or wheels
+# for amd64 and arm64 manylinux, no model weights, and depends only on what the gfx venv holds or this set names.
+TOOLKIT_PIN_TIME=2026-12-12T00:00:00Z
+PY360CONVERT_VERSION=1.0.4
+SKIA_PATHOPS_VERSION=0.9.2
+SVGPATHTOOLS_VERSION=1.8.0
+SVGWRITE_VERSION=1.4.3
+PYROOMACOUSTICS_VERSION=0.11.0
+NOISEREDUCE_VERSION=3.0.3
+TQDM_VERSION=4.70.1
+JOBLIB_VERSION=1.6.0
+CLOUDPICKLE_VERSION=3.1.3
+PILLOW_LUT_VERSION=1.1.0
+PMTILES_VERSION=3.8.2
+PICOSVG_VERSION=0.23.0   # svg.simplify (Apache-2.0), over skia-pathops and lxml
+ABSL_PY_VERSION=2.5.1    # picosvg's absl-py (Apache-2.0)
+POSELIB_VERSION=2.0.5   # image.camera_pose (BSD-3-Clause): minimal and robust camera pose solvers
+PYOXIPNG_VERSION=9.1.1   # image.png_shrink (MIT): oxipng's lossless PNG optimiser
+# The sci venv (/opt/tools/sci), adopted toolkits for scripts run by sandbox.run: OSMnx (MIT; street networks from a
+# saved OpenStreetMap file), PyVista (MIT) on VTK (BSD-3-Clause; offscreen scientific stills, VTK files read), py-dem-bones
+# (BSD-3-Clause; Electronic Arts' Dem Bones, a mesh animation to bones and skin weights), Basic Pitch (Apache-2.0; audio
+# to MIDI on the ONNX model inside its wheel, 0.4.0 being the newest release, whose TensorFlow pin has no CPython 3.12
+# wheel, so it goes in with --no-deps beside ONNX Runtime and its own reading and writing packages) and imagecorruptions
+# (Apache-2.0; camera damage at severities 1 to 5) from its repository at c959e659c9 (6 May 2025), because its
+# last PyPI release (1.1.2, 2020) calls scikit-image's removed multichannel argument. Versions read from PyPI's JSON on
+# 2026-12-14, the newest before SCI_PIN_TIME; no model weights beyond Basic Pitch's 0.0002 GB ONNX file in its wheel.
+# The nodekit (/opt/tools/nodekit): Leonardo's contrast-colors package (Apache-2.0), for a node entry of sandbox.run.
+SCI_PIN_TIME=2026-12-12T00:00:00Z
+OSMNX_VERSION=2.2.0
+PYVISTA_VERSION=0.49.3
+VTK_VERSION=9.7.2
+PY_DEM_BONES_VERSION=0.13.1
+BASIC_PITCH_VERSION=0.4.0
+SCI_ONNXRUNTIME_VERSION=1.32.0
+PRETTY_MIDI_VERSION=0.2.11.post0
+MIR_EVAL_VERSION=0.8.2
+RESAMPY_VERSION=0.4.2
+SCI_SKLEARN_VERSION=1.10.0
+SCI_SKIMAGE_VERSION=0.26.0
+SCI_OPENCV_VERSION=4.14.0.94
+SCI_NUMBA_VERSION=0.68.1
+SCI_SETUPTOOLS_VERSION=80.9.0
+IMAGECORRUPTIONS_COMMIT=c959e659c9713837d2acd7ce785a81202d4be799
+LEONARDO_VERSION=1.1.0
+# VTK (BSD-3-Clause; Kitware's wheel, about 140 MB) reads VTK, VTI, NetCDF, DICOM and Exodus volumes and extracts
+# isosurfaces and streamlines from them for scripts run by sandbox.run; the mesh it writes is drawn by blender.render.
+# Only its data and filter modules are used, so it needs no display, and its matplotlib extra stays out (--no-deps).
 # The robotics tools (in /opt/tools/gfx beside MuJoCo, with the light set), for scripts run by sandbox.run and for the
 # physics ops' verification frames and physics.control: Pinocchio (BSD-3-Clause; rigid-body kinematics and dynamics,
 # with the C++ libraries its cmeel wheels carry), mink (Apache-2.0; differential IK on MuJoCo) with qpsolvers
@@ -199,6 +308,32 @@ MDANALYSIS_VERSION=2.11.0
 CHEM_PIN_TIME=2026-12-01T00:00:00Z
 TRANSFORMERS_VERSION=5.22.2
 REMBG_VERSION=2.0.87
+# audio.separate: Demucs (MIT) and its htdemucs weights (MIT, 84,141,911 bytes by the host's own header, 13 Dec 2026).
+# Not yet baked: these lines are unproven until an image is built with them.
+DEMUCS_VERSION=4.0.1
+# audio.isolate_voice: inworld-voice-isolation 1.0.0 (Apache-2.0) was published on 18 Nov 2026, after RENDER_PIN_TIME,
+# so it resolves under its own cutoff; --no-deps keeps this venv's PyTorch, torchaudio, safetensors and soundfile.
+# Its weights are pulled on demand (images/weights/inworld-voice-isolator.json), never baked.
+INWORLD_VOICE_VERSION=1.0.0
+INWORLD_VOICE_PIN_TIME=2026-11-19T00:00:00Z
+# audio.watermark: AudioSeal 0.2.1 (MIT, 3 Nov 2026), --no-deps beside the venv's PyTorch, omegaconf and einops;
+# its 16-bit generator and detector are pulled on demand (images/weights/audioseal-16bits.json), never baked.
+AUDIOSEAL_VERSION=0.2.1
+DEMUCS_HTDEMUCS=https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th
+# audio.restore: LavaSR v2 (Yatharth Sharma, Apache-2.0 code at its commit of 14 Dec 2026, read that day) and the Vocos
+# fork it imports (langtech-bsc's matcha branch, MIT); its weights (Apache-2.0, 57 MB: enhancer_v2 and the denoiser) at
+# the Hub revision below, each file by size and sha256. Vocos imports EnCodec at the top of feature_extractors.py, but
+# EnCodec 0.1.1 declares CC-BY-NC-4.0 on PyPI, so it is not installed: that one import line is removed from the fork's
+# source before install, and its EncodecFeatures (which LavaSR never uses: its config names MelSpectrogramFeatures)
+# fails by name if anything builds one.
+# Not yet baked: these lines are unproven until an image is built with them.
+LAVASR_COMMIT=33ac040892519c1bb4aed7eb32e79af51cc29e2a
+LAVASR_VERSION=0.0.2
+VOCOS_MATCHA_COMMIT=451e522f7a11c3652c9522f63ea6780736d93de0
+VOCOS_MATCHA_VERSION=0.1.0
+LAVASR_REPO=YatharthS/LavaSR
+LAVASR_REVISION=b98dc8be472da45ab7b6346ad7997e1dfeb5911d
+LAVASR_FILES="enhancer_v2/config.yaml:526:0d970f5cdc1913730c417b49e476bb09bb8b874583d113f71a7f10c8bb3a4b7d enhancer_v2/pytorch_model.bin:56316591:d100db961b2c125d77a52a12215c689e44cd9926a72f117513395b7e25e6de12 denoiser/denoiser.bin:803042:20556014835fe3ac4a2976a844ed12fc2a3aca79f92b89a4ad9991b8de15aed9"
 ONNXRUNTIME_VERSION=1.31.1
 TORCH_VERSION=2.14.1
 TORCH_WHEEL=torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl
@@ -207,18 +342,63 @@ TORCHVISION_VERSION=0.29.1
 TORCHVISION_WHEEL=torchvision-0.29.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl
 TORCHVISION_SHA256=ef220d4b21878c58947851beb7337382897159105f012f0c9c07bf7e84174d7e
 MERMAID_CLI_VERSION=12.2.0
+MARP_CLI_VERSION=4.5.1
+VHS_VERSION=2.0.0
+VHS_SHA256=d6c9a967824f4e324194c042f40bc692dc8441c0d60028d38ec8cb6f4924293b
+TONY_COMMIT=0f249d366c9e960aa9828818786a6d5900fd85d9
+TONY_BYTES=442516
+TONY_SHA256=a492a9f4dd981e05ff5f1edbf6775ac26b8c8bbeaaecc8b48207873bf46dbdf0
+MATCHERING_VERSION=2.0.6
 INKJS_VERSION=2.4.0
+STYLE_DICTIONARY_VERSION=5.8.0
 XPRITE_VERSION=0.2.3
 # @xprite/pixelate was published after LIGHT_PIN_TIME: its row resolves at its own instant.
 PIXEL_PIN_TIME=2026-12-01T11:46:00Z
 LOTTIE_VERSION=5.13.0
 P5_VERSION=2.3.4
+P5_BRUSH_VERSION=3.0.0
+MESHLINE_VERSION=2.0.0
+TACTILE_VERSION=1.0.0
+SATORI_VERSION=0.63.2
+SVG2ROUGHJS_VERSION=3.2.3
+TURF_VERSION=7.4.0
+MODEL_VIEWER_VERSION=4.4.0
+KAPLAY_VERSION=3001.0.19
 D3_VERSION=7.9.2
+# opentype.js (MIT): reads, lays out and writes OpenType outlines in a page; vendor/opentype.min.js.
+OPENTYPE_VERSION=2.0.0
+# Rough.js (MIT): hand-drawn lines, shapes and fills in a page; vendor/rough.js.
+ROUGH_VERSION=4.6.6
+# JsBarcode (MIT): EAN, UPC, Code 128 and other barcodes drawn as SVG in a page; vendor/JsBarcode.all.min.js.
+JSBARCODE_VERSION=3.12.3
+# AntV Infographic 0.2.20 (2026-08-19) is the newest release before WEBLIBS_PIN_TIME
+ANTV_INFOGRAPHIC_VERSION=0.2.20
 BABYLON_VERSION=9.35.0
+PIXI_VERSION=8.23.0
+DRAGONBONES_PIXI_VERSION=8.0.3
+SPARK_VERSION=2.4.0
+PATHTRACER_VERSION=0.0.24     # three-gpu-pathtracer (MIT); the newest that takes three 0.181 (0.0.25 asks 0.185)
+MESH_BVH_VERSION=0.9.8        # three-mesh-bvh (MIT), its BVH; the release current when 0.0.24 came out
+THREE_QUARKS_VERSION=0.16.0   # three.quarks and quarks.core (MIT); the newest that takes three 0.181 (0.17 asks 0.182)
+VIZZU_VERSION=0.18.0
+MAPLIBRE_VERSION=6.18.0
+PMTILES_JS_VERSION=4.5.0
+THREE_MODULE_VERSION=0.181.2
+# The page libraries resolve as npm saw them before this moment: after the newest pin (pixi.js, 11 Nov 2026).
+WEBLIBS_PIN_TIME=2026-11-12T00:00:00Z
 RESVG_VERSION=0.49.0
 RESVG_SHA256=216637e75e909e53e3098b0875cd5f7da2fdc8b4359771b4a29b539afff9d3f5
 TYPST_VERSION=0.15.1
 TYPST_SHA256=a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
+D2_VERSION=0.11.0
+D2_SHA256_AMD64=ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460
+D2_SHA256_ARM64=8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e
+# font.msdf (MIT): msdfgen built from its tagged source (v1.13.1, 11 Nov 2026), FreeType and libpng only: no vcpkg,
+# Skia, SVG or OpenMP
+MSDFGEN_VERSION=1.13.1
+MSDFGEN_URL=https://github.com/Chlumsky/msdfgen/archive/refs/tags/v1.13.1.tar.gz
+MSDFGEN_BYTES=96024
+MSDFGEN_SHA256=ad381b09ef61af235690ea96eefafd01fd35f5163bcb6ad73db7904997675b71
 REMBG_RELEASE=https://github.com/danielgatis/rembg/releases/download/v0.0.0
 # name bytes (rembg's own md5 check runs on first load; render_record_weight records each sha256).
 REMBG_WEIGHTS="u2net.onnx:175997641 isnet-general-use.onnx:178648008 BiRefNet-general-epoch_244.onnx:972666916 BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx:224005088"
@@ -229,9 +409,34 @@ SAM_FILES="config.json:5698:97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183
 # measure.visual's learned lanes (tool_run.PerceptualModels): DINOv2 ViT-S/14 (Apache-2.0, 88 MB) for dino, and for
 # lpips LPIPS v0.1's AlexNet heads (richzhang/PerceptualSimilarity, BSD-2-Clause) on torchvision's AlexNet (BSD-3-Clause,
 # whose file name carries the first eight hex of the sha256 pinned here).
+# video.people_track's models, as rtmlib 0.0.16's "balanced" mode names them: YOLOX-m for people (94223081 bytes zipped)
+# and RTMW-x whole-body at 256x192 (212739469 bytes zipped), both Apache-2.0 from the OpenMMLab zoo. The sizes are the
+# server's own on 13 Dec 2026. The publisher states one hash for each archive, the MD5 its download server sends with
+# the file (Content-MD5, the same value as its ETag; read 14 Dec 2026 without fetching the archives); it publishes no
+# sha256. The recipe holds each archive to that MD5 and its byte count, and prints the sha256 it computes so the
+# next recipe can pin that instead. The archives have never been fetched here, so the operation is untimed.
+RTMLIB_VERSION=0.0.16
+RTMW_DET_URL=https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip
+RTMW_DET_BYTES=94223081
+RTMW_DET_MD5=9edca0c0d64ac11e5bd6a1827f944b0a
+RTMW_POSE_URL=https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip
+RTMW_POSE_BYTES=212739469
+RTMW_POSE_MD5=1aca6ce3a4d0ff35bca31a4c95929ddf
+# audio.align's letter recogniser: wav2vec2-base-960h (Apache-2.0 by its model card, 0.38 GB). Pinned from the model
+# page's own file list on 13 Dec 2026; never fetched or run before this recipe's first build, so it is untimed.
+W2V_REPO=facebook/wav2vec2-base-960h
+W2V_REVISION=22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+W2V_FILES="config.json:1596:d3ec255c063d9f95057b553b19c20135b259875834a4fe9deb218a6be25b4cf3 vocab.json:291:19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64 model.safetensors:377607901:8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a"
 DINOV2_REPO=facebook/dinov2-small
 DINOV2_REVISION=ed25f3a31f01632728cabb09d1542f84ab7b0056
 DINOV2_FILES="config.json:547:1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d model.safetensors:88249960:ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+# video.flow_raft: SEA-RAFT (princeton-vl/SEA-RAFT, BSD-3-Clause) model code at a commit, its Spring-trained medium
+# checkpoint (BSD-3-Clause per the model card), both held to size and sha256.
+SEARAFT_COMMIT=9137517ba24e628442aec097d3afe71d03503b75
+SEARAFT_CODE="8074815:0b7dcbe96dabe42b6e82dc0c688a8620b7f1775766c3de3e38fe8f0e61b29d6c"
+SEARAFT_REPO=MemorySlices/Tartan-C-T-TSKH-spring540x960-M
+SEARAFT_REVISION=eb97ef34ba5d856c3fa2cdcd073150c057ac8b69
+SEARAFT_FILES="model.safetensors:78778760:cb8cfbf14c5e0f6734b64add383708b7ff68cc6089a0007c67165d4761346102"
 LPIPS_REVISION=c33f89e9f46522a584cf41d8880eb0afa982708b
 LPIPS_LIN_URL=https://raw.githubusercontent.com/richzhang/PerceptualSimilarity/$LPIPS_REVISION/lpips/weights/v0.1/alex.pth
 LPIPS_LIN="6009:df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
@@ -292,9 +497,9 @@ apt_install() {
   done
   render_fail "apt could not fetch every archive in 4 passes"
 }
-CORE="ca-certificates curl xz-utils git procps psmisc jq time util-linux fontconfig fonts-liberation fonts-dejavu-core fonts-noto-core fonts-noto-cjk tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-jpn tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-por tesseract-ocr-kor tesseract-ocr-ita tesseract-ocr-rus tesseract-ocr-ara tesseract-ocr-hin tesseract-ocr-ind tesseract-ocr-vie tesseract-ocr-tha tesseract-ocr-tur tesseract-ocr-nld tesseract-ocr-pol"
+CORE="ca-certificates curl xz-utils git procps psmisc jq time util-linux fontconfig fonts-liberation fonts-dejavu-core fonts-noto-core fonts-noto-cjk fonts-league-spartan fonts-junicode tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-jpn tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-por tesseract-ocr-kor tesseract-ocr-ita tesseract-ocr-rus tesseract-ocr-ara tesseract-ocr-hin tesseract-ocr-ind tesseract-ocr-vie tesseract-ocr-tha tesseract-ocr-tur tesseract-ocr-nld tesseract-ocr-pol"
 # The catalogue's distribution tools: Graphviz, librsvg, libvips, glslang, and TeX Live for Manim's Tex and MathTex.
-TOOLS_APT="graphviz librsvg2-bin libvips-tools glslang-tools texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm"
+TOOLS_APT="gifsicle libmypaint-dev mypaint-brushes graphviz librsvg2-bin libvips-tools glslang-tools texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm"
 # pycairo and ManimPango ship no cp312 wheel at the pin, so uv builds them against cairo and pango.
 BUILD="cmake g++ make pkg-config libcairo2-dev libpango1.0-dev"
 # The kernel's and the media ops' FFmpeg: the distribution's (hosted), or what the LGPL source build links (open).
@@ -435,28 +640,163 @@ render_record_binary three "$THREE_VERSION" MIT "npm:three@${THREE_VERSION}" /op
 
 echo "== the page libraries in vendor/ and mermaid-cli"
 # A page reads them from vendor/ (tool_run.py copies them beside it); no worker reaches a CDN.
-npm install --prefix /opt/tools/weblibs "lottie-web@${LOTTIE_VERSION}" "p5@${P5_VERSION}" "d3@${D3_VERSION}" "babylonjs@${BABYLON_VERSION}" --omit=dev --no-audit --no-fund
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/weblibs "lottie-web@${LOTTIE_VERSION}" "p5@${P5_VERSION}" "d3@${D3_VERSION}" "babylonjs@${BABYLON_VERSION}" "pixi.js@${PIXI_VERSION}" "pixi-dragonbones-runtime@${DRAGONBONES_PIXI_VERSION}" "@sparkjsdev/spark@${SPARK_VERSION}" "opentype.js@${OPENTYPE_VERSION}" "roughjs@${ROUGH_VERSION}" "jsbarcode@${JSBARCODE_VERSION}" "p5.brush@${P5_BRUSH_VERSION}" "three.meshline@${MESHLINE_VERSION}" "tactile-js@${TACTILE_VERSION}" "satori@${SATORI_VERSION}" "svg2roughjs@${SVG2ROUGHJS_VERSION}" "@turf/turf@${TURF_VERSION}" "@google/model-viewer@${MODEL_VIEWER_VERSION}" "kaplay@${KAPLAY_VERSION}" "vizzu@${VIZZU_VERSION}" "maplibre-gl@${MAPLIBRE_VERSION}" "pmtiles@${PMTILES_JS_VERSION}" --omit=dev --no-audit --no-fund
 WEB=/opt/tools/weblibs/node_modules
-for pair in lottie-web/build/player/lottie.min.js:lottie.min.js p5/lib/p5.min.js:p5.min.js d3/dist/d3.min.js:d3.min.js babylonjs/babylon.js:babylon.js; do
+for pair in lottie-web/build/player/lottie.min.js:lottie.min.js p5/lib/p5.min.js:p5.min.js p5.brush/dist/p5.brush.js:p5.brush.js d3/dist/d3.min.js:d3.min.js tactile-js/tactile.js:tactile.js svg2roughjs/dist/svg2roughjs.umd.min.js:svg2roughjs.umd.min.js @turf/turf/turf.min.js:turf.min.js @google/model-viewer/dist/model-viewer.min.js:model-viewer.min.js kaplay/dist/kaplay.js:kaplay.js babylonjs/babylon.js:babylon.js pixi.js/dist/pixi.min.js:pixi.min.js pixi.js/dist/pixi.min.mjs:pixi.min.mjs opentype.js/dist/opentype.min.js:opentype.min.js roughjs/bundled/rough.js:rough.js jsbarcode/dist/JsBarcode.all.min.js:JsBarcode.all.min.js; do
   [ -s "$WEB/${pair%%:*}" ] || render_fail "the npm package lacks ${pair%%:*}"
   cp "$WEB/${pair%%:*}" "/opt/tools/vendor/${pair##*:}"
 done
 render_record_binary lottie-web "$LOTTIE_VERSION" MIT "npm:lottie-web@${LOTTIE_VERSION}" /opt/tools/vendor/lottie.min.js
 render_record_binary p5 "$P5_VERSION" LGPL-2.1-only "npm:p5@${P5_VERSION}" /opt/tools/vendor/p5.min.js
+render_record_binary p5.brush "$P5_BRUSH_VERSION" MIT "npm:p5.brush@${P5_BRUSH_VERSION}" /opt/tools/vendor/p5.brush.js
 render_record_binary d3 "$D3_VERSION" ISC "npm:d3@${D3_VERSION}" /opt/tools/vendor/d3.min.js
+render_record_binary opentype.js "$OPENTYPE_VERSION" MIT "npm:opentype.js@${OPENTYPE_VERSION}" /opt/tools/vendor/opentype.min.js
+# The page proofs run before the worker row unpacks the package, so they are read from it here: render.tgz in our
+# bakes, the published engine folder the Dockerfile copied to /root/render in the open image.
+mkdir -p /tmp/pageproofs/render/worker
+if [ -f /root/render.tgz ]; then
+  tar -xzf /root/render.tgz -C /tmp/pageproofs render/worker/opentype_proof.js render/worker/rough_proof.js render/worker/barcode_proof.js
+else
+  cp /root/render/worker/opentype_proof.js /root/render/worker/rough_proof.js /root/render/worker/barcode_proof.js /tmp/pageproofs/render/worker/
+fi
+# Measured, not only copied: a two-glyph font made, written, read back and laid out must keep its own metrics.
+node /tmp/pageproofs/render/worker/opentype_proof.js /opt/tools/vendor/opentype.min.js \
+  || render_fail "vendor/opentype.min.js did not keep a font's outlines and metrics through a write and a read"
+render_record_binary roughjs "$ROUGH_VERSION" MIT "npm:roughjs@${ROUGH_VERSION}" /opt/tools/vendor/rough.js
+# Measured: a rectangle's hand-drawn outline strays within the library's own bound and grows with roughness.
+node /tmp/pageproofs/render/worker/rough_proof.js /opt/tools/vendor/rough.js \
+  || render_fail "vendor/rough.js strayed beyond its roughness bound or did not repeat under a seed"
+render_record_binary jsbarcode "$JSBARCODE_VERSION" MIT "npm:jsbarcode@${JSBARCODE_VERSION}" /opt/tools/vendor/JsBarcode.all.min.js
+# Measured: a drawn EAN-13 decodes back to its digits and GS1 check digit with an independent decoder.
+node /tmp/pageproofs/render/worker/barcode_proof.js /opt/tools/vendor/JsBarcode.all.min.js \
+  || render_fail "vendor/JsBarcode.all.min.js drew bars that do not decode to their digits"
+render_record_binary tactile-js "$TACTILE_VERSION" BSD-3-Clause "npm:tactile-js@${TACTILE_VERSION}" /opt/tools/vendor/tactile.js
+render_record_binary svg2roughjs "$SVG2ROUGHJS_VERSION" MIT "npm:svg2roughjs@${SVG2ROUGHJS_VERSION}" /opt/tools/vendor/svg2roughjs.umd.min.js
+render_record_binary turf "$TURF_VERSION" MIT "npm:@turf/turf@${TURF_VERSION}" /opt/tools/vendor/turf.min.js
+render_record_binary model-viewer "$MODEL_VIEWER_VERSION" Apache-2.0 "npm:@google/model-viewer@${MODEL_VIEWER_VERSION}" /opt/tools/vendor/model-viewer.min.js
+render_record_binary kaplay "$KAPLAY_VERSION" MIT "npm:kaplay@${KAPLAY_VERSION}" /opt/tools/vendor/kaplay.js
+# satori stays in node_modules: a node sandbox.run script imports it from there (no page loads it).
+[ -s "$WEB/satori/dist/index.js" ] || render_fail "the npm package lacks satori/dist/index.js"
+render_record_binary satori "$SATORI_VERSION" MPL-2.0 "npm:satori@${SATORI_VERSION}" "$WEB/satori/dist/index.js"
 render_record_binary babylonjs "$BABYLON_VERSION" Apache-2.0 "npm:babylonjs@${BABYLON_VERSION}" /opt/tools/vendor/babylon.js
+# Vizzu (Apache-2.0) is an ES module that fetches cvizzu.wasm beside itself: vendor/vizzu/ holds both. MapLibre GL JS
+# 6 (BSD-3-Clause) is ES modules that start their worker module beside them: vendor/maplibre/ holds the module, the
+# worker, the stylesheet and the pmtiles reader (BSD-3-Clause, a classic script defining window.pmtiles).
+mkdir -p /opt/tools/vendor/vizzu /opt/tools/vendor/maplibre
+for pair in vizzu/dist/vizzu.min.js:vizzu/vizzu.min.js vizzu/dist/cvizzu.wasm:vizzu/cvizzu.wasm maplibre-gl/dist/maplibre-gl.mjs:maplibre/maplibre-gl.mjs maplibre-gl/dist/maplibre-gl-worker.mjs:maplibre/maplibre-gl-worker.mjs maplibre-gl/dist/maplibre-gl.css:maplibre/maplibre-gl.css pmtiles/dist/pmtiles.js:maplibre/pmtiles.js; do
+  [ -s "$WEB/${pair%%:*}" ] || render_fail "the npm package lacks ${pair%%:*}"
+  cp "$WEB/${pair%%:*}" "/opt/tools/vendor/${pair##*:}"
+done
+render_record_binary vizzu "$VIZZU_VERSION" Apache-2.0 "npm:vizzu@${VIZZU_VERSION}" /opt/tools/vendor/vizzu/vizzu.min.js
+render_record_binary maplibre-gl "$MAPLIBRE_VERSION" BSD-3-Clause "npm:maplibre-gl@${MAPLIBRE_VERSION}" /opt/tools/vendor/maplibre/maplibre-gl.mjs
+render_record_binary pmtiles-js "$PMTILES_JS_VERSION" BSD-3-Clause "npm:pmtiles@${PMTILES_JS_VERSION}" /opt/tools/vendor/maplibre/pmtiles.js
+# The DragonBones player for Pixi ships as ES modules that import "pixi.js": a page maps that name to
+# vendor/pixi.min.mjs with an import map and loads vendor/dragonbones/index.mjs (skills: interactive piece).
+[ -s "$WEB/pixi-dragonbones-runtime/lib/index.mjs" ] || render_fail "the npm package lacks the DragonBones modules"
+cp -R "$WEB/pixi-dragonbones-runtime/lib" /opt/tools/vendor/dragonbones
+find /opt/tools/vendor/dragonbones -name '*.cjs*' -delete
+render_record_binary pixi.js "$PIXI_VERSION" MIT "npm:pixi.js@${PIXI_VERSION}" /opt/tools/vendor/pixi.min.mjs
+render_record_binary pixi-dragonbones-runtime "$DRAGONBONES_PIXI_VERSION" MIT "npm:pixi-dragonbones-runtime@${DRAGONBONES_PIXI_VERSION}" /opt/tools/vendor/dragonbones/index.mjs
+# Spark, the Gaussian splat viewer for three.js, needs three 0.180 or later as ES modules, newer than the HyperFrames
+# pin above: vendor/spark/ carries both, and a page maps "three" to vendor/spark/three.module.min.js.
+mkdir -p /opt/tools/vendor/spark
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/threemodule "three@${THREE_MODULE_VERSION}" --omit=dev --no-audit --no-fund
+for pair in "$WEB/@sparkjsdev/spark/dist/spark.module.min.js:spark.module.min.js" /opt/tools/threemodule/node_modules/three/build/three.module.min.js:three.module.min.js /opt/tools/threemodule/node_modules/three/build/three.core.min.js:three.core.min.js; do
+  [ -s "${pair%%:*}" ] || render_fail "the npm package lacks ${pair%%:*}"
+  cp "${pair%%:*}" "/opt/tools/vendor/spark/${pair##*:}"
+done
+rm -rf /opt/tools/threemodule
+render_record_binary spark "$SPARK_VERSION" MIT "npm:@sparkjsdev/spark@${SPARK_VERSION}" /opt/tools/vendor/spark/spark.module.min.js
+render_record_binary three-module "$THREE_MODULE_VERSION" MIT "npm:three@${THREE_MODULE_VERSION}" /opt/tools/vendor/spark/three.module.min.js
+# three.meshline draws wide, dashed lines and light trails in a three scene; it is an ES module importing "three",
+# which a page maps to vendor/spark/three.module.min.js (three 0.181; three.meshline 2 needs 0.155 or later).
+[ -s "$WEB/three.meshline/src/THREE.MeshLine.js" ] || render_fail "the npm package lacks THREE.MeshLine.js"
+mkdir -p /opt/tools/vendor/meshline
+cp "$WEB/three.meshline/src/THREE.MeshLine.js" /opt/tools/vendor/meshline/THREE.MeshLine.js
+render_record_binary three.meshline "$MESHLINE_VERSION" MIT "npm:three.meshline@${MESHLINE_VERSION}" /opt/tools/vendor/meshline/THREE.MeshLine.js
+# AntV Infographic (MIT): about 200 infographic layouts drawn as SVG from a short text, one browser build with its
+# dependencies inside, as vendor/infographic.min.js (global AntVInfographic). Its own prefix keeps the pin apart.
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/infographic "@antv/infographic@${ANTV_INFOGRAPHIC_VERSION}" --omit=dev --no-audit --no-fund
+[ -s /opt/tools/infographic/node_modules/@antv/infographic/dist/infographic.min.js ] || render_fail "the npm package lacks dist/infographic.min.js"
+cp /opt/tools/infographic/node_modules/@antv/infographic/dist/infographic.min.js /opt/tools/vendor/infographic.min.js
+rm -rf /opt/tools/infographic
+render_record_binary antv-infographic "$ANTV_INFOGRAPHIC_VERSION" MIT "npm:@antv/infographic@${ANTV_INFOGRAPHIC_VERSION}" /opt/tools/vendor/infographic.min.js
+# three.quarks (Alchemist0823, MIT): particle systems for three.js pages (bursts, trails, mesh particles, soft and
+# additive sprites) for game VFX. vendor/quarks/ carries its ES module and quarks.core's; a page maps "three" to
+# vendor/spark/three.module.min.js and "quarks.core" to vendor/quarks/quarks.core.esm.js. --legacy-peer-deps: three is
+# the image's own module above, not a second copy npm would fetch.
+mkdir -p /opt/tools/vendor/quarks
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/quarksmodule "three.quarks@${THREE_QUARKS_VERSION}" "quarks.core@${THREE_QUARKS_VERSION}" --omit=dev --legacy-peer-deps --no-audit --no-fund
+for pair in three.quarks/dist/three.quarks.esm.js:three.quarks.esm.js quarks.core/dist/quarks.core.esm.js:quarks.core.esm.js three.quarks/LICENSE:LICENSE; do
+  [ -s "/opt/tools/quarksmodule/node_modules/${pair%%:*}" ] || render_fail "the npm package lacks ${pair%%:*}"
+  cp "/opt/tools/quarksmodule/node_modules/${pair%%:*}" "/opt/tools/vendor/quarks/${pair##*:}"
+done
+rm -rf /opt/tools/quarksmodule
+render_record_binary three.quarks "$THREE_QUARKS_VERSION" MIT "npm:three.quarks@${THREE_QUARKS_VERSION}" /opt/tools/vendor/quarks/three.quarks.esm.js
+render_record_binary quarks.core "$THREE_QUARKS_VERSION" MIT "npm:quarks.core@${THREE_QUARKS_VERSION}" /opt/tools/vendor/quarks/quarks.core.esm.js
+# three-gpu-pathtracer (Garrett Johnson, MIT): a progressive path tracer for three.js scenes (soft studio light, contact
+# shadows, glass) in a page. vendor/pathtracer/ carries it, three-mesh-bvh and the three 0.181 Pass.js it imports; a
+# page maps "three" to vendor/spark/three.module.min.js and the other three names to vendor/pathtracer/.
+mkdir -p /opt/tools/vendor/pathtracer
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/ptmodule "three-gpu-pathtracer@${PATHTRACER_VERSION}" "three-mesh-bvh@${MESH_BVH_VERSION}" "three@${THREE_MODULE_VERSION}" --omit=dev --legacy-peer-deps --no-audit --no-fund
+for pair in three-gpu-pathtracer/build/index.module.js:three-gpu-pathtracer.module.js three-mesh-bvh/build/index.module.js:three-mesh-bvh.module.js three/examples/jsm/postprocessing/Pass.js:Pass.js three-gpu-pathtracer/LICENSE:LICENSE three-mesh-bvh/LICENSE:LICENSE-three-mesh-bvh; do
+  [ -s "/opt/tools/ptmodule/node_modules/${pair%%:*}" ] || render_fail "the npm package lacks ${pair%%:*}"
+  cp "/opt/tools/ptmodule/node_modules/${pair%%:*}" "/opt/tools/vendor/pathtracer/${pair##*:}"
+done
+rm -rf /opt/tools/ptmodule
+render_record_binary three-gpu-pathtracer "$PATHTRACER_VERSION" MIT "npm:three-gpu-pathtracer@${PATHTRACER_VERSION}" /opt/tools/vendor/pathtracer/three-gpu-pathtracer.module.js
+render_record_binary three-mesh-bvh "$MESH_BVH_VERSION" MIT "npm:three-mesh-bvh@${MESH_BVH_VERSION}" /opt/tools/vendor/pathtracer/three-mesh-bvh.module.js
 rm -rf /opt/tools/weblibs
 # mermaid-cli drives the image's own Chrome through puppeteer; it never downloads a browser.
 PUPPETEER_SKIP_DOWNLOAD=1 npm install --prefix /opt/tools/mermaid "@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}" --omit=dev --no-audit --no-fund
 [ -x /opt/tools/mermaid/node_modules/.bin/mmdc ] || render_fail "mermaid-cli installed no mmdc"
 jq -n --arg chrome "$CHROME" '{executablePath: $chrome, headless: "shell", args: ["--no-sandbox", "--disable-gpu"]}' > /opt/tools/mermaid/puppeteer.json
 render_record_binary mermaid-cli "$MERMAID_CLI_VERSION" MIT "npm:@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}" /opt/tools/mermaid/node_modules/@mermaid-js/mermaid-cli/package.json
+# slides.marp: Marp CLI prints with the image's Chrome (marp_deck.py passes --browser-path); it downloads no browser.
+npm_config_before="$WEBLIBS_PIN_TIME" PUPPETEER_SKIP_DOWNLOAD=1 npm install --prefix /opt/tools/marp "@marp-team/marp-cli@${MARP_CLI_VERSION}" --omit=dev --no-audit --no-fund
+[ -x /opt/tools/marp/node_modules/.bin/marp ] || render_fail "marp-cli installed no marp"
+render_record_binary marp-cli "$MARP_CLI_VERSION" MIT "npm:@marp-team/marp-cli@${MARP_CLI_VERSION}" /opt/tools/marp/node_modules/@marp-team/marp-cli/package.json
+
+# terminal.record: VHS (MIT, a Go binary) types a tape into bash behind ttyd (MIT, from apt) and shows it in the image's
+# Chrome (vhs_tape.py puts it on PATH as chromium). The pin is linux/amd64's release tarball; an arm64 image has no VHS
+# pin, so the op answers NOT_IN_IMAGE there.
+if [ "$RENDER_ARCH" = amd64 ]; then
+  apt_install ttyd
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/vhs.tgz "https://github.com/charmbracelet/vhs/releases/download/v${VHS_VERSION}/vhs_${VHS_VERSION}_Linux_x86_64.tar.gz"
+  echo "$VHS_SHA256  /tmp/vhs.tgz" | sha256sum -c --strict --quiet - || render_fail "vhs ${VHS_VERSION} is not the pinned tarball"
+  tar -xzf /tmp/vhs.tgz -C /tmp --no-same-owner
+  install -m 755 "/tmp/vhs_${VHS_VERSION}_Linux_x86_64/vhs" /opt/tools/bin/vhs
+  rm -rf /tmp/vhs.tgz "/tmp/vhs_${VHS_VERSION}_Linux_x86_64"
+  /opt/tools/bin/vhs --version | grep "v${VHS_VERSION}" >/dev/null || render_fail "vhs reports $(/opt/tools/bin/vhs --version)"
+  [ -x /usr/bin/ttyd ] || render_fail "apt installed no ttyd"
+  render_record_binary vhs "$VHS_VERSION" MIT "https://github.com/charmbracelet/vhs/releases/download/v${VHS_VERSION}/vhs_${VHS_VERSION}_Linux_x86_64.tar.gz" /opt/tools/bin/vhs
+  render_record_binary ttyd "$(dpkg-query -W -f='${Version}' ttyd)" MIT "apt:ttyd" /usr/bin/ttyd
+fi
+# image.tonemap: Tony McMapface's LUT (MIT OR Apache-2.0), the publisher's DDS at a pinned commit, read by tonemap.py.
+mkdir -p /opt/tools/luts
+TONY_URL="https://raw.githubusercontent.com/h3r2tic/tony-mc-mapface/${TONY_COMMIT}/shader/tony_mc_mapface.dds"
+curl -fsSL --retry 5 --retry-all-errors -o /opt/tools/luts/tony_mc_mapface.dds "$TONY_URL" || render_fail "could not fetch $TONY_URL"
+[ "$(stat -c %s /opt/tools/luts/tony_mc_mapface.dds)" = "$TONY_BYTES" ] || render_fail "the Tony McMapface LUT is not $TONY_BYTES bytes"
+echo "$TONY_SHA256  /opt/tools/luts/tony_mc_mapface.dds" | sha256sum -c --strict --quiet - || render_fail "the Tony McMapface LUT is not the pinned file"
+render_record_binary tony-mc-mapface "${TONY_COMMIT:0:8}" "MIT OR Apache-2.0" "$TONY_URL" /opt/tools/luts/tony_mc_mapface.dds
+# audio.master_match: Matchering 2 (GPL-3.0) in a Python of its own, started as its own program by master_match.py.
+uv venv --python "$RENDER_PYTHON" /opt/tools/matchering
+UV_EXCLUDE_NEWER="$TOOLKIT_PIN_TIME" uv pip install --python /opt/tools/matchering/bin/python "matchering==${MATCHERING_VERSION}"
+/opt/tools/matchering/bin/python -I -c 'import matchering; print("matchering", matchering.__version__)' || render_fail "matchering does not import"
+render_record_pip /opt/tools/matchering/bin/python matchering GPL-3.0-only
 # inkjs (MIT, no dependencies) compiles and plays ink for story.compile and interactive.play (worker/ink_play.mjs).
 npm install --prefix /opt/tools/inkjs "inkjs@${INKJS_VERSION}" --omit=dev --no-audit --no-fund
 [ -s /opt/tools/inkjs/node_modules/inkjs/dist/ink-full.js ] || render_fail "inkjs installed no dist/ink-full.js"
 [ "$(jq -r .version /opt/tools/inkjs/node_modules/inkjs/package.json)" = "$INKJS_VERSION" ] || render_fail "inkjs is not $INKJS_VERSION"
 chmod -R a+rX /opt/tools/inkjs
 render_record_binary inkjs "$INKJS_VERSION" MIT "npm:inkjs@${INKJS_VERSION}" /opt/tools/inkjs/node_modules/inkjs/package.json
+# Style Dictionary (Apache-2.0; Node 22 or later) turns one token file into CSS, SCSS, JS, Swift, Android and Compose for
+# tokens.build (worker/tokens_check.py judges what it wrote), at the page libraries' pin time.
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/style-dictionary "style-dictionary@${STYLE_DICTIONARY_VERSION}" --omit=dev --no-audit --no-fund
+[ -s /opt/tools/style-dictionary/node_modules/style-dictionary/bin/style-dictionary.js ] || render_fail "style-dictionary installed no bin/style-dictionary.js"
+[ "$(jq -r .version /opt/tools/style-dictionary/node_modules/style-dictionary/package.json)" = "$STYLE_DICTIONARY_VERSION" ] || render_fail "style-dictionary is not $STYLE_DICTIONARY_VERSION"
+chmod -R a+rX /opt/tools/style-dictionary
+render_record_binary style-dictionary "$STYLE_DICTIONARY_VERSION" Apache-2.0 "npm:style-dictionary@${STYLE_DICTIONARY_VERSION}" /opt/tools/style-dictionary/node_modules/style-dictionary/package.json
 # @xprite/pixelate (MIT, no dependencies, its WASM inside) recovers pixel art's grid and palette for image.pixel_clean
 # (worker/pixel_clean.mjs), at PIXEL_PIN_TIME.
 npm_config_before="$PIXEL_PIN_TIME" npm install --prefix /opt/tools/xprite "@xprite/pixelate@${XPRITE_VERSION}" --omit=dev --no-audit --no-fund
@@ -531,14 +871,15 @@ grep -q -- '--enable-libass' /tmp/ffversion.txt || { echo "ffmpeg not built with
 if [ "$RENDER_FFMPEG" = apt ]; then
   grep -Eq ' libx264 ' /tmp/encoders.txt || { echo "this image requires FFmpeg with libx264" >&2; exit 1; }
   render_record_binary ffmpeg-apt "$(dpkg-query -W -f='${Version}' ffmpeg)" "$(render_ffmpeg_spdx "$FFMPEG")" "apt:ffmpeg" "$FFMPEG"
-  MEDIA_ENCODERS="libx265 libvpx-vp9 libsvtav1 libmp3lame libvorbis libopus prores_ks gif"
+  MEDIA_ENCODERS="libx265 libvpx-vp9 libsvtav1 libmp3lame libvorbis libopus prores_ks gif hap"
+  # DXV is encoded by the tool ops' LGPL FFmpeg (gated below): the distribution's 6.1 predates FFmpeg's DXV encoder (7.0).
 else
   ! grep -Ei ' (h264|hevc|libx26|libopenh264|libkvazaar)' /tmp/encoders.txt || render_fail "an H.264/HEVC encoder is in the open ffmpeg"
   ! grep -Ei ' (eac3|mpeg4|msmpeg4v2|msmpeg4|h263|h263p) ' /tmp/encoders.txt || render_fail "a pooled native encoder is in the open ffmpeg"
   FF_SPDX="$(render_ffmpeg_spdx "$FFMPEG")"
   case "$FF_SPDX" in LGPL-*) ;; *) render_fail "the open ffmpeg is $FF_SPDX, not the LGPL" ;; esac
   render_record_binary ffmpeg "$FFMPEG_VERSION" "$FF_SPDX" "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" /opt/ffmpeg/bin/ffmpeg
-  MEDIA_ENCODERS="libvpx-vp9 libsvtav1 libmp3lame libvorbis libopus libwebp aac prores_ks png gif mjpeg"
+  MEDIA_ENCODERS="libvpx-vp9 libsvtav1 libmp3lame libvorbis libopus libwebp aac prores_ks png gif mjpeg hap dxv"
   # No Ubuntu package that is or carries an H.264/HEVC encoder.
   BAD_PKGS="$(dpkg-query -W -f='${Package}\n' | grep -Ei '^(libx264|libx265|x264|x265|libopenh264|openh264|libavcodec|ffmpeg|libheif-plugin-x265|libkvazaar|gstreamer1.0-plugins-ugly)' || true)"
   [ -z "$BAD_PKGS" ] || render_fail "packages that carry an H.264/HEVC encoder: $BAD_PKGS"
@@ -558,7 +899,15 @@ done
 grep -q -- '--enable-libsoxr' /tmp/ffversion.txt || render_fail "the distribution ffmpeg has no SoX resampler (audio.process)"
 [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || render_fail "fonts-dejavu-core lacks DejaVuSans-Bold.ttf, the face media.concat draws captions in"
 
+# The display faces the style pages name: League Spartan (geometric, for deco, Bauhaus, constructivist and Swiss
+# headlines) and Junicode 2 (manuscript pages, with medieval letters and abbreviations), both OFL-1.1 from Ubuntu.
+for face in "League Spartan" "Junicode"; do
+  fc-list : family | grep -F "$face" >/dev/null || render_fail "fontconfig does not know $face (fonts-league-spartan, fonts-junicode)"
+done
+
 echo "== the catalogue's distribution tools"
+# gifsicle (GPL-2.0) runs as its own program under video.gif's max_kb; nothing links it.
+render_record_binary gifsicle "$(dpkg-query -W -f='${Version}' gifsicle)" GPL-2.0-only "apt:gifsicle" /usr/bin/gifsicle
 render_record_binary graphviz "$(dpkg-query -W -f='${Version}' graphviz)" EPL-1.0 "apt:graphviz" /usr/bin/dot
 render_record_binary librsvg "$(dpkg-query -W -f='${Version}' librsvg2-bin)" LGPL-2.1-or-later "apt:librsvg2-bin" /usr/bin/rsvg-convert
 render_record_binary libvips "$(dpkg-query -W -f='${Version}' libvips-tools)" LGPL-2.1-or-later "apt:libvips-tools" /usr/bin/vips
@@ -579,16 +928,98 @@ rm -rf /tmp/resvg.tgz /tmp/typst.txz /tmp/typst-${RENDER_UNAME}-unknown-linux-mu
 render_record_binary resvg "$RESVG_VERSION" "Apache-2.0 OR MIT" "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-${RENDER_UNAME}.tar.gz" /opt/tools/bin/resvg
 render_record_binary typst "$TYPST_VERSION" Apache-2.0 "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${RENDER_UNAME}-unknown-linux-musl.tar.xz" /opt/tools/bin/typst
 
+echo "== D2, the pinned release binary (MPL-2.0, run as its own program by d2.render)"
+D2_URL="https://github.com/terrastruct/d2/releases/download/v${D2_VERSION}/d2-v${D2_VERSION}-linux-${RENDER_ARCH}.tar.gz"
+case "$RENDER_ARCH" in amd64) D2_SHA256="$D2_SHA256_AMD64" ;; arm64) D2_SHA256="$D2_SHA256_ARM64" ;; esac
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/d2.tgz "$D2_URL"
+echo "$D2_SHA256  /tmp/d2.tgz" | sha256sum -c --strict --quiet - || render_fail "d2 ${D2_VERSION} is not the pinned tarball"
+tar -xzf /tmp/d2.tgz -C /tmp --no-same-owner "d2-v${D2_VERSION}/bin/d2"
+install -m 755 "/tmp/d2-v${D2_VERSION}/bin/d2" /opt/tools/bin/d2
+rm -rf /tmp/d2.tgz "/tmp/d2-v${D2_VERSION}"
+/opt/tools/bin/d2 --version | grep "$D2_VERSION" >/dev/null || render_fail "d2 reports $(/opt/tools/bin/d2 --version)"
+render_record_binary d2 "$D2_VERSION" MPL-2.0 "$D2_URL" /opt/tools/bin/d2
+
+echo "== msdfgen ${MSDFGEN_VERSION} from source (font.msdf)"
+apt_install libfreetype-dev libpng-dev
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/msdfgen.tgz "$MSDFGEN_URL" || render_fail "could not fetch $MSDFGEN_URL"
+[ "$(stat -c %s /tmp/msdfgen.tgz)" = "$MSDFGEN_BYTES" ] || render_fail "$MSDFGEN_URL is $(stat -c %s /tmp/msdfgen.tgz) bytes, pinned $MSDFGEN_BYTES"
+echo "$MSDFGEN_SHA256  /tmp/msdfgen.tgz" | sha256sum -c --strict --quiet - || render_fail "msdfgen ${MSDFGEN_VERSION} is not the pinned tarball"
+tar -xzf /tmp/msdfgen.tgz -C /tmp --no-same-owner
+cmake -S "/tmp/msdfgen-${MSDFGEN_VERSION}" -B /tmp/msdfgen-build -DCMAKE_BUILD_TYPE=Release -DMSDFGEN_USE_VCPKG=OFF \
+      -DMSDFGEN_USE_SKIA=OFF -DMSDFGEN_DISABLE_SVG=ON -DMSDFGEN_USE_OPENMP=OFF -DMSDFGEN_BUILD_STANDALONE=ON \
+  > /tmp/msdfgen-cmake.log 2>&1 || render_fail "msdfgen's cmake failed: $(tail -c 600 /tmp/msdfgen-cmake.log)"
+cmake --build /tmp/msdfgen-build -j"$(nproc)" --target msdfgen > /tmp/msdfgen-build.log 2>&1 \
+  || render_fail "msdfgen did not build: $(tail -c 600 /tmp/msdfgen-build.log)"
+MSDFGEN_BIN="$(find /tmp/msdfgen-build -type f -name msdfgen -perm -u+x | sed -n 1p)"
+[ -n "$MSDFGEN_BIN" ] || render_fail "the msdfgen build made no msdfgen"
+install -m 755 "$MSDFGEN_BIN" /opt/tools/bin/msdfgen
+mkdir -p /opt/tools/share/licenses/msdfgen
+install -m 644 "/tmp/msdfgen-${MSDFGEN_VERSION}/LICENSE.txt" /opt/tools/share/licenses/msdfgen/LICENSE.txt
+rm -rf /tmp/msdfgen.tgz "/tmp/msdfgen-${MSDFGEN_VERSION}" /tmp/msdfgen-build /tmp/msdfgen-cmake.log /tmp/msdfgen-build.log
+msdfgen_says="$(/opt/tools/bin/msdfgen -version 2>&1 || true)"
+printf '%s\n' "$msdfgen_says" | grep -F "v${MSDFGEN_VERSION}" >/dev/null || render_fail "msdfgen reports ${msdfgen_says:0:200}"
+render_record_binary msdfgen "$MSDFGEN_VERSION" MIT "$MSDFGEN_URL" /opt/tools/bin/msdfgen
+
 echo "== the gfx venv: matplotlib, vtracer and MuJoCo"
 uv venv --python "$RENDER_PYTHON" /opt/tools/gfx
-uv pip install --python /opt/tools/gfx/bin/python "numpy==${NUMPY_VERSION}" "pillow==${PILLOW_VERSION}" "matplotlib==${MATPLOTLIB_VERSION}" "vtracer==${VTRACER_VERSION}"
+uv pip install --python /opt/tools/gfx/bin/python "numpy==${NUMPY_VERSION}" "pillow==${PILLOW_VERSION}" "matplotlib==${MATPLOTLIB_VERSION}" "vtracer==${VTRACER_VERSION}" "python-pptx==${PYTHON_PPTX_VERSION}" "sgp4==${SGP4_VERSION}" "qrcode==${QRCODE_VERSION}" "typing-extensions==4.16.0"
+# typing-extensions is pinned as the light set's mesh line pins it; python-pptx would resolve its own
 # MuJoCo 4.1.0 was published on 1 Dec 2026, after RENDER_PIN_TIME (10 Nov), so under that cutoff uv finds no version of it
 # (the 8 Dec bake failed here). It resolves under its own cutoff: mujoco-core, mujoco-studio, glfw and pyopengl at
 # their versions of that day, the venv's numpy already installed.
 UV_EXCLUDE_NEWER="$MUJOCO_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python "mujoco==${MUJOCO_VERSION}"
 render_record_pip /opt/tools/gfx/bin/python matplotlib LicenseRef-Matplotlib
 render_record_pip /opt/tools/gfx/bin/python vtracer MIT
+render_record_pip /opt/tools/gfx/bin/python sgp4 MIT
+render_record_pip /opt/tools/gfx/bin/python qrcode BSD-3-Clause
 render_record_pip /opt/tools/gfx/bin/python mujoco Apache-2.0
+# c2pa-python signs and reads Content Credentials (media.credentials); with cryptography, certifi, requests and toml
+# at their versions of its own cutoff day. No key or certificate is baked: a call brings its own.
+UV_EXCLUDE_NEWER="$C2PA_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python "c2pa-python==${C2PA_PYTHON_VERSION}"
+render_record_pip /opt/tools/gfx/bin/python c2pa-python "MIT OR Apache-2.0"
+# python-stretch for audio.stretch, no dependencies beyond the numpy already here
+UV_EXCLUDE_NEWER="$PYTHON_STRETCH_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "python-stretch==${PYTHON_STRETCH_VERSION}"
+/opt/tools/gfx/bin/python -c 'import python_stretch' || render_fail "python-stretch does not import in the gfx venv"
+render_record_pip /opt/tools/gfx/bin/python python-stretch MIT
+# CMasher: perceptually uniform scientific colour maps registered in matplotlib as cmr.<name>, for sandbox.run's ramps
+uv pip install --python /opt/tools/gfx/bin/python "cmasher==${CMASHER_VERSION}" "colorspacious==${COLORSPACIOUS_VERSION}"
+/opt/tools/gfx/bin/python -c 'import cmasher, matplotlib; assert "cmr.ember" in matplotlib.colormaps' || render_fail "cmasher registers no cmr.ember"
+render_record_pip /opt/tools/gfx/bin/python cmasher BSD-3-Clause
+render_record_pip /opt/tools/gfx/bin/python colorspacious MIT
+
+echo "== vpype and boxes.py, plotter and laser-cut programs on PATH for sandbox.run"
+uv venv --python "$RENDER_PYTHON" /opt/tools/vpype
+uv pip install --python /opt/tools/vpype/bin/python "vpype==${VPYPE_VERSION}"
+ln -sf /opt/tools/vpype/bin/vpype /opt/tools/bin/vpype
+/opt/tools/bin/vpype --version | grep "$VPYPE_VERSION" >/dev/null || render_fail "vpype reports $(/opt/tools/bin/vpype --version)"
+/opt/tools/bin/vpype rect 0 0 10mm 10mm linemerge linesort write /tmp/vpype-check.svg && [ -s /tmp/vpype-check.svg ] || render_fail "vpype wrote no SVG"
+rm -f /tmp/vpype-check.svg
+render_record_pip /opt/tools/vpype/bin/python vpype MIT
+# boxes.py is GPL-3.0-or-later: its own venv, run only as the separate program boxes, never imported by the engine
+uv venv --python "$RENDER_PYTHON" /opt/tools/boxes
+# the commit's source archive, hash-checked, offered as the one boxes-1.2 sdist (PyPI's "boxes" is another, empty project)
+mkdir -p /tmp/boxes-src
+curl -fsSL -o "/tmp/boxes-src/boxes-${BOXES_VERSION}.tar.gz" "https://github.com/florianfesti/boxes/archive/${BOXES_COMMIT}.tar.gz"
+echo "${BOXES_SHA256}  /tmp/boxes-src/boxes-${BOXES_VERSION}.tar.gz" | sha256sum -c --strict --quiet || render_fail "the boxes.py archive changed"
+uv pip install --python /opt/tools/boxes/bin/python --find-links /tmp/boxes-src "boxes==${BOXES_VERSION}"
+rm -rf /tmp/boxes-src
+ln -sf /opt/tools/boxes/bin/boxes /opt/tools/bin/boxes
+/opt/tools/bin/boxes ClosedBox --x 100 --y 80 --h 50 --thickness 3 --output /tmp/boxes-check.svg && [ -s /tmp/boxes-check.svg ] || render_fail "boxes wrote no SVG"
+rm -f /tmp/boxes-check.svg
+render_record_binary boxes "$BOXES_VERSION" GPL-3.0-or-later "git:https://github.com/florianfesti/boxes@${BOXES_COMMIT}" /opt/tools/boxes/bin/boxes
+
+echo "== the film LUT venv: spectral_film_lut on numba (color.film_lut)"
+# Its own venv: the gfx venv must hold no numba. spectral_film_lut goes in --no-deps: its PyQt6 and opencv-python
+# requirements serve only its app, and the LUT code (utils, film_spectral, the stock data) imports neither.
+uv venv --python "$RENDER_PYTHON" /opt/tools/filmlut
+uv pip install --python /opt/tools/filmlut/bin/python "numpy==${NUMPY_VERSION}" "scipy==${SCIPY_VERSION}" "matplotlib==${MATPLOTLIB_VERSION}" "colour-science==${COLOUR_SCIENCE_VERSION}" "numba==${NUMBA_VERSION}" "llvmlite==${LLVMLITE_VERSION}"
+uv pip install --python /opt/tools/filmlut/bin/python --no-deps "spectral_film_lut==${FILMLUT_VERSION}"
+MPLBACKEND=Agg NUMBA_CACHE_DIR=/tmp/numba-bake /opt/tools/filmlut/bin/python -I -c "import spectral_film_lut, spectral_film_lut.utils; assert len(spectral_film_lut.NEGATIVE_FILM) > 10" \
+  || render_fail "spectral_film_lut does not import without its GUI in /opt/tools/filmlut"
+rm -rf /tmp/numba-bake
+render_record_pip /opt/tools/filmlut/bin/python spectral_film_lut MIT
+render_record_pip /opt/tools/filmlut/bin/python numba BSD-2-Clause
+render_record_pip /opt/tools/filmlut/bin/python llvmlite "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception"
 
 echo "== the manim venv"
 uv venv --python "$RENDER_PYTHON" /opt/tools/manim
@@ -633,6 +1064,24 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   render_record_pip /opt/tools/cad/bin/python f3d BSD-3-Clause
 fi
 
+echo "== the sci venv: OSMnx, PyVista on VTK, Dem Bones, Basic Pitch and imagecorruptions (sandbox.run scripts)"
+uv venv --python "$RENDER_PYTHON" /opt/tools/sci
+UV_EXCLUDE_NEWER="$SCI_PIN_TIME" uv pip install --python /opt/tools/sci/bin/python "osmnx==${OSMNX_VERSION}" "pyvista==${PYVISTA_VERSION}" "vtk==${VTK_VERSION}" "py-dem-bones==${PY_DEM_BONES_VERSION}" "onnxruntime==${SCI_ONNXRUNTIME_VERSION}" "librosa==${LIBROSA_VERSION}" "pretty-midi==${PRETTY_MIDI_VERSION}" "mir-eval==${MIR_EVAL_VERSION}" "resampy==${RESAMPY_VERSION}" "scikit-learn==${SCI_SKLEARN_VERSION}" "scikit-image==${SCI_SKIMAGE_VERSION}" "opencv-python-headless==${SCI_OPENCV_VERSION}" "numba==${SCI_NUMBA_VERSION}" "setuptools==${SCI_SETUPTOOLS_VERSION}"
+# pretty_midi's wheel bundles TimGM6mb.sf2 (GPL-2.0); nothing here synthesises with it: delete it, as wave two does in the ml venv.
+find /opt/tools/sci -path '*pretty_midi*' -name TimGM6mb.sf2 -delete
+UV_EXCLUDE_NEWER="$SCI_PIN_TIME" uv pip install --python /opt/tools/sci/bin/python --no-deps "basic-pitch==${BASIC_PITCH_VERSION}" "https://github.com/bethgelab/imagecorruptions/archive/${IMAGECORRUPTIONS_COMMIT}.tar.gz"
+/opt/tools/sci/bin/python -I -c 'import osmnx, pyvista, vtk, py_dem_bones, imagecorruptions; from basic_pitch import ICASSP_2022_MODEL_PATH as m; assert str(m).endswith(".onnx"), m; print("sci", osmnx.__version__, pyvista.__version__, vtk.__version__)' \
+  || render_fail "the sci venv does not import OSMnx, PyVista, VTK, py-dem-bones, imagecorruptions and Basic Pitch on ONNX"
+render_record_pip /opt/tools/sci/bin/python osmnx MIT
+render_record_pip /opt/tools/sci/bin/python pyvista MIT
+render_record_pip /opt/tools/sci/bin/python vtk BSD-3-Clause
+render_record_pip /opt/tools/sci/bin/python py-dem-bones BSD-3-Clause
+render_record_pip /opt/tools/sci/bin/python basic-pitch Apache-2.0
+render_record_pip /opt/tools/sci/bin/python imagecorruptions Apache-2.0
+echo "== the nodekit: Leonardo's contrast colours for node scripts (sandbox.run)"
+npm_config_before="$WEBLIBS_PIN_TIME" npm install --prefix /opt/tools/nodekit "@adobe/leonardo-contrast-colors@${LEONARDO_VERSION}" --omit=dev --no-audit --no-fund
+render_record_binary leonardo-contrast-colors "$LEONARDO_VERSION" Apache-2.0 "npm:@adobe/leonardo-contrast-colors@${LEONARDO_VERSION}" /opt/tools/nodekit/node_modules/@adobe/leonardo-contrast-colors/index.js
+
 echo "== the chem venv: RDKit, ASE, tblite, PySCF, Cantera, pymatgen and the graders (chem.run, chem.measure)"
 uv venv --python "$RENDER_PYTHON" /opt/tools/chem
 UV_EXCLUDE_NEWER="$CHEM_PIN_TIME" uv pip install --python /opt/tools/chem/bin/python "numpy==${NUMPY_VERSION}" "rdkit==${RDKIT_VERSION}" "selfies==${SELFIES_VERSION}" "ase==${ASE_VERSION}" "pyscf==${PYSCF_VERSION}" "cantera==${CANTERA_VERSION}" "pymatgen==${PYMATGEN_VERSION}" "posebusters==${POSEBUSTERS_VERSION}" "spyrmsd==${SPYRMSD_VERSION}" "mdanalysis==${MDANALYSIS_VERSION}"
@@ -667,7 +1116,34 @@ render_record_pip /opt/tools/ml/bin/python torch BSD-3-Clause
 render_record_pip /opt/tools/ml/bin/python torchvision BSD-3-Clause
 render_record_pip /opt/tools/ml/bin/python transformers Apache-2.0
 render_record_pip /opt/tools/ml/bin/python rembg MIT
+# Demucs without its own torchaudio cap (the venv's PyTorch is newer), then what its htdemucs model imports.
+uv pip install --python /opt/tools/ml/bin/python --no-deps "demucs==${DEMUCS_VERSION}"
+# Its openunmix imports torchaudio, and dora-search brings cloudpickle: the same CPU torchaudio wheel, cloudpickle and
+# einops the light set pins, at its cutoff, so the light set later moves nothing here (14 Dec 2026: PyPI's torchaudio,
+# cloudpickle 3.1.2 and einops 0.8.1 from this line made the light set's guard stop the bake at row 28).
+# The wheel sits at the light set's own path (/tmp/wheels): pip freeze names a local wheel by its path, and the guard
+# compares those lines (14 Dec 2026: /tmp/demucs-wheels/ against /tmp/wheels/ stopped the bake again).
+DEMUCS_TA_WHEEL="$TORCHAUDIO_WHEEL" DEMUCS_TA_BYTES="$TORCHAUDIO_BYTES" DEMUCS_TA_SHA="$TORCHAUDIO_SHA256"
+if [ "$RENDER_ARCH" = arm64 ]; then
+  DEMUCS_TA_WHEEL="${TORCHAUDIO_WHEEL_ARM64:?}" DEMUCS_TA_BYTES="${TORCHAUDIO_BYTES_ARM64:?}" DEMUCS_TA_SHA="${TORCHAUDIO_SHA256_ARM64:?}"
+fi
+mkdir -p /tmp/wheels
+curl -fsSL --retry 5 --retry-all-errors -o "/tmp/wheels/$DEMUCS_TA_WHEEL" "https://download.pytorch.org/whl/cpu/${DEMUCS_TA_WHEEL/+/%2B}" \
+  || render_fail "could not fetch torchaudio's CPU wheel $DEMUCS_TA_WHEEL"
+[ "$(stat -c %s "/tmp/wheels/$DEMUCS_TA_WHEEL")" = "$DEMUCS_TA_BYTES" ] || render_fail "$DEMUCS_TA_WHEEL is not $DEMUCS_TA_BYTES bytes"
+echo "$DEMUCS_TA_SHA  /tmp/wheels/$DEMUCS_TA_WHEEL" | sha256sum -c --strict --quiet - || render_fail "$DEMUCS_TA_WHEEL is not the pinned file"
+# omegaconf 2.4.0: wave two's python_media pins 2.4.0 in this venv
+UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/ml/bin/python "/tmp/wheels/$DEMUCS_TA_WHEEL" "cloudpickle==3.1.3" "einops==0.8.2" "julius==0.2.7" "openunmix==1.3.0" "dora-search==0.1.12" "omegaconf==2.4.0"
+rm -f "/tmp/wheels/$DEMUCS_TA_WHEEL"
+mkdir -p /opt/tools/models/demucs
+curl -fsSL "$DEMUCS_HTDEMUCS" -o /opt/tools/models/demucs/955717e8-8726e21a.th
+[ "$(sha256sum /opt/tools/models/demucs/955717e8-8726e21a.th | cut -c1-8)" = 8726e21a ]   # the name carries the hash
+printf "models: ['955717e8']\n" > /opt/tools/models/demucs/htdemucs.yaml
 render_record_pip /opt/tools/ml/bin/python onnxruntime MIT
+UV_EXCLUDE_NEWER="$INWORLD_VOICE_PIN_TIME" uv pip install --python /opt/tools/ml/bin/python --no-deps "inworld-voice-isolation==${INWORLD_VOICE_VERSION}"
+render_record_pip /opt/tools/ml/bin/python inworld-voice-isolation Apache-2.0
+uv pip install --python /opt/tools/ml/bin/python --no-deps "audioseal==${AUDIOSEAL_VERSION}"
+render_record_pip /opt/tools/ml/bin/python audioseal MIT
 
 echo "== the ML weights, pinned"
 mkdir -p /opt/tools/models/rembg /opt/tools/models/sam2.1-hiera-small /opt/tools/models/grounding-dino-tiny
@@ -695,9 +1171,75 @@ hf_model() {
   done
 }
 hf_model "$SAM_REPO" "$SAM_REVISION" /opt/tools/models/sam2.1-hiera-small "$SAM_FILES"
+echo "== audio.restore: LavaSR v2 and its Vocos fork, from their pinned commits, with --no-deps and without EnCodec"
+# What they import beyond these (torch, torchaudio, einops, pyyaml, huggingface_hub) the ml venv holds already; librosa
+# comes with the light set, where the load is proved.
+mkdir -p /tmp/lavasr/lavasr /tmp/lavasr/vocos /opt/tools/models/lavasr/enhancer_v2 /opt/tools/models/lavasr/denoiser
+curl -fsSL --retry 3 "https://codeload.github.com/ysharma3501/LavaSR/tar.gz/$LAVASR_COMMIT" | tar -xz -C /tmp/lavasr/lavasr --strip-components=1 \
+  || render_fail "could not fetch LavaSR at $LAVASR_COMMIT"
+curl -fsSL --retry 3 "https://codeload.github.com/langtech-bsc/vocos/tar.gz/$VOCOS_MATCHA_COMMIT" | tar -xz -C /tmp/lavasr/vocos --strip-components=1 \
+  || render_fail "could not fetch the Vocos fork at $VOCOS_MATCHA_COMMIT"
+grep -qx 'from encodec import EncodecModel' /tmp/lavasr/vocos/vocos/feature_extractors.py || render_fail "the Vocos fork no longer imports EncodecModel where expected"
+sed -i '/^from encodec import EncodecModel$/d' /tmp/lavasr/vocos/vocos/feature_extractors.py
+# Each pinned source is built to a wheel and installed by name and version from that folder alone (--no-index), so the
+# install line names what it installs and PyPI's own vocos 0.1.0, which imports EnCodec, can never be taken instead.
+uv build --wheel --out-dir /tmp/lavasr/dist /tmp/lavasr/lavasr && uv build --wheel --out-dir /tmp/lavasr/dist /tmp/lavasr/vocos \
+  || render_fail "could not build the LavaSR and Vocos wheels"
+uv pip install --python /opt/tools/ml/bin/python --no-deps --no-index --find-links /tmp/lavasr/dist "lavasr==${LAVASR_VERSION}" "vocos==${VOCOS_MATCHA_VERSION}"
+! /opt/tools/ml/bin/python -c 'import encodec' 2>/dev/null || render_fail "EnCodec (CC-BY-NC-4.0) is in the ml venv"
+rm -rf /tmp/lavasr
+hf_model "$LAVASR_REPO" "$LAVASR_REVISION" /opt/tools/models/lavasr "$LAVASR_FILES"
+# LavaSR's load is proved in the light set below, once librosa is in the ml venv.
+render_record_pip /opt/tools/ml/bin/python LavaSR Apache-2.0
+render_record_pip /opt/tools/ml/bin/python vocos MIT
+render_record_weight lavasr-v2-enhancer "$LAVASR_REVISION" Apache-2.0 "https://huggingface.co/$LAVASR_REPO" /opt/tools/models/lavasr/enhancer_v2/pytorch_model.bin
+render_record_weight lavasr-denoiser "$LAVASR_REVISION" Apache-2.0 "https://huggingface.co/$LAVASR_REPO" /opt/tools/models/lavasr/denoiser/denoiser.bin
 hf_model "$DINO_REPO" "$DINO_REVISION" /opt/tools/models/grounding-dino-tiny "$DINO_FILES"
 render_record_weight sam2.1-hiera-small "$SAM_REVISION" Apache-2.0 "https://huggingface.co/$SAM_REPO" /opt/tools/models/sam2.1-hiera-small/model.safetensors
 render_record_weight grounding-dino-tiny "$DINO_REVISION" Apache-2.0 "https://huggingface.co/$DINO_REPO" /opt/tools/models/grounding-dino-tiny/model.safetensors
+echo "== video.people_track: rtmlib and its two ONNX models, held to the publisher's MD5 and byte count"
+# rtmlib asks for opencv-python and opencv-contrib-python; the ml venv's one OpenCV is the headless build at the tool
+# venv's version (wave two's python_media shares it with RapidOCR, docTR and RF-DETR and refuses a second), so both
+# requirements are overridden away and the headless build is installed beside rtmlib.
+printf '%s\n' 'opencv-python; sys_platform == "never"' 'opencv-contrib-python; sys_platform == "never"' > /tmp/rtmlib.over
+uv pip install --python /opt/tools/ml/bin/python --override /tmp/rtmlib.over "rtmlib==${RTMLIB_VERSION}" "opencv-python-headless==${OPENCV_CONTRIB_VERSION}"
+rm -f /tmp/rtmlib.over
+bad="$(uv pip freeze --python /opt/tools/ml/bin/python | grep -Ei '^(opencv-python|opencv-contrib-python)==' || true)"
+[ -z "$bad" ] || render_fail "rtmlib brought a second OpenCV into the ml venv: $bad"
+render_record_pip /opt/tools/ml/bin/python rtmlib Apache-2.0
+# GeoCalib for image.calibrate: kornia from PyPI, GeoCalib from its commit's archive with no dependencies (its own list
+# names opencv-python, which this venv refuses beside the headless build; torch, torchvision and that build are here).
+UV_EXCLUDE_NEWER="$GEOCALIB_PIN_TIME" uv pip install --python /opt/tools/ml/bin/python "kornia==${KORNIA_VERSION}"
+mkdir -p /tmp/geocalib
+mpfb_fetch "https://github.com/cvg/GeoCalib/archive/${GEOCALIB_COMMIT}.tar.gz" /tmp/geocalib/geocalib-1.0.tar.gz \
+  "$GEOCALIB_ARCHIVE_BYTES" "$GEOCALIB_ARCHIVE_SHA256"
+UV_EXCLUDE_NEWER="$GEOCALIB_PIN_TIME" uv build --wheel --out-dir /tmp/geocalib/dist /tmp/geocalib/geocalib-1.0.tar.gz \
+  || render_fail "could not build the GeoCalib wheel"
+uv pip install --python /opt/tools/ml/bin/python --no-deps --no-index --find-links /tmp/geocalib/dist "geocalib==1.0"
+rm -rf /tmp/geocalib
+/opt/tools/ml/bin/python -c 'from geocalib import GeoCalib' || render_fail "GeoCalib does not import in the ml venv"
+render_record_pip /opt/tools/ml/bin/python kornia Apache-2.0
+GEOCALIB_META="$(/opt/tools/ml/bin/python -c 'import importlib.metadata as m; print([f for f in m.distribution("geocalib").files if f.name == "METADATA"][0].locate())')" \
+  || render_fail "geocalib has no METADATA file"
+render_record_binary geocalib "1.0+${GEOCALIB_COMMIT:0:10}" Apache-2.0 "https://github.com/cvg/GeoCalib/archive/${GEOCALIB_COMMIT}.tar.gz" "$GEOCALIB_META"
+mkdir -p /opt/tools/models/rtmw /tmp/rtmw
+for entry in "$RTMW_DET_URL $RTMW_DET_BYTES $RTMW_DET_MD5 yolox_m_humanart.onnx" "$RTMW_POSE_URL $RTMW_POSE_BYTES $RTMW_POSE_MD5 rtmw-dw-x-l_256x192.onnx"; do
+  read -r url bytes md5 file <<<"$entry"
+  curl -fsSL --retry 5 --retry-all-errors -o /tmp/rtmw/model.zip "$url"
+  [ "$(stat -c %s /tmp/rtmw/model.zip)" = "$bytes" ] || render_fail "$file's archive is not $bytes bytes"
+  echo "$md5  /tmp/rtmw/model.zip" | md5sum -c --strict --quiet - || render_fail "$file's archive is not the publisher's MD5"
+  echo "   $file: archive sha256 $(sha256sum /tmp/rtmw/model.zip | cut -d' ' -f1)"
+  rm -rf /tmp/rtmw/open && mkdir /tmp/rtmw/open && /opt/tools/ml/bin/python -m zipfile -e /tmp/rtmw/model.zip /tmp/rtmw/open   # the builder has no unzip
+  onnx="$(find /tmp/rtmw/open -name '*.onnx' | sed -n 1p)"
+  [ -n "$onnx" ] || render_fail "$file's archive holds no .onnx file"
+  mv "$onnx" "/opt/tools/models/rtmw/$file"
+  render_record_weight "rtmw-$file" "$RTMLIB_VERSION" Apache-2.0 "$url" "/opt/tools/models/rtmw/$file"
+done
+rm -rf /tmp/rtmw
+echo "== audio.align's letter recogniser: wav2vec2-base-960h, pinned"
+mkdir -p /opt/tools/models/wav2vec2-base-960h
+hf_model "$W2V_REPO" "$W2V_REVISION" /opt/tools/models/wav2vec2-base-960h "$W2V_FILES"
+render_record_weight wav2vec2-base-960h "$W2V_REVISION" Apache-2.0 "https://huggingface.co/$W2V_REPO" /opt/tools/models/wav2vec2-base-960h/model.safetensors
 echo "== measure.visual's learned lanes: DINOv2 ViT-S/14 and LPIPS v0.1 on AlexNet, pinned"
 mkdir -p /opt/tools/models/dinov2-small /opt/tools/models/lpips-alex
 hf_model "$DINOV2_REPO" "$DINOV2_REVISION" /opt/tools/models/dinov2-small "$DINOV2_FILES"
@@ -710,6 +1252,19 @@ done
 render_record_weight dinov2-small "$DINOV2_REVISION" Apache-2.0 "https://huggingface.co/$DINOV2_REPO" /opt/tools/models/dinov2-small/model.safetensors
 render_record_weight lpips-alex-lin v0.1 BSD-2-Clause "$LPIPS_LIN_URL" /opt/tools/models/lpips-alex/alex.pth
 render_record_weight torchvision-alexnet owt-7be5be79 BSD-3-Clause "$ALEXNET_URL" /opt/tools/models/lpips-alex/alexnet-owt-7be5be79.pth
+echo "== video.flow_raft: SEA-RAFT code and its medium Spring checkpoint, pinned"
+mkdir -p /opt/tools/models/sea-raft-m/code
+hf_model "$SEARAFT_REPO" "$SEARAFT_REVISION" /opt/tools/models/sea-raft-m "$SEARAFT_FILES"
+SEARAFT_URL="https://codeload.github.com/princeton-vl/SEA-RAFT/tar.gz/$SEARAFT_COMMIT"
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/sea-raft.tgz "$SEARAFT_URL"
+[ "$(stat -c %s /tmp/sea-raft.tgz)" = "${SEARAFT_CODE%%:*}" ] || render_fail "the SEA-RAFT code is not ${SEARAFT_CODE%%:*} bytes"
+echo "${SEARAFT_CODE##*:}  /tmp/sea-raft.tgz" | sha256sum -c --strict --quiet - || render_fail "the SEA-RAFT code is not the pinned archive"
+tar -xzf /tmp/sea-raft.tgz -C /opt/tools/models/sea-raft-m/code --strip-components=1 \
+  "SEA-RAFT-$SEARAFT_COMMIT/core" "SEA-RAFT-$SEARAFT_COMMIT/LICENSE" "SEA-RAFT-$SEARAFT_COMMIT/config/eval/spring-M.json"
+mv /opt/tools/models/sea-raft-m/code/config/eval/spring-M.json /opt/tools/models/sea-raft-m/spring-M.json
+rm -rf /tmp/sea-raft.tgz /opt/tools/models/sea-raft-m/code/config
+render_record_weight sea-raft-m-spring "$SEARAFT_REVISION" BSD-3-Clause "https://huggingface.co/$SEARAFT_REPO" /opt/tools/models/sea-raft-m/model.safetensors
+render_record_binary sea-raft-code "${SEARAFT_COMMIT:0:8}" BSD-3-Clause "$SEARAFT_URL" /opt/tools/models/sea-raft-m/code/core/raft.py
 
 echo "== OpenVoice V2's converter weights, pinned (audio.voice_convert)"
 mkdir -p /opt/tools/models/openvoice-v2-converter
@@ -769,6 +1324,7 @@ TOOL_FF_SPDX="$(render_ffmpeg_spdx "$TOOL_FFMPEG")"
 case "$TOOL_FF_SPDX" in LGPL-*) ;; *) render_fail "the tool ops' ffmpeg is $TOOL_FF_SPDX, not the LGPL" ;; esac
 "$TOOL_FFMPEG" -hide_banner -version > /tmp/tool_ffversion.txt 2>&1
 "$TOOL_FFMPEG" -hide_banner -encoders > /tmp/tool_encoders.txt 2>/dev/null
+grep -Eq ' dxv ' /tmp/tool_encoders.txt || render_fail "the tool ops' ffmpeg lacks the dxv encoder media.transcode runs on it"
 for flag in --enable-gpl --enable-nonfree --enable-libx264 --enable-libx265; do
   grep -Eq -- "(^| )$flag( |\$)" /tmp/tool_ffversion.txt && render_fail "the tool ops' ffmpeg was configured with $flag"
 done
@@ -828,7 +1384,12 @@ if [ "$RENDER_FILM_EXTRAS" = 1 ]; then
   find /opt/tools/fonts -name '*.woff2' -exec cp {} /usr/local/share/fonts/film/ \;
   cp -r /opt/tools/fonts/cache /work/home/.cache/hyperframes/fonts
 fi
+# Qiji, a face cut from Ming dynasty woodblock books, for woodblock captions in pages (font-family QIJI)
+curl -fsSL -o /usr/local/share/fonts/film/qiji.ttf "https://github.com/LingDong-/qiji-font/releases/download/${QIJI_VERSION}/qiji.ttf"
+echo "${QIJI_SHA256}  /usr/local/share/fonts/film/qiji.ttf" | sha256sum -c --strict --quiet || render_fail "qiji.ttf changed"
+render_record_binary qiji-font "$QIJI_VERSION" OFL-1.1 "https://github.com/LingDong-/qiji-font/releases/download/${QIJI_VERSION}/qiji.ttf" /usr/local/share/fonts/film/qiji.ttf
 fc-cache -f
+[ "$(fc-match -f '%{family}' 'QIJI')" = QIJI ] || render_fail "fontconfig has no QIJI"
 FONT_COUNT="$(fc-list | wc -l)"
 # web.pdf prints Simplified Chinese client reports with the system's Noto CJK, never a downloaded face.
 [[ "$(fc-match -f '%{family}' 'Noto Sans CJK SC')" == *"Noto Sans CJK"* ]] || render_fail "fontconfig has no Noto Sans CJK SC for web.pdf"
@@ -904,6 +1465,118 @@ for f in LICENSE LICENSE-VITS; do
   [ -s "/opt/render/render/worker/openvoice_lite/$f" ] || render_fail "worker/openvoice_lite/$f is missing: the vendored OpenVoice and VITS code needs its notice"
 done
 bash -n /opt/render/worker_launch.sh || { echo "a worker script does not parse" >&2; exit 1; }
+# image.mypaint's painter: worker/mypaint_strokes.c against the distribution's libmypaint (ISC) and its brush set
+# (mypaint-brushes, CC0-1.0, /usr/share/mypaint-data/2.0/brushes).
+MYPAINT_PC="$(pkg-config --list-all | awk '/^libmypaint/ && !found {print $1; found = 1}')"
+[ -n "$MYPAINT_PC" ] || render_fail "libmypaint-dev installed no pkg-config file"
+gcc -O2 -o /opt/tools/bin/mypaint-strokes /opt/render/render/worker/mypaint_strokes.c $(pkg-config --cflags --libs "$MYPAINT_PC") -lm \
+  || render_fail "mypaint_strokes.c does not compile against $MYPAINT_PC"
+printf 'size 64 64\nbrush default\nstroke 8 8\np 56 56 0.9 0.05\n' | /opt/tools/bin/mypaint-strokes /tmp/mypaint.rgba | grep -q '"inked_pixels": [1-9]' \
+  || render_fail "mypaint-strokes painted nothing"
+[ -s /usr/share/mypaint-data/2.0/brushes/classic/pencil.myb ] || render_fail "mypaint-brushes has no classic/pencil.myb"
+render_record_binary libmypaint "$(dpkg-query -W -f='${Version}' libmypaint-dev)" ISC "apt:libmypaint-dev" /opt/tools/bin/mypaint-strokes
+render_record_binary mypaint-brushes "$(dpkg-query -W -f='${Version}' mypaint-brushes)" CC0-1.0 "apt:mypaint-brushes" /usr/share/mypaint-data/2.0/brushes/classic/pencil.myb
+if [ "$RENDER_TOOLS" = gpu-tools ]; then
+echo "== blender.preview's and blender.render's extensions (/opt/tools/blext)"
+# The set worker/blender_extension_set.py pins: each archive from extensions.blender.org by size and sha256, unpacked
+# into /opt/tools/blext/<id> (GPL add-ons that run only inside Blender). A call names the ones it wants
+# (params.extensions) and worker/blender_extensions.py enables them; the folder is read-only at run time, so it is
+# precompiled here. Then every one is enabled in background Blender as uid 1000, and each operator the set names
+# must exist: an extension that does not register, or lost an operator, stops the bake.
+rm -rf /opt/tools/blext && mkdir -p /opt/tools/blext
+python3 -I /opt/render/render/worker/blender_extension_set.py --pins > /tmp/blext.tsv \
+  || render_fail "worker/blender_extension_set.py printed no pins"
+while IFS="$(printf '\t')" read -r BX_ID BX_VERSION BX_BYTES BX_SHA BX_SPDX BX_URL; do
+  mpfb_fetch "$BX_URL" /tmp/blext.zip "$BX_BYTES" "$BX_SHA"
+  mkdir -p "/opt/tools/blext/$BX_ID"
+  python3 -I -m zipfile -e /tmp/blext.zip "/opt/tools/blext/$BX_ID"
+  # Some archives hold the extension inside one top folder (14 Dec 2026: stop_motion_style_animator): lift it up.
+  if [ ! -f "/opt/tools/blext/$BX_ID/blender_manifest.toml" ]; then
+    BX_INNER="$(find "/opt/tools/blext/$BX_ID" -mindepth 2 -maxdepth 2 -name blender_manifest.toml)"
+    if [ "$(printf '%s\n' "$BX_INNER" | grep -c .)" = 1 ]; then
+      BX_DIR="$(dirname "$BX_INNER")"
+      mv "$BX_DIR" "/opt/tools/blext/.$BX_ID.inner" && rm -rf "/opt/tools/blext/$BX_ID" \
+        && mv "/opt/tools/blext/.$BX_ID.inner" "/opt/tools/blext/$BX_ID"
+    fi
+  fi
+  [ -f "/opt/tools/blext/$BX_ID/blender_manifest.toml" ] \
+    || render_fail "the $BX_ID archive did not unpack to /opt/tools/blext/$BX_ID/blender_manifest.toml"
+  render_record_binary "blext-$BX_ID" "$BX_VERSION" "$BX_SPDX" "$BX_URL" /tmp/blext.zip
+  rm -f /tmp/blext.zip
+done < /tmp/blext.tsv
+[ "$(find /opt/tools/blext -mindepth 1 -maxdepth 1 -type d | wc -l)" = "$(wc -l < /tmp/blext.tsv)" ] \
+  || render_fail "/opt/tools/blext does not hold one folder for each pinned extension"
+# The built set (blender_extension_set.BUILT): extensions whose project publishes no free build, compiled here from a
+# source tarball pinned by size and sha256 into /opt/tools/blext/<id>. FLIP Fluids 1.8.9: its add-on Python is
+# GPL-3.0-or-later, its C++ engine MIT and OpenMP-threaded; Alembic export and the paid edition's Mixbox are off. Its
+# engine builds for Linux x64 only, so an arm64 image carries no built set and a call naming it gets
+# BLENDER_EXTENSION_UNAVAILABLE. The add-on's first-run step only writes its installation_complete marker, written here
+# because the folder is read-only at run time.
+python3 -I /opt/render/render/worker/blender_extension_set.py --built > /tmp/blbuilt.tsv \
+  || render_fail "blender_extension_set.py does not list its built extensions"
+: > /tmp/blext.built
+if [ "$(dpkg --print-architecture)" = amd64 ]; then
+  apt_install libgomp1
+  while IFS=$'\t' read -r BB_ID BB_VERSION BB_BYTES BB_SHA BB_SPDX BB_URL; do
+    [ "$BB_ID" = flip_fluids_addon ] || render_fail "the recipe has no build steps for the built extension $BB_ID"
+    mpfb_fetch "$BB_URL" /tmp/blbuilt.tgz "$BB_BYTES" "$BB_SHA"
+    rm -rf /tmp/blbuilt-src /tmp/blbuilt-build && mkdir -p /tmp/blbuilt-src
+    tar -xzf /tmp/blbuilt.tgz -C /tmp/blbuilt-src --strip-components=1
+    cmake -S /tmp/blbuilt-src -B /tmp/blbuilt-build -DCMAKE_BUILD_TYPE=Release -DWITH_ALEMBIC=OFF -DWITH_MIXBOX=OFF \
+      > /tmp/blbuilt-cmake.log 2>&1 || render_fail "FLIP Fluids' cmake failed: $(tail -c 600 /tmp/blbuilt-cmake.log)"
+    cmake --build /tmp/blbuilt-build -j"$(nproc)" > /tmp/blbuilt-make.log 2>&1 \
+      || render_fail "FLIP Fluids did not build: $(tail -c 600 /tmp/blbuilt-make.log)"
+    BB_ADDON=/tmp/blbuilt-build/bl_flip_fluids/flip_fluids_addon
+    [ -f "$BB_ADDON/blender_manifest.toml" ] && ls "$BB_ADDON"/ffengine/lib/*.so > /dev/null 2>&1 \
+      || render_fail "the FLIP Fluids build made no add-on folder with its engine library"
+    mkdir -p "$BB_ADDON/resources/installation_data" && echo 1 > "$BB_ADDON/resources/installation_data/installation_complete"
+    rm -rf "/opt/tools/blext/$BB_ID" && mv "$BB_ADDON" "/opt/tools/blext/$BB_ID"
+    render_record_binary "blext-$BB_ID" "$BB_VERSION" "$BB_SPDX" "$BB_URL" /tmp/blbuilt.tgz
+    echo "$BB_ID" >> /tmp/blext.built
+    rm -rf /tmp/blbuilt.tgz /tmp/blbuilt-src /tmp/blbuilt-build /tmp/blbuilt-*.log
+  done < /tmp/blbuilt.tsv
+fi
+rm -f /tmp/blbuilt.tsv
+BLENDER_PY="$(find "$TOOLS/blender" -maxdepth 4 -path '*/python/bin/python3.[0-9]*' ! -name '*-config' -type f | sed -n 1p)"
+[ -n "$BLENDER_PY" ] || render_fail "Blender ships no Python under $TOOLS/blender"
+"$BLENDER_PY" -I -m compileall -q -j 0 /opt/tools/blext > /dev/null \
+  || echo "WARNING: some extension files did not precompile; Python compiles them in memory on each call" >&2
+if [ -d "$LICENCE_SRC" ]; then
+  [ -s "$LICENCE_SRC/blender-extensions/NOTICE.txt" ] || render_fail "images/licenses/blender-extensions/NOTICE.txt is missing"
+  install -m 644 "$LICENCE_SRC/blender-extensions/NOTICE.txt" /opt/tools/blext/NOTICE.txt
+fi
+chmod -R a+rX /opt/tools/blext
+mkdir -p /tmp/blextsmoke && chmod 777 /tmp/blextsmoke
+# The proof runs as the worker's user with HOME=/work/home before the ownership row hands /work to it: a fresh bake
+# failed here on /work/home/.config (15 Dec 2026, g13; a resumed builder had passed on an earlier run's ownership).
+chown -R agent:agent /work/home /work/tmp
+BX_ALL="$(cat <(cut -f1 /tmp/blext.tsv) /tmp/blext.built | jq -Rsc 'split("\n") | map(select(length > 0))')"
+su agent -s /bin/bash -c "cd /tmp/blextsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
+  --python-exit-code 3 --python /opt/render/render/worker/blender_extensions.py -- --extensions '$BX_ALL' --prove" >/tmp/blextsmoke/prove.log 2>&1 \
+  || { tail -n 20 /tmp/blextsmoke/prove.log >&2; render_fail "a pinned Blender extension did not register with its operators in background Blender"; }
+[ "$(grep -c '^BLENDER_EXTENSION ' /tmp/blextsmoke/prove.log)" = "$(( $(wc -l < /tmp/blext.tsv) + $(wc -l < /tmp/blext.built) ))" ] \
+  || { tail -n 20 /tmp/blextsmoke/prove.log >&2; render_fail "background Blender did not enable every pinned extension"; }
+# h_style_rbd_nodes measured, not only registered: worker/blender_rbd_proof.py fractures and bakes a 2 m cube through
+# it and exits non-zero unless the pieces keep the cube's volume within 5% and fall; its RBD_PROOF line is kept.
+su agent -s /bin/bash -c "cd /tmp/blextsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
+  --python-exit-code 3 --python /opt/render/render/worker/blender_extensions.py --python /opt/render/render/worker/blender_rbd_proof.py \
+  -- --extensions '[\"h_style_rbd_nodes\"]'" >/tmp/blextsmoke/rbd.log 2>&1 \
+  && grep -q '^RBD_PROOF ' /tmp/blextsmoke/rbd.log \
+  || { tail -n 20 /tmp/blextsmoke/rbd.log >&2; render_fail "h_style_rbd_nodes did not fracture and bake a cube that keeps its volume"; }
+grep '^RBD_PROOF ' /tmp/blextsmoke/rbd.log
+# flip_fluids_addon measured, not only registered: worker/blender_flip_proof.py bakes a 0.8 m cube of liquid falling in
+# a 2 m domain through the add-on's command-line bake and exits non-zero unless every frame has a surface, the liquid
+# keeps its volume within 5% while it falls, then lands and spreads; its FLIP_PROOF line is kept.
+if grep -qx flip_fluids_addon /tmp/blext.built; then
+  su agent -s /bin/bash -c "cd /tmp/blextsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
+    --python-exit-code 3 --python /opt/render/render/worker/blender_extensions.py --python /opt/render/render/worker/blender_flip_proof.py \
+    -- --extensions '[\"flip_fluids_addon\"]' --cache /tmp/blextsmoke/flip/cache" >/tmp/blextsmoke/flip.log 2>&1 \
+    && grep -q '^FLIP_PROOF ' /tmp/blextsmoke/flip.log \
+    || { tail -n 20 /tmp/blextsmoke/flip.log >&2; render_fail "flip_fluids_addon did not bake a falling block of liquid that keeps its volume"; }
+  grep '^FLIP_PROOF ' /tmp/blextsmoke/flip.log
+fi
+rm -rf /tmp/blext.tsv /tmp/blext.built /tmp/blextsmoke
+fi
 # Each pack's image lines, as root in this shell: what its rows need of the image beyond the core tools.
 for lines in /opt/render/packs/*/image.sh; do
   [ -f "$lines" ] || continue
@@ -1042,6 +1715,8 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/gfx/bin/python networkx BSD-3-Clause
   render_record_pip /opt/tools/gfx/bin/python jsonschema MIT
   render_record_pip /opt/tools/gfx/bin/python tomlkit MIT
+  UV_EXCLUDE_NEWER="$FMU_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "fmpy==${FMPY_VERSION}" "lark==1.3.1" "msgpack==1.2.4" "jinja2==3.1.6" "markupsafe==3.0.4"
+  render_record_pip /opt/tools/gfx/bin/python fmpy BSD-2-Clause
   render_record_pip /opt/tools/gfx/bin/python pyyaml MIT
 
   # The robotics tools in the graphics venv (pins at the top), each at its measured version and with --no-deps, so the
@@ -1054,12 +1729,75 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_binary mesa-vulkan-drivers "$(dpkg-query -W -f '${Version}' mesa-vulkan-drivers)" MIT \
     "apt:mesa-vulkan-drivers" /usr/share/doc/mesa-vulkan-drivers/copyright
   light_hold /opt/tools/gfx/bin/python /tmp/light/robotics.held
-  UV_EXCLUDE_NEWER="$ROBOTICS_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "pin==${PINOCCHIO_VERSION}" "libpinocchio==${PINOCCHIO_VERSION}" "coal==${COAL_VERSION}" "libcoal==${COAL_VERSION}" "eigenpy==${EIGENPY_VERSION}" "cmeel==0.62.0" "cmeel-boost==1.90.0" "cmeel-urdfdom==6.0.0" "cmeel-console-bridge==1.0.2.3" "cmeel-tinyxml2==11.0.0" "cmeel-assimp==6.0.5" "cmeel-octomap==1.10.0" "cmeel-qhull==8.0.2.1" "cmeel-zlib==1.3.2" "mink==${MINK_VERSION}" "qpsolvers==${QPSOLVERS_VERSION}" "daqp==${DAQP_VERSION}" "gymnasium==${GYMNASIUM_VERSION}" "cloudpickle==3.1.3" "farama-notifications==0.0.6" "yourdfpy==${YOURDFPY_VERSION}" "lxml==6.2.1" "six==1.17.0" "robosuite==${ROBOSUITE_VERSION}"
+  # yourdfpy's lxml is the one the gfx venv already holds (python-pptx's, row 13): 14 Dec 2026, pinning lxml 6.2.1 here
+  # moved row 13's 6.1.3 and the light set's guard stopped the bake.
+  UV_EXCLUDE_NEWER="$ROBOTICS_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "pin==${PINOCCHIO_VERSION}" "libpinocchio==${PINOCCHIO_VERSION}" "coal==${COAL_VERSION}" "libcoal==${COAL_VERSION}" "eigenpy==${EIGENPY_VERSION}" "cmeel==0.62.0" "cmeel-boost==1.90.0" "cmeel-urdfdom==6.0.0" "cmeel-console-bridge==1.0.2.3" "cmeel-tinyxml2==11.0.0" "cmeel-assimp==6.0.5" "cmeel-octomap==1.10.0" "cmeel-qhull==8.0.2.1" "cmeel-zlib==1.3.2" "mink==${MINK_VERSION}" "qpsolvers==${QPSOLVERS_VERSION}" "daqp==${DAQP_VERSION}" "gymnasium==${GYMNASIUM_VERSION}" "cloudpickle==3.1.3" "farama-notifications==0.0.6" "yourdfpy==${YOURDFPY_VERSION}" "six==1.17.0" "robosuite==${ROBOSUITE_VERSION}"
   light_held /opt/tools/gfx/bin/python /tmp/light/robotics.held "robosuite>numba>=0.49.1" "robosuite>opencv-python" \
     "robosuite>pynput" "robosuite>termcolor" "robosuite>pytest" "robosuite>tqdm" \
     'The package `robosuite` requires `mink==0.0.5`, but `1.4.0` is installed'
   [ "$(/opt/tools/gfx/bin/python -I -c 'import mujoco; print(mujoco.__version__)')" = "${MUJOCO_VERSION}" ] \
     || render_fail "the robotics tools moved the gfx venv's MuJoCo off ${MUJOCO_VERSION}"
+  # The toolkits in the graphics venv (pins at the top), each at its version and with --no-deps.
+  light_hold /opt/tools/gfx/bin/python /tmp/light/toolkits.held
+  UV_EXCLUDE_NEWER="$TOOLKIT_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "py360convert==${PY360CONVERT_VERSION}" "skia-pathops==${SKIA_PATHOPS_VERSION}" "svgpathtools==${SVGPATHTOOLS_VERSION}" "svgwrite==${SVGWRITE_VERSION}" "pyroomacoustics==${PYROOMACOUSTICS_VERSION}" "noisereduce==${NOISEREDUCE_VERSION}" "tqdm==${TQDM_VERSION}" "joblib==${JOBLIB_VERSION}" "cloudpickle==${CLOUDPICKLE_VERSION}" "pillow-lut==${PILLOW_LUT_VERSION}" "pmtiles==${PMTILES_VERSION}" "picosvg==${PICOSVG_VERSION}" "absl-py==${ABSL_PY_VERSION}" "poselib==${POSELIB_VERSION}" "pyoxipng==${PYOXIPNG_VERSION}" "vtk==${VTK_VERSION}"
+  light_held /opt/tools/gfx/bin/python /tmp/light/toolkits.held
+  render_record_pip /opt/tools/gfx/bin/python py360convert MIT
+  render_record_pip /opt/tools/gfx/bin/python skia-pathops BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python picosvg Apache-2.0
+  render_record_pip /opt/tools/gfx/bin/python absl-py Apache-2.0
+  render_record_pip /opt/tools/gfx/bin/python poselib BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python pyoxipng MIT
+  render_record_pip /opt/tools/gfx/bin/python svgpathtools MIT
+  render_record_pip /opt/tools/gfx/bin/python svgwrite MIT
+  render_record_pip /opt/tools/gfx/bin/python pyroomacoustics MIT
+  render_record_pip /opt/tools/gfx/bin/python noisereduce MIT
+  render_record_pip /opt/tools/gfx/bin/python tqdm "MPL-2.0 AND MIT"
+  render_record_pip /opt/tools/gfx/bin/python joblib BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python cloudpickle BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python pillow-lut MIT
+  render_record_pip /opt/tools/gfx/bin/python pmtiles BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python vtk BSD-3-Clause
+  # Real robot models for the example packages' stand-ins (rbenv uses one when robot.json's stand_in.real names it and
+  # its names and widths agree with the stand-in; otherwise the stand-in runs and the record says why). Each is a
+  # directory of one repository at one commit, kept whole with its licence: /opt/tools/share/robot-models/<key>.
+  # key, repository, commit, directory, licence, licence file, model file (- where no one file drops in).
+  mkdir -p /opt/tools/share/robot-models /opt/tools/share/licenses/robot-models /tmp/robot-src
+  while read -r key repo commit dir licence licence_file model; do
+    [ -n "$key" ] || continue
+    src="/tmp/robot-src/$(echo "$repo" | tr / _)-$commit"
+    if [ ! -d "$src" ]; then
+      mkdir -p "$src"
+      curl -fsSL --retry 3 "https://codeload.github.com/$repo/tar.gz/$commit" | tar -xz -C "$src" --strip-components=1 \
+        || render_fail "robot models: $repo at $commit did not download"
+    fi
+    [ -d "$src/$dir" ] && [ -f "$src/$licence_file" ] || render_fail "robot models: $repo has no $dir or no $licence_file"
+    cp -R "$src/$dir" "/opt/tools/share/robot-models/$key"
+    cp "$src/$licence_file" "/opt/tools/share/licenses/robot-models/$key.LICENSE"
+    alone=none
+    if [ "$model" != "-" ]; then
+      # Alone, outside a package scene: a model whose meshes sit in a sibling directory compiles only in a scene, so
+      # this is recorded, not required. rbenv decides again for each package, and falls back to the stand-in.
+      alone=no
+      /opt/tools/gfx/bin/python -I -c 'import sys, mujoco; mujoco.MjModel.from_xml_path(sys.argv[1])' \
+        "/opt/tools/share/robot-models/$key/$model" >/dev/null 2>&1 && alone=yes
+      echo "robot models: $key/$model compiles alone on MuJoCo ${MUJOCO_VERSION}: $alone"
+    fi
+    printf '{"model": "%s", "repository": "%s", "commit": "%s", "directory": "%s", "licence": "%s", "file": "%s", "compiles_alone": "%s"}\n' \
+      "$key" "$repo" "$commit" "$dir" "$licence" "$model" "$alone" > "/opt/tools/share/robot-models/$key/SOURCE.json"
+  done <<'ROBOT_MODELS'
+franka_emika_panda google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a franka_emika_panda Apache-2.0 franka_emika_panda/LICENSE panda.xml
+aloha google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a aloha BSD-3-Clause aloha/LICENSE aloha.xml
+trossen_wx250s google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a trossen_wx250s BSD-3-Clause trossen_wx250s/LICENSE wx250s.xml
+hello_robot_stretch_3 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a hello_robot_stretch_3 Apache-2.0 hello_robot_stretch_3/LICENSE stretch.xml
+unitree_h1 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a unitree_h1 BSD-3-Clause unitree_h1/LICENSE h1.xml
+unitree_go1 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a unitree_go1 BSD-3-Clause unitree_go1/LICENSE go1.xml
+adroit_hand Farama-Foundation/Gymnasium-Robotics 600a0b425b5a8df64927c88feb9f8b36d9bfeeb6 gymnasium_robotics/envs/assets/adroit_hand MIT LICENSE -
+nv_ant isaac-sim/IsaacGymEnvs aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3 assets/mjcf BSD-3-Clause LICENSE.txt nv_ant.xml
+myo_elbow MyoHub/myo_sim 5cd36ee4d823bced6cbd7c02424458ed0fefb2b2 myo_sim/models/legacy/elbow Apache-2.0 LICENSE myoelbow_1dof6muscles.xml
+myo_models MyoHub/myo_sim 5cd36ee4d823bced6cbd7c02424458ed0fefb2b2 myo_sim/models Apache-2.0 LICENSE -
+ROBOT_MODELS
+  rm -rf /tmp/robot-src
+  chmod -R a+rX /opt/tools/share/robot-models
   # One MuJoCo: no second simulator or renderer binding rides in with the assets.
   bad="$(uv pip freeze --python /opt/tools/gfx/bin/python | grep -Ei '^(mujoco-mjx|mujoco-python-viewer|dm-control|pybullet|numba|opencv-python)==' || true)"
   [ -z "$bad" ] || render_fail "the gfx venv holds a second simulator or robosuite's runtime: $bad"
@@ -1085,7 +1823,7 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   # OpenTimelineIO. supervision goes without PyAV: PyPI's av wheel bundles an FFmpeg with x264, which this image carries
   # nowhere; only supervision's video readers import it. The other pins are the versions the ml venv already holds.
   light_hold /opt/tools/venv/bin/python /tmp/light/tools.held
-  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0" "h5py==${H5PY_VERSION}"
+  UV_EXCLUDE_NEWER="$LIGHT_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "scenedetect==${SCENEDETECT_VERSION}" "click==8.5.1" "platformdirs==4.14.8" "tqdm==4.70.1" "mido==${MIDO_VERSION}" "pysubs2==${PYSUBS2_VERSION}" "opentimelineio==${OPENTIMELINEIO_VERSION}" "trackers==${TRACKERS_VERSION}" "supervision==${SUPERVISION_VERSION}" "scipy==1.18.1" "rich==15.0.0" "markdown-it-py==4.3.0" "mdurl==0.1.2" "pygments==2.21.0" "requests==2.34.2" "charset-normalizer==3.5.2" "idna==3.20" "urllib3==2.8.0" "pyyaml==6.0.3" "defusedxml==0.7.1" "pydeprecate==0.15.0" "jsonargparse==4.53.0" "docstring-parser==0.18.0" "h5py==${H5PY_VERSION}" "pyarrow==${PYARROW_VERSION}"
   light_held /opt/tools/venv/bin/python /tmp/light/tools.held "scenedetect>opencv-python" "trackers>opencv-python>=4.8.0" "supervision>av>=14.2"
   render_record_pip /opt/tools/venv/bin/python scenedetect BSD-3-Clause
   render_record_pip /opt/tools/venv/bin/python mido MIT
@@ -1094,6 +1832,12 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/venv/bin/python trackers Apache-2.0
   render_record_pip /opt/tools/venv/bin/python supervision MIT
   render_record_pip /opt/tools/venv/bin/python h5py BSD-3-Clause
+  render_record_pip /opt/tools/venv/bin/python pyarrow Apache-2.0
+  # yt-dlp and its challenge scripts (its other extras are optional: without them it reads YouTube with the standard library and merges with the
+  # tool FFmpeg the op names), for media.fetch; --no-deps, so nothing the venv holds moves.
+  UV_EXCLUDE_NEWER="$YTDLP_PIN_TIME" uv pip install --python /opt/tools/venv/bin/python --no-deps "yt-dlp==${YTDLP_VERSION}" "yt-dlp-ejs==${YTDLP_EJS_VERSION}"
+  render_record_pip /opt/tools/venv/bin/python yt-dlp Unlicense
+  render_record_pip /opt/tools/venv/bin/python yt-dlp-ejs Unlicense
 
   # Real2Sim's set in the tool venv (pins at the top), with --no-deps. The three requirements left unmet are Open3D's
   # Jupyter widget and its command-line argument reader, which no import of the package reaches. Open3D's library loads
@@ -1138,6 +1882,10 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
     ! uv pip freeze --python "$py" | grep -Ei "^($banned)==" >/dev/null || render_fail "$py holds one of $banned"
   done
   render_record_pip /opt/tools/ml/bin/python librosa ISC
+  if [ -d /opt/tools/models/lavasr/enhancer_v2 ]; then
+    /opt/tools/ml/bin/python -c 'from LavaSR.model import LavaEnhance2; LavaEnhance2("/opt/tools/models/lavasr", "cpu")' \
+      || render_fail "LavaSR does not load its baked weights"
+  fi
   render_record_pip /opt/tools/ml/bin/python scikit-learn BSD-3-Clause
   render_record_pip /opt/tools/ml/bin/python soundfile BSD-3-Clause
   render_record_pip /opt/tools/ml/bin/python soxr LGPL-2.1-or-later
@@ -1180,6 +1928,24 @@ PY
     name="${row%%=*}" pkg="${row#*=}"; pkg="${pkg%%:*}"
     render_record_binary "$name" "$(jq -r .version "$GLTF/$pkg/package.json")" "${row##*:}" "npm:$pkg (a dependency of @gltf-transform/cli@${GLTF_TRANSFORM_VERSION})" "$GLTF/$pkg/package.json"
   done
+
+  # ntsc-rs, the analogue-signal simulator, amd64 only: its command line program and the GStreamer it loads.
+  if [ "$RENDER_ARCH" = amd64 ]; then
+    # gst-libav (FFmpeg's decoders for H.264 input) only where the image's FFmpeg is Ubuntu's: it depends on libavcodec60,
+    # which brings x264 and x265, and the open image carries no H.264 or HEVC encoder (its ntsc-rs reads VP9, AV1 and the rest).
+    GST_APT="gstreamer1.0-plugins-base gstreamer1.0-plugins-good"
+    [ "$RENDER_FFMPEG" != apt ] || GST_APT+=" gstreamer1.0-libav"
+    # shellcheck disable=SC2086  # one package name per word
+    apt_install $GST_APT
+    light_fetch "$NTSC_RS_URL" /tmp/ntsc-rs.zip "$NTSC_RS_BYTES" "$NTSC_RS_SHA256"
+    python3 -I -m zipfile -e /tmp/ntsc-rs.zip /tmp/ntsc-rs
+    [ -f /tmp/ntsc-rs/ntsc-rs-linux-standalone/ntsc-rs-cli ] || render_fail "the ntsc-rs ${NTSC_RS_VERSION} zip has no ntsc-rs-linux-standalone/ntsc-rs-cli"
+    install -m 755 /tmp/ntsc-rs/ntsc-rs-linux-standalone/ntsc-rs-cli /opt/tools/bin/ntsc-rs-cli
+    rm -rf /tmp/ntsc-rs /tmp/ntsc-rs.zip
+    /opt/tools/bin/ntsc-rs-cli --help > /tmp/light/ntsc-rs-help.txt 2>&1 || render_fail "ntsc-rs-cli does not start: $(head -c 300 /tmp/light/ntsc-rs-help.txt)"
+    render_record_binary ntsc-rs "$NTSC_RS_VERSION" GPL-3.0-only "$NTSC_RS_URL" /opt/tools/bin/ntsc-rs-cli
+    render_record_binary gstreamer "$(dpkg-query -W -f='${Version}' libgstreamer1.0-0)" LGPL-2.1-or-later "apt:$GST_APT" /usr/lib/x86_64-linux-gnu/libgstreamer-1.0.so.0
+  fi
 
   # Rhubarb Lip Sync, the release tree (its res/ folder beside the executable), amd64 only.
   if [ "$RENDER_ARCH" = amd64 ]; then
@@ -1394,11 +2160,12 @@ VCSL
               surge:/opt/tools/surge/licenses sadie:/opt/tools/hrtf \
               mediapipe-models:/opt/tools/share/licenses/mediapipe-models \
               depth-anything-v2-small:/opt/tools/models/depth-anything-v2-small opencv-zoo:/opt/tools/models/opencv-zoo \
-              beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb \
+              beat-this:/opt/tools/models/beat_this rhubarb:/opt/tools/rhubarb ntsc-rs:/opt/tools/share/licenses/ntsc-rs \
               openimageio:/opt/tools/share/licenses/openimageio real2sim:/opt/tools/share/licenses/real2sim \
               robotics:/opt/tools/share/licenses/robotics $WAVE2_LICENCES; do
     name="${pair%%:*}" dest="${pair#*:}"
     [ "$name" != rhubarb ] || [ "$RENDER_ARCH" = amd64 ] || continue
+    [ "$name" != ntsc-rs ] || [ "$RENDER_ARCH" = amd64 ] || continue
     [ -s "$LIGHT/licenses/$name/NOTICE.txt" ] || render_fail "images/licenses/$name/NOTICE.txt is missing"
     mkdir -p "$dest"
     install -m 644 "$LIGHT/licenses/$name"/* "$dest/"
@@ -1488,30 +2255,53 @@ fi
 echo "== the tool ops on fixtures"
 # Every catalogue op once, as a worker runs it: the op table's own command for a call on fixture inputs, as uid 1000
 # in a scratch folder with out/, the image's environment, HOME=/work/home. One that fails stops the bake.
-mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke
+rm -rf /tmp/toolsmoke && mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke   # a resumed row starts from no earlier fixtures
 # The flavour's cases: the open image builds each command for what it carries (no GSAP, its own encoders), names its
 # containers by its default codec, and leaves out the cases it cannot run (RENDER_SMOKE_SKIP). RENDER_SMOKE_FIRST (the GCE
 # bake's risk list: ops whose cases no proven image ran) names the ops whose cases run first, so a new one fails early.
-jq -n --arg skip "$RENDER_SMOKE_SKIP" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
-  --argjson encoders "$FF_ENCODERS" --arg first "${RENDER_SMOKE_FIRST:-}" \
+# RENDER_SMOKE_SKIP_MORE (a --matrix machine of the GCE bake) skips the ops other machines run.
+# RENDER_SMOKE_RECORD_ONLY=1 (a GPU rehearsal only, which makes no image anyone boots) records the failed cases and goes
+# on, so the GPU side's own steps run in the same attempt; every real bake stops on the first failed case.
+jq -n --arg skip "$RENDER_SMOKE_SKIP ${RENDER_SMOKE_SKIP_MORE:-}" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
+  --argjson encoders "$FF_ENCODERS" --arg first "${RENDER_SMOKE_FIRST:-}" --arg record "${RENDER_SMOKE_RECORD_ONLY:-0}" \
   '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video, first: ($first | split(",") | map(select(length > 0))),
+    record_only: ($record == "1"),
     carries: (if $ffmpeg == "apt" then null else {gsap: ($gsap == "1"), encoders: $encoders, openh264: false} end)}' \
   > /tmp/toolsmoke/flavour.json
 chmod a+r /tmp/toolsmoke/flavour.json
 cat > /tmp/toolsmoke/smoke.py <<'PY'
-import json, math, os, pathlib, shutil, struct, subprocess, sys, time, types, zipfile
+import hashlib, json, math, os, pathlib, shutil, struct, subprocess, sys, time, types, zipfile
 sys.path.insert(0, "/opt/render")
 from render import ops, protocol
 
 ROOT = pathlib.Path("/tmp/toolsmoke")
 FFMPEG = "/usr/bin/ffmpeg"
 FLAVOUR = json.loads((ROOT / "flavour.json").read_text())
+# Ops whose weights are in no image (images/weights/*.json name them): pulled on a machine's first call, so no bake
+# runs their cases; a live call proves them once the set is mirrored (docs/weights-on-demand.md).
+NEEDS_WEIGHTS = {op for m in sorted((pathlib.Path(ops.__file__).parent / "images" / "weights").rglob("*.json"))
+                 for op in json.loads(m.read_text()).get("operations", [])}
 # The Real2Sim cases' room (robo-real2sim, 10 Dec 2026), drawn by the tool venv (NumPy, OpenCV, OpenEXR): a 0.4 m box on a
 # floor from three cameras with known truth. r2s_cameras.json and r2s_points.ply are a camera solve at half the metric
-# scale; r2s_geo_N.npz MoGe's depth, off by 0, +2 and -2 per cent picture by picture; passes.json and depth_/object_id_
+# scale; r2s_geo_N.npz image.geometry's depth, off by 0, +2 and -2 per cent picture by picture; passes.json and depth_/object_id_
 # blender.render's passes of a model whose box sits 3 cm farther back; r2s_box.ply a box mesh and r2s_box_ref.ply its
 # surface turned 20 degrees and moved (0.1, -0.05) m; r2s_light_* two lights and an ambient alone and the reference lit
 # by 0.7, 2.0 and 0.3 of them.
+# video.tag_poses' card, drawn by the tool venv's OpenCV: tags 0 and 1 of DICT_APRILTAG_36h11, 120 px each with a white
+# border, 200 px apart on a 640 x 480 white frame, the same in all 10 frames.
+TAGS_FIXTURE = r'''import os, sys
+import cv2
+import numpy as np
+
+out = os.path.join(sys.argv[1], "tagplate")
+os.makedirs(out, exist_ok=True)
+tags = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+card = np.full((480, 640), 255, np.uint8)
+for tag, x in ((0, 140), (1, 380)):
+    card[180:300, x:x + 120] = cv2.aruco.generateImageMarker(tags, tag, 120)
+for k in range(10):
+    cv2.imwrite(os.path.join(out, f"f{k:03d}.png"), cv2.cvtColor(card, cv2.COLOR_GRAY2BGR))
+'''
 R2S_FIXTURE = r'''import json, math, os, sys
 import cv2
 import numpy as np
@@ -1561,7 +2351,7 @@ for i, c in enumerate(centres):
     pic = np.where(box[..., None], [200, 90, 40], [90, 120, 160]).astype(np.uint8)
     pic = np.clip(pic.astype(int) + rng.integers(-20, 20, pic.shape), 0, 255).astype(np.uint8)
     cv2.imwrite(f"{out}/r2s_{i}.png", pic[..., ::-1])
-    # MoGe's depth: metric, a little off in scale picture by picture
+    # image.geometry's depth: metric, a little off in scale picture by picture
     np.savez(f"{out}/r2s_geo_{i}.npz", depth=(depth * (1.0, 1.02, 0.98)[i]).astype(np.float32), mask=depth > 0)
     cv2.imwrite(f"{out}/r2s_box_{i}.png", box.astype(np.uint8) * 255)
     v, u = np.nonzero(depth > 0)
@@ -1622,6 +2412,25 @@ for name, img in (("key", key), ("fill", fill), ("amb", amb), ("ref", 0.7 * key 
     exr(f"{out}/r2s_light_{name}.exr", img)
 print(json.dumps({"fixture": "real2sim", "frames": 3}))
 '''
+# env.rollout's scene: a hand on two position-driven slides, a table site and a goal site (written for this check)
+REACH_SCENE = """<mujoco model="reach">
+  <worldbody>
+    <geom name="floor" type="plane" size="2 2 0.1"/>
+    <site name="table_top" pos="0.3 0 0" size="0.3 0.3 0.01" type="box"/>
+    <site name="goal" pos="0.3 0 0.1" size="0.02"/>
+    <body name="hand" pos="0 0 0.1">
+      <joint name="slide_x" type="slide" axis="1 0 0" range="-1 1" damping="5"/>
+      <joint name="slide_y" type="slide" axis="0 1 0" range="-1 1" damping="5"/>
+      <geom name="tip_geom" type="sphere" size="0.02" mass="0.1"/>
+      <site name="tip"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="ax" joint="slide_x" kp="200" ctrlrange="-1 1"/>
+    <position name="ay" joint="slide_y" kp="200" ctrlrange="-1 1"/>
+  </actuator>
+</mujoco>
+"""
 # physics.run's model: MuJoCo's humanoid (Copyright 2021 DeepMind Technologies Limited, Apache-2.0), changed only by
 # leaving out its comments and its visual, asset and material lines, which the physics never reads.
 HUMANOID = """<mujoco model="Humanoid">
@@ -1827,12 +2636,77 @@ def fixture(folder):
     sh = lambda *a: subprocess.run(a, check=True, capture_output=True)
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=white:s=640x480,drawbox=x=200:y=140:w=240:h=200:color=red:t=fill", "-frames:v", "1", str(f / "still.png"))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=white:s=640x480,drawbox=x=0:y=0:w=320:h=480:color=black:t=fill", "-frames:v", "1", str(f / "mask.png"))
+    # image.shadow_threshold's two nested masks: lit (white) on the left quarter, then the left half
+    for name, lit in (("shade1.png", 160), ("shade2.png", 320)):
+        sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", f"color=black:s=640x480,drawbox=x=0:y=0:w={lit}:h=480:color=white:t=fill", "-frames:v", "1", str(f / name))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10", "-f", "lavfi", "-i", "sine=duration=1", "-shortest", "-c:v", FLAVOUR["fixture_video"], "-c:a", "aac", str(f / "clip.mp4"))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", str(f / "tone.wav"))
+    (f / "mypaint.json").write_text(json.dumps({"width": 160, "height": 120, "strokes": [
+        {"brush": "classic/pencil", "color": "#202020", "radius": 3, "points": [[10, 20, 0.6], [80, 60, 0.9], [150, 100, 0.4]]},
+        {"brush": "default", "color": "#c03020", "radius": 6, "points": [[20, 100, 0.8], [140, 20, 0.8]]}]}))
+    # image.tonemap's scene-linear frame: FFmpeg's EXR encoder writes float gradients
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "gradients=s=64x48,format=gbrpf32le", "-frames:v", "1", "-c:v", "exr",
+       str(f / "hdr.exr"))
+    # audio.master_match's reference: a louder, brighter chord (220, 1760 and 3520 Hz)
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=220:duration=4", "-f", "lavfi", "-i",
+       "sine=frequency=1760:duration=4", "-f", "lavfi", "-i", "sine=frequency=3520:duration=4", "-filter_complex",
+       "amix=inputs=3:normalize=0,volume=0.8", str(f / "chord.wav"))
+    # video.grade's LUT: the 2-point identity cube (red changes fastest), so the graded clip must still decode
+    (f / "identity.cube").write_text("LUT_3D_SIZE 2\n" + "".join(f"{r} {g} {b}\n" for b in (0, 1) for g in (0, 1) for r in (0, 1)))
+    # video.planar_track's plate: one still of a cellular automaton (corners everywhere; the test card is too plain to
+    # follow) under a 320x240 window that slides 2 px right and 1 px down a frame, so everything in view moves 2 px left
+    # and 1 px up a frame for 20 frames.
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i",
+       "cellauto=size=640x480:rate=10:seed=7,trim=start_frame=30:end_frame=31,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1.9,crop=320:240:20+2*n:40+n",
+       "-frames:v", "20", "-c:v", FLAVOUR["fixture_video"], str(f / "slide.mp4"))
+    # video.corner_pin's track: the sliding plate's own motion written out (2 px left and 1 px up a frame), so the case
+    # needs no other case's output.
+    (f / "slide.track.json").write_text(json.dumps({
+        "op": "video.planar_track", "width": 320, "height": 240, "fps": 10, "frames": 20, "ref_frame": 0,
+        "track": [{"frame": n, "corners": [[x - 2 * n, y - n] for x, y in ((120, 80), (240, 80), (240, 180), (120, 180))]}
+                  for n in range(20)]}))
+    # music.beats and music.sections' song: a click every half second (120 beats a minute) over a low tone for 16 s, then
+    # over a chord two octaves up for 16 s, so the grid is known and the one section boundary is at 16 s.
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i",
+       "aevalsrc=0.6*sin(2*PI*1000*t)*lt(mod(t\\,0.5)\\,0.03)+0.2*if(lt(t\\,16)\\,sin(2*PI*220*t)\\,sin(2*PI*880*t)+sin(2*PI*1320*t)):d=32:s=22050",
+       str(f / "song.wav"))
     # image.pixel_clean's two frames: 32 x 24 cells of the test card, each cell drawn 8 px square as a generator would.
+    # The second is mirrored: at 32 x 24 two neighbouring test-card frames are the same pixels, and sprite.pack's case
+    # needs pix1 and pix2 to differ (two places) while pix1b is pix1's twin.
+    # comic.balloons' page: two panels, a line in each, one speaker each.
+    (f / "comic.json").write_text(json.dumps({"page": {"width": 800, "height": 600},
+        "panels": [{"id": "a", "box": [0, 0, 390, 600]}, {"id": "b", "box": [410, 0, 800, 600]}],
+        "lines": [{"panel": "a", "speaker": [200, 500], "text": "Hello there."},
+                  {"panel": "b", "speaker": [600, 520], "text": "Hi."}]}))
+    # image.die_cut's cut-out: a red square on a transparent ground (drawbox replace writes the colour's alpha).
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black@0.0:s=256x256,format=rgba,"
+       "drawbox=x=64:y=64:w=128:h=128:color=red@1.0:t=fill:replace=1", "-frames:v", "1", str(f / "cutout.png"))
     for i in (1, 2):
         sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=32x24:rate=10", "-vf",
-           f"select=eq(n\\,{i}),scale=256:192:flags=neighbor", "-frames:v", "1", str(f / f"pix{i}.png"))
+           f"select=eq(n\\,{i}),{'hflip,' if i == 2 else ''}scale=256:192:flags=neighbor", "-frames:v", "1",
+           str(f / f"pix{i}.png"))
+    shutil.copyfile(f / "pix1.png", f / "pix1b.png")   # sprite.pack's twin: the same pixels under a second name
+    # font.bitmap's face (fonts-dejavu-core), sprite.tilemap's two-layer map and sprite.slices' 2x2x3 MagicaVoxel model
+    shutil.copyfile("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", f / "face.ttf")
+    (f / "map.json").write_text(json.dumps({"legend": {"a": "pix1.png", "b": "pix2.png"},
+                                            "layers": [{"name": "ground", "rows": ["ab", "ba"]}, {"name": "top", "rows": [".a"]}]}))
+    vox = [(0, 0, 0, 1), (1, 0, 0, 2), (0, 1, 1, 1), (1, 1, 2, 2)]
+    body = (b"SIZE" + struct.pack("<iiiii", 12, 0, 2, 2, 3) + b"XYZI" + struct.pack("<iii", 4 + 4 * len(vox), 0, len(vox))
+            + b"".join(bytes(v) for v in vox) + b"RGBA" + struct.pack("<ii", 1024, 0) + bytes([255, 0, 0, 255, 0, 0, 255, 255] * 128))
+    # procgen.room's plan, procgen.blocks' grid, puppet.export's two-part rig and its curves, liquid.surface's particles
+    (f / "plan.json").write_text(json.dumps({"outline": [[0, 0], [4, 0], [4, 3], [0, 3]],
+                                             "openings": [{"wall": 0, "kind": "door", "at": 1.0, "width": 0.9}]}))
+    (f / "grid.json").write_text(json.dumps({"rows": ["123", "2a1"]}))
+    (f / "rig.json").write_text(json.dumps({"size": [256, 192], "fps": 10, "parts": [
+        {"id": "body", "image": "pix1.png", "pivot": [128, 96], "at": [128, 96]},
+        {"id": "arm", "image": "pix2.png", "pivot": [0, 0], "at": [200, 50], "parent": "body", "z": 1}]}))
+    (f / "rig.curves.jsonl").write_text('{"part": "arm", "ch": "rot", "f": 0, "v": 0}\n{"part": "arm", "ch": "rot", "f": 9, "v": 45}\n')
+    (f / "shape_a.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+                                   '<circle cx="50" cy="50" r="30" fill="#e04040"/></svg>')
+    (f / "shape_b.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+                                   '<path d="M50 10 L90 90 L10 90 Z" fill="#4040e0"/></svg>')
+    (f / "drops.csv").write_text("".join(f"{0.01 * (i % 5)},{0.01 * (i // 25)},{0.01 * ((i // 5) % 5)}\n" for i in range(75)))
+    (f / "model.vox").write_bytes(b"VOX " + struct.pack("<i", 150) + b"MAIN" + struct.pack("<ii", 0, len(body)) + body)
     # A steady 4 s voice-band tone at 48 kHz: the converter's source and its reference (no contrast reads as speech).
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=180:duration=4", "-ar", "48000", "-ac", "1", str(f / "voice.wav"))
     # video.face_replace's composite-only path: an edited matte (white box) and a VP9 replacement with alpha, one second
@@ -1841,13 +2715,47 @@ def fixture(folder):
        "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p", "-b:v", "0", "-crf", "10", str(f / "matte_in.webm"))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10,format=yuva420p",
        "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-b:v", "0", "-crf", "20", str(f / "plate.webm"))
+    (f / "pose.json").write_text('{"camera":{"model":"PINHOLE","width":640,"height":480,"params":[800,800,320,240]},"points2d":[[130.763,9.504],[218.168,55.637],[130.763,428.588],[218.168,390.843],[569.801,-32.715],[569.268,29.582],[569.801,463.13],[569.268,412.16]],"points3d":[[-1.0,-1.0,-0.5],[-1.0,-1.0,0.5],[-1.0,1.0,-0.5],[-1.0,1.0,0.5],[1.0,-1.0,-0.5],[1.0,-1.0,0.5],[1.0,1.0,-0.5],[1.0,1.0,0.5]]}')
+    # blender.rigid_drop's pieces: two 10 cm cubes, one object each, side by side.
+    (f / "piece.obj").write_text("".join(f"o cube{k}\n" + "".join(f"v {x + 0.3 * k} {y} {z}\n" for x in (0, .1) for y in (0, .1) for z in (0, .1))
+                                         + "".join(f"f {' '.join(str(8 * k + i) for i in face)}\n" for face in ((1, 3, 4, 2), (5, 6, 8, 7), (1, 2, 6, 5), (3, 7, 8, 4), (1, 5, 7, 3), (2, 4, 8, 6))) for k in range(2)))
     (f / "shape.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="24" fill="#e0533d"/></svg>')
     (f / "wave.frag").write_text("void mainImage(out vec4 c, in vec2 p){ vec2 uv = p / iResolution.xy; c = vec4(uv, 0.5 + 0.5 * sin(iTime), 1.0); }")
+    (f / "noise.frag").write_text("void mainImage(out vec4 c, in vec2 p){ vec2 uv = p / iResolution.xy * 4.0; "
+                                  "vec3 f = psrdnoise(uv, vec2(4.0), 6.2831853 * iTime); "
+                                  "c = vec4(0.5 + 0.5 * snoise(vec3(uv, iTime)), cellular(uv).x, 0.5 + 0.5 * f.x, 1.0); }")
+    sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=640x480:rate=1", "-frames:v", "1", str(f / "busy.png"))
     (f / "blank.json").write_text(json.dumps({"v": "5.7.4", "fr": 10, "ip": 0, "op": 10, "w": 64, "h": 64, "layers": []}))
     (f / "graph.dot").write_text("digraph { a -> b; b -> c; }")
+    (f / "tokens.json").write_text(json.dumps({"color": {"brand": {"$value": "#0a66c2", "$type": "color"}}, "space": {"sm": {"$value": "0.25rem", "$type": "dimension"}}}))
+    (f / "arch.d2").write_text("cloud: Cloud {\n  api: API\n  db: Orders {shape: cylinder}\n}\nphone -> cloud.api: order\ncloud.api -> cloud.db\n")
     # Directed dialogue: whisper.cpp's own speech sample (installed above for the served check) as a line to check, two
     # halves of it as two turns of one speaker, and its script.
     shutil.copyfile("/tmp/whisper-speech.wav", f / "speech.wav")
+    # audio.isolate_voice's mix: that speech over the smoke song's clicks and chords, each at its own level
+    sh(FFMPEG, "-y", "-v", "error", "-i", str(f / "speech.wav"), "-i", str(f / "song.wav"), "-filter_complex",
+       "[0:a]volume=1.0[a];[1:a]volume=0.5[b];[a][b]amix=inputs=2:duration=first:normalize=0", "-ar", "48000",
+       str(f / "speech_over_song.wav"))
+    # audio.align's text: the words of that speech sample, as three displayed lines
+    (f / "speech.txt").write_text("And so my fellow Americans\nask not what your country can do for you\nask what you can do for your country\n")
+    # audio.voice_clone and video.portrait_speak: consent records bound by hash to the speech sample, its words and,
+    # where the image holds LivePortrait's check face, that still. Both cases need weights (NEEDS_WEIGHTS below).
+    def consent(name, roles, **inputs):
+        import hashlib
+        (f / name).write_text(json.dumps({
+            "schema": "render.consent.v1", "project": "image smoke", "document": "the image's own check files",
+            "disclosure": True, **dict.fromkeys(roles, True),
+            "inputs": {k: hashlib.sha256((f / v).read_bytes()).hexdigest() for k, v in inputs.items()}}))
+    consent("clone_consent.json", ("voice_owner", "script_rights", "non_deceptive"), voice="speech.wav", text="speech.txt")
+    # The older people operations take the same record, bound to their own inputs.
+    consent("replace_consent.json", ("face_rights", "target_rights", "non_deceptive"), video="clip.mp4", replacement="plate.webm")
+    consent("sharp_consent.json", ("face_rights", "voice_rights", "non_deceptive"), video="clip.mp4", audio="speech.wav")
+    consent("restore_consent.json", ("face_rights",), video="clip.mp4")
+    consent("swap_consent.json", ("face_rights", "target_rights", "non_deceptive"), video="clip.mp4", face="still.png")
+    consent("convert_consent.json", ("voice_owner", "performance_rights", "non_deceptive"), source="voice.wav", target="voice.wav")
+    if os.path.isfile("/opt/tools/liveportrait/check_face.png"):
+        shutil.copyfile("/opt/tools/liveportrait/check_face.png", f / "speak_face.png")
+        consent("speak_consent.json", ("face_rights", "voice_rights", "non_deceptive"), source="speak_face.png", audio="speech.wav")
     sh(FFMPEG, "-y", "-v", "error", "-i", str(f / "speech.wav"), "-t", "3.5", "-ar", "48000", "-ac", "1", str(f / "speech_a.wav"))
     sh(FFMPEG, "-y", "-v", "error", "-ss", "4", "-i", str(f / "speech.wav"), "-t", "3.5", "-ar", "48000", "-ac", "1", str(f / "speech_b.wav"))
     (f / "jfk.json").write_text(json.dumps({"kind": "studio.direction.v1", "lines": [{"id": "l1", "text":
@@ -1855,9 +2763,156 @@ def fixture(folder):
     (f / "turns.json").write_text(json.dumps({"kind": "studio.turns.v1", "fps": 24, "turns": [
         {"take": "speech_a.wav", "speaker": "a", "at_s": 0.5}, {"take": "speech_b.wav", "speaker": "b", "gap_s": -0.4, "interrupt": True}]}))
     (f / "humanoid.xml").write_text(HUMANOID)
+    # env.rollout's package: a hand on two slides reaches a goal drawn on a table; its policy steers to the goal
+    reach = {"env/scene.xml": REACH_SCENE,
+             "env/objects.json": json.dumps({"objects": [{"body": "hand", "category": "hand", "role": "fixture",
+                                                          "made_by": "carried", "licence": "CC0-1.0"}]}),
+             "env/robot.json": json.dumps({"robot": "two-slide hand", "base": "hand", "end_effector": "tip",
+                                           "actuators": ["ax", "ay"], "controller": {"type": "joint_position"},
+                                           "action": {"low": [-1, -1], "high": [1, 1]}}),
+             "env/task.json": json.dumps({"instructions": ["move the hand to the goal"], "goal": {}}),
+             "env/reset.json": json.dumps({"kind": "render.reset.v1", "variables": [
+                 {"target": "site:goal/pos.xy", "uniform": {"lo": [-0.1, -0.1], "hi": [0.1, 0.1]}, "on": "table_top"}]}),
+             "env/observe.json": json.dumps({"keys": [{"name": "hand", "read": "site:tip/pos", "dim": 3},
+                                                      {"name": "goal", "read": "site:goal/pos", "dim": 3}]}),
+             "hidden/success.json": json.dumps({"kind": "render.predicate.v1", "success": {"held": {"steps": 3, "of": {
+                 "atom": "distance", "a": "site:tip", "b": "site:goal", "lt": 0.02}}}}),
+             "hidden/eval.json": json.dumps({"episodes": 4, "metric": "success_rate", "seeds": [1], "end_on_success": True})}
+    reach["env/env.json"] = json.dumps({
+        "kind": "render.robot_env.v1", "id": "reach", "units": {"length": "m", "mass": "kg", "time": "s"}, "sim_hz": 500,
+        "control_hz": 20, "horizon": 60, "engine": {"name": "mujoco", "version": "4.1.0"},
+        "files": {p: hashlib.sha256(d.encode()).hexdigest() for p, d in sorted(reach.items()) if p.startswith("env/")}})
+    with zipfile.ZipFile(f / "reach.zip", "w") as bundle:
+        for path, text in sorted(reach.items()):
+            bundle.writestr(path, text)
+    # demo.generate's waypoint table, log.read's MCAP (one JSON message) and a two-step record for log.write and
+    # dataset.read, all written here with the standard library (a .npy is its magic, a header and the raw numbers)
+    (f / "reach_waypoints.json").write_text(json.dumps({"steps": [0], "actions": [[0.2, 0.0]], "noise": 0.0}))
+    rec = lambda op, body: struct.pack("<BQ", op, len(body)) + body
+    s32 = lambda text: struct.pack("<I", len(text.encode())) + text.encode()
+    (f / "run.mcap").write_bytes(b"\x89MCAP0\r\n" + rec(1, s32("") + s32("smoke"))
+                                 + rec(3, struct.pack("<H", 1) + s32("arm") + s32("jsonschema") + struct.pack("<I", 2) + b"{}")
+                                 + rec(4, struct.pack("<HH", 1, 1) + s32("/arm") + s32("json") + struct.pack("<I", 0))
+                                 + rec(5, struct.pack("<HIQQ", 1, 0, 10**9, 10**9) + b'{"q": [0.5, 1.5]}')
+                                 + rec(15, struct.pack("<I", 0)) + b"\x89MCAP0\r\n")
+
+    def npy(code, shape, values, fmt=None):
+        head = repr({"descr": code, "fortran_order": False, "shape": shape}).encode()
+        head += b" " * ((-(len(head) + 11)) % 64) + b"\n"
+        return b"\x93NUMPY\x01\x00" + struct.pack("<H", len(head)) + head + struct.pack("<" + (fmt or code[-1]) * len(values), *values)
+
+    with zipfile.ZipFile(f / "record.npz", "w") as bundle:
+        bundle.writestr("steps.npy", npy("<q", (1,), [2]))
+        bundle.writestr("success.npy", npy("|b1", (1,), [True], "?"))
+        bundle.writestr("actions.npy", npy("<d", (1, 2, 2), [0.1, 0.2, 0.3, 0.4]))
+        bundle.writestr("observations.npy", npy("<d", (1, 3, 2), [0.0, 0.0, 0.1, 0.2, 0.3, 0.4]))
+    # data.read's slice: a 2 x 2 CT image as a raw implicit-VR DICOM dataset (rows, columns, 16 bits, signed,
+    # intercept -1024, then the pixels), written with struct
+    el = lambda g, e, value: struct.pack("<HHI", g, e, len(value)) + value
+    (f / "slice.dcm").write_bytes(el(0x0008, 0x0060, b"CT") + el(0x0028, 0x0010, struct.pack("<H", 2))
+                                  + el(0x0028, 0x0011, struct.pack("<H", 2)) + el(0x0028, 0x0100, struct.pack("<H", 16))
+                                  + el(0x0028, 0x0103, struct.pack("<H", 1)) + el(0x0028, 0x1052, b"-1024 ")
+                                  + el(0x7FE0, 0x0010, struct.pack("<4h", 0, 1024, 2048, 40)))
+    # labels.points' two points and camera, filter.state's table and export.fmu's plant
+    with zipfile.ZipFile(f / "cloud.npz", "w") as bundle:
+        bundle.writestr("points.npy", npy("<d", (1, 2, 3), [0.0, 0.0, 0.0, 0.2, 0.1, 0.1]))
+    (f / "cloud_camera.json").write_text(json.dumps({"pos": [0, -2, 0], "look_at": [0, 0, 0], "fov_deg": 60}))
+    (f / "crowd_env.json").write_text(json.dumps({"schema": "render.sim_env.v1", "simulator": "crowd.run", "horizon": 40,
+        "dt": 0.25, "crowd": {"schema": "render.crowd.v1", "area": [0, 0, 20, 20], "groups": [
+            {"id": "me", "count": 1, "spawn": [2, 9.5, 2.5, 10.5], "goal": [8, 9.8, 8.2, 10.2], "speed": [1.2, 0.0]},
+            {"id": "walker", "count": 1, "spawn": [5, 9.9, 5.1, 10.1], "goal": [5, 9.9, 5.1, 10.1], "speed": [1.0, 0.0]}]}}))
+    (f / "readings.csv").write_text("t,q\n" + "".join(f"{k * 0.1},{0.01 * k}\n" for k in range(20)))
+    (f / "plant.json").write_text(json.dumps({"A": [[0.9]], "B": [[0.1]], "C": [[1.0]], "D": [[0.0]], "dt": 0.01}))
+    (f / "reach_policy.py").write_text("def act(obs):\n    return obs['goal'][:2]\n")
+    # its episodes differ a little: the drive's gain within a tenth, the action up to one control step late
+    (f / "reach_ranges.json").write_text(json.dumps({"seed": 1, "actuator_gain": [0.9, 1.1], "action_delay_steps": [0, 1]}))
     # physics.fit's parameter (gravity, which physics.run's humanoid trace fell under) and crowd.run's two groups
     # crossing around a pillar (physics-batch session's cases, 8 Dec 2026)
     (f / "fit_gravity.json").write_text(json.dumps([{"name": "gravity_z", "lo": -12, "hi": -8, "init": -9}]))
+    # physics.optimize's design (the gravity under which the falling humanoid's torso ends highest) and
+    # measure.convergence's errors of a second-order scheme (simulation-fitting session, 14 Dec 2026)
+    (f / "design_gravity.json").write_text(json.dumps({
+        "params": [{"name": "gravity_z", "lo": -12, "hi": -8}], "steps": 100,
+        "objective": {"quantity": "body_pos:torso:z", "reduce": "final", "goal": "max"}}))
+    (f / "errors.json").write_text(json.dumps({
+        "scheme_order": 2, "levels": [{"h": h, "error": 3 * h * h} for h in (0.1, 0.05, 0.025)],
+        "conserved": {"name": "energy", "values": [1.0, 1.0002, 0.9999]}}))
+    # mesh.volume's domain (a plate with a hole), fem.solve's mesh (the unit square in 20 x 20 squares, two triangles
+    # each, written by the graphics Python the workers use) and problem (heat from x = 0 at 1 to x = 1 at 0, so the
+    # exact answer is 1 - x), and flow.lbm's obstacle (a cylinder in a channel) (field solver session, 14 Dec 2026)
+    (f / "plate.json").write_text(json.dumps({"dim": 2, "shapes": [{"kind": "rect", "min": [0, 0], "max": [2, 1]}],
+                                              "subtract": [{"kind": "circle", "center": [1, 0.5], "radius": 0.2}]}))
+    sh(protocol.IMAGE_TOOLS["python.gfx"], "-I", "-c",
+       "import numpy as np, sys; n = 20; g = np.linspace(0, 1, n + 1); x, y = np.meshgrid(g, g, indexing='ij'); "
+       "p = np.stack([x.ravel(), y.ravel()], 1); i, j = np.meshgrid(np.arange(n), np.arange(n), indexing='ij'); "
+       "a = (i * (n + 1) + j).ravel(); b = a + n + 1; "
+       "c = np.concatenate([np.stack([a, b, b + 1], 1), np.stack([a, b + 1, a + 1], 1)]); "
+       "np.savez(sys.argv[1], points=p, cells=c)", str(f / "square.npz"))
+    (f / "heat_square.json").write_text(json.dumps({"kind": "heat", "dirichlet": [{"where": {"x": 0}, "value": 1},
+                                                                                  {"where": {"x": 1}, "value": 0}],
+                                                    "probes": [[0.25, 0.5]]}))
+    (f / "set.json").write_text(json.dumps({"defaults": {"scale": 0.01}, "parts": [
+        {"mesh": "bracket.obj", "name": "left", "pos": [-0.1, 0, 0.02]},
+        {"mesh": "bracket.obj", "name": "right", "pos": [0.1, 0, 0.02], "free": False}]}))
+    sh(protocol.IMAGE_TOOLS["python.gfx"], "-I", "-c",
+       "import json, sys, numpy as np, pathlib; f = pathlib.Path(sys.argv[1]); n, k, c = 48, 45.0, 23.5; views = []\n"
+       "for i, e in enumerate([[1.5,0,0],[-1.5,0,0],[0,1.5,0],[0,-1.5,0],[0,0.2,1.5],[0,0.2,-1.5]]):\n"
+       "  e = np.array(e); z = -e / np.linalg.norm(e); up = np.array([0, 0, 1.0]) if abs(z[2]) < 0.9 else np.array([0, 1.0, 0])\n"
+       "  x = np.cross(z, up); x /= np.linalg.norm(x); y = np.cross(z, x); T = np.eye(4); T[:3, :3] = np.stack([x, y, z], 1); T[:3, 3] = e\n"
+       "  j, r = np.meshgrid(np.arange(n), np.arange(n)); d = np.stack([(j - c) / k, (r - c) / k, np.ones((n, n))], -1) @ T[:3, :3].T\n"
+       "  a = (d * d).sum(-1); b = 2 * d @ e; q = b * b - 4 * a * (e @ e - 0.09)\n"
+       "  np.save(f / f'depth{i}.npy', np.where(q > 0, (-b - np.sqrt(np.maximum(q, 0))) / (2 * a), 0.0))\n"
+       "  views.append({'depth': f'depth{i}.npy', 'pose': T.tolist()})\n"
+       "(f / 'views.json').write_text(json.dumps({'intrinsics': {'fx': k, 'fy': k, 'cx': c, 'cy': c}, 'views': views,"
+       " 'bounds': [[-0.4] * 3, [0.4] * 3], 'voxel': 0.025}))", str(f))
+    (f / "cylinder.json").write_text(json.dumps({"shapes": [{"kind": "circle", "center": [40, 41], "radius": 8}]}))
+    # cloth.sim, particles.cpu, waves.solve and tactile.patch (worker/media_sim.py, g8 session, 14 Dec 2026): a
+    # sheet draped over a ball, a sand column that slumps, a double slit, one press on a pad
+    media = {"schema": "render.media_scene.v1"}
+    (f / "drape.media.json").write_text(json.dumps({**media, "cloth": {"shape": "sheet", "orient": "horizontal",
+        "size": [1, 1], "resolution": [12, 12], "origin": [-0.5, -0.5, 1.0], "pins": "none"}, "floor": 0,
+        "spheres": [[0, 0, 0.5, 0.3]]}))
+    (f / "sand.media.json").write_text(json.dumps({**media, "box": [0, 0, 1, 0.6], "blocks": [[0.4, 0, 0.6, 0.4]]}))
+    (f / "slits.media.json").write_text(json.dumps({**media, "grid": {"size": [1, 1], "dx": 0.005},
+        "walls": [{"box": [0.3, 0, 0.32, 0.355]}, {"box": [0.3, 0.395, 0.32, 0.605]}, {"box": [0.3, 0.645, 0.32, 1]}],
+        "sources": [{"line": [0.12, 0, 0.12, 1], "frequency": 20}], "screen": {"x": 0.87},
+        "check": {"kind": "double_slit", "d": 0.25, "L": 0.56}}))
+    # points.grid: a two-step stair as an ascii .ply, binned into a heightfield
+    (f / "stairs.ply").write_text("ply\nformat ascii 1.0\nelement vertex 400\nproperty float x\nproperty float y\n"
+        "property float z\nend_header\n" + "".join(f"{x * 0.05:.3f} {y * 0.05:.3f} {0.15 if x >= 10 else 0.0:.3f}\n"
+                                                  for x in range(20) for y in range(20)))
+    (f / "press.contacts.json").write_text(json.dumps({"schema": "render.contacts.v1", "t": [0, 0.01, 0.02],
+        "frames": [[], [{"p": [0.001, 0], "f": 1.0}], [{"p": [0.001, 0], "f": 2.0}]]}))
+    # assembly.mjcf and ik.coupled: a four-bar linkage (crank 0.04, coupler 0.12, rocker 0.08, ground 0.10) at a
+    # 60 degree crank; fit.actuator: two servo logs made from kp 40, kd 4 and a 15 ms delay
+    pa, pb = [0.02, 0.034641], [0.133881, 0.072471]
+    bar = lambda n, c, fx=False: {"name": n, "pos": [c[0], c[1], 0], "fixed": fx, "mass": 0.1,
+                                  "geom": {"type": "sphere", "size": [0.005]}}
+    (f / "fourbar.assembly.json").write_text(json.dumps({"schema": "render.assembly.v1",
+        "parts": [bar("ground", [0, 0], True), bar("crank", [pa[0] / 2, pa[1] / 2]),
+                  bar("coupler", [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2]), bar("rocker", [(pb[0] + 0.1) / 2, pb[1] / 2])],
+        "joints": [{"name": "j_crank", "parent": "ground", "child": "crank", "anchor": [0, 0, 0]},
+                   {"name": "j_rocker", "parent": "ground", "child": "rocker", "anchor": [0.1, 0, 0]},
+                   {"name": "j_a", "parent": "crank", "child": "coupler", "anchor": [pa[0], pa[1], 0]},
+                   {"name": "j_b", "parent": "coupler", "child": "rocker", "anchor": [pb[0], pb[1], 0]}],
+        "targets": [{"part": "coupler", "point": [0.076941, 0.053556, 0], "target": [0.065836, 0.057843, 0]}]}))
+    servo_logs = []
+    for k in range(2):
+        ts = [i * 0.002 for i in range(300)]
+        us = [(0.5 + 0.2 * k) if t > 0.1 else 0.0 for t in ts]
+        q = v = 0.0
+        qs = []
+        for i, t in enumerate(ts):
+            qs.append(q)
+            for _ in range(4):
+                tt = t + _ * 0.0005 - 0.015
+                cmd = (0.5 + 0.2 * k) if tt > 0.1 else 0.0
+                v += (40 * (cmd - q) - 4 * v) / 0.1 * 0.0005
+                q += v * 0.0005
+        servo_logs.append({"t": ts, "u": us, "q": qs})
+    (f / "servo.logs.json").write_text(json.dumps({"schema": "render.actuator_logs.v1", "logs": servo_logs,
+        "model": {"kind": "servo", "inertia": 0.1, "kp": {"bounds": [5, 200]}, "kd": {"bounds": [0.1, 20]},
+                  "delay_s": {"bounds": [0, 0.05]}}}))
     # video.camera_solve's plate (camera-solve session, 9 Dec 2026): 48 Cycles frames of textured blocks from a known
     # orbiting camera, and that camera (camplate_truth.json), made only where the image carries AliceVision and Blender
     if os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]) and os.path.isfile(protocol.IMAGE_TOOLS["blender"]):
@@ -1872,11 +2927,108 @@ def fixture(folder):
     if subprocess.run([protocol.IMAGE_TOOLS["python.vision"], "-I", "-c", "import cv2, OpenEXR"],
                       capture_output=True).returncode == 0:
         sh(protocol.IMAGE_TOOLS["python.vision"], "-I", "-c", R2S_FIXTURE, str(f))
+        # video.tag_poses' clip: AprilTags 0 and 1 (36h11, OpenCV's own) side by side on a white card, 10 still frames
+        sh(protocol.IMAGE_TOOLS["python.vision"], "-I", "-c", TAGS_FIXTURE, str(f))
+        sh(FFMPEG, "-y", "-v", "error", "-framerate", "10", "-i", str(f / "tagplate" / "f%03d.png"), "-c:v",
+           FLAVOUR["fixture_video"], "-crf", "12", "-pix_fmt", "yuv420p", str(f / "tags.mp4"))
+        (f / "tags_camera.json").write_text(json.dumps({"fx": 600, "fy": 600, "cx": 320, "cy": 240}))
+    # policy.chunks' record: two episodes of 12 steps, a 32 x 32 picture each step, three observations and two actions
+    # (written with the standard library's npy(): the smoke's own Python has no NumPy)
+    import random as _random
+    _rng = _random.Random(0)
+    with zipfile.ZipFile(f / "chunks.npz", "w") as bundle:
+        bundle.writestr("images.npy", npy("|u1", (2, 12, 32, 32, 3), [_rng.randrange(255) for _ in range(2 * 12 * 32 * 32 * 3)], "B"))
+        bundle.writestr("observations.npy", npy("<d", (2, 13, 3), [_rng.gauss(0, 1) for _ in range(2 * 13 * 3)]))
+        bundle.writestr("actions.npy", npy("<d", (2, 12, 2), [_rng.gauss(0, 1) for _ in range(2 * 12 * 2)]))
+    # orbit.run's satellite about the earth with one prograde burn, and mesh.fracture's convex tetrahedron (g11, 14 Dec 2026)
+    (f / "orbit.json").write_text(json.dumps({"schema": "render.orbit.v1", "bodies": [
+        {"id": "earth", "mass": 5.972e24, "pos": [0, 0, 0], "vel": [0, 0, 0], "radius": 6.371e6},
+        {"id": "sat", "mass": 0, "pos": [7.0e6, 0, 0], "vel": [0, 7546, 0], "radius": 1}],
+        "burns": [{"body": "sat", "t": 600, "dv": [0, 50, 0]}]}))
+    (f / "heat.json").write_text(json.dumps({"schema": "render.heat.v1", "cells": [20, 20, 1], "cell_m": 0.001, "T0": 20,
+        "materials": [{"id": "alu", "k": 205, "rho": 2700, "cp": 900}], "sources": [{"box": [9, 9, 0, 11, 11, 1], "power_W": 1.0}],
+        "boundary": {"default": {"type": "convection", "h": 10, "T_inf": 20}}, "probes": [{"id": "chip", "cell": [10, 10, 0]}]}))
+    (f / "ground.json").write_text(json.dumps({"image_points": [[100, 700], [900, 700], [800, 300], [200, 300]],
+                                               "ground_points": [[0, 0], [8, 0], [8, 10], [0, 10]]}))
+    (f / "people.json").write_text(json.dumps({"schema": "render.people_track.v1", "fps": 10, "frames": [
+        {"people": [{"id": 1, "box": [480 + 10 * k, 400, 520 + 10 * k, 600], "keypoints": [[0, 0, 0]] * 133}]}
+        for k in range(12)]}))
+    (f / "pendulum.xml").write_text('<mujoco><worldbody><body><joint name="hinge" type="hinge" axis="0 1 0"/>'
+                                    '<geom type="sphere" pos="0.5 0 0" size="0.02" mass="2"/></body></worldbody>'
+                                    '<actuator><motor joint="hinge" gear="20" ctrlrange="-1 1" ctrllimited="true"/>'
+                                    '</actuator></mujoco>')
+    # pendulum.npz and cell.npz with the standard library too: the smoke's own Python has no NumPy
+    ramp = [k / 19 for k in range(20)]
+    with zipfile.ZipFile(f / "pendulum.npz", "w") as bundle:
+        bundle.writestr("row_id.npy", npy("<q", (1,), [0]))
+        bundle.writestr("t.npy", npy("<d", (20,), ramp))
+        bundle.writestr("qpos.npy", npy("<d", (1, 20, 1), [0.0] * 20))
+        bundle.writestr("qvel.npy", npy("<d", (1, 20, 1), [0.0] * 20))
+    (f / "orbit2.json").write_text(json.dumps({"schema": "render.orbit.v1", "bodies": [
+        {"id": "earth", "mass": 5.972e24, "pos": [0, 0, 0], "vel": [0, 0, 0], "radius": 6.371e6},
+        {"id": "sat", "mass": 0, "pos": [7.0e6, 0, 0], "vel": [0, 7546, 0], "radius": 1},
+        {"id": "station", "mass": 0, "pos": [0, 9.0e6, 0], "vel": [-6655, 0, 0], "radius": 1}]}))
+    (f / "sats.tle").write_text("VANGUARD 1\n1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753\n"
+                                "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667\n")
+    (f / "cell.xml").write_text('<mujoco><worldbody><body name="fence"><geom type="box" pos="1 0 0.5" size="0.02 1 0.5"/></body>'
+                                '<body name="arm"><joint name="slide" type="slide" axis="1 0 0"/>'
+                                '<geom type="sphere" size="0.05" mass="1"/></body></worldbody></mujoco>')
+    with zipfile.ZipFile(f / "cell.npz", "w") as bundle:
+        bundle.writestr("row_id.npy", npy("<q", (1,), [0]))
+        bundle.writestr("t.npy", npy("<d", (20,), ramp))
+        bundle.writestr("qpos.npy", npy("<d", (1, 20, 1), [0.5 * r for r in ramp]))
+        bundle.writestr("qvel.npy", npy("<d", (1, 20, 1), [0.5] * 20))
+    (f / "clearance.json").write_text(json.dumps({"pairs": [{"a": "arm", "b": "fence", "min_m": 0.1}],
+                                                  "zones": [{"name": "operator", "box": [0.8, -1, 0, 2, 1, 2], "bodies": ["arm"]}]}))
+    (f / "parts.obj").write_text("o base\nv 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 1 4 3\nf 2 3 4\n"
+                                 "o lid\nv 0 0 2\nv 1 0 2\nv 0 1 2\nv 0 0 3\nf 5 7 6\nf 5 6 8\nf 5 8 7\nf 6 7 8\n")
+    _t4 = [10.0 * k / 3 for k in range(4)]
+    with zipfile.ZipFile(f / "heat_rows.npz", "w") as bundle:
+        bundle.writestr("row_id.npy", npy("<U2", (1,), [ord("r"), ord("0")], "I"))
+        bundle.writestr("t.npy", npy("<d", (4,), _t4))
+        bundle.writestr("field.npy", npy("<d", (1, 4, 20, 10, 1), [20 + k * math.exp(-(x - 10.0) ** 2 / 20)
+                                                                  for k in range(4) for x in range(20) for _ in range(10)]))
+    with zipfile.ZipFile(f / "thermal.npz", "w") as bundle:
+        bundle.writestr("t.npy", npy("<d", (4,), _t4))
+        bundle.writestr("frames.npy", npy("<d", (4, 60, 100), [20 + k * math.exp(-(((u - 5) / 4.0 - 0.5) - 10.0) ** 2 / 20)
+                                                               for k in range(4) for _ in range(60) for u in range(100)]))
+    # policy.export: a 3-4-2 tanh policy; real2sim.mjcf: a box with a lid opened 60 degrees about its back edge
+    with zipfile.ZipFile(f / "export_weights.npz", "w") as bundle:
+        bundle.writestr("W0.npy", npy("<d", (3, 4), [-1 + 2 * k / 11 for k in range(12)]))
+        bundle.writestr("b0.npy", npy("<d", (4,), [0.0] * 4))
+        bundle.writestr("W1.npy", npy("<d", (4, 2), [-0.5 + k / 7 for k in range(8)]))
+        bundle.writestr("b1.npy", npy("<d", (2,), [0.1, -0.1]))
+    (f / "export_policy.json").write_text(json.dumps({"kind": "mlp", "obs": ["a", "b", "c"], "act_dim": 2, "hidden": [4],
+                                                      "activation": "tanh", "weights": "export_weights.npz",
+                                                      "obs_norm": {"mean": [0, 0, 0], "std": [1, 2, 1]},
+                                                      "act_scale": [1.0, 0.5]}))
+    _cube = "".join(f"v {x} {y} {z}\n" for x in (0, 1) for y in (0, 1) for z in (0, 1)) + \
+        "f 1 2 4\nf 1 4 3\nf 5 7 8\nf 5 8 6\nf 1 5 6\nf 1 6 2\nf 3 4 8\nf 3 8 7\nf 1 3 7\nf 1 7 5\nf 2 6 8\nf 2 8 4\n"
+    (f / "r2s_box.obj").write_text(_cube)
+    (f / "r2s_lid.obj").write_text(_cube.replace(" 0\n", " 1.00\n").replace(" 1\n", " 1.05\n"))
+    _c, _s = math.cos(math.radians(60)), math.sin(math.radians(60))
+    _lid = [[1, 0, 0, 0], [0, _c, -_s, 1 - _c + _s], [0, _s, _c, 1 - _s - _c], [0, 0, 0, 1]]   # about x through (0, 1, 1)
+    (f / "r2s_scene.json").write_text(json.dumps({"parts": [{"name": "box", "file": "r2s_box.obj"},
+                                                            {"name": "lid", "file": "r2s_lid.obj", "parent": "box",
+                                                             "poses": [sum(_lid, [])]}]}))
+    (f / "line.json").write_text(json.dumps({"schema": "render.line.v1", "shift_s": 28800, "warmup_s": 1800, "stations": [
+        {"id": "pick", "cycle_s": [9, 2]}, {"id": "pack", "cycle_s": 11, "buffer": 3, "transport_s": 6,
+                                            "mtbf_s": 3600, "mttr_s": [120, 60]}]}))
+    (f / "tetra.obj").write_text("v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 1 4 3\nf 2 3 4\n")
     (f / "crowd.json").write_text(json.dumps({"schema": "render.crowd.v1", "area": [-10, -10, 10, 10],
         "obstacles": [{"center": [0, 0], "radius": 1}],
         "groups": [{"id": g, "count": 20, "spawn": a, "goal": b, "speed": [1.3, 0.2], "radius": 0.25,
                     "variants": ["red", "blue", "grey"]}
                    for g, a, b in (("a", [-9, -3, -7, 3], [7, -3, 9, 3]), ("b", [7, -3, 9, 3], [-9, -3, -7, 3]))]}))
+    # vehicle.run's car round an octagon and plan.motion's minimum-snap flight (NumPy only)
+    (f / "vehicle.json").write_text(json.dumps({"schema": "render.vehicle.v1", "system": "road", "loop": True, "speed": 10,
+        "path": [[30, 0], [21.2, 21.2], [0, 30], [-21.2, 21.2], [-30, 0], [-21.2, -21.2], [0, -30], [21.2, -21.2], [30, 0]]}))
+    (f / "problem.json").write_text(json.dumps({"schema": "render.plan.v1", "method": "min_snap", "speed": 1.5,
+        "waypoints": [[0, 0, 1], [3, 0, 2], [3, 3, 2]], "mass": 1.0, "thrust_max_total": 24.0}))
+    (f / "nav.json").write_text(json.dumps({"schema": "render.nav.v1", "method": "scan",
+        "world": {"area": [0, 0, 10, 8], "obstacles": [{"box": [3, 2, 4, 6]}]}, "poses": [[1 + 0.1 * i, 1, 0] for i in range(40)]}))
+    (f / "flow.json").write_text(json.dumps({"schema": "render.crowd_flow.v1", "method": "walls",
+        "walls": [[6, 0, 6, 6]], "doors": [[6, 2.4, 6, 3.6]]}))
     # the measures' inputs: a moving joint trace and a run record (replayed against itself)
     (f / "motion.json").write_text(json.dumps({"fps": 10, "up": "z", "joints": {"hips": [[0.1 * i, 0, 0.9] for i in range(10)]}}))
     # measure.trace's object log (scored against itself) and score.from_cuts' cut of three hard hits under a.cue.json
@@ -1941,6 +3093,30 @@ def fixture(folder):
         obj += [f"v {low[0] + c[0] * size[0]} {low[1] + c[1] * size[1]} {low[2] + c[2] * size[2]}" for c in corners]
         obj += ["f " + " ".join(str(8 * n + i + 1) for i in q) for q in quads]
     (f / "bracket.obj").write_text("\n".join(obj) + "\n")
+    # rig.build's spec: a two-bone arm along the bracket's long side, the second bone tracked by an IK control,
+    # bound by weights given vertex by vertex (the bracket's corners lie 0.7 units off the bones, outside any
+    # envelope): the long box's four far corners follow tip, every other corner root. nodes.build's spec: one
+    # material and one geometry group, each read back.
+    (f / "rig_spec.json").write_text(json.dumps({"schema": "render.rig_spec.v1", "bind": "weights", "bones": [
+        {"name": "root", "head": [-1.5, 0, 0], "tail": [0, 0, 0]},
+        {"name": "tip", "head": [0, 0, 0], "tail": [1.5, 0, 0], "parent": "root", "connect": True},
+        {"name": "ik", "head": [1.5, 0, 0.5], "tail": [1.5, 0, 1.0], "deform": False}],
+        "weights": {"bracket": {"tip": [[i, 1.0] for i in (1, 2, 5, 6)],
+                                "root": [[i, 1.0] for i in (0, 3, 4, 7, *range(8, 16))]}},
+        "constraints": [{"bone": "tip", "target": "ik", "type": "IK", "chain": 2}]}))
+    # rig.spring's chains: rig.build's arm (rigged.blend, copied from its case) hangs under gravity for 24 frames.
+    (f / "spring_chains.json").write_text(json.dumps({"schema": "render.spring_bones.v1", "chains": [
+        {"bones": ["root", "tip"], "stiffness": 0.1, "damping": 0.1}]}))
+    (f / "nodes_spec.json").write_text(json.dumps({"schema": "render.node_tree.v1", "trees": [
+        {"name": "smoke_paint", "kind": "shader", "nodes": [
+            {"name": "bsdf", "type": "ShaderNodeBsdfPrincipled", "inputs": {"Roughness": 0.3}},
+            {"name": "out", "type": "ShaderNodeOutputMaterial", "location": [300, 0]}],
+         "links": [["bsdf", "BSDF", "out", "Surface"]]},
+        {"name": "smoke_grid", "kind": "geometry",
+         "interface": [{"name": "Geometry", "in_out": "OUTPUT", "socket_type": "NodeSocketGeometry"}],
+         "nodes": [{"name": "grid", "type": "GeometryNodeMeshGrid", "inputs": {"Vertices X": 4, "Vertices Y": 4}},
+                   {"name": "out", "type": "NodeGroupOutput", "location": [300, 0]}],
+         "links": [["grid", "Mesh", "out", "Geometry"]]}]}))
     # measure.mesh_match's candidate: the same bracket moved 0.02 units along x, so its six silhouettes and its Chamfer
     # distance against the bracket are close but not exact.
     (f / "bracket_shift.obj").write_text("\n".join(
@@ -1988,6 +3164,7 @@ def fixture(folder):
     # blender.render's liquid: a 32-resolution Mantaflow dam break, built by a GPL scene script that ships with the
     # worker (Blender Python stays out of this recipe).
     shutil.copyfile("/opt/render/render/worker/liquid_smoke_scene.py", f / "liquid_scene.py")
+    shutil.copyfile("/opt/render/render/worker/gas_smoke_scene.py", f / "gas_scene.py")
     (f / "clipbox.json").write_text(json.dumps({"objects": [{"box": [60, 40, 260, 200]}]}))
     # motion.match's path (a 3 m walk, then a second's stand) and motion.retarget's source: a three-frame BVH with the CMU skeleton's
     # names (hips, spine, neck, head, arms, legs), rising and bending the knees a little; the figure is human.build's.
@@ -2159,6 +3336,91 @@ def fixture(folder):
     # A page without GSAP that paints its colour on the body: every image captures it, and the frame must show it.
     (f / "plain.html").write_text('<!doctype html><html><body style="margin:0;background:#2a6"><div id="root" data-composition-id="main" data-width="320" data-height="240" data-duration="1" style="width:320px;height:240px"></div></body></html>')
     (f / "index.html").write_text('<!doctype html><html><head><meta charset="UTF-8"><script src="vendor/gsap.min.js"></script></head><body><div id="root" data-composition-id="main" data-width="64" data-height="64" data-duration="1" style="background:#123"></div><script>window.__timelines={main:gsap.timeline({paused:true})};</script></body></html>')
+    # Fixtures of the 13 Dec 2026 rows: three bars on one baseline with their data, a page's tokens and its styles, a
+    # 20 mm box as ASCII STL, three play summaries that reached their goal, a one-slide deck and three timed words.
+    (f / "bars.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="110">'
+                                '<rect x="10" y="90" width="20" height="10"/><rect x="40" y="80" width="20" height="20"/>'
+                                '<rect x="70" y="60" width="20" height="40"/></svg>')
+    (f / "bars.json").write_text(json.dumps([1, 2, 4]))
+    # motion.spring's chain (a three-link cape under a moving anchor) and puppet.from_layers' one-layer drawing
+    # an ICC profile for image.print_export's LittleCMS conversion: the built-in sRGB, written by Pillow's ImageCms
+    sh("/opt/tools/gfx/bin/python", "-c", "import sys; from PIL import ImageCms; open(sys.argv[1], 'wb').write("
+       "ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())", str(f / "press.icc"))
+    (f / "chains.json").write_text(json.dumps({"schema": "render.spring_chains.v1", "fps": 24, "frames": 24, "chains": [
+        {"id": "cape", "anchor": [[0, 100, 100], [12, 300, 100]], "links": [40, 40, 30], "parts": ["c1", "c2", "c3"]}]}))
+    (f / "lines.json").write_text(json.dumps({"schema": "render.perspective_lines.v1", "size": [640, 480], "groups": [
+        {"axis": "x", "lines": [[0, 100, 300, 190], [0, 400, 300, 250]]},
+        {"axis": "y", "lines": [[640, 120, 400, 190], [640, 380, 400, 260]]}]}))
+    with zipfile.ZipFile(f / "puppet.ora", "w") as ora:
+        ora.writestr("mimetype", "image/openraster")
+        ora.writestr("stack.xml", '<image w="640" h="480"><stack><layer name="body" src="data/body.png" x="0" y="0"/></stack></image>')
+        ora.write(f / "still.png", "data/body.png")
+    # splat.camera_path's scene: 64 opaque points on a unit cube's corners and edges, ASCII PLY with opacity.
+    (f / "cloud.ply").write_text("ply\nformat ascii 1.0\nelement vertex 64\nproperty float x\nproperty float y\n"
+                                 "property float z\nproperty float opacity\nend_header\n"
+                                 + "".join(f"{i % 4 - 1.5} {(i // 4) % 4 - 1.5} {i // 16 - 1.5} 4\n" for i in range(64)))
+    # Fixtures of the 14 Dec 2026 delivery rows: named numbers and a one-section report, a lab's tests and its solution,
+    # and a task scene of a table and a cabinet with three cubes.
+    (f / "rep_numbers.json").write_text(json.dumps({"success": {"value": 0.92, "interval": [0.88, 0.95], "digits": 2}}))
+    (f / "rep_doc.json").write_text(json.dumps({"title": "Smoke", "sections": [{"heading": "Result", "text": "Success {{success}}."}]}))
+    (f / "lab_tests.py").write_text("def test_square():\n    assert sub.square(3) == 9\n")
+    (f / "lab_solution.py").write_text("def square(x):\n    return x * x\n")
+    (f / "asm_base.obj").write_text("v 0 0 0\nv 0 0 1\nv 0 1 0\nv 0 1 1\nv 1 0 0\nv 1 0 1\nv 1 1 0\nv 1 1 1\n"
+                                    "f 1 2 4 3\nf 5 7 8 6\nf 1 5 6 2\nf 3 4 8 7\nf 1 3 7 5\nf 2 6 8 4\n")
+    (f / "asm.json").write_text(json.dumps({"parts": [{"name": "base", "mesh": "asm_base.obj"}]}))
+    (f / "odom.csv").write_text("t,left,right,x,y,yaw\n" + "".join(
+        f"{k},{k * 0.1},{k * (0.1 if k < 10 else 0.2)},{0.005 * k},{0.0 if k < 10 else 0.0001 * (k - 9) ** 2},{0.0 if k < 10 else 0.02 * (k - 9)}\n"
+        for k in range(20)))
+    (f / "task_scene.json").write_text(json.dumps({"fixtures": [{"kind": "table", "name": "table"}, {"kind": "cabinet", "name": "cab", "pos": [1.2, 0]}],
+                                                   "objects": [{"name": "cube", "shape": "box", "size": [0.025, 0.025, 0.025], "on": "table", "count": 3}]}))
+    (f / "tokens.json").write_text(json.dumps({"color": {"ink": "#111111", "paper": "#ffffff"}, "size": [16], "space": [8],
+                                               "pairs": [{"text": "ink", "on": "paper", "min": 4.5}]}))
+    (f / "tokens.css").write_text("p { color: #111111; background: #ffffff; font-size: 16px; margin: 8px; }\n")
+    corners = [(x, y, z) for x in (0, 20) for y in (0, 20) for z in (0, 20)]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]   # outward, as quads
+    stl = ["solid box"]
+    for a, b, c, d in faces:
+        for tri in ((a, b, c), (a, c, d)):
+            stl += ["facet normal 0 0 0", "outer loop", *("vertex %d %d %d" % corners[i] for i in tri), "endloop", "endfacet"]
+    (f / "box.stl").write_text("\n".join(stl + ["endsolid box"]) + "\n")
+    # the robot model rows' arm: a base, a limited shoulder hinge with a geared motor, and a forearm
+    (f / "arm.xml").write_text('<mujoco model="arm"><worldbody><body name="base" pos="0 0 0.5">'
+                               '<geom name="base_box" type="box" size="0.05 0.05 0.05" mass="2"/>'
+                               '<body name="upper" pos="0.1 0 0.05"><joint name="shoulder" axis="0 1 0" range="-1 1.5"/>'
+                               '<geom name="tip" type="capsule" fromto="0 0 0 0.3 0 0" size="0.02" mass="1"/>'
+                               '</body></body></worldbody><actuator><motor name="m" joint="shoulder" '
+                               'ctrlrange="-1 1" gear="20"/></actuator></mujoco>\n')
+    (f / "arm_limits.json").write_text(json.dumps({"clearance": [{"a": "tip", "b": "base_box", "min_m": 0.01}],
+                                                   "motors": [{"joint": "shoulder", "stall_torque": 1.0,
+                                                               "no_load_speed": 50, "ratio": 20}]}))
+    for n, tick in enumerate((10, 12, 20), 1):
+        (f / f"play{n}.json").write_text(json.dumps({"goal": "won", "goal_tick": tick, "milestones": {"won": tick},
+                                                     "stalls": 0, "diverged": False}))
+    (f / "deck.md").write_text("---\nmarp: true\n---\n\n# Smoke\n\none line\n\n---\n\n# Two\n\n- a point\n")
+    # mesh.skin_transfer: a two-bone arm (a 0.05 m tube, 0 to 0.6 m) and a sleeve 1 cm outside it over its upper half.
+    def tube(radius, z0, z1, rings=12, around=12):
+        v = [[radius * math.cos(2 * math.pi * a / around), radius * math.sin(2 * math.pi * a / around),
+              z0 + (z1 - z0) * r / rings] for r in range(rings + 1) for a in range(around)]
+        faces = []
+        for r in range(rings):
+            for a in range(around):
+                i, j = r * around + a, r * around + (a + 1) % around
+                faces += [[i, j, i + around], [j, j + around, i + around]]
+        return v, faces
+    arm_v, arm_f = tube(0.05, 0.0, 0.6)
+    upper = [[i, round(min(1.0, max(0.0, (0.4 - p[2]) / 0.2)), 4)] for i, p in enumerate(arm_v)]
+    (f / "arm_skin.json").write_text(json.dumps({"vertices": arm_v, "faces": arm_f, "groups": {
+        "upper": [[i, w] for i, w in upper if w > 0], "lower": [[i, round(1 - w, 4)] for i, w in upper if w < 1]}}))
+    sleeve_v, sleeve_f = tube(0.06, 0.3, 0.6)
+    (f / "sleeve.json").write_text(json.dumps({"vertices": sleeve_v, "faces": sleeve_f}))
+    (f / "demo.tape").write_text("Output ignored.gif\nSet FontSize 20\nSet Width 640\nSet Height 320\n"
+                                 "Type \"cat note.txt\"\nEnter\nSleep 1s\n")
+    (f / "note.txt").write_text("Render Box records terminals\n")
+    (f / "deck.json").write_text(json.dumps({"slides": [{"title": "Smoke", "bullets": ["one line", "a second line"],
+                                                         "notes": "said aloud"}]}))
+    said = [{"word": "hello", "start": 0.0, "end": 0.4}, {"word": "big", "start": 0.45, "end": 0.7},
+            {"word": "world", "start": 0.9, "end": 1.4}]
+    (f / "words.json").write_text(json.dumps({"words": said, "segments": [{"text": "hello big world", "words": said}]}))
 
 
 #: interactive.play's engines that only an image's own bake proves (the worker's tool_run.BAKE_PROVEN_ENGINES, their one
@@ -2166,14 +3428,30 @@ def fixture(folder):
 #: report (versions.tool_ops), and the worker refuses an engine whose case did not pass here, and on any image with no
 #: such report (tool_run.play_engines_proven).
 from render.worker.tool_run import BAKE_PROVEN_ENGINES
+
+
+# NEEDS_WEIGHTS: a case whose weight set (images/weights/<set>.json) is pulled on demand runs only on a machine that
+# already holds the set, and is skipped until the set is mirrored. No image carries these weights.
+WEIGHTS_ROOT = os.environ.get("RENDER_WEIGHTS_DIR", "/opt/render/weights")
+
+
+def mirrored(name):
+    return os.path.isdir(os.path.join(WEIGHTS_ROOT, name))
+
+
 CASES = [
     ("web.snapshot", {"at": 0}, ["index.html"], ["frame.png"]),
     ("web.capture", {"fps": 1}, ["plain.html"], ["capture.mp4"]),
     ("glsl.render", {"shader": "wave.frag", "seconds": 1, "width": 64, "height": 64, "fps": 10}, ["wave.frag"], ["shader.mp4"]),
+    # glsl.render's webgl-noise libraries put in front of a shader that calls three of them
+    ("glsl.render", {"shader": "noise.frag", "noise": ["simplex3d", "cellular2d", "psrdnoise2d"], "still": True, "width": 64,
+                     "height": 64}, ["noise.frag"], ["frame.png"]),
     ("lottie.render", {"animation": "blank.json"}, ["blank.json"], ["lottie.mp4"]),
     ("manim.render", {"script": "scene.py", "scene": "Dot1", "quality": "l", "format": "png"}, ["scene.py"], ["Dot1.png"]),
     ("mermaid.render", {"diagram": "flow.mmd", "format": "png"}, ["flow.mmd"], ["diagram.png"]),
     ("graphviz.render", {"graph": "graph.dot", "format": "png"}, ["graph.dot"], ["graph.png"]),
+    ("d2.render", {"diagram": "arch.d2", "layout": "elk"}, ["arch.d2"], ["diagram.svg"]),
+    ("tokens.build", {"tokens": "tokens.json", "platforms": ["css", "android"]}, ["tokens.json"], ["css/variables.css", "android/tokens.xml", "tokens-report.json"]),
     # the measures write their report whatever its verdict
     ("measure.replay", {"record": "record.json", "rerun": "record.json"}, ["record.json"], ["metrics.json"]),
     ("measure.motion", {"motion": "motion.json"}, ["motion.json"], ["metrics.json"]),
@@ -2210,8 +3488,88 @@ CASES = [
      ["humanoid.xml", "trace.npz", "fit_gravity.json"], ["fit.json", "model_fit.xml", "rows.npz", "metrics.json", "report.json"]),
     ("measure.trajectory", {"model": "humanoid.xml", "target": "trace.npz", "candidate": "trace.npz"},
      ["humanoid.xml", "trace.npz"], ["metrics.json"]),
+    # physics.optimize samples gravity on 8 Sobol rows and searches; measure.convergence gates a second-order table
+    ("physics.optimize", {"model": "humanoid.xml", "design": "design_gravity.json", "samples": 8, "max_evals": 60},
+     ["humanoid.xml", "design_gravity.json"], ["optimum.json", "samples.json", "model_best.xml", "rows.npz", "metrics.json", "report.json"]),
+    ("measure.convergence", {"errors": "errors.json"}, ["errors.json"], ["metrics.json"]),
+    # mesh.volume meshes a plate with a hole; fem.solve carries heat across a square; flow.lbm runs past a cylinder
+    ("mesh.volume", {"domain": "plate.json", "h": 0.05}, ["plate.json"],
+     ["mesh.npz", "mesh.vtu", "quality.json", "metrics.json"]),
+    ("fem.solve", {"mesh": "square.npz", "problem": "heat_square.json"}, ["square.npz", "heat_square.json"],
+     ["solution.npz", "solution.vtu", "field.png", "probes.json", "metrics.json"]),
+    # mesh.flex makes the square a 2 mm sheet held at one edge; mesh.from_depth fuses six views of a 0.3 m sphere
+    ("mesh.flex", {"mesh": "square.npz", "young": 1e5, "thickness": 0.002, "pin": [0, 0, 0.001, 1],
+                   "pos": [0, 0, 0.5]}, ["square.npz"], ["flex.xml", "metrics.json"]),
+    ("mesh.from_depth", {"views": "views.json"}, ["views.json"] + [f"depth{i}.npy" for i in range(6)],
+     ["mesh.obj", "tsdf.npz", "metrics.json"]),
+    ("flow.lbm", {"domain": "cylinder.json", "size": [240, 80], "steps": 2000, "reynolds": 20}, ["cylinder.json"],
+     ["flow.npz", "forces.json", "field.png", "vorticity.png", "metrics.json"]),
     ("crowd.run", {"crowd": "crowd.json", "steps": 100, "count": 2, "export_row": 0},
      ["crowd.json"], ["rows.npz", "measures.json", "report.json", "cache/tracks.json"]),
+    ("cloth.sim", {"scene": "drape.media.json", "steps": 60, "iterations": 8, "export_row": 0},
+     ["drape.media.json"], ["rows.npz", "measures.json", "report.json", "cache/cloth.obj", "cache/tracks.json"]),
+    ("particles.cpu", {"scene": "sand.media.json", "material": "sand", "steps": 300, "spacing": 0.02},
+     ["sand.media.json"], ["rows.npz", "measures.json", "report.json"]),
+    ("waves.solve", {"scene": "slits.media.json", "steps": 900, "frames": 2},
+     ["slits.media.json"], ["rows.npz", "measures.json", "report.json", "field.png", "frames/f0000.png"]),
+    ("points.grid", {"points": "stairs.ply", "cell_m": 0.05}, ["stairs.ply"],
+     ["rows.npz", "measures.json", "report.json", "hfield.bin", "hfield.png", "hfield.xml"]),
+    ("tactile.patch", {"contacts": "press.contacts.json"}, ["press.contacts.json"], ["rows.npz", "measures.json", "report.json"]),
+
+    ("vehicle.run", {"vehicle": "vehicle.json", "steps": 500, "count": 2, "export_row": 0},
+     ["vehicle.json"], ["rows.npz", "measures.json", "report.json", "cache/tracks.json"]),
+    ("plan.motion", {"problem": "problem.json"}, ["problem.json"], ["plan.json", "trajectory.json", "metrics.json"]),
+    ("nav.map", {"nav": "nav.json", "seed": 1}, ["nav.json"], ["scans.npz", "metrics.json"]),
+    ("crowd.flow", {"flow": "flow.json"}, ["flow.json"], ["obstacles.json", "metrics.json"]),
+    # orbit.run steps the satellite through its burn and exports its track; mesh.fracture cuts a box with an impactor
+    # and a convex .obj into pieces and their MuJoCo model
+    ("orbit.run", {"orbit": "orbit.json", "dt": 10.0, "steps": 600, "export_row": 0, "export_scale": 1e-6},
+     ["orbit.json"], ["rows.npz", "measures.json", "report.json", "cache/tracks.json"]),
+    ("mesh.fracture", {"box": [1, 0.5, 0.2], "pieces": 12, "impact": [0.4, 0, 0.1], "impactor_radius": 0.05,
+                       "impactor_mass": 2, "impactor_pos": [0.8, 0, 0.1], "impactor_vel": [-5, 0, 0]},
+     [], ["fracture.xml", "pieces.json", "report.json", "pieces/piece_000.obj"]),
+    ("mesh.fracture", {"mesh": "tetra.obj", "pieces": 6}, ["tetra.obj"], ["fracture.xml", "pieces.json", "report.json"]),
+    # heat.grid sweeps a chip's power on an aluminium plate and draws frames; line.flow runs a two-station shift
+    ("heat.grid", {"heat": "heat.json", "duration": 60, "samples": 10, "vary": "power", "target": "0", "values": [0.5, 1.0],
+                   "frames": True}, ["heat.json"], ["rows.npz", "measures.json", "report.json", "frames/frame_000.png"]),
+    ("line.flow", {"line": "line.json", "count": 2, "export_row": 0}, ["line.json"],
+     ["rows.npz", "measures.json", "report.json", "events.json"]),
+    # orbit.transfer plans a sat-to-station transfer; orbit.tle seeds a run from a TLE; mjcf.conveyor writes a belt;
+    # measure.clearance checks an arm against a fence and an operator zone
+    ("orbit.transfer", {"orbit": "orbit2.json", "body": "sat", "target": "station", "tof_values": [1500, 2500, 3500],
+                        "rendezvous": True}, ["orbit2.json"], ["orbit.json", "transfer.json", "report.json"]),
+    ("orbit.tle", {"tle": "sats.tle"}, ["sats.tle"], ["orbit.json", "states.json", "report.json"]),
+    ("mjcf.conveyor", {"length": 2, "speed": 0.3}, [], ["conveyor.xml", "conveyor.json", "report.json"]),
+    ("measure.clearance", {"model": "cell.xml", "trace": "cell.npz", "clearance": "clearance.json"},
+     ["cell.xml", "cell.npz", "clearance.json"], ["clearance.json", "metrics.json", "report.json"]),
+    # fracture.crack cracks a notched plate in tension; mesh.explode explodes and cuts two parts; thermal.register
+    # lays a clip made from a heat.grid field back on it
+    ("fracture.crack", {"size": [0.03, 0.03], "dx": 0.001, "E": 3e9, "density": 1200, "G_c": 300,
+                        "notches": [0, 0.015, 0.008, 0.015], "speed": 1.0, "duration": 0.0002, "frames": 6}, [],
+     ["crack.npz", "crack.json", "report.json"]),
+    ("mesh.explode", {"model": "parts.obj", "frames": 8, "section_point": [0.2, 0.2, 0.2], "section_normal": [0, 0, 1]},
+     ["parts.obj"], ["exploded.obj", "explode.json", "section.obj", "report.json"]),
+    ("thermal.register", {"thermal": "thermal.npz", "sim": "heat_rows.npz", "cell_m": 0.001,
+                          "marks": [5, 5, 85, 5, 85, 45, 5, 45], "grid_marks": [0, 0, 0.02, 0, 0.02, 0.01, 0, 0.01]},
+     ["thermal.npz", "heat_rows.npz"], ["registered.npz", "metrics.json", "report.json"]),
+    # policy.export writes and checks a small policy as ONNX; real2sim.mjcf hinges a lid on a box from two states
+    ("policy.export", {"policy": "export_policy.json", "weights": "export_weights.npz", "samples": 256},
+     ["export_policy.json", "export_weights.npz"], ["policy.onnx", "export.json", "metrics.json", "report.json"]),
+    ("real2sim.mjcf", {"scene": "r2s_scene.json", "parts": ["r2s_box.obj", "r2s_lid.obj"]},
+     ["r2s_scene.json", "r2s_box.obj", "r2s_lid.obj"], ["scene.xml", "scene.json", "meshes/lid.obj", "report.json"]),
+    # track.ground puts a walker on a four-mark floor; measure.dynamics finds a held pendulum's torque
+    ("track.ground", {"people": "people.json", "ground": "ground.json"}, ["people.json", "ground.json"],
+     ["cache/tracks.json", "metrics.json", "report.json"]),
+    ("measure.dynamics", {"model": "pendulum.xml", "trace": "pendulum.npz"}, ["pendulum.xml", "pendulum.npz"],
+     ["dynamics.npz", "metrics.json", "report.json"]),
+    ("assembly.mjcf", {"assembly": "fourbar.assembly.json", "drive": "j_crank", "drive_range": [0, 1], "steps": 11},
+     ["fourbar.assembly.json"], ["model.xml", "rows.npz", "measures.json", "report.json"]),
+    ("terrain.track", {"soil": "dry_sand", "mass_kg": 2000, "path": [0, 0, 2, 0]}, [],
+     ["hfield.bin", "rows.npz", "measures.json", "report.json"]),
+    ("fit.actuator", {"logs": "servo.logs.json", "holdout": [1], "substeps": 4}, ["servo.logs.json"],
+     ["fit.json", "rows.npz", "measures.json", "report.json"]),
+    ("ik.coupled", {"assembly": "fourbar.assembly.json"}, ["fourbar.assembly.json"],
+     ["references.json", "rows.npz", "measures.json", "report.json"]),
     ("typst.compile", {"document": "doc.typ"}, ["doc.typ"], ["document.pdf"]),
     ("sandbox.run", {"runtime": "python", "entry": "plot.py"}, ["plot.py"], ["plot.png"]),
     ("sandbox.run", {"runtime": "bash", "entry": "probe.sh", "outputs": "declared", "paths": ["out/v.txt"]}, ["probe.sh"], ["v.txt"]),
@@ -2227,14 +3585,114 @@ CASES = [
     *[("image.convert", {"image": "still.png", "format": f, "width": 320}, ["still.png"], [f"image.{s}"])
       for f, s in (("png", "png"), ("jpeg", "jpg"), ("webp", "webp"), ("avif", "avif"), ("tiff", "tif"), ("gif", "gif"))],
     ("image.cutout", {"image": "still.png", "mask": "mask.png", "feather": 2}, ["still.png", "mask.png"], ["cutout.png"]),
+    # image.depth_layers with a given depth (mask.png: the left half near) and the edge-carried plate: no model needed.
+    ("image.depth_layers", {"image": "still.png", "depth": "mask.png", "layers": 2, "plate_fill": "edge", "reveal": 8},
+     ["still.png", "mask.png"], ["layer_00.png", "layer_01.png", "depth.png", "report.json"]),
     # image.pixel_clean recovers both frames' 32 x 24 grid as one grid and one palette (checked below)
     ("image.pixel_clean", {"frames": ["pix1.png", "pix2.png"]}, ["pix1.png", "pix2.png"],
      ["frames/0001.png", "frames/0002.png", "preview.png", "pixel.json"]),
+    # color.film_lut bakes Vision3 250D printed on 2393 at 17 points; its grey ramp must rise (checked below)
+    ("color.film_lut", {"stocks": ["Kodak Vision3 250D 5207", "Kodak Vision Premier 2393"], "size": 17}, [],
+     ["film.cube", "film.json"]),
+    # image.qrcode draws a link at level H; OpenCV's detector in the tool venv must read it back (checked below)
+    ("image.qrcode", {"texts": ["https://example.com/render-box?card=7", "card 8"], "error": "H", "box": 8}, [],
+     ["qr/0001.png", "qr/0001.svg", "qr/0002.png", "qr.json"]),
+    # image.dither turns two frames of the test card into four colours with a fixed pattern (checked below)
+    ("image.dither", {"frames": ["pix1.png", "pix2.png"], "palette": ["#000000", "#ff0000", "#00ff00", "#ffffff"],
+                      "method": "bayer8", "scale": 2}, ["pix1.png", "pix2.png"],
+     ["frames/0001.png", "frames/0002.png", "dither.json"]),
+    # env.rollout: the reach policy on four resets drawn from seed 1 succeeds on each (checked below)
+    ("env.rollout", {"package": "reach.zip", "policy": "reach_policy.py", "count": 4, "seed": 1,
+                     "randomize": "reach_ranges.json"},
+     ["reach.zip", "reach_policy.py", "reach_ranges.json"], ["metrics.json", "rollouts.npz", "report.json"]),
+    # policy.train: two iterations of the random search on the reach package write a linear policy file (checked below)
+    ("policy.train", {"package": "reach.zip", "method": "search", "iterations": 2, "directions": 2, "resets": 1, "seed": 1},
+     ["reach.zip"], ["policy.json", "weights.npz", "training.json"]),
+    # sensor.simulate reads the humanoid's sensors at its initial state with seeded noise; dataset.labels labels it
+    # from its side camera at 64 x 48
+    ("sensor.simulate", {"model": "humanoid.xml", "noise_std": [0.01], "seed": 1}, ["humanoid.xml"],
+     ["sensors.npz", "sensors.json"]),
+    ("dataset.labels", {"model": "humanoid.xml", "cameras": ["side"], "size": [64, 48], "rgb": False}, ["humanoid.xml"],
+     ["dataset.zip", "labels.json", "recipe.json"]),
+    ("env.rollout", {"package": "reach.zip", "policy": "reach_policy.py", "count": 4, "seed": 1},
+     ["reach.zip", "reach_policy.py"], ["metrics.json", "rollouts.npz", "report.json"]),
+    # demo.generate: the waypoint expert on two resets, failures kept; log.read and log.write round an MCAP and a record;
+    # dataset.read reads the record back to the rollout form
+    ("demo.generate", {"package": "reach.zip", "expert": "waypoints", "waypoints": "reach_waypoints.json", "count": 2,
+                       "keep": "all"}, ["reach.zip", "reach_waypoints.json"], ["rollouts.npz", "metrics.json", "report.json"]),
+    ("log.read", {"log": "run.mcap"}, ["run.mcap"], ["topics.json", "report.json", "series/arm.csv"]),
+    ("log.write", {"record": "record.npz", "hz": 10}, ["record.npz"], ["log.mcap", "report.json"]),
+    ("dataset.read", {"dataset": "record.npz"}, ["record.npz"], ["rollouts.npz", "report.json"]),
+    # data.read reads the CT slice to Hounsfield units
+    ("data.read", {"data": "slice.dcm"}, ["slice.dcm"], ["arrays.npz", "data.json"]),
+    # rl.train: a short PPO run on the reach package; labels.points, filter.state and export.fmu on their small inputs
+    ("rl.train", {"package": "reach.zip", "steps": 512, "rollout_steps": 256}, ["reach.zip"],
+     ["policy.json", "weights.npz", "training.json"]),
+    ("labels.points", {"points": "cloud.npz", "camera": "cloud_camera.json"}, ["cloud.npz", "cloud_camera.json"],
+     ["labels.json", "tracks.txt", "report.json"]),
+    ("filter.state", {"series": "readings.csv", "columns": ["q"]}, ["readings.csv"], ["filtered.csv", "report.json"]),
+    # dataset.render draws the cloud from the labels camera; demo.generate drives the crowd through its step adapter
+    ("dataset.render", {"points": "cloud.npz", "camera": "cloud_camera.json", "width": 64, "height": 48},
+     ["cloud.npz", "cloud_camera.json"], ["images.npz", "masks.npz", "sheet.png", "report.json"]),
+    ("demo.generate", {"package": "crowd_env.json", "count": 1, "samples": 8, "plan_steps": 4, "iterations": 2,
+                       "keep": "all"}, ["crowd_env.json"], ["rollouts.npz", "metrics.json", "report.json"]),
+    ("export.fmu", {"model": "plant.json"}, ["plant.json"], ["model.fmu", "reference.csv", "report.json"]),
+    # fmu.run simulates the FMU export.fmu just wrote; policy.chunks trains on a small random record; video.tag_poses
+    # finds the two tags on the card
+    ("fmu.run", {"fmu": "model.fmu", "stop_time": 1.0}, ["model.fmu"], ["rows.csv", "fmu.json"]),
+    ("policy.chunks", {"record": "chunks.npz", "chunk": 4, "epochs": 2}, ["chunks.npz"],
+     ["policy.json", "weights.npz", "training.json"]),
+    ("video.tag_poses", {"video": "tags.mp4", "camera": "tags_camera.json", "size_m": 0.08, "pairs": [0, 1]},
+     ["tags.mp4", "tags_camera.json"], ["cache/tracks.json", "tags.json", "report.json"]),
+    # image.palette_lut builds a four-colour LUT and puts the test card on it (checked below)
+    ("image.palette_lut", {"palette": ["#000000", "#ff0000", "#00ff00", "#ffffff"], "mode": "nearest", "apply": "pix1.png"},
+     ["pix1.png"], ["palette.cube", "swatch.png", "lut.json", "applied.png"]),
+    # font.bitmap draws printable ASCII from DejaVu Sans Bold; sprite.tilemap writes a two-layer orthogonal map;
+    # sprite.slices cuts the 2x2x3 model into three slices holding its four voxels
+    ("font.bitmap", {"font": "face.ttf", "size": 24}, ["face.ttf"], ["font.fnt", "font.png", "font.json"]),
+    # font.msdf draws a word's letters as msdfgen fields and reads each back against FreeType (overlap in font.json)
+    ("font.msdf", {"font": "face.ttf", "size": 32, "chars": ["Render Box 0.2"]}, ["face.ttf"],
+     ["font.fnt", "font.png", "font.json"]),
+    ("sprite.tilemap", {"map": "map.json", "tiles": ["pix1.png", "pix2.png"]}, ["map.json", "pix1.png", "pix2.png"],
+     ["map.tmj", "tileset.png", "preview.png", "tilemap.json"]),
+    ("sprite.slices", {"model": "model.vox", "scale": 4}, ["model.vox"], ["slices.png", "preview.png", "slices.json"]),
+    # procgen.room, procgen.terrain and procgen.blocks write GLBs; measure.grain reads the test clip; image.streamlines hatches
+    # the still; image.torn_edge tears the mask cut-out; puppet.export writes both formats; liquid.surface skins drops
+    ("procgen.room", {"plan": "plan.json"}, ["plan.json"], ["room.glb", "room.json"]),
+    ("procgen.terrain", {"cells": 32, "erosion": 3, "trees": 10, "rocks": 5}, [], ["terrain.glb", "height.png", "scatter.json", "terrain.json"]),
+    ("procgen.blocks", {"grid": "grid.json"}, ["grid.json"], ["blocks.glb", "blocks.json"]),
+    ("measure.grain", {"video": "clip.mp4", "frames": 10}, ["clip.mp4"], ["grain.json"]),
+    ("image.streamlines", {"image": "still.png", "spacing": 4}, ["still.png"], ["lines.svg", "lines.png", "lines.json"]),
+    ("image.torn_edge", {"image": "pix1.png", "rim": 4}, ["pix1.png"], ["torn.png", "torn.json"]),
+    # svg.morph flattens a circle and a triangle and morphs one into the other
+    ("svg.morph", {"from": "shape_a.svg", "to": "shape_b.svg", "frames": 6, "width": 320}, ["shape_a.svg", "shape_b.svg"],
+     ["flat_from.svg", "flat_to.svg", "morph.mp4", "report.json"]),
+    ("puppet.export", {"rig": "rig.json", "curves": "rig.curves.jsonl"}, ["rig.json", "rig.curves.jsonl", "pix1.png", "pix2.png"],
+     ["skeleton_ske.json", "skeleton_tex.png", "skeleton_tex.json", "export.json"]),
+    ("puppet.export", {"rig": "rig.json", "curves": "rig.curves.jsonl", "format": "lottie"},
+     ["rig.json", "rig.curves.jsonl", "pix1.png", "pix2.png"], ["animation.json", "export.json"]),
+    ("liquid.surface", {"particles": "drops.csv", "cell": 0.01}, ["drops.csv"], ["liquid.json"]),
+    # sprite.pack packs the two pixel_clean frames and their twin into one atlas with two places (checked below)
+    ("sprite.pack", {"frames": ["pix1.png", "pix2.png", "pix1b.png"], "trim": False}, ["pix1.png", "pix2.png", "pix1b.png"],
+     ["atlas.png", "atlas.json", "pack.json"]),
     ("image.sheet", {"images": ["still.png", "mask.png"], "labels": ["1 the still", "2 its mask"], "mode": "pairs"}, ["still.png", "mask.png"], ["sheet.png", "sheet.json"]),
     ("image.edit", {"image": "still.png", "overlays": ["mask.png"], "format": "png", "ops": ['{"op":"crop","x":0,"y":0,"width":32,"height":32}', '{"op":"composite","image":"mask.png","x":0,"y":0,"opacity":0.5}', '{"op":"text","text":"ok","x":2,"y":2,"size":12}']}, ["still.png", "mask.png"], ["edited.png", "edit.json"]),
     *[("media.transcode", {"input": "clip.mp4", "container": c, "video": v}, ["clip.mp4"], [f"output.{c}"])
       for c, v in (("mp4", "h264"), ("mp4", "hevc"), ("webm", "vp9"), ("mkv", "av1"), ("mov", "prores"), ("gif", "gif"))],
     ("audio.process", {"audio": "tone.wav", "format": "mp3", "sample_rate": 44100, "loudness": -16}, ["tone.wav"], ["audio.mp3"]),
+    ("audio.fx", {"audio": "tone.wav", "highpass_hz": 80, "denoise_db": 12, "gate_db": -50, "deess": 0.5, "eq_hz": 3000, "eq_gain_db": 2,
+                  "compress_threshold_db": -20, "compress_ratio": 3, "tempo": 1.1, "echo_delay_ms": 60, "echo_decay": 0.3, "gain_db": -1,
+                  "lowpass_hz": 12000, "limit_db": -1}, ["tone.wav"], ["fx.wav"]),
+    ("video.grade", {"video": "clip.mp4", "lut": "identity.cube", "strength": 0.5, "container": "webm"}, ["clip.mp4", "identity.cube"], ["graded.webm"]),
+    ("video.alpha", {"video": "clip.mp4", "matte": "clip.mp4"}, ["clip.mp4"], ["alpha.webm"]),
+    ("video.gif", {"video": "clip.mp4", "fps": 8, "width": 160, "colors": 16, "dither": "bayer"}, ["clip.mp4"], ["anim.gif"]),
+    ("video.stabilize", {"video": "clip.mp4", "range_px": 32, "container": "webm"}, ["clip.mp4"], ["stable.webm"]),
+    ("audio.loudness", {"audio": "tone.wav", "target": -18}, ["tone.wav"], ["loudness.wav", "loudness.json"]),
+    ("audio.master_match", {"audio": "tone.wav", "reference": "chord.wav"}, ["tone.wav", "chord.wav"], ["mastered.wav", "master.json"]),
+    ("color.ocio_lut", {"transform": ["ACEScg", "sRGB - Display"], "size": 17}, [], ["ocio.cube", "ocio.json"]),
+    ("image.tonemap", {"frames": ["hdr.exr"], "exposure": 1}, ["hdr.exr"], ["frames/frame_0001.png", "tonemap.json"]),
+    # video.flow_raft on pix1 and its twin: the same pixels, so the flow is near zero and agrees almost everywhere.
+    ("video.flow_raft", {"frames": ["pix1.png", "pix1b.png"], "iters": 2}, ["pix1.png", "pix1b.png"], ["flow.json", "flow.npz"]),
     ("audio.measure", {"audio": "tone.wav", "start_s": 0.0, "end_s": 0.5}, ["tone.wav"], ["audio_measure.json"]),
     ("sound.cues", {}, ["a.cue.json"], ["cues.json"]),
     ("score.from_cuts", {"hits": [12, 36, 60], "fps": 24}, ["a.cue.json"], ["tempo.json", "score.json", "metrics.json"]),
@@ -2244,7 +3702,29 @@ CASES = [
     ("sound.resample", {"audio": "tone.wav", "semitones": 12, "slice": "grid", "bpm": 120, "grid_beats": "1/4"}, ["tone.wav"],
      ["resampled.wav", "instrument.sfz", "slices.json"]),
     ("sound.measure", {"audio": "tone.wav", "target_lufs": -16, "tolerance_lu": 20}, ["tone.wav"], ["metrics.json"]),
+    # music.beats reads the 120 beats a minute of song.wav; music.sections finds its one boundary at 16 s (checked below)
+    ("music.beats", {"audio": "song.wav", "fps": 24}, ["song.wav"], ["beats.json", "click.wav"]),
+    # audio.align places the 22 words of speech.txt on the speech sample; a low-score share over 0.1 fails the call
+    ("audio.align", {"audio": "speech.wav", "text": "speech.txt"}, ["speech.wav", "speech.txt"], ["alignment.json", "captions.srt"]),
+    # NEEDS_WEIGHTS chatterbox-nano: the speech sample's own words spoken again in its voice, the watermark read back
+    *([("audio.voice_clone", {"text": "speech.txt", "voice": "speech.wav", "consent": "clone_consent.json", "seed": 1},
+        ["speech.txt", "speech.wav", "clone_consent.json"], ["voice.wav", "report.json"])] if mirrored("chatterbox-nano") else []),
+    # NEEDS_WEIGHTS talkinghead: LivePortrait's check face speaking the speech sample (only where that still exists)
+    *([("video.portrait_speak", {"source": "speak_face.png", "audio": "speech.wav", "consent": "speak_consent.json"},
+        ["speak_face.png", "speech.wav", "speak_consent.json"], ["speaking.mp4", "report.json"])]
+      if mirrored("talkinghead") and os.path.isfile("/opt/tools/liveportrait/check_face.png") else []),
+    # NEEDS_WEIGHTS trustmark-q: an invisible mark in a test card, read back by the call itself (as written, JPEG 75,
+    # half size; a mark that does not read back fails it), and the unmarked card read as not found
+    *([("image.watermark", {"image": "busy.png", "payload": "smoke"}, ["busy.png"], ["marked.png", "watermark.json"]),
+       ("image.watermark_read", {"image": "busy.png"}, ["busy.png"], ["watermark.json"])] if mirrored("trustmark-q") else []),
+    ("music.sections", {"audio": "song.wav", "sections": 2, "min_section_s": 4}, ["song.wav"], ["sections.json"]),
     ("sound.patch", {"patch": "osc.pd", "seconds": 0.5}, ["osc.pd"], ["patch.wav", "report.json"]),
+    # video.planar_track follows a quad on the sliding plate: 19 frames on it sits 38 px left and 19 px up (checked below)
+    ("video.planar_track", {"video": "slide.mp4", "quad": ["120,80", "240,80", "240,180", "120,180"], "feature_region": "both"},
+     ["slide.mp4"], ["track.json", "check.png"]),
+    # video.corner_pin lays the red-and-white still on the plate's tracked quad for 20 frames (checked below)
+    ("video.corner_pin", {"video": "slide.mp4", "track": "slide.track.json", "insert": "still.png", "feather": 0},
+     ["slide.mp4", "slide.track.json", "still.png"], ["pin.json", "check.png"]),
     ("sound.design", {"design": "a.design.json"}, ["a.design.json"], ["design/hit.wav", "metrics.json"]),
     ("foley.events", {"events": "contacts.json", "map": "a.foley.json"}, ["contacts.json", "a.foley.json"],
      ["foley.wav", "hits.json", "metrics.json"]),
@@ -2259,6 +3739,9 @@ CASES = [
     ("media.evidence", {"source": "clip.mp4", "dense": [[0, 0.5]]}, ["clip.mp4"],
      ["probe.json", "cuts.json", "measure.json", "frames.tar", "audio/audio.json", "audio/audio-00.wav"]),
     ("web.pdf", {"page": "report.html"}, ["report.html", "still.png"], ["page.pdf"]),
+    # video.transition wipes from the 2 s plate to the 1 s test card over 0.4 s: one cut at 1.6 s, 2.6 s in all (checked below)
+    ("video.transition", {"clips": ["slide.mp4", "clip.mp4"], "transition": "wipeleft", "duration": 0.4, "fps": 10},
+     ["slide.mp4", "clip.mp4"], ["transition.json"]),
     ("media.concat", {"clips": [{"input": "clip.mp4", "in_s": 0, "out_s": 0.5, "caption": "100% one\nline two"},
                                 {"input": "clip.mp4", "in_s": 0.5, "cta": "Shop now"}], "width": 320, "height": 568},
      ["clip.mp4"], ["output.mp4"]),
@@ -2272,12 +3755,161 @@ CASES = [
     # The identity ops: the face composite from an edited matte (its report must say 0 outside the matte, checked
     # below), a voice conversion of the tone onto itself, a clean with the FFmpeg method (16-bit behind its high-pass,
     # 24-bit without it) and, where the image carries deep-filter (amd64), the default.
-    ("video.face_replace", {"video": "clip.mp4", "edited_matte": "matte_in.webm", "replacement": "plate.webm", "lossless": True},
-     ["clip.mp4", "matte_in.webm", "plate.webm"], ["matte.mp4", "composite.mp4", "composite.mkv", "matte.json", "report.json"]),
+    ("video.face_replace", {"video": "clip.mp4", "edited_matte": "matte_in.webm", "replacement": "plate.webm", "lossless": True,
+      "consent": "replace_consent.json"}, ["clip.mp4", "matte_in.webm", "plate.webm", "replace_consent.json"], ["matte.mp4", "composite.mp4", "composite.mkv", "matte.json", "report.json"]),
+    # video.remove_background: the clip's matte drawn and steadied with rembg, where the models folder holds it (the
+    # models image.remove_background reads); a skipped case proves nothing.
+    *([("video.remove_background", {"video": "clip.mp4", "max_frames": 12, "model": "u2net"}, ["clip.mp4"],
+        ["matte.mp4", "cutout.mp4", "report.json"])] if os.path.isdir("/opt/tools/models/rembg") else []),
+    # video.inpaint: the matte's white box removed through the clip with LaMa, where the models folder holds it (the
+    # model image.inpaint reads); a skipped case proves nothing.
+    *([("video.inpaint", {"video": "clip.mp4", "mask": "matte_in.webm", "max_frames": 12}, ["clip.mp4", "matte_in.webm"],
+        ["removed.mp4", "report.json"])] if os.path.isfile("/opt/tools/models/lama/lama_fp32.onnx") else []),
     # face.readback on a clip with no face: it is measured, not refused (its report says no_face).
     ("face.readback", {"video": "clip.mp4", "max_frames": 24}, ["clip.mp4"], ["readback.json", "report.json"]),
+    # video.lip_sync.sharp needs weights (NEEDS_WEIGHTS below): skipped until the bake names its set as mirrored. Its
+    # first real run needs a clip with a face (the ML step's check face) in place of clip.mp4, on a GPU machine.
+    ("video.lip_sync.sharp", {"video": "clip.mp4", "audio": "speech.wav", "consent": "sharp_consent.json", "max_frames": 16},
+     ["clip.mp4", "speech.wav", "sharp_consent.json"],
+     ["lip_sync.mp4", "matte.mp4", "report.json"]),
+    # The three whole-clip people rows (NEEDS_WEIGHTS: flux2-klein-4b with bfs-head-swap-klein-4b, restoreformer-pp,
+    # sd15-inpaint with handrefiner-depth-control): skipped until their sets are mirrored, then each runs on the shared
+    # clip and reports its flicker. Their first real run needs a clip with a face (or a hand) in place of clip.mp4.
+    ("video.face_swap", {"video": "clip.mp4", "face": "still.png", "consent": "swap_consent.json", "max_frames": 12},
+     ["clip.mp4", "still.png", "swap_consent.json"], ["swapped.mp4", "report.json"]),
+    ("video.face_restore", {"video": "clip.mp4", "consent": "restore_consent.json", "max_frames": 12},
+     ["clip.mp4", "restore_consent.json"], ["restored.mp4", "report.json"]),
+    ("video.hand_repair", {"video": "clip.mp4", "max_frames": 12}, ["clip.mp4"], ["report.json"]),
     # human.build: MPFB2 and the MakeHuman assets at /opt/tools/mpfb; a figure without all 52 ARKit keys exits 3.
     ("human.build", {"cast": "smoke_cast.json"}, ["smoke_cast.json"], ["smoke.blend", "smoke.glb", "report.json"]),
+    # 13 Dec 2026 rows, each its smallest valid call on fixtures made above. None has run in an image yet: the first
+    # bake with them is their first trial. The three Blender rows follow human.build, whose smoke.blend they read:
+    # rig.auto rigs the figure's own mesh at rest (head.obj, a person, as its human template needs; the bracket lies
+    # outside every envelope) by automatic weights, the same mesh takes the figure's shape keys, and the figure's own
+    # mesh ("smoke", the cast's name) is draped for two frames.
+    ("rig.auto", {"mesh": "head.obj", "template": "basic_human", "bind": "auto"}, ["head.obj"], ["report.json"]),
+    # model.bake retopologises the bracket by QuadriFlow and bakes its normal and AO maps at 256 px (unrun)
+    ("model.bake", {"high": "bracket.obj", "target_faces": 200, "size": 256, "samples": 4}, ["bracket.obj"],
+     ["report.json", "normal.png", "ao.png"]),
+    ("face.shapes_from_template", {"target": "head.obj", "template": "smoke.blend"}, ["head.obj", "smoke.blend"],
+     ["report.json"]),
+    ("cloth.drape", {"blend": "smoke.blend", "cloth": "smoke", "quality": 1, "self_collision": False, "frame_start": 1,
+                     "frame_end": 3}, ["smoke.blend"], ["measures.json"]),
+    ("face.visemes", {"transcript": "words.json"}, ["words.json"], ["cues.json", "frames.json", "face.json", "report.json"]),
+    # 14 Dec 2026 Blender rows, unrun until this bake: the bracket drawn in a side view at 32 px a metre (its 3 units
+    # of height must measure 96 px, else SPRITE_SCALE), the kit at its defaults, a scripted arm on the bracket, two
+    # node trees built and read back, and the figure draped with its top tenth pinned against no collider.
+    ("model.sprite_sheet", {"mesh": "bracket.obj", "projection": "side", "ppm": 32, "angles": 2, "samples": 4},
+     ["bracket.obj"], ["sheet.png", "report.json"]),
+    ("kit.isometric", {"ppm": 32, "samples": 4}, [], ["sheet.png", "kit.blend", "kit.glb", "report.json"]),
+    ("rig.build", {"mesh": "bracket.obj", "spec": "rig_spec.json"}, ["bracket.obj", "rig_spec.json"], ["report.json"]),
+    ("rig.spring", {"blend": "rigged.blend", "chains": "spring_chains.json", "frame_start": 1, "frame_end": 24},
+     ["rigged.blend", "spring_chains.json"], ["rigged.blend", "rigged.glb", "report.json"]),
+    ("nodes.build", {"spec": "nodes_spec.json"}, ["nodes_spec.json"], ["nodes.py", "nodes.json", "report.json"]),
+    ("cloth.drape", {"blend": "smoke.blend", "cloth": "smoke", "quality": 1, "self_collision": False, "frame_start": 1,
+                     "frame_end": 3, "pin_top": 0.1, "pin_stiffness": 2.0}, ["smoke.blend"], ["measures.json"]),
+    ("audio.separate", {"audio": "song.wav", "stems": "vocals"}, ["song.wav"],
+     ["stems/vocals.wav", "stems/instrumental.wav", "separate.json"]),
+    # NEEDS_WEIGHTS inworld-voice-isolator: the whisper sample's speech pulled out from under the smoke song
+    *([("audio.isolate_voice", {"audio": "speech_over_song.wav"}, ["speech_over_song.wav"],
+        ["voice.wav", "background.wav", "isolate.json"])]
+      if mirrored("inworld-voice-isolator") else []),
+    # NEEDS_WEIGHTS audioseal-16bits: the whisper sample marked with 16 bits (read back as written and as MP3 by the
+    # call itself; a mark that does not read back fails it), and the unmarked sample read as not found
+    *([("audio.watermark", {"audio": "speech.wav", "message": 4242}, ["speech.wav"], ["marked.wav", "watermark.json"]),
+       ("audio.watermark", {"audio": "speech.wav", "mode": "read"}, ["speech.wav"], ["watermark.json"])]
+      if mirrored("audioseal-16bits") else []),
+    # audio.restore on whisper.cpp's 16 kHz speech sample: the band above 8 kHz must come back (checked below)
+    ("audio.restore", {"audio": "speech.wav", "input_rate": 16000}, ["speech.wav"], ["restored.wav", "restore.json"]),
+    ("video.people_track", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["people.json", "report.json"]),
+    ("image.film_look", {"look": "warm_negative", "size": 17}, [], ["look.cube", "look.json"]),
+    # media.credentials reads a plain still (present false): c2pa-python loads; signing needs a caller's chain (unrun)
+    ("media.credentials", {"file": "still.png", "mode": "read"}, ["still.png"], ["credentials.json"]),
+    # audio.stretch makes the song a quarter longer; stretch.json measures the ratio
+    ("audio.stretch", {"audio": "song.wav", "duration_ratio": 1.25}, ["song.wav"], ["stretch.wav", "stretch.json"]),
+    # image.calibrate needs its pulled weights (NEEDS_WEIGHTS: skipped until geocalib-pinhole is mirrored)
+    ("image.calibrate", {"image": "still.png"}, ["still.png"], ["calibration.json", "horizon.png"]),
+    # image.hatch, image.boil and image.datamosh work the test card's frames: lines from tone, a boil cycle, a mosh
+    ("image.hatch", {"frames": ["pix1.png", "pix2.png"], "layers": 2}, ["pix1.png", "pix2.png"],
+     ["frames/0001.png", "frames/0002.png", "hatch.json"]),
+    ("image.boil", {"frames": ["pix1.png"], "count": 4}, ["pix1.png"], ["frames/0001.png", "frames/0004.png", "boil.json"]),
+    ("image.datamosh", {"frames": ["pix1.png", "pix2.png", "pix1b.png"], "block": 8, "search": 4},
+     ["pix1.png", "pix2.png", "pix1b.png"], ["frames/0001.png", "frames/0003.png", "datamosh.json"]),
+    ("image.paint", {"image": "still.png", "brushes": [16, 8]}, ["still.png"], ["painted.png", "strokes.json"]),
+    ("image.mypaint", {"strokes": "mypaint.json"}, ["mypaint.json"], ["painted.png", "paint_layer.png", "mypaint.json"]),
+    ("measure.grade", {"image": "still.png"}, ["still.png"], ["grade.json", "scopes.png"]),
+    ("image.print_export", {"image": "still.png"}, ["still.png"], ["print.tif", "print.json"]),
+    ("image.print_export", {"image": "still.png", "output_profile": "press.icc", "intent": "relative"},
+     ["still.png", "press.icc"], ["print.tif", "print.json"]),
+    ("image.print_sheet", {"images": ["still.png", "still.png"], "card_mm": [80, 60]},
+     ["still.png"], ["sheets.pdf", "pages/sheet-01.png", "sheets.json"]),
+    ("image.die_cut", {"image": "cutout.png", "platform": "custom", "size": 256, "max_kb": 64},
+     ["cutout.png"], ["sticker.webp", "cut.svg", "die_cut.json"]),
+    ("comic.balloons", {"layout": "comic.json"}, ["comic.json"], ["balloons.svg", "balloons.png", "balloons.json"]),
+    ("image.watercolour", {"image": "still.png"}, ["still.png"], ["watercolour.png", "watercolour.json"]),
+    ("image.cel_ink", {"image": "still.png", "tones": 2, "line_colour": "141414"}, ["still.png"], ["cel_ink.png", "cel_ink.json"]),
+    ("image.perspective", {"lines": "lines.json"}, ["lines.json"], ["perspective.json"]),
+    # NEEDS_WEIGHTS lightglue-disk: two pictures paired by DISK and LightGlue, no geometry asked
+    *([("image.match", {"image_a": "pix1.png", "image_b": "pix2.png", "model": "none"}, ["pix1.png", "pix2.png"],
+       ["matches.json", "matches.png"])] if mirrored("lightglue-disk") else []),
+    ("motion.spring", {"chains": "chains.json"}, ["chains.json"], ["spring.json", "spring.curves.jsonl"]),
+    ("puppet.from_layers", {"drawing": "puppet.ora"}, ["puppet.ora"], ["rig.json", "layers.json", "parts/body.png"]),
+    ("image.palette_lock", {"frames": ["pix1.png", "pix2.png"]}, ["pix1.png", "pix2.png"], ["palette_lock.json"]),
+    # the drawn-look tools: a face shadow map, stepped face curves, a point track, a pen-order reveal, steadied paint
+    ("image.shadow_threshold", {"masks": ["shade1.png", "shade2.png"]}, ["shade1.png", "shade2.png"],
+     ["shadow_map.png", "shadow_map.json"]),
+    ("motion.step", {"file": "puppet_face.json", "hold": 2, "levels": 5}, ["puppet_face.json"], ["puppet_face.json", "step.json"]),
+    ("motion.step", {"file": "puppet.curves.jsonl", "hold": 3}, ["puppet.curves.jsonl"], ["puppet.curves.jsonl", "step.json"]),
+    ("video.point_track", {"frames": ["pix1.png", "pix2.png"], "points": [4, 4], "patch": 7, "search": 2},
+     ["pix1.png", "pix2.png"], ["tracks.json"]),
+    ("svg.strokes", {"svg": "shape.svg", "rough": 1}, ["shape.svg"], ["strokes.svg", "strokes.json"]),
+    ("svg.simplify", {"svg": "shape.svg"}, ["shape.svg"], ["simple.svg", "simple.json"]),
+    ("image.camera_pose", {"points": "pose.json"}, ["pose.json"], ["pose.json"]),
+    ("image.png_shrink", {"image": "pix1.png"}, ["pix1.png"], ["shrunk.png", "shrunk.json"]),
+    ("video.steady_style", {"source": ["pix1.png", "pix2.png"], "styled": ["pix1.png", "pix2.png"]},
+     ["pix1.png", "pix2.png"], ["frames/0001.png", "frames/0002.png", "steady.json"]),
+    ("image.ink_flow", {"width": 64, "height": 64, "frames": 3}, [], ["frames/0001.png", "frames/0003.png", "ink.json"]),
+    ("image.anime_fx", {"kind": "focus_lines", "width": 96, "height": 64, "frames": 4}, [],
+     ["frames/0001.png", "frames/0004.png", "fx.json"]),
+    ("splat.camera_path", {"splats": "cloud.ply", "seconds": 1, "fps": 8}, ["cloud.ply"],
+     ["path.json", "camera_path.py", "report.json"]),
+    ("splat.animate", {"splats": "cloud.ply", "seconds": 0.5, "fps": 8}, ["cloud.ply"],
+     ["motion.npz", "splat_motion.py", "report.json"]),
+    ("splat.proxy", {"points": "cloud.ply", "cells": 4}, ["cloud.ply"], ["proxy.obj", "proxy.json", "proxy.py"]),
+    ("sprite.flipbook", {"frames": ["pix1.png", "pix2.png"]}, ["pix1.png", "pix2.png"], ["flipbook.png", "flipbook.json"]),
+    ("measure.chart_truth", {"svg": "bars.svg", "data": "bars.json"}, ["bars.svg", "bars.json"], ["chart_truth.json"]),
+    ("report.build", {"doc": "rep_doc.json", "numbers": "rep_numbers.json"}, ["rep_doc.json", "rep_numbers.json"],
+     ["report.pdf", "report.typ", "report.json"]),
+    ("notebook.grade", {"tests": "lab_tests.py", "submissions": ["lab_solution.py"], "must_pass": ["lab_solution.py"]},
+     ["lab_tests.py", "lab_solution.py"], ["grade.json"]),
+    ("physics.assemble", {"assembly": "asm.json", "meshes": ["asm_base.obj"]}, ["asm.json", "asm_base.obj"],
+     ["assembly.xml", "assembly.urdf", "assembly.json"]),
+    # physics.keys reads physics.run's rows.npz of the smoke model above (copied in as trace.npz, as physics.fit does).
+    ("physics.keys", {"model": "humanoid.xml", "trace": "trace.npz", "row": 0, "stride": 5, "contacts": True},
+     ["humanoid.xml", "trace.npz"], ["keys.gltf", "keys.json"]),
+    ("measure.odometry", {"log": "odom.csv", "wheel_radius": 0.05, "track_width": 0.3}, ["odom.csv"], ["odometry.json"]),
+    ("physics.compose", {"scene": "task_scene.json", "resets": 5}, ["task_scene.json"], ["scene.xml", "resets.json", "scene.json"]),
+    ("measure.tokens", {"tokens": "tokens.json", "styles": ["tokens.css"]}, ["tokens.json", "tokens.css"], ["tokens.json"]),
+    ("measure.printability", {"mesh": "box.stl"}, ["box.stl"], ["printability.json"]),
+    ("cad.drawing", {"mesh": "box.stl"}, ["box.stl"], ["drawing.svg", "drawing.json"]),
+    ("robot.fetch", {"robot": "unitree_go1"}, [], ["fetch.json"]),
+    ("robot.check", {"model": "arm.xml", "hold_s": 0.2}, ["arm.xml"], ["robot.json"]),
+    ("robot.convert", {"model": "arm.xml"}, ["arm.xml"], ["model.urdf", "convert.json"]),
+    ("export.ros2", {"model": "arm.xml"}, ["arm.xml"], ["ros2.json", "ros2/arm_description/package.xml"]),
+    ("measure.mechanism", {"model": "arm.xml", "limits": "arm_limits.json"}, ["arm.xml", "arm_limits.json"],
+     ["mechanism.json"]),
+    ("interactive.bots", {"script": "smoke_input.json", "genre": "platformer", "move": ["right"], "count": 2},
+     ["smoke_input.json"], ["bots.json", "bots/0001.json", "bots/0002.json"]),
+    ("measure.playtest", {"plays": ["play1.json", "play2.json", "play3.json"]}, ["play1.json", "play2.json", "play3.json"],
+     ["playtest.json"]),
+    # slides.write's deck.pptx is measure.slides' deck (copied to the fixtures below, as human.build's figure is)
+    ("slides.write", {"deck": "deck.json"}, ["deck.json"], ["deck.pptx", "deck.json"]),
+    ("slides.marp", {"deck": "deck.md"}, ["deck.md"], ["deck.pdf", "deck.json"]),
+    ("mesh.skin_transfer", {"source": "arm_skin.json", "target": "sleeve.json"}, ["arm_skin.json", "sleeve.json"],
+     ["weights.json", "transfer.json"]),
+    *([("terminal.record", {"tape": "demo.tape", "files": ["note.txt"]}, ["demo.tape", "note.txt"], ["terminal.mp4", "terminal.json"])]
+      if os.path.exists("/opt/tools/bin/vhs") else []),
+    ("measure.slides", {"deck": "deck.pptx"}, ["deck.pptx"], ["slides.json"]),
     # Directed dialogue: a line heard back (its word error rate is checked below), two turns placed with an
     # interruption, one voice across two takes, and a line replaced in a clip with no face (lips not applicable).
     ("audio.line_check", {"audio": "speech.wav", "script": "jfk.json"}, ["speech.wav", "jfk.json"], ["check.json", "metrics.json"]),
@@ -2292,6 +3924,10 @@ CASES = [
      ["dump.json", "previs.blend", "metrics.json"]),
     ("matte.render", {"scene": "smoke_matte.json", "samples": 4}, ["smoke_matte.json", "still.png"],
      ["matte.png", "dump.json", "matte.blend", "metrics.json"]),
+    # blender.lineart_svg draws matte.render's scene from its camera (copied in when that case passes; human.build's
+    # figure has no camera, which the op refuses NO_CAMERA)
+    ("blender.lineart_svg", {"blend": "matte.blend"}, ["matte.blend"], ["report.json", "lines.svg"]),
+    ("blender.rigid_drop", {"pieces": ["piece.obj"], "frames": 48}, ["piece.obj"], ["report.json", "drop.glb", "tracks.json"]),
     ("board.from_previs", {"panels": "smoke_panels.json", "scene": "smoke_previs.json", "previs": "smoke_dump.json",
                            "frames": ["S01_0000.png"]},
      ["smoke_panels.json", "smoke_previs.json", "smoke_dump.json", "S01_0000.png"],
@@ -2321,9 +3957,14 @@ CASES = [
     ("motion.match", {"path": "walk_path.json"}, ["walk_path.json"], ["strips.json", "motion.json", "report.json"]),
     ("motion.retarget", {"figure": "smoke.blend", "source": "step.bvh", "name": "step"}, ["smoke.blend", "step.bvh"],
      ["step.blend", "step.glb", "step.curves.jsonl", "motion.json", "report.json"]),
-    # video.pose_track on a clip with nobody in it: both models load and read every frame; its report says no_body and
-    # no_face (checked below). puppet.render draws the puppet over curves, the BVH and the face (checked below).
+    # video.pose_track and face.head_fit on a clip with nobody in it: their models load and read every frame; their
+    # reports say no_body / no_face (checked below). puppet.render draws the puppet over curves, the BVH and the face
+    # (checked below).
     ("video.pose_track", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["report.json"]),
+    ("face.head_fit", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["fit.json"]),
+    ("video.hand_check", {"subject": "clip.mp4", "max_stills": 2}, ["clip.mp4"], ["report.json"]),
+    # video.reframe: the clip has no face, so the crop is the centre one; the path and the report are still written
+    ("video.reframe", {"video": "clip.mp4", "height": 480}, ["clip.mp4"], ["crop_path.json", "report.json"]),
     # a 48-frame Cycles orbit of textured blocks with a known camera (camplate.mp4, camplate_truth.json): the solve
     # must pass its own blockers and land within 3% of the true focal and 1 degree of the true turn (checked below)
     ("video.camera_solve", {"video": "camplate.mp4", "fps": 24}, ["camplate.mp4"],
@@ -2367,8 +4008,12 @@ CASES = [
       if os.access("/opt/tools/cad/bin/python", os.X_OK) else []),
     # mesh.collision: the bracket in centimetres (scale 0.01) united, split into convex hulls, written as MJCF and dropped
     # in MuJoCo, every blocker passing (read back below). Where the light set carries the mesh preparation set.
-    *([("mesh.collision", {"mesh": "bracket.obj", "scale": 0.01}, ["bracket.obj"],
-        ["repaired.obj", "collision.xml", "facts.json", "metrics.json", "hulls/hull_000.obj", "hulls/hull_001.obj"])]
+    *([("mesh.collision", {"mesh": "bracket.obj", "scale": 0.01, "density": 2700, "primitives": True}, ["bracket.obj"],
+        ["repaired.obj", "collision.xml", "primitives.xml", "facts.json", "metrics.json", "hulls/hull_000.obj", "hulls/hull_001.obj"])]
+      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/coacd")) else []),
+    # mesh.collision_set: the bracket twice from a manifest, one free and one fixed, in one scene (read back below).
+    *([("mesh.collision_set", {"manifest": "set.json"}, ["set.json", "bracket.obj"],
+        ["scene.xml", "parts.json", "metrics.json", "parts/left/visual.obj", "parts/right/hulls/hull_000.obj"])]
       if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/coacd")) else []),
     # measure.mesh_match: the shifted bracket against the bracket, six views and Chamfer (read back below). trimesh,
     # SciPy and Pillow are in the graphics venv wherever the light set's mesh set is.
@@ -2387,7 +4032,8 @@ CASES = [
      ["chem_mol.sdf", "chem_traj.extxyz", "chem_result.json"], ["metrics.json"]),
     ("chem.measure", {"structure": "nacl.cif", "reference": "nacl.cif", "spacegroup": 225}, ["nacl.cif"],
      ["metrics.json"]),
-    ("audio.voice_convert", {"source": "voice.wav", "target": "voice.wav", "seed": 1}, ["voice.wav"],
+    ("audio.voice_convert", {"source": "voice.wav", "target": "voice.wav", "consent": "convert_consent.json", "seed": 1},
+     ["voice.wav", "convert_consent.json"],
      ["converted.wav", "source_se.json", "target_se.json", "timing.json", "report.json"]),
     ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn"}, ["tone.wav"], ["cleaned.wav", "report.json"]),
     ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn", "bit_depth": 24, "highpass_hz": 0}, ["tone.wav"], ["cleaned.wav", "report.json"]),
@@ -2410,6 +4056,9 @@ CASES = [
     # ... and a Mantaflow liquid baked from frame 1 and checked before frame 24 renders.
     ("blender.render", {"script": "liquid_scene.py", "liquid": True, "frame_start": 24, "frame_end": 24, "samples": 4,
                         "resolution_x": 160, "resolution_y": 90}, ["liquid_scene.py"], ["frame_0024.png", "liquid.json"]),
+    # ... and a Mantaflow fire with smoke baked from frame 1 and checked before frame 24 renders.
+    ("blender.render", {"script": "gas_scene.py", "smoke": True, "frame_start": 24, "frame_end": 24, "samples": 4,
+                        "resolution_x": 160, "resolution_y": 90}, ["gas_scene.py"], ["frame_0024.png", "smoke.json"]),
 ]
 
 
@@ -2423,6 +4072,11 @@ def main():
     # This run is interactive.play's web and Godot trial: the worker refuses them on an image whose IMAGE.json lacks
     # a passing case (tool_run.play_engines_proven), so only the smoke runs them unproven, by name.
     os.environ["RENDER_PLAY_TRIAL"] = "1"
+    # The smoke runs its ops as agent, dropped from root as the worker drops an op, so it tells them what the driver
+    # tells an isolated op (render_worker.op_environment): Chrome then has no sandbox of its own to use. A host that forbids
+    # unprivileged user namespaces (Ubuntu's AppArmor) otherwise stops web.pdf with "No usable sandbox" (the farm,
+    # 14 Dec 2026).
+    os.environ["RENDER_OP_CONTAINED"] = "1"
     carries = FLAVOUR["carries"]
     if carries is not None:
         carries = {**carries, "tools": protocol.IMAGE_TOOLS}   # what protocol.image_carries gives a record with no tools
@@ -2440,6 +4094,9 @@ def main():
         # (web.pdf:index.html), so an op keeps every case the image can run.
         if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
             report.append({"op": op, "params": params, "skipped": "not in this image"})
+            continue
+        if op in NEEDS_WEIGHTS:
+            report.append({"op": op, "params": params, "skipped": "needs weights pulled on demand: no bake holds them"})
             continue
         if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
             report.append({"op": op, "params": params, "skipped": "no Godot: the second tool wave is not in this image"})
@@ -2506,8 +4163,24 @@ def main():
         rss = int((work / "rss").read_text().split()[-1]) // 1024 if (work / "rss").exists() else 0
         report.append({"op": op, "params": params, "exit": done.returncode, "seconds": seconds, "rss_mib": rss,
                        "missing": missing})
+        if op == "slides.write" and done.returncode == 0 and not missing:
+            shutil.copyfile(work / "out" / "deck.pptx", shared / "deck.pptx")   # measure.slides' deck
+        if op == "export.fmu" and done.returncode == 0 and not missing:
+            shutil.copyfile(work / "out" / "model.fmu", shared / "model.fmu")   # fmu.run's unit
+        if op == "matte.render" and done.returncode == 0 and not missing:
+            shutil.copyfile(work / "out" / "matte.blend", shared / "matte.blend")   # blender.lineart_svg's scene
+        if op == "rig.build" and done.returncode == 0 and not missing:
+            shutil.copyfile(work / "out" / "bracket.blend", shared / "rigged.blend")   # rig.spring's rig
         if op == "human.build" and done.returncode == 0 and not missing:
             shutil.copyfile(work / "out" / "smoke.blend", shared / "smoke.blend")   # motion.retarget's figure
+            # face.shapes_from_template's target: the figure's keyed mesh at rest as an OBJ (which keeps no shape
+            # keys), so the target head lies exactly over the template's. Every key is set to 0 first: the export
+            # writes the mixed shape, and a key left at a value moves the target off the template's rest (the farm's
+            # first round, 14 Dec 2026: mouthPucker found no target lip to carry onto).
+            subprocess.run([protocol.IMAGE_TOOLS["blender"], "-b", "--factory-startup", "-noaudio", str(shared / "smoke.blend"),
+                            "--python-exit-code", "3", "--python",
+                            str(pathlib.Path(ops.__file__).parent / "worker" / "blender_rest_obj.py"),
+                            "--", str(shared / "head.obj")], check=False, capture_output=True, timeout=300)
         if op == "motion.retarget" and done.returncode == 0 and not missing:
             # The facts are read back: every frame keyed, the hips and both legs carried over.
             facts = json.loads((work / "out" / "report.json").read_text())
@@ -2532,12 +4205,25 @@ def main():
                                      "volume_range": d.get("volume_range"), "bake_s": d.get("bake_s")} for d in domains]
             if len(domains) != 1 or not domains[0].get("ok") or len(domains[0].get("frames") or []) != 24:
                 missing.append(f"liquid: {report[-1]['liquid']}, not one held domain of 24 frames")
+        if params.get("smoke") and done.returncode == 0 and not missing:
+            # The gas read back: one domain, all 24 frames, smoke in each after the first and the flame off the walls.
+            facts = json.loads((work / "out" / "smoke.json").read_text())
+            domains = facts.get("domains") or []
+            report[-1]["smoke"] = [{"domain": d.get("domain"), "frames": len(d.get("frames") or []), "ok": d.get("ok"),
+                                    "bake_s": d.get("bake_s")} for d in domains]
+            if len(domains) != 1 or not domains[0].get("ok") or len(domains[0].get("frames") or []) != 24:
+                missing.append(f"smoke: {report[-1]['smoke']}, not one checked gas domain of 24 frames")
         if op == "video.pose_track" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "report.json").read_text())
             report[-1]["pose_track"] = {k: facts.get(k) for k in ("frames", "frames_with_body", "frames_with_face")}
             if facts.get("frames") != 10 or facts.get("frames_with_body") != 0 or "no_body" not in facts \
                     or facts.get("frames_with_face") != 0:
                 missing.append(f"pose_track: {report[-1]['pose_track']}, not 10 frames with nobody found")
+        if op == "face.head_fit" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "fit.json").read_text())
+            report[-1]["head_fit"] = {k: facts.get(k) for k in ("frames", "frames_with_face")}
+            if facts.get("frames") != 10 or facts.get("frames_with_face") != 0 or "no_face" not in facts:
+                missing.append(f"head_fit: {report[-1]['head_fit']}, not 10 frames with no face found")
         if op == "real2sim.reconstruct" and done.returncode == 0 and not missing:
             # The world is the room at its metric scale: the solve's half scale doubled, the box's points where it is.
             shutil.copytree(work / "out" / "world", shared / "world")
@@ -2598,6 +4284,93 @@ def main():
             report[-1]["pixel_clean"] = {k: facts.get(k) for k in ("cols", "rows", "frames")}
             if (facts.get("cols"), facts.get("rows"), facts.get("frames")) != (32, 24, 2):
                 missing.append(f"pixel_clean: {report[-1]['pixel_clean']}, not 32 x 24 cells in 2 frames")
+        if op == "env.rollout" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["env_rollout"] = {k: facts.get(k) for k in ("episodes", "success_rate", "diverged")}
+            if (facts.get("episodes"), facts.get("success_rate"), facts.get("diverged")) != (4, 1.0, 0):
+                missing.append(f"env_rollout: {report[-1]['env_rollout']}, not 4 episodes all reached with none diverged")
+        if op == "policy.train" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "training.json").read_text())
+            policy = json.loads((work / "out" / "policy.json").read_text())
+            report[-1]["policy_train"] = {"method": facts.get("method"), "curve": len(facts.get("curve") or []),
+                                          "kind": policy.get("kind"), "obs": policy.get("obs")}
+            if report[-1]["policy_train"] != {"method": "search", "curve": 2, "kind": "linear", "obs": ["hand", "goal"]}:
+                missing.append(f"policy_train: {report[-1]['policy_train']}, not a linear policy on hand and goal after 2 iterations")
+        if op == "image.palette_lut" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "lut.json").read_text())
+            applied = facts.get("applied") or {}
+            report[-1]["palette_lut"] = {"size": facts.get("size"), "on_palette_share": applied.get("on_palette_share")}
+            lines = (work / "out" / "palette.cube").read_text().splitlines()
+            if facts.get("size") != 33 or len(lines) != 4 + 33 ** 3 or (applied.get("on_palette_share") or 0) < 0.9:
+                missing.append(f"palette_lut: {report[-1]['palette_lut']}, not a 33-point cube with the card on its four colours")
+        if op == "color.film_lut" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "film.json").read_text())
+            report[-1]["film_lut"] = {k: facts.get(k) for k in ("ramp_largest_fall", "black", "white",
+                                                                  "mean_distance_from_identity")}
+            lines = [l for l in (work / "out" / "film.cube").read_text().splitlines() if l[:1].isdigit() or l[:1] == "-"]
+            if len(lines) != 17 ** 3 or facts.get("ramp_largest_fall", 1) > 1e-4 \
+                    or (facts.get("mean_distance_from_identity") or 0) < 0.01:
+                missing.append(f"film_lut: {report[-1]['film_lut']}, not a 17-point cube with a rising grey ramp and a look")
+        if op == "audio.restore" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "restore.json").read_text())
+            report[-1]["restore"] = {k: facts.get(k) for k in ("seconds", "high_share_before_db", "high_share_after_db",
+                                                                "high_band_gain_db", "rms_after_db")}
+            if (facts.get("high_band_gain_db") or 0) < 10 or facts.get("rate") != 48000:
+                missing.append(f"restore: {report[-1]['restore']}, not 48 kHz speech with its band above 8 kHz back")
+        if op == "image.qrcode" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "qr.json").read_text())
+            decoded = subprocess.run([protocol.IMAGE_TOOLS["python.vision"], "-I", "-c",
+                                      "import cv2,sys; i = cv2.imread(sys.argv[1]); print(cv2.QRCodeDetector().detectAndDecode(i)[0] or cv2.QRCodeDetectorAruco().detectAndDecode(i)[0])",
+                                      str(work / "out" / "qr" / "0001.png")], capture_output=True, text=True).stdout.strip()
+            codes = facts.get("codes") or []
+            report[-1]["qrcode"] = {"decoded": decoded, "codes": len(codes),
+                                    "modules_wrong": [c.get("modules_wrong") for c in codes]}
+            if decoded != "https://example.com/render-box?card=7" or len(codes) != 2 \
+                    or any(c.get("modules_wrong") != 0 for c in codes):
+                missing.append(f"qrcode: {report[-1]['qrcode']}, not the link read back by OpenCV's detector")
+        if op == "image.dither" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "dither.json").read_text())
+            report[-1]["dither"] = {k: facts.get(k) for k in ("frames", "width", "height", "used")}
+            if (facts.get("frames"), facts.get("width"), facts.get("height")) != (2, 256, 192) \
+                    or not 2 <= len(facts.get("used") or []) <= 4:
+                missing.append(f"dither: {report[-1]['dither']}, not 2 frames of 256 x 192 in 2 to 4 palette colours")
+        if op == "sprite.pack" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "pack.json").read_text())
+            report[-1]["sprite_pack"] = {k: facts.get(k) for k in ("frames", "places", "width", "height")}
+            if (facts.get("frames"), facts.get("places")) != (3, 2) or facts.get("read_back") != "every frame equal":
+                missing.append(f"sprite_pack: {report[-1]['sprite_pack']}, not 3 frames in 2 places read back equal")
+        if op == "video.transition" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "transition.json").read_text())
+            cuts = facts.get("cuts") or [{}]
+            report[-1]["transition"] = {"duration_s": facts.get("duration_s"), "starts_s": cuts[0].get("starts_s"),
+                                        "output": facts.get("output")}
+            if len(cuts) != 1 or abs((cuts[0].get("starts_s") or 0) - 1.6) > 0.15 \
+                    or abs((facts.get("duration_s") or 0) - 2.6) > 0.25 or not (work / str(facts.get("output"))).is_file():
+                missing.append(f"transition: {report[-1]['transition']}, not one cut near 1.6 s in a film of 2.6 s")
+        if op == "video.corner_pin" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "pin.json").read_text())
+            report[-1]["corner_pin"] = {k: facts.get(k) for k in ("frames", "readback_levels", "covered_share_last", "output")}
+            if facts.get("frames") != 20 or not (work / str(facts.get("output"))).is_file() \
+                    or not 0.1 < (facts.get("covered_share_last") or 0) < 0.2:
+                missing.append(f"corner_pin: {report[-1]['corner_pin']}, not 20 frames with the insert on about 16% of the last")
+        if op == "video.planar_track" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "track.json").read_text())
+            last = (facts.get("track") or [{}])[-1]
+            report[-1]["planar_track"] = {"frames": facts.get("frames"), "drift_px": facts.get("drift_px"),
+                                          "last": (last.get("corners") or [None])[0]}
+            x, y = (last.get("corners") or [[0, 0]])[0]
+            if facts.get("frames") != 20 or abs(x - 82) > 1.5 or abs(y - 61) > 1.5:
+                missing.append(f"planar_track: {report[-1]['planar_track']}, not 20 frames ending near 82,61")
+        if op == "music.beats" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "beats.json").read_text())
+            report[-1]["beats"] = {"tempo": facts.get("tempo_bpm_median"), "beats": len(facts.get("beats") or [])}
+            if not 114 <= (facts.get("tempo_bpm_median") or 0) <= 126 or len(facts.get("beats") or []) < 48:
+                missing.append(f"beats: {report[-1]['beats']}, not 120 beats a minute over 32 s")
+        if op == "music.sections" and done.returncode == 0 and not missing:
+            found = json.loads((work / "out" / "sections.json").read_text()).get("sections") or []
+            report[-1]["sections"] = [(s.get("start_s"), s.get("label")) for s in found]
+            if len(found) != 2 or abs(found[1]["start_s"] - 16) > 2 or found[0]["label"] == found[1]["label"]:
+                missing.append(f"sections: {report[-1]['sections']}, not two unlike sections meeting at 16 s")
         if op == "puppet.render" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "report.json").read_text())
             report[-1]["puppet"] = {"frames": facts.get("frames"), "mouth_changes": facts.get("mouth_changes"),
@@ -2763,7 +4536,7 @@ def main():
             if judged.get("rows") != 16:
                 missing.append(f"physics.run stability: {report[-1]['stability']}")
             # (this harness has no NumPy: the PNG's rows and the depth's .npy are read with the standard library)
-            import array, statistics, zipfile, zlib
+            import array, statistics, zlib
             png = (work / "out" / "frames" / "back.png").read_bytes()
             width, height = int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
             at, idat = 8, b""
@@ -2890,6 +4663,54 @@ def main():
             scored = json.loads((work / "out" / "metrics.json").read_text())
             if scored.get("op") != "measure.trajectory" or scored.get("verdict") != "pass":
                 missing.append(f"measure.trajectory of a trace against itself: {scored.get('verdict')}")
+        if op == "physics.optimize" and done.returncode == 0 and not missing:
+            # The weakest gravity in bounds leaves the torso highest, and a fresh model repeats the optimum.
+            best = json.loads((work / "out" / "optimum.json").read_text())
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["optimize"] = {"value": best["params"][0]["value"], "evals": best.get("evals"),
+                                      "verdict": scored.get("verdict")}
+            if best["params"][0]["value"] < -8.5 or scored.get("verdict") != "pass":
+                missing.append(f"physics.optimize: {report[-1]['optimize']}, not gravity near -8 with a passing rerun")
+        if op == "measure.convergence" and done.returncode == 0 and not missing:
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            if scored.get("verdict") != "pass" or abs(scored.get("observed_order", 0) - 2) > 0.01:
+                missing.append(f"measure.convergence of a second-order table: {scored.get('observed_order')}")
+        if op == "mesh.volume" and done.returncode == 0 and not missing:
+            # The plate's area (2 minus the hole's 0.126) within 3 per cent, and nothing folded.
+            stats = json.loads((work / "out" / "quality.json").read_text())
+            report[-1]["mesh"] = {k: stats[k] for k in ("nodes", "cells", "measure", "measure_error", "inverted")}
+            if stats["inverted"] or stats["measure_error"] > 0.03:
+                missing.append(f"mesh.volume of a plate with a hole: {report[-1]['mesh']}")
+        if op == "fem.solve" and done.returncode == 0 and not missing:
+            # Linear elements carry a linear field exactly: 0.75 at x = 0.25, and the heat balances.
+            probe = json.loads((work / "out" / "probes.json").read_text())[0].get("value")
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["fem"] = {"probe": probe, "verdict": scored.get("verdict")}
+            if probe is None or abs(probe - 0.75) > 1e-9 or scored.get("verdict") != "pass":
+                missing.append(f"fem.solve heat across a square: {report[-1]['fem']}, not 0.75 with a passing report")
+        if op in ("mesh.flex", "mesh.from_depth") and done.returncode == 0 and not missing:
+            # flex: every blocker passes (MuJoCo compiled the sheet where the image has it); depth: the fused sphere
+            # is closed, faces out and holds 4/3 pi 0.3^3 = 0.1131 m^3 within 5 percent
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            shape = metrics.get("mesh") or metrics.get("flex") or {}
+            report[-1][op] = {"verdict": metrics.get("verdict"), "facts": shape}
+            if metrics.get("verdict") != "pass" or (op == "mesh.from_depth"
+                                                    and abs(shape.get("volume", 0) / 0.1131 - 1) > 0.05):
+                missing.append(f"{op}: {report[-1][op]}")
+        if op == "mesh.collision_set" and done.returncode == 0 and not missing:
+            # Both parts built and MuJoCo compiled the scene with two bodies; every blocker passed.
+            metrics = json.loads((work / "out" / "metrics.json").read_text())
+            scene = (metrics.get("set") or {}).get("scene") or {}
+            report[-1]["collision_set"] = {"verdict": metrics.get("verdict"), "scene": scene}
+            if metrics.get("verdict") != "pass" or scene.get("bodies") != 2:
+                missing.append(f"collision_set: {report[-1]['collision_set']}")
+        if op == "flow.lbm" and done.returncode == 0 and not missing:
+            # The cylinder takes a positive drag and the run stays finite, stable and below the Mach limit.
+            forces = json.loads((work / "out" / "forces.json").read_text())
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            report[-1]["flow"] = {"drag": forces.get("drag_coefficient"), "verdict": scored.get("verdict")}
+            if not (forces.get("drag_coefficient") or 0) > 0 or scored.get("verdict") == "fail":
+                missing.append(f"flow.lbm past a cylinder: {report[-1]['flow']}")
         if op == "crowd.run" and done.returncode == 0 and not missing:
             # Every agent is a track of the export, and no row diverged.
             tracks = json.loads((work / "out" / "cache" / "tracks.json").read_text())
@@ -2897,6 +4718,13 @@ def main():
             report[-1]["crowd"] = {"tracks": len(tracks.get("tracks") or {}), "collisions": [r["collisions"] for r in rows]}
             if len(tracks.get("tracks") or {}) != 40 or any(r["diverged"] for r in rows):
                 missing.append(f"crowd.run: {report[-1]['crowd']}")
+        if op in ("cloth.sim", "particles.cpu", "waves.solve", "tactile.patch", "points.grid", "assembly.mjcf", "terrain.track",
+                  "fit.actuator", "ik.coupled") and done.returncode == 0 and not missing:
+            # Each media engine's own verdict passes on its smoke scene.
+            rows = json.loads((work / "out" / "measures.json").read_text())["rows"]
+            report[-1]["verdicts"] = [r.get("verdict") for r in rows]
+            if any(r.get("verdict") != "pass" for r in rows):
+                missing.append(f"{op}: {[r.get('failed') for r in rows]}")
         if op == "video.segment" and done.returncode == 0 and not missing and params["prompts"] == "clipboxes.json":
             # Both objects tracked over all six frames, each with some area: forward from frame 2 and back to 0.
             rows = json.loads((work / "out" / "objects.json").read_text()).get("objects") or []
@@ -2932,6 +4760,9 @@ def main():
         print("FAILED CASES (each above with its output): "
               + json.dumps([{k: f.get(k) for k in ("op", "params", "exit", "missing", "error")} for f in failed]),
               file=sys.stderr)
+        if FLAVOUR.get("record_only"):
+            print(f"REHEARSAL: {len(failed)} failed cases recorded; the rehearsal goes on", file=sys.stderr)
+            return 0
         return 1
     return 0
 
@@ -2943,6 +4774,9 @@ chmod a+r /tmp/toolsmoke/smoke.py
 TOOL_SMOKE="$(su agent -s /bin/bash -c '. /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp; cd /tmp/toolsmoke && python3 /tmp/toolsmoke/smoke.py' 2>/tmp/toolsmoke.err | tail -n 1)" \
   || { tail -c 30000 /tmp/toolsmoke.err >&2; render_fail "a tool op failed on its fixture: $(tail -n 1 /tmp/toolsmoke.err)"; }
 jq -e 'type == "array" and length > 0' >/dev/null <<<"$TOOL_SMOKE" || render_fail "the tool ops' smoke printed no report"
+if grep -q '^REHEARSAL: ' /tmp/toolsmoke.err; then   # a rehearsal's failed cases, kept in the log and on the builder
+  grep -E '^(FAILED CASES|REHEARSAL)' /tmp/toolsmoke.err | tee /root/smoke-failures.txt >&2
+fi
 echo "tool ops: $TOOL_SMOKE"
 
 LIGHT_REPORT=null WAVE2_REPORT=null
@@ -3320,6 +5154,216 @@ print(json.dumps({"venv": "tools-real2sim", "tool": "open3d", "version": o3d.__v
                   "scikit_image": md.version("scikit-image"), "canny_edges": edges, "openexr": md.version("openexr"),
                   "apriltag": ids.ravel().tolist()}))
 PY
+# The toolkits: a panorama cut to cube faces, a path union, a path length, a room's impulse response, a noisy tone
+# cleaned, an identity LUT that leaves a still unchanged and a map tile id.
+cat > /tmp/lightcheck/toolkits.py <<'PY'
+"""The light set's toolkits in the graphics venv: one small real task each; prints one JSON line."""
+import json, sys
+import importlib.metadata as md
+import numpy as np
+pins = json.loads(sys.argv[1])
+for dist, version in pins.items():
+    assert md.version(dist) == version, (dist, md.version(dist), version)
+import cloudpickle, joblib, noisereduce, pathops, pmtiles.tile, py360convert, pyroomacoustics as pra, svgpathtools, svgwrite, tqdm
+from PIL import Image
+from pillow_lut import identity_table
+faces = py360convert.e2c(np.random.default_rng(0).random((64, 128, 3)), face_w=16, cube_format="list")
+assert len(faces) == 6 and faces[0].shape == (16, 16, 3)
+a, b = pathops.Path(), pathops.Path()
+for p, x in ((a, 0), (b, 5)):
+    p.moveTo(x, 0); p.lineTo(x + 10, 0); p.lineTo(x + 10, 10); p.lineTo(x, 10); p.close()
+union = pathops.op(a, b, pathops.PathOp.UNION)
+assert tuple(round(v) for v in union.bounds) == (0, 0, 15, 10), union.bounds
+length = svgpathtools.parse_path("M0 0 L3 4").length()
+assert abs(length - 5) < 1e-9 and "<svg" in svgwrite.Drawing(size=(10, 10)).tostring()
+room = pra.ShoeBox([4, 3, 2.5], fs=16000, max_order=3, materials=pra.Material(0.3))
+room.add_source([1, 1, 1]); room.add_microphone([3, 2, 1.5]); room.compute_rir()
+rir = len(room.rir[0][0])
+assert rir > 100
+t = np.arange(16000) / 16000
+noisy = np.sin(2 * np.pi * 440 * t) + 0.3 * np.random.default_rng(1).normal(size=t.size)
+clean = noisereduce.reduce_noise(y=noisy, sr=16000)
+assert clean.shape == noisy.shape
+still = Image.fromarray((np.random.default_rng(2).random((8, 8, 3)) * 255).astype(np.uint8))
+moved = int(np.abs(np.asarray(still.filter(identity_table(17)), dtype=int) - np.asarray(still, dtype=int)).max())
+assert moved <= 1, moved
+assert pmtiles.tile.zxy_to_tileid(0, 0, 0) == 0
+from picosvg.svg import SVG
+pico = SVG.fromstring('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g transform="translate(1 1)">'
+                      '<line x1="0" y1="0" x2="8" y2="0" stroke="#000" stroke-width="2"/></g></svg>').topicosvg()
+assert pico.tostring().count("<path") == 1 and "stroke" not in pico.tostring() and "<g" not in pico.tostring()
+import poselib
+_k = np.array([[800, 0, 320], [0, 800, 240], [0, 0, 1.0]])
+_x3 = np.array([[a, b, c] for a in (-1, 1) for b in (-1, 1) for c in (-0.5, 0.5)], float)
+_cam = _x3 + np.array([0.2, -0.1, 4.0])
+_x2 = (_cam @ _k.T)[:, :2] / _cam[:, 2:]
+_pose, _info = poselib.estimate_absolute_pose(_x2, _x3, {"model": "PINHOLE", "width": 640, "height": 480, "params": [800, 800, 320, 240]}, {"max_reproj_error": 2.0}, {})
+assert np.allclose(_pose.t, [0.2, -0.1, 4.0], atol=1e-6) and _info["num_inliers"] == 8
+import io, oxipng
+from PIL import Image as PngImage
+_png = io.BytesIO(); PngImage.new("RGBA", (32, 32), (200, 40, 40, 255)).save(_png, "PNG", compress_level=0)
+_small = bytes(oxipng.optimize_from_memory(_png.getvalue(), level=2, strip=oxipng.StripChunks.safe()))
+assert len(_small) < len(_png.getvalue()) and PngImage.open(io.BytesIO(_small)).convert("RGBA").tobytes() == PngImage.new("RGBA", (32, 32), (200, 40, 40, 255)).tobytes()
+assert joblib.Parallel(n_jobs=1)(joblib.delayed(abs)(-k) for k in range(3)) == [0, 1, 2]
+assert cloudpickle.loads(cloudpickle.dumps(lambda v: v + 1))(1) == 2 and tqdm.__version__
+# VTK: the isosurface of a sphere's distance field at radius 10 has the sphere's area, 4 pi 100, within 2 percent.
+from vtkmodules.vtkCommonDataModel import vtkImageData
+from vtkmodules.vtkFiltersCore import vtkFlyingEdges3D, vtkMassProperties, vtkTriangleFilter
+from vtkmodules.util.numpy_support import numpy_to_vtk
+n = 48
+g = np.mgrid[0:n, 0:n, 0:n].astype(np.float64) - (n - 1) / 2
+field = np.sqrt((g ** 2).sum(axis=0))
+volume = vtkImageData(); volume.SetDimensions(n, n, n)
+volume.GetPointData().SetScalars(numpy_to_vtk(field.transpose(2, 1, 0).ravel(), deep=1))
+iso = vtkFlyingEdges3D(); iso.SetInputData(volume); iso.SetValue(0, 10.0)
+tri = vtkTriangleFilter(); tri.SetInputConnection(iso.GetOutputPort())
+mass = vtkMassProperties(); mass.SetInputConnection(tri.GetOutputPort()); mass.Update()
+area_error = abs(mass.GetSurfaceArea() / (4 * np.pi * 100) - 1)
+assert area_error < 0.02, area_error
+print(json.dumps({"venv": "toolkits", "cube_faces": 6, "union_bounds": [0, 0, 15, 10], "path_length": 5,
+                  "rir_samples": rir, "lut_max_change": moved, "vtk_area_error": round(area_error, 5)}))
+PY
+# The sci venv: a saved street grid read back with its names and lengths and drawn, a sphere's scalar range on the
+# offscreen frame and a VTK file read back, a bent bar's bones and weights refitted, a sung scale heard back as its
+# notes, and camera damage that grows with its severity.
+cat > /tmp/lightcheck/sci.py <<'PY'
+"""The sci venv's adopted toolkits: one small measured task each; prints one JSON line."""
+import json, math, os, sys, tempfile
+import importlib.metadata as md
+import numpy as np
+from PIL import Image
+pins = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+for dist, version in pins.items():
+    assert md.version(dist) == version, (dist, md.version(dist), version)
+work = tempfile.mkdtemp()
+report = {"venv": "sci"}
+# OSMnx: a 3 x 3 street grid saved as .osm, read with no network
+import osmnx as ox
+lat0, lon0, step = 37.77, -122.42, 0.001
+xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<osm version="0.6" generator="check">']
+xml += [f'<node id="{1 + i * 3 + j}" lat="{lat0 + i * step}" lon="{lon0 + j * step}" version="1"/>' for i in range(3) for j in range(3)]
+ways = [(100 + i, f"Row {i} Street", [1 + i * 3 + j for j in range(3)]) for i in range(3)]
+ways += [(200 + j, f"Column {j} Avenue", [1 + i * 3 + j for i in range(3)]) for j in range(3)]
+for wid, name, refs in ways:
+    xml.append(f'<way id="{wid}" version="1">' + "".join(f'<nd ref="{r}"/>' for r in refs)
+               + f'<tag k="highway" v="residential"/><tag k="name" v="{name}"/></way>')
+xml.append("</osm>")
+osm = os.path.join(work, "grid.osm")
+open(osm, "w").write("\n".join(xml))
+G = ox.graph_from_xml(osm, simplify=False, retain_all=True)
+names = {d.get("name") for _, _, d in G.edges(data=True)}
+assert names == {w[1] for w in ways} and G.number_of_nodes() == 9, (names, G.number_of_nodes())
+def metres(a, b):
+    (p1, l1), (p2, l2) = (math.radians(a[0]), math.radians(a[1])), (math.radians(b[0]), math.radians(b[1]))
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin((l2 - l1) / 2) ** 2
+    return 2 * 6371009 * math.asin(math.sqrt(h))
+expect = sum(metres((lat0 + i * step, lon0 + j * step), (lat0 + i * step, lon0 + (j + 1) * step)) for i in range(3) for j in range(2))
+expect += sum(metres((lat0 + i * step, lon0 + j * step), (lat0 + (i + 1) * step, lon0 + j * step)) for i in range(2) for j in range(3))
+total = sum(d["length"] for _, _, d in ox.convert.to_undirected(G).edges(data=True))
+assert abs(total - expect) / expect < 0.005, (total, expect)
+png = os.path.join(work, "streets.png")
+ox.plot_graph(G, show=False, save=True, close=True, filepath=png, bgcolor="#ffffff", edge_color="#000000", node_size=0, dpi=100)
+dark = int((np.asarray(Image.open(png).convert("L")) < 128).sum())
+assert dark > 200, dark
+report["osmnx"] = {"nodes": 9, "streets": len(names), "length_m": round(total, 1), "expected_m": round(expect, 1), "dark_px": dark}
+# PyVista on VTK, offscreen: the scalar bar's range is the data's, the frame is drawn, a VTK file reads back
+import pyvista as pv
+pv.OFF_SCREEN = True
+mesh = pv.Sphere(theta_resolution=48, phi_resolution=48)
+mesh["height"] = mesh.points[:, 2] * 10.0
+lo, hi = float(mesh["height"].min()), float(mesh["height"].max())
+plotter = pv.Plotter(off_screen=True, window_size=(320, 240))
+actor = plotter.add_mesh(mesh, scalars="height", cmap="viridis", show_scalar_bar=True)
+shown = [float(v) for v in actor.mapper.scalar_range]
+frame = plotter.screenshot(return_img=True)
+window = plotter.render_window.GetClassName()
+plotter.close()
+assert abs(shown[0] - lo) < 1e-6 and abs(shown[1] - hi) < 1e-6, (shown, lo, hi)
+assert frame.shape[:2] == (240, 320) and float(frame.std()) > 5, (frame.shape, frame.std())
+vtk_file = os.path.join(work, "sphere.vtk")
+mesh.save(vtk_file)
+back = pv.read(vtk_file)
+assert back.n_points == mesh.n_points and np.allclose(back["height"], mesh["height"])
+report["pyvista"] = {"scalar_range": shown, "data_range": [lo, hi], "frame_std": round(float(frame.std()), 1), "window": window}
+# Dem Bones: a bar bent at its middle by a known two-bone skin, refitted from the frames alone
+from py_dem_bones import solve_skinning
+xs = np.linspace(0.0, 2.0, 21)
+corners = [(-0.1, -0.1), (0.1, -0.1), (0.1, 0.1), (-0.1, 0.1)]
+rest = np.array([[x, y, z] for x in xs for (y, z) in corners])
+faces = []
+for k in range(len(xs) - 1):
+    for c in range(4):
+        a, b = 4 * k + c, 4 * k + (c + 1) % 4
+        faces += [[a, b, b + 4], [a, b + 4, a + 4]]
+w = np.clip((rest[:, 0] - 0.8) / 0.4, 0.0, 1.0)
+w = w * w * (3 - 2 * w)
+poses = []
+for f in range(6):
+    t = math.radians(12 * f)
+    rot = np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]])
+    turned = (rest - [1.0, 0, 0]) @ rot.T + [1.0, 0, 0]
+    poses.append((1 - w)[:, None] * rest + w[:, None] * turned)
+poses = np.stack(poses)
+fit = solve_skinning(rest, poses, bone_count=2, faces=np.array(faces))
+redo = np.einsum("fbxy,vy,bv->fvx", fit.transforms[:, :, :3, :3], rest, fit.weights)
+redo += np.einsum("fbx,bv->fvx", fit.transforms[:, :, :3, 3], fit.weights)
+rmse = float(np.sqrt(np.mean((redo - poses) ** 2)))
+assert fit.weights.shape == (2, len(rest)) and np.allclose(fit.weights.sum(axis=0), 1.0, atol=1e-4), fit.weights.shape
+assert rmse < 0.02, rmse
+report["dem_bones"] = {"bones": int(fit.weights.shape[0]), "vertices": len(rest), "frames": 6, "rmse": round(rmse, 5), "bar_length": 2.0}
+# Basic Pitch on its ONNX model: a C major scale of harmonic tones comes back as its eight notes
+import soundfile as sf
+from basic_pitch import ICASSP_2022_MODEL_PATH
+from basic_pitch.inference import predict
+sr, dur, scale = 22050, 0.5, [60, 62, 64, 65, 67, 69, 71, 72]
+t = np.arange(int(sr * dur)) / sr
+env = np.minimum(1.0, np.minimum(t / 0.01, (dur - t) / 0.05))
+tone = lambda m: sum(0.3 / k * np.sin(2 * np.pi * k * 440 * 2 ** ((m - 69) / 12) * t) for k in (1, 2, 3)) * env
+wav = os.path.join(work, "scale.wav")
+sf.write(wav, np.concatenate([tone(m) for m in scale] + [np.zeros(sr // 2)]), sr)
+_, _, events = predict(wav, ICASSP_2022_MODEL_PATH, minimum_frequency=200, maximum_frequency=1100)  # the scale's range: overtones above it read as ghost notes
+heard = [e for e in sorted(events, key=lambda e: e[0]) if e[1] - e[0] > 0.2]
+notes = [int(e[2]) for e in heard]
+merged = [n for i, n in enumerate(notes) if i == 0 or n != notes[i - 1]]
+assert str(ICASSP_2022_MODEL_PATH).endswith(".onnx") and merged == scale, (ICASSP_2022_MODEL_PATH, notes)
+onset = max(abs(e[0] - scale.index(int(e[2])) * dur) for e in heard)
+assert onset < 0.08, onset
+report["basic_pitch"] = {"notes": merged, "worst_onset_s": round(float(onset), 3), "model": os.path.basename(str(ICASSP_2022_MODEL_PATH))}
+# imagecorruptions: the error against the clean picture grows with every severity step
+from imagecorruptions import corrupt
+yy, xx = np.mgrid[0:240, 0:320]
+base = np.stack([xx * 255 // 319, yy * 255 // 239, ((xx // 40 + yy // 40) % 2) * 200 + 30], axis=-1)
+base = np.clip(base + np.random.default_rng(4).integers(-40, 41, base.shape), 0, 255).astype(np.uint8)   # fine detail
+np.random.seed(0)
+errors = {}
+for name in ("gaussian_noise", "motion_blur", "jpeg_compression", "pixelate", "contrast"):
+    errors[name] = [round(float(np.mean((corrupt(base, corruption_name=name, severity=s).astype(float) - base) ** 2)), 1) for s in range(1, 6)]
+# every curve is measured before any is judged; on a textured picture each rises at every step (farm, 14 Dec: JPEG
+# 617, 623, 632, 683, 735), while a smooth gradient left JPEG's first three steps and pixelate's flat
+for name, curve in errors.items():
+    assert all(b > a for a, b in zip(curve, curve[1:])), errors
+report["imagecorruptions"] = errors
+print(json.dumps(report))
+PY
+# The nodekit: Leonardo's colours for a brand blue on a light grey meet the contrast ratios asked, by the WCAG 2 formula.
+cat > /tmp/lightcheck/leonardo.mjs <<'JS'
+import { Theme, Color, BackgroundColor } from "/opt/tools/nodekit/node_modules/@adobe/leonardo-contrast-colors/index.js";
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const asked = [3, 4.5, 7];
+const grey = new BackgroundColor({ name: "grey", colorKeys: ["#cacaca"], ratios: [1, 2] });
+const brand = new Color({ name: "brand", colorKeys: ["#0060d6"], ratios: asked });
+const theme = new Theme({ colors: [grey, brand], backgroundColor: grey, lightness: 97, output: "HEX" });
+const background = theme.contrastColors[0].background;
+const values = theme.contrastColors.find((c) => c.name === "brand").values.map((v) => v.value);
+const measured = values.map((v) => Math.round(ratio(v, background) * 100) / 100);
+measured.forEach((m, i) => { if (m < asked[i] - 0.05 || m > asked[i] + 0.15) { console.error("contrast", asked[i], m); process.exit(1); } });
+console.log(JSON.stringify({ venv: "nodekit", background, brand: values, asked, measured }));
+JS
 # The robotics tools: MuJoCo's EGL and Filament (lavapipe) frames, SciPy, Pinocchio and yourdfpy on one URDF, mink's IK,
 # Gymnasium's checker on a MuJoCo environment and robosuite's Panda MJCF.
 cat > /tmp/lightcheck/robotics.py <<'PY'
@@ -3475,6 +5519,11 @@ light_run() {  # NAME COMMAND: one check as uid 1000; its last stdout line is it
 light_run gfx "/opt/tools/gfx/bin/python -I gfx.py '$GFX_PINS'"
 light_run mesh "/opt/tools/gfx/bin/python -I mesh.py '$MESH_PINS'"
 light_run robotics "/opt/tools/gfx/bin/python -I robotics.py"
+TOOLKIT_PINS="$(jq -cn --arg a "${PY360CONVERT_VERSION}" --arg b "${SKIA_PATHOPS_VERSION}" --arg c "${SVGPATHTOOLS_VERSION}" --arg d "${SVGWRITE_VERSION}" --arg e "${PYROOMACOUSTICS_VERSION}" --arg f "${NOISEREDUCE_VERSION}" --arg g "${TQDM_VERSION}" --arg h "${JOBLIB_VERSION}" --arg i "${CLOUDPICKLE_VERSION}" --arg j "${PILLOW_LUT_VERSION}" --arg k "${PMTILES_VERSION}" --arg l "${PICOSVG_VERSION}" --arg m "${ABSL_PY_VERSION}" --arg n "${PYOXIPNG_VERSION}" --arg o "${POSELIB_VERSION}" --arg p "${VTK_VERSION}" '{"py360convert": $a, "skia-pathops": $b, "svgpathtools": $c, "svgwrite": $d, "pyroomacoustics": $e, "noisereduce": $f, "tqdm": $g, "joblib": $h, "cloudpickle": $i, "pillow-lut": $j, "pmtiles": $k, "picosvg": $l, "absl-py": $m, "pyoxipng": $n, "poselib": $o, "vtk": $p}')"
+light_run toolkits "/opt/tools/gfx/bin/python -I toolkits.py '$TOOLKIT_PINS'"
+SCI_PINS="$(jq -cn --arg a "${OSMNX_VERSION}" --arg b "${PYVISTA_VERSION}" --arg c "${VTK_VERSION}" --arg d "${PY_DEM_BONES_VERSION}" --arg e "${BASIC_PITCH_VERSION}" '{"osmnx": $a, "pyvista": $b, "vtk": $c, "py-dem-bones": $d, "basic-pitch": $e}')"
+light_run sci "/opt/tools/sci/bin/python -I sci.py '$SCI_PINS'"
+light_run nodekit "node leonardo.mjs"
 # The libraries compiled into this OpenImageIO, as it reports them, beside its licence note.
 jq -er '.[] | select(.venv == "gfx") | .openimageio.library_list | gsub(";"; "\n")' <<<"$LIGHT_REPORT" \
   > /opt/tools/share/licenses/openimageio/library_list.txt || render_fail "the gfx check reported no OpenImageIO library list"

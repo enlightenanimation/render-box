@@ -7,6 +7,7 @@ Source repository · `repo:minimax-ai/mcode-stack`
 - Source: https://github.com/MiniMax-AI/mcode-stack
 - Pinned at: 0db1b4fb3b6270e173080d87b72c28516b299ddd
 - Licence: MIT
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: harness skills, subagent checklist
 
 ## Links

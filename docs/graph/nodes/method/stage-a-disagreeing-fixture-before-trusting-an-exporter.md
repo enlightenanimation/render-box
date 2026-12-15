@@ -5,6 +5,7 @@ Method · `method:stage-a-disagreeing-fixture-before-trusting-an-exporter`
 Test an exporter with a fixture whose inputs deliberately disagree (such as continuous heights versus voxel columns), so a rounding defect can actually fail, and check it against a real downstream run.
 
 - Source: https://github.com/kunifujiwara/voxcity/blob/6a17c8839698a2fe8cc883ae47e174bf9757bcaf/tests/palm_alignment/README.md
+- First published 2024-08-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/kunifujiwara/VoxCity)
 - Also called: fixture that can fail, palm alignment
 
 ## When to use

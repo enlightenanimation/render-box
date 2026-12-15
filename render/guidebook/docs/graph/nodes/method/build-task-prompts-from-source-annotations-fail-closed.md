@@ -5,6 +5,7 @@ Method · `method:build-task-prompts-from-source-annotations-fail-closed`
 Generate each sample instruction from structured source annotations with an explicit coordinate frame and a list of vague phrases that abort generation.
 
 - Source: https://github.com/hokindeng/omni-reason/tree/1bd15db51f69e215bd903d4873ffe41cc9b9bf03
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/hokindeng/omni-reason)
 - Also called: annotation to instruction, grounded prompt, prompt contract
 - 'grounded prompt' also names, in rank order: `method:compile-shot-prompts-only-after-production-units-are-assembled`
 

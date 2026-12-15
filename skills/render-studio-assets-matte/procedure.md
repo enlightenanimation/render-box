@@ -1,0 +1,14 @@
+## Procedure in the world tree
+
+For `render-studio-assets-matte`: its page (SKILL.md beside this file) is at the skills' line budget, so its procedure lives here and is indexed with it.
+
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Break it down on trunk** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: `parts.json` lists every part with its parent and size in metres; one stub build script per asset · search: "asset breakdown", "parts list"
+2. **One branch per asset, one per matte** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` named `asset-<id>` and `matte-<id>` · check: each branch owns `assets/<id>/` or `matte/<id>/` only · search: "asset branch", "matte painting"
+3. **Build one part at a time** · ops `blender.preview` · world `world_change {world_id, write, if_version}` · check: a part is a version; a failing part is rebuilt from its script, never patched in the GLB · search: "build part", "bevel lathe"
+4. **Check the asset** · ops `sandbox.run`, `blender.render` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the asset checks pass and the four views render · search: "asset check", "turnaround views"
+5. **Matte plates** · ops `matte.render`, `image.perspective`, `image.segment` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the plate holds the previs camera's perspective · search: "matte plate", "perspective match"
+6. **Assemble by merge** · ops `image.segment` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` per branch: assets first, then mattes · check: after each merge every previs camera still renders with the new asset in place · search: "merge assets", "asset library"
+7. **Gate and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the vote passes; each asset's tag can be pinned by other films · search: "asset gate", "pin asset"
+### Assemble by merge
+Assets and mattes are built on their own branches and merged into the film world; assets first (mattes are painted to the lit set), each in the order of `parts.json`. A reusable asset can be its own world, tagged and pinned with `world_pin_bump`. GLB and plates never merge: two branches writing one is an `escalate`; a rig's channel names belong to the asset's owner.

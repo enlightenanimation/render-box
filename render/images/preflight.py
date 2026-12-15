@@ -15,6 +15,13 @@ builder is made (render-engine.md, Machine images).
                                     Ubuntu 24.04's archive index (about 2-4 min on the Mac)
     python3 preflight.py --warm-imports   the builder's CPU-only check that every warm case's imports load (the bake
                                     runs it after render_gpu.sh, before the cold image)
+    python3 preflight.py --machine  on the cloud preflight machine (live/bake_preflight.sh): every pinned download
+                                    fetched whole and hashed, the head of every on-demand weight link, and apt-get
+                                    install -s over every apt name
+    python3 preflight.py --licences every weight set's and baked model's declared licence (ml/models.txt, MANIFEST.json's
+                                    weights, weights/*.json), read at its source today and at our pinned revision: exits 1
+                                    when one is non-commercial or differs from what we recorded (--online runs it too,
+                                    uncached)
     python3 preflight.py --dates    prints pin_dates.json as PyPI and npm give it today (to add a new row's date)
     python3 preflight.py --risk KIND   the rows, smoke ops, GPU steps and warm cases no proven image of KIND ran, against
                                     images/proven/KIND.json (the GCE bake runs those smoke ops' cases first)
@@ -75,13 +82,17 @@ def install_rows(env: dict[str, str] | None = None) -> list[dict]:
         if text.startswith("#"):
             continue
         if "uv pip install" in text:
-            m = re.search(r'UV_EXCLUDE_NEWER="\$\{?([A-Z_]+)\}?"', text)
+            m = re.search(r'UV_EXCLUDE_NEWER="\$\{?([A-Z][A-Z0-9_]*)\}?"', text)
             cutoff = env[m.group(1)] if m else env["RENDER_PIN_TIME"]
             pins = [(n.lower().replace("_", "-"), v) for n, v in _UV_PIN.findall(_expand(text, env))]
+            if re.search(r"--find-links /tmp/", text):
+                # Built on the builder from a pinned source archive (GeoCalib, LavaSR and its Vocos fork, boxes.py):
+                # no registry carries that name and version, so there is no publish date or resolve to check.
+                pins = []
             rows.append({"line": number, "manager": "pypi", "cutoff": cutoff, "no_deps": "--no-deps" in text,
                          "pins": pins})
         elif re.search(r"\bnpm install\b", text):
-            m = re.search(r'npm_config_before="\$\{?([A-Z_]+)\}?"', text)
+            m = re.search(r'npm_config_before="\$\{?([A-Z][A-Z0-9_]*)\}?"', text)
             cutoff = env[m.group(1)] if m else env["RENDER_PIN_TIME"]
             rows.append({"line": number, "manager": "npm", "cutoff": cutoff, "no_deps": False,
                          "pins": _NPM_PIN.findall(_expand(text, env))})
@@ -235,8 +246,15 @@ def model_labels_of(image: dict) -> str:
     """The ``,key=value,...`` model labels of a made image, from its ``gcloud compute images describe --format=json``
     document: what its bake applied (image_labels.py, ``grown-from``, ``gpu-<type>=proved``) without the bookkeeping.
     One source for the proven record, whether the image was proved by its bake or by a later ``--verify-only``."""
-    labels = image.get("labels") or {}
+    labels = {**description_labels(image.get("description") or ""), **(image.get("labels") or {})}
     return "".join(f",{k}={v}" for k, v in sorted(labels.items()) if k not in BOOKKEEPING_LABELS)
+
+
+def description_labels(description: str) -> dict[str, str]:
+    """The op labels an image carries in its description after ``op-labels:`` (build_gce_image.sh: Google allows an
+    image 64 labels, fewer than the ops line eleven proves). The gateway reads the same text (tiers/gce.image_labels)."""
+    _, mark, rest = description.partition("op-labels:")
+    return dict(pair.split("=", 1) for pair in rest.strip().split(",") if "=" in pair) if mark else {}
 
 
 def proven_record(kind: str, image: str = "", labels: str = "") -> dict:
@@ -324,13 +342,15 @@ def canary_plan(proven: dict | None, cases: dict | None = None, package: dict | 
 
 def smoke_producers() -> dict[str, str]:
     """{fixture name: op} for the fixtures a passing case writes for a later one (``if op == "human.build" ...``
-    followed by ``shutil.copyfile(work / "out" / ..., shared / "smoke.blend")`` in smoke.py)."""
+    followed by ``shutil.copyfile(work / "out" / ..., shared / "smoke.blend")`` in smoke.py, or a Blender export to
+    ``"--", str(shared / "head.obj")]``)."""
     made, op = {}, None
     for line in smoke_source().splitlines():
         m = re.search(r'if op == "([a-z_.]+)"', line)
         if m:
             op = m.group(1)
-        m = re.search(r'shutil\.copyfile\(work / "out" / "[^"]+", shared / "([^"]+)"\)', line)
+        m = re.search(r'shutil\.copyfile\(work / "out" / "[^"]+", shared / "([^"]+)"\)', line) \
+            or re.search(r'"--", str\(shared / "([^"]+)"\)\]', line)   # a Blender export's output (head.obj)
         if m and op:
             made[m.group(1)] = op
     return made
@@ -345,8 +365,12 @@ def smoke_source() -> str:
 
 def canary_payload(plan: dict, folder: Path, tar: bytes | None = None) -> list[str]:
     """Writes the canary's metadata values into ``folder`` (smoke.py, its flavour and the changed package files, each
-    xz and base64, the package split into values the metadata takes) and returns their metadata keys in order. Raises
-    ValueError when the payload is more than the metadata holds."""
+    xz and base64, the package split into values of at most CANARY_VALUE) and returns the keys the machine is made
+    with. 14 Dec 2026: candidate six's package was 607,234 bytes, more than the metadata holds at once, so the parts
+    go in rounds (Bell: never skip the canary, never raise the limit): the machine starts with smoke.py, its flavour,
+    ``canary-pkg-count`` and as many parts as fit; ``plan["later"]`` lists the rounds of part keys the bake adds once
+    the machine has said ``CANARY_GOT`` for each earlier part, each round within the limit. Raises ValueError when
+    smoke.py, its flavour and one part are more than the metadata holds."""
     import base64
     import lzma
     if tar is None:
@@ -372,14 +396,24 @@ def canary_payload(plan: dict, folder: Path, tar: bytes | None = None) -> list[s
     pack = lambda data: base64.b64encode(lzma.compress(data, preset=9)).decode()
     values = {"canary-smoke": pack(smoke_source().encode()), "canary-flavour": json.dumps(flavour)}
     package = pack(out.getvalue())
-    for k in range(0, max(len(package), 1), CANARY_VALUE):
-        values[f"canary-pkg-{k // CANARY_VALUE}"] = package[k: k + CANARY_VALUE]
-    total = sum(len(v) for v in values.values())
-    if total > CANARY_PAYLOAD_MAX:
-        raise ValueError(f"the canary's payload is {total} bytes; the machine's metadata holds {CANARY_PAYLOAD_MAX}")
-    for key, value in values.items():
+    parts = {f"canary-pkg-{k // CANARY_VALUE}": package[k: k + CANARY_VALUE]
+             for k in range(0, max(len(package), 1), CANARY_VALUE)}
+    values["canary-pkg-count"] = str(len(parts))
+    room = CANARY_PAYLOAD_MAX - sum(len(v) for v in values.values())
+    if room < CANARY_VALUE:
+        raise ValueError(f"the canary's payload is {sum(len(v) for v in values.values()) + CANARY_VALUE} bytes at "
+                         f"least; the machine's metadata holds {CANARY_PAYLOAD_MAX}")
+    rounds, held, size = [[]], room, 0
+    for key, value in parts.items():
+        if size + len(value) > held:
+            rounds.append([])
+            held, size = CANARY_PAYLOAD_MAX, 0
+        rounds[-1].append(key)
+        size += len(value)
+    for key, value in {**values, **parts}.items():
         (folder / key).write_text(value)
-    return list(values)
+    plan["later"] = rounds[1:]
+    return list(values) + rounds[0]
 
 
 def risk(kind: str, proven: dict | None = None) -> dict:
@@ -613,6 +647,15 @@ def warm_faults() -> list[str]:
     return faults
 
 
+def weight_faults(folder: Path | None = None) -> list[str]:
+    """Each on-demand weight set's manifest (images/weights/*.json) names its publisher, licence and licence address,
+    its operations, and for every file an address, a sha256 and a size (weightsets.manifest_faults): a set the mirror
+    step could not check, or the engine could not sign, is refused before any machine."""
+    sys.path.insert(0, str(IMAGES.parent))
+    import weightsets
+    return [f"weights: {fault}" for fault in weightsets.folder_faults(folder if folder is not None else IMAGES / "weights")]
+
+
 def step_input_faults(images: Path = IMAGES) -> list[str]:
     """Each file render_ml.sh and render_gpu.sh read from their folder ("$SET/name") is one the bake uploads beside
     them (gce_bake.step_files): the 8 Dec GPU bake needed a hand copy of ml/pe-core.txt."""
@@ -816,7 +859,262 @@ def online_cached(key: str, now: float | None = None) -> float | None:
     return age if 0 <= age < ONLINE_FRESH_S else None
 
 
+def pinned_hashes() -> list[tuple[str, int | None, str]]:
+    """(url, bytes or None, sha256) of every download whose hash the recipe pins: each *_URL with its *_SHA256 (and
+    *_BYTES), each Hugging Face file of a *_FILES row (file:bytes:sha256) and every weight of the ML set (ml/models.txt).
+    The on-demand weight sets (images/weights) are the mirror step's to hash; their addresses are asked for heads."""
+    v, text = _assigned(RECIPE), RECIPE.read_text()
+    out = []
+    for name, url in v.items():
+        stem = name[: -len("_URL")] if name.endswith("_URL") else ""
+        sha = v.get(stem + "_SHA256", "") if stem else ""
+        if stem and url.startswith("https://") and "$" not in url and re.fullmatch(r"[0-9a-f]{64}", sha):
+            size = v.get(stem + "_BYTES", "")
+            out.append((url, int(size) if size.isdigit() else None, sha))
+    for name, repo in v.items():
+        if name.endswith("_REPO"):
+            stem = name[: -len("_REPO")]
+            revision, files = v.get(stem + "_REVISION"), v.get(stem + "_FILES", "")
+            where = re.search(rf"\$\{{?{stem}_REPO\}}?/resolve/\$\{{?{stem}_REVISION\}}?/([^\"$\s]*)\$", text)
+            folder = where.group(1) if where else ""
+            for entry in files.split() if revision else []:
+                file, size, sha = entry.split(":")
+                out.append((f"https://huggingface.co/{repo}/resolve/{revision}/{folder}{file}", int(size), sha))
+    models = IMAGES / "ml" / "models.txt"
+    for line in models.read_text().splitlines() if models.exists() else []:
+        fields = line.split()
+        if len(fields) >= 6 and not line.startswith("#") and fields[-1].startswith("https://"):
+            out.append((fields[-1], int(fields[2]), fields[3]))
+    return sorted(set(out))
+
+
+def weight_links() -> list[tuple[str, int | None]]:
+    """(url, bytes) of every file of the on-demand weight sets (images/weights/*.json)."""
+    out = []
+    for path in sorted((IMAGES / "weights").glob("*.json")):
+        doc = json.loads(path.read_text())
+        for f in doc.get("files") or []:
+            url = f.get("url") or f.get("address") or ""
+            if url.startswith("https://"):
+                out.append((url, f.get("bytes") or f.get("size")))
+    return sorted(set(out))
+
+
+def _hash_url(url: str) -> tuple[int, str]:
+    """(bytes, sha256) of the whole download, streamed."""
+    digest, total = hashlib.sha256(), 0
+    request = urllib.request.Request(url, headers={"User-Agent": "render-bake-preflight"})
+    with urllib.request.urlopen(request, timeout=120) as r:
+        while chunk := r.read(1 << 20):
+            digest.update(chunk)
+            total += len(chunk)
+    return total, digest.hexdigest()
+
+
+def hash_faults(rows=None, fetch=_hash_url, workers: int = 16) -> list[str]:
+    """Every pinned download fetched whole and hashed (a cloud preflight machine: minutes for the lot): a hash or a size
+    that is not the pin's is a fault, named with what came."""
+    from concurrent.futures import ThreadPoolExecutor
+    rows = rows if rows is not None else pinned_hashes()
+
+    def one(row):
+        try:
+            return fetch(row[0])
+        except Exception as error:   # a host that does not answer is a fault by name, not a crash
+            return None, f"{type(error).__name__}: {error}"[:160]
+    with ThreadPoolExecutor(workers) as pool:
+        answers = list(pool.map(one, rows))
+    faults = []
+    for (url, size, sha), (got, digest) in zip(rows, answers):
+        if got is None:
+            faults.append(f"hash {url}: {digest}")
+        elif digest != sha:
+            faults.append(f"hash {url}: sha256 {digest}, the pin says {sha}")
+        elif size is not None and got != size:
+            faults.append(f"hash {url}: {got} bytes, the pin says {size}")
+    return faults
+
+
+def apt_sim_faults(names=None, run=None) -> list[str]:
+    """apt's own resolver, without installing (`apt-get install -s`), over every apt name the recipe installs: on an
+    Ubuntu 24.04 machine whose lists are fresh. When the whole set does not resolve, each name is tried alone, and
+    each that fails alone is named with apt's first error line."""
+    names = names if names is not None else apt_names()
+    run = run or (lambda pkgs: subprocess.run(["apt-get", "install", "-s", "-q", "--no-install-recommends", *pkgs],
+                                              capture_output=True, text=True))
+    whole = run(names)
+    if whole.returncode == 0:
+        return []
+    faults = []
+    for name in names:
+        alone = run([name])
+        if alone.returncode:
+            first = next((line for line in (alone.stdout + alone.stderr).splitlines() if line.startswith("E:")),
+                         (alone.stderr or alone.stdout).strip().splitlines()[-1:] or [""])
+            faults.append(f"apt {name}: {first if isinstance(first, str) else first[0]}")
+    if not faults:
+        tail = [line for line in (whole.stdout + whole.stderr).splitlines() if line.strip()][-6:]
+        faults.append("apt: the whole set does not resolve together though each name does alone: " + " | ".join(tail))
+    return faults
+
+
+# -- the licence re-read: every weight set's declared licence, today and at our pinned revision ----------------------
+
+#: A declared licence that refuses commercial use (weightsets.REFUSED_LICENCE's words).
+NONCOMMERCIAL = re.compile(r"non[- ]?commercial|research[- ]only|\bagpl|\bcc[- ]by[- ]nc|\bnc\b|-nc-|-nc$", re.I)
+_HF = re.compile(r"https://huggingface\.co/(?!api/)([^/]+/[^/]+?)(?:/(?:resolve|blob|raw|tree)/([^/]+))?(?:/|$)")
+_GH = re.compile(r"https://(?:github\.com/([^/]+/[^/]+?)(?:/(?:blob|tree|raw|archive|releases/download)/([^/]+))?"
+                 r"|raw\.githubusercontent\.com/([^/]+/[^/]+)/([^/]+))(?:/|\.tar\.gz|$)")
+
+
+def licence_rows(images: Path = IMAGES) -> list[dict]:
+    """Every weight file and baked model this checkout pins, with the licence we recorded and where it came from:
+    ``ml/models.txt`` (the ML set), ``MANIFEST.json``'s weights, and each on-demand set (``weights/*.json``)."""
+    rows = []
+    for line in (images / "ml" / "models.txt").read_text().splitlines():
+        part = line.split()
+        if len(part) == 6 and not line.startswith("#"):
+            rows.append({"where": f"ml/models.txt {part[0]}", "licence": part[4], "url": part[5], "version": None})
+    for w in json.loads((images / "MANIFEST.json").read_text())["weights"]:
+        rows.append({"where": f"MANIFEST.json {w['name']}", "licence": w["spdx"], "url": w["source"],
+                     "version": w.get("version")})
+    for path in sorted((images / "weights").glob("*.json")):
+        doc = json.loads(path.read_text())
+        for url in {doc["licence_url"], *(f["url"] for f in doc.get("files", []))}:
+            rows.append({"where": f"weights/{path.name}", "licence": doc["licence"], "url": url, "version": None})
+    return rows
+
+
+def licence_source(url: str, version: str | None) -> tuple[str, str, str | None] | None:
+    """(host, repository, pinned revision) for a Hugging Face or GitHub address; None for anything hosted elsewhere."""
+    pinned = version if version and re.fullmatch(r"[0-9a-f]{40}", version) else None
+    hf = _HF.match(url)
+    if hf:
+        return "hf", hf.group(1), hf.group(2) or pinned
+    gh = _GH.match(url)
+    if gh:
+        return "github", (gh.group(1) or gh.group(3)).removesuffix(".git"), gh.group(2) or gh.group(4) or pinned
+    return None
+
+
+def _canon(text: str | None) -> str | None:
+    if not text:
+        return None
+    text = re.sub(r"[\s_]+", "-", text.strip().lower()).removeprefix("licenseref-")
+    return None if text in ("noassertion", "other", "unknown", "none") else text
+
+
+def declared_licence(host: str, repo: str, rev: str | None, fetch) -> str | None:
+    """The licence line the source declares at ``rev`` (today's when None): a Hugging Face card's ``license`` (its
+    ``license_name`` when that is ``other``), a GitHub repository's detected SPDX id. None: nothing machine-readable."""
+    try:
+        return _declared(host, repo, rev, fetch)
+    except (urllib.error.HTTPError, OSError, ValueError):
+        return UNREACHABLE
+
+
+def _declared(host: str, repo: str, rev: str | None, fetch) -> str | None:
+    if host == "hf":
+        doc = fetch(f"https://huggingface.co/api/models/{repo}" + (f"/revision/{rev}" if rev else "")) or {}
+        card = doc.get("cardData") or {}
+        named = card.get("license")
+        named = named[0] if isinstance(named, list) and named else named
+        if _canon(named) is None and card.get("license_name"):
+            named = card["license_name"]
+        if not named:
+            named = next((t.split(":", 1)[1] for t in doc.get("tags", []) if t.startswith("license:")), None)
+        return _canon(named)
+    doc = fetch(f"https://api.github.com/repos/{repo}/license" + (f"?ref={rev}" if rev else "")) or {}
+    return _canon((doc.get("license") or {}).get("spdx_id"))
+
+
+def _github_json(url: str) -> dict | None:
+    import os
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
+                                                   **({"Authorization": f"Bearer {token}"} if token else {})})
+    with urllib.request.urlopen(request, timeout=30) as r:
+        return json.load(r)
+
+
+#: What ``declared_licence`` answers when the source could not be asked (a rate limit, a timeout): never a pass.
+UNREACHABLE = "(unreachable)"
+
+
+def licence_fetch(url: str) -> dict | None:
+    """A source's JSON answer; None when it has none (404: no card, no detected licence). Any other failure raises."""
+    try:
+        return _github_json(url) if url.startswith("https://api.github.com/") else _read_json(url)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
+def licence_reread(fetch=licence_fetch, rows: list[dict] | None = None) -> dict:
+    """Each source read once, today and at our pinned revision. A fault: today's declared licence refuses commercial
+    use, differs from the one we recorded, or differs from the one declared at our pin. A source that declares nothing
+    machine-readable, or one hosted elsewhere, is listed as unread, never passed as checked."""
+    from concurrent.futures import ThreadPoolExecutor
+    rows = licence_rows() if rows is None else rows
+    sources: dict[tuple, list[dict]] = {}
+    elsewhere = []
+    for row in rows:
+        src = licence_source(row["url"], row["version"])
+        (sources.setdefault(src, []) if src else elsewhere).append(row)
+    keys = sorted(sources, key=str)
+    asks = [(h, r, None) for h, r, _ in keys] + [(h, r, v) for h, r, v in keys if v]
+    with ThreadPoolExecutor(8) as pool:
+        answers = dict(zip(asks, pool.map(lambda a: declared_licence(*a, fetch), asks)))
+    faults, unread, read = [], [], []
+    for host, repo, rev in keys:
+        today, at_pin = answers[(host, repo, None)], answers.get((host, repo, rev)) if rev else None
+        for row in sources[(host, repo, rev)]:
+            # the licence line, before any note in brackets; "A AND B" or "A OR B" names each
+            recorded = {_canon(t) for t in re.split(r"\s+(?:AND|OR)\s+", re.split(r"\s+\(", row["licence"])[0])}
+            name = f"{row['where']} ({host}:{repo}{'@' + rev[:12] if rev else ''})"
+            if today in (None, UNREACHABLE):
+                unread.append(f"{name}: " + ("could not be asked today (rate limit or network; set GITHUB_TOKEN)"
+                                             if today else "declares no licence line we can read today"))
+                continue
+            read.append(name)
+            if NONCOMMERCIAL.search(today):
+                faults.append(f"licence: {name} declares {today} today: non-commercial, research-only or AGPL")
+            elif today not in recorded and (at_pin in (None, UNREACHABLE) or at_pin in recorded):
+                faults.append(f"licence: {name} declares {today} today; we recorded {row['licence']}")
+            elif today not in recorded:   # the host's own line was never the one we recorded (a release asset)
+                unread.append(f"{name}: the host declares {today}, as at our pin; our {row['licence']} is the file's own")
+            if at_pin not in (None, UNREACHABLE) and at_pin != today:
+                faults.append(f"licence: {name} declared {at_pin} at our pinned revision and {today} today")
+    unread += [f"{row['where']}: hosted elsewhere ({row['url']})" for row in elsewhere]
+    return {"faults": faults, "read": len(read), "unread": unread}
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["--machine"]:
+        # The cloud preflight (live/bake_preflight.sh) on one Ubuntu 24.04 machine: every pinned hash, the head of every
+        # on-demand weight link and apt's own resolution, beside the --online checks it runs first.
+        faults = hash_faults() + apt_sim_faults()
+        heads = weight_links()
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(16) as pool:
+            answers = list(pool.map(lambda row: _safe(_probe, row[0]), heads))
+        for (url, size), (status, got) in zip(heads, answers):
+            if status not in (200, 206):
+                faults.append(f"weight {url} answers {status}")
+            elif size and got and int(size) != got:
+                faults.append(f"weight {url} is {got} bytes; its manifest says {size}")
+        for fault in faults:
+            print(f"preflight: {fault}", file=sys.stderr)
+        print(json.dumps({"machine_preflight": "fail" if faults else "pass", "faults": len(faults),
+                          "hashed": len(pinned_hashes()), "weight_heads": len(heads), "apt_names": len(apt_names())}))
+        return 1 if faults else 0
+    if argv[:1] == ["--licences"]:
+        reread = licence_reread()
+        for line in reread["faults"]:
+            print(f"preflight: {line}", file=sys.stderr)
+        print(json.dumps(reread, indent=1))
+        return 1 if reread["faults"] else 0
     if argv[:1] == ["--dates"]:
         print(json.dumps(published_dates(), indent=1))
         return 0
@@ -849,7 +1147,7 @@ def main(argv: list[str]) -> int:
         print(json.dumps(proven_record(argv[1], argv[2], argv[3] if len(argv) == 4 else ""), indent=1))
         return 0
     faults = (date_faults() + smoke_command_faults() + bash_faults() + pipe_faults() + clone_faults() + serial_faults()
-              + compile_faults() + warm_faults() + step_input_faults())
+              + compile_faults() + warm_faults() + step_input_faults() + weight_faults())
     cached = None
     if argv[:1] == ["--online"]:
         # A pass with the same pins, downloads and apt names, under half a day old, stands (9 Dec 2026: the online part
@@ -868,6 +1166,12 @@ def main(argv: list[str]) -> int:
                 mark = ONLINE_MARKS / key
                 mark.parent.mkdir(parents=True, exist_ok=True)
                 mark.write_text("pass\n")
+        # Licences change without a pin moving (11 Dec 2026: MoGe-2's weights went non-commercial under our pin), so
+        # this read is never taken from the half-day mark.
+        reread = licence_reread()
+        faults += reread["faults"]
+        for line in reread["unread"]:
+            print(f"preflight: licence unread: {line}", file=sys.stderr)
     for fault in faults:
         print(f"preflight: {fault}", file=sys.stderr)
     print(json.dumps({"preflight": "fail" if faults else "pass", "faults": len(faults),

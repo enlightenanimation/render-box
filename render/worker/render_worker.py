@@ -1287,6 +1287,29 @@ def _copy_out(stream: Any, filed: Path, rel: str, *, limit: int) -> tuple[str, A
 
 # -- the op ------------------------------------------------------------------------------------------------
 
+def weights_root(paths: Paths) -> Path:
+    """Where this machine keeps pulled weights: ``RENDER_WEIGHTS_DIR``, else ``work/weights`` under the root."""
+    return Path(os.environ.get("RENDER_WEIGHTS_DIR") or paths.root / "work" / "weights")
+
+
+def place_weights(call: WorkerCall, paths: Paths, meter: Meter, log: Any) -> Any:
+    """Before an op that needs weights no image carries: each set whole on this machine's disk, checked by hash,
+    pulled from the call's links when it is not (``weights.prepare``), and held until the op has ended."""
+    if not call.weights:
+        return None
+    from render.worker import weights   # only a call that needs weights loads it
+    started = time.monotonic()
+    try:
+        held = weights.prepare(call.weights, root=weights_root(paths))
+    except weights.WeightsUnavailable as error:
+        code = "INPUT_HASH_MISMATCH" if "wrong size or hash" in str(error) else "INPUT_UNREADABLE"
+        raise WorkerFailure(code, f"weights: {error}") from None
+    meter.add(into=held.pulled_bytes)
+    log.line(f"weights {', '.join(sorted(held.dirs))} ready in {time.monotonic() - started:.3f} s "
+             f"({held.pulled_bytes} bytes pulled)")
+    return held
+
+
 def op_environment(call: WorkerCall, paths: Paths) -> dict[str, str]:
     """The image's environment (``IMAGE.json``), then the op's pack's (``Pack.env``) and the call's media under the
     pack's ``media_env`` when it names one, then the worker's own variables. A core op gets the image's alone. Where
@@ -1304,6 +1327,8 @@ def op_environment(call: WorkerCall, paths: Paths) -> dict[str, str]:
         env.update(pack.env)
         if media is not None and pack.media_env:
             env[pack.media_env] = media
+    if call.weights:   # the op's own weights.ensure reads the cache the driver filled (worker/weights.py)
+        env["RENDER_WEIGHTS_DIR"] = str(weights_root(paths))
     env.update({"RENDER_ROOT": str(paths.root), "RENDER_OP_RUN": str(paths.op_run), "RENDER_OP_CALL": str(paths.op_call)})
     if isolated():   # the driver drops the op to OP_UID itself, so Chrome has no sandbox of its own to use
         env["RENDER_OP_CONTAINED"] = "1"
@@ -2011,6 +2036,7 @@ def run_call(paths: Paths) -> int:
             tree = paths.project if call.output_rule == "tree" else paths.scratch
             with _disk_full_ends_the_call(call, "placing its inputs"):
                 before = materialize(call, tree, paths, meter, log)
+                held_weights = place_weights(call, paths, meter, log)
             if call.output_rule == "declared":
                 prepare_declared(tree, call.declared_outputs)
             verified = len(call.inputs)
@@ -2019,6 +2045,8 @@ def run_call(paths: Paths) -> int:
             try:
                 op_code = run_op(call, tree, env, deadline, log, paths, op_run)
             finally:
+                if held_weights is not None:
+                    held_weights.let_go()
                 if op_run.exit_code is not None:
                     steps.add("op.exited", call.op, exit_code=op_run.exit_code, op_s=op_run.op_s, cpu_s=op_run.cpu_s)
             filed = time.monotonic()

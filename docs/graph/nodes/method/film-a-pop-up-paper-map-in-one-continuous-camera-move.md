@@ -5,8 +5,9 @@ Method · `method:film-a-pop-up-paper-map-in-one-continuous-camera-move`
 Make a papercraft pop-up map video in code: a tabletop paper map, one continuous camera route where each region's printed cards stand up as the camera arrives, day turning to night, tilt-shift depth of field, rendered frame by frame in headless Chrome and encoded with ffmpeg.
 
 - Source: https://github.com/Moy339339/miami-popup-game-map/blob/48ff021a327e75b8b42ddf5fbc716fe2dad935c3/skills/popup-map/SKILL.md
+- First published 2026-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moy339339/miami-popup-game-map)
 - Also called: papercraft map, pop-up map video, tilt shift miniature
-- 'tilt shift miniature' also names, in rank order: `project:lemo-opuscar-style-library`
+- 'tilt shift miniature' also names, in rank order: `style:isometric-and-miniature/tilt-shift-miniature`, `project:lemo-opuscar-style-library`
 
 ## When to use
 

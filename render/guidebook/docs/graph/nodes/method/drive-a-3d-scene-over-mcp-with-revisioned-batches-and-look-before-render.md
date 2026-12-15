@@ -5,6 +5,7 @@ Method · `method:drive-a-3d-scene-over-mcp-with-revisioned-batches-and-look-bef
 Agent loop for an MCP scene engine: read capability topics once, create from a JSON recipe, inspect, look at a PNG, apply small batches against the expected revision, checkpoint risky edits, never render an unseen scene.
 
 - Source: https://github.com/codepawl/crucible/blob/182149234edad5b8a123f7a87917ce2d8ef95cbd/skills/build-crucible-scene/SKILL.md
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/crucible)
 - Also called: agent 3d modeling over mcp, crucible mcp, revisioned scene edits, scene_apply
 
 ## When to use

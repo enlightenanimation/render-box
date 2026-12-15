@@ -5,6 +5,7 @@ Method · `method:enumerate-edge-case-scenarios-by-failure-dimension-before-codi
 Decompose a proposed change across a fixed list of the project's known failure surfaces and produce a severity-ranked scenario table and BDD skeleton that become the spec and test matrix.
 
 - Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/skills/scenario/SKILL.md
+- First published 2026-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/ffroliva/gflow-cli)
 - Also called: bdd skeleton, edge cases, scenario matrix
 
 ## When to use

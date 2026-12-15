@@ -5,6 +5,7 @@ Method · `method:tune-game-physics-in-a-fixed-step-with-interpolation-and-ccd`
 Most bad game physics is a mismatch between fixed-rate simulation and variable-rate rendering or untuned CCD, mass, damping and layers; read current settings, simulate in the fixed step, interpolate rendering, enable CCD for fast bodies and change one knob at a time.
 
 - Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/disciplines/physics-tuning/SKILL.md
+- First published 2026-06-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/gamedev-skills/awesome-gamedev-agent-skills)
 - Also called: fixed timestep, physics interpolation, physics jitter, tunnelling ccd
 
 ## When to use

@@ -602,6 +602,23 @@ def unzip(src: Path, dest: Path) -> Path:
     return dest
 
 
+def copy_page_vendor(site: Path, vendor: str | None) -> list[str]:
+    """The image's page libraries a web build names (``vendor/<file>`` or ``vendor/<folder>/...`` in its index.html)
+    but does not carry, copied beside it, as ``web.capture`` copies them beside a page; a file the build sent wins."""
+    if not vendor or not Path(vendor).is_dir():
+        return []
+    page = (site / "index.html").read_text(errors="replace")
+    copied = []
+    for source in sorted(Path(vendor).iterdir()):
+        target = site / "vendor" / source.name
+        if target.exists() or not re.search(r"vendor/" + re.escape(source.name) + r"(?![A-Za-z0-9_.-])", page):
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        (shutil.copytree if source.is_dir() else shutil.copyfile)(source, target)
+        copied.append(source.name)
+    return copied
+
+
 def project_root(folder: Path, marker: str) -> Path:
     """The folder holding ``marker``: the zip's top level or its one top folder."""
     if (folder / marker).is_file():
@@ -677,6 +694,7 @@ def run_game(engine: str, project: Path, params: Mapping[str, Any], script: Mapp
         if not node or not hf or not Path(hf).exists() or not os.environ.get("CHROME"):
             raise PlayAbsent("this engine has no Chrome and puppeteer (the HyperFrames install)")
         site = project_root(unzip(project, work / "site"), "index.html")
+        copy_page_vendor(site, tools.get("vendor"))
     logs, notes = [], {}
     for n in (1, 2):
         log = work / f"pass{n}.jsonl"

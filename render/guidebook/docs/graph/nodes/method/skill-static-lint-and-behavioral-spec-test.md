@@ -5,6 +5,7 @@ Method · `method:skill-static-lint-and-behavioral-spec-test`
 Check each skill file for required frontmatter, phases, verdict words, ask-before-write language and handoffs; check behaviour against a written spec of assertions; then improve a skill by targeted fixes kept only if the retest score rises.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/skill-test/SKILL.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: skill linter, skill-improve, skill-test
 
 ## When to use

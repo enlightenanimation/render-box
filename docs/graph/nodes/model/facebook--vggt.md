@@ -6,6 +6,7 @@ Meta feed-forward transformer predicting camera poses, depth maps and point maps
 
 - Source: https://huggingface.co/facebook/VGGT-1B
 - Licence: unknown
+- First published 2025-03-11 (day; first commit of the model repository) · [source](https://huggingface.co/facebook/VGGT-1B/commits/main)
 - Also called: VGGT, Visual Geometry Grounded Transformer, feed-forward sfm, pose estimation, vggt
 - Formerly: `model:facebookresearch/vggt`
 

@@ -1,0 +1,28 @@
+# What the people lanes' two packages import and the GPU set's interpreter (/opt/tools/mlg, requirements.txt) lacks,
+# installed by render_ml.sh with --no-deps --require-hashes: torch, torchaudio, transformers, diffusers, librosa,
+# safetensors, einops, scipy, numpy, mediapipe, OpenCV, onnxruntime, omegaconf, tqdm and huggingface-hub are already
+# there. chatterbox itself (resemble-ai/chatterbox) and ampixa-talkinghead are not on PyPI at the lanes' commits; they
+# are built from their pinned files (code_pins.txt). Every hash is PyPI's own, read 13 December 2026; each is the one
+# file named. Licences: conformer MIT, imageio BSD-2-Clause, imageio-ffmpeg BSD-2-Clause, ml-dtypes Apache-2.0, onnx
+# Apache-2.0, pyloudnorm MIT, resemble-perth MIT (its repository's LICENSE), s3tokenizer Apache-2.0.
+#   imageio-ffmpeg  the source archive, never a wheel (--no-binary): its Linux wheel is 68 MB because it carries its
+#                   own FFmpeg; without one the package runs the image's /usr/bin/ffmpeg.
+#   resemble-perth  its 34 MB wheel holds the watermark's own small model (37 MB unpacked): voice clone marks every take
+#                   with it, so it is the one model that comes with a package here.
+#   onnx, ml-dtypes s3tokenizer imports onnx to read its tokenizer; onnx imports ml_dtypes. The cp312 x86_64 wheels.
+conformer==0.3.2 \
+    --hash=sha256:b957faa683e9e75061257f77407318428f2ad0fb5262bfc2e9b55fc2fffdfa03
+imageio==2.38.2 \
+    --hash=sha256:d71174e7af8369a4f73525c5b1c0d2621eb2827ed3cfd7327560be02ac1b4084
+imageio-ffmpeg==0.8.2 \
+    --hash=sha256:f818b96bcc4af49ac5fd91c69c9b3b4dbb1ed7a7f2209c27f623ccecf38f2be3
+ml-dtypes==0.7.0 \
+    --hash=sha256:3c4e47f553a04d33886160a9600e2313e5bee8c1c3da997baa23c8fecbfab189
+onnx==1.23.2 \
+    --hash=sha256:7abf381d278f31ac62487fddedc9dd42da842dce94d5d43536836ee3efdf4a2b
+pyloudnorm==0.2.0 \
+    --hash=sha256:9bb69afb904f59d007a7f9ba3d75d16fb8aeef35c44d6df822a9f192d69cf13f
+resemble-perth==1.0.1 \
+    --hash=sha256:65e9c37531b1a128a4a56226b75dece4521683cf3611b0b2a5ffe234f00c9342
+s3tokenizer==0.3.0 \
+    --hash=sha256:c9e93b1892a124a2c4d958ab53610a1b4433fcb4172056e2f2bd3c09cfe249a6

@@ -5,6 +5,7 @@ Method · `method:prove-godot-mechanics-with-native-assertions-before-web-export
 Keep gameplay assertions in a native GDScript proof run headless, then do a staged web export and play the real build; export success alone is not verification.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/godot-studio/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: gdscript test, godot, web export
 - 'godot' also names, in rank order: `tool:godot`, `repo:godotengine/godot`
 

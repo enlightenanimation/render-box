@@ -5,6 +5,7 @@ Method · `method:split-an-accepted-plan-into-disjoint-verified-lanes`
 Choose single-owner, ordered or parallel execution for an accepted plan; parallel lanes must have disjoint write scopes, their own acceptance criteria, verification commands and owner, with one active item at a time on a phase checklist.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/ulw-work/references/dependency-topology.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: parallel lanes, ultrawork, worktree lanes
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:texture-3d-game-landscapes`
 Derive each terrain surface from a physical cause (height above water for wet banks, slope for rock, traffic for paths, exposure for snow) sampled in the same coordinates as gameplay, at town, walking and close scales.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/texture-3d-game-landscapes/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: biome blending, splat map, terrain texturing
 
 ## When to use

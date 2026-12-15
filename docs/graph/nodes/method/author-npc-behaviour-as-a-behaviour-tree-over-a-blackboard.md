@@ -5,6 +5,7 @@ Method · `method:author-npc-behaviour-as-a-behaviour-tree-over-a-blackboard`
 Build game AI in Godot as behaviour trees of reusable tasks (and optional state machines) that share data through a blackboard, growing from a simple melee agent to complex ones, with custom tasks written as small scripts.
 
 - Source: https://github.com/limbonaut/limboai/blob/267f061c97f3a3f49115fbac24847cf0323ffef1/README.md
+- First published 2023-07-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/limbonaut/limboai)
 - Also called: behavior tree godot, blackboard ai, hsm state machine, limboai
 - 'limboai' also names, in rank order: `repo:limbonaut/limboai`
 

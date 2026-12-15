@@ -5,6 +5,7 @@ Method · `method:liquid-metal-border`
 Wrap exactly one real host element with the metal-fx React component for metallic active, selected, hover or focus borders, keeping semantics, a static CSS fallback border, and separate light/dark testing.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/liquid-metal-border/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: liquid metal border, metal-fx
 
 ## When to use

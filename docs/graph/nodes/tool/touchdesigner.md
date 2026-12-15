@@ -6,6 +6,7 @@ Node-based real-time visual programming environment (Windows/macOS) scriptable w
 
 - Source: https://derivative.ca
 - Licence: proprietary
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: td, touch designer
 
 ## Links

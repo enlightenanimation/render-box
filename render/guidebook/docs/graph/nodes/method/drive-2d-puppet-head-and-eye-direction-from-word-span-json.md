@@ -5,6 +5,7 @@ Method · `method:drive-2d-puppet-head-and-eye-direction-from-word-span-json`
 A language model reads the story and returns word-index spans with a direction (left, right, middle) for head and, separately, eyes (camera about 90% of the time); word alignment turns spans into timed puppet poses.
 
 - Source: https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb/core/brain_requests/prompts.py
+- First published 2024-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/Automate-Animation/synctoon)
 - Also called: 2d puppet automation, head eye direction prompt, synctoon
 - 'synctoon' also names, in rank order: `repo:automate-animation/synctoon`
 

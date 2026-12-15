@@ -7,6 +7,7 @@ Single model for 12+ metric 3D tasks: multi-view reconstruction, single-image me
 - Source: https://github.com/facebookresearch/map-anything
 - Pinned at: 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
 - Licence: Apache-2.0
+- First published 2025-09-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/facebookresearch/map-anything)
 - Also called: map anything, metric reconstruction
 
 ## Links

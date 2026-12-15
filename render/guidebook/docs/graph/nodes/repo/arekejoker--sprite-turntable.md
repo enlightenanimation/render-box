@@ -7,6 +7,7 @@ Generates a 72-frame transparent 360-degree character turntable from one front v
 - Source: https://github.com/arekejoker/sprite-turntable
 - Pinned at: d1b9f2844835fd11d1b10ea3c1972bb98485fab2
 - Licence: MIT
+- First published 2026-11-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/Arekejoker/sprite-turntable)
 - Also called: character turntable
 
 ## Links

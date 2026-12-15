@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- UI screen, smallest version: 390 x 844, built only from the tokens in src/tokens.css. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="src/tokens.css">
+<style>
+  html, body { margin: 0; }
+  #stage { position: relative; width: 390px; height: 844px; overflow: hidden; }
+  #stage { background: var(--bg); font-family: var(--font); color: var(--text); font-size: var(--size-body); }
+  h1 { margin: 0; padding: var(--s4) var(--s2) var(--s2); font-size: var(--size-title); }
+  .list { margin: 0 var(--s2); background: var(--surface); border-radius: var(--radius); }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: var(--target); padding: var(--s1) var(--s2); border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row small { color: var(--muted); font-size: var(--size-body); }
+  .primary { position: absolute; left: var(--s2); right: var(--s2); bottom: var(--s4); height: var(--target); border: 0;
+             border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-size: var(--size-body); font-family: var(--font); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="390" data-height="844" data-duration="1">
+  <h1>Settings</h1>
+  <div class="list">
+    <div class="row"><span>Notifications</span><small>On</small></div>
+    <div class="row"><span>Appearance</span><small>System</small></div>
+    <div class="row"><span>Language</span><small>English</small></div>
+    <div class="row"><span>Storage</span><small>1.2 GB</small></div>
+  </div>
+  <button class="primary">Save changes</button>
+</div>
+<script src="src/timeline.js"></script>
+<script>
+  registerTimeline('main', 1, () => {});      // a still screen
+</script>
+</body>
+</html>

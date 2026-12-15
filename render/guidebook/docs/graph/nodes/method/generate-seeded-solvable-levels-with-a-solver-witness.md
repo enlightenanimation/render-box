@@ -5,6 +5,7 @@ Method · `method:generate-seeded-solvable-levels-with-a-solver-witness`
 Generate levels or cases from a versioned seeded generator, validate reachability over position and inventory with the real rules, retry a few times deterministically, fall back to a prevalidated case, and keep a solver's action sequence as the witness.
 
 - Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/ga-procedural-content/SKILL.md
+- First published 2026-12-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/Game-Anything)
 - Also called: level generator, proc gen validation, procedural levels, seeded generation, solvability check
 
 ## When to use

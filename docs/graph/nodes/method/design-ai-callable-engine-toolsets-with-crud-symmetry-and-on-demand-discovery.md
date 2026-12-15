@@ -5,6 +5,7 @@ Method · `method:design-ai-callable-engine-toolsets-with-crud-symmetry-and-on-d
 Expose an engine editor to agents as small toolsets of static functions: simpler than the engine API, complete (every set has a get, every create a delete), and discovered on demand by the agent rather than memorised.
 
 - Source: https://github.com/epicgames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/README.md
+- First published 2026-06-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/EpicGames/unreal-engine-skills-for-claude-code-plugin)
 - Also called: editor automation tools, toolset design, unreal mcp
 
 ## When to use

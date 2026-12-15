@@ -7,6 +7,7 @@ ComfyUI custom nodes wrapping Microsoft TRELLIS.2 3D generation, with Windows wh
 - Source: https://github.com/visualbruno/comfyui-trellis2
 - Pinned at: b0e84c0f29857a444e8bcb5b9be2ea218e96efd0
 - Licence: MIT
+- First published 2025-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/visualbruno/ComfyUI-Trellis2)
 - Also called: TRELLIS ComfyUI
 
 ## Links

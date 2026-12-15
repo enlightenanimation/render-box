@@ -7,6 +7,7 @@ A 30 second film rendered live in the browser from code: one ~1 MB HTML file wit
 - Source: https://github.com/chetaslua/gorilla-to-world
 - Pinned at: 7145ecfe5cb77a3a249c44df880531f39656613b
 - Licence: unknown
+- First published 2026-12-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/ChetasLua/gorilla-to-world)
 - Also called: code film, single html film
 
 ## Links

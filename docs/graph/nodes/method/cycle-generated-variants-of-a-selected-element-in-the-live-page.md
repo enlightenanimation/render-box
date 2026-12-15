@@ -5,6 +5,7 @@ Method · `method:cycle-generated-variants-of-a-selected-element-in-the-live-pag
 Select an element in the running page, name a direction and count, and get model-written HTML+CSS variants hot-swapped through the dev server so the user flips between them in the browser and accepts one into source.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/CLAUDE.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: hmr variants, in-browser variants, live mode
 
 ## When to use

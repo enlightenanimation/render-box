@@ -5,6 +5,7 @@ Method · `method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-pale
 Describe pixel art as JSON recipes (palette, sprite grids, poses, motion templates, simulated effects like fire, smoke and water) that a dependency-free toolkit validates, simulates and bakes into palette pixels, then exports as PNG, sprite sheet or GIF.
 
 - Source: https://github.com/skulitom/Pixelbolt/blob/e66e33d4559d271990649ed874abb12ea9c3e476/skills/pixelbolt-pixel-art/SKILL.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/skulitom/Pixelbolt)
 - Also called: palette bake, pixel effect recipe, pixelbolt, sprite sheet json
 - 'pixelbolt' also names, in rank order: `repo:skulitom/pixelbolt`
 

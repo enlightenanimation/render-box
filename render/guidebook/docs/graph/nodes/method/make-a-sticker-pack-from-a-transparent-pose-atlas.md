@@ -5,7 +5,9 @@ Method · `method:make-a-sticker-pack-from-a-transparent-pose-atlas`
 Make chat stickers by generating a 4x4 transparent atlas of distinct poses for one character, checking each cell, then adding captions and either light motion (nod, bounce) or full-body action frames, exported per pack style.
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/gif-factory)
 - Also called: emoji pack, pose atlas, sticker gif
+- 'emoji pack' also names, in rank order: `skill:render-box-sticker-and-emoji-pack`
 
 ## When to use
 

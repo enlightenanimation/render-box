@@ -5,6 +5,7 @@ Method · `method:write-a-narrated-remotion-lesson-as-a-frozen-scene-array`
 Author a 60-120 s explainer as one Lesson.tsx exporting a fixed array of 5-8 scenes, each with a voice id and narration; the host voices, captions, compiles and checks frames and layout per scene.
 
 - Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/video_lesson/prompts/en/lesson_writer.yaml
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: narrated explainer video, remotion lesson, scene array, tts captions remotion, video lesson agent
 
 ## When to use

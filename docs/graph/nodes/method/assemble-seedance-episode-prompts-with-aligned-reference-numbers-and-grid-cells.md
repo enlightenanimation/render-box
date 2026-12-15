@@ -5,6 +5,7 @@ Method · `method:assemble-seedance-episode-prompts-with-aligned-reference-numbe
 Generate character sheet, grid storyboard and video prompts from series and episode JSON so reference image numbers, storyboard cell count and seconds per cell always agree with the cast and shot list.
 
 - Source: https://github.com/10291124jcjc-dotcom/ai-anime-series/blob/b750b5a8f8c7a8d5bc8ed47de22f6e84fa99fe6b/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/10291124jcjc-dotcom/ai-anime-series)
 - Also called: AI anime series, Jimeng canvas, Seedance prompt, grid storyboard
 - 'ai anime series' also names, in rank order: `repo:10291124jcjc-dotcom/ai-anime-series`
 - 'seedance prompt' also names, in rank order: `method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state`, `method:compose-a-video-prompt-from-character-images-and-a-scene-archetype-profile`

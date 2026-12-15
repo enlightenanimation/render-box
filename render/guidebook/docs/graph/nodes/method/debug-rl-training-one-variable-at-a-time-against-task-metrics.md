@@ -5,6 +5,7 @@ Method · `method:debug-rl-training-one-variable-at-a-time-against-task-metrics`
 Record the exact run, classify the failing layer, reproduce at the smallest level, change one variable per run, and judge by task metrics and rollouts rather than reward.
 
 - Source: https://github.com/isaac-sim/IsaacLab/blob/be13d848242455cd209316a9018a2d5e485bced7/skills/user/debug-rl-training/SKILL.md
+- First published 2022-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/isaac-sim/IsaacLab)
 - Also called: checkpoint mismatch, reward hacking, rl debugging
 - 'reward hacking' also names, in rank order: `method:clean-agent-trajectories-with-a-verifier-before-training`
 

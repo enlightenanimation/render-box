@@ -5,6 +5,7 @@ Method · `method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-
 An agent turns a casual video into a Gaussian splat and mesh with typed tools only: default pipeline first, held-out frames frozen before training, decisions from held-out comparisons, extras only when the goal needs them.
 
 - Source: https://github.com/voyager-so/vauss/blob/d4b31126c1e7473b147e153b9be08a4fbf6683a9/crates/splat-agent/src/prompt.md
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/voyager-so/vauss)
 - Also called: gaussian splat mcp, reconstruction agent, video to splat agent
 
 ## When to use

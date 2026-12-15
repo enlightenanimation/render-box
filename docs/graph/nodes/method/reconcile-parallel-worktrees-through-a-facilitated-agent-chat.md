@@ -5,6 +5,7 @@ Method · `method:reconcile-parallel-worktrees-through-a-facilitated-agent-chat`
 Each git worktree or PR joins one shared markdown chat as its own agent; a facilitator runs rounds where they compare changes and agree one consolidation plan, read-only until the plan is accepted.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/standup/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: branch agents, standup, worktree consolidation
 
 ## When to use

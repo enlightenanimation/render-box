@@ -5,6 +5,7 @@ Method · `method:choose-the-smallest-agent-pattern-that-keeps-the-behaviour`
 Pick between a plain agent, a harness agent (todos, modes, memory, approvals, skills, shell, compaction), an explicit workflow, a declarative YAML definition or an evaluation setup by what correctness actually needs, then read only that path's reference.
 
 - Source: https://github.com/microsoft/agent-framework/blob/f862651e605ec254eb2387b2ddfff46343235a29/skills/agent-framework-builder-python/SKILL.md
+- First published 2025-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/agent-framework)
 - Also called: agent framework builder, agent pattern selection, harness agent, plain agent vs workflow
 
 ## When to use

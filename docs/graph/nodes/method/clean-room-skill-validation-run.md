@@ -5,6 +5,7 @@ Method · `method:clean-room-skill-validation-run`
 Hand one realistic task and one installed skill to an isolated agent that may read nothing else, must execute for real within a budget, and returns a JSON report of calls, assets, guesses, blockers and friction.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/.claude/agents/skill-tester.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: clean room skill test, skill application test, skill tester subagent
 
 ## When to use

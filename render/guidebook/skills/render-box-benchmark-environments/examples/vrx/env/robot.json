@@ -1,0 +1,29 @@
+{
+ "robot": "a WAM-V-sized hull (ours)",
+ "notes": "surge, sway and yaw forces in the world frame stand for two thrusters; damping stands for water drag; no waves, wind or buoyancy",
+ "actuators": [
+  "hull_x_act",
+  "hull_y_act",
+  "hull_yaw_act"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "hull",
+ "native": {
+  "action": "thrust and angle of two (or four) thrusters",
+  "ours": "x, y and yaw force in the world frame"
+ }
+}

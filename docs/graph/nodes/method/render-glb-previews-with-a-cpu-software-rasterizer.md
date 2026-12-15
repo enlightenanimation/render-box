@@ -5,8 +5,9 @@ Method · `method:render-glb-previews-with-a-cpu-software-rasterizer`
 Render a static or skinned GLB to PNG, animated PNG or terminal blocks with a pure-JavaScript rasterizer that needs no GPU, WebGL or browser, so thumbnails, turntables and clip frames run in CI and sandboxes.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/render/plugins/three-ws-render/skills/render-an-avatar/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: glb thumbnail, no gpu render, software render, turntable
-- 'turntable' also names, in rank order: `method:build-a-360-sprite-turntable-from-one-front-view`, `method:build-bpy-scenes-headless-and-export-gltf-before-rendering`
+- 'turntable' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`, `method:build-a-360-sprite-turntable-from-one-front-view`, `method:build-bpy-scenes-headless-and-export-gltf-before-rendering`
 
 ## When to use
 

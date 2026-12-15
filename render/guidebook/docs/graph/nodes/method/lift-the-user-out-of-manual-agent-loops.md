@@ -5,6 +5,7 @@ Method · `method:lift-the-user-out-of-manual-agent-loops`
 Find loops where a person keeps acting as a step for agents (retrying, judging output, approving, carrying context, restarting the same task) and remove each by deleting a stale rule, changing a skill or instructions, or adding a check or schedule.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/jiachen/skills/lifting-loops/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: automation of approvals, human in the loop audit, lifting loops
 
 ## When to use

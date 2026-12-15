@@ -5,6 +5,7 @@ Method · `method:coordinate-read-only-workers-with-one-pinned-writer`
 Run a small agent team where workers are enforced read-only and at most one writer edits a pinned worktree, with a shared task list and peer messages.
 
 - Source: https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c94/packages/core/src/skills/bundled/coordinate/SKILL.md
+- First published 2025-06-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/qwen-code)
 - Also called: agent team, read only workers, single writer
 
 ## When to use

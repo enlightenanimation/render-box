@@ -5,6 +5,7 @@ Method · `method:build-a-navmesh-from-tiled-polygons-for-2d-pathfinding`
 Draw walkable areas as convex polygons on a Tiled object layer (or derive them from tiles), load them as a navigation mesh and find paths by A* over polygons instead of grid cells.
 
 - Source: https://github.com/mikewesthad/navmesh/blob/b264bc3c145b59fdc0b64ac76833abb391423019/README.md
+- First published 2017-06-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/mikewesthad/navmesh)
 - Also called: navmesh, polygon pathfinding, tiled navmesh
 - 'navmesh' also names, in rank order: `repo:mikewesthad/navmesh`
 

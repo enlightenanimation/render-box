@@ -5,6 +5,7 @@ Method · `method:beam-glow-states`
 Use the border-beam React package as a decorative accent on loading, processing, selected, focus and pressed states, with the state still readable from text, shape and semantics when the animation is absent.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/beam-glow-states/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: border beam
 
 ## When to use

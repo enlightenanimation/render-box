@@ -7,6 +7,7 @@ Video diffusion framework converting one third-person clip into a first-person v
 - Source: https://github.com/davian-robotics/egox
 - Pinned at: 43c095b552a8f09d3a81c0882491f52c5cf4e953
 - Licence: unknown
+- First published 2025-12-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/DAVIAN-Robotics/EgoX)
 - Also called: egox, exo to ego video
 
 ## Links

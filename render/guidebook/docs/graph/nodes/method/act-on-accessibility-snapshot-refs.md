@@ -5,6 +5,7 @@ Method · `method:act-on-accessibility-snapshot-refs`
 Keep one browser open across shell calls; take a compact accessibility snapshot that labels interactive elements with short refs, act on refs, and re-snapshot after each page change; the same works for Electron apps through CDP.
 
 - Source: https://github.com/vercel-labs/agent-browser/blob/a542c248bd03f90d1b40062ebd93b022c5eb896b/CHANGELOG.md
+- First published 2026-01-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/vercel-labs/agent-browser)
 - Also called: @e refs, agent browser cli, snapshot and ref
 - 'agent browser cli' also names, in rank order: `repo:vercel-labs/agent-browser`
 

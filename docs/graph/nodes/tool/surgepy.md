@@ -8,6 +8,7 @@ Surge XT's synthesizer as a Python module: patches played to audio without a hos
 - Pinned at: 1.3.4
 - Licence: GPL-3.0-or-later
 - Status: in the open image
+- First published 2018-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/surge-synthesizer/surge)
 
 ## Links
 

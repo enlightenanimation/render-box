@@ -7,6 +7,7 @@ UNCUT: headless coding agent harness in one 7MB Go binary with four tools for pi
 - Source: https://github.com/balanov/uncut
 - Pinned at: e9864e42ee406ec6f125144aeb2605cccd642616
 - Licence: MIT
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/Balanov/uncut)
 - Also called: uncut
 
 ## Links

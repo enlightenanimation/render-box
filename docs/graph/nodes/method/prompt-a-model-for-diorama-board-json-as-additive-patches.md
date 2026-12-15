@@ -5,6 +5,7 @@ Method · `method:prompt-a-model-for-diorama-board-json-as-additive-patches`
 Have a language model lay out a low-poly tile diorama as schema-checked JSON: a scene concept, strong silhouettes, terrain doing composition, open cells left empty, and chat edits returned as patches of changed cells only.
 
 - Source: https://github.com/jasonkneen/tiny-world-builder/blob/9b92e1b86e49275e881cea56f4eeb3d23f8877ce/.codex/skills/tinyworld-lowpoly-world-prompt/SKILL.md
+- First published 2026-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/jasonkneen/tiny-world-builder)
 - Also called: LLM level layout, tile map generation prompt, world JSON prompting
 
 ## When to use

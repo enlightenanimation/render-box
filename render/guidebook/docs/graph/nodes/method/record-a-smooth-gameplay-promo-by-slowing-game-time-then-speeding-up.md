@@ -5,6 +5,7 @@ Method · `method:record-a-smooth-gameplay-promo-by-slowing-game-time-then-speed
 When the browser recorder is fixed at 25 fps, run the game at half speed for twice the wall time, then speed the capture up 2x in FFmpeg for a 50 fps clip; patch out death so play never stops.
 
 - Source: https://github.com/PlayableIntelligence/game-creator/blob/53676bd2a524989745ce7cbd4128c17e8a20dd3d/skills/promo-video/SKILL.md
+- First published 2026-01-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/PlayableIntelligence/game-creator)
 - Also called: gameplay recording, promo video, slow motion capture
 
 ## When to use

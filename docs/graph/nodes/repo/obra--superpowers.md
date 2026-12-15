@@ -6,6 +6,7 @@ Skill library for coding agents: brainstorm, write a plan, run each task through
 
 - Source: https://github.com/obra/superpowers
 - Licence: MIT
+- First published 2025-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/obra/superpowers)
 - Also called: obra superpowers, subagent-driven development, superpowers skills
 - 'subagent driven development' also names, in rank order: `method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents`
 

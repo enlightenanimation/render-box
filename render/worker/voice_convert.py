@@ -104,7 +104,7 @@ MIN_PAUSE_S = 0.20
 MIN_SPEECH_S = 0.08
 #: How far apart a source pause and a take pause may sit and still be the same pause, in seconds.
 PAUSE_MATCH_S = 0.25
-PARAMS = ("source", "target", "tau", "seed")
+PARAMS = ("source", "target", "consent", "tau", "seed")
 #: The sample rates a source or target may have. The resampler's filter table is (reduced new rate) x (reduced old
 #: rate + taps) numbers, so a rate sharing no factor with 22,050 Hz (44,101 Hz, say) would need gigabytes; every
 #: rate here reduces against 22,050 Hz to a table under a megabyte. Convert any other rate with audio.process.
@@ -689,6 +689,19 @@ def _rms_db(x) -> float:
     return round(float(10 * np.log10(np.mean(np.asarray(x, np.float64) ** 2) + 1e-12)), 2)
 
 
+def _consent(workdir: Path, params: Mapping[str, Any], names: tuple[str, ...], kind: str) -> dict[str, Any]:
+    """The call's consent record (``consent_record.py``), checked before anything is decoded; what the report keeps."""
+    import importlib.util  # noqa: PLC0415
+
+    found = importlib.util.spec_from_file_location("consent_record", Path(__file__).with_name("consent_record.py"))
+    record = importlib.util.module_from_spec(found)
+    found.loader.exec_module(record)
+    try:
+        return record.gate(params, names, getattr(record, kind), workdir)
+    except record.ConsentRefusal as refused:
+        raise VoiceRefusal(refused.code, str(refused)) from None
+
+
 def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
     """One conversion in ``workdir``: reads ``params.source`` and ``params.target`` there, writes the five outputs
     under ``workdir/out/`` and returns the report (also ``out/report.json``). Refuses with ``VoiceRefusal``."""
@@ -697,6 +710,7 @@ def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
     started = time.monotonic()
     opts = validate_spec(spec)
     workdir = Path(workdir)
+    granted = _consent(workdir, spec["params"], ("source", "target"), "VOICE_ON_VOICE")   # before the model loads
     out = workdir / "out"
     out.mkdir(parents=True, exist_ok=True)
     model_dir = Path(spec.get("model_dir") or os.environ.get(MODEL_DIR_ENV) or DEFAULT_MODEL_DIR)
@@ -814,6 +828,7 @@ def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
             "convert_only": round(timings["convert_s"] / seconds, 4)},
         "peak_rss_mib": _peak_rss_mib(),
     }
+    report["consent"] = granted
     report["warm"] = report["model"].pop("warm")
     (out / "report.json").write_text(json.dumps({k: v for k, v in report.items() if k not in VOLATILE}, indent=1))
     return report

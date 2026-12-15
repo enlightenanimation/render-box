@@ -7,6 +7,7 @@ Library of reinforcement-learning environments for language models where each ta
 - Source: https://github.com/willccbb/verifiers
 - Pinned at: c3d7642acaa0b76adc3ed2c0f7ed08990183b35d
 - Licence: MIT
+- First published 2025-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrimeIntellect-ai/verifiers)
 - Also called: GRPO rubric, RL environments, rl environments, verifiable rewards, verifiers
 
 ## Links

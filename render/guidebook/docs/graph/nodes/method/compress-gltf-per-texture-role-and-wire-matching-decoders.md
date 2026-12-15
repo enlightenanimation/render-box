@@ -5,6 +5,7 @@ Method · `method:compress-gltf-per-texture-role-and-wire-matching-decoders`
 Shrink glTF for the web by choosing geometry compression (Draco or meshopt) and texture codecs by role (ETC1S for colour, UASTC for normals, WebP/AVIF for download size), then configure the loader with each decoder the output needs.
 
 - Source: https://github.com/cloudai-x/threejs-skills/blob/0e181866f095b5f06d005133876e926515390d95/skills/threejs-asset-pipeline/SKILL.md
+- First published 2026-01-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/CloudAI-X/threejs-skills)
 - Also called: draco meshopt, gltf compression, gltf-transform optimize, ktx2 etc1s uastc
 
 ## When to use

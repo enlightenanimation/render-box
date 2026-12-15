@@ -5,6 +5,7 @@ Method · `method:order-a-three-js-post-processing-chain-around-the-output-pass`
 With a composer, tone mapping and sRGB conversion happen in the output pass: render to a half-float target, run HDR effects (AO, bloom, DOF), then the output pass, then display-space effects (SMAA, FXAA, grain); give the composer an MSAA target.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/postprocessing-pipeline/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: bloom, effectcomposer, gtao, outputpass, smaa
 
 ## When to use

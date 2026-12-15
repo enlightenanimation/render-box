@@ -1,0 +1,177 @@
+---
+name: grid-list
+description: Every project type, style, simulation task type and physical system with its slug and a few phrases people use for it. Pick the closest when a search names none.
+---
+# The grid list
+
+Written by `docs/index/build_index.py`; never edit it. Pick the closest entry, then read `skills/render-box-<project-or-task slug>/SKILL.md`, `docs/styles/<style slug>.md` or the system's entry in the graph. A search (`docs_list {q}`) names the cell where a project meets a style.
+
+## Project types
+
+- `short-film` Short film: animated short, 3d animated short, cartoon short, a little movie
+- `scene-with-people` Scene with people: two characters talking, animated scene with dialogue, face swap
+- `talking-presenter` Talking presenter: talking head video, someone explaining to camera, virtual host
+- `social-short-with-captions` Social short with captions: tiktok video, instagram reel, youtube short, viral style edit
+- `music-video` Music video: video for my song, official video, mv, performance video
+- `audio-visualizer-and-lyric-video` Audio visualizer and lyric video: lyric video, lyric video for my song, lyrics video, audiogram
+- `product-ad` Product ad: product commercial, 3d product animation, product video, advert
+- `app-and-website-demo` App and website demo: app demo, app promo video, website walkthrough, saas demo video
+- `explainer` Explainer: explainer video, explain how it works, animated explanation
+- `data-and-documentary-story` Data and documentary story: data visualization video, animated chart, infographic video
+- `channel-and-broadcast-package` Channel and broadcast package: intro and outro, lower thirds, stream overlay pack, overlay
+- `title-and-logo-sting` Title and logo sting: logo animation, animated logo, intro, youtube intro
+- `templated-batch-video` Templated batch video: bulk video generation, personalized videos, video from csv, bulk
+- `game-trailer-and-store-capsule` Game trailer and store capsule: game trailer, steam trailer, indie game trailer, store page art
+- `architecture-and-interior-walkthrough` Architecture and interior walkthrough: house tour, room walkthrough, archviz, interior render
+- `key-art-poster-and-cover-still` Key art, poster and cover still: movie poster, game cover art, album cover, thumbnail
+- `seamless-loop-and-generative-artwork` Seamless loop and generative artwork: seamless loop, looping animation, perfect loop gif, shader art
+- `interactive-piece` Interactive piece: interactive, mini game, browser game, playable demo
+- `character-showcase-and-turnaround` Character showcase and turnaround: character turnaround, turntable, character sheet, model sheet
+- `rigged-character-and-motion-cycle` Rigged character and motion cycle: walk cycle, run cycle, rig my character, character rig
+- `environment-and-diorama` Environment and diorama: landscape, scenery, make a world, forest scene
+- `3d-game-ready-model-and-prop` 3D game-ready model and prop: game asset, game ready model, low poly prop, 3d prop for unity
+- `2d-sprite-tileset-and-ui-kit` 2D sprite, tileset and UI kit: sprite sheet, game sprites, tileset, game assets
+- `simulation-study` Simulation study: water splash animation, smoke simulation, fire and explosion
+- `vfx-shot-on-footage` VFX shot on footage: add a 3d object to my video, put a monster in my clip, vfx, roto
+- `screen-or-sign-replacement` Screen or sign replacement: replace the phone screen in my video, screen replacement
+- `showreel-breakdown-and-tool-demo` Showreel, breakdown and tool demo: showreel, demo reel, vfx breakdown, before and after breakdown
+- `game-vfx-and-particle-effect` Game VFX and particle effect: game vfx, particle effect, spell effect, explosion sprite sheet
+- `infographic-and-diagram` Infographic and diagram: infographic, diagram, flowchart, process diagram
+- `3d-print-and-cad-part` 3D print and CAD part: 3d print, 3d printable, stl file, cad part
+- `playable-game-prototype` Playable game prototype: playable game, game prototype, playable prototype, game jam
+- `ui-screen-and-design-system` UI screen and design system: ui screen, design system, app screen design, ui mockup
+- `slide-deck-and-presentation` Slide deck and presentation: slide deck, presentation, slides, pitch deck
+- `investor-pitch-film` Investor pitch film: investor pitch video, pitch video, fundraising video, pitch film
+- `screen-tutorial` Screen tutorial: software tutorial, step by step tutorial video
+- `assembly-and-instruction-guide` Assembly and instruction guide: assembly instructions, how to assemble, ikea style instructions
+- `route-and-journey-map` Route and journey map: route map animation, travel route video, flight path animation
+- `packaging-and-label-design` Packaging and label design: packaging design, label design, product label, box design
+- `brand-identity-and-style-guide` Brand identity and style guide: brand guidelines, brand identity, style guide pdf, brand book
+- `motion-comic` Motion comic: animated comic, comic with camera moves, parallax comic
+- `sticker-and-emoji-pack` Sticker and emoji pack: sticker pack, sticker set, emoji pack, custom emoji
+- `comic-page-and-webtoon-strip` Comic page and webtoon strip: comic page, comic strip, webtoon, webtoon episode
+- `card-game-deck` Card game deck: card game, trading card, card deck, playing cards
+- `vj-loop-set` VJ loop set: vj loops, vj pack, visuals for a dj set, club visuals
+- `title-sequence-and-credits` Title sequence and credits: title sequence, opening titles, opening credits, end credits
+- `scientific-dataset-visualization` Scientific dataset visualization: scientific visualization, scientific visualisation, scivis
+- `exploded-view-assembly-film` Exploded-view assembly film: exploded view, exploded-view, exploded diagram, parts fly apart
+- `physics-experiment-explainer` Physics experiment explainer: physics experiment, physics demonstration, physics lesson video
+- `map-story-and-terrain-flythrough` Map story and terrain flythrough: map story, map animation, travel map animation, route on a map
+- `museum-object-study` Museum object study: museum object, artefact study, artifact turntable, object study
+- `molecular-and-cellular-animation` Molecular and cellular animation: molecular animation, molecule animation, protein animation
+
+## Styles
+
+- `photoreal-3d` Photoreal 3D: realistic, photorealistic, photoreal, lifelike
+- `stylized-3d` Stylized 3D: stylized, stylised, pixar, cartoon 3d
+- `toon-and-cel` Toon and cel: cel, cel shaded, toon, cartoon outlines
+- `anime` Anime: manga, japanese cartoon, japanese animation, shonen
+- `low-poly-voxel-and-ps1-retro` Low poly, voxel and PS1 retro: low poly, lowpoly, voxel, voxels
+- `isometric-and-miniature` Isometric and miniature: isometric, miniature, tilt shift, tiny world
+- `hand-painted-3d` Hand-painted 3D: painterly 3d, hand painted, brush strokes, brushstrokes
+- `painted-watercolour-and-matte` Painted, watercolour and matte: watercolour, watercolor, matte painting, gouache
+- `paper-collage-clay-and-stop-motion` Paper, collage, clay and stop-motion: paper, papercraft, cutout paper, collage
+- `hand-drawn-sketch-and-doodle` Hand-drawn sketch and doodle: sketch, sketchy, doodle, doodles
+- `pen-and-ink-and-engraving` Pen-and-ink and engraving: pen and ink, engraving, etching, crosshatch
+- `2d-cut-out-and-rigged-puppet` 2D cut-out and rigged puppet: cut-out, cutout puppet, puppet, paper doll
+- `flat-vector` Flat vector: flat, flat design, vector, flat icons
+- `motion-graphics` Motion graphics: mograph, motion design, after effects, animated graphics
+- `kinetic-typography` Kinetic typography: kinetic type, moving text, animated words, words fly
+- `abstract-3d-motion-design` Abstract 3D motion design: blobs, soft bodies, satisfying, oddly satisfying
+- `glass-and-liquid-gloss` Glass and liquid gloss: glass, liquid glass, glassmorphism, frosted glass
+- `pixel-art` Pixel art: pixel, pixels, pixelated, 8-bit
+- `dither-halftone-ascii-and-1-bit` Dither, halftone, ASCII and 1-bit: dither, dithered, dithering, halftone
+- `shader-and-generative` Shader and generative: shader, shadertoy, generative, procedural
+- `plotter-and-geometric-line-art` Plotter and geometric line art: plotter, line art, line drawings, geometric lines
+- `glitch-crt-and-y2k-screen` Glitch, CRT and Y2K screen: glitch, glitchy, vhs tracking, crt
+- `limited-palette-and-noir` Limited palette and noir: noir, black and white, monochrome, duotone
+- `analog-film-and-archive` Analog film and archive: film grain, shot on film, 35mm, 16mm
+- `footage-with-vfx` Footage with VFX: i filmed, my footage, my phone video, video i took cgi
+- `splat-and-scanned-reality` Splat and scanned reality: splat, gaussian, photogrammetry, 3d scan
+- `sci-fi-and-hard-surface` Sci-fi and hard surface: spaceship, starship, space station
+- `retro-80s-and-90s-broadcast` Retro 80s and 90s broadcast: 90s tv, 80s tv, vhs commercial, estilo de los 90
+- `comic-book-and-ben-day` Comic book and Ben-Day: comic book, comic panels, ben-day, speech bubble
+- `ukiyo-e-and-japanese-woodblock` Ukiyo-e and Japanese woodblock: ukiyo-e, japanese print, edo period, woodblock
+- `stained-glass-and-mosaic` Stained glass and mosaic: stained glass, mosaic, leaded glass, tesserae
+- `crayon-and-oil-pastel` Crayon and oil pastel: crayon, oil pastel, kids drawing, child drawing
+- `stencil-and-spray-paint` Stencil and spray paint: graffiti, street art, spray paint, stencil
+- `art-nouveau-and-deco-poster` Art Nouveau and Deco poster: art nouveau, mucha style, vintage poster, travel poster
+- `illuminated-manuscript-and-gold-leaf` Illuminated manuscript and gold leaf: illuminated manuscript, medieval, gold leaf, manuscript
+- `mid-century-modern-cartoon` Mid-century modern cartoon: mid-century, 1950s, fifties, atomic age
+- `anamorphic-widescreen-cinema` Anamorphic widescreen cinema: anamorphic, cinemascope, scope ratio, widescreen cinema
+- `infrared-false-colour-photo` Infrared false-colour photo: infrared photography, colour infrared, color infrared, ir photo
+- `thermal-and-x-ray-imaging` Thermal and X-ray imaging: thermal camera, thermal imaging, heat vision, ironbow
+- `neon-night-and-light-trails` Neon night and light trails: long exposure, light trails, car light trails, light streaks
+- `vector-display-wireframe` Vector display wireframe: vector display, vector monitor, phosphor lines, green phosphor
+- `high-key-studio-white` High-key studio white: high key, high-key photography, white background product
+- `security-camera-footage` Security camera footage: security camera, cctv, cctv footage, surveillance footage
+- `stereo-anaglyph-3d` Stereo anaglyph 3D: anaglyph, anaglyph 3d, red cyan 3d, red and blue 3d glasses
+- `swiss-international-grid` Swiss grid typography: swiss poster, grid layout, modernist poster, typographic poster
+- `bauhaus-geometric` Bauhaus geometric: bauhaus design, bauhaus look, geometric primary colours
+- `art-deco` Art deco: deco ornament, deco title, gatsby title, 1920s luxury
+- `memphis-design` Memphis design: memphis graphics, memphis background, squiggles and confetti
+- `brutalist-web` Brutalist web: brutalist design, neobrutalism ui, raw website look, raw design
+- `constructivist-poster` Constructivist poster: agitprop style, constructivist design, diagonal red black poster
+- `op-art-optical` Op art optical: optical illusion, op art loop, warped stripes, hypnotic stripes
+- `mid-century-modern` Mid-century modern: mid century illustration, atomic age graphics, eames, mcm style
+
+## Simulation task types
+
+- `robot-or-mechanism-model` Robot or mechanism model: Make a robot or a mechanism as a model that loads and moves
+- `sim-ready-asset-preparation` Sim-ready asset preparation: Turn one object (a scan, a CAD part, a downloaded mesh) into an asset a simulator can use
+- `geometry-clean-up-meshing-and-case-setup` Geometry clean-up, meshing and case setup: Take geometry from CAD or a scan to a runnable solver case
+- `sensor-simulation` Sensor simulation: Add simulated sensors to a model and show their readings are right
+- `ros-2-and-robot-software-integration` ROS 2 and robot software integration: Package a checked robot model and its motions for robot software
+- `hardware-design-check` Hardware design check: Check a hardware design in simulation before it is built
+- `scene-and-task-environment` Scene and task environment: Build a place and a job in it for a robot or controller
+- `single-simulation-study` Single simulation study: Answer one question about one physical situation with a number, a plot and a short film
+- `parameter-sweep-robustness-and-design-optimisation` Parameter sweep, robustness and design optimisation: Answer a "which" or "how much" question with many runs
+- `game-or-toy-physics-prototype` Game or toy physics prototype: Make physics that is fun or clear rather than accurate
+- `solver-or-simulator-written-from-scratch` Solver or simulator written from scratch: Write a solver or a small simulator as a program and prove it
+- `scripted-controller-and-trajectory` Scripted controller and trajectory: Make a system move the way code decides and check it against a number
+- `motion-planning-and-inverse-kinematics` Motion planning and inverse kinematics: Find a pose or a path that respects geometry
+- `mapping-localisation-and-navigation` Mapping, localisation and navigation: Make a mobile robot find its way in simulation
+- `reinforcement-learning-policy` Reinforcement learning policy: Train a controller by trial in simulation and prove it over seeds
+- `imitation-learning-and-small-vision-language-action-policies` Imitation learning and small vision-language-action policies: Train a policy that repeats a demonstrated skill from camera images and joint state, and measure its success r
+- `teleoperation-and-demonstration-data` Teleoperation and demonstration data: Generate episodes of a task done correctly without teleoperation
+- `sim-to-real-preparation` Sim-to-real preparation: Prepare a policy or controller that works in simulation to meet hardware
+- `synthetic-dataset-with-labels` Synthetic dataset with labels: Make training or test data whose labels come from the scene itself
+- `policy-or-controller-evaluation` Policy or controller evaluation: Measure how good a controller is
+- `real-to-sim-reconstruction-and-scene-capture` Real-to-sim reconstruction and scene capture: Turn film, photos or depth of a real place or object into a simulation a controller can act in
+- `system-identification-and-parameter-fitting` System identification and parameter fitting: Fit the numbers of a model whose structure exists
+- `digital-twin` Digital twin: Keep a simulation true to one particular real system over time
+- `validation-against-experiment-or-theory` Validation against experiment or theory: Show that a simulation result can be believed
+- `benchmark-task-with-verifier` Benchmark task with verifier: Build a task that scores someone else's work
+- `engineering-report-with-plots` Engineering report with plots: Write the document a reviewer signs off from simulation results
+- `course-lab-and-tutorial` Course lab and tutorial: Write a simulation lab or tutorial that teaches
+- `explainer-film-of-a-simulation` Explainer film of a simulation: Make a film that shows what a simulation found, with every number on screen taken from the data
+- `interactive-simulation-demo` Interactive simulation demo: Build a page that runs a simulation live and lets a person change it
+
+## Physical systems
+
+- `fixed-base-arm-and-gripper` Fixed-base arm and gripper: robot arm, manipulator arm, pick and place, Franka Panda
+- `dexterous-hand` Dexterous hand: robot hand, multi-finger hand, in-hand manipulation, Shadow hand
+- `bimanual-and-mobile-manipulator` Bimanual and mobile manipulator: two-arm robot, dual arm manipulation, mobile manipulator, ALOHA
+- `wheeled-and-tracked-robot` Wheeled and tracked robot: differential drive robot, rover, mobile robot, tracked vehicle
+- `custom-mechanism-actuator-and-home-built-robot` Custom mechanism, actuator and home-built robot: Custom mechanism and hardware design, custom mechanism, cartpole
+- `factory-cell-conveyor-and-warehouse` Factory cell, conveyor and warehouse: factory cell, work cell, conveyor, conveyor belt
+- `humanoid` Humanoid: humanoid robot, biped robot, two-legged robot, walking robot
+- `quadruped-and-legged-robot` Quadruped and legged robot: robot dog, four-legged robot, quadruped locomotion, Unitree Go2
+- `drone-and-aerial-vehicle` Drone and aerial vehicle: quadrotor, quadcopter simulation, UAV, multirotor
+- `road-vehicle-and-driving` Road vehicle and driving: car simulation, vehicle dynamics, autonomous driving simulation
+- `boat-and-underwater-vehicle` Boat and underwater vehicle: ship simulation, buoyancy simulation, underwater robot, ROV
+- `rigid-bodies-and-contact` Rigid bodies and contact: rigid body simulation, falling objects, stacking boxes
+- `articulated-objects-and-furniture` Articulated objects and furniture: door and drawer simulation, cabinet with hinges, cabinet, drawer
+- `cloth-rope-and-thin-shells` Cloth, rope and thin shells: cloth simulation, fabric drape, rope and cable, flag in wind
+- `soft-bodies-elastic-solids-and-soft-robots` Soft bodies, elastic solids and soft robots: Soft bodies and elastic solids, Soft and continuum robot
+- `liquids` Liquids: water simulation, fluid simulation, splash, pouring liquid
+- `smoke-gas-and-aerodynamics` Smoke, gas and aerodynamics: smoke simulation, fire and smoke, wind tunnel, airflow
+- `granular-material-and-powders` Granular material and powders: sand simulation, gravel pile, powder flow, DEM simulation
+- `fracture-and-destruction` Fracture and destruction: shatter simulation, breaking glass, crack propagation
+- `heat-transfer-and-thermal-management` Heat transfer and thermal management: Heat and diffusion
+- `structures-under-load` Structures under load: structural analysis, beam bending, truss, FEA
+- `molecules-and-particles` Molecules and particles: molecular dynamics, MD simulation, protein simulation
+- `waves-optics-and-fields` Waves, optics and fields: wave equation, ray optics, lens simulation, acoustics simulation
+- `orbits-and-many-body-gravity` Orbits and many-body gravity: orbital mechanics, n-body simulation, planetary orbits
+- `crowds-traffic-and-agents` Crowds, traffic and agents: crowd simulation, pedestrian flow, evacuation simulation
+- `human-body-and-biomechanics` Human body and biomechanics: musculoskeletal model, biomechanics simulation, gait analysis

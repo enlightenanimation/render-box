@@ -5,6 +5,7 @@ Method · `method:approve-a-cheap-draft-take-then-finalize-that-exact-take`
 When a video model has no seed, render takes as cheap 480p drafts, pick one, and call the provider's finalize on that draft so the 1080p output is the same performance; drafting only pays when several takes are discarded.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-seedance-drafts/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: 480p preview finalize 1080p, cheap preview takes, draft then final
 
 ## When to use

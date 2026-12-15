@@ -106,7 +106,7 @@ A 200-step NVT run is too short for the thermostat to settle and fails the `temp
 `traj.extxyz` is the hand-off to pictures. Frame n of the trajectory is MD step n × `stride`; at a 0.5 fs step and
 stride 20 one frame is 10 fs, so choose the frame rate of the shot from that, not from the trajectory's length.
 
-- Blender: read the extxyz in `blender.run` (atoms as instanced spheres, bonds from `molecule.sdf`), keyframe per
+- Blender: read the extxyz in the script of a `blender.render` call (atoms as instanced spheres, bonds from `molecule.sdf`), keyframe per
   frame; light and grade as any prop.
 - A page: 3Dmol.js reads extxyz and SDF; capture it with `web.capture` under `render-box-pages`, frame number as time.
 
@@ -144,3 +144,5 @@ thousand atoms a molecule and cartoon for proteins. 4HHB in cartoon at 1280x720 
 
 - RXNMapper (MIT) for reaction atom mapping: it needs PyTorch and transformers, so it waits for a timed GPU or CPU row.
 - Packmol (MIT) to pack solvent boxes before MD.
+
+Procedure in the world tree: `procedure.md` beside this page.

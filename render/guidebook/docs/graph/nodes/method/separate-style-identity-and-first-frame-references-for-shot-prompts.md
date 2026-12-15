@@ -5,6 +5,7 @@ Method · `method:separate-style-identity-and-first-frame-references-for-shot-pr
 Give the video model three distinct jobs of reference: style (drawing, light), identity (role, wardrobe, props) and first frame (this shot's camera, place and incoming pose); continue a shot from the last frame that stays in the edit.
 
 - Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/acb407ee6e223e92c61f5e73d703f41c550c6c88/skills/h3-continuity-references/SKILL.md
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/KadoBOT/ComfyUI-H3-Continuity-Studio)
 - Also called: first frame continuation, reference image roles, shot continuity
 - 'reference image roles' also names, in rank order: `method:scope-reference-images-by-role-in-asset-sheet-prompts`
 

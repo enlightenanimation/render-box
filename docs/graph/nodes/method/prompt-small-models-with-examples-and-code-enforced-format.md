@@ -5,6 +5,7 @@ Method · `method:prompt-small-models-with-examples-and-code-enforced-format`
 For sub-2B models, keep one task per prompt, at most about five positive constraints, input-output examples as the spec, no chain of thought, and enforce format with scaffolds and post-processing instead of rules.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/.omp/skills/system-prompts/small-models.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: small LLM prompts, tiny model prompting
 
 ## When to use

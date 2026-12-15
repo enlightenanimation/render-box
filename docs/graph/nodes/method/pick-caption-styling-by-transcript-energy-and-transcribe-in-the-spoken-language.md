@@ -5,7 +5,9 @@ Method · `method:pick-caption-styling-by-transcript-energy-and-transcribe-in-th
 Transcribe with a multilingual model unless the audio is confirmed English, then read the transcript's energy level and choose caption highlight, exit and cycle techniques to match it.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/references/captions.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: dynamic captions, karaoke captions, whisper language rule
+- 'karaoke captions' also names, in rank order: `skill:render-box-social-short-with-captions`
 
 ## When to use
 

@@ -5,6 +5,7 @@ Method · `method:render-pseudo-3d-objects-by-sprite-stacking`
 Draw an object as a stack of horizontal pixel slices offset vertically and rotated together, giving rotatable 3D-looking sprites without a 3D renderer.
 
 - Source: https://github.com/loktar00/sprite-stack-animation/blob/db7b2bb10ddc41c0d5c9539015062a24c3b1ac30/skills/animated-sprite-stacks/SKILL.md
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/loktar00/sprite-stack-animation)
 - Also called: slice stacking
 
 ## When to use

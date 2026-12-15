@@ -5,6 +5,7 @@ Method · `method:design-a-vector-avatar-as-geometry-only-json`
 A model designs a character as one SVG silhouette path plus eye placement in a fixed compact JSON schema; the engine adds colour, gaze, blinking and motion, so the model returns geometry only.
 
 - Source: https://github.com/dominikscholz/open-bot-avatar/blob/e10afe49d46da8ffcc6545f5d6e8ba1de4ea8c5d/skills/generate-avatar/references/system-prompt.md
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/DominikScholz/open-bot-avatar)
 - Also called: avatar json, svg path avatar
 
 ## When to use

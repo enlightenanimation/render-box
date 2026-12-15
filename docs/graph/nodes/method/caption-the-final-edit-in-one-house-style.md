@@ -5,6 +5,7 @@ Method · `method:caption-the-final-edit-in-one-house-style`
 Caption only after the cut, timed to the words the edit actually plays, choose one look (saved house style first, then the named look, else by genre and picture), fix misheard names in the same pass and keep text in the safe zone.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/add-captions/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: burned captions, captions after edit, subtitle style
 
 ## When to use

@@ -8,6 +8,7 @@ MediaPipe full-accuracy body pose model bundle that finds body keypoints in imag
 - Pinned at: float16/1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2023-04-28 (day; the pinned file's Last-Modified at its host (an earlier copy may exist)) · [source](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task)
 
 ## Links
 

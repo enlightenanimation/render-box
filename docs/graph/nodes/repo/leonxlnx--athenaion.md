@@ -7,6 +7,7 @@ Ancient Greek world in Three.js built entirely from code by Claude Code (about 5
 - Source: https://github.com/Leonxlnx/athenaion
 - Pinned at: 9b8bd23b39c458a50fb1201037360047781c45b5
 - Licence: MIT
+- First published 2026-10-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/athenaion)
 - Also called: code-only 3d world
 
 ## Links

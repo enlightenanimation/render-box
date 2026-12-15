@@ -5,6 +5,7 @@ Method · `method:author-realtime-vfx-in-five-beats-with-depth-softened-particle
 Game VFX recipe: choreograph anticipation-to-dissipation beats, vary 3D silhouettes away from circles, soften particles against a depth texture, use NaN-safe shaders, procedural noise and flowmap atlases, and selective HDR bloom with optical post passes.
 
 - Source: https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/skills/threejs-aaa-vfx-builder/SKILL.md
+- First published 2026-06-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/threejs-game-skills)
 - Also called: five beat vfx, soft particles, threejs vfx
 
 ## When to use

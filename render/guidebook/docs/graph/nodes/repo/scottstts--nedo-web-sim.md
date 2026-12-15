@@ -7,6 +7,7 @@ npm package (nedo-web-sim) wrapping the NeDO neural deformation solver as a rend
 - Source: https://github.com/scottstts/NeDO-Web-Sim
 - Pinned at: 444eb5381fad94e91637a2be6efe8b451920290c
 - Licence: Apache-2.0
+- First published 2026-12-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/scottstts/NeDO-Web-Sim)
 - Also called: nedo web, neural cloth three.js, webgpu soft body
 
 ## Links

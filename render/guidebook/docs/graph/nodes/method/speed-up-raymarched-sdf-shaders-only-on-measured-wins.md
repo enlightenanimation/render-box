@@ -5,6 +5,7 @@ Method · `method:speed-up-raymarched-sdf-shaders-only-on-measured-wins`
 Optimise procedural GLSL by A/B timing with raymarch diagnostics held equal: drop register-spilling local arrays, prune with exact lower bounds, split distance-only from shading paths, cache invariant setup; revert anything not repeatably faster.
 
 - Source: https://github.com/gokayfem/glsl-studies/blob/119144724910b6c8f0f565609c05d7647d769a4a/prompt.md
+- First published 2026-11-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/glsl-studies)
 - Also called: raymarch performance, register spill, sdf optimisation, shader benchmark
 
 ## When to use

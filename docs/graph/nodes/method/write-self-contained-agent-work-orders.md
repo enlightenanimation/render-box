@@ -5,6 +5,7 @@ Method · `method:write-self-contained-agent-work-orders`
 Write each task as one file a fresh agent can run: re-derive state first, list files in scope, tasks, checkable done lines and blocker resolutions; rank files by name; audit claimed status against code.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/README.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: agent task brief, work order prompt
 
 ## When to use

@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "height",
+  "a": "body:cube",
+  "gt": 0.84
+ },
+ "native": {
+  "success": "cube_height > table_height + 0.04",
+  "read": "robosuite/environments/manipulation/lift.py:444; control_freq 20 and horizon 1000 at :166-168 (read 13 Dec 2026)"
+ }
+}

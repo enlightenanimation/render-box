@@ -7,6 +7,7 @@ Unity C# terrain and water mesh generator combining noise with hydraulic erosion
 - Source: https://github.com/aidan-clyens/terraingenerator
 - Pinned at: 02799328a7b321d4ca5b22f603dfdabd12db2eeb
 - Licence: GPL-3.0
+- First published 2020-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/aidan-clyens/TerrainGenerator)
 
 ## Links
 

@@ -8,6 +8,7 @@ Morphic's open multi-keyframe to video workflow on Wan 2.2: up to five frames pl
 - Pinned at: d2525c97a97bd1574bffa172c514c32554c6ed23
 - Licence: Apache-2.0
 - Status: archived
+- First published 2025-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/morphicfilms/frames-to-video)
 - Also called: keyframes to video, mid frames, wan frames to video
 
 ## Links

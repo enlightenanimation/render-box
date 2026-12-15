@@ -1,0 +1,33 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "joint",
+    "joint": "microwave_hinge",
+    "lt": -0.45
+   },
+   {
+    "atom": "joint",
+    "joint": "slide_cabinet_slide",
+    "gt": 0.07
+   }
+  ]
+ },
+ "native": {
+  "reward": "the number of the four parts within BONUS_THRESH 0.3 of their goal values",
+  "goals": {
+   "microwave": -0.75,
+   "slide cabinet": 0.37
+  },
+  "note": "unverified: the joint names, and that the thresholds here are the goal value less 0.3"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "kettle at its goal pose"
+  },
+  {
+   "atom": "light switch on"
+  }
+ ]
+}

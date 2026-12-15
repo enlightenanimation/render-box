@@ -642,6 +642,24 @@ def _fetch_mermaid() -> Fetch:
         part, [f"@mermaid-js/mermaid-cli@{MERMAID_VERSION}"], {"PUPPETEER_SKIP_DOWNLOAD": "1"}), after=("node",))
 
 
+#: Style Dictionary (Apache-2.0): ``tokens.build`` runs its CLI in Node 22.
+STYLE_DICTIONARY_VERSION = "5.8.0"
+
+
+def _find_style_dictionary(cache: Path) -> Found | None:
+    package = _cached(cache, "style-dictionary/*/node_modules/style-dictionary/package.json")
+    if package is None:
+        return None
+    cli = Path(package).parent / "bin" / "style-dictionary.js"
+    version = _package_version(package)
+    return Found(version, {"style-dictionary": str(cli)}) if version and cli.is_file() else None
+
+
+def _fetch_style_dictionary() -> Fetch:
+    return Fetch("registry.npmjs.org", 62, STYLE_DICTIONARY_VERSION,
+                 lambda part: _npm_install(part, [f"style-dictionary@{STYLE_DICTIONARY_VERSION}"]), after=("node",))
+
+
 #: inkjs (MIT, no dependencies): ``story.compile``'s ink check and ``interactive.play``'s ink driver.
 INKJS_VERSION = "2.4.0"
 
@@ -663,6 +681,8 @@ def _fetch_inkjs() -> Fetch:
 
 #: @xprite/pixelate (MIT, no dependencies, WASM inside): ``image.pixel_clean``'s grid recovery and palette.
 XPRITE_VERSION = "0.2.3"
+#: msdfgen (MIT): font.msdf's distance fields, built from its v1.13.1 source in the image.
+MSDFGEN_VERSION = "1.13.1"
 
 
 def _find_xprite(cache: Path) -> Found | None:
@@ -685,9 +705,16 @@ def _fetch_xprite() -> Fetch:
 VENDOR = {"three.min.js": (f"three@{THREE_VERSION}", "three/build/three.min.js"),
           "babylon.js": ("babylonjs@9.35.0", "babylonjs/babylon.js"),
           "p5.min.js": ("p5@2.3.4", "p5/lib/p5.min.js"),
+          "p5.brush.js": ("p5.brush@3.0.0", "p5.brush/dist/p5.brush.js"),
           "d3.min.js": ("d3@7.9.2", "d3/dist/d3.min.js"),
-          "lottie.min.js": ("lottie-web@5.13.0", "lottie-web/build/player/lottie.min.js")}
-VENDOR_VERSION = "1"
+          "lottie.min.js": ("lottie-web@5.13.0", "lottie-web/build/player/lottie.min.js"),
+          "infographic.min.js": ("@antv/infographic@0.2.20", "@antv/infographic/dist/infographic.min.js"),
+          "tactile.js": ("tactile-js@1.0.0", "tactile-js/tactile.js"),
+          "svg2roughjs.umd.min.js": ("svg2roughjs@3.2.3", "svg2roughjs/dist/svg2roughjs.umd.min.js"),
+          "turf.min.js": ("@turf/turf@7.4.0", "@turf/turf/turf.min.js"),
+          "model-viewer.min.js": ("@google/model-viewer@4.4.0", "@google/model-viewer/dist/model-viewer.min.js"),
+          "kaplay.js": ("kaplay@3001.0.19", "kaplay/dist/kaplay.js")}
+VENDOR_VERSION = "2"
 
 
 def _find_vendor(cache: Path) -> Found | None:
@@ -699,10 +726,15 @@ def _find_vendor(cache: Path) -> Found | None:
 
 def _fetch_vendor() -> Fetch:
     def install(part: Path) -> None:
-        _npm_install(part / "npm", sorted({package for package, _ in VENDOR.values()}))
+        # three 0.147.0 gets its own npm tree, as the image keeps it apart: @google/model-viewer 4.4.0 peers three
+        # ^0.183.0, so one install of both is refused, and model-viewer.min.js carries its own three anyway.
+        three = f"three@{THREE_VERSION}"
+        _npm_install(part / "npm", sorted({package for package, _ in VENDOR.values()} - {three}))
+        _npm_install(part / "npm-three", [three])
         (part / "files").mkdir()
-        for name, (_, inside) in VENDOR.items():
-            shutil.copyfile(part / "npm" / "node_modules" / inside, part / "files" / name)
+        for name, (package, inside) in VENDOR.items():
+            tree = part / ("npm-three" if package == three else "npm")
+            shutil.copyfile(tree / "node_modules" / inside, part / "files" / name)
 
     return Fetch("registry.npmjs.org", 15, VENDOR_VERSION, install, after=("node",))
 
@@ -741,6 +773,24 @@ def _fetch_glslang() -> Fetch | None:
 
 
 TYPST_VERSION = "0.15.1"
+D2_VERSION = "0.11.0"
+
+
+def _fetch_d2() -> Fetch | None:
+    # each (OS, ARCH)'s release tarball of D2 0.11.0, with the sha256 GitHub lists for it (bin/d2 inside)
+    return _github_fetch("terrastruct/d2", f"v{D2_VERSION}", D2_VERSION, 19, {
+        ("macos", "arm64"): ("d2-v0.11.0-macos-arm64.tar.gz",
+                             "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b"),
+        ("macos", "x64"): ("d2-v0.11.0-macos-amd64.tar.gz",
+                           "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b"),
+        ("linux", "arm64"): ("d2-v0.11.0-linux-arm64.tar.gz",
+                             "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e"),
+        ("linux", "x64"): ("d2-v0.11.0-linux-amd64.tar.gz",
+                           "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460"),
+        ("windows", "arm64"): ("d2-v0.11.0-windows-arm64.tar.gz",
+                               "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"),
+        ("windows", "x64"): ("d2-v0.11.0-windows-amd64.tar.gz",
+                             "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440")})
 
 
 def _find_single(name: str, key: str, pattern: str) -> Callable[[Path], Found | None]:
@@ -751,6 +801,13 @@ def _find_single(name: str, key: str, pattern: str) -> Callable[[Path], Found | 
         version = _version([path, "--version"], pattern)
         return Found(version, {key: path}) if version else None
     return find
+
+
+def _find_vhs(cache: Path) -> Found | None:
+    """VHS records through ttyd, so the row is found only with both (``worker/vhs_tape.py`` asks for each by name)."""
+    found = _find_single("vhs", "vhs", r"vhs version v(\S+)")(cache)
+    ttyd = _which(("ttyd",))
+    return Found(found.version, {**found.paths, "ttyd": ttyd}) if found and ttyd else None
 
 
 def _fetch_typst() -> Fetch | None:
@@ -888,6 +945,31 @@ def _fetch_whisper_model() -> Fetch:
     return Fetch("huggingface.co (ggerganov/whisper.cpp)", 488, "5359861c", install)
 
 
+def _find_mypaint(cache: Path) -> Found | None:
+    """The compiled painter on PATH beside the brush set it reads (built by the image; no fetch on other hosts)."""
+    path = _which(("mypaint-strokes",))
+    brushes = Path("/usr/share/mypaint-data/2.0/brushes")
+    return Found("1.6", {"mypaint-strokes": path}) if path and brushes.is_dir() else None
+
+
+TONY_COMMIT = "0f249d366c9e960aa9828818786a6d5900fd85d9"
+TONY_URL = f"https://raw.githubusercontent.com/h3r2tic/tony-mc-mapface/{TONY_COMMIT}/shader/tony_mc_mapface.dds"
+TONY_SHA256 = "a492a9f4dd981e05ff5f1edbf6775ac26b8c8bbeaaecc8b48207873bf46dbdf0"
+
+
+def _find_tony(cache: Path) -> Found | None:
+    lut = _cached(cache, "tony-lut/*/tony_mc_mapface.dds")
+    return None if lut is None else Found(TONY_COMMIT[:8], {"tony-lut": lut})
+
+
+def _fetch_tony() -> Fetch:
+    def install(part: Path) -> None:
+        part.mkdir(parents=True)
+        _download(TONY_URL, part / "tony_mc_mapface.dds", TONY_SHA256)
+
+    return Fetch("github.com (h3r2tic/tony-mc-mapface)", 1, TONY_COMMIT[:8], install)
+
+
 def _find_venv(name: str, key: str, probe: str) -> Callable[[Path], Found | None]:
     def find(cache: Path) -> Found | None:
         folder = _cached(cache, f"venvs/{name}/*")
@@ -899,9 +981,14 @@ def _find_venv(name: str, key: str, probe: str) -> Callable[[Path], Found | None
     return find
 
 
-GFX_PINS = ["numpy==2.5.4", "pillow==13.0.0", "matplotlib==3.11.2", "vtracer==0.6.15"]
+GFX_PINS = ["numpy==2.5.4", "pillow==13.0.0", "matplotlib==3.11.2", "vtracer==0.6.15", "python-pptx==1.0.2", "sgp4==2.27", "qrcode==8.2"]
 #: cad.build's and model.preview's interpreter (images/render_cpu.sh's /opt/tools/cad): build123d on OCCT (its no-VTK
 #: wheel; CadQuery 2.8 pins an older OCCT, so one venv carries build123d only) and F3D's wheel, which draws offscreen.
+#: color.film_lut's interpreter (images/render_cpu.sh's /opt/tools/filmlut): spectral_film_lut without its GUI
+#: (installed --no-deps: its PyQt6 and OpenCV requirements serve only the app), on numba, colour-science and SciPy.
+FILMLUT_VERSION = "0.18.14"
+FILMLUT_PINS = ["numpy==2.5.4", "scipy==1.18.1", "matplotlib==3.11.2", "colour-science==0.4.7", "numba==0.68.1",
+                "llvmlite==0.50.0"]
 CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
 #: The chemistry interpreter (chem.run, chem.measure); render_cpu.sh's chem rows. tblite (GFN2-xTB) has Linux x86_64
 #: wheels only, so a native host elsewhere has no engine xtb.
@@ -1161,23 +1248,49 @@ def _find_bash(_cache: Path) -> Found | None:
     return None if path is None else Found(_version([path, "--version"], r"version (\S+)") or "unknown", {"bash": path})
 
 
-PAGE_OPS = ("web.capture", "web.capture.join", "web.snapshot", "glsl.render", "lottie.render")
-FFMPEG_OPS = ("audio.process", "audio.transcribe", "ffmpeg.run", "media.concat", "media.evidence", "media.join",
-              "media.probe", "media.transcode", "media.verify", "video.frames", "video.segment", "video.face_replace",
-              "audio.clean", "audio.measure", *PAGE_OPS,
+PAGE_OPS = ("web.capture", "web.capture.gpu", "web.capture.join", "web.snapshot", "glsl.render", "lottie.render")
+FFMPEG_OPS = ("audio.process", "audio.fx", "video.grade", "video.alpha", "video.gif", "video.stabilize", "audio.loudness", "audio.transcribe", "ffmpeg.run", "media.concat", "video.transition", "media.evidence", "media.join",
+              "media.probe", "media.transcode", "media.verify", "media.fetch", "video.frames", "video.segment", "video.face_replace",
+              "audio.clean", "audio.measure", "audio.separate", "audio.restore", "audio.isolate_voice", "audio.watermark", *PAGE_OPS,
               # the measures that decode media (worker/measure.py), and the GPU image's NVENC rows on its LGPL build
               "measure.cuts", "measure.visual", "measure.text_match", "measure.audio_match",
               "ffmpeg.nvenc", "media.transcode.gpu")
-ML_OPS = ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert",
+ML_OPS = ("image.remove_background", "video.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert",
           # tool_run.py's verbs in the ML venv (ops_tools: _run("python.ml", ...)); audio.line_check reads whisper's
           # ggml-small.bin from the models folder this row provides
-          "audio.dialogue_time", "audio.speaker_match", "audio.voice_consistency", "image.inpaint", "video.depth",
+          "audio.dialogue_time", "audio.speaker_match", "audio.voice_consistency", "image.inpaint", "image.depth_layers", "video.inpaint", "video.depth",
           "measure.text_match", "measure.audio_match", "audio.line_check",
+          # worker/watermark.py runs TrustMark's ONNX models on this venv's onnxruntime (weights pulled on demand)
+          "image.watermark", "image.watermark_read",
           # measure.visual's lpips and dino lanes run LPIPS and DINOv2 on this venv's PyTorch (tool_run.PerceptualModels)
-          "measure.visual")
+          "measure.visual",
+          # video.flow_raft runs SEA-RAFT (code and weights under models/sea-raft-m) on this venv's PyTorch
+          "video.flow_raft",
+          # worker/music_read.py reads a song with this venv's librosa
+          "music.beats", "music.sections",
+          # worker/stem_split.py runs Demucs on this venv's PyTorch
+          "audio.separate",
+          # worker/calibrate.py runs GeoCalib on this venv's PyTorch, its weights pulled on demand (geocalib-pinhole)
+          "image.calibrate",
+          # worker/voice_isolate.py runs Inworld's voice isolator on this venv's PyTorch (weights pulled on demand)
+          "audio.isolate_voice",
+          # worker/audio_watermark.py runs AudioSeal on this venv's PyTorch (weights pulled on demand)
+          "audio.watermark",
+          # worker/speech_restore.py runs LavaSR v2 on this venv's PyTorch and torchaudio
+          "audio.restore",
+          # worker/match.py runs DISK and LightGlue through kornia on this venv's PyTorch (lightglue-disk)
+          "image.match",
+          # worker/words_align.py places known words on sound with wav2vec2-base-960h on this venv's PyTorch
+          "audio.align",
+          # worker/people_track.py runs rtmlib's detector and RTMW whole-body on this venv's ONNX Runtime
+          "video.people_track",
+          # worker/policy_export.py checks an exported policy in this venv's ONNX Runtime
+          "policy.export")
 #: The blender rows' ops: blender.render.gpu runs the same scene rule (blender_scene.py) on the GPU image's Blender.
 BLENDER_OPS = ("blender.preview", "blender.render", "human.build", "previs.render", "matte.render", "motion.retarget",
-               "blender.check", "blender.render.gpu")
+               "blender.check", "blender.render.gpu",
+               "rig.auto", "model.bake", "blender.lineart_svg", "face.shapes_from_template", "face.visemes", "cloth.drape",
+               "model.sprite_sheet", "kit.isometric", "rig.build", "nodes.build", "rig.spring", "blender.rigid_drop")
 
 
 def _hosted_only(_cache: Path) -> Found | None:
@@ -1223,8 +1336,8 @@ TOOLS: tuple[Tool, ...] = (
          _fetch_hyperframes, exact=True),
     Tool("mermaid", "mermaid-cli", MERMAID_VERSION, "MIT", ("mermaid.render",), ("mmdc", "mmdc.config"), _find_mermaid,
          _fetch_mermaid),
-    Tool("vendor", "page libraries (three, Babylon.js, p5, D3, lottie-web)", "pins", "MIT / Apache-2.0 / LGPL-2.1 / ISC",
-         ("glsl.render", "lottie.render", "web.capture", "web.snapshot"), ("vendor",), _find_vendor, _fetch_vendor),
+    Tool("vendor", "page libraries (three, Babylon.js, p5, p5.brush, D3, lottie-web, AntV Infographic, KAPLAY)", "pins", "MIT / Apache-2.0 / LGPL-2.1 / ISC",
+         ("glsl.render", "lottie.render", "web.capture", "web.capture.gpu", "web.snapshot"), ("vendor",), _find_vendor, _fetch_vendor),
     Tool("glslang", "glslang", "16.6.0", "BSD-3-Clause", ("glsl.render",), ("glslang",), _find_glslang, _fetch_glslang,
          {"macos": "brew install glslang", "linux": "sudo apt install glslang-tools"}),
     Tool("typst", "Typst", TYPST_VERSION, "Apache-2.0", ("typst.compile",), ("typst",),
@@ -1236,6 +1349,10 @@ TOOLS: tuple[Tool, ...] = (
     Tool("rsvg-convert", "librsvg (svg.render to PDF)", "any", "LGPL-2.1+", (), ("rsvg-convert",),
          _find_single("rsvg-convert", "rsvg-convert", r"version (\S+)"),
          hint={"macos": "brew install librsvg", "linux": "sudo apt install librsvg2-bin"}),
+    Tool("d2", "D2", D2_VERSION, "MPL-2.0", ("d2.render",), ("d2",), _find_single("d2", "d2", r"v(\S+)"), _fetch_d2),
+    Tool("gifsicle", "gifsicle (video.gif's max_kb, run as its own program)", "any", "GPL-2.0", ("video.gif",),
+         ("gifsicle",), _find_single("gifsicle", "gifsicle", r"Gifsicle (\S+)"),
+         hint={"macos": "brew install gifsicle", "linux": "sudo apt install gifsicle"}),
     Tool("graphviz", "Graphviz", "any", "EPL-1.0", ("graphviz.render",), ("dot",), _find_dot,
          hint={"macos": "brew install graphviz", "linux": "sudo apt install graphviz",
                "windows": "winget install Graphviz.Graphviz"}),
@@ -1247,19 +1364,43 @@ TOOLS: tuple[Tool, ...] = (
                               "windows": "build whisper.cpp v1.9.5 (no release binaries) or use the Docker image"}),
     Tool("whisper-model", "whisper model ggml-small.bin", "5359861c", "MIT", ("audio.transcribe",), ("whisper-model",),
          _find_whisper_model, _fetch_whisper_model),
-    Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
-         ("image.sheet", "image.edit", "image.cutout", "image.pixel_clean", "svg.trace", "media.evidence", "sandbox.run",
-          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run", "board.from_previs",
+    Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer, sgp4, qrcode)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
+         ("image.sheet", "image.qrcode", "image.edit", "image.cutout", "image.pixel_clean", "image.print_export", "image.print_sheet", "image.die_cut", "comic.balloons", "image.watercolour", "image.cel_ink", "image.perspective", "motion.spring", "puppet.from_layers", "image.dither", "image.palette_lut", "sprite.pack", "font.bitmap", "font.msdf", "sprite.tilemap", "sprite.slices", "procgen.room", "procgen.terrain", "procgen.blocks", "measure.grain", "image.streamlines", "image.torn_edge", "puppet.export", "measure.printability", "robot.fetch", "robot.check", "robot.convert", "export.ros2", "measure.mechanism", "cad.drawing", "sprite.flipbook", "measure.chart_truth", "measure.playtest", "measure.tokens", "measure.slides", "image.palette_lock", "splat.camera_path", "splat.animate", "splat.proxy", "image.paint", "svg.trace", "media.evidence", "sandbox.run", "color.ocio_lut", "interactive.bots", "slides.write", "image.film_look", "image.hatch", "image.boil", "image.datamosh", "measure.grade", "report.build", "notebook.grade", "physics.compose", "physics.assemble", "measure.odometry", "fmu.run", "physics.keys", "media.credentials", "audio.stretch",
+          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run", "orbit.run", "mesh.fracture", "heat.grid", "line.flow", "measure.dynamics", "track.ground", "orbit.transfer", "orbit.tle", "mjcf.conveyor", "measure.clearance", "fracture.crack", "mesh.explode", "thermal.register", "cloth.sim", "particles.cpu", "waves.solve", "tactile.patch", "points.grid", "board.from_previs",
           "material.synth", "measure.replay", "measure.motion", "measure.cuts", "measure.layout",
-          "measure.trace"), ("python.gfx",),
+          "measure.trace", "image.shadow_threshold", "motion.step", "video.point_track", "svg.strokes", "svg.simplify", "image.camera_pose", "image.png_shrink",
+          "video.steady_style", "image.ink_flow", "image.anime_fx", "mesh.volume", "fem.solve", "flow.lbm", "mesh.flex", "mesh.from_depth",
+          "crowd.flow", "dataset.render", "demo.generate", "labels.points", "nav.map", "plan.motion", "policy.chunks",
+          "rl.train", "vehicle.run", "svg.morph", "mesh.skin_transfer", "assembly.mjcf", "terrain.track", "fit.actuator", "ik.coupled"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
          _fetch_venv(GFX_PINS, "1", 150)),
+    Tool("mypaint-strokes", "libmypaint painter (image.mypaint, compiled from worker/mypaint_strokes.c)", "1.6",
+         "ISC (libmypaint) / CC0-1.0 (brushes)", ("image.mypaint",), ("mypaint-strokes",),
+         _find_mypaint,
+         hint={OS: "use the Docker image, which compiles it against libmypaint-dev (images/render_cpu.sh)"}),
+    Tool("tony-lut", "Tony McMapface LUT (image.tonemap)", TONY_COMMIT[:8], "MIT OR Apache-2.0", ("image.tonemap",),
+         ("tony-lut",), _find_tony, _fetch_tony),
+    Tool("marp", "Marp CLI (slides.marp, printed by the record's Chrome)", "4.5.1", "MIT", ("slides.marp",), ("marp",),
+         _find_single("marp", "marp", r"marp-cli v(\S+)"),
+         hint={"macos": "npm install -g @marp-team/marp-cli@4.5.1", "linux": "npm install -g @marp-team/marp-cli@4.5.1"}),
+    Tool("vhs", "VHS terminal recorder (terminal.record, with ttyd and the record's Chrome)", "2.0.0", "MIT",
+         ("terminal.record",), ("vhs", "ttyd"), _find_vhs,
+         hint={OS: "use the Docker image, which installs VHS 2.0.0 and ttyd (images/render_cpu.sh)"},
+         image_arches=("amd64",), image_absent="VHS is pinned for linux/amd64 only"),
+    Tool("python.matchering", "Matchering 2 in its own Python (audio.master_match, run as its own program)", "2.0.6",
+         "GPL-3.0", ("audio.master_match",), ("python.matchering",),
+         _find_venv("matchering", "python.matchering", "import matchering; print(matchering.__version__)")),
     Tool("python.cad", "CAD Python (build123d on OCCT, F3D)", "0.14.0",
          "Apache-2.0 (build123d, OCP) / LGPL-2.1 with exception (OCCT) / BSD-3-Clause (F3D, VTK)",
          ("cad.build", "model.preview"), ("python.cad",),
          _find_venv("cad", "python.cad", "import build123d, f3d; print(build123d.__version__)"), _fetch_cad,
          {"linux": "F3D's wheel needs Linux x86_64 with OpenSSL 3.2 or later (Ubuntu 24.04 has 3.0): use the Docker "
                    "image, which carries the CAD Python at /opt/tools/cad"}),
+    Tool("python.filmlut", "film LUT Python (spectral_film_lut on numba)", FILMLUT_VERSION, "MIT / BSD-2-Clause",
+         ("color.film_lut",), ("python.filmlut",),
+         _find_venv("filmlut", "python.filmlut", "import spectral_film_lut, numba; print('0.18.14')"),
+         hint={OS: "use the Docker image, which carries spectral_film_lut at /opt/tools/filmlut (installed without its "
+                   "GUI requirements)"}),
     Tool("python.chem", "chemistry Python (RDKit, ASE, PySCF, Cantera, pymatgen, PoseBusters)", "2026.9.3",
          "BSD-3-Clause (RDKit, Cantera, PoseBusters) / Apache-2.0 (PySCF, SELFIES) / MIT (pymatgen, spyrmsd) / "
          "LGPL (ASE, MDAnalysis, tblite)",
@@ -1270,20 +1411,23 @@ TOOLS: tuple[Tool, ...] = (
     # interpreter, and its probe imports what the ops load, so a native host without them lists the ops unavailable
     # instead of failing the call. The render image carries all three (images/render_cpu.sh), gated by its labels.
     Tool("mujoco", "MuJoCo C's Python bindings in the graphics Python", "4.1.0", "Apache-2.0",
-         ("physics.run", "physics.measure", "physics.control", "physics.fit", "measure.trajectory"), ("mujoco",),
+         ("physics.run", "physics.measure", "physics.control", "physics.fit", "measure.trajectory", "env.rollout", "policy.train",
+          "sensor.simulate", "dataset.labels", "physics.optimize", "measure.convergence",
+          "demo.generate", "rl.train", "dataset.render", "policy.chunks", "labels.points"),
+         ("mujoco",),
          _find_venv("gfx", "mujoco", "import mujoco; print(mujoco.__version__)"),
          hint={OS: "install mujoco==4.1.0 into the graphics Python that render setup made, or use the Docker image, which "
                    "carries it in /opt/tools/gfx"}),
     Tool("physics-libs", "mesh.collision's and measure.mesh_match's libraries in the graphics Python (CoACD, manifold3d, "
          "trimesh, rtree, SciPy, NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause",
-         ("mesh.collision", "measure.mesh_match"), ("physics-libs",),
+         ("mesh.collision", "mesh.collision_set", "measure.mesh_match"), ("physics-libs",),
          _find_venv("gfx", "physics-libs", "import coacd, manifold3d, trimesh, rtree, scipy, networkx; "
                     "print(coacd.__version__)"),
          hint={OS: "use the Docker image, which carries them in /opt/tools/gfx (images/render_cpu.sh's mesh.collision "
                    "rows name each version)"}),
     Tool("real2sim-libs", "Real2Sim's libraries in the vision Python (Open3D, OpenCV, scikit-image, OpenEXR)", "pins",
-         "MIT / Apache-2.0 / BSD-3-Clause", ("real2sim.reconstruct", "real2sim.fit_pose", "real2sim.fit_light",
-                                             "measure.xray"), ("real2sim-libs",),
+         "MIT / Apache-2.0 / BSD-3-Clause", ("real2sim.reconstruct", "video.tag_poses", "real2sim.fit_pose", "real2sim.fit_light",
+                                             "measure.xray", "real2sim.mjcf"), ("real2sim-libs",),
          _find_venv("vision", "real2sim-libs", "import open3d, cv2, skimage, OpenEXR; print(open3d.__version__)"),
          hint={OS: "use the Docker image, which carries them in /opt/tools/venv (images/render_cpu.sh's real2sim rows "
                    "name each version)"}),
@@ -1295,8 +1439,9 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.ml", "ML Python and its weights", "pins", "BSD-3 / Apache-2.0 / MIT", ML_OPS, ("python.ml", "models"),
          _find_ml, hint={OS: "use the Docker image, which carries PyTorch, rembg, SAM 2.1 and their weights"}),
     Tool("python.vision", "vision Python (numpy, Pillow, MediaPipe) and the Face Landmarker model", "pins",
-         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", *SOUND_OPS,
-                                       "audio.adr", "score.from_cuts", "video.face_match"),
+         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", "face.head_fit", "video.planar_track", "video.corner_pin", "video.hand_check", "video.reframe", *SOUND_OPS,
+                                       "audio.adr", "score.from_cuts", "video.face_match", "liquid.surface",
+                                       "log.read", "log.write", "dataset.read", "data.read", "filter.state", "export.fmu"),
          ("python.vision", "face-landmarker"),
          _find_vision, _fetch_vision),
     Tool("mpfb", "MPFB2 and the MakeHuman CC0 assets with the faceunits01 targets", MPFB_VERSION,
@@ -1317,10 +1462,16 @@ TOOLS: tuple[Tool, ...] = (
                    "worker/motion_library.py build images/motion_library.json <downloads> <tools cache>/motion/1"}),
     # No ops on either: story.compile runs without inkjs (its ink check is then not_applicable) and interactive.play
     # plays web builds without them; a call that needs one refuses NOT_IN_IMAGE by name.
+    Tool("style-dictionary", "Style Dictionary", STYLE_DICTIONARY_VERSION, "Apache-2.0", ("tokens.build",),
+         ("style-dictionary",), _find_style_dictionary, _fetch_style_dictionary),
     Tool("inkjs", "inkjs (story.compile's ink check, interactive.play's ink stories)", INKJS_VERSION, "MIT", (),
          ("inkjs",), _find_inkjs, _fetch_inkjs),
     Tool("xprite", "@xprite/pixelate (image.pixel_clean)", XPRITE_VERSION, "MIT", ("image.pixel_clean",), ("xprite",),
          _find_xprite, _fetch_xprite),
+    Tool("msdfgen", "msdfgen, multi-channel signed distance fields (font.msdf)", MSDFGEN_VERSION, "MIT", ("font.msdf",),
+         ("msdfgen",), _find_single("msdfgen", "msdfgen", r"v(\d+\.\d+(?:\.\d+)?)"),
+         hint={OS: "build msdfgen 1.13.1 with MSDFGEN_USE_VCPKG, MSDFGEN_USE_SKIA and SVG off and put msdfgen on PATH, "
+                   "or use an image built with the build-28 tools, which carries it at /opt/tools/bin/msdfgen"}),
     Tool("godot", "Godot 4 headless (interactive.play's Godot games)", "4.7.2", "MIT", (), ("godot",),
          _find_single("godot", "godot", r"(\d+\.\d+(?:\.\d+)?)\.stable"),
          hint={OS: "install Godot 4.7 from godotengine.org and put godot on PATH, or use an image built with the second "
@@ -1372,10 +1523,10 @@ TOOLS: tuple[Tool, ...] = (
     # The hosted image's GPU rows (images/render_ml.sh, images/render_gpu.sh): no native host carries them, so each row's
     # find is _hosted_only and its ops are unavailable here with the row's hint. On an image record the gate is
     # protocol.ML_SET_ABSENT and ops.GPU_SET_OPS, by the interpreter each names, so these rows change nothing there.
-    Tool("ml-set", "the ML set (worker/ml_media.py's Python: PyTorch 2.14.1 with CUDA 13.0, SeedVR2, MoGe-2, "
+    Tool("ml-set", "the ML set (worker/ml_media.py's Python: PyTorch 2.14.1 with CUDA 13.0, SeedVR2, Depth Anything 3, "
          "LivePortrait and MoCapAnything V2's code)", "pins",
          "each model's own licence (docs/ml-models.md); PyTorch's CUDA wheels under NVIDIA's licences",
-         (*ops.ML_SET_OPS, "splat.train"), ("python.mlg", "seedvr2", "moge", "liveportrait", "mocap"), _hosted_only,
+         (*ops.ML_SET_OPS, *ops.ML_WEIGHT_OPS, "splat.train"), ("python.mlg", "seedvr2", "da3", "liveportrait", "mocap", "latentsync"), _hosted_only,
          hint={OS: HOSTED_ONLY.format(recipe="images/render_ml.sh")}),
     Tool("gpu-sim", "the GPU image's simulation Python (Warp 1.20.0, MuJoCo Warp 4.1, MJX on JAX 0.12.1, Newton 1.8.0)",
          "1.20.0", "Apache-2.0", ("physics.batch", "particles.batch", "hair.batch"), ("python.gpusim",), _hosted_only,
@@ -1529,7 +1680,7 @@ def unavailable(table: Mapping[str, ops.OpSpec], report: Mapping[str, Any], shm_
         out.update({name: f"{name} needs FFmpeg's {gpl_filter} filter, which is GPL, and this image's FFmpeg is built "
                           "without --enable-gpl" for name, gpl_filter in ops.GPL_FFMPEG_OPS.items() if name in table})
     if not paths.get("python.mlg"):
-        out.update({name: ML_SET_ABSENT for name in ops.ML_SET_OPS if name in table})
+        out.update({name: ML_SET_ABSENT for name in (*ops.ML_SET_OPS, *ops.ML_WEIGHT_OPS) if name in table})
     out.update({name: why for name, (key, why) in ops.GPU_SET_OPS.items() if name in table and not paths.get(key)})
     return out
 

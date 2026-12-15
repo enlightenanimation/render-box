@@ -7,6 +7,7 @@ ByteDance 7B mixture-of-transformers model that understands and generates images
 - Source: https://github.com/ByteDance-Seed/Bagel
 - Pinned at: a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f
 - Licence: Apache-2.0
+- First published 2025-04-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/ByteDance-Seed/Bagel)
 - Also called: bagel
 
 ## Links

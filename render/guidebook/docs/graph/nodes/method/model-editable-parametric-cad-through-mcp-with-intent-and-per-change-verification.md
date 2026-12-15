@@ -6,6 +6,7 @@ An agent builds CAD through MCP so the design stays editable: named parameters, 
 
 - Source: https://github.com/mitcad/mitcad/blob/e89ae06000df3ca2cff7d09dabbdfcc754cc840f/core/mcp/guide/mitcad-modeling/SKILL.md
 - Licence: MIT
+- First published 2026-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/mitcad/Mitcad)
 - Also called: agent CAD, design intent, mcp cad, parametric modeling
 - 'mcp cad' also names, in rank order: `method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks`
 

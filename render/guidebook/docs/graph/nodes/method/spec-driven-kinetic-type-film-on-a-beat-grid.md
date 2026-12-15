@@ -5,6 +5,7 @@ Method · `method:spec-driven-kinetic-type-film-on-a-beat-grid`
 Write the film as a spec of scene blocks placed on the music's beat grid plus palette, captions and logo; an engine renders a web page where each frame is a pure function of time, so a renderer can seek and average sub-frames for motion blur; generation supplies only music, SFX and key art.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-kinetic-film/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: beat grid motion design, kinetic typography film, launch film from spec
 
 ## When to use

@@ -7,6 +7,7 @@ Agent skill for pre-production: turns a story, characters, scenes or a reference
 - Source: https://github.com/dacnay816y62-hub/cinema-dna-21x9x3
 - Pinned at: abe01c53c22ad4fbe85458e88ecd476890f90461
 - Licence: unknown
+- First published 2026-07-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/dacnay816y62-hub/cinema-dna-21x9x3)
 - Also called: cinema dna, storyboard skill
 - 'storyboard skill' also names, in rank order: `repo:liangdabiao/smy-seedance-storyboard`
 

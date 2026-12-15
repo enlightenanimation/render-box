@@ -13,6 +13,7 @@ Animate a shot as a pure, seeded render-at-time function in a HyperFrames page a
 - uses [video.frames](../op/video.frames.md) (`op:video.frames`): skills/render-box-timefunc/SKILL.md:71 names video.frames
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-timefunc/SKILL.md:46 names web.capture
 - uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): skills/render-box-timefunc/SKILL.md:63 names web.snapshot
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): skills/render-box-timefunc/SKILL.md:90 names boxes
 - uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-box-timefunc/SKILL.md:3 names HyperFrames
 - uses [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`): skills/render-box-timefunc/SKILL.md:3 names Lottie
 - uses [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`): skills/render-box-timefunc/SKILL.md:54 names OCIO

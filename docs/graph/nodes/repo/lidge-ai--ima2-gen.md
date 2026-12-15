@@ -7,6 +7,7 @@ Local server and node graph for image generation across GPT, Grok, Gemini, Novel
 - Source: https://github.com/lidge-ai/ima2-gen
 - Pinned at: 37592256f03469cb8ee1065ebca2764ef20a125b
 - Licence: MIT
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/lidge-ai/ima2-gen)
 - Also called: branching image studio, ima2 gen
 
 ## Links

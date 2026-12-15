@@ -5,6 +5,7 @@ Method · `method:freeze-prompt-text-with-byte-golden-tests`
 Keep all prompt text in one library; tests assert the default output equals captured goldens byte for byte, and new prompt behaviour ships behind a flag whose off state leaves every string identical.
 
 - Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/apps/modal-backend/tests/test_prompt_library.py
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/eren23/openflipbook)
 - Also called: flag default off, prompt golden tests, prompt regression net
 
 ## When to use

@@ -7,6 +7,7 @@ Source repository · `repo:manycore-research/spatiallm`
 - Source: https://github.com/manycore-research/SpatialLM
 - Pinned at: 8913c44d84a450c53e9340b13317f8cf7144a738
 - Licence: unknown
+- First published 2025-03-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/manycore-research/SpatialLM)
 - Also called: point cloud to layout, spatial lm
 
 ## Links

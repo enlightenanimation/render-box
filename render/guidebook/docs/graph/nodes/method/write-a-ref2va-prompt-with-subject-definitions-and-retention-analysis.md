@@ -5,6 +5,7 @@ Method · `method:write-a-ref2va-prompt-with-subject-definitions-and-retention-a
 Structure a reference-to-video prompt as subject definitions bound to picture labels, a reference video used only for motion and camera, a one-line summary, a per-subject retention analysis and shot blocks.
 
 - Source: https://github.com/kiteretsu77/codecopsd/blob/9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad/README.md
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/Kiteretsu77/CodecOPSD)
 - Also called: motion reference, ref2va prompt, retention analysis, subject definitions
 
 ## When to use

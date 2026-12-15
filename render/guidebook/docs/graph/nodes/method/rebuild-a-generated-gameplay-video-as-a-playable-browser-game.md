@@ -6,6 +6,7 @@ Treat a short generated gameplay clip as the design document: study its frames, 
 
 - Source: https://github.com/lovisdotio/video-to-game/blob/d1a24fd8a47576ec4b3c36388b30deda0631def9/skills/video-to-game/SKILL.md
 - Licence: MIT
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/lovisdotio/video-to-game)
 - Also called: Three.js game from video, gameplay video prompt, playtest recording, video to game
 - 'video to game' also names, in rank order: `repo:lovisdotio/video-to-game`
 

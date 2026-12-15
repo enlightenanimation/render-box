@@ -75,7 +75,7 @@
       "world": false
     },
     {
-      "description": "Starts one op as a call and answers its record at once, queued or running; follow it with call_wait. op, op_version and params are as ops_list describes them. An input is named by link and hash, or by a library address of at most 460 characters as {name, ref}. world: {id, version?} loads that world version's files as inputs under their paths, read in scope; no version means the head. items holds up to 64 variants of params, answered in one record. The same idempotency_key with the same body answers the same call; with another body it is refused IDEMPOTENCY_CONFLICT. A refusal that carries retry_after_s started nothing: send the same body again after that many seconds. A queued call's waiting says expected_wait_s; limits.deadline_s (1 to 3600) refuses it at once RENDER_DEADLINE_UNREACHABLE when that wait is longer, and fails it RENDER_DEADLINE_PASSED if it is still waiting then.",
+      "description": "Starts one op as a call and answers its record at once, queued or running; follow it with call_wait. op, op_version and params are as ops_list describes them. An input is named by link and hash, or by a library address of at most 460 characters as {name, ref}. world: {id, version?} loads that world version's files as inputs under their paths. For a project, pin a number and use world_files.render op and params with no other inputs. Other worlds default to head. items holds up to 64 variants of params, answered in one record. The same idempotency_key with the same body answers the same call; with another body it is refused IDEMPOTENCY_CONFLICT. A refusal that carries retry_after_s started nothing: send the same body again after that many seconds. A queued call's waiting says expected_wait_s; limits.deadline_s (1 to 3600) refuses it at once RENDER_DEADLINE_UNREACHABLE when that wait is longer, and fails it RENDER_DEADLINE_PASSED if it is still waiting then.",
       "destructive": false,
       "grant": "compute",
       "input": {
@@ -89,7 +89,7 @@
           },
           "inputs": {
             "items": {
-              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file.",
+              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file, or, in call_start, {name, job, path} for an output of your own finished job.",
               "properties": {
                 "bytes": {
                   "type": "integer"
@@ -366,7 +366,7 @@
           },
           "inputs": {
             "items": {
-              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file.",
+              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file, or, in call_start, {name, job, path} for an output of your own finished job.",
               "properties": {
                 "bytes": {
                   "type": "integer"
@@ -525,7 +525,7 @@
           },
           "inputs": {
             "items": {
-              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file.",
+              "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file, or, in call_start, {name, job, path} for an output of your own finished job.",
               "properties": {
                 "bytes": {
                   "type": "integer"
@@ -635,7 +635,7 @@
       "world": false
     },
     {
-      "description": "Makes a new world and answers its version 0. Send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. A world is read and changed only in the scope it was made in.",
+      "description": "For creative work, read the worlds skill and start with world.render.json and declared sources only. Makes a new world and answers its version 0. Send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. Only a creation from files accepts idempotency_key, or a name (not both), which world_named finds it by later. The same key or name, actor, paths, hashes and sizes return the original version 0 even with fresh links. A change conflicts and a deleted world stays deleted. A world is read and changed only in the scope it was made in.",
       "destructive": false,
       "grant": "write",
       "input": {
@@ -689,6 +689,14 @@
             ],
             "type": "object"
           },
+          "idempotency_key": {
+            "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record.",
+            "type": "string"
+          },
+          "name": {
+            "description": "1-64 of [A-Za-z0-9_.:-], starting with a letter or digit; one world per name in a scope, its id derived from the name.",
+            "type": "string"
+          },
           "scope": {
             "description": "The partition of this key's storage; absent is the default one.",
             "type": "string"
@@ -703,6 +711,96 @@
       "path": "/render/worlds",
       "query": [],
       "state": "world_write",
+      "world": true
+    },
+    {
+      "description": "The world a world_create named, found by that name: its head and versions as world_history answers them, with name. WORLD_NOT_FOUND when no world in this scope carries the name.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "name": {
+            "description": "1-64 of [A-Za-z0-9_.:-], starting with a letter or digit; one world per name in a scope, its id derived from the name.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_named",
+      "output": "render.world_history.v1",
+      "path": "/render/worlds",
+      "query": [],
+      "state": "world_read",
+      "world": true
+    },
+    {
+      "description": "Read the render-box-identity skill first. Checks a planned shot of one person against the identity pack saved in the world at packs/<pack>/pack.json (render.identity_pack.v1: name, identity paragraph, references [{slot, path, sha256}], required slots, face_match {op, min_similarity}, sets, voice {path, sha256, tag raw or generated, source, consent}). inputs are the shot's reference files by slot and sha256; voiced is true when the person speaks. Answers {world, version, pack, filled, empty, identity, voice, references, sets, face_match}. Refuses PACK_VOICE_NOT_RECORDED for a voiced shot whose pack voice is absent or generated (a real recording is needed), PACK_SLOT_EMPTY when a required slot is empty, PACK_FILE_CHANGED when a pack file or an input is not the manifest's file, PACK_SLOT_UNKNOWN, PACK_NOT_FOUND and PACK_INVALID. Run it before every generation of that person and face_match's op after.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "inputs": {
+            "items": {
+              "properties": {
+                "sha256": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slot",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "pack": {
+            "description": "1-64 of [A-Za-z0-9_.:-], starting with a letter or digit; one world per name in a scope, its id derived from the name.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "version": {
+            "description": "A version number, or head.",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "voiced": {
+            "description": "True when the person speaks in the shot.",
+            "type": "boolean"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id",
+          "pack",
+          "inputs"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "name": "world_pack_check",
+      "output": "render.pack_check.v1",
+      "path": "/render/worlds/{world_id}/pack_check",
+      "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -768,7 +866,7 @@
       "world": true
     },
     {
-      "description": "Lists a version's files as {world, version, files: [{path, sha256, bytes}]}, all of them or those under prefix; or, with path, reads one file as {world, version, path, sha256, bytes, url}, a read link that lasts an hour. Send prefix or path, never both. version is a number or head, the default.",
+      "description": "A full project listing includes render, the saved recipe and creative checks. Lists a version's files as {world, version, files: [{path, sha256, bytes}]}, all of them or those under prefix; or, with path, reads one file as {world, version, path, sha256, bytes, url}, a read link that lasts an hour. Send prefix or path, never both. version is a number or head, the default.",
       "destructive": false,
       "grant": "read",
       "input": {
@@ -1125,6 +1223,40 @@
       "path": "/render/worlds/import",
       "query": [],
       "state": "world_write",
+      "world": true
+    },
+    {
+      "description": "The calls that rendered this world, newest first, as {world, version, renders: [{call_id, op, version, state, created_at, finished_at, outputs, error}]}; version narrows it to one version. Use it to find the media of a version and of its parent before judging them; call_get gives one call's links. The engine keeps a call's record about a day.",
+      "destructive": false,
+      "grant": "read",
+      "input": {
+        "properties": {
+          "scope": {
+            "description": "The partition of this key's storage; absent is the default one.",
+            "type": "string"
+          },
+          "version": {
+            "description": "A version number, or head.",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "type": "object"
+      },
+      "method": "GET",
+      "name": "world_renders",
+      "output": "render.world_renders.v1",
+      "path": "/render/worlds/{world_id}/renders",
+      "query": [],
+      "state": "world_read",
       "world": true
     },
     {
@@ -2553,11 +2685,17 @@
       "world": false
     },
     {
-      "description": "Lists the engine's own skills, documents and worked examples as {start_here, index, guides: [{kind, path, title, description}]}; kind is doc, skill, example or node (a knowledge-graph node: a method, tool, format, model, source or verifier, with its typed links). Nodes are listed when asked for by kind or by words. Search with q for ranked matches with evidence paths and suggested skills. Read a relevant SKILL.md before MCP compute. start_here is the reading order for an agent that is new here. Read any listed path with docs_get. Any key may read, and nothing is metered.",
+      "description": "Lists the engine's own skills, documents and worked examples as {start_here, index, guides: [{kind, path, title, description}]}; kind is doc, skill, example or node (a knowledge-graph node: a method, tool, format, model, source or verifier, with its typed links). Nodes are listed when asked for by kind or by words. Search with q for ranked matches with evidence paths and suggested skills; a question also gets facts: [{id, fact, kind, page, source}], the fact itself with its source and page. Unsure of a creative choice, a setting or a tool, or do not remember? Ask here in plain words before you guess. Read a relevant SKILL.md before MCP compute. start_here is the reading order for an agent that is new here. Read any listed path with docs_get. Any key may read, and nothing is metered.",
       "destructive": false,
       "grant": "read",
       "input": {
         "properties": {
+          "budget": {
+            "description": "Answer as short cards within this many tokens: a plan (skill, style or system page, operations), then each page's path, title, one line, why it matched and the pages to read next.",
+            "maximum": 4000,
+            "minimum": 80,
+            "type": "integer"
+          },
           "kind": {
             "enum": [
               "doc",
@@ -2567,8 +2705,12 @@
             ],
             "type": "string"
           },
+          "near": {
+            "description": "A path docs_list names: answer its typed neighbours as cards instead (budget applies; default 600 tokens).",
+            "type": "string"
+          },
           "q": {
-            "description": "A task, keyword or operation. Search titles, aliases, lessons and linked concepts. Inspect matches and skills for relevant reading.",
+            "description": "A task, keyword, operation or a plain question in English (\"what loudness should a short's mix hit?\"). Search titles, aliases, lessons and linked concepts. Inspect facts, matches and skills.",
             "type": "string"
           }
         },
@@ -2590,7 +2732,7 @@
       "input": {
         "properties": {
           "path": {
-            "description": "A path docs_list names; docs/index/llms.txt, the short map, when absent.",
+            "description": "A path docs_list names; docs/index/llms-map.txt, the short map, when absent (docs/index/llms.txt is the full list).",
             "type": "string"
           }
         },

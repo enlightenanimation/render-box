@@ -5,8 +5,9 @@ Method · `method:game-dev-combat-animation`
 Design attack keys from upper-arm, forearm and blade intents, test every frame on the real skinned mesh for stretched, locked or twisted arms, check from every player camera, then judge with two blind critics and a blind A/B against the last release.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/game-dev-combat-animation/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: arm wrist check, attack animation, blind A/B, combat animation
-- 'attack animation' also names, in rank order: `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`
+- 'attack animation' also names, in rank order: `skill:render-box-rigged-character-and-motion-cycle`, `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`
 
 ## When to use
 

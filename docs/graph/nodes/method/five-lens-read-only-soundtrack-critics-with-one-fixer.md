@@ -5,6 +5,7 @@ Method · `method:five-lens-read-only-soundtrack-critics-with-one-fixer`
 Five critics who measure rather than hear (sync, edges, masking and density, tonal comfort, director arc) return ranked issues with exact operations; one fixer agent alone applies them to the sound design file.
 
 - Source: https://github.com/Leonxlnx/earshot/blob/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/skills/real-sound/templates/prompts/fixer.md
+- First published 2026-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/earshot)
 - Also called: audio critics, sound design fix round, soundtrack review agents
 
 ## When to use

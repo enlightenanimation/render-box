@@ -7,6 +7,7 @@ Particulate: feed-forward prediction turning static meshes into articulated asse
 - Source: https://github.com/ruiningli/particulate
 - Pinned at: dee37a75c449f324d9989993461ee09eaccc1686
 - Licence: unknown
+- First published 2025-12-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/RuiningLi/particulate)
 - Also called: particulate
 
 ## Links

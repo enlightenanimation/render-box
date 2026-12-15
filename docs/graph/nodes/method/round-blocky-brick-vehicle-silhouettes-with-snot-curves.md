@@ -5,6 +5,7 @@ Method · `method:round-blocky-brick-vehicle-silhouettes-with-snot-curves`
 Mandatory silhouette pass for any brick-built vehicle: render the outline from front, side and top, replace straight-edged bricks with curved slopes and wedges seated on side studs where the subject is round, and keep before/after boards.
 
 - Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/ldraw-nova/design-models/SKILL.md
+- First published 2026-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/anteloc/ldraw-nova)
 - Also called: SNOT, lego vehicle shaping, silhouette pass, studs not on top
 
 ## When to use

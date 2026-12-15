@@ -7,6 +7,7 @@ Animation library for React and JavaScript (formerly Framer Motion).
 - Source: https://github.com/motiondivision/motion
 - Pinned at: a0edfa4242aa3571eaea010e258e702117a1be6e
 - Licence: MIT
+- First published 2018-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/motiondivision/motion)
 - Also called: framer motion, motion one
 
 ## Links

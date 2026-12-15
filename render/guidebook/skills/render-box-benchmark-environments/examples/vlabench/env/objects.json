@@ -1,0 +1,34 @@
+{
+ "objects": [
+  {
+   "name": "apple",
+   "body": "apple",
+   "category": "apple",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.15,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  },
+  {
+   "name": "banana",
+   "body": "banana",
+   "category": "banana",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.12,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  },
+  {
+   "name": "plate",
+   "body": "plate",
+   "category": "plate",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.25,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  }
+ ]
+}

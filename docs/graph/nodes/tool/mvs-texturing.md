@@ -8,6 +8,7 @@ Tool that textures a reconstructed 3D mesh from the photographs it was built fro
 - Pinned at: git f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1
 - Licence: BSD-3-Clause AND BSD-2-Clause AND Zlib AND MPL-2.0
 - Status: in the open image
+- First published 2014-12-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/nmoehrle/mvs-texturing)
 
 ## Links
 

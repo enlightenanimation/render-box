@@ -5,6 +5,7 @@ Method · `method:bring-existing-video-into-an-editable-composition-checked-fram
 Port code animations or reverse a rendered video into an HTML composition at the highest editable level each part allows, recording the level, and compare the render with the original frame by frame.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/remotion-to-hyperframes/SKILL.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: port animation, recreate video, remotion to hyperframes, reverse a video
 
 ## When to use

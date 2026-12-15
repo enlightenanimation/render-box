@@ -5,6 +5,7 @@ Method · `method:score-video-music-with-cc0-sampled-instruments`
 Notes, times and velocities are written in code, replaced by calibrated CC0 real-instrument samples, balanced, reverbed and limited to -15 LUFS, then checked by scripts; existing tracks are extended at beat-aligned seams.
 
 - Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/real-music/SKILL.md
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/wish-motion/skills)
 - Also called: cc0 instrument score, code composed bgm, seamless music extension
 
 ## When to use

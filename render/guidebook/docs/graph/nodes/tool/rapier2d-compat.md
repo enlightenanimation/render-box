@@ -8,6 +8,7 @@ Rapier 2D physics engine compiled to WebAssembly for JavaScript, for rigid bodie
 - Pinned at: 0.21.0
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2021-01-07 (day; package created on npm) · [source](https://www.npmjs.com/package/@dimforge/rapier2d-compat?activeTab=versions)
 
 ## Links
 

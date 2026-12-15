@@ -5,6 +5,7 @@ Method · `method:classify-a-ci-failure-as-transient-or-real-before-rerunning`
 Read the failing step log first and decide whether it is an upstream or infrastructure blip (rerun) or a code or data bug (investigate).
 
 - Source: https://github.com/asdfghj1237890/mini-macau/blob/f1f4d984b93097ec25028c7b8ad5fd808da301a8/.claude/commands/ci-triage.md
+- First published 2026-04-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/asdfghj1237890/mini-macau)
 - Also called: CI triage, flaky test, rerun policy
 - 'flaky test' also names, in rank order: `method:control-test-time-instead-of-sleeping`
 

@@ -5,6 +5,7 @@ Method · `method:port-an-animated-blitz3d-model-to-roblox-through-headless-blen
 Dump a .b3d model's skeleton, skin weights and keyframes to JSON, rebuild the skinned rig in headless Blender with the space conversion stated, export FBX, write keyframes as a Luau module, and render frames to compare with the original.
 
 - Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.claude/skills/blitz3d-decomp/references/b3d-to-roblox.md
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/rehan-remade/universal-modder)
 - Also called: b3d, blitz3d, decompile game port, roblox rig, viewmodel port
 
 ## When to use

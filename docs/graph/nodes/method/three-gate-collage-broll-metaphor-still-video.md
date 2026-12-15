@@ -5,6 +5,7 @@ Method · `method:three-gate-collage-broll-metaphor-still-video`
 Compress about five seconds of narration into one visual metaphor, approve it, generate one halftone paper-collage still, approve it, then animate first-to-last-frame assembly with a video model and QA it.
 
 - Source: https://github.com/pyang5166/gbro-collage-broll/blob/a1a4ee2e2abf7d44e460026b706d0c72c2cf8a91/SKILL.md
+- First published 2026-07-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/pyang5166/gbro-collage-broll)
 - Also called: approval gated generation, collage b-roll, halftone paper collage
 - 'collage b roll' also names, in rank order: `repo:pyang5166/gbro-collage-broll`
 

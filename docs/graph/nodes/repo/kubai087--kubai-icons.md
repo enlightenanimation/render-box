@@ -7,8 +7,9 @@ Source repository · `repo:kubai087/kubai-icons`
 - Source: https://github.com/kubai087/kubai-icons
 - Pinned at: e3d9896061d564325def60f0a2e8be1131af212a
 - Licence: unknown
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/kubai087/kubai-icons)
 - Also called: animated icons
-- 'animated icons' also names, in rank order: `project:open-source-animated-icon-set`
+- 'animated icons' also names, in rank order: `style:motion-graphics`, `style:flat-vector/icon-and-ui-motion`, `project:open-source-animated-icon-set`
 
 ## Links
 

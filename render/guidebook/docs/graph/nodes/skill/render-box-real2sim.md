@@ -15,6 +15,7 @@ Turn a filmed room into a metric Blender world and keep the model honest against
 - uses [real2sim.fit_light](../op/real2sim.fit_light.md) (`op:real2sim.fit_light`): skills/render-box-real2sim/SKILL.md:3 names real2sim.fit_light
 - uses [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`): skills/render-box-real2sim/SKILL.md:3 names real2sim.fit_pose
 - uses [real2sim.reconstruct](../op/real2sim.reconstruct.md) (`op:real2sim.reconstruct`): skills/render-box-real2sim/SKILL.md:3 names real2sim.reconstruct
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-real2sim/SKILL.md:97 names sandbox.run
 - uses [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`): skills/render-box-real2sim/SKILL.md:18 names video.camera_solve
 - uses [video.segment](../op/video.segment.md) (`op:video.segment`): skills/render-box-real2sim/SKILL.md:23 names video.segment
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-real2sim/SKILL.md:3 names Blender

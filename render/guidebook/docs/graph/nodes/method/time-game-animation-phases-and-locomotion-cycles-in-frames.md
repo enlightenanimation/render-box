@@ -5,8 +5,9 @@ Method · `method:time-game-animation-phases-and-locomotion-cycles-in-frames`
 Key game animation by frame budgets: attacks as anticipation 4-8, action 2-4, follow-through 4-8, recovery 8-16 frames at 30 fps; walks as contact, down, passing, up keys over a 24-frame cycle (16 for brisk); then validate the loop and push an NLA strip.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/animation/SKILL.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: animation frame budget, anticipation action recovery, combat timing, walk cycle
-- 'walk cycle' also names, in rank order: `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`
+- 'walk cycle' also names, in rank order: `skill:render-box-rigged-character-and-motion-cycle`, `method:time-pixel-sprite-actions-with-anticipation-strike-recovery-keys`
 
 ## When to use
 

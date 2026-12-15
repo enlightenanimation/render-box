@@ -5,6 +5,7 @@ Method · `method:prompt-logo-icon-and-identity-mockups-from-style-and-industry-
 Pick a logo or icon style and colour psychology from searchable tables keyed by industry, then fill a fixed prompt skeleton with style keywords, palette, technical requirements and negatives; for identity mockups add deliverable, material, context and lighting modifiers.
 
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/design/references/logo-prompt-engineering.md
+- First published 2025-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)
 - Also called: CIP mockup, corporate identity mockup, icon design prompt, logo generation prompt
 
 ## When to use

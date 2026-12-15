@@ -5,6 +5,7 @@ Method · `method:crop-a-vector-preview-to-its-live-effect-extent`
 An editable path, its stroke and the live effect that draws outside them can each have a different extent.
 
 - Source: docs/methods-color-image.md#crop-a-vector-preview-to-its-live-effect-extent
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-color-image.md#crop-a-vector-preview-to-its-live-effect-extent)
 
 ## Decide
 

@@ -5,6 +5,7 @@ Method · `method:build-a-documentary-from-traced-facts-and-public-domain-pictur
 Argument and storyboard first, every number and quote traced to its first source, licence-checked public-domain pictures in consistent treatments, moved in step with the voice with draw-on lines and maps.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/films/documentary.md
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: documentary from code, found footage explainer, public domain film, wikimedia commons pictures
 - 'documentary from code' also names, in rank order: `method:one-camera-over-one-board-word-timed-film`
 

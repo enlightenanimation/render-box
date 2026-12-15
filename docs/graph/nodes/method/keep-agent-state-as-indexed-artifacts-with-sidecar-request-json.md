@@ -5,6 +5,7 @@ Method · `method:keep-agent-state-as-indexed-artifacts-with-sidecar-request-jso
 Name every generated file N-slug.ext with a hidden sidecar request JSON beside it, keep durable JSON tiny (identity, intent, provenance), and let agents read progress from a directory listing instead of central status files.
 
 - Source: https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/rules/project.md
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/neilsonnn/image-blaster)
 - Also called: artifact naming convention, disk-first state, resume metadata
 
 ## When to use

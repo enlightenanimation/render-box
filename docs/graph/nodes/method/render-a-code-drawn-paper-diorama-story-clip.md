@@ -5,6 +5,7 @@ Method · `method:render-a-code-drawn-paper-diorama-story-clip`
 Draw a vertical story clip entirely on a canvas in a cut-paper look (pop-up scenes, captions on torn strips, synthesized paper sounds) and render the page to an mp4 with audio via headless Chrome and ffmpeg.
 
 - Source: https://github.com/keaykub/kradas/blob/7fe86e10b254b46c6e7ca1df7ec3db65f5b686dc/SKILL.md
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/keaykub/kradas)
 - Also called: canvas video, kradas, paper diorama, pop-up book clip
 - 'kradas' also names, in rank order: `repo:keaykub/kradas`
 - 'paper diorama' also names, in rank order: `method:papercraft-pop-up-diorama-style`, `method:build-one-handcraft-miniature-scene-and-reuse-it-across-web-book-video-and-posters`

@@ -5,6 +5,7 @@ Method · `method:build-game-audio-feedback`
 Assign distinct prioritised cues to each player-intent and combat state, unlock audio from a gesture, cap voices, release finished nodes and respect mute and accessibility.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-audio-feedback/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: game audio, sound priority, web audio
 
 ## When to use

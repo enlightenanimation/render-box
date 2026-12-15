@@ -5,6 +5,7 @@ Method · `method:fan-a-many-file-transform-out-to-parallel-worker-chunks`
 Discover the target files, split them into chunks, give each chunk to a worker agent with the same instruction, and collect results; for single-turn transforms of many files use an asynchronous half-price batch API instead.
 
 - Source: https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c94/packages/core/src/skills/bundled/batch/SKILL.md
+- First published 2025-06-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/qwen-code)
 - Also called: batch agents, batch api, parallel file transform
 
 ## When to use

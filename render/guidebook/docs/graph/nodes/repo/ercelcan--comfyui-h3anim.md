@@ -7,6 +7,7 @@ ComfyUI nodes: MiniMax H3 character animation to background-removed, stabilised,
 - Source: https://github.com/Ercelcan/Comfyui-H3Anim
 - Pinned at: d22b8a376db456d385c2b0b1eaf5ccba22f2b69e
 - Licence: Apache-2.0
+- First published 2026-11-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/Ercelcan/Comfyui-H3Anim)
 
 ## Links
 

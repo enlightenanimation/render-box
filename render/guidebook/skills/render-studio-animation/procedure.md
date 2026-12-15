@@ -1,0 +1,17 @@
+## Procedure in the world tree
+
+For `render-studio-animation`: its page (SKILL.md beside this file) is at the skills' line budget, so its procedure lives here and is indexed with it.
+
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Pose list on the shot branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` named `animation-<id>`, then `world_change {world_id, write, if_version}` with `poses.json` · check: each key pose has frame, name, hold and ease · search: "pose list", "key poses"
+2. **Blocking** · ops `blender.preview` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: key poses only, stepped; each key frame renders · search: "blocking pass", "stepped keys"
+3. **Spline** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: keys on Bezier with clamped handles; curves dumped as a file per channel group · search: "spline pass", "curves"
+4. **Body and face on separate branches** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` twice from the spline version: `body` owns body curves, `face` owns `face/<id>/` · check: the face branch never writes a body channel · search: "body polish", "face pass"
+5. **Polish the body** · ops `blender.preview` · world `world_change {world_id, write, if_version}` · check: overlap, follow-through and moving holds; the motion checks pass · search: "overlap", "moving hold"
+6. **Mouth, eyes and brows** · ops `face.from_audio`, `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: `face/<id>/mouth.json` follows the picked take; the face check passes · search: "lip sync", "mouth shapes"
+7. **Assemble by merge** · ops `sandbox.run` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` body first, then face, into the shot branch; then the shot branch into trunk · check: after each merge the shot renders and the motion and face checks pass on the head · search: "merge animation", "body then face"
+8. **Gate and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the vote passes after polish · search: "animation gate", "polish"
+### Assemble by merge
+Body and face are animated on separate branches of the shot branch and merged body first (the face rides on the head's motion). Give the curve files the type `curves` in `world.types.json` (paths ending `.curves.jsonl`): different channels always merge, and one channel changed in overlapping frames on both sides is a clash. Clash rule: the body's channels are the body branch's; a face edit that touched a neck channel is `take_ours` for the body, then the face branch re-keys. Caches never merge: rebuild (`recompute`).
+### Branch to compare
+Two takes on a performance (two blockings) are sibling branches; render both with one op and params; `world_render_diff`; the vote picks; `world_promote`.

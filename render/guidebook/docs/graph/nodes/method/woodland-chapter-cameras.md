@@ -5,6 +5,7 @@ Method · `method:woodland-chapter-cameras`
 One seeded terrain with a creek centreline sampled for roots, stones and camera rails; per-chapter eye, target and lens poses for hero, story and footer, with layered fog revealing a distant ridge.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/woodland-chapter-cameras/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: fog layers, scroll camera chapters, valley scene
 
 ## When to use

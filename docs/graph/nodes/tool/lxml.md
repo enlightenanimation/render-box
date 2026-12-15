@@ -8,6 +8,7 @@ Fast XML and HTML parsing and writing on libxml2 and libxslt.
 - Pinned at: 6.2.1
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2007-07-03 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/lxml/#history)
 
 ## Links
 

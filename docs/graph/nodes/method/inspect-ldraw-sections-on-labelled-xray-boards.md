@@ -5,6 +5,7 @@ Method · `method:inspect-ldraw-sections-on-labelled-xray-boards`
 Give an agent eyes on a brick model: list sections, render one in its parent with highlight and ghosting, then answer a specific question with stud maps, x-ray, cutaways or pivot poses laid out on one labelled mosaic.
 
 - Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/ldraw-xray/SKILL.md
+- First published 2026-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/anteloc/ldraw-nova)
 - Also called: cutaway render, ldraw-xray, lego render board, stud map
 - 'ldraw xray' also names, in rank order: `repo:anteloc/ldraw-nova`
 

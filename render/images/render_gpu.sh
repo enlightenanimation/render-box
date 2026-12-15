@@ -71,6 +71,7 @@ echo "== the GPU simulation set"
 launcher "$SIM"
 "$SIM/bin/python-gpu" -c 'import warp, mujoco_warp, mujoco, jax, mujoco.mjx; assert warp.__version__ == "1.20.0", warp.__version__'
 "$SIM/bin/python-gpu" -c 'import newton; from newton.solvers import SolverImplicitMPM; assert newton.__version__ == "1.8.0", newton.__version__'
+"$SIM/bin/python-gpu" -c 'import cupy, PIL; assert cupy.__version__ == "14.2.0", cupy.__version__'  # flow.lbm device gpu
 
 echo "== OpenMM"
 "$UV" venv --python "$PY" "$OMM"

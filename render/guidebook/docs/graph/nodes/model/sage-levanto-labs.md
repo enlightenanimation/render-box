@@ -6,6 +6,7 @@ Levanto Labs describes a Sage API that returns decisions to a calling program. S
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- First published: unknown (the product page declares no date)
 - [Provider documentation](https://levanto.ai/) · Check weights, terms and access separately.
 - Also called: sage decision model
 

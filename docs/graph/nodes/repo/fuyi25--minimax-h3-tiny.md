@@ -7,6 +7,7 @@ Structured pruning of MiniMax H3 Ref2VA joint video and audio model from 33B to 
 - Source: https://github.com/fuyi25/minimax-h3-tiny
 - Pinned at: 408d92a0e86117400ad734514d603d96b286e1e6
 - Licence: Apache-2.0
+- First published 2026-11-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/fuyi25/MiniMax-H3-Tiny)
 - Also called: h3 tiny, pruned minimax h3, pruned video model
 - 'h3 tiny' also names, in rank order: `method:prune-video-transformer-blocks-by-measured-influence`
 

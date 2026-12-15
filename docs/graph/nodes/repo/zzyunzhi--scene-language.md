@@ -7,6 +7,7 @@ Represents a scene as programs plus words plus embeddings so an LLM writes a sce
 - Source: https://github.com/zzyunzhi/scene-language
 - Pinned at: 0942b1a72ac340583d5dfa692061a56c82bf1c86
 - Licence: MIT
+- First published 2024-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/zzyunzhi/scene-language)
 - Also called: scene language
 - 'scene language' also names, in rank order: `method:write-a-scene-as-registered-shape-functions-over-one-primitive-call`
 

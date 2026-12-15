@@ -5,6 +5,7 @@ Method · `method:author-a-branching-playable-as-signal-emitting-nodes-over-shar
 A playable is a graph of HTML/JS nodes that mount from shared state and emit only declared outcome signals, each carrying a one-line condition kept in sync with code.
 
 - Source: https://github.com/whitetowerai/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/test/fixtures/story-guides/AGENTS.md
+- First published 2026-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/WhiteTowerAI/ohmygame)
 - Also called: branching narrative, interactive fiction, playable nodes
 
 ## When to use

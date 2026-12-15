@@ -5,6 +5,7 @@ Method · `method:gate-a-stylized-reflection-through-its-receiving-surface`
 A dramatic polished floor can use an intentionally simple reflected scene. Without receiver coverage, mirrored props can extend across its edge or onto the wall.
 
 - Source: docs/methods-lighting-shading.md#gate-a-stylized-reflection-through-its-receiving-surface
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#gate-a-stylized-reflection-through-its-receiving-surface)
 
 ## Decide
 

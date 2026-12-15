@@ -1,0 +1,19 @@
+{
+ "robot": "one car, kinematic bicycle model (env.py)",
+ "controller": {
+  "type": "torque",
+  "native_type": "steering_and_throttle",
+  "note": "applied by env.py's own model, not by MuJoCo actuators"
+ },
+ "action": {
+  "low": [
+   -1,
+   -1
+  ],
+  "high": [
+   1,
+   1
+  ],
+  "read": "steering, throttle (negative brakes)"
+ }
+}

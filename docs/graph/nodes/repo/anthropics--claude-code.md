@@ -7,6 +7,7 @@ Anthropic's agentic coding CLI with a plugin marketplace of skills such as front
 - Source: https://github.com/anthropics/claude-code
 - Pinned at: 44369866a3df2e46e0643fa13d5394020ea797b0
 - Licence: unknown
+- First published 2025-02-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/anthropics/claude-code)
 - Also called: claude code
 - 'claude code' also names, in rank order: `project:claude-code`
 

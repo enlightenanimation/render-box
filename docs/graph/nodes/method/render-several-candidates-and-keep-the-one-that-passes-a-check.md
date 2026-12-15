@@ -6,6 +6,7 @@ For a generated page or image, render a few variants and keep the one that score
 
 - Source: https://github.com/7err4/fumika/blob/6e2af6398d110a951ea8a10557ef08809fe77597/src-tauri/resources/plugins/moss-doujin/nodes/ComfyUI-MOSS-Doujin/easy.py
 - Status: proposed
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/7err4/fumika)
 - Also called: best of N, candidate selection
 - 'best of n' also names, in rank order: `paper:arxiv:2408.03314`
 

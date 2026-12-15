@@ -8,6 +8,7 @@ Children's app: paper drawings become characters in a 3D book; Claude writes a s
 - Pinned at: e01213b37734c4b627332986f0d975b33cdd2998
 - Licence: unknown
 - Status: archived
+- First published 2026-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/ssalentin/kritzel)
 
 ## Links
 

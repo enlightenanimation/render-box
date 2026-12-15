@@ -5,6 +5,7 @@ Method · `method:clean-minimal-beige-light-mode`
 Design-system preset: warm neutral shells, quiet process grids, restrained accent colour, elegant low-contrast structure with enough panel separation
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/clean-minimal-beige-light-mode/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: beige ui
 
 ## When to use

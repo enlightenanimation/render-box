@@ -5,6 +5,7 @@ Method · `method:generate-a-teaching-manim-animation-with-collision-check-and-f
 Four-agent Manim pipeline: analyse the concept, design beats, write code under layout and pacing rules, render, auto-check every mobject for collisions after each play, review sampled frames with a vision model, repair.
 
 - Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/math_animator/prompts/en/code_generator_agent.yaml
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: frame review loop, manim animation agent, manim layout collision, math animation pipeline, math explainer video
 
 ## When to use

@@ -7,6 +7,7 @@ Open CLI and MCP server that drives Google Flow (Veo, Omni, Imagen/Nano Banana) 
 - Source: https://github.com/ffroliva/gflow-cli
 - Pinned at: 4e1821b303ce87f7408ff015fcd91421fb1e6816
 - Licence: MIT
+- First published 2026-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/ffroliva/gflow-cli)
 - Also called: flow mcp, gflow, google flow cli
 - 'gflow' also names, in rank order: `paper:arxiv:2405.18426`
 

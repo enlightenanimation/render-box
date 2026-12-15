@@ -5,6 +5,7 @@ Method · `method:let-a-generation-quality-judge-fail-open-with-one-retry`
 A model judge on generated assets may only improve results: deterministic checks first, the judge fails open when slow or broken, at most one automatic retry, the better result kept, and the user told.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/124-forge-hardening-24-quality-gate-and-retry.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: judge retry, quality gate fail open
 
 ## When to use

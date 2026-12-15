@@ -7,6 +7,7 @@ One command: frame selection, camera solve, splat training, evaluation, export t
 - Source: https://github.com/voyager-so/vauss
 - Pinned at: d4b31126c1e7473b147e153b9be08a4fbf6683a9
 - Licence: unknown
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/voyager-so/vauss)
 - Also called: footage to splat scene
 
 ## Links

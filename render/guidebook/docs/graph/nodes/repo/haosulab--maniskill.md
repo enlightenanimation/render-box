@@ -7,7 +7,9 @@ GPU-parallel robot manipulation simulator with fast RGBD rendering and many robo
 - Source: https://github.com/haosulab/ManiSkill
 - Pinned at: 62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3
 - Licence: Apache-2.0
+- First published 2022-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/mani-skill/ManiSkill)
 - Also called: maniskill, robot sim
+- 'maniskill' also names, in rank order: `benchmark:maniskill`
 
 ## Links
 

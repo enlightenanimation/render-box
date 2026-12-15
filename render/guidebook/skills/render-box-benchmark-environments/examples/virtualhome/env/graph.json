@@ -1,0 +1,137 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "class_name": "kitchen",
+   "category": "Rooms",
+   "states": [],
+   "properties": []
+  },
+  {
+   "id": 2,
+   "class_name": "livingroom",
+   "category": "Rooms",
+   "states": [],
+   "properties": []
+  },
+  {
+   "id": 10,
+   "class_name": "fridge",
+   "category": "Appliances",
+   "states": [
+    "CLOSED"
+   ],
+   "properties": [
+    "CAN_OPEN",
+    "CONTAINERS",
+    "HAS_PLUG"
+   ]
+  },
+  {
+   "id": 11,
+   "class_name": "kitchentable",
+   "category": "Furniture",
+   "states": [],
+   "properties": [
+    "SURFACES"
+   ]
+  },
+  {
+   "id": 12,
+   "class_name": "milk",
+   "category": "Food",
+   "states": [],
+   "properties": [
+    "GRABBABLE",
+    "DRINKABLE",
+    "POURABLE"
+   ]
+  },
+  {
+   "id": 13,
+   "class_name": "cup",
+   "category": "Props",
+   "states": [],
+   "properties": [
+    "GRABBABLE",
+    "RECIPIENT"
+   ]
+  },
+  {
+   "id": 20,
+   "class_name": "tv",
+   "category": "Electronics",
+   "states": [
+    "OFF"
+   ],
+   "properties": [
+    "HAS_SWITCH",
+    "LOOKABLE"
+   ]
+  },
+  {
+   "id": 21,
+   "class_name": "sofa",
+   "category": "Furniture",
+   "states": [],
+   "properties": [
+    "SITTABLE",
+    "SURFACES"
+   ]
+  },
+  {
+   "id": 100,
+   "class_name": "character",
+   "category": "Characters",
+   "states": [],
+   "properties": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": 10,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 11,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 12,
+   "relation_type": "INSIDE",
+   "to_id": 10
+  },
+  {
+   "from_id": 12,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 13,
+   "relation_type": "ON",
+   "to_id": 11
+  },
+  {
+   "from_id": 13,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 20,
+   "relation_type": "INSIDE",
+   "to_id": 2
+  },
+  {
+   "from_id": 21,
+   "relation_type": "INSIDE",
+   "to_id": 2
+  },
+  {
+   "from_id": 100,
+   "relation_type": "INSIDE",
+   "to_id": 2
+  }
+ ]
+}

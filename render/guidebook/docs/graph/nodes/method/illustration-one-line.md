@@ -5,8 +5,10 @@ Method · `method:illustration-one-line`
 Energetic action figures drawn as one continuous uniform black line that loops back on itself, with flat coral, periwinkle and white patches knocked out of register like misprinted riso, on beige paper with no ground plane.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-one-line/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: continuous line, one line drawing, riso offset, spot illustration, svg illustration
-- 'one line drawing' also names, in rank order: `project:lemo-opuscar-style-library`
+- 'continuous line' also names, in rank order: `style:plotter-and-geometric-line-art`
+- 'one line drawing' also names, in rank order: `style:plotter-and-geometric-line-art/one-line-drawing`, `project:lemo-opuscar-style-library`
 - 'spot illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-outlined-cartoon`, `method:illustration-teal-spot`
 - 'svg illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-outlined-cartoon`
 

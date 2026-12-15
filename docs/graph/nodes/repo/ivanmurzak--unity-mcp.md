@@ -7,6 +7,7 @@ MCP bridge letting agents edit Unity scenes and assets, compile C# and run EditM
 - Source: https://github.com/ivanmurzak/unity-mcp
 - Pinned at: 57d1c37dec42fd8e6c7058ef47d9871e2f969e5e
 - Licence: Apache-2.0
+- First published 2025-04-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/IvanMurzak/Unity-MCP)
 - Also called: unity mcp
 - 'unity mcp' also names, in rank order: `repo:coplaydev/unity-mcp`, `method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source`
 

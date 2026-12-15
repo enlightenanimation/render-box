@@ -1,0 +1,10 @@
+{
+ "instructions": [
+  "pull the handle to open the drawer",
+  "open the drawer",
+  "go open the drawer"
+ ],
+ "goal": {
+  "visible": true
+ }
+}

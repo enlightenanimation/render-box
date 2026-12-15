@@ -5,6 +5,7 @@ Method · `method:render-sprite-stack-scenes-with-instanced-slices-and-a-gbuffer
 Draw many sprite stacks with any camera in WebGL2: one instanced draw of slice quads, thickness fill with an edge-on guard, height-sorted order with front-to-back hidden-surface removal, a G-buffer with deferred lighting, and an exact overdraw count.
 
 - Source: https://github.com/loktar00/sprite-stack-engine/blob/ddcccccfe6779c8433773279fe86da39e5d1d0d3/skills/sprite-stack-engine/SKILL.md
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/loktar00/sprite-stack-engine)
 - Also called: overdraw, pseudo 3d pixel art, sprite stacking engine
 
 ## When to use

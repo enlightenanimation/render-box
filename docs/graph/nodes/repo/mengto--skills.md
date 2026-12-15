@@ -7,11 +7,19 @@ Open agent skills for three.js scenes, including scroll fisheye dolly zoom, endl
 - Source: https://github.com/MengTo/Skills
 - Pinned at: 6f5ed48224e2ae56f5f9b18cbbd804dbfc233076
 - Licence: MIT
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: mengto skills, three.js agent skills
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): docs/index/grid-references.jsonl:166
+- serves [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`): docs/index/grid-references.jsonl:166
+- serves [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): docs/index/grid-references.jsonl:166
+- serves [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`): docs/index/grid-references.jsonl:166
+- serves [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`): docs/index/grid-references.jsonl:166
+- serves [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`): docs/index/grid-references.jsonl:166
+- serves [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): docs/index/grid-references.jsonl:166
 - uses [three](../tool/three.md) (`tool:three`): repo:mengto/skills summary names 'three'
 
 ## Linked from

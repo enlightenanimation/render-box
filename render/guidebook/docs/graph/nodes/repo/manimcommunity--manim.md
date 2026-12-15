@@ -7,6 +7,7 @@ Python engine for programmatic math animation; in the image.
 - Source: https://github.com/manimcommunity/manim
 - Pinned at: 637c86fd63af247eee6adde55fb9280a8e2ac422
 - Licence: MIT
+- First published 2020-05-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/ManimCommunity/manim)
 - Also called: manim
 - 'manim' also names, in rank order: `tool:manim`, `method:render-manim-ce-api-scenes-fast-with-manimgx`
 

@@ -5,6 +5,7 @@ Method · `method:expand-short-requests-with-the-model-family-enhancer-prompt`
 Before generation, rewrite a user's short request with the system prompt the model's makers pair with it, frozen verbatim, so the caption matches the model's training style.
 
 - Source: https://github.com/invoke-ai/invokeai/blob/254193564d7f51809c57b3a46e512a1a39f08d07/invokeai/backend/flux3/prompt_upsampler.py
+- First published 2022-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/invoke-ai/InvokeAI)
 - Also called: capstyle, expand prompt, prompt enhancer, prompt upsampler
 - 'prompt enhancer' also names, in rank order: `method:rewrite-an-image-request-in-ordered-committed-steps`, `method:rewrite-short-prompts-with-an-llm-before-generation`, `method:rewrite-edit-prompts-into-the-training-caption-style`
 - 'prompt upsampler' also names, in rank order: `method:rewrite-short-prompts-with-an-llm-before-generation`, `method:rewrite-a-request-into-a-model-family-image-prompt-template`

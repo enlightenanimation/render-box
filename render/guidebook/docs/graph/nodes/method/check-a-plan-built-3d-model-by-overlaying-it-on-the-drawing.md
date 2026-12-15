@@ -5,6 +5,7 @@ Method · `method:check-a-plan-built-3d-model-by-overlaying-it-on-the-drawing`
 Read a house plan into a plan.json with inferred items recorded, check it and overlay it on the drawing before building, then build real wall thickness and frames in Blender and ship only if the built floor plan lands on the ink.
 
 - Source: https://github.com/codepawl/viz3d/blob/d53c16336f8f4704658d7d3591e32e10f326caf6/README.md
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/viz3d)
 - Also called: floor plan overlay check, plan to 3D house
 
 ## When to use

@@ -7,6 +7,7 @@ Music video built as a three.js web app that renders any song time deterministic
 - Source: https://github.com/mexicat/pdoom-video
 - Pinned at: fa164b74fd0b26a99375715b619c55b4a0fb3d05
 - Licence: MIT
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/mexicat/pdoom-video)
 - Also called: code music video, pdoom video karaoke
 
 ## Links

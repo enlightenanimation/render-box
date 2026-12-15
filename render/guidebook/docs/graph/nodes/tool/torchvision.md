@@ -8,6 +8,7 @@ PyTorch companion library with image models, datasets and image transforms for v
 - Pinned at: 0.29.1+cpu
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2017-01-18 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/torchvision/#history)
 
 ## Links
 

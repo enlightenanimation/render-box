@@ -6,6 +6,7 @@ FableCut searches Openverse for music and sound effects. It stores source and li
 
 - Source: https://github.com/ronak-create/fablecut/blob/4b8570074cc90f46316016120f11b6cf2d157944/music.js
 - Status: proposed
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/ronak-create/FableCut)
 - Also called: Openverse, SFX search, free sound effects
 - 'sfx search' also names, in rank order: `method:source-film-media-from-own-library-before-generating`
 

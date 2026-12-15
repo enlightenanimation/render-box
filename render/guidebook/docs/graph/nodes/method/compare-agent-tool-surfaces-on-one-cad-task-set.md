@@ -5,6 +5,7 @@ Method · `method:compare-agent-tool-surfaces-on-one-cad-task-set`
 Run the same model on the same CAD tasks through different tool surfaces (plain MCP, a scripting DSL, a Python package with a change report) in clean folders, and score only the final design with one checker.
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/python/bench/run.py
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 - Also called: cad agent benchmark, mcp vs python api benchmark, tool surface ablation
 
 ## When to use

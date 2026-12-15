@@ -5,6 +5,7 @@ Method · `method:write-code-comments-for-two-readers-by-item-visibility`
 Public items are documented for the library user (what it is for, when to use, what to pass); private items for the maintainer (purpose, why built this way, what it costs); neither repeats what the code says.
 
 - Source: https://github.com/splashdust/bevy_voxel_world/blob/f64d98616f0660cae1ef6aaac5def74254b2be61/.claude/skills/comment-writing/SKILL.md
+- First published 2023-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/splashdust/bevy_voxel_world)
 - Also called: agent written comments, comment style, doc comments
 - 'agent written comments' also names, in rank order: `method:trim-chain-of-thought-leakage-from-committed-prose`
 

@@ -5,6 +5,7 @@ Method · `method:render-figma-files-headlessly-to-raster-and-vector`
 Parse .fig binaries or REST JSON into an editable scene and render it without a browser to PNG, JPEG, WebP, PDF or SVG through a WASM canvas engine.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/packages/grida-canvas-sdk-render-figma/lib.ts
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: fig to png, fig-kiwi, figma headless render, refig
 
 ## When to use

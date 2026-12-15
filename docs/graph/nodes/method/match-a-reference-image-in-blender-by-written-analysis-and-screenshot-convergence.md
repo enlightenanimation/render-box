@@ -5,6 +5,7 @@ Method · `method:match-a-reference-image-in-blender-by-written-analysis-and-scr
 Before any scene edit, fill a reference analysis (subject, proportions, camera, lights, hex palette, materials, must-have features, gap table); match the camera first, then masses, panel breaks, materials, lights; compare screenshots and fix a gap list for at most three passes.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/references/reference-image-match.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: recreate from photo, reference analysis template, reference image match, visual convergence loop
 
 ## When to use

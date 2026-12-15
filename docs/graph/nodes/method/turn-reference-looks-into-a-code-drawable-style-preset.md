@@ -5,8 +5,11 @@ Method · `method:turn-reference-looks-into-a-code-drawable-style-preset`
 Convert a described or referenced look into tokens, a style guide and a sound palette that code can actually render, and pick one style per video from its transcript.
 
 - Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/README.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: design tokens, look development, style preset
-- 'design tokens' also names, in rank order: `method:layer-design-tokens-primitive-semantic-component`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:record-an-incumbent-design-system-as-a-tokened-design-md`
+- 'design tokens' also names, in rank order: `skill:render-box-ui-screen-and-design-system`, `method:layer-design-tokens-primitive-semantic-component`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:record-an-incumbent-design-system-as-a-tokened-design-md`
+- 'look development' also names, in rank order: `skill:render-studio-look-dev`
+- 'style preset' also names, in rank order: `skill:render-studio-look-dev`
 
 ## When to use
 

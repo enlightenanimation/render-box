@@ -7,6 +7,7 @@ Video diffusion that draws in-between frames from two cartoon keyframes, keeping
 - Source: https://github.com/Doubiiu/ToonCrafter
 - Pinned at: b0c47ff339c5e5ec45b84d0c6587850f242d41ef
 - Licence: Apache-2.0
+- First published 2024-05-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/Doubiiu/ToonCrafter)
 - Also called: cartoon interpolation, inbetweening
 
 ## Links

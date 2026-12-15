@@ -141,3 +141,7 @@ Take 3 passed 3 of 3 and became the pick, trimmed to `pick.wav` with `speech_s` 
 - Do not run lip sync or animation on a take that has no `pick.json`; read the take through `pick.wav`.
 - Do not use emotion classifiers whose licence is non-commercial or unclear; pitch, pace and the vote carry it.
 - Do not put the dialogue on screen as text to make a line land.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+Procedure in the world tree: `procedure.md` beside this page.

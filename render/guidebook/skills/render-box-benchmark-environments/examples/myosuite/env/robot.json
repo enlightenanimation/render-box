@@ -1,0 +1,71 @@
+{
+ "robot": "elbow, 1 joint, 6 muscles",
+ "actuators": [
+  "TRIlong",
+  "TRIlat",
+  "TRImed",
+  "BIClong",
+  "BICshort",
+  "BRA"
+ ],
+ "controller": {
+  "type": "torque",
+  "map": "excitation = 1 / (1 + exp(-5 * (action - 0.5)))",
+  "native_type": "muscle_excitation",
+  "note": "the action goes straight to the actuators through the map given here; no position or pose loop"
+ },
+ "action": {
+  "low": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "humerus",
+ "native": {
+  "action": {
+   "low": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "high": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "stand_in": {
+  "file": "assets/myo_sim/elbow/myoelbow_1dof6muscles.xml",
+  "real_model": "MyoSuite myoElbow (one joint, six muscles)",
+  "licence": "Apache-2.0 (MyoSuite, myo_sim)",
+  "joint_ranges": "unverified: every joint is given -1.57 to 1.57",
+  "note": "primitive shapes with the real robot's joint and actuator names; the loader uses the real model where the machine holds it and the names and widths agree, and says which one ran",
+  "real": {
+   "model": "myo_elbow",
+   "file": "myoelbow_1dof6muscles.xml",
+   "repository": "MyoHub/myo_sim",
+   "commit": "5cd36ee4d823bced6cbd7c02424458ed0fefb2b2",
+   "directory": "myo_sim/models/legacy/elbow",
+   "licence": "Apache-2.0"
+  }
+ }
+}

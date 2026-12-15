@@ -7,6 +7,7 @@ Rust/WebGPU renderer streaming virtualised geometry with dynamic GI, sky and wea
 - Source: https://github.com/samg-coder/solstice
 - Pinned at: 7f12a9e7e22088c67099092ba39b46b3bca509d1
 - Licence: MIT
+- First published 2026-11-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/SamG-Coder/solstice)
 - Also called: solstice webgpu
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:pack-a-character-into-one-reference-file-for-image-and-video`
 Encode face, outfit and body images plus a description into one character file, then load it in image (FLUX.2 Klein reference latents) or video (MiniMax H3 reference-to-video) graphs that decode the matching prompt style.
 
 - Source: https://github.com/omnichar/comfyui-omnichar/blob/b4e66ebbfd3392ac7ea39e834fdc7302054cb7b1/README.md
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/omnichar/ComfyUI-Omnichar)
 - Also called: character file comfyui, consistent character reference, h3 reference to video workflow
 
 ## When to use

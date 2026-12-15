@@ -7,6 +7,7 @@ Claude Code toolkit for PC game modding: reads game code, builds mods, generates
 - Source: https://github.com/rehan-remade/universal-modder
 - Pinned at: a34eae75732d7fd5e7810abde188063e72829525
 - Licence: MIT
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/rehan-remade/universal-modder)
 - Also called: game modding agent
 
 ## Links

@@ -5,8 +5,9 @@ Method · `method:simulate-meshes-and-gaussian-splats-with-simplicits`
 Simulate elastic objects of any representation (mesh, splats, 3DGRUT) by sampling points, training a small skinning field, and stepping a reduced simulator, optionally coupled to Newton rigid bodies or MPM.
 
 - Source: https://github.com/NVIDIAGameWorks/kaolin/blob/f91764519949386a63f808a523441f1ff38f11d7/README.md
+- First published 2019-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIAGameWorks/kaolin)
 - Also called: mesh-free simulation, simplicits, soft body, splat physics
-- 'soft body' also names, in rank order: `method:model-soft-bodies-cloth-and-cables-with-mujoco-flex`
+- 'soft body' also names, in rank order: `skill:render-box-simulation-study`, `system:soft-bodies-elastic-solids-and-soft-robots`, `method:model-soft-bodies-cloth-and-cables-with-mujoco-flex`
 
 ## When to use
 

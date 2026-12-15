@@ -9,52 +9,177 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 111 operations, and 111 of them run on a proven image.
+Render Box lists 290 operations, and 286 of them run on a proven image. The other 4 wait for an image that carries them: `audio.isolate_voice`, `audio.voice_clone`, `audio.watermark`, `video.portrait_speak`.
 
 | Family | Operations |
 | --- | --- |
-| `audio` | `audio.adr`, `audio.clean`, `audio.dialogue_time`, `audio.direct`, `audio.line_check`, `audio.measure`, `audio.process`, `audio.speak`, `audio.speaker_match`, `audio.transcribe`, `audio.voice_consistency`, `audio.voice_convert` |
-| `blender` | `blender.check`, `blender.preview`, `blender.render` |
+| `assembly` | `assembly.mjcf` |
+| `audio` | `audio.adr`, `audio.align`, `audio.clean`, `audio.dialogue_time`, `audio.direct`, `audio.fx`, `audio.isolate_voice` (waits for an image), `audio.line_check`, `audio.loudness`, `audio.master_match`, `audio.measure`, `audio.process`, `audio.restore`, `audio.separate`, `audio.speak`, `audio.speaker_match`, `audio.stretch`, `audio.transcribe`, `audio.voice_clone` (waits for an image), `audio.voice_consistency`, `audio.voice_convert`, `audio.watermark` (waits for an image) |
+| `blender` | `blender.check`, `blender.lineart_svg`, `blender.preview`, `blender.render`, `blender.rigid_drop` |
 | `board` | `board.from_previs` |
-| `cad` | `cad.build` |
+| `cad` | `cad.build`, `cad.drawing` |
 | `chem` | `chem.batch`, `chem.measure`, `chem.run` |
-| `crowd` | `crowd.run` |
-| `face` | `face.from_audio`, `face.readback` |
+| `cloth` | `cloth.drape`, `cloth.sim` |
+| `color` | `color.film_lut`, `color.ocio_lut` |
+| `comic` | `comic.balloons` |
+| `crowd` | `crowd.flow`, `crowd.run` |
+| `d2` | `d2.render` |
+| `data` | `data.read` |
+| `dataset` | `dataset.labels`, `dataset.read`, `dataset.render` |
+| `demo` | `demo.generate` |
+| `env` | `env.rollout` |
+| `export` | `export.fmu`, `export.ros2` |
+| `face` | `face.from_audio`, `face.head_fit`, `face.readback`, `face.shapes_from_template`, `face.visemes` |
+| `fem` | `fem.solve` |
 | `ffmpeg` | `ffmpeg.run` |
+| `filter` | `filter.state` |
+| `fit` | `fit.actuator` |
+| `flow` | `flow.lbm` |
+| `fmu` | `fmu.run` |
 | `foley` | `foley.events` |
+| `font` | `font.bitmap`, `font.msdf` |
+| `fracture` | `fracture.crack` |
 | `glsl` | `glsl.render` |
 | `graphviz` | `graphviz.render` |
 | `hair` | `hair.batch` |
+| `heat` | `heat.grid` |
 | `human` | `human.build` |
-| `image` | `image.convert`, `image.cutout`, `image.detect`, `image.edit`, `image.geometry`, `image.inpaint`, `image.lift_to_splat`, `image.pixel_clean`, `image.remove_background`, `image.segment`, `image.sheet` |
-| `interactive` | `interactive.play` |
+| `ik` | `ik.coupled` |
+| `image` | `image.anime_fx`, `image.boil`, `image.calibrate`, `image.camera_pose`, `image.cel_ink`, `image.convert`, `image.cutout`, `image.datamosh`, `image.depth_layers`, `image.detect`, `image.die_cut`, `image.dither`, `image.edit`, `image.film_look`, `image.geometry`, `image.hatch`, `image.ink_flow`, `image.inpaint`, `image.lift_to_splat`, `image.match`, `image.mypaint`, `image.paint`, `image.palette_lock`, `image.palette_lut`, `image.perspective`, `image.pixel_clean`, `image.png_shrink`, `image.print_export`, `image.print_sheet`, `image.qrcode`, `image.remove_background`, `image.segment`, `image.shadow_threshold`, `image.sheet`, `image.streamlines`, `image.tonemap`, `image.torn_edge`, `image.watercolour`, `image.watermark`, `image.watermark_read` |
+| `interactive` | `interactive.bots`, `interactive.play` |
+| `kit` | `kit.isometric` |
+| `labels` | `labels.points` |
+| `line` | `line.flow` |
+| `liquid` | `liquid.surface` |
+| `log` | `log.read`, `log.write` |
 | `lottie` | `lottie.render` |
 | `manim` | `manim.render` |
 | `material` | `material.synth` |
 | `matte` | `matte.render` |
-| `measure` | `measure.audio_match`, `measure.cuts`, `measure.layout`, `measure.mesh_match`, `measure.motion`, `measure.replay`, `measure.text_match`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
-| `media` | `media.concat`, `media.evidence`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
+| `measure` | `measure.audio_match`, `measure.chart_truth`, `measure.clearance`, `measure.convergence`, `measure.cuts`, `measure.dynamics`, `measure.grade`, `measure.grain`, `measure.layout`, `measure.mechanism`, `measure.mesh_match`, `measure.motion`, `measure.odometry`, `measure.playtest`, `measure.printability`, `measure.replay`, `measure.slides`, `measure.text_match`, `measure.tokens`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
+| `media` | `media.concat`, `media.credentials`, `media.evidence`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
 | `mermaid` | `mermaid.render` |
-| `mesh` | `mesh.collision` |
+| `mesh` | `mesh.collision`, `mesh.collision_set`, `mesh.explode`, `mesh.flex`, `mesh.fracture`, `mesh.from_depth`, `mesh.skin_transfer`, `mesh.volume` |
 | `mix` | `mix.build` |
-| `model` | `model.preview` |
-| `motion` | `motion.match`, `motion.retarget` |
-| `music` | `music.midi`, `music.render` |
-| `particles` | `particles.batch` |
-| `physics` | `physics.batch`, `physics.control`, `physics.fit`, `physics.measure`, `physics.run` |
+| `mjcf` | `mjcf.conveyor` |
+| `model` | `model.bake`, `model.preview`, `model.sprite_sheet` |
+| `motion` | `motion.match`, `motion.retarget`, `motion.spring`, `motion.step` |
+| `music` | `music.beats`, `music.midi`, `music.render`, `music.sections` |
+| `nav` | `nav.map` |
+| `nodes` | `nodes.build` |
+| `notebook` | `notebook.grade` |
+| `orbit` | `orbit.run`, `orbit.tle`, `orbit.transfer` |
+| `particles` | `particles.batch`, `particles.cpu` |
+| `physics` | `physics.assemble`, `physics.batch`, `physics.compose`, `physics.control`, `physics.fit`, `physics.keys`, `physics.measure`, `physics.optimize`, `physics.run` |
+| `plan` | `plan.motion` |
+| `points` | `points.grid` |
+| `policy` | `policy.chunks`, `policy.export`, `policy.train` |
 | `previs` | `previs.render` |
-| `puppet` | `puppet.render` |
-| `real2sim` | `real2sim.fit_light`, `real2sim.fit_pose`, `real2sim.reconstruct` |
+| `procgen` | `procgen.blocks`, `procgen.room`, `procgen.terrain` |
+| `puppet` | `puppet.export`, `puppet.from_layers`, `puppet.render` |
+| `real2sim` | `real2sim.fit_light`, `real2sim.fit_pose`, `real2sim.mjcf`, `real2sim.reconstruct` |
+| `report` | `report.build` |
+| `rig` | `rig.auto`, `rig.build`, `rig.spring` |
+| `rl` | `rl.train` |
+| `robot` | `robot.check`, `robot.convert`, `robot.fetch` |
 | `sandbox` | `sandbox.run` |
 | `score` | `score.from_cuts` |
+| `sensor` | `sensor.simulate` |
+| `slides` | `slides.marp`, `slides.write` |
 | `sound` | `sound.cues`, `sound.design`, `sound.measure`, `sound.patch`, `sound.resample`, `sound.spatial` |
-| `splat` | `splat.train` |
+| `splat` | `splat.animate`, `splat.camera_path`, `splat.proxy`, `splat.train` |
+| `sprite` | `sprite.flipbook`, `sprite.pack`, `sprite.slices`, `sprite.tilemap` |
 | `story` | `story.compile` |
-| `svg` | `svg.render`, `svg.trace` |
+| `svg` | `svg.morph`, `svg.render`, `svg.simplify`, `svg.strokes`, `svg.trace` |
+| `tactile` | `tactile.patch` |
+| `terminal` | `terminal.record` |
+| `terrain` | `terrain.track` |
+| `thermal` | `thermal.register` |
+| `tokens` | `tokens.build` |
+| `track` | `track.ground` |
 | `typst` | `typst.compile` |
-| `video` | `video.camera_solve`, `video.depth`, `video.face_match`, `video.face_replace`, `video.frames`, `video.grade_match`, `video.interpolate`, `video.lip_sync`, `video.mocap`, `video.portrait_animate`, `video.pose_track`, `video.relight`, `video.segment`, `video.upscale` |
-| `web` | `web.capture`, `web.pdf`, `web.snapshot` |
+| `vehicle` | `vehicle.run` |
+| `video` | `video.alpha`, `video.camera_solve`, `video.corner_pin`, `video.depth`, `video.face_match`, `video.face_replace`, `video.face_restore`, `video.face_swap`, `video.flow_raft`, `video.frames`, `video.gif`, `video.grade`, `video.grade_match`, `video.hand_check`, `video.hand_repair`, `video.inpaint`, `video.interpolate`, `video.lip_sync`, `video.lip_sync.sharp`, `video.matte_refine`, `video.mocap`, `video.people_track`, `video.planar_track`, `video.point_track`, `video.portrait_animate`, `video.portrait_speak` (waits for an image), `video.pose_track`, `video.reframe`, `video.relight`, `video.remove_background`, `video.segment`, `video.stabilize`, `video.steady_style`, `video.tag_poses`, `video.transition`, `video.upscale` |
+| `waves` | `waves.solve` |
+| `web` | `web.capture`, `web.capture.gpu`, `web.pdf`, `web.snapshot` |
 <!-- /operations -->
+
+<!-- v0.2: docs/index/draw_grids.py writes this section from the grid files and the index; never edit it by hand -->
+## v0.2, December 2026
+
+The second release. An agent can search what Render Box knows by keywords at any step, read a card for each tool, and follow a written procedure inside a versioned world.
+
+- **A keyword index.** Skills, guides and worked examples are searched by keywords, like a search index made for a language model. Pages and queries are in English in this release.
+- **A card for every tool.** What it does, its keywords, know-how, pros and cons, and how it compares with the alternatives; items drawn from public pages name their source.
+- **Procedures in a versioned world.** A page for each of 52 styles, and procedures for kinds of film, simulation methods and creative methods, give the steps in order inside a world: create, branch, change, compare, and merge branches by instruction (efforts, terrain pieces, animation segments). A written guide covers each of 51 project types.
+- **Robotics and physical simulation.** 29 task types across 26 physical systems. A task can be packaged as a benchmark environment with a hidden verifier, and 176 worked packages show the form.
+- **Coverage check.** 2,511 of the 2,652 project-and-style pairs and 644 of the 754 task-and-system pairs have a written route; the README draws them.
+- **Operations.** 290 operations are listed and 286 of them run on a proven image today; 172 skills teach them. The table above names each one.
+<!-- /v0.2 -->
+
+### Known limits of v0.2
+
+Measured on 15 December 2026 unless a line says 14 December.
+
+- **Tool cards.** All 257 older tool cards have their five parts (what the tool does, the words people search by, how
+  practitioners use it, pros and cons, and a review against its alternatives), and 83 new cards were added. Every card
+  was read again on 15 December: of the review items (documentation, pros and cons, comparisons), 85.8% in set a,
+  77.1% in set b, 89.2% in set c and 79.5% in the newest set are tied to a page that says them; the rest are our own
+  judgement. The card's own description of its operation is not counted.
+- **Fact search.** Measured on 15 December on the wave-2 tree: the right fact comes first for 80.0% of 200 held-out
+  fact questions and within the first three for 93.5%; the aim is 85% first.
+- **Hosted briefs.** Measured on 15 December on the wave-2 tree: on 30 held-out briefs for the hosted service, the
+  index puts the right chain of steps first for 20.
+- **Finding a tool card.** Measured on 15 December on the wave-2 tree: searched by one of its own keywords, a tool's
+  card comes first for 68.7% of 1,226 held-out keywords and within the first three for 81.2%.
+- **Routing unseen briefs.** On 14 December an agent working from the index alone routed 25 of 40 unseen briefs
+  through the whole ordered pipeline, and 10 of 40 on a harder set. The routing fixes made since have not been
+  measured on this release's tree.
+- **Questions in other languages.** v0.2 answers questions in English only. A keyword lexicon for 14 other languages
+  is left out until its binary file has been reviewed for publication; with it, no language came within 0.05 of
+  English.
+- **Proofs.** All 13 kinds of work were proven by a fresh run in the cloud for this release.
+- **Open image.** It carries no H.264 or HEVC encoder, so its ImageMagick reads and writes no HEIC and its ntsc-rs
+  reads no H.264 input (GStreamer's FFmpeg plugin is left out); the hosted image has both.
+- **Next image round.** `audio.voice_convert.chatterbox`, and the Blender split and engine fixes made after these
+  images were baked, come with the next image round.
+
+## Rigs, face shapes, mouth shapes and cloth, 13 December 2026
+
+Four operations, none run on a hosted machine yet (not yet verified). `rig.auto` fits a Rigify template to a model's
+height, generates the rig and binds it. `face.shapes_from_template` carries a donor head's shape keys onto another
+head by nearest point. `face.visemes` turns a transcript's timed words into nine mouth shapes from spelling, with no
+audio model. `cloth.drape` runs Blender's cloth solver on one object and measures stretch and settling.
+
+## Look helpers in the Blender skill, 13 December 2026
+
+`skills/render-box-blender/looks.py` gives a script cel shading for Cycles and for EEVEE, an inverted-hull outline
+for each engine, camera-space vertex snapping for the PS1 look, and a line boil. The skill says which engine each
+route needs. The names were checked against the Blender 5.3 source; no helper has been rendered (not yet verified).
+
+## Blender extensions a call may name, 13 December 2026
+
+`blender.render` and `blender.preview` take `extensions`: up to 8 ids from a pinned set of twelve GPL add-ons
+(stepped animation, stop-motion curves, terrain, rooms, toon conversion for Cycles, Freestyle SVG, material baking,
+vector baking, hatching, quad retopology, MagicaVoxel import, clouds). Each is enabled before the call's script.
+
+- The image recipe fetches each archive by size and SHA-256, unpacks it, and stops the bake unless every one
+  registers in background Blender with the operators the set names. No image has been made with the set yet, so until
+  one is, a call that names an extension fails `BLENDER_EXTENSION_UNAVAILABLE`. Not yet verified on any machine.
+- An id outside the set is refused before any machine starts.
+
+## EEVEE on GPU machines, 13 December 2026
+
+`blender.render` and `blender.preview` take `engine`: `CYCLES` (the default) or `BLENDER_EEVEE`. A session call may
+set it too. Not yet verified: no EEVEE frame has been rendered on a hosted machine.
+
+- An EEVEE call runs on a GPU machine only. It waits for one, never takes a CPU machine, and never reuses a warm
+  scene or a machine another call left. An engine that offers no GPU machine refuses it at once with
+  `BLENDER_ENGINE_NEEDS_GPU`; a self-hosted engine offers none today, even on a host with its own GPU.
+- A GPU machine whose EEVEE cannot start, or that drew with a software backend, fails the call with
+  `EEVEE_UNAVAILABLE`. A Cycles frame never takes its place.
+- `denoise`, `passes` and `splats` belong to Cycles and are refused by name with EEVEE.
+- The receipt keeps `params.engine`. Workbench stays unoffered.
 
 ## Worlds that branch, and 47 new operations, 8 December 2026
 

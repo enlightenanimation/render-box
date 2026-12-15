@@ -8,6 +8,7 @@ Python bindings for HarfBuzz, the text shaping engine that turns characters into
 - Pinned at: 0.57.0
 - Licence: Apache-2.0 AND MIT-Modern-Variant
 - Status: in the open image
+- First published 2020-09-30 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/uharfbuzz/#history)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:normalized-model-bake-off-on-one-brief`
 Run one unchanged brief across three to five shortlisted models, normalize the parameters each schema forces to differ, price each with a dry run, launch together, then report cost, seconds and pass/fail criteria written before the first paid call.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-model-comparison/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: choose default model, compare image models, model bake-off
 - 'model bake off' also names, in rank order: `method:compare-agent-harnesses-in-clean-room-workspaces`
 

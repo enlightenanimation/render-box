@@ -6,6 +6,7 @@ Write a script that projects dimensioned orthographic views, hole callouts and a
 
 - Source: https://github.com/earthtojake/text-to-cad/blob/f288a308c42cac6fcc26f9a41a4338e6e85a653b/skills/engineering-drawing/SKILL.md
 - Licence: MIT
+- First published 2026-04-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/earthtojake/text-to-cad)
 - Also called: dimensioned drawing, shop drawing
 
 ## When to use

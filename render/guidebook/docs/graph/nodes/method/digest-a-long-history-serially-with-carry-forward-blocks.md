@@ -5,6 +5,7 @@ Method · `method:digest-a-long-history-serially-with-carry-forward-blocks`
 Split a long project timeline into fixed periods (ISO weeks) and run one fresh subagent per period in order; each writes its chapter and a short carry-forward block that the next one reads, so continuity survives without one huge context.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/weekly-digests/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: carry forward, serial subagents, timeline report, weekly digest
 
 ## When to use

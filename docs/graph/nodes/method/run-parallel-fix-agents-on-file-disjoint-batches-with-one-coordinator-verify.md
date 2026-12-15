@@ -5,6 +5,7 @@ Method · `method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coor
 A coordinator groups findings into lots that own disjoint files, launches each batch's agents in one message with an explicit file list and a no-build/no-test/no-commit rule, keeps new batches away from files still owned, then builds and tests once after all lots land.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/subagent-batches/SKILL.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: deephunt, file ownership lots, multi-agent fix sweep, parallel agents, subagent batches
 - 'parallel agents' also names, in rank order: `method:find-duplicate-issues-with-parallel-search-agents-then-a-filter`
 

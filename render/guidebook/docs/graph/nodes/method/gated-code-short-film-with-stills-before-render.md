@@ -5,6 +5,7 @@ Method · `method:gated-code-short-film-with-stills-before-render`
 Quick mode makes one HTML film with Web Audio; Film mode runs six gated steps (style frame, animatic, three.js render, layered sound). Notes become numbers on one plan card; stills precede long renders; -14 LUFS master.
 
 - Source: https://github.com/sarpstar/cinecode/blob/610a8504f8348475ba788082deb576d3ea28348b/SKILL.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/sarpstar/cinecode)
 - Also called: cinecode, quick mode film, short film with code
 - 'cinecode' also names, in rank order: `repo:sarpstar/cinecode`
 

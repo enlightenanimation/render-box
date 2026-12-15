@@ -5,6 +5,7 @@ Method · `method:normalize-a-generated-glb-item-against-measured-existing-asset
 Bring a generated model into a game: measure world-space bounding boxes of existing assets to choose its scale, set the origin at bottom centre, strip stray emissive, shrink textures, export GLB, render a transparent icon and record provenance.
 
 - Source: https://github.com/julian-adv/openmmo/blob/9a16506ea5479fc0ca5bf3b51b06383ab5f55d29/.claude/skills/blender-item-asset/SKILL.md
+- First published 2025-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Julian-adv/OpenMMO)
 - Also called: asset scale, item asset pipeline, meshy glb import
 
 ## When to use

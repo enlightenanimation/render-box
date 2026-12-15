@@ -53,6 +53,7 @@ ISO base media container for H.264 or H.265 video with audio; the usual delivery
 - [Storyboard, lint, render per shot, then gate delivery](../method/storyboard-lint-then-render-per-shot-with-gated-delivery.md) (`method:storyboard-lint-then-render-per-shot-with-gated-delivery`) uses this
 - [Write gaussian splats from SDFs in code and render them as pixel art](../method/write-gaussian-splats-from-sdfs-and-pixelate.md) (`method:write-gaussian-splats-from-sdfs-and-pixelate`) verifies this
 - [video.face_replace](../op/video.face_replace.md) (`op:video.face_replace`) uses this
+- [video.portrait_speak](../op/video.portrait_speak.md) (`op:video.portrait_speak`) uses this
 - [paper-reel](../repo/haiderfarooq3--paper-reel.md) (`repo:haiderfarooq3/paper-reel`) uses this
 - [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`) uses this
 - [pireel](../repo/pireel--pireel.md) (`repo:pireel/pireel`) uses this

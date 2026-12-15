@@ -1,0 +1,72 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [],
+ "reject": [
+  {
+   "atom": "distance",
+   "a": "body:drawer_frame",
+   "b": "body:link0",
+   "lt": 0.35
+  }
+ ],
+ "settle_steps": 200,
+ "frozen": {
+  "count": 25,
+  "seed": 0
+ },
+ "not_in_the_form": [
+  {
+   "fixed": {
+    "joint:drawer_joint_bottom": 0.0
+   }
+  },
+  {
+   "fixed": {
+    "joint:drawer_joint_middle": 0.0
+   }
+  },
+  {
+   "fixed": {
+    "joint:drawer_joint_top": 0.0
+   }
+  },
+  {
+   "variable": {
+    "target": "body:drawer_frame/pos.xy",
+    "dist": "uniform",
+    "on": "table",
+    "lo": [
+     0.45,
+     -0.25
+    ],
+    "hi": [
+     0.65,
+     0.25
+    ],
+    "yaw": [
+     -0.3927,
+     0.3927
+    ],
+    "note": "base_rotation_bounds is +-pi/8 in the task file; the xy box stands in for the .ttm spawn boundary (unverified size)"
+   }
+  },
+  {
+   "variable": {
+    "target": "variation",
+    "dist": "choice",
+    "values": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "reject": {
+    "atom": "penetration",
+    "above": 0.002
+   }
+  }
+ ]
+}

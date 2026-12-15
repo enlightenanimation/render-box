@@ -1,0 +1,12 @@
+{
+ "inputs": {
+  "units": "m"
+ },
+ "refs": [
+  {
+   "licence": "code: no SPDX licence detected (NOASSERTION); data: CC BY-NC-SA (not used, not copied)",
+   "name": "Text2CAD",
+   "url": "https://github.com/SadilKhan/Text2CAD"
+  }
+ ]
+}

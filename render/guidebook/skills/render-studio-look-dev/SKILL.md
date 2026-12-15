@@ -114,9 +114,29 @@ levels and 20°, pass.
 Not-slide on the plate: the window grid hits `rectangle` (13%), 0 slide votes, `checks_hit` 1: pass. Vote: 5/4/4,
 4/4/5, 4/5/4 on the four criteria: pass, preset locked.
 
+## Painted and anime looks on moving pictures
+
+- Paint frames one at a time, then run `video.steady_style` with the plain frames as `source`: the paint follows the surface instead of flickering. Read `flicker_before` and `flicker_after` in its `steady.json`.
+- An anime face's moving shadow: paint 3 to 8 shadow masks on the face's UV layout, one per light angle, and run `image.shadow_threshold`; the face shader steps on the map's value against the light's angle.
+- Limited animation: `motion.step` holds a `face.json` or `.curves.jsonl` on twos (`hold: 2`) and snaps mouth shapes with `levels`.
+- Drawn effects to lay over a plate: `image.anime_fx` draws speed lines, focus lines, an impact flash or sparkles as frames held on twos; `image.ink_flow` drops ink into still water for a sumi or watercolour sequence (run `image.watercolour` on its frames for paint).
+
 ## Do not
 
 - Do not write a style as a franchise, studio or artist name; write the palette, light and features.
 - Do not change geometry to change a style; build it once, swap materials and light.
 - Do not judge colour by eye; run the numbers and show the reviewers the strip.
 - Do not let a character sheet or contact sheet into a shot; sheets are evidence.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Write the preset on trunk** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: `look/style_preset.json` named with our own word and `look/colour_script.json` one strip per scene · search: "look development", "colour script"
+2. **Two looks as branches** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` twice, `look-a` and `look-b`, each changing the preset only · check: both keep the colour script's per-scene targets · search: "style preset", "look options"
+3. **Make the sheets, one view per call** · ops `blender.preview`, `image.anime_fx`, `image.watercolour` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: each sheet renders from the branch's preset alone · search: "character sheet", "look sheet"
+4. **Measure** · ops `measure.visual` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: every check under `checks/look_dev/` passes on the branch · search: "look checks", "palette measure"
+5. **Compare and promote** · ops `measure.visual` · world `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` between the two branches' sheets, then `world_promote {world_id, branch, if_head}` · check: the vote picks one look; one variable a change is logged in `look/changes.jsonl` · search: "compare looks", "look vote"
+6. **Gate and lock** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the preset carries `locked: true`; a later change reopens this stage · search: "look lock", "look gate"
+### Assemble by merge
+Nothing is assembled from parts: one look is chosen. Plates and sheets for many characters may be made on per-character branches owning `look/sheets/<char>*` and merged in any order; images never merge, so two branches writing one sheet is an `escalate`.
+### Branch to compare
+Branch two looks from the colour script's version; render both with the same op and params; `world_render_diff` shows where they differ; the vote picks; `world_promote`.

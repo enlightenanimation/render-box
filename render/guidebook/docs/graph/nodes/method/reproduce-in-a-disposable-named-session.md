@@ -5,6 +5,7 @@ Method · `method:reproduce-in-a-disposable-named-session`
 Reproduce a bug in a terminal agent runtime inside a uniquely named throwaway session driven from the parent through the CLI/API, reading every id from command output and closing only what you created.
 
 - Source: https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/AGENTS.md
+- First published 2026-03-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/herdrdev/herdr)
 - Also called: isolated reproduction, throwaway repro
 
 ## When to use

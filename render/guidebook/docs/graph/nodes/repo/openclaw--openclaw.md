@@ -7,6 +7,7 @@ Open personal agent platform with installable skills, used for agents that make 
 - Source: https://github.com/openclaw/openclaw
 - Pinned at: b379392a9a8fc1c6c8bd6498b154e4cc8558482e
 - Licence: MIT
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: openclaw
 - 'openclaw' also names, in rank order: `tool:openclaw`
 

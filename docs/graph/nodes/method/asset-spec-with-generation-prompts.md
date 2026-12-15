@@ -5,6 +5,7 @@ Method · `method:asset-spec-with-generation-prompts`
 Build an inventory of entities and screens from design docs, then for each asset write a spec (purpose, size, format, palette, budget, references) plus an image-generation prompt, reviewed by art-direction and technical-art lenses.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/asset-spec/SKILL.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: asset inventory, asset spec, generation prompt sheet
 
 ## When to use

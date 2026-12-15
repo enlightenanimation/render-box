@@ -5,6 +5,7 @@ Method · `method:choose-a-game-engine-by-how-the-user-watches`
 Pick between Godot C#, GDScript, Bevy, Babylon.js, three.js and HTML by what the user holds at the end and how they watch progress, then follow that engine's guide for headless capture and silent-failure traps.
 
 - Source: https://github.com/htdt/godogen/blob/07eaa1d11e82dc15bfdee1fcda994ec09cb6d965/README.md
+- First published 2026-02-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/htdt/godogen)
 - Also called: engine choice, godot vs threejs, headless capture
 
 ## When to use

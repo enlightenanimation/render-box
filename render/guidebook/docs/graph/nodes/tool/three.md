@@ -8,6 +8,7 @@ Three.js, a JavaScript library for building and rendering 3D scenes in the brows
 - Pinned at: 0.147.0
 - Licence: MIT
 - Status: in the open image
+- First published 2012-12-07 (day; package created on npm) · [source](https://www.npmjs.com/package/three?activeTab=versions)
 
 ## Links
 
@@ -145,7 +146,9 @@ Three.js, a JavaScript library for building and rendering 3D scenes in the brows
 - [Write seekable animation as a pure function of time](../method/write-seekable-animation-as-a-pure-function-of-time.md) (`method:write-seekable-animation-as-a-pure-function-of-time`) uses this
 - [Qwen3.5-4B-3D-Coder](../model/ccore--qwen3.5-4b-3d-coder.md) (`model:ccore/qwen3.5-4b-3d-coder`) uses this
 - [Qwen3.5-4B-GLB-3D-Coder](../model/ccore--qwen3.5-4b-glb-3d-coder.md) (`model:ccore/qwen3.5-4b-glb-3d-coder`) uses this
+- [physics.keys](../op/physics.keys.md) (`op:physics.keys`) uses this
 - [web.capture](../op/web.capture.md) (`op:web.capture`) uses this
+- [web.capture.gpu](../op/web.capture.gpu.md) (`op:web.capture.gpu`) uses this
 - [AA-3D Showcase](../project/aa-3d-showcase.md) (`project:aa-3d-showcase`) uses this
 - [Daniil's pixel farm](../project/daniildesigns-farm-demo.md) (`project:daniildesigns-farm-demo`) uses this
 - [Fish Kit (three.js)](../project/fish-kit.md) (`project:fish-kit`) uses this
@@ -172,6 +175,7 @@ Three.js, a JavaScript library for building and rendering 3D scenes in the brows
 - [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`) uses this
 - [ThreeRT](../repo/meshy-dev--threert.md) (`repo:meshy-dev/threert`) uses this
 - [pdoom-video](../repo/mexicat--pdoom-video.md) (`repo:mexicat/pdoom-video`) uses this
+- [Three.js cinematic skill](../repo/michaelheina--threejs-cinematic-skill-for-agents.md) (`repo:michaelheina/threejs-cinematic-skill-for-agents`) uses this
 - [Qgis2threejs](../repo/minorua--qgis2threejs.md) (`repo:minorua/qgis2threejs`) uses this
 - [Inkworks](../repo/moh4696--inkworks-skill.md) (`repo:moh4696/inkworks-skill`) uses this
 - [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`) uses this
@@ -201,11 +205,22 @@ Three.js, a JavaScript library for building and rendering 3D scenes in the brows
 - [webgis-demo](../repo/zhengjie9510--webgis-demo.md) (`repo:zhengjie9510/webgis-demo`) uses this
 - [ProceduralTerrains](../repo/zyfou--proceduralterrains.md) (`repo:zyfou/proceduralterrains`) uses this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-explainer-film-of-a-simulation](../skill/render-box-explainer-film-of-a-simulation.md) (`skill:render-box-explainer-film-of-a-simulation`) uses this
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`) uses this
+- [render-box-interactive-simulation-demo](../skill/render-box-interactive-simulation-demo.md) (`skill:render-box-interactive-simulation-demo`) uses this
+- [render-box-museum-object-study](../skill/render-box-museum-object-study.md) (`skill:render-box-museum-object-study`) uses this
 - [render-box-pages](../skill/render-box-pages.md) (`skill:render-box-pages`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`) uses this
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`) uses this
 - [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
 - [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
 - [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this
+- [render-pipeline-game-cinematics](../skill/render-pipeline-game-cinematics.md) (`skill:render-pipeline-game-cinematics`) uses this
+- [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
 - [8-World Voxel Art benchmark run](../verifier/8-world-voxel-art-benchmark-run.md) (`verifier:8-world-voxel-art-benchmark-run`) requires this
 - [Deterministic canonical shot capture with frame stats and pixel diff](../verifier/deterministic-canonical-shot-capture-with-frame-stats-and-pixel-diff.md) (`verifier:deterministic-canonical-shot-capture-with-frame-stats-and-pixel-diff`) uses this
 - [LLM-written three.js compatibility corpus](../verifier/llm-written-three-js-compat-corpus.md) (`verifier:llm-written-three-js-compat-corpus`) verifies this

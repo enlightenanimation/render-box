@@ -5,6 +5,7 @@ Method · `method:water-crystal-skill-vfx`
 A ray-marched water orb that swells and refracts the scene with an inverted horizon and silver rim; streams as uneven beaded ropes; pools as one flat depth-tested plane cut by a terrain heightfield on a sinh-stretched grid.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/water-crystal-skill-vfx/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: crystal effect, refraction orb, water orb, water vfx
 
 ## When to use

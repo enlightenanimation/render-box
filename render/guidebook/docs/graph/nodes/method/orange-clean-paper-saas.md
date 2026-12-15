@@ -5,6 +5,7 @@ Method · `method:orange-clean-paper-saas`
 Design-system preset: paper-toned warm neutrals, orange accent signals, rounded premium forms with shadow lift, polished product illustration surfaces
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/orange-clean-paper-saas/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: paper saas ui
 
 ## When to use

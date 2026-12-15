@@ -5,6 +5,7 @@ Method · `method:build-office-files-by-cli-and-check-rendered-pages`
 Create and edit docx, xlsx and pptx through a dependency-free CLI addressing elements by path, then render pages to images and inspect them, rather than writing OOXML by hand or trusting the file opened.
 
 - Source: https://github.com/iofficeai/officecli/blob/95b66e3392a33ec6150cbb2a18b2efaa99cabf76/README.md
+- First published 2026-03-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/iOfficeAI/OfficeCLI)
 - Also called: docx generation, officecli, pptx from agent, xlsx dashboard
 - 'docx generation' also names, in rank order: `method:build-docx-xlsx-and-pdf-from-one-structured-source`
 - 'officecli' also names, in rank order: `repo:iofficeai/officecli`

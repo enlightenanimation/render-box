@@ -7,6 +7,7 @@ Image or text to low-poly artist-style mesh: predicts vertices first at a chosen
 - Source: https://github.com/LoHhhha/LATO.2
 - Pinned at: 650b48fb1257c83ec1358f0c9f1d95d5cb9c7468
 - Licence: MIT
+- First published 2026-07-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/LoHhhha/LATO.2)
 - Also called: lato, low poly mesh, vertex budget
 
 ## Links

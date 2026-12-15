@@ -5,6 +5,7 @@ Model · `model:tencent/hunyuan3d-2`
 Tencent image-to-3D model with a multi-view variant; one of the models compared under the fixed Blender protocol.
 
 - Source: https://github.com/Tencent-Hunyuan/Hunyuan3D-2
+- First published 2025-01-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tencent-Hunyuan/Hunyuan3D-2)
 - Also called: hunyuan3d 2mv
 
 ## Linked from

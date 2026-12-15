@@ -5,6 +5,7 @@ Method · `method:build-a-cross-game-passthrough-mashup-exchanging-state`
 Run two games at once and exchange state, rendering and collision through a local bridge, or port one game's content into another, choosing the route from a table of prior mashup projects.
 
 - Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.claude/skills/mashup-mods/references/mashup-cases.md
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/rehan-remade/universal-modder)
 - Also called: cross-game mod, game mashup, passthrough mod, total conversion
 
 ## When to use

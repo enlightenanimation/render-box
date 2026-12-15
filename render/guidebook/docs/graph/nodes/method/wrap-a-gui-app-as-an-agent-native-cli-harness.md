@@ -5,6 +5,7 @@ Method · `method:wrap-a-gui-app-as-an-agent-native-cli-harness`
 Turn a desktop creative app into a stateful command line an agent can drive: JSON project state, --json output, a REPL, generated native scripts run by the real backend, tests and a generated SKILL.md.
 
 - Source: https://github.com/hkuds/cli-anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/CONTRIBUTING.md
+- First published 2026-03-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/CLI-Anything)
 - Also called: agent native cli, app harness, cli-anything, gui to cli, headless app wrapper
 - 'cli anything' also names, in rank order: `repo:hkuds/cli-anything`
 

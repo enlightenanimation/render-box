@@ -8,6 +8,7 @@ Python-based quantum chemistry: Hartree-Fock, DFT and post-HF methods.
 - Pinned at: 2.15.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2017-10-09 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pyscf/#history)
 
 ## Links
 

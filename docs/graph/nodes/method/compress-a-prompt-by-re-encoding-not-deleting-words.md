@@ -5,6 +5,7 @@ Method · `method:compress-a-prompt-by-re-encoding-not-deleting-words`
 Shrink a system prompt, tool description or spec by re-framing each claim into a denser register a cold reader can still execute, then review the result against the source for lost or changed obligations.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/compress/prompts/system.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: prompt compression, token budget
 
 ## When to use

@@ -7,6 +7,7 @@ Godot editor addon letting an MCP assistant build scenes, edit scripts, run play
 - Source: https://github.com/npgamedev/godot-mcp-toolkit
 - Pinned at: 3ae2d2d0c7ffca159bd1e67ffcb3e5d195018672
 - Licence: unknown
+- First published 2026-04-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/NPGameDev/godot-mcp-toolkit)
 
 ## Links
 

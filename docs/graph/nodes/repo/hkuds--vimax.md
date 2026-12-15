@@ -7,6 +7,7 @@ Multi-agent system that acts as director, writer and producer to turn an idea, s
 - Source: https://github.com/HKUDS/ViMax
 - Pinned at: 6427c3b916fb27acdf923e65199b40914853bc15
 - Licence: MIT
+- First published 2025-03-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/ViMax)
 - Also called: vimax
 
 ## Links

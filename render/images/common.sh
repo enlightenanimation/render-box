@@ -253,7 +253,7 @@ RENDER_STAGES="ffmpeg whisper mve alicevision surge"
 # installs the same, in CORE and BUILD).
 RENDER_STAGE_TOOLS="ca-certificates curl xz-utils git cmake g++ make pkg-config"
 # The open FFmpeg's build packages: the libraries the LGPL source build links (the open flavour's apt row installs these).
-RENDER_STAGE_APT_ffmpeg="nasm zlib1g-dev libbz2-dev liblzma-dev libvpx-dev libsvtav1enc-dev libdav1d-dev libopus-dev libvorbis-dev libmp3lame-dev libwebp-dev libzimg-dev libsoxr-dev libass-dev libfreetype-dev libfontconfig-dev libfribidi-dev libharfbuzz-dev"
+RENDER_STAGE_APT_ffmpeg="nasm zlib1g-dev libbz2-dev liblzma-dev libvpx-dev libsvtav1enc-dev libdav1d-dev libopus-dev libvorbis-dev libmp3lame-dev libwebp-dev libzimg-dev libsoxr-dev libsnappy-dev libass-dev libfreetype-dev libfontconfig-dev libfribidi-dev libharfbuzz-dev"
 RENDER_STAGE_INPUTS_ffmpeg="FFMPEG_VERSION FFMPEG_SHA256 OPENH264_VERSION OPENH264_SHA256 RENDER_STAGE_APT_ffmpeg"
 RENDER_STAGE_OUT_ffmpeg="/opt/ffmpeg"
 WHISPER_TAG=v1.9.5
@@ -373,7 +373,7 @@ render_stage_ffmpeg() {
   FF_FLAGS=(--disable-debug --disable-doc --disable-ffplay --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib
       --enable-lzma --enable-iconv --enable-libfreetype --enable-libfontconfig --enable-libfribidi --enable-libharfbuzz
       --enable-libass --enable-libvpx --enable-libsvtav1 --enable-libdav1d --enable-libopus --enable-libvorbis
-      --enable-libmp3lame --enable-libwebp --enable-libzimg --enable-libsoxr)
+      --enable-libmp3lame --enable-libwebp --enable-libzimg --enable-libsoxr --enable-libsnappy)
   ( cd "/tmp/ffmpeg-${FFMPEG_VERSION}" && ./configure --prefix=/opt/ffmpeg --enable-shared --disable-static "${FF_FLAGS[@]}" \
       '--disable-encoder=h264*,hevc*,libx264*,libx265*,libkvazaar,libopenh264,eac3,mpeg4,msmpeg4*,h263*' \
       --extra-ldflags="-Wl,--disable-new-dtags -Wl,-rpath,/opt/ffmpeg/lib" \

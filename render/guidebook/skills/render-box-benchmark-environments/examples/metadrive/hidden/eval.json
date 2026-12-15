@@ -1,0 +1,2 @@
+{"episodes": 20, "seeds": "0..19 (the spawn lane; with rank 11's road builder, another block sequence a seed)",
+ "metric": "success_rate", "also": ["route_completion"], "submission": "policy.onnx", "splits": ["hidden"]}

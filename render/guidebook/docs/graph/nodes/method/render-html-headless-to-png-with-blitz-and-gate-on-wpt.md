@@ -5,6 +5,7 @@ Method · `method:render-html-headless-to-png-with-blitz-and-gate-on-wpt`
 Use the Rust Blitz engine (Stylo, Taffy, Parley, Vello) to render a file or URL straight to an image on a GPU-less machine, and judge correctness by deterministic Web Platform Test results instead of new unit tests.
 
 - Source: https://github.com/DioxusLabs/blitz/blob/32ce1ae930e87a045c46328914cf6c6ec2404196/AGENTS.md
+- First published 2022-02-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/DioxusLabs/blitz)
 - Also called: blitz screenshot, html to png without browser, native html renderer
 
 ## When to use

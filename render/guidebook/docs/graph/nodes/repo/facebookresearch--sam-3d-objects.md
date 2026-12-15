@@ -7,6 +7,7 @@ Meta model reconstructing full object shape, texture and pose from one image, ha
 - Source: https://github.com/facebookresearch/sam-3d-objects
 - Pinned at: f91db411c50efee93d8db7aeb323885650f6f722
 - Licence: unknown
+- First published 2025-09-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/facebookresearch/sam-3d-objects)
 - Also called: sam 3d
 
 ## Links

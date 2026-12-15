@@ -5,6 +5,7 @@ Method · `method:log-agent-edits-as-a-replayable-recipe-and-diff-exports`
 Record every tool call an agent makes on an asset as a JSON-lines recipe, replay it in CI, and require byte-identical exports.
 
 - Source: https://github.com/marmikshah/atelier/blob/e826dff60667000b23e212fade89e1267231dd50/README.md
+- First published 2026-06-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/marmikshah/atelier)
 
 ## When to use
 

@@ -7,6 +7,7 @@ Agent skills and a Remotion library that turn research, script and storyboard in
 - Source: https://github.com/0xS4N4TG/papercut-explainer
 - Pinned at: 8d791944453f4e4b2d79322016762464173b1829
 - Licence: MIT
+- First published 2026-10-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/0xS4N4TG/papercut-explainer)
 - Also called: explainer skill, paper cutout reel
 - 'papercut explainer' also names, in rank order: `method:make-a-papercut-explainer-reel-in-staged-skills`
 

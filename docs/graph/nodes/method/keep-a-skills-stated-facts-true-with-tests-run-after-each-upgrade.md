@@ -5,6 +5,7 @@ Method · `method:keep-a-skills-stated-facts-true-with-tests-run-after-each-upgr
 Every trap, convention and correction written in an agent skill has a test against the real application; after an upgrade the tests are rerun and the skill text is fixed where they fail.
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/skills/solidcraft-checking/SKILL.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 - Also called: skill drift, skill fact tests, trap tests
 - 'skill drift' also names, in rank order: `method:ship-the-agent-skill-from-the-binary-matched-to-its-version`
 

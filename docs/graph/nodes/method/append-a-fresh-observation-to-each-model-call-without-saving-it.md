@@ -5,6 +5,7 @@ Method · `method:append-a-fresh-observation-to-each-model-call-without-saving-i
 In an embodied agent loop, build the world observation (visible blocks, entities, inventory, health, unread messages, recent hits, optional image) just before each model request and attach it to that request only, so the transcript does not fill with stale state.
 
 - Source: https://github.com/yc-software/minecraft-agent-harness/blob/775d558689f5e4eaa0f1d0d7a320035190b1fce6/docs/architecture.md
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/yc-software/minecraft-agent-harness)
 - Also called: Minecraft agent harness, embodied agent loop, observation injection
 - 'minecraft agent harness' also names, in rank order: `repo:yc-software/minecraft-agent-harness`
 

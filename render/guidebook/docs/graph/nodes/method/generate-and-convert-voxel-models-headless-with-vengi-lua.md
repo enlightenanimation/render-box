@@ -5,6 +5,7 @@ Method · `method:generate-and-convert-voxel-models-headless-with-vengi-lua`
 Write voxel generators as Lua scripts and run them through the voxconvert command line, which also converts between voxel and mesh formats and exports thumbnails, with no window.
 
 - Source: https://github.com/vengi-voxel/vengi/blob/e0c9f2bc9e55283c0cdd27b56e78a3a823e0cc3b/CMakeLists.txt
+- First published 2015-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/vengi-voxel/vengi)
 - Also called: procedural voxel, vengi lua, voxconvert, voxel to mesh
 - 'voxconvert' also names, in rank order: `repo:vengi-voxel/vengi`
 

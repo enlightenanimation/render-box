@@ -5,6 +5,7 @@ Method · `method:compare-per-event-subtitle-margins-with-inherited-style-spacin
 Two events can share a style while one uses its own margin values.
 
 - Source: docs/methods-audio-video.md#compare-per-event-subtitle-margins-with-inherited-style-spacing
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-audio-video.md#compare-per-event-subtitle-margins-with-inherited-style-spacing)
 
 ## Decide
 

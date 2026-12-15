@@ -7,6 +7,7 @@ Rust CLI that keeps a browser open between agent shell calls; agents read a comp
 - Source: https://github.com/vercel-labs/agent-browser
 - Pinned at: a542c248bd03f90d1b40062ebd93b022c5eb896b
 - Licence: Apache-2.0
+- First published 2026-01-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/vercel-labs/agent-browser)
 - Also called: agent browser cli
 - 'agent browser cli' also names, in rank order: `method:act-on-accessibility-snapshot-refs`
 

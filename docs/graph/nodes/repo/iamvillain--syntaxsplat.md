@@ -7,6 +7,7 @@ Browser tool building Gaussian splat scenes from signed distance field code, cov
 - Source: https://github.com/iamvillain/SyntaxSplat
 - Pinned at: c940f5f5e1c9eb688c2bb271701eeb68fdf31934
 - Licence: MIT
+- First published 2026-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/iamvillain/SyntaxSplat)
 - Also called: code splats
 - 'syntaxsplat' also names, in rank order: `method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screenshot`
 

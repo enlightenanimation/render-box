@@ -5,6 +5,7 @@ Method · `method:pull-purchasable-step-parts-into-an-assembly`
 Find catalog parts (servos, motors, boards, fasteners, bearings) as downloadable STEP models and place them in a CAD assembly instead of modeling them.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/text-to-cad/skills/step-parts/SKILL.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: cad library, off-the-shelf parts, step.parts
 
 ## When to use

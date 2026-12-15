@@ -7,6 +7,7 @@ Source repository of the OpenCode coding agent harness.
 - Source: https://github.com/anomalyco/opencode
 - Pinned at: a93e3ba50506ca25f701c7630b2a48f16f6d44a3
 - Licence: MIT
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: opencode repo
 
 ## Links

@@ -7,6 +7,7 @@ Agentic previs benchmark and workflow: a coding agent builds editable Blender pr
 - Source: https://github.com/previsworld/previsworld
 - Pinned at: af2eab3a96323b21496e72285002ad608291afa0
 - Licence: unknown
+- First published 2026-12-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrevisWorld/PrevisWorld)
 - Also called: PrevisWorld
 
 ## Links

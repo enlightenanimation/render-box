@@ -6,6 +6,7 @@ Microsoft image-to-3D model producing textured meshes; one of the models compare
 
 - Source: https://huggingface.co/microsoft/TRELLIS.2
 - Licence: MIT
+- First published 2025-12-01 (day; first commit of the model repository) · [source](https://huggingface.co/microsoft/TRELLIS.2-4B/commits/main)
 - Also called: trellis 2
 - 'trellis 2' also names, in rank order: `repo:microsoft/trellis.2`, `model:microsoft/trellis.2-4b`
 

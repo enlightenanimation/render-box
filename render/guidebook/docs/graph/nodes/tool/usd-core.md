@@ -8,6 +8,7 @@ Pixar's OpenUSD Python core libraries for reading and writing Universal Scene De
 - Pinned at: 26.11
 - Licence: LicenseRef-TOST-1.0
 - Status: in the open image
+- First published 2020-12-01 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/usd-core/#history)
 
 ## Linked from
 
@@ -15,3 +16,4 @@ Pixar's OpenUSD Python core libraries for reading and writing Universal Scene De
 - [Export simulation-ready OpenUSD with convex collision](../method/export-simulation-ready-openusd-with-convex-collision.md) (`method:export-simulation-ready-openusd-with-convex-collision`) uses this
 - [OpenUSD](../repo/pixaranimationstudios--openusd.md) (`repo:pixaranimationstudios/openusd`) part of this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this

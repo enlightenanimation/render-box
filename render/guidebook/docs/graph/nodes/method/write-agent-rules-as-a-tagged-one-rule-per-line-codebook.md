@@ -5,6 +5,7 @@ Method · `method:write-agent-rules-as-a-tagged-one-rule-per-line-codebook`
 Compress an AGENTS.md into a key of tags (must, never, fixed decision, verify, read), scope paths and abbreviations, then one rule per line; a new abbreviation must be added to the key before use.
 
 - Source: https://github.com/shoal-rat/majo-no-tabitabi/blob/897b4befe8db0f698387fcd6a8899c421c9142e0/AGENTS.md
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/shoal-rat/majo-no-tabitabi)
 - Also called: agents.md format, compressed agent rules, rule codebook
 
 ## When to use

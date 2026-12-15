@@ -7,6 +7,7 @@ GPU 2D-to-3D stereo converter for video, images and VR180, using a hybrid of con
 - Source: https://github.com/visiondepth/visiondepth3d
 - Pinned at: 2d177b56b1637676973d4f7e463547a5088bed18
 - Licence: unknown
+- First published 2025-01-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/VisionDepth/VisionDepth3D)
 - Also called: 2d to 3d conversion, 2d to 3d video, stereo conversion, stereo from depth
 
 ## Links

@@ -1,0 +1,3 @@
+{"episodes": 1, "repetitions": 1, "metric": "driving_score", "also": ["route_completion", "infraction_penalty"],
+ "submission": "an agent class (AutonomousAgent: setup, sensors, run_step) in a Docker image, as the leaderboard takes it",
+ "needs_engine": "carla", "splits": ["devtest (public)", "the hidden test routes stay with the organisers"]}

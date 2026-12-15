@@ -5,6 +5,7 @@ Method · `method:order-greybox-v2v-prompt-sections-with-falsifiable-lines`
 Greybox owns position and time; the prompt owns everything else in a fixed order: up to six hard constraints, reference roles, material quality third, then wardrobe, space, light, identity, performance, shot list, sound, grouped negatives.
 
 - Source: https://github.com/7ohnson/VLM-Generation-Harness/blob/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/docs/03-prompt-spec.md
+- First published 2026-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/7ohnson/VLM-Generation-Harness)
 - Also called: falsifiable prompt, greybox prompt spec, white model prompt order
 
 ## When to use

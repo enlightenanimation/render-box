@@ -8,6 +8,7 @@ Utility that reports technical details of media files such as codecs, duration a
 - Pinned at: 26.10-1
 - Licence: BSD-2-Clause AND Zlib
 - Status: in the open image
+- First published 2014-06-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/MediaArea/MediaInfo)
 
 ## Links
 

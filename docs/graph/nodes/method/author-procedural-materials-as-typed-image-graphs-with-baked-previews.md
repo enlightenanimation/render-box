@@ -5,6 +5,7 @@ Method · `method:author-procedural-materials-as-typed-image-graphs-with-baked-p
 Build materials as node graphs whose ports carry typed images (height, normal, colour, mask), bake channels such as curvature, occlusion and thickness from geometry, and save a preview per recipe so each graph is checked by its picture.
 
 - Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/docs/material-recipe-library.md
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/siliconjungle/shapeshift-labs-ink-studio)
 - Also called: bake curvature occlusion, material graph, material recipes, procedural texture, substance-like graph
 
 ## When to use

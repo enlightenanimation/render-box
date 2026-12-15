@@ -7,6 +7,7 @@ MCP bridge letting agents read and edit Godot scenes, nodes, resources and scrip
 - Source: https://github.com/ivanmurzak/godot-mcp
 - Pinned at: 81e695940260052bea37363fc920237e0b3f4de1
 - Licence: Apache-2.0
+- First published 2026-06-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/IvanMurzak/Godot-MCP)
 - Also called: godot mcp
 - 'godot mcp' also names, in rank order: `repo:tugcantopaloglu/godot-mcp`, `repo:hi-godot/godot-ai`
 

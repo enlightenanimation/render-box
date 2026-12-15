@@ -7,6 +7,7 @@ Agent skill turning a one-line brief into a short film with custom code renderer
 - Source: https://github.com/jamesdimachkie/make-the-film
 - Pinned at: 04f6df4952349a4f6a3abfb4e542f7e1d3817f78
 - Licence: Apache-2.0
+- First published 2026-11-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/JamesDimachkie/make-the-film)
 - 'make the film' also names, in rank order: `method:make-a-short-film-by-looking-at-each-step`
 
 ## Links

@@ -7,6 +7,7 @@ Gallery of 43+ self-contained CSS transitions with a timing/easing playground; a
 - Source: https://github.com/Jakubantalik/transitions.dev
 - Pinned at: 9f8db05e4df868e45392defb0e5a4a1cf75693c7
 - Licence: unknown
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Jakubantalik/transitions.dev)
 - Also called: css transitions, transition skill
 
 ## Links

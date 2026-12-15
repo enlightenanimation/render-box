@@ -5,6 +5,7 @@ Method · `method:submit-a-generation-with-verbatim-provenance`
 Share generated art with a record of how it was made (prompts as sent, model, plugin version, validate output, optional benchmark scoring), schema-checked before a pull request, after asking consent once.
 
 - Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/submit/SKILL.md
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: gallery submission, generation.yaml, provenance record
 
 ## When to use

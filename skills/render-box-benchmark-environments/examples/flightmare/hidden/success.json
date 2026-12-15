@@ -1,0 +1,26 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: a bounded distance to the goal stands for the original's quadratic state and action cost",
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "body:drone",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 5.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:drone",
+  "lt": 0.03
+ },
+ "native": {
+  "reward": "minus weighted squared errors of position, orientation, velocities and action",
+  "goal": "hover at 5 m (unverified)"
+ }
+}

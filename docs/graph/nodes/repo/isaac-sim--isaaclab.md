@@ -7,6 +7,7 @@ NVIDIA robot learning framework on Isaac Sim for GPU-parallel physics and RL; Is
 - Source: https://github.com/isaac-sim/isaaclab
 - Pinned at: b993844a3eafdaa5aa226f1f6dfa58cd28c55b52
 - Licence: BSD-3-Clause
+- First published 2022-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/isaac-sim/IsaacLab)
 - Also called: Isaac Sim, IsaacLab, isaac lab
 - 'isaac sim' also names, in rank order: `tool:isaac-sim`
 

@@ -8,3 +8,4 @@ Every sentence and every line of code in this skill was written for it; nothing 
 - Mermaid CLI, https://github.com/mermaid-js/mermaid-cli, MIT: diagram text in, SVG, PNG or PDF out, themes and background.
 - Graphviz, https://graphviz.org/docs/layouts/, EPL-1.0 code, docs licence unstated (facts only): which layout engine suits a hierarchy and which a network.
 - pypdfium2, https://pypdfium2.readthedocs.io/, Apache-2.0 OR BSD-3-Clause: opening a PDF and counting its pages.
+- **Read and restated (14 Dec 2026)**: https://github.com/terrastruct/d2 (MPL-2.0; release v0.11.0 of 9 Dec 2026; repository first published 5 Sep 2022) , https://d2lang.com/tour/layouts (dagre, ELK open; TALA proprietary, not carried)

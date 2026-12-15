@@ -7,6 +7,7 @@ Shows that a Live2D motion is JSON keyframe curves per model parameter, so new m
 - Source: https://github.com/shinshin86/live2d-add-motion-sample-web-ui
 - Pinned at: 55307c861e8b463109075416acee25b880a8e4a3
 - Licence: MIT
+- First published 2026-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/shinshin86/live2d-add-motion-sample-web-ui)
 - Also called: live2d motion json
 - 'live2d motion json' also names, in rank order: `format:live2d-motion-json`
 

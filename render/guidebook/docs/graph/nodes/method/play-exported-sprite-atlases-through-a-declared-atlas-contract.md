@@ -5,6 +5,7 @@ Method · `method:play-exported-sprite-atlases-through-a-declared-atlas-contract
 A game reads frames, pivots, facings, events, sockets and root motion only from the atlas JSON contract, with a logic-only runtime that plays clips and a renderer that only draws.
 
 - Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/docs/api/core.md
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/leduardo99/diorama)
 - Also called: atlas contract, engine-agnostic sprites, phaser sprites, sprite runtime
 
 ## When to use

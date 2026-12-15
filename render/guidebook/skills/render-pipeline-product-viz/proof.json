@@ -1,0 +1,87 @@
+{
+ "schema": "render.kind_proof.v1",
+ "kind": "product-viz",
+ "date": "2026-12-14",
+ "where": "one n2 machine, open engine operations stage by stage (farm round r1214-230858-19aa)",
+ "ref": "97ad34b881",
+ "piece": "a 64 x 64 x 200 mm bottle built by cad.build, a paper label as an image on a band, a 10 s turntable at 960x540 on Cycles",
+ "result": "pass",
+ "checks": [
+  {
+   "check": "intake: proportions equal the CAD (64 x 64 x 200 mm)",
+   "pass": true,
+   "measured": {
+    "size_mm": [
+     64.0,
+     64.0,
+     200.0
+    ]
+   }
+  },
+  {
+   "check": "intake: scene facts pass (no missing texture)",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "score": 1.0
+   }
+  },
+  {
+   "check": "lighting: exposure set on the label's white paper (under clip)",
+   "pass": true,
+   "measured": {
+    "ev": -3.5,
+    "white_max_channel_by_ev": {
+     "-3.0": 238.3,
+     "-3.5": 204.6
+    }
+   }
+  },
+  {
+   "check": "render: 240 frames",
+   "pass": true,
+   "measured": {
+    "frames": 240
+   }
+  },
+  {
+   "check": "lookdev: label reads red, white, red down the centre column",
+   "pass": true,
+   "measured": {
+    "bands": "rwr"
+   }
+  },
+  {
+   "check": "lookdev: brand colour within delta E 5 (balanced on the label paper)",
+   "pass": true,
+   "measured": {
+    "delta_e": 3.08,
+    "balanced": [
+     210,
+     46,
+     56
+    ],
+    "red_px": 3359,
+    "paper_px": 3362
+   }
+  },
+  {
+   "check": "lighting: no clipped highlight over 1 percent",
+   "pass": true,
+   "measured": {
+    "clipped_white_pct": 0.55
+   }
+  },
+  {
+   "check": "animation: the turntable turns (label region, frame 120 against frame 1)",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "score": 1.0
+   }
+  }
+ ],
+ "not_run": []
+}

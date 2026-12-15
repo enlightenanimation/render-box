@@ -5,6 +5,7 @@ Method · `method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-m
 Load a kinematic chain from URDF (or MJCF, BVH, DH parameters), mark fixed links inactive with a mask, and solve position and optional orientation targets numerically, checking the result with forward kinematics.
 
 - Source: https://github.com/phylliade/ikpy/blob/70d1cf9503e9198526b67c3fb35a5e62ed6c89bc/README.md
+- First published 2015-09-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/Phylliade/ikpy)
 - Also called: active links mask, ikpy, urdf inverse kinematics
 - 'ikpy' also names, in rank order: `repo:phylliade/ikpy`
 

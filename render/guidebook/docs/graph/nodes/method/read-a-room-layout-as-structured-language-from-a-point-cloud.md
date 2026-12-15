@@ -5,6 +5,7 @@ Method · `method:read-a-room-layout-as-structured-language-from-a-point-cloud`
 A model reads a scanned point cloud and outputs a sequence of layout commands (walls, doors, windows, boxes with parameters) that can be parsed, edited and drawn back as 3D shapes.
 
 - Source: https://github.com/facebookresearch/scenescript/blob/28fd98d02347069c2732c3a907146c4de44d4e2a/inference.ipynb
+- First published 2024-09-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/facebookresearch/scenescript)
 - Also called: layout language from point cloud, room layout tokens, scenescript
 - 'scenescript' also names, in rank order: `repo:facebookresearch/scenescript`
 

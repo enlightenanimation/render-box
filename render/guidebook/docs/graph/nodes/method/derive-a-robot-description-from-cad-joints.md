@@ -6,6 +6,7 @@ When a CAD model holds the mechanism, export URDF/MJCF with frames, limits, mass
 
 - Source: https://github.com/earthtojake/text-to-cad/blob/f288a308c42cac6fcc26f9a41a4338e6e85a653b/skills/robot-simulation/SKILL.md
 - Licence: MIT
+- First published 2026-04-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/earthtojake/text-to-cad)
 - Also called: cad to mjcf, cad to urdf
 
 ## When to use

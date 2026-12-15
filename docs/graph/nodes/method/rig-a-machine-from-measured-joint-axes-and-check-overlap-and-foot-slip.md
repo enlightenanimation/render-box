@@ -5,6 +5,7 @@ Method · `method:rig-a-machine-from-measured-joint-axes-and-check-overlap-and-f
 Derive hinge and joint axes from the mesh itself, rebuild moving parts around them, and gate the rig on triangle overlap and foot slip after a GLB round trip.
 
 - Source: https://github.com/apekshik/anymachine/blob/d7b9bbdba880cad7ea654f561956b08ac1252d23/README.md
+- First published 2026-11-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/apekshik/anymachine)
 - Also called: foot slip check, joint axis from mesh, machine rig validation
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:fan-out-bounded-reviewers-and-reconcile-structured-findings`
 Review code or a security scope by giving disjoint file sets to reviewer subagents that return typed findings (title, body, priority P0-P3, confidence, location), then validate candidates against surrounding controls and publish once with coverage.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/security/scan-coordinator.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: code review agent, review subagents, security scan
 - 'code review agent' also names, in rank order: `method:review-a-diff-intent-blind-in-a-fresh-context`
 - 'security scan' also names, in rank order: `method:scan-a-repository-for-vulnerabilities-through-threat-model-discovery-and-validation`

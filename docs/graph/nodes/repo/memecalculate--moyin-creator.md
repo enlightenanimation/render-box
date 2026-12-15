@@ -7,6 +7,7 @@ list of open AI short-drama pipelines: script to character, scene, storyboard, f
 - Source: https://github.com/memecalculate/moyin-creator
 - Pinned at: 09126b4731b913a080cd8af54ec52ecd670fd2d1
 - Licence: AGPL-3.0
+- First published 2026-02-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/MemeCalculate/moyin-creator)
 - Also called: moyin creator
 
 ## Links

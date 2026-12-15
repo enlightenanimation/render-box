@@ -6,6 +6,7 @@ glTF-based humanoid avatar format with expressions, spring bones and look-at.
 
 - Source: https://vrm.dev/en/
 - Also called: vrm, vrm avatar
+- 'vrm avatar' also names, in rank order: `skill:render-box-3d-game-ready-model-and-prop`
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:separate-human-typed-prompts-from-agent-written-prompts-by-tra
 Recover what the owner actually asked by keeping only transcript user turns labelled human from interactive entry points and dropping prompts whose opening text first appears in agent-authored text or that open with a role assignment.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/owner-goals/scripts/export_owner_prompts.py
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: owner prompts, prompt provenance, taste rules from prompts
 
 ## When to use

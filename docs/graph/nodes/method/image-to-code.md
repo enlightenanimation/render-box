@@ -5,6 +5,7 @@ Method · `method:image-to-code`
 For visually important web work, generate fresh large section-specific design images, analyse them deeply (text, type, spacing, components, colour), then implement to match while resisting drift, using a combinatorial variation engine to avoid generic designs.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/image-to-code/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: design image first, image to code, screenshot to website
 
 ## When to use

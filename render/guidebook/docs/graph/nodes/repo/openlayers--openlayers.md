@@ -7,6 +7,7 @@ JavaScript library for interactive web maps from any tile or vector source; modu
 - Source: https://github.com/openlayers/openlayers
 - Pinned at: beacf07e403fb4b670a7fe249903a7d06601e64b
 - Licence: BSD-2-Clause
+- First published 2012-06-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/openlayers/openlayers)
 - Also called: web maps
 
 ## Links

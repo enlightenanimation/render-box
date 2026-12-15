@@ -754,6 +754,13 @@ class SessionServer:
                                    "max_samples": max_samples}
                     except scene_rule.PatchError as error:
                         raise rw.WorkerFailure("OP_NOT_ALLOWED", str(error)) from None
+                    # EEVEE draws only on a machine with an NVIDIA GPU: refused here, before Blender is asked
+                    refusal = ("engine" in message["patch"]
+                               and scene_rule.machine_refusal(session.compute, message["patch"]["engine"]))
+                    if refusal:
+                        raise rw.WorkerFailure("OP_NOT_ALLOWED", refusal + ". This session's machine cannot change: "
+                                               "a one-shot blender.render or blender.preview call with engine "
+                                               "BLENDER_EEVEE waits for a GPU machine")
                 if reload is not None:
                     message["reload"] = reload
                 if script_item is not None:

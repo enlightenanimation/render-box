@@ -5,6 +5,7 @@ Method · `method:build-retrofuturistic-3d-worlds`
 Treat retrofuturism as a place with a job, construction era and one later retrofit; block from a recorded reference view, build period architecture, wet materials and motivated lighting, and review gameplay repeatably from a cockpit.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-retrofuturistic-3d-worlds/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: city from code, retrofuturism, wet road
 
 ## When to use

@@ -7,6 +7,7 @@ MIT ComfyUI nodes that feed hand-picked frames of earlier MiniMax H3 clips back 
 - Source: https://github.com/kadobot/comfyui-h3-continuity-studio
 - Pinned at: acb407ee6e223e92c61f5e73d703f41c550c6c88
 - Licence: MIT
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/KadoBOT/ComfyUI-H3-Continuity-Studio)
 - Also called: comfyui h3 continuity studio
 
 ## Links

@@ -7,6 +7,7 @@ Desktop CAD where a coding agent writes CadQuery parts and the person measures a
 - Source: https://github.com/kai-jungsthoefel/soma
 - Pinned at: b9fa5188cf258a766faa397e548230f04847aa28
 - Licence: GPL-3.0
+- First published 2026-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Kai-Jungsthoefel/SOMA)
 
 ## Links
 

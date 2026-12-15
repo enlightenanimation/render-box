@@ -5,6 +5,7 @@ Method · `method:keep-script-host-state-as-json-cursors-for-suspend-and-resume`
 When agent-written programs run in a snapshot-able VM, expose long-running host APIs as calls taking a plain JSON cursor instead of live iterators, so a suspended program resumes without lost handles.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/codemode/AGENTS.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: code mode, durable scripts, snapshot vm, suspend resume
 
 ## When to use

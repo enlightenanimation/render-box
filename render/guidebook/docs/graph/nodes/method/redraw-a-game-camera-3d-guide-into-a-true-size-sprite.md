@@ -5,8 +5,9 @@ Method · `method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`
 Render blocks, a 3D model or a posed mannequin from the game's exact camera at real sprite size, let an image model redraw only the look, then lay the result back on the guide with cutout, shadow and anchor.
 
 - Source: https://github.com/sunghwan0112/spritecast/blob/5b39369b87b1ee58a6c4501a35e5414f2cb79f21/CHANGELOG.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/Sunghwan0112/spritecast)
 - Also called: 3D guide, game sprite, isometric sprite, sprite sheet
-- 'sprite sheet' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background`, `repo:hoanglong256/spritefx`, `method:fit-generated-art-to-engine-ready-sprite-sheets`
+- 'sprite sheet' also names, in rank order: `skill:render-box-2d-sprite-tileset-and-ui-kit`, `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background`, `repo:hoanglong256/spritefx`, `method:fit-generated-art-to-engine-ready-sprite-sheets`
 
 ## When to use
 

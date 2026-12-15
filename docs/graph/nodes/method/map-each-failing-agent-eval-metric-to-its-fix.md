@@ -5,6 +5,7 @@ Method · `method:map-each-failing-agent-eval-metric-to-its-fix`
 Run an evaluation loop (prepare data, infer, grade, analyse, change) where each failing metric points at one kind of change, thresholds are never lowered and flaky cases are made deterministic instead of skipped.
 
 - Source: https://github.com/google/skills/blob/a7d165b0d1c11f0de1ed7cbc95443c586d40367c/skills/cloud/agent-platform-eval-flywheel/SKILL.md
+- First published 2026-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/skills)
 - Also called: agent evaluation loop, eval flywheel, failure analysis, loss clusters
 
 ## When to use

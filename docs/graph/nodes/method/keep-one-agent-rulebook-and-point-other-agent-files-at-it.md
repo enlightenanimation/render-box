@@ -5,6 +5,7 @@ Method · `method:keep-one-agent-rulebook-and-point-other-agent-files-at-it`
 Keep the rules in one root CLAUDE.md, make AGENTS.md a pointer to it, give each folder a short CLAUDE.md listed in its parent's index, and let a lint guard fail when an index misses a file or names a missing one.
 
 - Source: https://github.com/dmontgomery40/bambu-printer-mcp/blob/8d48dff8466b58dd7db7684f090d8e5e2023f3a5/AGENTS.md
+- First published 2026-03-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/DMontgomery40/bambu-printer-mcp)
 - Also called: agents md pointer, nested claude md index, single rulebook
 
 ## When to use

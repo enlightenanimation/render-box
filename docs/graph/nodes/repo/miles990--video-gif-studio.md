@@ -7,6 +7,7 @@ Codex skill taking text, reference images, video or music, planning a storyboard
 - Source: https://github.com/miles990/video-gif-studio
 - Pinned at: 68ca4f142d96ea7ff3e7ba148734cc52c716bc3f
 - Licence: MIT
+- First published 2026-09-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/miles990/video-gif-studio)
 - Also called: transparent gif skill, video gif studio
 
 ## Links

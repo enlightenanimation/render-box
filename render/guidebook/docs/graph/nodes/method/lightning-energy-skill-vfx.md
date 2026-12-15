@@ -5,6 +5,7 @@ Method · `method:lightning-energy-skill-vfx`
 Lightning as trees of strips with fine white cores in violet glow that reach out as stepped leaders, flare on connection and fade through afterglow, one discharge at a time; a churning storm-cloud orb with plasma arcs; one ACES composite, eased beats and shader warm-up.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/lightning-energy-skill-vfx/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: energy orb, lightning vfx, plasma arcs, stepped leader
 
 ## When to use

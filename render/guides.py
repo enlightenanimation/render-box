@@ -25,18 +25,27 @@ import json
 import math
 import re
 import unicodedata
-from collections import defaultdict
-from collections.abc import Mapping
+from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from . import knowledge_facts, knowledge_index
 from .protocol import RenderRefusal
 from .verbs import Verb, arguments
 
 INDEX = "docs/index/index.json"
 MAP = "docs/index/llms.txt"
+#: What ``docs_get`` answers with no path: the short map under 8 KB (``build_index.render_map``).
+SHORT_MAP = "docs/index/llms-map.txt"
 #: The knowledge graph (``docs/index/build_graph.py``): typed nodes and edges, and a page per node.
 GRAPH = "docs/graph/graph.json"
+#: The project grid: every project type and style by name, for a request the search matched to neither.
+GRID = "docs/index/grid.json"
+GRID2 = "docs/index/grid2.json"
+PIPELINE_POINTERS = "docs/index/pipeline-pointers.json"
+PIPELINES = "docs/index/pipelines.jsonl"
+GRID2_ROUTES = GRID2.replace("grid2.json", "grid2-routes.jsonl")
 KINDS = ("doc", "skill", "example", "node")
 #: Words too common to rank a guide by.
 STOPWORDS = frozenset("a an and are as at be by can do for from get give how i in into is it its make me my of on one "
@@ -66,6 +75,431 @@ TOP_FILES = ("README.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md", "LICENSE"
 MEDIA_TYPES = {".md": "text/markdown", ".json": "application/json", ".html": "text/html", ".css": "text/css",
                ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".csv": "text/csv",
                ".vtt": "text/vtt", ".py": "text/x-python"}
+
+
+# The work being made and the need to return to it are independent clues.
+# A multi-step project adds a reading. It never supplies permission to write.
+_PROJECT_WORK = re.compile(
+    r"\b(?:videos?|films?|footage|shots?|episodes?|productions?|storyboards?|renders?|clips?|animat(?:e|ed|ion|ions)|"
+    r"simulat(?:ed|ions?)|robot models?|scenes?|cartoons?|rough cuts?|approved edits?|video edits?|narration|caption timings?|clean plates?|timelines?|"
+    r"project files|canvas files|project assets|media assets|scene files|voice takes?|portraits?|identity|likeness|"
+    r"reels?|trailers?|screen captures?|series|teasers?|product demos?|(?:title|shot|editable) sequences?|takes?|stop.motion|recordings?|podcasts?|dubbing|voiceovers?|"
+    r"posters?|banners?|layers?|illustrations?|comics?|murals?|photos?|presenters?|face tests?|sculpts?|mesh(?:es)?|"
+    r"artwork|drawings?|sketches?|cover art|artboards?|spreads?|layouts?|storybooks?|design sheets?|editable (?:design|sources?)|source assets?|working files|linked assets?|ad cuts?)\b|"
+    r"仿真场景|机器人模型|分镜|视频|影片|拍摄|镜头|项目素材|项目文件|人像|配音|动画|短片|片子|粗剪|成片|时间线|旁白|对白|片头|口播|机位|剪辑|素材|"
+    r"图层|漫画|海报|照片|肖像|场景|原片|片段|参考图|壁画|播客|设计稿|白模|网格|插画|音轨|设定图|源文件|美术|设计师|预告片|录音|录屏|混音")
+_CONTINUING = re.compile(
+    r"\b(?:multi[ -]?(?:shot|scene|episode|call)|across (?:shots|scenes|episodes)|ongoing|iterat(?:e|ion|ions|ing)|revisions?|"
+    r"checkpoint\w*|resum\w*|handoff|hand[ -](?:off|over)|reopen\w*|rework\w*|another editor|later review|"
+    r"migrat\w*|over several calls|across (?:calls|chats|devices)|(?:next|multiple|two|several) (?:sessions?|passes)|"
+    r"between (?:batches|sessions|recording days)|pick (?:it )?up|in the cloud|cloud migration|move.{0,28}(?:to the cloud|online)|"
+    r"in (?:stages|phases|rounds)|recurring|revisit|roll back|undo|revert|(?:fork|branch) (?:off|from)|"
+    r"(?:try|make) (?:a )?(?:new|different|another|second) (?:pass|cut|ending|approach)|"
+    r"(?:change|swap|replace|revise|tweak|edit) .{0,55}(?:yesterday['’]s|last week['’]s|previous|approved)|"
+    r"(?:yesterday['’]s|last week['’]s|previous|approved) .{0,55}(?:change|swap|replace|revise|tweak|edit)|"
+    r"(?:come|go|switch) back to (?:the |this |that |my )?(?:it|edit|project|scene|cut|take|draft)|"
+    r"return to (?:the |this |that |my )?(?:edit|project|scene|cut|take|draft)|"
+    r"(?:leave|keep|preserve|save|retain|hang on to) .{0,50}(?:editable|alternatives|variants|versions|other takes|each cut|each draft)|"
+    r"(?:leave|keep|preserve) .{0,28}(?:approved|original|earlier) (?:edit|cut|take|draft) intact|"
+    r"(?:another|next|other|second) (?:artist|animator|collaborator) .{0,35}(?:take over|continue|finish|add)|"
+    r"(?:keep|continue|resume) (?:editing|working)|more edits|try changes|without losing|as we go|"
+    r"(?:resume|continue|finish editing|take over|work on it|return to it)"
+    r".{0,32}(?:tomorrow|later|next (?:week|month|time|day))|"
+    r"(?:tomorrow|next (?:week|month|time|day)).{0,45}(?:finish editing|continue|take over|keep editing))\b|"
+    r"多镜头|多次调用|持续制作|迭代|交接|移交|返工|存档|云端|迁移|重新打开|回滚|另存为|分支制作|"
+    r"(?:接着|继续)(?:做|制作|调|剪|改|编辑|加工|渲染|画|拍|配音|用|挑)|分阶段|分批制作|陆续补|"
+    r"回到.{0,18}版本|(?:这版|那版|原版|初版|上一版|旧稿).{0,20}(?:退回|回退|分支|分出去|恢复|单独改|另做)|"
+    r"分几轮|撤回|试着改|退回去|换回|换台电脑|再剪|再改|接手|轮流剪|重新编辑|共享项目|找回上次|一起打开|"
+    r"(?:昨天|上次|上周|之前|定稿|通过的).{0,30}(?:只改|只换|只替换|接着|再试|改一下|保留其他)|"
+    r"(?:剪辑师|设计师|导演|画师).{0,12}(?:恢复|接手|继续)|"
+    r"(?:以后|下次|下集|下一集|每集|每次|下个月|下周|之后|后面).{0,35}(?:沿用|复用|接手|接着|继续|打开|再选|加进去)")
+# A date alone may be a delivery deadline. Require a keep/edit intention as well.
+_LATER = re.compile(
+    r"\b(?:tomorrow|later|future|remaining|after the|next (?:week|month|episode|pass)|weekly|monthly|"
+    r"(?:each|every) (?:week|month|episode|batch|session|time|quarter)|for reuse)\b|"
+    r"下次|以后|后面|下周|明天|下个月|每次|每月|每季|假期|回来|版本")
+_REUSE = re.compile(
+    r"\b(?:save|remember|editable|come back|carry over|reuse|keep(?:ing)? .{0,28}(?:sources?|takes?|drafts?|cop(?:y|ies)|illustrations?|"
+    r"clips?|originals?|references?|setups?|tracks?|edits?|layers?|narration|cuts?|files?|versions?))\b|"
+    r"存好|留着|留好|保留|沿用|试拍|更新|复用|留给|同一个|原素材")
+_SAVE_PROJECT = re.compile(
+    r"\b(?:persistent world|versioned world|save (?:the |my |our )?project|project (?:continuity|handoff|checkpoint|rework)|"
+    r"persistent (?:media|project)|remote (?:project|source) storage|cloud migration of (?:a |my |the )?project|creative tree|world state|source project|checkpoint .{0,20}project|"
+    r"(?:resume|reopen|hand off) (?:the |this |my |our |a )?(?:edit|project)|"
+    r"(?:remote storage|save|store|back up) .{0,35}(?:project sources?|source assets?|source files|project files))\b|"
+    r"项目交接|项目存档|保存项目|保存工程|恢复项目|重新打开工程|持久世界|创作树|世界状态|远程保存.{0,10}(?:源文件|工程)")
+_SKIP_SAVE = re.compile(
+    r"^(?:please |can you |could you )?(?:explain|define|describe how|what (?:does|is)|how (?:does|do) .{0,32}usually)\b|"
+    r"\b(?:advice only|one[ -]time|research(?:ing)? (?:options )?only|no (?:cloud )?projects?|(?:just|only) (?:need |give me |send )?(?:the |a )?(?:link|download)|"
+    r"(?:do not|don['’]t) need (?:the |any )?(?:editable|sources)|meeting agenda|handoff note|only keep (?:the )?(?:finished|final)|one[ -]off|no (?:further|more) edits|only (?:a |the )?download|"
+    r"no (?:persistent |remote |cloud )?(?:storage|world|checkpoint|project files)|keep .{0,20}local only)\b|"
+    r"会议议程|交接说明|解释一下|只要成品|(?:不用留|无需保留|不要留)(?!中间|缓存|预览)|无需存档|"
+    r"\b(?:never|do not|don['’]t|without) (?:save|saving|store|storing|retain|retaining|checkpoint|checkpointing|keep|keeping)\b"
+    r"(?! (?:any |the )?(?:intermediate|derived|previews?|outputs?|results?|cache))|(?:不要|不用)保存(?!中间|预览|输出)")
+_CONTEXT_ONLY = re.compile(
+    r"^(?:translate|paraphrase|proofread)\b|^(?:请|帮我|请帮我)?(?:翻译|校对|改写这段话)|"
+    r"\b(?:appointments?|which aisle|store hours|(?:write|draft) (?:a |an |the )?(?:email|newsletter)|meeting agenda)\b|预约|开会通知|写邮件")
+
+# Ordinary briefs often imply a project without saying "save". Require a
+# creative subject and evidence of continued editing or competing directions.
+_CREATIVE_INPUTS = re.compile(
+    r"\b(?:3d|projects?|models?|materials?|textures?|rigs?|lighting|cameras?|animations?|stills?|images?|designs?|"
+    r"audio|voices?|tracks?|stems?|dialogue|dialog|mix(?:es)?|interviews?|sound|robot(?:s|ic)?|grippers?|"
+    r"simulations?|simulator|trajectories|rollouts?|assets?|scripts?|source files?|ingredients|raw files?|"
+    r"editable files?|graphics?|titles?|ads?|openers?|campaigns?|sponsors?|logos?|end cards?|thumbnails?|"
+    r"visuals?|compositions?|sequences?|drafts?|montages?|master|edits?|cuts?|motion|palettes?|colour grades?)\b|"
+    r"机械臂|仿真|音频|声音|剪辑|渲染|图像|画面|文件|源素材|字幕|广告|片尾|设计|模型")
+_VARIANTS = re.compile(
+    r"\b(?:a[ /-]b|alternat(?:e|ives?)|variations?|variants?|competing|side[ -]by[ -]side|two directions|"
+    r"(?:two|both|two different|three|different|several|multiple|[234]) (?:\w+ ){0,2}"
+    r"(?:versions?|approaches|styles|options|treatments|looks|passes|designs|drafts|endings|cuts|mixes|takes|"
+    r"setups|grades|directions|poses|pitches|palettes|solutions|settings|attempts|tries|trials))\b|"
+    r"两个方案|两种|两版|几版|不同版本|多版|对照组|甲乙两|备选")
+_MAKE_VARIANTS = re.compile(
+    r"\b(?:make|create|build|produce|design|try|test|explore|give (?:me|us)|generate|show (?:me|us)|render|"
+    r"cut|tune|change|experiment|animate|mock up|propose|pick (?:a|the) winner|choose between)\b|做|出|制作|生成|试|调整|挑选")
+_LINEAGE = re.compile(
+    r"\b(?:revise|refine|rebuild|come back|start again from|carry on|take over|"
+    r"branches|version history|fall[ -]?back|prior (?:version|cut)|old version|save (?:this|that|the) (?:point|state|version)|"
+    r"(?:two|three|four|[2-9])[ -](?:shot|pass|stage)|"
+    r"continu(?:e|ing|ity)|work from|build on|start from|go back|return to|pick .{1,35} up|"
+    r"same (?:look|setup|character|style|framing|voice|rig|camera|assets|design|lighting)|"
+    r"(?:change|replace|swap|adjust|revise|update) .{0,64}keep .{0,40}(?:unchanged|the same|fixed|intact|as is)|without (?:touching|redoing|rebuilding|starting over)|"
+    r"last (?:round|time|version|pass|cut|take)|(?:earlier|original|previous|approved|chosen|winning|accepted) "
+    r"(?:direction|setup|version|take|cut|draft|edit|one|look|mix|design|pass)|"
+    r"(?:different|another|other|new|second|my|home|office) (?:computer|workstation|device|laptop|mac)|"
+    r"(?:on|from|to|using) (?:a |my |the )?(?:different|another|other|new|second|home|office) machine|"
+    r"(?:back|work|finish|continue) (?:from|at) (?:home|work|the studio)|"
+    r"(?:daily|weekly|monthly|every (?:day|week|month)|each (?:week|month|episode)|next episode|future episodes?)|"
+    r"reusable|reus(?:e|ing) (?:the |these |our |same )?(?:setup|project|sources|assets|layers|template)|"
+    r"editable (?:files?|project|layers?|first pass|copy|draft|sequence|between|for|later)|rebuildable|reproducible|recreate (?:it|this) later|(?:send|give|move|transfer|share|pass|provide|package) "
+    r".{0,44}(?:originals|source|assets|raw files|layers|stems|working files|another team|my editor)|"
+    r"multi[ -]?(?:pass|step|part|stage)|(?:first|rough) .{0,35}then .{0,25}(?:refine|polish|improve|finish|revise))\b|"
+    r"沿用|上一版|上次|上回|上期|上一期|下期|下一期|接续|往下做|继续.{0,14}(?:编辑|制作|调整|改)|比较两|对比两|保持.{0,18}不变|换台电脑|换电脑|跨设备|回家继续|每周|每一期|下集|接手|可编辑|源文件.{0,12}(?:发|传|交|给)")
+
+
+def _ongoing(key: str) -> re.Match | None:
+    explicit = _SAVE_PROJECT.search(key)
+    if explicit or not (_PROJECT_WORK.search(key) or _CREATIVE_INPUTS.search(key)):
+        return explicit
+    if _PROJECT_WORK.search(key):
+        direct = _CONTINUING.search(key)
+        if direct:
+            return direct
+    if re.search(r"\b(?:branches|version history)\b", key):
+        return _LINEAGE.search(key)
+    if re.search(r"\b(?:analy[sz]e|verify|score|identify|inspect|measure|compare (?:these|the supplied|the existing))\b", key):
+        if not re.search(r"\b(?:revise|iterate|edit|then make|then try|then change|keep both)\b", key):
+            return None
+    if re.search(r"\b(?:catalogue|catalog|directory|library) (?:for|of)\b", key):
+        return None
+    if re.search(r"\b(?:make|give|show|try|draw|produce|create|present)\b", key):
+        choice = re.search(r"\b(?:pick one|choose one|decide between|choose the better|decide later)\b", key)
+        if choice:
+            return choice
+    return (_LINEAGE.search(key) or (_VARIANTS.search(key) and _MAKE_VARIANTS.search(key))
+            or (_LATER.search(key) and _REUSE.search(key)))
+
+
+def _direction(key: str) -> str:
+    if re.search(r"\b(?:voice|narration|dialogue|voiceover|speaker|delivery|presenter)\b|配音|旁白|口播", key):
+        return "render-studio-voice"
+    if re.search(r"\b(?:audio|tracks?|mix(?:es)?|podcast|sound|recordings?)\b|混音|音频|播客", key):
+        return "render-studio-mix"
+    if re.search(r"\b(?:lights?|lighting|shadow|glare)\b|灯光|光影|布光", key):
+        return "render-studio-lighting"
+    if re.search(r"\b(?:3d|shots?|design|colour|color|look|background|footage|reels?|film|video|visual|poster|scenes?|animation|image|artwork)\b|画面|海报|分镜|视频|动画", key):
+        return "render-studio-look-dev"
+    return "render-box-planning"
+
+
+# A style page complements the technical teacher. Avoid matching unrelated uses of
+# "style" or "tone" (for instance, prose feedback or a style sheet).
+_STYLE = (
+    ("render-studio-voice", re.compile(r"\b(?:voice direction|vocal style|voice style|vocal delivery|voice acting direction)\b|配音风格|表演语气|配音指导")),
+    ("render-studio-mix", re.compile(r"\b(?:mix character|mix style|sound palette|audio style)\b|混音风格|声音风格|音色设计")),
+    ("render-studio-lighting", re.compile(r"\b(?:lighting style|lighting direction|lighting mood|cinematic lighting)\b|布光风格|灯光风格|电影布光")),
+    ("render-studio-look-dev", re.compile(r"\b(?:look development|art direction|visual (?:style|language|direction)|"
+                                          r"style (?:preset|reference|guide for (?:my |the |a )?(?:video|film))|"
+                                          r"(?:film|shot|character|animation|illustration) style|colou?r script|"
+                                          r"(?:noir|watercolou?r|hand[ -](?:painted|drawn)|graphic novel|stop[ -]motion) (?:style|look|finish)|"
+                                          r"signature look|cinematic look|look and feel of (?:the |my )?(?:film|video))\b|"
+                                          r"视觉风格|画面风格|整体画风|美术指导|色彩脚本|美术风格|手绘质感")),
+    ("render-box-planning", re.compile(r"\b(?:creative (?:brief|direction|goals?)|plan (?:the )?final look)\b|创作目标|创意方向")),
+)
+
+
+
+# Words a project type or a style is never known by alone: "pixel art style" is found by "pixel art".
+_GRID_GENERIC = frozenset("style styled look looking looks feel vibe aesthetic video videos animation animated clip "
+                          "piece art effect kind type thing 3d 2d".split())
+#: The least a request must share with a project type or a style to be given it (the sum of its matched words'
+#: weights; a word only one entry uses weighs about 3.3, one that four use about 2.0).
+#: The page of the steps every project follows, and the questions that are about those steps.
+LOOP = "docs/loop.md"
+_LOOP_QUESTION = re.compile(
+    r"\b(?:what should it look like|before i start|define the look|look brief|compare (?:two|the|both|these) "
+    r"(?:versions|takes|renders)|which (?:version|take|render) (?:was|is|looks) better|add more detail|more detail "
+    r"now|next rung|where (?:do|should) i (?:keep|put|store|save) (?:the |my )?renders|what goes in(?:to)? the world|"
+    r"one render trigger|the working loop|iterate on (?:the|a) render)\b")
+GRID_LIST = "docs/grid-list.md"
+#: One row a practised cell of the first grid: its own fields and pointers to its two lessons (``build_cells.py``);
+#: the lessons are joined when a request names the cell.
+CELL_CARDS = ("docs/index/grid-cells.jsonl", "docs/index/grid2-cells.jsonl")
+CELL_LESSONS = ("docs/index/grid-lessons-projects.jsonl", "docs/index/grid-lessons-styles.jsonl",
+                "docs/index/grid2-lessons-rows.jsonl", "docs/index/grid2-lessons-columns.jsonl")
+CELL_BRIEFS = "docs/index/grid-briefs.jsonl"
+#: A card's hosted line (maker decisions) and pipeline pointer come from these files once they exist.
+CELL_ANNEX = {"makers": "docs/index/maker-decisions.jsonl", "pipelines": "docs/index/pipelines.jsonl"}
+#: Each project type's, style's and system's ready questions (``{"entries": {"style:<slug>": {"ready": [...]}}}``).
+CELL_READY = "docs/index/fact-questions.json"
+GRID_FLOOR = 2.0
+#: What a word of an entry's own name counts again.
+GRID_NAME = 0.2
+#: What both whole names said add when the two sides are chosen together.
+GRID_WHOLE = 2.0
+#: How many further entries a side names after its first: the others the request could mean.
+GRID_OTHERS = 4
+
+
+def _grid_words(text: str) -> frozenset[str]:
+    """The words of a request or of a phrase, without the words every sentence has, each cut to a crude stem so
+    "explaining" meets "explain". Unlike ``_terms`` it folds no synonyms: "photo" is not "picture" here."""
+    return frozenset(_grid_sequence(text))
+
+
+def _grid_sequence(text: str) -> tuple[str, ...]:
+    """The same words in the order said, so "sim-to-real" is not "real-to-sim"."""
+    out = []
+    for word in _WORDS.findall(text.casefold()):
+        if word in STOPWORDS or word in _IGNORED:
+            continue
+        if word.isascii() and len(word) > 4:
+            for end in ("ing", "ed", "es", "s"):
+                if word.endswith(end) and len(word) - len(end) >= 4 and not word.endswith(("ss", "us")):
+                    word = word[: -len(end)]
+                    break
+        if _HAN_RUN.fullmatch(word) and len(word) > 2:
+            # A Chinese or Japanese run has no spaces: read it as its character pairs, so a name is found inside a sentence.
+            out += [pair for i in range(len(word) - 1) if (pair := word[i:i + 2]) not in _GRID_GENERIC]
+            continue
+        out.append(word)
+    return tuple(out)
+
+
+_HAN_RUN = re.compile(r"[぀-ヿ㐀-鿿]+")
+
+
+def _in_order(phrase: tuple[str, ...], said: tuple[str, ...]) -> bool:
+    return any(said[i:i + len(phrase)] == phrase for i in range(len(said) - len(phrase) + 1))
+
+
+def _said_near(phrase: tuple[str, ...], said: tuple[str, ...]) -> bool:
+    """``phrase`` is said in order with at most one other word between two of its words ("a promo for a new single")."""
+    for start in (i for i, w in enumerate(said) if w == phrase[0]):
+        at = start
+        for word in phrase[1:]:
+            nxt = next((j for j in range(at + 1, min(at + 3, len(said))) if said[j] == word), None)
+            if nxt is None:
+                break
+            at = nxt
+        else:
+            return True
+    return False
+
+
+#: Words people say for a thing the pages name another way: the concept lexicon, a data file.
+LEXICON = "docs/index/lexicon.json"
+#: How many pages the lexicon may put before the ranked search's own.
+LEXICON_PAGES = 2
+
+
+class Lexicon:
+    """Groups of phrases that mean one thing. ``said`` reads a request and gives each group one of whose phrases
+    the request says whole and in order (stems, without the words every sentence has), longest phrase first. It
+    only widens a request: the caller uses a group where the request's own words named nothing."""
+
+    def __init__(self, groups: Sequence[Mapping[str, Any]]) -> None:
+        rows = [(seq, group) for group in groups for seq in map(_grid_sequence, group.get("said") or ()) if seq]
+        self.rows = sorted(rows, key=lambda row: (-len(row[0]), row[0]))
+
+    def said(self, text: str) -> list[tuple[Mapping[str, Any], str]]:
+        order, out, seen = _grid_sequence(text), [], set()
+        for seq, group in self.rows:
+            if id(group) not in seen and _in_order(seq, order):
+                seen.add(id(group))
+                out.append((group, " ".join(seq)))
+        return out
+
+
+def _named_by(entry: Mapping[str, Any]) -> int:
+    """How surely the request names a grid entry: its whole name outweighs any count of loose words."""
+    return 100 * bool(entry.get("whole_name")) + len(entry.get("matched") or ())
+
+
+class Grid:
+    """The project grid as the graph holds it: project skills, styles, and a ``cell`` edge for each pair. ``find``
+    reads a plain request and names the project type and the style it asks for, each only when the request says one
+    of the phrases that entry is known by (every word of the phrase, in any order), the cell where both are found, and
+    for each side the next entries the request could also mean."""
+
+    @staticmethod
+    def _phrases(node: Mapping[str, Any]) -> list[frozenset[str]]:
+        phrases = []
+        for text in (node["name"], *(node.get("aliases") or ())):
+            words = _grid_words(text)
+            core = words - _GRID_GENERIC
+            # One word left of a longer phrase ("in my clip", "how-to animation") is not what it meant.
+            if len(core) == 1 and len(_WORDS.findall(text)) >= 3:
+                core = words if len(words) >= 2 else frozenset()
+            phrases.append(core)
+        return phrases
+
+    def __init__(self, nodes: Sequence[Mapping[str, Any]], edges: Sequence[Mapping[str, Any]],
+                 column: str = "style") -> None:
+        self.column = column  # the node type of the grid's columns: a style, or the second grid's system
+        by_id = {node["id"]: node for node in nodes}
+        self.cells = {(e["from"], e["to"]): e["cell"] for e in edges
+                      if e["type"] == "cell" and e["to"].startswith(column + ":")}
+        sides = {"project": [by_id[i] for i in sorted({source for source, _ in self.cells})],
+                 column: [node for node in nodes if node["type"] == column and "/" not in node["id"]]}
+        # A sub-look (style:<style>/<sub-look>) is found by its own phrases and answers with its style.
+        subs: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+        for node in nodes:
+            if node["type"] == column and "/" in node["id"]:
+                subs[node["id"].rsplit("/", 1)[0]].append(node)
+        self.sublooks: dict[str, list[tuple[Mapping[str, Any], list[frozenset[str]]]]] = defaultdict(list)
+        self.sides: dict[str, list[tuple[Mapping[str, Any], list[frozenset[str]]]]] = {}
+        self.weight: dict[str, dict[str, float]] = {}
+        #: An entry's own phrases (its name and what people call it), without its sub-looks' phrases.
+        self.own: dict[str, list[frozenset[str]]] = {}
+        #: An entry's own name as words, and every phrase it is known by with the words a phrase is never known by
+        #: alone kept in ("painterly 3d"), for the more exact of two equal answers.
+        self.named: dict[str, frozenset[str]] = {}
+        self.full: dict[str, list[tuple[frozenset[str], tuple[str, ...]]]] = {}
+        for side, entries in sides.items():
+            rows, used = [], Counter()
+            for node in entries:
+                phrases = self._phrases(node)
+                texts = [node["name"], *(node.get("aliases") or ())]
+                texts += [t for sub in subs.get(node["id"], ()) if side == column
+                          for t in (sub["name"], *(sub.get("aliases") or ()))]
+                self.full[node["id"]] = [(frozenset(seq), seq) for seq in map(_grid_sequence, texts)]
+                title = _grid_words(node["name"].removeprefix("render-box-").replace("-", " "))
+                self.named[node["id"]] = (title - _GRID_GENERIC) or title
+                self.own[node["id"]] = [p for p in phrases if p]
+                for sub in subs.get(node["id"], ()) if side == column else ():
+                    own = [p for p in self._phrases(sub) if p]
+                    self.sublooks[node["id"]].append((sub, own))
+                    phrases.extend(own)
+                rows.append((node, [p for p in phrases if p]))
+                used.update(set().union(*phrases))
+            self.sides[side] = rows
+            self.weight[side] = {word: math.log(1 + len(entries) / count) for word, count in used.items()}
+
+    def _rank(self, side: str, order: tuple[str, ...]) -> list[list[Any]]:
+        """Every entry of one side the request names that reaches the floor, best first. A word of the entry's own
+        name counts ``GRID_NAME`` again and the whole name said passes the floor, so "anime" names Anime though
+        many cues hold the word. Equal scores go to the entry whose whole name is said, then to the longer phrase said whole
+        ("painterly 3d" before "painterly"), then to the one whose phrase is said in its own order."""
+        words, weight, found = frozenset(order), self.weight[side], []
+        for node, phrases in self.sides[side]:
+            said = set().union(*(p for p in phrases if p <= words))
+            if said:
+                name = self.named[node["id"]]
+                whole = bool(name) and name <= words
+                own = set().union(*(p for p in self.own[node["id"]] if p <= words))
+                score = sum(weight[w] for w in said) + GRID_NAME * sum(weight[w] for w in said & name)
+                exact = max((len(full) + 0.5 * _in_order(seq, order) for full, seq in self.full[node["id"]]
+                             if full <= words), default=0)
+                found.append([score, node["id"], node, sorted(said), bool(own), own,
+                              [p for p in phrases if p <= words], exact, whole])
+        # A longer phrase that holds an entry's own phrase whole is the more exact name: "manga screentone" is a
+        # toon sub-look, though "manga" alone names anime.
+        for row in found:
+            row[4] = row[4] and not any(row[5] < p for other in found if other is not row for p in other[6])
+        found.sort(key=lambda row: (-row[0], -row[8], -row[7], row[1]))
+        kept = [row for row in found if row[0] >= GRID_FLOOR or row[8]]
+        # The only entry the request names, by a phrase of its own, is the answer even when that phrase is a word
+        # many entries' longer phrases share ("shader" for Shader and generative).
+        if not kept and len(found) == 1 and found[0][4]:
+            kept = found
+        # An entry named by its own phrase comes before one reached only through a sub-look's phrase: "low poly
+        # forest scene" asks for low poly, though a photoreal sub-look is known by "forest scene".
+        return sorted(kept, key=lambda row: not row[4])
+
+    @staticmethod
+    def _tied(rows: list[list[Any]]) -> bool:
+        return len(rows) > 1 and rows[0][0] == rows[1][0] and rows[0][4] == rows[1][4] and rows[0][7:9] == rows[1][7:9]
+
+    def _worth(self, side: str, row: list[Any], word: str) -> float:
+        return self.weight[side][word] * (1 + GRID_NAME * (word in self.named[row[1]]))
+
+    def _pair(self, ranks: dict[str, list[list[Any]]]) -> None:
+        """A request names one project type and one style, and a word serves one of them: "short film in the shader
+        and generative style" asks for a short film, though "shader, generative" alone would name the loop project.
+        Among each side's leading entries, the pair worth most leads, each shared word counted once for the side it
+        is worth more to, and both whole names said add ``GRID_WHOLE``: "explainer in the shader and generative
+        style" is not a generative loop in the style an explainer cue belongs to."""
+        project, column = (ranks[side][:GRID_OTHERS] for side in ("project", self.column))
+        best = None
+        for i, a in enumerate(project):
+            for j, b in enumerate(column):
+                shared = sum(min(self._worth("project", a, w), self._worth(self.column, b, w))
+                             for w in set(a[3]) & set(b[3]))
+                key = (-round(a[0] + b[0] - shared + GRID_WHOLE * (a[8] and b[8]), 9), i + j, i)
+                if best is None or key < best[0]:
+                    best = (key, i, j)
+        for side, index in (("project", best[1]), (self.column, best[2])):
+            ranks[side].insert(0, ranks[side].pop(index))
+
+    def side(self, side: str, words: frozenset[str]) -> list[tuple[Mapping[str, Any], list[str]]]:
+        """The entries of one side the request names, best first: the first is the answer, the rest are the
+        others it could mean. Empty when nothing reaches the floor; two equal firsts are both only "others"."""
+        return self._shown(self._rank(side, tuple(sorted(words))))
+
+    def _shown(self, found: list[list[Any]]) -> list[tuple[Mapping[str, Any], list[str]]]:
+        tied = self._tied(found)
+        found = found[:GRID_OTHERS + 1]
+        return [None] * tied + [(row[2], row[3]) for row in found]
+
+    def find(self, query: str, named: Sequence[tuple[str, str]] = ()) -> dict[str, Any] | None:
+        """``named`` are entries the concept lexicon heard in the request, as (side, name) with side "project" or
+        "column". A side the request's own words name keeps its answer; only an unnamed side takes the lexicon's."""
+        order = _grid_sequence(query)
+        words = frozenset(order)
+        answer: dict[str, Any] = {}
+        first = {}
+        ranks = {side: self._rank(side, order) for side in ("project", self.column)}
+        lent = set()
+        for side in ranks:
+            extra = tuple(w for at, name in named if at == ("project" if side == "project" else "column")
+                          for w in _grid_sequence(name))
+            if extra and not ranks[side]:
+                ranks[side] = self._rank(side, order + extra)
+                lent.add(side)
+        if all(ranks.values()):
+            self._pair(ranks)
+        for side, name in (("project", "skill"), (self.column, "name")):
+            found = self._shown(ranks[side])
+            shown = [{name: node["name"], "path": node["locator"], "matched": said} for node, said in filter(None, found)]
+            if found and found[0]:
+                answer[side], first[side] = shown[0], found[0][0]["id"]
+                if ranks[side][0][8]:
+                    answer[side]["whole_name"] = True
+                if side in lent:
+                    answer[side]["lexicon"] = True
+                shown = shown[1:]
+                said = [(-sum(self.weight[side][w] for p in own if p <= words for w in p), sub["id"], sub)
+                        for sub, own in self.sublooks.get(first[side], ()) if any(p <= words for p in own)]
+                if said:
+                    sub = min(said, key=lambda row: row[:2])[2]
+                    answer[side]["sub_look"] = {"name": sub["name"], "summary": sub["summary"]}
+            if shown:
+                answer[f"other_{side}s"] = shown
+        if len(first) == 2:
+            answer["cell"] = self.cells.get((first["project"], first[self.column]))
+        return answer or None
 
 
 class Guides:
@@ -112,13 +546,223 @@ class Guides:
     def node_rows(self) -> tuple[dict[str, Any], ...]:
         """One row per graph node, named by its page; the description carries what a reader would search by."""
         rows = []
+        choices = knowledge_index.choices()
         for node in self.graph["nodes"]:
             words = [node.get("summary") or "", node.get("trigger") or "", " ".join(node.get("aliases") or ()),
                      node.get("inputs") or ""]
-            rows.append({"kind": "node", "path": node["page"], "title": node["name"], "node": node["id"],
-                         "type": node["type"], "description": " ".join(w for w in words if w).strip(),
-                         "more": node.get("guidance") or ""})
+            choice = choices.get(node["id"])
+            if choice:  # an operation's boundary: ranked by what it is best for, shown whole on its card
+                words.append(choice[1])
+            row = {"kind": "node", "path": node["page"], "title": node["name"], "node": node["id"],
+                   "type": node["type"], "description": " ".join(w for w in words if w).strip(),
+                   "more": node.get("guidance") or ""}
+            if choice:
+                row["choice"] = choice[0]
+            rows.append(row)
         return tuple(rows)
+
+    @functools.cached_property
+    def styles(self) -> dict[str, str]:
+        """Each style's own file, and the id of its node."""
+        return {node["locator"]: node["id"] for node in self.graph["nodes"]
+                if node["type"] == "style" and "/" not in node["id"]}
+
+    def grid_list(self, text: str, found: Mapping[str, Any] | None) -> dict[str, Any] | None:
+        """The list page for the side of the first grid a request did not name with confidence. The caller is a
+        language model: handed every project type or style with a cue line, it picks by meaning, which word matching
+        cannot. A request of five words or more gets the lines themselves; a shorter lookup gets the page's path."""
+        missing = [side for side in ("project", "style") if side not in (found or {})]
+        if not missing or not text.strip() or GRID_LIST not in self.names:
+            return None
+        answer: dict[str, Any] = {"path": GRID_LIST, "why": "no " + " or ".join(missing) + " was named with "
+                                  "confidence: pick the closest entry from this list, then read its skill or style file"}
+        if len(text.split()) >= 5:
+            parts = self.read(GRID_LIST).decode("utf-8").split("\n## ")
+            heads = {"project": "Project types", "style": "Styles"}
+            answer["text"] = "\n".join("## " + part.strip() for part in parts[1:]
+                                       if part.split("\n", 1)[0] in [heads[side] for side in missing])
+        return answer
+
+    @functools.cached_property
+    def lexicon(self) -> Lexicon:
+        """The concept lexicon, or an empty one for an install that predates it."""
+        try:
+            return Lexicon(json.loads(self.locate(LEXICON).read_bytes())["groups"])
+        except (OSError, RenderRefusal, ValueError, KeyError):
+            return Lexicon(())
+
+    @functools.cached_property
+    def lexicon_pages(self) -> dict[str, dict[str, Any]]:
+        """What a lexicon group's ``page`` can name: a listed page by its path, a graph node by its id."""
+        return {**{row["path"]: row for row in self.rows}, **{row["node"]: row for row in self.node_rows}}
+
+    @functools.cached_property
+    def sim_grid(self) -> Grid:
+        """The second grid: task types by physical systems. Every cue of grid2.json counts, as for the first grid."""
+        try:
+            grid = json.loads(self.locate(GRID2).read_bytes())  # beside the graph; the page index does not list it
+        except (OSError, RenderRefusal, ValueError):
+            return Grid(self.graph["nodes"], self.graph["edges"], "system")
+        cues = {f"skill:{row['skill']}": row["aliases"] for row in grid["rows"]}
+        cues.update({f"system:{column['slug']}": column["aliases"] for column in grid["columns"]})
+        for key, names in knowledge_index.names_zh().items():
+            if key in cues:
+                cues[key] = [*cues[key], *names]
+        # grid2.json is the list of task types and systems. One the graph does not hold yet is found all the same,
+        # with its cells from the routes file; a system the graph still holds under a name the grid dropped is left out.
+        nodes = [{**node, "aliases": [*(node.get("aliases") or ()), *cues[node["id"]]]} if node["id"] in cues else node
+                 for node in self.graph["nodes"] if node["type"] != "system" or node["id"] in cues]
+        have = {node["id"] for node in nodes}
+        nodes += [{"id": f"system:{column['slug']}", "type": "system", "name": column["name"], "aliases": column["aliases"],
+                   "locator": f"docs/systems/{column['slug']}.md"} for column in grid["columns"] if f"system:{column['slug']}" not in have]
+        nodes += [{"id": f"skill:{row['skill']}", "type": "skill", "name": row["skill"], "aliases": [row["name"], *row["aliases"]],
+                   "locator": f"skills/{row['skill']}/SKILL.md"} for row in grid["rows"] if f"skill:{row['skill']}" not in have]
+        skill = {row["slug"]: f"skill:{row['skill']}" for row in grid["rows"]}
+        edges = list(self.graph["edges"])
+        held = {(edge["from"], edge["to"]) for edge in edges if edge["type"] == "cell"}
+        try:
+            routes = [json.loads(line) for line in self.locate(GRID2_ROUTES).read_text().splitlines() if line.strip()]
+        except (OSError, RenderRefusal, ValueError):
+            routes = []
+        for route in routes:
+            pair = (skill.get(route.get("project")), f"system:{route.get('column')}")
+            if pair[0] and pair not in held:
+                edges.append({"type": "cell", "from": pair[0], "to": pair[1],
+                              "cell": {key: route.get(key) for key in ("fit", "gap", "note", "route", "verify", "hosted")}})
+        return Grid(nodes, edges, "system")
+
+    @functools.cached_property
+    def by_path(self) -> dict[str, dict[str, Any]]:
+        """Each page's row as the listing shows it; a guide's own row before a graph node's."""
+        return {row["path"]: row for row in (*reversed(self.node_rows), *self.rows)}
+
+    def grid_pages(self, grid: Mapping[str, Any] | None,
+                   sim: Mapping[str, Any] | None) -> tuple[list[dict[str, Any]], int]:
+        """The pages the two grid lookups named, as matches, in the order to read them, and how many of the
+        request's words named a whole cell (both sides of one grid): 0 when neither lookup named one."""
+        found = [(sim, "system"), (grid, "style")]
+        said = [(100 * all(answer[side].get("whole_name") for side in ("project", column)) +
+                 sum(len(answer[side]["matched"]) for side in ("project", column)))
+                if answer and "project" in answer and column in answer else 0 for answer, column in found]
+        if not said[0] and grid and "project" in grid or said[1] > said[0]:
+            found.reverse()  # no robotics cell, or the first grid's cell is named by more of the words
+        out: dict[str, dict[str, Any]] = {}
+        for answer, column in found:
+            sides = ("project", column)
+            if answer and "project" in answer and column in answer and not answer["project"].get(
+                    "whole_name") and _named_by(answer[column]) > _named_by(answer["project"]):
+                # The side named by more of the request's words is the surer page; a project type named by its
+                # whole name keeps first place, as a cell asked by its two names lists its skill first.
+                sides = (column, "project")
+            for side in sides:
+                entry = (answer or {}).get(side)
+                if entry and entry["path"] not in out:
+                    row = self.by_path.get(entry["path"]) or {
+                        "kind": "node", "path": entry["path"], "title": entry.get("skill") or entry.get("name"),
+                        "description": ""}
+                    out[entry["path"]] = {**shown(row), "matched": entry["matched"], "via": ["grid"]}
+        return list(out.values()), max(said)
+
+    @functools.cached_property
+    def style_paths(self) -> dict[str, str]:
+        """Each style's slug (what a recipe's ``style_ref`` names) and its file."""
+        return {node_id[len("style:"):]: path for path, node_id in self.styles.items()}
+
+    @functools.cached_property
+    def grid(self) -> Grid:
+        try:  # every cue of grid.json counts, also one the graph left to another entry of that name
+            grid = json.loads(self.read(GRID))
+        except (RenderRefusal, ValueError):
+            return Grid(self.graph["nodes"], self.graph["edges"])
+        cues = {f"skill:{row['skill']}": row["aliases"] for row in grid["rows"]}
+        cues.update({f"style:{column['slug']}": column["aliases"] for column in grid["columns"]})
+        for key, names in knowledge_index.names_zh().items():
+            if key in cues:
+                cues[key] = [*cues[key], *names]
+        nodes = [{**node, "aliases": [*(node.get("aliases") or ()), *cues[node["id"]]]} if node["id"] in cues else node
+                 for node in self.graph["nodes"]]
+        return Grid(nodes, self.graph["edges"])
+
+    @functools.cached_property
+    def cell_cards(self) -> dict[tuple[str, str], dict[str, Any]]:
+        """Each practised cell's card by (skill page, style or system page), both grids; none without the files."""
+        out = {}
+        for grid_path, cards_path, side, folder in ((GRID, CELL_CARDS[0], "style", "styles"),
+                                                    (GRID2, CELL_CARDS[1], "column", "systems")):
+            try:
+                grid = json.loads(self.locate(grid_path).read_text(encoding="utf-8"))
+                lines = self.locate(cards_path).read_text(encoding="utf-8").splitlines()
+            except (OSError, RenderRefusal, ValueError):
+                continue
+            skill = {row["slug"]: f"skills/{row['skill']}/SKILL.md" for row in grid["rows"]}
+            for line in filter(str.strip, lines):
+                row = json.loads(line)
+                if row["project"] in skill:
+                    out[(skill[row["project"]], f"docs/{folder}/{row[side]}.md")] = row
+        return out
+
+    @functools.cached_property
+    def cell_briefs(self) -> dict[tuple[str, str], list[str]]:
+        """Each look brief's rounds (``complexity_steps``) by (project type, style), the first brief of a pair."""
+        try:
+            lines = self.locate(CELL_BRIEFS).read_text(encoding="utf-8").splitlines()
+        except (OSError, RenderRefusal):
+            return {}
+        out: dict[tuple[str, str], list[str]] = {}
+        for row in map(json.loads, filter(str.strip, lines)):
+            out.setdefault((row["project"], row["style"]), list(row.get("complexity_steps") or ()))
+        return out
+
+    @functools.lru_cache(maxsize=256)
+    def page_ladder(self, path: str) -> tuple[dict[str, str], ...]:
+        """The rungs of a page's Loop ladder; none for a page without one."""
+        try:
+            return tuple(knowledge_index.ladder(self.locate(path).read_text(encoding="utf-8")))
+        except (OSError, RenderRefusal):
+            return ()
+
+    @functools.cached_property
+    def cell_lessons(self) -> dict[str, dict[str, Any]]:
+        """Each project type's and style's lesson by entry (``project:<slug>``, ``style:<slug>``); one copy each."""
+        out = {}
+        for path in CELL_LESSONS:
+            try:
+                lines = self.locate(path).read_text(encoding="utf-8").splitlines()
+            except (OSError, RenderRefusal):
+                continue
+            out.update((row["entry"], row) for row in map(json.loads, filter(str.strip, lines)))
+        return out
+
+    @functools.cached_property
+    def cell_annex_rows(self) -> dict[str, Any]:
+        """The maker decisions, pipelines and ready questions a card points into; empty while a file does not exist."""
+        out: dict[str, Any] = {}
+        for key, path in CELL_ANNEX.items():
+            try:
+                lines = self.locate(path).read_text(encoding="utf-8").splitlines()
+            except (OSError, RenderRefusal):
+                lines = []
+            out[key] = [json.loads(line) for line in lines if line.strip()]
+        try:
+            out["ready"] = json.loads(self.locate(CELL_READY).read_text(encoding="utf-8")).get("entries") or {}
+        except (OSError, RenderRefusal, ValueError):
+            out["ready"] = {}
+        return out
+
+    def cell_card(self, grid: Mapping[str, Any] | None, side: str = "style") -> dict[str, Any] | None:
+        """The card of the cell a grid lookup named on both sides (``style`` for the first grid, ``system`` for the
+        second), its two lessons joined, its rounds from the two pages' ladders and the cell's look brief, or None."""
+        if not grid or not grid.get("cell") or "project" not in grid or side not in grid:
+            return None
+        pages = (grid["project"]["path"], grid[side]["path"])
+        row = self.cell_cards.get(pages)
+        if not row:
+            return None
+        other = row.get("style") or row.get("column")
+        annex = knowledge_index.cell_annex(row["project"], other, **self.cell_annex_rows)
+        loop = {"project": self.page_ladder(pages[0]), "side": self.page_ladder(pages[1]),
+                "brief": self.cell_briefs.get((row["project"], other), ())}
+        return knowledge_index.join_cell(row, self.cell_lessons, {op["name"] for op in self.index["ops"]}, annex, loop)
 
     @functools.cached_property
     def replaces(self) -> dict[str, frozenset[str]]:
@@ -135,9 +779,17 @@ class Guides:
 
     @functools.cached_property
     def beside(self) -> dict[str, list[str]]:
-        """Each guide's own page, and the other files of that guide."""
-        return {entry["path"]: [path for path in entry.get("files") or () if path != entry["path"]]
-                for key in ("docs", "skills", "examples") for entry in self.index[key]}
+        """Each guide's own page, and the other files of that guide; a style's, a system's or a benchmark's graph page
+        has its sheet (``docs/styles/``, ``docs/systems/``, ``docs/benchmarks/<slug>.md``) beside it."""
+        beside = {entry["path"]: [path for path in entry.get("files") or () if path != entry["path"]]
+                  for key in ("docs", "skills", "examples") for entry in self.index[key]}
+        for node in self.graph["nodes"]:
+            sheet = node.get("locator_note") if node.get("type") == "benchmark" else node.get("locator")
+            if node.get("type") in ("style", "system", "benchmark", "pipeline") and isinstance(sheet, str) \
+                    and sheet.startswith(("docs/styles/", "docs/systems/", "docs/benchmarks/", "docs/pipelines/")) \
+                    and sheet.endswith(".md"):
+                beside.setdefault(node["page"], []).append(sheet)
+        return beside
 
     @functools.cached_property
     def names(self) -> frozenset[str]:
@@ -145,8 +797,11 @@ class Guides:
         graph = {GRAPH, *(row["path"] for row in self.node_rows)} if self.node_rows else set()
         if graph and (self.index.get("graph") or {}).get("sources"):
             graph.add(self.index["graph"]["sources"])   # the source decisions: one per post, bookmark and repository
-        return frozenset({INDEX, MAP, *(page["path"] for page in self.index["start_here"]), *graph,
-                          *self.beside, *(path for files in self.beside.values() for path in files)})
+        grid = {GRID} if self.styles else set()
+        # the fact store a plain question is answered from (knowledge_facts.py), when this tree has one
+        facts = {rel for rel in ("docs/index/facts.jsonl", "docs/index/fact-words.json") if (self.top / rel).is_file()}
+        return frozenset({INDEX, MAP, SHORT_MAP, *grid, *facts, *(page["path"] for page in self.index["start_here"]), *graph,
+                          *self.styles, *self.beside, *(path for files in self.beside.values() for path in files)})
 
     def read(self, path: str) -> bytes:
         if path not in self.names:
@@ -161,6 +816,52 @@ class Guides:
     @functools.cached_property
     def search(self) -> Search:
         return Search(self)
+
+    def beside_pages(self, path: str) -> list[str]:
+        """A page's typed neighbours in the graph, and a skill's operations: the walk's next steps."""
+        node = self.by_node_page.get(path, path)
+        near = [other for _, other in self.search.links.get(node, ())]
+        near += [other for _, other in self.search.links.get(path, ())] if node != path else []
+        if path.startswith("skills/"):
+            near += [f"docs/graph/nodes/op/{op}.md" for op in self.skill_ops(path)]
+        return list(dict.fromkeys(near))
+
+    @functools.cached_property
+    def by_node_page(self) -> dict[str, str]:
+        """A guide page's graph node page (a skill's SKILL.md to its node), where the graph links live."""
+        return {page: node["page"] for node in self.graph["nodes"] for page in (node.get("locator"), node.get(
+            "source")) if page and node.get("page") and page != node["page"]}
+
+    @functools.cached_property
+    def page_nodes(self) -> dict[str, dict[str, Any]]:
+        """Each graph node by the pages that show it (its graph page and the file it describes)."""
+        out: dict[str, dict[str, Any]] = {}
+        for node in self.graph["nodes"]:
+            for key in ("page", "locator"):
+                if isinstance(node.get(key), str):
+                    out.setdefault(node[key], node)
+        return out
+
+    def op_before_teacher(self, matches: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
+        """A skill first, and one of its own operations just behind it: the operation is the answer when its written
+        requests hold at least as much of the request as the skill's do (a request for one action), and the skill,
+        which lists that operation, follows it."""
+        lane = knowledge_index.asks()
+        if lane is None or len(matches) < 2:
+            return matches
+        first = matches[0]
+        name = PurePosixPath(first["path"]).stem if str(first.get("node", "")).startswith("skill:") else (
+            PurePosixPath(first["path"]).parent.name if first["path"].endswith("/SKILL.md") else None)
+        if not name:
+            return matches
+        share = lane.shares(text)
+        teacher = max(share.get(f"skills/{name}/SKILL.md", 0), share.get(f"docs/graph/nodes/skill/{name}.md", 0))
+        taught = self.skill_ops(f"skills/{name}/SKILL.md")
+        for i, match in enumerate(matches[1:3], 1):
+            node = str(match.get("node", ""))
+            if node.startswith("op:") and node[3:] in taught and share.get(match["path"], 0) >= max(teacher, 1e-9):
+                return [match, *matches[:i], *matches[i + 1:]]
+        return matches
 
     def skill_ops(self, path: str) -> list[str]:
         """The explicit associations of this skill in the committed map. Never expand a dotted prefix."""
@@ -214,20 +915,386 @@ class Guides:
                 skills = list(dict.fromkeys(sorted(teachers, key=self.search.breadth) + skills))[:5]
             # Avoid reviving incidental lexical matches when the ranked
             # search abstained on a sentence. Literal listings stay intact.
+            silenced = False
             if "candidates" in answer and (
                     (not kind and not matches and not skills and len(wanted) >= 5)
                     or (kind in (None, "node", "skill") and (
-                        _KEEP_VOICE.search(text) or _INQUIRY.search(text.casefold())
+                        _KEEP_VOICE.search(text) or _DECLINED_VOICE.search(text) or _INQUIRY.search(text.casefold())
+                        or (not kind and _off_topic(text.casefold()))
                         or _MISSING_MASK.search(text)
                         or (_PROVIDER_QUERY.search(text.casefold()) and _PROVIDER_TERMS.search(text.casefold()))))):
-                answer["candidates"] = []
+                answer["candidates"], silenced = [], True
             if answer.get("candidates") and _verification_only(kind, matches, text.casefold()):
                 answer["candidates"] = _without_face_edits(answer["candidates"])
+            if kind in (None, "skill"):
+                matches, skills = self.search.with_context(text.casefold(), matches, skills)
+
+            # A question about the working loop itself (what to decide first, how to compare versions, when to add
+            # detail, where renders live) is answered by the loop page before anything the words also touch.
+            # The concept lexicon: words people say for a thing the pages name another way. It widens the request
+            # and never replaces it. An exact name keeps its answer, a request the search declines stays declined,
+            # and a grid side the request's own words name keeps that name.
+            low = text.casefold()
+            declined = bool(kind or low in self.search.exact or _KEEP_VOICE.search(text) or _DECLINED_VOICE.search(
+                text) or _INQUIRY.search(low) or _off_topic(low) or _MISSING_MASK.search(text) or (
+                _PROVIDER_QUERY.search(low) and _PROVIDER_TERMS.search(low)) or (
+                _PHYSICAL_LABEL.search(low) and not _PRODUCTION.search(low)))
+            heard = [] if declined else self.lexicon.said(text)
+            pages: list[dict[str, Any]] = []
+            for group, phrase in heard:
+                page = self.lexicon_pages.get(group.get("page") or "")
+                if page and len(pages) < LEXICON_PAGES and all(page["path"] != m["path"] for m in pages):
+                    own = next((m for m in matches if m["path"] == page["path"]), None)
+                    pages.append({**(own or shown(page)), "matched": [*(own["matched"] if own else ()), phrase],
+                                  "via": [*(own["via"] if own else ()), "lexicon"], "lexicon": phrase})
+            # A page the search itself put first or second stays where the search put it.
+            pages = [m for m in pages if m["path"] not in [own["path"] for own in matches[:2]]]
+            if pages:
+                # Below an exact match: an operation the search itself put first stays first, and so does its first
+                # page when the lexicon heard one word only ("whoosh"). A phrase of two words or more is said on
+                # purpose, and its page leads what the search found by loose words.
+                keep = 1 if matches and (" " not in pages[0]["lexicon"]
+                                         or str(matches[0].get("node", "")).startswith("op:")) else 0
+                listed_first = {m["path"] for m in pages}
+                rest = [m for m in matches if m["path"] not in listed_first]
+                matches = [*rest[:keep], *pages, *rest[keep:]][:CANDIDATES]
+            asked = _LOOP_QUESTION.search(text.casefold())
+            row = next((r for r in self.rows if r["path"] == LOOP), None) if asked and kind in (None, "doc") else None
+            if row:
+                matches = [{**shown(row), "matched": [asked.group()], "via": []},
+                           *(m for m in matches if m["path"] != LOOP)][:CANDIDATES]
+            # The requests each page answers, written at build time, searched as words (no model needed). A
+            # listing by kind, an exact name and a request the search declined (a question about consent,
+            # providers or a missing input, whatever it matched) keep the word answer; an operation the search
+            # routed to by two or more of the request's words keeps first place.
+            if not kind and low not in self.search.exact and not (declined or silenced):
+                sure = bool(matches) and str(matches[0].get("node", "")).startswith("op:") and len(
+                    set(matches[0].get("matched", ()))) >= 2
+                matches = knowledge_index.fuse_asks(matches, self.search.rows, text,
+                                                    pinned=max(1 if row else 0, int(sure)), limit=CANDIDATES)
+                matches = knowledge_index.walk(matches, self.search.rows, text, self.beside_pages,
+                                               pinned=max(1 if row else 0, int(sure)), limit=CANDIDATES)
+                if not row:
+                    matches = self.op_before_teacher(matches, text)
             answer["matches"], answer["skills"] = matches, skills
+            # The project type and the style a request names, and their cell. A lookup beside the ranked search:
+            # it changes no match, and an entry is named only by a phrase it is known by.
+            # One word heard alone names a grid entry only beside something the search found: "spreadsheet" is
+            # not yet a batch of videos.
+            heard = [(g, phrase) for g, phrase in heard if " " in phrase or matches]
+            grid = self.grid.find(text, [(g["side"], g["is"]) for g, _ in heard if g.get("grid") == 1]) if not kind else None
+            if grid:
+                answer["grid"] = grid
+                card = self.cell_card(grid)
+                if card:  # read before making: the merged lesson, the proof of this combination and its checks
+                    answer["grid"] = {**grid, "card": card}
+            sim = self.sim_grid.find(text) if not kind else None
+            widened = [(g["side"], g["is"]) for g, _ in heard if g.get("grid") == 2]
+            if widened and not (sim and "project" in sim and "system" in sim):
+                # The simulation grid takes the lexicon only for a whole cell: "water" alone is not a simulation.
+                wide = self.sim_grid.find(text, widened)
+                if wide and "project" in wide and "system" in wide:
+                    sim = wide
+            if sim and "system" in sim:  # a task type alone is not enough to call a request a simulation
+                answer["sim_grid"] = sim
+                card = self.cell_card(sim, "system")
+                if card:
+                    answer["sim_grid"] = {**sim, "card": card}
+            # A request that names a whole cell is led by that cell's pages: the project type's skill, then the
+            # style or system page. Of two cells, the one named by more of the words leads. An exact operation
+            # name keeps its own answer, and the loop page, when asked for, stays first.
+            lead, cell = self.grid_pages(grid, sim if sim and "system" in sim else None)
+            # A cell named by two words only does not displace an operation the search put first. A project type
+            # named alone, by two words or its whole name, leads when the search answered with pages, not with
+            # an operation or with nothing.
+            # A page the lexicon named counts as an operation does: two words of a cell do not displace it. A
+            # project type only the lexicon named leads also when the search itself found nothing.
+            first = matches[0] if matches else {}
+            said_whole = " " in first.get("lexicon", "")
+            # An operation only a second ranking offered (no word of the request matched it) holds nothing.
+            an_op = str(first.get("node", "")).startswith("op:") and ("lexicon" not in first or said_whole) and bool(
+                first.get("matched"))
+            held = an_op or said_whole
+            alone = next((a["project"] for a in (grid, sim) if lead and a and a.get("project", {}).get("path") ==
+                          lead[0]["path"]), None)
+            alone = alone and (len(alone["matched"]) >= 2 or alone.get("whole_name"))
+            # A style named alone leads with its own page, when no simulation system is named beside it: by two
+            # words, its whole name, the lexicon, or when the search itself put that style's graph entry first.
+            style = grid.get("style") if grid and "project" not in grid and not sim else None
+            if style and not (len(style["matched"]) >= 2 or style.get("whole_name") or style.get("lexicon") or str(
+                    first.get("node", "")).startswith("style:" + PurePosixPath(style["path"]).stem)):
+                style = None
+            if text.casefold() not in self.search.exact and (
+                    cell >= 3 or (cell and not held)
+                    or ((matches or not declined) and not an_op and (alone or style))):
+                named = {m["path"] for m in lead}
+                rest = [m for m in matches if m["path"] not in named]
+                keep = 1 if rest and row and rest[0]["path"] == LOOP else 0
+                answer["matches"] = [*rest[:keep], *lead, *rest[keep:]][:CANDIDATES]
+                if not keep and not cell and text.casefold() not in self.search.exact:
+                    answer["matches"] = self.op_before_teacher(answer["matches"], text)
+            listed = self.grid_list(text, grid) if not kind else None
+            if listed:
+                answer["grid_list"] = listed
+            # A request that names a practised grid cell is answered by that cell's card and route, not a short list.
+            carded = any((answer.get(key) or {}).get("card") for key in ("grid", "sim_grid"))
+            if not kind and not carded and text.casefold() not in self.search.exact:
+                choice = knowledge_index.short_list(answer["matches"], self.search.rows, self.page_nodes)
+                if choice:
+                    answer["short_list"] = choice
+            # The fact store: a plain question gets the fact itself, its source and its page, beside the pages.
+            store = knowledge_facts.load(str(self.top)) if not kind else None
+            found = store.find(text, self.fact_entries(answer)) if store else []
+            if found:
+                answer["facts"] = found
+        return answer
+
+    @functools.cached_property
+    def skill_entries(self) -> dict[str, str]:
+        """Each project type's skill page, to its fact entry id (``project:<slug>``), across both grids."""
+        out = {}
+        for name in (GRID, GRID2):
+            try:
+                rows = json.loads(self.locate(name).read_bytes()).get("rows", ())
+            except (OSError, ValueError):
+                continue
+            out.update({f"skills/{row['skill']}/SKILL.md": f"project:{row['slug']}" for row in rows})
+        return out
+
+    def fact_entries(self, answer: Mapping[str, Any]) -> list[str]:
+        """The grid entries and operations a listing named, as fact entry ids: what a fact question is about."""
+        skills = self.skill_entries
+        entries = []
+        for found in (answer.get("grid") or {}, answer.get("sim_grid") or {}):
+            for side in ("project", "style", "system"):
+                path = (found.get(side) or {}).get("path", "")
+                stem = PurePosixPath(path).stem
+                entry = skills.get(path) or {"style": f"style:{stem}", "system": f"column:{stem}"}.get(side)
+                if path and entry:
+                    entries.append(entry)
+        for match in list(answer.get("matches") or ())[:2]:
+            node = str(match.get("node", ""))
+            if node.startswith(("op:", "style:")):
+                entries.append(node)
+            elif match.get("path") in skills:
+                entries.append(skills[match["path"]])
+        return list(dict.fromkeys(entries))
+
+    def answer(self, kind: str | None, words: str | None, budget: Any = None, near: str | None = None) -> dict[str, Any]:
+        """The listing; with ``budget`` (tokens) the short cards an agent reads instead, with a plan first; with
+        ``near`` (a path) that page's typed neighbours as cards."""
+        if budget in (None, "") and not near:
+            return self.with_pipeline(self.listing(kind, words), words)
+        try:
+            limit = max(80, min(int(budget or 600), 4000))
+        except (TypeError, ValueError):
+            raise RenderRefusal("BAD_REQUEST", "budget is a number of tokens, 80 to 4000") from None
+        if near:
+            if near not in self.search.rows:
+                raise RenderRefusal("NOT_FOUND", f"{near} is not a page docs_list names", 404)
+            return knowledge_index.neighbours(near, self.search.links, self.search.rows, limit)
+        listed = self.with_pipeline(self.listing(kind, words), words)
+        out = knowledge_index.cards(listed, self.search.links, limit, self.skill_ops, self.search.rows)
+        if listed.get("pipeline"):
+            out["plan"] = {"pipeline": listed["pipeline"], **out.get("plan", {})}
+        return out
+
+    @functools.cached_property
+    def pipeline_pointers(self) -> dict[str, Any]:
+        """``docs/index/pipeline-pointers.json``: the production pipeline each project type and style follows."""
+        try:
+            return json.loads(self.locate(PIPELINE_POINTERS).read_text(encoding="utf-8"))
+        except OSError:
+            return {}
+
+    @functools.cached_property
+    def pipeline_phrases(self) -> tuple[dict[str, list[tuple[str, ...]]], dict[str, float], dict[str, dict[str, Any]]]:
+        """What each production kind is asked for by, read from its pipeline row: its name, slug, aliases and the
+        phrasings customers use (``asks``) as word sequences, and its typical words and deliverables (``words``) as
+        one-word phrases; then how much each word tells the kinds apart (a word in many kinds' phrases weighs
+        little, a word asking for any production nothing); and each kind's row."""
+        try:
+            rows = [json.loads(line) for line in self.locate(PIPELINES).read_text(encoding="utf-8").splitlines() if line]
+        except OSError:
+            return {}, {}, {}
+        phrases: dict[str, list[tuple[str, ...]]] = {}
+        for row in rows:
+            texts = (row["name"], row["kind"].replace("-", " "), *row.get("aliases", ()), *row.get("asks", ()),
+                     *row.get("words", ()))
+            seqs = {_grid_sequence(t) for t in texts}
+            phrases[row["kind"]] = [q for q in seqs if set(q) - _GRID_GENERIC]
+        weight = _phrase_weights(phrases)
+        return phrases, weight, {row["kind"]: row for row in rows}
+
+    @functools.cached_property
+    def pipeline_pages(self) -> tuple[dict[str, frozenset[str]], dict[str, float]]:
+        """Each production kind's page vocabulary: the words of its own pipeline page (``docs/pipelines/<kind>.md``),
+        and how much each tells the kinds apart. A word counts only when at most ``PAGE_SHARED`` kinds' pages use it,
+        so the stage words every pipeline shares ("story", "edit", "grade") say nothing."""
+        phrases = self.pipeline_phrases[0]
+        bags = {}
+        for kind in phrases:
+            try:
+                text = self.locate(f"docs/pipelines/{kind}.md").read_text(encoding="utf-8")
+            except OSError:
+                continue
+            bags[kind] = frozenset(_grid_sequence(text)) - _GRID_GENERIC
+        return bags, _page_weights(bags)
+
+    def brief_kinds(self, words: str | None, discount: frozenset[str] = frozenset()) -> list[tuple[float, str]]:
+        """The production kinds a brief asks for, best first, scored against each kind's own vocabulary: the weight
+        of the words of every one of its phrases (name, aliases, customer phrasings, typical words) the brief says in
+        order, at most one other word between two of its words (each word counted once), one more for a phrase of
+        two or more words, since it names the kind more surely than its words apart; then ``PAGE_WORD`` of the
+        weight of each other brief word its own page uses and few other kinds' pages do. Only kinds scoring 2 or
+        more are listed. A word in ``discount`` counts ``KIND_SHARE`` of its weight."""
+        phrases, weight, rows = self.pipeline_phrases
+        bags, page = self.pipeline_pages
+        said = _grid_sequence(words or "")
+        # The kind's own name said whole ("a music video", "a commercial") names it outright.
+        named = {kind: NAMED for kind, row in rows.items()
+                 if (seq := tuple(w for w in _grid_sequence(row["name"]) if w not in _GRID_GENERIC))
+                 and _heard(seq, said)}
+        scored = _vocabulary_scores(said, phrases, weight, bags, page, discount=discount, bonus=named)
+        # A kind's ``not_when`` phrases say it is not what is made ("a cartoon" is no live-action film): a brief that
+        # says one and none of the kind's own phrases of two or more words ("real actors") does not ask for it, so
+        # its own medium, or else its style, decides.
+        vetoed = {kind for kind, row in rows.items()
+                  if any(_heard(_grid_sequence(x), said) for x in row.get("not_when", ()) if _grid_sequence(x))
+                  and not any(len(q) >= 2 and _heard(q, said) for q in phrases.get(kind, ()))}
+        return [(v, k) for v, k in scored if k not in vetoed]
+
+    def style_phrase_words(self, words: str | None) -> frozenset[str]:
+        """The words of every style phrase of two or more meaningful words the brief says ("a dusty home movie",
+        "store camera views"): they describe how it looks, so they say less about what is made. A phrase a kind
+        the brief says is also known by ("stop motion", "a music video") stays the kind's."""
+        phrases, weight, _, _ = self.style_vocabulary
+        said = _grid_sequence(words or "")
+        kinds = [set(q) for seqs in self.pipeline_phrases[0].values() for q in seqs if len(q) >= 2 and _heard(q, said)]
+        return frozenset(w for seqs in phrases.values() for q in seqs
+                         if sum(1 for w in set(q) if weight.get(w, 0.0) > 0) >= 2 and _heard(q, said)
+                         and not any(set(q) <= k for k in kinds) for w in q)
+
+    @functools.cached_property
+    def style_vocabulary(self) -> tuple[dict[str, list[tuple[str, ...]]], dict[str, float],
+                                        dict[str, frozenset[str]], dict[str, float]]:
+        """Each style's own vocabulary, as ``pipeline_phrases`` and ``pipeline_pages`` hold a kind's: its name,
+        slug and aliases (grid.json's, its page's front matter and its Chinese names) as phrases; its page's title,
+        description and sub-looks (each one's name, first sentence and the names it is also called) as words."""
+        try:
+            grid = json.loads(self.read(GRID))
+        except (RenderRefusal, ValueError):
+            return {}, {}, {}, {}
+        zh = knowledge_index.names_zh()
+        phrases, bags = {}, {}
+        for column in grid["columns"]:
+            slug = column["slug"]
+            path = self.style_paths.get(slug)
+            head, body = _style_page(self.locate(path).read_text(encoding="utf-8") if path and
+                                     self.locate(path).is_file() else "")
+            texts = (column["name"], slug.replace("-", " "), *column.get("aliases", ()),
+                     *head.get("aliases", ()), *zh.get(f"style:{slug}", ()))
+            phrases[slug] = [q for q in {_grid_sequence(t) for t in texts} if set(q) - _GRID_GENERIC]
+            bags[slug] = frozenset(_grid_sequence(" ".join((head.get("title", ""), head.get("description", ""),
+                                                            body)))) - _GRID_GENERIC
+        return phrases, _phrase_weights(phrases), bags, _page_weights(bags)
+
+    @functools.cached_property
+    def style_descriptions(self) -> tuple[dict[str, frozenset[str]], dict[str, float]]:
+        """Each style's plain description (its page's title and description) as words, and how much each tells the
+        styles apart: what a person says when they describe the look without knowing its name."""
+        bags = {}
+        for slug in self.style_vocabulary[0]:
+            path = self.style_paths.get(slug)
+            head, _ = _style_page(self.locate(path).read_text(encoding="utf-8") if path and
+                                  self.locate(path).is_file() else "")
+            bags[slug] = frozenset(_grid_sequence(" ".join((head.get("title", ""), head.get("description", ""))))) \
+                - _GRID_GENERIC - _DURATION_WORDS
+        return bags, _page_weights(bags)
+
+    def brief_styles(self, words: str | None, kind: str | None = None) -> list[tuple[float, str]]:
+        """The styles a brief asks for, best first, scored as ``brief_kinds`` scores kinds, against each style's own
+        vocabulary (``style_vocabulary``): a style's sub-look words count only beside one of its own phrases, its
+        plain description's words (``style_descriptions``) also without one, when the brief says at least
+        ``DESCRIBED`` of them. With ``kind``, the brief's words that kind's own phrases hold count ``KIND_SHARE``
+        for a style: they say what is made ("my footage", "a Japanese animation"), and the style is what the brief
+        says beyond them."""
+        phrases, weight, bags, page = self.style_vocabulary
+        described, described_weight = self.style_descriptions
+        said = _grid_sequence(words or "")
+        owned = frozenset(w for q in self.pipeline_phrases[0].get(kind, ()) for w in q) & frozenset(said)
+        return _vocabulary_scores(said, phrases, weight, bags, page, need_phrase=True,
+                                  described=(described, described_weight), discount=owned)
+
+    def with_style(self, answer: dict[str, Any], words: str | None, kind: str | None = None) -> dict[str, Any]:
+        """The style a brief asks for, decided by its own vocabulary (``brief_styles``) beside the grid's phrase
+        lookup. The grid hears a style from any one cue in a bag of words ("big eyes", "a kid", "a neon sign"), so it
+        decides only when the vocabulary heard nothing, or when its style scores at least the vocabulary's first:
+        otherwise the vocabulary's first, which weighs every phrase and page word the brief says, is the style.
+        When a second style scores within
+        ``CLOSE_KINDS`` of the first, ``also`` names it: the brief fits both, and the customer decides."""
+        heard = self.brief_styles(words, kind)
+        if not heard:
+            return answer
+        grid = dict(answer.get("grid") or {})
+        found = grid.get("style")
+        have = PurePosixPath(found["path"]).stem if found else None
+        score = dict((slug, value) for value, slug in heard)
+        top_value, top = heard[0]
+        if found and have != top and score.get(have, 0.0) < top_value:
+            found = None
+        if not found and top in self.style_paths:
+            names = {column["slug"]: column["name"] for column in json.loads(self.read(GRID))["columns"]}
+            style = {"name": names.get(top, top), "path": self.style_paths[top], "matched": [], "via": "vocabulary"}
+            grid["style"] = found = style
+            have = top
+        if found and len(heard) > 1:
+            rest = [(value, slug) for value, slug in heard if slug != have and slug in self.style_paths]
+            if rest and rest[0][0] >= CLOSE_KINDS * score.get(have, 0.0) > 0:
+                grid["style"] = {**found, "also": self.style_paths[rest[0][1]]}
+        if grid:
+            answer["grid"] = grid
+        return answer
+
+    def with_pipeline(self, answer: dict[str, Any], words: str | None) -> dict[str, Any]:
+        """The production pipeline an answer belongs to, and which of its stages the request is, beside the matches
+        (it changes no match): the kind the brief's own words ask for (``brief_kinds``) first; when two kinds score
+        within ``CLOSE_KINDS`` of each other, ``also`` names the second and ``ask`` the question that tells them
+        apart. Only a brief that asks for no kind falls to the style's pipeline, then the project type's; with neither, the first pipeline page the matches name when the request
+        asks how a production is run. ``stage`` is ``whole`` or the stage ids of that pipeline the project type is."""
+        point = self.pipeline_pointers
+        if not point:
+            return answer
+        heard = self.brief_kinds(words, self.style_phrase_words(words))
+        answer = self.with_style(answer, words, heard[0][1] if heard else None)
+        grid = answer.get("grid") or {}
+        project = (grid.get("project") or {}).get("skill", "").removeprefix("render-box-")
+        style = PurePosixPath((grid.get("style") or {}).get("path", "")).stem
+        by_project = (point.get("projects") or {}).get(project)
+        by_style = (point.get("styles") or {}).get(style)
+        kind = heard[0][1] if heard else (by_style or by_project or {}).get("pipeline")
+        if kind:
+            stages = by_project["stages"] if by_project and by_project["pipeline"] == kind else ["whole"]
+            answer["pipeline"] = {"path": f"docs/pipelines/{kind}.md", "stage": stages,
+                                  **({"project_pipeline": f"docs/pipelines/{by_project['pipeline']}.md"}
+                                     if by_project and by_project["pipeline"] != kind else {})}
+            if len(heard) > 1 and heard[1][0] >= CLOSE_KINDS * heard[0][0]:
+                rows = self.pipeline_phrases[2]
+                other = heard[1][1]
+                answer["pipeline"]["also"] = f"docs/pipelines/{other}.md"
+                answer["pipeline"]["ask"] = (f"The brief fits both {rows[kind]['name']} and {rows[other]['name']}. "
+                                             f"Ask the customer: {rows[kind]['confirm']} If not: {rows[other]['confirm']}")
+            if not heard:
+                answer["pipeline"]["by"] = "style" if by_style else "project"
+            return answer
+        asked = stems(words or "") & PRODUCTION_WORDS
+        first = next((m for m in answer.get("matches") or () if str(m.get("node", "")).startswith("pipeline:")), None)
+        if asked and first:
+            answer["pipeline"] = {"path": self.beside.get(first["path"], [first["path"]])[0], "stage": ["whole"]}
         return answer
 
     def get(self, path: str | None) -> dict[str, Any]:
-        path = path or MAP
+        path = path or SHORT_MAP
         data = self.read(path)
         suffix = PurePosixPath(path).suffix
         answer = {"schema": "render.docs_get.v1", "path": path, "media_type": MEDIA_TYPES.get(suffix, "text/plain"),
@@ -235,6 +1302,8 @@ class Guides:
                   "files": self.beside.get(path, [])}
         if path.endswith("/SKILL.md") and any(s["path"] == path for s in self.index["skills"]):
             answer["skill_ops"] = self.skill_ops(path)
+        if path in self.styles:
+            answer["style"] = self.styles[path]
         return answer
 
 
@@ -260,6 +1329,151 @@ def stems(text: str) -> frozenset[str]:
                 break
         out.add(word)
     return frozenset(out)
+
+
+#: What a word of a kind's or a style's own page counts beside its named phrases: a page word says less.
+PAGE_WORD = 0.5
+#: A style's plain description counts without one of its phrases when the brief says at least this many of its words.
+DESCRIBED = 2
+#: Words of a length of time ("a sixty-second spot"): a style's description that uses one ("12 frames a second")
+#: is not described by a brief's running time.
+_DURATION_WORDS = frozenset("second seconds minute minutes hour hours frame frames".split())
+#: A brief word the decided kind's own phrases hold counts this share of its weight for a style, and a word of a
+#: style phrase the brief says this share for a kind.
+KIND_SHARE = 0.5
+#: What the kind's own name said whole adds to its score: the brief names it outright.
+NAMED = 2.0
+#: A page word tells kinds or styles apart only when at most this many of their pages use it.
+PAGE_SHARED = 3
+#: Words of a phrase that name nothing ("an ad for our brand"): they weigh nothing and make no phrase longer.
+_FUNCTION_WORDS = frozenset("our ours us his her him hers they their new some all every just very really".split())
+
+
+def _phrase_weights(phrases: Mapping[str, Sequence[tuple[str, ...]]]) -> dict[str, float]:
+    """How much each phrase word tells the entries apart: a word in many entries' phrases weighs little, a word
+    asking for any production nothing."""
+    users: dict[str, set[str]] = defaultdict(set)
+    for name, seqs in phrases.items():
+        for seq in seqs:
+            for w in seq:
+                users[w].add(name)
+    total = len(phrases) or 1
+    return {w: 0.0 if w in _GRID_GENERIC or w in _FUNCTION_WORDS or w in PRODUCTION_WORDS or stems(w) & PRODUCTION_WORDS
+            else math.log(1 + total / len(ks)) for w, ks in users.items()}
+
+
+def _page_weights(bags: Mapping[str, frozenset[str]]) -> dict[str, float]:
+    """The page words that tell entries apart (used by at most ``PAGE_SHARED`` pages), each weighed by how few use it."""
+    users: dict[str, int] = defaultdict(int)
+    for bag in bags.values():
+        for w in bag:
+            users[w] += 1
+    total = len(bags) or 1
+    return {w: math.log(1 + total / n) for w, n in users.items()
+            if n <= PAGE_SHARED and len(w) > 2 and not w.isdigit() and w not in PRODUCTION_WORDS
+            and w not in _FUNCTION_WORDS}
+
+
+def _han_said(phrase: tuple[str, ...], said: tuple[str, ...]) -> bool:
+    """A Chinese or Japanese phrase, read as overlapping character pairs, is said when its pairs that do not straddle
+    a word (every other pair, and the last) come in order, each within a few pairs of the one before: 日本动画 is
+    heard in 日本电视动画, where the pair 本动 never occurs."""
+    chunks = [*phrase[0::2], *((phrase[-1],) if len(phrase) % 2 == 0 else ())]
+    for start in (i for i, w in enumerate(said) if w == chunks[0]):
+        at = start
+        for chunk in chunks[1:]:
+            nxt = next((j for j in range(at + 1, min(at + 5, len(said))) if said[j] == chunk), None)
+            if nxt is None:
+                break
+            at = nxt
+        else:
+            return True
+    return False
+
+
+def _heard(phrase: tuple[str, ...], said: tuple[str, ...]) -> bool:
+    if len(phrase) >= 2 and all(_HAN_RUN.fullmatch(w) and len(w) == 2 for w in phrase) and all(
+            a[1] == b[0] for a, b in zip(phrase, phrase[1:])):
+        return _han_said(phrase, said)
+    return _said_near(phrase, said)
+
+
+def _vocabulary_scores(said: tuple[str, ...], phrases: Mapping[str, Sequence[tuple[str, ...]]],
+                       weight: Mapping[str, float], bags: Mapping[str, frozenset[str]],
+                       page: Mapping[str, float], need_phrase: bool = False,
+                       described: tuple[Mapping[str, frozenset[str]], Mapping[str, float]] | None = None,
+                       discount: frozenset[str] = frozenset(),
+                       bonus: Mapping[str, float] | None = None) -> list[tuple[float, str]]:
+    """Each entry's score for a brief against its own phrases and page words (see ``Guides.brief_kinds``), best
+    first; only entries scoring 2 or more. With ``need_phrase``, page words count only for an entry one of whose
+    own phrases the brief says: a long page shares words with any brief by chance. ``described`` (bags and their
+    weights) are words that count without a phrase, when the brief says at least ``DESCRIBED`` of them; a word in
+    ``discount`` counts ``KIND_SHARE`` of its weight in the order, though the entry is listed when it would score 2
+    or more without the discount; ``bonus`` adds to an entry's score."""
+    words, out = frozenset(said), []
+    for name, seqs in phrases.items():
+        whole = _entry_score(name, seqs, said, words, weight, bags, page, need_phrase, described, {}) + \
+            (bonus or {}).get(name, 0.0)
+        if whole < 2.0:
+            continue
+        score = _entry_score(name, seqs, said, words, weight, bags, page, need_phrase, described,
+                             {w: KIND_SHARE for w in discount}) + (bonus or {}).get(name, 0.0) if discount else whole
+        out.append((round(score, 2), name))
+    return sorted(out, key=lambda r: (-r[0], r[1]))
+
+
+def _entry_score(name: str, seqs: Sequence[tuple[str, ...]], said: tuple[str, ...], words: frozenset[str],
+                 weight: Mapping[str, float], bags: Mapping[str, frozenset[str]], page: Mapping[str, float],
+                 need_phrase: bool, described: tuple[Mapping[str, frozenset[str]], Mapping[str, float]] | None,
+                 share: Mapping[str, float]) -> float:
+    """One entry's score for ``_vocabulary_scores``, each word in ``share`` counted at that share."""
+    discount = frozenset(share)
+    heard = [q for q in seqs if _heard(q, said)]
+    counted = set().union(*heard) if heard else set()
+    # A phrase of two or more meaningful words adds one, once per phrase that no longer heard phrase holds.
+    long = [set(q) for q in heard if sum(1 for w in set(q) if weight.get(w, 0.0) > 0) >= 2]
+    score = sum(weight.get(w, 0.0) * share.get(w, 1.0) for w in counted) + \
+        sum(1 for q in long if not any(q < o for o in long) and not q <= discount)
+    if described:
+        plain = (words & described[0].get(name, frozenset())) - counted
+        plain = {w for w in plain if described[1].get(w, 0.0) > 0}
+        if len(plain) >= DESCRIBED:
+            score += PAGE_WORD * sum(described[1][w] * share.get(w, 1.0) for w in plain)
+            counted = counted | plain
+    if heard or not need_phrase:
+        score += PAGE_WORD * sum(page.get(w, 0.0) * share.get(w, 1.0)
+                                 for w in (words & bags.get(name, frozenset())) - counted)
+    return score
+
+
+def _style_page(text: str) -> tuple[dict[str, Any], str]:
+    """A style page's front matter (title, description, aliases) and the words of its sub-looks: each one's name,
+    first sentence and the names it is also called."""
+    head: dict[str, Any] = {}
+    if text.startswith("---"):
+        for line in text.split("---", 2)[1].splitlines():
+            key, _, value = line.partition(":")
+            if key.strip() in ("title", "description"):
+                head[key.strip()] = value.strip()
+            elif key.strip() == "aliases":
+                head["aliases"] = [a.strip() for a in value.split(",") if a.strip()]
+    subs = []
+    for line in text.splitlines():
+        m = re.match(r"- \*\*(.+?)\*\*\s*(.*)", line)
+        if m:
+            rest = m.group(2).split("Differs by:")[0]
+            first = rest.split(". ")[0]
+            also = re.search(r"Also called ([^.]+)\.", rest)
+            subs.append(" ".join((m.group(1), first, also.group(1) if also else "")))
+    return head, " ".join(subs)
+
+
+#: A second kind scoring at least this share of the first is named beside it, with the question that decides.
+CLOSE_KINDS = 0.75
+
+#: Words that ask how a production is run, stage by stage: with one of them, an answer names its pipeline page.
+PRODUCTION_WORDS = stems("pipeline pipelines production produce studio stages department departments process workflow "
+                         "schedule greenlight greenlighting step by step walkthrough")
 
 
 def ranked(rows: list[dict[str, Any]], wanted: list[str], need: int = 2, limit: int = CANDIDATES,
@@ -345,10 +1559,15 @@ def _alias_key(text: str) -> str:
     return " ".join(_WORDS.findall(text.casefold()))
 
 
+#: A one-letter head joined by a hyphen ("b-roll", "x-ray", "e-commerce") is a word of its own: it is kept whole
+#: beside its tail, which a single letter alone would otherwise leave as the only word.
+_LETTER_COMPOUND = re.compile(r"\b([^\W\d_])-([^\W\d_]{2,})")
+
+
 def _terms(text: str) -> dict[str, str]:
     """A distinct concept casts one vote. Keep the reader's spelling for the explanation."""
     result = {}
-    words = " ".join(_WORDS.findall(text.casefold()))
+    words = " ".join(_WORDS.findall(_LETTER_COMPOUND.sub(r"\1\2 \2", text.casefold())))
     for word in _PHRASE.sub(lambda m: _PHRASES[m.group()], words).split():
         if len(word) < 2 or word in _IGNORED:
             continue
@@ -417,6 +1636,32 @@ def _topic_matches(query: str, words: set[str], columns: tuple[str, ...]) -> lis
 # Natural instructions can omit indexed names. Require evidence from every
 # column. Never infer an operation from a subject (or a shared verb) alone.
 _BRIEFS = (
+    ('audio.transcribe', 'voice samples|voice clips|speech samples|spoken take|录音|人声', 'transcribe|transcription|转写|听写'),
+    ('audio.clean', 'recording|voice clips|voice samples|spoken take|录音|人声', 'hiss|hum|background noise|denoise|降噪|去噪'),
+    ('audio.voice_convert',
+     'spoken take|spoken recording|recorded speech|voice clip|vocal take|dialogue|录音|人声',
+     'sound like|sound more like|match the voice|match the speaker|像另一个人|换成', 'make|change|transform|convert|transfer|改成|转换|变成|替换|让',
+     'timing|delivery|pauses|rhythm|cadence|performance|停顿|节奏|语速'),
+    ('audio.speaker_match',
+     'voice clips|audio clips|voices|voice samples|speech samples|人声样本',
+     'voice similarity|same speaker|same voice|speaker similarity|同一说话人'),
+    ('motion.retarget',
+     'skeleton|armature|rig|骨架|骨骼',
+     'motion|animation|dance|动作|动画',
+     'different skeleton|another rig|another character|另一套|另一个角色|不同骨架|目标骨骼'),
+    ('video.camera_solve',
+     'camera|lens|相机|摄影机',
+     'focal length|extrinsics|orientation|焦距|外参|朝向',
+     'recover|estimate|calibrate|solve|反求|反推|标定|估算'),
+    ('measure.trajectory',
+     'measured path|reference path|实测路径|观测路径|参考路径',
+     'predicted path|candidate path|预测路径|候选路径|仿真路径',
+     'deviation|error|distance|误差|偏差|距离'),
+    ('media.probe',
+     'file|movie|clip|footage|文件|素材',
+     'codec|codecs|bitrate|编码器|码率',
+     'frame rate|duration|resolution|帧率|分辨率|时长'),
+
     # Model fitting, simulation, control and geometry.
     ('physics.control',
      'gripper|actuator|robot|simulated|robotic arm|end effector|mjcf|mujoco|夹爪|机械手|末端执行器|机械臂|执行器|仿真',
@@ -505,6 +1750,8 @@ _BRIEFS = (
      'clip|video|footage|recording|录像|视频|实拍'),
     ('image.inpaint', 'marked area|painted mask|white mask|涂白|刷白|白色蒙版|涂抹区域',
      'erase|remove|擦掉|抹去|去除|擦除', 'restore|fill|repair|补齐|补全|修复|填补'),
+    ('image.depth_layers', 'panel|comic|illustration|painting|flat art|artwork|漫画|分镜|插画|画作|原画',
+     'depth layers|layers|planes|parallax|2.5d|分层|图层|景深层|视差', 'split|separate|cut into|拆|拆分|分离|切成'),
     ('audio.speak', 'sentences|lines|paragraph|句子|几句|两句|台词|一段话',
      'narrator|voiceover|spoken|read aloud|朗读|念|读出', 'delivery|spoken take|tone|voice|语气|口气|语调|声线'),
     ('audio.adr', 'line|sentence|phrase|句子|台词|对白',
@@ -547,8 +1794,10 @@ _BRIEFS = (
     ('audio.line_check',
      'script|dialogue|lines|written line|written script|scripted words|scripted line|文案|脚本|台词|台本|对白|原稿',
      'misread|omissions|skip|skipped|skipping|omitted|word error|missing words|漏读|错词|错读|读错|念成|说错|漏念|念错|逐字核对|逐句核对'),
+    ('board.from_previs', 'previs|previsualization|预演|预可视化',
+     'frames|panels|images|分镜清单|图片|镜头数据', 'storyboard|animatic|分镜板|动态分镜'),
     ('audio.clean',
-     'interview|speech|recording|voiceover|dialogue|采访|录音|人声|对白',
+     'interview|speech|recording|podcast|voiceover|dialogue|采访|录音|人声|对白|播客',
      'buzz|buzzing|hiss|humming|hum|background noise|denoise|底噪|噪声|杂音|电流声|降噪|嗡嗡'),
     ('audio.transcribe',
      'speech|recording|interview|discussion|podcast|旁白|录音|采访|语音',
@@ -606,6 +1855,10 @@ _BRIEFS = (
      'dancer|pose|performer|人体|舞者|关节',
      'elbow|shoulder|knee|wrist|膝盖|手肘|手腕|肩膀',
      'track|positions|coordinates|keypoints|坐标|位置|轨迹|关键点'),
+    ('face.head_fit',
+     'face|head|portrait|selfie|脸|头部|人脸|肖像',
+     '3d mesh|face mesh|head pose|head tracking|3d head|三维人脸|人脸网格|头部姿态|头部跟踪',
+     'fit|reconstruct|track|estimate|build|拟合|重建|跟踪|估计'),
     ('video.camera_solve',
      'camera|lens|相机|摄影机|机位',
      'tracking|camera move|motion|trajectory|运动轨迹|跟踪|移动路径',
@@ -628,6 +1881,58 @@ _BRIEFS = (
      'browser|html|webpage|web page|网页|页面动画',
      'record|capture|video|帧率|录制|录成视频|录成',
      'fps|frame rate|transparent|animation|动效|透明通道|动画'),
+    ('svg.render',
+     'svg',
+     'png|jpeg|jpg',
+     'rasterize|rasterise|render to|export at|输出成|导一张|导出为|渲染成|栅格化'),
+    ('audio.adr',
+     'finished mix|soundtrack|final cut|成片|混音|原片',
+     'line|voiceover|narration|dialogue|一句|那句|旁白|台词|对白',
+     'replacement take|new take|pickup|rerecorded|补录|重录|重配',
+     'replace|swap|align|替换|对齐|换进去|换掉'),
+    ('audio.clean',
+     'recording|interview|voiceover|dialogue|录音|人声|采访',
+     'buzz|hiss|hum|noise|噪音|杂音|底噪',
+     'reduce|quiet|denoise|remove|suppress|减轻|消除|去掉|降噪'),
+    ('svg.trace',
+     'scanned|scan|bitmap|raster|位图|扫描',
+     'vector|vectorize|vectorise|vector paths|矢量',
+     'svg|editable paths|paths|路径'),
+    ('sound.spatial',
+     'sound|audio|recording|source|声音|录音|声源',
+     'headphones|binaural|ambisonics|耳机|双耳|全景声',
+     'left|right|moving|move|motion|pass|passes|around|behind|distance|左右|左边|右边|绕过|身后|移动'),
+    ('physics.fit',
+     'damping|stiffness|friction|joint inertia|阻尼|刚度|摩擦|惯量',
+     'tune|tuning|optimize|optimise|adjust|调参|优化|调整',
+     'observed|measured|target motion|motion data|bounds|实测|观测|目标轨迹|参数范围'),
+    ('image.pixel_clean',
+     'pixel art|pixelated|sprite|像素风|像素画|像素图',
+     'grid|uneven cells|palette|limited colors|limited colours|格子|网格|调色板|颜色数量|格点'),
+    ('crowd.run',
+     'crowd|pedestrians|people|visitors|walkers|人群|行人|游客',
+     'walk|walking|steer|steering|move|simulate|行走|移动|模拟',
+     'obstacles|avoid|avoiding|around|exits|collisions|goals|避让|绕开|避障|出口|障碍物'),
+    ('video.camera_solve',
+     'camera|lens|相机|摄影机|机位',
+     'poses|positions|pose|position|orientations|path|extrinsics|位置|姿态|朝向|轨迹',
+     'recover|estimate|calibrate|solve|infer|反求|反推|标定|估算|解算'),
+    ('video.segment',
+     'clip|video|footage|视频|短片|录像|影片',
+     'isolate|cut out|track|rotoscope|separate|抠出|抠出来|分割|跟踪|抠像',
+     'alpha|transparent|mask|cutout|moving object|透明|遮罩|蒙版|运动物体'),
+    ('video.grade_match',
+     'reference|reference clip|reference image|sample clip|参考图|参考片|参考画面|样片',
+     'grade|grading|color|colour|look|色调|色彩|调色',
+     'cube|lut|color match|colour match|调色|匹配|色调一致|套用'),
+    ('media.concat',
+     'clips|clip|videos|footage|片段|素材|视频',
+     'seconds|time ranges|in points|subclips|秒|时间段|入点',
+     'one mp4|single mp4|one movie|one file|single file|single movie|combined clip|一个文件|一段视频|拼在一起|合成一条'),
+    ('video.lip_sync',
+     'lip movements|lip movement|mouth|口形|口型|嘴型|嘴形|唇形',
+     'recorded dialogue|replacement dialogue|dubbed|new line|配音|重录|新录|补录',
+     'align|sync|match|adjust|change|对齐|调整|改一下|同步|修改|改成'),
     ('svg.trace', 'bitmap|raster image|位图|点阵图', 'vectorize|vectorise|trace|tracing|outline|矢量|描成|描摹'),
 )
 _SIGNALS = tuple((op, tuple(tuple(term if not term.isascii() else " " + term + " " for term in group.split("|"))
@@ -638,7 +1943,7 @@ _OTHER = re.compile(
     r"library (?:branch|hours|card)|(?:passive|active) voice|grammar|meeting agenda|"
     r"meeting rooms?|conference rooms?|expense reports?|business trips?|reimbursements?|in prose|"
     r"(?:enrolment|enrollment|registration|application) deadlines?|(?:what|which) size (?:fits|should i buy)|"
-    r"shampoos?|conditioners?|hair care products?|skin care products?|cosmetics?|"
+    r"shampoos?|(?<!air )conditioners?|hair care products?|skin care products?|cosmetics?|"
     r"library fines?|wall outlet|"
     r"watch face|clock face|(?:football|basketball|soccer) (?:game|match)|pitch (?:a |the )?tent|election poll(?:s|"
     r"ing)?|hotel rooms?|book a room|crop rotation)\b")
@@ -659,7 +1964,28 @@ _PRODUCTION = re.compile(
 # Do not match an affirmative "with consent" or a request for an operation's docs.
 _PHYSICAL_LABEL = re.compile(
     r"\b(?:safety|hazard|warning|compliance) (?:label|sticker)s?\b|安全标贴|警告标签|合规贴纸")
+# Literary criticism can mention a media object as part of the phrase under discussion.
+_LOST_FILE = re.compile(r"\b(?:recover|restore|retrieve|get back|bring back|undelete)\b.{0,100}\b(?:deleted|erased|lost|trash|recycle bin)\b|\b(?:deleted|lost|erased)\b.{0,80}\b(?:recover|restore|retrieve|get back)\b|(?:找回|恢复).{0,16}(?:删除|丢失|误删)|(?:误删|删除).{0,16}(?:恢复|找回)")
+_FILE_NOUN = re.compile(r"\b(?:photos?|videos?|files?|pictures?|images?|recordings?|documents?|clips?|albums?)\b|照片|视频|图片|文件|录音")
+_SPEECH_BOUNDARY = re.compile(r"\b(?:voice activity|speech boundaries|speech spans|(?:speech|speaking|talking|dialogue) (?:begins?|starts?|stops?|ends?))\b|语音活动|说话起止|语音边界")
+_SPEECH_REVIEW = re.compile(r"\b(?:alternate transcript|second (?:transcript|opinion|pass)|compare voices|voices match|speaker similarity|speaker comparison)\b|第二份转写|复核转写|声纹比对")
+_PROSE = re.compile(
+    r"\b(?:what (?:does|do|did) .{1,42} mean by|what is meant by|(?:suggest|draft|write|prepare) .{0,35}interview questions?)\b|\b(?:line|slogan|tagline|headline|phrase|wording|copy|dialogue)\b.{0,80}\b(?:sound|feel|seem)s? too \w+|\b(?:why (?:does|do|is)|reviewing (?:a |the )?.{0,24}pitch)\b.{0,115}\b(?:feel|seem|dramatic|frustrating|confusing)\b|这个词.{0,8}什么意思|(?:片名|台词|标题).{0,16}(?:听起来|是否太|是不是太)|"
+    r"\b(?:writing|storytelling|screenwriting) (?:advice|tips|suggestions)\b|"
+    r"\b(?:written|literary|verbal) portrait\b|\b(?:film|book|movie) review\b.{0,75}\b(?:vague|phrasing|wording|redundant|clich[eé])\b|\b(?:brief|short|plain|simple) definition\b|(?:写作|行文|措辞)(?:建议|技巧|指导)|(?:文字|文章|文稿|小说|散文).{0,36}(?:修改意见|点评|润色|写作建议)|\b(?:critique|feedback|advice|suggestions)\b.{0,60}\b(?:prose|paragraph|essay|writing|written review|written film review|novel|wording)\b")
+_MEDIA_OUTPUT = re.compile(
+    r"\b(?:render|generate|animate|transcribe|extract|narrate|illustrate|subtitle|export)\b|制作|生成|渲染|导出|转写|\b(?:trim|denoise|dub|cut|caption|crop)\b|\b(?:remove|reduce|clean|suppress)\b.{0,32}\b(?:noise|hiss|hum|buzz|audio|recording)\b|降噪|去噪|剪辑|剪切|配音|加字幕")
+
+
+def _off_topic(key: str) -> bool:
+    if _LOST_FILE.search(key) and _FILE_NOUN.search(key):
+        return True
+    return bool(_PROSE.search(key) and not _MEDIA_OUTPUT.search(key))
+
+
 _INQUIRY = re.compile(
+    r"^(?:(?:please|can you|could you) )?(?:draft|write|compose) (?:a |an |the )?(?:short |brief )?e-?mail\b|"
+    r"^(?:请|帮我|请帮我)?(?:写|起草)(?:一封)?(?:简短的)?邮件|"
     r"\b(?:(?:not |\w+n['’]t )(?:yet )?(?:have|obtain(?:ed)?|received?|secured?|give[ns]?|grant(?:ed)?) "
     r"(?:[\w'’]+ ){0,5}(?:permission|consent)|"
     r"(?:no|without|needs?|lacks?|lacking|withdrew|revoked|withheld) (?:[\w'’]+ ){0,2}(?:permission|consent)|"
@@ -678,6 +2004,7 @@ _MISSING_MASK = re.compile(
     r"\b(?:no|without|missing)(?: a| any)? (?:mask|matte)\b|(?:没有|无|缺少)(?:蒙版|遮罩|掩码)", re.IGNORECASE)
 # Treat a request to protect the existing voice as a constraint, never as an
 # instruction to transfer it. Do not let the expression cross into a second clause.
+_DECLINED_VOICE = re.compile(r"\b(?:don['’ ]?t|do not|never|avoid|skip|not to) (?:make|making|change|changing|convert|converting|transform|transforming)\b.{0,65}\b(?:sound like|sound more like|voice|timbre)\b|(?:不要|别|不想).{0,14}(?:换声|变声|换成|音色)", re.IGNORECASE)
 _KEEP_VOICE = re.compile(
     r"\b(?:keep(?:ing)?|retain(?:ing)?|preserv(?:e|ing)|maintain(?:ing)?|protect(?:ing)?|"
     r"(?:without|not|never|don['’]t)\s+(?:chang\w*|alter\w*|replac\w*))"
@@ -711,6 +2038,9 @@ def _brief(text: str) -> tuple[str, list[str]] | None:
         best.pop("blender.render", None)
     if "media.transcode" in best or "media.concat" in best:
         best.pop("media.probe", None)
+    if re.search(r"\b(?:transcribe|transcription|denoise|clean up|reduce noise|remove (?:the |background )?(?:noise|hum|hiss|buzz))\b|转写|听写|降噪|去噪", text):
+        best.pop("audio.speaker_match", None)
+        best.pop("audio.voice_convert", None)
     choices = sorted(best.items(), key=lambda row: -len(row[1]))
     if choices and (len(choices) == 1 or len(choices[0][1]) > len(choices[1][1])):
         return choices[0]
@@ -985,7 +2315,7 @@ _ADMIN_TASK = re.compile(
 _MEDIA_TASK = re.compile(
     r"\b(?:animate|generate|render|editing|synthesi[sz]e|simulate|transcribe|compose|record|"
     r"mask|replace|compare|extract|align|measure|convert|visuali[sz]e)\b|制作|动画|生成|渲染|提取|"
-    r"替换|转写|合成|录制|换脸|克隆|对齐|测量|绘制|转成")
+    r"替换|转写|合成|录制|换脸|克隆|对齐|测量|绘制|转成|(?:修改|调整|改一下|同步).{0,16}(?:嘴型|口型|唇形|嘴形)")
 
 
 _HELP = re.compile(r"\b(?:workflow|guide|instructions|tutorial|steps|checklist|manual)\b|流程|指南|教程|步骤|说明|清单")
@@ -1154,9 +2484,7 @@ class Search:
             self.add(path, row["description"], 3)
             self.add(path, path, 2)
             self.exact[row["title"].casefold()].add(path)
-            if row["kind"] == "node":
-                continue
-            for file in (path, *guides.beside.get(path, ())):
+            for file in (() if row["kind"] == "node" else (path,)) + tuple(guides.beside.get(path, ())):
                 if not file.lower().endswith((".md", ".markdown")):
                     continue
                 try:
@@ -1169,6 +2497,11 @@ class Search:
         pages = {row["node"]: row["path"] for row in guides.node_rows}
         for node in guides.graph["nodes"]:
             path = pages.get(node["id"])
+            if path and node.get("locator") in guides.styles:
+                try:  # a style is searched by its own file's words as well as its entry's
+                    self.add(path, guides.read(node["locator"]).decode("utf-8"), 1)
+                except (RenderRefusal, UnicodeDecodeError):
+                    pass
             if path:
                 # Limitations often mention unrelated tools. Use only the
                 # title as a low-weight cue and never as an operation alias.
@@ -1231,6 +2564,8 @@ class Search:
         key = query.strip().casefold()
         exact = key in self.exact or key in self.filenames or _alias_key(key) in self.aliases
         if kind in (None, "node", "skill") and not exact:
+            if not kind and _off_topic(key):
+                return [], []
             if _INQUIRY.search(key) or (_PHYSICAL_LABEL.search(key) and not _PRODUCTION.search(key)):
                 return [], []
             # A provider or input prerequisite belongs to a lesson, not a local job.
@@ -1249,9 +2584,9 @@ class Search:
                 if not path or kind == "node":
                     return [], []
                 return [{**shown(self.rows[path]), "via": [], "matched": []}], [path]
-        if kind in (None, "node", "skill") and not exact and _KEEP_VOICE.search(query):
+        if kind in (None, "node", "skill") and not exact and (_KEEP_VOICE.search(query) or _DECLINED_VOICE.search(query)):
             # Rank the requested edit without scoring the protected attribute.
-            hits, skills = self._resolve(kind, _KEEP_VOICE.sub(" ", query).strip(), ())
+            hits, skills = self._resolve(kind, _KEEP_VOICE.sub(" ", _DECLINED_VOICE.sub(" ", query)).strip(), ())
             teacher = self.companions.get("skills/render-box-identity/voice_clone.py")
             if hits and hits[0].get("type") == "op" and hits[0]["title"] != "audio.voice_convert":
                 if teacher in self.taught.get(hits[0]["title"], ()):
@@ -1260,9 +2595,78 @@ class Search:
                     and row["path"] != teacher and not (teacher and row.get("node") == "skill:render-box-identity")]
             return hits, [p for p in skills if p != teacher]
         hits, skills = self._resolve(kind, query, primary)
+        # Speech-boundary analysis plus transcript review spans several tools.
+        # Lead with the installed workflow while keeping individual operations discoverable.
+        if kind in (None, "skill") and not exact and _SPEECH_BOUNDARY.search(key) and _SPEECH_REVIEW.search(key):
+            teacher = self.skills.get("render-box-speech-recognition-detail")
+            if teacher:
+                lesson = {**shown(self.rows[teacher]), "matched": [], "via": []}
+                hits = [lesson, *(h for h in hits if h["path"] != teacher)][:CANDIDATES]
+                skills = list(dict.fromkeys([teacher, *skills]))[:5]
         if not exact and _verification_only(kind, hits, key):
             hits = _without_face_edits(hits)
         return hits, skills
+
+    def with_context(self, key: str, hits: list[dict], skills: list[str]) -> tuple[list[dict], list[str]]:
+        """Keep the method apart from the project and style readings. None grants a receipt."""
+        if (key in self.exact or key in self.filenames or _alias_key(key) in self.aliases
+                or _INQUIRY.search(key) or _off_topic(key) or _CONTEXT_ONLY.search(key)):
+            return hits, skills
+        world = self.skills.get("render-box-worlds")
+        cue = _ongoing(key)
+        skip = _SKIP_SAVE.search(key)
+        mentioned = re.search(r"\b(?:worlds?(?! rules)|versions?|checkpoint|branch|fork)\b|世界|分支", key)
+        if world and (skip or (not cue and not mentioned)):
+            hits = [h for h in hits if h["path"] != world]
+            skills = [s for s in skills if s != world]
+        if world and cue and not skip:
+            hits = [{**shown(self.rows[world]), "via": [], "matched": [cue[0]]},
+                    *(h for h in hits if h["path"] != world)]
+            skills = [world, *(s for s in skills if s != world)]
+        if (re.search(r"\b(?:blender|blend)\b", key)
+                and re.search(r"\b(?:relight|change (?:the )?lighting|adjust (?:the )?lights?)\b|重新布光|重新打光", key)
+                and not re.search(r"\b(?:estimate|fit|infer|recover|measurement|match|solve)\b|估算|反推", key)):
+            # Directing light on a scene differs from fitting a real light to measurements.
+            for name in ("render-studio-lighting", "render-box-blender"):
+                teacher = self.skills.get(name)
+                if teacher:
+                    pos = int(bool(skills and skills[0] == world))
+                    hits = [h for h in hits if h["path"] != teacher]
+                    hits.insert(pos, {**shown(self.rows[teacher]), "via": [], "matched": ["blender"]})
+                    skills = [p for p in skills if p != teacher]
+                    skills.insert(pos, teacher)
+        # Exact lookups stay exact. In a mixed request keep the first method in view.
+        at = int(bool(skills and world == skills[0]))
+        for name, pattern in _STYLE:
+            style = self.skills.get(name)
+            if style and (match := pattern.search(key)):
+                if any(h.get("type") == "op" for h in hits[:at + 1]):
+                    at += 1
+                hits = [h for h in hits if h["path"] != style]
+                hits.insert(at, {**shown(self.rows[style]), "via": [], "matched": [match[0]]})
+                skills = [s for s in skills if s != style]
+                skills.insert(at, style)
+                break
+        else:
+            # Every ongoing project needs a target even when the brief names
+            # no particular style. Do not displace a specific method.
+            planning = self.skills.get("render-box-planning")
+            if at and planning and planning not in skills[:4]:
+                hits = [h for h in hits if h["path"] != planning]
+                hits.insert(2, {**shown(self.rows[planning]), "via": [world], "matched": []})
+                skills.insert(2, planning)
+            if at and (direction := self.skills.get(_direction(key))) and direction not in skills[:4]:
+                hits = [h for h in hits if h["path"] != direction]
+                hits.insert(3, {**shown(self.rows[direction]), "via": [world], "matched": []})
+                skills.insert(3, direction)
+        # A task can imply a project while asking primarily for a creative
+        # technique. Keep its best method first in matches, and the world first
+        # in the independent list of required reading.
+        if (len(hits) > 1 and hits[0]["path"] == world and hits[1].get("matched") and cue and not mentioned
+                and not _SAVE_PROJECT.search(key) and not _CONTINUING.search(key)
+                and not re.search(r"\b(?:project|editable|handoff|resume)\b|工程|存档|交接", key)):
+            hits[0], hits[1] = hits[1], hits[0]
+        return hits[:CANDIDATES], list(dict.fromkeys(skills))[:5]
 
     def _resolve(self, kind: str | None, query: str, primary) -> tuple[list[dict], list[str]]:
         hits, skills = self._rank(kind, query, primary)
@@ -1472,7 +2876,8 @@ class Search:
 
         results, skills = [], []
         teachers = self.taught.get(query.casefold())
-        order = sorted(ranked_paths, key=lambda p: (-ranked_paths[p][0], p))
+        # Equal scores (every skill a linked operation lends to) fall to the more specialized teacher, then the path.
+        order = sorted(ranked_paths, key=lambda p: (-ranked_paths[p][0], self.breadth(p)))
         # An installed operation ID leads a mixed lookup, even when its teachers fill the shortlist.
         # A shortened sentence retried by the resolver has no original primary list.
         if kind is None and teachers and primary:
@@ -1523,7 +2928,7 @@ GUIDES = Guides(Path(__file__).resolve().parent)
 
 
 async def _list(host: Any, tenant: Any, path: dict, query: Mapping[str, str], body: Any) -> Any:
-    return GUIDES.listing(query.get("kind"), query.get("q"))
+    return GUIDES.answer(query.get("kind"), query.get("q"), query.get("budget"), query.get("near"))
 
 
 async def _get(host: Any, tenant: Any, path: dict, query: Mapping[str, str], body: Any) -> Any:
@@ -1533,17 +2938,25 @@ async def _get(host: Any, tenant: Any, path: dict, query: Mapping[str, str], bod
 VERBS = (
     Verb("docs_list", "GET", "/render/docs",
          arguments(kind={"type": "string", "enum": list(KINDS)},
-                   q={"type": "string", "description": "A task, keyword or operation. Search titles, aliases, "
-                      "lessons and linked concepts. Inspect matches and skills for relevant reading."}),
+                   q={"type": "string", "description": "A task, keyword, operation or a plain question in "
+                      "English (\"what loudness should a short's mix hit?\"). Search titles, aliases, lessons and "
+                      "linked concepts. Inspect facts, matches and skills."},
+                   budget={"type": "integer", "minimum": 80, "maximum": 4000, "description": "Answer as short cards "
+                           "within this many tokens: a plan (skill, style or system page, operations), then each "
+                           "page's path, title, one line, why it matched and the pages to read next."},
+                   near={"type": "string", "description": "A path docs_list names: answer its typed neighbours "
+                         "as cards instead (budget applies; default 600 tokens)."}),
          "render.docs_list.v1",
          "Lists the engine's own skills, documents and worked examples as {start_here, index, guides: [{kind, path, "
          "title, description}]}; kind is doc, skill, example or node (a knowledge-graph node: a method, tool, "
          "format, model, source or verifier, with its typed links). Nodes are listed when asked for by kind or by words. "
-         "Search with q for ranked matches with evidence paths and suggested skills. Read a relevant SKILL.md before MCP compute. "
+         "Search with q for ranked matches with evidence paths and suggested skills; a question also gets facts: [{id, "
+         "fact, kind, page, source}], the fact itself with its source and page. Unsure of a creative choice, a setting "
+         "or a tool, or do not remember? Ask here in plain words before you guess. Read a relevant SKILL.md before MCP compute. "
          "start_here is the reading order for an agent that is new here. Read any listed path with docs_get. Any key may read, and nothing is metered.",
          "read", "none", call=_list),
     Verb("docs_get", "GET", "/render/docs/get",
-         arguments(path={"type": "string", "description": f"A path docs_list names; {MAP}, the short map, when absent."}),
+         arguments(path={"type": "string", "description": f"A path docs_list names; {SHORT_MAP}, the short map, when absent ({MAP} is the full list)."}),
          "render.docs_get.v1",
          "One file of the engine's guides as {path, media_type, bytes, sha256, text, files}: a document, a skill's "
          "SKILL.md or another of its files, or a file of a worked example; files names the rest of a guide's files when "

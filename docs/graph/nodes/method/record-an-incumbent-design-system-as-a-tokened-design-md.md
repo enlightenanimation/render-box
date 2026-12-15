@@ -5,8 +5,9 @@ Method · `method:record-an-incumbent-design-system-as-a-tokened-design-md`
 Write DESIGN.md at the project root in the DESIGN.md format: YAML tokens (normative) followed by fixed prose sections, extracted from the existing code, so later agents stay on-brand; separately consolidate repeated patterns into shared components.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/document.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: design system extraction, design tokens
-- 'design tokens' also names, in rank order: `method:layer-design-tokens-primitive-semantic-component`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:turn-reference-looks-into-a-code-drawable-style-preset`
+- 'design tokens' also names, in rank order: `skill:render-box-ui-screen-and-design-system`, `method:layer-design-tokens-primitive-semantic-component`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:turn-reference-looks-into-a-code-drawable-style-preset`
 
 ## When to use
 

@@ -5,6 +5,7 @@ Method · `method:balance-a-game-economy-with-resource-ledgers-and-paired-replay
 Write a ledger of every source, sink, cap and timing per scarce resource, reconcile it on logged turns, and find dominant or dead choices with restricted policies and paired replays from the same state.
 
 - Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/ga-economy-balance/SKILL.md
+- First published 2026-12-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/Game-Anything)
 - Also called: dominant strategy, economy tuning, game balance, paired replay, resource ledger
 - 'dominant strategy' also names, in rank order: `method:audit-a-game-concept-for-dominant-policies-and-unreachable-goals`
 

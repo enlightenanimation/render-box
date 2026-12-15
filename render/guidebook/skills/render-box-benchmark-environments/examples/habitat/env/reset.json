@@ -1,0 +1,50 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:can_0/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.4,
+     -0.4
+    ],
+    "hi": [
+     0.4,
+     0.4
+    ]
+   },
+   "on": "recep_table"
+  },
+  {
+   "target": "site:goal_0/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.9,
+     -0.35
+    ],
+    "hi": [
+     0.9,
+     0.35
+    ]
+   },
+   "on": "recep_counter"
+  }
+ ],
+ "reject": [],
+ "settle_steps": 300,
+ "not_in_the_form": [
+  {
+   "variable": {
+    "target": "robot/base",
+    "dist": "navigable",
+    "min_distance_to": "can_0",
+    "range": [
+     1.0,
+     4.0
+    ],
+    "note": "needs the navmesh op; today: uniform over free floor in a sandbox script"
+   }
+  }
+ ]
+}

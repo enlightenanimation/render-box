@@ -5,6 +5,7 @@ Method · `method:solve-character-motion-from-a-json-rhythm-and-program`
 Describe a motion as timed events, style ratios and per-part operators in JSON; a solver produces BVH and skinned GLB plus reports; fix by editing config, never code.
 
 - Source: https://github.com/OpenDCAI/GameFactory-3A/blob/7a066e580d9d801379b317933861e9de53c3af03/agent_skills/asset_qa/motion/SKILL.md
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenDCAI/GameFactory-3A)
 - Also called: bvh from json, procedural animation json, vibe motion
 
 ## When to use

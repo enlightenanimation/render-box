@@ -55,7 +55,7 @@ Inputs: the shot card (fps, frames, palette, the plate), the plate itself, `soun
 
 1. **Make.** Copy `template.lottie.json` (a moth: 48 frames, 24 fps, 1920x1080, flaps for 12 frames, then glides
    on an eased path). Change positions to the plate's pixels and the palette to the shot's.
-2. **Lint.** `sandbox.run` `lint.py` with `{"packs": ["lottie"], "files": ["shot.json"]}`: `lottie.lint` no hits.
+2. **Lint.** `sandbox.run` `lint.py` with `{"packs": ["lottie"], "files": ["shot.json"]}`: `lottie.lint` no hits. (`lottie.lint`, `lottie.renderer_agree`, `lottie.silhouette_agree` and `lottie.alpha_ok` are the names of checks in this skill, not operations: each is run with the operation its step names.)
 3. **Look.** `lottie.render` with `items` `[{still_frame: 0}, {still_frame: 24}, {still_frame: 47}]`. Check the
    silhouette, the arc of the path, and that the element sits where the plate needs it.
 4. **Layer and evidence.** `sandbox.run {runtime: bash, entry: render_layer.sh}` with inputs `render_layer.sh`,
@@ -99,3 +99,5 @@ PSNR values in `lessons.md`, and the thresholds are recalibrated after 20 files.
 - Do not put words, numbers or icons in the file to explain a beat.
 - Do not let a gate pass on ThorVG alone or lottie-web alone when both are available: agreement is the check.
 - Do not use thorvg-python on an image without the light set: probe first.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).

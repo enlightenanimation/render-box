@@ -5,6 +5,7 @@ Method · `method:dither-ascii-ink-hover`
 Intersect a small fixed repeating ink plate with a soft pointer-centred CSS mask aperture so marks read as print already present, with one diagonal inspection pass on entry.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dither-ascii-ink-hover/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: dither hover
 
 ## When to use

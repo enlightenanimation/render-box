@@ -1,0 +1,9 @@
+ntsc-rs 0.9.7 (linux/amd64 image only)
+
+Source: the release asset ntsc-rs-linux-standalone.zip (14568231 bytes, sha256
+968fdb21d1d34d53004e7f822d941ba6a93b1cce067e492d2095f071d43567d1) from
+https://github.com/valadaptive/ntsc-rs/releases/tag/v0.9.7; only its ntsc-rs-cli program is installed, unmodified, as
+/opt/tools/bin/ntsc-rs-cli. Licence: the program is built from crates/gui, which is GPL-3.0 (its LICENSE, beside this file as
+LICENSE-GPL-3.0; the corresponding source is the v0.9.7 tag above); the signal library it uses is MIT OR ISC OR
+Apache-2.0. It runs as a separate program, called by caller scripts; no engine code links it. It loads the Debian GStreamer
+libraries and plugins (LGPL-2.1-or-later) at run time.

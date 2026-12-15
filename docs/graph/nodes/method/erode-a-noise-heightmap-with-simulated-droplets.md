@@ -6,7 +6,9 @@ Make procedural terrain believable by simulating many water droplets that pick u
 
 - Source: https://github.com/aidan-clyens/TerrainGenerator/blob/02799328a7b321d4ca5b22f603dfdabd12db2eeb/MgeeGames/ProceduralTerrainGenerator/Scripts/HydraulicErosion.cs
 - Status: proposed
+- First published 2020-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/aidan-clyens/TerrainGenerator)
 - Also called: hydraulic erosion, terrain
+- 'terrain' also names, in rank order: `skill:render-box-environment-and-diorama`
 
 ## When to use
 

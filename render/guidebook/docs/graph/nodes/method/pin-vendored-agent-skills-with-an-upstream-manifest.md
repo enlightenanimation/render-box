@@ -5,6 +5,7 @@ Method · `method:pin-vendored-agent-skills-with-an-upstream-manifest`
 Each skill copied into a project carries a manifest naming the upstream repository, the exact revision and every copied file with its sha256, so updates and drift are checkable.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/.claude/skills/blender-image-to-3d/UPSTREAM.json
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: pinned skills, skill provenance, vendoring skills
 
 ## When to use

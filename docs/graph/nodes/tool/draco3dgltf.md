@@ -8,6 +8,7 @@ Google Draco mesh compression decoder and encoder packaged for glTF files.
 - Pinned at: 1.5.9
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2017-12-13 (day; package created on npm) · [source](https://www.npmjs.com/package/draco3dgltf?activeTab=versions)
 
 ## Links
 

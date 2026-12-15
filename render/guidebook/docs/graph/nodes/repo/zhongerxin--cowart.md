@@ -7,6 +7,7 @@ Codex plugin with an infinite canvas for marking up images to direct edits.
 - Source: https://github.com/zhongerxin/cowart
 - Pinned at: 38bdafeff47374ddbc11b12bddbc4f1f4cf14587
 - Licence: MIT
+- First published 2026-06-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhongerxin/Cowart)
 - Also called: cowart
 
 ## Links

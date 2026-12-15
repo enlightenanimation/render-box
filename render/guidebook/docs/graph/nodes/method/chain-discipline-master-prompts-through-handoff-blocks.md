@@ -5,6 +5,7 @@ Method · `method:chain-discipline-master-prompts-through-handoff-blocks`
 Reusable master prompts for design, OSS scouting, building, design polish, integration, adversarial testing, docs and operations, each emitting a machine-readable HANDOFF block that is the next stage's input.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/masters/README.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: agent assembly line, handoff block, master prompts, prompt relay
 
 ## When to use

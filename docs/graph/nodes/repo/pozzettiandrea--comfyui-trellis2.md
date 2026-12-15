@@ -7,6 +7,7 @@ ComfyUI nodes running TRELLIS.2 single-image to PBR mesh.
 - Source: https://github.com/pozzettiandrea/comfyui-trellis2
 - Pinned at: 3e696f2cf174dba141c9efce0205e9a2d87e908a
 - Licence: MIT
+- First published 2025-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/PozzettiAndrea/ComfyUI-TRELLIS2)
 
 ## Links
 

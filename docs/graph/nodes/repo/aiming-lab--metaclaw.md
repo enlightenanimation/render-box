@@ -7,6 +7,7 @@ Agent framework where conversations become training trajectories, models update 
 - Source: https://github.com/aiming-lab/metaclaw
 - Pinned at: 922caf3a1cd093fb316e95183a8acc8aa47b3b21
 - Licence: MIT
+- First published 2026-03-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/aiming-lab/MetaClaw)
 - Also called: MetaClaw
 
 ## Links

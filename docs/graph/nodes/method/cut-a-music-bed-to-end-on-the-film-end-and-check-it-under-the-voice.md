@@ -5,6 +5,7 @@ Method · `method:cut-a-music-bed-to-end-on-the-film-end-and-check-it-under-the-
 Trim the recording so its last note lands on the final frame, level clips to one loudness, and check that each spoken line stays audible over the bed.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/scripts/music.py
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: ducking check, end on the cut, music bed, voice over music check
 
 ## When to use

@@ -7,6 +7,7 @@ ComfyUI nodes that propagate first-frame paint edits (erase, add, relight) throu
 - Source: https://github.com/AInVFX/ainvfx-paintaplate
 - Pinned at: 63eb2b2484a2412bdbcb10656e3b52c2fe7ef500
 - Licence: Apache-2.0
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AInVFX/ainvfx-paintaplate)
 
 ## Links
 

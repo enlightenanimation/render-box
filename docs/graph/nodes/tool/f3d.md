@@ -8,6 +8,7 @@ A fast 3D file viewer, used headless to render previews of CAD parts and meshes.
 - Pinned at: 4.0.1
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2023-10-04 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/f3d/#history)
 
 ## Links
 

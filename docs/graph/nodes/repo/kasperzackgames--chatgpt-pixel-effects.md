@@ -7,6 +7,7 @@ Prompts, GIFs, a cleanup script and a Godot scene turning ChatGPT GIFs into grid
 - Source: https://github.com/KasperZackGames/chatgpt-pixel-effects
 - Pinned at: fafc131a74cfe1bdf5e37a1d6332006234424963
 - Licence: MIT
+- First published 2026-11-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/kasperzackgames/chatgpt-pixel-effects)
 - Also called: pixel effects
 - 'pixel effects' also names, in rank order: `repo:baenv/beanfx`
 

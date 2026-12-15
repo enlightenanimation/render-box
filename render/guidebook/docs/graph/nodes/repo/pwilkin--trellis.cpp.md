@@ -7,6 +7,7 @@ GGML C++ port of TRELLIS.2-4B: background removal, conditioning, mesh extraction
 - Source: https://github.com/pwilkin/trellis.cpp
 - Pinned at: 7c600c64b547fddb989c66df0b1cb045add788ed
 - Licence: MIT
+- First published 2026-06-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/pwilkin/trellis.cpp)
 - Also called: trellis cpp
 
 ## Links

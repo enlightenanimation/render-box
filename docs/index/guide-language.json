@@ -107,6 +107,10 @@
     "en": "Check community conduct rules and report abusive comments through the content reporting menu",
     "zh": "社区行为准则、协作礼仪、骚扰举报。查看讨论规范，通过评论菜单举报不当内容。"
   },
+  "docs/world-render.md": {
+    "en": "Render one project version from code and source assets, compare takes against the creative direction and branch without saving intermediate renders",
+    "zh": "创作项目的版本树、远程保存源代码和素材、统一渲染、比较不同版本、按风格检查并迭代，不保存中间结果。"
+  },
   "examples/README.md": {
     "en": "Choose a worked example in learning order and fetch its pinned Blender scene scripts before building",
     "zh": "示例目录、学习顺序、场景脚本。按推荐顺序选择教程，制作前获取指定版本的 Blender 脚本。"
@@ -166,5 +170,21 @@
   "examples/the-last-train-nyc/README.md": {
     "en": "Study how a New York subway short weaves three stories into one shot list and sound mix",
     "zh": "纽约地铁、多线叙事、分镜混音。从分镜表看三条故事线如何在车站交汇，按帧号统一混音。"
+  },
+  "docs/loop.md": {
+    "en": "The steps of every project: define the look before starting, look up the skill and style, keep only source in the world, render with one trigger, compare two versions and keep the better one, add more detail one rung at a time, and where renders are kept",
+    "zh": "创作循环、先定义画面目标、查技能与风格、只存源文件、一次触发渲染、比较两个版本、逐级增加细节、渲染结果存放位置。"
+  },
+  "docs/grid-list.md": {
+    "en": "List of every project type, style, simulation task type and physical system with slugs: which project type is this, which style is closest, what kinds of project and look exist, pick the nearest entry.",
+    "zh": "项目类型列表、风格列表、仿真任务类型、物理系统、有哪些项目类型和风格、选最接近的一项。"
+  },
+  "docs/sharp-lip-sync.md": {
+    "en": "Make a filmed face say a new line with the mouth drawn at 512 pixels, and read the report that judges the joins",
+    "zh": "高清对口型、512 像素嘴部、特写镜头。让实拍人脸说出新台词，并读取衔接闪烁和闭唇报告。"
+  },
+  "docs/weights-on-demand.md": {
+    "en": "Understand how large model weights are named in a manifest, mirrored once and pulled onto a machine on first use",
+    "zh": "按需拉取权重、清单、镜像。了解大模型权重如何登记、镜像一次并在首次调用时拉到机器上。"
   }
 }

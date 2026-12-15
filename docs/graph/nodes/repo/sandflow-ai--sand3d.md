@@ -7,6 +7,7 @@ Library of 100,000+ 3D objects each written as a readable program; Sand3D Organi
 - Source: https://github.com/sandflow-ai/sand3d
 - Pinned at: 07f0e41d9c1cba1edd36e9cd4c76e27f11541e5d
 - Licence: Apache-2.0
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/Sandflow-ai/sand3d)
 - Also called: code-written 3d assets, sand3d
 
 ## Links

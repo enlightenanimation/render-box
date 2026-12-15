@@ -5,6 +5,7 @@ Method · `method:remake-a-reference-edit-from-its-measured-blueprint`
 Measure a liked reel's cuts, per-shot energy, beats, BPM, loudness curve and drop, then rebuild the same structure with new footage, landing the hero shot on the drop.
 
 - Source: https://github.com/ronak-create/fablecut/blob/4b8570074cc90f46316016120f11b6cf2d157944/CLAUDE.md
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/ronak-create/FableCut)
 - Also called: beat sync edit, edit blueprint, make it like this video, remake reel
 - 'beat sync edit' also names, in rank order: `method:cut-clips-on-detected-beats-with-editor-beat-markers`
 

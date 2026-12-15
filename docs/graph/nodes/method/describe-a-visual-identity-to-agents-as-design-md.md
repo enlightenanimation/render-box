@@ -5,6 +5,7 @@ Method · `method:describe-a-visual-identity-to-agents-as-design-md`
 Write a design system as one Markdown file: YAML tokens (colours, type, radii, spacing, components) give exact values and prose sections say why and how to apply them; lint it and diff versions as JSON.
 
 - Source: https://github.com/google-labs-code/design.md/blob/a99ad1464276ee11fdf0ee875db579304eeed0e5/README.md
+- First published 2026-04-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-labs-code/design.md)
 - Also called: design system spec, design tokens for agents, design.md
 - 'design md' also names, in rank order: `repo:google-labs-code/design.md`
 

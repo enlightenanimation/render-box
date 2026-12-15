@@ -14,6 +14,10 @@ overlaps left between agents and with obstacles are pushed apart (``SEPARATION_P
 uniform grid finds the neighbours, so a step costs about the agent count. The rule is a social-force model with a
 position correction: no learned policy, NumPy only, so the same seed repeats to the bit.
 
+A group may list ``waypoints`` (boxes visited in order before its goal: an agent draws a point in each and moves on
+within half a metre of it), and the crowd may list ``gates`` ({"center", "radius", "closed": [[t0, t1], ...]}): circles
+that block like obstacles only while closed, a door or a crossing signal over time.
+
 Rows differ by ``seed`` (``seed + row``): spawn points, goal points, preferred speeds and the variant each agent
 wears. Variants are dealt so that no two agents within ``variant_reach`` metres of each other at the start wear the
 same one, when the group has enough variants (default: two radii and half a metre, the agents beside one
@@ -23,7 +27,9 @@ Outputs: ``out/rows.npz`` (``row_id``, ``t``, ``positions`` [row, sample, agent,
 agent], ``group``, ``variant`` [row, agent]), ``out/measures.json`` (per row ``collisions`` (agent pairs overlapping
 by more than 10 % of their radii, counted at every sample), ``clearance_min_m``, ``obstacle_penetration_max_m``,
 ``reached_share``, ``stuck_share``, ``speed_mean``, ``variant_repeats`` (neighbours at the start wearing the same
-variant)), ``out/report.json`` (``state_hash``, ``output_hash``) and for ``export_row`` ``out/cache/tracks.json``
+variant)), ``out/report.json`` (``state_hash``, ``output_hash``), ``out/start.json`` (row 0's drawn agents, the crowd,
+``dt`` and ``reach``: what a page needs to walk the same crowd with the same step, the interactive simulation
+demo skill's crowd_step.mjs) and for ``export_row`` ``out/cache/tracks.json``
 (``render.tracks.v1``: each agent's position (z 0) and yaw a sample, its group, variant and radius) for previs to
 instance figures along.
 """
@@ -49,6 +55,7 @@ STEPS_MAX = 20_000
 #: Agent steps a call (rows x agents x steps).
 WORK_MAX = 50_000_000
 GROUPS_MAX = 64
+WAYPOINTS_MAX = 32
 OBSTACLES_MAX = 512
 VARIANTS_MAX = 256
 LOOKAHEAD_S = 1.0
@@ -105,13 +112,28 @@ def read_crowd(path: str) -> dict[str, Any]:
         if not (isinstance(variants, list) and 1 <= len(variants) <= VARIANTS_MAX
                 and all(isinstance(v, str) and v for v in variants)):
             P.fail(f"groups[{k}].variants lists 1 to {VARIANTS_MAX} names")
+        waypoints = g.get("waypoints", [])
+        if not isinstance(waypoints, list) or len(waypoints) > WAYPOINTS_MAX:
+            P.fail(f"groups[{k}].waypoints lists at most {WAYPOINTS_MAX} boxes, visited in order before the goal")
         out.append({"id": g["id"], "count": count, "spawn": box(g.get("spawn"), f"groups[{k}].spawn"),
                     "goal": box(g.get("goal"), f"groups[{k}].goal"), "speed": [float(speed[0]), float(speed[1])],
-                    "radius": float(radius), "variants": list(variants)})
+                    "radius": float(radius), "variants": list(variants),
+                    "waypoints": [box(w, f"groups[{k}].waypoints[{i}]") for i, w in enumerate(waypoints)]})
     total = sum(g["count"] for g in out)
     if total > AGENTS_MAX:
         P.fail(f"{total:,} agents: at most {AGENTS_MAX:,} a crowd")
-    return {"area": area, "obstacles": np.asarray(obs, dtype=np.float64).reshape(-1, 3), "groups": out, "agents": total}
+    gates = doc.get("gates", [])
+    if not isinstance(gates, list) or len(gates) > OBSTACLES_MAX:
+        P.fail(f"gates lists at most {OBSTACLES_MAX} circles")
+    shut = []
+    for k, gate in enumerate(gates):
+        c, r, closed = (gate.get("center"), gate.get("radius"), gate.get("closed")) if isinstance(gate, dict) else (None,) * 3
+        if not (isinstance(c, list) and len(c) == 2 and isinstance(r, (int, float)) and r > 0 and isinstance(closed, list)
+                and all(isinstance(w, list) and len(w) == 2 and 0 <= float(w[0]) < float(w[1]) for w in closed)):
+            P.fail(f"gates[{k}] is {{center: [x, y], radius, closed: [[t0, t1], ...] seconds}}")
+        shut.append((float(c[0]), float(c[1]), float(r), [(float(a), float(b)) for a, b in closed]))
+    return {"area": area, "obstacles": np.asarray(obs, dtype=np.float64).reshape(-1, 3), "groups": out, "agents": total,
+            "gates": shut}
 
 
 def neighbour_pairs(pos: np.ndarray, reach: float) -> tuple[np.ndarray, np.ndarray]:
@@ -181,6 +203,17 @@ def setup(crowd: Mapping[str, Any], seed: int, reach: float) -> dict[str, np.nda
     for _ in range(SPAWN_PASSES):   # a spawn box drawn at random overlaps: start everyone apart
         separate(out["pos"], out["radius"], spread, crowd["obstacles"])
     out["variant"] = deal_variants(out["pos"], out["group"], crowd["groups"], reach, rng)
+    # waypoints are drawn last, so a crowd without them repeats the draws it always made
+    legs = max((len(g["waypoints"]) for g in crowd["groups"]), default=0)
+    route = np.repeat(out["goal"][:, None, :], legs + 1, axis=1)
+    start = 0
+    for g in crowd["groups"]:
+        for w, (x0, y0, x1, y1) in enumerate(g["waypoints"]):
+            route[start:start + g["count"], w] = np.c_[rng.uniform(x0, x1, g["count"]), rng.uniform(y0, y1, g["count"])]
+        route[start:start + g["count"], len(g["waypoints"]):] = out["goal"][start:start + g["count"], None, :]
+        start += g["count"]
+    out["route"] = route
+    out["leg"] = np.zeros(len(out["pos"]), dtype=np.int64)
     return out
 
 
@@ -205,9 +238,24 @@ def separate(pos: np.ndarray, radius: np.ndarray, reach: float, obstacles: np.nd
             pos[inside] = (cx, cy) + d[inside] / np.maximum(dist[inside], 1e-9)[:, None] * (r + radius[inside])[:, None]
 
 
-def step(state: dict[str, np.ndarray], vel: np.ndarray, crowd: Mapping[str, Any], dt: float, reach: float) -> np.ndarray:
-    """One step; returns the new velocity."""
-    pos, goal, speed, radius = state["pos"], state["goal"], state["speed"], state["radius"]
+def obstacles_at(crowd: Mapping[str, Any], t: float) -> np.ndarray:
+    """The fixed obstacles and every gate closed at time ``t``."""
+    shut = [(x, y, r) for x, y, r, windows in crowd.get("gates", ()) if any(a <= t < b for a, b in windows)]
+    return np.vstack([crowd["obstacles"], np.asarray(shut).reshape(-1, 3)]) if shut else crowd["obstacles"]
+
+
+def step(state: dict[str, np.ndarray], vel: np.ndarray, crowd: Mapping[str, Any], dt: float, reach: float,
+         t: float = 0.0) -> np.ndarray:
+    """One step at time ``t``; returns the new velocity."""
+    pos, speed, radius = state["pos"], state["speed"], state["radius"]
+    route, leg = state.get("route"), state.get("leg")
+    if route is not None and route.shape[1] > 1:
+        here = np.linalg.norm(route[np.arange(len(pos)), leg] - pos, axis=1) < radius + 0.5
+        leg += here & (leg < route.shape[1] - 1)
+        goal = route[np.arange(len(pos)), leg]
+    else:
+        goal = state["goal"]
+    blocks = obstacles_at(crowd, t)
     to_goal = goal - pos
     dist = np.linalg.norm(to_goal, axis=1)
     want = to_goal / np.maximum(dist, 1e-9)[:, None] * np.minimum(speed, dist / max(dt, 1e-9))[:, None]
@@ -220,7 +268,7 @@ def step(state: dict[str, np.ndarray], vel: np.ndarray, crowd: Mapping[str, Any]
         push = d / np.maximum(gap, 1e-9)[:, None] * (0.6 / room)[:, None]
         np.add.at(steer, i, push)
         np.subtract.at(steer, j, push)
-    for cx, cy, r in crowd["obstacles"]:
+    for cx, cy, r in blocks:
         d = pos - (cx, cy)
         gap = np.linalg.norm(d, axis=1)
         near = gap < r + radius + speed * LOOKAHEAD_S
@@ -234,7 +282,7 @@ def step(state: dict[str, np.ndarray], vel: np.ndarray, crowd: Mapping[str, Any]
     new[over] *= (cap[over] / fast[over])[:, None]
     pos += new * dt
     for _ in range(SEPARATION_PASSES):
-        separate(pos, radius, reach, crowd["obstacles"])
+        separate(pos, radius, reach, blocks)
     x0, y0, x1, y1 = crowd["area"]
     np.clip(pos[:, 0], x0 + radius, x1 - radius, out=pos[:, 0])
     np.clip(pos[:, 1], y0 + radius, y1 - radius, out=pos[:, 1])
@@ -244,6 +292,7 @@ def step(state: dict[str, np.ndarray], vel: np.ndarray, crowd: Mapping[str, Any]
 def run_row(crowd: Mapping[str, Any], seed: int, steps: int, stride: int, dt: float, reach: float,
             variant_reach: float) -> dict[str, Any]:
     state = setup(crowd, seed, variant_reach)
+    start = page_start(state, crowd, dt, reach)
     n = len(state["pos"])
     nsample = steps // stride + 1
     pos = np.zeros((nsample, n, 2))
@@ -253,12 +302,21 @@ def run_row(crowd: Mapping[str, Any], seed: int, steps: int, stride: int, dt: fl
     heading = state["goal"] - state["pos"]
     yaw[0] = np.arctan2(heading[:, 1], heading[:, 0])
     for k in range(1, steps + 1):
-        vel = step(state, vel, crowd, dt, reach)
+        vel = step(state, vel, crowd, dt, reach, (k - 1) * dt)
         if k % stride == 0:
             pos[k // stride] = state["pos"]
             moving = np.linalg.norm(vel, axis=1) > 0.05
             yaw[k // stride] = np.where(moving, np.arctan2(vel[:, 1], vel[:, 0]), yaw[k // stride - 1])
-    return {"pos": pos, "yaw": yaw, "state": state}
+    return {"pos": pos, "yaw": yaw, "state": state, "start": start}
+
+
+def page_start(state: Mapping[str, np.ndarray], crowd: Mapping[str, Any], dt: float, reach: float) -> dict[str, Any]:
+    """The start a page needs to walk the same crowd with the same model (the skill's crowd_step.mjs): the agents
+    as ``setup`` drew them, the crowd as read, and the step's ``dt`` and ``reach``. Written as out/start.json."""
+    return {"schema": "render.crowd_start.v1", "dt": dt, "reach": reach,
+            **{k: np.asarray(state[k]).tolist() for k in ("pos", "goal", "speed", "radius", "route", "leg")},
+            "crowd": {"area": list(crowd["area"]), "obstacles": np.asarray(crowd["obstacles"]).tolist(),
+                      "gates": [list(g) for g in crowd.get("gates", ())]}}
 
 
 def measure_row(pos: np.ndarray, state: Mapping[str, np.ndarray], crowd: Mapping[str, Any], t: np.ndarray,
@@ -325,6 +383,7 @@ def simulate(spec: Mapping[str, Any]) -> dict[str, Any]:
     P.OUT.mkdir(exist_ok=True)
     P.write_trace(arrays, P.OUT / "rows.npz")
     (P.OUT / "measures.json").write_bytes(doc)
+    (P.OUT / "start.json").write_text(json.dumps(runs[0]["start"]))   # row 0's agents, for a page that walks them
     exported = None
     row = params.get("export_row")
     if row is not None:

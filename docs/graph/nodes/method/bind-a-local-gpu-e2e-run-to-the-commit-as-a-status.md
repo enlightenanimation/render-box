@@ -5,6 +5,7 @@ Method · `method:bind-a-local-gpu-e2e-run-to-the-commit-as-a-status`
 When WebGL end-to-end tests are too slow on software-GL CI, run them on a real GPU locally and post pending/success/failure as a commit status that branch protection requires.
 
 - Source: https://github.com/thkruz/keeptrack.space/blob/89245e25f5b212ab6dc9d73f42e5f3c0075adfc8/docs/CHANGELOG.md
+- First published 2016-12-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/thkruz/keeptrack.space)
 - Also called: local e2e gate, self-attested status check
 
 ## When to use

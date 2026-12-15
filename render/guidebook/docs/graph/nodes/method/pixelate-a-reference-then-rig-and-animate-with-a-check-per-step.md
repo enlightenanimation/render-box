@@ -5,6 +5,7 @@ Method · `method:pixelate-a-reference-then-rig-and-animate-with-a-check-per-ste
 Make pixel sprites from a real reference image rather than from imagination: remove background, trim, quantise with optional dither, clean strays and edges, outline with lit and shade colours, bind bones to painted regions, pose and animate, saving and showing a PNG or GIF for the user after each step.
 
 - Source: https://github.com/mankidev/codixel/blob/604a9dcbcc4e386bc48188b5f7f49099f5d04db7/SKILL.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/mankidev/codixel)
 - Also called: codixel, pixel sprite rig bones, reference to pixel art
 - 'codixel' also names, in rank order: `repo:mankidev/codixel`
 

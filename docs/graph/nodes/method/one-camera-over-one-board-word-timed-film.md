@@ -5,8 +5,10 @@ Method · `method:one-camera-over-one-board-word-timed-film`
 All photos, clippings, maps and numbers live on one large board drawn with Skia; a monotone spline camera with log zoom and handheld drift travels between them, and every hit lands on the narrator's word from a timing file.
 
 - Source: https://github.com/moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/SKILL.md
+- First published 2026-11-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/cinematic-skill)
 - Also called: documentary from code, evidence board film, vox style explainer
 - 'documentary from code' also names, in rank order: `method:build-a-documentary-from-traced-facts-and-public-domain-pictures`
+- 'vox style explainer' also names, in rank order: `skill:render-box-data-and-documentary-story`
 
 ## When to use
 

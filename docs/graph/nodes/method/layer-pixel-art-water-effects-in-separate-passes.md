@@ -6,6 +6,7 @@ Build pixel-art water from separate layers (depth tint, reflections, ripples, sh
 
 - Source: https://github.com/winkidney/pixel-art-water-vfx-demo/blob/ed07ad1e7790f2e3aa8f3b13c212928d58d64321/docs/water-vfx-design.md
 - Status: proposed
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/winkidney/pixel-art-water-vfx-demo)
 - Also called: pixel water, pond reflection
 - 'pixel water' also names, in rank order: `repo:madmanbros/godot-pixel-beach-water`
 

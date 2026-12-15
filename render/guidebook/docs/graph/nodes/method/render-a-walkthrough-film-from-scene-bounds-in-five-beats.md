@@ -5,6 +5,7 @@ Method · `method:render-a-walkthrough-film-from-scene-bounds-in-five-beats`
 After a model builds a scene, make the review film yourself: derive a camera path from the visible bounds and a hero point in five eased beats, pull the camera back when geometry blocks the view, and render frames off-screen.
 
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench/blob/62dcedf0194cb81279831c5d74bb7e1b974c61f4/ember/prompt-unity-walkthrough.md
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/boxwrench/qwen4-35b-a3b-wrench)
 - Also called: automatic camera tour, scene flythrough script, turntable walkthrough
 
 ## When to use

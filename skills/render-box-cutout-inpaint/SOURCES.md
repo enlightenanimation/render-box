@@ -8,3 +8,13 @@ Every sentence and every line of code in this skill was written for it; nothing 
 - SAM 2.1 and Grounding DINO, as the `image.segment` guidance names them: boxes from labels, masks from boxes or points.
 - LaMa, https://github.com/advimman/lama, Apache-2.0, and its ONNX export (Carve/LaMa-ONNX, Apache-2.0): a large-mask inpainting model run through onnxruntime.
 - Pillow, https://pillow.readthedocs.io/, MIT-CMU: `Image.composite`, `MaxFilter`, `putalpha` semantics.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **https://www.youtube.com/watch?v=RxD6H3ri8RI (YouTube standard licence: cite, copy nothing)**: notes in `lane-vfx.md`.
+- **https://www.youtube.com/watch?v=iKAVRgIrUOU (YouTube standard licence: cite, copy nothing)**: notes in `lane-vfx.md`.
+- **https://www.youtube.com/watch?v=dUme0MUoqbk (YouTube standard licence: cite, copy nothing)**: notes in `lane-vfx.md`.
+- **Tau-J/rtmlib/README.md (Apache-2.0)**, https://github.com/Tau-J/rtmlib: notes in `lane-finger-and-hand-fix.md`.
+- **Bing-su/adetailer/README.md (AGPL-3.0: method studied, nothing copied)**, https://github.com/Bing-su/adetailer: notes in `lane-finger-and-hand-fix.md`.

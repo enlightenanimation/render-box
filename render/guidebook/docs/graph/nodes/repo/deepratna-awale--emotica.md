@@ -7,7 +7,9 @@ Makes a character's 28 expression sprites (plus poses, loops, transparent cut-ou
 - Source: https://github.com/deepratna-awale/emotica
 - Pinned at: 1fd633c500eaa5aafa78fbc0b3c7c9f4fd4546f5
 - Licence: AGPL-3.0-only
+- First published 2023-12-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepratna-awale/Emotica)
 - Also called: character emotions, emotica, expression sheet, expression sprites, sillytavern expressions
+- 'expression sheet' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`
 - 'expression sprites' also names, in rank order: `method:make-an-expression-sprite-set-from-one-character-image`
 - 'sillytavern expressions' also names, in rank order: `method:make-an-expression-sprite-set-from-one-character-image`
 

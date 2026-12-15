@@ -6,6 +6,7 @@ Python bindings for the Bullet physics SDK with URDF, SDF and MJCF loading, robo
 
 - Source: https://pybullet.org
 - Licence: Zlib
+- First published 2011-04-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/bulletphysics/bullet3)
 - Also called: bullet physics python, pybullet
 - 'pybullet' also names, in rank order: `repo:bulletphysics/bullet3`
 

@@ -5,6 +5,7 @@ Method · `method:run-a-dag-of-agent-nodes-with-a-separate-verify-node`
 Plan a large job as a validated graph of small nodes with dependencies and write scopes, run ready nodes in parallel on child agents, accept the goal by a distinct verify node, and repair failed nodes before reporting.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/skills/dag-ulw/SKILL.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: agent task graph, dag-ulw, parallel subagents
 
 ## When to use

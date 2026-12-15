@@ -5,6 +5,7 @@ Method · `method:write-a-sprite-master-still-prompt-in-fixed-clause-order`
 Image prompt recipe for one approved game-character master: square canvas, finish line, optional pixel finish, text bans with one allowed mark, positional reference roles; pad and normalise after generation.
 
 - Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/generate2dsprite/references/prompt-rules.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/0x0funky/agent-sprite-forge)
 - Also called: game character still prompt, hd 2d sprite prompt, sprite master prompt
 
 ## When to use

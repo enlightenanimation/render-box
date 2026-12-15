@@ -6,6 +6,7 @@ Classify a remixed game green, yellow or red by a compliance audit; skip, patch 
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/.agents/skills/opengame-original-remake/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: clean-room remake, compliance audit, original remake, provenance.json
 
 ## When to use

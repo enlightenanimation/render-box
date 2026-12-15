@@ -5,6 +5,7 @@ Method · `method:lead-a-game-build-through-an-agent-team-with-reviewer-gates`
 An orchestrator plans a multi-stage game build, delegates to persistent teammates (designer, artist, programmer, player, reviewer) and supervises through task state and hooks instead of implementing itself.
 
 - Source: https://github.com/tettethu/vibegame/blob/bbfbe80789c2dc777ce3c397138ebfa39c1273e8/src/skills/vibegame-build/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/tettethu/VibeGame)
 - Also called: agent team game dev, orchestrator teammates, vibegame team
 
 ## When to use

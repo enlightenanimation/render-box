@@ -7,6 +7,7 @@ Source repository · `repo:gen-verse/mmada`
 - Source: https://github.com/Gen-Verse/MMaDA
 - Pinned at: 3cdb8709635beb29f66e4e23cd66060872ac3996
 - Licence: MIT
+- First published 2025-05-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Gen-Verse/MMaDA)
 - Also called: mmada
 
 ## Links

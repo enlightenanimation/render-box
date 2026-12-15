@@ -7,6 +7,7 @@ Single photo to textured 3D asset: a 33.6M adapter predicts PBR in the reference
 - Source: https://github.com/Supra-3D/SUPRA-Tex
 - Pinned at: af4a0d0ea4f1ab647928b8f5aeefe72081a7c40a
 - Licence: MIT
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Supra-3D/SUPRA-Tex)
 - Also called: image to textured mesh, pbr texturing
 
 ## Links

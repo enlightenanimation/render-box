@@ -5,6 +5,7 @@ Method · `method:pass-agent-prompts-by-file-never-on-the-command-line`
 A harness that puts the task or system prompt in argv can be killed by its own task (pkill -f on a word) and leaks it to process listings; write it to a file or send it over the agent protocol instead.
 
 - Source: https://github.com/PrimeIntellect-ai/verifiers/blob/c3d7642acaa0b76adc3ed2c0f7ed08990183b35d/tests/unit/harnesses/test_prompt_transport.py
+- First published 2025-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrimeIntellect-ai/verifiers)
 - Also called: argv leak, harness hygiene, pkill -f, prompt transport
 
 ## When to use

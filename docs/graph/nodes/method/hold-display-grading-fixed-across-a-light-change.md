@@ -5,6 +5,7 @@ Method · `method:hold-display-grading-fixed-across-a-light-change`
 Keep display grading fixed when a shot comparison needs to reveal a real light change.
 
 - Source: docs/methods-lighting-shading.md#hold-display-grading-fixed-across-a-light-change
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#hold-display-grading-fixed-across-a-light-change)
 
 ## Decide
 

@@ -5,6 +5,7 @@ Method · `method:copy-a-fixed-canvas-deck-scaffold-and-fit-it-by-transform`
 Give the model a literal 1920x1080 deck skeleton to copy verbatim: one stage scaled by translate+scale from the top-left, only the active slide visible, controls outside the stage, and a fixed keyboard, wheel and touch contract.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/packages/contracts/src/prompts/deck-framework.ts
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: deck runtime, html deck, slide scaffold
 
 ## When to use

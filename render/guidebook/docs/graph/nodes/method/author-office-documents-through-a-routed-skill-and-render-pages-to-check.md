@@ -5,6 +5,7 @@ Method · `method:author-office-documents-through-a-routed-skill-and-render-page
 Treat DOCX, PDF, PPTX and XLSX as code outputs: a skill routes the request (create, edit, fill, extract, convert) to a guide, builds with a library (python-docx or .NET, pptxgenjs/python-pptx, LaTeX/HTML to PDF, openpyxl), then renders pages to images to inspect before delivery.
 
 - Source: https://github.com/minimax-ai/minimax-code/blob/8928e540d8533886f13cb78687616591cc50fe4c/packages/local-runtime/assets/skills/docx/SKILL.md
+- First published 2026-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/minimax-code)
 - Also called: LibreOffice render check, docx skill, office document generation, pdf skill, pptx skill, xlsx skill
 
 ## When to use

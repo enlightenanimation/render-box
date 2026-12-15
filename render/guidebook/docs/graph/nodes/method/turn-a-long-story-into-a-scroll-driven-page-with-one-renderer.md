@@ -5,9 +5,10 @@ Method · `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`
 Map an article or product story to a scroll narrative: read the whole source, write a story map and style bible, then pick exactly one renderer (scrubbed video, real-time Three.js world, or semantic HTML/SVG) with normalized reversible progress.
 
 - Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/SCREENSHOTS.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: pinned scroll stage, scroll scrub, scroll storytelling, scrollytelling
 - 'scroll storytelling' also names, in rank order: `method:cinematic-scroll-storytelling`
-- 'scrollytelling' also names, in rank order: `method:build-a-pop-up-papercraft-scrollytelling-diorama`, `method:draw-a-scroll-story-as-a-pure-function-of-scroll-position`
+- 'scrollytelling' also names, in rank order: `skill:render-box-interactive-piece`, `method:build-a-pop-up-papercraft-scrollytelling-diorama`, `method:draw-a-scroll-story-as-a-pure-function-of-scroll-position`
 
 ## When to use
 

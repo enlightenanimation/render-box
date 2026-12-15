@@ -8,6 +8,7 @@ The TeX Live distribution of LaTeX and TeX, used to typeset documents and mathem
 - Pinned at: apt snapshot 20261110T230000Z
 - Licence: LPPL-1.3c
 - Status: in the open image
+- First published: unknown (the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read)
 
 ## Links
 

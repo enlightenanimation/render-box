@@ -6,6 +6,7 @@ When fitting a neural field or grid representation, jitter the query coordinates
 
 - Source: https://arxiv.org/pdf/2505.20473#page=4
 - Status: proposed
+- First published 2025-05-26 (day; first version of the paper) · [source](https://arxiv.org/abs/2505.20473v1)
 - Also called: neural field fitting, stochastic preconditioning
 
 ## When to use

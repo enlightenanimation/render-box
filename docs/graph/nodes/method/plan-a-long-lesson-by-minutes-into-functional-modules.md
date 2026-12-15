@@ -5,6 +5,7 @@ Method · `method:plan-a-long-lesson-by-minutes-into-functional-modules`
 When a request names a sitting length, treat minutes as the planning quantity: split into modules that each owe a learner action, derive page count from minutes, budget narration per page, and split very long sittings into a series.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/skills/agent-runtime/long-form-sitting/SKILL.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: lesson length, long lecture plan, pages per minute
 
 ## When to use

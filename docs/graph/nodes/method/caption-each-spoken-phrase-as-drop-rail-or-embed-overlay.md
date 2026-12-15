@@ -5,8 +5,9 @@ Method · `method:caption-each-spoken-phrase-as-drop-rail-or-embed-overlay`
 Classify each spoken phrase as dropped filler, a verbatim lower-third rail, or a rare headline word composited behind the subject, and keep captions as an overlay rather than a reserved band.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.agents/skills/captions-overlay/SKILL.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: behind-subject caption, captions overlay, drop rail embed, lower third
-- 'lower third' also names, in rank order: `method:add-lower-thirds-on-first-appearance-without-inventing-names`
+- 'lower third' also names, in rank order: `skill:render-box-channel-and-broadcast-package`, `method:add-lower-thirds-on-first-appearance-without-inventing-names`
 
 ## When to use
 

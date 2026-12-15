@@ -6,6 +6,7 @@ Tencent Cloud documents the hy-3d-3.6 model identifier for its Hunyuan 3D API. O
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- First published: unknown (the provider's API guide shows only 'Last updated' (10 Dec 2026))
 - [Provider documentation](https://www.tencentcloud.com/document/product/1300/86390) · Check weights, terms and access separately.
 - Also called: hunyuan 3.6, image to 3d
 - 'image to 3d' also names, in rank order: `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui`, `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`, `model:microsoft/trellis`, `method:game-dev-character-model`

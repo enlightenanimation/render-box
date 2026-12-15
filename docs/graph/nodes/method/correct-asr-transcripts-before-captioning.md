@@ -5,6 +5,7 @@ Method · `method:correct-asr-transcripts-before-captioning`
 Fix misheard words, names, capitals and punctuation in a speech-recognizer transcript while keeping words, order and timing intact.
 
 - Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/captions-correct.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: ASR cleanup, caption correction, subtitle text fix
 
 ## When to use

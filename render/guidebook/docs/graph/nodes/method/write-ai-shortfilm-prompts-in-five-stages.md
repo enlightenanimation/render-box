@@ -5,6 +5,7 @@ Method · `method:write-ai-shortfilm-prompts-in-five-stages`
 Structure a video-model prompt as core theme tags, character and scene, atmosphere and quality, camera rules, then a per-second or per-shot storyboard, with one model-specific note at the end.
 
 - Source: https://github.com/jnmetacode/ai-shortfilm-prompts/blob/7faf58c7e0bc05887e7db4cf6b24794d7957f13b/CHANGELOG.md
+- First published 2026-05-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/jnMetaCode/ai-shortfilm-prompts)
 - Also called: mx-shell method, seedance prompt structure, shortfilm prompt, storyboard prompt
 - 'storyboard prompt' also names, in rank order: `method:bound-a-storyboard-prompt-by-the-assets-you-can-build`
 

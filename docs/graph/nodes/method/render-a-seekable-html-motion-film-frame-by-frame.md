@@ -5,6 +5,7 @@ Method · `method:render-a-seekable-html-motion-film-frame-by-frame`
 Build a motion-graphics film as an HTML page whose every element is a pure function of time t, plan it on a beat map, approve four stills, render frames in parallel headless browsers, encode with a frame-count check and synthesize sound on exact frames.
 
 - Source: https://github.com/howseen-ai/claude-motion-design/blob/3d90d349ef3fdde9b7e89de4df4a2159c9e8697f/skill/motion-design/SKILL.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/howseen-ai/claude-motion-design)
 - Also called: HTML to video, beat map, code motion design, seek(t) engine
 
 ## When to use

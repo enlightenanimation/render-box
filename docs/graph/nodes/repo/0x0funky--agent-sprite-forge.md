@@ -7,6 +7,7 @@ Agent skills for Claude Code, Codex and Grok: one approved still becomes an imag
 - Source: https://github.com/0x0funky/agent-sprite-forge
 - Pinned at: 7c9266a681eb78b0061fe3a497274b4576acf71a
 - Licence: MIT
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/0x0funky/agent-sprite-forge)
 - Also called: sprite forge, still to sprite
 - 'sprite forge' also names, in rank order: `verifier:sprite-sheet-scale-and-baseline-qc`
 

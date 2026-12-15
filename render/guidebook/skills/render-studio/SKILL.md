@@ -1,11 +1,16 @@
 ---
 name: render-studio
-description: Run a staged animation-studio film on Render Box, from brief to delivery, and pick the next stage, its route and its skill. Load this first for any narrative short, then load the stage skill it names.
+description: Run a staged studio production on Render Box, from brief to delivery, and pick the next stage, its route and its skill. Load this first for any narrative short; for every other production kind (hand-drawn 2D, anime, cut-out, stop motion, motion graphics, live action, VFX shots, LED-wall virtual production, real-time cinematics, commercials, music videos, explainers, archviz, product viz, game art, print, data desks) open its pipeline page in docs/pipelines, then the stage skill each stage names.
 ---
 
 # The studio pipeline (router)
 
-A film is made in stages. Each stage writes named files into a world, then a gate decides whether those files may
+**Each production kind has a pipeline in `docs/pipelines/`.** This router runs the 3D film; `stages.md` maps its 15
+studio stages onto the driver stages below, and each stage skill's `kinds.md` covers the other kinds.
+
+For a source-only project, use `render-box-worlds` and keep stage results and gate records in separate storage. Reuse the applicable stage guidance. The following driver workflow requires its own legacy layout.
+
+A film is made in stages. Each stage writes named files, then a gate decides whether those files may
 feed the next stage. This skill gives the order, the routes for shots, the rerun rule and which skill to load. Read
 `render-box` and `render-box-worlds` first for calls and worlds, `render-box-studio` and
 `docs/agents.md#the-studio-kit` for the studio kit, and `render-studio-gates` before the first gate.
@@ -17,7 +22,7 @@ problem fails before any vote, and pixel checks combine with the slide votes (`r
 
 ## Inputs and records
 
-- A world for the film, holding `request.md`, `brief.json` and, as stages run, every artefact below.
+- A separate driver store for the film. Keep `request.md` and `brief.json` with the working instructions.
 - `pipeline/graph.json` (`studio.graph.v1`): every stage with its `needs`, `inputs`, `params`, `code` and `gate`
   (`kind`: `checks`, `vote` or `lock`; `human: true` where a person must approve). A vote or lock ballot has a
   `mode`, `rubric` or `pairwise`; best-of-N is N candidates in one vote. Start from `graph.example.json` in this
@@ -93,8 +98,8 @@ drifting character's shots to E or A. Every generated shot carries a receipt (`o
    `world_files {world_id, version, path}`.
 2. **Pick.** Run the first ready stage, or every ready stage at once up to 8 (the engine holds 8 calls in flight per
    workspace). A stage whose need has no passing gate is `blocked`: do not start it.
-3. **Make.** Load the stage skill and write its outputs with `world_change {world_id, write, if_version}`. Read the head
-   first and send its version; on `WORLD_MOVED`, re-read and merge.
+3. **Make.** Load the stage and style skills. Keep stage results in job storage. For editable source changes only, use
+   `world_change {world_id, write, if_version}`. Read the head first. On `WORLD_MOVED`, reread and merge.
 4. **Gate.** Run the gate from `render-studio-gates`: numbers first, then the vote. The driver signs the gate file.
 5. **On pass**, go to 1. **On fail**, retry the same stage up to 2 times with the gate's fix note, then bounce to the
    gate's `fix.earliest_stage`, which must be an ancestor. A change already tried escalates; a stall bounces at once
@@ -104,7 +109,7 @@ drifting character's shots to E or A. Every generated shot carries a receipt (`o
    extra and no missing stage (`driver.stage_keys(graph, store, kit_code_map)` gives the keys).
 
 `driver.run(graph, store, keyring, run_stage=..., run_gate=..., code=kit_code_map, max_retries=2, max_bounces=2,
-max_parallel=8)` does 2 to 5 for you; your `run_stage` returns `{outputs, receipts, verdict, remaining_defects}`. The keyring path comes only from `--keyring` or `STUDIO_KEYRING`; it never enters a world or a sandbox.
+max_parallel=8)` does 2 to 5 for you; your `run_stage` returns `{outputs, receipts, verdict, remaining_defects}`. The keyring path comes only from `--keyring` or `STUDIO_KEYRING`; it never enters a world or a sandbox. Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is audio.line_check good for and not for"}`; `docs_list {q: "limits of audio.line_check"}`.
 
 ## The rerun rule
 
@@ -114,13 +119,11 @@ stage. A bounce writes the fix note into the target stage's `params.fix_notes`, 
 rerun. Reopening `edit-r3` (the picture lock) invalidates `score-sfx`, `mix` and `grade-deliver` only.
 
 ## Checks this skill owns
-
 - `dag.assert_ran`: the stages that ran equal the expected set, and no reused stage's key changed.
 - `gate.signed`: every gate a stage relies on verifies (`records.gate_passes`: signature, stage, `approves` equals
   the record digest, verdict `pass`, owner approval present where `human.required`).
 
 ## Worked example: *Out of Tune* (75 s, 22 shots)
-
 Routes: A 9 shots (hammer and string macro, tuning pin, speaker light, humidifier vent, night interior), C 8 (Mara:
 wides, hands, back views), B 2 (days passing), E 3 (the AI's light over a generated room). Route C shot `S14` fails
 its gate twice: Mara's face drifts from frame 61 (identity 0.19 below her median). The fix note names `anchors-s14` as
@@ -132,7 +135,6 @@ declare: fix `graph.json`, not the run. After the animatic lock, land fixes in p
 `shot-cards`, `look-dev` or anything above the animatic reopens the lock and the owner's approval.
 
 ## Do not
-
 - Do not start a stage whose need has no passing gate, and never sign, edit or back-date a gate file yourself.
 - Do not regenerate a whole film to fix one shot; change the earliest file that is wrong and let the rule rerun.
 - Do not pay for video before that shot's anchors pass.
@@ -143,3 +145,5 @@ declare: fix `graph.json`, not the run. After the animatic lock, land fixes in p
 `kit`; sandbox commands `audio-sheet`, `lipsync`, `mix-gate`, `not-slide`, `picture` and `sheets <kind>`, run as
 `sandbox.run {runtime: "python", entry: "studio_main.py", argv: [<command>, "spec.json"]}` with `kit.kit_inputs()` as
 inputs. Upload the kit once per version and name it by path afterwards.
+
+Procedure in the world tree: `procedure.md` beside this page.

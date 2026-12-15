@@ -7,12 +7,24 @@ Agent skills for driving Blender from coding agents.
 - Source: https://github.com/arjun988/blender-skills
 - Pinned at: 904f095d8f36a6e72adaebb08d07f884a074743d
 - Licence: MIT
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: blender skills
-- 'blender skills' also names, in rank order: `repo:remi-kailli/blender-procedural-animation-skill`, `repo:el4cteo/blender-skills`, `repo:mromidev/claude-blender-skills`, `repo:patch-gg/cloud-blender-skills`
+- 'blender skills' also names, in rank order: `repo:mromidev/claude-blender-skills`, `repo:el4cteo/blender-skills`, `repo:remi-kailli/blender-procedural-animation-skill`, `repo:patch-gg/cloud-blender-skills`
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): docs/index/grid-references.jsonl:20
+- serves [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): docs/index/grid-references.jsonl:20
+- serves [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`): docs/index/grid-references.jsonl:20
+- serves [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`): docs/index/grid-references.jsonl:20
+- serves [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): docs/index/grid-references.jsonl:20
+- serves [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`): docs/index/grid-references.jsonl:20
+- serves [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`): docs/index/grid-references.jsonl:20
+- serves [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): docs/index/grid-references.jsonl:20
+- serves [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): docs/index/grid-references.jsonl:20
+- serves [Pixel art](../style/pixel-art.md) (`style:pixel-art`): docs/index/grid-references.jsonl:20
+- serves [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`): docs/index/grid-references.jsonl:20
 - uses [blender](../tool/blender.md) (`tool:blender`): repo:arjun988/blender-skills summary names 'blender'
 
 ## Linked from

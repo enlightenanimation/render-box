@@ -5,6 +5,7 @@ Method · `method:assemble-a-game-capture-edit-from-one-timeline-file`
 For reels captured from a game or simulation: pin the build, then simulate, capture, write timeline.json, and finish the edit only from it; every gameplay event needing sound has a cue there.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/game-capture.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: gameplay reel, simulation capture edit, timeline.json
 - 'timeline json' also names, in rank order: `method:drive-picture-and-procedural-sound-from-one-timeline-file`
 

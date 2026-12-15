@@ -5,6 +5,7 @@ Method · `method:format-in-image-text-as-glyph-prompts-with-colour-and-font-tok
 For a model with a glyph text encoder, write each text span as Text "..." followed by a nearest-named colour token and a font token from the encoder vocabulary.
 
 - Source: https://github.com/tencent-hunyuan/hy-worldplay/blob/033ec318b275c5db8130459a964a1d6206f0bcab/hyvideo/models/text_encoders/byT5/format_prompt.py
+- First published 2025-12-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tencent-Hunyuan/HY-WorldPlay)
 - Also called: byt5 glyph prompt, text rendering prompt
 
 ## When to use

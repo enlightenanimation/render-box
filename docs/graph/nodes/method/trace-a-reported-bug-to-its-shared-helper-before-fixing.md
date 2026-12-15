@@ -5,6 +5,7 @@ Method · `method:trace-a-reported-bug-to-its-shared-helper-before-fixing`
 Before fixing a reported bug, answer a fixed set of impact questions: owning unit, the logic actually at fault, other callers, silently degraded siblings, repeated pattern, platform differences, loopholes the fix opens, when it began, and why tests missed it.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/bug-blast-radius/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: bug blast radius, impact analysis, nine questions
 
 ## When to use

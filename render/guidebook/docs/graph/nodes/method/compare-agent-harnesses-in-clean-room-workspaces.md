@@ -6,6 +6,7 @@ Run each candidate model/harness in a fresh workspace with the same brief, skill
 
 - Source: https://github.com/instruktlabs/kiln/blob/e94c2dd861fe2474af0132783e0580b7bd0105e9/skills/kiln-batch-dispatch/SKILL.md
 - Licence: MIT
+- First published 2026-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/instruktlabs/kiln)
 - Also called: clean room eval, harness comparison, model bake-off
 - 'model bake off' also names, in rank order: `method:normalized-model-bake-off-on-one-brief`
 

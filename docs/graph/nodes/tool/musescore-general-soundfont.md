@@ -8,6 +8,7 @@ General-purpose SoundFont instrument bank bundled with MuseScore, used to render
 - Pinned at: apt snapshot (measured 0.2.1-1)
 - Licence: MIT
 - Status: in the open image
+- First published: unknown (the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read)
 
 ## Links
 

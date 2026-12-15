@@ -7,6 +7,7 @@ A fly-through WebGPU city in one 96 KB HTML file, all geometry, reflections, ref
 - Source: https://github.com/noniv/atlantis
 - Pinned at: db852e84a0f47e7c211d5cd906d8e7288e245aad
 - Licence: MIT
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Noniv/atlantis)
 - Also called: 96KB city
 
 ## Links

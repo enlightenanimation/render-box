@@ -7,6 +7,7 @@ Task-contract specs with BDD scenarios and test selectors that gate agent work l
 - Source: https://github.com/ZhangHanDong/agent-spec
 - Pinned at: 2483398da89bd392186849bb865aae969667ac0a
 - Licence: MIT
+- First published 2026-03-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/ZhangHanDong/agent-spec)
 - Also called: bdd agent, spec verification
 - 'agent spec' also names, in rank order: `method:verify-agent-code-against-a-task-contract-where-skip-is-not-pass`
 

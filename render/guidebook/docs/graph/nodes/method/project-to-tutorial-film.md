@@ -5,6 +5,7 @@ Method · `method:project-to-tutorial-film`
 Build a long 4K60 tutorial from a project's real prompts, commits, images and code: a facts file, chapters, script, cloned voice, frame-exact scenes and an approved first minute before the rest.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/project-to-tutorial-film/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: project to tutorial
 
 ## When to use

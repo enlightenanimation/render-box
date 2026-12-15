@@ -5,6 +5,7 @@ Method · `method:optimize-gltf-then-load-with-every-decoder-and-measure`
 Shrink a GLB with gltf-transform (Meshopt geometry, KTX2 or WebP textures, capped size), load it through one reused GLTFLoader wired to Draco, KTX2 and Meshopt, and compare bytes, decode time, draw calls, triangles and texture memory.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/load-and-optimize-gltf/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: draco loader, gltf optimize, ktx2, meshopt
 - 'ktx2' also names, in rank order: `format:ktx2`
 

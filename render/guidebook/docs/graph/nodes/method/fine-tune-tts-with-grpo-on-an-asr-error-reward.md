@@ -5,6 +5,7 @@ Method · `method:fine-tune-tts-with-grpo-on-an-asr-error-reward`
 Improve a speech model by sampling several syntheses per text, transcribing each with an ASR model, rewarding low word error rate, and updating the policy with group-relative advantages.
 
 - Source: https://github.com/funaudiollm/cosyvoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/examples/grpo/cosyvoice2/README.md
+- First published 2024-07-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenAudio/CosyVoice)
 - Also called: cosyvoice grpo, tts reinforcement learning wer reward
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:triage-pull-requests-from-deterministically-collected-untruste
 Scripts gather metadata, diff, duplicate-candidate diffs and safety findings; the model reads them as untrusted data, runs nothing, and returns one JSON object of allowlisted labels.
 
 - Source: https://github.com/docling-project/docling/blob/6967150595bb60d67bbca17c5bce398049c23f1f/.github/ai-triage/triage-prompt.md
+- First published 2024-07-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/docling-project/docling)
 - Also called: ai triage, duplicate pr detection, pr triage, untrusted issue text
 
 ## When to use

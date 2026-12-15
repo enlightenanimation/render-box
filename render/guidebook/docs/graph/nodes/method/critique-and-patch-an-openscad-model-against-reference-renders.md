@@ -5,6 +5,7 @@ Method · `method:critique-and-patch-an-openscad-model-against-reference-renders
 Alternate a reviewer that renders chosen views and lists every discrepancy by severity without writing code, and a patcher that fixes only the highest-severity issue, until the critic finds nothing major.
 
 - Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/src/pipeline/diagnose-prompt.md
+- First published 2026-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/SpatiaOS/Procedura)
 - Also called: CAD self-correction, SCAD refine loop, render critique patch
 
 ## When to use

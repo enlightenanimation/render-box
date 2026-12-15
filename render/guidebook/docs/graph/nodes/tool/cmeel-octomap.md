@@ -8,6 +8,7 @@ OctoMap's probabilistic octree occupancy maps, as a cmeel wheel.
 - Pinned at: 1.10.0
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2022-09-29 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/cmeel-octomap/#history)
 
 ## Links
 

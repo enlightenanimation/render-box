@@ -5,6 +5,7 @@ Method · `method:migrate-an-image-or-pdf-renderer-against-saved-old-outputs`
 Before swapping a rendering library, render every template with fixed sample data, swap, move fonts, delete workarounds for the old library's limits, then re-render and explain each difference.
 
 - Source: https://github.com/kane50613/takumi/blob/ff33d6d5ca6320e387c0236da664d65713cc9a2a/.agents/skills/takumi-migrate/SKILL.md
+- First published 2025-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/kane50613/takumi)
 - Also called: golden before after, puppeteer to takumi, renderer swap, satori migration
 
 ## When to use

@@ -5,7 +5,9 @@ Method · `method:place-talking-head-motion-beats-from-a-coverage-map-of-topic-s
 Map which seconds already carry graphics, split the transcript into topic spans, and add a full-screen takeover, a lower-third card or nothing per span by what the narration needs.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.agents/skills/hyperframes-video-beats/SKILL.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: lower thirds, retention graphics, video beats
+- 'lower thirds' also names, in rank order: `skill:render-box-channel-and-broadcast-package`, `style:motion-graphics/broadcast-package`
 
 ## When to use
 

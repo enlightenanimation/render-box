@@ -5,6 +5,7 @@ Method · `method:nested-container-frames`
 An outer centred container with visible vertical bounds and corner markers holds inset inner containers, each with its own background and rounded frame.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/nested-container-frames/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: nested frames
 
 ## When to use

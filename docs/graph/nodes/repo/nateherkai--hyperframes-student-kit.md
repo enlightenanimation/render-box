@@ -7,6 +7,7 @@ Agent workspace that turns a talking-head recording into an edit: transcript-dri
 - Source: https://github.com/nateherkai/hyperframes-student-kit
 - Pinned at: 10511e5af86fc47756ea89803b397422e2d89284
 - Licence: unknown
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: Herk Edit Kit, HyperFrames skills, hyperframes student kit, talking-head editing kit
 
 ## Links

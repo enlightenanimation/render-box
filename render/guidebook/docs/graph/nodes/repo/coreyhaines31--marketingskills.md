@@ -7,11 +7,20 @@ Open collection of SKILL.md agent skills for marketing work (copy, SEO, metrics)
 - Source: https://github.com/coreyhaines31/marketingskills
 - Pinned at: b985a4d730746020a35e0cc5b40b41ce09b296d4
 - Licence: MIT
+- First published 2026-01-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/coreyhaines31/marketingskills)
 - Also called: marketing skills, skill pack
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): docs/index/grid-references.jsonl:50
+- serves [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): docs/index/grid-references.jsonl:50
+- serves [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): docs/index/grid-references.jsonl:50
+- serves [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`): docs/index/grid-references.jsonl:50
+- serves [render-box-templated-batch-video](../skill/render-box-templated-batch-video.md) (`skill:render-box-templated-batch-video`): docs/index/grid-references.jsonl:50
+- serves [Flat vector](../style/flat-vector.md) (`style:flat-vector`): docs/index/grid-references.jsonl:50
+- serves [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): docs/index/grid-references.jsonl:50
+- serves [Pixel art](../style/pixel-art.md) (`style:pixel-art`): docs/index/grid-references.jsonl:50
 
 ## Linked from
 

@@ -5,6 +5,7 @@ Method · `method:count-the-work-and-delete-waste-before-adding-a-cache`
 For a slow flow, write the acceptance rule first, measure a committed workload, remove work the request does not need, and add a cache only last.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/AGENTS.md
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: benchmark first, performance, waste
 
 ## When to use

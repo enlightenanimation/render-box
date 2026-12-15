@@ -5,7 +5,9 @@ Method · `method:turn-a-novel-into-an-ai-short-drama-through-staged-agent-tools
 Chain tool-only agents: rewrite chapters into a formatted script, extract characters, scenes and props with deduplication against the project, generate reference images, break the script into storyboard paragraphs with video prompts, generate clips and join them with FFmpeg.
 
 - Source: https://github.com/chatfire-ai/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/README.md
+- First published 2026-01-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/chatfire-AI/huobao-drama)
 - Also called: AI 短剧, character scene prop extraction, novel to script, short drama pipeline, 漫剧
+- 'ai' also names, in rank order: `repo:nvidia/physicsnemo`, `repo:underleveledbuilder/awesome-short-drama-skills`
 
 ## When to use
 

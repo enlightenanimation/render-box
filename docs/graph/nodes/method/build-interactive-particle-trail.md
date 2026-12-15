@@ -5,6 +5,7 @@ Method · `method:build-interactive-particle-trail`
 Emit discrete motes per unit of pointer travel spread along the whole segment into a fixed recycled GPU point pool, with optional keyboard bursts.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/build-interactive-particle-trail/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: particle trail
 
 ## When to use

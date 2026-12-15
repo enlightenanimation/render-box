@@ -5,6 +5,7 @@ Method · `method:discover-a-checker-command-then-dispatch-repair-agents`
 For 'fix all lint/type errors' jobs, first find and run once the exact project command that surfaces those diagnostics in a parseable form, then parse its output and assign files to repair agents.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/cleanse/prompts/discovery.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: cleanse, lint fixer
 
 ## When to use

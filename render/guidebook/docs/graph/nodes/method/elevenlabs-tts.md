@@ -5,6 +5,7 @@ Method · `method:elevenlabs-tts`
 Generate TTS audio from scripts using request-level settings while reading keys from the environment and voice profiles from local config, never storing personal or account data in the skill or mutating saved voice settings.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/elevenlabs-tts/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: narration, tts, voiceover
 - 'tts' also names, in rank order: `op:audio.speak`
 

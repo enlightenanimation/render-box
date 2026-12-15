@@ -5,6 +5,7 @@ Method · `method:audit-ai-design-slop`
 Run a diagnostic audit of a site, app or mockup for generic generated defaults, invented proof and established UI defects, and propose the smallest set of removals using a removal test.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/audit-ai-design-slop/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ai slop review, design audit, removal test
 - 'design audit' also names, in rank order: `method:score-a-design-on-five-dimensions-with-evidence-bands`, `method:audit-a-game-concept-for-dominant-policies-and-unreachable-goals`
 - 'removal test' also names, in rank order: `verifier:design-removal-test`

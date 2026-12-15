@@ -7,6 +7,7 @@ Official CLI to create Colab CPU/GPU/TPU sessions, run code, sync files and scri
 - Source: https://github.com/googlecolab/google-colab-cli
 - Pinned at: c30761d67321e82a1d3024c9e83fcfa6944029f5
 - Licence: Apache-2.0
+- First published 2026-04-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/googlecolab/google-colab-cli)
 - Also called: colab cli
 - 'colab cli' also names, in rank order: `method:run-gpu-work-on-a-rented-colab-kernel-from-the-cli`, `tool:google-colab-cli`
 

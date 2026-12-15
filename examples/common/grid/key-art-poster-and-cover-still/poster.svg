@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <!-- Key art, smallest useful version: a three-colour poster with a title.
+       Palette: ink #14213D, paper #F4EBD9, accent #E4572E. Written, not run.
+       Static SVG on purpose: measure.layout reads rect and text elements directly. -->
+
+  <!-- paper -->
+  <rect id="paper" x="0" y="0" width="1200" height="1800" fill="#F4EBD9"/>
+
+  <!-- title area: the top 30 % is kept calm so the title reads at thumbnail size -->
+  <rect id="title-area" x="0" y="0" width="1200" height="540" fill="#F4EBD9"/>
+
+  <!-- picture: one large shape (60 %), one secondary (30 %), one accent (under 10 %) -->
+  <!-- ground -->
+  <rect id="ground" x="0" y="1180" width="1200" height="620" fill="#14213D"/>
+  <!-- hill silhouette: the one shape a viewer should remember -->
+  <path id="hill" fill="#14213D"
+        d="M0 1240 L180 1020 L330 1120 L560 760 L760 1060 L900 940 L1200 1220 L1200 1300 L0 1300 Z"/>
+  <!-- sun: the accent, about 6 % of the frame -->
+  <circle id="sun" cx="820" cy="760" r="150" fill="#E4572E"/>
+  <!-- the hill overlaps the sun so the two read as one picture, not two stickers -->
+  <path id="hill-front" fill="#14213D" d="M640 900 L760 1060 L900 940 L1010 1040 L1010 1100 L640 1100 Z"/>
+  <!-- figure: a small dark shape with a clear gap around it, placed on a third -->
+  <rect id="figure" x="392" y="1010" width="16" height="56" fill="#14213D"/>
+  <circle id="figure-head" cx="400" cy="1000" r="10" fill="#14213D"/>
+
+  <!-- type: real text, two sizes, inside the 4 % margin (48 px) -->
+  <text id="title" x="600" y="300" text-anchor="middle"
+        font-family="DejaVu Sans" font-weight="700" font-size="150" fill="#14213D">LAST LIGHT</text>
+  <text id="subtitle" x="600" y="400" text-anchor="middle"
+        font-family="DejaVu Sans" font-weight="400" font-size="44" fill="#14213D">A SHORT FILM</text>
+  <text id="credit" x="600" y="1700" text-anchor="middle"
+        font-family="DejaVu Sans" font-weight="400" font-size="34" fill="#F4EBD9">COMING THIS WINTER</text>
+</svg>

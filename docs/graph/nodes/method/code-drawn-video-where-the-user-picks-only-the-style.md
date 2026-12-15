@@ -5,8 +5,9 @@ Method · `method:code-drawn-video-where-the-user-picks-only-the-style`
 Explainers and promos drawn as HTML/CSS/SVG/canvas frames from renderFrame(t), rendered in Chrome, sound synthesized in code, assembled with ffmpeg; the only user choice is one of dozens of named styles.
 
 - Source: https://github.com/bubblebrainbb/bb-video/blob/19e3f6c03d8a59706f4176eac76d891d2d9df555/skills/bb-video/SKILL.md
+- First published 2026-10-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/BubbleBrainBB/BB-Video)
 - Also called: code-made video, explainer video, renderFrame, style catalogue
-- 'explainer video' also names, in rank order: `repo:vincentsch/explainroo`, `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
+- 'explainer video' also names, in rank order: `skill:render-box-explainer`, `repo:vincentsch/explainroo`, `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
 
 ## When to use
 

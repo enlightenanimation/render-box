@@ -7,6 +7,7 @@ Claude skillset turning one image into an explorable Gaussian splat environment,
 - Source: https://github.com/neilsonnn/image-blaster
 - Pinned at: 4acb43ba126a12358f71838d1b1a05e856b10eaf
 - Licence: MIT
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/neilsonnn/image-blaster)
 
 ## Links
 

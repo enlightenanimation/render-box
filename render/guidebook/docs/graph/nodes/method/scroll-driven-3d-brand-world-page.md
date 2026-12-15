@@ -5,6 +5,7 @@ Method · `method:scroll-driven-3d-brand-world-page`
 Twenty fictional brand pages where one three.js scene carries every section: a shared core engine, a fixed boot order (loader, compile, start, intro), scroll choreography, HTML cards projected from 3D, one signature interaction per world, judged against a named benchmark.
 
 - Source: https://github.com/blendi-remade/dioramas/blob/868539fb5b64a843071a2247d5d8bacb706a07b1/docs/ENGINE.md
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/blendi-remade/dioramas)
 - Also called: 3D landing page, dioramas, immersive brand site, three.js landing
 - '3d landing page' also names, in rank order: `repo:blendi-remade/dioramas`
 - 'dioramas' also names, in rank order: `repo:blendi-remade/dioramas`

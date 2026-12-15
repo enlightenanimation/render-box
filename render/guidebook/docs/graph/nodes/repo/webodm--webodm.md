@@ -7,6 +7,7 @@ Open drone-mapping photogrammetry that exports COLMAP sets for OpenSplat, Brush 
 - Source: https://github.com/webodm/webodm
 - Pinned at: 7ea1ba3f39b3e83267e4481e14fa5af6a88f0689
 - Licence: AGPL-3.0
+- First published 2016-08-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/WebODM/WebODM)
 - Also called: webodm
 
 ## Links

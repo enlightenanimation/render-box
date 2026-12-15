@@ -7,6 +7,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 - Source: https://github.com/haidrrrry/claude-remotion-skill
 - Pinned at: f76b998b8835f4f5a89e2485b531497dffc0c407
 - Licence: MIT
+- First published 2026-06-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/haidrrrry/claude-remotion-skill)
 - Also called: claude remotion skill
 
 ## Links

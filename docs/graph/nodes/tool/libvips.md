@@ -8,6 +8,7 @@ Fast, low-memory image processing library for resizing, converting and compositi
 - Pinned at: apt snapshot 20261110T230000Z
 - Licence: LGPL-2.1-or-later
 - Status: in the open image
+- First published 2011-01-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/libvips/libvips)
 
 ## Links
 

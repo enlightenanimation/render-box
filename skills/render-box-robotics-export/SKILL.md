@@ -28,6 +28,7 @@ One version of the task world holds:
 | `hidden/verify.py` | `tests/verify.py` | The verifier: writes `{"reward": r}` with `r` in [0, 1] |
 | `hidden/**` | `tests/assets/**` | Ground truth: reference meshes, MJCF, poses, tolerances |
 | `solution/solve.sh`, `solution/**` | `solution/` | The oracle, which must score 1 |
+| `env/**` (optional) | `environment/assets/env/**` | A robot environment as files, `render.robot_env.v1`: see below |
 
 Every other path (work files, `.blend` scenes, X-Ray renders, logs) stays out of the task, so keep working files
 anywhere else in the world. `ale/task.json`:
@@ -64,6 +65,43 @@ To attribute a sampled overlap to one body or geom, use the optional [local cont
 4. Prove the verifier: run `tests/verify.py` once on an empty submission (reward 0) and once on the oracle's output
    (reward 1), each in a fresh `sandbox.run` with the task folder as input. Both are what `ale validate` checks.
 
+## A robot environment as files
+
+For a policy task, write the environment as data so one runtime can load it. `env/env.json`
+(`render.robot_env.v1`: `id`, `units`, `sim_hz`, `control_hz`, `horizon`, the `engine` pin, and `files`, the sha256
+of every other `env/` file) sits beside `scene.xml` (MJCF), `objects.json`, `robot.json`, `task.json`,
+`reset.json` (`render.reset.v1`) and `observe.json`. The verifier's half is `hidden/success.json`
+(`render.predicate.v1`: `and`, `or`, `not`, `held` over the atoms `distance`, `height`, `joint`, `on`, `in`,
+`contact`, `upright`, `static`, or reward terms), `hidden/eval.json` and `hidden/episodes.npz` (`states`, a row an
+episode). `render env seal <folder>` writes the `files` table; `render env lint <folder>` answers
+`{pass, faults}`. `render ale export` lints the package and refuses on its first fault. The lint proves the files
+agree with each other (names in the scene, hashes, episode count); it runs no simulator, so roll the scene out
+with `physics.run` before you trust it. In a `sandbox.run`, put `/opt/render/render/worker` on `sys.path` and `import rbenv`: `rbenv.Core(folder)` loads the package into MuJoCo
+(`reset(seed=)` or `reset(episode=k)`, `step(action)`), `rbenv.episodes(folder, count, seed)` draws the frozen
+list, and `rbenv.register(folder)` gives Gymnasium the id `rb/<id>-v0`. It drives `joint_position`,
+`joint_velocity` and `torque` directly; with `ik_pose`, `osc_pose` or `mocap_weld` the action is `[dx, dy, dz]`
+(a step of `controller.scale` metres, default 0.02) then one number a gripper actuator, position only.
+
+`render env export <folder> --to <form> --out <dir>` (`gymnasium`, `maniskill`, `pddl`, `mjx`, `isaac-lab`,
+`dm-control`, `roboverse`, `procthor`, `openscenario`; the package form says what each takes) writes a benchmark's own files from a
+linted package: a module that registers the package with Gymnasium (`--with-hidden` adds the evaluation id), a
+ManiSkill task class for primitive table-top scenes, or PDDL for a symbolic package. What a form cannot say is
+refused by name (`MANISKILL_NEEDS_URDF`, `GYMNASIUM_RUNTIME_UNSUPPORTED`); the ManiSkill and PDDL files have not
+been loaded by those tools here.
+
+Score a policy with `env.rollout {package: <zip of the folder>, policy: policy.py | actions.npz}`: it runs
+`act(obs)` in the loop on the frozen episodes (or `count` resets from `seed`) and writes `out/metrics.json`
+(`success_rate` with its Wilson 95% interval, `mean_return`, `diverged`) and `out/rollouts.npz`; `record: states`
+keeps every state and action. Before you export a task, a zero policy must score 0 and your scripted expert 1.
+
+Train a small policy with `policy.train {package, method: clone | search}`. `clone` copies recorded episodes
+(`episodes`: the `rollouts.npz` of `env.rollout` with `record: states`) into a tanh network; record whole episodes,
+on a package scored by reward terms, so the record shows the robot holding the goal and not only the way there.
+`search` is augmented random search on the package's own return, which needs reward terms: a predicate alone pays
+only on the step of success. Both write `out/policy.json` and `out/weights.npz`; score them with
+`env.rollout {package, policy: policy.json, weights: weights.npz}`, which runs none of your code. It trains on
+observation numbers only: no camera observations, no action chunks, no transformer or diffusion policy.
+
 ## Refusals
 
 | Code | Fix |
@@ -74,6 +112,7 @@ To attribute a sampled overlap to one body or geom, use the optional [local cont
 | `ALE_METRIC_RANGE` | The metric is not over [0, 1]. Normalise it. |
 | `ALE_WALL_CLOCK_METRIC` | The metric names a time, or `verify.py` reads a clock. Score the result, not the speed. |
 | `ALE_BUDGET` | A budget is outside its bounds (`ale.BUDGET_BOUNDS`). |
+| `ROBOT_ENV_MISSING`, `ROBOT_ENV_SCHEMA`, `ROBOT_ENV_HASH`, `ROBOT_ENV_SCENE`, `ROBOT_ENV_NAME`, `ROBOT_ENV_PREDICATE`, `ROBOT_ENV_EPISODES`, `ROBOT_ENV_LEAK` | The package's files disagree; the message names the file and field. Fix it, `render env seal`, lint again. |
 | `ALE_HIDDEN_LEAK` | A visible file equals a verifier or oracle file, or names a hidden path. Move it under `hidden/`. |
 | `ALE_ASSET_HASH_MISMATCH` | `environment/assets.sha256` and the asset bytes differ. Export again; never edit a task by hand. |
 | `ALE_UNKNOWN_KEY`, `ALE_TASK_INVALID`, `ALE_SCHEMA_VERSION`, `ALE_ARTIFACTS`, `ALE_VERIFIER_NOT_SEPARATE`, `ALE_BASE_UNPINNED`, `ALE_VERIFIER_MISSING`, `ALE_SOLUTION_MISSING`, `ALE_UNEXPECTED_FILE` | The folder was edited by hand. Export it again from the world. |

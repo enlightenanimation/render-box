@@ -5,6 +5,7 @@ Method · `method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds`
 An artist's 3D sketch exports a brief (pictures, notes, USD scene, rules); the agent opens with a hook-printed gate status, asks real questions with marked pictures, tables what is certain, proposes units with dependencies.
 
 - Source: https://github.com/felixbfx/mulecreate/blob/08f350a9997759779aa5483f9fb7f1d400b70c4b/AI_HANDBOOK.md
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/felixbfx/MuleCreate)
 - Also called: artist to agent handoff, mule, sketch brief
 - 'sketch brief' also names, in rank order: `repo:felixbfx/mulecreate`
 

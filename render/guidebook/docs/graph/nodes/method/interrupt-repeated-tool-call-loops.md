@@ -5,6 +5,7 @@ Method · `method:interrupt-repeated-tool-call-loops`
 Detect when an agent repeats the same tool call pattern (or calls tools that do not exist) for several turns and inject a system interrupt that forbids the repeat and asks for a different operation or a summary.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/system/tool-call-loop-redirect.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: loop detection, tool call loop
 
 ## When to use

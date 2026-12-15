@@ -5,6 +5,7 @@ Method · `method:fix-evaluate-revise-loop-from-a-workable-bug-spec`
 Automate issue-to-PR with separate agents: triage skills judge issue quality, locate code and estimate effort, a spec generator writes a structured workable spec, a fixer applies it test-first, an evaluator grades the diff against the spec, and a reviser acts on the grade.
 
 - Source: https://github.com/google-gemini/gemini-cli/blob/47337ee168e88a99efc7a3f88fefcb539156d9e6/tools/caretaker-agent/cloudrun/pr-generator/workflow/orchestrator.py
+- First published 2025-04-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-gemini/gemini-cli)
 - Also called: bug fixer agent, caretaker agent, code evaluator prompt, issue triage agent, workable spec
 
 ## When to use

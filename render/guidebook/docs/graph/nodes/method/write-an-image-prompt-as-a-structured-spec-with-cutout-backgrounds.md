@@ -5,6 +5,7 @@ Method · `method:write-an-image-prompt-as-a-structured-spec-with-cutout-backgro
 Agent image prompts follow a contract of required fields (subject, scene, composition, style, lighting, colour, text, output) with specificity rules; cutout assets are generated on pure black for reflective subjects and pure white for dark ones.
 
 - Source: https://github.com/lidge-ai/ima2-gen/blob/37592256f03469cb8ee1065ebca2764ef20a125b/skills/ima2/SKILL.md
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/lidge-ai/ima2-gen)
 - Also called: cutout asset, gpt image 2 prompt, image prompt spec
 
 ## When to use

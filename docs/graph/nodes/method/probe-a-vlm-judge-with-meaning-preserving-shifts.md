@@ -5,6 +5,7 @@ Method · `method:probe-a-vlm-judge-with-meaning-preserving-shifts`
 Ask the same question about an image and slightly shifted copies. Compare the answers to test visual stability before relying on a verdict.
 
 - Source: https://arxiv.org/html/2511.11206v1
+- First published 2025-11-14 (day; first version of the paper) · [source](https://arxiv.org/abs/2511.11206v1)
 - Also called: model vote robustness, one pixel shift, vlm judge stability
 
 ## When to use

@@ -6,6 +6,7 @@ Open Wan 2.2 video generation models including image-to-video.
 
 - Source: https://github.com/Wan-Video/Wan2.2
 - Licence: Apache-2.0
+- First published 2025-07-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/Wan-Video/Wan2.2)
 - Also called: wan i2v
 
 ## Links

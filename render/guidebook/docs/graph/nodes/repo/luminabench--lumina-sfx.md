@@ -7,6 +7,7 @@ Agent sound-effects skill: picks from 2,882 sounds, places them binaurally by di
 - Source: https://github.com/LuminaBench/lumina-sfx
 - Pinned at: 81939e56b880532b2cb094954a50c5aa7a2ea302
 - Licence: unknown
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/LuminaBench/lumina-sfx)
 - Also called: binaural sfx skill, lumina sfx
 
 ## Links

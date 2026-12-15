@@ -5,6 +5,7 @@ Method · `method:carry-release-velocity-into-an-interruptible-motion-spring`
 A drawer released toward its destination should continue in that direction while a counter-motion release should visibly slow or reverse. Equal release coordinates do not imply equal initial conditions.
 
 - Source: docs/methods-animation-motion.md#carry-release-velocity-into-an-interruptible-motion-spring
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-animation-motion.md#carry-release-velocity-into-an-interruptible-motion-spring)
 
 ## Decide
 

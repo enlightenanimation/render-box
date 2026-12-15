@@ -5,7 +5,9 @@ Method · `method:texture-in-scene-device-screens-with-captured-web-pages`
 When a 3D shot shows laptops or phones, build real web pages for each screen and map their captures onto the screen meshes.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: UI on 3D screens, screen replacement
+- 'screen replacement' also names, in rank order: `skill:render-box-screen-or-sign-replacement`
 
 ## When to use
 

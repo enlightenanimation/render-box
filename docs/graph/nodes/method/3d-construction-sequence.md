@@ -5,7 +5,9 @@ Method · `method:3d-construction-sequence`
 Animate rigid building or equipment parts arriving at their final transforms in support order, with a wire cage leading the solid and shared timing so shadows and diagonals stay correct.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-construction-sequence/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: assembly animation, build sequence, construction animation
+- 'assembly animation' also names, in rank order: `skill:render-box-assembly-and-instruction-guide`, `skill:render-box-exploded-view-assembly-film`, `style:isometric-and-miniature/exploded-and-cutaway-view`
 
 ## When to use
 

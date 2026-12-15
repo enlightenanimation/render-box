@@ -7,6 +7,7 @@ Motion dictionary of 120 labelled samples in five packs, each with a ready promp
 - Source: https://github.com/alchaincyf/huashu-art-motion
 - Pinned at: a6fccc853406f7e5ba844010098817ec31164ffd
 - Licence: MIT
+- First published 2026-10-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/alchaincyf/huashu-art-motion)
 - Also called: art styles motion prompts, motion dictionary
 
 ## Links

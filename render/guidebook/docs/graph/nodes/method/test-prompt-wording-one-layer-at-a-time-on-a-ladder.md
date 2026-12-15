@@ -5,6 +5,7 @@ Method · `method:test-prompt-wording-one-layer-at-a-time-on-a-ladder`
 Measure which brief wording helps a model make better 3D media by adding one addendum per rung (generic push, concrete craft cues, shot structure, self-critique) over a fixed base brief, then varying other factors one at a time.
 
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench/blob/62dcedf0194cb81279831c5d74bb7e1b974c61f4/prompts/LADDER.md
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/boxwrench/qwen4-35b-a3b-wrench)
 - Also called: craft cues addendum, prompt ablation ladder, self-critique addendum, wording experiment
 
 ## When to use

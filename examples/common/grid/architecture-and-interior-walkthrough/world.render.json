@@ -1,0 +1,19 @@
+{
+ "goal": "A 10-second walk into one room at eye height, blocked in clay before any material work.",
+ "style": "clay previs: grey massing, one sun through one window, 24 mm lens at 1.6 m",
+ "checks": [
+  "Camera height stays 1.6 m in every key",
+  "Vertical lines stay vertical: every look_at shares the camera's height",
+  "The camera never passes within 0.4 m of a wall or the table"
+ ],
+ "op": "previs.render",
+ "params": {
+  "scene": "src/scene.json",
+  "tier": "clay",
+  "render": "keys"
+ },
+ "sources": [
+  "src/look.md",
+  "src/scene.json"
+ ]
+}

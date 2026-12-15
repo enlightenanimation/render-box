@@ -5,6 +5,7 @@ Method · `method:3d-wood-lighting-scorecard`
 One warm directional key through a window rakes procedural wood in a dark room; everything renders to a half-float MSAA target, tone-mapped once; a headless script scores eight image metrics out of 10, with baseline and per-layer ablation.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ablation, score out of 10, scorecard, wood lighting
 - 'score out of 10' also names, in rank order: `method:game-dev-combat-skill-polish`, `method:score-against-an-anchored-rubric-and-improve-to-a-target`
 

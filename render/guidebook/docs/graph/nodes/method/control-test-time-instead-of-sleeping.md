@@ -5,6 +5,7 @@ Method · `method:control-test-time-instead-of-sleeping`
 Make UI and unit tests fast and stable by injecting clocks, waiting on observable state or frames with deadlines, and diagnosing CI flakes from artifacts instead of adding sleeps or retries.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/.opencode/skills/unit-tests/SKILL.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: e2e flake, fake timers, flaky test, wait for frame
 - 'flaky test' also names, in rank order: `method:classify-a-ci-failure-as-transient-or-real-before-rerunning`
 

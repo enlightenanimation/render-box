@@ -5,6 +5,7 @@ Method · `method:quiz-a-pr-author-on-their-own-change`
 For risky or agent-written PRs, generate a few plain-language multiple-choice questions whose answers require understanding the change's behaviour, so the author proves they can stand behind it.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/jiachen/skills/pr-quiz/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: agent code ownership, author comprehension check, pr quiz
 
 ## When to use

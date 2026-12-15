@@ -130,3 +130,17 @@ in BA (no win): R3 is a lock, so 2 of 3 failed it. The retry moved cut 1104 as v
 - Do not skip a cut strip: every cut gets one, every round.
 
 Lessons from failed gates are in [lessons.md](lessons.md); sources and licences in [SOURCES.md](SOURCES.md).
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Round on a branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` named `edit-r<n>` from the last kept round · check: the round changes only what its notes name · search: "edit round", "notes"
+2. **Write the cut** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: `edit/r<n>.otio` and `edit/cuts.json` written; generated clips trimmed by frame · search: "otio", "cuts"
+3. **Render the proxy** · ops `ffmpeg.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: one call, every filter on the allowlist · search: "edit proxy", "trim filter"
+4. **Measure and make evidence** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: blockers fixed first from the report's times · search: "cut measure", "edit evidence"
+5. **Compare with the last round** · ops `measure.visual` · world `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` against the previous round's proxy · check: the pairwise vote prefers the new round; else revert to r(n-1) with a note · search: "pairwise edit", "revert round"
+6. **Promote the kept round** · world `world_promote {world_id, branch, if_head}` · check: R3 is the picture lock · search: "picture lock", "R3"
+7. **Gate and tag the lock** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the lock vote passes; sound pins this tag · search: "edit gate", "lock tag"
+### Assemble by merge
+Rounds are sequential, not parts: each round is a branch promoted or dropped. Notes from two editors on one round can be separate branches merged with `edit/cuts.json` typed `timeline`: different clips merge, one clip trimmed two ways is a clash the session settles by the round's notes, and a merge that overlaps two clips on one lane clashes too.
+### Branch to compare
+A round is compared pairwise with the one before by proxy and `world_render_diff`; the vote decides; `world_promote` or drop.

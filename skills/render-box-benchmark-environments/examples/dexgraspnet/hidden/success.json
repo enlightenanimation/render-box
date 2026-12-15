@@ -1,0 +1,26 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: lifting to the goal stands in for surviving the six gravity directions",
+ "success": {
+  "atom": "distance",
+  "a": "body:object",
+  "b": "site:goal",
+  "lt": 0.05
+ },
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "body:object",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 0.3
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "success": "unverified: from the catalogue row, not read in the source"
+ }
+}

@@ -7,6 +7,7 @@ Open Rust CAE: an agent plans and builds hex meshes for parametric parts, then s
 - Source: https://github.com/tangency-labs/fieldcraft
 - Pinned at: 1d681a15f6e7744cc322491b7e80ca91e523df63
 - Licence: Apache-2.0
+- First published 2026-10-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/fieldcraft)
 - Also called: cae agent, hex mesh
 
 ## Links

@@ -7,6 +7,7 @@ Open AI tutor over your own documents producing lessons, quizzes and narrated vi
 - Source: https://github.com/hkuds/deeptutor
 - Pinned at: 2f3eada2f7e756d8ff1efa0045722357b6ecd3a6
 - Licence: Apache-2.0
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: DeepTutor, ai tutor
 - 'ai tutor' also names, in rank order: `method:run-a-project-lesson-as-gated-tutor-steps-with-recorded-evidence`
 

@@ -8,6 +8,7 @@ Lightweight OCR toolkit that runs PaddleOCR-style detection and recognition mode
 - Pinned at: 3.10.0
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2021-01-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/RapidAI/RapidOCR)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:align-diagonal-guides`
 Anchor vertical guide rails to real content edges, join them with mirrored SVG diagonals meeting at centred hollow squares, and animate only the entry stroke.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/align-diagonal-guides/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: svg guide lines
 
 ## When to use

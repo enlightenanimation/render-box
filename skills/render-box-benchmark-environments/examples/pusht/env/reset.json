@@ -1,0 +1,56 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "joint:pusher_x/qpos",
+   "uniform": {
+    "lo": [
+     -0.2
+    ],
+    "hi": [
+     0.2
+    ]
+   }
+  },
+  {
+   "target": "joint:tee_x/qpos",
+   "uniform": {
+    "lo": [
+     -0.15
+    ],
+    "hi": [
+     0.15
+    ]
+   }
+  },
+  {
+   "target": "joint:tee_y/qpos",
+   "uniform": {
+    "lo": [
+     -0.1
+    ],
+    "hi": [
+     0.15
+    ]
+   }
+  },
+  {
+   "target": "joint:tee_yaw/qpos",
+   "uniform": {
+    "lo": [
+     -3.14
+    ],
+    "hi": [
+     3.14
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

@@ -5,6 +5,7 @@ Method · `method:editorial-service-booking`
 A quiet lookbook-style service site (salons, spas, clinics) with serif identity, documentary portraits, calm treatment selectors and a resilient location-aware booking flow with elegant operational states.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/editorial-service-booking/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: booking site design
 
 ## When to use

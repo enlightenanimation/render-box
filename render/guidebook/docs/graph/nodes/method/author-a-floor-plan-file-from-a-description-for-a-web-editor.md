@@ -5,6 +5,7 @@ Method · `method:author-a-floor-plan-file-from-a-description-for-a-web-editor`
 Write a floor-plan project (rooms, walls, doors, windows, furniture) as JSON in the editor's interchange format, following its own validators, so it opens and edits in 2D and 3D.
 
 - Source: https://github.com/laanlabs/openplan3d/blob/c8097c1d0fa0db2f7d3d3bc51f1e18c990391e74/docs/skills/openplan3d-plan-authoring/SKILL.md
+- First published 2026-02-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/laanlabs/openPlan3D)
 - Also called: floor plan json, house layout, openplan3d
 - 'openplan3d' also names, in rank order: `repo:laanlabs/openplan3d`
 

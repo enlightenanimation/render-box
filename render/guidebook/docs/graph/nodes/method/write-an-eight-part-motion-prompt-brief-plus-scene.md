@@ -5,6 +5,7 @@ Method · `method:write-an-eight-part-motion-prompt-brief-plus-scene`
 Split a code-motion prompt into seven fixed brand parts (bar, format, one rule, look, motion, never, before-you-finish) reused for every video, and one scene part that alone changes; ask at most four questions for real numbers, size and brand first.
 
 - Source: https://github.com/charlie947/motion-graphics-skills/blob/229022ebca76972e119e36ada23a1648d51665ab/skills/motion-prompt-writer/SKILL.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/charlie947/motion-graphics-skills)
 - Also called: claude motion prompt, eight part prompt, motion brief
 
 ## When to use

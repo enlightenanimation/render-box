@@ -5,6 +5,7 @@ Method · `method:build-a-playable-game-from-visual-references-with-evidence`
 Turn images, videos or sketches into a playable game: inspect the actual media, separate observation from inference, build one polished scene matching style, compare to the reference, then expand.
 
 - Source: https://github.com/gokayfem/reference-to-game/blob/6a00e491f578bbfcbdba45f0c7bddf4693016e61/skills/reference-to-game/SKILL.md
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/reference-to-game)
 - Also called: image to game, reference to game, style-matched game
 - 'reference to game' also names, in rank order: `repo:gokayfem/reference-to-game`
 

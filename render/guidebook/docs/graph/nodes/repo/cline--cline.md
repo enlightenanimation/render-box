@@ -6,6 +6,7 @@ Open coding agent (editor extension and CLI) that reads a repository, edits file
 
 - Source: https://github.com/cline/cline
 - Licence: Apache-2.0
+- First published 2024-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/cline/cline)
 - Also called: cline
 
 ## Links

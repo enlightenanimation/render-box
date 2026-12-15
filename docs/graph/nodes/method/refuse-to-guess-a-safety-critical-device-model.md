@@ -5,6 +5,7 @@ Method · `method:refuse-to-guess-a-safety-critical-device-model`
 When a config field switches on safety gates, suggest a value only from the maker's published mapping and require confirmation; offer no default where any guess could be dangerous.
 
 - Source: https://github.com/codeofaxel/Kiln/blob/91ccf6a71fe5d84d218a6b6f8cf83d66b690c9c9/kiln/src/kiln/cli/printer_model_prompt.py
+- First published 2026-02-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/codeofaxel/Kiln)
 - Also called: no silent inference, printer model prompt, safety config confirmation
 
 ## When to use

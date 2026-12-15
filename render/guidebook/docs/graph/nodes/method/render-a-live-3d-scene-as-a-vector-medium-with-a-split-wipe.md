@@ -5,6 +5,7 @@ Method · `method:render-a-live-3d-scene-as-a-vector-medium-with-a-split-wipe`
 Run two synced renderers: a low-resolution pass encoding light and depth, and the full lit scene; pour a chosen medium (typography, sheet music, blueprint, terminal log, embroidery, circuit traces, contours) onto a 2D canvas sampled from the pass, with a pixel-aligned wipe to the 3D view.
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/3d-generalist/skills/render-3d-as-anything/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: 3d as typography, blueprint render, contour render, npr from depth pass
 
 ## When to use

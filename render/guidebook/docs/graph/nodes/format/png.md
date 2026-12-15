@@ -6,6 +6,7 @@ Lossless raster image format with alpha; sprite sheets and frames.
 
 - Source: https://www.w3.org/TR/png/
 - Also called: png
+- 'png' also names, in rank order: `op:image.png_shrink`
 
 ## Linked from
 
@@ -44,12 +45,39 @@ Lossless raster image format with alpha; sprite sheets and frames.
 - [Write a browserless social-card render with a fixed canvas and module-level fonts](../method/write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts.md) (`method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts`) uses this
 - [Write a visual philosophy, then express it as a mostly visual canvas](../method/write-a-visual-philosophy-then-express-it-as-a-mostly-visual-canvas.md) (`method:write-a-visual-philosophy-then-express-it-as-a-mostly-visual-canvas`) uses this
 - [cad.build](../op/cad.build.md) (`op:cad.build`) uses this
+- [comic.balloons](../op/comic.balloons.md) (`op:comic.balloons`) uses this
+- [dataset.render](../op/dataset.render.md) (`op:dataset.render`) uses this
+- [fem.solve](../op/fem.solve.md) (`op:fem.solve`) uses this
+- [flow.lbm](../op/flow.lbm.md) (`op:flow.lbm`) uses this
+- [font.bitmap](../op/font.bitmap.md) (`op:font.bitmap`) uses this
+- [font.msdf](../op/font.msdf.md) (`op:font.msdf`) uses this
+- [image.calibrate](../op/image.calibrate.md) (`op:image.calibrate`) uses this
+- [image.cel_ink](../op/image.cel_ink.md) (`op:image.cel_ink`) uses this
+- [image.die_cut](../op/image.die_cut.md) (`op:image.die_cut`) uses this
+- [image.match](../op/image.match.md) (`op:image.match`) uses this
+- [image.mypaint](../op/image.mypaint.md) (`op:image.mypaint`) uses this
+- [image.paint](../op/image.paint.md) (`op:image.paint`) uses this
+- [image.png_shrink](../op/image.png_shrink.md) (`op:image.png_shrink`) uses this
+- [image.shadow_threshold](../op/image.shadow_threshold.md) (`op:image.shadow_threshold`) uses this
+- [image.streamlines](../op/image.streamlines.md) (`op:image.streamlines`) uses this
+- [image.torn_edge](../op/image.torn_edge.md) (`op:image.torn_edge`) uses this
+- [image.watercolour](../op/image.watercolour.md) (`op:image.watercolour`) uses this
+- [kit.isometric](../op/kit.isometric.md) (`op:kit.isometric`) uses this
 - [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
 - [matte.render](../op/matte.render.md) (`op:matte.render`) uses this
+- [measure.grade](../op/measure.grade.md) (`op:measure.grade`) uses this
 - [measure.mesh_match](../op/measure.mesh_match.md) (`op:measure.mesh_match`) uses this
 - [measure.visual](../op/measure.visual.md) (`op:measure.visual`) uses this
 - [model.preview](../op/model.preview.md) (`op:model.preview`) uses this
+- [model.sprite_sheet](../op/model.sprite_sheet.md) (`op:model.sprite_sheet`) uses this
+- [procgen.terrain](../op/procgen.terrain.md) (`op:procgen.terrain`) uses this
 - [splat.train](../op/splat.train.md) (`op:splat.train`) uses this
+- [sprite.flipbook](../op/sprite.flipbook.md) (`op:sprite.flipbook`) uses this
+- [sprite.pack](../op/sprite.pack.md) (`op:sprite.pack`) uses this
+- [sprite.slices](../op/sprite.slices.md) (`op:sprite.slices`) uses this
+- [sprite.tilemap](../op/sprite.tilemap.md) (`op:sprite.tilemap`) uses this
+- [video.planar_track](../op/video.planar_track.md) (`op:video.planar_track`) uses this
+- [waves.solve](../op/waves.solve.md) (`op:waves.solve`) uses this
 - [diorama](../repo/leduardo99--diorama.md) (`repo:leduardo99/diorama`) uses this
 - [raster_to_pixel (Pixeline)](../repo/vurglepuddle--raster_to_pixel.md) (`repo:vurglepuddle/raster_to_pixel`) uses this
 - [Asset naming and budget scan](../verifier/asset-budget-scan.md) (`verifier:asset-budget-scan`) verifies this

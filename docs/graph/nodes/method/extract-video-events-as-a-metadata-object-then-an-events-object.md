@@ -5,6 +5,7 @@ Method · `method:extract-video-events-as-a-metadata-object-then-an-events-objec
 A VLM event-analysis prompt bound to one fixed camera profile must answer with exactly two JSON objects (clip metadata, then an events array) and no prose, so ingestion can parse it mechanically.
 
 - Source: https://github.com/NVIDIA/skills/blob/506c82413bc353c275d04dd4688d7f9ea2c242a4/skills/physical-ai-video-data-augmentation/assets/cookbooks/warehouse/auto_labeling/prompts/event_analysis.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: VLM event JSON, auto-labeling contract, video event analysis prompt
 
 ## When to use

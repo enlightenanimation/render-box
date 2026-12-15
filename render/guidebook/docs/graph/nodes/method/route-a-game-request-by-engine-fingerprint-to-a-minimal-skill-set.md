@@ -5,6 +5,7 @@ Method · `method:route-a-game-request-by-engine-fingerprint-to-a-minimal-skill-
 A router skill fingerprints the project files to pick exactly one engine, classifies the task, names the smallest set of engine, discipline and genre skills to read before acting, and re-routes only when the task pivots.
 
 - Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/router/SKILL.md
+- First published 2026-06-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/gamedev-skills/awesome-gamedev-agent-skills)
 - Also called: engine detection, gamedev router, skill dispatcher
 
 ## When to use

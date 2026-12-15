@@ -7,6 +7,7 @@ Imports, edits and exports VRM avatars in Blender, with humanoid setup and MToon
 - Source: https://github.com/saturday06/VRM-Addon-for-Blender
 - Pinned at: a10784be189427918e55e8de33dc3f80557286d9
 - Licence: MIT
+- First published 2019-01-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/saturday06/VRM-Addon-for-Blender)
 - Also called: vrm blender
 
 ## Links

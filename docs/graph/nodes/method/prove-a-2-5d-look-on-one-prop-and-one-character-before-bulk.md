@@ -5,6 +5,7 @@ Method · `method:prove-a-2-5d-look-on-one-prop-and-one-character-before-bulk`
 Turn a brief into a theme, a space profile and style notes, then make one prop and one character in that look and get them accepted before any bulk production.
 
 - Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/.agents/skills/diorama-style/SKILL.md
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/leduardo99/diorama)
 - Also called: STYLE.md, lookdev, style probe, theme tokens
 - 'lookdev' also names, in rank order: `method:light-a-scene-from-three-viewer-decisions`
 

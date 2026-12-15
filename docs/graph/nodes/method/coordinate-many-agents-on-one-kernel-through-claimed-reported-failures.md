@@ -5,6 +5,7 @@ Method · `method:coordinate-many-agents-on-one-kernel-through-claimed-reported-
 Many agents share a geometry kernel: each claims one reported failure in priority order, builds on existing work, keeps one implementation per job, and changes a golden only with a written derivation.
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/solidcore/AGENTS.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 - Also called: agent contribution workflow, babysit pr, full stop pr, multi-agent repo rules
 - 'babysit pr' also names, in rank order: `method:stay-with-a-change-until-checks-reviews-and-production-are-clean`
 

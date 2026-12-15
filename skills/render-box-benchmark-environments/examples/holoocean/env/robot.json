@@ -1,0 +1,29 @@
+{
+ "robot": "a torpedo AUV (ours)",
+ "notes": "surge, sway and yaw forces in the world frame stand for thrusters; damping stands for water drag; depth is held, buoyancy not modelled",
+ "actuators": [
+  "auv_x_act",
+  "auv_y_act",
+  "auv_yaw_act"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "auv",
+ "native": {
+  "action": "thruster commands of the HoveringAUV or TorpedoAUV",
+  "ours": "x, y and yaw force in the world frame"
+ }
+}

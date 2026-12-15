@@ -1,0 +1,71 @@
+{
+ "keys": [
+  {
+   "name": "qpos",
+   "read": "qpos",
+   "dim": 15
+  },
+  {
+   "name": "qvel",
+   "read": "qvel",
+   "dim": 14
+  }
+ ],
+ "form": "ours: no key of the original could be read from this scene, so the whole state stands in; the originals are under native",
+ "not_in_the_form": [
+  {
+   "key": {
+    "name": "torso_height",
+    "dim": 1
+   }
+  },
+  {
+   "key": {
+    "name": "local_lin_vel",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "local_ang_vel",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "yaw_roll_angle_to_target",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "up_proj_heading_proj",
+    "dim": 2
+   }
+  },
+  {
+   "key": {
+    "name": "dof_pos_scaled",
+    "dim": 8
+   }
+  },
+  {
+   "key": {
+    "name": "dof_vel_x0.2",
+    "dim": 8
+   }
+  },
+  {
+   "key": {
+    "name": "foot_force_torque_x0.1",
+    "dim": 24
+   }
+  },
+  {
+   "key": {
+    "name": "last_action",
+    "dim": 8
+   }
+  }
+ ]
+}

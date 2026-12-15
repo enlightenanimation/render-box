@@ -5,6 +5,7 @@ Method · `method:hold-the-cloud-sampling-lattice-when-opaque-depth-clips-the-ra
 A small move in an opaque hit can move every density sample when the marcher divides the shortened ray into a new set of steps.
 
 - Source: docs/methods-compositing-vfx.md#hold-the-cloud-sampling-lattice-when-opaque-depth-clips-the-ray
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-compositing-vfx.md#hold-the-cloud-sampling-lattice-when-opaque-depth-clips-the-ray)
 
 ## Decide
 

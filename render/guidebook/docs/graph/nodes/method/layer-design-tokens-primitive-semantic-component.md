@@ -5,8 +5,9 @@ Method · `method:layer-design-tokens-primitive-semantic-component`
 Keep raw values in primitives, map purposes to them in semantic tokens, and let components read only semantic or component tokens, so a theme or brand change edits one layer.
 
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/design-system/references/token-architecture.md
+- First published 2025-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)
 - Also called: css variables, design tokens, three-layer tokens, token architecture
-- 'design tokens' also names, in rank order: `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:record-an-incumbent-design-system-as-a-tokened-design-md`, `method:turn-reference-looks-into-a-code-drawable-style-preset`
+- 'design tokens' also names, in rank order: `skill:render-box-ui-screen-and-design-system`, `method:crosswalk-extracted-tokens-onto-a-design-system`, `method:record-an-incumbent-design-system-as-a-tokened-design-md`, `method:turn-reference-looks-into-a-code-drawable-style-preset`
 
 ## When to use
 

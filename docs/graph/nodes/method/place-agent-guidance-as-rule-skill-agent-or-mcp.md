@@ -5,6 +5,7 @@ Method · `method:place-agent-guidance-as-rule-skill-agent-or-mcp`
 Before adding agent configuration, decide whether it is always-on guidance, an on-demand skill, a subagent or a tool server, and check for overlap and context cost.
 
 - Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/.claude/agents/config-auditor.md
+- First published 2023-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/comet-ml/opik)
 - Also called: agent config audit, skill vs rule
 
 ## When to use

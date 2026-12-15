@@ -5,6 +5,7 @@ Method · `method:drive-an-engine-editor-by-scripted-input-and-screenshots`
 Run the built engine with a test script that loads a prelude, sends scripted keyboard and mouse input to editor panels, and saves screenshots; smoke scripts assert behaviour and shot scripts produce images to review.
 
 - Source: https://github.com/torquegameengines/torque2d/blob/e7b0011a913793fabb5e564549b3d3ddb3913fe9/CLAUDE.md
+- First published 2020-05-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/TorqueGameEngines/Torque2D)
 - Also called: editor smoke tests, screenshot tests, scripted gui input
 
 ## When to use

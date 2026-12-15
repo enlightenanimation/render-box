@@ -8,6 +8,7 @@ One Python interface to many quadratic-programming solvers.
 - Pinned at: 4.13.0
 - Licence: LGPL-3.0-or-later
 - Status: in the open image
+- First published 2018-05-11 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/qpsolvers/#history)
 
 ## Links
 
@@ -16,3 +17,5 @@ One Python interface to many quadratic-programming solvers.
 ## Linked from
 
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-motion-planning-and-inverse-kinematics](../skill/render-box-motion-planning-and-inverse-kinematics.md) (`skill:render-box-motion-planning-and-inverse-kinematics`) uses this
+- [render-box-scripted-controller-and-trajectory](../skill/render-box-scripted-controller-and-trajectory.md) (`skill:render-box-scripted-controller-and-trajectory`) uses this

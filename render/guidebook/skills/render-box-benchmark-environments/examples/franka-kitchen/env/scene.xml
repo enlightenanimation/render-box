@@ -1,0 +1,27 @@
+<!-- Franka Kitchen reduced to the microwave. Goal joint value -0.75 rad, counted within 0.3. The original kitchen (kettle, burners, light, two cabinets) is a mesh tree. unverified: every pose and size here, and the hinge range. Written, not run. -->
+<mujoco model="rb_franka_kitchen_microwave">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <asset>
+    <model name="robot" file="assets/robots/franka_emika_panda/panda.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="0 0 0"><attach model="robot" body="link0" prefix="r_"/></body>
+    <geom name="counter" type="box" pos="-0.75 0.3 0.8" size="0.3 0.4 0.8" rgba="0.7 0.7 0.7 1"/>
+    <body name="microwave" pos="-0.75 0.25 1.75">
+      <geom name="micro_shell" type="box" size="0.2 0.25 0.15" rgba="0.3 0.3 0.3 1"/>
+      <body name="microdoorroot" pos="0.2 -0.25 0">
+        <joint name="microjoint" type="hinge" axis="0 0 1" range="-2.094 0" damping="1" frictionloss="0.1"/>
+        <geom name="micro_door" type="box" pos="0.01 0.25 0" size="0.01 0.25 0.15" mass="1" rgba="0.2 0.2 0.2 1"/>
+        <geom name="micro_handle" type="capsule" pos="0.06 0.42 0" size="0.012 0.1" mass="0.1"/>
+      </body>
+    </body>
+    <body name="fixed_aim" pos="-0.2 0.5 1.6"/>
+    <camera name="fixed" pos="1.6 -1.2 2.2" mode="targetbody" target="fixed_aim"/>
+  </worldbody>
+</mujoco>

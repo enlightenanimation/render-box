@@ -5,6 +5,7 @@ Method · `method:build-a-product-short-as-fixes-to-a-crude-first-try`
 Structure a vertical product video as an object built on a desk from a crude first attempt, where each part or feature appears as the fix to a visible problem.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: build-up short, crude prototype to product, stapler short format
 
 ## When to use

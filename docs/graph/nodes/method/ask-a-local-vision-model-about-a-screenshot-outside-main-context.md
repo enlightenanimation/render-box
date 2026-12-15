@@ -5,6 +5,7 @@ Method · `method:ask-a-local-vision-model-about-a-screenshot-outside-main-conte
 Send a screenshot and a specific question to a local multimodal model by script and read back only its answer, so the main agent's context never holds the image.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.agents/skills/vision/SKILL.md
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: ollama vision, screenshot check, vision query
 
 ## When to use

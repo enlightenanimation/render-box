@@ -5,9 +5,10 @@ Method · `method:explain-a-concept-as-a-crafted-isometric-physical-object`
 Instead of boxes and arrows, invent a real machine whose working is the concept and draw it as a detailed isometric SVG with shaded solids, correct painter's order, a live readout driven by the same model, and calm motion.
 
 - Source: https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/SKILL.md
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/wheresryan22/anatomy)
 - Also called: explainer figure, isometric illustration, technical drawing SVG
 - 'explainer figure' also names, in rank order: `method:build-a-verified-visual-explainer-with-two-engines`
-- 'isometric illustration' also names, in rank order: `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`
+- 'isometric illustration' also names, in rank order: `style:isometric-and-miniature`, `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`, `style:isometric-and-miniature/isometric-tech-illustration`
 
 ## When to use
 

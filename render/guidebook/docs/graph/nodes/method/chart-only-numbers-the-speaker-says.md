@@ -5,7 +5,9 @@ Method · `method:chart-only-numbers-the-speaker-says`
 Animated data visuals use only numbers present in the speech or plan, with values labelled on the marks and D3 doing geometry.
 
 - Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/techniques/data-viz.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: animated chart, counter, data viz animation
+- 'animated chart' also names, in rank order: `skill:render-box-data-and-documentary-story`
 
 ## When to use
 

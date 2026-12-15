@@ -6,6 +6,7 @@ An agent builds a Godot 4 game through an editor plugin's MCP tools: pick the na
 
 - Source: https://github.com/npgamedev/godot-mcp-toolkit/blob/3ae2d2d0c7ffca159bd1e67ffcb3e5d195018672/README.md
 - Licence: MIT
+- First published 2026-04-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/NPGameDev/godot-mcp-toolkit)
 - Also called: agent game engine, editor plugin tools
 
 ## When to use

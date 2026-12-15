@@ -5,9 +5,11 @@ Method · `method:character-turnaround-sheet`
 Brief, word mood board, concepts, a clean A-pose turnaround sheet, then single front and back views for image-to-3D; each step feeds the next as reference, and a second model checks a checklist before paying for 3D.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/character-turnaround-sheet/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: A-pose, character concept, image to 3d prep, turnaround sheet
 - 'a pose' also names, in rank order: `method:pick-the-source-picture-for-image-to-3d-by-single-variable-tests`
-- 'turnaround sheet' also names, in rank order: `method:write-a-3d-ready-subject-prompt-for-image-to-3d`, `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`
+- 'character concept' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`
+- 'turnaround sheet' also names, in rank order: `method:write-a-3d-ready-subject-prompt-for-image-to-3d`, `style:anime/model-sheet-and-line-art`, `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`
 
 ## When to use
 

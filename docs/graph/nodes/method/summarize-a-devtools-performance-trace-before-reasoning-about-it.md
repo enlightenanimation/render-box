@@ -5,6 +5,7 @@ Method · `method:summarize-a-devtools-performance-trace-before-reasoning-about-
 Reduce a multi-megabyte Chrome trace to a compact markdown report of long tasks, hot functions and frame timings, then reason over the report instead of the raw JSON.
 
 - Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/pnpm-lock.yaml
+- First published 2021-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/tldraw/tldraw)
 - Also called: chrome trace, devtools performance, trace summary
 
 ## When to use

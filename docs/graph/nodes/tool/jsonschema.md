@@ -8,6 +8,7 @@ Validates JSON documents against a JSON Schema (Draft 2020-12 and earlier).
 - Pinned at: 4.26.0
 - Licence: MIT
 - Status: in the open image
+- First published 2012-01-02 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/jsonschema/#history)
 
 ## Links
 

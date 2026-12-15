@@ -1,0 +1,8 @@
+{
+ "instructions": [
+  "put carrot on plate"
+ ],
+ "goal": {
+  "visible": true
+ }
+}

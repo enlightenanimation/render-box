@@ -5,6 +5,7 @@ Method · `method:launch-into-the-touched-scene-capture-and-read-the-screenshot`
 Before closing a visible change, launch the engine windowed at fixed size straight into the touched scene, render about 60 frames, capture one image, quit, compare with acceptance criteria and keep the screenshot.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/run-and-observe.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: parse check is not a run, run and observe, screenshot evidence
 
 ## When to use

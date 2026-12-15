@@ -5,6 +5,7 @@ Method · `method:write-system-prompts-with-literal-tags-and-rfc-2119-keywords`
 Write agent system prompts and tool docs in a dense imperative register using a small set of literal structural tags (conventions, stakes, critical, completeness, yielding, workflow) and all-caps RFC 2119 keywords in place of soft phrasing.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/.omp/skills/system-prompts/SKILL.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: prompt tags, rfc 2119 prompt, system prompt style
 
 ## When to use

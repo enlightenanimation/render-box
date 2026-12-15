@@ -1,0 +1,11 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {
+  "graph": "graph.json"
+ },
+ "variables": [],
+ "frozen": {
+  "count": 1,
+  "seed": 0
+ }
+}

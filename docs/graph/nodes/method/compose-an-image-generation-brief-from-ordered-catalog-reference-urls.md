@@ -5,6 +5,7 @@ Method · `method:compose-an-image-generation-brief-from-ordered-catalog-referen
 Search a reference catalog (poses, outfits, hair, lighting), pick items and view angles, and compose an ordered brief whose reference URLs feed a model's image inputs in the same order as the text describes them.
 
 - Source: https://github.com/atuizz/posewear/blob/8dbc8815d059f3b42ce196fd757657b23f2cc8a9/.agents/skills/posewear/SKILL.md
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/atuizz/posewear)
 - Also called: multi reference image prompt, pose reference, reference board
 - 'multi reference image prompt' also names, in rank order: `method:compose-an-image-from-role-tagged-references`
 - 'pose reference' also names, in rank order: `method:pick-pose-costume-and-face-references-from-a-tagged-catalog`

@@ -5,6 +5,7 @@ Method · `method:tune-a-review-bot-weekly-by-backtesting-rule-changes`
 Measure the bot on last week's PRs (threads per PR, answered versus dismissed kinds, misses fixed by later PRs, cost, time to merge), propose at most three rule changes, backtest them on past PRs with known outcomes, have an independent check recompute the numbers, and change rules only after a person approves.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/jiachen/skills/pr-review-tuning/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: backtest rules, noise and misses, review bot tuning, self-tuning loop
 
 ## When to use

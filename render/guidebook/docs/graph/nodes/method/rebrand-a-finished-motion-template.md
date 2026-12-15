@@ -5,6 +5,7 @@ Method · `method:rebrand-a-finished-motion-template`
 When handed a tuned motion composition and asked for 'this but for brand X', change only copy, colour, marks, type, icons and story; keep every frame number, ease and track, then validate the composition.
 
 - Source: https://github.com/heygen-com/hyperframes-launches/blob/d7ac35069d74a3a437780579b3b7fe2f3eeace5f/heygen-apple-motion/01-ui-sting/AGENTS.md
+- First published 2026-04-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes-launches)
 - Also called: hyperframes template, motion template, rebrand template
 - 'motion template' also names, in rank order: `method:author-a-motion-film-as-an-addressable-scene-table`, `method:fill-a-tested-animation-recipe-with-content-data`
 

@@ -7,6 +7,7 @@ Source repository · `repo:tripogrowthlab/awesome-astra-prompts`
 - Source: https://github.com/TripoGrowthLab/awesome-astra-prompts
 - Pinned at: 36da2fe36602406dbf513e28c623356f572846df
 - Licence: unknown
+- First published 2026-09-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/TripoGrowthLab/awesome-astra-prompts)
 
 ## Links
 

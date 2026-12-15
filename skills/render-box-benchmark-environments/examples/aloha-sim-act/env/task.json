@@ -1,0 +1,8 @@
+{
+ "instructions": [
+  "Pick up the cube with the right arm and transfer it to the left arm."
+ ],
+ "goal": {
+  "visible": true
+ }
+}

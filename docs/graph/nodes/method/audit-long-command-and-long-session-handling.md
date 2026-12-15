@@ -5,6 +5,7 @@ Method · `method:audit-long-command-and-long-session-handling`
 Check how a harness runs long shell commands (wait limits, backgrounding without re-running, timeouts, completion notice, output size, cleanup) and long conversations (result clearing, compaction, what is written to files, when to restart, memory scope).
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/long-command-check/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: background jobs agent, compaction audit, long running commands agent, long session
 
 ## When to use

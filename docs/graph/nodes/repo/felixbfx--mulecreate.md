@@ -7,6 +7,7 @@ Source repository · `repo:felixbfx/mulecreate`
 - Source: https://github.com/felixbfx/MuleCreate
 - Pinned at: 08f350a9997759779aa5483f9fb7f1d400b70c4b
 - Licence: GPL-3.0
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/felixbfx/MuleCreate)
 - Also called: 3d sketch to agent, sketch brief
 - 'sketch brief' also names, in rank order: `method:rebuild-a-3d-sketch-from-a-sketch-brief-with-gated-rounds`
 

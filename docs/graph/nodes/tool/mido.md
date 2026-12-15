@@ -8,6 +8,7 @@ Python library for reading, writing and handling MIDI files and messages.
 - Pinned at: 1.3.3
 - Licence: MIT
 - Status: in the open image
+- First published 2013-07-20 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/mido/#history)
 
 ## Links
 

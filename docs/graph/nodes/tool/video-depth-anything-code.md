@@ -8,6 +8,7 @@ Code for Video Depth Anything, which estimates temporally consistent depth maps 
 - Pinned at: v1.3.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2025-01-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/DepthAnything/Video-Depth-Anything)
 
 ## Links
 

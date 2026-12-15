@@ -5,6 +5,7 @@ Method · `method:export-spritesheet-with-tag-atlas-and-edge-padding`
 Choose export by consumer (Unity, Godot, web, preview, print), review first, then write a packed sheet split by tag with a JSON atlas and 1 px padding against bleed.
 
 - Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/export/SKILL.md
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: JSON atlas, spritesheet export, texture bleed
 
 ## When to use

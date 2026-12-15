@@ -5,9 +5,10 @@ Method · `method:write-a-3d-ready-subject-prompt-for-image-to-3d`
 Prompt the source image in fixed slots so the later image-to-3D step gets one clean subject: subject, proportions, outfit and materials, pose, camera, lighting, style, clean-up, background; then make a turnaround sheet for multiview reconstruction.
 
 - Source: https://github.com/pixelartistry/pixelartistry-pixal3d-multiview/blob/130b99e44c15e92a9934b53f955eac8e14626831/README.md
+- First published 2026-09-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/pixelartistry/PixelArtistry-Pixal3D-Multiview)
 - Also called: 3d ready prompt, multiview prompt, pixal3d, turnaround sheet
 - 'pixal3d' also names, in rank order: `model:tencentarc/pixal3d`, `repo:tencentarc/pixal3d`
-- 'turnaround sheet' also names, in rank order: `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`, `method:character-turnaround-sheet`
+- 'turnaround sheet' also names, in rank order: `style:anime/model-sheet-and-line-art`, `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`, `method:character-turnaround-sheet`
 
 ## When to use
 

@@ -6,6 +6,7 @@ Site-cloning decision tree: scaffold a project, search code hosts for the real s
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/skills/web-clone/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: site replica, website clone, 仿站
 
 ## When to use

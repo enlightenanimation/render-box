@@ -7,6 +7,7 @@ Fits a video-model restyle of a Blender clay orbit back into a UV texture on the
 - Source: https://github.com/lovisdotio/video-to-texture
 - Pinned at: b3e7d1112a53ca0b1e3cea1b862c34e59c286eb9
 - Licence: MIT
+- First published 2026-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/lovisdotio/video-to-texture)
 - Also called: video to texture
 - 'video to texture' also names, in rank order: `method:bake-a-restyled-clay-orbit-video-back-onto-the-mesh-uvs`
 

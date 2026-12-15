@@ -5,6 +5,7 @@ Method · `method:author-a-simulation-ready-articulated-asset-as-sdk-code-with-o
 One clean-context author writes an executable model.py on a physics-typed SDK, compiles without rendering, inspects candidate renders, repairs defects itself; the host compiles, validates and stores USD.
 
 - Source: https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/tests/golden/prompts/generation_codex_text.md
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVlabs/USDCraft)
 - Also called: programmatic articulated asset, simulation ready asset agent, text to usd, usdcraft
 - 'usdcraft' also names, in rank order: `repo:nvlabs/usdcraft`
 

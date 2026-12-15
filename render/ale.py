@@ -22,6 +22,8 @@ manifest on the way out, and no engine, store or network is touched.
 
 - ``ale/task.json``: ``render.ale_task.v1`` (``TASK_FIELDS``): ``platform`` and ``slug``, ``keywords``, ``notes``,
   ``metric`` (``{name, lo: 0, hi: 1}``: the outcome the verifier scores) and ``budgets`` (``BUDGET_BOUNDS``).
+- ``env/**``, when the version holds ``env/env.json``: a robot environment package (``robot_env.py``), linted and
+  copied to ``environment/assets/env/``; its other half is already under ``hidden/``.
 - ``ale/instruction.md``; ``visible/**`` (to ``environment/assets/``); ``hidden/verify.py`` (to
   ``tests/verify.py``) and the rest of ``hidden/**`` (to ``tests/assets/``); ``solution/solve.sh`` and the rest of
   ``solution/**`` (to ``solution/``).
@@ -59,7 +61,7 @@ import tomllib
 from pathlib import Path
 from typing import Any, Mapping, Sequence, TextIO
 
-from . import bundle
+from . import bundle, robot_env
 from .protocol import RenderRefusal
 
 KIND = "render.ale_task.v1"
@@ -323,6 +325,18 @@ def export(main: bytes, instances: Mapping[str, bytes], out: Path, *, version: i
         rel = path[len(VISIBLE):]
         files[f"environment/assets/{rel}"] = world.read(path)
         assets.append((rel, world.files[path]["sha256"]))   # straight from the world's manifest
+    if robot_env.ENV_FILE in world.files:
+        # A robot environment package rides along: what a policy sees (env/**) beside the visible files, its
+        # verifier half (hidden/**) with the ground truth below. It is linted first: a package whose files disagree
+        # would export a task no runtime can load.
+        package = {path: world.read(path) for prefix in (robot_env.ENV, HIDDEN) for path in world.under(prefix)}
+        faults = robot_env.lint(package)
+        if faults:
+            raise RenderRefusal(faults[0]["code"], faults[0]["message"])
+        for path in world.under(robot_env.ENV):
+            files[f"environment/assets/{path}"] = world.read(path)
+            assets.append((path, world.files[path]["sha256"]))
+        assets.sort()
     files["environment/assets.sha256"] = assets_sha256(assets).encode()
     for path in world.under(HIDDEN):
         if path != VERIFY:

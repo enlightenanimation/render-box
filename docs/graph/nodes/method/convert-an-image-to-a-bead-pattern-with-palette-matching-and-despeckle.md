@@ -5,6 +5,7 @@ Method · `method:convert-an-image-to-a-bead-pattern-with-palette-matching-and-d
 Map an image to a fixed-size grid, match each cell to the nearest colour in a real bead palette, remove isolated beads and optionally merge rare colours, then print counts and construction sheets.
 
 - Source: https://github.com/zwhy149/bead-grid-studio/blob/62b4d9b3f36874e9e9c89364ecc6cc02679ab88d/CHANGELOG.md
+- First published 2026-08-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/zwhy149/bead-grid-studio)
 - Also called: cross stitch, fuse bead pattern, palette quantize, perler beads, pixel pattern
 
 ## When to use

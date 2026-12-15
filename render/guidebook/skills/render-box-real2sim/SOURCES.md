@@ -8,7 +8,9 @@ states them; "unstated" means only facts were taken and nothing may be re-hosted
 - **SciPy**, https://docs.scipy.org/doc/scipy/reference/optimize.html, BSD-3-Clause: bounded least squares (`least_squares` with soft-L1, `lsq_linear` BVLS) behind the pose refinement and the light gains.
 - **scikit-image**, https://scikit-image.org/docs/stable/, BSD-3-Clause: Canny edges in the X-ray pictures.
 - **OpenEXR**, https://openexr.com/en/latest/python.html, BSD-3-Clause: reading Blender's depth passes and linear renders.
-- **MoGe-2**, https://github.com/microsoft/MoGe, MIT: metric depth from one picture, and its field-of-view input.
+- **Depth Anything 3**, https://github.com/ByteDance-Seed/Depth-Anything-3, Apache-2.0 (DA3-BASE's card: apache-2.0): a picture's depth shape and camera.
+- **Metric Video Depth Anything**, https://github.com/DepthAnything/Video-Depth-Anything, Apache-2.0 (the Small card: apache-2.0): the metres image.geometry scales that depth to.
+- **MoGe-2**, https://github.com/microsoft/MoGe, for reference only: its weights' card says CC BY-NC-SA 4.0 since 11 Dec 2026 (non-commercial), so no tool uses it; the scale errors measured with it on 10 and 12 Dec 2026 are history.
 - **TUM RGB-D benchmark**, https://cvg.cit.tum.de/data/datasets/rgbd-dataset, CC BY 4.0: fr3 long office household, whose motion-capture cameras measured the scale error quoted here.
 - **OpenCV ArUco**, https://docs.opencv.org/5.x/d5/dae/tutorial_aruco_detection.html, Apache-2.0: AprilTag 36h11 detection for a known size in the room.
 

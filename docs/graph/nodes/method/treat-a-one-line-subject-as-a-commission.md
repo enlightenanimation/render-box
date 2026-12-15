@@ -5,6 +5,7 @@ Method · `method:treat-a-one-line-subject-as-a-commission`
 Given a one-line subject, make the creative decisions, state them in one assumption line and build the whole thing, asking only for credentials, destructive actions or one declared preset gate.
 
 - Source: https://github.com/sloemo01/diorama/blob/a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07/SKILL.md
+- First published 2026-10-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/sloemo01/diorama)
 - Also called: assumption line, autonomous build, one prompt one build
 
 ## When to use

@@ -7,6 +7,7 @@ Game engine with Python gameplay and tools over a C++ runtime, Vulkan renderer a
 - Source: https://github.com/chenlizheme/Infernux
 - Pinned at: b5eba5c42ea0ee3897d2208713f0f18bfd10e5e4
 - Licence: MIT
+- First published 2025-06-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/ChenlizheMe/Infernux)
 - Also called: python game engine
 
 ## Links

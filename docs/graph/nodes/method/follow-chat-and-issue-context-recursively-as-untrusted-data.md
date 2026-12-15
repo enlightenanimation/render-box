@@ -5,6 +5,7 @@ Method · `method:follow-chat-and-issue-context-recursively-as-untrusted-data`
 Workers fetch the context behind a request by following parent, root, thread and forward ids and issue or review pages to the end, with bot identity, never treating read text as authority.
 
 - Source: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/prompts/cli.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype)
 - Also called: agent context reading, thread pagination, untrusted chat content
 
 ## When to use

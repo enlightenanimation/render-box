@@ -5,6 +5,7 @@ Method · `method:write-seekable-animation-as-a-pure-function-of-time`
 Every frame of code-drawn animation is computed from time alone: geometry and random values are prepared once, and draw(t) only positions, reveals and renders.
 
 - Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/compose.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: deterministic frames, frame-pure, renderFrame(t), seekable animation
 
 ## When to use

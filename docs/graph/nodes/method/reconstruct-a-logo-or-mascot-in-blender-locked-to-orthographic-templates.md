@@ -5,6 +5,7 @@ Method · `method:reconstruct-a-logo-or-mascot-in-blender-locked-to-orthographic
 Treat supplied templates as the contract: segment parts, register front, side, back and top views into one coordinate frame, test that one rigid model can satisfy them, build meshes from extracted contours, then fit and repair until every view passes.
 
 - Source: https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/contour-to-mesh/SKILL.md
+- First published 2026-04-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/RobLe3/cc-blender-skill)
 - Also called: 1:1 logo model, mascot reconstruction, reference to 3D, wireframe to 3D
 
 ## When to use

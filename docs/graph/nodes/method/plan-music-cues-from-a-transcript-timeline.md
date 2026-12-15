@@ -5,6 +5,7 @@ Method · `method:plan-music-cues-from-a-transcript-timeline`
 Decide where a video needs music and score it as sections that share one sound world but differ in mood, energy and tempo.
 
 - Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/README.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: composition plan, music cue plan, score plan
 
 ## When to use

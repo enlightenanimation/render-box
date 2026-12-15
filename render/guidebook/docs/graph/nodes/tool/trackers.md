@@ -8,6 +8,7 @@ Roboflow's Python library of multi-object tracking algorithms that follow detect
 - Pinned at: 2.7.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2025-04-16 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/trackers/#history)
 
 ## Links
 

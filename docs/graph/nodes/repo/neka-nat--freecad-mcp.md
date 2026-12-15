@@ -7,6 +7,7 @@ MCP server letting agents create and edit FreeCAD models, run Python and FEM ana
 - Source: https://github.com/neka-nat/freecad-mcp
 - Pinned at: 72ec8af8c2dd44455532c2aed643e93ff9cb7512
 - Licence: MIT
+- First published 2023-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/neka-nat/freecad-mcp)
 
 ## Links
 

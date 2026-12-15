@@ -5,7 +5,9 @@ Method · `method:ice-frost-skill-vfx`
 Grow frost as a CPU dendritic tree from a seed (stems, barbs and sub-barbs competing in one time-ordered queue) baked to a distance field the shader draws with bright tips; ice spikes as convex plane sets traced exactly with refraction, total internal reflection and Beer-Lambert absorption.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/ice-frost-skill-vfx/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: dendritic growth, frost vfx, ice shader, refraction
+- 'refraction' also names, in rank order: `style:glass-and-liquid-gloss`
 
 ## When to use
 

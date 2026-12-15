@@ -9,6 +9,7 @@ Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome
 ## Links
 
 - uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-lottie-thorvg/SKILL.md:27 names ffmpeg.run
+- uses [interactive.play](../op/interactive.play.md) (`op:interactive.play`): skills/render-box-lottie-thorvg/field-notes.md:17 names interactive.play
 - uses [lottie.render](../op/lottie.render.md) (`op:lottie.render`): skills/render-box-lottie-thorvg/SKILL.md:3 names lottie.render
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-lottie-thorvg/SKILL.md:11 names sandbox.run
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-lottie-thorvg/SKILL.md:30 names web.capture

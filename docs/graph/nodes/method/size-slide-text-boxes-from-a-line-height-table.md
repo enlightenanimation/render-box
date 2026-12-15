@@ -5,6 +5,7 @@ Method · `method:size-slide-text-boxes-from-a-line-height-table`
 Edit generated slides by numbers: a fixed 1000x562.5 canvas with 50px margins, text box heights looked up from a font-size by line-count table, a type scale per role, and explicit left/top per element computed from neighbours.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/skills/agent-runtime/slide-craft/SKILL.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: slide dsl, slide layout, text overflow, type scale
 - 'type scale' also names, in rank order: `method:set-a-restrained-type-system-with-measure-wrapping-and-opentype-checks`
 

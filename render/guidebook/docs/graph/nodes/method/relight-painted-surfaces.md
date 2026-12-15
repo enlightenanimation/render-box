@@ -5,6 +5,7 @@ Method · `method:relight-painted-surfaces`
 Steer one directional light across a painted layer using derived depth, normal and roughness maps, compositing the signed colour difference over the original so highlights move while the painted silhouette stays registered.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/relight-painted-surfaces/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: 2.5D relight, holographic card, normal map painting
 
 ## When to use

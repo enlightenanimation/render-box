@@ -1,0 +1,195 @@
+# render-box-explainer
+
+Render Box skill · `skill:render-box-explainer`
+
+Make a narrated explainer - script, voice, storyboard, scenes timed to the voice, music, effects and a social cut - as flat 2D, whiteboard, maths lesson, isometric or 3D, e-learning chapters, kids animation or a character-led piece. Use it for "a 60 second video that explains how our product works", "turn this article into an animated lesson", "a whiteboard video about compound interest", "explain this algorithm step by step", "a short for kids about why the sky is blue". Not for a product shown for desire, a screen recording of an app, a story led by charts or archive, or a person on camera.
+
+- Source: skills/render-box-explainer/SKILL.md
+- Also called: Explainer, algorithm visualization, animated diagram, animated explanation, animated lecture, concept video with voice-over, educational, educational animation, explain, explain how it works, explain the concept, explainer, explainer video, explaining, explanation, explaner, for kids learn, for kids to learn, how it works, how works, how-to animation, infographic video, lesson, physics lesson, product explainer, teach this concept, tutorial animation, visual proof, walk me through animation, whiteboard, whiteboard video
+- 'explainer video' also names, in rank order: `method:code-drawn-video-where-the-user-picks-only-the-style`, `repo:vincentsch/explainroo`, `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
+- 'infographic video' also names, in rank order: `skill:render-box-data-and-documentary-story`
+- 'visual proof' also names, in rank order: `method:annotate-proof-screenshots-and-captioned-videos-of-a-ui-change`
+- 'whiteboard' also names, in rank order: `style:hand-drawn-sketch-and-doodle`, `method:draw-excalidraw-diagrams-from-a-bound-scene-script`, `tool:excalidraw`
+
+## Links
+
+- uses [audio.clean](../op/audio.clean.md) (`op:audio.clean`): skills/render-box-explainer/SKILL.md:149 names audio.clean
+- uses [audio.line_check](../op/audio.line_check.md) (`op:audio.line_check`): skills/render-box-explainer/SKILL.md:41 names audio.line_check
+- uses [audio.restore](../op/audio.restore.md) (`op:audio.restore`): skills/render-box-explainer/SKILL.md:147 names audio.restore
+- uses [audio.speak](../op/audio.speak.md) (`op:audio.speak`): skills/render-box-explainer/SKILL.md:41 names audio.speak
+- uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`): skills/render-box-explainer/SKILL.md:41 names audio.transcribe
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-box-explainer/SKILL.md:73 names blender.render
+- uses [face.from_audio](../op/face.from_audio.md) (`op:face.from_audio`): skills/render-box-explainer/SKILL.md:77 names face.from_audio
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-explainer/SKILL.md:51 names ffmpeg.run
+- uses [graphviz.render](../op/graphviz.render.md) (`op:graphviz.render`): skills/render-box-explainer/SKILL.md:78 names graphviz.render
+- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`): skills/render-box-explainer/SKILL.md:42 names image.sheet
+- uses [lottie.render](../op/lottie.render.md) (`op:lottie.render`): skills/render-box-explainer/SKILL.md:138 names lottie.render
+- uses [manim.render](../op/manim.render.md) (`op:manim.render`): skills/render-box-explainer/SKILL.md:72 names manim.render
+- uses [measure.chart_truth](../op/measure.chart_truth.md) (`op:measure.chart_truth`): skills/render-box-explainer/SKILL.md:46 names measure.chart_truth
+- uses [measure.cuts](../op/measure.cuts.md) (`op:measure.cuts`): skills/render-box-explainer/SKILL.md:48 names measure.cuts
+- uses [measure.layout](../op/measure.layout.md) (`op:measure.layout`): skills/render-box-explainer/SKILL.md:31 names measure.layout
+- uses [measure.text_match](../op/measure.text_match.md) (`op:measure.text_match`): skills/render-box-explainer/SKILL.md:31 names measure.text_match
+- uses [media.join](../op/media.join.md) (`op:media.join`): skills/render-box-explainer/SKILL.md:74 names media.join
+- uses [media.verify](../op/media.verify.md) (`op:media.verify`): skills/render-box-explainer/SKILL.md:51 names media.verify
+- uses [mermaid.render](../op/mermaid.render.md) (`op:mermaid.render`): skills/render-box-explainer/SKILL.md:78 names mermaid.render
+- uses [mix.build](../op/mix.build.md) (`op:mix.build`): skills/render-box-explainer/SKILL.md:49 names mix.build
+- uses [music.render](../op/music.render.md) (`op:music.render`): skills/render-box-explainer/SKILL.md:49 names music.render
+- uses [puppet.export](../op/puppet.export.md) (`op:puppet.export`): skills/render-box-explainer/SKILL.md:138 names puppet.export
+- uses [puppet.render](../op/puppet.render.md) (`op:puppet.render`): skills/render-box-explainer/SKILL.md:63 names puppet.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-explainer/SKILL.md:31 names sandbox.run
+- uses [sound.design](../op/sound.design.md) (`op:sound.design`): skills/render-box-explainer/SKILL.md:49 names sound.design
+- uses [sound.measure](../op/sound.measure.md) (`op:sound.measure`): skills/render-box-explainer/SKILL.md:51 names sound.measure
+- uses [svg.morph](../op/svg.morph.md) (`op:svg.morph`): skills/render-box-explainer/SKILL.md:140 names svg.morph
+- uses [svg.strokes](../op/svg.strokes.md) (`op:svg.strokes`): skills/render-box-explainer/SKILL.md:130 names svg.strokes
+- uses [terminal.record](../op/terminal.record.md) (`op:terminal.record`): skills/render-box-explainer/SKILL.md:145 names terminal.record
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-explainer/SKILL.md:32 names web.capture
+- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): skills/render-box-explainer/SKILL.md:42 names web.snapshot
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-explainer/SKILL.md:73 names Blender
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): skills/render-box-explainer/SKILL.md:36 names boxes
+- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): skills/render-box-explainer/SKILL.md:145 names Chrome
+- uses [lavasr-denoiser](../tool/lavasr-denoiser.md) (`tool:lavasr-denoiser`): skills/render-box-explainer/SKILL.md:149 names LavaSR
+- uses [lavasr-v2-enhancer](../tool/lavasr-v2-enhancer.md) (`tool:lavasr-v2-enhancer`): skills/render-box-explainer/SKILL.md:149 names LavaSR
+- uses [manim](../tool/manim.md) (`tool:manim`): skills/render-box-explainer/SKILL.md:134 names Manim
+- uses [pin](../tool/pin.md) (`tool:pin`): skills/render-box-explainer/SKILL.md:140 names pin
+- uses [svg2roughjs](../tool/svg2roughjs.md) (`tool:svg2roughjs`): skills/render-box-explainer/SKILL.md:143 names svg2roughjs
+- uses [ttyd](../tool/ttyd.md) (`tool:ttyd`): skills/render-box-explainer/SKILL.md:145 names ttyd
+- uses [vhs](../tool/vhs.md) (`tool:vhs`): skills/render-box-explainer/SKILL.md:145 names vhs
+- uses [vizzu](../tool/vizzu.md) (`tool:vizzu`): skills/render-box-explainer/SKILL.md:44 names vizzu
+
+## In each style
+
+- [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`): fit core. Route: puppet.from_layers > face.visemes > puppet.render (face from the visemes). Gap: none. Character-led and kids explainers: a presenter puppet beside the graphics.
+- [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`): fit rare. Route: blender.render > ffmpeg.run. Gap: none. Abstract forms as metaphors; rarely clearer than flat shapes.
+- [Analog film and archive](../style/analog-film-and-archive.md) (`style:analog-film-and-archive`): fit works. Route: web.capture (archive stills with moves) > ffmpeg.run (grain) > mix.build. Gap: none. History explainers built from archive pictures; overlaps Data and documentary story.
+- [Anamorphic widescreen cinema](../style/anamorphic-widescreen-cinema.md) (`style:anamorphic-widescreen-cinema`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > sandbox.run (2.39:1 crop, teal and warm split tone, horizontal flare streak, grain 2 %) > measure.grade > mix.build > ffmpeg.run. Gap: none. The cinema frame and grade laid over the project's own render. For explainer: an unusual choice; use when the request names it.
+- [Anime](../style/anime.md) (`style:anime`): fit rare. Route: audio.speak > blender.render > ffmpeg.run. Gap: none. Occasional for study channels; the anime look adds cost without helping clarity.
+- [Art deco](../style/art-deco.md) (`style:art-deco`): fit rare. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: mirror symmetry, gold line bundles and sunbursts on black, spaced capitals centred.
+- [Art Nouveau and Deco poster](../style/art-nouveau-and-deco-poster.md) (`style:art-nouveau-and-deco-poster`): fit works. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph; finish: image.palette_lut (litho inks). Gap: none. Works well in this look: ornamental frames, muted litho inks, brown keylines and display lettering.
+- [Bauhaus geometric](../style/bauhaus-geometric.md) (`style:bauhaus-geometric`): fit works. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: circles, squares, triangles and bars only, the three primaries each 5% or more, moves in 90 degree steps.
+- [Brutalist web](../style/brutalist-web.md) (`style:brutalist-web`): fit works. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: system type, 2 to 4 px black borders, radius 0, hard offset shadows, instant state changes.
+- [Comic book and Ben-Day](../style/comic-book-and-ben-day.md) (`style:comic-book-and-ben-day`): fit works. Route: audio.speak > blender.render (toon materials) > mix.build > ffmpeg.run; finish: image.dither (Ben-Day screen of the six inks). Gap: none. Works well in this look: keylines, six process inks and dot tints; panels and balloons carry the words.
+- [Constructivist poster](../style/constructivist-poster.md) (`style:constructivist-poster`): fit works. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: red and black on cream along a 30 to 45 degree diagonal, red at least 20%, hard-stop thrusts.
+- [Crayon and oil pastel](../style/crayon-and-oil-pastel.md) (`style:crayon-and-oil-pastel`): fit core. Route: audio.speak > audio.transcribe > svg.strokes (pen order) > web.capture (draw-on) > mix.build; finish: image.boil (crayon redraw on threes). Gap: none. A main route for this look: waxy broken strokes, paper showing through and a crayon-box palette.
+- [Dither, halftone, ASCII and 1-bit](../style/dither-halftone-ascii-and-1-bit.md) (`style:dither-halftone-ascii-and-1-bit`): fit rare. Route: web.capture > sandbox.run (dither pass) > ffmpeg.run. Gap: none. A zine or early-computer flavour over an otherwise flat explainer.
+- [Flat vector](../style/flat-vector.md) (`style:flat-vector`): fit core. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph. Gap: none. The default paid explainer look; scene lengths come from the narration.
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`): fit works. Route: ffmpeg.run (footage) + web.capture (callouts, and a white-on-black matte page) > video.alpha (fill and matte) > ffmpeg.run overlay. Gap: none. Live footage with drawn callouts and labels tracked on top.
+- [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`): fit rare. Route: blender.render > ffmpeg.run. Gap: none. Premium tech explainers use glass objects as icons; slow to render.
+- [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`): fit rare. Route: web.capture > glsl or ffmpeg post > ffmpeg.run. Gap: none. Used as a framing device (a retro terminal explaining something).
+- [Hand-drawn sketch and doodle](../style/hand-drawn-sketch-and-doodle.md) (`style:hand-drawn-sketch-and-doodle`): fit core. Route: audio.speak > audio.transcribe > svg.strokes (pen order) > web.capture (draw-on) > mix.build. Gap: none. The whiteboard explainer: drawings appear at pen speed and finish with the sentence.
+- [Hand-painted 3D](../style/hand-painted-3d.md) (`style:hand-painted-3d`): fit rare. Route: blender.render > ffmpeg.run. Gap: none. Possible for story-like lessons; slow to make.
+- [High-key studio white](../style/high-key-studio-white.md) (`style:high-key-studio-white`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > sandbox.run (white sweep clipped above luma 0.92, soft contact shadow 28 %, saturation under 10 %) > measure.grade > mix.build > ffmpeg.run. Gap: none. The project's subject isolated on clipped white. For explainer: an unusual choice; use when the request names it.
+- [Illuminated manuscript and gold leaf](../style/illuminated-manuscript-and-gold-leaf.md) (`style:illuminated-manuscript-and-gold-leaf`): fit rare. Route: web.capture or sandbox.run hatching > ffmpeg.run; finish: image.palette_lut (manuscript pigments and gold). Gap: none. Possible but unusual in this look: vellum, blackletter, an illuminated capital and glinting gold.
+- [Infrared false-colour photo](../style/infrared-false-colour-photo.md) (`style:infrared-false-colour-photo`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > image.segment (vegetation) > sandbox.run (foliage to magenta, sky to deep blue, halation, grain 3 %) > measure.grade > mix.build > ffmpeg.run. Gap: none. The channel map applied to the project's own pictures, with vegetation in frame. For explainer: an unusual choice; use when the request names it.
+- [Isometric and miniature](../style/isometric-and-miniature.md) (`style:isometric-and-miniature`): fit core. Route: procgen.blocks (buildings and icons from height rows) > blender.render (orthographic) > audio.speak > audio.transcribe > blender.render (orthographic) or web.capture (SVG on a 30 degree grid) > mix.build. Gap: none. A named marketplace sub-kind: processes and systems shown as small worlds seen from above.
+- [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): fit works. Route: audio.speak > audio.transcribe (word times) > web.capture > mix.build. Gap: none. For explainers watched muted: key words timed to the voice carry the argument.
+- [Limited palette and noir](../style/limited-palette-and-noir.md) (`style:limited-palette-and-noir`): fit rare. Route: web.capture > ffmpeg.run. Gap: none. Two or three ink colours give an editorial tone; otherwise the flat vector route.
+- [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): fit works. Route: audio.speak > blender.render > mix.build. Gap: none. Low poly scenes render fast and read clearly; common for tech and game topics.
+- [Memphis design](../style/memphis-design.md) (`style:memphis-design`): fit works. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: black-outlined pastel and primary shapes, pattern fills and confetti on white, bouncy pops.
+- [Mid-century modern](../style/mid-century-modern.md) (`style:mid-century-modern`): fit core. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: warm faded palette on cream, offset fills, grain 2 to 4, drawings on twos.
+- [Mid-century modern cartoon](../style/mid-century-modern-cartoon.md) (`style:mid-century-modern-cartoon`): fit core. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph; finish: image.palette_lut (mid-century inks). Gap: none. A main route for this look: off-register flat colour with dry brush, angular figures and limited animation.
+- [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): fit core. Route: audio.speak > audio.transcribe > web.capture (scene compositions) > mix.build > video.transition. Gap: none. Brand and product explainers with grids, charts and carried transitions.
+- [Neon night and light trails](../style/neon-night-and-light-trails.md) (`style:neon-night-and-light-trails`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > sandbox.run (lights accumulated over the exposure window by lighten blend, bloom 3 px, wet reflection) > measure.grade > mix.build > ffmpeg.run. Gap: none. The project's subject in a dark frame drawn by moving light. For explainer: an unusual choice; use when the request names it.
+- [Op art optical](../style/op-art-optical.md) (`style:op-art-optical`): fit rare. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: regular black and white stripes or rings bent by one distortion field, words on a plate or knocked out.
+- [Painted, watercolour and matte](../style/painted-watercolour-and-matte.md) (`style:painted-watercolour-and-matte`): fit rare. Route: matte.render or web.capture with painted layers > mix.build. Gap: none. History and nature lessons as painted plates with slow moves.
+- [Paper, collage, clay and stop-motion](../style/paper-collage-clay-and-stop-motion.md) (`style:paper-collage-clay-and-stop-motion`): fit works. Route: audio.speak > web.capture (paper layers, stepped at 12 fps) or blender.render > mix.build > image.torn_edge (each piece torn once). Gap: none. Paper cut-out explainers are a known look; step poses on twos and add hard shadows.
+- [Pen-and-ink and engraving](../style/pen-and-ink-and-engraving.md) (`style:pen-and-ink-and-engraving`): fit rare. Route: web.capture or sandbox.run hatching > ffmpeg.run. Gap: none. Editorial or historical tone; line density must stay readable at phone size.
+- [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > mix.build > ffmpeg.run. Gap: none. Used for medical and engineering explainers where the real object must be shown; costly per scene, so storyboard in clay first.
+- [Pixel art](../style/pixel-art.md) (`style:pixel-art`): fit works. Route: audio.speak > sandbox.run (Pillow frames) or web.capture (pixelated canvas) > image.edit > mix.build. Gap: none. Game and retro-computing topics; keep text in a pixel font at whole multiples.
+- [Plotter and geometric line art](../style/plotter-and-geometric-line-art.md) (`style:plotter-and-geometric-line-art`): fit works. Route: audio.speak > manim.render or web.capture (line draw-on) > mix.build. Gap: none. The maths-lesson look: thin lines and curves that draw on and transform.
+- [Retro 80s and 90s broadcast](../style/retro-80s-and-90s-broadcast.md) (`style:retro-80s-and-90s-broadcast`): fit works. Route: web.capture (educational-film cards, Memphis shapes). Gap: none. Early-90s teen sub-look.
+- [Sci-fi and hard surface](../style/sci-fi-and-hard-surface.md) (`style:sci-fi-and-hard-surface`): fit works. Route: blender.preview > blender.render (cutaways, exploded views) > web.capture (labels). Gap: none. Label parts with thin leader lines.
+- [Security camera footage](../style/security-camera-footage.md) (`style:security-camera-footage`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > sandbox.run (grey night mode, a third of the size, barrel 0.18, timestamp overlay, 12 fps hold, JPEG quality 22) > measure.grade > mix.build > ffmpeg.run. Gap: none. The project's scene as a fixed surveillance camera records it. For explainer: an unusual choice; use when the request names it.
+- [Shader and generative](../style/shader-and-generative.md) (`style:shader-and-generative`): fit rare. Route: glsl.render (backgrounds) + web.capture (content) > ffmpeg.run. Gap: none. Generative backgrounds behind diagrams; the generative system is rarely the explanation itself, except for maths topics.
+- [Splat and scanned reality](../style/splat-and-scanned-reality.md) (`style:splat-and-scanned-reality`): fit rare. Route: splat.train > blender.render or web.capture > ffmpeg.run. Gap: none. A scanned place or object as the thing being explained (heritage, real estate).
+- [Stained glass and mosaic](../style/stained-glass-and-mosaic.md) (`style:stained-glass-and-mosaic`): fit works. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph; finish: image.palette_lut (jewel colours and lead). Gap: none. Works well in this look: jewel cells, thick black leads and a back-lit glow.
+- [Stencil and spray paint](../style/stencil-and-spray-paint.md) (`style:stencil-and-spray-paint`): fit rare. Route: web.capture > ffmpeg.run; finish: image.palette_lut (spray colours over the wall). Gap: none. Possible but unusual in this look: cut stencil layers with overspray and drips on a textured wall.
+- [Stereo anaglyph 3D](../style/stereo-anaglyph-3d.md) (`style:stereo-anaglyph-3d`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > sandbox.run (left eye to red, right eye to green and blue, parallax 6 to 24 px, luma contrast raised first) > measure.grade > mix.build > ffmpeg.run. Gap: none. The project's subject as a red-cyan stereo pair. For explainer: an unusual choice; use when the request names it.
+- [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`): fit works. Route: media.probe (the narration length sets frame_end) > audio.speak > audio.transcribe > blender.preview > blender.render > mix.build > ffmpeg.run. Gap: none. Sold as the 3D explainer; soft shapes and simple characters, scenes timed from the voice.
+- [Swiss grid typography](../style/swiss-international-grid.md) (`style:swiss-international-grid`): fit core. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph > measure.grade (the page's readings). Gap: none. Scene lengths come from the narration. Keep: text left edges on the column grid, baselines on 8 px, black, white and one red.
+- [Thermal and X-ray imaging](../style/thermal-and-x-ray-imaging.md) (`style:thermal-and-x-ray-imaging`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > sandbox.run (heat or density field to a seven-stop ironbow ramp, 9 Hz sensor hold, scale bar and readout) > measure.grade > mix.build > ffmpeg.run. Gap: none. The project's own scene rendered as an instrument would see it. For explainer: an unusual choice; use when the request names it.
+- [Toon and cel](../style/toon-and-cel.md) (`style:toon-and-cel`): fit works. Route: audio.speak > blender.render (toon materials) > mix.build > ffmpeg.run. Gap: none. Character-led lessons; flat shading keeps renders fast.
+- [Ukiyo-e and Japanese woodblock](../style/ukiyo-e-and-japanese-woodblock.md) (`style:ukiyo-e-and-japanese-woodblock`): fit rare. Route: matte.render or web.capture with painted layers > mix.build; finish: image.palette_lut (woodblock inks). Gap: none. Possible but unusual in this look: keyblock outline, flat inks, one bokashi and wood grain.
+- [Vector display wireframe](../style/vector-display-wireframe.md) (`style:vector-display-wireframe`): fit works. Route: audio.speak > manim.render or web.capture (line draw-on) > glsl.render or sandbox.run (one phosphor colour on black, 1 px lines, 2 px halo, afterglow 0.6) > measure.grade > mix.build. Gap: none. The project's shapes drawn as glowing lines on black. For explainer: works when the brief asks for it.
+
+## Linked from
+
+- [Documentary and explainer pipeline](../pipeline/documentary-explainer.md) (`pipeline:documentary-explainer`) serves this
+- [Documentary and explainer pipeline](../pipeline/documentary-explainer.md) (`pipeline:documentary-explainer`) uses this
+- [vpype](../repo/abey79--vpype.md) (`repo:abey79/vpype`) serves this
+- [vsketch](../repo/abey79--vsketch.md) (`repo:abey79/vsketch`) serves this
+- [manim-mcp-server](../repo/abhiemj--manim-mcp-server.md) (`repo:abhiemj/manim-mcp-server`) serves this
+- [product-launch-motion](../repo/abubakrchan--product-launch-motion.md) (`repo:abubakrchan/product-launch-motion`) serves this
+- [manim_skill](../repo/adithya-s-k--manim_skill.md) (`repo:adithya-s-k/manim_skill`) serves this
+- [anidoodle](../repo/alexgreensh--anidoodle.md) (`repo:alexgreensh/anidoodle`) serves this
+- [COA Tools 2](../repo/aodaruma--coa_tools2.md) (`repo:aodaruma/coa_tools2`) serves this
+- [robotics-agent-skills](../repo/arpitg1304--robotics-agent-skills.md) (`repo:arpitg1304/robotics-agent-skills`) serves this
+- [webgl-noise (with psrdnoise)](../repo/ashima--webgl-noise.md) (`repo:ashima/webgl-noise`) serves this
+- [Bang Motion](../repo/bangtutorial--bang-motion.md) (`repo:bangtutorial/bang-motion`) serves this
+- [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`) serves this
+- [tufte-data-viz](../repo/caylent--tufte-data-viz.md) (`repo:caylent/tufte-data-viz`) serves this
+- [lanshu-animated-architecture-diagram](../repo/cclank--lanshu-animated-architecture-diagram.md) (`repo:cclank/lanshu-animated-architecture-diagram`) serves this
+- [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`) serves this
+- [vox-explainer-skill](../repo/ck42bb--vox-explainer-skill.md) (`repo:ck42bb/vox-explainer-skill`) serves this
+- [open-robotics-plugin](../repo/eust-w--open-robotics-plugin.md) (`repo:eust-w/open-robotics-plugin`) serves this
+- [Animated Drawings](../repo/facebookresearch--animateddrawings.md) (`repo:facebookresearch/animateddrawings`) serves this
+- [skia-pathops](../repo/fonttools--skia-pathops.md) (`repo:fonttools/skia-pathops`) serves this
+- [awesome-motion-design-agent-skills](../repo/frankxai--awesome-motion-design-agent-skills.md) (`repo:frankxai/awesome-motion-design-agent-skills`) serves this
+- [svg2roughjs](../repo/fskpf--svg2roughjs.md) (`repo:fskpf/svg2roughjs`) serves this
+- [GL Transitions](../repo/gl-transitions--gl-transitions.md) (`repo:gl-transitions/gl-transitions`) serves this
+- [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`) serves this
+- [Shader Skills](../repo/gokayfem--shader-skills.md) (`repo:gokayfem/shader-skills`) serves this
+- [robotics-antigravity-plugin](../repo/google-deepmind--robotics-antigravity-plugin.md) (`repo:google-deepmind/robotics-antigravity-plugin`) serves this
+- [picosvg](../repo/googlefonts--picosvg.md) (`repo:googlefonts/picosvg`) serves this
+- [gsap-skills](../repo/greensock--gsap-skills.md) (`repo:greensock/gsap-skills`) serves this
+- [KimiK3Manim](../repo/harleycoops--kimik3manim.md) (`repo:harleycoops/kimik3manim`) serves this
+- [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`) serves this
+- [hand-drawn-explainer-video-nikola](../repo/hi-nikola--hand-drawn-explainer-video-nikola.md) (`repo:hi-nikola/hand-drawn-explainer-video-nikola`) serves this
+- [datasets](../repo/huggingface.co--datasets.md) (`repo:huggingface.co/datasets`) serves this
+- [vie-agentic-skills](../repo/huytran1120--vie-agentic-skills.md) (`repo:huytran1120/vie-agentic-skills`) serves this
+- [hybridclaw](../repo/hybridaione--hybridclaw.md) (`repo:hybridaione/hybridclaw`) serves this
+- [motion-skills (and kinetic-typography-skills)](../repo/iart-ai--motion-skills.md) (`repo:iart-ai/motion-skills`) serves this
+- [web-animation-skills](../repo/iart-ai--web-animation-skills.md) (`repo:iart-ai/web-animation-skills`) serves this
+- [claude-video-2](../repo/itsssssjack--claude-video-2.md) (`repo:itsssssjack/claude-video-2`) serves this
+- [Jacky-motion](../repo/jackywxsz--jacky-motion.md) (`repo:jackywxsz/jacky-motion`) serves this
+- [rigby2d](../repo/jaisurya-dev-art--rigby2d.md) (`repo:jaisurya-dev-art/rigby2d`) serves this
+- [MoVer](../repo/jama1017--mover.md) (`repo:jama1017/mover`) serves this
+- [manim-slides](../repo/jeertmans--manim-slides.md) (`repo:jeertmans/manim-slides`) serves this
+- [roughViz](../repo/jwilber--roughviz.md) (`repo:jwilber/roughviz`) serves this
+- [every-frame-is-code](../repo/kiselas--every-frame-is-code.md) (`repo:kiselas/every-frame-is-code`) serves this
+- [manim-voiceover](../repo/manimcommunity--manim-voiceover.md) (`repo:manimcommunity/manim-voiceover`) serves this
+- [MapLibre Native (mbgl-render)](../repo/maplibre--maplibre-native.md) (`repo:maplibre/maplibre-native`) serves this
+- [generative-manim](../repo/marcelo-earth--generative-manim.md) (`repo:marcelo-earth/generative-manim`) serves this
+- [svgpathtools](../repo/mathandy--svgpathtools.md) (`repo:mathandy/svgpathtools`) serves this
+- [canvas-sketch](../repo/mattdesl--canvas-sketch.md) (`repo:mattdesl/canvas-sketch`) serves this
+- [Vivus](../repo/maxwellito--vivus.md) (`repo:maxwellito/vivus`) serves this
+- [Revideo](../repo/midrender--revideo.md) (`repo:midrender/revideo`) serves this
+- [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`) serves this
+- [examples](../repo/motion-canvas--examples.md) (`repo:motion-canvas/examples`) serves this
+- [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`) serves this
+- [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`) serves this
+- [stick-scene](../repo/nilbuild--stick-scene.md) (`repo:nilbuild/stick-scene`) serves this
+- [manim-bench](../repo/ntrpydev--manim-bench.md) (`repo:ntrpydev/manim-bench`) serves this
+- [SenseNova-Skills](../repo/opensensenova--sensenova-skills.md) (`repo:opensensenova/sensenova-skills`) serves this
+- [opentype.js](../repo/opentypejs--opentype.js.md) (`repo:opentypejs/opentype.js`) serves this
+- [awesome-code2video](../repo/orange90--awesome-code2video.md) (`repo:orange90/awesome-code2video`) serves this
+- [Paper.js](../repo/paperjs--paper.js.md) (`repo:paperjs/paper.js`) serves this
+- [wgpu-shadertoy](../repo/pygfx--shadertoy.md) (`repo:pygfx/shadertoy`) serves this
+- [Remotion agent skills](../repo/remotion-dev--skills.md) (`repo:remotion-dev/skills`) serves this
+- [Movis](../repo/rezoo--movis.md) (`repo:rezoo/movis`) serves this
+- [rossark-motion-skill](../repo/rossark0--rossark-motion-skill.md) (`repo:rossark0/rossark-motion-skill`) serves this
+- [sandbase-skills](../repo/sandbaseai--sandbase-skills.md) (`repo:sandbaseai/sandbase-skills`) serves this
+- [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`) serves this
+- [Shader Park](../repo/shader-park--shader-park-core.md) (`repo:shader-park/shader-park-core`) serves this
+- [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`) serves this
+- [Code2Video](../repo/showlab--code2video.md) (`repo:showlab/code2video`) serves this
+- [Spark](../repo/sparkjsdev--spark.md) (`repo:sparkjsdev/spark`) serves this
+- [perfect-freehand](../repo/steveruizok--perfect-freehand.md) (`repo:steveruizok/perfect-freehand`) serves this
+- [community-video-editing-skills](../repo/subclip-app--community-video-editing-skills.md) (`repo:subclip-app/community-video-editing-skills`) serves this
+- [thi.ng/umbrella](../repo/thi-ng--umbrella.md) (`repo:thi-ng/umbrella`) serves this
+- [TheoremExplainAgent](../repo/tiger-ai-lab--theoremexplainagent.md) (`repo:tiger-ai-lab/theoremexplainagent`) serves this
+- [Vibe Motion Skills](../repo/vibe-motion--skills.md) (`repo:vibe-motion/skills`) serves this
+- [Vizzu](../repo/vizzuhq--vizzu-lib.md) (`repo:vizzuhq/vizzu-lib`) serves this
+- [WrongStack](../repo/wrongstack--wrongstack.md) (`repo:wrongstack/wrongstack`) serves this
+- [LavaSR](../repo/ysharma3501--lavasr.md) (`repo:ysharma3501/lavasr`) serves this
+- [Yusuke710/manim-skill](../repo/yusuke710--manim-skill.md) (`repo:yusuke710/manim-skill`) serves this
+- [motion-educator](../repo/zeative--motion-educator.md) (`repo:zeative/motion-educator`) serves this

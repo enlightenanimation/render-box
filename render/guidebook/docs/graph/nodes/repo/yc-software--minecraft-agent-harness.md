@@ -7,6 +7,7 @@ Runs up to 50 LLM agents as Minecraft players through Mineflayer with objectives
 - Source: https://github.com/yc-software/minecraft-agent-harness
 - Pinned at: 775d558689f5e4eaa0f1d0d7a320035190b1fce6
 - Licence: MIT
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/yc-software/minecraft-agent-harness)
 - 'minecraft agent harness' also names, in rank order: `method:append-a-fresh-observation-to-each-model-call-without-saving-it`
 
 ## Links

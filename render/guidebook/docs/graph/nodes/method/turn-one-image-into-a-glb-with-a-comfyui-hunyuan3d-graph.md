@@ -5,6 +5,7 @@ Method · `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`
 A fixed ComfyUI API graph: load Hunyuan3D 2.1, CLIP-vision encode the image, sample a 3D latent, decode to a voxel field, extract a surface-net mesh and save GLB; text-to-3D prepends a text-to-image step.
 
 - Source: https://github.com/islandmed/sculptforge/blob/fdc00bd5d5f94af9962cd3e8ee22ea45b32f0357/CHANGELOG.md
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/islandmed/SculptForge)
 - Also called: ComfyUI 3D, Hunyuan3D 2.1, image to 3D
 - 'image to 3d' also names, in rank order: `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfyui`, `model:microsoft/trellis`, `method:game-dev-character-model`, `model:hunyuan-3d-3-6`
 

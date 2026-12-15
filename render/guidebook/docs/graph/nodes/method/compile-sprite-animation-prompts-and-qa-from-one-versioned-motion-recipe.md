@@ -5,6 +5,7 @@ Method · `method:compile-sprite-animation-prompts-and-qa-from-one-versioned-mot
 One versioned recipe per motion (idle, walk, attack, downed) compiles both the prompt, in fixed clause order, and its QA contract: frame phases, loop seam, grounding, motion range, foot-line tolerance, required props, allowed VFX.
 
 - Source: https://github.com/dreiachse-cyber/image-cockpit-for-codex-workflows/blob/d837e0d8a4a69ed372256b2a2065594312c9cf1e/docs/qa/motion-recipe-prompt-compiler.md
+- First published 2026-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/dreiachse-cyber/image-cockpit-for-codex-workflows)
 - Also called: motion recipe, prompt compiler, sprite animation qa
 - 'motion recipe' also names, in rank order: `method:author-a-motion-style-recipe-card`
 

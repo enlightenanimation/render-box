@@ -5,6 +5,7 @@ Method · `method:pack-orm-and-match-texel-density-for-engine-export`
 Compute texel density as pixels per metre, scale every visible UV island to one reference density (allow lower density only for non-adjacent background modules), and pack AO, roughness and metallic into R, G, B of one linear texture named T_Asset_ORM.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/uv-workflow/references/texel-density.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: channel packing, orm packing, texel density, trim sheet
 - 'texel density' also names, in rank order: `method:3d-high-resolution-textures`
 

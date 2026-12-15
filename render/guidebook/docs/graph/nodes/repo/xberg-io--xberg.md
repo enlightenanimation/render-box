@@ -7,6 +7,7 @@ Rust extraction engine over 107 document formats plus audio and source code.
 - Source: https://github.com/xberg-io/xberg
 - Pinned at: 3c097b452d467dd5fa4e5aa65fd50318fca21ef8
 - Licence: MIT
+- First published 2025-01-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/xberg-io/xberg)
 - Also called: document extraction
 - 'document extraction' also names, in rank order: `method:choose-document-extraction-output-by-its-consumer`
 - 'xberg' also names, in rank order: `tool:xberg`, `method:choose-document-extraction-output-by-its-consumer`

@@ -5,6 +5,7 @@ Method · `method:edit-video-by-patching-a-project-file-with-live-preview`
 Let an agent edit a non-linear video timeline by patching one project JSON (or matching API calls) while the open browser editor reloads within a fraction of a second and preview and export share one compositor.
 
 - Source: https://github.com/ronak-create/fablecut/blob/4b8570074cc90f46316016120f11b6cf2d157944/app.js
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/ronak-create/FableCut)
 - Also called: agent video editor, fablecut, mcp video editing, project.json timeline
 - 'fablecut' also names, in rank order: `repo:ronak-create/fablecut`
 

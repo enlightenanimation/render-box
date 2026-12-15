@@ -5,6 +5,7 @@ Method · `method:judge-two-answers-pairwise-after-the-judge-writes-its-own`
 Ask a judge to first write its own answer, then compare answers A and B against it for correctness, helpfulness, relevance and concision, and emit one of five bracketed verdicts from much better to much worse.
 
 - Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/opencompass/configs/datasets/subjective/arena_hard/arena_hard_compare_rawprompt.py
+- First published 2023-06-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/open-compass/opencompass)
 - Also called: A>>B verdict, Arena-Hard judge, pairwise LLM judge
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:recover-the-generation-prompt-from-png-metadata-across-webuis`
 Read the prompt an image was made with from its PNG text chunks, knowing each WebUI's key (A1111/Forge 'parameters', ComfyUI 'prompt' and 'workflow' graphs, InvokeAI metadata, NovelAI description or comment), and reuse its words as defaults.
 
 - Source: https://github.com/deepratna-awale/emotica/blob/1fd633c500eaa5aafa78fbc0b3c7c9f4fd4546f5/emotica_core/live2d/prompt_data.py
+- First published 2023-12-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepratna-awale/Emotica)
 - Also called: a1111 parameters chunk, comfyui workflow in png, png prompt metadata
 
 ## When to use

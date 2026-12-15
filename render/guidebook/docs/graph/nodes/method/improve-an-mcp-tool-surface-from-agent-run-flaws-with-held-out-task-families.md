@@ -5,6 +5,7 @@ Method · `method:improve-an-mcp-tool-surface-from-agent-run-flaws-with-held-out
 Run a fixed agent on a suite of modelling tasks, label run flaws, write a schema-checked proposal (friction, evidence, hypothesis, discovery/validation/held-out families, metrics, what to preserve), build a candidate plugin, compare baseline and candidate binaries by identity hash on unseen families, adopt only when the criterion holds.
 
 - Source: https://github.com/jingcheng-chen/rhinomcp/blob/69cf7122d7632ed31655c4ac01765eb930f82acc/experiments/workflow/README.md
+- First published 2025-03-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/jingcheng-chen/rhinomcp)
 - Also called: agent harness tuning, baseline vs candidate plugin, held-out task families, mcp improvement loop, tool ergonomics experiment
 
 ## When to use

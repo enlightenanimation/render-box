@@ -5,6 +5,7 @@ Method · `method:shade-glass-button-press`
 Treat contact, activation and release as separate events: store fingertip position on press, deform locally while held, and send a refractive wave from the contact point on release, all on one clock.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/shade-glass-button-press/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: button press shader
 
 ## When to use

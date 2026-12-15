@@ -5,6 +5,7 @@ Method · `method:plan-an-explainer-from-a-reverse-prerequisite-tree`
 Before animating a concept, recursively ask a model what must be understood first (3-5 necessary prerequisites per node) until reaching foundation concepts, then teach the tree in topological order from foundations up to the target.
 
 - Source: https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/legacy/Math-To-Manim/.claude/plugins/math-to-manim/skills/math-to-manim/references/reverse-knowledge-tree.md
+- First published 2025-01-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/HarleyCoops/Math-To-Manim)
 - Also called: curriculum from concept, math explainer planning, prerequisite graph, reverse knowledge tree
 
 ## When to use

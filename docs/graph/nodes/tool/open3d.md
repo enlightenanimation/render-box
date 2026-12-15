@@ -8,6 +8,7 @@ Tool or engine · `tool:open3d`
 - Pinned at: 0.20.0
 - Licence: MIT
 - Status: in the open image
+- First published 2023-03-14 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/open3d-cpu/#history)
 
 ## Links
 
@@ -18,4 +19,9 @@ Tool or engine · `tool:open3d`
 ## Linked from
 
 - [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`) uses this
+- [real2sim.mjcf](../op/real2sim.mjcf.md) (`op:real2sim.mjcf`) uses this
+- [render-box-mapping-localisation-and-navigation](../skill/render-box-mapping-localisation-and-navigation.md) (`skill:render-box-mapping-localisation-and-navigation`) uses this
+- [render-box-real-to-sim-reconstruction](../skill/render-box-real-to-sim-reconstruction.md) (`skill:render-box-real-to-sim-reconstruction`) uses this
+- [render-box-real-to-sim-reconstruction-and-scene-capture](../skill/render-box-real-to-sim-reconstruction-and-scene-capture.md) (`skill:render-box-real-to-sim-reconstruction-and-scene-capture`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
+- [render-box-sim-ready-asset-preparation](../skill/render-box-sim-ready-asset-preparation.md) (`skill:render-box-sim-ready-asset-preparation`) uses this

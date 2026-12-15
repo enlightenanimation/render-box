@@ -5,6 +5,7 @@ Method · `method:keep-a-contract-readme-per-directory`
 Every leaf directory gets a README contract (interface, invariants, side effects) and every parent an index; a bootstrap pass writes and verifies them so fresh-context agents can work from contracts.
 
 - Source: https://github.com/google/elephant-goldfish-model/blob/5c230f522a840bbdfdf4efdaa1bdfc5cb4cef803/skills/egm-bootstrap/SKILL.md
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/elephant-goldfish-model)
 - Also called: directory contracts, egm bootstrap, peanuts and hay, readme contracts
 
 ## When to use

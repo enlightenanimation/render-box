@@ -5,6 +5,7 @@ Method · `method:build-a-house-from-a-plan-as-coded-blender-parts-and-an-assemb
 Turn a floor plan, sketch or reference images into one Blender scene written as a script where every structural part is its own object, match stills against references, then film the house assembling part by part over the input.
 
 - Source: https://github.com/nyxera0x/blueprint/blob/2d3463e42de902bef64157fdfb0dc1d09790b740/SKILL.md
+- First published 2026-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/Nyxera0x/blueprint)
 - Also called: architecture visualisation, blueprint, build video, house from sketch
 - 'blueprint' also names, in rank order: `repo:nyxera0x/blueprint`
 

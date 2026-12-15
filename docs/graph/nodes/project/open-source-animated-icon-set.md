@@ -6,4 +6,4 @@ Collection of 263+ animated icons with purposeful motion; repo not yet identifie
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Also called: animated icons
-- 'animated icons' also names, in rank order: `repo:kubai087/kubai-icons`
+- 'animated icons' also names, in rank order: `style:motion-graphics`, `style:flat-vector/icon-and-ui-motion`, `repo:kubai087/kubai-icons`

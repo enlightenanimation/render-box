@@ -5,6 +5,7 @@ Method · `method:generate-live2d-motions-from-analyzed-parameter-ranges`
 Add motions to a Live2D model with JSON only: analyze its parameters, safe ranges and physics outputs, write per-model motion definitions, generate and register, validate with an independent checker, then screenshot playback headless.
 
 - Source: https://github.com/shinshin86/live2d-add-motion-sample-web-ui/blob/55307c861e8b463109075416acee25b880a8e4a3/README.md
+- First published 2026-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/shinshin86/live2d-add-motion-sample-web-ui)
 - Also called: Live2D motion, model3.json, motion3.json
 - 'motion3 json' also names, in rank order: `format:live2d-motion-json`
 

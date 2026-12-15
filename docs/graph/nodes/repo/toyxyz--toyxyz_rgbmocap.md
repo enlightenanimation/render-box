@@ -7,10 +7,13 @@ Windows tool reconstructing one or several people from video (GVHMR, FlowHMR), f
 - Source: https://github.com/toyxyz/toyxyz_rgbmocap
 - Pinned at: 90f5a4fee34d6a8a6099113f22020f4a92ddeaaf
 - Licence: unknown
+- First published 2026-10-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/toyxyz/toyxyz_RGBMocap)
 
 ## Links
 
 - requires [unknown](../licence/unknown.md) (`licence:unknown`): licence field: unknown
+- serves [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`): docs/index/grid-references.jsonl:289
+- serves [Anime](../style/anime.md) (`style:anime`): docs/index/grid-references.jsonl:289
 - uses [FBX](../format/fbx.md) (`format:fbx`): repo:toyxyz/toyxyz_rgbmocap summary names 'fbx'
 
 ## Linked from

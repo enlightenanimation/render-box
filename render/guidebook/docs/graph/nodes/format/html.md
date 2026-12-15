@@ -43,6 +43,7 @@ Single-file HTML pages with inline JavaScript used as self-contained games and f
 - [Write a film as an HTML timeline of clip tracks](../method/write-a-film-as-an-html-timeline-of-clip-tracks.md) (`method:write-a-film-as-an-html-timeline-of-clip-tracks`) uses this
 - [Write a simulation video as a pure function of time and capture frames](../method/write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames.md) (`method:write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames`) uses this
 - [Write only the figure against a fixed scene kernel with a size budget](../method/write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget.md) (`method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`) uses this
+- [notebook.grade](../op/notebook.grade.md) (`op:notebook.grade`) uses this
 - [NeuralSpecOcean](../repo/bgbg108555--neuralspecocean.md) (`repo:bgbg108555/neuralspecocean`) part of this
 - [gorilla-to-world](../repo/chetaslua--gorilla-to-world.md) (`repo:chetaslua/gorilla-to-world`) uses this
 - [The Tea Ride](../repo/chetaslua--the-tea-ride.md) (`repo:chetaslua/the-tea-ride`) uses this

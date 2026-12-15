@@ -157,7 +157,16 @@ shutil.copy("/opt/tools/liveportrait/check_face.png", os.path.join(work, "face.p
 subprocess.run(["/usr/bin/ffmpeg", "-nostdin", "-v", "error", "-loop", "1", "-i", "face.png", "-vf",
                 "crop=288:288:'16+12*sin(n/2)':16", "-t", "1", "-r", "25", "-c:v", "libx264", "-pix_fmt",
                 "yuv420p", "drive.mp4"], cwd=work, check=True)
-spec = {"params": {"source": "face.png", "driving": "drive.mp4"},
+# video.portrait_animate reads a render.consent.v1 record bound by hash to both inputs before any model loads
+# (worker/consent_record.py, PERFORMANCE). The check face is human.build's synthetic figure, no person's.
+import hashlib
+digest = lambda name: hashlib.sha256(open(os.path.join(work, name), "rb").read()).hexdigest()
+with open(os.path.join(work, "consent.json"), "w") as fh:
+    json.dump({"schema": "render.consent.v1", "project": "render bake GPU warm",
+               "document": "none needed: the check face is human.build's synthetic figure, no person's",
+               "disclosure": True, "face_rights": True, "performance_rights": True, "non_deceptive": True,
+               "inputs": {"source": digest("face.png"), "driving": digest("drive.mp4")}}, fh)
+spec = {"params": {"source": "face.png", "driving": "drive.mp4", "consent": "consent.json"},
         "tools": {"ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "models": "/opt/tools/models",
                   "liveportrait": "/opt/tools/liveportrait"}, "codec": "h264", "room": 8}
 done = subprocess.run([sys.executable, "-I", "/opt/render/render/worker/ml_media.py", "portrait_animate", json.dumps(spec)],
@@ -343,6 +352,33 @@ assert os.path.getsize(os.path.join(work, "out", "splats.ply")) > 0 and os.path.
 print("OK", json.dumps({k: facts.get(k) for k in ("splats", "heldout_psnr_db", "heldout_ssim", "seconds", "adapter")}))
 """
 
+_WEBGL = """
+import os, re, subprocess, tempfile
+# web.capture.gpu's first act, as a call does it (tool_run.webgl_renderer): the image's headless Chrome with HyperFrames'
+# hardware flags (ANGLE over the driver's EGL) asked for its WebGL 2 renderer; a software one (SwiftShader, llvmpipe)
+# fails the case, so the label never rests on a Chrome that would capture at CPU speed.
+# The hosted image's Chrome is HyperFrames' own, at the path /opt/tools/env.sh exports (the worker's CHROME); the open
+# image's is the staged one (15 Dec 2026: the warm has no worker environment, and the staged path is not on the hosted image).
+envsh = open("/opt/tools/env.sh").read() if os.path.isfile("/opt/tools/env.sh") else ""
+exported = re.search(r"^export CHROME=(\\S+)$", envsh, re.M)
+chrome = os.environ.get("CHROME") or (exported.group(1) if exported else "/opt/tools/chromium/chrome-headless-shell")
+work = tempfile.mkdtemp()
+page = os.path.join(work, "probe.html")
+open(page, "w").write("<!doctype html><pre id=r></pre><script>let r='';try{const g=document.createElement('canvas')"
+                      ".getContext('webgl2');const e=g&&g.getExtension('WEBGL_debug_renderer_info');r=g?(e?g.getParameter("
+                      "e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)):'no webgl2'}catch(x){r='error '+x}"
+                      "document.getElementById('r').textContent='RENDERER '+r+' END'</script>")
+done = subprocess.run([chrome, "--headless", "--use-gl=angle", "--use-angle=gl-egl", "--ignore-gpu-blocklist",
+                       "--enable-gpu-rasterization", "--no-sandbox", "--user-data-dir=" + os.path.join(work, "profile"),
+                       "--dump-dom", "file://" + page], capture_output=True, text=True, timeout=120)
+found = re.search(r"RENDERER (.*?) END", done.stdout)
+renderer = found.group(1).strip() if found else "no answer: " + done.stderr[-300:]
+low = renderer.lower()
+assert found and not low.startswith(("no webgl", "error")), renderer
+assert not any(s in low for s in ("swiftshader", "llvmpipe", "softpipe", "lavapipe", "software")), renderer
+print("OK", renderer)
+"""
+
 #: name -> (interpreter env name or path, script, argv)
 CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "mjwarp_humanoid": ("RENDER_GPUSIM_PYTHON", _MJWARP, (f"{MODELS}/humanoid.xml", "1024", "96", "384")),
@@ -369,12 +405,16 @@ CASES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     # Brush on the image's Vulkan driver, run by the ML interpreter as splat.train's calls run it: the only bake run
     # of the op, so its label rests on it. Brush keeps no kernel cache of its own here; it proves Vulkan loads.
     "splat_train": (ML_PYTHON, _SPLAT_TRAIN, ()),
+    # web.capture.gpu's GPU proof: Chrome gets a hardware WebGL renderer on the image's driver (the only bake run of the
+    # op, so its webgl label rests on it). The image's own Python runs it; it imports nothing beyond the library.
+    "webgl_capture": ("/usr/bin/python3", _WEBGL, ()),
 }
 #: The op each case runs as a call does: a case that passes on every architecture the op's row names
 #: (``ops.OpSpec.machines``) proves that op for the image's labels (``image_labels.py``).
 PROVES = {"physics_batch": "physics.batch", "a2f_cuda": "face.from_audio", "portrait_cuda": "video.portrait_animate",
           "hair_batch": "hair.batch", "text_match": "measure.text_match", "audio_match": "measure.audio_match",
-          "particles_batch": "particles.batch", "chem_mace": "chem.batch", "splat_train": "splat.train"}
+          "particles_batch": "particles.batch", "chem_mace": "chem.batch", "splat_train": "splat.train",
+          "webgl_capture": "web.capture.gpu"}
 #: Cases whose warm run must be faster than the cold one (OpenMM keeps no compile cache, it proves NVRTC loads; A2F
 #: and the portrait prove ONNX Runtime's CUDA provider and PyTorch's load).
 CACHED = ("mjwarp_humanoid", "mjwarp_two_link", "mjx_humanoid", "triton_add", "physics_batch")

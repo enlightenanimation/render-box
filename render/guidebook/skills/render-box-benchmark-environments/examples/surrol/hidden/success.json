@@ -1,0 +1,27 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: a bounded distance term stands for the original's sparse -1 or 0",
+ "success": {
+  "atom": "distance",
+  "a": "site:psm_tool_tip",
+  "b": "site:goal",
+  "lt": 0.02
+ },
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "site:psm_tool_tip",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 0.5
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "reward": "0 within the threshold of the goal, else -1",
+  "threshold": "unverified: 0.02 m is ours"
+ }
+}

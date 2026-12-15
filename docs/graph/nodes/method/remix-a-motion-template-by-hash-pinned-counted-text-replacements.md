@@ -5,6 +5,7 @@ Method · `method:remix-a-motion-template-by-hash-pinned-counted-text-replacemen
 Describe a remix as the source file's SHA-256 plus an ordered list of exact from/to string swaps, each with the number of matches it must hit, so a remix fails loudly when the template changes.
 
 - Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/library/skills/openmotion-design-remix/scripts/materialize.mjs
+- First published 2026-05-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/openmotion)
 - Also called: counted replacement, remix preset, template preset
 
 ## When to use

@@ -7,6 +7,7 @@ Companion to MMD Tools: converts rigid body physics to cloth and builds leg IK f
 - Source: https://github.com/mmd-blender/blender_mmd_tools_append
 - Pinned at: 29ef7fa9ad72f0c2c0365ccfca132790482bfebe
 - Licence: GPL-3.0
+- First published 2021-01-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/MMD-Blender/blender_mmd_tools_append)
 - Also called: blender_mmd_tools_append
 
 ## Links

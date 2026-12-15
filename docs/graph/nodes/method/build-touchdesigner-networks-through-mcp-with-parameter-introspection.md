@@ -5,6 +5,7 @@ Method · `method:build-touchdesigner-networks-through-mcp-with-parameter-intros
 Before creating or setting any TouchDesigner operator, query its parameter info and op hints through the MCP server; prefer native create/set/wire tools over raw Python, and stop to inspect the failing node on attribute errors.
 
 - Source: https://github.com/nousresearch/hermes-official-plugins/blob/006253fa6fd766b05461b44b28aa613111be701b/touchdesigner/skills/touchdesigner-mcp/SKILL.md
+- First published 2026-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/NousResearch/hermes-official-plugins)
 - Also called: real-time visuals agent, touchdesigner mcp, twozero
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:generate-a-depth-only-index-from-the-attributes-that-affect-de
 Two render vertices can share their rest position while producing different positions or coverage in a shadow pass.
 
 - Source: docs/methods-compositing-vfx.md#generate-a-depth-only-index-from-the-attributes-that-affect-depth
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-compositing-vfx.md#generate-a-depth-only-index-from-the-attributes-that-affect-depth)
 
 ## Decide
 

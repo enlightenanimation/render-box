@@ -5,6 +5,7 @@ Method · `method:pick-the-script-form-from-the-need-type`
 Classify the request as expressive story, promotional, brand or attention-driven short video, and let that choose the interview, the direction ruler and the script shape.
 
 - Source: https://github.com/saturndec/waoowaoo/blob/dfec20e32298ed675050329e4a41477024148399/src/lib/creative-skills/skills/script-development/SKILL.md
+- First published 2026-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/waooAI/waoowaoo)
 - Also called: ad script, screenplay, script writing, short video script
 
 ## When to use

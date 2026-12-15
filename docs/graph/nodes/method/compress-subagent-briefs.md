@@ -5,6 +5,7 @@ Method · `method:compress-subagent-briefs`
 Subagents share no prompt cache, so each re-reads its whole prompt; write a brief of about 200 words naming goal, inputs by path and the expected output instead of handing over full context.
 
 - Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/subagent-brief/SKILL.md
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/LichAmnesia/lich-skills)
 - Also called: agent prompt budget, fan-out cost, subagent brief
 
 ## When to use

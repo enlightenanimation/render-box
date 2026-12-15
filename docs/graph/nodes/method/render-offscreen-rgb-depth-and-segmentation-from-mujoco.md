@@ -5,6 +5,7 @@ Method · `method:render-offscreen-rgb-depth-and-segmentation-from-mujoco`
 Headless camera rendering of a MuJoCo simulation for datasets and visual observations: pick the GL backend, size the offscreen buffer, choose camera, and read RGB, metric depth and segmentation masks.
 
 - Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/doc/skills/rendering/SKILL.md
+- First published 2021-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-deepmind/mujoco)
 - Also called: MUJOCO_GL egl, depth map, mujoco renderer, offscreen render, segmentation mask
 - 'depth map' also names, in rank order: `op:video.depth`
 

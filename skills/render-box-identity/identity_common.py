@@ -88,6 +88,23 @@ def upload_checked(api, files: dict[str, Path], hashes: dict[str, str]) -> dict[
     return result
 
 
+#: The roles the engine's record grants for each people operation (worker/consent_record.py), beside disclosure.
+ENGINE_ROLES = {"video.face_replace": ("face_rights", "target_rights", "non_deceptive"),
+                "video.portrait_animate": ("face_rights", "performance_rights", "non_deceptive"),
+                "audio.voice_convert": ("voice_owner", "performance_rights", "non_deceptive")}
+
+
+def engine_record(api, consent: Path, project: str, op: str, label: str, **inputs: dict) -> dict:
+    """Upload the engine's own render.consent.v1 record for one call: the project, where the checked local record
+    says the permission is kept, the roles and the hash of each input. The engine refuses a people operation
+    without it. The local rights record itself is never sent."""
+    document = json.loads(Path(consent).read_bytes())["document"]
+    doc = {"schema": "render.consent.v1", "project": project, "document": document, "disclosure": True,
+           **dict.fromkeys(ENGINE_ROLES[op], True), "inputs": {param: slot["sha256"] for param, slot in inputs.items()}}
+    slot, = api.upload([(f"consent_{label}.json", json.dumps(doc, sort_keys=True).encode())])
+    return slot
+
+
 def as_input(name: str, output: dict) -> dict:
     """Use a completed call's output as the next input, retaining the engine's size and checksum."""
     return {"name": name, **{k: output[k] for k in ("url", "sha256", "bytes")}}

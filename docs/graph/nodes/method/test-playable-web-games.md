@@ -5,6 +5,7 @@ Method · `method:test-playable-web-games`
 Map the player journey and device variants into a matrix, prefer deterministic fixtures for logic, and add short real playthroughs for controls, saves, accessibility and console and performance smoke.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/test-playable-web-games/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: game QA, playthrough testing, test matrix
 - 'game qa' also names, in rank order: `verifier:browser-game-invariants-visual-and-fps-suite`
 

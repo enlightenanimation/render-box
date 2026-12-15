@@ -7,6 +7,7 @@ Hao AI Lab framework for fast video diffusion inference and post-training (spars
 - Source: https://github.com/hao-ai-lab/fastvideo
 - Pinned at: 585fd84bf20f7b02272a9f82e414660df013dcd2
 - Licence: Apache-2.0
+- First published 2024-10-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/hao-ai-lab/FastVideo)
 - Also called: FastVideo
 
 ## Links

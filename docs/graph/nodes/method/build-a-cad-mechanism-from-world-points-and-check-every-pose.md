@@ -5,6 +5,7 @@ Method · `method:build-a-cad-mechanism-from-world-points-and-check-every-pose`
 Lay out every pin, slide and hinge as world coordinates and expected values per pose before joining parts, give joint origins by those coordinates, and check each drive step against a number you computed.
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/skills/solidcraft-mechanisms/SKILL.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 - Also called: assembly joints, degrees of freedom check, linkage motion study
 
 ## When to use

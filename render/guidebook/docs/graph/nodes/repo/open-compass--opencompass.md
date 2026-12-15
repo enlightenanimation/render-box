@@ -7,6 +7,7 @@ Evaluation platform for language and multimodal models: dataset configs pair a p
 - Source: https://github.com/open-compass/opencompass
 - Pinned at: 1c373835e256ad7e8ae88018ec44de166eb55569
 - Licence: Apache-2.0
+- First published 2023-06-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/open-compass/opencompass)
 - Also called: LLM evaluation, LLM judge configs, benchmark harness
 
 ## Links

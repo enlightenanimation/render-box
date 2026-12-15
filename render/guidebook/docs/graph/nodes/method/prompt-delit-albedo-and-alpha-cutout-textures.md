@@ -5,6 +5,7 @@ Method · `method:prompt-delit-albedo-and-alpha-cutout-textures`
 Prompt an image model for game textures as flat, orthographic, evenly lit albedo with no baked shadows, and for vegetation as alpha cutouts with the root line at the bottom edge and fixed margins; record requested versus returned size.
 
 - Source: https://github.com/julian-adv/openmmo/blob/c3ef8b4c163437315e144c67138a77e9f07f42b8/doc/assets/dungeon-cave-prompts.json
+- First published 2025-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Julian-adv/OpenMMO)
 - Also called: albedo prompt, foliage cutout, generated textures, seamless bark
 
 ## When to use

@@ -6,6 +6,7 @@ XML format describing robot simulation worlds and models: links, joints, sensors
 
 - Source: http://sdformat.org
 - Also called: .sdf, Gazebo world file, sdf world
+- 'sdf' also names, in rank order: `style:shader-and-generative`, `repo:fogleman/sdf`
 
 ## Links
 

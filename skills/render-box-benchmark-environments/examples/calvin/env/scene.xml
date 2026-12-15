@@ -1,0 +1,27 @@
+<!-- CALVIN play table reduced to the drawer (slide 0 to 0.24 m) and three blocks. The original table also has a sliding door, a switch, a button and a light, as URDF on PyBullet. unverified: every size and pose. Written, not run. -->
+<mujoco model="rb_calvin_open_drawer">
+  <compiler angle="radian"/>
+  <option timestep="0.00416667"/>
+  <asset>
+    <model name="robot" file="assets/robots/franka_emika_panda/panda.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="-0.34 -0.46 0.24"><attach model="robot" body="link0" prefix="r_"/></body>
+    <geom name="table" type="box" pos="0 0 0.44" size="0.6 0.3 0.02" rgba="0.6 0.5 0.4 1" friction="1 0.005 0.0001"/>
+    <body name="drawer_link" pos="0.18 -0.2 0.36">
+      <joint name="base__drawer" type="slide" axis="0 -1 0" range="0 0.24" damping="2" frictionloss="0.5"/>
+      <geom name="drawer_box" type="box" size="0.15 0.1 0.04" mass="0.5" rgba="0.8 0.7 0.5 1"/>
+      <geom name="drawer_handle" type="capsule" pos="0 -0.12 0" size="0.008 0.05" euler="0 1.5708 0" mass="0.05"/>
+    </body>
+    <body name="block_red" pos="0.1 0.0 0.48"><freejoint name="block_red_free"/><geom name="block_red_g" type="box" size="0.025 0.025 0.025" rgba="1 0 0 1" mass="0.05" friction="1 0.005 0.0001"/></body>
+    <body name="block_blue" pos="-0.1 0.05 0.48"><freejoint name="block_blue_free"/><geom name="block_blue_g" type="box" size="0.025 0.025 0.025" rgba="0 0 1 1" mass="0.05" friction="1 0.005 0.0001"/></body>
+    <body name="block_pink" pos="0.25 0.05 0.48"><freejoint name="block_pink_free"/><geom name="block_pink_g" type="box" size="0.025 0.025 0.025" rgba="1 0.4 0.7 1" mass="0.05" friction="1 0.005 0.0001"/></body>
+    <body name="static_aim" pos="0 0 0.5"/>
+    <camera name="static" pos="0 -1.2 1.1" mode="targetbody" target="static_aim"/>
+  </worldbody>
+</mujoco>

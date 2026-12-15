@@ -7,6 +7,7 @@ Free browser fan game with one continuous world to fly, walk, climb and swim thr
 - Source: https://github.com/shoal-rat/majo-no-tabitabi
 - Pinned at: 897b4befe8db0f698387fcd6a8899c421c9142e0
 - Licence: MIT
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/shoal-rat/majo-no-tabitabi)
 - Also called: majo no tabitabi
 
 ## Links

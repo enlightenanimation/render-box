@@ -7,6 +7,7 @@ Video reasoning model trained to solve 100+ computer-vision tasks; candidate gen
 - Source: https://github.com/hokindeng/omni-reason
 - Pinned at: 1bd15db51f69e215bd903d4873ffe41cc9b9bf03
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/hokindeng/omni-reason)
 - Also called: video reasoning model
 
 ## Links

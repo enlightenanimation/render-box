@@ -7,6 +7,7 @@ Open YAML-driven fine-tuning framework (LoRA, QLoRA, FSDP2, expert parallel for 
 - Source: https://github.com/axolotl-ai-cloud/axolotl
 - Pinned at: c75dcca3f99d47167eecd3dcb315c0b46d36b3c4
 - Licence: Apache-2.0
+- First published 2023-04-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/axolotl-ai-cloud/axolotl)
 - Also called: axolotl fine-tuning
 - 'axolotl' also names, in rank order: `method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks`
 

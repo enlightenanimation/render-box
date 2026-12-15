@@ -1,0 +1,36 @@
+{
+ "name": "vitmatte-small-composition-1k",
+ "publisher": "Hust Vision Lab (hustvl)",
+ "licence": "Apache-2.0",
+ "licence_url": "https://huggingface.co/hustvl/vitmatte-small-composition-1k/blob/6a58ad7646403c1df626fbd746900aec7361ea1d/README.md",
+ "operations": [
+  "video.matte_refine"
+ ],
+ "total_bytes": 103295693,
+ "files": [
+  {
+   "path": "config.json",
+   "url": "https://huggingface.co/hustvl/vitmatte-small-composition-1k/resolve/6a58ad7646403c1df626fbd746900aec7361ea1d/config.json",
+   "sha256": "ae1006f5a83227048b563b2e60709d4203e432b2276949ebef41a8cfeeeaf45f",
+   "bytes": 837
+  },
+  {
+   "path": "model.safetensors",
+   "url": "https://huggingface.co/hustvl/vitmatte-small-composition-1k/resolve/6a58ad7646403c1df626fbd746900aec7361ea1d/model.safetensors",
+   "sha256": "bda9289db1bb6762d978b42d1c62ae3f34daf7497171a347a1d09657efd788cb",
+   "bytes": 103294572
+  },
+  {
+   "path": "preprocessor_config.json",
+   "url": "https://huggingface.co/hustvl/vitmatte-small-composition-1k/resolve/6a58ad7646403c1df626fbd746900aec7361ea1d/preprocessor_config.json",
+   "sha256": "0db558038b96a3f5c97e46d4ec8966fcc479e9aa58a391bca60b5094a5f7fee0",
+   "bytes": 284
+  }
+ ],
+ "published": {
+  "first_published": "2023-09-10",
+  "precision": "day",
+  "basis": "first commit of the model repository",
+  "source": "https://huggingface.co/hustvl/vitmatte-small-composition-1k/commits/main"
+ }
+}

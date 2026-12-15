@@ -7,6 +7,7 @@ SKILL.md agent skill that generates isometric diorama images and camera clips an
 - Source: https://github.com/oso95/scroll-world
 - Pinned at: 71cc36d3bb150248ae36a2c552f9cbf88802a79c
 - Licence: MIT
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/oso95/scroll-world)
 - Also called: scroll world, scroll-driven camera
 - 'scroll world' also names, in rank order: `method:build-threejs-scroll-worlds`, `method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`
 

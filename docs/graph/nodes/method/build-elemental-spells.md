@@ -5,6 +5,7 @@ Method · `method:build-elemental-spells`
 Give each cast an id, element, release marker, reach and lifetime; aim from the sight line, test the path from the physical hand against cover, and sync impact visuals, damage, sound and world reaction on one resolved hit.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/build-elemental-spells/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: chain lightning, fireball, hit resolution, spell system
 
 ## When to use

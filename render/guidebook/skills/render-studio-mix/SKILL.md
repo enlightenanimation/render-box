@@ -79,7 +79,7 @@ owner at sound lock.
 | B14 | Range too flat or too wide | Ride music down in quiet scenes; compress beds if over 12 LU |
 | B19, B20 | Phase or hard panning | No layer panned past 70%; no stereo layer that cancels in mono |
 | B21, B22 | Clips from different rooms | Clean the odd take, match its bandwidth, or lay the scene's room tone under it |
-| B23, B24 | Format, missing tool | Resample to 48 kHz float, equal lengths; send the kit and the missing tool |
+| B23, B24 | Format, missing tool | Resample to 48 kHz float, equal lengths; send the kit and the missing tool | Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is audio.clean good for and not for"}`; `docs_list {q: "limits of audio.clean"}`.
 
 ## Gate
 
@@ -133,3 +133,17 @@ owner listened and approved.
   installed; a hosted audio model is outside the image, paid, and each call needs the owner's approval.
 
 Lessons from failed gates are in [lessons.md](lessons.md); sources and licences in [SOURCES.md](SOURCES.md).
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Rooms** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: one impulse response per space named by the cue's scene · search: "impulse response", "room"
+2. **Dialogue stem** · ops `audio.clean` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: `stems/dialogue.wav` level-matched from every pick · search: "dialogue stem", "level match"
+3. **Merge the department branches first** · ops `sandbox.run` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` voice, then score, then effects branches into the mix's base · check: every stem the mix reads is on the head · search: "merge stems", "department merge"
+4. **Mix** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: `master.wav` at the loudness target · search: "mix", "loudness"
+5. **Transcribe and measure** · ops `audio.transcribe`, `ffmpeg.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the mix gate's B checks pass; the dry transcript matches the script · search: "mix gate", "transcribe"
+6. **Adjust one change a pass** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: each pass's report kept as a version · search: "adjust mix", "one change"
+7. **Lock and tag** · ops `sandbox.run` (rerun for the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the owner approves the mix · search: "mix lock", "owner approval"
+### Assemble by merge
+The mix assembles three department branches: voice, then score, then effects, each owning its stems; it then makes one master on trunk. Audio mixes and stems never merge: two branches that wrote one stem is `escalate`; a changed input reruns the mix (`recompute`).
+### Branch to compare
+Two mix balances are sibling branches with one change between them; measure both; the owner picks; `world_promote`.

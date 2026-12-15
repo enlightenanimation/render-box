@@ -5,6 +5,7 @@ Method · `method:debug-an-html-to-image-render-from-its-paint-tree`
 When a browserless HTML/JSX render differs from the browser, reproduce at a fixed size, print the paint tree of boxes and text runs with their rectangles, and read the list of CSS the renderer ignored before editing the template.
 
 - Source: https://github.com/kane50613/takumi/blob/ff33d6d5ca6320e387c0236da664d65713cc9a2a/.agents/skills/takumi-debug/SKILL.md
+- First published 2025-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/kane50613/takumi)
 - Also called: og image wrong layout, paint tree, satori debugging, takumi paint
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:write-a-cut-sheet-shot-contract-with-a-subject-lock`
 For a short cut-driven film handed to a coding model or text-to-video generator: one contract line of countable numbers, a marker list that locks the subject, then one row per cut with one new event each.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/cut-sheet.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: cut sheet, shot list prompt, subject lock, text-to-video shot contract
 - 'shot list prompt' also names, in rank order: `method:write-a-timed-action-script-v2v-prompt-when-the-reference-only-guides`
 

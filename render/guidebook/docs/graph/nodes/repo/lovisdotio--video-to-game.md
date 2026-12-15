@@ -7,6 +7,7 @@ Agent skill: a short gameplay clip is the design doc; the agent studies frames, 
 - Source: https://github.com/lovisdotio/video-to-game
 - Pinned at: d1a24fd8a47576ec4b3c36388b30deda0631def9
 - Licence: MIT
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/lovisdotio/video-to-game)
 - 'video to game' also names, in rank order: `method:rebuild-a-generated-gameplay-video-as-a-playable-browser-game`
 
 ## Links

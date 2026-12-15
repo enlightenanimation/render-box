@@ -7,6 +7,7 @@ MIT agent skill turning an explanation request into an interactive 3D engineerin
 - Source: https://github.com/Moh4696/inkworks-skill
 - Pinned at: 8769b7d4191088a94448294d7bd28ae84d34906c
 - Licence: MIT
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/inkworks-skill)
 - Also called: inkworks, interactive 3D explainer, mechanism explainer skill
 
 ## Links

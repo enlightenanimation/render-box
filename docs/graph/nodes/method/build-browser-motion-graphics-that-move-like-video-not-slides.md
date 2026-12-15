@@ -5,8 +5,10 @@ Method · `method:build-browser-motion-graphics-that-move-like-video-not-slides`
 Write promo, opener or explainer motion graphics as one HTML file with GSAP where scenes change because the camera or world moves, with at most two text levels per scene, then export frames to MP4.
 
 - Source: https://github.com/bangtutorial/bang-motion/blob/c1aa65e921c970d858705fcb4a53a8294d1a4131/SKILL.md
+- First published 2026-09-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/bangtutorial/bang-motion)
 - Also called: GSAP promo video, cinematic web animation, explainer animation, kinetic typography, not PowerPoint
 - 'explainer animation' also names, in rank order: `method:storyboard-lint-then-render-per-shot-with-gated-delivery`
+- 'kinetic typography' also names, in rank order: `style:kinetic-typography`
 
 ## When to use
 

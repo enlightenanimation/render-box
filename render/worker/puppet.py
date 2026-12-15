@@ -7,14 +7,19 @@ A rig (``render.puppet_rig.v1``) is a tree of parts, each an image with a pivot,
      "px_per_m": 400, "ground_y": 680,
      "parts": [{"id", "image", "pivot": [x, y], "at": [x, y], "parent"?, "z"?, "rot"?, "scale"?,
                 "sprites"?: {name: image}, "joint"?, "toward"?, "aim"?: [x, y], "contact"?: [x, y],
-                "limits"?: [low, high]}],
+                "limits"?: [low, high], "bend"?: {"to", "from": [x, y], "until": [x, y], "cells"?: 12}}],
      "mouth"?: {"part", "channel"?: "jawOpen", "sprites": [[name, from_value], ...]},
      "blink"?: {"part", "sprite", "channels"?: ["eyeBlinkLeft", "eyeBlinkRight"], "above"?: 0.5},
      "follow"?: "Hips"}
 
 ``pivot`` is in the part's own picture, ``at`` where that pivot sits in the parent's picture (on the canvas for a root
 part), ``rot`` degrees clockwise on screen, ``sprites`` other pictures the part can swap to (the same size, so the
-pivot holds). Three drivers move it, each optional, all on the rig's frame clock:
+pivot holds). ``bend`` skins a part across a joint, as a mesh deform: its picture is cut into a strip of ``cells``
+quads (2 to 64, default 12) from ``from`` to ``until`` (points in its own picture), and each vertex follows the part
+named ``to`` (a child of this one) by its share of the way from ``from`` to ``until`` (smoothed; before ``from`` the
+part alone, past ``until`` the child alone), from the rest pose: an elbow or a tail then bends instead of hinging.
+Draw the child's picture inside the bent part's tip, or give it no picture of its own, and a whole sleeve or a whole
+tail bends as one picture. A view swap (front, three-quarter, side) is a ``sprite`` key per part. Three drivers move it, each optional, all on the rig's frame clock:
 
 - ``curves``: ``.curves.jsonl`` rows ``{part, ch, f, v}`` with ``ch`` one of ``rot`` (degrees, added to the rest),
   ``x``, ``y`` (pixels added to ``at``), ``scale`` (multiplying) or ``sprite`` (a sprite name, held until the next key);
@@ -59,7 +64,7 @@ PARAMS = {"rig", "curves", "motion", "face", "audio", "frames", "view", "face_st
 CHANNELS = ("rot", "x", "y", "scale", "sprite")
 MOST_PARTS, MOST_SIDE, MOST_FRAMES, MOST_ROWS = 64, 3840, 7200, 2_000_000
 PART_KEYS = {"id", "image", "pivot", "at", "parent", "z", "rot", "scale", "sprites", "joint", "toward", "aim",
-             "contact", "limits"}
+             "contact", "limits", "bend"}
 RIG_KEYS = {"schema", "size", "fps", "background", "px_per_m", "ground_y", "parts", "mouth", "blink", "follow"}
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -135,7 +140,21 @@ def check_rig(rig: Any, files: set[str]) -> dict[str, Any]:
             low, high = _pair(part["limits"], f"part {pid}'s limits")
             if low >= high:
                 raise PuppetFailure(f"part {pid}'s limits are [low, high] degrees")
+        if "bend" in part:
+            bend = part["bend"]
+            if not isinstance(bend, dict) or sorted(set(bend) - {"to", "from", "until", "cells"}) \
+                    or not isinstance(bend.get("to"), str):
+                raise PuppetFailure(f"part {pid}'s bend is {{to, from, until, cells?}}")
+            a, b = _pair(bend.get("from"), f"part {pid}'s bend from"), _pair(bend.get("until"), f"part {pid}'s bend until")
+            if a == b:
+                raise PuppetFailure(f"part {pid}'s bend runs from one point to another")
+            cells = bend.get("cells", 12)
+            if not isinstance(cells, int) or isinstance(cells, bool) or not 2 <= cells <= 64:
+                raise PuppetFailure(f"part {pid}'s bend cells is a whole number from 2 to 64")
         seen[pid] = part
+    for pid, part in seen.items():
+        if "bend" in part and (seen.get(part["bend"]["to"]) or {}).get("parent") != pid:
+            raise PuppetFailure(f"part {pid} bends toward one of its own child parts, and {part['bend']['to'][:64]} is not one")
     for key in ("mouth", "blink"):
         if key in rig:
             drive = rig[key]
@@ -316,9 +335,58 @@ def face_sprites(rig: Mapping[str, Any], face: Mapping[str, Any] | None, frames:
                 sprites[blink["part"]][f] = blink["sprite"]
 
 
+def bend_strip(part: Mapping[str, Any], width: int, height: int) -> tuple[np.ndarray, np.ndarray, list[tuple[int, int, int]]]:
+    """A bent part's mesh in its own picture: vertices (N x 2), each vertex's share of the child (0 to 1) and the
+    triangles. The strip runs along ``from`` to ``until``, its ends at the picture's edges, its sides at the picture's
+    far corners from that line, so the whole picture is covered."""
+    bend = part["bend"]
+    a, b = np.array(bend["from"], float), np.array(bend["until"], float)
+    axis = (b - a) / np.linalg.norm(b - a)
+    side = np.array([-axis[1], axis[0]])
+    corners = np.array([[0, 0], [width, 0], [width, height], [0, height]], float) - a
+    along, across = corners @ axis, corners @ side
+    cells = int(bend.get("cells", 12))
+    length = float(np.linalg.norm(b - a))
+    stops = np.unique(np.concatenate([[along.min() - 1], np.linspace(0, length, cells + 1), [along.max() + 1]]))
+    lo, hi = across.min() - 1, across.max() + 1
+    verts, share, tris = [], [], []
+    for t in stops:
+        for c in (lo, hi):
+            verts.append(a + axis * t + side * c)
+        u = min(max(t / length, 0.0), 1.0)
+        share += [u * u * (3 - 2 * u)] * 2
+    for i in range(len(stops) - 1):
+        k = 2 * i
+        tris += [(k, k + 1, k + 3), (k, k + 3, k + 2)]
+    return np.array(verts), np.array(share), tris
+
+
+def _triangle(canvas: Any, src: Any, dst: np.ndarray, own: np.ndarray, size: tuple[int, int]) -> None:
+    """One textured triangle: ``own`` (3 x 2, the picture) drawn at ``dst`` (3 x 2, the canvas), alpha over."""
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+
+    w, h = size
+    x0, y0 = max(0, int(math.floor(dst[:, 0].min())) - 1), max(0, int(math.floor(dst[:, 1].min())) - 1)
+    x1, y1 = min(w, int(math.ceil(dst[:, 0].max())) + 1), min(h, int(math.ceil(dst[:, 1].max())) + 1)
+    if x1 <= x0 or y1 <= y0:
+        return
+    m = np.vstack([dst.T, np.ones(3)])
+    if abs(np.linalg.det(m)) < 1e-9:
+        return
+    back = np.vstack([own.T, np.ones(3)]) @ np.linalg.inv(m) @ np.array([[1, 0, x0], [0, 1, y0], [0, 0, 1]], float)
+    piece = src.transform((x1 - x0, y1 - y0), Image.Transform.AFFINE, tuple(back[:2].ravel()),
+                          resample=Image.Resampling.BICUBIC)
+    mask = Image.new("L", piece.size, 0)
+    ImageDraw.Draw(mask).polygon([(float(x - x0), float(y - y0)) for x, y in dst], fill=255, outline=255)
+    alpha = np.minimum(np.asarray(piece.getchannel("A"), np.uint16), np.asarray(mask, np.uint16)).astype(np.uint8)
+    piece.putalpha(Image.fromarray(alpha))
+    canvas.alpha_composite(piece, (x0, y0))
+
+
 def draw(rig: Mapping[str, Any], pictures: Mapping[str, Any], world: Mapping[str, np.ndarray],
-         shown: Mapping[str, str], background: Any) -> Any:
-    """One frame: the background, then each part in ``z`` order (ties in rig order), bicubic, alpha over."""
+         shown: Mapping[str, str], background: Any, rest: Mapping[str, np.ndarray] | None = None) -> Any:
+    """One frame: the background, then each part in ``z`` order (ties in rig order), bicubic, alpha over. A part with
+    ``bend`` is drawn as its skinned strip between its own matrix and its child's, both from ``rest``."""
     from PIL import Image  # noqa: PLC0415
 
     w, h = rig["size"]
@@ -328,6 +396,15 @@ def draw(rig: Mapping[str, Any], pictures: Mapping[str, Any], world: Mapping[str
         name = shown[p["id"]]
         src = pictures[p["image"] if name == "image" else (p.get("sprites") or {})[name]]
         m = world[p["id"]]
+        if "bend" in p and rest is not None:
+            verts, share, tris = bend_strip(p, src.width, src.height)
+            child = p["bend"]["to"]
+            to_child = world[child] @ np.linalg.inv(rest[child]) @ rest[p["id"]]
+            home = np.vstack([verts.T, np.ones(len(verts))])
+            placed = ((m @ home) * (1 - share) + (to_child @ home) * share)[:2].T
+            for tri in tris:
+                _triangle(canvas, src, placed[list(tri)], verts[list(tri)], (w, h))
+            continue
         corners = m @ np.array([[0, src.width, src.width, 0], [0, 0, src.height, src.height], [1, 1, 1, 1]], float)
         x0, y0 = max(0, int(math.floor(corners[0].min()))), max(0, int(math.floor(corners[1].min())))
         x1, y1 = min(w, int(math.ceil(corners[0].max()))), min(h, int(math.ceil(corners[1].max())))
@@ -409,6 +486,7 @@ def run(spec: Mapping[str, Any]) -> dict[str, Any]:
         motion = (names, at_times(pos, rate, frames, fps))
     worlds, sprites, angles = pose_frames(rig, frames, curves, motion, p.get("view", "front"))
     face_sprites(rig, face, frames, start, sprites)
+    rest = pose_frames({**rig, "follow": None}, 1, {}, None, p.get("view", "front"))[0][0]
     for pid, shown in sprites.items():
         part = next(q for q in rig["parts"] if q["id"] == pid)
         if bad := sorted({s for s in shown if s != "image"} - set(part.get("sprites") or {})):
@@ -438,7 +516,7 @@ def run(spec: Mapping[str, Any]) -> dict[str, Any]:
     try:
         for f in range(frames):
             shown = {pid: sprites[pid][f] for pid in sprites}
-            pixels = draw(rig, pictures, worlds[f], shown, background).convert("RGB").tobytes()
+            pixels = draw(rig, pictures, worlds[f], shown, background, rest).convert("RGB").tobytes()
             if f in marks:
                 digests[str(f)] = hashlib.sha256(pixels).hexdigest()
             proc.stdin.write(pixels)

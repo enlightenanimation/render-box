@@ -5,6 +5,7 @@ Method · `method:paint-a-film-in-code-as-depth-cards-compared-to-reference-pain
 Draw every element procedurally (WebGL fields, Canvas2D brushwork) as flat cards at a depth in a fixed design space, move a camera through them for parallax, and compare rendered stills with reference paintings that are never drawn into the film.
 
 - Source: https://github.com/Leonxlnx/shanshui/blob/b5357c0a7dbbadff1692b775432375d5f5447599/docs/ENGINE.md
+- First published 2026-10-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/shanshui)
 - Also called: code painted film, ink landscape, parallax cards
 
 ## When to use

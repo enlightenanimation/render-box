@@ -5,6 +5,7 @@ Method · `method:image-to-rigged-character`
 Pick the route by need (most detail, clean quads, or API automation), generate from clean front and back views, auto-rig with a standard skeleton, export preset clips in place, fix known file issues and play them with AnimationMixer.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/image-to-rigged-character/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: Mixamo skeleton, image to rigged model
 
 ## When to use

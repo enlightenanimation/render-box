@@ -5,6 +5,7 @@ Method · `method:write-like-meng-on-x`
 Draft or refine social posts in a specific author's voice from a voice profile, a deduplicated corpus of their posts and a source map of facts, checking new drafts for repeated angles and refreshing the corpus by script.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/write-like-meng-on-x/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: corpus-conditioned writing, tweet voice, voice cloning text
 
 ## When to use

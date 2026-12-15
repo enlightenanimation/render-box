@@ -5,6 +5,7 @@ Method · `method:template-a-code-video-prompt-as-inputs-direction-structure-bui
 Reusable video prompt that first asks the user for named variables, then gives direction, a beat-by-beat structure and build rules in numbers rather than adjectives.
 
 - Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xnicc0-516612.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/yihui-dev/awesome-opus5-5-videos)
 - Also called: ask me for template, inputs block prompt, reusable motion prompt
 
 ## When to use

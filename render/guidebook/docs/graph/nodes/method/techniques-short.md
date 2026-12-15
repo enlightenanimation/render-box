@@ -5,6 +5,7 @@ Method · `method:techniques-short`
 A 55-second vertical short: the result on camera as the hook, three or four numbered techniques each shown on the real thing with real logs, then two cuts, judge rounds until every line scores 8+, and posting only with the creator's yes.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/techniques-short/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: techniques short
 
 ## When to use

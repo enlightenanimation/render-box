@@ -5,7 +5,10 @@ Method · `method:illustration-grainy-gouache`
 Cosy animal SVG scenes in a grainy gouache, risograph-like look: outline-free shapes with soft gradient shading, dark multiply grain gathering at edges, a pooled chalky shadow, glossy eyes and autumn leaves on a hot-pink card.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-grainy-gouache/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: gouache, grain texture, risograph, spot illustration, svg illustration
+- 'gouache' also names, in rank order: `style:painted-watercolour-and-matte`
+- 'risograph' also names, in rank order: `style:dither-halftone-ascii-and-1-bit`
 - 'spot illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`, `method:illustration-teal-spot`
 - 'svg illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-flat-with-black`, `method:illustration-framed-panel`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`
 

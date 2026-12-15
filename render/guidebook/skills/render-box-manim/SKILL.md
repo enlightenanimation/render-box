@@ -97,3 +97,5 @@ rows 352 to 725 of 1080, a share of 0.35, inside 0.05 to 0.60.
 - Do not use `ShowCreation`, `TextMobject`, `CONFIG` dicts or `--renderer=opengl`: they are ManimGL or old API.
 - Do not render titles, bullet lists or equations as captions. An equation on the board is a prop the story needs.
 - Do not judge the timing from the low-quality draft's look; judge it from the frame count and the sampled frames.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).

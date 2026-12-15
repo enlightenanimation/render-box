@@ -5,6 +5,7 @@ Method · `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-d
 Replace one Mesh per repeated prop with one InstancedMesh per geometry and material pair, and drive thousands of moving entities from a flat state buffer with batched matrix writes; adopt only with before and after draw-call and frame-time numbers.
 
 - Source: https://github.com/PlayableIntelligence/game-creator/blob/53676bd2a524989745ce7cbd4128c17e8a20dd3d/skills/threejs-perf/SKILL.md
+- First published 2026-01-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/PlayableIntelligence/game-creator)
 - Also called: draw calls, instancing, threejs performance
 - 'draw calls' also names, in rank order: `method:budget-assets-per-target-platform`, `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`, `method:optimize-threejs-games`
 - 'instancing' also names, in rank order: `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`

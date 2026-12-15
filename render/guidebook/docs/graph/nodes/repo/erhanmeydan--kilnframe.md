@@ -7,6 +7,7 @@ Premiere and Resolve plugin that turns marked speech into animated kinetic-capti
 - Source: https://github.com/erhanmeydan/kilnframe
 - Pinned at: 73678b69a24b003370a42dbbd9953d5814d20064
 - Licence: Apache-2.0
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: kinetic captions
 
 ## Links

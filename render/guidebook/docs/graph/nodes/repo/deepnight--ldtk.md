@@ -7,6 +7,7 @@ Source repository · `repo:deepnight/ldtk`
 - Source: https://github.com/deepnight/ldtk
 - Pinned at: 2b7b5512f2f88fa281cb6492debbb26ead7838d4
 - Licence: MIT
+- First published 2020-05-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepnight/ldtk)
 - Also called: 2d level editor, Level Designer Toolkit, level designer toolkit
 - 'ldtk' also names, in rank order: `format:ldtk`
 

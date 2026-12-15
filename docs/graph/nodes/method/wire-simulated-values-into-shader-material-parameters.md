@@ -5,6 +5,7 @@ Method · `method:wire-simulated-values-into-shader-material-parameters`
 Make visuals a consequence of physics: the solver publishes a value on a port, a USD connection wires that port to a shader input, and the renderer receives it as a live uniform on the same tick; no clocks, tweens or script painting.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/visualize-physics-with-shaders/SKILL.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: data driven material, live shader uniform, load heatmap, physics driven shader
 
 ## When to use

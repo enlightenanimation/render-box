@@ -6,4 +6,5 @@ Black Forest Labs open 5.6B image transformer for text-to-image and editing with
 
 - Source: https://huggingface.co/black-forest-labs/flux-3-image-klein
 - Weights (GB): 11
+- First published 2026-10-13 (day; model repository created (commit history is gated)) · [source](https://huggingface.co/api/models/black-forest-labs/flux-3-image-klein)
 - Also called: flux 3 klein, flux klein

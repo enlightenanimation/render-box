@@ -7,6 +7,7 @@ Agent pipeline taking a game intent, a Code2Worlds scene with active camera and 
 - Source: https://github.com/aigeeksgroup/code2games
 - Pinned at: c2f25b9751b0de1b7e61306861502f550854dc8d
 - Licence: unknown
+- First published 2026-09-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/AIGeeksGroup/Code2Games)
 - Also called: Code2Games
 
 ## Links

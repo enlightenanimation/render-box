@@ -5,6 +5,7 @@ Method · `method:rebuild-a-reference-in-native-blender-with-per-feature-verdict
 Reconstruct an object from photos with native Blender geometry only: pin reference bytes, research datasheets, confirm purpose and scope with the owner, then judge every critical feature PASS, FAIL or UNKNOWN with its proof view instead of a global score.
 
 - Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.agents/skills/blender-image-to-3d/SKILL.md
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/jangtrinh/design-os-3d-blender)
 - Also called: fidelity contract, image to 3d blender native, reference reconstruction rubric
 
 ## When to use

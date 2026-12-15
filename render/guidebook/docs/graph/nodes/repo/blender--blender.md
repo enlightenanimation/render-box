@@ -7,6 +7,7 @@ Open 3D suite: modelling, rigging, animation, simulation, Cycles and EEVEE rende
 - Source: https://github.com/blender/blender
 - Pinned at: 47a9e6f267afdaca897d3a002952663b711b2290
 - Licence: GPL-2.0-or-later
+- First published 2019-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/blender/blender)
 - Also called: Blender
 - 'blender' also names, in rank order: `tool:blender`, `op:blender.preview`
 

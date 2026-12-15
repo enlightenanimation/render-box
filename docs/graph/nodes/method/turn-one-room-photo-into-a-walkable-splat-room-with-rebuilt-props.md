@@ -5,6 +5,7 @@ Method · `method:turn-one-room-photo-into-a-walkable-splat-room-with-rebuilt-pr
 List a photo's movable objects, erase them for a clean plate, cut each out on white, build a splat world from the plate and 3D models from the cut-outs, add impact sounds, then level, scale and lens-fit the world and place the objects back with physics.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-walkable-room/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: image to splat world with props, image-blaster pipeline, photo to walkable room
 
 ## When to use

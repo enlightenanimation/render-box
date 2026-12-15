@@ -6,6 +6,7 @@ Give an image model a JSON prompt whose keys name camera, lens, exposure, compos
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: JSON prompting, camera metadata prompt, shape lock retexture
 
 ## When to use

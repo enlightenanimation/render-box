@@ -5,6 +5,7 @@ Method · `method:author-a-slide-deck-as-one-svg-per-slide-in-a-canvas-bundle`
 Build a presentation as a folder bundle with a JSON manifest that lists slide documents, each a 16:9 SVG, and validate every SVG after each structural change.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/skills/slides/SKILL.md
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: canvas bundle, dotcanvas, pitch deck svg, svg slides
 
 ## When to use

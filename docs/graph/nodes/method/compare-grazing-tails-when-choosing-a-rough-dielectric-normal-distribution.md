@@ -5,6 +5,7 @@ Method · `method:compare-grazing-tails-when-choosing-a-rough-dielectric-normal-
 Two microfacet models can produce a similar highlight center but differ markedly in falloff toward the shoulder.
 
 - Source: docs/methods-3d-camera.md#compare-grazing-tails-when-choosing-a-rough-dielectric-normal-distribution
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-3d-camera.md#compare-grazing-tails-when-choosing-a-rough-dielectric-normal-distribution)
 
 ## Decide
 

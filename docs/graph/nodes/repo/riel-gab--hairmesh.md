@@ -7,6 +7,7 @@ Blender port of Stylized HairMesh Creator: draw hair curves, convert to quad mes
 - Source: https://github.com/riel-gab/hairmesh
 - Pinned at: f7187ded5911e88e58cceef23958bd1a70fa4d74
 - Licence: GPL-3.0
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/riel-gab/hairmesh)
 - Also called: hair mesh
 
 ## Links

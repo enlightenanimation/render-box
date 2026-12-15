@@ -5,6 +5,7 @@ Method · `method:route-media-generation-api-then-local-cli-then-code-art`
 One routing command resolves which route makes an image or clip (configured API key, else the user's signed-in local tool, else code-drawn art) and prints the route, artifact hash and cost estimate on one line.
 
 - Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/generate2dmedia/SKILL.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/0x0funky/agent-sprite-forge)
 - Also called: generation router, media route order, spend ledger
 
 ## When to use

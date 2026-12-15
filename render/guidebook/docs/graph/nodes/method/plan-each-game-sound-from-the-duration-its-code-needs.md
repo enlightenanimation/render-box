@@ -5,6 +5,7 @@ Method · `method:plan-each-game-sound-from-the-duration-its-code-needs`
 Before generating a voice line or effect, record the moment, type, the duration the playing code requires, delivery, looping and route, then QA the WAV against that plan.
 
 - Source: https://github.com/OpenDCAI/GameFactory-3A/blob/7a066e580d9d801379b317933861e9de53c3af03/agent_skills/asset_qa/audio/SKILL.md
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenDCAI/GameFactory-3A)
 - Also called: game audio plan, sfx duration
 
 ## When to use

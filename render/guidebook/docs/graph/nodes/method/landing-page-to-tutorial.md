@@ -5,6 +5,7 @@ Method · `method:landing-page-to-tutorial`
 Chain setup questions, page design and build with a coding model, filming, editing, release, free pack, short and posts for a 15-25 minute tutorial, delegating each stage to its own skill.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/landing-page-to-tutorial/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: tutorial production chain
 
 ## When to use

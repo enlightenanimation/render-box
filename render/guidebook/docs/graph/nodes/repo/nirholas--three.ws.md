@@ -7,6 +7,7 @@ Large monorepo for an agent platform with a text- and image-to-3D generation ser
 - Source: https://github.com/nirholas/three.ws
 - Pinned at: 3c76d2481b49acd7e9072aab8da4246ec7d6ea6e
 - Licence: Apache-2.0
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: Forge text to 3D, agent 3D platform, three ws forge, three.ws
 
 ## Links

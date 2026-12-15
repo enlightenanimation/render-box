@@ -5,6 +5,7 @@ Method · `method:extend-an-engine-mcp-through-query-mutate-schema-modules-not-n
 Keep an engine MCP's tool surface fixed at three generic tools (query, mutate, schema) and add each engine feature as a module of typed adapters, methods, validation rules and an agent guide rendered into the core skill, instead of adding one MCP tool per feature.
 
 - Source: https://github.com/IvanMurzak/Godot-MCP/blob/81e695940260052bea37363fc920237e0b3f4de1/AGENTS.md
+- First published 2026-06-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/IvanMurzak/Godot-MCP)
 - Also called: godot mcp extension, mcp tool sprawl, query mutate schema, rql
 - 'rql' also names, in rank order: `method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source`
 

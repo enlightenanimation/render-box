@@ -5,6 +5,7 @@ Method · `method:ship-web-games`
 Release only an exact validated commit, run tests, checks and build, deploy that commit, then prove the live game (load, first input, core interaction, assets, saves, console, performance) and keep rollback ready.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/ship-web-games/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: production smoke test, release checklist, ship game
 
 ## When to use

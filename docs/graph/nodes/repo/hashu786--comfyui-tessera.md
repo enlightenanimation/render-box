@@ -7,6 +7,7 @@ Nine ComfyUI nodes upscaling any-length video to 4K/8K tile by tile on one GPU w
 - Source: https://github.com/hashu786/comfyui-tessera
 - Pinned at: 1e35ce7726e79298384f494d32e4ae3902bc0fab
 - Licence: MIT
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/hashu786/ComfyUI-Tessera)
 - Also called: tessera upscale
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:bind-camera-roles-to-scripted-beats-instead-of-scene-insertion
 An edit can change when camera IDs are allocated by insertion order.
 
 - Source: docs/methods-3d-camera.md#bind-camera-roles-to-scripted-beats-instead-of-scene-insertion-order
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-3d-camera.md#bind-camera-roles-to-scripted-beats-instead-of-scene-insertion-order)
 
 ## Decide
 

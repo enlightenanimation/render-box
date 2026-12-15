@@ -7,6 +7,7 @@ Causal streaming geometric base model (GCRStream) for trajectory, pose and dense
 - Source: https://github.com/Robbyant/lingbot-map-v2
 - Pinned at: 6d38be3d17a5ed926d6e1f9edc2eb23e9e7d94cf
 - Licence: unknown
+- First published 2026-11-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/Robbyant/lingbot-map-v2)
 - Also called: gcrstream, lingbot map v2, online reconstruction, streaming slam
 
 ## Links

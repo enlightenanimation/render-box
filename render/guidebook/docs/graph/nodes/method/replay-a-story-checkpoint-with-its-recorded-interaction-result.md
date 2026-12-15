@@ -5,6 +5,7 @@ Method · `method:replay-a-story-checkpoint-with-its-recorded-interaction-result
 An already recorded choice has a visible effect on the restored story, including a false or zero value.
 
 - Source: docs/methods-pipeline-packaging.md#replay-a-story-checkpoint-with-its-recorded-interaction-result
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#replay-a-story-checkpoint-with-its-recorded-interaction-result)
 
 ## Decide
 

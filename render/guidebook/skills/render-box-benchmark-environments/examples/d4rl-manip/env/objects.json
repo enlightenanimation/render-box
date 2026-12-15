@@ -1,0 +1,40 @@
+{
+ "objects": [
+  {
+   "name": "microwave",
+   "body": "microwave",
+   "category": "microwave",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "joints": [
+    {
+     "name": "microwave_hinge",
+     "type": "hinge",
+     "range": [
+      -2.094,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slide_cabinet",
+   "body": "slide_cabinet",
+   "category": "drawer",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "joints": [
+    {
+     "name": "slide_cabinet_slide",
+     "type": "slide",
+     "range": [
+      0,
+      0.44
+     ]
+    }
+   ]
+  }
+ ]
+}

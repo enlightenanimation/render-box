@@ -7,6 +7,7 @@ Feed-forward pointmaps for dynamic scenes from unposed video, giving video depth
 - Source: https://github.com/Junyi42/monst3r
 - Pinned at: 574cc77ad278bad582f470e5382624e01f8769a7
 - Licence: unknown
+- First published 2024-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/Junyi42/monst3r)
 - Also called: 4d reconstruction, dynamic dust3r, monster
 - '4d reconstruction' also names, in rank order: `paper:arxiv:2407.13764`
 

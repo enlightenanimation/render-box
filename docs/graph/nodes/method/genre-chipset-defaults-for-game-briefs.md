@@ -5,6 +5,7 @@ Method · `method:genre-chipset-defaults-for-game-briefs`
 One sheet per genre holds camera, first-minute defaults, feel rules with reasons and break-it-when conditions, variants and what a first build must not attempt; mashups split systems between parent genres.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/templates/game-brief.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: game feel defaults, genre chipsets, genre mashup seam
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:render-the-answer-inside-the-output-video`
 Express classification, question answering, multiple choice or scoring as a video edit: keep the input unchanged and draw the answer in a fixed banner, corner label, gauge or outline.
 
 - Source: https://github.com/hokindeng/omni-reason/tree/1bd15db51f69e215bd903d4873ffe41cc9b9bf03
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/hokindeng/omni-reason)
 - Also called: answer banner, overlay label, video QA as video, video-native answer
 
 ## When to use

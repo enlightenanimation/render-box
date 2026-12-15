@@ -5,6 +5,7 @@ Method · `method:ab-trim-hard-coded-prompt-words-and-audit-prompt-assumptions`
 For every fixed word a pipeline adds to a generation prompt, run with and without it on the same inputs and keep it only if it changes results; audit steps that assume what a generation contains.
 
 - Source: https://github.com/shilo/pixeldoll/blob/a7ec09b314c5a4ff6d89029aabbeb76136af9049/docs/research/2026-11-07-paperdoll-cycle/audit-color-prompt.md
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Shilo/PixelDoll)
 - Also called: fragile prompt audit, prompt ablation, prompt trim
 
 ## When to use

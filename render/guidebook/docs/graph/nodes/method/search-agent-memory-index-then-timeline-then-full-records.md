@@ -5,6 +5,7 @@ Method · `method:search-agent-memory-index-then-timeline-then-full-records`
 Three-layer memory retrieval that keeps tokens low: search returns ids and titles, a timeline around one anchor gives neighbours, and only the chosen ids are fetched in full; raw tool bodies are a last resort.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/mem-search/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: did we already solve this, mem-search, memory retrieval layers, progressive disclosure memory
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:editorial-tech`
 Design-system preset: editorial magazine composition with precision product-tech detail: asymmetrical grids, cinematic media bands, mono utility labels, restrained accent, technical not bouncy motion
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/editorial-tech/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: editorial tech ui
 
 ## When to use

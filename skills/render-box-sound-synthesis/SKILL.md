@@ -145,3 +145,5 @@ with a supplied bank or the image’s library. Faust is excluded because of an A
 ## Choosing and checking image components
 
 For a sampled passage choose an SFZ instrument from `vcsl-instruments` and render MIDI with `sfizz_render`. For a synthesized part use `surgepy` and keep patch settings with the score. If the start is silent check note range and velocity. Leave release time after the final note and measure the tail before trimming.
+
+More in this folder: [`lane-music.md`](lane-music.md) (music: today and not available yet).

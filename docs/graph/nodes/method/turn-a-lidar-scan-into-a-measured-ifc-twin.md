@@ -5,6 +5,7 @@ Method · `method:turn-a-lidar-scan-into-a-measured-ifc-twin`
 Ingest point clouds to COPC, fit floor, wall and ceiling planes, vectorize a floor-height slice into walls, doors and rooms, extrude, and export USD, glTF and IFC walls and spaces.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/204-twin-05-reality-capture-to-twin.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: point cloud to IFC, reality capture twin, scan to BIM
 
 ## When to use

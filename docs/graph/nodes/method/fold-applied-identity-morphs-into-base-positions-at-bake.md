@@ -5,6 +5,7 @@ Method · `method:fold-applied-identity-morphs-into-base-positions-at-bake`
 When a parametric avatar is saved, bake the applied identity morph weights into vertex positions and ship only expression targets, cutting per-viewer morph-target memory.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/finish/_context/plan-specs/avatar-parametric-identity-morph-fold.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: bake morph targets, identity morph fold, morph target VRAM
 
 ## When to use

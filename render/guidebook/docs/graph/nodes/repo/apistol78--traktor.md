@@ -7,6 +7,7 @@ Open C++ game engine with live asset deployment to connected targets and an MCP 
 - Source: https://github.com/apistol78/traktor
 - Pinned at: f78a3791c920d3a51c94d92ba2f6aeb348b6da74
 - Licence: MPL-2.0
+- First published 2015-01-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/apistol78/traktor)
 
 ## Links
 

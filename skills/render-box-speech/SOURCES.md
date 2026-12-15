@@ -16,3 +16,22 @@ states them; "unstated" means only facts were taken and nothing may be re-hosted
 - **Montreal Forced Aligner**, https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner, MIT code, `english_mfa` model CC BY 4.0 with non-commercial corpora in its training: phone timing; not installed.
 - **THEval**, https://arxiv.org/html/2511.04520, unstated (facts only): SyncNet's LSE scores track human ratings poorly, so no single sync score gates alone.
 - **Fish Speech**, https://github.com/fishaudio/fish-speech, custom community and research licences (not permissive): learned only the idea of inline direction tags and a revise-one-line loop; nothing installed or copied.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **bytedance/LatentSync/README.md (Apache-2.0 code; weights OpenRAIL++, 9.64 GB in all, the U-Net alone 5.07 GB)**, https://github.com/bytedance/LatentSync: notes in `lane-lip-sync.md`.
+- **TMElyralab/MuseTalk/README.md (MIT)**, https://github.com/TMElyralab/MuseTalk: notes in `lane-lip-sync.md`.
+- **DanielSWolf/rhubarb-lip-sync/README.adoc (MIT by its licence file, which also lists the licences of bundled third-party parts)**, https://github.com/DanielSWolf/rhubarb-lip-sync: notes in `lane-lip-sync.md`.
+- **https://www.youtube.com/watch?v=6MN6eui4zpE (YouTube standard licence: cite, copy nothing)**: notes in `lane-lip-sync.md`.
+- **legostin/smashcut/skills/studio-voice-processing/SKILL.md (MIT)**, https://github.com/legostin/smashcut: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **sickn33/agentic-awesome-skills ffmpeg-lufs-voiceover-mastering (MIT)**, https://github.com/sickn33/agentic-awesome-skills: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **damionrashford/media-os ffmpeg-audio-filter (MIT)**, https://github.com/damionrashford/media-os: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **damionrashford/media-os ffmpeg-audio-fx (MIT)**, https://github.com/damionrashford/media-os: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **damionrashford/media-os media-denoise-ai (MIT)**, https://github.com/damionrashford/media-os: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **bitwize-music-studio/claude-ai-music-skills mix-engineer (CC0-1.0)**, https://github.com/bitwize-music-studio/claude-ai-music-skills: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **damionrashford/media-os media-demucs (MIT)**, https://github.com/damionrashford/media-os: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **damionrashford/media-os workflow-podcast-pipeline (MIT)**, https://github.com/damionrashford/media-os: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **Rafnuss/bird-audio-editing-skill (MIT)**, https://github.com/Rafnuss/bird-audio-editing-skill: notes in `lane-voice-cleanup-and-audio-fx.md`.
+- **mphinance/alpha-skills audio-production (MIT)**, https://github.com/mphinance/alpha-skills: notes in `lane-voice-cleanup-and-audio-fx.md`.

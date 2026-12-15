@@ -8,6 +8,7 @@ Google's tool for packaging video into DASH and HLS streams with optional encryp
 - Pinned at: 3.9.3
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2014-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/shaka-project/shaka-packager)
 
 ## Links
 

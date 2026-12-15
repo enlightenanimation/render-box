@@ -5,6 +5,7 @@ Method · `method:measured-sound-pass-for-a-motion-graphics-video`
 Because the agent cannot hear, build a cue list from visual events, check the music's beat grid against its kick drums, land cuts on beats, place one real CC0 effect per cue from a fixed kit, mix to about -16 LUFS with true peak under -4 dBFS measured on the export, and hand the person five timestamps to check by ear.
 
 - Source: https://github.com/barty-bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/SKILL.md
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Barty-Bart/motion-graphics)
 - Also called: beat grid check, loudness lufs, sfx pass, sound design motion graphics
 
 ## When to use

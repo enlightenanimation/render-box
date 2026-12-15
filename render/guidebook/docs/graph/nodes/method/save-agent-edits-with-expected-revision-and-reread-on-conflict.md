@@ -5,6 +5,7 @@ Method · `method:save-agent-edits-with-expected-revision-and-reread-on-conflict
 An agent writing to a project a person may also edit sends the revision and version it read; the server refuses stale writes and the agent re-reads instead of overwriting.
 
 - Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/studio/src/motion/skill-prompts.json
+- First published 2026-05-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/openmotion)
 - Also called: GUI and agent co-editing, edit conflict, expectedRevision, optimistic concurrency
 
 ## When to use

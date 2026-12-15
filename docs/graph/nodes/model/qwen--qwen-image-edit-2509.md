@@ -6,6 +6,7 @@ Open image editing model; runs on Apple MLX through MFLUX.
 
 - Source: https://huggingface.co/Qwen/Qwen-Image-Edit-2509
 - Licence: Apache-2.0
+- First published 2025-09-22 (day; first commit of the model repository) · [source](https://huggingface.co/Qwen/Qwen-Image-Edit-2509/commits/main)
 - Also called: Qwen Edit, qwen edit, qwen image edit 2509
 
 ## Links

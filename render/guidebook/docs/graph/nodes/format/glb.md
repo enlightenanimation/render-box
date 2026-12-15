@@ -6,7 +6,7 @@ Single-file binary glTF 2.0 scene with meshes, PBR materials, skins and animatio
 
 - Source: https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
 - Also called: binary gltf, glb, gltf binary
-- 'glb' also names, in rank order: `format:gltf`
+- 'glb' also names, in rank order: `skill:render-box-3d-game-ready-model-and-prop`, `format:gltf`
 
 ## Linked from
 
@@ -45,6 +45,11 @@ Single-file binary glTF 2.0 scene with meshes, PBR materials, skins and animatio
 - [Turn one image into a GLB with a ComfyUI Hunyuan3D graph](../method/turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph.md) (`method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`) uses this
 - [Qwen3.5-4B-GLB-3D-Coder](../model/ccore--qwen3.5-4b-glb-3d-coder.md) (`model:ccore/qwen3.5-4b-glb-3d-coder`) uses this
 - [Pixal3D](../model/tencentarc--pixal3d.md) (`model:tencentarc/pixal3d`) uses this
+- [blender.rigid_drop](../op/blender.rigid_drop.md) (`op:blender.rigid_drop`) uses this
+- [kit.isometric](../op/kit.isometric.md) (`op:kit.isometric`) uses this
+- [procgen.blocks](../op/procgen.blocks.md) (`op:procgen.blocks`) uses this
+- [procgen.room](../op/procgen.room.md) (`op:procgen.room`) uses this
+- [procgen.terrain](../op/procgen.terrain.md) (`op:procgen.terrain`) uses this
 - [SpAItial Echo-3 Mesh](../project/spaitial-echo-3-mesh.md) (`project:spaitial-echo-3-mesh`) uses this
 - [AnyMachine](../repo/apekshik--anymachine.md) (`repo:apekshik/anymachine`) uses this
 - [AssetFurnace (image-to-3dlab)](../repo/bingeljell--image-to-3dlab.md) (`repo:bingeljell/image-to-3dlab`) uses this

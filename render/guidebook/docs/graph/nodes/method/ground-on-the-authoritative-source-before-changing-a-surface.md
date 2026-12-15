@@ -5,6 +5,7 @@ Method · `method:ground-on-the-authoritative-source-before-changing-a-surface`
 Before searching or editing, locate which source is the truth for the surface (code, schema, migration, current doc) and reconcile sources that disagree instead of taking the first hit.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.agents/skills/grounding/SKILL.md
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: grounding, reconcile docs and code, source of truth
 
 ## When to use

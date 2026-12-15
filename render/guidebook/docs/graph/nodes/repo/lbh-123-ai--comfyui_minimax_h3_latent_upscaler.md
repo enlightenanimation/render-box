@@ -7,6 +7,7 @@ ComfyUI node with a trained network that upscales MiniMax H3 latents directly, s
 - Source: https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler
 - Pinned at: f34cadb19f10fee7e36091b690cac39b4eb40573
 - Licence: MIT
+- First published 2026-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler)
 - Also called: h3 latent upscaler
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:cluster-an-issue-backlog-by-root-cause-into-plan-master-issues
 Treat issues as symptom data: group them by the architectural defect that produces them, open one plan-master issue per defect, redirect children with a standard comment and close each cluster with one architectural fix.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/oh-my-issues/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: backlog triage, issue clustering, root cause grouping
 
 ## When to use

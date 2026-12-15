@@ -7,6 +7,7 @@ Claude skill for 55 to 70 second animated shorts: 2D characters in a painted 3D 
 - Source: https://github.com/mromidev/claude-animated-shorts
 - Pinned at: e3b817b6afc6cd413466d43f11ba31209e034bbf
 - Licence: MIT
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/mromidev/claude-animated-shorts)
 - Also called: animated shorts skill
 
 ## Links

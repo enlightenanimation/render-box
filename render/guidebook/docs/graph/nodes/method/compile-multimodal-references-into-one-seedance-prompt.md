@@ -5,6 +5,7 @@ Method · `method:compile-multimodal-references-into-one-seedance-prompt`
 Turn raw text, story excerpts and image/video/audio references into one clean Seedance 2.5 prompt that names each asset's role, subject mappings, event states and what must stay consistent, without calling generation itself.
 
 - Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/acb407ee6e223e92c61f5e73d703f41c550c6c88/guide/build/prompts.md
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/KadoBOT/ComfyUI-H3-Continuity-Studio)
 - Also called: multi-reference video prompt, prompt optimizer, sd25-pe, seedance 2.5
 - 'seedance 2 5' also names, in rank order: `model:seedance`
 

@@ -1,0 +1,31 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: a bounded distance is the reward, a fall ends the episode",
+ "success": {
+  "atom": "distance",
+  "a": "body:drone",
+  "b": "site:target",
+  "lt": 0.5
+ },
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "body:drone",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:drone",
+  "lt": 0.03
+ },
+ "native": {
+  "success": "unverified: reach the waypoint within 0.5 m"
+ }
+}

@@ -8,6 +8,7 @@ Boost's C++ libraries packaged as a wheel, which Pinocchio's wheels load.
 - Pinned at: 1.90.0
 - Licence: BSL-1.0
 - Status: in the open image
+- First published 2022-11-02 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/cmeel-boost/#history)
 
 ## Links
 

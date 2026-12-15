@@ -5,6 +5,7 @@ Method · `method:paint-ink-on-scroll`
 Give each inked pixel an arrival time following a subject-specific brush path with stable grain on the advancing edge, revealing outlines first, then fine marks, then the dry impression.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/paint-ink-on-scroll/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ink reveal on scroll
 
 ## When to use

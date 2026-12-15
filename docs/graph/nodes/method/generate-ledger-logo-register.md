@@ -5,6 +5,7 @@ Method · `method:generate-ledger-logo-register`
 Design a family of original fictional wordmarks on one image-model contact sheet, check spellings letter by letter against a manifest, extract transparent marks, and present them as an indexed register sized by ink shape.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/generate-ledger-logo-register/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: fictional logos, logo sheet
 
 ## When to use

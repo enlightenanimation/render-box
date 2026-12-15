@@ -5,6 +5,7 @@ Method · `method:lora-finetune-trellis2-geometry-on-your-own-meshes`
 Adapt the sparse-structure and shape flows of TRELLIS.2 to a mesh collection with LoRA on rented GPU jobs, keeping data, checkpoints and metrics on the Hub, then generate meshes from images with the adapters.
 
 - Source: https://github.com/suvadityamuk/trellis2-finetuning/blob/9f9a4bcf1480f5d1dab85045a3dd10df50a1ccdc/AGENTS.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/suvadityamuk/trellis2-finetuning)
 - Also called: TRELLIS.2 LoRA, custom 3D style, image to 3D fine-tune
 
 ## When to use

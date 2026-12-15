@@ -5,6 +5,7 @@ Method · `method:preview-grid-then-generate-each-selected-image-separately`
 For a set of images from one subject, first generate one white-background 3x3 preview grid to agree style and compositions, then generate each chosen panel as its own full image from the original reference photos; the grid itself is never delivered as finals.
 
 - Source: https://github.com/VaneAi888/vane-gpt-image-skills/blob/82cce89548afd91367e8a5286a2e37495ee27824/skills/vane-pet-new-year-portrait/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/VaneAi888/vane-gpt-image-skills)
 - Also called: contact sheet then finals, image set consistency, nine grid, preview grid
 
 ## When to use

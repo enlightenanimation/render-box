@@ -58,7 +58,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
 from .. import processes
-from ..ops import OpSpec
+from ..ops import OpSpec, gpu_bound
 from ..protocol import ID_RE, RenderCall, RenderRefusal
 from .base import Meters, TierHandle, TierState, WorkerSpec, settle_action, worker_spec
 
@@ -328,7 +328,7 @@ class LocalTier:
                     image_id: str | None, hosts: tuple[str, ...], hold_s: int,
                     sandbox_id: str | None = None) -> WorkerSpec:
         return worker_spec(op_spec, call_id, tenant=tenant, tag=call.tag, name=name, image_id=image_id, hosts=hosts,
-                           hold_s=hold_s, sandbox_id=sandbox_id)
+                           hold_s=hold_s, sandbox_id=sandbox_id, gpu_bound=gpu_bound(op_spec, call.params))
 
     def session_spec(self, op_spec: OpSpec, session_id: str, *, tenant: str, tag: str | None, image_id: str | None,
                      hosts: tuple[str, ...]) -> WorkerSpec:

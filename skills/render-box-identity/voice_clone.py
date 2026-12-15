@@ -8,7 +8,7 @@ import sys
 import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from identity_common import as_input, check_consent, consent_template, make_client, upload_checked  # noqa: E402
+from identity_common import as_input, check_consent, consent_template, engine_record, make_client, upload_checked  # noqa: E402
 
 ROLES = ("voice_owner", "performer", "others")
 OPS = ("audio.voice_convert", "audio.speaker_match")
@@ -33,11 +33,15 @@ def inspect_wav(path: Path, role: str) -> tuple[int, int]:
         return rate, frames
 
 
-def clone(api, files: dict, hashes: dict, opts: dict, source_format: tuple[int, int]) -> dict:
+def clone(api, files: dict, hashes: dict, opts: dict, source_format: tuple[int, int], record=None) -> dict:
+    """``record`` is (the checked local consent file, the project): the engine's own record is made from it and sent
+    with the conversion, which the engine refuses without it."""
     api.require(OPS)
     slots = upload_checked(api, files, hashes)
     params = {role: slot["name"] for role, slot in slots.items()}
-    converted = api.run(OPS[0], {**params, **opts}, "convert", inputs=list(slots.values()))
+    ok = [engine_record(api, record[0], record[1], OPS[0], "convert", **slots)] if record else []
+    converted = api.run(OPS[0], {**params, **opts, **({"consent": ok[0]["name"]} if ok else {})}, "convert",
+                        inputs=[*slots.values(), *ok])
     take = api.one(converted, "out/converted.wav")
     report = json.loads(api.take(api.one(converted, "out/report.json"), "review/conversion.json"))
     length = report["length"]
@@ -98,7 +102,7 @@ def main(argv=None) -> int:
         return 0
     hashes = check_consent(args.consent, files, ROLES, args.project, scope=scope)
     api = make_client(args.url, args.key_env, args.out, "voice-clone")
-    result = clone(api, files, hashes, opts, source_format)
+    result = clone(api, files, hashes, opts, source_format, record=(args.consent, args.project))
     api.r.save("review/voice.json", json.dumps(result, indent=2, allow_nan=False).encode())
     print(result["disclosure"], "See review/voice.json.")
     return 2 if result["warnings"] else 0

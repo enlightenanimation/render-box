@@ -7,6 +7,7 @@ Rust nonlinear video editor where people and agents cut, grade, mix and export t
 - Source: https://github.com/storytold/filmcraft
 - Pinned at: 1ccb462c1277cb9cfbdc9bdfbdcc0df322258dcb
 - Licence: Apache-2.0
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/storytold/filmcraft)
 
 ## Links
 

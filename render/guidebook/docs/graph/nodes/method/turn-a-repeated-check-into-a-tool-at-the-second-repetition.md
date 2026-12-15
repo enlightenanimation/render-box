@@ -5,6 +5,7 @@ Method · `method:turn-a-repeated-check-into-a-tool-at-the-second-repetition`
 Write a script the moment a check repeats, reuse existing headless tools first, and turn eyeball judgements (looks, sounds, stays the same) into numbers.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/tool-first/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: measure instead of eyeball, script it, tool first
 
 ## When to use

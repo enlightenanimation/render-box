@@ -5,6 +5,7 @@ Method · `method:pick-the-source-picture-for-image-to-3d-by-single-variable-tes
 Prompt the 2D source so image-to-3D and rigging succeed: soft shaded 3D-render look rather than flat cel art, A-pose with arms 45 degrees down, empty hands, no loose capes, positive wording.
 
 - Source: https://github.com/Bingeljell/image-to-3dlab/blob/019edc47351e8d0a5734517f1c286213456cfc9c/docs/prompt-guide.md
+- First published 2026-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/Bingeljell/image-to-3dlab)
 - Also called: a-pose, image to 3d prompt, pixal3d prompt
 - 'a pose' also names, in rank order: `method:character-turnaround-sheet`
 

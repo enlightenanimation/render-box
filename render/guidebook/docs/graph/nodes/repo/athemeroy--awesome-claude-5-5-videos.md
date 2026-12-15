@@ -7,6 +7,7 @@ Curated list of videos made by Claude as code, with prompts.
 - Source: https://github.com/athemeroy/awesome-claude-5-5-videos
 - Pinned at: cf970396622ebe3e0338f5db5678c0614fc99a76
 - Licence: CC-BY-4.0
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/athemeroy/awesome-claude-5-5-videos)
 - Also called: claude video collection
 
 ## Links

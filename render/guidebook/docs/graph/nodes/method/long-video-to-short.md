@@ -5,6 +5,7 @@ Method · `method:long-video-to-short`
 Script the useful part in the creator's own voice, voice it, time captions and sections from that audio, put the creator on camera as their avatar twin, export under platform limits, check, judge and cut two versions.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/long-video-to-short/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: long to short, vertical short
 
 ## When to use

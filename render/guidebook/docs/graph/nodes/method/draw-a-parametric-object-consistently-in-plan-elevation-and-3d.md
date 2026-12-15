@@ -5,6 +5,7 @@ Method · `method:draw-a-parametric-object-consistently-in-plan-elevation-and-3d
 An object is drawn by three unrelated lists (plan symbol, front/side/back elevations, 3D solids); hold each to a drafting standard (architect's symbol at 1:50-1:100, correct line weights, a back view), look at every view at several sizes.
 
 - Source: https://github.com/laurent512/opencalque/blob/62e18ad8b7b5ce7480b623ca8985686bd66b1266/.claude/skills/objects/SKILL.md
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/laurent512/opencalque)
 - Also called: floor plan symbol, parametric furniture, plan elevation consistency
 
 ## When to use

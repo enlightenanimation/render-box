@@ -5,6 +5,7 @@ Method · `method:test-dcc-agent-toolkits-offline-against-fake-host-modules`
 Unit-test the scripts an agent runs inside 3ds Max, Maya, Blender, Unity or Roblox on plain CI by substituting fake host modules (for example a fake pymxs), keeping a smaller live lane that runs the real application.
 
 - Source: https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: fake pymxs, mock bpy tests, offline DCC tests
 
 ## When to use

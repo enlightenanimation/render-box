@@ -5,6 +5,7 @@ Method · `method:render-a-film-as-a-deterministic-page-function-of-time`
 Each film is one HTML page exposing duration, a pure render(t), a ready flag, sound events and visible texts, so a headless browser can capture any frame and checks can read the same page.
 
 - Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/DIRECTOR.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/lemomo-ai/lemo-opuscar)
 - Also called: headless browser film, render(t) page contract, window.render
 
 ## When to use

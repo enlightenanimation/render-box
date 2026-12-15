@@ -28,7 +28,12 @@ fail). A failed blocker scores 0, and every op has a blocker that a no-op fails,
 - ``measure.layout``: an SVG frame, a ``render.layout.v1`` trace of text boxes per frame (what a page reports of
   its own elements), or a render's ``render.trace.v1`` object log (culled elements left out). Lanes: some text at all, the expected texts present, no text out of its box or the frame, no two
   texts overlapping, none outside the safe area, none smaller than ``min_font_px``, and WCAG contrast of each text's
-  colour (with its opacity) over what lies under it.
+  colour (with its opacity) over what lies under it. A finished picture (``.png``, ``.jpg``) is read by its pixels
+  instead (``raster_checks``): every ``expect`` text read by Tesseract (``P01_read``; the reader may isolate a colour,
+  follow shaded letters and turn the picture up to 40 degrees, which help a machine but not a person), then each read
+  word measured on the picture for letter height (``P02_letter_px``, default 1.4 % of the height) and the WCAG
+  contrast of its letter cores against the ground just past their edge (``P03_contrast``, default 3), so a word
+  only the reader's help could find still fails when a person could not read it.
 - ``measure.visual``: a candidate render against a reference (each one video or pictures in frame order), decoded at
   ``width`` x ``height``. A second render of the reference (``noise``) sets the noise floor: a pixel changed is one
   whose largest channel difference passes ``pixel_threshold`` and ``noise_margin`` times the floor. Blockers: equal
@@ -87,6 +92,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -478,17 +484,30 @@ def measure_motion(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
 
 # -- measure.cuts ------------------------------------------------------------------------------------------------------
 
+#: A change under the threshold is a cut when it is at least this much (0 to 1), and this many times the median change
+#: of the frames within SOFT_CUT_REACH of it.
+SOFT_CUT_FLOOR, SOFT_CUT_RATIO, SOFT_CUT_REACH = 0.03, 5.0, 6
+
+
 def detect_cuts(frames: Sequence[bytes], threshold: float, flash_frames: int = 2) -> tuple[list[int], list[int], list[float]]:
     """Hard cuts in a sequence of grey frames: ``(cuts, flashes, diffs)``. Frame i is a cut when its difference from
-    frame i-1 reaches ``threshold`` and is the largest of its neighbours; it is a flash when a frame within
+    frame i-1 is the largest of its neighbours and reaches ``threshold``, or reaches ``SOFT_CUT_FLOOR`` and stands
+    ``SOFT_CUT_RATIO`` times above the change around it; it is a flash when a frame within
     ``flash_frames`` after it returns to frame i-1's picture (under half the threshold away)."""
     diffs = [0.0] + [frame_diff(frames[i - 1], frames[i]) for i in range(1, len(frames))]
     cuts, flashes = [], []
     for i in range(1, len(frames)):
         d = diffs[i]
-        if d < threshold or d < diffs[i - 1] or (i + 1 < len(diffs) and d < diffs[i + 1]):
+        if d < diffs[i - 1] or (i + 1 < len(diffs) and d < diffs[i + 1]):
             continue
-        back = any(frame_diff(frames[i - 1], frames[k]) < threshold / 2
+        if d < threshold:
+            # two pictures of like brightness differ by far less than the threshold: such a step is still a cut when
+            # it stands SOFT_CUT_RATIO times above the change around it (motion and grain change every frame alike)
+            near = sorted(diffs[k] for k in range(max(1, i - SOFT_CUT_REACH), min(len(diffs), i + SOFT_CUT_REACH + 1)) if k != i)
+            around = near[len(near) // 2] if near else 0.0
+            if d < SOFT_CUT_FLOOR or d < SOFT_CUT_RATIO * max(around, SOFT_CUT_FLOOR / SOFT_CUT_RATIO):
+                continue
+        back = any(frame_diff(frames[i - 1], frames[k]) < min(threshold, d) / 2
                    for k in range(i + 1, min(len(frames), i + 1 + flash_frames)))
         (flashes if back else cuts).append(i)
     # the return from a flash is itself a change: drop the frames that only return
@@ -639,6 +658,68 @@ def _num(raw: Any, default: float = 0.0) -> float:
     return float(match.group(1)) if match else default
 
 
+#: CSS absolute lengths in px. A length in em, rem, ex or % depends on what an SVG reader here does not hold.
+CSS_PX = {"": 1.0, "px": 1.0, "pt": 96 / 72, "pc": 16.0, "in": 96.0, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6}
+_TRANSFORM = re.compile(r"(translate|scale|matrix|rotate)\(([^)]*)\)")
+
+
+def css_px(raw: Any) -> float | None:
+    """A CSS length in px; None for a relative unit or a keyword, whose size this reader cannot know."""
+    match = re.fullmatch(r"\s*(-?[0-9.]+(?:e-?[0-9]+)?)\s*([a-zA-Z%]*)\s*", str(raw))
+    unit = match.group(2).lower() if match else None
+    return float(match.group(1)) * CSS_PX[unit] if unit in CSS_PX else None
+
+
+Affine = tuple[float, float, float, float, float, float]
+IDENTITY: Affine = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+
+
+def _compose(m: Affine, n: Affine) -> Affine:
+    """``m`` then ``n`` inside it (SVG order: the parent's matrix times the child's)."""
+    a, b, c, d, e, f = m
+    a2, b2, c2, d2, e2, f2 = n
+    return (a * a2 + c * b2, b * a2 + d * b2, a * c2 + c * d2, b * c2 + d * d2, a * e2 + c * f2 + e, b * e2 + d * f2 + f)
+
+
+def svg_affine(text: str) -> Affine | None:
+    """An SVG transform as a matrix ``(a, b, c, d, e, f)``: translate, scale, rotate and matrix, in order. None for
+    one that skews or mirrors, whose text extent this reader cannot know."""
+    if _TRANSFORM.sub("", text).strip(" ,"):
+        return None
+    out = IDENTITY
+    for name, args in _TRANSFORM.findall(text):
+        try:
+            v = [float(x) for x in re.split(r"[\s,]+", args.strip()) if x]
+        except ValueError:
+            return None
+        if name == "translate" and len(v) in (1, 2):
+            step = (1.0, 0.0, 0.0, 1.0, v[0], v[1] if len(v) == 2 else 0.0)
+        elif name == "scale" and len(v) in (1, 2):
+            step = (v[0], 0.0, 0.0, v[-1], 0.0, 0.0)
+        elif name == "rotate" and len(v) in (1, 3):
+            r = math.radians(v[0]); co, si = math.cos(r), math.sin(r)
+            cx, cy = (v[1], v[2]) if len(v) == 3 else (0.0, 0.0)
+            step = (co, si, -si, co, cx - co * cx + si * cy, cy - si * cx - co * cy)
+        elif name == "matrix" and len(v) == 6:
+            step = tuple(v)
+        else:
+            return None
+        out = _compose(out, step)
+    a, b, c, d = out[:4]
+    det = a * d - b * c
+    if det <= 0 or abs(a * c + b * d) > 1e-6 * max(1.0, abs(det)) or abs((a * a + b * b) - (c * c + d * d)) > 1e-6 * max(1.0, abs(det)):
+        return None  # mirrored, skewed or stretched off its axes: a turned text's extent is unknown
+    return out if not any(math.isnan(x) for x in out) else None
+
+
+def _box(m: Affine, x: float, y: float, w: float, h: float) -> list[float]:
+    """The upright box holding the rectangle (x, y, w, h) after ``m``."""
+    a, b, c, d, e, f = m
+    xs = [a * px + c * py + e for px, py in ((x, y), (x + w, y), (x, y + h), (x + w, y + h))]
+    ys = [b * px + d * py + f for px, py in ((x, y), (x + w, y), (x, y + h), (x + w, y + h))]
+    return [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]
+
+
 def text_width(text: str, size: float, font: str | None) -> float:
     try:
         from PIL import ImageFont  # noqa: PLC0415 - optional: python.gfx carries Pillow
@@ -660,8 +741,8 @@ def _style(el: ET.Element) -> dict[str, str]:
 
 def svg_trace(path: str, font: str | None, background: str) -> dict[str, Any]:
     """An SVG frame as a ``render.layout.v1`` trace: its ``rect`` boxes and its ``text`` with each run's extent.
-    Groups' ``translate`` and opacity are applied; other transforms are not, and such an element is named in the
-    trace's ``unread``."""
+    Groups' translate, scale, rotate and opacity are applied (a turned text is measured by the upright box holding
+    it); a skewed or mirrored element is named in the trace's ``unread``."""
     try:
         root = ET.parse(path).getroot()
     except (ET.ParseError, OSError) as error:
@@ -671,44 +752,54 @@ def svg_trace(path: str, font: str | None, background: str) -> dict[str, Any]:
     height = _num(root.get("height"), view[3] if len(view) == 4 else 0.0)
     if width <= 0 or height <= 0:
         raise MeasureFailure("BAD_INPUT the SVG names no width and height (or viewBox)")
-    elements, unread = [], []
+    elements, unread, blind_text = [], [], []
 
-    def walk(el: ET.Element, dx: float, dy: float, opacity: float, fill: str | None) -> None:
+    def walk(el: ET.Element, at: tuple[float, float, float, float], opacity: float, fill: str | None,
+             font_size: Any, blind: bool) -> None:
         tag = el.tag.rsplit("}", 1)[-1]
         st = _style(el)
         transform = st.get("transform", "")
-        match = re.fullmatch(r"\s*translate\(\s*(-?[0-9.]+)[ ,]*(-?[0-9.]+)?\s*\)\s*", transform) if transform else None
-        if transform and not match:
-            unread.append(f"{tag}#{el.get('id') or '?'}: transform {transform[:40]}")
-        if match:
-            dx, dy = dx + float(match.group(1)), dy + float(match.group(2) or 0)
+        if transform:
+            own = svg_affine(transform)
+            if own is None:
+                unread.append(f"{tag}#{el.get('id') or '?'}: transform {transform[:40]}")
+                blind = True
+            else:
+                at = _compose(at, own)
+        scale = math.sqrt(abs(at[0] * at[3] - at[1] * at[2]))
         opacity *= _num(st.get("opacity"), 1.0)
         fill = st.get("fill", fill)
+        font_size = st.get("font-size", font_size)
         if st.get("display") == "none" or st.get("visibility") == "hidden":
             opacity = 0.0
         if tag == "rect":
             elements.append({"id": el.get("id"), "kind": "box",
-                             "box": [dx + _num(st.get("x")), dy + _num(st.get("y")), _num(st.get("width")),
-                                     _num(st.get("height"))],
+                             "box": _box(at, _num(st.get("x")), _num(st.get("y")), _num(st.get("width")),
+                                         _num(st.get("height"))),
                              "color": fill or "#000000", "opacity": opacity * _num(st.get("fill-opacity"), 1.0)})
         elif tag == "text":
             text = "".join(el.itertext()).strip()
-            size = _num(st.get("font-size"), 16.0)
-            x, y = dx + _num(st.get("x")), dy + _num(st.get("y"))
+            size = 16.0 if font_size is None else css_px(font_size)
+            if size is None:
+                unread.append(f"text#{el.get('id') or '?'}: font-size {str(font_size)[:20]}")
+                size = 16.0
+            if (blind or css_px(font_size if font_size is not None else 16) is None) and text and opacity > 0:
+                blind_text.append(text[:40])
+            x, y = _num(st.get("x")), _num(st.get("y"))
             w = text_width(text, size, font)
             anchor = st.get("text-anchor", "start")
             x0 = x - w / 2 if anchor == "middle" else x - w if anchor == "end" else x
-            elements.append({"id": el.get("id"), "kind": "text", "text": text, "font_px": size,
-                             "ink": [x0, y - 0.8 * size, w, size], "color": fill or "#000000",
+            elements.append({"id": el.get("id"), "kind": "text", "text": text, "font_px": size * scale,
+                             "ink": _box(at, x0, y - 0.8 * size, w, size), "color": fill or "#000000",
                              "opacity": opacity * _num(st.get("fill-opacity"), 1.0)})
             return
         for child in el:
-            walk(child, dx, dy, opacity, fill)
+            walk(child, at, opacity, fill, font_size, blind)
 
-    walk(root, 0.0, 0.0, 1.0, None)
+    walk(root, IDENTITY, 1.0, None, None, False)
     return {"schema": "render.layout.v1", "frames": [{"t": 0, "width": width, "height": height,
                                                       "background": background, "elements": elements}],
-            "unread": unread}
+            "unread": unread, "unread_text": blind_text}
 
 
 def _inter(a: Sequence[float], b: Sequence[float]) -> float:
@@ -723,11 +814,23 @@ def _outside(inner: Sequence[float], outer: Sequence[float]) -> float:
                inner[1] + inner[3] - outer[1] - outer[3])
 
 
+# Fractions of a vertical frame a platform's own interface covers: (top, bottom, left, right), from the one table
+# beside this file (safe_zones.json: each platform's source page, the day it was read and how), which video.reframe
+# and a captions composition read too.
+def _safe_zones() -> dict[str, tuple[float, float, float, float]]:
+    table = json.loads((Path(__file__).resolve().parent / "safe_zones.json").read_text())["zones"]
+    return {name: (z["top"], z["bottom"], z["left"], z["right"]) for name, z in table.items()}
+
+
+SAFE_ZONES = _safe_zones()
+
+
 def layout_checks(trace: Mapping[str, Any], th: Mapping[str, Any], expect: Sequence[str]) -> tuple[list, dict, list]:
     frames = trace.get("frames") if isinstance(trace, Mapping) else None
     if not isinstance(frames, list) or not frames:
         raise MeasureFailure("BAD_INPUT a layout trace lists frames")
     texts, problems = [], {"overflow": [], "overlap": [], "safe": [], "small": [], "contrast": []}
+    hidden: dict[str, dict] = {}
     min_ratio, small_font, events = math.inf, math.inf, []
     for fi, frame in enumerate(frames):
         w, h = float(frame.get("width") or 0), float(frame.get("height") or 0)
@@ -737,10 +840,19 @@ def layout_checks(trace: Mapping[str, Any], th: Mapping[str, Any], expect: Seque
         bg = colour(frame.get("background") or th["background"]) or (1.0, 1.0, 1.0, 1.0)
         bg_rgb = over(bg, (1.0, 1.0, 1.0))
         margin = th["safe_margin"]
-        safe = frame.get("safe") or [w * margin, h * margin, w * (1 - 2 * margin), h * (1 - 2 * margin)]
+        zone = SAFE_ZONES.get(th.get("safe_zone") or "")
+        if zone and not frame.get("safe"):
+            top, bottom, left, right = zone
+            safe = [w * left, h * top, w * (1 - left - right), h * (1 - top - bottom)]
+        else:
+            safe = frame.get("safe") or [w * margin, h * margin, w * (1 - 2 * margin), h * (1 - 2 * margin)]
         els = [e for e in frame.get("elements") or [] if isinstance(e, Mapping)]
         boxes = [e for e in els if e.get("kind") != "text" and isinstance(e.get("box"), list)]
-        shown = [e for e in els if e.get("kind") == "text" and isinstance(e.get("text"), str) and e["text"].strip()]
+        written = [e for e in els if e.get("kind") == "text" and isinstance(e.get("text"), str) and e["text"].strip()]
+        shown = [e for e in written if float(e.get("opacity", 1.0)) > 0]   # opacity 0 is not drawn: a fly-in waits
+        for e in written:                                                     # off frame; it counts once it shows
+            if float(e.get("opacity", 1.0)) <= 0:
+                hidden.setdefault(e["text"], {"t0": t, "t1": t, "frame": fi, "id": e.get("id"), "text": e["text"][:60]})
         for e in shown:
             ink = [float(v) for v in (e.get("ink") or e.get("box"))]
             texts.append(e["text"])
@@ -780,6 +892,11 @@ def layout_checks(trace: Mapping[str, Any], th: Mapping[str, Any], expect: Seque
                 if area > th["max_overlap_px2"]:
                     problems["overlap"].append({"t0": t, "t1": t, "frame": fi, "a": a.get("id") or a["text"][:30],
                                                 "b": b.get("id") or b["text"][:30], "px2": round(area, 1)})
+    for text, where in hidden.items():   # a text that never shows in any frame is unreadable: contrast 1
+        if text not in texts:
+            texts.append(text)
+            min_ratio = min(min_ratio, 1.0)
+            problems["contrast"].append({**where, "ratio": 1.0, "need": th["min_contrast"]})
     checks, quality = [], {}
     checks.append(rr.check("L00_text_present", "blocker", "pass" if texts else "fail", len(texts), ">= 1", tool=TOOL,
                            reason=None if texts else "no text is drawn: an empty frame lays nothing out"))
@@ -816,6 +933,18 @@ def measure_layout(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
     background = str(p.get("background") or "ffffff")
     if re.fullmatch(r"[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}", background):
         background = "#" + background
+    if name.lower().endswith(RASTER_SUFFIXES):   # a finished picture: its pixels are read, not its layout
+        from PIL import Image  # noqa: PLC0415
+        with Image.open(name) as picture:
+            height = float(picture.size[1])
+        th = {"min_letter_px": float(p.get("min_letter_px") or max(10.0, round(0.014 * height, 2))),
+              "min_contrast_large": float(p.get("min_contrast") or 3.0)}
+        expect = [str(x) for x in p.get("expect") or []]
+        checks, quality, extra = raster_checks(name, expect, th, tools.get("tesseract") or shutil.which("tesseract"))
+        return checks, quality, th, extra, []
+    if name.lower().endswith(MOVING_SUFFIXES):   # a credits roll or card sequence: names read back from its frames
+        expect = [str(x) for x in p.get("expect") or []]
+        return credits_checks(name, expect, p, tools)
     if name.lower().endswith(".svg"):
         trace = svg_trace(name, tools.get("caption-font"), background)
     else:
@@ -832,9 +961,362 @@ def measure_layout(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
           "min_contrast": float(p.get("min_contrast") or 4.5), "min_contrast_large": 3.0, "large_px": 24.0,
           "safe_margin": float(p.get("safe_margin") if p.get("safe_margin") is not None else 0.05),
           "max_overlap_px2": float(p.get("max_overlap_px2") or 0.0), "overflow_px": 0.5, "background": background}
+    if p.get("safe_zone"):
+        if p["safe_zone"] not in SAFE_ZONES:
+            raise MeasureFailure(f"BAD_INPUT safe_zone is one of {', '.join(sorted(SAFE_ZONES))}")
+        th["safe_zone"] = str(p["safe_zone"])
     checks, quality, events = layout_checks(trace, th, [str(x) for x in p.get("expect") or []])
+    unread = list(trace.get("unread") or [])
+    if unread:   # what was not read was not judged: text there fails the frame, a box there is a warning
+        hidden = list(trace.get("unread_text") or [])
+        checks.append(rr.check("L07_unread", "blocker" if hidden else "warning", "fail", len(unread), 0, tool=TOOL,
+                               reason=(f"text {hidden[0]!r} was not measured: " if hidden else "not measured: ") + unread[0]))
     return checks, quality, th, {"layout": {"frames": len(trace["frames"]), "unread": trace.get("unread", [])}}, events
 
+
+
+# -- measure.layout on a finished picture -------------------------------------------------------------------------------
+
+#: How a finished picture is read, and the honest limits of that reading. The reader may remove what defeats Tesseract
+#: but not a person (letters over stripes, rings or a rainbow; letters turned up to 40 degrees; shaded 3D letters; one
+#: colour among many), never what defeats a person: every word it finds is then measured on the picture itself, for
+#: letter height and for contrast between the letters and the pixels just around them. A word read only by the reader's
+#: help still fails P02 or P03 when it is too small or too faint for a person.
+RASTER_SUFFIXES = (".png", ".jpg", ".jpeg")
+RASTER_MATCH = 0.75          # the share of an expected text's letters Tesseract must give back, in order
+RASTER_TURNS = (-40, -30, -20, -10, 10, 20, 30, 40)
+RASTER_TOOL = "tesseract+numpy"
+
+
+def _luminance(rgb):
+    import numpy as np  # noqa: PLC0415 - python.gfx carries numpy
+    c = np.asarray(rgb, np.float32) / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return c[..., 0] * 0.2126 + c[..., 1] * 0.7152 + c[..., 2] * 0.0722
+
+
+def _letters(text: str) -> str:
+    return "".join(ch for ch in text.upper() if ch.isalnum())
+
+
+def _match(got: str, want: str) -> float:
+    import difflib  # noqa: PLC0415
+    g, w = _letters(got), _letters(want)
+    if not w:
+        return 0.0
+    if w in g:
+        return 1.0
+    return max((difflib.SequenceMatcher(None, g[i:i + len(w)], w).ratio()
+                for i in range(max(1, len(g) - len(w) + 1))), default=0.0)
+
+
+def _tesseract_words(gray, program: str, psm: str) -> list[dict[str, Any]]:
+    """Tesseract's words on one grey picture (a numpy uint8 array): text, box and confidence."""
+    import tempfile  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "v.png"
+        Image.fromarray(gray).save(f)
+        done = subprocess.run([program, str(f), "stdout", "--psm", psm, "tsv"], stdin=subprocess.DEVNULL,
+                              capture_output=True, text=True, check=False, timeout=120)
+    rows = []
+    for line in done.stdout.splitlines()[1:]:
+        cells = line.split("\t")
+        if len(cells) == 12 and cells[11].strip():
+            rows.append({"text": cells[11].strip(), "conf": float(cells[10]),
+                         "box": [int(cells[6]), int(cells[7]), int(cells[8]), int(cells[9])]})
+    return rows
+
+
+def _raster_views(rgb):
+    """The ways a picture is shown to Tesseract, each a grey picture with dark letters on light, plus a mask of the
+    pixels it calls ink: the picture's own luma both ways, a local-contrast threshold (shaded or extruded letters) both
+    ways, and each of the picture's main colours alone (letters over a busy ground)."""
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image, ImageFilter  # noqa: PLC0415
+    a = np.asarray(rgb, np.float32)
+    luma = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    lo, hi = np.percentile(luma, (1, 99))
+    stretched = np.clip((luma - lo) / max(hi - lo, 1.0) * 255, 0, 255).astype(np.uint8)
+    views = [("luma", stretched), ("luma inverted", 255 - stretched)]
+    local = np.asarray(Image.fromarray(stretched).filter(ImageFilter.BoxBlur(15)), np.float32)
+    lift = stretched.astype(np.float32) - local
+    views += [("local light", np.where(lift > 18, 0, 255).astype(np.uint8)),
+              ("local dark", np.where(lift < -18, 0, 255).astype(np.uint8))]
+    small = np.asarray(rgb.resize((128, 128), Image.BOX), np.float32).reshape(-1, 3)
+    bins = (small // 43).astype(int) @ np.array([36, 6, 1])   # 6 levels a channel: 216 colour bins
+    share = np.bincount(bins, minlength=216) / len(bins)
+    for b in np.argsort(-share)[:12]:   # each bin of 0.2 % to 45 % of the picture: a colour letters may be set in
+        if not 0.002 < share[b] < 0.45:
+            continue
+        c = small[bins == b].mean(0)
+        m = np.sqrt(((a - c) ** 2).sum(-1)) < 60
+        if 0.002 < m.mean() < 0.45:
+            views.append(("colour #%02x%02x%02x" % tuple(int(x) for x in c), np.where(m, 0, 255).astype(np.uint8)))
+    return views
+
+
+def _otsu(values) -> float:
+    import numpy as np  # noqa: PLC0415
+    v = np.asarray(values, np.float64).ravel()
+    hist, edges = np.histogram(v, 64)
+    p = hist / max(hist.sum(), 1); mids = (edges[:-1] + edges[1:]) / 2
+    w = np.cumsum(p); mu = np.cumsum(p * mids); total = mu[-1]
+    between = (total * w - mu) ** 2 / np.maximum(w * (1 - w), 1e-12)
+    return float(mids[int(between[:-1].argmax())])
+
+
+def _ink_contrast(lum, ink, box) -> float | None:
+    """WCAG contrast between a word's letter cores and the ground 3 to 6 px outside its strokes, inside the word's
+    box: the median over those ground pixels of each one's ratio to the letters, so a two-tone ground (rings,
+    stripes) counts both tones, an outlined or haloed letter counts its outline, and the anti-aliased edge between
+    letter and ground counts for neither."""
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image, ImageFilter  # noqa: PLC0415
+    x, y, w, h = box
+    pad = max(6, h // 4)
+    sl = (slice(max(0, y - pad), y + h + pad), slice(max(0, x - pad), x + w + pad))
+    if ink is None:   # an edge view marks letter outlines, not letters: the box's darker or lighter part, the smaller
+        part = lum[sl]
+        cut = _otsu(part)
+        k = part < cut
+        k = k if k.mean() <= 0.5 else ~k
+    else:
+        k = ink[sl]
+    mask = Image.fromarray(k.astype(np.uint8) * 255)
+    core = np.asarray(mask.filter(ImageFilter.MinFilter(3))) > 0
+    core = core if core.sum() >= 8 else k
+    ring = (np.asarray(mask.filter(ImageFilter.MaxFilter(13))) > 0) & ~(np.asarray(mask.filter(ImageFilter.MaxFilter(7))) > 0)
+    if core.sum() < 8 or ring.sum() < 8:
+        return None
+    a, g = float(np.median(lum[sl][core])), lum[sl][ring]
+    return round(float(np.median((np.maximum(a, g) + 0.05) / (np.minimum(a, g) + 0.05))), 2)
+
+
+def read_raster(path: str, expect: Sequence[str], program: str | None) -> dict[str, Any]:
+    """Each expected text looked for in a finished picture: where it was read (``via``), its letter height in px on the
+    picture's own scale and the contrast of its ink against its edge. Views run plainest first, then turned."""
+    from PIL import Image  # noqa: PLC0415
+    rgb = Image.open(path).convert("RGB")
+    width, height = rgb.size
+    scale = 1.0
+    if height < 1000:   # Tesseract wants letters over about 20 px; a small picture is read at twice its size
+        scale = 2.0
+        rgb = rgb.resize((width * 2, height * 2), Image.LANCZOS)
+    found: dict[str, dict[str, Any]] = {}
+    best = {t: 0.0 for t in expect}
+    views = _raster_views(rgb)
+    lum = _luminance(rgb)
+
+    def look(name, gray, turn, base_lum):
+        open_ = [t for t in expect if t not in found]
+        for psm in ("11", "6"):
+            if not open_:
+                return
+            words = _tesseract_words(gray, program, psm)
+            text = " ".join(w["text"] for w in words)
+            for t in open_:
+                score = _match(text, t)
+                best[t] = max(best[t], score)
+                if score < RASTER_MATCH:
+                    continue
+                parts = {_letters(p) for p in t.split() if _letters(p)}
+                hit = [w for w in words if len(_letters(w["text"])) >= 3 and any(
+                    _match(w["text"], p) >= RASTER_MATCH or _letters(w["text"]) in p for p in parts)]
+                hit = hit or [max(words, key=lambda w: w["box"][3])]
+                ink = gray < 128 if not name.startswith("local") else None
+                tall = max(w["box"][3] for w in hit)
+                cons = [c for c in (_ink_contrast(base_lum, ink, w["box"]) for w in hit) if c is not None]
+                found[t] = {"via": name + ("" if not turn else f", turned {turn}"), "match": round(score, 2),
+                            "letter_px": round(tall / scale, 1), "contrast": min(cons) if cons else None}
+            open_ = [t for t in expect if t not in found]
+
+    for name, gray in views:
+        look(name, gray, 0, lum)
+        if len(found) == len(expect):
+            break
+    for turn in RASTER_TURNS:
+        if len(found) == len(expect):
+            break
+        turned = rgb.rotate(turn, expand=True, fillcolor=(255, 255, 255))
+        tl = _luminance(turned)
+        for name, gray in _raster_views(turned)[:4]:
+            look(name, gray, turn, tl)
+            if len(found) == len(expect):
+                break
+    return {"width": width, "height": height, "found": found,
+            "missing": {t: round(best[t], 2) for t in expect if t not in found}}
+
+
+def raster_checks(path: str, expect: Sequence[str], th: Mapping[str, Any], program: str | None) -> tuple[list, dict, dict]:
+    """``measure.layout`` on a finished picture: P01 every expected text read, P02 its letters tall enough, P03 its
+    ink against its edge at the contrast a person needs. Without Tesseract every lane is ``not_measured``."""
+    if not expect:
+        raise MeasureFailure("BAD_INPUT a picture is measured for the texts it promises: params.expect names them")
+    if program is None:
+        why = "tesseract is not in this image"
+        return [rr.not_measured(i, "blocker", None, tool=RASTER_TOOL, reason=why) for i in ("P01_read", "P02_letter_px", "P03_contrast")], {}, {}
+    seen = read_raster(path, expect, program)
+    found, missing = seen["found"], seen["missing"]
+    small = {t: f["letter_px"] for t, f in found.items() if f["letter_px"] < th["min_letter_px"]}
+    faint = {t: f["contrast"] for t, f in found.items() if f["contrast"] is None or f["contrast"] < th["min_contrast_large"]}
+    checks = [
+        rr.check("P01_read", "blocker", "fail" if missing else "pass", len(found), len(expect), tool=RASTER_TOOL,
+                 reason=("not read: " + ", ".join(f"{t!r} (best {s})" for t, s in missing.items())) if missing else None),
+        rr.check("P02_letter_px", "blocker", "fail" if small else "pass",
+                 min((f["letter_px"] for f in found.values()), default=None), th["min_letter_px"], tool=RASTER_TOOL,
+                 reason=("letters too small: " + ", ".join(f"{t!r} {v} px" for t, v in small.items())) if small else None),
+        rr.check("P03_contrast", "blocker", "fail" if faint else "pass",
+                 min((f["contrast"] or 0 for f in found.values()), default=None), th["min_contrast_large"], tool=RASTER_TOOL,
+                 reason=("ink too close to its edge: " + ", ".join(f"{t!r} {v}" for t, v in faint.items())) if faint else None),
+    ]
+    quality = {"read": round(len(found) / len(expect), 3)}
+    return checks, quality, {"raster": seen}
+
+
+# -- measure.layout on a moving picture: names read back from frames ----------------------------------------------------
+
+#: A credits roll, a title sequence or any card sequence is read frame by frame with the same reader as a finished
+#: picture, and every name the list promises must come back exactly: the same words, in the same order, letter for
+#: letter (case and punctuation aside). A near miss ("Jon Smith" for "John Smith") is a misspelt card, not a pass.
+MOVING_SUFFIXES = (".mp4", ".mov", ".webm", ".mkv")
+CREDITS_MAX_FRAMES = 600     # frames read at most; a longer piece is sampled more sparsely, and the rate is reported
+CREDITS_SAME_FRAME = 1.5     # mean grey difference under which a sampled frame repeats the last one read
+CREDITS_NEAR = 0.6           # a read line this close to a listed name (but not equal) is reported as a near miss
+
+
+def _tokens(text: str) -> list[str]:
+    return [t for t in (_letters(w) for w in text.split()) if t]
+
+
+def _seq_at(hay: list[str], needle: list[str]) -> int:
+    """Where ``needle`` stands as consecutive whole words in ``hay``, or -1: "ANN" is not found inside "ANNA"."""
+    n = len(needle)
+    for i in range(len(hay) - n + 1):
+        if hay[i:i + n] == needle:
+            return i
+    return -1
+
+
+def _sample_frames(path: str, ffmpeg: str, ffprobe: str | None, fps: float, tmp: Path) -> tuple[list[tuple[float, Path]], float]:
+    """Frames of a video as PNG files at ``fps`` (lowered so no more than CREDITS_MAX_FRAMES are read), with times."""
+    seconds = None
+    if ffprobe:
+        got = subprocess.run([ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", path],
+                             capture_output=True, text=True, check=False, timeout=60, stdin=subprocess.DEVNULL)
+        try:
+            seconds = float(got.stdout.strip())
+        except ValueError:
+            seconds = None
+    if seconds and seconds * fps > CREDITS_MAX_FRAMES:
+        fps = CREDITS_MAX_FRAMES / seconds
+    done = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-i", path, "-vf", f"fps={fps:.6f}",
+                           "-frames:v", str(CREDITS_MAX_FRAMES), str(tmp / "f%05d.png")],
+                          capture_output=True, text=True, check=False, timeout=540)
+    files = sorted(tmp.glob("f*.png"))
+    if done.returncode != 0 or not files:
+        raise MeasureFailure(f"BAD_INPUT ffmpeg could not read frames from {path}: {done.stderr.strip()[-200:]}")
+    return [((i + 0.5) / fps, f) for i, f in enumerate(files)], fps
+
+
+def read_credits(path: str, names: Sequence[str], program: str, ffmpeg: str, ffprobe: str | None,
+                 fps: float) -> dict[str, Any]:
+    """Each listed name looked for, as whole words, in a video's sampled frames: when it was first read, the best
+    sighting's letter height (px on the video's own scale) and its ink contrast, plus near misses and unlisted lines."""
+    import tempfile  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    want = {n: _tokens(n) for n in names}
+    found: dict[str, dict[str, Any]] = {}
+    near: dict[str, dict[str, Any]] = {}
+    lines_seen: set[str] = set()
+    read_frames = 0
+    with tempfile.TemporaryDirectory() as tmpdir:
+        frames, used_fps = _sample_frames(path, ffmpeg, ffprobe, fps, Path(tmpdir))
+        last = None
+        width = height = 0
+        for t, f in frames:
+            rgb = Image.open(f).convert("RGB")
+            width, height = rgb.size
+            grey = np.asarray(rgb.convert("L").resize((160, 90)), np.float32)
+            if last is not None and float(np.abs(grey - last).mean()) < CREDITS_SAME_FRAME:
+                continue
+            last = grey
+            read_frames += 1
+            scale = 2.0 if height < 1000 else 1.0
+            big = rgb.resize((width * 2, height * 2), Image.LANCZOS) if scale == 2.0 else rgb
+            lum = _luminance(big)
+            for view, gray in _raster_views(big)[:4]:   # luma both ways, local light and dark: card type, not decor
+                open_ = [n for n in names if n not in found]
+                if not open_:
+                    break
+                words = _tesseract_words(gray, program, "11")
+                toks = [_letters(w["text"]) for w in words]
+                keep = [(w, k) for w, k in zip(words, toks) if k]
+                hay = [k for _, k in keep]
+                lines_seen.add(" ".join(hay))
+                for n in open_:
+                    at = _seq_at(hay, want[n]) if want[n] else -1
+                    if at < 0:
+                        score = _match(" ".join(hay), n)
+                        if CREDITS_NEAR <= score and score > near.get(n, {}).get("match", 0):
+                            near[n] = {"match": round(score, 2), "t": round(t, 2)}
+                        continue
+                    hit = [w for w, _ in keep[at:at + len(want[n])]]
+                    ink = gray < 128 if not view.startswith("local") else None
+                    cons = [c for c in (_ink_contrast(lum, ink, w["box"]) for w in hit) if c is not None]
+                    found[n] = {"t": round(t, 2), "via": view, "letter_px": round(max(w["box"][3] for w in hit) / scale, 1),
+                                "contrast": min(cons) if cons else None}
+            if len(found) == len(names):
+                break
+    listed = {" ".join(v) for v in want.values()}
+    unlisted = sorted(x for x in lines_seen if x and not any(l in x for l in listed))[:40]
+    order = [n for n in sorted(found, key=lambda n: (found[n]["t"], names.index(n)))]
+    return {"width": width, "height": height, "sample_fps": round(used_fps, 4), "frames_sampled": len(frames),
+            "frames_read": read_frames, "found": found, "order": order,
+            "missing": {n: near.get(n) for n in names if n not in found}, "unlisted_lines": unlisted}
+
+
+def credits_checks(path: str, names: Sequence[str], p: Mapping[str, Any],
+                   tools: Mapping[str, str]) -> tuple[list, dict, dict, dict, list]:
+    """``measure.layout`` on a video: P01 every listed name read back exactly from some frame, P02 its letters tall
+    enough, P03 its ink against its edge, P04 (warning) names first appear in the list's order."""
+    if not names:
+        raise MeasureFailure("BAD_INPUT a credits video is measured for the names it promises: params.expect names them")
+    ffmpeg = tools.get("ffmpeg") or shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise MeasureFailure("NOT_IN_IMAGE this engine has no ffmpeg")
+    program = tools.get("tesseract") or shutil.which("tesseract")
+    fps = float(p.get("sample_fps") or 2.0)
+    if program is None:
+        why = "tesseract is not in this image"
+        return ([rr.not_measured(i, "blocker", None, tool=RASTER_TOOL, reason=why)
+                 for i in ("P01_read", "P02_letter_px", "P03_contrast")], {}, {}, {}, [])
+    seen = read_credits(path, names, program, ffmpeg, tools.get("ffprobe") or shutil.which("ffprobe"), fps)
+    found, missing = seen["found"], seen["missing"]
+    th = {"min_letter_px": float(p.get("min_letter_px") or max(10.0, round(0.014 * seen["height"], 2))),
+          "min_contrast_large": float(p.get("min_contrast") or 3.0), "sample_fps": seen["sample_fps"]}
+    small = {n: f["letter_px"] for n, f in found.items() if f["letter_px"] < th["min_letter_px"]}
+    faint = {n: f["contrast"] for n, f in found.items() if f["contrast"] is None or f["contrast"] < th["min_contrast_large"]}
+    listed_order = [n for n in names if n in found]
+    out_of_order = seen["order"] != listed_order
+    def miss(n, m):
+        return f"{n!r} (nearest read {m['match']} at {m['t']} s)" if m else f"{n!r} (nothing close)"
+    checks = [
+        rr.check("P01_read", "blocker", "fail" if missing else "pass", len(found), len(names), tool=RASTER_TOOL,
+                 where=[{"t0": f["t"], "t1": f["t"]} for f in found.values()][:50],
+                 reason=("not read back exactly: " + ", ".join(miss(n, m) for n, m in missing.items())) if missing else None),
+        rr.check("P02_letter_px", "blocker", "fail" if small else "pass",
+                 min((f["letter_px"] for f in found.values()), default=None), th["min_letter_px"], tool=RASTER_TOOL,
+                 reason=("letters too small: " + ", ".join(f"{n!r} {v} px" for n, v in small.items())) if small else None),
+        rr.check("P03_contrast", "blocker", "fail" if faint else "pass",
+                 min((f["contrast"] or 0 for f in found.values()), default=None), th["min_contrast_large"], tool=RASTER_TOOL,
+                 reason=("ink too close to its edge: " + ", ".join(f"{n!r} {v}" for n, v in faint.items())) if faint else None),
+        rr.check("P04_order", "warning", "fail" if out_of_order else "pass", len(listed_order), len(names), tool=RASTER_TOOL,
+                 reason=("first seen in this order: " + " > ".join(seen["order"])) if out_of_order else None),
+    ]
+    quality = {"read": round(len(found) / len(names), 3)}
+    return checks, quality, th, {"credits": seen}, []
 
 # -- the runner --------------------------------------------------------------------------------------------------------
 
@@ -1710,8 +2192,9 @@ def trace_checks(gold_doc: Mapping[str, Any], cand_doc: Mapping[str, Any], th: M
             p = r = f1 = round(tp[lane] / n_g[lane], 4) if n_g[lane] else 1.0
         lanes[lane] = {"precision": p, "recall": r, "f1": f1}
         limit = th["min_f1"]
-        status = "pass" if limit is None or f1 >= limit else "fail"
-        checks.append(rr.check(cid, "warning", status, f1, limit, tool=TOOL))
+        status = "not_applicable" if limit is None else "pass" if f1 >= limit else "fail"
+        checks.append(rr.check(cid, "warning", status, f1, limit, tool=TOOL,
+                               reason="no min_f1 was asked: the number is given, not judged" if limit is None else None))
     # per entity, along the candidate's own frames: the gold entity it stands for is the one it matched most
     stands = {}
     for gid, seen in links.items():

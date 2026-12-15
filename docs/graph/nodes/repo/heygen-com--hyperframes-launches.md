@@ -7,6 +7,7 @@ HeyGen's set of launch-video compositions and recipes for HyperFrames.
 - Source: https://github.com/heygen-com/hyperframes-launches
 - Pinned at: d7ac35069d74a3a437780579b3b7fe2f3eeace5f
 - Licence: Apache-2.0
+- First published 2026-04-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes-launches)
 - Also called: HyperFrames launch videos
 
 ## Links

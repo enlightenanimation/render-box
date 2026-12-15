@@ -5,6 +5,7 @@ Method · `method:make-a-papercut-explainer-reel-in-staged-skills`
 Short vertical cut-paper explainer from a link, split into stage skills that each read the previous stage's files: strategy, script with sourced facts, hook, storyboard, voice and timing, build on a Remotion library, QA, then harvest reusables.
 
 - Source: https://github.com/0xs4n4tg/papercut-explainer/blob/8d791944453f4e4b2d79322016762464173b1829/AGENTS.md
+- First published 2026-10-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/0xS4N4TG/papercut-explainer)
 - Also called: cut paper reel, papercut explainer, remotion explainer, staged video skills
 - 'papercut explainer' also names, in rank order: `repo:0xs4n4tg/papercut-explainer`
 

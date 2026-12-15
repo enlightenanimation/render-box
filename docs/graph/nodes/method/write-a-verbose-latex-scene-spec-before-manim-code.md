@@ -5,6 +5,7 @@ Method · `method:write-a-verbose-latex-scene-spec-before-manim-code`
 Turn the ordered concept plan into a long, sequential scene specification with exact LaTeX, colours, positions, timings and transitions per scene, then have the code model implement that spec as one Manim scene class with a scene method per section.
 
 - Source: https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/legacy/Math-To-Manim/.claude/plugins/math-to-manim/skills/math-to-manim/references/verbose-prompt-format.md
+- First published 2025-01-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/HarleyCoops/Math-To-Manim)
 - Also called: latex rich prompt, manim prompt template, scene specification, verbose prompt
 
 ## When to use

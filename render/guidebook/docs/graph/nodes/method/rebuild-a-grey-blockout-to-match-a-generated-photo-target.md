@@ -5,6 +5,7 @@ Method · `method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`
 Turn a grey Blender layout into a finished scene by generating a photo target, projecting estimated surface maps into each object's UVs and fitting light strengths to the target.
 
 - Source: https://github.com/gokayfem/blockout-to-real/blob/ac82c32b00b56d6221a08796176cd8036694e123/README.md
+- First published 2026-11-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/blockout-to-real)
 - Also called: blockout to real, look-dev from target image
 - 'blockout to real' also names, in rank order: `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`, `repo:gokayfem/blockout-to-real`
 

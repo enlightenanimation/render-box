@@ -1,0 +1,11 @@
+{
+ "treat": "infrared",
+ "grain": 3,
+ "colours": {
+  "sky": "#1C2E5A",
+  "ground": "#E9C46A",
+  "foliage": "#D6336C",
+  "foliage_hi": "#F48FB1",
+  "skin": "#F3E6E0"
+ }
+}

@@ -7,6 +7,7 @@ MCP server letting an agent create KiCad projects, edit schematics, place and ro
 - Source: https://github.com/mixelpixx/kicad-mcp-server
 - Pinned at: efb5ad6bfc19a165d156dc3615525d3f474d4acd
 - Licence: MIT
+- First published 2025-04-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/mixelpixx/KiCAD-MCP-Server)
 - Also called: KiCad MCP
 - 'kicad mcp' also names, in rank order: `method:author-kicad-schematics-headlessly-and-trust-kicad-cli-erc`
 

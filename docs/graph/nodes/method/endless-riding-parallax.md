@@ -5,6 +5,7 @@ Method · `method:endless-riding-parallax`
 Keep cumulative travel as one number feeding road, wheels, plants and odometer; recycle a finite set of instances once they clear the view; parent distant landmarks to a slow layer so near ground passes fast and far vistas move slowly.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/endless-riding-parallax/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: endless runner, infinite road, parallax
 
 ## When to use

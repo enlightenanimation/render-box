@@ -5,6 +5,7 @@ Method · `method:ride-particles-and-clouds`
 A fixed instanced pool of pollen, seeds or rain advanced through a bounded depth volume by the travel station, following terrain height, fading at wrap ends, under ray-marched cloud layers moved by wind.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/ride-particles-and-clouds/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: 3d clouds, pollen particles, rain volume
 
 ## When to use

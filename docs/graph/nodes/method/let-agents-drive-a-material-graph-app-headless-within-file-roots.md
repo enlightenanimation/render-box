@@ -5,6 +5,7 @@ Method · `method:let-agents-drive-a-material-graph-app-headless-within-file-roo
 Expose the same engine commands over MCP, JSON lines and an authenticated control channel; a headless MCP session may read and write files only below declared read and write roots.
 
 - Source: https://github.com/storytold/materialcraft/blob/66d9cd293a48d1f2e02976df55de6033f8507298/docs/control-protocol.md
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/storytold/materialcraft)
 - Also called: MaterialCraft MCP, agent file roots, control protocol, headless material graph
 
 ## When to use

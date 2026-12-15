@@ -63,7 +63,7 @@ on its ledger row (the template's FluidSynth row: LGPL, with GPL-3.0 readline).
 4. **Adjust.** Fix every failing field and run step 3 again. Do not loosen a limit to make it pass: change the
    scope (fewer shots, a cheaper route, a shorter film) or ask the owner for a bigger cap.
 5. **Ask.** Send the owner one message with the cap, the subtotal plus reserve, and the list of paid lines. Set
-   `approved` and `voters.paid_approved` only after their yes, and record who approved and when.
+   `approved` and `voters.paid_approved` only after their yes, and record who approved and when. Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is interactive.play good for and not for"}`; `docs_list {q: "limits of interactive.play"}`.
 
 ## Checks and gate
 
@@ -103,3 +103,12 @@ total, not the cap. Cycles time for route A is `not measured` until a benchmark 
 - Do not set `approved` or `paid_approved` yourself, and do not spend on a line before it is approved.
 - Do not leave a field blank to fill later: a missing field fails `schema.brief`.
 - Do not copy wording from a brief template you found online; write the brief from the request.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the film world** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` with `request.md`, `brief.json` copied from the template and `pipeline/checks/check_brief.py` · check: every field of the template is present, none left at its placeholder · search: "film brief", "brief template"
+2. **Price the paid lines** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: one budget line per paid stage with unit cost, count, total and route; subtotal plus reserve under the cap · search: "budget line", "paid stage cost"
+3. **Measure** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the brief check reports no failing field; a failing field is fixed, never the limit · search: "check brief", "runtime cap"
+4. **Gate and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the owner's answer is recorded in the gate record before `premise` starts · search: "brief gate", "owner approval"
+### Assemble by merge
+Nothing to assemble: the brief is one author's file on trunk. Later stages branch from this stage's tag; if the owner changes a field, the brief is changed on trunk and every open stage branch merges trunk in (`world_merge`, the stage branch being the world merged into) before its next gate.

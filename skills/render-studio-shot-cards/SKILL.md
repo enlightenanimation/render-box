@@ -142,3 +142,7 @@ S08 with `silences: []` gives `card.silence`; S07 at 240 frames gives `card.dura
 - Do not leave `move_reason` or `motivated_by` empty or as "for drama".
 - Do not plan a route B or C shot longer than its limit; split it, or move it to route A.
 - Do not put shot codes, numbers or timings into a prompt; they stay in the card.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).
+
+Procedure in the world tree: `procedure.md` beside this page.

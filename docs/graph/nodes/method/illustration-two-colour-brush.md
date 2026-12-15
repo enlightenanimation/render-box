@@ -5,6 +5,7 @@ Method · `method:illustration-two-colour-brush`
 Build loose marker drawings in black and mint on cream as filled-ribbon SVG paths with controlled wobble, blob ends and a deliberately misregistered second ink.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-two-colour-brush/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: brush marker illustration, misregistered print svg
 
 ## When to use

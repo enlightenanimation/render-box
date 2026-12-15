@@ -7,6 +7,7 @@ Source repository · `repo:winkidney/pixelfx-godot`
 - Source: https://github.com/winkidney/pixelfx-godot
 - Pinned at: 88eeaaf3033987843265eb81f6061510c0dd664d
 - Licence: MIT
+- First published 2026-11-06 (day; repository created on GitHub (a fork)) · [source](https://api.github.com/repos/winkidney/pixelfx-godot)
 
 ## Links
 

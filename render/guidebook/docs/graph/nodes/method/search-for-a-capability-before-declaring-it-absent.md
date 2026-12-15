@@ -5,6 +5,7 @@ Method · `method:search-for-a-capability-before-declaring-it-absent`
 Before an agent says a feature is missing or builds a replacement, it searches the current checkout with several vocabularies (user phrase, architecture noun, owning crate or schema, command name), reads the routed skills and ownership docs, traces registrations and callers, and reports one of five verdicts.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/capability-discovery/SKILL.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: capability discovery, evidence of absence, not implemented check, search before building
 
 ## When to use

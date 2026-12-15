@@ -7,6 +7,7 @@ Video LLM trained on streaming ASR transcripts to give real-time commentary over
 - Source: https://github.com/showlab/livecc
 - Pinned at: fdaa91e08861f72ece8166cb6571ed2f7fbac671
 - Licence: Apache-2.0
+- First published 2025-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/showlab/livecc)
 - Also called: LiveCC
 
 ## Links

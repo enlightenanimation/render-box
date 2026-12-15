@@ -1,0 +1,52 @@
+{
+ "robot": "UFACTORY xArm 6",
+ "base": "link_base",
+ "actuators": [
+  "act1",
+  "act2",
+  "act3",
+  "act4",
+  "act5",
+  "act6"
+ ],
+ "controller": {
+  "type": "joint_position"
+ },
+ "action": {
+  "low": [
+   -3.14,
+   -3.14,
+   -3.14,
+   -3.14,
+   -3.14,
+   -3.14
+  ],
+  "high": [
+   3.14,
+   3.14,
+   3.14,
+   3.14,
+   3.14,
+   3.14
+  ]
+ },
+ "end_effector": "link_tcp",
+ "stand_in": {
+  "real_model": "UFACTORY xArm 6",
+  "licence": "BSD-3-Clause (xarm_ros description, unverified)",
+  "joint_ranges": "unverified: every joint is given -3.14 to 3.14",
+  "note": "primitive shapes with the real robot's joint and actuator names; the loader uses the real model where the machine holds it and the names and widths agree, and says which one ran",
+  "real": {
+   "model": "ufactory_xarm6",
+   "file": null,
+   "repository": "xArm-Developer/xarm_ros",
+   "licence": "BSD-3-Clause",
+   "why": "this model is not among those the worker image fetches yet"
+  },
+  "file": "robot_xarm6.xml"
+ },
+ "native": {
+  "controller": "2-D end-effector position delta at 10 Hz",
+  "ours": "joint position targets, 6-D"
+ }
+}

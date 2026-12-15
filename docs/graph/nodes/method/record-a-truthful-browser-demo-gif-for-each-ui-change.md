@@ -5,6 +5,7 @@ Method · `method:record-a-truthful-browser-demo-gif-for-each-ui-change`
 Every PR that changes visible GUI behaviour carries a short GIF recorded from the real server and model flow, captured by browser control or recorded video, encoded deterministically and split when over the size limit.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/record-browser-gif/SKILL.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: browser capture, pr demo gif, ui recording
 
 ## When to use

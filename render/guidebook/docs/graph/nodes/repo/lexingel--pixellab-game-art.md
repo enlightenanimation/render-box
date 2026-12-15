@@ -8,6 +8,7 @@ agent skill generating style-matched pixel game art via PixelLab with per-call c
 - Pinned at: 8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f
 - Licence: MIT
 - Status: archived
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/lexingel/pixellab-game-art)
 - Also called: pixellab game art
 
 ## Links

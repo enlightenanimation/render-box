@@ -7,6 +7,7 @@ Phosphene: local Mac app running LTX video with sound, images, songs and speech
 - Source: https://github.com/mrbizarro/phosphene
 - Pinned at: c741114057b9fad153d9fe0cf9ada02c312833c7
 - Licence: MIT
+- First published 2026-04-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/mrbizarro/Phosphene)
 - Also called: phosphene
 
 ## Links

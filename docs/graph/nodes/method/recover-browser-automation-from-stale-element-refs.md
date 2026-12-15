@@ -5,6 +5,7 @@ Method · `method:recover-browser-automation-from-stale-element-refs`
 Drive multi-step web flows by snapshotting the page into element refs, acting on refs, and re-snapshotting after navigation or timeouts instead of reusing old refs.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: browser agent, stale ref, web automation
 
 ## When to use

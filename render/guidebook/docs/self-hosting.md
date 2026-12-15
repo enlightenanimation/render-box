@@ -222,8 +222,9 @@ of them.
 | `manim.render` | The caller's Manim scene, which is Python. |
 | `sound.patch` | The caller's Pure Data patch, which can read and write files the op's user can. |
 | `cad.build` | The caller's build123d script, which is Python. |
+| `env.rollout` | The caller's `policy.py`, which is Python, called every control step of the rollout. |
 | `chem.run` | With `script`, the caller's Python in the chemistry interpreter (ASE, PySCF, Cantera, pymatgen). |
-| `web.capture`, `web.snapshot`, `web.pdf` | The caller's page and its scripts in Chrome, which in the image runs without its own sandbox. |
+| `web.capture`, `web.capture.gpu`, `web.snapshot`, `web.pdf` | The caller's page and its scripts in Chrome, which in the image runs without its own sandbox. |
 | `glsl.render`, `lottie.render`, `mermaid.render` | The caller's shader, animation or diagram, drawn by a page in Chrome. |
 | `typst.compile`, `graphviz.render`, `svg.render` | The caller's document, interpreted by Typst, Graphviz or the SVG renderer. |
 | `ffmpeg.run` | FFmpeg with the caller's arguments, within an allowlist of options, formats and filters. |
@@ -233,8 +234,8 @@ Pages can reach the network and the host's loopback address.
 Every operation that may hand a call's inputs to FFmpeg refuses an input that is a playlist, a concat script, a
 manifest or a script naming other files, judged by its first bytes and by its name (`.m3u8`, `.m3u`, `.mpd`,
 `.ffconcat`, `.avs`, `.vpy`). The rule covers every operation except two groups. The first four rows above can read
-those files anyway. `web.pdf`, `glsl.render`, `lottie.render`, `mermaid.render`, `graphviz.render`, `typst.compile`
-and `svg.render` never hand their inputs to FFmpeg. `web.capture` and `web.snapshot` are covered, because the page's
+those files anyway. `web.pdf`, `glsl.render`, `lottie.render`, `mermaid.render`, `graphviz.render`, `d2.render`,
+`typst.compile` and `svg.render` never hand their inputs to FFmpeg. `web.capture` and `web.snapshot` are covered, because the page's
 audio and video go to FFmpeg.
 
 </details>

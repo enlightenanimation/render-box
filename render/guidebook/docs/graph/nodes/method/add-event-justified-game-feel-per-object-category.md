@@ -5,6 +5,7 @@ Method · `method:add-event-justified-game-feel-per-object-category`
 For a working but flat action game, go through each object category (player, enemies, obstacles, projectiles, items), list its events, and add only effects (squash, shake, flash, particles, sound) that each event's role justifies.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/.agents/skills/maximizing-game-feel/SKILL.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: game feel, juice, screen shake, visual hierarchy
 
 ## When to use

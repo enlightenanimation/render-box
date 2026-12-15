@@ -5,6 +5,7 @@ Method · `method:drive-a-browser-by-writing-python-in-a-persistent-repl-over-cd
 Instead of picking one action per step from a DOM dump, the agent writes code in a persistent Python session with browser helpers and raw CDP, finds elements via the accessibility tree and verifies every change.
 
 - Source: https://github.com/browser-use/browser-use/blob/8ced75f8f0816c9ffdada6ac51840b038bc2d0b2/browser_use/agent/prompt.py
+- First published 2024-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/browser-use/browser-use)
 - Also called: browser harness, cdp repl agent, code-writing browser agent
 
 ## When to use

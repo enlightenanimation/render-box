@@ -6,7 +6,9 @@ A prompt recipe that makes generated video read as found home DV footage: locked
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: DV prompt, found footage, home video look
+- 'found footage' also names, in rank order: `style:analog-film-and-archive`
 
 ## When to use
 

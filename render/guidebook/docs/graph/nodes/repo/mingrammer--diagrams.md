@@ -7,6 +7,7 @@ Python library for cloud architecture diagrams rendered through Graphviz.
 - Source: https://github.com/mingrammer/diagrams
 - Pinned at: 5a9e8af2d4e48ae2bbd002a4c0ca714d5b9219e1
 - Licence: MIT
+- First published 2020-02-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/mingrammer/diagrams)
 
 ## Links
 

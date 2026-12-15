@@ -5,6 +5,7 @@ Method · `method:rig-a-2d-character-from-one-illustration-via-layer-split`
 Split a single drawing into named, inpainted part layers with a layer-separation model, auto-rig the layers into a deformable model, then check the rest pose against the drawing by pixel diff and each motion parameter by eye.
 
 - Source: https://github.com/hyperlogue/catchlight/blob/50715bc81a5dbc522b89a5015316e4d2d65b062c/skills/catchlight-model-from-illustration/SKILL.md
+- First published 2026-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/hyperlogue/catchlight)
 - Also called: illustration to puppet, layer decomposition rig, live2d style rig, vtuber model from drawing
 
 ## When to use

@@ -5,8 +5,10 @@ Method · `method:keep-measured-requirements-apart-from-the-parametric-model`
 Record the brief, measurements, tolerances and variants in a design file separate from the OpenSCAD source; build each part family variant from it and never relax a requirement to make a model pass.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/openscad/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: design.json, fit coupon, openscad, parametric part
-- 'openscad' also names, in rank order: `format:scad`, `tool:openscad`
+- 'openscad' also names, in rank order: `tool:openscad`, `format:scad`
+- 'parametric part' also names, in rank order: `skill:render-box-3d-print-and-cad-part`
 
 ## When to use
 

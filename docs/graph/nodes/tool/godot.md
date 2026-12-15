@@ -8,6 +8,7 @@ Open-source game engine that can run headless to export builds and render scenes
 - Pinned at: 4.7.2-stable
 - Licence: MIT
 - Status: in the open image
+- First published 2014-01-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/godotengine/godot)
 - 'godot' also names, in rank order: `repo:godotengine/godot`, `method:prove-godot-mechanics-with-native-assertions-before-web-export`
 
 ## Links
@@ -37,7 +38,11 @@ Open-source game engine that can run headless to export builds and render scenes
 - [Run Godot GDScript tests headless with a failure-counting runner](../method/run-godot-gdscript-tests-headless-with-a-failure-counting-runner.md) (`method:run-godot-gdscript-tests-headless-with-a-failure-counting-runner`) requires this
 - [Test prompt wording one layer at a time on a ladder](../method/test-prompt-wording-one-layer-at-a-time-on-a-ladder.md) (`method:test-prompt-wording-one-layer-at-a-time-on-a-ladder`) uses this
 - [Tune game physics in a fixed step with interpolation and CCD](../method/tune-game-physics-in-a-fixed-step-with-interpolation-and-ccd.md) (`method:tune-game-physics-in-a-fixed-step-with-interpolation-and-ccd`) uses this
+- [font.bitmap](../op/font.bitmap.md) (`op:font.bitmap`) uses this
 - [interactive.play](../op/interactive.play.md) (`op:interactive.play`) uses this
+- [sprite.flipbook](../op/sprite.flipbook.md) (`op:sprite.flipbook`) uses this
+- [sprite.pack](../op/sprite.pack.md) (`op:sprite.pack`) uses this
+- [sprite.tilemap](../op/sprite.tilemap.md) (`op:sprite.tilemap`) uses this
 - [cozy-pixel-godot-demos](../repo/aquumgifts--cozy-pixel-godot-demos.md) (`repo:aquumgifts/cozy-pixel-godot-demos`) uses this
 - [Popochiu](../repo/carenalgas--popochiu.md) (`repo:carenalgas/popochiu`) uses this
 - [GodotGame](../repo/chickensoft-games--godotgame.md) (`repo:chickensoft-games/godotgame`) uses this
@@ -72,7 +77,17 @@ Open-source game engine that can run headless to export builds and render scenes
 - [pixel-art-water-vfx-demo](../repo/winkidney--pixel-art-water-vfx-demo.md) (`repo:winkidney/pixel-art-water-vfx-demo`) uses this
 - [godot_heightmap_plugin](../repo/zylann--godot_heightmap_plugin.md) (`repo:zylann/godot_heightmap_plugin`) uses this
 - [godot_voxel](../repo/zylann--godot_voxel.md) (`repo:zylann/godot_voxel`) uses this
+- [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`) uses this
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-game-or-toy-physics-prototype](../skill/render-box-game-or-toy-physics-prototype.md) (`skill:render-box-game-or-toy-physics-prototype`) uses this
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`) uses this
+- [render-box-playable-game-prototype](../skill/render-box-playable-game-prototype.md) (`skill:render-box-playable-game-prototype`) uses this
+- [render-box-single-simulation-study](../skill/render-box-single-simulation-study.md) (`skill:render-box-single-simulation-study`) uses this
+- [render-pipeline-game-art](../skill/render-pipeline-game-art.md) (`skill:render-pipeline-game-art`) uses this
+- [render-pipeline-game-cinematics](../skill/render-pipeline-game-cinematics.md) (`skill:render-pipeline-game-cinematics`) uses this
 - [Unity](unity.md) (`tool:unity`) alternative to this
 - [Engine-native gameplay tests per generated mechanic](../verifier/engine-native-mechanic-tests.md) (`verifier:engine-native-mechanic-tests`) requires this
 - [Per-effect ablation pixel diff](../verifier/per-effect-ablation-pixel-diff.md) (`verifier:per-effect-ablation-pixel-diff`) uses this

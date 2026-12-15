@@ -1,0 +1,13 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:peg",
+  "b": "site:socket_hole",
+  "lt": 0.005
+ },
+ "native": {
+  "success": "the peg's keypoints are within a threshold of the socket's",
+  "threshold": "unverified: 0.005 m is ours"
+ }
+}

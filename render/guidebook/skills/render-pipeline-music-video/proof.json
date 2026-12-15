@@ -1,0 +1,902 @@
+{
+ "schema": "render.kind_proof.v1",
+ "kind": "music-video",
+ "date": "2026-12-14",
+ "where": "one t2d-standard-16 farm machine (round r1215-024318-c078), open engine operations stage by stage; nothing ran on the Mac",
+ "ref": "0f086f156c",
+ "piece": "16 s score-first animated music video, 120 bpm, 12 shots, 1280x720 at 30 fps with a vertical cut-down",
+ "result": "pass",
+ "operations": [
+  "ffmpeg.run",
+  "image.sheet",
+  "measure.cuts",
+  "measure.grade",
+  "media.concat",
+  "media.probe",
+  "media.verify",
+  "music.beats",
+  "music.sections",
+  "sound.measure",
+  "svg.render",
+  "video.frames",
+  "web.capture"
+ ],
+ "checks": [
+  {
+   "check": "treatment: beat map agrees with the written tempo",
+   "pass": true,
+   "measured": {
+    "tempo": 120.19,
+    "beats": 30,
+    "downbeats": [
+     1.2771,
+     3.274,
+     5.2709,
+     7.2678,
+     9.288,
+     11.2849,
+     13.2818,
+     15.2787
+    ]
+   }
+  },
+  {
+   "check": "treatment: section boundaries sit on downbeats",
+   "pass": true,
+   "measured": {
+    "sections": [
+     {
+      "start_s": 0.0,
+      "end_s": 7.268,
+      "label": "A",
+      "bar_start": 1
+     },
+     {
+      "start_s": 7.268,
+      "end_s": 16.0,
+      "label": "B",
+      "bar_start": 4
+     }
+    ],
+    "off_s": [
+     0.00019999999999953388
+    ]
+   }
+  },
+  {
+   "check": "storyboard: every planned cut within one frame of a beat",
+   "pass": true,
+   "measured": {
+    "cuts": [
+     1.8,
+     3.8,
+     5.766666666666667,
+     7.766666666666667,
+     8.766666666666667,
+     9.766666666666667,
+     10.766666666666667,
+     11.766666666666667,
+     12.766666666666667,
+     13.766666666666667,
+     14.766666666666667
+    ],
+    "max_off_s": 0.015133333333332999
+   }
+  },
+  {
+   "check": "storyboard: measure.cuts against 11 planned cuts",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "C00_picture_changes",
+      "kind": "blocker",
+      "limit": 0.01,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.46985,
+      "where": []
+     },
+     {
+      "id": "C01_planned_cuts_found",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C02_no_spurious_cuts",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C03_cut_offset_frames",
+      "kind": "warning",
+      "limit": 0.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.0,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "storyboard: animatic length equals the master within one frame",
+   "pass": true,
+   "measured": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "frames": "480",
+    "pix_fmt": "yuv420p",
+    "duration_s": 16.0
+   }
+  },
+  {
+   "check": "production: every shot rendered with 6 frames of handle each end",
+   "pass": true,
+   "measured": {
+    "shots": 12,
+    "planned": 12
+   }
+  },
+  {
+   "check": "edit: measure.cuts against 11 planned cuts",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "C00_picture_changes",
+      "kind": "blocker",
+      "limit": 0.01,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.4398,
+      "where": []
+     },
+     {
+      "id": "C01_planned_cuts_found",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C02_no_spurious_cuts",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C03_cut_offset_frames",
+      "kind": "warning",
+      "limit": 0.5,
+      "status": "fail",
+      "tool": "render-box measure v1",
+      "value": 0.818,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "edit: conform length equals the master within one frame",
+   "pass": true,
+   "measured": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "frames": "481",
+    "pix_fmt": "yuv420p",
+    "duration_s": 16.033333
+   }
+  },
+  {
+   "check": "grade-deliver: measure.grade section A within the look (mean luma 8 to 60 per cent, no heavy clip)",
+   "pass": true,
+   "measured": {
+    "op": "measure.grade",
+    "size": [
+     640,
+     360
+    ],
+    "luma": {
+     "mean": 13.8,
+     "median": 11.7,
+     "black_point": 11.7,
+     "white_point": 66.14,
+     "contrast": 0.0
+    },
+    "clipped": {
+     "black": 0.0,
+     "white": 0.0,
+     "channel": 0.11
+    },
+    "saturation": {
+     "mean": 70.48,
+     "p95": 69.64
+    },
+    "balance": {
+     "shadows": {
+      "share": 0.9614,
+      "red_minus_green": -5.48,
+      "blue_minus_green": 9.79
+     },
+     "mids": {
+      "share": 0.0364,
+      "red_minus_green": 34.96,
+      "blue_minus_green": -56.26
+     },
+     "highlights": {
+      "share": 0.0022,
+      "red_minus_green": 33.74,
+      "blue_minus_green": -55.55
+     }
+    }
+   }
+  },
+  {
+   "check": "grade-deliver: measure.grade section B within the look (mean luma 8 to 60 per cent, no heavy clip)",
+   "pass": true,
+   "measured": {
+    "op": "measure.grade",
+    "size": [
+     640,
+     360
+    ],
+    "luma": {
+     "mean": 59.23,
+     "median": 50.49,
+     "black_point": 50.49,
+     "white_point": 93.1,
+     "contrast": 42.45
+    },
+    "clipped": {
+     "black": 0.0,
+     "white": 0.0,
+     "channel": 0.13
+    },
+    "saturation": {
+     "mean": 43.91,
+     "p95": 54.05
+    },
+    "balance": {
+     "shadows": null,
+     "mids": {
+      "share": 0.792,
+      "red_minus_green": 46.98,
+      "blue_minus_green": 6.65
+     },
+     "highlights": {
+      "share": 0.208,
+      "red_minus_green": 1.78,
+      "blue_minus_green": -3.39
+     }
+    }
+   }
+  },
+  {
+   "check": "grade-deliver: media.verify {\"width\": 1280, \"height\": 720, \"duration_s\": 16, \"audio\": \"required\"}",
+   "pass": true,
+   "measured": {
+    "duration_s": 16.0,
+    "sha256": "b1c97298d774bdc616997fe8baf2b683befa14282ac40dd34b17b462f2308c88",
+    "bytes": 694676
+   }
+  },
+  {
+   "check": "grade-deliver: delivered sound keeps the master's length",
+   "pass": true,
+   "measured": {
+    "delivered_s": 16.0,
+    "master_s": 16.0
+   }
+  },
+  {
+   "check": "grade-deliver: delivered loudness equals the master's within 0.5 LU",
+   "pass": true,
+   "measured": {
+    "delivered": -19.64,
+    "master": -19.63
+   }
+  },
+  {
+   "check": "grade-deliver: media.verify {\"width\": 720, \"height\": 1280}",
+   "pass": true,
+   "measured": {
+    "duration_s": 7.233333,
+    "sha256": "d7e5d55bd0560bee9e3aab8b433b7a788ce81a6f40726dc24de8dc6e5ef23e04",
+    "bytes": 621434
+   }
+  },
+  {
+   "check": "review: contact sheet of the delivered cut made",
+   "pass": true,
+   "measured": {
+    "frames": 13
+   }
+  }
+ ],
+ "not_run": [
+  "treatment: the artist approves (a person's stage); the song is written by code, not supplied",
+  "review: the artist or label sees and notes each version (a person's stage)"
+ ],
+ "notes": "the vertical cut-down is a centre crop of section B, not a re-render with its own camera",
+ "image": "render-gce-20261215-021007",
+ "harness_commit": "78285b4b6d7ee0047343f972232c4efc8568e3b9",
+ "steps": [
+  {
+   "stage": "treatment",
+   "operation": "write song/master.wav",
+   "outputs": {
+    "master.wav": "c217a549fa40f6438599bd8e981ee41f43756bd4f534ffd12c40ff0657f83189"
+   },
+   "note": "score-first master written by code, never changed after this"
+  },
+  {
+   "stage": "treatment",
+   "operation": "music.beats",
+   "exit": 0,
+   "seconds": 13.6,
+   "outputs": {
+    "out/beats.json": "b3d8159638bb9f092ff628cbcf3009aea20986af330690c80dce7aad7530c045",
+    "out/click.wav": "514fec576635964d37ca1b8cf08abba9fe524aeb0bbf557cad2962a55f7d5834"
+   }
+  },
+  {
+   "stage": "treatment",
+   "operation": "music.sections",
+   "exit": 0,
+   "seconds": 5.2,
+   "outputs": {
+    "out/sections.json": "3f3dcf185ce50ef597ce04b07afdb8b1d839b3d76512ade737a75eb4154e80d8"
+   }
+  },
+  {
+   "stage": "treatment",
+   "operation": "write treatment.json",
+   "outputs": {
+    "treatment.json": "004b429dfe12b3e9fd552af78a299aacdb57063d083f1cfe9925937c575d709f"
+   },
+   "note": ""
+  },
+  {
+   "stage": "storyboard",
+   "operation": "write edit/plan.json",
+   "outputs": {
+    "plan.json": "0abb0decf2185b57f8c1c72b1dfc885c2220828d682fa141030942d194db518f"
+   },
+   "note": "cut times read from the beat map, snapped to frames"
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "f787943a80f447e951028e248b3a780b4343a82040fdded01c4cbb7aa46f725d"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "c2e36136c08bde705cb7942e647a51c54481bdc72891638ba000bc6196ce809c"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "f35de0e8e7bd06c25b8b1ec0da869df1d615eb5942c272219b04fa3b53c77d2d"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "1f218c6ab8f9b04114aa23e03919c646bea4bfe90152db8feb377ab20e60aff4"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "577e2db009d8811fe6f160eeda8d467f65291248b36f56c8755e6c03d3ff7ad2"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "1bd14e9b841c67bd112bb68ed4d8bdf5438efc2c806d2b1986fc2a05592445ae"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "6d955742cdb5ebd5201ed5f44c28393225244a9b73061b381cb45604ff6d2eab"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "5742ffdd8f204e700808acd2f2ffaa4137b31a64d29895c0bfa0ac53060d735e"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "00c5147d509dd32b6cd18302d50dfa381e0ae9c0ba8914491e56c2b354e103f5"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "16ab78a8c556a852578cf108b4652b6a0d268dfca01dd15c82289d5e6dbeb669"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "c314c2ee6f2e2468ba4852ba29f09969d253e7933cedb92345f7a21e839fa160"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "c4964c4a96914fbdd9415131d44c5c3aca888b520bdd4f52e3e36f768ec0cc1d"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "image.sheet",
+   "exit": 0,
+   "seconds": 0.6,
+   "outputs": {
+    "out/sheet.json": "0de227b6e3026acff4f71a898fd793d775d29e44a05b04f8f5fce6ddfb5febca",
+    "out/sheet.png": "191dbecb980a002091b725070e12f6ab5b8854c8f7ce9293693b6a00b3b04a0a"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.3,
+   "outputs": {
+    "out/a.mp4": "cdab44c6cabe6b5bfe1395fdf5bfd9cecd13c6e7cf9883bb390bbcb9ce76fe11"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "c4e60ecb95bde6d684ce02c7dab604a639f0e8b4ed29f816b896db5bcf0e1e82"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "81f8b27e61b8461c9db1cd938c73ddcbbd661f2d361793a3f90ffbc48b25ce04"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "1baeea59fe0c461c43c6e5fb2cb228a6edb89d91f78a49d813bda57978aeae60"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "0b7d84a10c677bcf42a1d03e70b44eb2537894f440ba9e59678c23205e5e99b0"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "52e4db94be2193158d1781a33e88f47bef3e9eecf81b44a089f72e9d7d18cda4"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "ab6c524dfb71430a4c99648ef51168cf7ce3653cb74fb2f75329e14c73e7bae2"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "e9ba631934f03401d90ef5dee0a1d70a569f62db7382d83ddb419295b0b45c07"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "5646dfa632135a34f639bcc30740bb77c2d762dfbd08502cfeaace1cecfe36f9"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "2cf4f60df8da5b492c32962f9829449027d2ffdd0de15378de4a1cee3264385d"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "99e58581ea4a2a7a4b12b65898e3e8b6b50ef9b11fd4a941e555dd096439c017"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/a.mp4": "0a4898e6708cbbacff538be3dc9642f3c4c330944c88f22f379fc3cbd0381896"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "media.concat",
+   "exit": 0,
+   "seconds": 2.1,
+   "outputs": {
+    "out/output.mp4": "f1fa8abc3970dd6f55f057fbceb904c5819eb241c7a6bc0f983719c032eaad95"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "measure.cuts",
+   "exit": 0,
+   "seconds": 0.5,
+   "outputs": {
+    "out/metrics.json": "2a557a695ea8dd31d30b1a56d6bc65427ca6d112440b5ca2e25bc94f316a71f1"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "media.probe",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/probe.json": "60c2012ecb4a5fddaaa948744d1e6ffc626477c7e4e40702f991e7b4e484e744"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 7.6,
+   "outputs": {
+    "out/capture.mp4": "f8da93aaa1d236aa87123d508eb1b844c07e4cbab09efdd2244609ad95cb9a3d"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.3,
+   "outputs": {
+    "out/capture.mp4": "1d0639cdd87227e45dadac1d090478a4607e1b8724511ec9375617394d50cf1b"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.3,
+   "outputs": {
+    "out/capture.mp4": "d6f0b1c6348822da74fdda8c537189a8019dcb66e2556412ca2702c4afbb5e27"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.3,
+   "outputs": {
+    "out/capture.mp4": "d46bfcb78d27c09b98a055edd466169e1743427da6ee23655fe5bf098daf6976"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.0,
+   "outputs": {
+    "out/capture.mp4": "f23ab0878df28e08f67bff11cc9f965c21327e7d43423fb6730b3f6a09b33f15"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.0,
+   "outputs": {
+    "out/capture.mp4": "0debae6a56f0395abbba011ac4b23c3afacba46fe95f6bc232fc81f9bbed9528"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.1,
+   "outputs": {
+    "out/capture.mp4": "a7240e68282828c5de80745b0d6d7264566445a72388a246dd5f2794ac7668c3"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.0,
+   "outputs": {
+    "out/capture.mp4": "0a2e179bd8bd5985fad9275c0ba85d7f9e2ca57c5735f2e6a3f1cf51b1b627c1"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.0,
+   "outputs": {
+    "out/capture.mp4": "ac76c0cb7675deadb1d8a9c29eb99a21cd5a462da9ee72eb55babcd239ebf8b5"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.0,
+   "outputs": {
+    "out/capture.mp4": "9b98f8f1263a91c6f497344b3fe1bc110509a914c43ce40572ca22810ef169f4"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.1,
+   "outputs": {
+    "out/capture.mp4": "d7c0acce1b2fe107b611d7239152187c119df91ee9d600fb11b9b2d462a669a2"
+   }
+  },
+  {
+   "stage": "production",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 4.1,
+   "outputs": {
+    "out/capture.mp4": "2d5d75fc661fc549ada8fc06b9f10b75da6f67283455c6e67fb645387322f8fc"
+   }
+  },
+  {
+   "stage": "edit",
+   "operation": "media.concat",
+   "exit": 0,
+   "seconds": 2.6,
+   "outputs": {
+    "out/output.mp4": "145ea2f3fd4d4ecfde2cf579564fae534956382a8c9e50d28fa848db041f9c54"
+   }
+  },
+  {
+   "stage": "edit",
+   "operation": "measure.cuts",
+   "exit": 0,
+   "seconds": 0.5,
+   "outputs": {
+    "out/metrics.json": "0dfecce6f4689ad77f28367501ac74b778d60f6fbd557e820add6ea620581508"
+   }
+  },
+  {
+   "stage": "edit",
+   "operation": "media.probe",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/probe.json": "80e8e33f62ff0b600154bf868622f29276a5eb51a985abc8f785026aaff12ba4"
+   }
+  },
+  {
+   "stage": "edit",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/a.mp4": "b1c97298d774bdc616997fe8baf2b683befa14282ac40dd34b17b462f2308c88"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "video.frames",
+   "exit": 0,
+   "seconds": 0.5,
+   "outputs": {
+    "out/frame_0001.png": "5dc7b812be0ef123948ff546eb875848bfab04e1a14e4184d739a26bc524ebe7",
+    "out/frame_0002.png": "80b05e36deb5068801de16991ed3dfe290e73237dfe8cd94d388426d14f9a3b3"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "measure.grade",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/grade.json": "622bdbcaa0dfa8536da6a59dad0c1add8d0a79c85f6c8ce1111f11534c439fd6",
+    "out/scopes.png": "f2c9f08c9e627639df91b68c32ab0920ae62648ccc4008252fa6090a66adec87"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "measure.grade",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/grade.json": "8d014e35d87699a20cd506d653483fe969c40fad33c73a27d3282fb80580c324",
+    "out/scopes.png": "836bd38c0d7bba3b1e83ca83a1eb7785da9c8b108c0047d97ae9b49f8c82c004"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "media.verify",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/verify.json": "537cb10ae22eefc2173c8350cf56aefbebdae6fa1cf61367954707b610c04185"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/a.wav": "9e50cd4284768c7c7df3e8a6a9f9347fbced278e3abe1ee1e2567c0517ab4519"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/a.wav": "fd88467d445a4936a2bb9966b379030cf3d1968997800701e67dd17ae0aa4e36"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "sound.measure",
+   "exit": 0,
+   "seconds": 2.8,
+   "outputs": {
+    "out/metrics.json": "9e549197166e536a6ee3ab031898d6a06219e3547db1e21e0f7fb972c87b24ab"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "sound.measure",
+   "exit": 0,
+   "seconds": 1.6,
+   "outputs": {
+    "out/metrics.json": "1e5ec0b4fd08bd3f3e5b2b860b54831d5b75ad7e124ea5169a3fb564dfdfd738"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "media.concat",
+   "exit": 0,
+   "seconds": 1.6,
+   "outputs": {
+    "out/output.mp4": "612d6fd60887ca1568f329a0967047af214bf6680c9edb4cc69617b2b1cece3a"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/a.mp4": "d7e5d55bd0560bee9e3aab8b433b7a788ce81a6f40726dc24de8dc6e5ef23e04"
+   }
+  },
+  {
+   "stage": "grade-deliver",
+   "operation": "media.verify",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/verify.json": "1864e270a3d7c3f6bb6a978de4cec3458ee797375f4ecb6d155d8b388978fc72"
+   }
+  },
+  {
+   "stage": "review",
+   "operation": "video.frames",
+   "exit": 0,
+   "seconds": 2.0,
+   "outputs": {
+    "out/frame_0001.png": "284cf600c48e4aa75812b38a8d44402d93e737fad190ec5fd54b3e1b0b010742",
+    "out/frame_0002.png": "e0e22b85f2445e63690ff455b895c5b7589fbcde63bb05d5ba147446f4cda2c3",
+    "out/frame_0003.png": "a8fc9e774cecbda9dfdfcfc60aba05c4952bf3711417d967fc470797f5f6c976",
+    "out/frame_0004.png": "8148277e20d1d225d09250ac94c6cba6f583268b0ff6c91bfa213a8aa239be49",
+    "out/frame_0005.png": "5123fcf7af9e72b039fd885bc7d61c8be6d760baea559143e384666e53c93678",
+    "out/frame_0006.png": "b26a809b0eb7d3e929254757b55c29548fe77e0141ac8b070675c95c1fc9d8b5"
+   },
+   "more_outputs": 7
+  }
+ ]
+}

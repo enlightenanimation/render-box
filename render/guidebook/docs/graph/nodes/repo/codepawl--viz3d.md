@@ -8,6 +8,7 @@ Skill turning hard-to-picture systems into live 3D apps, documentaries and cutaw
 - Pinned at: d53c16336f8f4704658d7d3591e32e10f326caf6
 - Licence: MIT
 - Status: archived
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/viz3d)
 - Also called: viz3d
 
 ## Links

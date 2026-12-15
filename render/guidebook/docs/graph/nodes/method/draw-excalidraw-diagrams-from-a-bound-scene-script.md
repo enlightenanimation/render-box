@@ -5,9 +5,11 @@ Method · `method:draw-excalidraw-diagrams-from-a-bound-scene-script`
 Generate .excalidraw JSON from a small Python scene helper (boxes, bound arrows, notes, frames) instead of hand-editing elements, then run a verdict on the file.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/excalidraw/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: architecture diagram, excalidraw json, whiteboard
+- 'architecture diagram' also names, in rank order: `op:d2.render`
 - 'excalidraw json' also names, in rank order: `tool:excalidraw`
-- 'whiteboard' also names, in rank order: `tool:excalidraw`
+- 'whiteboard' also names, in rank order: `skill:render-box-explainer`, `style:hand-drawn-sketch-and-doodle`, `tool:excalidraw`
 
 ## When to use
 

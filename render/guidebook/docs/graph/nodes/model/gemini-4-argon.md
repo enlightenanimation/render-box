@@ -6,6 +6,7 @@ Google DeepMind frontier language model aimed at coding and long agent workflows
 
 - Source: https://deepmind.google/models/model-cards/gemini-4-argon/
 - Licence: proprietary
+- First published 2026-10-13 (day; model card: 'Published' date) · [source](https://deepmind.google/models/model-cards/gemini-4-argon/)
 - Also called: Argon, Gemini 4 Argon
 
 ## Links

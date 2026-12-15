@@ -5,6 +5,7 @@ Method · `method:append-deterministic-guard-sentences-to-a-no-negative-prompt-v
 For a guidance-distilled video model with no negative prompt, fix reported failures by appending short plain sentences to the description, only when the prompt does not ask for the opposite, chosen by matched-seed A/B.
 
 - Source: https://github.com/kiteretsu77/codecopsd/blob/9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad/src/codecopsd/configs/cosmos3.yaml
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/Kiteretsu77/CodecOPSD)
 - Also called: H3 prompt fixes, negative prompt alternative, prompt guards, sung dialogue fix
 
 ## When to use

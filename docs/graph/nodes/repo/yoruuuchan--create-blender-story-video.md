@@ -7,6 +7,7 @@ Skill running Blender from idea to edit through MCP; renders PNG frames in recor
 - Source: https://github.com/yoruuuchan/create-blender-story-video
 - Pinned at: ac5a9d56f147cf449df5028e7da1a51a6e624f2d
 - Licence: MIT
+- First published 2026-07-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/yoruuuchan/create-blender-story-video)
 - Also called: blender story skill
 
 ## Links

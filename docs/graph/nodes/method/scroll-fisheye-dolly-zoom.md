@@ -5,6 +5,7 @@ Method · `method:scroll-fisheye-dolly-zoom`
 Rebuild from a saved camera pose each frame, map wheel, pinch and keys to one clamped width control, pull the camera toward the subject while widening, and add a radial barrel distortion anchored on the subject.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/scroll-fisheye-dolly-zoom/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: dolly zoom, fisheye, scroll lens
 - 'dolly zoom' also names, in rank order: `method:control-camera-lenses`, `method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`
 

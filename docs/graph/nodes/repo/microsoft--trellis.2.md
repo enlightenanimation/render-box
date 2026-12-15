@@ -7,6 +7,7 @@ Microsoft image-to-3D: 4B flow-matching transformer producing PBR-textured meshe
 - Source: https://github.com/microsoft/trellis.2
 - Pinned at: 75fbf0183001ed9876c8dbb35de6b68552ee08bd
 - Licence: MIT
+- First published 2025-11-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/TRELLIS.2)
 - Also called: TRELLIS 2, trellis code
 - 'trellis 2' also names, in rank order: `model:microsoft/trellis.2`, `model:microsoft/trellis.2-4b`
 

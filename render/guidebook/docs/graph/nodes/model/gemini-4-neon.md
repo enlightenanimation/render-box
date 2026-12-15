@@ -6,6 +6,7 @@ Google language model shown writing Three.js scenes, motion design and orchestra
 
 - Source: https://deepmind.google/models/model-cards/gemini-4-neon/
 - Licence: proprietary
+- First published: unknown (the model card shows no 'Published' line)
 - Also called: Gemini 4 Neon, Neon
 
 ## Links

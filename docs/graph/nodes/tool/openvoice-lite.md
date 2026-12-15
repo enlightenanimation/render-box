@@ -8,6 +8,7 @@ Lightweight packaging of OpenVoice-style voice conversion, restyling a speaker's
 - Pinned at: 74a1d147b17a8c3092dd5430504bd83ef6c7eb23
 - Licence: MIT
 - Status: in the open image
+- First published 2023-11-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/myshell-ai/OpenVoice)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:block-risky-agent-edits-with-regex-hook-rules`
 Declare hook rules that match a tool event (file edit or shell command) by regex on path or new text and block or warn with an explanation of the safe alternative.
 
 - Source: https://github.com/openstory-so/openstory/blob/27df9b25ff10ead41eb4c17d7fb844a011f80af0/.claude/hookify.block-d1-unsafe-migration-sql.local.md
+- First published 2025-08-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/openstory-so/openstory)
 - Also called: agent guardrail, hookify, pretooluse hook
 - 'pretooluse hook' also names, in rank order: `method:path-scoped-rules-and-write-read-guard-hooks`
 

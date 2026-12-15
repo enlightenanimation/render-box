@@ -5,6 +5,7 @@ Method · `method:commission-a-code-animation-video-with-a-sample-render-first`
 Prompt an agent for a code-made video by fixing duration, aspect, allowed asset sources and a storyboard, then render the first seconds as a sample to check before the full render.
 
 - Source: https://github.com/athemeroy/awesome-claude-5-5-videos/blob/cf970396622ebe3e0338f5db5678c0614fc99a76/README.md
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/athemeroy/awesome-claude-5-5-videos)
 - Also called: code animation prompt, storyboard first, video prompt template
 
 ## When to use

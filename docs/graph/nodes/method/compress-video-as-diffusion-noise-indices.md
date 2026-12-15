@@ -5,6 +5,7 @@ Method · `method:compress-video-as-diffusion-noise-indices`
 Use a frozen text-to-video model as decoder: at each denoising step pick the codebook noise closest to the target, store only the indices and the caption, and regenerate the clip at playback.
 
 - Source: https://wenhaochai.com/blogs/ddcm-video.html
+- First published 2026-12-03 (day; publication date the page declares) · [source](https://wenhaochai.com/blogs/ddcm-video.html)
 - Also called: denoising diffusion codebook models, generative video compression, turbo-ddcm
 
 ## When to use

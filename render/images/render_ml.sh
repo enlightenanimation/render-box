@@ -20,12 +20,18 @@ MLG=/opt/tools/mlg
 MODELS=/opt/tools/models
 SEEDVR2_REVISION=f7362118d67db1045f4374428a0f5c814c7d0b7a   # numz/ComfyUI-SeedVR2_VideoUpscaler, Apache-2.0
 SEEDVR2_SHA256=4539bb100acdab465d628285b6dec59a7c432b5e364145176c03564029c39bdd
-MOGE_REVISION=74fbce054ebed49800de42d0ad0e83495065719a      # microsoft/MoGe, MIT (DINOv2 inside it: Apache-2.0)
-MOGE_SHA256=cc6f3525cec7694b97d6d9af7d8854f546cda082f3abc944be17dfb6ad892309
-UTILS3D_REVISION=62f09d58509485564e24d5d9f6aac9ee9ebc0c37  # EasternJournalist/utils3d-moge, MIT
-UTILS3D_SHA256=a6917f2e641b1221daf2e2df06f4605e1754defa07abf4059fc514ddbebffc68
+DA3_REVISION=3d835ec1a5802d64a8b8b15f817a1ab54809bfe4   # ByteDance-Seed/Depth-Anything-3, Apache-2.0
+DA3_SHA256=98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b
+VDA_REVISION=4f5ae23172ba60fd7bc11ef671cca678842c7072   # DepthAnything/Video-Depth-Anything, Apache-2.0
+VDA_SHA256=c6b168840ef9c3bea586eb60cda474d01b840843cc68dee58eee36e11ab6c087
 LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3  # KlingTeam/LivePortrait, MIT
 LIVEPORTRAIT_SHA256=14db8304a3eb98461ec5c19f95a1b46b996ea7daa9cbbcf113b9139d60e0f3be
+# The people lanes' code, no weights (their weight sets are pulled on demand: images/weights/*.json). Each is its
+# publisher's archive at one commit, kept file by file against ml/code_pins.txt (Git's own blob ids), so no archive hash.
+RESTOREFORMER_REVISION=59d250f45d6b11a3e620d62e6e067ca1288f93a9   # wzhouxiff/RestoreFormerPlusPlus, Apache-2.0, 1 Sep 2024
+LATENTSYNC_REVISION=a229c3948406bc2cf6eaf4873e662e70c6a04746   # bytedance/LatentSync, Apache-2.0, 20 Jun 2025
+CHATTERBOX_REVISION=ab55923c27757c90cfcc407baa57dc25a7d25217   # resemble-ai/chatterbox, MIT, 4 Nov 2026
+TALKINGHEAD_REVISION=973b8d41c6bdc8f464608cd76da53d8da4c2dbbe  # Ampixa/talkinghead, Apache-2.0, 30 Nov 2026
 MOCAP_REVISION=c99fb22c2f6001958c73c197065322b98ca0b93b     # phongdaot/MocapAnything (MoCapAnything V2), MIT
 MOCAP_SHA256=a066593c0daa2ea2c0627e861169a99e0920300df04120e31a93d6089dfafddf
 TORCH=2.14.1+cu130
@@ -64,6 +70,73 @@ for py in "$MLG/bin/python" /opt/tools/ml/bin/python; do
 done
 "$MLG/bin/python" -c 'import onnxruntime as o; assert o.__version__ == "1.32.0" and "CUDAExecutionProvider" in o.get_available_providers()' \
   || ml_fail "the ML set's ONNX Runtime is not the CUDA build 1.32.0"
+
+echo "== the people lanes' code (sharp lip sync, voice clone, speaking still): pinned files only, no weights"
+# pinned_code NAME OWNER/REPO REVISION DEST: the archive at REVISION; only the files ml/code_pins.txt names for NAME reach
+# DEST, each proved by its Git blob id. A file that is absent or different stops the step.
+pinned_code() {
+  rm -rf "/var/tmp/$1-src" "$4"; mkdir -p "/var/tmp/$1-src" "$4"
+  curl -fsSL --retry 5 --retry-all-errors -o "/var/tmp/$1.tgz" "https://github.com/$2/archive/$3.tar.gz"
+  tar xzf "/var/tmp/$1.tgz" --strip-components 1 -C "/var/tmp/$1-src"
+  python3 - "$1" "$SET/code_pins.txt" "/var/tmp/$1-src" "$4" <<'PY' || ml_fail "$1's code is not the pinned files"
+import hashlib, sys
+from pathlib import Path
+name, source, dest = sys.argv[1], Path(sys.argv[3]), Path(sys.argv[4])
+rows = [line.split() for line in open(sys.argv[2]) if line.strip() and not line.startswith("#")]
+rows = [(blob, path) for owner, blob, path in rows if owner == name]
+if not rows:
+    sys.exit(f"code_pins.txt names no file of {name}")
+for blob, path in rows:
+    data = (source / path).read_bytes() if (source / path).is_file() else None
+    got = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() if data is not None else "absent"
+    if got != blob:
+        sys.exit(f"{name}: {path} is {got}, pinned {blob}")
+    (dest / path).parent.mkdir(parents=True, exist_ok=True)
+    (dest / path).write_bytes(data)
+print(f"{name}: {len(rows)} pinned files")
+PY
+  rm -rf "/var/tmp/$1-src" "/var/tmp/$1.tgz"
+}
+# video.face_restore (worker/video_restore.py) imports RestoreFormer++'s network from its folder: the one architecture
+# file, its configuration and the licence. Its training code, losses and face helpers are not kept.
+pinned_code restoreformer wzhouxiff/RestoreFormerPlusPlus "$RESTOREFORMER_REVISION" /opt/tools/restoreformer
+( cd /tmp && "$MLG/bin/python" -I -c 'import sys; sys.path.append("/opt/tools/restoreformer"); from RestoreFormer.modules.vqvae.vqvae_arch import VQVAEGANMultiHeadTransformer' ) \
+  || ml_fail "RestoreFormer++'s network does not import in the GPU set's interpreter"
+# video.lip_sync.sharp (worker/lip_sync_sharp.py) imports LatentSync's model code from its folder. The archive's
+# util.py imports matplotlib, imageio and decord for training and the model code uses one function of it, so that one
+# function is written here; its face finder (InsightFace, non-commercial models) and its training code are not kept.
+pinned_code latentsync bytedance/LatentSync "$LATENTSYNC_REVISION" /opt/tools/latentsync
+printf 'def zero_rank_log(logger, message: str):\n    logger.info(message)\n' > /opt/tools/latentsync/latentsync/utils/util.py
+! grep -rlE "insightface|face_alignment" /opt/tools/latentsync --include=*.py || ml_fail "LatentSync's kept code names a face finder that is not open"
+[ -s /opt/tools/latentsync/configs/unet/stage2_512.yaml ] && [ -s /opt/tools/latentsync/configs/scheduler_config.json ] \
+  && [ -s /opt/tools/latentsync/latentsync/utils/mask.png ] && [ -s /opt/tools/latentsync/LICENSE ] || ml_fail "LatentSync's code is incomplete"
+( cd /tmp && "$MLG/bin/python" -I -c 'import sys; sys.path.append("/opt/tools/latentsync"); from latentsync.models.unet import UNet3DConditionModel' ) \
+  || ml_fail "LatentSync's model code does not import in the GPU set's interpreter"
+# audio.voice_clone (chatterbox) and video.portrait_speak (ampixa-talkinghead): the two packages from their pinned
+# files, and the few packages they import that the GPU set lacks (ml/people.txt). Both pin older torch, transformers
+# and diffusers than this set's; they are installed without their own requirements and proved by the imports below.
+"$UV" pip install --python "$MLG/bin/python" --no-deps --require-hashes --no-build-isolation --no-binary imageio-ffmpeg -r "$SET/people.txt"
+# resemble-perth 1.0.1 (its last release) finds its watermark model with pkg_resources, which setuptools no longer
+# ships (84.2.1 here); without it perth hides the ImportError and PerthImplicitWatermarker is None, so voice clone
+# could not mark a take. Its two lines are written to read the same folder beside the module.
+"$MLG/bin/python" -I - <<'PY' || ml_fail "resemble-perth's model folder lookup could not be rewritten"
+import importlib.util, pathlib
+f = pathlib.Path(importlib.util.find_spec("perth").submodule_search_locations[0]) / "perth_net" / "__init__.py"
+old = 'from pkg_resources import resource_filename\nPREPACKAGED_MODELS_DIR = resource_filename(__name__, "pretrained")'
+new = 'import os\nPREPACKAGED_MODELS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pretrained")'
+text = f.read_text()
+assert old in text or new in text, text[:200]
+f.write_text(text.replace(old, new))
+PY
+pinned_code chatterbox resemble-ai/chatterbox "$CHATTERBOX_REVISION" /opt/tools/src/chatterbox
+pinned_code talkinghead Ampixa/talkinghead "$TALKINGHEAD_REVISION" /opt/tools/src/talkinghead
+"$UV" pip install --python "$MLG/bin/python" --no-deps --no-build-isolation /opt/tools/src/chatterbox /opt/tools/src/talkinghead
+( cd /tmp && "$MLG/bin/python" -I -c 'import perth; from chatterbox.tts_turbo import ChatterboxTurboTTS; assert perth.PerthImplicitWatermarker' ) \
+  || ml_fail "chatterbox does not import in the GPU set's interpreter (audio.voice_clone)"
+# imageio-ffmpeg is built from source (--no-binary): it carries no FFmpeg of its own, so get_ffmpeg_exe() answers the
+# bare name "ffmpeg" (its system fallback), which talkinghead's mux runs from PATH: that name must be the image's FFmpeg.
+( cd /tmp && "$MLG/bin/python" -I -c 'import os, shutil; from ampixa_talkinghead import Avatar; import imageio_ffmpeg; e = imageio_ffmpeg.get_ffmpeg_exe(); w = shutil.which(e); assert w and os.path.realpath(w) == "/usr/bin/ffmpeg", (e, w)' ) \
+  || ml_fail "ampixa-talkinghead does not import in the GPU set's interpreter, or would not run the image's FFmpeg (video.portrait_speak)"
 
 echo "== the weights"
 while read -r folder file bytes sha licence url; do
@@ -118,17 +191,19 @@ mkdir -p /opt/tools/seedvr2
 tar xzf /var/tmp/seedvr2.tgz --strip-components 1 -C /opt/tools/seedvr2
 [ -s /opt/tools/seedvr2/inference_cli.py ] && [ -s /opt/tools/seedvr2/LICENSE ] || ml_fail "SeedVR2's code is incomplete"
 
-echo "== MoGe-2's code (image.geometry): the model and its utils3d, pinned archives, imported from their folders"
-curl -fsSL --retry 5 --retry-all-errors -o /var/tmp/moge.tgz "https://github.com/microsoft/MoGe/archive/$MOGE_REVISION.tar.gz"
-echo "$MOGE_SHA256  /var/tmp/moge.tgz" | sha256sum -c --strict --quiet - || ml_fail "MoGe's code is not the pinned archive"
-curl -fsSL --retry 5 --retry-all-errors -o /var/tmp/utils3d.tgz \
-  "https://github.com/EasternJournalist/utils3d-moge/archive/$UTILS3D_REVISION.tar.gz"
-echo "$UTILS3D_SHA256  /var/tmp/utils3d.tgz" | sha256sum -c --strict --quiet - || ml_fail "utils3d-moge is not the pinned archive"
-mkdir -p /opt/tools/moge/code /opt/tools/moge/utils3d
-tar xzf /var/tmp/moge.tgz --strip-components 1 -C /opt/tools/moge/code
-tar xzf /var/tmp/utils3d.tgz --strip-components 1 -C /opt/tools/moge/utils3d
-[ -s /opt/tools/moge/code/moge/model/v2.py ] && [ -s /opt/tools/moge/code/LICENSE ] && [ -s /opt/tools/moge/utils3d/LICENSE ] \
-  || ml_fail "MoGe's code is incomplete"
+echo "== Depth Anything 3's and Video Depth Anything's code (image.geometry): pinned archives, imported from their folders"
+curl -fsSL --retry 5 --retry-all-errors -o /var/tmp/da3.tgz \
+  "https://github.com/ByteDance-Seed/Depth-Anything-3/archive/$DA3_REVISION.tar.gz"
+echo "$DA3_SHA256  /var/tmp/da3.tgz" | sha256sum -c --strict --quiet - || ml_fail "Depth Anything 3's code is not the pinned archive"
+curl -fsSL --retry 5 --retry-all-errors -o /var/tmp/vda.tgz \
+  "https://github.com/DepthAnything/Video-Depth-Anything/archive/$VDA_REVISION.tar.gz"
+echo "$VDA_SHA256  /var/tmp/vda.tgz" | sha256sum -c --strict --quiet - || ml_fail "Video Depth Anything's code is not the pinned archive"
+mkdir -p /opt/tools/da3/da3 /opt/tools/da3/vda
+tar xzf /var/tmp/da3.tgz --strip-components 1 -C /opt/tools/da3/da3
+tar xzf /var/tmp/vda.tgz --strip-components 1 -C /opt/tools/da3/vda
+[ -s /opt/tools/da3/da3/src/depth_anything_3/api.py ] && [ -s /opt/tools/da3/da3/LICENSE ] \
+  && [ -s /opt/tools/da3/vda/video_depth_anything/video_depth.py ] && [ -s /opt/tools/da3/vda/LICENSE ] \
+  || ml_fail "Depth Anything 3's or Video Depth Anything's code is incomplete"
 
 echo "== LivePortrait's code (video.portrait_animate): its human parts only, imported from its folder"
 # The archive also carries InsightFace's code and X-Pose for its animal mode. InsightFace's face models are
@@ -201,7 +276,7 @@ work="$(mktemp -d)"; mkdir -p "$work/out"; cd "$work"
 /usr/bin/ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=320x180:rate=24:duration=0.5 -c:v libx264 -pix_fmt yuv420p clip.mp4
 /usr/bin/ffmpeg -nostdin -v error -f lavfi -i smptebars=size=320x180 -frames:v 1 ref.png
 /usr/bin/ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=320x240 -frames:v 1 still.png
-TOOLS='"tools":{"ffmpeg":"/usr/bin/ffmpeg","ffprobe":"/usr/bin/ffprobe","models":"/opt/tools/models","seedvr2":"/opt/tools/seedvr2","moge":"/opt/tools/moge","liveportrait":"/opt/tools/liveportrait","mocap":"/opt/tools/mocap","blender":"/opt/render/blender/blender","whisper":"/opt/tools/bin/whisper-cli"},"codec":"h264","room":8'
+TOOLS='"tools":{"ffmpeg":"/usr/bin/ffmpeg","ffprobe":"/usr/bin/ffprobe","models":"/opt/tools/models","seedvr2":"/opt/tools/seedvr2","da3":"/opt/tools/da3","liveportrait":"/opt/tools/liveportrait","latentsync":"/opt/tools/latentsync","mocap":"/opt/tools/mocap","blender":"/opt/render/blender/blender","whisper":"/opt/tools/bin/whisper-cli"},"codec":"h264","room":8'
 echo '{"lines":[{"text":"The kettle is on."}]}' > script.json
 echo '{"kind":"studio.direction.v1","lines":[{"id":"l1","text":"The kettle is on.","curve":[{"t":1,"pause_s":0.3},{"t":3,"emphasis":1,"pace_wps":2.5}]}]}' > direct.json
 /usr/bin/ffmpeg -nostdin -v error -f lavfi -i sine=frequency=180:duration=1.5 -ar 48000 line.wav
@@ -230,7 +305,37 @@ check image.lift_to_splat '{"image":"still.png","depth_scale":2.0,"fov_x_deg":60
 cp /opt/tools/liveportrait/check_face.png face.png
 /usr/bin/ffmpeg -nostdin -v error -loop 1 -i face.png -vf "crop=288:288:'16+12*sin(n/2)':16" -t 0.4 -r 25 \
   -c:v libx264 -pix_fmt yuv420p drive.mp4
-check video.portrait_animate '{"source":"face.png","driving":"drive.mp4","max_frames":6}' "animated.mp4 face.mp4 metrics.json"
+# The people operations' consent record (worker/consent_record.py), bound by hash to the check's own files.
+consent() {
+  "$MLG/bin/python" -I -c 'import hashlib,json,sys
+name, roles, pairs = sys.argv[1], sys.argv[2].split(","), [p.split("=") for p in sys.argv[3:]]
+open(name, "w").write(json.dumps({"schema": "render.consent.v1", "project": "image smoke", "document": "the image check files",
+    "disclosure": True, **dict.fromkeys(roles, True),
+    "inputs": {k: hashlib.sha256(open(v, "rb").read()).hexdigest() for k, v in pairs}}))' "$@"
+}
+consent animate_consent.json face_rights,performance_rights,non_deceptive source=face.png driving=drive.mp4
+check video.portrait_animate '{"source":"face.png","driving":"drive.mp4","consent":"animate_consent.json","max_frames":6}' "animated.mp4 face.mp4 metrics.json"
+# NEEDS WEIGHTS (images/weights/<set>.json): the whole-clip fixes run worker/video_region_fix.py, whose models are in no
+# image. Each case is skipped until every set it names is mirrored and RENDER_WEIGHTS_MIRRORED lists it; a skipped case
+# proves nothing and is not written to $PROVEN.
+check_needs_weights() {
+  for set in $4; do
+    case " ${RENDER_WEIGHTS_MIRRORED:-} " in *" $set "*) ;; *) echo "skip $1: needs weights ($set), not mirrored"; return 0 ;; esac
+  done
+  rm -rf out; mkdir out
+  "$MLG/bin/python" -I "/opt/render/render/worker/${5:-video_region_fix}.py" "${1#*.}" "{\"params\":$2,$TOOLS}" || ml_fail "$1 did not run"
+  for f in $3; do [ -s "out/$f" ] || ml_fail "$1 wrote no $f"; done
+  echo "$1" >> "$PROVEN"
+}
+consent swap_consent.json face_rights,target_rights,non_deceptive video=drive.mp4 face=face.png
+check_needs_weights video.face_swap '{"video":"drive.mp4","face":"face.png","consent":"swap_consent.json","max_frames":4}' "swapped.mp4 report.json" "flux2-klein-4b bfs-head-swap-klein-4b"
+check_needs_weights video.hand_repair '{"video":"clip.mp4","max_frames":4}' "report.json" "sd15-inpaint handrefiner-depth-control"
+# The two repairs of worker/video_restore.py. The face restore needs the consent record made for exactly this clip; the
+# matte is a white box on black, the size of clip.mp4.
+python3 -c 'import hashlib, json; print(json.dumps({"schema": "render.consent.v1", "project": "image smoke", "document": "none: a made test clip", "disclosure": True, "face_rights": True, "inputs": {"video": hashlib.sha256(open("drive.mp4", "rb").read()).hexdigest()}}))' > restore_consent.json
+/usr/bin/ffmpeg -nostdin -v error -f lavfi -i "color=black:size=320x180:rate=24:duration=0.5,drawbox=x=100:y=40:w=120:h=100:color=white:t=fill" -c:v libx264 -pix_fmt yuv420p hard_matte.mp4
+check_needs_weights video.face_restore '{"video":"drive.mp4","consent":"restore_consent.json","max_frames":4}' "restored.mp4 report.json" "restoreformer-pp" video_restore
+check_needs_weights video.matte_refine '{"video":"clip.mp4","matte":"hard_matte.mp4","max_frames":4}' "soft_matte.mp4 report.json" "vitmatte-small-composition-1k" video_restore
 # video.mocap on a still figure drawn on a plain ground: it runs every network on CPU and writes its files; the check
 # itself may refuse (MediaPipe finds no person in a drawn figure), which still proves every network ran: the BVH, the
 # motion and the report are what is required.
@@ -247,25 +352,26 @@ mocap_check
 "$MLG/bin/python" -c 'from diffusers import AutoencoderKL, UNet2DConditionModel; from transformers import WhisperModel; import mediapipe, librosa, peft, omegaconf, rotary_embedding_torch'
 cd /; rm -rf "$work"
 
-python3 - "$SET" "$TORCH" "$SEEDVR2_REVISION" "$MOGE_REVISION" "$UTILS3D_REVISION" "$CLAP/model.safetensors" "$CLAP_FP16_BYTES" "$CLAP_FP16_SHA256" "$CLAP_BIN_URL" \
-  "$LIVEPORTRAIT_REVISION" "$MOCAP_REVISION" <<'PY'
+python3 - "$SET" "$TORCH" "$SEEDVR2_REVISION" "$DA3_REVISION" "$VDA_REVISION" "$CLAP/model.safetensors" "$CLAP_FP16_BYTES" "$CLAP_FP16_SHA256" "$CLAP_BIN_URL" \
+  "$LIVEPORTRAIT_REVISION" "$MOCAP_REVISION" "$LATENTSYNC_REVISION" "$CHATTERBOX_REVISION" "$TALKINGHEAD_REVISION" <<'PY'
 import json, subprocess, sys
-folder, torch, seedvr2, moge, utils3d = sys.argv[1:6]
+folder, torch, seedvr2, da3, vda = sys.argv[1:6]
 liveportrait, mocap = sys.argv[10:12]
+latentsync, chatterbox, talkinghead = sys.argv[12:15]
 rows = [line.split() for line in open(folder + "/models.txt") if line.strip() and not line.startswith("#")]
 # CLAP's fp16 file is made here from the published one (its url), so it is no models.txt row.
 rows.append([*sys.argv[6].split("/", 1), sys.argv[7], sys.argv[8], "Apache-2.0", sys.argv[9]])
-packages = [line.split(" ")[0] for name in ("/requirements.txt", "/pe-core.txt") for line in open(folder + name)
+packages = [line.split(" ")[0] for name in ("/requirements.txt", "/pe-core.txt", "/people.txt") for line in open(folder + name)
             if line[:1].isalnum()]
 used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
 proven = [line.strip() for line in open("/var/tmp/ml-proven.txt") if line.strip()]
-json.dump({"torch": torch, "packages": packages, "seedvr2": seedvr2, "moge": moge, "utils3d_moge": utils3d, "liveportrait": liveportrait, "mocapanything": mocap, "disk_used_mib": used, "weights": [
+json.dump({"torch": torch, "packages": packages, "seedvr2": seedvr2, "depth_anything_3": da3, "video_depth_anything": vda, "liveportrait": liveportrait, "mocapanything": mocap, "latentsync": latentsync, "chatterbox": chatterbox, "talkinghead": talkinghead, "disk_used_mib": used, "weights": [
     {"name": f"{d}/{f}", "bytes": int(n), "sha256": s, "licence": l, "url": u} for d, f, n, s, l, u in rows],
     "tool_ops": [{"op": op, "exit": 0, "missing": []} for op in proven]},
     open("/opt/render/ML.json", "w"), indent=1)
 print(json.dumps({"ml_weights": len(rows), "ml_bytes": sum(int(r[2]) for r in rows), "disk_used_mib": used}))
 PY
-rm -rf /var/tmp/uv-ml /var/tmp/torch-gpu.txt /var/tmp/seedvr2.tgz /var/tmp/moge.tgz /var/tmp/utils3d.tgz /var/tmp/liveportrait.tgz /var/tmp/mocap.tgz /var/tmp/ml-proven.txt
+rm -rf /var/tmp/uv-ml /var/tmp/torch-gpu.txt /var/tmp/seedvr2.tgz /var/tmp/da3.tgz /var/tmp/vda.tgz /var/tmp/liveportrait.tgz /var/tmp/mocap.tgz /var/tmp/ml-proven.txt
 
 # Every file the set wrote is read at run time by the agent's uid, never root. render_cpu.sh opens /opt/tools to all
 # readers as its last step, but this set runs after it, and the files made here (CLAP's fp16 weights, video.mocap's

@@ -5,6 +5,7 @@ Method · `method:structure-a-motion-prompt-as-inputs-then-direction`
 Write a reusable motion-design prompt with an inputs block that makes the agent ask for the user's real material first (states, product name, accent, own clips, a licensed song near a given BPM) and a direction block of hard visual rules.
 
 - Source: https://github.com/charlie947/motion-graphics-skills/blob/229022ebca76972e119e36ada23a1648d51665ab/skills/motion-prompt-writer/SKILL.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/charlie947/motion-graphics-skills)
 - Also called: inputs direction prompt, motion prompt template
 
 ## When to use

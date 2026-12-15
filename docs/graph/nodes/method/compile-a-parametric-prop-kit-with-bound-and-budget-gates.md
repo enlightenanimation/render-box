@@ -6,6 +6,7 @@ Author a game prop as a parametric blueprint with semantic material slots, compi
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/.agents/skills/opengame-prop-kit/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: parametric glb, prop kit, semantic material slots, white-box prop
 
 ## When to use

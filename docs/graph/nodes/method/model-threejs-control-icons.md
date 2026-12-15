@@ -5,6 +5,7 @@ Method · `method:model-threejs-control-icons`
 Pick the real object and reading angle at final size, keep one identifying gap, shape turned parts with tiny shoulder radii so highlights travel, separate material reflectances, light with a shaped PMREM environment and pack an icon atlas.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/model-threejs-control-icons/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: 3d icons, icon atlas, miniature objects
 - '3d icons' also names, in rank order: `project:3dicons`
 

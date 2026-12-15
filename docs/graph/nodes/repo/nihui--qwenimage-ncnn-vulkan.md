@@ -7,6 +7,7 @@ Qwen-Image-2.1 text-to-image as one portable ncnn Vulkan executable with no CUDA
 - Source: https://github.com/nihui/qwenimage-ncnn-vulkan
 - Pinned at: 850b35f54aec35d846aa99c48d42d7f651834cc5
 - Licence: Apache-2.0
+- First published 2026-09-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/nihui/qwenimage-ncnn-vulkan)
 - Also called: ncnn diffusion, qwen image vulkan
 
 ## Links

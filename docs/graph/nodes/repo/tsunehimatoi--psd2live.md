@@ -7,6 +7,7 @@ Layered PSD to rigged 2D character with skeletons, physics hair and presets, age
 - Source: https://github.com/tsunehimatoi/psd2live
 - Pinned at: f4aa42b50410b4cbfdc87729c111cf15c03b5a82
 - Licence: GPL-3.0
+- First published 2026-09-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/tsunehimatoi/psd2live)
 - Also called: PSD rig
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:audit-a-design-against-rams-ten-principles-then-hand-off-a-pla
 Score an existing UI or artefact on Dieter Rams' ten good-design principles, choose one outcome (new design, refine, redesign) and write a planning prompt for it.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/design-is/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: design review, dieter rams, good design principles
 
 ## When to use

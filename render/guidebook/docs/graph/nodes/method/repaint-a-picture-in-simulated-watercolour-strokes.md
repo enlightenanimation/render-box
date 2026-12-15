@@ -5,6 +5,7 @@ Method · `method:repaint-a-picture-in-simulated-watercolour-strokes`
 Repaint a picture with a stroke simulator on simulated paper (wet bleeds, dried edges, back-runs, granulation, reserved lights) where the source only guides placement and colour, and film the painting stroke by stroke.
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/2d-generalist/skills/paint-with-code/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: painting process video, paintkit, watercolour from code
 
 ## When to use

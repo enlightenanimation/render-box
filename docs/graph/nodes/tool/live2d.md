@@ -6,6 +6,7 @@ Proprietary 2D puppet runtime and model format for layered illustrated character
 
 - Source: https://www.live2d.com/en/
 - Licence: proprietary
+- First published 2023-06-23 (day; publication date the page declares) · [source](https://www.live2d.com/en/)
 
 ## Links
 

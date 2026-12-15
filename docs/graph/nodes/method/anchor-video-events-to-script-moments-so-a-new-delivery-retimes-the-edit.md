@@ -5,6 +5,7 @@ Method · `method:anchor-video-events-to-script-moments-so-a-new-delivery-retime
 Author a video as one timeline where reveals, captions and graphics attach to named moments in the script's words; when a new performance changes timing, the measured word times move every anchored event with its meaning.
 
 - Source: https://github.com/hypit-ai/hypit/blob/3297121b44aec2483d73b9f9615dfd25d85e875a/skills/hypit/SKILL.md
+- First published 2026-07-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/hypit-ai/hypit)
 - Also called: hypit, semantic composition, speech-timed motion graphics, word anchored edit
 - 'hypit' also names, in rank order: `repo:hypit-ai/hypit`
 

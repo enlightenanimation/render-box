@@ -7,6 +7,7 @@ Parametric CAD with constrained sketches and replayable feature history; threads
 - Source: https://github.com/materializr-cad/materializr
 - Pinned at: 9a15d4ef6a923947e57d792e16ee8c41f92ff879
 - Licence: GPL-3.0
+- First published 2026-05-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/materializr-cad/materializr)
 - Also called: parametric cad
 - 'parametric cad' also names, in rank order: `op:cad.build`, `tool:freecad`
 

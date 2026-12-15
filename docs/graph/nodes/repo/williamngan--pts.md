@@ -7,6 +7,7 @@ TypeScript library for visualization and creative coding: geometry, vectors, sou
 - Source: https://github.com/williamngan/pts
 - Pinned at: c9f3d9ba08ea1a2285e178f0d0a4d8b159b8e2c2
 - Licence: Apache-2.0
+- First published 2017-03-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/williamngan/pts)
 - Also called: pts.js
 
 ## Links

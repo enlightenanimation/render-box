@@ -1,0 +1,24 @@
+{
+ "objects": [
+  {
+   "name": "red_cube",
+   "body": "red_cube",
+   "category": "red_cube",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.08,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  },
+  {
+   "name": "blue_cube",
+   "body": "blue_cube",
+   "category": "blue_cube",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.08,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  }
+ ]
+}

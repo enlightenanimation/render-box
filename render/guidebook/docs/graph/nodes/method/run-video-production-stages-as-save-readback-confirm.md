@@ -5,6 +5,7 @@ Method · `method:run-video-production-stages-as-save-readback-confirm`
 Produce a story video in stages (script, assets, storyboard, frames, clips); each stage reads only confirmed inputs, saves its result to the project canvas, reads it back to check, shows it, and waits for the user; a chat summary never stands in for a saved result and a started task is not a finished media file.
 
 - Source: https://github.com/hbai-ltd/toonflow-app/blob/4c38a988cf15864603b322baa1cf23be2e4f1bad/packages/skills/v118workflow/SKILL.md
+- First published 2026-01-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/HBAI-Ltd/Toonflow-app)
 - Also called: novel to video pipeline, staged video production agent, toonflow workflow
 
 ## When to use

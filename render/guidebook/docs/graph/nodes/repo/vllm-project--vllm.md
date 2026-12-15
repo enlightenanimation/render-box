@@ -7,6 +7,7 @@ High-throughput open model serving engine with speculative decoding and quantise
 - Source: https://github.com/vllm-project/vllm
 - Pinned at: 04e567badea97c485316d8a1bfd97fea0138419c
 - Licence: Apache-2.0
+- First published 2023-02-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/vllm-project/vllm)
 - Also called: vllm
 
 ## Links

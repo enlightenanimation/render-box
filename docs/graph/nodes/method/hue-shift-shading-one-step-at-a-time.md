@@ -5,6 +5,7 @@ Method · `method:hue-shift-shading-one-step-at-a-time`
 Shade pixel art by rotating shadows toward blue/purple and highlights toward yellow/orange, one step at a time from a fixed light, on ramps of 3-5 colours that share dark steps across materials.
 
 - Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/palette/SKILL.md
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: PICO-8, hue shifting, palette ramps, pixel shading
 - 'hue shifting' also names, in rank order: `method:shade-pixel-art-with-form-clusters-and-selective-outlines`
 

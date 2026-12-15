@@ -7,6 +7,7 @@ ComfyUI workflow: prompt to front/left/back/right views, then Pixal3D Multiview 
 - Source: https://github.com/pixelartistry/PixelArtistry-Pixal3D-Multiview
 - Pinned at: 130b99e44c15e92a9934b53f955eac8e14626831
 - Licence: MIT
+- First published 2026-09-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/pixelartistry/PixelArtistry-Pixal3D-Multiview)
 
 ## Links
 

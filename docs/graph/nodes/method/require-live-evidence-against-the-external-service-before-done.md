@@ -5,6 +5,7 @@ Method · `method:require-live-evidence-against-the-external-service-before-done
 Offline checks cannot prove a reverse-engineered external service still behaves as captured; confirm the checkout is current before starting, and before claiming done exercise the change against the real service and keep the artefact.
 
 - Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/skills/live-verify/SKILL.md
+- First published 2026-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/ffroliva/gflow-cli)
 - Also called: external service check, live verify, preflight freshness
 
 ## When to use

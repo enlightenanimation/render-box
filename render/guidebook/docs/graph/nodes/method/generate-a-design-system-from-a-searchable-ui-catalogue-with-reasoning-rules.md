@@ -5,6 +5,7 @@ Method · `method:generate-a-design-system-from-a-searchable-ui-catalogue-with-r
 Before writing UI, query a local catalogue of styles, palettes, font pairs and UX rules with one dominant intent, apply product reasoning rules, and persist a master design file with page overrides and exported tokens.
 
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/ui-ux-pro-max/SKILL.md
+- First published 2025-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)
 - Also called: DTCG tokens, design system generator, design tokens export, ui style search, ui-ux-pro-max
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:write-a-canvas-chart-plugin-as-custom-series-or-primitive`
 Decide what a chart idea is before drawing: a new way to draw data is a custom series, a decoration of one series a series primitive, of the pane a pane primitive, DOM overlays go on the pane; scaffold, reuse the toolkit, and test with unit, screenshot and interaction layers.
 
 - Source: https://github.com/tradingview/lightweight-charts/blob/a7beaab2bb758e247b3298e98e2d89d8b0004453/.github/skills/lightweight-charts-plugin-authoring/SKILL.md
+- First published 2019-05-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/tradingview/lightweight-charts)
 - Also called: custom series, financial chart overlay, lightweight charts plugin, pane primitive, series primitive
 
 ## When to use

@@ -7,6 +7,7 @@ Monocular video to 3D motion on arbitrary skeletons, including cross-species tra
 - Source: https://github.com/phongdaot/MocapAnything
 - Pinned at: c99fb22c2f6001958c73c197065322b98ca0b93b
 - Licence: MIT
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/phongdaot/MocapAnything)
 - Also called: any skeleton
 
 ## Links

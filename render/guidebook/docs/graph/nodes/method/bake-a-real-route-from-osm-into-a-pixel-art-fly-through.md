@@ -5,6 +5,7 @@ Method · `method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through`
 Route between places, bake real building footprints, land cover, landmarks and elevation along the road from OSM and terrain data, generate pixel-art scenery at a quoted cost level, and play it as a scroll-driven first-person web viewer with a screenshot self-check.
 
 - Source: https://github.com/jonwheatley/pixel-path/blob/74341a96bb81e95aa62137b435512c91d7355301/README.md
+- First published 2026-10-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/jonwheatley/pixel-path)
 - Also called: OSM to pixel art, pixel path, pixel road trip
 - 'pixel path' also names, in rank order: `repo:jonwheatley/pixel-path`
 

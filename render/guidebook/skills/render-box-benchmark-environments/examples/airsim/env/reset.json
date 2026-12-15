@@ -1,0 +1,27 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "site:target/pos",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5,
+     0.8
+    ],
+    "hi": [
+     1.5,
+     1.5,
+     1.6
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

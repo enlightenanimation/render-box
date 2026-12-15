@@ -7,6 +7,7 @@ Single-file C++20/CUDA MiniMax H3 inference engine with no Python, INT4 and NVFP
 - Source: https://github.com/sfumato-ai/tela
 - Pinned at: cfbea426bfa9b0b19b799687b8ea09814d37d7fd
 - Licence: unknown
+- First published 2026-11-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/sfumato-ai/tela)
 - Also called: h3 engine, tela
 
 ## Links

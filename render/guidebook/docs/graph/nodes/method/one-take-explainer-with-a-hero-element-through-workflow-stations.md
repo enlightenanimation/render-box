@@ -5,6 +5,7 @@ Method · `method:one-take-explainer-with-a-hero-element-through-workflow-statio
 Lay the product workflow out as interface stations on one big canvas; one hero element (ball, cursor, file) travels through them while each station reacts, the camera follows without cutting, and a final pull-out reveals the whole course; render from code to MP4 with sound.
 
 - Source: https://github.com/barty-bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/explainer-default/SKILL.md
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Barty-Bart/motion-graphics)
 - Also called: camera follow explainer, continuous shot explainer, hero element, one take product animation
 
 ## When to use

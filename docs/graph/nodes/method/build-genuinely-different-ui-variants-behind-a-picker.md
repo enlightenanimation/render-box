@@ -5,6 +5,7 @@ Method · `method:build-genuinely-different-ui-variants-behind-a-picker`
 Build several structurally different versions of a UI piece, render them behind a live picker, let the person flip through and promote one.
 
 - Source: https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/prototype/SKILL.md
+- First published 2026-03-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/emilkowalski/skills)
 - Also called: design options picker, prototype variants
 
 ## When to use

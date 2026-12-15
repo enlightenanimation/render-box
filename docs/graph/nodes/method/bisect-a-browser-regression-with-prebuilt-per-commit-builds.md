@@ -5,6 +5,7 @@ Method · `method:bisect-a-browser-regression-with-prebuilt-per-commit-builds`
 Find the upstream commit behind a regression by bisecting prebuilt per-commit browser builds or published package versions side by side, without a browser checkout or build.
 
 - Source: https://github.com/microsoft/playwright/blob/61be99fb36d639fb774436f3b1a95d86c9069261/.claude/skills/playwright-bisect-chromium/SKILL.md
+- First published 2019-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/playwright)
 - Also called: chromium bisect, regression between releases, version bisect
 
 ## When to use

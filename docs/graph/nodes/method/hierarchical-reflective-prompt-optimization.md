@@ -5,6 +5,7 @@ Method · `method:hierarchical-reflective-prompt-optimization`
 Improve a prompt by analysing failed eval items in batches, merging failure modes across batches, then rewriting the prompt once per top failure mode and keeping only rewrites that score better.
 
 - Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/src/opik_optimizer/algorithms/hierarchical_reflective_optimizer/prompts.py
+- First published 2023-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/comet-ml/opik)
 - Also called: HRPO, failure-mode prompt repair, reflective prompt optimizer
 
 ## When to use

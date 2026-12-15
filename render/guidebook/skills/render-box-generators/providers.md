@@ -5,8 +5,9 @@
 For [SuperDirector](SKILL.md#hosted-superdirector), check live `gen_models`
 once for the current brief. The direct provider notes below cannot establish hosted support or pricing.
 
-- Compare eligible Omni and Veo rows by mode, resolution, duration and reference limits. Check video
-  reference capacity at the requested duration. Never drop inputs to fit. A reference cannot guarantee
+- Send all approved `reference_image` views and `reference_video` clips together, up to the model's limits
+  ([references](references.md)). Compare eligible Omni and Veo rows by mode, resolution, duration and reference
+  limits. Check video reference capacity at the requested duration. Never drop inputs to fit. A reference cannot guarantee
   a camera path or a particular first frame. Review the transition between endpoints.
 - For a new picture from words check `image.generate` with `t2i`. For edits from fresh photos omit
   `previousJobId`. Inspect beyond the mask and composite original pixels where exact preservation matters.
@@ -73,6 +74,7 @@ difference in `lessons.md`. A figure marked (third party) was not confirmed on t
 - Text, one image as first frame, or first and last frames (interpolation 3 to 10 s; the last frame needs a first).
 - Up to 6 reference images (at most 3 per character, 2 characters). Reference videos: 1 clip up to 3 s for an 11 to
   15 s output, or up to 3 clips up to 3 s each for 3 to 10 s; their audio is ignored. **No audio input.**
+  Hosted `r2v` on 14 December 2026 accepted 6 images of one person and a whole 21 s clip ([references](references.md)).
 - 3 to 15 s; 16:9 or 9:16; 360p, 720p (default), 1080p and 4K (the last two upscaled). Native audio, always returned.
 - No negative-prompt field, no seed, no temperature, no system instructions: negatives go in the prompt in plain words.
 - Extension appends 3 to 10 s a turn from the last 10 s, up to 30 s. `store=false` blocks later edits by

@@ -5,6 +5,7 @@ Method · `method:route-sprite-requests-to-a-generated-master-or-a-deterministic
 Route a pixel-art request by asset kind: characters, creatures and effects get one image-model master then deterministic rig animation; props and terrain are drawn from a JSON spec of pixel, rect, line, ellipse and polygon commands; tilesets as one atlas.
 
 - Source: https://github.com/johnkinyanjui/sprite-maker/blob/9de73a6136a1a045af2e8769349fbadc17dbef69/README.md
+- First published 2026-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/JohnKinyanjui/sprite-maker)
 - Also called: pixel art agent, sprite generation, sprite rig
 - 'pixel art agent' also names, in rank order: `repo:eyamans/texel-studio`
 - 'sprite generation' also names, in rank order: `method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair`, `method:choose-generated-asset-sources-by-type-and-budget`, `method:codex-gpt-image-2-5-flare`

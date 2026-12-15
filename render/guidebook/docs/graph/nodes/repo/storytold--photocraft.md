@@ -7,6 +7,7 @@ Rust layered image and PSD editor; 500+ commands exposed equally to UI, CLI and 
 - Source: https://github.com/storytold/photocraft
 - Pinned at: 0f946f6d575ff5382eee741a05b8df9185f215c2
 - Licence: Apache-2.0
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/storytold/photocraft)
 
 ## Links
 

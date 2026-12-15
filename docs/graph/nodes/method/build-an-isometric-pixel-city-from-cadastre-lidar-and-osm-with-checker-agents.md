@@ -5,6 +5,7 @@ Method · `method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with
 An agent sets up a town from open national data (cadastre footprints, lidar heights, orthophoto, OSM), renders 2.3 km tiles as isometric pixel art, hands landmarks to a modeller agent writing per-building scripts, and sends read-only checker agents to compare renders with orthophoto and lidar crops.
 
 - Source: https://github.com/adamklatovsky/izomapa/blob/5eec31ab479f648c23607750efd56e372e275c3e/CLAUDE.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/adamklatovsky/izomapa)
 - Also called: checker subagents, isometric city map, lidar building heights, pixel art map, simcity style map
 - 'isometric city map' also names, in rank order: `repo:statecraft-labs/isometric-cities`
 

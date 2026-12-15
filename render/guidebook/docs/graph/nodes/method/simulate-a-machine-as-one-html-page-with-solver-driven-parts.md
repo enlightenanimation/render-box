@@ -5,6 +5,7 @@ Method · `method:simulate-a-machine-as-one-html-page-with-solver-driven-parts`
 From one line naming a machine, build one self-contained Three.js page at real scale and materials whose motion and displayed numbers come from a small solver, with explode, cutaway, x-ray and break modes, plus a short film.
 
 - Source: https://github.com/AirsupHQ/machine-skill/blob/e0bd066ac5beaf48512935de2fc0f0e55636853a/SKILL.md
+- First published 2026-10-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/AirsupHQ/machine-skill)
 - Also called: how it works 3d, interactive engine model, machine simulation
 
 ## When to use

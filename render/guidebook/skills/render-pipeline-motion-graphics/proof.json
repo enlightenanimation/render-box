@@ -1,0 +1,1222 @@
+{
+ "schema": "render.kind_proof.v1",
+ "kind": "motion-graphics",
+ "date": "2026-12-14",
+ "where": "one t2d-standard-16 farm machine (round r1215-024318-c078), open engine operations stage by stage; nothing ran on the Mac",
+ "ref": "0f086f156c",
+ "piece": "12 s kinetic type piece, 1280x720 and 720x1280 at 30 fps, designed hits and a code-written bed",
+ "result": "pass",
+ "operations": [
+  "ffmpeg.run",
+  "image.sheet",
+  "measure.cuts",
+  "measure.layout",
+  "measure.visual",
+  "media.concat",
+  "media.probe",
+  "media.verify",
+  "mix.build",
+  "sound.design",
+  "sound.measure",
+  "svg.render",
+  "video.frames",
+  "web.capture"
+ ],
+ "checks": [
+  {
+   "check": "brief: every constraint named and measurable",
+   "pass": true,
+   "measured": {
+    "message": "one source renders every format",
+    "audience": "small marketing teams",
+    "length_s": 12,
+    "formats": [
+     "16:9 1280x720",
+     "9:16 720x1280"
+    ],
+    "fps": 30,
+    "font": "DejaVu Sans",
+    "colours": [
+     "#14213d",
+     "#f4efe6",
+     "#fca311",
+     "#3fa7d6"
+    ],
+    "claims": [
+     "every format from one source"
+    ],
+    "loudness_lufs": -14
+   }
+  },
+  {
+   "check": "copy: read time fits and each line held 1 s or more",
+   "pass": true,
+   "measured": {
+    "words": 16,
+    "read_s": 6.4
+   }
+  },
+  {
+   "check": "style-frames: measure.layout on f0.svg",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "L00_text_present",
+      "kind": "blocker",
+      "limit": ">= 1",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 2,
+      "where": []
+     },
+     {
+      "id": "L01_expected_text",
+      "kind": "blocker",
+      "limit": "all present",
+      "reason": "the call lists no expected text",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "L02_overflow",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L03_overlap",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L04_safe_area",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L05_small_text",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L06_contrast",
+      "kind": "blocker",
+      "limit": 4.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 7.9,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "style-frames: measure.layout on f1.svg",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "L00_text_present",
+      "kind": "blocker",
+      "limit": ">= 1",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 2,
+      "where": []
+     },
+     {
+      "id": "L01_expected_text",
+      "kind": "blocker",
+      "limit": "all present",
+      "reason": "the call lists no expected text",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "L02_overflow",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L03_overlap",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L04_safe_area",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L05_small_text",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L06_contrast",
+      "kind": "blocker",
+      "limit": 4.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 6.775,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "style-frames: measure.layout on f2.svg",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "L00_text_present",
+      "kind": "blocker",
+      "limit": ">= 1",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 2,
+      "where": []
+     },
+     {
+      "id": "L01_expected_text",
+      "kind": "blocker",
+      "limit": "all present",
+      "reason": "the call lists no expected text",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "L02_overflow",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L03_overlap",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L04_safe_area",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L05_small_text",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L06_contrast",
+      "kind": "blocker",
+      "limit": 4.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 7.9,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "style-frames: measure.layout on f3.svg",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "L00_text_present",
+      "kind": "blocker",
+      "limit": ">= 1",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 2,
+      "where": []
+     },
+     {
+      "id": "L01_expected_text",
+      "kind": "blocker",
+      "limit": "all present",
+      "reason": "the call lists no expected text",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "L02_overflow",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L03_overlap",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L04_safe_area",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L05_small_text",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L06_contrast",
+      "kind": "blocker",
+      "limit": 4.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 6.775,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "storyboard: one frame per beat, every transition named",
+   "pass": true,
+   "measured": {
+    "beats": 4
+   }
+  },
+  {
+   "check": "animatic: measure.cuts against 3 planned cuts",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "C00_picture_changes",
+      "kind": "blocker",
+      "limit": 0.01,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.77002,
+      "where": []
+     },
+     {
+      "id": "C01_planned_cuts_found",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C02_no_spurious_cuts",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C03_cut_offset_frames",
+      "kind": "warning",
+      "limit": 0.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.0,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "animatic: length equal to the plan within one frame",
+   "pass": true,
+   "measured": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "frames": "360",
+    "pix_fmt": "yuv420p",
+    "duration_s": 12.0
+   }
+  },
+  {
+   "check": "animation: measure.cuts against 3 planned cuts",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "C00_picture_changes",
+      "kind": "blocker",
+      "limit": 0.01,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.76693,
+      "where": []
+     },
+     {
+      "id": "C01_planned_cuts_found",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C02_no_spurious_cuts",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "C03_cut_offset_frames",
+      "kind": "warning",
+      "limit": 0.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.0,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "animation: hold frames match the measured style frames (measure.visual)",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "V00_frames",
+      "kind": "blocker",
+      "limit": "equal",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": {
+       "candidate": 4,
+       "reference": 4
+      },
+      "where": []
+     },
+     {
+      "id": "V01_not_blank",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "V1_ssim",
+      "kind": "warning",
+      "limit": 0.85,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.98706,
+      "where": []
+     },
+     {
+      "id": "V1_psnr",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no min_psnr was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 33.222,
+      "where": []
+     },
+     {
+      "id": "V1_l2",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no max_l2 was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 0.021823,
+      "where": []
+     },
+     {
+      "id": "V1_delta_e",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no max_delta_e was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 1.4378,
+      "where": []
+     },
+     {
+      "id": "V05_match",
+      "kind": "warning",
+      "limit": null,
+      "reason": "likeness: mean over frames of SSIM times (1 - colour difference / 30)",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.9509,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "animation: each hold lasts 1 s or more after its entrance",
+   "pass": true,
+   "measured": {
+    "hold_s": 2.4
+   }
+  },
+  {
+   "check": "sound: mix.build social profile met",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "loudness_integrated_lufs",
+      "kind": "blocker",
+      "limit": [
+       -15.0,
+       -13.0
+      ],
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": -14.23,
+      "where": []
+     },
+     {
+      "id": "true_peak_dbtp",
+      "kind": "blocker",
+      "limit": -1.0,
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": -1.27,
+      "where": []
+     },
+     {
+      "id": "clipping_samples",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "limiter_reduction_db",
+      "kind": "warning",
+      "limit": 6.0,
+      "reason": "the limiter pulls the loudest peaks down hard: lower the hottest lane or clip",
+      "status": "fail",
+      "tool": "render-box sound v1",
+      "value": 8.24,
+      "where": []
+     },
+     {
+      "id": "stems_null_dbfs",
+      "kind": "blocker",
+      "limit": -100.0,
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": -134.95,
+      "where": []
+     },
+     {
+      "id": "dialogue_band_index",
+      "kind": "blocker",
+      "limit": 0.7,
+      "reason": "no dialogue speaks in this mix",
+      "status": "not_applicable",
+      "tool": "render-box sound v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "determinism_null_dbfs",
+      "kind": "blocker",
+      "limit": null,
+      "reason": "no reference mix was sent",
+      "status": "not_applicable",
+      "tool": "render-box sound v1",
+      "value": null,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "sound: loudness -14 LUFS, true peak -1 dBTP, each hit within one frame",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "loudness_integrated_lufs",
+      "kind": "warning",
+      "limit": [
+       -15.0,
+       -13.0
+      ],
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": -14.23,
+      "where": []
+     },
+     {
+      "id": "true_peak_dbtp",
+      "kind": "blocker",
+      "limit": -1.0,
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": -1.27,
+      "where": []
+     },
+     {
+      "id": "clipping_samples",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "silent_throughout",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box sound v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "longest_gap_s",
+      "kind": "warning",
+      "limit": null,
+      "reason": "no max_gap_s was asked for",
+      "status": "not_applicable",
+      "tool": "render-box sound v1",
+      "value": 0.0,
+      "where": []
+     },
+     {
+      "id": "cue_onsets_on_time",
+      "kind": "blocker",
+      "limit": 0,
+      "reason": "no cue in the sheet expects an onset",
+      "status": "not_applicable",
+      "tool": "render-box sound v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "determinism_null_dbfs",
+      "kind": "blocker",
+      "limit": null,
+      "reason": "no reference render was sent",
+      "status": "not_applicable",
+      "tool": "render-box sound v1",
+      "value": null,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "deliver: media.verify {\"width\": 1280, \"height\": 720, \"fps\": 30, \"duration_s\": 12, \"audio\": \"required\"}",
+   "pass": true,
+   "measured": {
+    "duration_s": 12.0,
+    "sha256": "34b6c938959cfbe6a3c4b0afd0b72145cf3f87c6cc984f597f0ca6ba3942bb82",
+    "bytes": 553473
+   }
+  },
+  {
+   "check": "deliver: media.verify {\"width\": 720, \"height\": 1280, \"duration_s\": 12}",
+   "pass": true,
+   "measured": {
+    "duration_s": 12.0,
+    "sha256": "62d3f49b9864d3b01a66192f2e993679d3ace612dcbf10445e8db45de921cc6a",
+    "bytes": 519161
+   }
+  },
+  {
+   "check": "deliver: measure.layout on v0.svg",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "L00_text_present",
+      "kind": "blocker",
+      "limit": ">= 1",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 2,
+      "where": []
+     },
+     {
+      "id": "L01_expected_text",
+      "kind": "blocker",
+      "limit": "all present",
+      "reason": "the call lists no expected text",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "L02_overflow",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L03_overlap",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L04_safe_area",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L05_small_text",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L06_contrast",
+      "kind": "blocker",
+      "limit": 4.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 7.9,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "deliver: measure.layout on v1.svg",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "L00_text_present",
+      "kind": "blocker",
+      "limit": ">= 1",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 2,
+      "where": []
+     },
+     {
+      "id": "L01_expected_text",
+      "kind": "blocker",
+      "limit": "all present",
+      "reason": "the call lists no expected text",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": null,
+      "where": []
+     },
+     {
+      "id": "L02_overflow",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L03_overlap",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L04_safe_area",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L05_small_text",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "L06_contrast",
+      "kind": "blocker",
+      "limit": 4.5,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 6.775,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "review: review sheet of the delivered version made",
+   "pass": true,
+   "measured": {
+    "frames": 9
+   }
+  }
+ ],
+ "not_run": [
+  "style-frames: a person picks one direction (no person in this run; one direction made)",
+  "sound: score.from_cuts (it needs a cue sheet; the bed is written by code at 120 bpm, so the cuts already sit on beats)",
+  "review: client notes and final approval (a person's stage)"
+ ],
+ "notes": "",
+ "image": "render-gce-20261215-021007",
+ "harness_commit": "78285b4b6d7ee0047343f972232c4efc8568e3b9",
+ "steps": [
+  {
+   "stage": "brief",
+   "operation": "write brief.json",
+   "outputs": {
+    "brief.json": "c8bb00052eb86135ebb46734707c04ba723c225fab55af416830299fa454ebf9"
+   },
+   "note": "every constraint named with a number"
+  },
+  {
+   "stage": "copy",
+   "operation": "write copy.json",
+   "outputs": {
+    "copy.json": "e1b73ffef783764c55d0375e164e4f066a63e286849ef087885bb0bcaf21b498"
+   },
+   "note": "on-screen copy, one row a beat; no voice"
+  },
+  {
+   "stage": "style-frames",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/image.png": "0865a036d6a9fbf3e6eac75137c940a24da72328c14fe8c713e48d714b140796"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "4356d4ac2e3346446bcd18630cce098fc80dc5e1de91d9d558a6d04b5c728501"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "a2a03cbafc69596609c66d434aa694740607070e6299d7d06aa5460f723b06fe"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.0,
+   "outputs": {
+    "out/image.png": "263531e86ad76c8354da33e269d6e48c89e7598e55b194407024d1bfc4c37d06"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "measure.layout",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/metrics.json": "29f2b0f738d104218824ea95aed0279ce756656b26539c3d88be636012e7ce67"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "measure.layout",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/metrics.json": "b7cfb85bcbdb787d3470c7dd595fd5c5e7c9ceceae7f8e6571f9a4c637daf151"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "measure.layout",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/metrics.json": "9f73f2ff008bf5c5eb3bdb8af4447839e58f93a1694a1e92ece19c01c7a0cb1f"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "measure.layout",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/metrics.json": "64e51611f66e656206aadfdf31346cb417c8bb647467e0f2779886d1601dde47"
+   }
+  },
+  {
+   "stage": "style-frames",
+   "operation": "image.sheet",
+   "exit": 0,
+   "seconds": 0.3,
+   "outputs": {
+    "out/sheet.json": "68226d33a3a6effca01614091cc0d5c27baf327dadb4a644b1725cd55e59d46e",
+    "out/sheet.png": "7cd8d58ed4670fc38fae4b0a62c05f34ebcb0ba005cefeb1fb6bfdb0d8230391"
+   }
+  },
+  {
+   "stage": "storyboard",
+   "operation": "write board.json",
+   "outputs": {
+    "board.json": "b81a3414ddca260feaa2ed588e7ad89d6681d0d363607a1bc2c4f2cabcec6399"
+   },
+   "note": "one frame a beat, transition named under each"
+  },
+  {
+   "stage": "animatic",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.3,
+   "outputs": {
+    "out/a.mp4": "bcaf617edcdbdfa66c815dd3888121889b1c2ea21d9809734a700711108d0feb"
+   }
+  },
+  {
+   "stage": "animatic",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "f7d20410f96353625453af3d8b60241cb95a4987db563478319479c7d94485ba"
+   }
+  },
+  {
+   "stage": "animatic",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "c5189a05786a3023416414e9f740a51cbd9fe0f54ed4d59230398becdd6095ff"
+   }
+  },
+  {
+   "stage": "animatic",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "cf35c1a32d55d00c54dedcdcb1af9d111218b7db345f23ce9cbacb46e36879cb"
+   }
+  },
+  {
+   "stage": "animatic",
+   "operation": "media.concat",
+   "exit": 0,
+   "seconds": 1.3,
+   "outputs": {
+    "out/output.mp4": "0b143711fbd7bd460f7a7594db08dccacf354d90fe6e6df647936eaa917f383e"
+   }
+  },
+  {
+   "stage": "animatic",
+   "operation": "measure.cuts",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/metrics.json": "b7f349b3b8cebb08152838a2229ea9f1acf895429051fd91853be880a50b312c"
+   }
+  },
+  {
+   "stage": "animatic",
+   "operation": "media.probe",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/probe.json": "01ac66106459885cba8059d8cb7d1754d447e329828516f16ced826bcd3106a9"
+   }
+  },
+  {
+   "stage": "animation",
+   "operation": "write index.html",
+   "outputs": {
+    "index.html": "7115cc0939dfc35d1b0dd42830cfce9d2ea98fdf8cd368ea9256f66ba0097507"
+   },
+   "note": "one timeline in code, every frame a function of t"
+  },
+  {
+   "stage": "animation",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 7.9,
+   "outputs": {
+    "out/capture.mp4": "13fc37f34a5cebfaa152d2d17095f5a7b05958389591adc944f47a2b7ac350d6"
+   }
+  },
+  {
+   "stage": "animation",
+   "operation": "measure.cuts",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/metrics.json": "13d849703d87a8af45afec67d49163146866cc1bf93afe694b4ee64c59a99076"
+   }
+  },
+  {
+   "stage": "animation",
+   "operation": "video.frames",
+   "exit": 0,
+   "seconds": 0.8,
+   "outputs": {
+    "out/frame_0001.png": "f6bd746b03760e6834ffca17fc45c80933f5ed62fbb7d1cf4c55a6a911198b20",
+    "out/frame_0002.png": "46f5915e95582674ed06e5b7eb32617fc0facc67e4d09052d36e51e47d16ae25",
+    "out/frame_0003.png": "662a41733ea03ec15e9d35f528a3423e2d534af51cbdc58413f65e0edf568dad",
+    "out/frame_0004.png": "cab273d1d5a22ccfc9ce378c9b03da8c68af71e140dd0ccf7f67abf47abe41ca"
+   }
+  },
+  {
+   "stage": "animation",
+   "operation": "measure.visual",
+   "exit": 0,
+   "seconds": 1.1,
+   "outputs": {
+    "out/heatmap.png": "3cc150404905bc045a6a213a31e8681a8ce7f820aaac011bb6bb4758fdc5736b",
+    "out/metrics.json": "fee323d9784f98d2882949ca6d581b67490e98b856e1d8ad4807f635c65d215b"
+   }
+  },
+  {
+   "stage": "sound",
+   "operation": "sound.design",
+   "exit": 0,
+   "seconds": 2.4,
+   "outputs": {
+    "out/design/hit.wav": "990ae3c687f0998a81dc1f7b6d011c71afcc1908a5af349fb12a0b73d41fdc4b",
+    "out/metrics.json": "0e300d860b42632f62c9fc7615944109193318e0498cbbdac3fbe6c7110b0a1e"
+   }
+  },
+  {
+   "stage": "sound",
+   "operation": "mix.build",
+   "exit": 0,
+   "seconds": 1.7,
+   "outputs": {
+    "out/metrics.json": "e1ca4ab2dc4ec31a8437123cf5f9aad4e04a4179a1a27bba53ffebe5d85fed44",
+    "out/mix.json": "5c3de3b8287aa575e621a6896e05cb3a0c4a63db7ab7c8de5a8e471d982eee9f",
+    "out/mix.wav": "2d24bf96959942b98fcfbd1c9f498aad85958a54ff2c934c809da1721064d816",
+    "out/stems/foley.wav": "5b99b14d12ac6ee6b574583fef6b199dcab2381fd3e04a59582b8e1e0dc1b898",
+    "out/stems/music.wav": "6b2a4db4b0d4f1cde12ded4a0972c1b63765b7cc89c406fd70bc4de20ac2530a"
+   }
+  },
+  {
+   "stage": "sound",
+   "operation": "sound.measure",
+   "exit": 0,
+   "seconds": 1.3,
+   "outputs": {
+    "out/metrics.json": "9dbf350b0807de42178d3c103845a124c849c14ccec8472c25625cd899e2deb0"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.5,
+   "outputs": {
+    "out/a.mp4": "34b6c938959cfbe6a3c4b0afd0b72145cf3f87c6cc984f597f0ca6ba3942bb82"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "media.verify",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/verify.json": "975577213b75ca3f90733a45ea21746e0ccefe9e575bd60325e28bf29529fc33"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "web.capture",
+   "exit": 0,
+   "seconds": 5.7,
+   "outputs": {
+    "out/capture.mp4": "1486296da55e093382c5be7ddfc784ed759b667f112812f5ea6bc0eebf15473c"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.5,
+   "outputs": {
+    "out/a.mp4": "62d3f49b9864d3b01a66192f2e993679d3ace612dcbf10445e8db45de921cc6a"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "media.verify",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/verify.json": "5a238165e84f7e922be49445adbd1c0449285875291f500e27e9ccce27294789"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "measure.layout",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/metrics.json": "0f04563a143c9b7803f9a76640839696d8086b42b6ea932501b12ab79382c420"
+   }
+  },
+  {
+   "stage": "deliver",
+   "operation": "measure.layout",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/metrics.json": "1d651966d054fc16d5092879bf823c49d49b6814bc252543e5c472d1fed2c3c7"
+   }
+  },
+  {
+   "stage": "review",
+   "operation": "video.frames",
+   "exit": 0,
+   "seconds": 1.4,
+   "outputs": {
+    "out/frame_0001.png": "3dcb4c59fe5c2b43c6cb391318482a4ebe152ffd9062564570e43dcad4e4de7e",
+    "out/frame_0002.png": "88bf300d4b917d97a8adf43ceaa6bea61e3816b92e83feb7bc478dc75c5df3b9",
+    "out/frame_0003.png": "ccb90730f69e6faa51c55b310d8aefa80c40defdd19e8f267a8504562e3ca451",
+    "out/frame_0004.png": "3a5f34617e22690e34e0393b57f14ce2d35fc39c5c8a3b442b8bbf2f52242bb9",
+    "out/frame_0005.png": "a8161e3ca4a077790d20943511acf374c00bb55538d3e30d7c94b4f731f5e434",
+    "out/frame_0006.png": "47801d60bcb784ded0ccb2ff7dc6a405b62486b992272e06d17220e3d9db84f6"
+   },
+   "more_outputs": 3
+  }
+ ]
+}

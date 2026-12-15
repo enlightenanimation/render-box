@@ -7,6 +7,7 @@ Reference physically based ray tracer from the PBR book, with real camera models
 - Source: https://github.com/mmp/pbrt-v4
 - Pinned at: 20e41fd83789f12550e2c31b2047898c9e20e46c
 - Licence: Apache-2.0
+- First published 2017-07-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/mmp/pbrt-v4)
 - Also called: pbrt
 
 ## Links

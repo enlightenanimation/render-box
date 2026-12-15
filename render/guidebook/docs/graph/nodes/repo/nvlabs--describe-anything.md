@@ -7,6 +7,7 @@ NVIDIA model that writes detailed descriptions of regions in images or video mar
 - Source: https://github.com/NVlabs/describe-anything
 - Pinned at: 153ad3d33c29324e9197f565547c6bc8500da02d
 - Licence: Apache-2.0
+- First published 2025-04-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVlabs/describe-anything)
 - Also called: dam, describe anything, region captioning
 
 ## Links

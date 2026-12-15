@@ -5,6 +5,7 @@ Method · `method:repeat-sampling-with-n-and-k-for-stable-scores`
 Declare how many independent predictions each sample gets (n) and which pass@k levels to report (k), make inference actually produce n outputs, and use an evaluator that understands both.
 
 - Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/docs/en/evaluation/repeated_evaluation.md
+- First published 2023-06-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/open-compass/opencompass)
 - Also called: G-Pass, multi-run average, pass@k, repeated evaluation
 - 'pass k' also names, in rank order: `verifier:execute-generated-code-against-hidden-tests`
 

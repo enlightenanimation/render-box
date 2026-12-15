@@ -102,7 +102,7 @@ retry_after_s?}``; a route with no body below reads none, whatever is sent):
 | ``session_get`` | ``GET /render/sessions/{id}?scope=`` | The session record. |
 | ``session_call`` | ``POST /render/sessions/{id}/calls?scope=&wait_s=`` | ``render.session_call.v1`` -> ``render.result.v2``. |
 | ``session_close`` | ``POST /render/sessions/{id}/close?scope=`` | Ends the session; answers its record. |
-| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; ``content`` is text, written as UTF-8. |
+| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; ``content`` is text, written as UTF-8. |
 | ``world_history`` | ``GET /render/worlds/{id}?scope=`` | ``{world, head, versions: [...]}``, each with ``actor`` and ``by``. |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&prefix=`` | ``{world, version, files: [{path, sha256, bytes}]}`` (``version`` a number or ``head``, the default). |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&path=`` | ``{world, version, path, sha256, bytes, url}``, a read link for an hour. |
@@ -130,8 +130,9 @@ from __future__ import annotations
 
 import asyncio
 import math
+import hashlib
 import time
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from dataclasses import replace as dc_replace
 
@@ -142,7 +143,10 @@ from .library.resolve import resolve_inputs
 from .library.routes import VERBS as LIBRARY_VERBS
 from .library.routes import LibraryFace
 from .library.store import Library
-from .mcp import add_mcp
+from .mcp import add_mcp, target_op
+from . import weightsets
+from .ops import ENGINE_NEEDS_GPU, gpu_bound
+from .weightsets import NotMirrored, WeightStore
 from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORITIES, RESULT_SCHEMA,
                        SESSION_CALL_SCHEMA, SESSION_OPEN_SCHEMA, SESSION_SCHEMA, TAG_RE, WORLD_MAX_FILES, Input,
                        RenderCall, RenderRefusal, RenderResult, SessionRecord, Tenant, WorldLoad, key_sha256,
@@ -150,7 +154,8 @@ from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORI
 from .verbs import Verb, add_verb_routes, arguments, build_verbs, manifest
 from . import measure_verbs, worldqueue
 from .world import KIND as WORLD_VERSION_SCHEMA
-from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, StoreError, Worlds, unreadable,
+from .world import READ_FILE_MAX_BYTES
+from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, RECIPE, StoreError, Worlds, same_params, unreadable,
                     version_number)
 from .protocol import output_blob, upload_scope
 
@@ -167,12 +172,19 @@ LIBRARY_REF_STATUS = {"LIBRARY_ADDRESS_INVALID": 400, "LIBRARY_NOT_FOUND": 404, 
                       "LIBRARY_TAKEN_DOWN": 410}
 
 
+def _weight_store(worlds: Any) -> Any:
+    """The weights store over the world store's own keyed store, or None when there is neither a store nor a set."""
+    sets = weightsets.load()
+    store = getattr(worlds, "store", None)
+    return WeightStore(store, sets) if sets and store is not None else None
+
+
 class Engine:
     def __init__(self, dispatcher: Dispatcher, staging: Any, tenants: Mapping[str, Tenant], *,
                  images: Mapping[str, str], kept: Mapping[str, Sequence[str]] | None = None, mode: str = "live",
                  library: Library | None = None, worlds: Worlds | None = None, host: Mapping[str, Any] | None = None,
                  unavailable: Mapping[str, str] | None = None, build: str | None = None,
-                 boots: Mapping[str, str] | None = None) -> None:
+                 boots: Mapping[str, str] | None = None, weights: Any = None) -> None:
         self.dispatcher, self.staging, self.mode, self.worlds = dispatcher, staging, mode, worlds
         #: The build of the code this engine runs (a hosted gateway's ``GW_CODE_SHA``), and the machine image each
         #: machine kind boots here (``{cpu, l4, g4}``, Google's): both are in every row's ``runs_on``.
@@ -181,6 +193,11 @@ class Engine:
         #: (``admission``); a monotonic clock, since it only ages entries.
         self._admissions: dict[tuple[str, Any, str], tuple[float, Any]] = {}
         # ``unavailable`` is kept as given: a hosted gateway's is read lazily from its image (``gce.ImageGate``)
+        #: The weights store (``weightsets``): the sets no image carries, mirrored under a prefix of the world store.
+        #: None on an engine with no world store, or when no manifest names an operation.
+        self.weights = weights if weights is not None else _weight_store(worlds)
+        if getattr(dispatcher, "weights", None) is None:
+            dispatcher.weights = self.weights
         self.host, self.unavailable = (dict(host) if host is not None else None), (unavailable if unavailable is not None else {})
         #: A local engine's staging says which links it issued (``local.LocalStaging.issued``), so the input and slot
         #: checks take them; the hosted staging's links are https links on its own host and it has none.
@@ -247,7 +264,7 @@ class Engine:
             why = self.unavailable.get(spec.name)
             keys = getattr(self.dispatcher.tiers.get(spec.tier), "rate_keys", None)
             rows.append({**spec.public(), **(keys(spec.name) if keys is not None else {}), "slot_count": spec.slot_count,
-                         "runs_on": self.runs_on(spec),
+                         "runs_on": self.runs_on(spec), **self._weights_row(spec.name),
                          "available": spec.tier in self.dispatcher.tiers and why is None,
                          **({"unavailable": why} if why is not None else {})})
         return rows
@@ -262,10 +279,36 @@ class Engine:
         return {"contract": CONTRACT, "build": self.build, "image": spec.image, "image_id": self.images.get(spec.image),
                 "boots": sorted({self.boots[kind] for kind in kinds if kind in self.boots})}
 
+    def _weights_row(self, op: str) -> dict[str, Any]:
+        """A listed row's ``weights`` when the op needs a set no image carries: the sets, whether they are mirrored
+        here, and the bytes a first call on a fresh machine also pulls (what a quote says of it). Else nothing."""
+        facts = self.weights.facts(op) if self.weights is not None else None
+        return {"weights": facts} if facts is not None else {}
+
+    def _mirrored(self, op: Any) -> None:
+        """A call of an op whose weight set is not in the store is refused here, before any machine starts."""
+        if self.weights is None:
+            return
+        try:
+            self.weights.require(op)
+        except NotMirrored as error:
+            raise RenderRefusal("OP_NOT_ALLOWED", str(error), 503, details={"weights": error.name}) from None
+
     def _runnable(self, op: Any) -> None:
         why = self.unavailable.get(op) if isinstance(op, str) else None
         if why is not None:
             raise RenderRefusal("OP_NOT_ALLOWED", f"{op}: {why}", 503)
+
+    def _gpu_offered(self, call: RenderCall) -> None:
+        """A call bound to a GPU machine (``ops.gpu_bound``: an EEVEE render) is refused here, before any machine
+        starts, on an engine that makes no GPU machine: ``boots`` names none of the row's GPU kinds."""
+        spec = self.offered.get(call.op)
+        if not gpu_bound(spec, call.params):
+            return
+        if not any(kind in self.boots for kind in spec.machines if kind != "cpu"):
+            raise RenderRefusal(ENGINE_NEEDS_GPU, f"{call.op}: engine {call.params.get('engine')} renders on a GPU "
+                                "machine only, and this engine offers none: choose an engine that offers a GPU "
+                                "machine (the hosted one does), or send engine CYCLES", 400)
 
     def submit(self, tenant: Tenant, body: Any, *, loaded: Any = None) -> RenderResult:
         self._runnable(body.get("op") if isinstance(body, dict) else None)
@@ -274,6 +317,8 @@ class Engine:
                              images=self.held_images, world=world, world_inputs=files, issued=self.issued)
         if isinstance(call, RenderRefusal):
             raise call
+        self._gpu_offered(call)
+        self._mirrored(call.op)
         self._own_links(tenant, call.inputs, call.scope)
         rsha = request_sha256(call.request_json())   # an unnamed wall hashes as the ceiling (protocol)
         named = any(i.ref is not None for i in call.inputs)
@@ -283,6 +328,39 @@ class Engine:
                 return self.dispatcher.record(known)
         call, rows = self._resolve(call, named)
         return self.dispatcher.record(self.dispatcher.submit(tenant, call, rsha=rsha, library=rows))
+
+    async def job_inputs(self, tenant: Tenant, body: Any) -> Any:
+        """The body with each input ``{name, job, path}`` replaced by that output of the caller's own finished job, as
+        ``{name, url, sha256, bytes}`` with the job's fresh read link: a judge reads two renders with no download and
+        nothing kept in a world. The job is one of this key's in the body's scope (else not found, as ``_own``) that
+        succeeded; ``path`` is one of its own outputs (an item's outputs are named by that item's call id)."""
+        raw = body.get("inputs") if isinstance(body, dict) else None
+        if not isinstance(raw, list) or not any(isinstance(i, dict) and "job" in i for i in raw):
+            return body
+        views: dict[str, RenderResult] = {}
+        inputs: list[Any] = []
+        for item in raw:
+            if not (isinstance(item, dict) and "job" in item):
+                inputs.append(item)
+                continue
+            if set(item) != {"name", "job", "path"} or not all(isinstance(v, str) for v in item.values()):
+                raise RenderRefusal("BAD_REQUEST", f"an input from a finished job is {{name, job, path}}: {str(item)[:200]}")
+            job = item["job"]
+            if job not in views:
+                views[job] = await self.view(tenant, job, scope=body.get("scope"))
+            if views[job].state != "succeeded":
+                raise RenderRefusal("BAD_REQUEST", f"{item['name']}: job {job} is {views[job].state}; an input comes "
+                                    "from a job that succeeded")
+            out = next((o for o in views[job].outputs if o.get("path") == item["path"]), None)
+            if out is None:
+                has = ", ".join(sorted(str(o.get("path")) for o in views[job].outputs)[:8]) or "none"
+                raise RenderRefusal("BAD_REQUEST", f"{item['name']}: job {job} has no output {item['path'][:200]}; "
+                                    f"it has {has}")
+            if out.get("expired") or not out.get("url"):
+                raise RenderRefusal("BAD_REQUEST", f"{item['name']}: job {job}'s output {item['path'][:200]} is no "
+                                    "longer held (a day after the job finished): run the job again")
+            inputs.append({"name": item["name"], "url": out["url"], "sha256": out["sha256"], "bytes": out["bytes"]})
+        return {**body, "inputs": inputs}
 
     def _resolve(self, call: RenderCall, named: bool) -> tuple[RenderCall, list[dict[str, Any]]]:
         """The call with its library refs replaced by links, and its library rows (a ref's, or a link's whose sha256
@@ -402,17 +480,82 @@ class Engine:
             raise RenderRefusal("RENDER_NOT_CONFIGURED", "this engine keeps no worlds", 503)
         return self.worlds
 
+    #: How long one call for a chain's last step waits on the earlier steps before it answers ``STEP_RUNNING``.
+    CHAIN_WAIT_S = 170.0
+
     async def load(self, tenant: Tenant, body: Any, *, session: bool) -> Any:
         """``_world`` off the loop, for the routes: the store read (one listing and one read) never holds every other
         caller. The answer goes to ``submit`` or ``open_session`` as ``loaded``."""
         accepted = self.dispatcher.accepted_session if session else self.dispatcher.accepted
         if not isinstance(body, dict) or "world" not in body:
             return None
-        return await asyncio.get_running_loop().run_in_executor(
-            None, lambda: self._world(tenant, body, accepted, session=session))
+        found: dict[str, Any] = {}
+        loaded = await asyncio.get_running_loop().run_in_executor(
+            None, lambda: self._world(tenant, body, accepted, session=session, found=found))
+        if found.get("step", {}).get("inputs"):
+            body["inputs"] = await self._step_inputs(tenant, body, **found)
+        return loaded
 
-    def _world(self, tenant: Tenant, body: Any, accepted: Any, *,
-               session: bool) -> tuple[WorldLoad | None, tuple[Input, ...]]:
+    @staticmethod
+    def _ran(step: Mapping[str, Any]) -> Callable[[Any], bool]:
+        """Whether a call is this recipe step: its op (or the op it stands for) and every saved param."""
+        return lambda call: ((call.op == step["op"] or target_op("call_start", {"op": call.op}) == step["op"])
+                             and all(k in call.params and same_params(call.params[k], v) and same_params(v, call.params[k])
+                                     for k, v in step["params"].items()))
+
+    async def _step_inputs(self, tenant: Tenant, body: Mapping[str, Any], *, world: str, version: int,
+                           steps: Sequence[Mapping[str, Any]], step: Mapping[str, Any]) -> list[dict[str, Any]]:
+        """A chain step's extra inputs: each a named output of an earlier step's newest finished render of this same
+        version, by its staging link. The caller sends none. An earlier step with no finished render is run here
+        first, in order, so one call for the last step renders the whole version. The engine keeps nothing for it:
+        each step is a call of its own under a key made from the caller's, so the same call sent again finds the
+        steps already running or done. A chain still rendering after ``CHAIN_WAIT_S`` answers ``STEP_RUNNING``."""
+        scope, by_id, views, inputs = body.get("scope"), {s["id"]: s for s in steps}, {}, []
+        until = time.monotonic() + self.CHAIN_WAIT_S
+        for wire in step["inputs"]:
+            if wire["step"] not in views:
+                done = [r for r in self.dispatcher.world_renders(tenant.name, scope, world, version,
+                                                                 match=self._ran(by_id[wire["step"]]))
+                        if r.state == "succeeded"]
+                call_id = done[0].call_id if done else await self._run_step(
+                    tenant, body, world, version, by_id[wire["step"]], max(until - time.monotonic(), 0.0))
+                views[wire["step"]] = await self.dispatcher.view(call_id)
+            out = next((o for o in views[wire["step"]].outputs if o.get("path") == wire["path"]), None)
+            if not (out or {}).get("url"):
+                raise RenderRefusal("STEP_NEEDED", f"Step {wire['step']} wrote no readable {wire['path'][:255]}. "
+                                    "Render it again, or fix the path in world.render.json.", 409,
+                                    details={"step": wire["step"], "work_started": False})
+            inputs.append({"name": wire["name"], "url": out["url"], "sha256": out["sha256"], "bytes": out["bytes"]})
+        return inputs
+
+    async def _run_step(self, tenant: Tenant, body: Mapping[str, Any], world: str, version: int,
+                        step: Mapping[str, Any], seconds: float) -> str:
+        """Run one earlier step of the chain for this version and wait for it: the id of its finished call."""
+        seed = f"{body.get('idempotency_key')}\n{world}\n{version}\n{step['id']}"
+        spec = self.offered.get(step["op"])
+        if spec is None:
+            raise RenderRefusal("BAD_REQUEST", f"Step {step['id']} names {step['op']}, which this engine does not offer")
+        call = {"schema": CALL_SCHEMA, "op": step["op"], "op_version": spec.version, "inputs": [],
+                "idempotency_key": "chain-" + hashlib.sha256(seed.encode()).hexdigest()[:40],
+                "params": step["params"], "world": {"id": world, "version": version},
+                **{k: body[k] for k in ("scope", "priority", "tag") if k in body}}
+        started = self.submit(tenant, call, loaded=await self.load(tenant, call, session=False))
+        result = started
+        while not result.terminal and seconds > 0:
+            result = await self.dispatcher.wait(started.call_id, min(seconds, WAIT_MAX_S))
+            seconds -= WAIT_MAX_S
+        details = {"step": step["id"], "call_id": started.call_id}
+        if not result.terminal:
+            raise RenderRefusal("STEP_RUNNING", f"Step {step['id']} is still rendering (call {started.call_id}). Send "
+                                "the same call again to go on.", 409, details=details)
+        if result.state != "succeeded":
+            raise RenderRefusal("STEP_FAILED", f"Step {step['id']} {result.state} (call {started.call_id}). Read it "
+                                "with call_get, fix the source or the recipe in a new version, or try again under a new idempotency_key.", 409,
+                                details=details)
+        return started.call_id
+
+    def _world(self, tenant: Tenant, body: Any, accepted: Any, *, session: bool,
+               found: dict[str, Any] | None = None) -> tuple[WorldLoad | None, tuple[Input, ...]]:
         """The world version a call or session body loads, and its files as inputs in path order; None and none for a
         body that names no world. A resend under an accepted key (``accepted``, the dispatcher's lookup) naming the
         same world takes the version and files that request froze; any other body reads the version now, the head
@@ -422,10 +565,34 @@ class Engine:
         store = self._world_store()
         sent = sent_world(body["world"], session=session)
         prior = accepted(tenant.name, body.get("scope"), body.get("idempotency_key"))
-        if prior is not None and prior.world is not None and prior.world.sent == sent:
-            return prior.world, tuple(i for i in prior.inputs if i.name in prior.world.paths)
+        # A chain step's resend is read again: its extra inputs are wired from the earlier steps' renders each time.
+        if (prior is not None and prior.world is not None and prior.world.sent == sent
+                and all(i.name in prior.world.paths for i in prior.inputs)):
+            return prior.world, tuple(prior.inputs)
         record = store.record(tenant.name, body.get("scope"), sent["id"], sent["version"])
-        files = tuple(Input(f["path"], "", f["sha256"], f["bytes"]) for f in record["files"])
+        sources = record["files"]
+        recipe = store.recipe(tenant.name, body.get("scope"), sources, complete=True)
+        if recipe is not None:
+            if session or sent["version"] is None or body.get("inputs") or body.get("items") or body.get("members"):
+                raise RenderRefusal("BAD_REQUEST", "Render a numbered project with call_start and no extra inputs, "
+                                    "members, session or batch. Branch to compare alternatives.")
+            op = body.get("op")
+            if "steps" in recipe:
+                # One saved chain renders the version: a call is exactly one of its steps, pulled in order.
+                step = next((s for s in recipe["steps"]
+                             if isinstance(op, str) and (op == s["op"] or target_op("call_start", body) == s["op"])
+                             and same_params(body.get("params", {}), s["params"])), None)
+                if step is None:
+                    raise RenderRefusal("BAD_REQUEST", "Use the op and params of one step saved in world.render.json. "
+                                        "Edit the recipe to change this take.")
+                if found is not None:
+                    found.update(world=sent["id"], version=record["version"], steps=recipe["steps"], step=step)
+            elif not isinstance(op, str) or (op != recipe["op"] and target_op("call_start", body) != recipe["op"]):
+                raise RenderRefusal("BAD_REQUEST", "Use the operation saved in world.render.json")
+            elif not same_params(body.get("params", {}), recipe["params"]):
+                raise RenderRefusal("BAD_REQUEST", "Use the saved params. Edit the recipe to change this take.")
+            sources = [f for f in sources if f["path"] != RECIPE]
+        files = tuple(Input(f["path"], "", f["sha256"], f["bytes"]) for f in sources)
         return WorldLoad(sent, record["version"], tuple(f.name for f in files)), files
 
     async def _signed(self, blobs: Mapping[str, int]) -> dict[str, tuple[str, str]]:
@@ -439,12 +606,15 @@ class Engine:
         """A new world from ``files``, or a fork of ``{world, version}``."""
         store = self._world_store()
         keys = set(body) - {"scope", "actor"} if isinstance(body, dict) else None
-        if keys == {"files"}:
+        if keys in ({"files"}, {"files", "idempotency_key"}, {"files", "name"}):
+            if "idempotency_key" in body and body["idempotency_key"] is None:
+                raise RenderRefusal("BAD_REQUEST", "idempotency_key must be a string")
             return await store.create(tenant.name, body.get("scope"), body["files"], self.images,
-                                      actor=body.get("actor"))
+                                      actor=body.get("actor"), idempotency_key=body.get("idempotency_key"),
+                                      name=body.get("name"))
         fork = body.get("fork") if keys == {"fork"} else None
         if not isinstance(fork, dict) or set(fork) != {"world", "version"} or not version_number(fork["version"]):
-            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, files: [{path, url, sha256, bytes}, "
+            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, "
                                 "{path, content_base64} or {path, content}]} or {scope?, actor?, fork: {world, version}}")
         return await store.fork(tenant.name, body.get("scope"), fork["world"], fork["version"], self.images,
                                 actor=body.get("actor"))
@@ -531,18 +701,132 @@ class Engine:
         side_a, side_b = measure_verbs.diff_sides(world_id, body)
         scope = body.get("scope")
 
-        def read() -> tuple[dict[str, Any], WorldLoad, tuple[Input, ...]]:
+        def read() -> Any:
             reference = store.record(tenant.name, scope, side_a["id"], side_a["version"])
             candidate = store.record(tenant.name, scope, side_b["id"], side_b["version"])
+            if (store.recipe(tenant.name, scope, reference["files"]) is not None
+                    and store.recipe(tenant.name, scope, candidate["files"]) is not None):
+                return reference, candidate
             return measure_verbs.render_diff_request(world_id, body, reference, candidate)
-        call, world, files = await asyncio.get_running_loop().run_in_executor(None, read)
+        read_ = await asyncio.get_running_loop().run_in_executor(None, read)
+        if len(read_) == 2:
+            return await self._project_diff(tenant, body, *read_)
+        call, world, files = read_
         return self.submit(tenant, call, loaded=(world, files))
+
+    async def world_renders(self, tenant: Tenant, world_id: str, query: Mapping[str, Any]) -> dict[str, Any]:
+        """``{world, version, renders: [{call_id, op, version, state, created_at, finished_at, outputs, error}]}``:
+        the calls that rendered this world, newest first, one version's when ``version`` names it. The engine keeps a
+        call's record about a day; ``call_get`` gives the links of one."""
+        scope, version = query.get("scope"), _version_arg(query.get("version"))
+        store = self._world_store()
+        record = await asyncio.get_running_loop().run_in_executor(
+            None, lambda: store.record(tenant.name, scope, world_id, version))
+        asked = None if query.get("version") is None else record["version"]
+        rows = self.dispatcher.world_renders(tenant.name, scope, world_id, asked)
+        return {"world": world_id, "version": asked, "renders": [
+            {"call_id": r.call_id, "op": r.op, "version": r.world["version"] if r.world else None, "state": r.state,
+             "created_at": r.created_at, "finished_at": r.finished_at, "error": r.error,
+             "outputs": [{k: o[k] for k in ("path", "sha256", "bytes", "media_type") if k in o} for o in r.outputs]}
+            for r in rows]}
+
+    async def _project_diff(self, tenant: Tenant, body: Mapping[str, Any], reference: Mapping[str, Any],
+                            candidate: Mapping[str, Any]) -> RenderResult:
+        """A render diff between two source-only versions: neither holds a frame, so each side's frames are the
+        named outputs of that version's newest finished render, read by their staging links."""
+        scope = body.get("scope")
+        frames = measure_verbs.diff_paths(body, "frames", required=True)
+        to_frames = measure_verbs.diff_paths(body, "to_frames", required=False) or frames
+        noise, ids = (measure_verbs.diff_paths(body, k, required=False) for k in ("noise", "ids"))
+        if body.get("edited") and not ids:
+            raise RenderRefusal("BAD_REQUEST", "edited names objects of an ID pass: give ids")
+
+        async def outputs(record: Mapping[str, Any], paths: Sequence[str]) -> list[Mapping[str, Any]]:
+            done = await asyncio.get_running_loop().run_in_executor(
+                None, lambda: self._kept_renders(tenant.name, scope, record))
+            if not done:
+                raise RenderRefusal("RENDER_MISSING", f"Version {record['version']} of world {record['world']} has no "
+                                    "finished render here. Render it with call_start first.", 404)
+            held = {o.get("path"): o for o in (await self.dispatcher.view(done[0].call_id)).outputs}
+            for path in paths:
+                if not (held.get(path) or {}).get("url"):
+                    raise RenderRefusal("RENDER_MISSING", f"Call {done[0].call_id} (version {record['version']}) holds "
+                                        f"no readable output {path[:255]}", 404)
+            return [held[p] for p in paths]
+        ref = await outputs(reference, [*frames, *noise, *ids])
+        cand = await outputs(candidate, to_frames)
+        inputs = [{"name": prefix + o["path"], "url": o["url"], "sha256": o["sha256"], "bytes": o["bytes"]}
+                  for prefix, rows in ((measure_verbs.REFERENCE, ref), (measure_verbs.CANDIDATE, cand)) for o in rows]
+        params = {k: body[k] for k in measure_verbs.DIFF_PARAMS if k in body}
+        params.update(reference=[measure_verbs.REFERENCE + p for p in frames],
+                      candidate=[measure_verbs.CANDIDATE + p for p in to_frames])
+        if noise:
+            params["noise"] = [measure_verbs.REFERENCE + p for p in noise]
+        if ids:
+            params["ids"] = [measure_verbs.REFERENCE + p for p in ids]
+        op = measure_verbs.VISUAL_OP
+        return self.submit(tenant, {"schema": CALL_SCHEMA, "op": op, "op_version": self.offered[op].version,
+                                    "idempotency_key": body.get("idempotency_key"), "inputs": inputs, "params": params,
+                                    **{k: body[k] for k in ("scope", "priority", "tag") if k in body}})
+
+    def _kept_renders(self, tenant: str, scope: Any, record: Mapping[str, Any]) -> list[Any]:
+        """The finished renders of a version, newest first. A promoted or merged version that holds exactly the files
+        of the version it came from (``by``'s promote or merge, its second parent, or its first) keeps that version's
+        renders: the same files are the same state, so a landed head is judged and tagged without a second render.
+        Blocking (a few store reads); run it off the loop."""
+        def done(rec: Mapping[str, Any]) -> list[Any]:
+            return [r for r in self.dispatcher.world_renders(tenant, scope, rec["world"], rec["version"])
+                    if r.state == "succeeded"]
+
+        def held(rec: Mapping[str, Any]) -> set[tuple[str, str]]:
+            return {(f["path"], f["sha256"]) for f in rec.get("files") or ()}
+        found, same, todo, seen = done(record), held(record), [record], set()
+        while not found and todo and len(seen) < 8:
+            rec = todo.pop(0)
+            refs = [*((rec.get("by") or {}).get(k) for k in ("promote", "merge")), rec.get("merged"), rec.get("parent")]
+            for ref in refs:
+                if not isinstance(ref, Mapping) or (key := (ref.get("world"), ref.get("version"))) in seen:
+                    continue
+                seen.add(key)
+                try:
+                    prev = self._world_store().record(tenant, scope, key[0], key[1])
+                except RenderRefusal:
+                    continue
+                if held(prev) == same:
+                    found = done(prev)
+                    if found:
+                        break
+                    todo.append(prev)
+        return found
+
+    async def _render_reports(self, tenant: Tenant, scope: Any, record: Mapping[str, Any],
+                              paths: Sequence[str]) -> dict[str, bytes]:
+        """A source-only version holds no report, so each path is read from the newest finished render of that version
+        that wrote it (a chain's judging step, or the render itself). A version with no finished render is
+        ``RENDER_MISSING``; a path no render wrote is left out, and ranks as unmeasured."""
+        done = await asyncio.get_running_loop().run_in_executor(
+            None, lambda: self._kept_renders(tenant.name, scope, record))
+        if not done:
+            raise RenderRefusal("RENDER_MISSING", f"Version {record['version']} of world {record['world']} has no "
+                                "finished render here. Render it with call_start first.", 404)
+        read: dict[str, bytes] = {}
+        for path in paths:
+            for row in done:
+                if any(o.get("path") == path for o in row.outputs):
+                    raw = await self.dispatcher.read_output(row.call_id, path, READ_FILE_MAX_BYTES)
+                    if raw is not None:
+                        read[path] = raw
+                    break
+        return read
 
     async def world_compare(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
         """``render.compare.v1``: candidate versions ranked by their ``measure.*`` reports against a declared rubric
         (``measure_verbs.compare``), read from storage with no machine. The rubric is ``verifiers`` inline or ``env``,
         a ``render.env.v1`` file of this world; each candidate names its version (of this world, or ``world``) and the
-        path of each verifier's ``metrics.json`` in it."""
+        path of each verifier's ``metrics.json``: a file of that version, or, for a source-only project version
+        (which may hold no report), an output of its newest finished render (``_render_reports``). A project version
+        with no finished render (its render failed) ranks unmeasured below the rest; when none has one, the answer is
+        ``RENDER_MISSING``."""
         store = self._world_store()
         verifiers, env, candidates = measure_verbs.compare_request(body)
         scope = body.get("scope")
@@ -553,13 +837,29 @@ class Engine:
             verifiers = doc.get("verifiers") if isinstance(doc, dict) and doc.get("schema") == "render.env.v1" else None
             if problems := measure_verbs.rubric_problems(verifiers):
                 raise RenderRefusal("BAD_REQUEST", f"{path} is not a render.env.v1 rubric: {problems[0]}")
-        rows = []
+        rows, missing = [], []
         for cand in candidates:
             where, version = cand.get("world", world_id), _version_arg(cand.get("version"))
             paths = sorted(set(cand["reports"].values()))
-            read = await store.read_files(tenant.name, scope, where, version, paths)
-            reports = {vid: measure_verbs.json_of(read[p], p, quiet=True) for vid, p in cand["reports"].items()}
+            record = await asyncio.get_running_loop().run_in_executor(
+                None, lambda: store.record(tenant.name, scope, where, version))
+            project = await asyncio.get_running_loop().run_in_executor(
+                None, lambda: store.recipe(tenant.name, scope, record["files"]) is not None)
+            if project:
+                try:
+                    read = await self._render_reports(tenant, scope, record, paths)
+                except RenderRefusal as refusal:   # a take whose render failed ranks unmeasured, below the rest
+                    if refusal.code != "RENDER_MISSING":
+                        raise
+                    missing.append(refusal)
+                    read = {}
+            else:
+                read = await store.read_files(tenant.name, scope, where, version, paths)
+            reports = {vid: measure_verbs.json_of(read[p], p, quiet=True) if p in read else None
+                       for vid, p in cand["reports"].items()}
             rows.append({**cand, "world": where, "reports": reports})
+        if len(missing) == len(rows):
+            raise missing[0]   # nothing rendered at all: say so rather than rank nothing
         return {**measure_verbs.compare(verifiers, rows), "world": world_id}
 
     # -- the merge queue of a target world (``worldqueue``) ------------------------------------------------------
@@ -616,8 +916,28 @@ class Engine:
         """An immutable name for one version (``world.Worlds.tag``)."""
         body = self._body_of(body, {"scope", "version", "name", "checks", "actor"},
                              "{scope?, version, name, checks?, actor?}")
-        return await self._world_store().tag(tenant.name, body.get("scope"), world_id, body.get("version"),
-                                             body.get("name"), checks=body.get("checks"), actor=body.get("actor"))
+        store, scope, version, checks = self._world_store(), body.get("scope"), body.get("version"), body.get("checks")
+
+        def recipe() -> tuple[dict[str, Any] | None, list[Any]]:
+            if not version_number(version):
+                return None, []   # the store refuses it below
+            record = store.record(tenant.name, scope, world_id, version)
+            plan = store.recipe(tenant.name, scope, record["files"])
+            return plan, (self._kept_renders(tenant.name, scope, record) if plan is not None else [])
+        plan, rendered = await asyncio.get_running_loop().run_in_executor(None, recipe)
+        if plan is not None:
+            # A project's tag names a judged take: every check of its recipe answered, from media that exists.
+            rows = checks if isinstance(checks, list) else []
+            judged = [c for c in rows if isinstance(c, dict) and c.get("status") in ("pass", "fail")]
+            if len(rows) < len(plan["checks"]) or not judged:
+                raise RenderRefusal("JUDGE_REQUIRED", f"Judge this version before tagging it: send one checks entry "
+                                    f"for each of the recipe's {len(plan['checks'])} checks, with status pass, fail "
+                                    "or not_measured, at least one of them judged.", 409)
+            if not rendered:
+                raise RenderRefusal("JUDGE_REQUIRED", f"Version {version} has no finished render here. Render it with "
+                                    "call_start, inspect the media, then tag it.", 409)
+        return await store.tag(tenant.name, scope, world_id, version, body.get("name"), checks=checks,
+                               actor=body.get("actor"))
 
     async def world_pin_bump(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
         """Each consumer's pin on this asset world moved to one of its tags, a branch a consumer
@@ -658,6 +978,20 @@ class Engine:
     async def world_version(self, tenant: Tenant, world_id: str, version: Any, scope: Any) -> dict[str, Any]:
         """The whole version with links: the download of any version. ``version`` is a number or ``head``."""
         return await self._world_store().version(tenant.name, scope, world_id, _version_arg(version))
+
+    async def world_named(self, tenant: Tenant, name: Any, scope: Any) -> dict[str, Any]:
+        """The world a create named, by that name (``world.Worlds.named``)."""
+        return await self._world_store().named(tenant.name, scope, name)
+
+    async def pack_check(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
+        """A planned shot against an identity pack (``world.Worlds.pack_check``): ``{scope?, version?, pack,
+        inputs}``."""
+        if not isinstance(body, dict) or not {"pack", "inputs"} <= set(body) \
+                or not set(body) <= {"scope", "version", "pack", "inputs", "voiced"}:
+            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, version?, pack, inputs: [{slot, sha256}], voiced?}")
+        return await self._world_store().pack_check(tenant.name, body.get("scope"), world_id,
+                                                    _version_arg(body.get("version")), body["pack"], body["inputs"],
+                                                    body.get("voiced", False))
 
     async def world_history(self, tenant: Tenant, world_id: str, scope: Any) -> dict[str, Any]:
         return await self._world_store().history(tenant.name, scope, world_id)
@@ -816,7 +1150,8 @@ _STR, _INT, _NUM, _BOOL, _OBJ = ({"type": "string"}, {"type": "integer"}, {"type
 _SCOPE = {"type": "string", "description": "The partition of this key's storage; absent is the default one."}
 _VERSION = {"type": ["integer", "string"], "description": "A version number, or head."}
 _LINKED = {"type": "object", "properties": {"name": _STR, "url": _STR, "sha256": _STR, "bytes": _INT},
-           "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file."}
+           "description": "{name, url, sha256, bytes}, or {name, ref} or {name, ref, sha256} for a library file, or, in "
+                          "call_start, {name, job, path} for an output of your own finished job."}
 _INPUTS = {"type": "array", "items": _LINKED}
 _WORLD_FILES = {"type": "array",
                 "description": "Each {path, url, sha256, bytes}, {path, content_base64}, or {path, content}: text, "
@@ -825,6 +1160,8 @@ _WORLD_FILES = {"type": "array",
                                                            "content_base64": _STR, "content": _STR},
                           "required": ["path"]}}
 _PRIORITY = {"type": "string", "enum": list(PRIORITIES)}
+_WORLD_NAME = {"type": "string", "description": "1-64 of [A-Za-z0-9_.:-], starting with a letter or digit; one world "
+               "per name in a scope, its id derived from the name."}
 _KEY = {"type": "string", "description": "8-128 of [A-Za-z0-9_.:-]; the same key and body answer the same record."}
 _TAG = {"type": "string", "description": "1-63 of [A-Za-z0-9_.-]."}
 _ACTOR = {"type": "string", "description": "1-63 of [A-Za-z0-9_.-]: a label for who among cooperating agents made "
@@ -843,6 +1180,7 @@ async def _upload_slots(host: Any, tenant: Tenant, path: dict, query: dict, body
 
 
 async def _call_start(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    body = await host.job_inputs(tenant, body)
     result = host.submit(tenant, body, loaded=await host.load(tenant, body, session=False))
     return (await host.view(tenant, result.call_id, scope=body.get("scope"))).to_json()
 
@@ -903,6 +1241,14 @@ async def _world_create(host: Any, tenant: Tenant, path: dict, query: dict, body
     return await host.world_create(tenant, body)
 
 
+async def _world_named(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_named(tenant, query.get("name"), query.get("scope"))
+
+
+async def _pack_check(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.pack_check(tenant, path["world_id"], body)
+
+
 async def _world_history(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
     return await host.world_history(tenant, path["world_id"], query.get("scope"))
 
@@ -944,6 +1290,10 @@ async def _world_export(host: Any, tenant: Tenant, path: dict, query: dict, body
 
 async def _world_import(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
     return await host.world_import(tenant, body)
+
+
+async def _world_renders(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
+    return await host.world_renders(tenant, path["world_id"], query)
 
 
 async def _world_diff(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
@@ -1049,7 +1399,8 @@ VERBS = (
          "Starts one op as a call and answers its record at once, queued or running; follow it with call_wait. op, "
          "op_version and params are as ops_list describes them. An input is named by link and hash, or by a library "
          "address of at most {LIBRARY_REF_MAX} characters as {name, ref}. world: {id, version?} loads that world "
-         "version's files as inputs under their paths, read in scope; no version means the head. items holds up to "
+         "version's files as inputs under their paths. For a project, pin a number and use world_files.render op and "
+         "params with no other inputs. Other worlds default to head. items holds up to "
          "{MAX_ITEMS} variants of params, answered in one record. The same idempotency_key with the same body "
          "answers the same call; with another body it is refused IDEMPOTENCY_CONFLICT. A refusal that carries "
          "retry_after_s started nothing: send the same body again after that many seconds. A queued call's waiting "
@@ -1127,14 +1478,39 @@ VERBS = (
          "was opened in.",
          "compute", "files", query=("scope",), call=_session_close),
     Verb("world_create", "POST", "/render/worlds",
-         arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES,
+         arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES, idempotency_key=_KEY, name=_WORLD_NAME,
                    fork={"type": "object", "properties": {"world": _STR, "version": _INT},
                          "required": ["world", "version"]}),
          WORLD_VERSION_SCHEMA,
+         "For creative work, read the worlds skill and start with world.render.json and declared sources only. "
          "Makes a new world and answers its version 0. Send exactly one of files (at most {WORLD_MAX_FILES}, each by "
          "link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves "
-         "its source alone. A world is read and changed only in the scope it was made in.",
+         "its source alone. Only a creation from files accepts idempotency_key, or a name (not both), which "
+         "world_named finds it by later. The same key or name, actor, paths, "
+         "hashes and sizes return the original version 0 even with fresh links. A change conflicts and a deleted "
+         "world stays deleted. A world is read and changed only in the scope it was made in.",
          "write", "world_write", call=_world_create),
+    Verb("world_named", "GET", "/render/worlds", arguments(("name",), name=_WORLD_NAME, scope=_SCOPE),
+         "render.world_history.v1",
+         "The world a world_create named, found by that name: its head and versions as world_history answers them, "
+         "with name. WORLD_NOT_FOUND when no world in this scope carries the name.",
+         "read", "world_read", call=_world_named),
+    Verb("world_pack_check", "POST", "/render/worlds/{world_id}/pack_check",
+         arguments(("world_id", "pack", "inputs"), world_id=_STR, scope=_SCOPE, version=_VERSION, pack=_WORLD_NAME,
+                   inputs={"type": "array", "items": {"type": "object", "properties": {"slot": _STR, "sha256": _STR},
+                                                      "required": ["slot", "sha256"]}},
+                   voiced={"type": "boolean", "description": "True when the person speaks in the shot."}),
+         "render.pack_check.v1",
+         "Read the render-box-identity skill first. Checks a planned shot of one person against the identity pack "
+         "saved in the world at packs/<pack>/pack.json (render.identity_pack.v1: name, identity paragraph, "
+         "references [{slot, path, sha256}], required slots, face_match {op, min_similarity}, sets, voice {path, sha256, "
+         "tag raw or generated, source, consent}). inputs are the shot's reference files by slot and sha256; voiced "
+         "is true when the person speaks. Answers {world, version, pack, filled, empty, identity, voice, "
+         "references, sets, face_match}. Refuses PACK_VOICE_NOT_RECORDED for a voiced shot whose pack voice is "
+         "absent or generated (a real recording is needed), PACK_SLOT_EMPTY when a required slot is empty, PACK_FILE_CHANGED "
+         "when a pack file or an input is not the manifest's file, PACK_SLOT_UNKNOWN, PACK_NOT_FOUND and "
+         "PACK_INVALID. Run it before every generation of that person and face_match's op after.",
+         "read", "world_read", call=_pack_check),
     Verb("world_history", "GET", "/render/worlds/{world_id}", arguments(("world_id",), world_id=_STR, scope=_SCOPE),
          "render.world_history.v1",
          "The world's head and the list of its versions, as {world, head, versions}; each version says who made it "
@@ -1148,6 +1524,7 @@ VERBS = (
     Verb("world_files", "GET", "/render/worlds/{world_id}/files",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, version=_VERSION, prefix=_STR, path=_STR),
          "render.world_files.v1",
+         "A full project listing includes render, the saved recipe and creative checks. "
          "Lists a version's files as {world, version, files: [{path, sha256, bytes}]}, all of them or those under "
          "prefix; or, with path, reads one file as {world, version, path, sha256, bytes, url}, a read link that "
          "lasts an hour. Send prefix or path, never both. version is a number or head, the default.",
@@ -1222,6 +1599,14 @@ VERBS = (
          "naming its origin, and every file is checked against its hash when a call loads it. The same bundle "
          "imported again in this scope answers the same world, already: true.",
          "write", "world_write", call=_world_import),
+    Verb("world_renders", "GET", "/render/worlds/{world_id}/renders",
+         arguments(("world_id",), world_id=_STR, scope=_SCOPE, version=_VERSION),
+         "render.world_renders.v1",
+         "The calls that rendered this world, newest first, as {world, version, renders: [{call_id, op, version, "
+         "state, created_at, finished_at, outputs, error}]}; version narrows it to one version. Use it to find the "
+         "media of a version and of its parent before judging them; call_get gives one call's links. The engine "
+         "keeps a call's record about a day.",
+         "read", "world_read", call=_world_renders),
     Verb("world_diff", "GET", "/render/worlds/{world_id}/diff",
          arguments(("world_id",), world_id=_STR, scope=_SCOPE, version=_VERSION, to_world=_STR, to_version=_VERSION,
                    prefix=_STR, hunks=_BOOL),
@@ -1481,7 +1866,11 @@ INSTRUCTIONS = (
     "Superdirector Render Box runs media operations on render workers. ops_list names the ops this key may call. upload_slots "
     "gives a signed upload link for each file the engine does not hold yet; call_start runs one op on linked inputs "
     "or on a world version, and call_wait follows it (wait again while it is queued or running). A world is a set "
-    "of versioned files kept for this key. The world verbs create one, change it, read its files and history, fork "
+    "of versioned files kept for this key. For creative iterations, read the worlds skill and docs/world-render.md. "
+    "Define the look and acceptance checks. Search for style and tool guidance before each new step. Reuse a project "
+    "or create one with world.render.json and sources only. Render a numbered branch with call_start and both "
+    "style_receipt and skill_receipt. Inspect the actual media against its parent. Make only justified changes within "
+    "budget and tag the winner. Keep results outside the project. The world verbs create one, change it, read its files and history, fork "
     "from any version, call an op on it, read its events, delete it, and export or import it as a bundle; "
     "world_branch, world_diff, world_merge, world_promote and world_tag let many agents work on branches and join "
     "them; world_perf_check checks a performance timeline in milliseconds; world_group_open puts many members on "

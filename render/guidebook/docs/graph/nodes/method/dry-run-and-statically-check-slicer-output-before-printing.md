@@ -5,6 +5,7 @@ Method · `method:dry-run-and-statically-check-slicer-output-before-printing`
 Slice a mesh with a real slicer CLI only from an explicit printer profile: inspect the mesh, dry-run the command, slice, then statically validate the G-code and keep an editable 3MF.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/orca-slicer/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: 3mf, gcode, orcaslicer, slicer cli
 - '3mf' also names, in rank order: `format:3mf`
 - 'gcode' also names, in rank order: `format:gcode`, `tool:orcaslicer`

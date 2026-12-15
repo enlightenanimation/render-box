@@ -348,3 +348,117 @@ def check(path: Path, scene: dict[str, Any]) -> dict[str, Any]:
             "max_position_error_a": None if error is None else round(error, 6),
             "missing_declared": [list(pair) for pair in missing],
             "checks": checks, "ok": all(c["ok"] for c in checks.values() if c["severity"] == "blocker")}
+
+
+# -- trajectories: an extended XYZ file's frames, unwrapped across periodic boundaries, played as shape keys ---------
+
+#: The files ``params.molecules`` may also name: a trajectory, one frame after another (``chem.run``'s ``traj.extxyz``).
+TRAJECTORY_SUFFIXES = (".extxyz", ".xyz")
+#: Frames a trajectory may carry into one render (one shape key each).
+MAX_FRAMES = 2000
+_KEY = re.compile(r'(\w+)=("[^"]*"|\S+)')
+
+
+@dataclass
+class Frame:
+    elements: list[str]
+    positions: np.ndarray  # [n, 3], Angstrom
+    lattice: np.ndarray | None  # [3, 3], one cell vector a row
+    pbc: tuple[bool, bool, bool]
+
+
+def _columns(props: str) -> tuple[int, int, int]:
+    """(species column, first position column, columns a line) from ``Properties=species:S:1:pos:R:3:...``."""
+    parts = props.split(":")
+    col, species, pos = 0, None, None
+    for k in range(0, len(parts) - 2, 3):
+        name, width = parts[k].lower(), int(parts[k + 2])
+        if name in ("species", "element", "symbols"):
+            species = col
+        elif name in ("pos", "positions"):
+            pos = col
+        col += width
+    if species is None or pos is None:
+        raise ValueError("an extended XYZ frame's Properties names no species or no pos column")
+    return species, pos, col
+
+
+def read_extxyz(text: str) -> list[Frame]:
+    """Every frame of a plain or extended XYZ file: elements, positions, the ``Lattice`` and ``pbc`` it states."""
+    lines = text.splitlines()
+    frames: list[Frame] = []
+    k = 0
+    while k < len(lines):
+        if not lines[k].strip():
+            k += 1
+            continue
+        n = int(lines[k].split()[0])
+        head = dict((m.group(1).lower(), m.group(2).strip('"')) for m in _KEY.finditer(lines[k + 1] if k + 1 < len(lines) else ""))
+        species, pos, _ = _columns(head.get("properties", "species:S:1:pos:R:3"))
+        rows = [line.split() for line in lines[k + 2:k + 2 + n]]
+        if len(rows) != n:
+            raise ValueError(f"frame {len(frames)} declares {n} atoms and holds {len(rows)}")
+        lattice = None
+        if "lattice" in head:
+            lattice = np.array([float(x) for x in head["lattice"].split()], dtype=np.float64).reshape(3, 3)
+        flags = head.get("pbc", "T T T" if lattice is not None else "F F F").split()
+        pbc = tuple(f.upper().startswith("T") for f in flags[:3]) if len(flags) >= 3 else (False, False, False)
+        frames.append(Frame([_element(r[species], r[species]) for r in rows],
+                            np.array([[float(x) for x in r[pos:pos + 3]] for r in rows], dtype=np.float64).reshape(n, 3),
+                            lattice, pbc))  # type: ignore[arg-type]
+        k += 2 + n
+        if len(frames) > MAX_FRAMES:
+            raise ValueError(f"a trajectory renders at most {MAX_FRAMES} frames")
+    if not frames:
+        raise ValueError("the trajectory holds no frame")
+    return frames
+
+
+def unwrap(frames: list[Frame]) -> tuple[np.ndarray, int]:
+    """Positions [frames, n, 3] with each atom's step taken as its nearest periodic image (the minimum-image rule
+    through each frame's own cell, on its periodic axes), so an atom crossing the box keeps moving instead of
+    jumping across it. Also the number of steps that crossed a boundary."""
+    n = len(frames[0].elements)
+    if any(len(f.elements) != n or f.elements != frames[0].elements for f in frames):
+        raise ValueError("every frame of a trajectory holds the same atoms in the same order")
+    out = np.empty((len(frames), n, 3), dtype=np.float64)
+    out[0] = frames[0].positions
+    crossed = 0
+    for t in range(1, len(frames)):
+        step = frames[t].positions - frames[t - 1].positions
+        cell, axes = frames[t].lattice, np.array(frames[t].pbc)
+        if cell is not None and axes.any():
+            frac = step @ np.linalg.inv(cell)
+            shift = np.where(axes, np.round(frac), 0.0)
+            crossed += int(np.count_nonzero(shift))
+            step = (frac - shift) @ cell
+        out[t] = out[t - 1] + step
+    return out, crossed
+
+
+def check_trajectory(path: Path, scene: dict[str, Any]) -> dict[str, Any]:
+    """``scene``: ``object``, ``frames`` ([frames, n, 3], Blender units, each shape key read back) and
+    ``atomic_numbers``. Every frame is compared with the file's unwrapped positions; the entry has the structure
+    entries' form, with ``frames`` and ``boundary_crossings``."""
+    data = path.read_bytes()
+    frames = read_extxyz(data.decode("utf-8", "replace"))
+    want, crossed = unwrap(frames)
+    got = np.asarray(scene["frames"], dtype=np.float64) / WORLD_SCALE
+    numbers = np.asarray(scene["atomic_numbers"], dtype=np.int64).reshape(-1)
+    elements = frames[0].elements
+    checks: dict[str, dict[str, Any]] = {}
+    error = None
+    if got.shape == want.shape:
+        error = float(np.abs(got - want).max()) if got.size else 0.0
+        wanted = np.array([ATOMIC_NUMBER.get(e, 0) for e in elements])
+        wrong = int((wanted != numbers).sum()) if len(numbers) == len(elements) else len(elements)
+        checks["atoms"] = _check(error <= POSITION_TOLERANCE_A and wrong == 0,
+                                 f"{len(frames)} frames of {len(elements)} atoms; largest position difference "
+                                 f"{error:.5f} A; {wrong} elements differ")
+    else:
+        checks["atoms"] = _check(False, f"the file unwraps to {list(want.shape)} and the scene holds {list(got.shape)}")
+    return {"file": path.name, "sha256": hashlib.sha256(data).hexdigest(), "format": path.suffix.lower().lstrip("."),
+            "object": scene.get("object"), "atoms": {"file": len(elements), "scene": int(got.shape[1]) if got.ndim == 3 else 0},
+            "bonds": {"scene": 0, "declared": 0}, "frames": len(frames), "boundary_crossings": crossed,
+            "max_position_error_a": None if error is None else round(error, 6), "missing_declared": [],
+            "checks": checks, "ok": all(c["ok"] for c in checks.values() if c["severity"] == "blocker")}

@@ -7,6 +7,7 @@ Source repository · `repo:chetaslua/the-tea-ride`
 - Source: https://github.com/ChetasLua/the-tea-ride
 - Pinned at: 84912273179ebe54d8a4746a3e83845cfaf4e4d8
 - Licence: unknown
+- First published 2026-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/ChetasLua/the-tea-ride)
 - Also called: html film, score driven animation
 
 ## Links

@@ -7,6 +7,7 @@ Write 2.5D game assets (props, scenery, effects, rigged characters, icons, HUD) 
 - Source: https://github.com/leduardo99/diorama
 - Pinned at: 37324f92d0916ef6d5cf9ad272a89182a7b8a3f1
 - Licence: MIT
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/leduardo99/diorama)
 - Also called: 2.5d assets as code
 - '2 5d assets as code' also names, in rank order: `method:draw-2-5d-game-assets-as-deterministic-code-under-one-theme-camera-and-light`
 - 'diorama' also names, in rank order: `repo:sloemo01/diorama`, `repo:educlopez/diorama`, `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`

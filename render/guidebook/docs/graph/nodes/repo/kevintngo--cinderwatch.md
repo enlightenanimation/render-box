@@ -7,6 +7,7 @@ Single-HTML isometric 3D tower defense with models, textures and sounds generate
 - Source: https://github.com/kevintngo/cinderwatch
 - Pinned at: 6640b81286df8b1fd2e5a745b48211c4a9323f83
 - Licence: MIT
+- First published 2026-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/kevintngo/cinderwatch)
 - Also called: self-playing game
 
 ## Links

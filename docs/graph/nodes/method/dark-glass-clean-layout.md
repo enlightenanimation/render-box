@@ -5,6 +5,7 @@ Method · `method:dark-glass-clean-layout`
 Design-system preset: frosted premium shells, clean multi-column workspace, floating data cards, restrained atmospheric depth
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dark-glass-clean-layout/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: dark glass layout
 
 ## When to use

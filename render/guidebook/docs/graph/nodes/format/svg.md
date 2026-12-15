@@ -37,6 +37,12 @@ Scalable vector graphics XML.
 - [Write a browserless social-card render with a fixed canvas and module-level fonts](../method/write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts.md) (`method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts`) uses this
 - [Write only the figure against a fixed scene kernel with a size budget](../method/write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget.md) (`method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size-budget`) uses this
 - [ERNIE Unlimited SVG](../model/ernie-unlimited-svg.md) (`model:ernie-unlimited-svg`) uses this
+- [cad.drawing](../op/cad.drawing.md) (`op:cad.drawing`) uses this
+- [comic.balloons](../op/comic.balloons.md) (`op:comic.balloons`) uses this
+- [image.die_cut](../op/image.die_cut.md) (`op:image.die_cut`) uses this
+- [image.streamlines](../op/image.streamlines.md) (`op:image.streamlines`) uses this
+- [svg.simplify](../op/svg.simplify.md) (`op:svg.simplify`) uses this
+- [svg.strokes](../op/svg.strokes.md) (`op:svg.strokes`) uses this
 - [NeuralSVG](../paper/neuralsvg.md) (`paper:neuralsvg`) uses this
 - [3d-to-svg](../repo/alezander9--3d-to-svg.md) (`repo:alezander9/3d-to-svg`) uses this
 - [VCode](../repo/csu-jpg--vcode.md) (`repo:csu-jpg/vcode`) uses this

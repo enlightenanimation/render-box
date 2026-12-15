@@ -5,6 +5,7 @@ Method · `method:write-a-browserless-og-image-render-with-fixed-canvas-and-modu
 Render social cards, GIFs or SVG from JSX/HTML without a browser by passing width and height on every call, making the root fill them, using block layout unless flex is needed, fitting headlines, and loading fonts once.
 
 - Source: https://github.com/kane50613/takumi/blob/ff33d6d5ca6320e387c0236da664d65713cc9a2a/docs/content/docs/performance.mdx
+- First published 2025-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/kane50613/takumi)
 - Also called: html to image, og image, satori alternative, social card, takumi
 - 'satori alternative' also names, in rank order: `repo:kane50613/takumi`
 - 'takumi' also names, in rank order: `repo:kane50613/takumi`

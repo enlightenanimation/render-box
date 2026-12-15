@@ -5,6 +5,7 @@ Method · `method:texture-a-mesh-from-ordered-cameras-with-per-view-prompts`
 In Blender, place several cameras around a mesh, give each a view-specific phrase appended to the shared prompt, generate in a set camera order through ComfyUI and project each result onto the mesh, archiving the exact submitted workflow.
 
 - Source: https://github.com/sakalond/stablegen/blob/68f2d165fdcdead669d322a86e6dc39887381354/README.md
+- First published 2025-05-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/sakalond/StableGen)
 - Also called: multi view texture projection blender, per camera prompt, stablegen
 - 'stablegen' also names, in rank order: `repo:sakalond/stablegen`
 

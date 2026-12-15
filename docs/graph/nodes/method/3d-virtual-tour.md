@@ -5,7 +5,9 @@ Method · `method:3d-virtual-tour`
 Tours with explicit camera owners per mode (guided route sampler, room destination, bounded inspect orbit), smooth handoffs between modes, floor-plan navigation and progressive loading.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-virtual-tour/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: floor plan navigation, virtual tour, walkthrough
+- 'virtual tour' also names, in rank order: `skill:render-box-architecture-and-interior-walkthrough`
 
 ## When to use
 

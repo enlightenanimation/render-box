@@ -5,6 +5,7 @@ Method · `method:train-a-matte-depth-normal-student-on-renderer-made-data`
 Train one small CPU-fast network for matte, depth and normal from the engine own supersampled renders (composite, alpha, depth, normal) plus clean-licensed photos with pseudo-masks, replacing several third-party models.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/tools/ml/colab/01_render_trained_matte_depth_normal.ipynb
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: clean-room model, matte depth normal, render-trained student
 
 ## When to use

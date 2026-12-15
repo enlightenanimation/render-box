@@ -6,6 +6,7 @@ Edit a saved procedural 3D program by reading a small source window and replacin
 
 - Source: https://github.com/instruktlabs/kiln/blob/e94c2dd861fe2474af0132783e0580b7bd0105e9/skills/kiln-refine-asset/SKILL.md
 - Licence: MIT
+- First published 2026-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/instruktlabs/kiln)
 - Also called: bounded edit, programRef, revision edit
 
 ## When to use

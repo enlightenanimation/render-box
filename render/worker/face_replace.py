@@ -98,7 +98,7 @@ PARAMS: dict[str, tuple[Any, Any, Any]] = {
     "crf": (16, 0, 40),
     "lossless": (False, None, None),        # also write out/composite.mkv (FFV1) and check it decodes bit-exact
 }
-INPUT_PARAMS = ("video", "donor", "occlusion", "edited_matte", "replacement")
+INPUT_PARAMS = ("video", "donor", "occlusion", "edited_matte", "replacement", "consent")
 #: The smallest sweep tile: ``crop_around``'s least crop. Smaller tiles find nothing a 160 px tile misses, and each
 #: one is a landmarker call (16 px tiles at 1080p would be 14,400 calls a sweep).
 MIN_TILE_PX = 160
@@ -569,6 +569,43 @@ def composite_region(source: np.ndarray, replacement: np.ndarray, alpha: np.ndar
         y0, y1, x0, x1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
         result[y0:y1, x0:x1] = composite(source[y0:y1, x0:x1], replacement[y0:y1, x0:x1], alpha[y0:y1, x0:x1])
     return result
+
+
+class StepMeter:
+    """Brightness change between neighbouring frames, source against composite, over blocks about 64 across: how much
+    the composite adds flicker that the source does not have. ``steady`` holds when the composite's mean step is at
+    most 1.5 times the source's plus one level; the limits match the people tools' shared clip helper."""
+
+    MAX, LEVELS = 1.5, 1.0
+
+    def __init__(self) -> None:
+        self.before: tuple[np.ndarray, np.ndarray] | None = None
+        self.sums, self.worst, self.pairs = [0.0, 0.0], 0.0, 0
+
+    @staticmethod
+    def small(frame: np.ndarray) -> np.ndarray:
+        grey = np.asarray(frame, np.float32)[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32)
+        side = max(1, grey.shape[1] // 64)
+        h, w = grey.shape[0] // side * side, grey.shape[1] // side * side
+        return grey[:h, :w].reshape(h // side, side, w // side, side).mean(axis=(1, 3))
+
+    def add(self, source: np.ndarray, result: np.ndarray) -> None:
+        s, o = self.small(source), self.small(result)
+        if self.before is not None:
+            ps, po = self.before
+            ds, do = float(np.abs(s - ps).mean()), float(np.abs(o - po).mean())
+            self.sums[0] += ds
+            self.sums[1] += do
+            self.worst = max(self.worst, do - ds)
+            self.pairs += 1
+        self.before = (s, o)
+
+    def report(self) -> dict[str, Any]:
+        if not self.pairs:
+            return {"pairs": 0, "steady": None}
+        source, made = self.sums[0] / self.pairs, self.sums[1] / self.pairs
+        return {"pairs": self.pairs, "source_step_mean": round(source, 4), "output_step_mean": round(made, 4),
+                "worst_added_step": round(self.worst, 4), "steady": made <= source * self.MAX + self.LEVELS}
 
 
 def outside_difference(source: np.ndarray, result: np.ndarray, alpha: np.ndarray) -> int:
@@ -1159,6 +1196,19 @@ def donor_plate(path: Path, workdir: Path, model: str, tools: Mapping[str, str])
             "triangles": delaunay(filled[good[0]])}
 
 
+def _consent(workdir: Path, params: Mapping[str, Any], names: tuple[str, ...], kind: str) -> dict[str, Any]:
+    """The call's consent record (``consent_record.py``), checked before anything is decoded; what the report keeps."""
+    import importlib.util  # noqa: PLC0415
+
+    found = importlib.util.spec_from_file_location("consent_record", Path(__file__).with_name("consent_record.py"))
+    record = importlib.util.module_from_spec(found)
+    found.loader.exec_module(record)
+    try:
+        return record.gate(params, names, getattr(record, kind), workdir)
+    except record.ConsentRefusal as refused:
+        raise FaceReplaceRefusal(str(refused)) from None
+
+
 def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
     """The whole op over ``workdir`` (inputs at their names; outputs under ``workdir/out``). Returns the report,
     which is also written to ``out/report.json`` without its ``VOLATILE`` keys (timings and peak memory, which differ
@@ -1167,6 +1217,7 @@ def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
     workdir = Path(workdir)
     params = dict(spec.get("params") or {})
     opts = options(params)
+    granted = _consent(workdir, params, ("video", "donor" if params.get("donor") else "replacement"), "FACE_ON_FACE")
     tools = dict(spec.get("tools") or {})
     model = str(spec.get("model") or os.environ.get("FACE_LANDMARKER_MODEL") or DEFAULT_MODEL)
     codec = str(spec.get("codec") or "h264")
@@ -1259,6 +1310,7 @@ def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
     by_frame = [{f["track"]: f for f in row["faces"]} for row in track.get("rows", [])]
     smoothed: np.ndarray | None = None
     max_outside, touched, replaced_frames, missing, colour_rows = 0, 0, 0, 0, []
+    steps = StepMeter()
     beyond_plate = 0   # edited-matte pixels dropped because the plate does not reach them
     face_width_px: list[float] = []
     stage = {"warp_s": 0.0, "matte_s": 0.0, "composite_s": 0.0, "encode_s": 0.0}
@@ -1317,6 +1369,7 @@ def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
         # The acceptance: outside the final matte the composite is the decoded source, byte for byte. The check runs
         # over the whole frame buffer that is encoded, not only the region that was blended.
         max_outside = max(max_outside, outside_difference(src, result, alpha))
+        steps.add(src, result)
         touched += int((alpha > 0).sum())
         stage["composite_s"] += time.monotonic() - c0
         e0 = time.monotonic()
@@ -1378,13 +1431,14 @@ def run(spec: Mapping[str, Any], workdir: Path) -> dict[str, Any]:
         "track": chosen, "tracking": {k: v for k, v in track.items() if k != "rows"} if track else None,
         "replaced_frames": replaced_frames, "frames_without_chosen_face": missing,
         "donor": donor_info, "audio": audio_row,
-        "outside_matte_max_abs_diff": max_outside, "matte_pixels_touched": touched,
+        "outside_matte_max_abs_diff": max_outside, "matte_pixels_touched": touched, "flicker": steps.report(),
         "lossless": lossless_check, "colour": colour_rows, "matte": feather_info, "options": opts,
         "timings_s": {**timings, "wall": round(wall, 3)},
         "seconds_per_input_second": round(wall / seconds, 3) if seconds else None,
         "peak_rss_mib": peak_rss_mib(),
         "inputs": {p.name: sha256(p) for p in (video, donor_path, occlusion_path, edited_path, replacement_path) if p},
     }
+    report["consent"] = granted
     report["outputs"] = {f"out/{p.name}": sha256(p) for p in sorted(out.iterdir()) if p.is_file() and p.name != "report.json"}
     (out / "report.json").write_text(json.dumps({k: v for k, v in report.items() if k not in VOLATILE}, indent=1))
     shutil.rmtree(scratch, ignore_errors=True)

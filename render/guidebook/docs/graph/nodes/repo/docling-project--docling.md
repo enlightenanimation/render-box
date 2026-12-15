@@ -7,6 +7,7 @@ Local conversion of PDF, Office, HTML, EPUB, LaTeX, images, audio and video (ASR
 - Source: https://github.com/docling-project/docling
 - Pinned at: 6967150595bb60d67bbca17c5bce398049c23f1f
 - Licence: MIT
+- First published 2024-07-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/docling-project/docling)
 - 'docling' also names, in rank order: `method:convert-documents-to-one-structured-model-then-chunk`
 
 ## Links

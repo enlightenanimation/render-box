@@ -7,6 +7,7 @@ iOS simulator on Linux without a Mac or GPU; agents install apps, read screens a
 - Source: https://github.com/developing-gamer/agent-sim
 - Pinned at: db6f62b77b0c2396a86868aa4e4049793e89460f
 - Licence: Apache-2.0
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Developing-Gamer/agent-sim)
 - Also called: ios simulator agent
 
 ## Links

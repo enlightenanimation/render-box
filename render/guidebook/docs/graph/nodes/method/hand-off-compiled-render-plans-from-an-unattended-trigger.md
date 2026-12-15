@@ -5,6 +5,7 @@ Method · `method:hand-off-compiled-render-plans-from-an-unattended-trigger`
 When a scheduler triggers a synthetic-data render with nobody to ask, compile the job to a serialized plan, apply and name documented defaults, and return it for the orchestrator to execute, one process per render.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cdf-simulation/evals/evals.json
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: Airflow render hand-off, compile_orders, independent launch, no clarifying question
 
 ## When to use

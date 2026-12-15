@@ -173,3 +173,34 @@ measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:l
 Pass 2 must report `"normalization_type" : "linear"`. If it says dynamic, the source LRA was above the target or the
 peak could not fit: raise `LRA` to the measured value plus 1, or lower the limiter, and run again. Then measure the
 master with recipe 3. `alimiter`'s `limit=0.84` is about -1.5 dBFS sample peak, not true peak.
+
+## Beats and sections with one call each
+
+Before writing a beat script in `sandbox.run`, use the two operations that do it on CPU with no weights. They run
+only on an image that carries their label; an older image answers that the operation is unavailable.
+
+1. `music.beats {audio: "song.wav", fps: 30}` writes `out/beats.json` (`tempo_bpm_median`, `beats` with `t_s`, `bar`,
+   `beat_in_bar`, `strength` and `frame`, `downbeats`, `tempo_curve`) and `out/click.wav`, a click on every beat. Lay
+   the click under the song and listen: the tracker is librosa's, which hears no bar lines, so `downbeats_estimated`
+   is true and bar 1 is a guess from loudness. If the tempo is double or half the song's, send `bpm_hint`. A song in
+   free time or with a tempo change fails with the reason: cut it into parts.
+2. `music.sections {audio: "song.wav", beats: "beats.json"}` writes `out/sections.json`: `sections` (`start_s`,
+   `end_s`, a letter, and `bar_start` when beats are given) and `form` (`ABAB`). Letters say what repeats, never
+   which part is the chorus. `sections` asks for a count; `min_section_s` drops a boundary too close to the last.
+
+Cut pictures on `beats[].frame` and place scene changes on section starts. Check: the click sits on the song's beats
+by ear, and `beats.json`'s tempo is within a beat a minute of a count by hand over 30 s.
+
+## Clean a voice take with `audio.fx`
+
+`ffmpeg.run` refuses most audio filters, so effects go through `audio.fx`, which takes numbers only and runs them in
+one fixed order: cut, denoise, gate, de-ess, equalise, compress, tempo, echo, gain, limit. A starting chain for a spoken
+take: `audio.fx {audio, highpass_hz: 80, denoise_db: 12, gate_db: -50, deess: 0.4, compress_threshold_db: -20,
+compress_ratio: 3, limit_db: -1}`. Change one number at a time and keep the untouched take beside the result. The op
+measures nothing: read the result with `audio.measure`, then set the delivery loudness with `audio.process`.
+
+## Stem separation: not available yet
+
+No operation splits a mix into stems. The open candidates (Demucs, Open-Unmix, Spleeter) need their weights' licence
+and training data read before one is carried; until then keep stems apart from the start (`mix.build` takes them
+separately) and treat a finished mix as one file.

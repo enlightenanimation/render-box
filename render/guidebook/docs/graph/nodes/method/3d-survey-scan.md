@@ -5,6 +5,7 @@ Method · `method:3d-survey-scan`
 A replayable expanding pulse from a world origin that traces mesh edges in cyan and sweeps surfaces, with radius bounded by scene extent and temporary cages retired afterwards.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-survey-scan/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: edge scan, scanner effect, survey pulse
 
 ## When to use

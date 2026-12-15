@@ -5,6 +5,7 @@ Method · `method:refine-or-retexture-an-existing-mesh-with-trellis2`
 Load an existing mesh, encode it into TRELLIS.2's latent at a resolution, then either refine its geometry from a reference image or UV-unwrap it (xatlas) and paint new PBR textures from the image, comparing before and after side by side.
 
 - Source: https://github.com/pozzettiandrea/comfyui-trellis2/blob/3e696f2cf174dba141c9efce0205e9a2d87e908a/workflows/refinement.json
+- First published 2025-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/PozzettiAndrea/ComfyUI-TRELLIS2)
 - Also called: mesh refinement, retexture mesh
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:export-comfyui-history-as-replayable-api-prompts`
 Read a running ComfyUI server's history and write each executed job as an API prompt file in run order, exactly as it ran, so any job can be dropped back in and re-run.
 
 - Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/tests/upscale_prompts.py
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AInVFX/ainvfx-paintaplate)
 - Also called: ComfyUI history export, replayable workflow
 
 ## When to use

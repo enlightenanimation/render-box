@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "on",
+  "a": "body:cube",
+  "region": "target"
+ },
+ "native": {
+  "success": "the task's own verifier, run in a separate environment (environment_mode separate)"
+ }
+}

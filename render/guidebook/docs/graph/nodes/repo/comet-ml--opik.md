@@ -7,6 +7,7 @@ Traces LLM calls and agent tool trees; evaluates with datasets, experiments and 
 - Source: https://github.com/comet-ml/opik
 - Pinned at: a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6
 - Licence: Apache-2.0
+- First published 2023-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/comet-ml/opik)
 - Also called: llm judge, llm tracing
 - 'llm judge' also names, in rank order: `verifier:check-a-proposed-memory-against-quoted-source-statements`, `verifier:judge-a-prompt-skill-against-its-own-self-check-rubric`, `verifier:llm-yes-no-ground-truth-judge`
 

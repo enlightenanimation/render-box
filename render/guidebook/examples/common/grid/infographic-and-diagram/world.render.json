@@ -1,0 +1,19 @@
+{
+ "goal": "One static chart: five bars from the data in the page, one highlighted, a title that states the finding.",
+ "style": "flat-vector: one accent colour, grey for the rest, direct labels, no legend, no gridlines",
+ "checks": [
+  "Bars start at zero and their heights are proportional to the data",
+  "Every label is at least 28 px on a 1350 px frame",
+  "The title states the finding, not the topic",
+  "The source line is present"
+ ],
+ "op": "web.snapshot",
+ "params": {
+  "at": 0
+ },
+ "sources": [
+  "index.html",
+  "src/look.md",
+  "src/timeline.js"
+ ]
+}

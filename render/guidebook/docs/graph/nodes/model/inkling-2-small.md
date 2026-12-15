@@ -6,6 +6,7 @@ Model · `model:inkling-2-small`
 
 - Source: https://thinkingmachines.ai/news/inkling-2-small/
 - Licence: Apache-2.0
+- First published 2026-11-05 (day; publication date the page declares) · [source](https://thinkingmachines.ai/news/inkling-2-small/)
 - Also called: inkling vision encoder
 
 ## Links

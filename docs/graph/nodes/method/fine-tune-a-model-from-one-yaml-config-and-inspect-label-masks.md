@@ -5,6 +5,7 @@ Method · `method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks
 Describe a whole fine-tuning run (base model, adapter, datasets, method, parallelism) in one YAML file, preprocess it with a debug view of tokenised samples and masked labels, then train, merge and export.
 
 - Source: https://github.com/axolotl-ai-cloud/axolotl/blob/c75dcca3f99d47167eecd3dcb315c0b46d36b3c4/AGENTS.md
+- First published 2023-04-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/axolotl-ai-cloud/axolotl)
 - Also called: GRPO, LoRA, QLoRA, SFT config, axolotl, fine-tune on traces
 - 'axolotl' also names, in rank order: `repo:axolotl-ai-cloud/axolotl`
 - 'grpo' also names, in rank order: `method:train-a-small-model-on-a-constrained-planning-task-with-grpo-rule-rewards`

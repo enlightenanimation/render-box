@@ -7,11 +7,14 @@ MCP server and Aseprite extension letting a coding agent paint pixel by pixel in
 - Source: https://github.com/with-pebbly/aseprite-ai-artist
 - Pinned at: cd1bd2fa812b7bd2bdfb02c90462d986a33745f8
 - Licence: MIT
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: pixel critic
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): docs/index/grid-references.jsonl:309
+- serves [Pixel art](../style/pixel-art.md) (`style:pixel-art`): docs/index/grid-references.jsonl:309
 
 ## Linked from
 

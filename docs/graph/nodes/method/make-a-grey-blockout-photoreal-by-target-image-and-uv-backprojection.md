@@ -6,6 +6,7 @@ Render a grey scene, generate a photoreal target of that view checked against th
 
 - Source: https://github.com/gokayfem/blockout-to-real/blob/ac82c32b00b56d6221a08796176cd8036694e123/skills/blockout-to-real/SKILL.md
 - Licence: MIT
+- First published 2026-11-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/blockout-to-real)
 - Also called: blockout to real, greybox texturing, inverse rendering
 - 'blockout to real' also names, in rank order: `repo:gokayfem/blockout-to-real`, `method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`
 - 'inverse rendering' also names, in rank order: `method:fit-3d-geometry-by-differentiable-rendering-against-target-views`, `repo:zexinhe/neural-lightrig`

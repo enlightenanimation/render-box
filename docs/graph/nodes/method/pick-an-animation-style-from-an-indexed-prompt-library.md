@@ -5,6 +5,7 @@ Method · `method:pick-an-animation-style-from-an-indexed-prompt-library`
 Search a small index of style prompts by tag, load only the chosen prompt and its reference still, fill its placeholders, and build the animation as a seeded function of time, then check first, middle and last frames.
 
 - Source: https://github.com/xiaoyecodes/code-animation-prompts/blob/2e6396abb45c2d183e91bc5a6583597411860217/skills/code-animation-prompts/SKILL.md
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/XiaoyeCodes/code-animation-prompts)
 - Also called: code animation prompts, motion style picker, style library
 - 'code animation prompts' also names, in rank order: `repo:xiaoyecodes/code-animation-prompts`
 - 'style library' also names, in rank order: `method:extract-a-reusable-style-config-from-reference-media`

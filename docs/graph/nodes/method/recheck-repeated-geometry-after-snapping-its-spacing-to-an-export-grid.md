@@ -5,6 +5,7 @@ Method · `method:recheck-repeated-geometry-after-snapping-its-spacing-to-an-exp
 A repeated layout can drift from its intended endpoint when its pitch is rounded before positions are generated.
 
 - Source: docs/methods-pipeline-packaging.md#recheck-repeated-geometry-after-snapping-its-spacing-to-an-export-grid
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#recheck-repeated-geometry-after-snapping-its-spacing-to-an-export-grid)
 
 ## Decide
 

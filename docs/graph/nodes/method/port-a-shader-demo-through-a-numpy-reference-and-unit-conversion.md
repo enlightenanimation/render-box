@@ -5,6 +5,7 @@ Method · `method:port-a-shader-demo-through-a-numpy-reference-and-unit-conversi
 Run the original GLSL multipass demo in float32 numpy to steady state and look at it, convert every per-frame and per-pixel constant into rates and engine units instead of reinterpreting it, and accept the port when field statistics match.
 
 - Source: https://github.com/amyangxyz/reze-design/blob/7a642f08a8beaba11cedb34212ef9b9386a7df9b/.claude/skills/shadertoy-port/harness.py
+- First published 2026-07-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/AmyangXYZ/reze-design)
 - Also called: GLSL to WGSL, faithful shader port, shadertoy port
 
 ## When to use

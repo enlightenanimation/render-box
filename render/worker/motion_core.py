@@ -362,6 +362,10 @@ MAPS: dict[str, dict[str, str]] = {
                      "thigh_r": "RightUpLeg", "calf_r": "RightLeg", "foot_r": "RightFoot", "ball_r": "RightToeBase"},
     "game_engine": {name: name for name in GAME_ENGINE_CORE},
     # Rigify's deform bones, as Quaternius's Universal Animation Library 1 names them.
+    #: VRoid Studio's bone names, which most VRM avatars carry.
+    "vroid": {"pelvis": "J_Bip_C_Hips", "spine_01": "J_Bip_C_Spine", "spine_02": "J_Bip_C_Chest", "spine_03": "J_Bip_C_UpperChest", "neck_01": "J_Bip_C_Neck", "head": "J_Bip_C_Head", "clavicle_l": "J_Bip_L_Shoulder", "upperarm_l": "J_Bip_L_UpperArm", "lowerarm_l": "J_Bip_L_LowerArm", "hand_l": "J_Bip_L_Hand", "thigh_l": "J_Bip_L_UpperLeg", "calf_l": "J_Bip_L_LowerLeg", "foot_l": "J_Bip_L_Foot", "ball_l": "J_Bip_L_ToeBase", "clavicle_r": "J_Bip_R_Shoulder", "upperarm_r": "J_Bip_R_UpperArm", "lowerarm_r": "J_Bip_R_LowerArm", "hand_r": "J_Bip_R_Hand", "thigh_r": "J_Bip_R_UpperLeg", "calf_r": "J_Bip_R_LowerLeg", "foot_r": "J_Bip_R_Foot", "ball_r": "J_Bip_R_ToeBase"},
+    #: The VRM humanoid names (VRM 1.0 spec), for avatars whose bones are named by their humanoid role.
+    "vrm_humanoid": {"pelvis": "hips", "spine_01": "spine", "spine_02": "chest", "spine_03": "upperChest", "neck_01": "neck", "head": "head", "clavicle_l": "leftShoulder", "upperarm_l": "leftUpperArm", "lowerarm_l": "leftLowerArm", "hand_l": "leftHand", "thigh_l": "leftUpperLeg", "calf_l": "leftLowerLeg", "foot_l": "leftFoot", "ball_l": "leftToes", "clavicle_r": "rightShoulder", "upperarm_r": "rightUpperArm", "lowerarm_r": "rightLowerArm", "hand_r": "rightHand", "thigh_r": "rightUpperLeg", "calf_r": "rightLowerLeg", "foot_r": "rightFoot", "ball_r": "rightToes"},
     "rigify": {"pelvis": "DEF-hips", "spine_01": "DEF-spine.001", "spine_02": "DEF-spine.002",
                "spine_03": "DEF-spine.003", "neck_01": "DEF-neck", "head": "DEF-head", "clavicle_l": "DEF-shoulder.L",
                "upperarm_l": "DEF-upper_arm.L", "lowerarm_l": "DEF-forearm.L", "hand_l": "DEF-hand.L",
@@ -377,6 +381,10 @@ def _plain(name: str) -> str:
     return re.split(r"[:|]", name)[-1].lower()
 
 
+#: The presets that may name the figure's bones instead of the source's (VRM avatars).
+FIGURE_MAPS = ("vroid", "vrm_humanoid")
+
+
 def resolve_map(target: Sequence[str], source: Sequence[str], wanted: str | Mapping[str, str] = "auto") -> dict[str, str]:
     """``{target bone: source joint}``: a named preset, ``auto`` (the preset naming the most source joints) or an
     explicit map. Names are matched without armature prefixes or case. At least the root, both thighs and both upper arms."""
@@ -390,6 +398,11 @@ def resolve_map(target: Sequence[str], source: Sequence[str], wanted: str | Mapp
     else:
         raise MotionError(f"bone_map is auto, one of {', '.join(MAPS)}, or an object of target: source names")
     own = {_plain(t): t for t in target}
+    if not isinstance(wanted, Mapping):
+        # A VRM avatar's figure carries VRoid or VRM humanoid names: turn the source map onto them.
+        figure = max(FIGURE_MAPS, key=lambda n: sum(1 for b in MAPS[n].values() if _plain(b) in own))
+        if sum(1 for b in MAPS[figure].values() if _plain(b) in own) > sum(1 for b in GAME_ENGINE_CORE if b in own):
+            table = {MAPS[figure][k]: s for k, s in table.items() if k in MAPS[figure]}
     out = {own[_plain(t)]: plain[_plain(s)] for t, s in table.items() if _plain(t) in own and _plain(s) in plain}
     unknown = [t for t in (table if isinstance(wanted, Mapping) else ()) if _plain(t) not in own]
     if unknown:
@@ -799,10 +812,12 @@ def check_limits(skel_names: Sequence[str], limits: Any) -> dict[str, dict[str, 
 
 
 CLEANUP_DEFAULTS = {"jitter_hz": 0.0, "drift": "keep", "ground": True, "foot_lock": True, "contact_height": 0.05,
-                    "contact_speed": 0.1, "plant_height": 0.08, "plant_speed": 0.6, "lock_blend": 3, "limits": {}}
+                    "contact_speed": 0.1, "plant_height": 0.08, "plant_speed": 0.6, "lock_blend": 3, "limits": {},
+                    "exaggerate": 1.0, "hold_every": 1}
 #: Each option's kind and range: ``contact_*`` are measure.motion's planted test (scores), ``plant_*`` the lock's.
 CLEANUP_RANGES = {"jitter_hz": (0.0, 30.0), "contact_height": (0.0, 0.5), "contact_speed": (0.0, 5.0),
-                  "plant_height": (0.0, 0.5), "plant_speed": (0.0, 5.0), "lock_blend": (0, 30)}
+                  "plant_height": (0.0, 0.5), "plant_speed": (0.0, 5.0), "lock_blend": (0, 30),
+                  "exaggerate": (0.25, 3.0), "hold_every": (1, 12)}
 
 
 def check_cleanup(opts: Any) -> dict[str, Any]:
@@ -816,7 +831,7 @@ def check_cleanup(opts: Any) -> dict[str, Any]:
     for key, (lo, hi) in CLEANUP_RANGES.items():
         v = o[key]
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi \
-                or (key == "lock_blend" and v != int(v)):
+                or (key in ("lock_blend", "hold_every") and v != int(v)):
             raise MotionError(f"cleanup.{key} is a number from {lo} to {hi}")
     for key in ("ground", "foot_lock"):
         if not isinstance(o[key], bool):
@@ -824,6 +839,36 @@ def check_cleanup(opts: Any) -> dict[str, Any]:
     if o["drift"] not in ("keep", "in_place", "detrend"):
         raise MotionError("cleanup.drift is keep, in_place or detrend")
     return o
+
+
+def exaggerate_basis(basis: np.ndarray, factor: float, skip: Sequence[int] = ()) -> np.ndarray:
+    """Every bone's rotation pushed away from (factor above 1) or toward (below 1) its own mean pose over the clip:
+    the turn from the mean is scaled by ``factor`` about its own axis. Bones in ``skip`` and all translations are
+    kept. Animators' exaggeration: the same timing, bigger or calmer poses."""
+    out = basis.copy()
+    w = int(np.argmax(np.abs(mat_to_quat(np.eye(3)))))
+    for j in range(basis.shape[1]):
+        if j in skip:
+            continue
+        q = continuous(mat_to_quat(basis[:, j, :3, :3]))
+        mean = q.mean(axis=0)
+        rmean = quat_to_mat(mean / np.linalg.norm(mean))
+        d = mat_to_quat(np.einsum("ji,fjk->fik", rmean, basis[:, j, :3, :3]))
+        d = np.where((d[:, w] < 0)[:, None], -d, d)
+        vec = np.delete(d, w, axis=1)
+        half = np.arctan2(np.linalg.norm(vec, axis=1), d[:, w])
+        axis = vec / np.maximum(np.linalg.norm(vec, axis=1), 1e-12)[:, None]
+        scaled = np.insert(axis * np.sin(half * factor)[:, None], w, np.cos(half * factor), axis=1)
+        out[:, j, :3, :3] = np.einsum("ij,fjk->fik", rmean, quat_to_mat(scaled))
+    return out
+
+
+def hold_basis(basis: np.ndarray, every: int) -> np.ndarray:
+    """Each pose held for ``every`` frames (on twos, threes ...), the stepped timing of stop motion and limited
+    animation; frame f shows frame f - f mod every."""
+    if every <= 1:
+        return basis.copy()
+    return basis[(np.arange(basis.shape[0]) // every) * every].copy()
 
 
 def cleanup(posed: Posed, opts: Mapping[str, Any], ground: float = 0.0) -> dict[str, Any]:
@@ -840,6 +885,12 @@ def cleanup(posed: Posed, opts: Mapping[str, Any], ground: float = 0.0) -> dict[
 
     if o["jitter_hz"]:
         step("jitter", lambda: smooth(posed, float(o["jitter_hz"])))
+    if o["exaggerate"] != 1:
+        def push() -> dict[str, Any]:
+            posed.basis = exaggerate_basis(posed.basis, float(o["exaggerate"]), skip=(posed.root,))
+            posed.world = fk(posed.skel, posed.basis)
+            return {"factor": float(o["exaggerate"])}
+        step("exaggerate", push)
     if o["drift"] != "keep":
         step("drift", lambda: drift(posed, o["drift"]))
     if o["ground"]:
@@ -849,6 +900,12 @@ def cleanup(posed: Posed, opts: Mapping[str, Any], ground: float = 0.0) -> dict[
                                                        int(o["lock_blend"]))})
     if limits:
         step("limits", lambda: {"samples_clamped": clamp_limits(posed, limits)})
+    if o["hold_every"] > 1:
+        def hold() -> dict[str, Any]:
+            posed.basis = hold_basis(posed.basis, int(o["hold_every"]))
+            posed.world = fk(posed.skel, posed.basis)
+            return {"every": int(o["hold_every"])}
+        step("hold", hold)
     return {"options": {k: (v if k != "limits" else sorted(v)) for k, v in o.items()}, "passes": rows}
 
 

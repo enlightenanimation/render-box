@@ -5,6 +5,7 @@ Method · `method:audit-security-findings-against-a-concrete-trust-boundary`
 Source-first security review in which a candidate counts only when it names an affected principal, resource and outcome across a real trust boundary, with safe reproduction and the smallest fix.
 
 - Source: https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit/SKILL.md
+- First published 2026-06-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/cloudflare/security-audit-skill)
 - Also called: security audit skill, trust boundary review, vulnerability triage
 - 'security audit skill' also names, in rank order: `repo:cloudflare/security-audit-skill`
 

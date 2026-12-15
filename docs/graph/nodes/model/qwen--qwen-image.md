@@ -6,6 +6,7 @@ Alibaba open text-to-image and editing foundation model, strong at text renderin
 
 - Source: https://huggingface.co/Qwen/Qwen-Image
 - Licence: Apache-2.0
+- First published 2025-08-02 (day; first commit of the model repository) · [source](https://huggingface.co/Qwen/Qwen-Image/commits/main)
 - Also called: Qwen Image, qwen image
 - 'qwen image' also names, in rank order: `repo:qwenlm/qwen-image`
 

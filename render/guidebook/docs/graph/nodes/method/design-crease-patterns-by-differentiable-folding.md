@@ -5,6 +5,7 @@ Method · `method:design-crease-patterns-by-differentiable-folding`
 Make fold kinematics differentiable and optimise crease geometry so the folded sheet matches a target cross-section, height field, surface or image.
 
 - Source: https://github.com/zhubryan/foldforge/blob/31c6d4e1dffa4aee5d466a26511f36dab0025eb2/notebooks/M2-M5_design_pipeline.ipynb
+- First published 2026-07-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/ZhuBryan/FoldForge)
 - Also called: differentiable simulation, inverse origami, origamizer
 - 'differentiable simulation' also names, in rank order: `tool:nvidia-warp`
 

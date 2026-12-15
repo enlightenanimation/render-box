@@ -5,6 +5,7 @@ Method · `method:rough-cut-talking-head-with-rules-then-agent-sentence-edits`
 Cut pauses, fillers, repeats and false starts by rule from word timings, then let an agent read numbered sentences and drop the semantic repeats rules miss.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/cut-mistakes/SKILL.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: filler removal, talking head rough cut, 口播粗剪
 
 ## When to use

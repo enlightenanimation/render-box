@@ -5,6 +5,7 @@ Method · `method:make-an-educational-film-in-a-named-template-checked-against-g
 Make a 20 to 120 second explainer as a web page with one paused, seekable timeline in a chosen visual template; get one storyboard approval, then build, compare stills with the template's golden frames, review independently and fix before the full render.
 
 - Source: https://github.com/zeative/motion-educator/blob/7ff07ee71d02ebc31ffc128da5a59351c413b1fd/SKILL.md
+- First published 2026-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/zeative/motion-educator)
 - Also called: explainer template, motion educator, storyboard then render
 - 'motion educator' also names, in rank order: `repo:zeative/motion-educator`
 

@@ -735,10 +735,22 @@ def patch(pd: str, patch_path: Path, out: Path, *, seconds: float, rate: int = S
     for s in sends:
         argv += ["-send", s]
     argv += ["-open", str(patch_path)]
-    _run(argv, "Pd", timeout)
-    if not target.is_file():
-        raise SoundRefusal("the patch wrote no out/patch.wav: write [r render-out] with writesf~ and end with [; pd quit(")
-    x, got = read_wav(target)
+    # writesf~ writes from its own thread, and in -batch mode Pd's logical time runs far ahead of it, so on a busy
+    # machine the run can end with patch.wav created but its header not yet written (Pd bugs 194 and 455; 14 Dec 2026,
+    # the canary's sound.patch read "patch.wav is not a WAV file" once in four runs). A patch is an offline render with
+    # no outside effect, so a run that leaves a broken file is run again, at most twice; the third is refused by name.
+    for attempt in range(3):
+        target.unlink(missing_ok=True)
+        _run(argv, "Pd", timeout)
+        if not target.is_file():
+            raise SoundRefusal("the patch wrote no out/patch.wav: write [r render-out] with writesf~ and end with [; pd quit(")
+        try:
+            x, got = read_wav(target)
+            break
+        except SoundRefusal:
+            if attempt == 2:
+                raise SoundRefusal("Pd ended three times before writesf~ finished out/patch.wav: stop writesf~ and quit "
+                                   "later in the patch") from None
     return {"schema": "studio.sound_patch.v1", "rate": got, "seconds": round(len(x) / got, 4), "channels": x.shape[1],
             "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
 
@@ -2637,8 +2649,9 @@ def _beat_text(b: Fraction) -> int | str:
 
 def choose_base(times: Sequence[float], grid: Fraction, tol_s: float, lo: float, hi: float) -> float:
     """The base tempo from ``lo`` to ``hi`` bpm (in 0.1 bpm steps) that needs the fewest locked segments, then the
-    smallest tempo change, then the one nearest the middle of the range."""
-    best: tuple[tuple[float, float, float], float] | None = None
+    smallest tempo change, then the hits nearest their beats (to a tenth of a millisecond), then the one nearest the
+    middle of the range. Hits cut on a 120 bpm grid get 120, not the 119.1 that only just holds them in tolerance."""
+    best: tuple[tuple[float, float, float, float], float] | None = None
     k, mid = 0, (lo + hi) / 2
     while lo + k * SCORE_BPM_STEP <= hi + 1e-9:
         base = round(lo + k * SCORE_BPM_STEP, 4)
@@ -2647,7 +2660,8 @@ def choose_base(times: Sequence[float], grid: Fraction, tol_s: float, lo: float,
             solved = lock_tempo(times, base, grid, tol_s)
         except SoundRefusal:
             continue
-        key = (solved["locked"], round(solved["deviation"], 6), abs(base - mid))
+        off = round(max((abs(e) for e in solved["errors"]), default=0.0), 4)
+        key = (solved["locked"], round(solved["deviation"], 6), off, abs(base - mid))
         if best is None or key < best[0]:
             best = (key, base)
     if best is None:

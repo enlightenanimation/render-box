@@ -7,6 +7,7 @@ Seeded procedural SVG avatar library with ports in JS, Python, PHP, Dart, C#, Ru
 - Source: https://github.com/dicebear/dicebear
 - Pinned at: e97a52e1323e7f94b226f9f21d5301c9ea2ab1d7
 - Licence: MIT
+- First published 2017-03-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/dicebear/dicebear)
 - Also called: avatar generator svg, avatars, deterministic svg
 
 ## Links

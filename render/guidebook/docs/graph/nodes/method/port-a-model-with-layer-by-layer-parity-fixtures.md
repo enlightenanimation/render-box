@@ -5,6 +5,7 @@ Method · `method:port-a-model-with-layer-by-layer-parity-fixtures`
 When porting a generative pipeline to another framework, test each layer, sampler and renderer against fixtures from the reference implementation, then the next port against the first.
 
 - Source: https://github.com/bingeljell/image-to-3dlab/blob/019edc47351e8d0a5734517f1c286213456cfc9c/hunyuan_mlx/paint/README.md
+- First published 2026-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/Bingeljell/image-to-3dlab)
 - Also called: model port verification, parity tests
 - 'model port verification' also names, in rank order: `method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference`
 - 'parity tests' also names, in rank order: `verifier:cross-language-parity-fixtures-for-seeded-svg`

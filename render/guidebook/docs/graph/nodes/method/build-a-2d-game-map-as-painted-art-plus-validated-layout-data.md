@@ -5,6 +5,7 @@ Method · `method:build-a-2d-game-map-as-painted-art-plus-validated-layout-data`
 Map art (tiles, plates, parallax) comes from image generation; layout, collision, exits and spawns are written as data, checked for reachability, previewed as a playable page and exported to Tiled, Godot or LDtk.
 
 - Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/generate2dmap/SKILL.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/0x0funky/agent-sprite-forge)
 - Also called: 2d map generation, ldtk tiled export, tilemap with collision
 
 ## When to use

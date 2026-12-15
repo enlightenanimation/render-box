@@ -5,6 +5,7 @@ Method · `method:minimal-recreate-remix-prompt-set`
 Pair each skill's demo with three prompts: a one-line minimal use, a full recreate spec with numbers and acceptance items, and a remix that moves the technique to a new subject.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-cloth-material/PROMPT.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: demo prompts, recreate the demo, remix prompt, skill prompt examples
 
 ## When to use

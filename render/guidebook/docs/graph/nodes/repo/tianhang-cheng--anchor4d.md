@@ -7,6 +7,7 @@ Animates a static mesh from a reference video as a mesh deformation sequence, no
 - Source: https://github.com/tianhang-cheng/anchor4d
 - Pinned at: e1667e249da7a30fae88633e8bf9bf4b2d92da87
 - Licence: Apache-2.0
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tianhang-Cheng/Anchor4D)
 - Also called: video driven mesh animation
 
 ## Links

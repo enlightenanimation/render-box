@@ -8,6 +8,7 @@ OpenVoice V2 tone-colour converter weights that restyle speech toward a referenc
 - Pinned at: fd981100305a0e4291f93a9ad169c6d9f7bed54a
 - Licence: MIT
 - Status: in the open image
+- First published 2024-04-23 (day; first commit of the model repository) · [source](https://huggingface.co/myshell-ai/OpenVoiceV2/commits/main)
 
 ## Links
 

@@ -6,6 +6,7 @@ Agent skill set for building game-ready 3D assets in headless Blender from refer
 
 - Source: https://github.com/majidmanzarpour/blender-game-skills
 - Licence: MIT
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/blender-game-skills)
 - Also called: blender game assets skill, blender image to 3d
 
 ## Links

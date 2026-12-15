@@ -5,6 +5,7 @@ Method · `method:agency-grid-layout-minimal`
 Design-system preset: disciplined editorial grid, oversized typography, quiet uppercase utility labels, restrained image blocks, subtle structural detail
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/agency-grid-layout-minimal/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: agency grid
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:build-game-camera-controls`
 One authoritative target, explicit bounds, zoom range, occlusion and reduced-motion policy; smooth position and look-at separately; keep player, threat and objective in frame; add camera regression tests.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-camera-controls/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: camera shake, follow camera, game camera, lock-on
 
 ## When to use

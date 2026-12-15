@@ -1,0 +1,90 @@
+{
+ "name": "sd15-inpaint",
+ "publisher": "stable-diffusion-v1-5 (mirror of Runway's Stable Diffusion 1.5 inpainting)",
+ "licence": "CreativeML OpenRAIL-M",
+ "licence_url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/blob/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/README.md",
+ "operations": [
+  "video.hand_repair"
+ ],
+ "total_bytes": 2134222947,
+ "files": [
+  {
+   "path": "model_index.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/model_index.json",
+   "sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+   "bytes": 548
+  },
+  {
+   "path": "scheduler/scheduler_config.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/scheduler/scheduler_config.json",
+   "sha256": "8b457848b74deeeab2a967b75048dd2cb6f393cfc17751eca1b5ec655cff0183",
+   "bytes": 313
+  },
+  {
+   "path": "text_encoder/config.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/text_encoder/config.json",
+   "sha256": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc",
+   "bytes": 617
+  },
+  {
+   "path": "text_encoder/model.fp16.safetensors",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/text_encoder/model.fp16.safetensors",
+   "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+   "bytes": 246144864
+  },
+  {
+   "path": "tokenizer/merges.txt",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/tokenizer/merges.txt",
+   "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+   "bytes": 524619
+  },
+  {
+   "path": "tokenizer/special_tokens_map.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/tokenizer/special_tokens_map.json",
+   "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+   "bytes": 472
+  },
+  {
+   "path": "tokenizer/tokenizer_config.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/tokenizer/tokenizer_config.json",
+   "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+   "bytes": 806
+  },
+  {
+   "path": "tokenizer/vocab.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/tokenizer/vocab.json",
+   "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+   "bytes": 1059962
+  },
+  {
+   "path": "unet/config.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/unet/config.json",
+   "sha256": "669f6581087fac5b16c44e42c58b359a35eadf2af5691d7945480bd7ceac8e6d",
+   "bytes": 748
+  },
+  {
+   "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/unet/diffusion_pytorch_model.fp16.safetensors",
+   "sha256": "24b788b4a777748377cc20364eea4ae113c8c42f4468c16bc8c02fdae5492af9",
+   "bytes": 1719154104
+  },
+  {
+   "path": "vae/config.json",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/vae/config.json",
+   "sha256": "4cd0ce4803567837175fbb8412689fe77d069c1ef8171beb83979db309a8bad5",
+   "bytes": 552
+  },
+  {
+   "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+   "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/vae/diffusion_pytorch_model.fp16.safetensors",
+   "sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c",
+   "bytes": 167335342
+  }
+ ],
+ "published": {
+  "first_published": "2024-09-06",
+  "precision": "day",
+  "basis": "first commit of the model repository",
+  "source": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/commits/main"
+ }
+}

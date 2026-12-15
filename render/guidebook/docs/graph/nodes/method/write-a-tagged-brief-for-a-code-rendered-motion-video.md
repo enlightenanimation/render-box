@@ -5,6 +5,7 @@ Method · `method:write-a-tagged-brief-for-a-code-rendered-motion-video`
 Structure a one-file HTML motion video request as tagged blocks: inputs to ask for, direction with explicit bans, a beat-grid structure, a numbered build recipe (time-pure seek function, closed-form springs, beat analysis, subframe render), gotchas, and a start step that shows the plan before code.
 
 - Source: https://github.com/guanmo-ai/awesome-ai-motion/blob/8c6f51d9a4d3ee7be573cc2bcfc065bdd33ae7df/prompts/2103273003555402193.txt
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/guanmo-ai/awesome-ai-motion)
 - Also called: inputs direction build gotchas, motion graphics prompt template, one html video prompt
 
 ## When to use

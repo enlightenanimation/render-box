@@ -7,6 +7,7 @@ Local Gaussian splat studio: frame extraction, camera alignment with flagged fra
 - Source: https://github.com/fabianfreund/SplatCraft
 - Pinned at: d244e53771085558120c4fb03536da645cdfdaaf
 - Licence: MIT
+- First published 2026-11-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/fabianfreund/SplatCraft)
 - Also called: splatcraft
 
 ## Links

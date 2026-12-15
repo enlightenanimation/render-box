@@ -1,0 +1,988 @@
+{
+ "about": "Read by hand for first_published.py: a corrected locator (the script then reads its primary source), a date read from a page with its source, or an unknown with the sources tried. A row here wins over the script's own answer only where it gives a date; an unknown here applies only when the script also finds none.",
+ "subjects": {
+  "baked:ch_PP-OCRv5_det_mobile": {
+   "first_published": "2025-05-20",
+   "precision": "day",
+   "basis": "PP-OCRv5 first released with PaddleOCR v3.0.0 (GitHub release time); RapidOCR's ONNX copy follows it",
+   "source": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.0.0"
+  },
+  "baked:ch_PP-OCRv5_rec_mobile": {
+   "first_published": "2025-05-20",
+   "precision": "day",
+   "basis": "PP-OCRv5 first released with PaddleOCR v3.0.0 (GitHub release time); RapidOCR's ONNX copy follows it",
+   "source": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.0.0"
+  },
+  "baked:en_PP-OCRv5_rec_mobile": {
+   "first_published": "2025-05-20",
+   "precision": "day",
+   "basis": "PP-OCRv5 first released with PaddleOCR v3.0.0 (GitHub release time); RapidOCR's ONNX copy follows it",
+   "source": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.0.0"
+  },
+  "baked:motion-library": {
+   "first_published": "2026-12-08",
+   "precision": "day",
+   "basis": "first commit of our own file images/motion_library.json",
+   "source": "git commit 49730f5608"
+  },
+  "baked:torchvision-alexnet": {
+   "first_published": "2014-04-23",
+   "precision": "day",
+   "basis": "first version of the paper whose AlexNet variant ('one weird trick', owt) these weights are; the file's own Last-Modified (2026-01-19) is a re-upload",
+   "source": "https://arxiv.org/abs/1404.5997v1"
+  },
+  "model:astra-6-2": {
+   "unknown": "no locator and no source names this model; the graph record only says it built a Blender character",
+   "tried": [
+    "graph-records.jsonl record",
+    "Hugging Face search 'astra'"
+   ]
+  },
+  "model:bytedance/vidi": {
+   "first_published": "2025-04-22",
+   "precision": "day",
+   "basis": "first version of the paper",
+   "source": "https://arxiv.org/abs/2504.15681v1"
+  },
+  "model:claude": {
+   "locator": "https://www.anthropic.com/news/introducing-claude"
+  },
+  "model:claude-fable-5-2": {
+   "first_published": "2026-11-09",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
+  },
+  "model:claude-opus-5-5": {
+   "first_published": "2026-09-22",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://anthropic.com/news/claude-opus-5-5"
+  },
+  "model:d3-turbo": {
+   "first_published": "2026-10-22",
+   "precision": "day",
+   "basis": "model repository created on ModelScope",
+   "source": "https://modelscope.ai/models/vllm-sr/d3-turbo"
+  },
+  "model:dc-gen-flux-1-krea-12b": {
+   "first_published": "2025-09-29",
+   "precision": "day",
+   "basis": "first version of the DC-Gen paper",
+   "source": "https://arxiv.org/abs/2509.25180v1"
+  },
+  "model:embeddinggemma-2": {
+   "unknown": "the model card shows no release date (its dates belong to the licence pages)",
+   "tried": [
+    "https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2"
+   ]
+  },
+  "model:facebookresearch/sam-3d-body": {
+   "locator": "https://huggingface.co/facebook/sam-3d-body-vith"
+  },
+  "model:fastwan": {
+   "locator": "https://huggingface.co/FastVideo/FastWan2.1-T2V-1.3B-Diffusers"
+  },
+  "model:fibo-2-0": {
+   "locator": "https://huggingface.co/briaai/Fibo-2.0-dev"
+  },
+  "model:flux-kontext-google-earth-to-drone-lora": {
+   "unknown": "no locator; Hugging Face finds no repository by these words",
+   "tried": [
+    "Hugging Face search 'google earth', 'drone'"
+   ]
+  },
+  "model:gemini-4-argon": {
+   "first_published": "2026-10-13",
+   "precision": "day",
+   "basis": "model card: 'Published' date",
+   "source": "https://deepmind.google/models/model-cards/gemini-4-argon/"
+  },
+  "model:gemini-4-hydrogen": {
+   "first_published": "2026-11-12",
+   "precision": "day",
+   "basis": "model card: 'Published' date",
+   "source": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+  },
+  "model:gemini-4-neon": {
+   "unknown": "the model card shows no 'Published' line",
+   "tried": [
+    "https://deepmind.google/models/model-cards/gemini-4-neon/"
+   ]
+  },
+  "model:gemini-omni": {
+   "unknown": "the model page declares no date",
+   "tried": [
+    "https://deepmind.google/models/gemini-omni/"
+   ]
+  },
+  "model:gpt-4o-image": {
+   "first_published": "2025-03-25",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://openai.com/index/introducing-4o-image-generation/"
+  },
+  "model:gpt-6-astra": {
+   "unknown": "the model page states a knowledge cutoff, not a release date",
+   "tried": [
+    "https://developers.openai.com/api/docs/models/gpt-6-astra.md"
+   ]
+  },
+  "model:gpt-image": {
+   "unknown": "the guide names the gpt-image family but no first release date",
+   "tried": [
+    "https://developers.openai.com/api/docs/guides/image-generation"
+   ]
+  },
+  "model:gpt-image-2": {
+   "first_published": "2026-04-21",
+   "precision": "day",
+   "basis": "the dated snapshot name the model page lists (gpt-image-2-2026-04-21)",
+   "source": "https://developers.openai.com/api/docs/models/gpt-image-2"
+  },
+  "model:gpt-image-2-6": {
+   "first_published": "2026-11-04",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://openai.com/index/introducing-images-2-6/"
+  },
+  "model:gpt-images-2-5": {
+   "first_published": "2026-09-08",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://openai.com/index/introducing-chatgpt-images-2-5/"
+  },
+  "model:gradium/phonon": {
+   "unknown": "the page's dates belong to other posts on it",
+   "tried": [
+    "https://gradium.ai/phonon"
+   ]
+  },
+  "model:grok-imagine": {
+   "unknown": "the product page declares no date",
+   "tried": [
+    "https://x.ai/api/imagine"
+   ]
+  },
+  "model:happywan": {
+   "unknown": "the provider's guide shows only 'Last Updated' (11 Dec 2026), not a release date",
+   "tried": [
+    "https://www.alibabacloud.com/help/en/model-studio/happywan-guide"
+   ]
+  },
+  "model:hunyuan-3d-3-6": {
+   "unknown": "the provider's API guide shows only 'Last updated' (10 Dec 2026)",
+   "tried": [
+    "https://www.tencentcloud.com/document/product/1300/86390"
+   ]
+  },
+  "model:juice-1": {
+   "unknown": "the docs show only an example request's creation time, not a release date",
+   "tried": [
+    "https://tryjuice.ai/platform/docs/quick-start"
+   ]
+  },
+  "model:kling-3-0": {
+   "unknown": "the investor-relations release answers HTTP 403 to a script",
+   "tried": [
+    "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be"
+   ]
+  },
+  "model:kling-o1": {
+   "unknown": "the investor-relations release answers HTTP 403 to a script",
+   "tried": [
+    "https://ir.kuaishou.com/news-releases/news-release-details/kling-o1-launches-worlds-first-unified-multimodal-video-model-0/"
+   ]
+  },
+  "model:ltx-2-5-compositing": {
+   "unknown": "no locator; Hugging Face lists LTX-2.5 adapters but none named for compositing",
+   "tried": [
+    "Hugging Face search 'ltx-2.5'"
+   ]
+  },
+  "model:microsoft/trellis.2": {
+   "locator": "https://huggingface.co/microsoft/TRELLIS.2-4B"
+  },
+  "model:midjourney-video": {
+   "unknown": "the announcement page declares no date in its markup or text",
+   "tried": [
+    "https://updates.midjourney.com/introducing-our-v1-video-model/"
+   ]
+  },
+  "model:minimax-m3-1-flash": {
+   "unknown": "the guide shows only its own modification time",
+   "tried": [
+    "https://platform.minimax.io/docs/guides/models-intro"
+   ]
+  },
+  "model:moge-3": {
+   "locator": "https://arxiv.org/abs/2607.17967"
+  },
+  "model:mureka-v7": {
+   "unknown": "the changelog's dated rows name later models; no row names mureka-7's release",
+   "tried": [
+    "https://platform.mureka.ai/docs/en/changelog.html"
+   ]
+  },
+  "model:normal-map-lora-flux-kontext": {
+   "unknown": "the Reddit post does not load to a script",
+   "tried": [
+    "https://www.reddit.com/r/StableDiffusion/comments/1meu533/"
+   ]
+  },
+  "model:nvidia/nemotron-asr-streaming-0.6b": {
+   "locator": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+  },
+  "model:omnihuman-1": {
+   "first_published": "2025-02-03",
+   "precision": "day",
+   "basis": "first version of the paper",
+   "source": "https://arxiv.org/abs/2502.01061v1"
+  },
+  "model:pillowvit": {
+   "unknown": "the blog post declares no date",
+   "tried": [
+    "https://getcartwheel.com/blog/the-soft-half-of-physical-ai"
+   ]
+  },
+  "model:pkhungurn/talking-head-anime-3": {
+   "locator": "https://github.com/pkhungurn/talking-head-anime-3-demo"
+  },
+  "model:qwen": {
+   "locator": "gh:QwenLM/Qwen"
+  },
+  "model:qwen/qwen3-vl-4b": {
+   "locator": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+  },
+  "model:qwen/qwen3-vl-8b": {
+   "locator": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+  },
+  "model:qwen3-8-omni-flash": {
+   "unknown": "the blog renders by script; its markup declares no date",
+   "tried": [
+    "https://qwen.ai/blog?id=qwen3.8-omni-flash"
+   ]
+  },
+  "model:sage-levanto-labs": {
+   "unknown": "the product page declares no date",
+   "tried": [
+    "https://levanto.ai/"
+   ]
+  },
+  "model:sandai-org/magi-2-preview": {
+   "locator": "https://huggingface.co/sand-ai/MAGI-2-preview"
+  },
+  "model:seedance": {
+   "first_published": "2025-06-10",
+   "precision": "day",
+   "basis": "the family's first member, Seedance 1.0: first version of its paper",
+   "source": "https://arxiv.org/abs/2506.09113v1"
+  },
+  "model:seedance-1-0": {
+   "first_published": "2025-06-10",
+   "precision": "day",
+   "basis": "first version of the paper",
+   "source": "https://arxiv.org/abs/2506.09113v1"
+  },
+  "model:seedance-1-0-lite": {
+   "unknown": "no source dates the Lite variant on its own; the 1.0 paper (2025-06-10) does not name its release",
+   "tried": [
+    "https://arxiv.org/abs/2506.09113",
+    "graph-records.jsonl record"
+   ]
+  },
+  "model:seedance-2-0": {
+   "first_published": "2026-02-12",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://seed.bytedance.com/en/blog/seedance-2-0-official-launch"
+  },
+  "model:seedream": {
+   "first_published": "2025-03-10",
+   "precision": "day",
+   "basis": "the family's first technical report (Seedream 2.0): first version of the paper",
+   "source": "https://arxiv.org/abs/2503.07703v1"
+  },
+  "model:sora-2": {
+   "first_published": "2025-09-30",
+   "precision": "day",
+   "basis": "page byline: the date the page itself shows as published",
+   "source": "https://openai.com/en-US/index/sora-2/"
+  },
+  "model:step-5": {
+   "locator": "https://huggingface.co/stepfun-ai/Step-5-Preview"
+  },
+  "model:sync-lipsync-2-pro": {
+   "unknown": "the hosting page declares no date",
+   "tried": [
+    "https://fal.ai/models/fal-ai/sync-lipsync/v2"
+   ]
+  },
+  "model:tripo-h3-1": {
+   "first_published": "2026-02-11",
+   "precision": "day",
+   "basis": "the dated version identifier v3.1-20260211 in the provider's version table",
+   "source": "https://developers.tripo3d.com/en/docs/models-and-versions"
+  },
+  "model:tripo-h3-5": {
+   "unknown": "the help page declares no date",
+   "tried": [
+    "https://www.tripo3d.ai/help/features/what-is-h3-5"
+   ]
+  },
+  "model:veo-3": {
+   "unknown": "the model page does not load to a script",
+   "tried": [
+    "https://deepmind.google/models/veo"
+   ]
+  },
+  "model:wan-2-5-preview": {
+   "unknown": "the provider's page shows only 'Last Updated' (7 Dec 2026), not a release date",
+   "tried": [
+    "https://www.alibabacloud.com/help/en/model-studio/wan2-5-t2v"
+   ]
+  },
+  "model:wan-3-0-prime": {
+   "unknown": "the provider's guide shows only 'Last Updated' (11 Dec 2026), not a release date",
+   "tried": [
+    "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide"
+   ]
+  },
+  "model:wan-video/wan2.2": {
+   "locator": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B"
+  },
+  "tool:assimp": {
+   "locator": "gh:assimp/assimp"
+  },
+  "tool:beat-this": {
+   "locator": "https://arxiv.org/abs/2407.21658"
+  },
+  "tool:bevy": {
+   "locator": "gh:bevyengine/bevy"
+  },
+  "tool:blender": {
+   "first_published": "2019-10-09",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/blender/blender"
+  },
+  "tool:blender-cloth-modifier-through-bpy": {
+   "first_published": "2019-10-09",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/blender/blender"
+  },
+  "tool:blender-compositor-through-bpy": {
+   "first_published": "2019-10-09",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/blender/blender"
+  },
+  "tool:blender-mantaflow-smoke-fire-liquid-through-bpy": {
+   "first_published": "2019-10-09",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/blender/blender"
+  },
+  "tool:blender-rigid-body-world-bullet-through-bpy": {
+   "first_published": "2019-10-09",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/blender/blender"
+  },
+  "tool:cadquery-ocp-novtk": {
+   "locator": "gh:CadQuery/OCP"
+  },
+  "tool:canvaskit": {
+   "locator": "gh:google/skia"
+  },
+  "tool:cgal": {
+   "locator": "gh:CGAL/cgal"
+  },
+  "tool:chrome-devtools-mcp": {
+   "locator": "gh:ChromeDevTools/chrome-devtools-mcp"
+  },
+  "tool:chrome-headless-shell": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "https://developer.chrome.com/blog/chrome-headless-shell"
+   ]
+  },
+  "tool:cosmos-predict": {
+   "locator": "gh:nvidia-cosmos/cosmos-predict1"
+  },
+  "tool:cosmos-transfer": {
+   "locator": "gh:nvidia-cosmos/cosmos-transfer1"
+  },
+  "tool:csound": {
+   "locator": "gh:csound/csound"
+  },
+  "tool:eevee-in-blender-render": {
+   "first_published": "2019-10-09",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/blender/blender"
+  },
+  "tool:embergen": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://jangafx.com"
+   ]
+  },
+  "tool:ffmpeg": {
+   "first_published": "2011-04-14",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/FFmpeg/FFmpeg"
+  },
+  "tool:figma": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.figma.com"
+   ]
+  },
+  "tool:fluidsynth": {
+   "locator": "gh:FluidSynth/fluidsynth"
+  },
+  "tool:gcloud": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://cloud.google.com/sdk"
+   ]
+  },
+  "tool:geogebra": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.geogebra.org"
+   ]
+  },
+  "tool:gh": {
+   "locator": "gh:cli/cli"
+  },
+  "tool:gimp": {
+   "first_published": "2012-06-03",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/GNOME/gimp"
+  },
+  "tool:glslang": {
+   "locator": "gh:KhronosGroup/glslang"
+  },
+  "tool:graphviz": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "https://gitlab.com/graphviz/graphviz"
+   ]
+  },
+  "tool:gsap": {
+   "locator": "gh:greensock/GSAP"
+  },
+  "tool:houdini": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.sidefx.com"
+   ]
+  },
+  "tool:isaac-sim": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://developer.nvidia.com/isaac/sim"
+   ]
+  },
+  "tool:jianying-capcut": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.capcut.com/"
+   ]
+  },
+  "tool:kicad": {
+   "first_published": "2013-12-02",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/KiCad/kicad-source-mirror"
+  },
+  "tool:leaflet": {
+   "locator": "gh:Leaflet/Leaflet"
+  },
+  "tool:libpinocchio": {
+   "locator": "gh:stack-of-tasks/pinocchio"
+  },
+  "tool:libreoffice": {
+   "first_published": "2013-10-31",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/LibreOffice/core"
+  },
+  "tool:librsvg": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "https://gitlab.gnome.org/GNOME/librsvg"
+   ]
+  },
+  "tool:libtbb12": {
+   "locator": "gh:uxlfoundation/oneTBB"
+  },
+  "tool:libvips": {
+   "locator": "gh:libvips/libvips"
+  },
+  "tool:lilypond": {
+   "locator": "gh:lilypond/lilypond"
+  },
+  "tool:marp": {
+   "locator": "gh:marp-team/marp"
+  },
+  "tool:mediainfo": {
+   "locator": "gh:MediaArea/MediaInfo"
+  },
+  "tool:mediapipe": {
+   "locator": "gh:google-ai-edge/mediapipe"
+  },
+  "tool:mesa-vulkan-drivers": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "https://gitlab.freedesktop.org/mesa/mesa"
+   ]
+  },
+  "tool:motion-library": {
+   "first_published": "2026-12-08",
+   "precision": "day",
+   "basis": "first commit of our own file images/motion_library.json",
+   "source": "git commit 49730f5608"
+  },
+  "tool:mujoco": {
+   "locator": "gh:google-deepmind/mujoco"
+  },
+  "tool:musescore-general-soundfont": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "apt:musescore-general-soundfont"
+   ]
+  },
+  "tool:node": {
+   "first_published": "2014-11-26",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/nodejs/node"
+  },
+  "tool:obs-studio": {
+   "locator": "gh:obsproject/obs-studio"
+  },
+  "tool:opencascade": {
+   "first_published": "2020-03-16",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/Open-Cascade-SAS/OCCT"
+  },
+  "tool:opencode": {
+   "locator": "gh:sst/opencode"
+  },
+  "tool:openh264": {
+   "locator": "gh:cisco/openh264"
+  },
+  "tool:openimageio": {
+   "locator": "gh:AcademySoftwareFoundation/OpenImageIO"
+  },
+  "tool:openscad": {
+   "locator": "gh:openscad/openscad"
+  },
+  "tool:pd": {
+   "locator": "gh:pure-data/pure-data"
+  },
+  "tool:photopea": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.photopea.com/"
+   ]
+  },
+  "tool:pybullet": {
+   "locator": "gh:bulletphysics/bullet3"
+  },
+  "tool:rapidocr": {
+   "locator": "gh:RapidAI/RapidOCR"
+  },
+  "tool:rhino": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.rhino3d.com"
+   ]
+  },
+  "tool:shapescript": {
+   "locator": "gh:nicklockwood/ShapeScript"
+  },
+  "tool:sharp-libvips": {
+   "locator": "gh:libvips/libvips"
+  },
+  "tool:silero-vad": {
+   "locator": "gh:snakers4/silero-vad"
+  },
+  "tool:spine": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://esotericsoftware.com"
+   ]
+  },
+  "tool:sqlite": {
+   "first_published": "2019-03-18",
+   "precision": "day",
+   "basis": "repository created on GitHub, a mirror of an older project: first published on or before this day",
+   "source": "https://api.github.com/repos/sqlite/sqlite"
+  },
+  "tool:strudel": {
+   "locator": "gh:tidalcycles/strudel"
+  },
+  "tool:substance-painter": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.adobe.com/products/substance3d/apps/painter.html"
+   ]
+  },
+  "tool:supercollider-scsynth": {
+   "locator": "gh:supercollider/supercollider"
+  },
+  "tool:tesseract-ocr": {
+   "locator": "gh:tesseract-ocr/tesseract"
+  },
+  "tool:texlive": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "https://tug.org/texlive/"
+   ]
+  },
+  "tool:thorvg-python": {
+   "locator": "gh:thorvg/thorvg"
+  },
+  "tool:tiled": {
+   "locator": "gh:mapeditor/tiled"
+  },
+  "tool:torch": {
+   "locator": "pypi:torch"
+  },
+  "tool:torchaudio": {
+   "locator": "pypi:torchaudio"
+  },
+  "tool:torchvision": {
+   "locator": "pypi:torchvision"
+  },
+  "tool:touchdesigner": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://derivative.ca"
+   ]
+  },
+  "tool:unity": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://unity.com"
+   ]
+  },
+  "tool:unreal-engine": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.unrealengine.com"
+   ]
+  },
+  "tool:usd-core": {
+   "locator": "pypi:usd-core"
+  },
+  "tool:util-linux-setpriv": {
+   "locator": "gh:util-linux/util-linux"
+  },
+  "tool:xvfb": {
+   "unknown": "the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read",
+   "tried": [
+    "https://gitlab.freedesktop.org/xorg/xserver"
+   ]
+  },
+  "tool:yosys": {
+   "locator": "gh:YosysHQ/yosys"
+  },
+  "tool:zbrush": {
+   "unknown": "a closed product: its page declares no first-release date and links no repository of it",
+   "tried": [
+    "https://www.maxon.net/zbrush"
+   ]
+  },
+  "weights:audioseal-16bits": {
+   "first_published": "2024-03-11",
+   "precision": "day",
+   "basis": "creation of the model repository",
+   "source": "https://huggingface.co/facebook/audioseal/commits/main"
+  },
+  "weights:geocalib-pinhole": {
+   "first_published": "2024-09-08",
+   "precision": "day",
+   "basis": "file uploaded to release v1.0",
+   "source": "https://github.com/cvg/GeoCalib/releases/tag/v1.0"
+  },
+  "weights:inworld-voice-isolator": {
+   "first_published": "2026-11-14",
+   "precision": "day",
+   "basis": "creation of the model repository",
+   "source": "https://huggingface.co/inworld/voice-isolator/commits/main"
+  },
+  "weights:lightglue-disk": {
+   "first_published": "2023-06-26",
+   "precision": "day",
+   "basis": "disk_lightglue.pth uploaded to release v0.1_arxiv (the DISK checkpoint beside it dates from commit f19d8e5c31, 2020-10-20)",
+   "source": "https://github.com/cvg/LightGlue/releases/tag/v0.1_arxiv"
+  },
+  "weights:trustmark-q": {
+   "unknown": "the Q encoder and decoder are served from Adobe's model host, which shows no upload date; the TrustMark repository's releases do not carry the files",
+   "tried": [
+    "images/weights/trustmark-q.json"
+   ]
+  },
+  "baked:lavasr-v2-enhancer": {
+   "unknown": "the checkpoint's host shows no upload date for this file at the pinned revision",
+   "tried": [
+    "https://huggingface.co/YatharthS/LavaSR/resolve/b98dc8be472da45ab7b6346ad7997e1dfeb5911d/enhancer_v2/pytorch_model.bin"
+   ]
+  },
+  "baked:lavasr-denoiser": {
+   "unknown": "the checkpoint's host shows no upload date for this file at the pinned revision",
+   "tried": [
+    "https://huggingface.co/YatharthS/LavaSR/resolve/b98dc8be472da45ab7b6346ad7997e1dfeb5911d/denoiser/denoiser.bin"
+   ]
+  },
+  "baked:sea-raft-m-spring": {
+   "unknown": "the checkpoint's host shows no upload date for this file at the pinned revision",
+   "tried": [
+    "https://huggingface.co/MemorySlices/Tartan-C-T-TSKH-spring540x960-M"
+   ]
+  },
+  "op:audio.isolate_voice": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit c74ea0bb62 (execution/video/render/ops.py)"
+  },
+  "op:audio.master_match": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 479983117b (execution/video/render/ops.py)"
+  },
+  "op:audio.restore": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit f68bf51276 (execution/video/render/ops.py)"
+  },
+  "op:audio.stretch": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 2da1169b98 (execution/video/render/ops.py)"
+  },
+  "op:audio.watermark": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit fef9a8a6f0 (execution/video/render/ops.py)"
+  },
+  "op:blender.rigid_drop": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 7ca021e4d6 (execution/video/render/ops.py)"
+  },
+  "op:color.film_lut": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit e760b50fe9 (execution/video/render/ops.py)"
+  },
+  "op:d2.render": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit a526a027a9 (execution/video/render/ops.py)"
+  },
+  "op:data.read": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit aa39b19c6d (execution/video/render/ops.py)"
+  },
+  "op:font.msdf": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit ef6e38a48e (execution/video/render/ops.py)"
+  },
+  "op:image.calibrate": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit b8b78c973e (execution/video/render/ops.py)"
+  },
+  "op:image.camera_pose": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 2f081326b5 (execution/video/render/ops.py)"
+  },
+  "op:image.match": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 06e4f02f73 (execution/video/render/ops.py)"
+  },
+  "op:image.mypaint": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 847e2342cb (execution/video/render/ops.py)"
+  },
+  "op:image.png_shrink": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 2f081326b5 (execution/video/render/ops.py)"
+  },
+  "op:image.qrcode": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit cf8014bd42 (execution/video/render/ops.py)"
+  },
+  "op:image.tonemap": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 9dbfac5c21 (execution/video/render/ops.py)"
+  },
+  "op:image.watermark": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit d8005c58d3 (execution/video/render/ops.py)"
+  },
+  "op:image.watermark_read": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit d8005c58d3 (execution/video/render/ops.py)"
+  },
+  "op:media.credentials": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 4857ba1636 (execution/video/render/ops.py)"
+  },
+  "op:media.fetch": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 474aae75d3 (execution/video/render/ops.py)"
+  },
+  "op:mesh.skin_transfer": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 2d546dfbd3 (execution/video/render/ops.py)"
+  },
+  "op:slides.marp": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 479983117b (execution/video/render/ops.py)"
+  },
+  "op:svg.simplify": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit ce8606d1ee (execution/video/render/ops.py)"
+  },
+  "op:terminal.record": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 79ac017662 (execution/video/render/ops.py)"
+  },
+  "op:tokens.build": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 61e725b757 (execution/video/render/ops.py)"
+  },
+  "op:video.flow_raft": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 7c6c10b464 (execution/video/render/ops.py)"
+  },
+  "op:web.capture.gpu": {
+   "first_published": "2026-12-14",
+   "precision": "day",
+   "basis": "first commit of this line whose ops.py names this operation",
+   "source": "git commit 46175cab26 (execution/video/render/ops.py)"
+  },
+  "tool:boxes": {
+   "unknown": "the project predates its GitHub repository; its earliest GitHub release (v1.0, 2014-11-28) is not its first publication",
+   "tried": [
+    "GitHub repository ascii-boxes/boxes (created 2014-08-27)",
+    "GitHub releases of ascii-boxes/boxes (earliest v1.0, 2014-11-28)"
+   ]
+  },
+  "tool:d2": {
+   "first_published": "2022-11-15",
+   "precision": "day",
+   "basis": "first GitHub release of D2 (v0.0.12, published time)",
+   "source": "https://github.com/d2lang/d2/releases/tag/v0.0.12"
+  },
+  "tool:gifsicle": {
+   "unknown": "the project predates its GitHub repository and publishes no GitHub releases",
+   "tried": [
+    "GitHub repository kohler/gifsicle (created 2013-05-17)",
+    "GitHub releases of kohler/gifsicle (none)"
+   ]
+  },
+  "tool:gstreamer": {
+   "unknown": "the GitHub repository is a 2015 mirror of a project published long before it",
+   "tried": [
+    "GitHub repository GStreamer/gstreamer (created 2015-12-01)",
+    "GitHub releases of GStreamer/gstreamer (none)"
+   ]
+  },
+  "tool:imagecorruptions": {
+   "first_published": "2019-07-15",
+   "precision": "day",
+   "basis": "first file uploaded to PyPI",
+   "source": "https://pypi.org/project/imagecorruptions/#history"
+  },
+  "tool:libmypaint": {
+   "unknown": "the library shipped inside MyPaint before its own repository; its earliest GitHub release (v1.3.0-beta.0, 2016-05-28) is not its first publication",
+   "tried": [
+    "GitHub repository mypaint/libmypaint (created 2014-06-11)",
+    "GitHub releases of mypaint/libmypaint (earliest v1.3.0-beta.0, 2016-05-28)"
+   ]
+  },
+  "tool:mypaint-brushes": {
+   "unknown": "the brush set shipped with MyPaint before its own repository; its earliest GitHub release (v2.0.0, 2018-11-27) is not its first publication",
+   "tried": [
+    "GitHub repository mypaint/mypaint-brushes (created 2018-09-29)",
+    "GitHub releases of mypaint/mypaint-brushes (earliest v2.0.0, 2018-11-27)"
+   ]
+  },
+  "tool:ntsc-rs": {
+   "first_published": "2023-11-05",
+   "precision": "day",
+   "basis": "first GitHub release of ntsc-rs (v0.1.0, published time)",
+   "source": "https://github.com/ntsc-rs/ntsc-rs/releases/tag/v0.1.0"
+  },
+  "tool:sea-raft-code": {
+   "unknown": "the code repository has no releases or tags; its creation time does not show when it became public",
+   "tried": [
+    "GitHub repository princeton-vl/SEA-RAFT (created 2024-05-24)",
+    "GitHub releases and tags of princeton-vl/SEA-RAFT (none)"
+   ]
+  },
+  "tool:ttyd": {
+   "first_published": "2016-09-24",
+   "precision": "day",
+   "basis": "first GitHub release of ttyd (1.0.0, published time)",
+   "source": "https://github.com/tsl0922/ttyd/releases/tag/1.0.0"
+  }
+ }
+}

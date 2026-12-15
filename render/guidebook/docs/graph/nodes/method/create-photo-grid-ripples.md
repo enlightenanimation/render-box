@@ -5,6 +5,7 @@ Method · `method:create-photo-grid-ripples`
 Project a triangular lattice through a depth map onto the photo plane and drive image distortion and released dots from one expanding wave on click or tap.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/create-photo-grid-ripples/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: depth photo effect, photo ripple
 
 ## When to use

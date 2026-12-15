@@ -5,6 +5,7 @@ Method · `method:make-agent-artifacts-as-typed-folders-with-a-live-editable-pag
 Each artifact (deck, canvas, board, dashboard, doc, sheet, film) is a folder with a type skill; the agent writes the type's files, a local page renders and edits them, and comments return to the agent.
 
 - Source: https://github.com/openartifactsai/open-artifacts/blob/a6638c831954477a2369928c6a0b3deabf1e0084/skills/open-artifacts/SKILL.md
+- First published 2026-11-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/openartifactsai/open-artifacts)
 - Also called: artifact types, editable agent output, local-first artifacts, open artifacts
 
 ## When to use

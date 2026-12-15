@@ -8,6 +8,7 @@ docTR, an OCR library that detects and recognises text in documents and images w
 - Pinned at: 1.2.0
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2021-03-07 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/python-doctr/#history)
 
 ## Links
 

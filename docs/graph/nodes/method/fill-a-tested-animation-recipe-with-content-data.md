@@ -5,6 +5,7 @@ Method · `method:fill-a-tested-animation-recipe-with-content-data`
 Use pre-built, tested animated recipes (quote, stat bars, steps, callout list) where the model supplies only short texts and word indices.
 
 - Source: https://github.com/erhanmeydan/kilnframe/blob/73678b69a24b003370a42dbbd9953d5814d20064/packages/core/prompts/fill.md
+- First published 2026-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/erhanmeydan/kilnframe)
 - Also called: animation recipe, motion template, template fill
 - 'motion template' also names, in rank order: `method:rebrand-a-finished-motion-template`, `method:author-a-motion-film-as-an-addressable-scene-table`
 

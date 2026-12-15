@@ -5,6 +5,7 @@ Method · `method:fix-bad-mesh-faces-in-a-measure-fix-remeasure-loop-that-never-
 Count each defect class (inverted, folded, crossing, sunk, sliver, duplicate faces), apply one fix, measure again, and keep the change only if no count got worse.
 
 - Source: https://github.com/curiocrafter/curiomesh/blob/63266ffb6b76945e1ffa49fa595a5e6529a28bb4/skills/curiomesh-fix-bad-faces/SKILL.md
+- First published 2025-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/CurioCrafter/CurioMesh)
 - Also called: fix bad faces, inverted normals fix, mesh defect repair
 
 ## When to use

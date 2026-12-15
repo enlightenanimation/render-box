@@ -5,6 +5,7 @@ Method · `method:build-point-cloud-scan`
 Latch the scan origin in the right space (world for a district, body for a character), and drive dots, edges and the solid surface from one signed distance so every pass agrees which side is scanned.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-point-cloud-scan/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: character swap scan, point cloud scan, scan reveal
 - 'scan reveal' also names, in rank order: `method:build-wireframe-scan-reveal`
 

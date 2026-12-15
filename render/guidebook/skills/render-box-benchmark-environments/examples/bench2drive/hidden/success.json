@@ -1,0 +1,32 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: reaching the goal region is the success and a bounded distance the reward",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:car",
+  "b": "site:goal",
+  "lt": 3.0
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:car",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 80.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "success": "unverified: from the catalogue row, not read in the source",
+  "metric": "driving score and success rate"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "collisions with other agents and route or rule infractions"
+  }
+ ]
+}

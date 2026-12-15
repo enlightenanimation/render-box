@@ -7,6 +7,7 @@ Plain English or JSON parameters to dimensionally accurate Blender parts, enclos
 - Source: https://github.com/jangtrinh/design-os-3d-blender
 - Pinned at: 0805b60822e51cf01a7ad76672dcf973db614c99
 - Licence: unknown
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/jangtrinh/design-os-3d-blender)
 
 ## Links
 

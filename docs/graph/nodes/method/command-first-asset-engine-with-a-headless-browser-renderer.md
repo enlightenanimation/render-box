@@ -5,6 +5,7 @@ Method · `method:command-first-asset-engine-with-a-headless-browser-renderer`
 Every feature of an AI-driven 3D and pixel-art asset tool is a registered command; the engine owns scene JSON and never draws; a hidden browser renders and exports.
 
 - Source: https://github.com/jackdamnielzz/asset-forge/blob/842e2166b1ccc04255d2cc628dcddfe6f00d9a2a/CLAUDE.md
+- First published 2026-10-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/jackdamnielzz/asset-forge)
 - Also called: AI-controllable tool, OpenAPI, command registry, llms.txt
 
 ## When to use

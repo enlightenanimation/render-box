@@ -5,6 +5,7 @@ Method · `method:explore-code-by-ast-outline-before-reading-files`
 Index a codebase with tree-sitter, read file outlines and symbol signatures first, and unfold only the bodies needed, instead of reading whole files.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/smart-explore/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: ast code search, smart explore, tree-sitter outline
 
 ## When to use

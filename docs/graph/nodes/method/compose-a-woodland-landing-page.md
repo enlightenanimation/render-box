@@ -5,6 +5,7 @@ Method · `method:compose-a-woodland-landing-page`
 Plan the page around one landscape revisited across six chapters, alternating light editorial spreads, dark participation cards and live woodland views.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/compose-a-woodland-landing-page/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: woodland landing page
 
 ## When to use

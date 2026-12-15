@@ -6,6 +6,7 @@ Package one casual-game mechanic as a card: core loop in one line, input, end co
 
 - Source: https://github.com/nexu-io/opengame/blob/9c3754a931cd9733df3e8177aed914b1a8eb9301/templates/mechanics/comet-guard/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: core loop, difficulty preset, mechanic card, replay resolver
 
 ## When to use

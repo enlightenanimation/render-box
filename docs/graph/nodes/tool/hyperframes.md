@@ -8,6 +8,7 @@ HTML-to-video framework that renders a scripted web page frame by frame into a f
 - Pinned at: 0.8.206
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2026-03-23 (day; package created on npm) · [source](https://www.npmjs.com/package/hyperframes?activeTab=versions)
 - 'hyperframes' also names, in rank order: `repo:heygen-com/hyperframes`
 
 ## Links
@@ -43,6 +44,7 @@ HTML-to-video framework that renders a scripted web page frame by frame into a f
 - [Write seekable animation as a pure function of time](../method/write-seekable-animation-as-a-pure-function-of-time.md) (`method:write-seekable-animation-as-a-pure-function-of-time`) uses this
 - [interactive.play](../op/interactive.play.md) (`op:interactive.play`) uses this
 - [web.capture](../op/web.capture.md) (`op:web.capture`) uses this
+- [web.capture.gpu](../op/web.capture.gpu.md) (`op:web.capture.gpu`) uses this
 - [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`) uses this
 - [HyperFrames /reverse-any-video skill](../project/hyperframes-reverse-any-video.md) (`project:hyperframes-reverse-any-video`) uses this
 - [HyperFrames Studio](../project/hyperframes-studio.md) (`project:hyperframes-studio`) uses this
@@ -57,8 +59,12 @@ HTML-to-video framework that renders a scripted web page frame by frame into a f
 - [Remotion](../repo/remotion-dev--remotion.md) (`repo:remotion-dev/remotion`) alternative to this
 - [explainroo](../repo/vincentsch--explainroo.md) (`repo:vincentsch/explainroo`) alternative to this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
+- [render-box-data-and-documentary-story](../skill/render-box-data-and-documentary-story.md) (`skill:render-box-data-and-documentary-story`) uses this
 - [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`) uses this
 - [render-box-pages](../skill/render-box-pages.md) (`skill:render-box-pages`) uses this
+- [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`) uses this
 - [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this

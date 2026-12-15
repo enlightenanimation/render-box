@@ -5,6 +5,7 @@ Method · `method:rebuild-footage-as-beat-cut-particle-styles`
 Turn a source clip into particle renditions using per-frame colour, depth and subject masks, then switch styles on a beat grid with graded hit feedback.
 
 - Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/pluvio9yte-662953.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/yihui-dev/awesome-opus5-5-videos)
 - Also called: beat grid style switch, depth mask particles, particle footage effect
 
 ## When to use

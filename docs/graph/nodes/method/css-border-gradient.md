@@ -5,6 +5,7 @@ Method · `method:css-border-gradient`
 Give cards, panels, nav bars and buttons a refined gradient edge highlight using defaults that differ for light and dark themes.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/css-border-gradient/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: border gradient css
 
 ## When to use

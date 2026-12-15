@@ -7,6 +7,7 @@ Agent tool that scans a codebase and writes multi-level architecture documents w
 - Source: https://github.com/oh-my-mermaid/oh-my-mermaid
 - Pinned at: 8ea4fba9bdb8d8e3b90ac92b2246225cfd755a2e
 - Licence: MIT
+- First published 2026-03-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/oh-my-mermaid/oh-my-mermaid)
 - Also called: architecture diagrams, codebase to mermaid
 - 'architecture diagrams' also names, in rank order: `method:perspective-recursive-architecture-diagrams`
 

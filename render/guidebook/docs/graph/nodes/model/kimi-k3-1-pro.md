@@ -6,6 +6,7 @@ Moonshot publishes the Kimi K3.1 Pro weights and model card. This research link 
 
 - Source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
 - Licence: unknown
+- First published 2026-11-02 (day; first commit of the model repository) · [source](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/commits/main)
 - Also called: Kimi K3.1, Moonshot Kimi
 
 ## Links

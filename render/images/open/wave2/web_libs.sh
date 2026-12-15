@@ -44,7 +44,8 @@ if mode == "tree":
     want = {}
     for line in open(listing):
         if line.strip() and not line.startswith("#"):
-            where, pkg, lic = line.split()
+            where, pkg, lic = line.split(None, 2)
+            lic = lic.strip()
             if where == folder:
                 want[pkg.replace("{arch}", arch)] = lic
     got = {k: v[1] for k, v in packages(root).items()}
@@ -82,7 +83,10 @@ PY
   local -a builds=(
     "rapier @dimforge/rapier3d-compat@0.21.0 @dimforge/rapier2d-compat@0.21.0"
     "jolt-physics jolt-physics@1.1.2"
+    "mujoco @mujoco/mujoco@4.0.1"
     "anime animejs@4.5.0"
+    "onnxruntime-web onnxruntime-web@1.31.1"
+    "3dmol 3dmol@3.0.0"
     "pixi pixi.js@8.23.0"
     "kaplay kaplay@3001.0.19"
     "phaser phaser@4.2.1"
@@ -223,7 +227,10 @@ JS
     "rapier3d-compat|0.21.0|Apache-2.0|npm:@dimforge/rapier3d-compat@0.21.0|$V/rapier/rapier3d.mjs"
     "rapier2d-compat|0.21.0|Apache-2.0|npm:@dimforge/rapier2d-compat@0.21.0|$V/rapier/rapier2d.mjs"
     "jolt-physics|1.1.2|MIT|npm:jolt-physics@1.1.2|$V/jolt-physics/jolt-physics.js"
+    "mujoco|4.0.1|Apache-2.0|npm:@mujoco/mujoco@4.0.1|$V/mujoco/mujoco.wasm"
     "animejs|4.5.0|MIT|npm:animejs@4.5.0|$V/anime/anime.esm.min.js"
+    "onnxruntime-web|1.31.1|MIT AND Apache-2.0 AND BSD-3-Clause AND ISC|npm:onnxruntime-web@1.31.1|$V/onnxruntime-web/ort-wasm-simd-threaded.wasm"
+    "3dmol|3.0.0|BSD-3-Clause AND MIT AND Zlib|npm:3dmol@3.0.0|$V/3dmol/3Dmol-min.js"
     "pixi.js|8.23.0|MIT AND ISC AND BSD-3-Clause|npm:pixi.js@8.23.0|$V/pixi/pixi.min.mjs"
     "kaplay|3001.0.19|MIT|npm:kaplay@3001.0.19|$V/kaplay/kaplay.mjs"
     "phaser|4.2.1|MIT|npm:phaser@4.2.1|$V/phaser/phaser.esm.min.js"
@@ -474,6 +481,41 @@ createTimeline({ autoplay: false }).add(one, { x: 100, duration: 1000, ease: "li
 const m = /translateX\(([-\d.]+)px\)/.exec(one.style.transform);
 if (!m || Math.abs(Number(m[1]) - 50) > 0.5) throw new Error(`seek(500) left transform '${one.style.transform}', not translateX(50px)`);
 done({ seek_500: one.style.transform });
+</script>
+HTML
+  cat > "$C/onnxruntime-web.html" <<'HTML'
+<script type="module">
+// A one-node ONNX graph (c = a + b, three floats), written here as its protobuf bytes, so the check ships no file.
+import * as ort from "/vendor/onnxruntime-web/ort.wasm.bundle.min.mjs";
+ort.env.wasm.wasmPaths = "/vendor/onnxruntime-web/";
+ort.env.wasm.numThreads = 1;   // no cross-origin isolation in a page: one thread
+const str = (f, s) => [f << 3 | 2, s.length, ...new TextEncoder().encode(s)];
+const msg = (f, b) => [f << 3 | 2, b.length, ...b];
+const vi = (n) => [...str(1, n), ...msg(2, msg(1, [8, 1, ...msg(2, msg(1, [8, 3]))]))];   // float[3]
+const node = [...str(1, "a"), ...str(1, "b"), ...str(2, "c"), ...str(4, "Add")];
+const graph = [...msg(1, node), ...str(2, "g"), ...msg(11, vi("a")), ...msg(11, vi("b")), ...msg(12, vi("c"))];
+const model = new Uint8Array([8, 8, ...msg(7, graph), ...msg(8, [16, 13])]);
+const session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
+const a = new ort.Tensor("float32", Float32Array.from([1, 2, 3]), [3]);
+const b = new ort.Tensor("float32", Float32Array.from([10, 20, 30]), [3]);
+const c = Array.from((await session.run({ a, b })).c.data);
+if (c.join() !== "11,22,33") throw new Error(`Add gave ${c}, not 11,22,33`);
+done({ add: c });
+</script>
+HTML
+  cat > "$C/3dmol.html" <<'HTML'
+<div id="v" style="width:320px;height:240px;position:relative"></div>
+<script src="/vendor/3dmol/3Dmol-min.js"></script>
+<script>
+// Two frames of water as XYZ text: 3Dmol reads them as one model with frames, and the second frame moves the oxygen.
+const xyz = "3\nf0\nO 0 0 0\nH 0.96 0 0\nH -0.24 0.93 0\n3\nf1\nO 0 0 0.1\nH 0.96 0 0.1\nH -0.24 0.93 0.1\n";
+const viewer = $3Dmol.createViewer(document.getElementById("v"), { backgroundColor: "black" });
+const model = viewer.addModelsAsFrames(xyz, "xyz");
+viewer.setStyle({}, { stick: {}, sphere: { scale: 0.3 } });
+viewer.zoomTo(); viewer.render();
+const atoms = model.selectedAtoms({});
+if (atoms.length !== 3 || viewer.getNumFrames() !== 2) throw new Error(`atoms ${atoms.length}, frames ${viewer.getNumFrames()}`);
+done({ atoms: atoms.length, frames: viewer.getNumFrames() });
 </script>
 HTML
   cat > "$C/pixi-js.html" <<'HTML'
@@ -818,7 +860,7 @@ else:
 print(json.dumps({"wave2": "web_libs", "tool": tool, **report}))
 PY
   chmod -R a+rwX "$C"
-  for tool in rapier-js jolt-physics-wasm animejs pixi-js kaplay phaser playcanvas three-mesh-bvh react-three-fiber \
+  for tool in rapier-js jolt-physics-wasm animejs onnxruntime-web 3dmol pixi-js kaplay phaser playcanvas three-mesh-bvh react-three-fiber \
               react-postprocessing theatre-core tone-js bone-2d; do
     light_run "w2-$tool" "python3 -I $C/page.py $tool"
   done

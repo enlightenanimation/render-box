@@ -5,7 +5,9 @@ Method · `method:control-camera-lenses`
 Separate pose, focal length, focus distance and aperture; compute fov from a sensor gate; track a subject for focus; gather depth-of-field blur by signed radius while rejecting background bleed over sharp foreground edges.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/control-camera-lenses/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: depth of field, dolly zoom, focal length, sensor gate
+- 'depth of field' also names, in rank order: `style:photoreal-3d`
 - 'dolly zoom' also names, in rank order: `method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-first-lens-math`, `method:scroll-fisheye-dolly-zoom`
 
 ## When to use

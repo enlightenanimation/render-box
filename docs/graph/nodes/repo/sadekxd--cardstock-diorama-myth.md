@@ -7,6 +7,7 @@ Claude skill turning a myth into a narrated paper-diorama MP4, with a QC script 
 - Source: https://github.com/sadekxD/cardstock-diorama-myth
 - Pinned at: d4e46cf801a179cb736f21a45507a0fd7fe72404
 - Licence: unknown
+- First published 2026-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/sadekxD/cardstock-diorama-myth)
 - Also called: paper diorama film skill
 
 ## Links

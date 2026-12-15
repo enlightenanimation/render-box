@@ -6,6 +6,7 @@ Sync Labs lip-sync model on fal that edits high-resolution video while keeping d
 
 - Source: https://fal.ai/models/fal-ai/sync-lipsync/v2
 - Licence: proprietary
+- First published: unknown (the hosting page declares no date)
 - Also called: lipsync 2 pro
 
 ## Links

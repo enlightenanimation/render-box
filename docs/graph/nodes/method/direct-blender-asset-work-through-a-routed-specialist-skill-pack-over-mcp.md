@@ -5,6 +5,7 @@ Method · `method:direct-blender-asset-work-through-a-routed-specialist-skill-pa
 A director skill parses the request (purpose, platform, style, animation, export), writes a production brief, routes to specialist skills by request signal, then executes every step through Blender MCP with a scene query and viewport screenshot after each phase.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/blender-director/SKILL.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: blender director, blender mcp skills, skill routing blender, technical art director agent
 - 'blender mcp skills' also names, in rank order: `repo:roble3/cc-blender-skill`
 

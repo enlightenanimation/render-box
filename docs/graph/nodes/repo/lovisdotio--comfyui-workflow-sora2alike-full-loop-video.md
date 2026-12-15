@@ -7,6 +7,7 @@ Downloadable ComfyUI workflow: LLMs plan dialogue and shots, Qwen-Image stills, 
 - Source: https://github.com/lovisdotio/ComfyUI-Workflow-Sora2Alike-Full-loop-video
 - Pinned at: 0e2f9d6e02876b11871d6e6c1378f9478d7d74a9
 - Licence: unknown
+- First published 2025-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/lovisdotio/ComfyUI-Workflow-Sora2Alike-Full-loop-video)
 - Also called: comfyui video pipeline
 
 ## Links

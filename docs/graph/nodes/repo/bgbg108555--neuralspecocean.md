@@ -7,6 +7,7 @@ Coastal ocean simulation in one 2.14 MB WebGL2 HTML file: wave run-up and backwa
 - Source: https://github.com/bgbg108555/NeuralSpecOcean
 - Pinned at: 28e52664837a5ce396e96be8ceb9a59e52ba6011
 - Licence: MIT
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/bgbg108555/NeuralSpecOcean)
 - Also called: coastal waves webgl, ocean simulation html
 
 ## Links

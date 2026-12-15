@@ -5,6 +5,7 @@ Method · `method:polish-ui-motion-by-usage-matched-duration-tokens`
 Audit existing UI motion against a token scale (duration, distance, scale, blur, easing) matched to what each motion does, with open/close asymmetry, hover in/out, stagger totals and intent delays.
 
 - Source: https://github.com/jakubantalik/transitions.dev/blob/9f8db05e4df868e45392defb0e5a4a1cf75693c7/skills/transitions-polish/SKILL.md
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/Jakubantalik/transitions.dev)
 - Also called: UI animation polish, motion tokens, transition durations
 
 ## When to use

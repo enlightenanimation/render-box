@@ -5,7 +5,9 @@ Method · `method:build-technic-mechanisms-by-naming-ports-frame-first`
 For beams, pins, axles and gears: lay out shaft lines and gear pairs on the stud grid, build the frame with two-hole joints, then shafts with retainers, gears at exact mesh distances, wheels, cladding last; parts join by named holes.
 
 - Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/ldraw-nova/technic/SKILL.md
+- First published 2026-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/anteloc/ldraw-nova)
 - Also called: gear train, ldraw mechanism, lego technic, technic chassis
+- 'gear train' also names, in rank order: `system:custom-mechanism-actuator-and-home-built-robot`
 
 ## When to use
 

@@ -5,6 +5,7 @@ Method · `method:visual-self-review-loop-on-in-game-screenshots`
 An implementing agent captures real in-game screenshots with a browser script, reads the pixels, lists mismatches against the issue and design docs, fixes and recaptures until nothing obvious differs.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/implement.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: look at the pixels, screenshot loop, visual acceptance, visual self review
 
 ## When to use

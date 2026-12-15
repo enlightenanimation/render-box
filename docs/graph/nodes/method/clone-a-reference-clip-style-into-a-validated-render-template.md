@@ -5,6 +5,7 @@ Method · `method:clone-a-reference-clip-style-into-a-validated-render-template`
 Reverse a reference short's layout, captions and motion into a deterministic, offline template package that conforms to a template contract, passes security and contract checks, and installs without changing the host app.
 
 - Source: https://github.com/zhouxiaoka/autoclip/blob/0fb3958f5f87abd002d90c5cd68804e90acc439d/skills/template-cloner/SKILL.md
+- First published 2025-07-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhouxiaoka/autoclip)
 - Also called: caption template, clone video style, template cloner
 
 ## When to use

@@ -74,3 +74,5 @@ inside a mix, no clean-up (that is `audio.clean`). Languages beyond what the mod
 - Do not compare a real person's voice with anything, or clone one: design voices from a description.
 - Do not choose a take from the mix's transcript; music raises the error rate.
 - Do not claim a speaker match or a "natural" voice from a number the repository does not calibrate.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).

@@ -5,6 +5,7 @@ Method · `method:turn-an-image-into-a-colour-layered-3d-print-with-hiding-dista
 Reduce an image to a small palette, order colours as stacked physical layers, set per-colour heights using each filament's hiding distance with a Beer-Lambert style light model, preview in 3D and export STL or 3MF with swap instructions.
 
 - Source: https://github.com/vycdev/Kromacut/blob/19c70aab537bd2eb695d8afef3875a26084a1eed/AGENTS.md
+- First published 2025-09-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/vycdev/Kromacut)
 - Also called: filament layers, hueforge style print, kromacut, lithophane
 - 'kromacut' also names, in rank order: `repo:vycdev/kromacut`
 

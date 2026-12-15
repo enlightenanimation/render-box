@@ -5,6 +5,7 @@ Tool or engine · `tool:geogebra`
 Dynamic mathematics application whose command language builds exact geometry, functions and conics; runs in a browser applet.
 
 - Source: https://www.geogebra.org
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: geogebra, ggb
 
 ## Linked from

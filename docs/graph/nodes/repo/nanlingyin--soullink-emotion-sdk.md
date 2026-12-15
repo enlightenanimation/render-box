@@ -7,6 +7,7 @@ TypeScript SDK keeping continuous emotion, idle breathing and motion state for L
 - Source: https://github.com/nanlingyin/soullink-emotion-sdk
 - Pinned at: 02cd75ac0a085a87d84d1a885f1b33eca8742d53
 - Licence: Apache-2.0
+- First published 2026-07-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nanlingyin/soullink-emotion-sdk)
 - Also called: soullink
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:compose-a-video-prompt-from-character-images-and-a-scene-arche
 Analyse character reference images and a scene description, classify the scene archetype, and fill a fixed block structure (format, characters, environment, scene profile with tone, energy, stakes and asymmetric intent, visual, directive, behaviour, rules) for a reference-video model.
 
 - Source: https://github.com/shrimbly/node-banana/blob/6ab9ae89d28951d4695841de7527b8c735ce866c/examples/Seedance-2-Parametric-Prompt.json
+- First published 2025-12-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/shrimbly/node-banana)
 - Also called: character reference video prompt, parametric video prompt, scene archetype, seedance prompt
 - 'seedance prompt' also names, in rank order: `method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-state`, `method:assemble-seedance-episode-prompts-with-aligned-reference-numbers-and-grid-cells`
 

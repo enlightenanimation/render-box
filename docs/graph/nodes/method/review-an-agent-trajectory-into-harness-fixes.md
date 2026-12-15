@@ -5,6 +5,7 @@ Method · `method:review-an-agent-trajectory-into-harness-fixes`
 After a task passes or fails, read how the agent got there (tools called, detours, unverified assumptions, wasted round trips) and turn each finding into a concrete prompt, tool or harness change.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/trajectory-review/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: agent trace review, eval flip analysis, trajectory review
 
 ## When to use

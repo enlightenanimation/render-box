@@ -5,6 +5,7 @@ Method · `method:direct-procedural-short-films`
 Write the observable change the audience should notice in the character, order shots and motifs to show it, and test the rough cut muted.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/procedural-film/direct-procedural-short-films/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: procedural short film, story structure
 
 ## When to use

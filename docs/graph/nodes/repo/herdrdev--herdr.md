@@ -7,6 +7,7 @@ Rust terminal manager keeping coding agent sessions (Claude Code, Codex, Cursor,
 - Source: https://github.com/herdrdev/herdr
 - Pinned at: fc0f99a5c54e40e60270c4f91c20ebaef03bb924
 - Licence: Apache-2.0
+- First published 2026-03-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/herdrdev/herdr)
 - Also called: agent session manager
 
 ## Links

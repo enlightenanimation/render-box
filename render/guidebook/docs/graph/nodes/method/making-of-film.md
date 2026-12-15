@@ -5,6 +5,7 @@ Method · `method:making-of-film`
 Show the result first, then the workflow as numbered steps of real prompts and real results, then an honest account of limits and cost, with the exact real UI full-frame for at least a quarter of runtime, and every key frame judged 8+ by two blind judges.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/making-of-film/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: how I made it, making-of film
 
 ## When to use

@@ -7,6 +7,7 @@ Benchmark of 51 agent setups rebuilding 288 real indoor videos as editable anima
 - Source: https://github.com/yoloytang/bvb
 - Pinned at: a730a5257647f69f21757e7780043bafcd5fab63
 - Licence: MIT
+- First published 2026-03-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/yoloytang/BVB)
 - Also called: video to Blender benchmark
 - 'bvb' also names, in rank order: `verifier:bvb-video-to-blender-benchmark`
 

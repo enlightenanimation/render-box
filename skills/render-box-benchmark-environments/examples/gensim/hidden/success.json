@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "on",
+  "a": "body:red_block",
+  "region": "green_block_top"
+ },
+ "native": {
+  "success": "each block's pose matches its target pose in the pyramid (ravens task goals)"
+ }
+}

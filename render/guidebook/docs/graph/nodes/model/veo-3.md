@@ -6,6 +6,7 @@ Google closed video model with audio; follows motion arrows and notes drawn on t
 
 - Source: https://deepmind.google/models/veo
 - Licence: proprietary
+- First published: unknown (the model page does not load to a script)
 - Also called: veo3
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:add-mouse-driven-orbit`
 Damp one pointer target and split it across a shallow camera arc, look-at shift and smaller object rotations, returning to centre on leave and keeping the authored pose on touch.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/add-mouse-driven-orbit/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: mouse parallax, pointer orbit
 
 ## When to use

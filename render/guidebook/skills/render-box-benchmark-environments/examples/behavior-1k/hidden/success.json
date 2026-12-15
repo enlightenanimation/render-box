@@ -1,0 +1,67 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "or": [
+     {
+      "atom": "in",
+      "a": "body:canned_food_1",
+      "region": "sack_1_inside"
+     },
+     {
+      "atom": "in",
+      "a": "body:canned_food_1",
+      "region": "sack_2_inside"
+     }
+    ]
+   },
+   {
+    "or": [
+     {
+      "atom": "in",
+      "a": "body:egg_1",
+      "region": "sack_1_inside"
+     },
+     {
+      "atom": "in",
+      "a": "body:egg_1",
+      "region": "sack_2_inside"
+     }
+    ]
+   },
+   {
+    "or": [
+     {
+      "atom": "in",
+      "a": "body:apple_1",
+      "region": "sack_1_inside"
+     },
+     {
+      "atom": "in",
+      "a": "body:apple_1",
+      "region": "sack_2_inside"
+     }
+    ]
+   },
+   {
+    "or": [
+     {
+      "atom": "in",
+      "a": "body:bottle_of_orange_juice_1",
+      "region": "sack_1_inside"
+     },
+     {
+      "atom": "in",
+      "a": "body:bottle_of_orange_juice_1",
+      "region": "sack_2_inside"
+     }
+    ]
+   }
+  ]
+ },
+ "native": {
+  "partial": "fraction of the four clauses true, as BEHAVIOR's q-score",
+  "horizon": 3000
+ }
+}

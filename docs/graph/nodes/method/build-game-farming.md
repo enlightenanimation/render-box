@@ -5,6 +5,7 @@ Method · `method:build-game-farming`
 Offer meaningful crop choices with previews of harvest, yield and water needs, grow on the game clock with watering and seasons, support partial harvests and worker assignments, and feed yields into the pantry.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-farming/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: crops, farming system, harvest
 
 ## When to use

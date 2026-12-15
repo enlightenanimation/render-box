@@ -5,6 +5,7 @@ Method · `method:make-a-cartoon-3d-story-short-with-threejs-inside-remotion`
 Vertical 55-70 s story short: flat ink-outlined 2D character cards in a painted 3D world rendered by three.js in a Remotion composition, gliding cameras, narration, synthesised effects and music; style learned from privately studied references without copying them.
 
 - Source: https://github.com/fahniazz/claude-shorts-skills/blob/a40095fcc78212956e11fb8a742fe028e1f6f7ac/skills/cartoon-3d-short/SKILL.md
+- First published 2026-11-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/fahniazz/claude-shorts-skills)
 - Also called: bean head cartoon, cartoon 3d short, remotion threejs story
 
 ## When to use

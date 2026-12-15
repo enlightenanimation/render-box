@@ -8,6 +8,7 @@ Pinned asset or tool in the open image; its purpose is not confirmed from the ma
 - Pinned at: git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9
 - Licence: MIT
 - Status: in the open image
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/uilianks/kiln)
 - 'kiln' also names, in rank order: `repo:instruktlabs/kiln`, `repo:codeofaxel/kiln`
 
 ## Links

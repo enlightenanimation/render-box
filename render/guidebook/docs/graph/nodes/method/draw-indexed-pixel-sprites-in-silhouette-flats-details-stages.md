@@ -5,6 +5,7 @@ Method · `method:draw-indexed-pixel-sprites-in-silhouette-flats-details-stages`
 An agent paints a pixel character through a palette-index CLI in three stages, blocking a one-colour silhouette, then colour flats, then details, previewing scaled output and an ASCII grid after each stage and using rectangle fills instead of single pixels.
 
 - Source: https://github.com/starcloud530/pixelforge-ai/blob/ee1133af70cbc65de7f4bd50784f5155c965bd2e/skills/pixelforge-draw/SKILL.md
+- First published 2026-10-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/starcloud530/pixelforge-ai)
 - Also called: agent pixel art, indexed palette sprite, pixelforge draw
 
 ## When to use

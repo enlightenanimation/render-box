@@ -5,8 +5,10 @@ Method · `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
 Choose the lane (idea vs product film), probe the renderer read-only, author deterministic scenes, review style frames and contact sheets, rebuild the weakest beat, then deliver only an ffprobe-measured export.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/art-direction.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: explainer video, motion graphics pipeline, product film, show reel
-- 'explainer video' also names, in rank order: `method:code-drawn-video-where-the-user-picks-only-the-style`, `repo:vincentsch/explainroo`
+- 'explainer video' also names, in rank order: `skill:render-box-explainer`, `method:code-drawn-video-where-the-user-picks-only-the-style`, `repo:vincentsch/explainroo`
+- 'show reel' also names, in rank order: `skill:render-box-showreel-breakdown-and-tool-demo`
 
 ## When to use
 

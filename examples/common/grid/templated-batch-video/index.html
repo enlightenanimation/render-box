@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- The template: one 8-second card filled from record.js (one record per call item).
+     Text fits by rule: each slot starts at its design size and steps down to a floor; it never overflows. -->
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;background:#0F172A}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif;color:#F4F1EA}
+  @font-face{font-family:"Inter";src:url("fonts/Inter.woff2")}
+  #photo{position:absolute;left:0;top:0;width:1080px;height:1080px;object-fit:cover}
+  .slot{position:absolute;left:72px;width:936px;overflow:hidden}
+  #name{top:1140px;height:110px;font-weight:700} #headline{top:1270px;height:260px;line-height:1.15}
+  #price{top:1590px;height:120px;font-weight:700;color:#F59E0B}
+</style></head><body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="8">
+  <img id="photo"><div class="slot" id="name"></div><div class="slot" id="headline"></div><div class="slot" id="price"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="record.js"></script>
+<script>
+// RECORD = {name, headline, price, photo} for this item (written per item from out/records.json).
+const SLOTS = {name: [84, 48], headline: [60, 40], price: [96, 64]};      // [design px, floor px]
+const $ = (id) => document.getElementById(id);
+$("photo").src = RECORD.photo;
+const fitted = {};
+for (const id in SLOTS) {
+  const el = $(id), [size, floor] = SLOTS[id];
+  el.textContent = RECORD[id];
+  let px = size;
+  el.style.fontSize = px + "px";
+  // Step down 2 px at a time until the text fits its box, or the floor is reached.
+  while (px > floor && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)) { px -= 2; el.style.fontSize = px + "px"; }
+  fitted[id] = {px, fits: el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth};
+}
+window.__fit = fitted;                 // validate.py's limits should make fits true for every accepted record
+function draw(t) {
+  // Photo pushes in 4 % over the card; slots rise in turn; everything holds from 2 s to the end.
+  $("photo").style.transform = `scale(${1 + 0.04 * t / 8})`;
+  ["name", "headline", "price"].forEach((id, i) => {
+    const e = easeOut(span(t, 0.4 + i * 0.25, 0.6));
+    $(id).style.opacity = e; $(id).style.transform = `translateY(${(1 - e) * 40}px)`;
+  });
+}
+registerTimeline("main", 8, draw);
+</script></body></html>

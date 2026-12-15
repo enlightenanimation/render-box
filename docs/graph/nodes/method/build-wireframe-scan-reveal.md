@@ -5,6 +5,7 @@ Method · `method:build-wireframe-scan-reveal`
 One expanding world-space wavefront draws topology at the front as an additive wire cage, holds the solid behind it, then burns the cage away.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: scan reveal, wireframe reveal
 - 'scan reveal' also names, in rank order: `method:build-point-cloud-scan`
 - 'wireframe reveal' also names, in rank order: `method:three-beat-ui-wireframe-reveal-clip`

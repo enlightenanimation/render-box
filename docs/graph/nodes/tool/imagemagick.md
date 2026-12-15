@@ -8,6 +8,7 @@ Command-line suite for converting, resizing and compositing raster images.
 - Pinned at: 7.1.2-36
 - Licence: ImageMagick
 - Status: in the open image
+- First published 2015-05-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/ImageMagick/ImageMagick)
 
 ## Links
 

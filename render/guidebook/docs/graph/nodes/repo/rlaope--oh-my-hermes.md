@@ -7,6 +7,7 @@ Hermes-native orchestration layer: ~150 workflow skills with evidence-gated cont
 - Source: https://github.com/rlaope/oh-my-hermes
 - Pinned at: e81ff2fc33afcd0282de64d82258d94419424f71
 - Licence: MIT
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: OMH, oh my hermes
 
 ## Links

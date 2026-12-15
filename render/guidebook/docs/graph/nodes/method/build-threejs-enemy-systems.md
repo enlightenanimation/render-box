@@ -5,6 +5,7 @@ Method · `method:build-threejs-enemy-systems`
 Make each enemy an immutable authored definition (ids, stats, presentation, moves, AI hints, rewards) consumed separately by AI, combat, rendering and feedback, with runtime instance state kept apart and deterministic fixtures.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-threejs-enemy-systems/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: archetypes, enemy system, moveset schema
 
 ## When to use

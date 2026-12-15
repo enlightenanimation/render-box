@@ -251,12 +251,18 @@ def settle_action(handle: TierHandle) -> str:
     return "hold" if handle.hold_s > 0 else "delete"
 
 
+#: A worker's label that binds it to a GPU machine (``worker_spec``'s ``gpu_bound``); absent for every other worker.
+MACHINE_LABEL = "machine"
+
+
 def worker_spec(op_spec: OpSpec, call_id: str, *, tenant: str, tag: str | None, name: str, image_id: str | None,
                 hosts: tuple[str, ...], hold_s: int, sandbox_id: str | None = None,
-                session: bool = False) -> WorkerSpec:
+                session: bool = False, gpu_bound: bool = False) -> WorkerSpec:
     """The worker one call (or one session) of a CPU op runs on, with its lifetime: deleted ``SESSION_DELETE_S`` after
     it stops for a session, ``WARM_DELETE_S`` for a warm worker, ``SHARED_DELETE_S`` for a shared machine, and the
-    call's ``hold_s`` (or ``ONE_USE_DELETE_S``) for a one-use worker. Every CPU tier applies it."""
+    call's ``hold_s`` (or ``ONE_USE_DELETE_S``) for a one-use worker. Every CPU tier applies it. ``gpu_bound`` (the
+    call's ``ops.gpu_bound``) labels the worker ``machine: gpu``: a tier that makes machines of several kinds
+    makes a GPU one for it or none (``gce.GceGroup``)."""
     if op_spec.tier != "aca":
         raise ValueError(f"{op_spec.name} runs on the {op_spec.tier} tier")
     shared = not session and shares(op_spec, hold_s)
@@ -271,6 +277,8 @@ def worker_spec(op_spec: OpSpec, call_id: str, *, tenant: str, tag: str | None, 
     labels = {"purpose": "render", "tenant": tenant, "op": op_spec.name, "call": call_id}
     if tag:
         labels["tag"] = tag
+    if gpu_bound:
+        labels[MACHINE_LABEL] = "gpu"
     return WorkerSpec(name=name, image_id=image_id, cls=op_spec.cls,
                       egress_hosts=tuple(sorted(set(hosts))), auto_suspend_s=WORKER_SUSPEND_S,
                       auto_delete_s=auto_delete_s, one_use=op_spec.one_use and not session and not shared,

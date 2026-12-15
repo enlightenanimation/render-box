@@ -7,6 +7,7 @@ Native Mac app running the Iris-3B pixel-space diffusion model (no VAE) locally:
 - Source: https://github.com/TKY-27/iris-3b-metal
 - Pinned at: 53fd0c38e9a5208c2f53d17a6793a30653a624ea
 - Licence: Apache-2.0
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/TKY-27/iris-3b-metal)
 
 ## Links
 

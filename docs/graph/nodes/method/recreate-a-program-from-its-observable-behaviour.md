@@ -5,6 +5,7 @@ Method · `method:recreate-a-program-from-its-observable-behaviour`
 Give an agent a reference executable and its docs and require a clean-room reimplementation, treating the binary as a queryable spec; a judge disqualifies wrapping or copying the original.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/metaharness/src/compaction/prompts/programbench-system.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: behavioural cloning of programs, clean-room reimplementation, program bench
 
 ## When to use

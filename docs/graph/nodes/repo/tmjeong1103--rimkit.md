@@ -7,6 +7,7 @@ Converts human motion into whole-body motion for 17 humanoid robots with contact
 - Source: https://github.com/tmjeong1103/RIMKit
 - Pinned at: 6537731d5de80bca1f51aa7cb40979753caf83ca
 - Licence: Apache-2.0
+- First published 2026-08-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/tmjeong1103/RIMKit)
 - Also called: robot retargeting
 
 ## Links

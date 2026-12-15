@@ -6,6 +6,7 @@ Polygon file format for meshes and point clouds with per-vertex attributes.
 
 - Source: https://paulbourke.net/dataformats/ply/
 - Also called: ply, point cloud, stanford ply
+- 'point cloud' also names, in rank order: `style:splat-and-scanned-reality`
 
 ## Linked from
 

@@ -5,6 +5,7 @@ Method · `method:exploratory-dogfood-qa-with-evidence`
 Explore an app systematically by area, try normal and edge flows, and record each bug or UX issue with steps, screenshot and severity in a structured report.
 
 - Source: https://github.com/vercel-labs/agent-browser/blob/a542c248bd03f90d1b40062ebd93b022c5eb896b/skill-data/dogfood/SKILL.md
+- First published 2026-01-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/vercel-labs/agent-browser)
 - Also called: bug hunt, dogfood, exploratory testing
 
 ## When to use

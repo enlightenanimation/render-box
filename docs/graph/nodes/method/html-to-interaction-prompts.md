@@ -5,6 +5,7 @@ Method · `method:html-to-interaction-prompts`
 Identify the important interactions in a page, capture visual evidence for each, write flexible reusable prompts with screenshots under each title, verify the article renders and commit only intended files.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/html-to-interaction-prompts/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: html to prompts, interaction prompts, prompt pack
 - 'prompt pack' also names, in rank order: `method:generate-spoken-dialogue-data-with-scenario-prompt-packs`
 

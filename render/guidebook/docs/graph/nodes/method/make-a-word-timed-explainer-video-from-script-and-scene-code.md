@@ -5,6 +5,7 @@ Method · `method:make-a-word-timed-explainer-video-from-script-and-scene-code`
 Write narration in script.md and drawings in scenes.js; a local voice (or paid voice or own recording) reads the script, Whisper times every word, each drawing appears on a named word, headless Chrome draws frames and ffmpeg muxes with music.
 
 - Source: https://github.com/vincentsch/explainroo/blob/5dbd3af80c278d3646afd0da0a4e524032cf52d8/skills/explainroo/SKILL.md
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/vincentsch/explainroo)
 - Also called: explainroo, voiceover explainer, word timed animation
 - 'explainroo' also names, in rank order: `repo:vincentsch/explainroo`
 

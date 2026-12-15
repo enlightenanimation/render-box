@@ -5,6 +5,7 @@ Method · `method:verify-agent-code-against-a-task-contract-where-skip-is-not-pa
 Write each task as a contract (intent, decisions, boundaries, BDD scenarios bound to test selectors); the agent implements, a deterministic CLI lints and verifies scenario by scenario, and skipped or uncertain verdicts block like failures.
 
 - Source: https://github.com/zhanghandong/agent-spec/blob/2483398da89bd392186849bb865aae969667ac0a/skills/agent-spec-tool-first/SKILL.md
+- First published 2026-03-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/ZhangHanDong/agent-spec)
 - Also called: BDD contract, agent-spec, spec driven agent, task contract
 - 'agent spec' also names, in rank order: `repo:zhanghandong/agent-spec`
 

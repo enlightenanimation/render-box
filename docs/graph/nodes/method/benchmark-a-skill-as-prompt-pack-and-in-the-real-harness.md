@@ -5,6 +5,7 @@ Method · `method:benchmark-a-skill-as-prompt-pack-and-in-the-real-harness`
 Evaluate a skill two ways: compile it into a system prompt for bare API calls on fixed briefs, and run the real agent CLI with the skill to check it loaded, which references it read and what it cost.
 
 - Source: https://github.com/nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/eval/README.md
+- First published 2026-04-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/Nutlope/hallmark)
 - Also called: skill eval, two-tier skill benchmark
 - 'skill eval' also names, in rank order: `verifier:review-skill-regression-eval-from-inverted-historical-fixes`, `verifier:skill-lift-with-and-without-the-skill`, `verifier:written-expectations-film-evals`, `verifier:skill-trigger-eval-with-distractor-crowd-and-sealed-holdouts`, `verifier:skill-with-without-lift`
 

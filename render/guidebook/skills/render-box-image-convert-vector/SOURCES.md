@@ -8,3 +8,4 @@ Every sentence and every line of code in this skill was written for it; nothing 
 - resvg, https://github.com/linebender/resvg, MPL-2.0: SVG rasterising with width, height and zoom.
 - librsvg, https://gitlab.gnome.org/GNOME/librsvg, LGPL-2.1-or-later: SVG to PDF.
 - vtracer, https://github.com/visioncortex/vtracer, MIT: colour or binary tracing, spline, polygon or pixel paths, speckle filter and colour precision.
+- picosvg, https://github.com/googlefonts/picosvg, Apache-2.0: svg.simplify's rewrite of an SVG to plain filled paths (strokes outlined, clips and transforms applied).

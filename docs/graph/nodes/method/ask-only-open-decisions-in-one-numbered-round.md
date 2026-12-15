@@ -5,6 +5,7 @@ Method · `method:ask-only-open-decisions-in-one-numbered-round`
 Before a long task, find facts yourself, then ask the person only the undecided choices in one numbered list, each with a recommended answer, and write the goal with checks and stages.
 
 - Source: https://github.com/fei2411/deepseek-bot/blob/75ad7f7bd45573c1ed2c9b58dcd41f790c9eb104/ds-bot/src/host/skills/goal-grill/SKILL.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/Fei-Craft/DS-Bot)
 - Also called: goal grill, sharpen the ask
 
 ## When to use

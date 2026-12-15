@@ -5,7 +5,10 @@ Method · `method:drive-hyperframes-visuals-from-pre-extracted-per-frame-audio-b
 Extract RMS and frequency-band amplitudes per video frame from the soundtrack once, embed them as JSON in the page, and animate properties from that table so audio-reactive motion stays deterministic under seeked capture.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/references/audio-reactive.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: audio reactive, audio visualizer, music reactive motion graphics
+- 'audio reactive' also names, in rank order: `skill:render-box-audio-visualizer-and-lyric-video`
+- 'audio visualizer' also names, in rank order: `skill:render-box-audio-visualizer-and-lyric-video`
 
 ## When to use
 

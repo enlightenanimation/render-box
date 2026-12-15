@@ -5,6 +5,7 @@ Method · `method:prove-a-reverse-engineered-file-format-by-round-trip`
 Decompile or dump a game's code and data, infer a binary format, write a reader and writer, and accept the format only when unpacking and repacking gives back the original bytes and the game still loads it.
 
 - Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.agents/skills/reverse-engineering/SKILL.md
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/rehan-remade/universal-modder)
 - Also called: binary format, decompile game, ghidra, ilspy, reverse engineering, unpack
 - 'ghidra' also names, in rank order: `tool:ghidra`
 

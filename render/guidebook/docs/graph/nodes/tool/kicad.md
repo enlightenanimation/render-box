@@ -6,6 +6,7 @@ Open PCB and schematic design suite.
 
 - Source: https://www.kicad.org
 - Licence: GPL-3.0-or-later
+- First published 2013-12-02 (day; repository created on GitHub, a mirror of an older project: first published on or before this day) · [source](https://api.github.com/repos/KiCad/kicad-source-mirror)
 - Also called: kicad eda
 - 'kicad' also names, in rank order: `project:kicad`
 

@@ -5,6 +5,7 @@ Method · `method:edit-sandbox-code-with-exact-search-replace-and-stop-after-a-f
 An in-editor code copilot edits through one exact search/replace call per turn, treats pre-existing code as unknown, re-reads formatted code before the next edit, and asks the user instead of retrying after a failed match.
 
 - Source: https://github.com/cesiumgs/cesium/blob/e86d478f67fd5088a9a7220bf3f9c36ffb51dd31/packages/sandcastle/src/copilot/ai/prompts/PromptBuilder.ts
+- First published 2012-03-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/CesiumGS/cesium)
 - Also called: apply diff tool, code copilot prompt, sandcastle copilot, search replace edit
 - 'search replace edit' also names, in rank order: `method:repair-generated-code-with-search-replace-blocks-from-validator-problems`
 

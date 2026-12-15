@@ -5,6 +5,7 @@ Method · `method:reverse-engineer-devices-and-apps`
 Work out a device protocol with the smallest tools first, climbing published API, then open-source prior work, then the vendor app's public strings; never bypass auth or DRM; confirm every command by the device's own readback within tolerances.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/mac-development/reverse-engineer-devices-and-apps/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: confirm by readback, device integration, protocol discovery
 
 ## When to use

@@ -13,7 +13,20 @@ Snaps one object's model onto its reference points: the move (and, asked, the sc
 
 ## Guidance
 
-Snaps one object's model onto its reference points: the move (and, asked, the scale) that lays it on what was filmed. mesh is the object as it sits in the scene now, in world coordinates (.ply, .obj, .stl, .off, .glb or .gltf; a point cloud works too); reference its reference/objects/<name>.ply from real2sim.reconstruct. dof: rigid (turn and move, the default), rigid_scale (and one scale, within max_scale 1.5) or floor (move along x and y and turn about z: an object resting on the floor). Open3D's point-to-plane ICP with a robust loss from a few seeds (the identity, and quarter turns about z within max_rotation_deg: 180 for floor, else 45), then SciPy's bounded soft-L1 least squares over those degrees, max_shift_m (0.5) from where it starts (adapted from AHa-3D's pose solver, Apache-2.0). Writes out/pose.json (render.real2sim.pose.v1: transform, a 4x4 to multiply onto the object's matrix_world, its translation, Blender XYZ Euler angles and scale, before and after), out/report.json and out/metrics.json: blockers points (min_points 200), fitness (the share of reference points within tolerance_m 0.02 m of the model, min_fitness 0.6) and rms_m; warnings improved, ambiguous (another turn at least 30 degrees away fits almost as well: a symmetric object, check its front) and bound (a bound stopped the fit). State: world source. Kept in a world, its outputs are source that people and agents go on editing; a merge merges them by unit or by line.
+Snaps one object's model onto its reference points: the move (and, asked, the scale) that lays it on what was filmed. mesh is the object as it sits in the scene now, in world coordinates (.ply, .obj, .stl, .off, .glb or .gltf; a point cloud works too); reference its reference/objects/<name>.ply from real2sim.reconstruct. dof: rigid (turn and move, the default), rigid_scale (and one scale, within max_scale 1.5) or floor (move along x and y and turn about z: an object resting on the floor). Open3D's point-to-plane ICP with a robust loss from a few seeds (the identity, and quarter turns about z within max_rotation_deg: 180 for floor, else 45), then SciPy's bounded soft-L1 least squares over those degrees, max_shift_m (0.5) from where it starts (adapted from AHa-3D's pose solver, Apache-2.0). Writes out/pose.json (render.real2sim.pose.v1: transform, a 4x4 to multiply onto the object's matrix_world, its translation, Blender XYZ Euler angles and scale, before and after), out/report.json and out/metrics.json: blockers points (min_points 200), fitness (the share of reference points within tolerance_m 0.02 m of the model, min_fitness 0.6) and rms_m; warnings improved, ambiguous (another turn at least 30 degrees away fits almost as well: a symmetric object, check its front) and bound (a bound stopped the fit). State: world source. Save only editable source selected for reuse. Merge text by unit or line. Best for snapping an object onto filmed points. Not for light matching: use real2sim.fit_light.
+
+## Choice
+
+- Best for: snapping an object onto filmed points
+- Not for: light matching
+- Instead: `real2sim.fit_light`
+- Costs: cpu on cpu, start 45.0 s, 3.0 s per call (estimate)
+- Limits: wall 600 s
+- Evidence (best_for, row): ops.py OPS['real2sim.fit_pose'] guidance
+- Evidence (costs, estimate): estimate from a GCE n2-standard-8 bench, 10 Dec 2026: a box mesh onto 4,800 reference points in 1.9 s (rigid) and 3.4 s (floor, four yaw seeds); not yet metered
+- Evidence (limits, row): ops.py OPS['real2sim.fit_pose'] params and guidance
+- Evidence (instead, row): ops.py OPS['real2sim.fit_light'] guidance
+- Empty for want of evidence: model, costs_measured, practitioner_link
 
 ## Links
 
@@ -23,7 +36,13 @@ Snaps one object's model onto its reference points: the move (and, asked, the sc
 
 ## Linked from
 
+- [render-box-benchmark-environments](../skill/render-box-benchmark-environments.md) (`skill:render-box-benchmark-environments`) uses this
+- [render-box-benchmark-task-with-verifier](../skill/render-box-benchmark-task-with-verifier.md) (`skill:render-box-benchmark-task-with-verifier`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-real-to-sim-reconstruction](../skill/render-box-real-to-sim-reconstruction.md) (`skill:render-box-real-to-sim-reconstruction`) uses this
+- [render-box-real-to-sim-reconstruction-and-scene-capture](../skill/render-box-real-to-sim-reconstruction-and-scene-capture.md) (`skill:render-box-real-to-sim-reconstruction-and-scene-capture`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`) uses this
 - [open3d](../tool/open3d.md) (`tool:open3d`) uses this
 
 ## Primary sources and limits

@@ -8,6 +8,7 @@ Bindings between the Eigen C++ linear-algebra library and NumPy, used by Pinocch
 - Pinned at: 3.13.0
 - Licence: BSD-2-Clause
 - Status: in the open image
+- First published 2021-04-25 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/eigenpy/#history)
 
 ## Links
 

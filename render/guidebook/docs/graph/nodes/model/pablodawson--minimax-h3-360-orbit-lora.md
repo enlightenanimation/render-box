@@ -6,6 +6,7 @@ First/last-frame LoRA for MiniMax H3: the same photo as both keyframes yields a 
 
 - Source: https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA
 - Licence: unknown
+- First published 2026-09-27 (day; first commit of the model repository) · [source](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA/commits/main)
 - Also called: 360 orbit, turntable from photo
 
 ## Links

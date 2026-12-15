@@ -5,6 +5,7 @@ Method · `method:build-ultra-realistic-game-interiors`
 Pick one doorway view with a light, its lit patch, a grounded object and a room beyond; strafe two steps to expose flat backdrops, floating props, sliding reflections and camera-painted fog; work shape to surface to air and score the running build.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-ultra-realistic-game-interiors/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: first person realism, game interiors, photoreal room
 
 ## When to use

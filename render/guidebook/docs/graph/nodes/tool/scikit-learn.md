@@ -8,6 +8,7 @@ Python machine learning library for classical methods such as clustering, regres
 - Pinned at: 1.9.1
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2011-09-22 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/scikit-learn/#history)
 
 ## Links
 

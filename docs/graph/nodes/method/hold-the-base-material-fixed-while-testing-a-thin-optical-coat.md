@@ -5,6 +5,7 @@ Method · `method:hold-the-base-material-fixed-while-testing-a-thin-optical-coat
 Check that an angle-dependent coating effect belongs to the coat rather than a painted texture.
 
 - Source: docs/methods-lighting-shading.md#hold-the-base-material-fixed-while-testing-a-thin-optical-coat
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#hold-the-base-material-fixed-while-testing-a-thin-optical-coat)
 
 ## Decide
 

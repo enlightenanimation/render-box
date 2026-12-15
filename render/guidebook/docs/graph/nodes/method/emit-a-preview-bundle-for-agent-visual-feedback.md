@@ -5,6 +5,7 @@ Method · `method:emit-a-preview-bundle-for-agent-visual-feedback`
 Intermediate results from any tool harness are written as a directory with a machine manifest, a human summary and small real artifacts (hero still, gallery, short clip, diff JSON) so one viewer and the agent loop can inspect them.
 
 - Source: https://github.com/hkuds/cli-anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-anything-plugin/guides/preview-methodology.md
+- First published 2026-03-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/CLI-Anything)
 - Also called: intermediate preview, live session trajectory, manifest.json summary.json, preview bundle, preview protocol
 
 ## When to use

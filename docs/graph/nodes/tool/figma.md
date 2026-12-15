@@ -6,6 +6,7 @@ Hosted design tool for UI frames, components, variables, FigJam boards and slide
 
 - Source: https://www.figma.com
 - Licence: proprietary
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: figjam, figma, figma mcp, figma plugin api
 
 ## Links

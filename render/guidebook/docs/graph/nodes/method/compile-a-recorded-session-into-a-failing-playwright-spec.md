@@ -5,6 +5,7 @@ Method · `method:compile-a-recorded-session-into-a-failing-playwright-spec`
 Record user intent in a few kilobytes without pixels, then compile it into a Playwright spec that stays red until the bug is fixed, using the strongest unique selector per element.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/witness/plugins/witness/skills/session-to-playwright/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: bug reproduction, playwright, session replay
 - 'playwright' also names, in rank order: `tool:playwright`, `repo:microsoft/playwright`
 

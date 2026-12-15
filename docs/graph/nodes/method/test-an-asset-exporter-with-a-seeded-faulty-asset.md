@@ -5,6 +5,7 @@ Method · `method:test-an-asset-exporter-with-a-seeded-faulty-asset`
 Build a character carrying every fault the exporter fixes; assert the fixed export passes the checks and the raw export fails them; export twice from scratch and require byte-identical files.
 
 - Source: https://github.com/SamG-Coder/solstice/blob/7f12a9e7e22088c67099092ba39b46b3bca509d1/tools/blender/tests/run_tests.py
+- First published 2026-11-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/SamG-Coder/solstice)
 - Also called: Blender export test, GLB checks, byte-identical export, negative control asset
 
 ## When to use

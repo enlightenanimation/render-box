@@ -7,6 +7,7 @@ Python library writing JianYing/CapCut draft projects programmatically.
 - Source: https://github.com/guanyixuan/pyJianYingDraft
 - Pinned at: 1e228479dda361e312e85f6037002346cf6dca9a
 - Licence: Apache-2.0
+- First published 2024-07-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/GuanYixuan/pyJianYingDraft)
 - Also called: capcut draft python
 
 ## Links

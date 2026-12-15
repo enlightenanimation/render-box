@@ -6,6 +6,7 @@ Open tile-map editor whose JSON/TMX maps and object layers (polygons) feed 2D en
 
 - Source: https://www.mapeditor.org/
 - Licence: GPL-2.0-or-later
+- First published 2011-02-27 (day; repository the project page links to, created on GitHub (https://www.mapeditor.org/)) · [source](https://api.github.com/repos/mapeditor/tiled)
 - Also called: tmx
 - 'tmx' also names, in rank order: `repo:mapeditor/tiled`, `format:tmx`
 

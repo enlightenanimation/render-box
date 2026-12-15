@@ -1,0 +1,14 @@
+{
+ "treat": "thermal",
+ "grain": 1.5,
+ "update_hz": 9,
+ "ramp": [
+  "#000004",
+  "#320A5E",
+  "#781C6D",
+  "#BB3754",
+  "#ED6925",
+  "#FBB61A",
+  "#FCFFA4"
+ ]
+}

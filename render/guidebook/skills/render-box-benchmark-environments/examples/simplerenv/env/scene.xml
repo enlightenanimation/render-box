@@ -1,0 +1,21 @@
+<!-- Bridge table-top: WidowX 250S, a carrot and a plate on a counter. The original is a real-photo overlay scene with scanned meshes; these are primitives. unverified: every pose in this file. Written, not run. -->
+<mujoco model="rb_simplerenv_carrot_plate">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <asset>
+    <model name="robot" file="assets/robots/trossen_wx250s/wx250s.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="0.147 0.028 0.87"><attach model="robot" body="base_link" prefix="r_"/></body>
+    <geom name="table" type="box" pos="-0.16 0 0.85" size="0.3 0.3 0.02" rgba="0.6 0.5 0.4 1" friction="1 0.005 0.0001"/>
+    <body name="carrot" pos="-0.235 -0.075 0.885"><freejoint name="carrot_free"/><geom name="carrot_g" type="capsule" size="0.015 0.04" euler="0 1.5708 0" mass="0.03" rgba="1 0.5 0 1"/></body>
+    <body name="plate" pos="-0.085 0.075 0.875"><freejoint name="plate_free"/><geom name="plate_g" type="cylinder" size="0.07 0.005" mass="0.1" rgba="0.9 0.9 0.9 1"/></body>
+    <body name="3rd_view_camera_aim" pos="-0.16 0 0.87"/>
+    <camera name="3rd_view_camera" pos="0.15 0.3 1.3" mode="targetbody" target="3rd_view_camera_aim"/>
+  </worldbody>
+</mujoco>

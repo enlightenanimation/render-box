@@ -14,3 +14,15 @@ Every sentence in this skill is our own. Sources below were read for method and 
 - SageCut, https://github.com/levantolabs/sagecut-release, MIT: measure every frame first, send only flagged frames to an expensive reviewer, finish with a human review.
 - Home-DV look prompt breakdown (a social post), licence unstated (method only): camera defects (shake, focus hunting, exposure jumps) as a deliberate, listed look, here added deterministically in the grade.
 - Bus stop in five render styles (a social post, using spektrafilm, GPL-3.0, which is never linked or installed): style as a swap of material, light and grade over frozen geometry.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **scenario-labs/skills/skills/scenario-video-color-grade/SKILL.md (MIT)**, https://github.com/scenario-labs/skills: notes in `field-notes.md`.
+- **isaacrowntree/color-grade-ai/SKILL.md (MIT; also mirrored as VisualxIntelligence/motion-tools-and-skills color-grade)**, https://github.com/isaacrowntree/color-grade-ai: notes in `field-notes.md`.
+- **palmier-io/palmier-skills/skills/color-grading/SKILL.md (Apache-2.0)**, https://github.com/palmier-io/palmier-skills: notes in `field-notes.md`.
+- **damionrashford/media-os/skills/ffmpeg-lut-grade/SKILL.md (MIT)**, https://github.com/damionrashford/media-os: notes in `field-notes.md`.
+- **jenkinsm13/resolve-mcp/skills/color-assist and match-reference (MIT)**, https://github.com/jenkinsm13/resolve-mcp: notes in `field-notes.md`.
+- **calesthio/generative-media-skills color-grading-finishing SKILL.md (MIT)**, https://github.com/calesthio/generative-media-skills: notes in `field-notes.md`.
+- spectral_film_lut (Jan Lohse, MIT; 0.18.14, 8 Nov 2026, first 2024): https://github.com/JanLohse/spectral_film_lut

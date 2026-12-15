@@ -5,6 +5,7 @@ Method · `method:short-twin-camera`
 Replace on-camera scenes with the trained twin below the demo in half, third or full layouts, with separate endings per platform, a free quote from measured audio, and spec checks.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/short-twin-camera/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: twin camera layout
 
 ## When to use

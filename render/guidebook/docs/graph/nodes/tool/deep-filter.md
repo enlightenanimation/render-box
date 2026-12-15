@@ -8,6 +8,7 @@ DeepFilterNet speech enhancement tool that removes background noise from voice r
 - Pinned at: 0.5.6
 - Licence: MIT OR Apache-2.0
 - Status: in the open image
+- First published 2021-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Rikorose/DeepFilterNet)
 
 ## Links
 

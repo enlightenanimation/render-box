@@ -5,6 +5,7 @@ Method · `method:landing-page-hero-prompt-in-seven-parts`
 A 175-200 word hero prompt written in a fixed order (product line, scene and light, headline with size/weight/word/position, device and its screen, columns with real copy, top bar, mood and exclusions) with real numbers and labelled image references.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/landing-page-to-tutorial/references/prompts.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: design tool prompt, hero prompt, landing page prompt structure
 
 ## When to use

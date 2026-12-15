@@ -7,6 +7,7 @@ Streaming video-to-3D reconstruction with trajectory memory to correct drift, br
 - Source: https://github.com/robbyant/lingbot-map
 - Pinned at: d35a78c3c90c80fee3bbbdb2935911d48a9fe480
 - Licence: Apache-2.0
+- First published 2026-04-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/Robbyant/lingbot-map)
 - Also called: lingbot map
 
 ## Links

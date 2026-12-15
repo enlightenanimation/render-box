@@ -5,6 +5,7 @@ Method · `method:animate-ui-state-changes-with-native-view-transitions`
 Declare what animates with a view-transition component and names, trigger when with transitions or deferred values, and style the old/new snapshots with view-transition pseudo-elements.
 
 - Source: https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-view-transitions/SKILL.md
+- First published 2025-12-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/vercel-labs/agent-skills)
 - Also called: react animation, shared element transition, view transitions
 - 'shared element transition' also names, in rank order: `method:animate-layout-changes-with-flip-projection-deltas`
 

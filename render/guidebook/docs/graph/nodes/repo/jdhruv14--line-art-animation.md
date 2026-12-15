@@ -7,6 +7,7 @@ Claude skill and TypeScript library for interactive SVG line figures that walk a
 - Source: https://github.com/jdhruv14/line-art-animation
 - Pinned at: f9be468823ce9efa763be038dca1a90077d2404e
 - Licence: MIT
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/JDhruv14/line-art-animation)
 - Also called: line art svg animation
 - 'line art animation' also names, in rank order: `method:build-animated-line-art-components-in-svg-with-gait-and-frame-strip-checks`
 

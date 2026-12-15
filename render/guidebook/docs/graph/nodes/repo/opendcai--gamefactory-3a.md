@@ -7,6 +7,7 @@ Coding agent reads project skills and calls pipelines generating images, 3D asse
 - Source: https://github.com/OpenDCAI/GameFactory-3A
 - Pinned at: 7a066e580d9d801379b317933861e9de53c3af03
 - Licence: Apache-2.0
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenDCAI/GameFactory-3A)
 - Also called: game asset agent
 
 ## Links

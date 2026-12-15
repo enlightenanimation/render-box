@@ -5,7 +5,10 @@ Method · `method:pixelate-a-lit-3d-scene-in-post`
 Model and light the scene or creature in 3D, render at low resolution with nearest sampling and a fixed palette, so pixel art keeps real depth, turns and lighting without hand-drawn frames.
 
 - Source: https://github.com/JacobKulberg/fish-gen/blob/0faa79003ca50a7d422b618cb59179d9834094f1/README.md
+- First published 2026-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/JacobKulberg/fish-gen)
 - Also called: 3d to pixel art, pixel post process, pixelated 3d
+- '3d to pixel art' also names, in rank order: `style:pixel-art/3d-rendered-to-pixels`
+- 'pixelated 3d' also names, in rank order: `style:pixel-art/3d-rendered-to-pixels`
 
 ## When to use
 

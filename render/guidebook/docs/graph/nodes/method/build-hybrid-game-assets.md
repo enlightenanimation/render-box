@@ -5,6 +5,7 @@ Method · `method:build-hybrid-game-assets`
 Classify each asset (hero character, prop, architecture, UI media, sprite, VFX) and choose imported mesh, procedural geometry, generated reference art or 2D media accordingly, instead of forcing everything through image-to-3D; verify in the game camera.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-hybrid-game-assets/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: asset pipeline, image to 3d choice, procedural vs imported
 - 'asset pipeline' also names, in rank order: `method:fit-generated-art-to-engine-ready-sprite-sheets`
 

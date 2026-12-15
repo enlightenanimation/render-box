@@ -5,6 +5,7 @@ Method · `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`
 Declare what an agent needs as probed vitals with dependency edges and capabilities as ANDs; attest to get can or cannot per capability plus root causes, treating failed reads as unknown.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/agent-vitals/plugins/agent-vitals/skills/agent-vitals/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: health check, readiness probe, root cause
 - 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:list-debug-hypotheses-with-evidence-before-changing-code`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:fix-the-first-wrong-decision-not-the-symptom`
 

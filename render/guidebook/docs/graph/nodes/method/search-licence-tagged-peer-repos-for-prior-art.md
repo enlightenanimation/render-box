@@ -5,6 +5,7 @@ Method · `method:search-licence-tagged-peer-repos-for-prior-art`
 Before solving a platform, packaging or engine problem, search a curated list of peer repositories tagged by licence, reading copyleft code only for discussion, then map the found fix onto your code.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/prior-art-scout/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: licence-aware search, peer repos, prior art scout
 
 ## When to use

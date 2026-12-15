@@ -5,6 +5,7 @@ Method · `method:build-design-files-top-down-with-placeholders-and-returned-ids
 When an agent writes into a design tool by script, inspect existing conventions first, create the skeleton with placeholder sections, fill sections in retry-safe batches, and return node ids from every call.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-use/SKILL.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: design system build, figma script, figma use, use_figma
 
 ## When to use

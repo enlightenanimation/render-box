@@ -5,6 +5,7 @@ Method · `method:render-ebitengine-detail-at-display-resolution`
 Trace the pixel path from asset to display and rasterise text and vector detail at the size it is shown: return outside size times device scale from layout, keep design coordinates as transforms, and isolate intentional pixel art in its own offscreen.
 
 - Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/avoiding-blurry-ebitengine-rendering/SKILL.md
+- First published 2013-06-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/hajimehoshi/ebiten)
 - Also called: blurry ebitengine, device scale factor, hidpi game rendering
 
 ## When to use

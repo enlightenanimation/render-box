@@ -7,6 +7,7 @@ Pixar's Universal Scene Description: layered scene composition, schemas, Hydra i
 - Source: https://github.com/pixaranimationstudios/openusd
 - Pinned at: 002504b4341baec8941d6dd83f6e3c9804f7ed28
 - Licence: Apache-2.0
+- First published 2016-05-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/PixarAnimationStudios/OpenUSD)
 - Also called: USD, Universal Scene Description, openusd, pixar usd, usd
 - 'openusd' also names, in rank order: `format:usd`
 - 'usd' also names, in rank order: `format:usd`

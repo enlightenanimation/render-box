@@ -7,6 +7,7 @@ Imports STEP CAD into Blender at real size keeping exact B-rep bodies with displ
 - Source: https://github.com/cekuhnen/blenderstep
 - Pinned at: 5f7c6030e46ed62c0bf155581a45cc1cd46e8f75
 - Licence: GPL-3.0
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/cekuhnen/BlenderSTEP)
 - Also called: STEP Blender
 
 ## Links

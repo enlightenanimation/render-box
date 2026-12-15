@@ -7,7 +7,7 @@ JSON vector animation format exported from After Effects (bodymovin) and played 
 - Source: https://lottie.github.io/lottie-spec/
 - Also called: bodymovin, bodymovin json, lottie
 - 'bodymovin' also names, in rank order: `repo:airbnb/lottie-web`
-- 'lottie' also names, in rank order: `repo:airbnb/lottie-web`, `method:choose-ui-motion-timing-and-easing-from-the-emotional-target`
+- 'lottie' also names, in rank order: `style:motion-graphics`, `repo:airbnb/lottie-web`, `method:choose-ui-motion-timing-and-easing-from-the-emotional-target`
 
 ## Linked from
 

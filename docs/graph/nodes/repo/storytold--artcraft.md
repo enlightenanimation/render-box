@@ -7,6 +7,7 @@ Crafting engine for artists and filmmakers staging canvas and 3D scenes that fee
 - Source: https://github.com/storytold/artcraft
 - Pinned at: 02f782f20aec5e375f199f0fc1030b95786d75a1
 - Licence: Apache-2.0
+- First published 2022-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/storytold/artcraft)
 
 ## Links
 

@@ -8,6 +8,7 @@ Python Materials Genomics: crystal structures, symmetry and materials analysis.
 - Pinned at: 2026.10.24
 - Licence: MIT
 - Status: in the open image
+- First published 2011-11-12 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pymatgen/#history)
 
 ## Links
 

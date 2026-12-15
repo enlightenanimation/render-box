@@ -7,6 +7,7 @@ Agent loop that generates a target image, builds a game, app or scene toward it,
 - Source: https://github.com/achimala/dream-loop
 - Pinned at: 9bddb901f7d071cfefdd21e264267c757177a9df
 - Licence: MIT
+- First published 2026-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/achimala/dream-loop)
 - Also called: dream loop, target screenshot critic
 - 'dream loop' also names, in rank order: `method:3d-realism-with-dream-loop`
 

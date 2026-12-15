@@ -5,6 +5,7 @@ Method · `method:specialist-chain-brief-math-storyboard-scene-for-manim-films`
 Split a mathematical film into owned artifacts written by separate specialists (brief with acceptance criteria, verified mathematics dossier, timed 6-8 shot storyboard, one self-contained ThreeDScene), each reviewed, with the harness writing files and keeping failed attempts and render evidence.
 
 - Source: https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/src/astra/prompts.py
+- First published 2025-01-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/HarleyCoops/Math-To-Manim)
 - Also called: brief storyboard scene, manim film pipeline, math film, staged agent chain
 
 ## When to use

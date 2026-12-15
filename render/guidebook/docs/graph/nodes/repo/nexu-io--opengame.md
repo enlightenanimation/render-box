@@ -7,6 +7,7 @@ Open AI game studio: a local coding agent turns a prompt into an action, racing 
 - Source: https://github.com/nexu-io/opengame
 - Pinned at: c8dd973959cae95ad5d74f25631f3489a87e4f44
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: opengame, prompt to game
 
 ## Links

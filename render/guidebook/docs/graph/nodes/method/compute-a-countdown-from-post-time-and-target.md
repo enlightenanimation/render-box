@@ -6,6 +6,7 @@ A countdown video cannot know when it is watched, so compute the number from the
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/skills/openmotion-sale-countdown/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: countdown video, days left, teaser countdown
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:run-ci-coding-agents-behind-an-egress-allowlist`
 Jobs that run a coding agent in CI use a firewalled runner, an enforced host allowlist and an automatic permission mode.
 
 - Source: https://github.com/anthropics/claude-code/blob/c068eb9daee2cfc131507abe755b05bfddd334d1/CHANGELOG.md
+- First published 2025-02-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/anthropics/claude-code)
 - Also called: CI agent security, allowlist, egress firewall
 
 ## When to use

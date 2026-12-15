@@ -5,6 +5,7 @@ Method · `method:keep-binary-record-offsets-in-a-spec-cited-layout-table`
 Store every byte offset, width and record length of a binary format in one table whose rows cite a spec section, validate the arithmetic in a test, and generate code and docs from it.
 
 - Source: https://github.com/cadmpeg/cadmpeg/blob/691731eca5c2705ba6776b004e5ef39692469cff/docs/layouts/README.md
+- First published 2026-07-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/cadmpeg/cadmpeg)
 - Also called: byte offset table, format spec numbers, generated record layouts, layout table
 
 ## When to use

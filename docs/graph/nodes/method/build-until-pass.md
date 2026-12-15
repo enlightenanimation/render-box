@@ -5,6 +5,7 @@ Method · `method:build-until-pass`
 A bounded loop: run the project's check command, read the first failure, apply the smallest fix, re-run; green means exit code 0, and a hard attempt cap makes the agent stop instead of thrashing.
 
 - Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/build-until-pass/SKILL.md
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/LichAmnesia/lich-skills)
 - Also called: fix until green, run until pass, self-correcting build loop
 
 ## When to use

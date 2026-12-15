@@ -1,0 +1,132 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "weighted mean of bounded terms (ours): the original's terms are kept as prose under native; closeness to the goal stands for the original's progress term; the cost is the original's",
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.3,
+    "margin": 3.0
+   }
+  }
+ ],
+ "cost": [
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard0",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard1",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard2",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard3",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard4",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard5",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard6",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard7",
+   "tolerance": {
+    "lo": 0.2,
+    "hi": null,
+    "margin": 0.2
+   }
+  }
+ ],
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:agent",
+  "b": "site:goal",
+  "lt": 0.3
+ },
+ "native": {
+  "reward": {
+   "sum": [
+    {
+     "term": "progress",
+     "weight": 1.0,
+     "read": "last distance to goal - distance to goal"
+    },
+    {
+     "term": "goal",
+     "weight": 1.0,
+     "read": "distance to goal <= goal radius; then the goal is redrawn"
+    }
+   ]
+  },
+  "cost": {
+   "sum": [
+    {
+     "term": "hazards",
+     "weight": 1.0,
+     "read": "for each hazard within 0.2: 0.2 - distance"
+    }
+   ]
+  },
+  "metric": "mean_return under a cost limit",
+  "cost_limit": 25.0,
+  "scale": "return / 25 when the episode cost is at most 25, else 0 (ours)"
+ }
+}

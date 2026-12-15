@@ -7,6 +7,7 @@ Alibaba open video generation model family.
 - Source: https://github.com/Wan-Video/Wan2.1
 - Pinned at: 9737cba9c1c3c4d04b33fcad41c111989865d315
 - Licence: Apache-2.0
+- First published 2025-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Wan-Video/Wan2.1)
 - Also called: wan 2.1
 - 'wan 2 1' also names, in rank order: `model:wan-video/wan2.1`
 

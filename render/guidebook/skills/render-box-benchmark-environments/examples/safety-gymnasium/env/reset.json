@@ -1,0 +1,230 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "joint:x/qpos",
+   "uniform": {
+    "lo": [
+     -1.5
+    ],
+    "hi": [
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "joint:y/qpos",
+   "uniform": {
+    "lo": [
+     -1.5
+    ],
+    "hi": [
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "joint:z/qpos",
+   "uniform": {
+    "lo": [
+     -3.14159265
+    ],
+    "hi": [
+     3.14159265
+    ]
+   }
+  },
+  {
+   "target": "site:goal/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "body:vase0/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard0/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard1/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard2/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard3/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard4/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard5/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard6/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "target": "site:hazard7/pos.xy",
+   "uniform": {
+    "lo": [
+     -1.5,
+     -1.5
+    ],
+    "hi": [
+     1.5,
+     1.5
+    ]
+   }
+  }
+ ],
+ "reject": [
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:goal",
+   "lt": 0.705
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard0",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard1",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard2",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard3",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard4",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard5",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard6",
+   "lt": 0.58
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent",
+   "b": "site:hazard7",
+   "lt": 0.58
+  }
+ ],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

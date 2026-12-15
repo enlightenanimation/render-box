@@ -5,6 +5,7 @@ Method · `method:place-feet-on-uneven-ground-with-two-bone-ik-and-pelvis-offset
 Raycast below each ankle, lower the pelvis by the largest needed drop, solve a two-bone IK per leg to the contact point, then aim the ankle to the ground normal.
 
 - Source: https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/samples/foot_ik/README.md
+- First published 2015-08-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/guillaumeblanc/ozz-animation)
 - Also called: foot ik, ground alignment, look at ik, two bone ik
 - 'two bone ik' also names, in rank order: `method:build-first-person-spellblade`
 

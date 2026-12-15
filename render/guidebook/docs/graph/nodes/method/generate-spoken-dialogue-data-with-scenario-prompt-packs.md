@@ -5,6 +5,7 @@ Method · `method:generate-spoken-dialogue-data-with-scenario-prompt-packs`
 Generate natural spoken-style two-party dialogues for speech synthesis with one prompt pack per scenario (first meeting, active listening, Q and A), shared post-processing, quality gates and numeric enrichment settings filled from config.
 
 - Source: https://github.com/maai-kyoto/maai-synth/blob/7e36d2b2472ab63c6b61376047735fc9e6fb5a23/README.md
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/MaAI-Kyoto/MaAI-Synth)
 - Also called: dialogue synthesis, prompt pack, spoken corpus
 - 'prompt pack' also names, in rank order: `method:html-to-interaction-prompts`
 

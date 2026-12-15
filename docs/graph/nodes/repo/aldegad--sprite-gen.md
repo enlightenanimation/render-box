@@ -7,6 +7,7 @@ Codex/Claude skill and Python CLI turning one character image into game-ready sp
 - Source: https://github.com/aldegad/sprite-gen
 - Pinned at: 42a5a497358b1647b2ac6d5b1a80d3dffdcaacf4
 - Licence: Apache-2.0
+- First published 2026-05-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/aldegad/sprite-gen)
 - Also called: SpriteGen, character to sprite, sprite sheet generator
 
 ## Links

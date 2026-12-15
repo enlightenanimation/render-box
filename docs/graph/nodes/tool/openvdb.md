@@ -6,6 +6,7 @@ Sparse volumetric data structure and library for smoke, fire and clouds; VDB seq
 
 - Source: https://github.com/AcademySoftwareFoundation/openvdb
 - Licence: Apache-2.0
+- First published 2013-04-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/AcademySoftwareFoundation/openvdb)
 
 ## Links
 

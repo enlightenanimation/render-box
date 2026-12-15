@@ -6,6 +6,7 @@ Keep an agent harness small: each recorded failure becomes a short rule, rules t
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: agent rules, fewer tools, harness pruning
 
 ## When to use

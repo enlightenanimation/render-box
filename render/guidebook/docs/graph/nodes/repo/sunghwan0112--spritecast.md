@@ -7,6 +7,7 @@ Claude Code plugin turning one front illustration into an 8-direction walk by gu
 - Source: https://github.com/sunghwan0112/spritecast
 - Pinned at: 5b39369b87b1ee58a6c4501a35e5414f2cb79f21
 - Licence: MIT
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/Sunghwan0112/spritecast)
 - Also called: spritecast
 
 ## Links

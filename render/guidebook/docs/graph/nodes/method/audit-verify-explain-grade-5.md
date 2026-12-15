@@ -5,6 +5,7 @@ Method · `method:audit-verify-explain-grade-5`
 Treat every answer as audit what changed, verify with direct evidence in a strict preference order (tests, running it, artifacts, static reading, labelled inference) and explain plainly without hiding risks.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/audit-verify-explain-grade-5/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: evidence ladder, plain explanation, verify claims
 
 ## When to use

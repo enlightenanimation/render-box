@@ -5,6 +5,7 @@ Method · `method:mux-the-measured-mix-instead-of-the-placeholder-track`
 A picture renderer can write a silent audio stream that an automatic mux selects ahead of the intended mix.
 
 - Source: docs/methods-pipeline-packaging.md#mux-the-measured-mix-instead-of-the-placeholder-track
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#mux-the-measured-mix-instead-of-the-placeholder-track)
 
 ## Decide
 

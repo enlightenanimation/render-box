@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "on",
+  "a": "body:block",
+  "region": "goal_region"
+ },
+ "native": {
+  "success": "each wrapped suite keeps its own check; the region is ours (unverified)"
+ }
+}

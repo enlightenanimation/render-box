@@ -5,6 +5,7 @@ Method · `method:cut-several-camera-shots-over-one-shared-blocking-timeline`
 In a previs scene, keep one character blocking and action timeline and define shots only as camera angle plus duration in sequence, so switching shots never replays the action.
 
 - Source: https://github.com/wangjiake666/dkyj-director/blob/092e3aad45543f36252bcf4bfa5976a5856b08ad/docs/scene-shots.md
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/wangjiake666/dkyj-director)
 - Also called: coverage, multi-camera previs, scene shots, shot list over one take
 
 ## When to use

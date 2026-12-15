@@ -7,6 +7,7 @@ C/C++ port of Whisper speech recognition; in the image for word-timed transcript
 - Source: https://github.com/ggml-org/whisper.cpp
 - Pinned at: 45acbbae461c975622bdb6093176b6ddabd1b9ff
 - Licence: MIT
+- First published 2022-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/ggml-org/whisper.cpp)
 - Also called: whisper cpp
 - 'whisper cpp' also names, in rank order: `tool:whisper-cpp`
 

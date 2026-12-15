@@ -5,6 +5,7 @@ Method · `method:compile-shot-prompts-only-after-production-units-are-assembled
 Write each video model prompt from the final assembled unit (shot segment, its bound designs and references, model config) and keep the exact text and attachment plan as review evidence.
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/services/directing/storyboard_prompt.py
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: grounded prompt, prompt unit, storyboard prompt compile, storyboard to prompt
 - 'grounded prompt' also names, in rank order: `method:build-task-prompts-from-source-annotations-fail-closed`
 

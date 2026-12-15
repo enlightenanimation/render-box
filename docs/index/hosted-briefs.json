@@ -1,0 +1,122 @@
+[
+ {
+  "brief": "make a character sheet from these photos of my mascot",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "turnaround of my mascot so it looks the same in every video",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "I have three drawings of my cartoon fox, I want a full model sheet with expressions and a voice",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "keep my character consistent across all shots of my series",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "360 view of my plush toy character talking",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "create a reference sheet for my original hero with front side and back",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "design a consistent brand character from a logo and a sketch",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "expression sheet and voice for my game's narrator character",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "brief": "make this portrait talk",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "make my mascot say hello to customers in a video",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "a spokesperson character reading this 20 second script",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "talking head of an invented presenter explaining our app",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "can you animate this drawing so it speaks the lines",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "my AI host should talk naturally, not just move its lips",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "video of my cartoon dog giving a weather report",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "brief": "storyboard my script using my character",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "brief": "key frames for each shot of my short with the same girl in every frame",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "brief": "board this scene before we make the video",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "brief": "draw the shots of my ad as frames first, with our mascot",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "brief": "animate my storyboard frames into shots",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "brief": "turn these key frames into a moving scene",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "brief": "generate each shot of the scene from the boards I approved",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "brief": "b-roll of a busy coffee shop for my explainer",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "brief": "a background plate of a rainy city street at night",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "brief": "some cutaway shots of hands typing for my video",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "brief": "establishing shot of a mountain village at sunrise",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "brief": "voice over for my product video in a warm female voice",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "brief": "30 seconds of upbeat background music for a reel",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "brief": "two characters arguing, I need the dialogue audio",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "brief": "design a voice for my robot character",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ }
+]

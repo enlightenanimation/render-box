@@ -7,6 +7,7 @@ Real-time ocean in a 61 KB HTML file on raw WebGPU: six FFT cascades, whitecaps,
 - Source: https://github.com/Noniv/web-ocean
 - Pinned at: a07c7fd522ef0a897601c114f927a49d93d95520
 - Licence: MIT
+- First published 2026-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/Noniv/web-ocean)
 - Also called: webgpu ocean
 
 ## Links

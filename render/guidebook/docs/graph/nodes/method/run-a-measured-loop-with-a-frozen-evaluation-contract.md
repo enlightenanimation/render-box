@@ -5,6 +5,7 @@ Method · `method:run-a-measured-loop-with-a-frozen-evaluation-contract`
 Before an improve-and-measure loop, fix one unattended command that prints one number with a declared direction and a baseline; the loop may not edit the harness, and keeps only attempts that move the number.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/ulw-loop/references/measured-loop-discipline.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: autoresearch loop, eval contract, measured loop, non-gameable metric
 
 ## When to use

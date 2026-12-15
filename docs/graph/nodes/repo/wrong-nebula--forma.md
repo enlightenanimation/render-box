@@ -7,7 +7,9 @@ Agent-oriented Rust 3D modeling engine with a declarative Forma-Pipe language, C
 - Source: https://github.com/wrong-nebula/forma
 - Pinned at: 61123a380429fd3f858256a93f33986a41a15ce7
 - Licence: GPL-3.0-only
-- Also called: forma, forma-pipe, rust 3d modeling agent
+- First published 2026-12-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/wrong-nebula/sculta)
+- Also called: Sculta, forma, forma-pipe, rust 3d modeling agent
+- 'sculta' also names, in rank order: `method:model-solid-parts-through-a-transactional-cad-mcp`
 
 ## Links
 

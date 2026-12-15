@@ -6,6 +6,7 @@ Write one reusable motion style as a short card: look table with starting values
 
 - Source: https://github.com/nexu-io/opengame/blob/9c3754a931cd9733df3e8177aed914b1a8eb9301/library/README.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: look motion avoid review, motion recipe, openmotion style skill, style card
 - 'motion recipe' also names, in rank order: `method:compile-sprite-animation-prompts-and-qa-from-one-versioned-motion-recipe`
 - 'style card' also names, in rank order: `method:teach-a-design-style-through-its-own-motion`

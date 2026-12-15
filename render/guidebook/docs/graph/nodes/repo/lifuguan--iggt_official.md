@@ -7,6 +7,7 @@ Instance-grounded geometry transformer code.
 - Source: https://github.com/lifuguan/iggt_official
 - Pinned at: bec6604eb1972d1e8da8cf8315f773d9a321a25b
 - Licence: unknown
+- First published 2025-10-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/lifuguan/IGGT_official)
 - Also called: IGGT
 
 ## Links

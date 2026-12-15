@@ -5,6 +5,7 @@ Method · `method:draw-architecture-diagrams-as-python-with-clusters-and-edges`
 Describe a system diagram in Python: a diagram context, provider nodes (cloud, on-prem, C4, custom icons), clusters for grouping and edge operators for flow, rendered through Graphviz to an image.
 
 - Source: https://github.com/mingrammer/diagrams/blob/5a9e8af2d4e48ae2bbd002a4c0ca714d5b9219e1/README.md
+- First published 2020-02-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/mingrammer/diagrams)
 - Also called: cloud architecture diagram python, diagrams as code, mingrammer diagrams
 
 ## When to use

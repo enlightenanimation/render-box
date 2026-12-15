@@ -5,7 +5,8 @@ Method · `method:route-shots-by-physics-to-video-model-blender-or-code`
 Assign organic motion (fire, water, smoke, crowds) to a locked-camera video model, precise rigid or layered objects to Blender, and line art, scales and dials to code; drive image models with grey geometric layout masks.
 
 - Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/claude-promo/references/03-visual-and-prompts.md
-- Also called: blender vs ai video vs code, layout mask image prompt, three route shot assignment
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/wish-motion/skills)
+- Also called: blender vs ai video vs code, layered product advert from locked stills, layout mask image prompt, three route shot assignment, 静帧锁品牌 代码合片
 
 ## When to use
 
@@ -21,7 +22,7 @@ Shot list with subject and material; grey 2048x1152 layout guide images; image a
 
 ## Method
 
-1) Tag each shot by physical property. 2) Generate first frames with the layout mask prompt ('use the input image strictly as a layout guide', fill dark and light regions with named subject and background, no text). 3) Align frames to the geometric anchor and scale proportionally only. 4) Render each route to the same 1920x1080 60 fps spec.
+1) Tag each shot by physical property. 2) Generate first frames with the layout mask prompt ('use the input image strictly as a layout guide', fill dark and light regions with named subject and background, no text). 3) Align frames to the geometric anchor and scale proportionally only. 4) Render each route to the same 1920x1080 60 fps spec. In adverts, keep logos and lettering in approved stills, generate only the splashes, and cut in code on the beat.
 
 ## Expected artifact
 

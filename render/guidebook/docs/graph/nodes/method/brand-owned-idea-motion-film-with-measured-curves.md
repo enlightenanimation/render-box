@@ -5,6 +5,7 @@ Method · `method:brand-owned-idea-motion-film-with-measured-curves`
 Find an idea only this brand could film, build one world for it, time moves with curves measured from professional pieces in a seek-safe GSAP runtime, and review the render with scripted gates instead of self-certifying.
 
 - Source: https://github.com/tejashmakwana/motionmaxxing/blob/8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c/SKILL.md
+- First published 2026-10-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tejashmakwana/motionmaxxing)
 - Also called: anti ai slop motion, launch video
 - 'launch video' also names, in rank order: `method:direct-code-motion-film-with-frame-measured-gates`
 

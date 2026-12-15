@@ -5,6 +5,7 @@ Method · `method:size-static-contact-buffers-for-batched-mujoco-gpu-rollouts`
 Set up MJX (JAX) or MJWarp (CUDA) batch rollouts: put model/data on device, vmap or scan over worlds, and fix contact and constraint capacities up front so compilation is static and nothing overflows.
 
 - Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/doc/skills/accelerated/SKILL.md
+- First published 2021-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-deepmind/mujoco)
 - Also called: batch rollout, mjx, mujoco warp, nconmax njmax, vmap scan
 
 ## When to use

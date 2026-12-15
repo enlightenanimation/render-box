@@ -5,6 +5,7 @@ Method · `method:render-a-transparent-prores-master-then-derive-browser-alpha-v
 Render one ProRes 4444 master with alpha, convert it to VP9 WebM for Chromium and HEVC-with-alpha MP4 for Safari, and prove the alpha survived.
 
 - Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/.agents/skills/homepage-video-assets/SKILL.md
+- First published 2020-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/remotion-dev/remotion)
 - Also called: alpha webm, hevc alpha, prores 4444, transparent video, yuva420p
 
 ## When to use

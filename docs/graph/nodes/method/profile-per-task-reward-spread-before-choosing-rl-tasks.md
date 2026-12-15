@@ -5,6 +5,7 @@ Method · `method:profile-per-task-reward-spread-before-choosing-rl-tasks`
 From saved eval rollouts, profile each task's mean and spread of reward across repeats, account for missing or masked rollouts, and pick training tasks with signal rather than quoting a headline pass rate.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/nemo-gym-reward-profiling/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: NeMo Gym, RL task selection, reward profiling, rollout repeats
 
 ## When to use

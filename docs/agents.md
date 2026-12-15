@@ -44,19 +44,28 @@ checked with `initialize`, `tools/list` and one Typst render through `tools/call
 
 What your agent then holds: Claude Code, given Render Box as its only server, receives one tool per engine verb (`VERBS.json` lists them; the picture, from 4 Dec 2026, shows the 31 there were then).
 
+## Keep a project across calls
+
+For a creative request, read [planning](../skills/render-box-planning/SKILL.md) and describe what a successful result should look and sound like. Suggest the shortest useful path. Before each step search for the method and style separately, read each relevant skill, then check the installed operation. A new style or method calls for a new lookup. For visual direction try [look development](../skills/render-studio-look-dev/SKILL.md).
+
+For iterations, remote work and handoffs, read [worlds](../skills/render-box-worlds/SKILL.md) before the first attempt. Reopen the accepted version or start a [source-only project](world-render.md) when authorized. Each numbered version carries its own recipe, code and source assets. Keep intermediate files and deliveries separately. Retain the link from each job to its exact world and version.
+
+Inspect the actual media. Compare alternatives with the approved parent against the brief, including transitions and sound where available. Say what you could assess. Choose the stronger branch and suggest the next targeted change only for a gap you can name. Stop when the result meets the brief or the permitted attempts run out.
+
 ## Give it the skills
 
 Each folder in `skills/` is one skill: a `SKILL.md` your agent reads when the task fits. Copy the whole folder into
 your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's `.claude/skills/`). One skill's Blender
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
-`python3 render/blender_files.py examples` first to put it beside its page. There are 57; these are the core ones:
+`python3 render/blender_files.py examples` first to put it beside its page. There are 172; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |
+| [`render-box-planning`](../skills/render-box-planning/SKILL.md) | Choose a method, assign the supplied files and define a stop condition before spending a trial. Then read the skill for that method. |
 | `render-box` | Any render: read the ops, start a call, follow it, find the outputs, read an error. |
 | `render-box-blender` | A Blender scene or script: preview, final frames, frames to video. |
 | `render-box-pages` | A web page to video, a still or a PDF. |
-| `render-box-worlds` | Several agents on one set of files: versions, forks, export. |
+| `render-box-worlds` | Remote source storage, versions, forks, review and revision. |
 | `render-box-identity` | Before any face replacement or voice conversion, with consent; and to clean a dialogue take. |
 | `render-box-speech` | A spoken line made, read back or measured. |
 | `render-box-cutout-inpaint` | A subject cut out, or a thing removed from a picture. |
@@ -66,11 +75,22 @@ script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in ren
 **Read before computing over MCP.** Ask `docs_list` with the task or operation in `q`. Inspect the ranked
 `matches`, the terms they matched, and the supporting paths in `via`. Pick a path from `skills`, read it with
 `docs_get`, and check that `skill_ops` includes the requested operation. Pass the returned `skill_receipt` as a
-top-level argument on `call_start`, `world_call`, `session_open` and `session_call`. For `world_render_diff`,
+top-level argument on `call_start`, `world_call`, `session_open` and `session_call`. For an open MCP project render also send `style_receipt` from the style skill. For `world_render_diff`,
 read a skill covering `measure.visual`. A receipt lasts one hour on the same endpoint and key. If it expires,
 the server restarts or the skill does not match, `SKILL_REQUIRED` lists relevant paths. Read again before
 retrying. Status, cancellation and session close do not require a receipt. HTTP routes and the CLI retain
 their existing arguments.
+
+**Look first, then render.** Before any render of a project, write down the look: the goal, the style and the
+checks that will say it worked. Ask `docs_list` with the request in plain words; when it names a kind of project or
+a style, the answer carries a `grid` object: `project` (the skill for that kind of project), `style` (the style's
+file in `docs/styles/`), `cell` (how well that style fits that project, the route of operations to take and the gap
+to expect), and `other_projects` and `other_styles` when the request could mean more than one. Read the project
+skill and the style file with `docs_get`; the style file's `style_receipt` goes on the project render.
+`docs/index/grid.json` lists every project type and style by name for a request the search matched to neither.
+Look them up again before each step, not only at the start. Write only source into a world version, render each
+version once, and judge it against its parent and the checks you wrote. Add complexity in the order the project
+skill gives, one step at a time, until the brief is met.
 
 **Search, then follow one link.** `docs_list` with the task in the agent's own words ranks guides and graph nodes
 together, and answers nothing when no page is about it. Every node page lists its Links and Linked from: for a
@@ -92,7 +112,7 @@ write a skill, see [contributing](../CONTRIBUTING.md#3-a-new-skill).
 
 ## A first render as tool calls
 
-Call `ops_list` first. It lists every op with its version and parameters, and which ones this host cannot run and
+For a recipe project, use [the versioned render workflow](world-render.md). The older example below uses an unrestricted world. Call `ops_list` to see every op with its version and parameters, and which ones this host cannot run and
 why. Never guess a parameter name. The poster from [the first-render page](first-render.md), as tool calls:
 
 1. `ops_list {}`: find `typst.compile`, check it is available, note its `version`.
@@ -228,6 +248,8 @@ and the rules that keep frames looking like film.
 </details>
 
 ### Records in a world
+
+These driver records use a separate legacy layout. Keep them outside source-only projects.
 
 <details>
 <summary>Where a pipeline keeps its state</summary>

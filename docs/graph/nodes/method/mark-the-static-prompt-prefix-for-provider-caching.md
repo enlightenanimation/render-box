@@ -5,6 +5,7 @@ Method · `method:mark-the-static-prompt-prefix-for-provider-caching`
 When relaying Anthropic-style requests that carry no cache markers, mark the last tool and last system block (and in multi-turn, the latest message) so repeated rollouts reuse the cached prefix; never override a caller's marker.
 
 - Source: https://github.com/PrimeIntellect-ai/verifiers/blob/c3d7642acaa0b76adc3ed2c0f7ed08990183b35d/verifiers/v1/clients/prompt_cache.py
+- First published 2025-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrimeIntellect-ai/verifiers)
 - Also called: cache_control, prompt cache, rollout cost
 - 'prompt cache' also names, in rank order: `method:keep-a-byte-stable-prompt-head-for-cache-reuse`, `method:name-a-late-tool-conditionally-in-a-stable-system-prompt`
 

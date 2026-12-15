@@ -1,0 +1,23 @@
+{
+ "objects": [
+  {
+   "name": "box",
+   "category": "block",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.1,
+   "licence": "ours",
+   "body": "box",
+   "native_made_by": "primitive"
+  },
+  {
+   "name": "target_box",
+   "category": "pad",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "body": "target_box",
+   "native_made_by": "primitive"
+  }
+ ]
+}

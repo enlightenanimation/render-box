@@ -5,6 +5,7 @@ Method · `method:track-mattes-from-vlm-named-objects-with-sam3`
 Ask a vision-language model to name the objects in a frame as short words, feed each word to SAM3 detection and video tracking, and output one matte per object.
 
 - Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/matte.json
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AInVFX/ainvfx-paintaplate)
 - Also called: SAM3 video track, text-prompted matte
 
 ## When to use

@@ -7,6 +7,7 @@ Source repository · `repo:wrong-nebula/jolteon`
 - Source: https://github.com/wrong-nebula/jolteon
 - Pinned at: 138fa41c225fd549b43886a9e65a6e68919f19fd
 - Licence: MIT
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/wrong-nebula/jolteon)
 - Also called: Rust renderer
 
 ## Links

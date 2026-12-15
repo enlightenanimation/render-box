@@ -8,6 +8,7 @@ Command-line toolkit for decoding, encoding, filtering, cutting and joining audi
 - Pinned at: 9.0.2
 - Licence: LGPL-2.1-or-later
 - Status: in the open image
+- First published 2011-04-14 (day; repository created on GitHub, a mirror of an older project: first published on or before this day) · [source](https://api.github.com/repos/FFmpeg/FFmpeg)
 - 'ffmpeg' also names, in rank order: `op:ffmpeg.run`
 
 ## Links
@@ -80,14 +81,26 @@ Command-line toolkit for decoding, encoding, filtering, cutting and joining audi
 - [Write gaussian splats from SDFs in code and render them as pixel art](../method/write-gaussian-splats-from-sdfs-and-pixelate.md) (`method:write-gaussian-splats-from-sdfs-and-pixelate`) uses this
 - [audio.adr](../op/audio.adr.md) (`op:audio.adr`) uses this
 - [audio.clean](../op/audio.clean.md) (`op:audio.clean`) uses this
+- [audio.fx](../op/audio.fx.md) (`op:audio.fx`) uses this
+- [audio.isolate_voice](../op/audio.isolate_voice.md) (`op:audio.isolate_voice`) uses this
+- [audio.restore](../op/audio.restore.md) (`op:audio.restore`) uses this
+- [audio.separate](../op/audio.separate.md) (`op:audio.separate`) uses this
+- [audio.watermark](../op/audio.watermark.md) (`op:audio.watermark`) uses this
 - [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`) uses this
+- [image.film_look](../op/image.film_look.md) (`op:image.film_look`) uses this
+- [image.palette_lut](../op/image.palette_lut.md) (`op:image.palette_lut`) uses this
+- [measure.grain](../op/measure.grain.md) (`op:measure.grain`) uses this
 - [measure.replay](../op/measure.replay.md) (`op:measure.replay`) uses this
 - [media.evidence](../op/media.evidence.md) (`op:media.evidence`) uses this
 - [media.probe](../op/media.probe.md) (`op:media.probe`) uses this
 - [media.transcode](../op/media.transcode.md) (`op:media.transcode`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [sound.resample](../op/sound.resample.md) (`op:sound.resample`) uses this
+- [terminal.record](../op/terminal.record.md) (`op:terminal.record`) uses this
+- [video.gif](../op/video.gif.md) (`op:video.gif`) uses this
 - [video.grade_match](../op/video.grade_match.md) (`op:video.grade_match`) uses this
+- [video.reframe](../op/video.reframe.md) (`op:video.reframe`) uses this
+- [video.stabilize](../op/video.stabilize.md) (`op:video.stabilize`) uses this
 - [video-use](../repo/browser-use--video-use.md) (`repo:browser-use/video-use`) uses this
 - [huobao-drama](../repo/chatfire-ai--huobao-drama.md) (`repo:chatfire-ai/huobao-drama`) uses this
 - [opus-video-prompts](../repo/joeseesun--opus-video-prompts.md) (`repo:joeseesun/opus-video-prompts`) uses this
@@ -97,13 +110,23 @@ Command-line toolkit for decoding, encoding, filtering, cutting and joining audi
 - [AutoClip](../repo/zhouxiaoka--autoclip.md) (`repo:zhouxiaoka/autoclip`) uses this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-game-or-toy-physics-prototype](../skill/render-box-game-or-toy-physics-prototype.md) (`skill:render-box-game-or-toy-physics-prototype`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+- [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this
+- [render-box-planning](../skill/render-box-planning.md) (`skill:render-box-planning`) uses this
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`) uses this
 - [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this
+- [render-pipeline-hand-drawn-2d](../skill/render-pipeline-hand-drawn-2d.md) (`skill:render-pipeline-hand-drawn-2d`) uses this
 - [render-studio-animatic](../skill/render-studio-animatic.md) (`skill:render-studio-animatic`) uses this
 - [render-studio-edit](../skill/render-studio-edit.md) (`skill:render-studio-edit`) uses this
 - [render-studio-frames-are-film](../skill/render-studio-frames-are-film.md) (`skill:render-studio-frames-are-film`) uses this

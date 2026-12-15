@@ -7,6 +7,7 @@ Agent rebuilds a reference social video with your brand kit: scenes, type, trans
 - Source: https://github.com/nexu-io/openmotion
 - Pinned at: 7b923c4a8fd6176c15906c49ec31f05b5ea561ac
 - Licence: Apache-2.0
+- First published 2026-05-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/openmotion)
 - Also called: openmotion
 
 ## Links

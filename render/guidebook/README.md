@@ -4,16 +4,16 @@
 
 # Render Box: bridge discrete LLMs to the continuous visual world
 
-### Render Box is a render server you run yourself.
+### Render Box v0.2 is a render server you run yourself.
 
-AI agents call it over HTTP or MCP to make video, images and documents with Blender, FFmpeg, Typst and a browser.<br>
+AI agents call it over HTTP or MCP to make films, images, documents, 3D models and simulations with Blender, FFmpeg, Typst, a browser and physics engines.<br>
 **It ships an index that the agent reads to learn what the server can do.**<br>
 **It keeps every scene's files in versioned worlds that can be shared, forked and moved between machines.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-111111)](LICENSE) [![Checks](https://github.com/enlightenanimation/render-box/actions/workflows/doors.yml/badge.svg)](https://github.com/enlightenanimation/render-box/actions/workflows/doors.yml)<br>
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black) ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white) ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-**[First render](docs/first-render.md)** &nbsp;·&nbsp; **[Agents](docs/agents.md)** &nbsp;·&nbsp; **[Self-hosting](docs/self-hosting.md)** &nbsp;·&nbsp; **[Films](docs/films.md)** &nbsp;·&nbsp; **[Release notes](docs/release-notes.md)**
+**[First render](docs/first-render.md)** &nbsp;·&nbsp; **[Agents](docs/agents.md)** &nbsp;·&nbsp; **[Self-hosting](docs/self-hosting.md)** &nbsp;·&nbsp; **[Films](docs/films.md)** &nbsp;·&nbsp; **[What's new in v0.2](docs/release-notes.md#v02-december-2026)**
 
 <br>
 
@@ -25,9 +25,62 @@ AI agents call it over HTTP or MCP to make video, images and documents with Blen
 
 <br>
 
+## What it makes
+
+<img src="docs/media/style-strip.webp" width="100%" alt="Eight stills Render Box rendered in eight styles: a hand balm bottle as an ukiyo-e print, under neon light trails, on an 80s broadcast grid and through a thermal camera; a bar chart in Swiss grid and stylised 3D; a title card in Art Deco and in comic-book halftone">
+
+<sub>Eight stills from Render Box's style gallery, from three example briefs (the brand and the chart figures are example data).</sub>
+
+An agent finds out how to make a thing by searching the index, and keeps the work in a versioned world.
+
+### Search the index by keywords
+
+Words in, passages with their source out, like a search index made for a language model. The agent may search at
+any step of a job. Two searches of the hosted index, with what came back first:
+
+| Search | What comes back |
+| --- | --- |
+| `cloth falling on a chair` | The skill [render-box-simulation-study](skills/render-box-simulation-study/SKILL.md) (run many small simulations, choose a take, render it); the look *Cloth drape and reveal* with its route `cloth.drape > blender.render`; the methods page *Simulation, Cloth & Particles* |
+| `pixel art sprite sheet walk cycle` | The skill [render-box-2d-sprite-tileset-and-ui-kit](skills/render-box-2d-sprite-tileset-and-ui-kit/SKILL.md); the style page [Pixel art](docs/styles/pixel-art.md); the method *Time pixel sprite actions with anticipation, strike and recovery keys*; the route for the pair, ending `image.sheet > image.palette_lock` |
+
+<sub>Searched 14 December 2026 on the hosted Render Box.</sub>
+
+### One world, versioned
+
+<img src="docs/media/world-tree.svg#gh-light-mode-only" width="390" alt="Version 0 creates the world and version 1 blocks out the scene; a terrain branch and an animation branch start from version 1; merging both makes version 4, the assembled scene, and version 5 is the render">
+<img src="docs/media/world-tree-dark.svg#gh-dark-mode-only" width="390" alt="Version 0 creates the world and version 1 blocks out the scene; a terrain branch and an animation branch start from version 1; merging both makes version 4, the assembled scene, and version 5 is the render">
+
+Every change is a new version. Parts built on separate branches are put together by a merge. See
+[versioned worlds](#versioned-worlds).
+
+### Coverage check
+
+The grid checks that the engine covers every kind of project in every style; it is not how the agent finds things.
+Each filled square is a written route: the operations to call in order and the checks that say the result is right.
+
+<a href="docs/media/grid-projects.svg"><img src="docs/media/grid-projects.svg#gh-light-mode-only" width="100%" alt="A grid of 51 project types down the side and 52 styles across the top, from photoreal 3D to pixel art, ukiyo-e, thermal imaging and Bauhaus; a filled square is a pair with a written route, darker where the route is more common"></a>
+<a href="docs/media/grid-projects-dark.svg"><img src="docs/media/grid-projects-dark.svg#gh-dark-mode-only" width="100%" alt="A grid of 51 project types down the side and 52 styles across the top, from photoreal 3D to pixel art, ukiyo-e, thermal imaging and Bauhaus; a filled square is a pair with a written route, darker where the route is more common"></a>
+
+<a href="docs/media/grid-projects-phone.svg"><img src="docs/media/grid-projects-phone.svg#gh-light-mode-only" width="390" alt="The same grid for a phone, each project type as one bar: how many of the styles it has a main, working or unusual route for"></a>
+<a href="docs/media/grid-projects-phone-dark.svg"><img src="docs/media/grid-projects-phone-dark.svg#gh-dark-mode-only" width="390" alt="The same grid for a phone, each project type as one bar: how many of the styles it has a main, working or unusual route for"></a>
+
+Tap a picture to open it full size, or read [every project type and style on one page](docs/grid-list.md) &nbsp;·&nbsp; [The styles](docs/styles/)
+
+#### Robotics and physical simulation
+
+The same server builds and runs simulations: a robot model, a scene and a task, a study or a sweep, a trained and
+scored policy, a report or a film of the run. A task can be packaged as a benchmark environment with a hidden
+verifier; see [the benchmark environments skill](skills/render-box-benchmark-environments/SKILL.md).
+
+<a href="docs/media/grid-robotics.svg"><img src="docs/media/grid-robotics.svg#gh-light-mode-only" width="100%" alt="A grid of 29 robotics and simulation task types down the side and 26 physical systems across the top, from robot arms and humanoids to liquids, heat and orbits; a filled square is a pair with a written route"></a>
+<a href="docs/media/grid-robotics-dark.svg"><img src="docs/media/grid-robotics-dark.svg#gh-dark-mode-only" width="100%" alt="A grid of 29 robotics and simulation task types down the side and 26 physical systems across the top, from robot arms and humanoids to liquids, heat and orbits; a filled square is a pair with a written route"></a>
+
+<a href="docs/media/grid-robotics-phone.svg"><img src="docs/media/grid-robotics-phone.svg#gh-light-mode-only" width="390" alt="The same grid for a phone, each robotics and simulation task type as one bar: how many of the physical systems it has a route for"></a>
+<a href="docs/media/grid-robotics-phone-dark.svg"><img src="docs/media/grid-robotics-phone-dark.svg#gh-dark-mode-only" width="390" alt="The same grid for a phone, each robotics and simulation task type as one bar: how many of the physical systems it has a route for"></a>
+
 ## Is Render Box for you?
 
-Render Box gives an AI agent 111 operations and 57 skills. An operation does one job, such as rendering Blender
+Render Box gives an AI agent 286 operations and 172 skills. An operation does one job, such as rendering Blender
 frames or compiling a Typst file. A skill is a written guide that tells the agent how to use the operations for one
 kind of work. It also has two features that a collection of skills or a container of tools does not have:
 

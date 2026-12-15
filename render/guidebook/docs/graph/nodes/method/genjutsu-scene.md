@@ -5,6 +5,7 @@ Method · `method:genjutsu-scene`
 Make a 5-10 s shot of a consenting creator inside a world, in its costume and light, speaking in their own voice, by rendering their avatar twin then restyling into the world, measuring, and judging blind.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/genjutsu-scene/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: avatar in scene, genjutsu
 - 'genjutsu' also names, in rank order: `method:swap-a-video-character-with-h3-reference-video-and-tracked-role-masks`
 

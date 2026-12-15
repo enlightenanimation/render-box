@@ -133,3 +133,7 @@ target of 178 (within 12 levels). The vote passed take 2, 3 of 3. The 720p final
 - Do not burn titles or captions into a shot; text is a lit prop or nothing.
 - Do not trust a draft's checks for its final, or one take's numbers for another.
 - Do not grade a generated plate through a scene-referred view: grade every route in display space with one LUT.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+Procedure in the world tree: `procedure.md` beside this page.

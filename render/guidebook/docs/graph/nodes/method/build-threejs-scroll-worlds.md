@@ -5,6 +5,7 @@ Method · `method:build-threejs-scroll-worlds`
 Build one detailed real-time world whose camera, light, fog, materials and DOM story evolve across authored chapters with native scroll as the deterministic conductor, keeping renderer and scene alive.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/build-threejs-scroll-worlds/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: 3d scrollytelling, scroll world
 - 'scroll world' also names, in rank order: `repo:oso95/scroll-world`, `method:build-a-scroll-scrubbed-fly-through-from-dive-and-connector-clips`
 

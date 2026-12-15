@@ -5,6 +5,7 @@ Method · `method:make-sprite-animation-normal-maps-split-at-pose-changes`
 Generate normal maps for sprite animations by sending frames as a GIF, splitting clips where the silhouette changes a lot (wind-up, strike, recover), and choosing the DirectX or OpenGL convention by engine.
 
 - Source: https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f/claude-code/pga-normal/SKILL.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/lexingel/pixellab-game-art)
 - Also called: 2d lighting, normal map animation, sprite normal map
 - 'sprite normal map' also names, in rank order: `repo:hugo-dz/spritefusion-sprite-normals`
 

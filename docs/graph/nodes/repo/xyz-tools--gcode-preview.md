@@ -7,6 +7,7 @@ TypeScript three.js library previewing 3D-printing G-code.
 - Source: https://github.com/xyz-tools/gcode-preview
 - Pinned at: 15239a1c525770bf7b8fa479d554e75db0a4952f
 - Licence: MIT
+- First published 2017-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/xyz-tools/gcode-preview)
 - Also called: G-code viewer
 
 ## Links

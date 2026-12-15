@@ -8,6 +8,7 @@ Open-source cheminformatics toolkit: SMILES, SMARTS, descriptors, conformers.
 - Pinned at: 2026.9.3
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2022-06-17 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/rdkit/#history)
 - Also called: rdkit
 - 'rdkit' also names, in rank order: `method:design-molecule-series-with-named-parents-and-property-checks`
 

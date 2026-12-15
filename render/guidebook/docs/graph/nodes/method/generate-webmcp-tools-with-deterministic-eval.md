@@ -5,6 +5,7 @@ Method · `method:generate-webmcp-tools-with-deterministic-eval`
 Write a manifest of goal, required state, tools, expected calls and UI changes; implement the tools as an init script; load it before navigation; invoke them and check the page reaches the same success signal as the manual UI path.
 
 - Source: https://github.com/vercel-labs/agent-browser/blob/a542c248bd03f90d1b40062ebd93b022c5eb896b/skill-data/webmcp-gen/SKILL.md
+- First published 2026-01-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/vercel-labs/agent-browser)
 - Also called: agent-ready site, page tools, webmcp
 
 ## When to use

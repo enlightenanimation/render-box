@@ -5,6 +5,7 @@ Method · `method:hold-agent-context-prose-to-a-measured-budget-by-deleting-firs
 Measure the prose an agent loads (docs, comments) with a script and keep it under a target; cut narrative history, second copies of a law, comments that restate code and closing summaries before compressing wording.
 
 - Source: https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f811481a2986b/.claude/rules/caveman.md
+- First published 2026-11-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/trinity-works/frostwind)
 - Also called: caveman, context budget, prose budget
 
 ## When to use

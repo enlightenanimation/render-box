@@ -5,6 +5,7 @@ Method · `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`
 Describe a character as one YAML spec (skeleton, SDF parts, materials, palette, animations), render it as a 3D model to pixel art in 8 directions, and iterate with cheap pose previews before a full render.
 
 - Source: https://github.com/LucasJRamos/spritekiln/blob/17ae0ea8d822b9bb543e539118516ae37d25b114/GEMINI.md
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/LucasJRamos/spritekiln)
 - Also called: 8 direction sprite, procedural pixel art, sdf sprite, spritekiln, top-down sprite
 - '8 direction sprite' also names, in rank order: `method:rig-2-5d-characters-with-ik-gaits-and-grip-checks-in-eight-facings`, `method:turn-one-sdf-model-into-consistent-multi-direction-pixel-sprites`, `method:complete-a-sprite-direction-by-masked-side-panel-inpainting`
 - 'procedural pixel art' also names, in rank order: `method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`

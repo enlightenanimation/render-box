@@ -7,6 +7,7 @@ Open terminal coding agent (Apache-2.0) with web shell metrics per model and a p
 - Source: https://github.com/qwenlm/qwen-code
 - Pinned at: 529b461041ec48bc8286b53f285b2182f08a1c94
 - Licence: Apache-2.0
+- First published 2025-06-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/qwen-code)
 - Also called: qwen code
 
 ## Links

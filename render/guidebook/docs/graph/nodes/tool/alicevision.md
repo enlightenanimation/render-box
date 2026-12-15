@@ -8,6 +8,7 @@ AliceVision's command-line programs (SIFT features, sequential matching, global 
 - Pinned at: 3.3.0
 - Licence: MPL-2.0
 - Status: in the open image
+- First published 2014-12-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/alicevision/AliceVision)
 
 ## Links
 
@@ -17,4 +18,5 @@ AliceVision's command-line programs (SIFT features, sequential matching, global 
 ## Linked from
 
 - [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this

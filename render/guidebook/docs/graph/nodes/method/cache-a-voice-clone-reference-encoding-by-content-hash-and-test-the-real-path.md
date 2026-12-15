@@ -5,6 +5,7 @@ Method · `method:cache-a-voice-clone-reference-encoding-by-content-hash-and-tes
 Key the expensive speaker-prompt encoding on a hash of the reference audio bytes plus its transcript, store it in memory and on disk, write it atomically, and prove with a call-counting stub that the default generate route uses the cache.
 
 - Source: https://github.com/debpalash/voicestudio/blob/99d8bd7ec8aa5ffefddad6a49c0649232b18641a/backend/engines/cosyvoice_gguf/prompt_cache.py
+- First published 2026-04-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/debpalash/VoiceStudio)
 - Also called: content-addressed cache, speaker embedding cache, voice clone prompt cache, wiring test
 
 ## When to use

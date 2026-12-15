@@ -7,6 +7,7 @@ Claude Code skill building a pixel-art fly-through of the real road between two 
 - Source: https://github.com/jonwheatley/pixel-path
 - Pinned at: 74341a96bb81e95aa62137b435512c91d7355301
 - Licence: unknown
+- First published 2026-10-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/jonwheatley/pixel-path)
 - Also called: pixel path
 - 'pixel path' also names, in rank order: `method:bake-a-real-route-from-osm-into-a-pixel-art-fly-through`
 

@@ -5,6 +5,7 @@ Method · `method:explain-a-mechanism-from-one-shared-state-model`
 Make a short explainer of a mechanism or financial rule by first verifying the mechanism, then driving every view (cutaway, diagram, counters, ending) from one state model of positions, contacts and locks (or amounts and balances), timed to the real narration.
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/paper-mechanism-explainer/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/gif-factory)
 - Also called: mechanism explainer, paper craft explainer, same screen experiment
 - 'mechanism explainer' also names, in rank order: `method:author-a-machine-cutaway-as-a-validated-parts-motion-spec`, `method:build-an-interactive-mechanism-explainer-from-one-mechanism-file`, `repo:wixette/leibniz-stepped-reckoner`
 

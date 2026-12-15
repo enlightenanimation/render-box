@@ -16,3 +16,14 @@ All text in this skill is our own. Sources were read for method only; nothing wa
 - Colour, light and matte follow-up report (this project's research folder, our own text): the tear-gap formula, layer counts, seam and stretch checks, sky drift.
 - Characters and environments report and face-rig follow-up (this project's research folder, our own text): licence screening, Rigify default, small expressive non-human faces.
 - This repository's licence rule: a file that imports `bpy` is GPL-3.0-or-later and never lives here (ours are in render-box-blender, and the export refuses one), which is why the shipped check scripts are numpy-only and the Blender scripts stay the agent's own.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **https://www.youtube.com/watch?v=ua8CrGf6wP8 (YouTube standard licence: cite, copy nothing)**: notes in `lane-matte-painting.md`.
+- **calesthio/generative-media-skills vfx-compositing SKILL.md (MIT)**, https://github.com/calesthio/generative-media-skills: notes in `field-notes.md`.
+- **blender/blender source, `rna_modifier.cc` and `rna_camera.cc` (GPL-2.0-or-later; names only, read 13 Dec 2026)**, https://github.com/blender/blender: notes in `field-notes.md`.
+- **marcofugaro/three-projected-material README (MIT)**, https://github.com/marcofugaro/three-projected-material: notes in `field-notes.md`.
+- **AustinZ21/cinematic-skills/skills/still-to-film/SKILL.md and its depth-shot template (MIT)**, https://github.com/AustinZ21/cinematic-skills: notes in `field-notes.md`.
+- **Blender v5.3.0 source, `scripts/startup/bl_operators/image_as_planes.py` (GPL-2.0-or-later; names only)**: notes in `field-notes.md`.

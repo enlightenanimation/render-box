@@ -7,6 +7,7 @@ Helper library for react-three-fiber: cameras, controls, loaders, staging (shado
 - Source: https://github.com/pmndrs/drei
 - Pinned at: cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823
 - Licence: MIT
+- First published 2020-04-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/pmndrs/drei)
 - Also called: @react-three/drei, react three drei
 
 ## Links

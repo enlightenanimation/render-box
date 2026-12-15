@@ -7,6 +7,7 @@ Fast video to GLB and splat reconstruction.
 - Source: https://github.com/Stable-X/StableRecon
 - Pinned at: 3356a634fb07b5a7621c05b2dcf3f45941dbbdca
 - Licence: unknown
+- First published 2024-10-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/Stable-X/StableRecon)
 - Also called: photogrammetry fast
 
 ## Links

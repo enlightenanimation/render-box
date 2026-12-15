@@ -5,6 +5,7 @@ Method · `method:masked-reveal`
 Split short headings into words inside overflow masks (a helper keeping spaces, no paid SplitText) and stagger them upward as they enter the viewport.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/masked-reveal/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: masked text reveal
 
 ## When to use

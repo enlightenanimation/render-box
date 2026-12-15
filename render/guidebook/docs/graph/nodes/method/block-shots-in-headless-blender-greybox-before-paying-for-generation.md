@@ -5,6 +5,7 @@ Method · `method:block-shots-in-headless-blender-greybox-before-paying-for-gene
 Treat the greybox as the dev environment and the video model as production: probe joints, compute framing numbers, scan occluders, draw a plan view, get human sign-off on a review render, then render the model pass, check the prompt and verify cuts.
 
 - Source: https://github.com/7ohnson/VLM-Generation-Harness/blob/2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca/SKILL.md
+- First published 2026-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/7ohnson/VLM-Generation-Harness)
 - Also called: blockout pipeline, greybox harness, previs dev environment
 
 ## When to use

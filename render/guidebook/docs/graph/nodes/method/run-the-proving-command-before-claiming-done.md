@@ -5,6 +5,7 @@ Method · `method:run-the-proving-command-before-claiming-done`
 Before an agent says tests pass, a build works or a bug is fixed, it names the command that proves the claim, runs it fresh and in full, reads the exit code and failures, and states the actual status with that evidence.
 
 - Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/superpowers-plugin/skills/verification-before-completion/SKILL.md
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/zai-org/ZCode)
 - Also called: evidence before claims, no completion claim without verification, verification before completion
 
 ## When to use

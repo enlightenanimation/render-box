@@ -7,6 +7,7 @@ Pushes a code-made edit into the latest encrypted JianYing/CapCut draft format f
 - Source: https://github.com/YeJe-cpu/easy-jianying
 - Pinned at: 181e664ed027b788ba25482518bbe9f3b5f22a92
 - Licence: unknown
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/YeJe-cpu/easy-jianying)
 - Also called: capcut draft push
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:design-neoclassical-pages`
 Turn painted and engraved references into responsive pages with paper surfaces, editorial type and working native controls, letting the horizon and subject hold one side and the interface the quiet side.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/design-neoclassical-pages/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: neoclassical ui
 
 ## When to use

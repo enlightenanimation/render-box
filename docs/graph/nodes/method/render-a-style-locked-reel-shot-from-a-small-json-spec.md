@@ -5,6 +5,7 @@ Method · `method:render-a-style-locked-reel-shot-from-a-small-json-spec`
 Package each motion-graphics style as a skill with a fixed render kit: the agent gathers words or real numbers, writes a small spec JSON, renders headless WebGL or GSAP to 9:16 video, and checks a snapshot.
 
 - Source: https://github.com/artemnovitckii/claude-animation-skills/blob/53f914f7c694b4d4db707e34ebf9af5b3fc18814/README.md
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/artemnovitckii/claude-animation-skills)
 - Also called: motion graphics template, reel animation skill, spec to video
 
 ## When to use

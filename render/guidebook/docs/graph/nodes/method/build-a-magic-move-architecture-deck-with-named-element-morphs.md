@@ -5,6 +5,7 @@ Method · `method:build-a-magic-move-architecture-deck-with-named-element-morphs
 Draw every slide as a diagram seen through a camera; elements shared by two slides carry the same name so they morph and fly instead of cross-fading; pick one of four styles from rendered samples before building the deck as one offline HTML file and optional video.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/youfang/skills/magic-move-deck/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: animated diagram slides, architecture walkthrough deck, keynote morph, magic move
 
 ## When to use

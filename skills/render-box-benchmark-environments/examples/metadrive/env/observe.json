@@ -1,0 +1,26 @@
+{
+ "keys": [
+  {
+   "name": "lateral_offset",
+   "read": "distance from the centre line over road width",
+   "dim": 1
+  },
+  {
+   "name": "heading_error",
+   "read": "lane heading minus vehicle heading (rad)",
+   "dim": 1
+  },
+  {
+   "name": "speed",
+   "read": "speed over the top speed",
+   "dim": 1
+  },
+  {
+   "name": "path_ahead",
+   "read": "ten centre-line points ahead in the vehicle frame, over 50 m",
+   "dim": 20
+  }
+ ],
+ "cameras": [],
+ "note": "ours: the original gives lidar and navigation vectors"
+}

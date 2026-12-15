@@ -5,6 +5,7 @@ Method · `method:build-a-lesson-stage-plan-first-then-one-page-per-call-then-na
 Make an AI classroom by agreeing the plan in conversation, writing the roster, generating each page separately into a persisted document, and synthesising narration only after the pages are final.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: ai classroom, course generator, lesson generation, openmaic, slide course
 - 'openmaic' also names, in rank order: `repo:thu-maic/openmaic`
 

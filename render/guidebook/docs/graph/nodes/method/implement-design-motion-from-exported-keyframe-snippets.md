@@ -5,6 +5,7 @@ Method · `method:implement-design-motion-from-exported-keyframe-snippets`
 Translate an animated design into code by using the design tool's generated CSS or motion snippets directly, falling back to keyframe data only when no snippet exists, and driving grouped nodes from one shared timeline.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-implement-motion/SKILL.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: design animation to code, keyframes to css
 
 ## When to use

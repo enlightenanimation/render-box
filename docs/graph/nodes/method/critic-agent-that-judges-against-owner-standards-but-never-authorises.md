@@ -5,6 +5,7 @@ Method · `method:critic-agent-that-judges-against-owner-standards-but-never-aut
 A review agent carries the project owner's written standards, hunts for concrete failures in a change, and returns a verdict with blocking findings while refusing to grant permission for any outward or irreversible step.
 
 - Source: https://github.com/debpalash/voicestudio/blob/99d8bd7ec8aa5ffefddad6a49c0649232b18641a/.claude/agents/owner-judge.md
+- First published 2026-04-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/debpalash/VoiceStudio)
 - Also called: adversarial reviewer, critic agent, owner judge, review cannot approve
 - 'adversarial reviewer' also names, in rank order: `method:negotiate-an-sdk-seam-with-an-adversarial-maintainer-agent`
 - 'critic agent' also names, in rank order: `method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`

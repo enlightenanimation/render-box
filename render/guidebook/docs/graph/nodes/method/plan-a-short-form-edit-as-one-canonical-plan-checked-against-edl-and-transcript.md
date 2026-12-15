@@ -5,6 +5,7 @@ Method · `method:plan-a-short-form-edit-as-one-canonical-plan-checked-against-e
 Keep one editable plan file in edited-timeline seconds (scenes, layouts, captions, inserts) derived from the cut list and word timings, and validate it in code before rendering.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/short-form-edit/references/plan-schema.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: plan.json, reel edit plan, short-form edit
 
 ## When to use

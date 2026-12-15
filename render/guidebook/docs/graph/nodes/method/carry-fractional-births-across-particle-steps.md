@@ -5,6 +5,7 @@ Method · `method:carry-fractional-births-across-particle-steps`
 Particle emission should keep its rate when the simulation or preview steps change.
 
 - Source: docs/methods-simulation-physics.md#carry-fractional-births-across-particle-steps
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-simulation-physics.md#carry-fractional-births-across-particle-steps)
 
 ## Decide
 

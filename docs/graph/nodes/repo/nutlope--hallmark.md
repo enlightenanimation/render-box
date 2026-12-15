@@ -7,6 +7,7 @@ Together AI design skill for coding agents laying out pages around the visitor's
 - Source: https://github.com/nutlope/hallmark
 - Pinned at: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
 - Licence: MIT
+- First published 2026-04-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/Nutlope/hallmark)
 - Also called: hallmark design skill
 
 ## Links

@@ -8,10 +8,9 @@ configuration is in images/open/wave2/cli_tools.sh.
 Licence: the ImageMagick License (SPDX ImageMagick), a permissive Apache-2.0 style licence. LICENSE and NOTICE beside
 this file are the files of that commit.
 
-Delegate libraries, all the image's Ubuntu 24.04 packages, linked dynamically: libheif (LGPL-3.0; HEIC/AVIF, with the
-image's AV1 plugins only: no x265 plugin is installed and the build fails if any HEVC or H.264 encoder package is),
+Delegate libraries, all the image's Ubuntu 24.04 packages, linked dynamically:
 libjpeg-turbo, libpng, libtiff, libwebp, Little CMS, FreeType, Fontconfig, libxml2, libltdl, zlib, bzip2, xz and zstd
-(permissive, or LGPL for libltdl). Left out on purpose: Ghostscript (AGPL), LibRaw, X11, DjVu, OpenEXR, JPEG XL and
+(permissive, or LGPL for libltdl). Left out on purpose: HEIC (libheif-dev brings HEVC and H.264 encoders), Ghostscript (AGPL), LibRaw, X11, DjVu, OpenEXR, JPEG XL and
 the JBIG coder (JBIG-KIT is GPL-2.0-or-later; ImageMagick is configured --without-jbig and the build fails if a library
 or coder module names libjbig directly). FLAGGED: there is no direct link, but Ubuntu's libtiff6 depends on libjbig0, so
 the TIFF coder loads libjbig indirectly through libtiff, as the base image's libvips already does. The build-only -dev

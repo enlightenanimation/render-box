@@ -7,6 +7,7 @@ Model · `model:black-forest-labs/flux.1-dev`
 - Source: https://huggingface.co/black-forest-labs/FLUX.1-dev
 - Licence: LicenseRef-FLUX.1-dev-Non-Commercial
 - Weights (GB): 24
+- First published 2024-07-31 (day; model repository created (commit history is gated)) · [source](https://huggingface.co/api/models/black-forest-labs/FLUX.1-dev)
 - Also called: flux dev
 
 ## Linked from

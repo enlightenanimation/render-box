@@ -6,6 +6,7 @@ Robotics simulator on OpenUSD with USD Physics articulations; used here to test 
 
 - Source: https://developer.nvidia.com/isaac/sim
 - Licence: proprietary
+- First published 2025-05-28 (day; repository the project page links to, created on GitHub (https://developer.nvidia.com/isaac/sim)) · [source](https://api.github.com/repos/isaac-sim/IsaacSim)
 - Also called: Isaac Sim, USD physics
 - 'isaac sim' also names, in rank order: `repo:isaac-sim/isaaclab`
 - 'usd physics' also names, in rank order: `method:choose-direct-newton-or-a-shared-stage-bridge`

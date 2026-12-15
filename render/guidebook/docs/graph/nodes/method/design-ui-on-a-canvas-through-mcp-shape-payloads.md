@@ -5,6 +5,7 @@ Method · `method:design-ui-on-a-canvas-through-mcp-shape-payloads`
 Translate a UI description into nested layout groups and shapes sent through an insert-shapes tool, following the canvas's schema, data-type micro-formats and an 8px grid token set.
 
 - Source: https://github.com/evolus/pencil/blob/d132b7e50aeff4c6c85f936eb3cf9cc79218fcd7/app/tools/mcp/kb/skills/pencil-designer/SKILL.md
+- First published 2014-06-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/evolus/pencil)
 - Also called: mockup agent, pencil mcp, ui wireframe
 
 ## When to use

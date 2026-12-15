@@ -5,6 +5,7 @@ Method · `method:transfer-a-policy-between-physics-backends-with-one-joint-orde
 Move a trained policy between PhysX and Newton MJWarp: keep one MDP, fix one joint and body ordering for training and replay, and match drives such as mimic joints.
 
 - Source: https://github.com/isaac-sim/IsaacLab/blob/be13d848242455cd209316a9018a2d5e485bced7/skills/user/isaaclab-transferring-policies-sim-to-sim/SKILL.md
+- First published 2022-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/isaac-sim/IsaacLab)
 - Also called: backend presets, mjwarp, physx to newton, policy transfer, sim to sim
 
 ## When to use

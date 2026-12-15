@@ -1,0 +1,60 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: progress to the end of the course with upright, spin and effort terms",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:trunk",
+  "b": "site:course_end",
+  "lt": 0.5
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:trunk",
+   "b": "site:course_end",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 6.0
+   },
+   "weight": 1.0
+  },
+  {
+   "atom": "spin",
+   "a": "body:trunk",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "up",
+   "a": "body:trunk",
+   "tolerance": {
+    "lo": 0.9,
+    "hi": null,
+    "margin": 0.9
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "control",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 1.0
+   },
+   "weight": 0.01
+  }
+ ],
+ "terminate": {
+  "atom": "up",
+  "a": "body:trunk",
+  "lt": 0.0
+ },
+ "native": {
+  "metric": "the number of goals reached along each course"
+ }
+}

@@ -5,6 +5,7 @@ Method · `method:route-skills-by-work-phase`
 A router skill maps every skill in a collection to a work phase (decide, spec, plan, build, debug, fan-out, research, media, analyse) and walks a decision tree so the agent neither forgets a skill nor uses one in the wrong phase.
 
 - Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/skills-map/SKILL.md
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/LichAmnesia/lich-skills)
 - Also called: skill router, skills map, which skill to use
 - 'skill router' also names, in rank order: `method:route-requests-to-a-skill-catalog-by-relevance-gate`, `method:route-a-pixel-art-brief-to-the-narrowest-skill-and-map-vibes-to-settings`
 

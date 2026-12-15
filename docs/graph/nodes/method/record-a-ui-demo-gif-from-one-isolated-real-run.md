@@ -5,6 +5,7 @@ Method · `method:record-a-ui-demo-gif-from-one-isolated-real-run`
 Record a short demo of a UI change from the PR branch's real service and model in one isolated run, encode it with trimming and an end hold, and recheck the PR head before attaching.
 
 - Source: https://github.com/fei2411/deepseek-bot/blob/75ad7f7bd45573c1ed2c9b58dcd41f790c9eb104/.agents/skills/record-browser-gif/SKILL.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/Fei-Craft/DS-Bot)
 - Also called: PR evidence recording, demo GIF
 - 'demo gif' also names, in rank order: `method:script-product-demo-captures-that-drive-the-real-app-by-labels`
 

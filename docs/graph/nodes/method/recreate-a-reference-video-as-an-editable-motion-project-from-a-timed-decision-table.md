@@ -5,6 +5,7 @@ Method · `method:recreate-a-reference-video-as-an-editable-motion-project-from-
 Read a reference clip into a table of time ranges, each with the motion decision to keep and the content to swap in, then rebuild it as editable HTML motion, compare at a few key moments and fix in one batch.
 
 - Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/skills/openmotion-recreate/SKILL.md
+- First published 2026-05-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/openmotion)
 - Also called: MOTION.md, make one like this, motion remake, recreate reference video, video to template
 - 'motion md' also names, in rank order: `method:adapt-a-motion-design-package-preserving-timing`, `method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan`
 

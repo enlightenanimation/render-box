@@ -6,6 +6,7 @@ OpenAI image model release with faster generation, GIF output and more precise e
 
 - Source: https://openai.com/index/introducing-images-2-6/
 - Licence: proprietary
+- First published 2026-11-04 (day; page byline: the date the page itself shows as published) · [source](https://openai.com/index/introducing-images-2-6/)
 - Also called: ChatGPT Images, OpenAI Images 2.6
 
 ## Links

@@ -6,6 +6,7 @@ Generate a vehicle interior with green windows, composite a background and light
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: car interior, green screen window, start end frame
 
 ## When to use

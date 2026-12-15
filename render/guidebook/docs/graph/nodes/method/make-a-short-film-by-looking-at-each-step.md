@@ -6,6 +6,7 @@ Pick an animate subject and one thing that happens to it, say the film in two ca
 
 - Source: https://github.com/JamesDimachkie/make-the-film/blob/04f6df4952349a4f6a3abfb4e542f7e1d3817f78/skills/make-the-film/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/JamesDimachkie/make-the-film)
 - Also called: make the film, open brief film
 - 'make the film' also names, in rank order: `repo:jamesdimachkie/make-the-film`
 

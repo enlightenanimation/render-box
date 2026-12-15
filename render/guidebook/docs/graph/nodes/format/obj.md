@@ -11,6 +11,8 @@ Plain-text polygon mesh format with optional MTL materials.
 
 - [Measure, then repair an imported mesh](../method/measure-then-repair-an-imported-mesh.md) (`method:measure-then-repair-an-imported-mesh`) uses this
 - [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
+- [mesh.explode](../op/mesh.explode.md) (`op:mesh.explode`) uses this
+- [mesh.from_depth](../op/mesh.from_depth.md) (`op:mesh.from_depth`) uses this
 - [Low-poly Objaverse subset](../project/low-poly-objaverse-subset.md) (`project:low-poly-objaverse-subset`) uses this
 - [Direct3D-S2](../repo/dreamtechai--direct3d-s2.md) (`repo:dreamtechai/direct3d-s2`) uses this
 - [CAD example snapshots per export format](../verifier/cad-example-snapshots-per-export-format.md) (`verifier:cad-example-snapshots-per-export-format`) verifies this

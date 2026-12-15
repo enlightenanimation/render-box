@@ -5,7 +5,8 @@ Method · `method:fit-3d-geometry-by-differentiable-rendering-against-target-vie
 Optimize mesh, box or tetrahedral-grid parameters by rendering them differentiably from known cameras and descending an image or point loss toward targets.
 
 - Source: https://github.com/NVIDIAGameWorks/kaolin/blob/f91764519949386a63f808a523441f1ff38f11d7/examples/tutorial/bbox_tutorial.ipynb
-- Also called: differentiable rendering, dmtet, inverse rendering, nvdiffrast fit
+- First published 2019-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIAGameWorks/kaolin)
+- Also called: agent chooses scene structure, renderer fits numbers, differentiable rendering, dmtet, inverse rendering, nvdiffrast fit, 可微渲染拟合场景
 - 'differentiable rendering' also names, in rank order: `repo:nvidiagameworks/kaolin`
 - 'inverse rendering' also names, in rank order: `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`, `repo:zexinhe/neural-lightrig`
 
@@ -23,7 +24,7 @@ Target images or point cloud, cameras, initial geometry.
 
 ## Method
 
-Set up cameras in one convention; rasterize or render the current geometry; compute silhouette, colour or Chamfer loss; backpropagate; add regularizers (Laplacian, SDF); periodically export the mesh.
+Set up cameras in one convention; rasterize or render the current geometry; compute silhouette, colour or Chamfer loss; backpropagate; add regularizers (Laplacian, SDF); periodically export the mesh. With an agent, let it choose what objects exist and only fit their continuous values.
 
 ## Expected artifact
 

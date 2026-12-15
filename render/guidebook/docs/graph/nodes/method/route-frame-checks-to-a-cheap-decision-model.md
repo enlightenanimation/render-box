@@ -5,6 +5,7 @@ Method · `method:route-frame-checks-to-a-cheap-decision-model`
 SageCut uses Sage to check video frames against binary questions, then sends selected frames for further review.
 
 - Source: https://github.com/levantolabs/sagecut-release/blob/549f745959d29e0452b238ac23d98b1cc2cdcfb3/README.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/levantolabs/sagecut-release)
 - Also called: SageCut, cheap screener, frame QA triage
 
 ## When to use

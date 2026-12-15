@@ -5,6 +5,7 @@ Method · `method:run-an-issue-to-release-agent-factory-with-one-human-approver`
 Public issues become kanban cards that agent stages design, build, test and harden; one committee member plays builds and approves; agent checks carry most QA.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/docs/process.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: agent kanban, agent stages, issue to release pipeline, software factory
 
 ## When to use

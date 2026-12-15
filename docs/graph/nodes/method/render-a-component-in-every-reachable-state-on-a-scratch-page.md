@@ -5,6 +5,7 @@ Method · `method:render-a-component-in-every-reachable-state-on-a-scratch-page`
 Pick one component, infer from its props and data which stress axes can actually reach it (content length, quantity, states, container, environment), render every scenario side by side on a temporary page and mark what visibly broke.
 
 - Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/.agents/skills/break/SKILL.md
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/genex-games/genex-desktop)
 - Also called: break skill, component stress test, state matrix
 - 'state matrix' also names, in rank order: `method:build-a-design-system-page-with-pinned-states-and-role-paired-colors`
 

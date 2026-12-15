@@ -5,6 +5,7 @@ Method · `method:split-a-mesh-into-textured-parts-with-face-conservation`
 Segment a generated mesh into usable parts by welding vertices by position first, keeping each part's texture, folding tiny fragments into neighbours, and proving faces add up.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/134-forge-hardening-34-segment-and-parts-tool.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: connected components after weld, mesh part split, segment into parts
 
 ## When to use

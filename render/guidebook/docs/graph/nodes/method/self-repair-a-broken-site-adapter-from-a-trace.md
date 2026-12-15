@@ -5,6 +5,7 @@ Method · `method:self-repair-a-broken-site-adapter-from-a-trace`
 When a website command fails, collect a trace artifact, patch the adapter against observed page or API behaviour, retry to verify, and only then file the upstream fix.
 
 - Source: https://github.com/jackwener/opencli/blob/5ee6512a74cb67cad88e2e5f41c31dac0e22effa/skills/opencli-autofix/SKILL.md
+- First published 2026-03-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/jackwener/OpenCLI)
 - Also called: adapter self repair, broken scraper fix, opencli autofix
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:serve-an-interactive-ui-view-from-an-mcp-tool`
 Register a UI resource alongside an MCP tool so hosts render an interactive view of the tool's result; existing web apps can be wrapped as hybrid views.
 
 - Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/pnpm-lock.yaml
+- First published 2021-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/tldraw/tldraw)
 - Also called: MCP Apps, MCP UI, tool view
 - 'mcp apps' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `project:claude-mcp-apps`, `repo:alpic-ai/skybridge`
 - 'mcp ui' also names, in rank order: `repo:modelcontextprotocol/ext-apps`, `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`

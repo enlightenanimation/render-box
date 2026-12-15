@@ -6,6 +6,7 @@ Python framework that JIT-compiles kernels for GPU simulation and differentiable
 
 - Source: https://github.com/NVIDIA/warp
 - Licence: Apache-2.0
+- First published 2022-03-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/warp)
 - Also called: Warp, differentiable simulation, warp, warp-lang, wp.Tape
 - 'differentiable simulation' also names, in rank order: `method:design-crease-patterns-by-differentiable-folding`
 

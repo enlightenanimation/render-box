@@ -7,6 +7,7 @@ Source repository · `repo:3dstreet/3dstreet`
 - Source: https://github.com/3dstreet/3dstreet
 - Pinned at: b20637533c8db7c27953c3304f5c0e799afc29ec
 - Licence: unknown
+- First published 2017-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/3DStreet/3dstreet)
 - Also called: 3dstreet
 
 ## Links

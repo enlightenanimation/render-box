@@ -7,6 +7,7 @@ Local browser studio turning an image into a rigged textured GLB character with 
 - Source: https://github.com/Bingeljell/image-to-3dlab
 - Pinned at: 019edc47351e8d0a5734517f1c286213456cfc9c
 - Licence: Apache-2.0
+- First published 2026-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/Bingeljell/image-to-3dlab)
 - Also called: assetfurnace, image to rigged character
 
 ## Links

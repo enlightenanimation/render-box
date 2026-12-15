@@ -5,6 +5,7 @@ Method · `method:sort-agent-prompt-text-into-craft-contract-procedure`
 Rule for agent-facing reference files: keep only design judgment, minimal canonical forms and one owning statement of each procedure; everything else leaves the prompt.
 
 - Source: https://github.com/hugohe3/ppt-master/blob/f2f03da8f81bea8eec6ab680809fcf106cb20041/docs/rules/README.md
+- First published 2025-12-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/hugohe3/ppt-master)
 - Also called: prompt file hygiene, prompt layers, skill reference style
 
 ## When to use

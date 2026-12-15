@@ -7,6 +7,7 @@ Lets agents search, judge and trim sound effects and check sync, levels and dens
 - Source: https://github.com/leonxlnx/earshot
 - Pinned at: 7a7f7c5c70d4a763a1eca4b3666af7c77e313f97
 - Licence: MIT
+- First published 2026-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/earshot)
 - Also called: agent audio QA, sound effect search
 
 ## Links

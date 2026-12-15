@@ -6,6 +6,7 @@ Whisper speech recognition on Apple MLX, used to align voice with animation timi
 
 - Source: https://github.com/ml-explore/mlx-examples/tree/main/whisper
 - Licence: MIT
+- First published 2023-11-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/ml-explore/mlx-examples)
 - Also called: mlx whisper
 
 ## Links

@@ -6,6 +6,7 @@ Before an agent builds a game, pick a fast track (read one start guide) or a ful
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/skills/openmotion-game/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: agent context budget, fast track, full track, read budget
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:3d-modular-buildings`
 Give each building a job and a route to its door; block footprint, threshold, floor heights and roof in one coordinate system with a human-scale reference before facade detail and signage.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-modular-buildings/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: building blockout, district design, modular facades
 
 ## When to use

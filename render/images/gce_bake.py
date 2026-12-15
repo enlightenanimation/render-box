@@ -222,6 +222,23 @@ def step_fingerprints(images: Path = HERE) -> dict[str, str]:
     return {name: step_hash("", *marker_files(name, images)) for name in STEP_EXTRA}
 
 
+def mirror_files(images: Path = HERE) -> list[Path]:
+    """What the weights mirror step runs and reads on the builder, in a fixed order: its two scripts, weightsets.py and
+    every weight set's manifest (images/weights/*.json). Empty when no set is declared: such a bake has no mirror step."""
+    images = Path(images)
+    manifests = sorted((images / "weights").glob("*.json"))
+    if not manifests:
+        return []
+    return [images / "mirror_weights.sh", images / "mirror_weights.py", images.parent / "weightsets.py", *manifests]
+
+
+def mirror_hash(dest: str, images: Path = HERE) -> str:
+    """The mirror step's done-marker: where it writes and each file it runs or reads; "" when there is nothing to
+    mirror. A kept builder that mirrored these sets to this store skips the step."""
+    files = mirror_files(images)
+    return step_hash(f"weights:{dest}", *files) if files else ""
+
+
 def proven_path(kind: str, images: Path = HERE) -> Path:
     """images/proven/KIND.json: what the last proven image of the kind ran (written by a bake whose verify passed)."""
     return Path(images) / "proven" / f"{kind}.json"
@@ -251,6 +268,107 @@ def expired(listing: str, now: float | None = None, spare: str = "") -> list[lis
         if int(fields[-1]) < now:
             out.append(fields[:-1])
     return out
+
+
+#: Recipe checkpoints (build_gce_image.sh): snapshots of a builder's disk between two rows, labelled with the row and
+#: its chained hash (row_hashes), kept this long, then deleted by exact name by the next bake.
+CKPT_PREFIX = "render-bake9-ckpt-"
+CKPT_KEEP_HOURS = 12
+
+
+def ckpt_key(digest: str) -> str:
+    """A checkpoint's key: the row's chained hash (row_hashes) and the row runner's (RUNNER) together. The runner
+    decides what a row leaves in its saved state, so a checkpoint from another runner is another disk even when every
+    row is the same (14 Dec 2026: a checkpoint saved before 70a153cf4 changed the runner was picked after it, and row
+    031 died 'RENDER_SMOKE_SKIP: unbound variable'). The done-markers keep the row hash alone."""
+    return hashlib.sha256(f"{digest}\0{hashlib.sha256(RUNNER.encode()).hexdigest()}".encode()).hexdigest()
+
+
+def ckpt_name(commit: str, row: str, digest: str) -> str:
+    """``render-bake9-ckpt-<commit8>-<row number>-<hash8>``: the row's checkpoint key (ckpt_key) keeps two attempts of
+    one commit whose uploads or runner differ apart."""
+    return f"{CKPT_PREFIX}{commit[:8]}-{row.split('-', 1)[0]}-{ckpt_key(digest)[:8]}"
+
+
+def ckpt_labels(kind: str, row: str, digest: str, now: float | None = None) -> str:
+    """The snapshot's labels: what --from-checkpoint matches (kind, row number, the first 40 hex of the chained hash)
+    and the keep-until the sweep reads."""
+    until = int((now if now is not None else time.time()) + CKPT_KEEP_HOURS * 3600)
+    return (f"purpose=render-bake-ckpt,owner=bake-tool,kind={kind},row={row.split('-', 1)[0]},"
+            f"row-hash={ckpt_key(digest)[:40]},keep-until={until}")
+
+
+def pick_checkpoint(listing: str, rows: list[tuple[str, str]]) -> tuple[str, str] | None:
+    """The newest usable checkpoint: from a ``value(name,labels.row,labels.row-hash,status)`` listing, the READY
+    snapshot of the latest row (never the last row, which always runs) whose label hash is that row's chained hash in
+    this checkout (rows: ``[(name, hash)]`` in order). The chained hash holds every row before it and their uploads, so
+    an equal hash means the disk is what this checkout's rows would have made. Returns (snapshot, row name) or None."""
+    want = {name.split("-", 1)[0]: (name, ckpt_key(digest)[:40]) for name, digest in rows[:-1]}
+    best = None
+    for line in listing.splitlines():
+        fields = line.split()
+        if len(fields) < 4 or fields[3] != "READY" or fields[1] not in want:
+            continue
+        name, digest = want[fields[1]]
+        if fields[2] == digest and (best is None or fields[1] > best[2]):
+            best = (fields[0], name, fields[1])
+    return (best[0], best[1]) if best else None
+
+
+#: The recipe row that runs every op's smoke case (the matrix shards it).
+SMOKE_ROW = "the-tool-ops-on-fixtures"
+
+
+# Smoke ops whose outputs later rows read (the served-transcription row reuses the smoke's one-shot audio.transcribe):
+# their group always runs on the machine that runs the rows after the smoke.
+SMOKE_READ_LATER = ("audio.transcribe",)
+
+
+def matrix_plan(rows: list[str], after: str, machines: int, groups: list[list[str]]) -> list[dict]:
+    """--matrix: who runs what from a checkpoint after row ``after``. The smoke's op groups (``groups``: ops that share
+    fixtures stay together) are shared among all machines, each running the remaining rows up to and including the smoke
+    row with the other ops skipped; machine 0 also runs every row after the smoke, so its share always holds the groups
+    later rows read (SMOKE_READ_LATER), and the smoke row's own state (its fixtures folder, its report variables) is
+    there for them. Without a smoke row ahead, one machine runs the rest. Each entry: {"only": [row, ...], "skip": [op]}.
+    """
+    rest = rows[rows.index(after) + 1:] if after in rows else list(rows)
+    smoke = next((r for r in rest if r.split("-", 1)[-1].startswith(SMOKE_ROW)), None)
+    if smoke is None or machines < 2:
+        return [{"only": rest, "skip": []}]
+    upto = rest[: rest.index(smoke) + 1]
+    shares: list[list[str]] = [[] for _ in range(min(machines, max(1, len(groups))))]
+    later = [g for g in groups if any(op in SMOKE_READ_LATER for op in g)]
+    for group in later:
+        shares[0].extend(group)
+    for group in sorted((g for g in groups if g not in later), key=len, reverse=True):
+        min(shares, key=len).extend(group)
+    every = sorted({op for g in groups for op in g})
+    return [{"only": rest if k == 0 else upto, "skip": sorted(set(every) - set(share))} for k, share in enumerate(shares)]
+
+
+def bake_family(kind: str, asked: str, on_main: bool) -> str:
+    """The family a bake's image joins: the one asked for, else render-gce-<kind> (the family production machines boot
+    from) only for a commit already on origin/main, else render-cand-<kind>. 14 Dec 2026: an unpushed candidate joined
+    render-gce-cpu by default and the family resolved to it until it was moved by hand."""
+    return asked or (f"render-gce-{kind}" if on_main else f"render-cand-{kind}")
+
+
+def promote_refusal(image: dict, on_main, main_proven: str | None) -> str | None:
+    """Why ``image`` (gcloud's describe JSON) may not join render-gce-<kind>, or None. It must be READY, a Render image
+    of kind cpu or gpu, and its commit on origin/main: its ``commit`` label (``on_main(sha)``), or, for an image made
+    before images carried one, origin/main's images/proven/<kind>.json naming it (``main_proven``)."""
+    labels = image.get("labels") or {}
+    name, kind = image.get("name", "?"), labels.get("kind")
+    if image.get("status") != "READY":
+        return f"{name} is {image.get('status') or 'not readable'}, not READY"
+    if labels.get("purpose") != "render" or kind not in ("cpu", "gpu"):
+        return f"{name} is not a Render cpu or gpu image (labels purpose={labels.get('purpose')}, kind={kind})"
+    commit = labels.get("commit")
+    if commit:
+        return None if on_main(commit) else f"{name} was baked from {commit[:10]}, which is not on origin/main"
+    if main_proven == name:
+        return None
+    return f"{name} names no commit and origin/main's images/proven/{kind}.json names {main_proven or 'no image'}"
 
 
 def resume_target(value: str) -> tuple[str, str]:
@@ -306,12 +424,16 @@ def cpu_base_refusal(proven: dict, now: dict) -> str | None:
     return None
 
 
-def builder_resume_refusal(later: int, rows_done: int, rows: int) -> str | None:
+def builder_resume_refusal(later: int, rows_done: int, rows: int, kept_reds: int = 0) -> str | None:
     """Why a kept builder cannot be resumed, or None. ``later`` counts what a step after the recipe left (the ML, GPU
     and driver steps' done-markers and records), ``rows_done`` the rows whose done-marker the runner will honour. A
     builder that ran a later step and would rerun a finished row is refused: the rows would meet what the later steps
-    installed, which is not the recipe's run (9 Dec 2026: 19 rows re-ran over the ML set and failed)."""
-    if later and rows_done < rows:
+    installed, which is not the recipe's run (9 Dec 2026: 19 rows re-ran over the ML set and failed).
+    ``kept_reds`` is the number of red rows a --keep-going GPU attempt recorded (/root/done/keep-going-reds) before it
+    ran the later steps over them anyway. Those rows never passed, so nothing they write was there when the later
+    steps ran; a resume reruns exactly them, then the later steps check their own markers (14 Dec 2026: two GPU
+    builders, g1 and g3, could not be resumed after one red smoke row, and each fix cost a fresh builder)."""
+    if later and rows_done < rows and not (kept_reds and rows_done + kept_reds >= rows):
         return (f"the builder ran steps after the recipe ({later} of their markers or records) and holds the done-markers "
                 f"of {rows_done} of its {rows} rows: rerunning the others over the later steps is not the recipe's run; "
                 "bake fresh, or resume from its cold or mid image")
@@ -327,6 +449,46 @@ ROOT="${RENDER_BAKE_ROOT:-/root}" OPT="${RENDER_BAKE_OPT:-/opt/render}" KEEP="${
 ROWS="$ROOT/rows" DONE="$ROOT/done"
 mkdir -p "$DONE"
 say() { echo "run_rows: $*" >&2; }
+# RENDER_BAKE_KEEP_GOING=1 (build_gce_image.sh --keep-going): a red row is recorded in $ROOT/reds.jsonl (row, exit,
+# seconds, first error line, log tail) and the rows after it run from the state the last green row left, so one attempt
+# shows every red. A row whose tool smoke recorded failed cases ($ROOT/smoke-failures.txt) is red too. A red row gets no
+# done-marker, so a resume reruns it; the runner exits 1 when any row was red, and no image is made.
+KEEP_GOING="${RENDER_BAKE_KEEP_GOING:-0}" REDS="$ROOT/reds.jsonl"
+rm -f "$REDS"
+# Checkpoints (RENDER_BAKE_CKPT=1; build_gce_image.sh keeps them unless --no-checkpoints): after a green row, once at
+# least RENDER_BAKE_CKPT_MIN_S seconds of rows ran since the last one and no row was red, the runner syncs the disk,
+# writes "ROW HASH" to $ROOT/ckpt.want and waits (up to RENDER_BAKE_CKPT_WAIT_S) for the driver to snapshot the disk
+# and write ROW to $ROOT/ckpt.done. The disk is still between rows, so a builder made from that snapshot resumes at the
+# next row (--from-checkpoint). The last row is never a checkpoint: it always runs.
+CKPT="${RENDER_BAKE_CKPT:-0}" CKPT_MIN_S="${RENDER_BAKE_CKPT_MIN_S:-240}" CKPT_WAIT_S="${RENDER_BAKE_CKPT_WAIT_S:-900}"
+rm -f "$ROOT/ckpt.want" "$ROOT/ckpt.done"
+since_ckpt=0
+# RENDER_BAKE_ONLY="ROW ROW ..." (a --matrix machine): only those rows run; any other row not already done is skipped
+# (ROW_SKIP), gets no marker, and the rows after it start from the state the row before it left.
+ONLY="${RENDER_BAKE_ONLY:-}"
+checkpoint() {   # checkpoint ROW HASH
+  local waited=0
+  sync
+  echo "$1 $2" > "$ROOT/ckpt.want"
+  say "CKPT_WANT $1"
+  while [ "$(cat "$ROOT/ckpt.done" 2>/dev/null)" != "$1" ] && [ "$waited" -lt "$CKPT_WAIT_S" ]; do sleep 2; waited=$(( waited + 2 )); done
+  if [ "$(cat "$ROOT/ckpt.done" 2>/dev/null)" = "$1" ]; then say "CKPT_TAKEN $1 after $waited s"; else say "CKPT_SKIPPED $1: no snapshot in $CKPT_WAIT_S s"; fi
+  rm -f "$ROOT/ckpt.want"
+}
+red() {   # red ROW EXIT SECONDS LOG: one line of reds.jsonl
+  python3 - "$1" "$2" "$3" "$4" >> "$REDS" <<'PY'
+import json, re, sys
+row, code, secs, log = sys.argv[1:5]
+try:
+    lines = open(log, errors="replace").read().splitlines()
+except OSError:
+    lines = []
+pick = re.compile(r"error|fail|traceback|no such|not found|denied|refus|cannot|could not|exception", re.I)
+first = next((l for l in lines if pick.search(l)), lines[-1] if lines else "")
+print(json.dumps({"row": row, "exit": int(code), "seconds": int(secs), "first_error": first.strip()[:400],
+                  "tail": lines[-40:]}))
+PY
+}
 for f in "$ROWS"/*.sh; do
   "$BASH" -n "$f" 2>/dev/null || { say "row $(basename "$f") does not parse alone; running the recipe whole"; exec "$BASH" "$ROOT/render_cpu.sh"; }
 done
@@ -342,6 +504,7 @@ for n in $names; do
     say "ROW_DONE $n"; prev="$DONE/row-$n"; continue
   fi
   ran=1
+  if [ -n "$ONLY" ] && [[ " $ONLY " != *" $n "* ]]; then say "ROW_SKIP $n (not this machine's: RENDER_BAKE_ONLY)"; continue; fi
   rm -f "$DONE/row-$n" "$DONE/row-$n.state" "$DONE/row-$n.sizes"
   if [ -n "$prev" ]; then
     # The image's records, back where the row before left them: a rerun row appends its own again.
@@ -353,13 +516,14 @@ for n in $names; do
   fi
   say "ROW_START $n $(date -u +%H:%M:%S)"
   began=$SECONDS
-  RENDER_ROW_STATE="${prev:+$prev.state}" RENDER_ROW_FILE="$ROWS/$n.sh" RENDER_ROW_OUT="$DONE/row-$n.state" "$BASH" -c '
+  rm -f "$ROOT/smoke-failures.txt"
+  { RENDER_ROW_STATE="${prev:+$prev.state}" RENDER_ROW_FILE="$ROWS/$n.sh" RENDER_ROW_OUT="$DONE/row-$n.state" "$BASH" -c '
 __rr_save() {
   local __rr_v __rr_d __rr_f
   {
     for __rr_v in $(compgen -v); do
       case "$__rr_v" in
-        BASH*|EUID|UID|PPID|SHELLOPTS|GROUPS|FUNCNAME|LINENO|RANDOM|SRANDOM|SECONDS|EPOCHREALTIME|EPOCHSECONDS|HISTCMD|PIPESTATUS|DIRSTACK|OPTIND|OPTARG|OPTERR|COMP_*|_|PWD|OLDPWD|SHLVL|RENDER_ROW_*|__rr_*) continue ;;
+        BASH*|EUID|UID|PPID|SHELLOPTS|GROUPS|FUNCNAME|LINENO|RANDOM|SRANDOM|SECONDS|EPOCHREALTIME|EPOCHSECONDS|HISTCMD|PIPESTATUS|DIRSTACK|OPTIND|OPTARG|OPTERR|COMP_*|_|PWD|OLDPWD|SHLVL|RENDER_ROW_*|RENDER_SMOKE_FIRST|RENDER_SMOKE_RECORD_ONLY|RENDER_SMOKE_SKIP_MORE|RENDER_BAKE_*|__rr_*) continue ;;
       esac
       __rr_d="$(declare -p "$__rr_v" 2>/dev/null)" || continue
       __rr_f="${__rr_d#declare -}"; __rr_f="${__rr_f%% *}"
@@ -381,12 +545,35 @@ if [ -n "$RENDER_ROW_STATE" ]; then
 fi
 . "$RENDER_ROW_FILE"
 __rr_save "$RENDER_ROW_OUT"
-' "$ROOT/render_cpu.sh"
+' "$ROOT/render_cpu.sh"; } > >(tee "$DONE/row-$n.log") 2>&1
   code=$?
-  [ "$code" = 0 ] || { say "ROW_FAIL $n exit $code after $(( SECONDS - began )) s"; exit "$code"; }
+  wait $! 2>/dev/null || true   # the row's log is whole before anyone reads it
+  if [ "$code" != 0 ]; then
+    say "ROW_FAIL $n exit $code after $(( SECONDS - began )) s"
+    [ "$KEEP_GOING" = 1 ] || exit "$code"
+    red "$n" "$code" "$(( SECONDS - began ))" "$DONE/row-$n.log"
+    say "ROW_RED $n: going on from the state the last green row left (--keep-going)"
+    continue
+  fi
+  if [ "$KEEP_GOING" = 1 ] && [ -s "$ROOT/smoke-failures.txt" ]; then
+    # The row finished, so its state serves the rows after it; its failed cases make it red and leave it unmarked.
+    red "$n" 1 "$(( SECONDS - began ))" "$ROOT/smoke-failures.txt"
+    say "ROW_RED $n: its tool smoke recorded failed cases (smoke-failures.txt); going on (--keep-going)"
+    for j in "$OPT"/*.jsonl; do [ -e "$j" ] && echo "$(wc -c < "$j" | tr -d ' ') $j"; done > "$DONE/row-$n.sizes"
+    prev="$DONE/row-$n"
+    continue
+  fi
   for j in "$OPT"/*.jsonl; do [ -e "$j" ] && echo "$(wc -c < "$j" | tr -d ' ') $j"; done > "$DONE/row-$n.sizes"
   echo "$want" > "$DONE/row-$n"
   say "ROW_OK $n $(( SECONDS - began )) s"
   prev="$DONE/row-$n"
+  since_ckpt=$(( since_ckpt + SECONDS - began ))
+  if [ "$CKPT" = 1 ] && [ "$n" != "$last" ] && [ ! -s "$REDS" ] && [ "$since_ckpt" -ge "$CKPT_MIN_S" ]; then
+    checkpoint "$n" "$want"; since_ckpt=0
+  fi
 done
+if [ -s "$REDS" ]; then
+  say "REDS $(wc -l < "$REDS" | tr -d ' ') red rows: $(python3 -c 'import json,sys; print(" ".join(json.loads(l)["row"] for l in open(sys.argv[1])))' "$REDS")"
+  exit 1
+fi
 '''

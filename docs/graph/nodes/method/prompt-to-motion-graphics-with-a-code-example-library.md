@@ -5,6 +5,7 @@ Method · `method:prompt-to-motion-graphics-with-a-code-example-library`
 Give the model a fixed framework system prompt plus a library of example prompts paired with working composition code, then ask it to write one composition from a new prompt.
 
 - Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/packages/template-prompt-to-motion-graphics/README.md
+- First published 2020-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/remotion-dev/remotion)
 - Also called: llm writes react video, prompt to video, remotion system prompt, text to motion graphics
 
 ## When to use

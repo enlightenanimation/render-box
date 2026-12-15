@@ -8,6 +8,7 @@ Twelve sampled instruments from the Versilian Community Sample Library, as SFZ.
 - Pinned at: v1.2.2-RC
 - Licence: CC0-1.0
 - Status: in the open image
+- First published 2018-03-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/sgossner/VCSL)
 
 ## Links
 

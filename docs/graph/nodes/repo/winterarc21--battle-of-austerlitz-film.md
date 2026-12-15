@@ -5,6 +5,7 @@ Source repository · `repo:winterarc21/battle-of-austerlitz-film`
 A 4-5 minute history film made entirely in code: WebGL renderer, terrain data, Kokoro narration, synthesised sound effects, Chromium-to-FFmpeg render.
 
 - Source: https://github.com/WinterArc21/Battle-of-Austerlitz-Film
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/WinterArc21/Battle-of-Austerlitz-Film)
 - Also called: austerlitz film, code-built history film
 
 ## Links

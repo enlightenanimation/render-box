@@ -5,6 +5,7 @@ Method · `method:drive-remotion-animation-from-the-current-frame`
 In Remotion, compute every animated value from the current frame with interpolate and easing, time everything in fps units, keep values inline so Studio can edit them, and render headless by composition id.
 
 - Source: https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-markup/SKILL.md
+- First published 2026-01-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/remotion-dev/skills)
 - Also called: remotion animation, useCurrentFrame interpolate
 
 ## When to use

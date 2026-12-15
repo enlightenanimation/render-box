@@ -7,6 +7,7 @@ Vue 3 WebGIS case library of CesiumJS and three.js effects (radar scans, water, 
 - Source: https://github.com/zhengjie9510/webgis-demo
 - Pinned at: 60391a25911e22a16c728b0c8eee99e464764351
 - Licence: unknown
+- First published 2020-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhengjie9510/webgis-demo)
 - Also called: cesium effects
 
 ## Links

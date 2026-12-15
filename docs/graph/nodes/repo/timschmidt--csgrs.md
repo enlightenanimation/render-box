@@ -7,6 +7,7 @@ Rust CSG and exact-geometry ecosystem: mesh booleans, exact curve regions, B-rep
 - Source: https://github.com/timschmidt/csgrs
 - Pinned at: b2a80ce8558f4a7f1edf3bcfa07a2d9e03f1fc94
 - Licence: MIT
+- First published 2025-01-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/timschmidt/csgrs)
 - Also called: csgrs, exact boolean, hyperbrep, hypermesh, rust csg
 
 ## Links

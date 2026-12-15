@@ -7,6 +7,7 @@ Pixel art as palette-index text grids an agent draws, inspects and revises via M
 - Source: https://github.com/sirlichdevcraft/pixelhand
 - Pinned at: e14af5884bd1a7ceaac33f8725c1a25dcd2cfbdb
 - Licence: MIT
+- First published 2026-10-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/SirLichDevCraft/PixelHand)
 - Also called: PixelHand
 
 ## Links

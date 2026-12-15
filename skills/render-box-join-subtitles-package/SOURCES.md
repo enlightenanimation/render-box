@@ -8,3 +8,11 @@ Every sentence and every line of code in this skill was written for it; nothing 
 - FFmpeg documentation, https://ffmpeg.org/ffmpeg.html and https://ffmpeg.org/ffmpeg-formats.html, licence unstated (facts only): `-map`, stream copy, the concat demuxer, `mov_text`, `webvtt`, subtitle streams in MP4, MKV and WebM.
 - Shaka Packager, https://github.com/shaka-project/shaka-packager, BSD-3-Clause: `in=...,stream=...,output=...`, `--mpd_output`, `--hls_master_playlist_output`.
 - pysubs2, https://github.com/tkarabela/pysubs2, MIT: loading and saving subtitle files, timing as milliseconds.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **kajisho5/ffmpeg-skill SKILL.md (MIT, 16,411 stars)**, https://github.com/kajisho5/ffmpeg-skill: notes in `field-notes.md`.
+- **amiaopensource/ffmprovisr (CC BY 4.0)**, https://github.com/amiaopensource/ffmprovisr: notes in `field-notes.md`.
+- **the FFmpeg wiki: Xfade and FancyFilteringExamples (wiki text; cite, do not paste)**: notes in `field-notes.md`.

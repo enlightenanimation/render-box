@@ -7,6 +7,7 @@ Package manager for modular hardware: Git packages declare parts and assemblies;
 - Source: https://github.com/partcad/partcad
 - Pinned at: 79ccf448fb07950deb7bec373a219e4b7b910537
 - Licence: Apache-2.0
+- First published 2023-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/partcad/partcad)
 - Also called: partcad
 
 ## Links

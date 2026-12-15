@@ -7,6 +7,7 @@ Six Claude Code skills making 9:16 reel animations with no footage (map route, e
 - Source: https://github.com/artemnovitckii/claude-animation-skills
 - Pinned at: 53f914f7c694b4d4db707e34ebf9af5b3fc18814
 - Licence: MIT
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/artemnovitckii/claude-animation-skills)
 - Also called: map route animation, reel animation skills
 
 ## Links

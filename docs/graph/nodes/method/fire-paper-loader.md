@@ -5,6 +5,7 @@ Method · `method:fire-paper-loader`
 Draw a GLSL burning-paper ring loader in a Worker on an OffscreenCanvas started from the head, with guarded fallback to the main thread, parallel shader compile, a damped progress spring and a clean hand-off fade.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/fire-paper-loader/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: offscreencanvas loader, worker webgl
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:solve-grid-tasks-by-writing-transform-code-with-per-example-fe
 Show example grid pairs as text, ask for a general transform function, run it on the examples and feed back wrong vs expected output per example for the next attempt inside a tree search.
 
 - Source: https://github.com/sakanaai/ab-mcts-arc2/blob/d1f512ca5107dbb84cecdf75ed2bd2054b320917/experiments/arc2/prompt.py
+- First published 2025-06-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SakanaAI/ab-mcts-arc2)
 - Also called: ARC-AGI program synthesis, code feedback loop
 - 'arc agi program synthesis' also names, in rank order: `method:prompt-an-llm-to-write-a-grid-transform-program`
 

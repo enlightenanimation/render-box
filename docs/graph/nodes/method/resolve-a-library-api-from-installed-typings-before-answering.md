@@ -5,6 +5,7 @@ Method · `method:resolve-a-library-api-from-installed-typings-before-answering`
 Before writing or explaining code for a fast-moving library, read the installed package version and grep its shipped type declarations for every name you plan to use; local typings beat docs and memory, and anything unverifiable is said to be unverified.
 
 - Source: https://github.com/tradingview/lightweight-charts/blob/a7beaab2bb758e247b3298e98e2d89d8b0004453/.github/skills/lightweight-charts/SKILL.md
+- First published 2019-05-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/tradingview/lightweight-charts)
 - Also called: avoid hallucinated api, check installed version, typings first
 
 ## When to use

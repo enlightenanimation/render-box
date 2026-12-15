@@ -7,6 +7,7 @@ Open-source agent that drives a browser through websites for any LLM.
 - Source: https://github.com/browser-use/browser-use
 - Pinned at: 51b3cf3062e88fb3aec5223ef8ec6e47bf58dac9
 - Licence: MIT
+- First published 2024-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/browser-use/browser-use)
 
 ## Links
 

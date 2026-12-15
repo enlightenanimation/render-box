@@ -8,6 +8,7 @@ Fast Python package and environment manager that installs dependencies and runs 
 - Pinned at: 0.9.5
 - Licence: MIT OR Apache-2.0
 - Status: in the open image
+- First published 2023-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/astral-sh/uv)
 
 ## Links
 

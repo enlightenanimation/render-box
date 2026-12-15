@@ -5,7 +5,10 @@ Method · `method:design-an-icon-set-from-one-reference-icon-and-object-actions`
 Derive a consistent icon set from product code and one reference icon: map each feature to a real object whose hover motion is its own action, fix canvas and keylines, reuse one engine, and self-check at small size.
 
 - Source: https://github.com/kubai087/kubai-icons/blob/3dc0263c3b179b67c679c5617d9163064d28c8d7/README.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/kubai087/kubai-icons)
 - Also called: animated svg icons, duotone icons, hover icons, icon set, line icons
+- 'icon set' also names, in rank order: `skill:render-box-2d-sprite-tileset-and-ui-kit`
+- 'line icons' also names, in rank order: `style:flat-vector`
 
 ## When to use
 

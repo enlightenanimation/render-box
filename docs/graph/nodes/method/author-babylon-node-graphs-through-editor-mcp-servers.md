@@ -5,6 +5,7 @@ Method · `method:author-babylon-node-graphs-through-editor-mcp-servers`
 Babylon.js ships MCP servers for its node material, geometry, particle, render-graph, GUI, flow-graph and smart-filter editors, so an agent builds those assets as validated JSON graphs with example files to start from.
 
 - Source: https://github.com/babylonjs/babylon.js/blob/f470116247f55e6e91545d0199da828f9a7a2c39/packages/tools/README.md
+- First published 2013-06-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/BabylonJS/Babylon.js)
 - Also called: babylon gui mcp, flow graph mcp, nme mcp, node material editor mcp
 
 ## When to use

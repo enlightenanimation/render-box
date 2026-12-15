@@ -6,6 +6,7 @@ Sample camera frames from each recorded episode, ask a vision model against a wr
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/i4h-workflow-dataset-annotate/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: demo filtering, vlm episode grading
 
 ## When to use

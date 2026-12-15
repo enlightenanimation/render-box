@@ -7,6 +7,7 @@ Rust video-from-code framework: each frame is an SVG tree returned by a function
 - Source: https://github.com/dmtrkovalenko/fframes
 - Pinned at: 7be934292534c0e4c0e9deb44a2467dc935643d2
 - Licence: MIT
+- First published 2021-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/dmtrKovalenko/fframes)
 - Also called: fframes, rust video
 - 'fframes' also names, in rank order: `method:review-a-code-rendered-video-without-watching-it`
 

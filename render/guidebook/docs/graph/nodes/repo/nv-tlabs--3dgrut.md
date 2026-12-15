@@ -7,6 +7,7 @@ NVIDIA code for 3DGRT ray-traced Gaussians and 3DGUT distorted-camera rasterizat
 - Source: https://github.com/nv-tlabs/3dgrut
 - Pinned at: dfd3d54c8c612003fb7948443edf7778f2bcd5ec
 - Licence: Apache-2.0
+- First published 2025-03-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/nv-tlabs/3dgrut)
 
 ## Links
 

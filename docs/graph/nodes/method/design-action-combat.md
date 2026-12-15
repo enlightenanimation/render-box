@@ -5,6 +5,7 @@ Method · `method:design-action-combat`
 Define every combat verb by startup, active window, recovery, cancels, cost, contact shape, outcome, cooldown and feedback, and drive outcomes from authoritative state rather than animation guesses, with deterministic tests.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/design-action-combat/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: combat design, frame data, guard and dodge windows
 
 ## When to use

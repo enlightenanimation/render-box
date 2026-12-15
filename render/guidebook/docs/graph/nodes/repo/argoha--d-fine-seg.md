@@ -7,6 +7,7 @@ One codebase for real-time detection, keypoints, instance and semantic segmentat
 - Source: https://github.com/argoha/d-fine-seg
 - Pinned at: 87169a0170aefc81f26d06251759692cc84daee2
 - Licence: Apache-2.0
+- First published 2025-01-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/ArgoHA/D-FINE-seg)
 - Also called: d-fine segmentation
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:admit-an-exact-geometry-change-only-when-the-next-operation-ca
 For CAD and geometry kernels, state the input domain, output carrier, outcome vocabulary and resource budget first, start from a failing acceptance test, and accept a result only if the next supported operation can use it without losing meaning or evidence.
 
 - Source: https://github.com/timschmidt/csgrs/blob/b2a80ce8558f4a7f1edf3bcfa07a2d9e03f1fc94/docs/admission.md
+- First published 2025-01-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/timschmidt/csgrs)
 - Also called: cad kernel acceptance, certified boolean, exact geometry admission, operation closure
 
 ## When to use

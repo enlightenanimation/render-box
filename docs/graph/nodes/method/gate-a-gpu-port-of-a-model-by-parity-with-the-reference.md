@@ -5,6 +5,7 @@ Method · `method:gate-a-gpu-port-of-a-model-by-parity-with-the-reference`
 When porting a model (e.g. frame interpolation) to WebGPU or native GPU code, run the original PyTorch code on hashed fixed inputs, commit its outputs, and require the port to match them, then compare quality on licensed datasets.
 
 - Source: https://github.com/monzikwastaken/framegen/blob/237337e572b5d40084c2504a407be3d1cd0c7c76/benchmarks/vfi-shootout/README.md
+- First published 2026-07-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/MONZikWasTaken/Framegen)
 - Also called: model port verification, parity test, rife webgpu
 - 'model port verification' also names, in rank order: `method:port-a-model-with-layer-by-layer-parity-fixtures`
 - 'parity test' also names, in rank order: `verifier:latent-parity-against-research-code`

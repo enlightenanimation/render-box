@@ -114,3 +114,36 @@ at 6 m/s (0.25 m a frame): rocks at 10 m move 46.7 px a frame, the ridge at 80 m
 - Do not use `Math.random` for scatter, or `Clock` for motion: seed at load, derive from `t`.
 - Do not add a minimap, speedometer, labels or any HUD: they make the frame a game UI, not film.
 - Do not trust "the subject is large enough" by eye: measure it with the matte pass.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).
+
+## Particles in a page (three.quarks)
+
+For a burst, trail, aura or mesh-particle effect built in a three.js page (captured with `web.capture`, or played in an
+interactive piece), use the image's three.quarks 0.16 (MIT) instead of writing a particle system: map
+`{"imports": {"three": "./vendor/spark/three.module.min.js", "quarks.core": "./vendor/quarks/quarks.core.esm.js",
+"three.quarks": "./vendor/quarks/three.quarks.esm.js"}}`, make a `BatchedRenderer`, add each `ParticleSystem`'s
+emitter to the scene, and call `batch.update(dt)` with a fixed step from the seek time, never the wall clock. Seed it:
+replace `Math.random` with a seeded generator before the systems are built, so a seek renders the same frame. Check:
+two captures with the same seed give identical frames, a different seed differs, and the flipbook's last frame of a
+loop matches the first (`measure.motion`). Pitfalls: `update` with the frame's real delta drifts between captures; an
+emitter left `looping` in a one-shot keeps spawning past the end; additive blending on a light ground vanishes.
+Best for a stylised game burst or trail a game will also play from the same page. Not for smoke, fire or liquid that
+must move like a fluid: use Blender's Mantaflow (`blender.render`) or `glsl.render`.
+
+## Path-traced light in a page (three-gpu-pathtracer)
+
+For soft studio light, contact shadows, glass and true reflections on a three.js scene in a page (an object study, a
+product on white, a web piece that must look photographed), use the image's three-gpu-pathtracer 0.0.24 (MIT) instead
+of tuning shadow maps: map `{"imports": {"three": "./vendor/spark/three.module.min.js", "three-mesh-bvh":
+"./vendor/pathtracer/three-mesh-bvh.module.js", "three/examples/jsm/postprocessing/Pass.js":
+"./vendor/pathtracer/Pass.js", "three-gpu-pathtracer": "./vendor/pathtracer/three-gpu-pathtracer.module.js"}}`,
+make a `WebGLPathTracer(renderer)`, set `renderDelay = 0`, `fadeDuration = 0`, `minSamples = 0`, `tiles.set(1, 1)` and
+`stableNoise = true`, seed `Math.random` before it is built, call `setScene(scene, camera)`, and in the seek handler
+call `renderSample()` until `samples` reaches the frame's count (32 to 256) before the frame is taken; after a camera or
+object move call `updateCamera()` or `setScene` again. Check: noise (the spread of a flat patch of the white ground)
+falls as samples rise, and two captures with the same seed give identical frames. Pitfalls: the defaults wait on the
+wall clock (`renderDelay`, `fadeDuration`), so a capture without the settings above catches the raster preview; the
+worker's GPU is a CPU (SwiftShader), so keep pages small (under about 1280 px) and samples modest, and leave a film to
+`blender.render` (Cycles). Best for one path-traced still or a short page on CPU. Not for a long film or heavy
+geometry: use `blender.render`.

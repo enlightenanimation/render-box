@@ -7,6 +7,7 @@ Model-written semantic SVG as visual code with a render-and-compare fidelity che
 - Source: https://github.com/csu-jpg/vcode
 - Pinned at: 7cc81a8c9a14feafaf24a8d57b6f64e49fee0a0a
 - Licence: unknown
+- First published 2025-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/CSU-JPG/VCode)
 - Also called: VCode, image to svg code, svg code, vcode
 
 ## Links

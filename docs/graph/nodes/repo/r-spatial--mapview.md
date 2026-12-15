@@ -7,6 +7,7 @@ R package for interactive inspection of spatial data on switchable basemaps.
 - Source: https://github.com/r-spatial/mapview
 - Pinned at: a393c70fef067c4c24d5a3299e35a671c90542bd
 - Licence: GPL-3.0
+- First published 2015-08-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/r-spatial/mapview)
 - Also called: mapview r
 
 ## Links

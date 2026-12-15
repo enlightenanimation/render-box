@@ -5,6 +5,7 @@ Method · `method:analyse-a-motion-matching-feature-matrix-before-tuning`
 Export the motion database poses and feature matrix to CSV, check their frame counts agree, drop all-zero components, normalise, and plot distributions and runtime best-match frames before changing feature weights.
 
 - Source: https://github.com/o3de/o3de/blob/0e3bc3e558723d652ec73122524f46dacac3f739/Gems/MotionMatching/JupyterNotebooks/FeatureAnalysis.ipynb
+- First published 2021-04-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/o3de/o3de)
 - Also called: animation database analysis, feature matrix, learned motion matching, motion matching
 
 ## When to use

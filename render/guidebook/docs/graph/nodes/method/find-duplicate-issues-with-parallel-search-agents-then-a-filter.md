@@ -5,6 +5,7 @@ Method · `method:find-duplicate-issues-with-parallel-search-agents-then-a-filte
 Check eligibility, summarize the issue with one agent, search with several agents using different keywords, then a separate agent removes false positives before commenting.
 
 - Source: https://github.com/anthropics/claude-code/blob/c068eb9daee2cfc131507abe755b05bfddd334d1/CHANGELOG.md
+- First published 2025-02-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/anthropics/claude-code)
 - Also called: false positive filter, issue dedupe, parallel agents
 - 'false positive filter' also names, in rank order: `method:re-verify-upstream-agent-findings-against-source-evidence`
 - 'parallel agents' also names, in rank order: `method:run-parallel-fix-agents-on-file-disjoint-batches-with-one-coordinator-verify`

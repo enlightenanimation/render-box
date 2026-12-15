@@ -6,6 +6,7 @@ Render an orbit video of a low-detail 3D asset, upscale it with a video super-re
 
 - Source: https://arxiv.org/html/2406.00609v1
 - Status: proposed
+- First published 2024-06-02 (day; first version of the paper) · [source](https://arxiv.org/abs/2406.00609v1)
 - Also called: 3D super resolution, SuperGaussian
 - 'supergaussian' also names, in rank order: `paper:supergaussian`
 

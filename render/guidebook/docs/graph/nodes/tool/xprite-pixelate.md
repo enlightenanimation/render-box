@@ -8,6 +8,7 @@ Recovers pixel art's grid and palette from an upscaled or blurred image (WebAsse
 - Pinned at: 0.2.3
 - Licence: MIT
 - Status: in the open image
+- First published 2026-10-31 (day; package created on npm) · [source](https://www.npmjs.com/package/@xprite/pixelate?activeTab=versions)
 
 ## Links
 

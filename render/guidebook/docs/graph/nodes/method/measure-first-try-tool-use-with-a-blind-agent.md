@@ -5,6 +5,7 @@ Method · `method:measure-first-try-tool-use-with-a-blind-agent`
 Give a fresh agent only each tool's name and first sentence, have it write the calls it would type for realistic requests, run them dry, and read the ones that ran as carefully as the failures; teach misses through help text without adding flags.
 
 - Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/tests/test_contract.py
+- First published 2026-09-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/kajisho5/ffmpeg-skill)
 - Also called: argparse prefix trap, blind agent calls, first try probe, tool discoverability
 
 ## When to use

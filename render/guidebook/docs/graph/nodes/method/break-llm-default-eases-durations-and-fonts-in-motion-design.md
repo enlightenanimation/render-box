@@ -5,6 +5,7 @@ Method · `method:break-llm-default-eases-durations-and-fonts-in-motion-design`
 Counter the habits models fall into in generated motion graphics: vary eases and durations per tween, ban the most common training-data fonts, declare a palette and real content before writing HTML.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/SKILL.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: AI-looking motion, banned fonts, house style, motion principles
 - 'motion principles' also names, in rank order: `method:animation-systems`
 

@@ -5,6 +5,7 @@ Method · `method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels
 Language models write tables, distributions, constraints and tests, never pixels: a world is plan rows, light-derived colour ramps, surface rows and species rows with cited authorities; sprites store materials, never colour, and a GPU compositor quantises to a scene palette.
 
 - Source: https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f811481a2986b/AGENTS.md
+- First published 2026-11-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/trinity-works/frostwind)
 - Also called: data-driven pixel art, derived sprites, frostwind, procedural pixel art, world compiler
 - 'frostwind' also names, in rank order: `repo:trinity-works/frostwind`
 - 'procedural pixel art' also names, in rank order: `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`

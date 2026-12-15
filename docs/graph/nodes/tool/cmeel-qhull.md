@@ -8,6 +8,7 @@ Qhull's convex hulls and Delaunay triangulations, as a cmeel wheel.
 - Pinned at: 8.0.2.1
 - Licence: Qhull
 - Status: in the open image
+- First published 2023-08-17 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/cmeel-qhull/#history)
 
 ## Links
 

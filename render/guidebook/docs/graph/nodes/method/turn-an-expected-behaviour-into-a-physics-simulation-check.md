@@ -6,6 +6,7 @@ State a behaviour (stands, holds on a slope, floats), pick an engine and world s
 
 - Source: https://github.com/partcad/partcad/blob/1e358c3fe054f065ba7e69f849b0ecbd3fc46286/ai-agents/common/skills/gen-assembly/SKILL.md
 - Licence: Apache-2.0
+- First published 2023-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/partcad/partcad)
 - Also called: fea from simulation, mujoco check, simulation test
 
 ## When to use

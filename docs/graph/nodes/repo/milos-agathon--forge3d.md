@@ -7,6 +7,7 @@ Rust/wgpu terrain and cartography renderer with a Python API: path-traced terrai
 - Source: https://github.com/milos-agathon/forge3d
 - Pinned at: 85b620c58c88c483c0e221381b3cce212cc53df5
 - Licence: MIT
+- First published 2025-07-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/milos-agathon/forge3d)
 - Also called: 3d map rendering python, forge3d, terrain renderer
 
 ## Links

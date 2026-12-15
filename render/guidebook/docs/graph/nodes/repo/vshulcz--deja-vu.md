@@ -7,6 +7,7 @@ Indexes local session histories from 43 coding agents so code and context can be
 - Source: https://github.com/vshulcz/deja-vu
 - Pinned at: e4479947938f31600795ab99b3d33c1282ecef0f
 - Licence: MIT
+- First published 2026-07-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/vshulcz/deja-vu)
 - Also called: deja-vu
 - 'deja vu' also names, in rank order: `method:recall-past-agent-sessions-before-edits-debugging-and-absence-claims`
 

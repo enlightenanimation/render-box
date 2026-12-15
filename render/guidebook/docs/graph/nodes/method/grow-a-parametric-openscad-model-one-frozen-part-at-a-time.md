@@ -5,6 +5,7 @@ Method · `method:grow-a-parametric-openscad-model-one-frozen-part-at-a-time`
 Plan an ordered list of physical parts from text and a reference image, have a reviewer only add or sharpen parts, then generate OpenSCAD for exactly one part per step against renders of what exists, freezing each part once accepted.
 
 - Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/prompts/plan_system.md
+- First published 2026-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/SpatiaOS/Procedura)
 - Also called: image to OpenSCAD, parametric model agent, part by part CAD
 - 'image to openscad' also names, in rank order: `repo:spatiaos/procedura`
 

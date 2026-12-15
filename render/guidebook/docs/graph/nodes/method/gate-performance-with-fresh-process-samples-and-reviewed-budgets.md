@@ -5,6 +5,7 @@ Method · `method:gate-performance-with-fresh-process-samples-and-reviewed-budge
 Benchmark each user path in fresh child processes on synthetic fixed inputs, record every sample with CPU time and peak memory, compare medians to reviewed budget constants, and rerun a failed phase once end to end.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/benchmarks/AGENTS.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: benchmark gate, perf regression ci, performance budget
 
 ## When to use

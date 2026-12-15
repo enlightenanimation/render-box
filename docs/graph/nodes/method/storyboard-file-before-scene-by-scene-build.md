@@ -5,6 +5,7 @@ Method · `method:storyboard-file-before-scene-by-scene-build`
 Make the model write a storyboard document (time, picture, on-screen text, transition per scene) for approval, then build and render one scene at a time.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/spec/examples/create-video-storyboard/SKILL.md
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: plan then build video, scene by scene remotion, storyboard.md first
 
 ## When to use

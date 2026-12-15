@@ -5,6 +5,7 @@ Method · `method:rewrite-edit-prompts-into-the-training-caption-style`
 Before an image or video edit, have a language model rewrite the user's short instruction into the dense, structured, visually grounded captions the edit model was trained on.
 
 - Source: https://github.com/nv-tlabs/ChronoEdit/blob/37b0da51d8a42928b23e84cc998bba200c246e57/docs/PROMPT_GUIDANCE.md
+- First published 2025-09-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/nv-tlabs/ChronoEdit)
 - Also called: caption distribution, chronoedit prompts, prompt enhancer
 - 'prompt enhancer' also names, in rank order: `method:expand-short-requests-with-the-model-family-enhancer-prompt`, `method:rewrite-an-image-request-in-ordered-committed-steps`, `method:rewrite-short-prompts-with-an-llm-before-generation`
 

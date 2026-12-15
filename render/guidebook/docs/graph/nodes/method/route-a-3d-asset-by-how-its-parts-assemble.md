@@ -5,6 +5,7 @@ Method · `method:route-a-3d-asset-by-how-its-parts-assemble`
 Decide code-spec, asset pack or image-to-3D generation by the subject's assembly topology, not by how hard-surfaced it sounds.
 
 - Source: https://github.com/OpenDCAI/GameFactory-3A/blob/7a066e580d9d801379b317933861e9de53c3af03/agent_skills/asset_qa/3d_object/SKILL.md
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenDCAI/GameFactory-3A)
 - Also called: asset routing, code asset vs generate, procedural vs image-to-3d
 
 ## When to use

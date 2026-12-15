@@ -7,6 +7,7 @@ Autoregressive chunked video model; ships ComfyUI graphs for t2v, i2v and contin
 - Source: https://github.com/sandai-org/magi-1
 - Pinned at: 0fcefdef8ce2df37a3b8890979433c06eb003328
 - Licence: Apache-2.0
+- First published 2025-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/SandAI-org/MAGI-1)
 - Also called: magi, magi-1, magi-1 video
 
 ## Links

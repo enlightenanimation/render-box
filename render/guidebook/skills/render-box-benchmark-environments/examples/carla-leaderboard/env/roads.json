@@ -1,0 +1,40 @@
+{
+ "kind": "render.roads.v1",
+ "map": "Town12",
+ "notes": "route.xml's waypoints as the ego's route on the town CARLA holds; the start heading is not in the route file (0 stands here), and the two scenarios stay in route.xml",
+ "actors": [
+  {
+   "id": "ego",
+   "type": "car",
+   "ego": true,
+   "position": [
+    983.5,
+    5382.2,
+    0.0
+   ],
+   "speed": 0.0,
+   "route": [
+    [
+     824.2,
+     5575.3,
+     371.0
+    ],
+    [
+     605.5,
+     5575.5,
+     370.0
+    ],
+    [
+     497.5,
+     5718.3,
+     368.0
+    ],
+    [
+     516.3,
+     5897.4,
+     364.0
+    ]
+   ]
+  }
+ ]
+}

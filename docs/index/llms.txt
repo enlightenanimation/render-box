@@ -9,7 +9,11 @@ This is the short map. The full one, with every field, is `docs/index/index.json
 ## Start here
 
 - `README.md`: What the engine does, shown in pictures, and where to begin.
+- `docs/loop.md`: The eight steps every project follows: look first, look up, source only, one trigger, judge, climb.
+- `docs/grid-list.md`: Every project type, style, simulation task type and physical system on one page, to pick from.
 - `docs/agents.md`: Connecting an agent over MCP, the skills, worlds and sessions, and the studio kit.
+- `skills/render-box-planning/SKILL.md`: Define the creative goal, find the method and style, and judge the result.
+- `skills/render-box-worlds/SKILL.md`: Reopen or branch a project, render a numbered source version and compare results.
 - `skills/render-box/SKILL.md`: The call flow every render uses: ops, inputs, calls, outputs, errors.
 - `docs/first-render.md`: Installing the engine, one verified render, the usual snags and what it runs on.
 - `skills/render-studio/SKILL.md`: The router for a staged film: picks the next stage, its route and skill.
@@ -92,9 +96,13 @@ Routes for the shots stage:
 
 Skills that hold for every stage:
 
-- `skills/render-studio/SKILL.md`: Run a staged animation-studio film on Render Box, from brief to delivery, and pick the next stage, its route and its skill.
+- `skills/render-studio/SKILL.md`: Run a staged studio production on Render Box, from brief to delivery, and pick the next stage, its route and its skill.
 - `skills/render-studio-frames-are-film/SKILL.md`: The owner rule that every frame of a studio film is a photographed or painted scene, never a slide, card or web page, and the not-slide check (prompt, DOM and FFmpeg lints, OCR, flat rectangles,...
 - `skills/render-studio-gates/SKILL.md`: Run the gate that ends every studio stage: build and hash the evidence pack, run the numeric checks, plan and send a batched vote of three model reviewers from different families, reduce it, sign...
+- `skills/render-studio-layout/SKILL.md`: Stage and shoot every shot of a production in 3D or on paper before animation - cameras, lenses, set and character positions, field and camera path - so boards become shots that cut together.
+- `skills/render-studio-plate-matchmove/SKILL.md`: Take live-action plates into a VFX shot - turnover and ingest with one colour pipeline, camera and object matchmove, roto, paint and prep to clean plates - so CG and compositing sit on the footage.
+- `skills/render-studio-review/SKILL.md`: Run dailies and reviews for any production - versions shown at a fixed rhythm, notes recorded against shot and version, approvals that release work to the next stage, client rounds and proofs - so...
+- `skills/render-studio-virtual-production/SKILL.md`: Plan and prepare an LED-wall (in-camera VFX) shoot - scope, virtual art department, virtual scout, previs and techvis, wall content in real time or as 2D plates, colour calibration and wall tests,...
 
 ## The studio kit
 
@@ -127,156 +135,446 @@ Check ids, by what reports them (the index lists the skills that name each):
 Each package skill teaches one kind of work; load it before you use the tools it names.
 
 - `skills/render-box/SKILL.md`: Render video, images, 3D, documents and diagrams with Render Box (MCP at /render/mcp, REST under /render) with ops_list, call_start, call_wait and call_get. Tools: aiohttp, blender, ffmpeg, graphviz, hyperframes, manim, mermaid-cli, python, typst, util-linux-setpriv, uv.
+- `skills/render-box-2d-sprite-tileset-and-ui-kit/SKILL.md`: Make a 2D game asset pack - character animation frames, a packed atlas with its data file, a tileset on a strict grid with a sample map, icons, and a UI kit with nine-slice pieces and button... Tools: blender, boxes, godot, lottie-web, pillow.
 - `skills/render-box-3d-assets/SKILL.md`: Prepare MuJoCo collision hulls and Gaussian splats from depth or solved views. Tools: assimp, blender, build123d, cadquery-ocp-novtk, coacd, draco3dgltf, f3d, gltf-transform, gltf-validator, gltfpack, kiln, libtbb12, manifold3d, meshoptimizer, mujoco, mve, mvs-texturing, numpy, rtree, three, trimesh, usd-core.
 - `skills/render-box-3d-code-eval/SKILL.md`: Score any LLM-written 3D program (build123d CAD, Blender Python, a mesh-writing script) against a reference shape on Render Box - run it, check it executed, measure six silhouettes and the Chamfer... Tools: blender, build123d, numpy, trimesh.
-- `skills/render-box-audio/SKILL.md`: Check RMS, peak level, band energy and CLAP reference similarity. Tools: beat-this, beat_this-final0, beat_this-small0, ffmpeg, fluidsynth, h5py, librosa, mido, musescore-general-soundfont, numpy, opentimelineio, pyloudnorm, sadie-ii-d2-48k, soxr.
-- `skills/render-box-blender/SKILL.md`: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Tools: blender.
-- `skills/render-box-chemistry/SKILL.md`: Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with... Tools: ase, blender, cantera, mdanalysis, numpy, posebusters, pymatgen, pyscf, python, rdkit, selfies, spyrmsd, tblite, torch, transformers.
+- `skills/render-box-3d-game-ready-model-and-prop/SKILL.md`: Build or optimise a 3D asset a game engine can load - real scale, clean pivot, a triangle budget, UVs, baked base colour, normal and packed occlusion-roughness-metallic maps, levels of detail,... Tools: blender, gltfpack, meshoptimizer, numpy, pillow, py-dem-bones.
+- `skills/render-box-3d-print-and-cad-part/SKILL.md`: Make a real part from dimensions - a bracket, an enclosure, a knob, a gear blank, an adapter, a jig or a replacement piece - as a parametric script that builds an exact STEP file and a watertight... Tools: blender, build123d.
+- `skills/render-box-app-and-website-demo/SKILL.md`: Make a demo or launch video for software - screens rebuilt as clean layers with real text, an eased cursor, press states, zooms to the active region, captions timed from a voice, music and... Tools: boxes.
+- `skills/render-box-architecture-and-interior-walkthrough/SKILL.md`: Show a building or a room before it exists - a set of interior or exterior stills, a slow camera walkthrough of 20 to 40 seconds, a day and night pair, a renovation before and after, an isometric... Tools: blender, boxes.
+- `skills/render-box-assembly-and-instruction-guide/SKILL.md`: Make wordless assembly or installation instructions from a CAD model or meshes: a parts page, one step page per join with arrows and counts, line art as a print PDF, and an optional assembly... Tools: boxes.
+- `skills/render-box-audio/SKILL.md`: Check RMS, peak level, band energy and CLAP reference similarity. Tools: beat-this, beat_this-final0, beat_this-small0, ffmpeg, fluidsynth, h5py, lavasr-denoiser, lavasr-v2-enhancer, librosa, mido, musescore-general-soundfont, numba, numpy, opentimelineio, pyloudnorm, sadie-ii-d2-48k, soxr, vocos.
+- `skills/render-box-audio-visualizer-and-lyric-video/SKILL.md`: Make a picture that follows a supplied track - a spectrum visualizer, a waveform or podcast audiogram, a lyric or karaoke video with word-timed type, a piano-roll from MIDI, a reactive 3D scene or... Tools: beat-this, beat_this-final0, beat_this-small0, blender, ffmpeg, librosa, numpy, soundfile.
+- `skills/render-box-benchmark-environments/SKILL.md`: Produce the environments of a robot benchmark (LIBERO, Meta-World, robosuite, ManiSkill, the Control Suite, Habitat and 290 more) with Render Box: look up the suite's verdict and page, write the... Tools: blender, boxes, build123d, d2, gymnasium, matplotlib, mink, mujoco, numpy, pd, pin, python, robosuite, scipy, torch.
+- `skills/render-box-benchmark-task-with-verifier/SKILL.md`: Build a task that scores someone else's work: a robot task with a success test, a simulation exercise with a hidden reference answer, an agent exam item, a regression suite for a simulator or... Tools: gymnasium, mujoco, robosuite, scipy.
+- `skills/render-box-blender/SKILL.md`: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Tools: blender, boxes, lottie-web, numpy, pin, tony-mc-mapface.
+- `skills/render-box-brand-identity-and-style-guide/SKILL.md`: Make a brand identity and its guidelines: logo lockups and clear space, a palette with measured contrast pairs, a type scale, icons and usage rules, as a guidelines PDF and an asset kit. Tools: boxes, leonardo-contrast-colors, satori.
+- `skills/render-box-broll-and-plates/SKILL.md`: Make b-roll, establishing shots and background plates on the hosted service in one shot from text or references, then grade and cut them in Render Box. Tools: the engine's ops only.
+- `skills/render-box-card-game-deck/SKILL.md`: A deck of playing or trading cards from a card list: one template, art for each card, names, costs and rules text that fit, card backs and print-ready sheets with bleed. Tools: boxes.
+- `skills/render-box-channel-and-broadcast-package/SKILL.md`: Make a matched graphics kit for a channel, show or stream - opener, outro or end screen, name straps in two sizes, transitions, subscribe or alert animation, stream frames and loops - all sharing... Tools: blender, boxes, gstreamer, lottie-web, ntsc-rs.
+- `skills/render-box-character-sheet-from-references/SKILL.md`: Make a character sheet from multimodal references on the hosted service - an omni model generates a 360 degree turnaround video of the character speaking varied lines with varied expressions, then... Tools: blender, sface-2021dec.
+- `skills/render-box-character-showcase-and-turnaround/SKILL.md`: Present one character - a looping turntable, beauty stills, clay and wireframe passes, a model sheet, a pose sheet and an expression sheet - from a supplied model, a built figure or a 2D puppet. Tools: blender, lottie-web, pin.
+- `skills/render-box-chemistry/SKILL.md`: Build, relax and move molecules and crystals on Render Box's CPU machines (chem.run, from SMILES, SELFIES, a structure file or an ASE, PySCF, Cantera or pymatgen script) and grade the result with... Tools: ase, blender, boxes, cantera, mdanalysis, numpy, posebusters, pymatgen, pyscf, python, rdkit, selfies, spyrmsd, tblite, torch, transformers.
 - `skills/render-box-cinematic-short/SKILL.md`: Coordinate a short scene with people in it as a swarm on one world. Tools: ffmpeg, pd, python.
-- `skills/render-box-cutout-inpaint/SKILL.md`: Cut a subject out of a picture with image.cutout from a mask (made by image.remove_background or image.segment), and fill a masked hole with the lama-fp32 inpainting model in sandbox.run on Render... Tools: birefnet-general, birefnet-general-lite, lama-fp32, numpy, onnxruntime, pillow, python, rembg, rembg-isnet-general-use, rembg-u2net, sam2.1-hiera-small.
-- `skills/render-box-detect-track-depth/SKILL.md`: Find objects, follow one through a clip and measure relative depth on Render Box with sandbox.run (RF-DETR Small and Seg Small, the VitTrack tracker in OpenCV, Video Depth Anything Small,... Tools: alicevision, av, ffmpeg, grounding-dino-tiny, opencv-contrib-python, opencv-python-headless, rf-detr-seg-small, rf-detr-small, rfdetr, supervision, torch, torchvision, video-depth-anything-code, video-depth-anything-small, vittrack-2023sep.
-- `skills/render-box-documents-diagrams/SKILL.md`: Make documents and diagrams on Render Box with typst.compile (PDF or page images), mermaid.render and graphviz.render (SVG, PNG, PDF), and prove the result. Tools: chrome-headless-shell, graphviz, matplotlib, mermaid-cli, plotly, pypdfium2, texlive, typst, uharfbuzz, vex.
-- `skills/render-box-game-engines-physics/SKILL.md`: Simulate MuJoCo controllers, fit motion trajectories, and generate hair, crowd and fluid caches. Tools: d3, daqp, ffmpeg, godot, gymnasium, jolt-physics, kaplay, mesa-vulkan-drivers, mink, mujoco, node, phaser, pixi.js, playcanvas, qpsolvers, rapier2d-compat, rapier3d-compat, robosuite, xvfb.
-- `skills/render-box-generators/SKILL.md`: Choose between hosted SuperDirector generation, a direct provider such as MiniMax H3 and an engine pass. Tools: hyperframes, opencolorio, thorvg-python.
-- `skills/render-box-glsl/SKILL.md`: Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, fire, haze, light and procedural surface layers), with seekable time, exact loops and checks for NaNs, determinism... Tools: blender, glslang, lottie-web.
-- `skills/render-box-identity/SKILL.md`: Face swap, voice cloning from recorded performances, human identity alignment and motion capture. Tools: deep-filter, librosa, mediapipe, numpy, onnxruntime, openvoice-lite, openvoice-v2-converter, pillow, pin, pyloudnorm, python, sface-2021dec, speechbrain, torch, torchaudio, transformers, yunet-2023mar.
-- `skills/render-box-image-convert-vector/SKILL.md`: Convert, resize and blur images with image.convert (libvips), lay many pictures on one labelled sheet with image.sheet (Pillow), rasterise or convert SVG with svg.render (resvg, librsvg), and... Tools: ffmpeg, imagemagick, librsvg, libvips, numpy, pillow, resvg, resvg-js, sharp, sharp-libvips, svgo, vtracer, xprite-pixelate.
-- `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: dash, mediainfo, mlt, pysubs2, shaka-packager, whisper.cpp.
+- `skills/render-box-comic-page-and-webtoon-strip/SKILL.md`: Still sequential art: a printed comic page, a newspaper strip or a vertical scrolling webtoon episode, with panels, gutters, balloons and lettering, delivered for print or for the scroll. Tools: boxes.
+- `skills/render-box-course-lab-and-tutorial/SKILL.md`: Write a simulation lab or tutorial that teaches: a hand-out with starter code and an autograder, a worked walk-through, a notebook series, a workshop exercise the learner runs and a grader checks. Tools: gymnasium, mink, mujoco, numpy, robosuite, scipy.
+- `skills/render-box-cutout-inpaint/SKILL.md`: Cut a subject out of a picture with image.cutout from a mask (made by image.remove_background or image.segment), and fill a masked hole with the lama-fp32 inpainting model in sandbox.run on Render... Tools: alicevision, birefnet-general, birefnet-general-lite, blender, boxes, ffmpeg, geocalib, hand_landmarker.task, kornia, lama-fp32, mediapipe, mujoco, numpy, onnxruntime, opencolorio, opencv-contrib-python, openexr, openimageio, pillow, pin, poselib, postprocessing, python, rembg, rembg-isnet-general-use, rembg-u2net, rtmlib, sam2.1-hiera-small, sea-raft-code, sea-raft-m-spring, spark, three.
+- `skills/render-box-data-and-documentary-story/SKILL.md`: Tell one claim with data or archive - an animated chart, a bar chart race, a map with a route, a timeline, a single statistic, or a documentary chapter from stills - where every number traces to... Tools: boxes, d3, hyperframes, manim.
+- `skills/render-box-demonstration-generation/SKILL.md`: Generate episodes of a task done correctly without teleoperation: training data for an imitation policy, a reference set for a benchmark, test traffic for an evaluation, with observations, actions... Tools: mujoco.
+- `skills/render-box-detect-track-depth/SKILL.md`: Find objects, follow one through a clip and measure relative depth on Render Box with sandbox.run (RF-DETR Small and Seg Small, the VitTrack tracker in OpenCV, Video Depth Anything Small,... Tools: alicevision, av, boxes, ffmpeg, grounding-dino-tiny, opencv-contrib-python, opencv-python-headless, rf-detr-seg-small, rf-detr-small, rfdetr, supervision, torch, torchvision, video-depth-anything-code, video-depth-anything-small, vittrack-2023sep.
+- `skills/render-box-digital-twin/SKILL.md`: Keep a simulation true to one particular real system over time: the model, its parameters with uncertainty and the logs that justify them under version, with a rule for when to fit again. Tools: blender, fmpy, mujoco.
+- `skills/render-box-documents-diagrams/SKILL.md`: Make documents and diagrams on Render Box with typst.compile (PDF or page images), mermaid.render and graphviz.render (SVG, PNG, PDF), and prove the result. Tools: boxes, chrome-headless-shell, d2, graphviz, matplotlib, mermaid-cli, plotly, pypdfium2, texlive, typst, uharfbuzz, vex.
+- `skills/render-box-engineering-report-with-plots/SKILL.md`: Write the document a reviewer signs off from simulation results: a client report, a design review pack, a lab report, a methods appendix, with each claim tied to its evidence. Tools: blender, matplotlib, mujoco, numpy, pyvista, scipy, typst.
+- `skills/render-box-environment-and-diorama/SKILL.md`: Build a place with no characters - a landscape, a forest clearing, a street, a room as a mood piece, a floating island or a bounded diorama block - as one hero still and one slow camera move or... Tools: blender, boxes, geocalib.
+- `skills/render-box-explainer/SKILL.md`: Make a narrated explainer - script, voice, storyboard, scenes timed to the voice, music, effects and a social cut - as flat 2D, whiteboard, maths lesson, isometric or 3D, e-learning chapters, kids... Tools: blender, boxes, chrome-headless-shell, lavasr-denoiser, lavasr-v2-enhancer, manim, pin, svg2roughjs, ttyd, vhs, vizzu.
+- `skills/render-box-explainer-film-of-a-simulation/SKILL.md`: Make a film that shows what a simulation found, with every number on screen taken from the data: a protein opening, a chaotic three-body orbit, an evacuation study, a standing wave, a robot fall test. Tools: manim, matplotlib, pyvista, three.
+- `skills/render-box-exploded-view-assembly-film/SKILL.md`: Take a product or machine apart and put it back in order - parts fly out along their assembly axes in a numbered sequence, with labels, cut-aways and a parts list - from a CAD model or a mesh, as... Tools: the engine's ops only.
+- `skills/render-box-failure-and-stress-test/SKILL.md`: Find how a design, a scene or a controller fails: where it tips, what push knocks it over, which start states break it, how far a parameter can drift, as a set of counterexamples and a margin. Tools: numpy, scipy.
+- `skills/render-box-game-engines-physics/SKILL.md`: Simulate MuJoCo controllers, fit motion trajectories, and generate hair, crowd and fluid caches. Tools: blender, d3, daqp, ffmpeg, godot, gymnasium, jolt-physics, kaplay, kaplay, mesa-vulkan-drivers, mink, mujoco, node, numpy, pixi.js, playcanvas, qpsolvers, rapier2d-compat, rapier3d-compat, robosuite, sgp4, xvfb.
+- `skills/render-box-game-or-toy-physics-prototype/SKILL.md`: Make physics that is fun or clear rather than accurate: a marble run, a physics puzzle, a catapult game, a ragdoll, a pinball table, a stacking toy, as a small project that runs on a fixed clock... Tools: ffmpeg, godot, gymnasium, kaplay, kaplay, mujoco, playcanvas, xvfb.
+- `skills/render-box-game-trailer-and-store-capsule/SKILL.md`: Cut a game trailer from gameplay captures and make the store art that goes with it - a gameplay, launch, feature or announcement trailer cut on the beats of its music, a short vertical clip of one... Tools: the engine's ops only.
+- `skills/render-box-game-vfx-and-particle-effect/SKILL.md`: Make a short game effect - a hit spark, an explosion, a fire or smoke loop, a magic burst, a trail or an aura - as a flipbook sprite sheet with its frame data, a transparent frame sequence and a... Tools: blender, godot, pillow, quarks.core, spark, three, three.quarks.
+- `skills/render-box-generators/SKILL.md`: Choose between hosted SuperDirector generation, a direct provider such as MiniMax H3 and an engine pass. Tools: hyperframes, opencolorio, pin, selfies, thorvg-python, yt-dlp, yt-dlp-ejs.
+- `skills/render-box-geometry-clean-up-meshing-and-case-setup/SKILL.md`: Take geometry from CAD or a scan to a runnable solver case: a watertight surface, a volume mesh that meets a quality floor, named boundaries and case files, with a mesh-independence check. Tools: boxes, mujoco.
+- `skills/render-box-glsl/SKILL.md`: Write a GLSL ES 3.00 fragment shader for glsl.render on Render Box (sky, water, fire, haze, light and procedural surface layers), with seekable time, exact loops and checks for NaNs, determinism... Tools: babylonjs, blender, chrome-headless-shell, d3, ffmpeg, glslang, godot, hyperframes, lottie-web, manim, msdfgen, numpy, opencv-contrib-python, opentype.js, p5, picosvg, pillow, pmtiles, pmtiles-js, resvg, rhubarb, skia-pathops, svg2roughjs, svgpathtools, svgwrite, three, vizzu, vtracer.
+- `skills/render-box-hardware-design-check/SKILL.md`: Check a hardware design in simulation before it is built: range and clearance, holding and peak actuator effort, duty cycle, load cases, with a margin for each requirement. Tools: build123d, coal, fmpy, mujoco.
+- `skills/render-box-hosted-voice-music-and-effects/SKILL.md`: Make narration, dialogue, a designed voice, sound effects and music on the hosted service in one shot, then measure and mix them with Render Box. Tools: the engine's ops only.
+- `skills/render-box-identity/SKILL.md`: Face swap, voice cloning from recorded performances, human identity alignment and motion capture. Tools: audioseal, c2pa-python, c2pa-python, deep-filter, face_landmarker.task, librosa, mediapipe, numpy, onnxruntime, openvoice-lite, openvoice-v2-converter, pillow, pin, pyloudnorm, python, sface-2021dec, speechbrain, torch, torchaudio, transformers, yunet-2023mar.
+- `skills/render-box-image-convert-vector/SKILL.md`: Convert, resize and blur images with image.convert (libvips), lay many pictures on one labelled sheet with image.sheet (Pillow), rasterise or convert SVG with svg.render (resvg, librsvg), and... Tools: absl-py, ffmpeg, godot, imagemagick, librsvg, libvips, lottie-web, numpy, picosvg, pillow, resvg, resvg-js, sharp, sharp-libvips, svgo, vtracer, xprite-pixelate.
+- `skills/render-box-imitation-learning-and-small-vision-language-action-policies/SKILL.md`: Train a policy that repeats a demonstrated skill from camera images and joint state, and measure its success rate: pick and place, insertion, bimanual transfer, opening a drawer. Tools: the engine's ops only.
+- `skills/render-box-imitation-learning-from-demonstrations/SKILL.md`: Train a policy that repeats a demonstrated skill from camera images and joint state, and measure its success rate: pick and place, insertion, bimanual transfer, opening a drawer. Tools: the engine's ops only.
+- `skills/render-box-infographic-and-diagram/SKILL.md`: Make a finished still that explains with structure - a chart, a flow diagram, a labelled cutaway, a timeline, a comparison or a full infographic - as SVG, PNG and PDF from code, with every label... Tools: antv-infographic, boxes, chrome-headless-shell, d3, vizzu.
+- `skills/render-box-interactive-piece/SKILL.md`: Make something a visitor plays with in a browser - a web toy that follows the pointer, a shader with sliders, a seeded generative piece that changes on a click, a one-screen micro-game, an... Tools: chrome-headless-shell, d3, godot, hyperframes, kaplay, kaplay, pixi-dragonbones-runtime, pixi.js, spark, three, three-module, three.meshline.
+- `skills/render-box-interactive-simulation-demo/SKILL.md`: Build a page that runs a simulation live and lets a person change it: drag a planet and see the orbit, set a slit width and watch the diffraction pattern, push a robot arm in the browser. Tools: 3dmol, chrome-headless-shell, mujoco, onnxruntime-web, playcanvas, three.
+- `skills/render-box-investor-pitch-film/SKILL.md`: Make a 60 to 120 second fundraising film - problem, product, traction, team, the ask - with charts drawn exactly from the supplied numbers, a voice from the script, captions and an end card. Tools: vizzu.
+- `skills/render-box-join-subtitles-package/SKILL.md`: Join rendered parts into one file with media.join (stream copy or re-encode), attach subtitles as a separate track with ffmpeg.run and audio.transcribe, verify the result with media.verify, and... Tools: dash, ffmpeg, mediainfo, mlt, numpy, opencv-contrib-python, pysubs2, shaka-packager, whisper.cpp.
+- `skills/render-box-key-art-poster-and-cover-still/SKILL.md`: Make one finished picture and its crops, usually with a title - a film poster, an album cover, a video thumbnail, a game capsule set, a book cover, a hero render for print - with the title set as... Tools: blender, numpy.
 - `skills/render-box-lottie-thorvg/SKILL.md`: Author a Lottie (Bodymovin JSON) element, render it with lottie.render in Chrome and with ThorVG on the CPU, prove the two agree, and lay its alpha layer into a painted or rendered plate; load it... Tools: blender, chrome-headless-shell, lottie-web, thorvg-python.
 - `skills/render-box-manim/SKILL.md`: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and... Tools: blender, manim, manimpango, pycairo.
+- `skills/render-box-map-story-and-terrain-flythrough/SKILL.md`: Tell a journey or a place on a map - a camera flies over real-scale terrain or a globe, a route draws itself, places are pinned and named, and the story moves leg by leg - from elevation data, a... Tools: blender, osmnx, pin, turf.
+- `skills/render-box-mapping-localisation-and-navigation/SKILL.md`: Make a mobile robot find its way in simulation: a world with a true floor plan, range and odometry readings, a map, a pose estimate, a path and a drive that reaches the goal, each scored against... Tools: boxes, mujoco, open3d.
 - `skills/render-box-materials/SKILL.md`: Make tileable physically based materials on Render Box with material.synth - a small graph of real material names (Brick, Concrete, Rust, Stainless Steel, 122 measured in Physically Based's CC0... Tools: blender, colour-science, openexr, openimageio.
 - `skills/render-box-merge/SKILL.md`: Settle a Render Box merge that world_merge could not finish (conflicts/ records, a derived file to rebuild, a .blend or generated media changed on both sides), recording every decision with its... Tools: blender, mujoco, pin.
-- `skills/render-box-pages/SKILL.md`: Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Tools: babylonjs, chrome-headless-shell, d3, hyperframes, lottie-web, p5, three.
-- `skills/render-box-procedural/SKILL.md`: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader,... Tools: blender, numpy, pillow, python, three.
-- `skills/render-box-read-text/SKILL.md`: Read text out of images and PDFs on Render Box with rapidocr, python-doctr and pypdfium2 in sandbox.run (tesseract on both images), and prove the reading against a known sentence. Tools: ch_PP-OCRv5_det_mobile, ch_PP-OCRv5_rec_mobile, doctr-crnn_mobilenet_v3_small_pt, doctr-crnn_vgg16_bn, doctr-db_mobilenet_v3_large, doctr-fast_base, en_PP-OCRv5_rec_mobile, numpy, pillow, pypdfium2, python, python-doctr, rapidocr, typst.
+- `skills/render-box-molecular-and-cellular-animation/SKILL.md`: Make molecules, proteins and cells visible - structures from real coordinates, motion from a trajectory or a simulation, scale and time stated - in ball-and-stick, space-filling, surface or... Tools: the engine's ops only.
+- `skills/render-box-motion-comic/SKILL.md`: Drawn comic panels brought to life: layered art with parallax camera moves, balloons timed to a voice or read pace, panel transitions, sound and score. Tools: the engine's ops only.
+- `skills/render-box-motion-planning-and-inverse-kinematics/SKILL.md`: Find a pose or a path that respects geometry: joint angles that put a hand, foot or tool at a target, a collision-free motion, a timed trajectory inside speed and acceleration limits, a route... Tools: coal, daqp, mink, mujoco, numpy, pd, pin, qpsolvers, scipy.
+- `skills/render-box-museum-object-study/SKILL.md`: Study one object as a museum would show it - a slow turntable, raking light that reveals surface, close details with captions, a scale bar and provenance - from a scan, a photo set or a model, as... Tools: model-viewer, postprocessing, spark, three, three-gpu-pathtracer, three-mesh-bvh.
+- `skills/render-box-music-video/SKILL.md`: Make a film cut to a song - a performance, concept, narrative or animated music video, a score-first piece where the music and the picture are written together, or a fast vertical edit that hits... Tools: basic-pitch, beat-this, beat_this-final0, beat_this-small0, blender, librosa, python-stretch, soundfile, vhs.
+- `skills/render-box-natural-talking-head/SKILL.md`: Make natural talking-head footage of an invented character on the hosted service - generate the whole performance (head turns, eyes, shoulders and hands moving with the words) from the character... Tools: blender.
+- `skills/render-box-packaging-and-label-design/SKILL.md`: Make packaging or a label as a print-ready flat dieline - panels, bleed, folds, live text, barcode area - and 3D mockups made from that same flat. Tools: boxes, jsbarcode, qrcode.
+- `skills/render-box-pages/SKILL.md`: Turn a web page into video, a still or a PDF on Render Box (web.capture, web.snapshot, web.pdf) from HTML, CSS, Web Animations, Three.js, Babylon.js, p5.js, D3 or Lottie. Tools: babylonjs, boxes, chrome-headless-shell, d3, hyperframes, lottie-web, p5, qiji-font, roughjs, tactile-js, three, vizzu.
+- `skills/render-box-parameter-sweep-and-design-optimisation/SKILL.md`: Answer a "which" or "how much" question with many runs: which gear ratio, how long a link, how much friction it tolerates, the best design under limits, as a table of runs, the parameters that... Tools: mujoco, scipy.
+- `skills/render-box-parameter-sweep-robustness-and-design-optimisation/SKILL.md`: Answer a "which" or "how much" question with many runs: which gear ratio, how long a link, how much friction it tolerates, the best design under limits, as a table of runs, the parameters that... Tools: mujoco, scipy.
+- `skills/render-box-physics-experiment-explainer/SKILL.md`: Teach one physics experiment by simulating it - a pendulum, a collision, a wave tank, an orbit, a spring - measuring its quantities from the simulation, checking them against theory, and... Tools: the engine's ops only.
+- `skills/render-box-planning/SKILL.md`: Choose a supported Render Box or SuperDirector MCP workflow for media production, identity or speech editing, render diagnostics, or simulated robotics tasks. Tools: blender, ffmpeg.
+- `skills/render-box-playable-game-prototype/SKILL.md`: Make a small game someone can play and finish - a platformer room, a top-down dodger, a puzzle with levels, a card or turn-based duel, an idle clicker - as a self-contained web or Godot build with... Tools: dash, godot, kaplay, kaplay.
+- `skills/render-box-policy-or-controller-evaluation/SKILL.md`: Measure how good a controller is: success rate with an interval over seeded episodes, supporting metrics and the failures shown, for a policy file, a scripted controller or an MPC. Tools: gymnasium, mujoco, onnxruntime.
+- `skills/render-box-procedural/SKILL.md`: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader,... Tools: blender, build123d, gltfpack, meshoptimizer, numpy, pillow, python, three, trimesh, usd-core.
+- `skills/render-box-product-ad/SKILL.md`: Make a product film of 6, 15 or 30 seconds from one scene - orbit, macro detail, exploded view, feature callouts, held pack shot - in 16:9, 1:1 and 9:16, with type, music and designed sounds. Tools: blender, boxes, pin.
+- `skills/render-box-read-text/SKILL.md`: Read text out of images and PDFs on Render Box with rapidocr, python-doctr and pypdfium2 in sandbox.run (tesseract on both images), and prove the reading against a known sentence. Tools: boxes, ch_PP-OCRv5_det_mobile, ch_PP-OCRv5_rec_mobile, doctr-crnn_mobilenet_v3_small_pt, doctr-crnn_vgg16_bn, doctr-db_mobilenet_v3_large, doctr-fast_base, en_PP-OCRv5_rec_mobile, numpy, pillow, pypdfium2, python, python-doctr, rapidocr, typst.
+- `skills/render-box-real-to-sim-reconstruction/SKILL.md`: Turn film, photos or depth of a real place or object into a simulation a controller can act in: geometry that collides, bodies with mass and friction, joints that move, in metres and in the... Tools: blender, boxes, coacd, manifold3d, mujoco, open3d, opencv-contrib-python, trimesh.
+- `skills/render-box-real-to-sim-reconstruction-and-scene-capture/SKILL.md`: Turn film, photos or depth of a real place or object into a simulation a controller can act in: geometry that collides, bodies with mass and friction, joints that move, in metres and in the... Tools: blender, boxes, coacd, manifold3d, mujoco, open3d, opencv-contrib-python, trimesh.
 - `skills/render-box-real2sim/SKILL.md`: Turn a filmed room into a metric Blender world and keep the model honest against the film on Render Box (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light, blender.render... Tools: blender, open3d, opencv-contrib-python, scikit-learn, scipy.
-- `skills/render-box-robotics-export/SKILL.md`: Package a finished Render Box world (a Real2Sim scene, robot model or hardware design) as an ALE robotics task folder, with the agent-visible files apart from the verifier's ground truth and... Tools: cmeel-assimp, cmeel-boost, cmeel-octomap, cmeel-qhull, cmeel-urdfdom, coal, eigenpy, libpinocchio, lxml, mujoco, numpy, python, pyyaml, tomlkit, yourdfpy.
-- `skills/render-box-sound-synthesis/SKILL.md`: Render MIDI stems, resample slices, synthesise impacts, sync contact Foley and spatialise sound. Tools: chirp, csound, ffmpeg, librosa, mido, musescore-general-soundfont, numpy, pretty-midi, python, scipy, sfizz_render, supercollider-scsynth, surgepy, tone, torch, transformers, vcsl-instruments.
-- `skills/render-box-speech/SKILL.md`: Check speaker consistency across takes and align replacement dialogue (ADR). Tools: deep-filter, librosa, mediapipe, numpy, openvoice-lite, openvoice-v2-converter, pillow, pin, python, rhubarb, sentencepiece, speechbrain, spkrec-ecapa-voxceleb, whisper.cpp.
+- `skills/render-box-reinforcement-learning-policy/SKILL.md`: Train a controller by trial in simulation and prove it over seeds: a walking gait, a hover, a reach, a balance, a game-like control task, ending in a small policy file and its success rate. Tools: gymnasium, mujoco, numpy, onnxruntime, torch.
+- `skills/render-box-rigged-character-and-motion-cycle/SKILL.md`: Rig a character and give it looping motion - a skeleton and weights that survive stress poses, a walk, run, idle or action cycle from the motion library, a supplied clip or a filmed performance,... Tools: blender, lottie-web, three.
+- `skills/render-box-robot-or-mechanism-model/SKILL.md`: Make a robot or a mechanism as a model that loads and moves: one description file, its meshes, a facts table and a check report. Tools: blender, build123d, coal, mujoco, robosuite, yourdfpy.
+- `skills/render-box-robotics-export/SKILL.md`: Package a finished Render Box world (a Real2Sim scene, robot model or hardware design) as an ALE robotics task folder, with the agent-visible files apart from the verifier's ground truth and... Tools: cmeel-assimp, cmeel-boost, cmeel-octomap, cmeel-qhull, cmeel-urdfdom, coal, eigenpy, gymnasium, libpinocchio, lxml, mujoco, numpy, pin, python, pyyaml, tomlkit, yourdfpy.
+- `skills/render-box-ros-2-and-robot-software-integration/SKILL.md`: Package a checked robot model and its motions for robot software: a description with meshes, controller and joint-name configuration, launch files, and trajectories in the form ROS 2, MoveIt and... Tools: coal, fmpy, mujoco, numpy.
+- `skills/render-box-route-and-journey-map/SKILL.md`: Make a route drawn over a map - a trip, a flight, a delivery route, a race course, a hiking trail, a supply chain - from GPX or GeoJSON, with places labelled, distances and times exact, as an... Tools: maplibre-gl, osmnx, turf.
+- `skills/render-box-scene-and-task-environment/SKILL.md`: Build a place and a job in it for a robot or controller: a table of objects to sort, a kitchen drawer to open, a bin of parts, a corridor to cross, with a scene that loads and settles and a task... Tools: gymnasium, mujoco, robosuite.
+- `skills/render-box-scene-with-people/SKILL.md`: Make a directed scene with one or more people in it - a two-person dialogue, a figure who walks through a set and reacts, a small crowd behind a hero, a filmed take with one line replaced and the... Tools: blender, c2pa-python, c2pa-python, pin.
+- `skills/render-box-scientific-dataset-visualization/SKILL.md`: Show a real dataset truthfully - a field, volume, point cloud or time series mapped to colour, shape and motion on one fixed scale with a legend and units - as a figure, a journal-cover still or a... Tools: blender, cmasher, colorspacious, h5py, pyvista, scipy, vtk.
+- `skills/render-box-screen-or-sign-replacement/SKILL.md`: Pin a flat picture or clip to a flat surface in filmed footage - an app recording on a hand-held phone, a new dashboard on a laptop or monitor, different content on a background TV, a new ad on a... Tools: blender, ffmpeg, matplotlib, numpy, opencv-contrib-python, pillow, pin.
+- `skills/render-box-screen-tutorial/SKILL.md`: Make a polished step-by-step how-to on real software, one to ten minutes: one action a step, the cursor and a zoom on the control used, numbered step captions, a voice from the script and chapters. Tools: the engine's ops only.
+- `skills/render-box-scripted-controller-and-trajectory/SKILL.md`: Make a system move the way code decides and check it against a number: follow a joint or tool path, hold a pose, track a lap, fly a figure, walk a written gait, or run a designed feedback law such... Tools: gymnasium, mink, mujoco, pd, qpsolvers.
+- `skills/render-box-seamless-loop-and-generative-artwork/SKILL.md`: Make a perfect loop or a generative artwork from code - a shader field, a flow field, a packing, plotter lines, a small 3D mechanism or a pixel scene - whose last frame leads into the first, with... Tools: the engine's ops only.
+- `skills/render-box-sensor-simulation/SKILL.md`: Add simulated sensors to a model and show their readings are right: cameras, depth and range, IMU, force and touch, with noise and timing. Tools: blender, mujoco, numpy.
+- `skills/render-box-short-film/SKILL.md`: Make a short animated film of 20 to 90 seconds (or a channel pilot of 2 to 5 minutes) - story, previs, board and animatic, one look frame, animation, final frames, sound, cut and a vertical cut-down. Tools: blender, rhubarb.
+- `skills/render-box-shots-from-storyboard/SKILL.md`: Turn approved storyboard frames into shots on the hosted service - first and last frame or reference-to-video generation with the character sheet, measured against the frames before a final. Tools: the engine's ops only.
+- `skills/render-box-showreel-breakdown-and-tool-demo/SKILL.md`: Cut existing work into a reel, a shot breakdown or a tool demo - best shot first, cut to one track, slates at both ends; passes of one shot wiped from wireframe to final; a parameter sweep, a... Tools: blender.
+- `skills/render-box-sim-ready-asset-preparation/SKILL.md`: Turn one object (a scan, a CAD part, a downloaded mesh) into an asset a simulator can use: true scale, collision hulls, mass, inertia, friction, and a drop test that passes. Tools: boxes, build123d, coacd, open3d, trimesh.
+- `skills/render-box-sim-to-real-preparation/SKILL.md`: Prepare a policy or controller that works in simulation to meet hardware: randomisation ranges, a robustness report, an exported policy and a deployment note, delivered as a pack. Tools: mujoco, onnxruntime, pd, robosuite.
+- `skills/render-box-simulation-study/SKILL.md`: Make a short piece whose subject is physics itself - a splash, a plume of smoke, a break, a pile, a drape, a marble run, a comic gag - by running many small simulations, choosing one take, raising... Tools: blender, boxes, numpy, three.
+- `skills/render-box-single-simulation-study/SKILL.md`: Answer one question about one physical situation with a number, a plot and a short film: will it tip, how far does it slide, what torque is needed, how long until it stops. Tools: blender, boxes, godot, matplotlib, mujoco, numpy.
+- `skills/render-box-slide-deck-and-presentation/SKILL.md`: Make a deck someone presents or sends - a pitch deck, a talk, a report-out, a lesson, a conference poster - as one page a slide from one theme, with speaker notes, every slide snapshotted and... Tools: chrome-headless-shell, marp-cli.
+- `skills/render-box-social-short-with-captions/SKILL.md`: Cut a vertical short of 9 to 60 seconds with a hook in the first frame, word-timed captions, punch-ins, inserts, beat-synced cuts and a mix at social loudness - from a recording, from clips and... Tools: hyperframes, inworld-voice-isolation.
+- `skills/render-box-solver-or-simulator-written-from-scratch/SKILL.md`: Write a solver or a small simulator as a program and prove it: the scheme, the code, analytic and published validation cases, the order of convergence and the conserved quantities. Tools: matplotlib, numba, numpy, scipy.
+- `skills/render-box-sound-synthesis/SKILL.md`: Render MIDI stems, resample slices, synthesise impacts, sync contact Foley and spatialise sound. Tools: blender, chirp, csound, ffmpeg, fluidsynth, librosa, matchering, mido, musescore-general-soundfont, numpy, pd, pretty-midi, python, scipy, sfizz_render, supercollider-scsynth, surgepy, tone, torch, transformers, vcsl-instruments.
+- `skills/render-box-speech/SKILL.md`: Check speaker consistency across takes and align replacement dialogue (ADR). Tools: blender, cloudpickle, deep-filter, ffmpeg, inworld-voice-isolation, joblib, lavasr-denoiser, lavasr-v2-enhancer, librosa, mediapipe, noisereduce, numpy, openvoice-lite, openvoice-v2-converter, pillow, pin, pyroomacoustics, python, rhubarb, sentencepiece, speechbrain, spkrec-ecapa-voxceleb, tqdm, wav2vec2-base-960h, whisper.cpp.
 - `skills/render-box-speech-recognition-detail/SKILL.md`: Go deeper than render-box-speech on Render Box with sandbox.run - find where speech starts and stops (Silero VAD), get a second transcript from Parakeet through onnx-asr, and compare how close two... Tools: ggml-small.bin, numpy, onnx-asr, parakeet-tdt-0.6b-v3-int8, silero-vad, soundfile, speechbrain, spkrec-ecapa-voxceleb, torchaudio, whisper.cpp, whisper.cpp-server.
+- `skills/render-box-sticker-and-emoji-pack/SKILL.md`: A set of 8 to 40 stickers or custom emoji around one character or theme: each a clean cut-out with a white rim, static or a short loop, sized and packed for a messaging or streaming platform. Tools: gifsicle, pyoxipng.
+- `skills/render-box-storyboard-from-character-sheet/SKILL.md`: Make storyboard frames on the hosted service from a character sheet and a shot list - one image a shot from references, the same views every frame, judged for likeness, framing and continuity... Tools: blender.
 - `skills/render-box-studio/SKILL.md`: Make an animated film on Render Box as studio stages (script, boards, animatic, shots, edit, score, mix, grade), each made by a model and approved by a gate of numbers then model votes, with the... Tools: the engine's ops only.
-- `skills/render-box-threejs/SKILL.md`: Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page... Tools: blender, three.
-- `skills/render-box-timefunc/SKILL.md`: Animate a shot as a pure, seeded render-at-time function in a HyperFrames page and capture it frame by frame on Render Box; load it before writing any canvas, WebGL or page animation, and before... Tools: hyperframes, lottie-web, opencolorio, three.
-- `skills/render-box-vision-measure/SKILL.md`: Compare render replays, hard cuts, DINOv2 likeness and image-text alignment. Tools: av, blender, depth-anything-v2-small, dinov2-small, face_landmarker.task, ffmpeg, hand_landmarker.task, hyperframes, librosa, lpips-alex-lin, mediapipe, numpy, opencv-contrib-python, opentimelineio, pillow, pose_landmarker_full.task, pose_landmarker_lite.task, scenedetect, scikit-image, sface-2021dec, tesseract-ocr, torchvision-alexnet, trackers, transformers, vmaf, yunet-2023mar.
-- `skills/render-box-web-motion-libraries/SKILL.md`: Drive Anime.js, Theatre.js, React Three Fiber, postprocessing effects and three-mesh-bvh from a frame number so a HyperFrames page seeks to any frame on Render Box. Tools: animejs, chrome-headless-shell, d3, ffmpeg, hyperframes, postprocessing, react-postprocessing, react-three-fiber, theatre-core, three, three-0.187.0, three-mesh-bvh.
+- `skills/render-box-synthetic-dataset-with-labels/SKILL.md`: Make training or test data whose labels come from the scene itself: images with boxes, masks, depth, normals, object poses, keypoints or flow, or simulation outputs paired with their inputs, as a... Tools: blender, boxes, imagecorruptions, mujoco.
+- `skills/render-box-system-identification-and-parameter-fitting/SKILL.md`: Fit the numbers of a model whose structure exists: masses, inertias, friction, damping, stiffness, motor constants, delays, from recorded motion or sensor logs, giving values with uncertainty and... Tools: chirp, mujoco, scipy.
+- `skills/render-box-talking-presenter/SKILL.md`: Make a piece where one presenter talks to the lens - a founder explaining a product, a host reading a script in a designed voice, a filmed take cleaned, tightened and captioned, a recorded... Tools: audioseal, c2pa-python, c2pa-python, lavasr-denoiser, lavasr-v2-enhancer, pin.
+- `skills/render-box-teleoperation-and-demonstration-data/SKILL.md`: Generate episodes of a task done correctly without teleoperation: training data for an imitation policy, a reference set for a benchmark, test traffic for an evaluation, with observations, actions... Tools: mujoco, pyarrow.
+- `skills/render-box-templated-batch-video/SKILL.md`: Make one template and many outputs, each from one data record - personal recaps, catalogue or listing videos, article-to-video, photo slideshows, event name cards, localised versions - with the... Tools: boxes.
+- `skills/render-box-threejs/SKILL.md`: Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page... Tools: blender, postprocessing, quarks.core, spark, three, three-gpu-pathtracer, three-mesh-bvh, three.quarks.
+- `skills/render-box-timefunc/SKILL.md`: Animate a shot as a pure, seeded render-at-time function in a HyperFrames page and capture it frame by frame on Render Box; load it before writing any canvas, WebGL or page animation, and before... Tools: boxes, hyperframes, lottie-web, opencolorio, three.
+- `skills/render-box-title-and-logo-sting/SKILL.md`: Animate a supplied logo or a film title into a 3 to 8 second sting - anticipation, one idea move, landing, clean hold - with a sound hit on the landing frame, a transparent version and the final... Tools: blender, chrome-headless-shell, msdfgen, opentype.js, picosvg, vpype.
+- `skills/render-box-title-sequence-and-credits/SKILL.md`: An opening title sequence or end credits for a film, series or game: a list of names set in a motion idea over picture, each credit readable for its time, timed to music, with a roll or cards that... Tools: the engine's ops only.
+- `skills/render-box-ui-screen-and-design-system/SKILL.md`: Design interface screens and the system behind them - a dashboard, an onboarding flow, a settings page, a mobile app's key screens, a component library with its tokens - as real pages built from... Tools: boxes, leonardo-contrast-colors, satori, style-dictionary.
+- `skills/render-box-validation-against-experiment-or-theory/SKILL.md`: Show that a simulation result can be believed: verification against an analytic case, conservation and convergence, and validation against a measurement with its uncertainty, kept apart. Tools: the engine's ops only.
+- `skills/render-box-vfx-shot-on-footage/SKILL.md`: Add something to filmed footage or take something out - a 3D object on a table, a muzzle flash and smoke, a removed microphone stand, a new sky, sparks, a set extension - with camera solve,... Tools: blender, boxes, ffmpeg, geocalib, opencv-contrib-python, pin, poselib, sam2.1-hiera-small, sea-raft-code, sea-raft-m-spring.
+- `skills/render-box-vision-measure/SKILL.md`: Compare render replays, hard cuts, DINOv2 likeness and image-text alignment. Tools: av, blender, boxes, depth-anything-v2-small, dinov2-small, face_landmarker.task, ffmpeg, hand_landmarker.task, hyperframes, librosa, lpips-alex-lin, mediapipe, numpy, opencv-contrib-python, opentimelineio, pillow, pose_landmarker_full.task, pose_landmarker_lite.task, scenedetect, scikit-image, sface-2021dec, tesseract-ocr, torchvision-alexnet, trackers, transformers, vmaf, yunet-2023mar.
+- `skills/render-box-vj-loop-set/SKILL.md`: A pack of tempo-locked visual loops for live performance: each loop a whole number of bars at the set's tempo, seamless at the seam, matched in palette and energy, delivered in the codecs a VJ... Tools: the engine's ops only.
+- `skills/render-box-web-motion-libraries/SKILL.md`: Drive Anime.js, Theatre.js, React Three Fiber, postprocessing effects and three-mesh-bvh from a frame number so a HyperFrames page seeks to any frame on Render Box. Tools: animejs, chrome-headless-shell, d3, ffmpeg, hyperframes, kaplay, kaplay, p5.brush, pmtiles, postprocessing, react-postprocessing, react-three-fiber, theatre-core, three, three-0.187.0, three-mesh-bvh, vizzu.
 - `skills/render-box-web-play/SKILL.md`: Compile branching Ink stories, check narrative continuity and explore reachable endings. Tools: chrome-headless-shell, inkjs.
-- `skills/render-box-worlds/SKILL.md`: Keep a set of files on Render Box as a world with versions, so several agents can change it, render from it and fork it, and keep a Blender scene loaded for quick edits. Tools: blender.
+- `skills/render-box-world-tree/SKILL.md`: Carry a multi-step style, creative or simulation job through a world's state tree - a version per step, a branch per alternative, compare, then assemble parts built on separate branches (parallel... Tools: the engine's ops only.
+- `skills/render-box-worlds/SKILL.md`: Reopen and render a creative project from remote code and source assets. Tools: blender.
+- `skills/render-pipeline-anime-studio/SKILL.md`: Make an anime-studio film or cut on Render Box in the order Japanese studios work - brief, script, character and colour design, cut-numbered storyboard (e-konte), layout, key animation (genga),... Tools: pin.
+- `skills/render-pipeline-archviz/SKILL.md`: The whole production pipeline of an architectural visualisation, in order - intake of drawings, modelling to the plan, materials and furnishing, cameras and the walkthrough path, daylight and... Tools: blender, boxes.
+- `skills/render-pipeline-commercial/SKILL.md`: The whole advertising production, stage by stage - brief and creative, script and boards, pre-production book, production (render or shoot), edit, sound, grade, versions and cutdowns, client... Tools: librsvg.
+- `skills/render-pipeline-cut-out-2d/SKILL.md`: Make a cut-out or rigged 2D animated film on Render Box in the order a puppet-animation studio works - brief, script, design, storyboard, animatic, puppet build and rig, animation by poses and... Tools: lottie-web.
+- `skills/render-pipeline-data-infographic/SKILL.md`: The whole production pipeline of a data and infographic desk, in order - data and sources, the story and chart list, design, charts and maps built from the data in code, the fact check, animation... Tools: lottie-web, matplotlib.
+- `skills/render-pipeline-documentary-explainer/SKILL.md`: The whole documentary or explainer production, stage by stage - research and sources, script, voice, storyboard, scenes made to the voice, edit, sound, grade and delivery, with review rounds - as... Tools: librsvg.
+- `skills/render-pipeline-game-art/SKILL.md`: The whole production pipeline of 2D game art, in order - the art spec (pixel size, palette, grid, frame counts, engine format), concept and style guide, sprites tiles and UI, animation, packing... Tools: godot.
+- `skills/render-pipeline-game-cinematics/SKILL.md`: The full ordered pipeline for real-time and game cinematics - in-engine cutscenes, story scenes between gameplay, real-time animated shorts and pre-rendered cinematics made in an engine - from the... Tools: blender, godot, three, xvfb.
+- `skills/render-pipeline-hand-drawn-2d/SKILL.md`: Make a hand-drawn (traditional 2D) animated film on Render Box in the order a drawn-animation studio works - brief, script, design, storyboard, animatic, layout and backgrounds, key animation with... Tools: ffmpeg.
+- `skills/render-pipeline-led-wall-virtual-production/SKILL.md`: The full ordered pipeline for virtual production on an LED wall (in-camera VFX), from scope and the virtual art department through plate capture specs, virtual scout and techvis, wall-to-camera... Tools: blender, opencolorio, opencv-contrib-python.
+- `skills/render-pipeline-live-action-film/SKILL.md`: The full ordered pipeline for a live-action film made from camera footage, from script breakdown, schedule and shot list through the workflow plan, the shoot's data and take logs, dailies, the... Tools: the engine's ops only.
+- `skills/render-pipeline-motion-graphics/SKILL.md`: The whole motion design job, stage by stage - brief, copy, style frames, storyboard, animatic, design to animation, sound, versions and client review - as rounds of work on one world, each round... Tools: librsvg, lottie-web, thorvg-python.
+- `skills/render-pipeline-music-video/SKILL.md`: The whole music video production, stage by stage - track and treatment, storyboard, production (animated or filmed), beat-synced edit, grade and delivery, with review rounds - as rounds of work on... Tools: librsvg.
+- `skills/render-pipeline-print-editorial/SKILL.md`: The whole production pipeline of print and editorial design, in order - brief and flatplan, grid and layout, typography, illustration and images, proofs, prepress and export - each stage a round... Tools: boxes, typst.
+- `skills/render-pipeline-product-viz/SKILL.md`: The whole production pipeline of product visualisation, in order - CAD and reference intake, look development against the real product, lighting for form and finish, cameras and product animation,... Tools: blender.
+- `skills/render-pipeline-stop-motion/SKILL.md`: Make a stop-motion film on Render Box in the order a stop-motion studio works - brief, script, design, storyboard, animatic, puppet and set fabrication, the frame-by-frame shoot, rig removal and... Tools: blender.
+- `skills/render-pipeline-vfx-shot/SKILL.md`: The full ordered pipeline for visual-effects work on filmed plates, from script breakdown and shot names through camera and lens data, plate turnover, previs, matchmove, roto and paint, CG and... Tools: blender, boxes, opencolorio, opencv-contrib-python.
 
 ## Operations, by family
 
 Check `ops_list` for available operations and parameters. Entries waiting for an image are indexed for discovery.
 
+- assembly.mjcf: `assembly.mjcf` (CPU, render-box-single-simulation-study)
 - audio.adr: `audio.adr` (CPU, render-box-speech)
-- audio.clean: `audio.clean` (CPU, render-box, render-box-identity, render-box-speech)
-- audio.dialogue_time: `audio.dialogue_time` (CPU, render-box-cinematic-short)
-- audio.direct: `audio.direct` (GPU required, render-box-cinematic-short)
-- audio.line_check: `audio.line_check` (CPU, render-box-cinematic-short, render-box-speech)
-- audio.measure: `audio.measure` (CPU, render-box-audio)
-- audio.process: `audio.process` (CPU, render-box-audio, render-box-sound-synthesis, render-box-speech)
-- audio.speak: `audio.speak` (GPU required, render-box-speech, render-studio-animatic, render-studio-script)
-- audio.speaker_match: `audio.speaker_match` (CPU, render-box-identity, render-box-speech, render-studio-voice)
-- audio.transcribe: `audio.transcribe` (CPU, render-box-audio, render-box-join-subtitles-package, render-box-speech)
-- audio.voice_consistency: `audio.voice_consistency` (CPU, render-box-speech)
-- audio.voice_convert: `audio.voice_convert` (CPU, render-box, render-box-identity, render-box-speech)
-- blender: `blender.preview` (CPU or GPU, render-box-blender, render-box-manim, render-box-procedural)
-- blender.check: `blender.check` (CPU, render-box-blender)
-- blender.render: `blender.render` (CPU or GPU, render-box-3d-assets, render-box-blender, render-box-chemistry)
-- board.from_previs: `board.from_previs` (CPU, render-box-cinematic-short, render-studio-storyboard)
-- cad.build: `cad.build` (CPU, render-box-3d-assets, render-box-3d-code-eval)
-- chem.batch: `chem.batch` (GPU required, render-box-chemistry)
-- chem.measure: `chem.measure` (CPU, render-box-chemistry)
-- chem.run: `chem.run` (CPU, render-box-chemistry)
-- crowd.run: `crowd.run` (CPU, render-box-game-engines-physics)
-- face.from_audio: `face.from_audio` (GPU required, render-box-speech, render-studio-animation)
-- face.readback: `face.readback` (CPU, render-box-speech)
-- ffmpeg: `ffmpeg.run` (CPU, render-box, render-box-audio, render-box-blender)
-- foley.events: `foley.events` (CPU, render-box-sound-synthesis)
-- glsl.render: `glsl.render` (CPU, render-box-glsl, render-box-procedural)
-- graphviz.render: `graphviz.render` (CPU, render-box-documents-diagrams)
-- hair.batch: `hair.batch` (GPU required, render-box-game-engines-physics)
-- human.build: `human.build` (CPU, render-box-speech, render-studio-animation, render-studio-previs)
-- image.convert: `image.convert` (CPU, render-box-image-convert-vector)
-- image.cutout: `image.cutout` (CPU, render-box-cutout-inpaint)
-- image.detect: `image.detect` (CPU, render-box-detect-track-depth, render-box-vision-measure, render-studio-look-dev)
-- image.edit: `image.edit` (CPU, render-box-image-convert-vector)
-- image.geometry: `image.geometry` (GPU required, render-box-3d-assets, render-box-real2sim)
-- image.inpaint: `image.inpaint` (CPU, render-box-cutout-inpaint)
-- image.lift_to_splat: `image.lift_to_splat` (GPU required, render-box-3d-assets)
-- image.pixel_clean: `image.pixel_clean` (CPU, render-box-image-convert-vector)
-- image.remove_background: `image.remove_background` (CPU, render-box-cutout-inpaint, render-studio-assets-matte, render-studio-look-dev)
-- image.segment: `image.segment` (CPU, render-box-cutout-inpaint, render-box-detect-track-depth, render-box-real2sim)
-- image.sheet: `image.sheet` (CPU, render-box-image-convert-vector)
-- interactive.play: `interactive.play` (CPU, render-box-web-play)
-- lottie.render: `lottie.render` (CPU, render-box-lottie-thorvg)
-- manim.render: `manim.render` (CPU, render-box-manim, render-box-vision-measure)
-- material.synth: `material.synth` (CPU, render-box-materials)
-- matte.render: `matte.render` (CPU, render-studio-assets-matte)
-- measure.audio_match: `measure.audio_match` (GPU required, render-box-audio)
-- measure.cuts: `measure.cuts` (CPU, render-box-vision-measure)
-- measure.layout: `measure.layout` (CPU, render-box-vision-measure)
-- measure.mesh_match: `measure.mesh_match` (CPU, render-box-3d-code-eval)
-- measure.motion: `measure.motion` (CPU, render-box-identity, render-studio-animation)
-- measure.replay: `measure.replay` (CPU, render-box-vision-measure)
-- measure.text_match: `measure.text_match` (GPU required, render-box-vision-measure)
-- measure.trace: `measure.trace` (CPU, render-box-vision-measure)
-- measure.trajectory: `measure.trajectory` (CPU, render-box-game-engines-physics)
-- measure.visual: `measure.visual` (CPU, render-box-vision-measure, render-studio-anchors, render-studio-look-dev)
-- measure.xray: `measure.xray` (CPU, render-box-real2sim)
-- media.concat: `media.concat` (CPU, render-studio-animatic, render-studio-frames-are-film)
-- media.evidence: `media.evidence` (CPU, render-box-audio)
-- media.join: `media.join` (CPU, render-box-join-subtitles-package)
-- media.probe: `media.probe` (CPU, render-box-audio, render-box-cutout-inpaint, render-box-documents-diagrams)
-- media.transcode: `media.transcode` (CPU, render-box, render-box-blender, render-box-generators)
-- media.verify: `media.verify` (CPU, render-box-join-subtitles-package, render-studio-grade-deliver, render-studio-shots)
-- mermaid.render: `mermaid.render` (CPU, render-box-documents-diagrams)
-- mesh.collision: `mesh.collision` (CPU, render-box-3d-assets)
-- mix.build: `mix.build` (CPU, render-box-cinematic-short, render-box-sound-synthesis)
-- model.preview: `model.preview` (CPU, render-box-3d-assets)
-- motion.match: `motion.match` (CPU, render-box-cinematic-short, render-studio-animation)
-- motion.retarget: `motion.retarget` (CPU, render-box-cinematic-short, render-studio-animation)
-- music.midi: `music.midi` (CPU, render-box-cinematic-short, render-box-sound-synthesis)
-- music.render: `music.render` (CPU, render-box-sound-synthesis)
-- particles.batch: `particles.batch` (GPU required, render-box-game-engines-physics)
-- physics.batch: `physics.batch` (GPU required, render-box-game-engines-physics)
-- physics.control: `physics.control` (CPU, render-box-game-engines-physics)
-- physics.fit: `physics.fit` (CPU, render-box-game-engines-physics)
-- physics.measure: `physics.measure` (CPU, render-box-robotics-export)
-- physics.run: `physics.run` (CPU, render-box-robotics-export)
-- previs.render: `previs.render` (CPU, render-box-cinematic-short, render-studio-animation, render-studio-previs)
-- puppet.render: `puppet.render` (CPU, render-studio-animation)
-- real2sim.fit_light: `real2sim.fit_light` (CPU, render-box-real2sim)
-- real2sim.fit_pose: `real2sim.fit_pose` (CPU, render-box-real2sim)
-- real2sim.reconstruct: `real2sim.reconstruct` (CPU, render-box-real2sim)
-- sandbox.run: `sandbox.run` (CPU, render-box-3d-assets, render-box-3d-code-eval, render-box-audio)
-- score.from_cuts: `score.from_cuts` (CPU, render-box-sound-synthesis, render-studio-score-sound)
-- sound.cues: `sound.cues` (CPU, render-box-cinematic-short)
-- sound.design: `sound.design` (CPU, render-box-sound-synthesis)
-- sound.measure: `sound.measure` (CPU, render-box-audio, render-box-cinematic-short, render-box-sound-synthesis)
-- sound.patch: `sound.patch` (CPU, render-box-cinematic-short, render-box-sound-synthesis)
-- sound.resample: `sound.resample` (CPU, render-box-sound-synthesis)
-- sound.spatial: `sound.spatial` (CPU, render-box-sound-synthesis)
-- splat.train: `splat.train` (GPU required, render-box-3d-assets)
-- story.compile: `story.compile` (CPU, render-box-web-play)
-- svg.render: `svg.render` (CPU, render-box-documents-diagrams, render-box-image-convert-vector)
-- svg.trace: `svg.trace` (CPU, render-box-image-convert-vector)
-- typst.compile: `typst.compile` (CPU, render-box-documents-diagrams, render-box-read-text)
-- video.camera_solve: `video.camera_solve` (CPU, render-box-3d-assets, render-box-real2sim)
-- video.depth: `video.depth` (CPU, render-box-detect-track-depth)
-- video.face_match: `video.face_match` (CPU, render-box-identity, render-studio-shots)
-- video.face_replace: `video.face_replace` (CPU, render-box, render-box-identity)
-- video.frames: `video.frames` (CPU, render-box-manim, render-box-read-text, render-box-timefunc)
-- video.grade_match: `video.grade_match` (GPU required, render-studio-grade-deliver)
-- video.interpolate: `video.interpolate` (GPU required, render-studio-grade-deliver)
-- video.lip_sync: `video.lip_sync` (GPU required, render-box-identity)
-- video.mocap: `video.mocap` (GPU required, render-box-identity, render-studio-animation)
-- video.portrait_animate: `video.portrait_animate` (GPU required, render-box-identity)
-- video.pose_track: `video.pose_track` (CPU, render-box-identity, render-studio-animation)
-- video.relight: `video.relight` (GPU required, render-studio-lighting)
+- audio.align: `audio.align` (CPU, render-box-audio-visualizer-and-lyric-video, render-box-character-sheet-from-references, render-box-hosted-voice-music-and-effects)
+- audio.clean: `audio.clean` (CPU, render-box, render-box-audio, render-box-audio-visualizer-and-lyric-video)
+- audio.dialogue_time: `audio.dialogue_time` (CPU, render-box-cinematic-short, render-box-identity, render-box-scene-with-people)
+- audio.direct: `audio.direct` (GPU required, render-box-cinematic-short, render-box-identity, render-box-scene-with-people)
+- audio.fx: `audio.fx` (CPU, render-box-audio, render-box-speech)
+- audio.isolate_voice: `audio.isolate_voice` (CPU, render-box-social-short-with-captions, waiting for a proven image)
+- audio.line_check: `audio.line_check` (CPU, render-box-cinematic-short, render-box-explainer, render-box-hosted-voice-music-and-effects)
+- audio.loudness: `audio.loudness` (CPU, render-box-audio, render-box-hosted-voice-music-and-effects, render-pipeline-commercial)
+- audio.master_match: `audio.master_match` (CPU, render-box-channel-and-broadcast-package, render-box-music-video, render-box-product-ad)
+- audio.measure: `audio.measure` (CPU, render-box-audio, render-box-game-trailer-and-store-capsule, render-box-showreel-breakdown-and-tool-demo)
+- audio.process: `audio.process` (CPU, render-box-audio, render-box-hosted-voice-music-and-effects, render-box-join-subtitles-package)
+- audio.restore: `audio.restore` (CPU, render-box-audio, render-box-explainer, render-box-talking-presenter)
+- audio.separate: `audio.separate` (CPU, render-box-audio, render-box-audio-visualizer-and-lyric-video, render-box-character-sheet-from-references)
+- audio.speak: `audio.speak` (GPU required, render-box-app-and-website-demo, render-box-data-and-documentary-story, render-box-explainer)
+- audio.speaker_match: `audio.speaker_match` (CPU, render-box-character-sheet-from-references, render-box-hosted-voice-music-and-effects, render-box-identity)
+- audio.stretch: `audio.stretch` (CPU, render-box-music-video)
+- audio.transcribe: `audio.transcribe` (CPU, render-box-app-and-website-demo, render-box-audio, render-box-audio-visualizer-and-lyric-video)
+- audio.voice_clone: `audio.voice_clone` (GPU required, render-box-identity, render-box-talking-presenter, waiting for a proven image)
+- audio.voice_consistency: `audio.voice_consistency` (CPU, render-box-character-sheet-from-references, render-box-hosted-voice-music-and-effects, render-box-identity)
+- audio.voice_convert: `audio.voice_convert` (CPU, render-box, render-box-identity, render-box-scene-with-people)
+- audio.watermark: `audio.watermark` (CPU, render-box-identity, render-box-talking-presenter, waiting for a proven image)
+- blender: `blender.preview` (CPU or GPU, render-box-3d-game-ready-model-and-prop, render-box-architecture-and-interior-walkthrough, render-box-blender)
+- blender.check: `blender.check` (CPU, render-box-3d-game-ready-model-and-prop, render-box-architecture-and-interior-walkthrough, render-box-blender)
+- blender.lineart_svg: `blender.lineart_svg` (CPU, render-box-assembly-and-instruction-guide, render-box-blender, render-box-card-game-deck)
+- blender.render: `blender.render` (CPU or GPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-3d-assets, render-box-architecture-and-interior-walkthrough)
+- blender.rigid_drop: `blender.rigid_drop` (CPU, render-box-game-engines-physics)
+- board.from_previs: `board.from_previs` (CPU, render-box-cinematic-short, render-box-short-film, render-pipeline-commercial)
+- cad.build: `cad.build` (CPU, render-box-3d-assets, render-box-3d-code-eval, render-box-3d-game-ready-model-and-prop)
+- cad.drawing: `cad.drawing` (CPU, render-box-3d-print-and-cad-part, render-box-exploded-view-assembly-film)
+- chem.batch: `chem.batch` (GPU required, render-box-chemistry, render-box-synthetic-dataset-with-labels, render-box-system-identification-and-parameter-fitting)
+- chem.measure: `chem.measure` (CPU, render-box-benchmark-task-with-verifier, render-box-chemistry, render-box-course-lab-and-tutorial)
+- chem.run: `chem.run` (CPU, render-box-chemistry, render-box-game-engines-physics, render-box-interactive-simulation-demo)
+- cloth.drape: `cloth.drape` (CPU, render-box-blender, render-box-character-showcase-and-turnaround, render-box-procedural)
+- cloth.sim: `cloth.sim` (CPU, render-box-interactive-simulation-demo, render-box-single-simulation-study, render-studio)
+- color.film_lut: `color.film_lut` (CPU, render-box-short-film, render-studio-grade-deliver)
+- color.ocio_lut: `color.ocio_lut` (CPU, render-pipeline-led-wall-virtual-production, render-pipeline-live-action-film, render-pipeline-vfx-shot)
+- comic.balloons: `comic.balloons` (CPU, render-box-comic-page-and-webtoon-strip)
+- crowd.flow: `crowd.flow` (CPU, render-box-motion-planning-and-inverse-kinematics)
+- crowd.run: `crowd.run` (CPU, render-box-benchmark-task-with-verifier, render-box-course-lab-and-tutorial, render-box-cutout-inpaint)
+- d2.render: `d2.render` (CPU, render-box-documents-diagrams, render-box-infographic-and-diagram)
+- data.read: `data.read` (CPU, render-box-scientific-dataset-visualization)
+- dataset.labels: `dataset.labels` (CPU, render-box-sensor-simulation, render-box-synthetic-dataset-with-labels)
+- dataset.read: `dataset.read` (CPU, render-box-imitation-learning-from-demonstrations, render-box-teleoperation-and-demonstration-data)
+- dataset.render: `dataset.render` (CPU, render-box-demonstration-generation, render-box-imitation-learning-from-demonstrations, render-box-synthetic-dataset-with-labels)
+- demo.generate: `demo.generate` (CPU, render-box-demonstration-generation, render-box-teleoperation-and-demonstration-data)
+- env.rollout: `env.rollout` (CPU, render-box-benchmark-environments, render-box-imitation-learning-and-small-vision-language-action-policies, render-box-imitation-learning-from-demonstrations)
+- export.fmu: `export.fmu` (CPU, render-box-ros-2-and-robot-software-integration)
+- export.ros2: `export.ros2` (CPU, render-box-ros-2-and-robot-software-integration)
+- face.from_audio: `face.from_audio` (GPU required, render-box-blender, render-box-explainer, render-box-glsl)
+- face.head_fit: `face.head_fit` (CPU, render-box-identity)
+- face.readback: `face.readback` (CPU, render-box-identity, render-box-music-video, render-box-natural-talking-head)
+- face.shapes_from_template: `face.shapes_from_template` (CPU, render-box-blender, render-box-character-showcase-and-turnaround, render-pipeline-cut-out-2d)
+- face.visemes: `face.visemes` (CPU, render-box-blender, render-box-speech, render-pipeline-anime-studio)
+- fem.solve: `fem.solve` (CPU, render-box-geometry-clean-up-meshing-and-case-setup, render-box-solver-or-simulator-written-from-scratch)
+- ffmpeg: `ffmpeg.run` (CPU, render-box, render-box-2d-sprite-tileset-and-ui-kit, render-box-app-and-website-demo)
+- filter.state: `filter.state` (CPU, render-box-digital-twin)
+- fit.actuator: `fit.actuator` (CPU, render-box-single-simulation-study)
+- flow.lbm: `flow.lbm` (CPU, render-box-geometry-clean-up-meshing-and-case-setup, render-box-solver-or-simulator-written-from-scratch)
+- fmu.run: `fmu.run` (CPU, render-box-digital-twin)
+- foley.events: `foley.events` (CPU, render-box-explainer-film-of-a-simulation, render-box-game-or-toy-physics-prototype, render-box-rigged-character-and-motion-cycle)
+- font.bitmap: `font.bitmap` (CPU, render-box-comic-page-and-webtoon-strip, render-box-image-convert-vector, render-pipeline-game-art)
+- font.msdf: `font.msdf` (CPU, render-box-title-and-logo-sting)
+- fracture.crack: `fracture.crack` (CPU, render-box-game-engines-physics)
+- glsl.render: `glsl.render` (CPU, render-box-assembly-and-instruction-guide, render-box-audio-visualizer-and-lyric-video, render-box-brand-identity-and-style-guide)
+- graphviz.render: `graphviz.render` (CPU, render-box-course-lab-and-tutorial, render-box-documents-diagrams, render-box-engineering-report-with-plots)
+- hair.batch: `hair.batch` (GPU required, render-box-character-showcase-and-turnaround, render-box-cutout-inpaint, render-box-game-engines-physics)
+- heat.grid: `heat.grid` (CPU, render-box-game-engines-physics, render-box-physics-experiment-explainer)
+- human.build: `human.build` (CPU, render-box-benchmark-environments, render-box-blender, render-box-character-showcase-and-turnaround)
+- ik.coupled: `ik.coupled` (CPU, render-box-single-simulation-study)
+- image.anime_fx: `image.anime_fx` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- image.boil: `image.boil` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- image.calibrate: `image.calibrate` (CPU, render-box-environment-and-diorama, render-box-vfx-shot-on-footage)
+- image.camera_pose: `image.camera_pose` (CPU, render-box-vfx-shot-on-footage)
+- image.cel_ink: `image.cel_ink` (CPU, render-box-comic-page-and-webtoon-strip, render-box-motion-comic)
+- image.convert: `image.convert` (CPU, render-box-3d-game-ready-model-and-prop, render-box-game-trailer-and-store-capsule, render-box-image-convert-vector)
+- image.cutout: `image.cutout` (CPU, render-box-comic-page-and-webtoon-strip, render-box-cutout-inpaint, render-box-key-art-poster-and-cover-still)
+- image.datamosh: `image.datamosh` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- image.depth_layers: `image.depth_layers` (CPU, render-box-motion-comic)
+- image.detect: `image.detect` (CPU, render-box-cutout-inpaint, render-box-detect-track-depth, render-box-key-art-poster-and-cover-still)
+- image.die_cut: `image.die_cut` (CPU, render-box-sticker-and-emoji-pack)
+- image.dither: `image.dither` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- image.edit: `image.edit` (CPU, render-box-image-convert-vector, render-box-key-art-poster-and-cover-still, render-pipeline-archviz)
+- image.film_look: `image.film_look` (CPU, render-box-assembly-and-instruction-guide, render-box-blender, render-box-brand-identity-and-style-guide)
+- image.geometry: `image.geometry` (GPU required, render-box-3d-assets, render-box-cutout-inpaint, render-box-real-to-sim-reconstruction)
+- image.hatch: `image.hatch` (CPU, render-box-assembly-and-instruction-guide, render-box-blender, render-box-brand-identity-and-style-guide)
+- image.ink_flow: `image.ink_flow` (CPU, render-studio-look-dev)
+- image.inpaint: `image.inpaint` (CPU, render-box-cutout-inpaint, render-box-vfx-shot-on-footage, render-box-worlds)
+- image.lift_to_splat: `image.lift_to_splat` (GPU required, render-box-3d-assets, render-box-cutout-inpaint, render-pipeline-led-wall-virtual-production)
+- image.match: `image.match` (CPU, render-box-vfx-shot-on-footage)
+- image.mypaint: `image.mypaint` (CPU, render-pipeline-hand-drawn-2d)
+- image.paint: `image.paint` (CPU, render-box-key-art-poster-and-cover-still, render-pipeline-anime-studio, render-studio-assets-matte)
+- image.palette_lock: `image.palette_lock` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide)
+- image.palette_lut: `image.palette_lut` (CPU, render-box-blender, render-box-card-game-deck, render-box-comic-page-and-webtoon-strip)
+- image.perspective: `image.perspective` (CPU, render-pipeline-anime-studio, render-pipeline-archviz, render-pipeline-hand-drawn-2d)
+- image.pixel_clean: `image.pixel_clean` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-assembly-and-instruction-guide, render-box-blender)
+- image.png_shrink: `image.png_shrink` (CPU, render-box-sticker-and-emoji-pack)
+- image.print_export: `image.print_export` (CPU, render-box-brand-identity-and-style-guide, render-box-card-game-deck, render-box-comic-page-and-webtoon-strip)
+- image.print_sheet: `image.print_sheet` (CPU, render-box-card-game-deck, render-box-sticker-and-emoji-pack)
+- image.qrcode: `image.qrcode` (CPU, render-box-card-game-deck, render-box-packaging-and-label-design)
+- image.remove_background: `image.remove_background` (CPU, render-box-cutout-inpaint, render-box-product-ad, render-studio-assets-matte)
+- image.segment: `image.segment` (CPU, render-box-cutout-inpaint, render-box-detect-track-depth, render-box-key-art-poster-and-cover-still)
+- image.shadow_threshold: `image.shadow_threshold` (CPU, render-box-blender, render-pipeline-anime-studio, render-studio-look-dev)
+- image.sheet: `image.sheet` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-3d-game-ready-model-and-prop, render-box-3d-print-and-cad-part)
+- image.streamlines: `image.streamlines` (CPU, render-box-blender, render-box-image-convert-vector, render-box-scientific-dataset-visualization)
+- image.tonemap: `image.tonemap` (CPU, render-box-blender)
+- image.torn_edge: `image.torn_edge` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- image.watercolour: `image.watercolour` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- image.watermark: `image.watermark` (CPU, render-box-key-art-poster-and-cover-still, render-box-scene-with-people, render-box-talking-presenter)
+- image.watermark_read: `image.watermark_read` (CPU, render-box-key-art-poster-and-cover-still, render-box-scene-with-people, render-box-talking-presenter)
+- interactive.bots: `interactive.bots` (CPU, render-box-playable-game-prototype)
+- interactive.play: `interactive.play` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-glsl, render-box-interactive-piece)
+- kit.isometric: `kit.isometric` (CPU, render-box-assembly-and-instruction-guide, render-box-blender, render-box-brand-identity-and-style-guide)
+- labels.points: `labels.points` (CPU, render-box-demonstration-generation, render-box-synthetic-dataset-with-labels)
+- line.flow: `line.flow` (CPU, render-box-game-engines-physics)
+- liquid.surface: `liquid.surface` (CPU, render-box-blender, render-studio-animation)
+- log.read: `log.read` (CPU, render-box-digital-twin, render-box-ros-2-and-robot-software-integration)
+- log.write: `log.write` (CPU, render-box-ros-2-and-robot-software-integration, render-box-teleoperation-and-demonstration-data)
+- lottie.render: `lottie.render` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-channel-and-broadcast-package, render-box-explainer)
+- manim.render: `manim.render` (CPU, render-box-course-lab-and-tutorial, render-box-data-and-documentary-story, render-box-engineering-report-with-plots)
+- material.synth: `material.synth` (CPU, render-box-3d-game-ready-model-and-prop, render-box-architecture-and-interior-walkthrough, render-box-environment-and-diorama)
+- matte.render: `matte.render` (CPU, render-box-environment-and-diorama, render-box-key-art-poster-and-cover-still, render-box-scene-with-people)
+- measure.audio_match: `measure.audio_match` (GPU required, render-box-audio, render-box-audio-visualizer-and-lyric-video, render-box-hosted-voice-music-and-effects)
+- measure.chart_truth: `measure.chart_truth` (CPU, render-box-explainer, render-box-infographic-and-diagram, render-box-investor-pitch-film)
+- measure.clearance: `measure.clearance` (CPU, render-box-exploded-view-assembly-film, render-box-game-engines-physics)
+- measure.convergence: `measure.convergence` (CPU, render-box-engineering-report-with-plots, render-box-geometry-clean-up-meshing-and-case-setup, render-box-solver-or-simulator-written-from-scratch)
+- measure.cuts: `measure.cuts` (CPU, render-box-blender, render-box-channel-and-broadcast-package, render-box-explainer)
+- measure.dynamics: `measure.dynamics` (CPU, render-box-game-engines-physics)
+- measure.grade: `measure.grade` (CPU, render-box-broll-and-plates, render-pipeline-anime-studio, render-pipeline-archviz)
+- measure.grain: `measure.grain` (CPU, render-box-blender, render-box-image-convert-vector, render-pipeline-vfx-shot)
+- measure.layout: `measure.layout` (CPU, render-box-app-and-website-demo, render-box-architecture-and-interior-walkthrough, render-box-assembly-and-instruction-guide)
+- measure.mechanism: `measure.mechanism` (CPU, render-box-hardware-design-check, render-box-robot-or-mechanism-model)
+- measure.mesh_match: `measure.mesh_match` (CPU, render-box-3d-code-eval, render-box-3d-game-ready-model-and-prop, render-box-3d-print-and-cad-part)
+- measure.motion: `measure.motion` (CPU, render-box-game-vfx-and-particle-effect, render-box-identity, render-box-rigged-character-and-motion-cycle)
+- measure.odometry: `measure.odometry` (CPU, render-box-system-identification-and-parameter-fitting)
+- measure.playtest: `measure.playtest` (CPU, render-box-playable-game-prototype)
+- measure.printability: `measure.printability` (CPU, render-box-3d-print-and-cad-part)
+- measure.replay: `measure.replay` (CPU, render-box-benchmark-task-with-verifier, render-box-digital-twin, render-box-join-subtitles-package)
+- measure.slides: `measure.slides` (CPU, render-box-slide-deck-and-presentation)
+- measure.text_match: `measure.text_match` (GPU required, render-box-explainer, render-box-key-art-poster-and-cover-still, render-box-vision-measure)
+- measure.tokens: `measure.tokens` (CPU, render-box-ui-screen-and-design-system)
+- measure.trace: `measure.trace` (CPU, render-box-explainer-film-of-a-simulation, render-box-manim, render-box-vision-measure)
+- measure.trajectory: `measure.trajectory` (CPU, render-box-benchmark-environments, render-box-benchmark-task-with-verifier, render-box-digital-twin)
+- measure.visual: `measure.visual` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-3d-game-ready-model-and-prop, render-box-architecture-and-interior-walkthrough)
+- measure.xray: `measure.xray` (CPU, render-box-cutout-inpaint, render-box-real-to-sim-reconstruction, render-box-real-to-sim-reconstruction-and-scene-capture)
+- media.concat: `media.concat` (CPU, render-box-app-and-website-demo, render-box-data-and-documentary-story, render-box-game-trailer-and-store-capsule)
+- media.credentials: `media.credentials` (CPU, render-box-identity, render-box-scene-with-people, render-box-talking-presenter)
+- media.evidence: `media.evidence` (CPU, render-box-audio, render-box-game-trailer-and-store-capsule, render-box-identity)
+- media.join: `media.join` (CPU, render-box-explainer, render-box-game-trailer-and-store-capsule, render-box-identity)
+- media.probe: `media.probe` (CPU, render-box-architecture-and-interior-walkthrough, render-box-audio, render-box-audio-visualizer-and-lyric-video)
+- media.transcode: `media.transcode` (CPU, render-box, render-box-blender, render-box-broll-and-plates)
+- media.verify: `media.verify` (CPU, render-box-app-and-website-demo, render-box-architecture-and-interior-walkthrough, render-box-assembly-and-instruction-guide)
+- mermaid.render: `mermaid.render` (CPU, render-box-course-lab-and-tutorial, render-box-documents-diagrams, render-box-engineering-report-with-plots)
+- mesh.collision: `mesh.collision` (CPU, render-box-3d-assets, render-box-3d-game-ready-model-and-prop, render-box-3d-print-and-cad-part)
+- mesh.collision_set: `mesh.collision_set` (CPU, render-box-geometry-clean-up-meshing-and-case-setup)
+- mesh.explode: `mesh.explode` (CPU, render-box-assembly-and-instruction-guide, render-box-exploded-view-assembly-film, render-box-game-engines-physics)
+- mesh.flex: `mesh.flex` (CPU, render-box-geometry-clean-up-meshing-and-case-setup)
+- mesh.fracture: `mesh.fracture` (CPU, render-box-game-engines-physics, render-box-interactive-simulation-demo)
+- mesh.from_depth: `mesh.from_depth` (CPU, render-box-geometry-clean-up-meshing-and-case-setup)
+- mesh.skin_transfer: `mesh.skin_transfer` (CPU, render-box-rigged-character-and-motion-cycle, render-box-scene-with-people)
+- mesh.volume: `mesh.volume` (CPU, render-box-geometry-clean-up-meshing-and-case-setup, render-box-solver-or-simulator-written-from-scratch)
+- mix.build: `mix.build` (CPU, render-box-app-and-website-demo, render-box-audio, render-box-channel-and-broadcast-package)
+- mjcf.conveyor: `mjcf.conveyor` (CPU, render-box-game-engines-physics)
+- model.bake: `model.bake` (CPU, render-box-assembly-and-instruction-guide, render-box-blender, render-box-brand-identity-and-style-guide)
+- model.preview: `model.preview` (CPU, render-box-3d-assets, render-box-3d-game-ready-model-and-prop, render-box-3d-print-and-cad-part)
+- model.sprite_sheet: `model.sprite_sheet` (CPU, render-box-blender, render-box-procedural, render-pipeline-game-art)
+- motion.match: `motion.match` (CPU, render-box-character-showcase-and-turnaround, render-box-cinematic-short, render-box-rigged-character-and-motion-cycle)
+- motion.retarget: `motion.retarget` (CPU, render-box-blender, render-box-character-showcase-and-turnaround, render-box-cinematic-short)
+- motion.spring: `motion.spring` (CPU, render-box-rigged-character-and-motion-cycle, render-pipeline-cut-out-2d, render-studio)
+- motion.step: `motion.step` (CPU, render-box-rigged-character-and-motion-cycle, render-pipeline-anime-studio, render-pipeline-cut-out-2d)
+- music.beats: `music.beats` (CPU, render-box-audio, render-box-audio-visualizer-and-lyric-video, render-box-motion-comic)
+- music.midi: `music.midi` (CPU, render-box-audio-visualizer-and-lyric-video, render-box-cinematic-short, render-box-music-video)
+- music.render: `music.render` (CPU, render-box-audio-visualizer-and-lyric-video, render-box-channel-and-broadcast-package, render-box-explainer)
+- music.sections: `music.sections` (CPU, render-box-audio, render-box-music-video, render-pipeline-music-video)
+- nav.map: `nav.map` (CPU, render-box-mapping-localisation-and-navigation, render-box-motion-planning-and-inverse-kinematics)
+- nodes.build: `nodes.build` (CPU, render-box-blender, render-box-procedural)
+- notebook.grade: `notebook.grade` (CPU, render-box-course-lab-and-tutorial)
+- orbit.run: `orbit.run` (CPU, render-box-demonstration-generation, render-box-game-engines-physics, render-box-physics-experiment-explainer)
+- orbit.tle: `orbit.tle` (CPU, render-box-game-engines-physics)
+- orbit.transfer: `orbit.transfer` (CPU, render-box-game-engines-physics)
+- particles.batch: `particles.batch` (GPU required, render-box-benchmark-environments, render-box-blender, render-box-course-lab-and-tutorial)
+- particles.cpu: `particles.cpu` (CPU, render-box-interactive-simulation-demo, render-box-single-simulation-study, render-studio)
+- physics.assemble: `physics.assemble` (CPU, render-box-robot-or-mechanism-model)
+- physics.batch: `physics.batch` (GPU required, render-box-benchmark-environments, render-box-cutout-inpaint, render-box-demonstration-generation)
+- physics.compose: `physics.compose` (CPU, render-box-scene-and-task-environment)
+- physics.control: `physics.control` (CPU, render-box-benchmark-environments, render-box-benchmark-task-with-verifier, render-box-course-lab-and-tutorial)
+- physics.fit: `physics.fit` (CPU, render-box-benchmark-environments, render-box-cutout-inpaint, render-box-digital-twin)
+- physics.keys: `physics.keys` (CPU, render-box-explainer-film-of-a-simulation)
+- physics.measure: `physics.measure` (CPU, render-box-benchmark-task-with-verifier, render-box-course-lab-and-tutorial, render-box-cutout-inpaint)
+- physics.optimize: `physics.optimize` (CPU, render-box-parameter-sweep-and-design-optimisation, render-box-parameter-sweep-robustness-and-design-optimisation)
+- physics.run: `physics.run` (CPU, render-box-benchmark-environments, render-box-benchmark-task-with-verifier, render-box-blender)
+- plan.motion: `plan.motion` (CPU, render-box-mapping-localisation-and-navigation, render-box-motion-planning-and-inverse-kinematics, render-box-scripted-controller-and-trajectory)
+- points.grid: `points.grid` (CPU, render-box-single-simulation-study)
+- policy.chunks: `policy.chunks` (CPU, render-box-demonstration-generation, render-box-imitation-learning-from-demonstrations)
+- policy.export: `policy.export` (CPU, render-box-sim-to-real-preparation)
+- policy.train: `policy.train` (CPU, render-box-benchmark-environments, render-box-imitation-learning-and-small-vision-language-action-policies, render-box-imitation-learning-from-demonstrations)
+- previs.render: `previs.render` (CPU, render-box-cinematic-short, render-box-scene-with-people, render-box-short-film)
+- procgen.blocks: `procgen.blocks` (CPU, render-box-blender)
+- procgen.room: `procgen.room` (CPU, render-box-blender, render-pipeline-archviz)
+- procgen.terrain: `procgen.terrain` (CPU, render-box-blender, render-box-map-story-and-terrain-flythrough, render-pipeline-led-wall-virtual-production)
+- puppet.export: `puppet.export` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-explainer, render-box-interactive-piece)
+- puppet.from_layers: `puppet.from_layers` (CPU, render-box-rigged-character-and-motion-cycle, render-pipeline-cut-out-2d)
+- puppet.render: `puppet.render` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-assembly-and-instruction-guide, render-box-blender)
+- real2sim.fit_light: `real2sim.fit_light` (CPU, render-box-cutout-inpaint, render-box-real2sim, render-box-vfx-shot-on-footage)
+- real2sim.fit_pose: `real2sim.fit_pose` (CPU, render-box-benchmark-environments, render-box-benchmark-task-with-verifier, render-box-cutout-inpaint)
+- real2sim.mjcf: `real2sim.mjcf` (CPU, render-box-real-to-sim-reconstruction-and-scene-capture)
+- real2sim.reconstruct: `real2sim.reconstruct` (CPU, render-box-benchmark-environments, render-box-benchmark-task-with-verifier, render-box-cutout-inpaint)
+- report.build: `report.build` (CPU, render-box-engineering-report-with-plots)
+- rig.auto: `rig.auto` (CPU, render-box-blender, render-box-character-showcase-and-turnaround, render-box-procedural)
+- rig.build: `rig.build` (CPU, render-box-blender, render-box-procedural, render-pipeline-stop-motion)
+- rig.spring: `rig.spring` (CPU, render-box-blender)
+- rl.train: `rl.train` (CPU, render-box-demonstration-generation, render-box-reinforcement-learning-policy)
+- robot.check: `robot.check` (CPU, render-box-robot-or-mechanism-model)
+- robot.convert: `robot.convert` (CPU, render-box-robot-or-mechanism-model)
+- robot.fetch: `robot.fetch` (CPU, render-box-robot-or-mechanism-model)
+- sandbox.run: `sandbox.run` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-3d-assets, render-box-3d-code-eval)
+- score.from_cuts: `score.from_cuts` (CPU, render-box-game-trailer-and-store-capsule, render-box-music-video, render-box-short-film)
+- sensor.simulate: `sensor.simulate` (CPU, render-box-sensor-simulation)
+- slides.marp: `slides.marp` (CPU, render-box-slide-deck-and-presentation)
+- slides.write: `slides.write` (CPU, render-box-slide-deck-and-presentation)
+- sound.cues: `sound.cues` (CPU, render-box-cinematic-short, render-box-motion-comic, render-box-scene-with-people)
+- sound.design: `sound.design` (CPU, render-box-app-and-website-demo, render-box-channel-and-broadcast-package, render-box-data-and-documentary-story)
+- sound.measure: `sound.measure` (CPU, render-box-audio, render-box-channel-and-broadcast-package, render-box-cinematic-short)
+- sound.patch: `sound.patch` (CPU, render-box-cinematic-short, render-box-environment-and-diorama, render-box-sound-synthesis)
+- sound.resample: `sound.resample` (CPU, render-box-sound-synthesis, render-box-speech, render-box-title-and-logo-sting)
+- sound.spatial: `sound.spatial` (CPU, render-box-sound-synthesis, render-box-speech)
+- splat.animate: `splat.animate` (CPU, render-box-3d-assets)
+- splat.camera_path: `splat.camera_path` (CPU, render-box-3d-assets, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide)
+- splat.proxy: `splat.proxy` (CPU, render-box-3d-assets, render-pipeline-vfx-shot)
+- splat.train: `splat.train` (GPU required, render-box-3d-assets, render-box-cutout-inpaint, render-box-museum-object-study)
+- sprite.flipbook: `sprite.flipbook` (CPU, render-box-game-vfx-and-particle-effect, render-box-sticker-and-emoji-pack, render-pipeline-game-art)
+- sprite.pack: `sprite.pack` (CPU, render-box-glsl, render-box-image-convert-vector, render-box-interactive-piece)
+- sprite.slices: `sprite.slices` (CPU, render-box-image-convert-vector, render-pipeline-game-art)
+- sprite.tilemap: `sprite.tilemap` (CPU, render-box-image-convert-vector, render-pipeline-game-art)
+- story.compile: `story.compile` (CPU, render-box-interactive-piece, render-box-playable-game-prototype, render-box-short-film)
+- svg.morph: `svg.morph` (CPU, render-box-explainer, render-box-image-convert-vector, render-box-title-and-logo-sting)
+- svg.render: `svg.render` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-architecture-and-interior-walkthrough, render-box-assembly-and-instruction-guide)
+- svg.simplify: `svg.simplify` (CPU, render-box-image-convert-vector)
+- svg.strokes: `svg.strokes` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-card-game-deck)
+- svg.trace: `svg.trace` (CPU, render-box-glsl, render-box-image-convert-vector, render-box-title-and-logo-sting)
+- tactile.patch: `tactile.patch` (CPU, render-box-single-simulation-study)
+- terminal.record: `terminal.record` (CPU, render-box-explainer)
+- terrain.track: `terrain.track` (CPU, render-box-map-story-and-terrain-flythrough, render-box-single-simulation-study)
+- thermal.register: `thermal.register` (CPU, render-box-game-engines-physics)
+- tokens.build: `tokens.build` (CPU, render-box-ui-screen-and-design-system)
+- track.ground: `track.ground` (CPU, render-box-game-engines-physics)
+- typst.compile: `typst.compile` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-course-lab-and-tutorial)
+- vehicle.run: `vehicle.run` (CPU, render-box-demonstration-generation, render-box-game-or-toy-physics-prototype, render-box-mapping-localisation-and-navigation)
+- video.alpha: `video.alpha` (CPU, render-box-blender, render-box-cutout-inpaint, render-box-vfx-shot-on-footage)
+- video.camera_solve: `video.camera_solve` (CPU, render-box-3d-assets, render-box-blender, render-box-cutout-inpaint)
+- video.corner_pin: `video.corner_pin` (CPU, render-box-assembly-and-instruction-guide, render-box-brand-identity-and-style-guide, render-box-detect-track-depth)
+- video.depth: `video.depth` (CPU, render-box-cutout-inpaint, render-box-detect-track-depth, render-studio-assets-matte)
+- video.face_match: `video.face_match` (CPU, render-box-character-sheet-from-references, render-box-identity, render-box-natural-talking-head)
+- video.face_replace: `video.face_replace` (CPU, render-box, render-box-cutout-inpaint, render-box-identity)
+- video.face_restore: `video.face_restore` (GPU required, render-box-identity, render-box-natural-talking-head, render-box-talking-presenter)
+- video.face_swap: `video.face_swap` (GPU required, render-box-cutout-inpaint, render-box-identity, render-box-scene-with-people)
+- video.flow_raft: `video.flow_raft` (CPU, render-box-vfx-shot-on-footage)
+- video.frames: `video.frames` (CPU, render-box-audio-visualizer-and-lyric-video, render-box-broll-and-plates, render-box-character-sheet-from-references)
+- video.gif: `video.gif` (CPU, render-box-sticker-and-emoji-pack, render-box-vfx-shot-on-footage)
+- video.grade: `video.grade` (CPU, render-box-short-film, render-pipeline-archviz, render-pipeline-commercial)
+- video.grade_match: `video.grade_match` (GPU required, render-box-blender, render-box-broll-and-plates, render-box-cutout-inpaint)
+- video.hand_check: `video.hand_check` (CPU, render-box-cutout-inpaint, render-box-scene-with-people, render-box-short-film)
+- video.hand_repair: `video.hand_repair` (GPU required, render-box-cutout-inpaint, render-box-identity, render-box-scene-with-people)
+- video.inpaint: `video.inpaint` (CPU, render-box-cutout-inpaint, render-box-vfx-shot-on-footage, render-pipeline-stop-motion)
+- video.interpolate: `video.interpolate` (GPU required, render-box-broll-and-plates, render-box-cutout-inpaint, render-box-explainer-film-of-a-simulation)
+- video.lip_sync: `video.lip_sync` (GPU required, render-box-identity, render-box-music-video, render-box-natural-talking-head)
+- video.lip_sync.sharp: `video.lip_sync.sharp` (GPU required, render-box-identity, render-box-music-video, render-box-talking-presenter)
+- video.matte_refine: `video.matte_refine` (GPU required, render-box-vfx-shot-on-footage, render-pipeline-led-wall-virtual-production, render-pipeline-vfx-shot)
+- video.mocap: `video.mocap` (GPU required, render-box-cutout-inpaint, render-box-identity, render-box-rigged-character-and-motion-cycle)
+- video.people_track: `video.people_track` (CPU, render-box-game-engines-physics, render-box-scene-with-people)
+- video.planar_track: `video.planar_track` (CPU, render-box-cutout-inpaint, render-box-detect-track-depth, render-box-screen-or-sign-replacement)
+- video.point_track: `video.point_track` (CPU, render-box-vfx-shot-on-footage, render-pipeline-anime-studio, render-pipeline-vfx-shot)
+- video.portrait_animate: `video.portrait_animate` (GPU required, render-box-identity, render-box-natural-talking-head, render-box-scene-with-people)
+- video.portrait_speak: `video.portrait_speak` (GPU required, render-box-character-sheet-from-references, render-box-identity, render-box-natural-talking-head, waiting for a proven image)
+- video.pose_track: `video.pose_track` (CPU, render-box-character-sheet-from-references, render-box-cutout-inpaint, render-box-identity)
+- video.reframe: `video.reframe` (CPU, render-box-broll-and-plates, render-box-social-short-with-captions, render-pipeline-commercial)
+- video.relight: `video.relight` (GPU required, render-box-cutout-inpaint, render-box-shots-from-storyboard, render-box-vfx-shot-on-footage)
+- video.remove_background: `video.remove_background` (CPU, render-box-cutout-inpaint, render-pipeline-vfx-shot, render-studio-plate-matchmove)
 - video.segment: `video.segment` (CPU or GPU, render-box-cutout-inpaint, render-box-detect-track-depth, render-box-identity)
-- video.upscale: `video.upscale` (GPU required, render-studio-grade-deliver)
-- web.capture: `web.capture` (CPU, render-box-3d-assets, render-box-chemistry, render-box-game-engines-physics)
-- web.pdf: `web.pdf` (CPU, render-box-pages)
-- web.snapshot: `web.snapshot` (CPU, render-box-game-engines-physics, render-box-pages, render-box-threejs)
+- video.stabilize: `video.stabilize` (CPU, render-box-broll-and-plates, render-box-vfx-shot-on-footage, render-pipeline-led-wall-virtual-production)
+- video.steady_style: `video.steady_style` (CPU, render-pipeline-anime-studio, render-studio-look-dev, render-studio-shots)
+- video.tag_poses: `video.tag_poses` (CPU, render-box-game-engines-physics)
+- video.transition: `video.transition` (CPU, render-box-blender, render-box-join-subtitles-package, render-pipeline-archviz)
+- video.upscale: `video.upscale` (GPU required, render-box-identity, render-box-shots-from-storyboard, render-studio-assets-matte)
+- waves.solve: `waves.solve` (CPU, render-box-physics-experiment-explainer, render-box-single-simulation-study)
+- web.capture: `web.capture` (CPU, render-box-3d-assets, render-box-app-and-website-demo, render-box-assembly-and-instruction-guide)
+- web.capture.gpu: `web.capture.gpu` (GPU required, render-box-interactive-piece)
+- web.pdf: `web.pdf` (CPU, render-box-3d-print-and-cad-part, render-box-app-and-website-demo, render-box-comic-page-and-webtoon-strip)
+- web.snapshot: `web.snapshot` (CPU, render-box-2d-sprite-tileset-and-ui-kit, render-box-app-and-website-demo, render-box-audio-visualizer-and-lyric-video)
 
 ## Examples
 
@@ -317,8 +615,11 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 - `docs/release-notes.md`, Release notes: What changed in each release, newest first; where nothing has checked a claim, it says "not yet verified".
 - `docs/self-hosting.md`, Run it for yourself or a team: Render Box is one process on one machine; this page shows how it works, how to put it behind TLS for a team, and what it does and does not protect.
 - `docs/several-agents-one-box.md`, Several agents, one box: Three agents made the three footage tutorials at the same time, on one Render Box and one world, and coordinated only through the world's versions.
+- `docs/sharp-lip-sync.md`, Sharp lip sync: `video.lip_sync.sharp` makes a filmed face say a new line with the mouth drawn at 512 pixels.
 - `docs/talking-to-camera.md`, A person talking to the camera: You make a 12-second film of a woman on a rooftop telling the camera, in three sentences, why she blocks a scene in grey boxes before she films it.
-- `docs/tool-state.md`, What each tool does to state: Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are derived from it, only read it, or are plain files.
+- `docs/tool-state.md`, What each tool does to state: An operation’s `state` in `GET /render/ops` describes the role of its results.
+- `docs/weights-on-demand.md`, Weights pulled on demand: Some models are too large to bake into a worker image.
+- `docs/world-render.md`, Render a creative project from one version: Use a world to resume an edit, try alternate directions or hand off editable sources.
 - `CONTRIBUTING.md`, Contributing: Thank you for helping.
 - `THIRD_PARTY_NOTICES.md`, Third-party notices: The Superdirector Render Box Docker image includes the tools, libraries, and model weights below.
 - `SECURITY.md`, Security: Please report a security problem privately, never in a public issue, discussion or pull request.
@@ -327,7 +628,7 @@ Tutorials in build order (each assumes the ones before it), then the helpers the
 
 ## Knowledge graph
 
-`docs/graph/graph.json` (version 3ddda5346d276e8e): 4744 nodes (103 format, 37 licence, 1723 method, 191 model, 111 op, 159 paper, 238 project, 1317 repo, 57 skill, 286 tool, 522 verifier) and 7323 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source with `docs_list` (hosted `render_docs`). Put the brief in `q`. Inspect `matches` and `skills`. Use `kind=node` to narrow to graph pages. Read a relevant SKILL.md with `docs_get` (hosted `render_docs` with path alone) before submitting work over MCP. Use the returned skill receipt for that operation. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
+`docs/graph/graph.json` (version 597344680c68dbb5): 6365 nodes (296 benchmark, 27 example, 3 exporter, 103 format, 38 licence, 1724 method, 192 model, 290 op, 159 paper, 18 pipeline, 240 project, 1813 repo, 172 skill, 366 style, 27 system, 375 tool, 522 verifier) and 20138 typed edges, one page per node under `docs/graph/nodes/`. Find a method, tool, format, model or source with `docs_list` (hosted `render_docs`). Put the brief in `q`. Inspect `matches` and `skills`. Use `kind=node` to narrow to graph pages. Read a relevant SKILL.md with `docs_get` (hosted `render_docs` with path alone) before submitting work over MCP. Use the returned skill receipt for that operation. Each page names what it uses, requires, implements or verifies, its alternatives and anything better, with the evidence.
 
 ## Gaps
 

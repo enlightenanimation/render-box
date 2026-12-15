@@ -7,6 +7,7 @@ One sentence makes a styled world map and agent characters who act out unscripte
 - Source: https://github.com/ygyooo/worldx
 - Pinned at: edb4976de5963457dfbf5d2171355270a4ca1e79
 - Licence: MIT
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/YGYOOO/WorldX)
 - Also called: agent world simulation
 
 ## Links

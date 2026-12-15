@@ -7,6 +7,7 @@ Browser automation library driving headless Chromium, Firefox and WebKit; used b
 - Source: https://github.com/microsoft/playwright
 - Pinned at: 61be99fb36d639fb774436f3b1a95d86c9069261
 - Licence: Apache-2.0
+- First published 2019-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/playwright)
 - Also called: browser automation
 - 'playwright' also names, in rank order: `tool:playwright`, `method:compile-a-recorded-session-into-a-failing-playwright-spec`
 

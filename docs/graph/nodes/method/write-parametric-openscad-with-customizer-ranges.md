@@ -5,6 +5,7 @@ Method · `method:write-parametric-openscad-with-customizer-ranges`
 Generate CAD from a text prompt as OpenSCAD whose top variables carry customizer ranges and groups, with derived values hidden and geometry corrections (such as wall compensation) computed.
 
 - Source: https://github.com/adam-cad/cadam/blob/03323af4a2b7bad6cd460fd4193a4ce5a8654ffd/src/server/aiChat.ts
+- First published 2025-09-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/Adam-CAD/CADAM)
 - Also called: LLM CAD, customizer parameters, parametric OpenSCAD
 
 ## When to use

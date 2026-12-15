@@ -7,6 +7,7 @@ Agent skill building papercraft-style 3D web scenes; base for handcraft-3d-studi
 - Source: https://github.com/xikhar/papercraft
 - Pinned at: 30e9aaff8aa244e2237f3ea8921952dcd2e8cda8
 - Licence: MIT
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/xikhar/papercraft)
 - Also called: npx skills add xikhar/papercraft, paper pop-up three.js, papercraft skill
 - 'papercraft' also names, in rank order: `method:papercraft-pop-up-diorama-style`
 

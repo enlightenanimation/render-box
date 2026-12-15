@@ -8,6 +8,7 @@ Multi-View Environment, a photogrammetry pipeline that reconstructs 3D geometry 
 - Pinned at: git bf2279f161ba962072ecac85224c15e82bc5f52e
 - Licence: BSD-3-Clause AND BSD-2-Clause
 - Status: in the open image
+- First published 2012-04-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/simonfuhrmann/mve)
 
 ## Links
 

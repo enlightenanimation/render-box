@@ -7,6 +7,7 @@ Open local-GPU suite generating characters, turning them into animated sprites, 
 - Source: https://github.com/JaySpiffy/GameAssetStudio
 - Pinned at: b7eff3fa3a91004eac452d51a014e2f085ea8393
 - Licence: unknown
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/JaySpiffy/GameAssetStudio)
 - Also called: GameAssetStudio, Godot asset generator, sprite pipeline
 
 ## Links

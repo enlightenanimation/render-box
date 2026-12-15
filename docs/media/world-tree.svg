@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 262" width="390" height="262" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">One world, versioned: branch to build parts apart, merge to assemble them</title>
+<desc id="d">Version 0 creates the world and version 1 blocks out the scene. Two branches start from version 1: one builds terrain pieces, one builds animation segments. Merging both back makes version 4, the assembled scene, and version 5 is the render.</desc>
+<rect width="390" height="262" fill="#ffffff"/>
+<text x="12" y="24" font-size="14" font-weight="600" fill="#191919">One world, versioned</text>
+<g fill="none" stroke="#9cc3f0" stroke-width="3">
+<path d="M30 64 H350"/>
+<path d="M110 64 C135 64 135 134 160 134 H220 C245 134 245 64 270 64"/>
+<path d="M110 64 C135 64 135 198 160 198 H220 C245 198 245 64 270 64"/>
+</g>
+<g fill="#257de0">
+<circle cx="30" cy="64" r="8"/><circle cx="110" cy="64" r="8"/><circle cx="270" cy="64" r="8"/><circle cx="350" cy="64" r="8"/>
+<circle cx="160" cy="134" r="7"/><circle cx="220" cy="134" r="7"/><circle cx="160" cy="198" r="7"/><circle cx="220" cy="198" r="7"/>
+</g>
+<g font-size="12" fill="#191919">
+<text x="30" y="92" text-anchor="middle">v0 create</text>
+<text x="110" y="92" text-anchor="middle">v1 block out</text>
+<text x="270" y="92" text-anchor="middle">v4 merge</text>
+<text x="350" y="92" text-anchor="middle">v5 render</text>
+<text x="190" y="122" text-anchor="middle">branch: terrain</text>
+<text x="190" y="186" text-anchor="middle">branch: animation</text>
+</g>
+<text x="12" y="240" font-size="12" fill="#666666">Every change is a new version; nothing is overwritten.</text>
+<text x="12" y="256" font-size="12" fill="#666666">Branch to build parts apart, then merge to assemble them.</text>
+</svg>

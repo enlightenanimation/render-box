@@ -5,6 +5,7 @@ Method · `method:triage-a-blank-or-broken-webgl-canvas-in-order`
 Fixed triage order for three.js failures: reproduce with the same command and URL, capture console and network, confirm the right build serves the port, then walk canvas, buffer size, context, single loop, camera, objects, material visibility, lights.
 
 - Source: https://github.com/majidmanzarpour/threejs-game-skills/blob/04a71a7ceac0e144a7977f9e60df1cb7520bf5b4/skills/threejs-debug-profiler/references/debug-playbook.md
+- First published 2026-06-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/threejs-game-skills)
 - Also called: blank canvas, three.js debugging, webgl black screen
 
 ## When to use

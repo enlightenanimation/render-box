@@ -6,6 +6,7 @@ Google closed image generation and editing model (Gemini image); used to make ph
 
 - Source: https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/
 - Licence: proprietary
+- First published 2026-02-26 (day; publication date the page declares) · [source](https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/)
 - Also called: Gemini image, gemini image
 - 'gemini image' also names, in rank order: `model:nano-banana`, `model:gemini-2-5-flash-image`
 

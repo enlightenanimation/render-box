@@ -5,6 +5,7 @@ Method · `method:filter-rl-rollout-groups-by-score-before-the-policy-update`
 In multi-turn agent RL, keep only a subset of rollout groups (top-p by softmax mass, top-k fraction, absolute k, or min-p of the best) and rescale the loss so aggressive filtering stays stable.
 
 - Source: https://github.com/zihanwang314/ragen/blob/9d021fc782a4a9e8e047f13c1cd706b32f16d8f2/docs/guide_filtering_and_loss_scaling.md
+- First published 2025-01-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/mll-lab-nu/RAGEN)
 - Also called: StarPO, agent RL, rollout filtering
 
 ## When to use

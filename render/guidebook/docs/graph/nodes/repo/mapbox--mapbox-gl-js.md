@@ -6,6 +6,7 @@ Mapbox WebGL vector map library with styles, clustering and 3D terrain; requires
 
 - Source: https://github.com/mapbox/mapbox-gl-js
 - Licence: proprietary
+- First published 2013-03-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/mapbox/mapbox-gl-js)
 - Also called: mapbox
 
 ## Links

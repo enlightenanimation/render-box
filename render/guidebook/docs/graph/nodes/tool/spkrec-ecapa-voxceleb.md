@@ -8,6 +8,7 @@ SpeechBrain ECAPA-TDNN speaker embedding model trained on VoxCeleb, used to comp
 - Pinned at: 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2021-03-07 (day; first commit of the model repository) · [source](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/commits/main)
 
 ## Links
 

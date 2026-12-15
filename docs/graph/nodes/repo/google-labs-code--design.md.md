@@ -7,6 +7,7 @@ Format specification describing a visual identity so coding agents keep a design
 - Source: https://github.com/google-labs-code/design.md
 - Pinned at: a99ad1464276ee11fdf0ee875db579304eeed0e5
 - Licence: Apache-2.0
+- First published 2026-04-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-labs-code/design.md)
 - 'design md' also names, in rank order: `method:describe-a-visual-identity-to-agents-as-design-md`
 
 ## Links

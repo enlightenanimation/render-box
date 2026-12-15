@@ -7,6 +7,7 @@ Single-binary CLI and agent skills for creating, inspecting and editing docx, xl
 - Source: https://github.com/iofficeai/officecli
 - Pinned at: 95b66e3392a33ec6150cbb2a18b2efaa99cabf76
 - Licence: Apache-2.0
+- First published 2026-03-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/iOfficeAI/OfficeCLI)
 - Also called: docx render check, docx xlsx pptx CLI, office cli, office documents for agents
 - 'officecli' also names, in rank order: `method:build-office-files-by-cli-and-check-rendered-pages`
 

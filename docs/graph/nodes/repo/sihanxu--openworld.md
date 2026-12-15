@@ -7,6 +7,7 @@ Browser pixel RPG where a language model proposes rules for unhandled actions; t
 - Source: https://github.com/sihanxu/openworld
 - Pinned at: 0863ec8c3a718ab29ded4096a391c555f3d38a88
 - Licence: unknown
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SihanXU/openworld)
 - Also called: openworld
 
 ## Links

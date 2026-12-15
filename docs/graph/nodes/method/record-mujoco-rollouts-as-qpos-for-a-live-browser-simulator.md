@@ -5,6 +5,7 @@ Method · `method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`
 Run a controller on a MuJoCo model (Menagerie robots or own MJCF) and save the joint-position trajectory with the model, so a WebAssembly MuJoCo replays it live instead of a fixed video.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/mujoco/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: menagerie, mujoco rollout, mujoco wasm, qpos trajectory
 - 'mujoco rollout' also names, in rank order: `method:step-and-identify-mujoco-models-in-python`
 

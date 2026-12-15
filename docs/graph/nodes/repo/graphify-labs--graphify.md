@@ -7,6 +7,7 @@ Maps a codebase, docs, PDFs and images into a knowledge graph a coding agent que
 - Source: https://github.com/graphify-labs/graphify
 - Pinned at: b2d70c5cfb1c125f26d323da933844a23802487d
 - Licence: Apache-2.0
+- First published 2026-04-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/Graphify-Labs/graphify)
 - Also called: graphify
 - 'graphify' also names, in rank order: `method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-and-inferred-edges`
 

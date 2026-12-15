@@ -5,6 +5,7 @@ Method · `method:add-shader-cursor-trail`
 Place a full-bleed aria-hidden shader layer behind section content, with a capability gate (WebGPU, fine pointer, motion preferences, visibility, intersection) kept separate from the heavy shader bundle.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/add-shader-cursor-trail/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: cursor trail, webgpu effect
 - 'cursor trail' also names, in rank order: `method:emit-pointer-trail-particles-by-distance-not-time`
 

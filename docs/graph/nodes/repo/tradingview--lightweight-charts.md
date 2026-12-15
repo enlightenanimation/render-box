@@ -7,6 +7,7 @@ TradingView's TypeScript canvas library for interactive time-series charts.
 - Source: https://github.com/tradingview/lightweight-charts
 - Pinned at: a7beaab2bb758e247b3298e98e2d89d8b0004453
 - Licence: Apache-2.0
+- First published 2019-05-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/tradingview/lightweight-charts)
 - Also called: time-series chart
 
 ## Links

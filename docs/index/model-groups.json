@@ -1,0 +1,153 @@
+{
+ "about": "Models that do the same job, the one in use (default) and its newer open candidates. The rule: take the newest member that meets the licence rule (open licence only) and the size rule (a file of 1 GB or less and a warm call under 30 s on the GPU, or weights pulled on demand for the larger lanes Bell named). An older default stays only for a named advantage, written in older_wins_when (a vertical task, a measured quality edge, size or speed). A member that breaks the licence or size rule is listed with its reason in excluded and never becomes the default. Dates come from graph-published.json (baked:<name>, weights:<name>) or, for a candidate not yet in the engine, from its own first_published and source.",
+ "groups": [
+  {
+   "job": "monocular depth for a still or a frame",
+   "ops": [
+    "video.depth"
+   ],
+   "default": "baked:depth-anything-v2-small",
+   "members": [
+    {
+     "id": "baked:depth-anything-v2-small"
+    },
+    {
+     "id": "hf:depth-anything/DA3-SMALL",
+     "first_published": "2025-11-13",
+     "precision": "day",
+     "source": "https://huggingface.co/depth-anything/DA3-SMALL/commits/main",
+     "licence": "Apache-2.0",
+     "weights_gb": 0.14
+    }
+   ],
+   "older_wins_when": "pending trial: Depth Anything 3 Small is newer, Apache-2.0 and 0.14 GB; it replaces the default once a farm trial on the judge's depth measures shows it at least equal"
+  },
+  {
+   "job": "temporally steady relative depth for a clip",
+   "ops": [
+    "video.depth"
+   ],
+   "default": "baked:video-depth-anything-small",
+   "members": [
+    {
+     "id": "baked:video-depth-anything-small"
+    },
+    {
+     "id": "hf:depth-anything/Metric-Video-Depth-Anything-Small",
+     "first_published": "2025-08-28",
+     "precision": "day",
+     "source": "https://huggingface.co/depth-anything/Metric-Video-Depth-Anything-Small/commits/main",
+     "licence": "Apache-2.0",
+     "weights_gb": 0.12
+    }
+   ],
+   "older_wins_when": "vertical task: compositing and relighting want relative depth; the newer member predicts metric depth in metres, a different output, chosen only when units matter"
+  },
+  {
+   "job": "open-vocabulary object detection from a text prompt",
+   "ops": [
+    "image.detect"
+   ],
+   "default": "baked:grounding-dino-tiny",
+   "members": [
+    {
+     "id": "baked:grounding-dino-tiny"
+    },
+    {
+     "id": "hf:openmmlab-community/mm_grounding_dino_tiny_o365v1_goldg",
+     "first_published": "2025-05-30",
+     "precision": "day",
+     "source": "https://huggingface.co/openmmlab-community/mm_grounding_dino_tiny_o365v1_goldg/commits/main",
+     "licence": "Apache-2.0",
+     "weights_gb": 0.69
+    }
+   ],
+   "older_wins_when": "pending trial: MM Grounding DINO tiny is newer, Apache-2.0 and 0.69 GB, with the same transformers interface; it replaces the default once a farm trial on detection recall and box agreement shows it at least equal"
+  },
+  {
+   "job": "foreground matte (background removal)",
+   "ops": [
+    "image.remove_background"
+   ],
+   "default": "baked:birefnet-general",
+   "members": [
+    {
+     "id": "baked:birefnet-general"
+    },
+    {
+     "id": "baked:birefnet-general-lite"
+    },
+    {
+     "id": "baked:rembg-isnet-general-use"
+    },
+    {
+     "id": "baked:rembg-u2net"
+    },
+    {
+     "id": "hf:ZhengPeng7/BiRefNet_dynamic",
+     "first_published": "2025-03-31",
+     "precision": "day",
+     "source": "https://huggingface.co/ZhengPeng7/BiRefNet_dynamic/commits/main",
+     "licence": "MIT",
+     "weights_gb": 0.44
+    },
+    {
+     "id": "hf:ZhengPeng7/BiRefNet_HR",
+     "first_published": "2025-02-01",
+     "precision": "day",
+     "source": "https://huggingface.co/ZhengPeng7/BiRefNet_HR/commits/main",
+     "licence": "MIT",
+     "weights_gb": 0.44
+    },
+    {
+     "id": "hf:PramaLLC/BEN3",
+     "first_published": "2026-12-01",
+     "precision": "day",
+     "source": "https://huggingface.co/api/models/PramaLLC/BEN3",
+     "licence": "MIT",
+     "weights_gb": 0.46
+    }
+   ],
+   "older_wins_when": "pending trials: BEN3 (2026-12-01, MIT, 0.46 GB) is the newest and BiRefNet dynamic (MIT, 0.44 GB) is newer than the default; either replaces it once a farm trial on matte edge error (and flicker, for BEN3 on video) shows it at least equal. Among the baked choices, IS-Net and U2-Net are older and stay only as the smaller, faster fallbacks (size or speed)"
+  },
+  {
+   "job": "promptable segmentation and video mask tracking",
+   "ops": [
+    "image.segment",
+    "video.segment"
+   ],
+   "default": "baked:sam2.1-hiera-small",
+   "members": [
+    {
+     "id": "baked:sam2.1-hiera-small"
+    }
+   ],
+   "excluded": [
+    {
+     "id": "hf:facebook/sam3",
+     "first_published": "2025-11-07",
+     "source": "https://huggingface.co/facebook/sam3",
+     "why": "licence: the SAM License is a company licence, not an open one; 6.9 GB"
+    }
+   ]
+  },
+  {
+   "job": "general image features for similarity",
+   "ops": [],
+   "default": "baked:dinov2-small",
+   "members": [
+    {
+     "id": "baked:dinov2-small"
+    }
+   ],
+   "excluded": [
+    {
+     "id": "hf:facebook/dinov3-vits16-pretrain-lvd1689m",
+     "first_published": "2025-08-05",
+     "source": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m",
+     "why": "licence: the DINOv3 License is a company licence, not an open one"
+    }
+   ]
+  }
+ ]
+}

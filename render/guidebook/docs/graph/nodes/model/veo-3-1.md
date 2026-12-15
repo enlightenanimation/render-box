@@ -6,6 +6,7 @@ Google closed video generation model with audio, used via API in UGC product-pla
 
 - Source: https://blog.google/technology/ai/veo-updates-flow/
 - Licence: proprietary
+- First published 2025-10-15 (day; publication date the page declares) · [source](https://blog.google/technology/ai/veo-updates-flow/)
 - Also called: google video model, veo, veo 3.1
 - 'veo' also names, in rank order: `project:google-flow`
 

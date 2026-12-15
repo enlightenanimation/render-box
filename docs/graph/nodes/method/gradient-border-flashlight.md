@@ -5,6 +5,7 @@ Method · `method:gradient-border-flashlight`
 Use one document-level pointer as the light source lighting card surfaces and the nearest border segments, including facing borders across gutters.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/gradient-border-flashlight/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: spotlight cards
 
 ## When to use

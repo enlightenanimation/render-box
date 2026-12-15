@@ -7,6 +7,7 @@ MCP renderer where agents write JSON scene recipes, set lights and fog, import G
 - Source: https://github.com/codepawl/67.js
 - Pinned at: 182149234edad5b8a123f7a87917ce2d8ef95cbd
 - Licence: MIT
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/crucible)
 - Also called: 67js, json scene recipe
 
 ## Links

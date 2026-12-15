@@ -5,6 +5,7 @@ Method · `method:probe-a-structured-tool-then-fall-back-and-report-the-path`
 Before trusting a one-shot JSON report tool, the agent probes that it exists and its output validates against a locked schema; otherwise it runs the manual command chain, and always states which path produced the answer.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/plugins/nvidia-doca/skills/doca-structured-tools-contract/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: probe then fallback, schema-locked tool output, structured tools contract
 
 ## When to use

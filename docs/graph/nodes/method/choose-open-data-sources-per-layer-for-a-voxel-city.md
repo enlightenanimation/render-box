@@ -5,6 +5,7 @@ Method · `method:choose-open-data-sources-per-layer-for-a-voxel-city`
 Build a voxel city by picking a source per layer (buildings, land cover, trees, terrain) from what covers the place, translating each into shared classes, and comparing alternative source sets side by side.
 
 - Source: https://github.com/kunifujiwara/voxcity/blob/6a17c8839698a2fe8cc883ae47e174bf9757bcaf/docs/examples/demo_data_sources.ipynb
+- First published 2024-08-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/kunifujiwara/VoxCity)
 - Also called: open geodata city model, voxcity data sources
 
 ## When to use

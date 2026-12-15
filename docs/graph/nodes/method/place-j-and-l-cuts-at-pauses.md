@@ -5,6 +5,7 @@ Method · `method:place-j-and-l-cuts-at-pauses`
 Offset sound from picture where a conversation flows across a cut: the next voice leads in about 0.25 s (J) or a line carries 0.5-1 s over the listener (L), each moved edge inside a pause; keep cuts straight on jump cuts and hard beats.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/split-edits/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: audio lead, j cut, l cut, split edit
 
 ## When to use

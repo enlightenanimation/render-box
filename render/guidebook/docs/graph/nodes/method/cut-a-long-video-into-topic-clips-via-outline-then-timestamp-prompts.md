@@ -5,6 +5,7 @@ Method · `method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-p
 Turn a long talk into short clips with chained LLM prompts over the transcript: outline topics per chunk, locate each topic's start and end subtitle, score and title the clips, then cluster them into collections, with genre-specific prompt variants.
 
 - Source: https://github.com/zhouxiaoka/autoclip/tree/0fb3958f5f87abd002d90c5cd68804e90acc439d
+- First published 2025-07-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhouxiaoka/autoclip)
 - Also called: podcast clips, shorts from long video, srt topic segmentation, video highlight clipping
 - 'shorts from long video' also names, in rank order: `method:make-vertical-reels-from-talking-footage-hook-one-idea-payoff`
 

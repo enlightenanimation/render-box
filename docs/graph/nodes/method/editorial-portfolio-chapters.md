@@ -5,6 +5,7 @@ Method · `method:editorial-portfolio-chapters`
 A dark editorial shell where full-bleed campaign media and colour-coded case-study chapters lead, oversized service type follows, and a decisive contact finale closes.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/editorial-portfolio-chapters/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: portfolio chapters
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:advance-a-game-through-owner-checkpoints-style-greybox-slice-f
 Build a game in gated stages where the owner approves mock-up stills of the style, then a two-minute greybox, then a replayable slice, recording each verdict verbatim; feedback rounds compare play of a named reference game first.
 
 - Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/game-anything/SKILL.md
+- First published 2026-12-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/Game-Anything)
 - Also called: game production gates, greybox, owner checkpoint, style approval, vertical slice
 - 'vertical slice' also names, in rank order: `method:build-isometric-arpg`
 

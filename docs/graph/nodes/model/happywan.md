@@ -6,6 +6,7 @@ Alibaba Cloud describes HappyWan video generation with image, audio and video re
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
+- First published: unknown (the provider's guide shows only 'Last Updated' (11 Dec 2026), not a release date)
 - [Provider documentation](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) · Check weights, terms and access separately.
 - Also called: happy wan, wan clay reference
 

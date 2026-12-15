@@ -5,6 +5,7 @@ Method · `method:aura-asset-images`
 Search aura.build/assets by tag like Unsplash, keep five strong candidates per category and return direct image URLs with crop guidance.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/aura-asset-images/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: aura assets, stock images
 
 ## When to use

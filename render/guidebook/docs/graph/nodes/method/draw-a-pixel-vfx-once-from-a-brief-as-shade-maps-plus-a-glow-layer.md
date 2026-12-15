@@ -5,6 +5,7 @@ Method · `method:draw-a-pixel-vfx-once-from-a-brief-as-shade-maps-plus-a-glow-l
 Make a pixel-art effect as a small program: ask only open brief knobs, research the subject, write a six-line brief, draw the peak frame first then the rest as palette-index shade maps with a separate additive light layer, fix only failing checks, deliver a sheet, JSON, gif and preview, and suggest upgrades instead of looping.
 
 - Source: https://github.com/baenv/beanfx/blob/b5b98c6255dcc04c361815e1b6b5070bd44500e5/plugins/beanfx/skills/beanfx/SKILL.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/baenv/beanfx)
 - Also called: beanfx, pixel vfx sprite sheet, shade map glow layer
 - 'beanfx' also names, in rank order: `repo:baenv/beanfx`
 

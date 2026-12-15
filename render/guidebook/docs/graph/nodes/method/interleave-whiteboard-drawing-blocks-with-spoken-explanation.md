@@ -5,6 +5,7 @@ Method · `method:interleave-whiteboard-drawing-blocks-with-spoken-explanation`
 Answer a question with a short spoken answer first, then draw one meaningful board block at a time and explain it before drawing the next, with the fewest simple elements.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: board drawing, explain with diagram, whiteboard agent
 - 'whiteboard agent' also names, in rank order: `method:give-a-canvas-agent-a-typed-shape-schema-and-tool-only-actions`
 

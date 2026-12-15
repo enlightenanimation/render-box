@@ -5,6 +5,7 @@ Method · `method:build-an-autorater-from-trajectory-grounded-criteria`
 Turn a folder of good and bad agent trajectories into approved criteria, the simplest metric per criterion (code before judge), then align the metrics to human Agree/Disagree labels with a held-back set.
 
 - Source: https://github.com/google/skills/blob/a7d165b0d1c11f0de1ed7cbc95443c586d40367c/skills/cloud/agent-platform-autorater-customization/SKILL.md
+- First published 2026-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/skills)
 - Also called: autorater, custom eval metric, judge alignment, llm judge rubric
 
 ## When to use

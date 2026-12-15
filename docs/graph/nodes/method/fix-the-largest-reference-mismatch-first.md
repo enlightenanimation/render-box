@@ -5,6 +5,7 @@ Method · `method:fix-the-largest-reference-mismatch-first`
 Build a minimal scene, render it beside the reference, fix the single biggest visual difference, and only expand assets and levels after the core look matches.
 
 - Source: https://github.com/gokayfem/reference-to-game/blob/6a00e491f578bbfcbdba45f0c7bddf4693016e61/README.md
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/reference-to-game)
 - Also called: largest mismatch first, reference matching loop
 - 'reference matching loop' also names, in rank order: `method:build-a-coded-cutaway-from-one-reference-with-a-graded-still-loop`
 

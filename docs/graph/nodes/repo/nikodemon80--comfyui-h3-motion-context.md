@@ -7,6 +7,7 @@ ComfyUI nodes chaining MiniMax H3 clips so each resumes motion, speed, direction
 - Source: https://github.com/nikodemon80/comfyui-h3-motion-context
 - Pinned at: a2bc9596aa5f1783c8cb0a3b856fb941261aff89
 - Licence: GPL-3.0
+- First published 2026-08-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/NikoDemon80/ComfyUI-H3-Motion-Context)
 - Also called: comfyui h3 motion context
 
 ## Links

@@ -7,6 +7,7 @@ JavaScript library for GIS and scientific visualization: GeoJSON, WMS, heatmaps,
 - Source: https://github.com/OpenGeoscience/geojs
 - Pinned at: 0de1fc39a74e9ff811a8c28d6d216747896aa42c
 - Licence: Apache-2.0
+- First published 2013-09-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenGeoscience/geojs)
 - Also called: geojs
 
 ## Links

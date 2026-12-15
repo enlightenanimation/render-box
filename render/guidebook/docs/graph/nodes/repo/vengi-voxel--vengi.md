@@ -7,6 +7,7 @@ Voxel toolkit: editor, animation, thumbnailer and voxconvert format converter CL
 - Source: https://github.com/vengi-voxel/vengi
 - Pinned at: e0c9f2bc9e55283c0cdd27b56e78a3a823e0cc3b
 - Licence: unknown
+- First published 2015-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/vengi-voxel/vengi)
 - Also called: voxconvert, voxel editor
 - 'voxconvert' also names, in rank order: `method:generate-and-convert-voxel-models-headless-with-vengi-lua`
 - 'voxel editor' also names, in rank order: `repo:nimadez/voxel-builder`

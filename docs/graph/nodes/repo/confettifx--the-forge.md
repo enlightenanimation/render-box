@@ -7,6 +7,7 @@ Cross-platform low-level rendering framework (Vulkan, Metal, DirectX) used in sh
 - Source: https://github.com/ConfettiFX/The-Forge
 - Pinned at: cd5046893faba2dc7869243873bf01f02a6f0df9
 - Licence: Apache-2.0
+- First published 2017-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/ConfettiFX/The-Forge)
 - Also called: the-forge
 
 ## Links

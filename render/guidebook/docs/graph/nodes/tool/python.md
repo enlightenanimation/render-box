@@ -8,6 +8,7 @@ The Python interpreter that runs the engine's scripts and most of its tool libra
 - Pinned at: 3.12 (3.12.12 in the sandbox images, common.sh's RENDER_PYTHON)
 - Licence: PSF-2.0
 - Status: in the open image
+- First published 2018-12-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/astral-sh/python-build-standalone)
 
 ## Links
 
@@ -18,6 +19,7 @@ The Python interpreter that runs the engine's scripts and most of its tool libra
 - [Composite stop motion from generated transparent asset sheets](../method/composite-stop-motion-from-generated-transparent-asset-sheets.md) (`method:composite-stop-motion-from-generated-transparent-asset-sheets`) uses this
 - [Prompt a model to write a grid transform program](../method/prompt-an-llm-to-write-a-grid-transform-program.md) (`method:prompt-an-llm-to-write-a-grid-transform-program`) uses this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
+- [render-box-benchmark-environments](../skill/render-box-benchmark-environments.md) (`skill:render-box-benchmark-environments`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
 - [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
 - [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this

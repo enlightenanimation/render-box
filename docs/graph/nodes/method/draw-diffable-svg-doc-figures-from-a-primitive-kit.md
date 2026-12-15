@@ -5,6 +5,7 @@ Method · `method:draw-diffable-svg-doc-figures-from-a-primitive-kit`
 Explain UI behaviour in docs with hand-authored SVG diagrams built from reusable primitives (selection chrome, badges, pins, cursors) and shared tokens, kept in version control instead of screenshots.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.agents/skills/docs-svg-kit/SKILL.md
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: docs figure, gesture diagram, svg diagram kit
 
 ## When to use

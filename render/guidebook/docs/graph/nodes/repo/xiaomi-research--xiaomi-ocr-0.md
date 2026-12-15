@@ -7,6 +7,7 @@ Source repository · `repo:xiaomi-research/xiaomi-ocr-0`
 - Source: https://github.com/xiaomi-research/xiaomi-ocr-0
 - Pinned at: 59f4e180117097910ca081450aaa181b1c052636
 - Licence: Apache-2.0
+- First published 2026-09-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/xiaomi-research/Xiaomi-OCR-0)
 - Also called: ocr vlm
 
 ## Links

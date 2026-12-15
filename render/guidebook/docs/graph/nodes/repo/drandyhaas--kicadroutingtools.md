@@ -7,6 +7,7 @@ Rust-accelerated A* autorouter for KiCad 9/10 with vias, diff pairs, length matc
 - Source: https://github.com/drandyhaas/KiCadRoutingTools
 - Pinned at: 6708668ccdae676bdf90bb5ed707e67ad3c70270
 - Licence: MIT
+- First published 2025-12-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/drandyhaas/KiCadRoutingTools)
 - Also called: kicad routing, pcb autorouter
 
 ## Links

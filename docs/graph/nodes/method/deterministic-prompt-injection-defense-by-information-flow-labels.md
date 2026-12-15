@@ -5,6 +5,7 @@ Method · `method:deterministic-prompt-injection-defense-by-information-flow-lab
 Label content trusted or untrusted and by confidentiality, propagate labels most-restrictive-wins, check policy before each tool call, keep untrusted text behind variable references and read it only in a quarantined model call.
 
 - Source: https://github.com/microsoft/agent-framework/blob/f862651e605ec254eb2387b2ddfff46343235a29/docs/decisions/0024-prompt-injection-defense.md
+- First published 2025-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/agent-framework)
 - Also called: FIDES, information flow control, integrity labels, prompt injection defense, quarantined llm
 - 'fides' also names, in rank order: `project:fides-information-flow-control`
 

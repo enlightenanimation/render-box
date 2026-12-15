@@ -5,6 +5,7 @@ Method · `method:subordinate-a-vlm-judge-to-deterministic-hard-gates`
 Ask a vision model only about renders that already passed pixel hard gates, sample it several times and take the median, treat spread as uncertainty, remap its scores by calibration, and stop the correction loop at a fixed iteration ceiling.
 
 - Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.claude/skills/img2threejs/forge/stage4_review/vlm_gate.py
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/jangtrinh/design-os-3d-blender)
 - Also called: bounded correction loop, calibrate judge on labeled pairs, self-consistency voting judge, vlm gate
 
 ## When to use

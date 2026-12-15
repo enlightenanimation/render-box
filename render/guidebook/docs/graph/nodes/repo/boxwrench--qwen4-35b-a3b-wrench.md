@@ -7,6 +7,7 @@ Reproducible benchmark running two local models as 3D coders with the same brief
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench
 - Pinned at: 62dcedf0194cb81279831c5d74bb7e1b974c61f4
 - Licence: Apache-2.0
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/boxwrench/qwen4-35b-a3b-wrench)
 
 ## Links
 

@@ -5,8 +5,9 @@ Method · `method:browser-video-recording`
 Separate browser control (real screenshots and states), a local renderer that composes them into a 60 fps 4K video with a natural cursor, click scale and zoom-follow framing, and verification with ffprobe and thumbnails.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/browser-video-recording/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: cursor animation, demo video, screen recording, zoom follow
-- 'screen recording' also names, in rank order: `op:web.capture`
+- 'screen recording' also names, in rank order: `op:web.capture`, `skill:render-box-app-and-website-demo`
 
 ## When to use
 

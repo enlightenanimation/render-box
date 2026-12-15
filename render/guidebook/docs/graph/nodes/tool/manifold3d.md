@@ -8,6 +8,7 @@ Mesh boolean library that unites overlapping solids into one guaranteed-manifold
 - Pinned at: 3.5.5
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2023-10-30 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/manifold3d/#history)
 
 ## Links
 
@@ -17,3 +18,5 @@ Mesh boolean library that unites overlapping solids into one guaranteed-manifold
 
 - [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-real-to-sim-reconstruction](../skill/render-box-real-to-sim-reconstruction.md) (`skill:render-box-real-to-sim-reconstruction`) uses this
+- [render-box-real-to-sim-reconstruction-and-scene-capture](../skill/render-box-real-to-sim-reconstruction-and-scene-capture.md) (`skill:render-box-real-to-sim-reconstruction-and-scene-capture`) uses this

@@ -5,6 +5,7 @@ Method · `method:calibrate-a-blender-look-to-a-reference-by-image-statistics`
 Match materials, lights, glow, crop and colour management to a reference image by comparing measured brightness, saturation, hue, bbox extent and mask statistics between render and reference, adjusting one group at a time.
 
 - Source: https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/reference-look-calibration/SKILL.md
+- First published 2026-04-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/RobLe3/cc-blender-skill)
 - Also called: colour statistics, look calibration, match reference look
 
 ## When to use

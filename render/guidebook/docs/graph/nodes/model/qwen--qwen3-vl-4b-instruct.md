@@ -7,6 +7,7 @@ Small open vision-language model; text encoder of FLUX 3 Klein and a candidate c
 - Source: https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
 - Licence: Apache-2.0
 - Weights (GB): 9
+- First published 2025-10-11 (day; first commit of the model repository) · [source](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/commits/main)
 
 ## Links
 

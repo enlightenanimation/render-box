@@ -7,9 +7,10 @@ Free Blender retopology add-on turning dense sculpts and scans into low-poly qua
 - Source: https://github.com/CurioCrafter/CurioMesh
 - Pinned at: 63266ffb6b76945e1ffa49fa595a5e6529a28bb4
 - Licence: GPL-3.0
+- First published 2025-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/CurioCrafter/CurioMesh)
 - Also called: quad remesh, retopology
 - 'quad remesh' also names, in rank order: `method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard`, `repo:hjwdzh/quadriflow`
-- 'retopology' also names, in rank order: `method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard`, `repo:buaacyw/meshanythingv2`, `repo:hjwdzh/quadriflow`
+- 'retopology' also names, in rank order: `skill:render-box-3d-game-ready-model-and-prop`, `method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard`, `repo:buaacyw/meshanythingv2`, `repo:hjwdzh/quadriflow`
 
 ## Links
 

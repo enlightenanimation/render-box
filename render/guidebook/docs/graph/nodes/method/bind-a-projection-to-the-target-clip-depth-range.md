@@ -5,6 +5,7 @@ Method · `method:bind-a-projection-to-the-target-clip-depth-range`
 Read back the near and far plane depths before handing a camera projection to another renderer.
 
 - Source: docs/methods-3d-camera.md#bind-a-projection-to-the-target-clip-depth-range
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-3d-camera.md#bind-a-projection-to-the-target-clip-depth-range)
 
 ## Decide
 

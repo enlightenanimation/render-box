@@ -7,6 +7,7 @@ Claude Code skill with 51 styles for pure-code short films.
 - Source: https://github.com/lemomo-ai/lemo-opuscar
 - Pinned at: 439b98af08b04400f8fd8a8dd19cd773c0c96532
 - Licence: unknown
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/lemomo-ai/lemo-opuscar)
 - Also called: lemo opuscar
 
 ## Links

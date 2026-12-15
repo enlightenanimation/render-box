@@ -5,8 +5,9 @@ Method · `method:draw-a-scroll-story-as-a-pure-function-of-scroll-position`
 Map scrollY to P = step index plus fraction; every mark on the pinned canvas changes over a window of P, so scrolling back replays the picture in reverse with no stored state.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/films/scroll.md
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: pinned canvas story, scroll-driven graphic, scrollytelling
-- 'scrollytelling' also names, in rank order: `method:build-a-pop-up-papercraft-scrollytelling-diorama`, `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`
+- 'scrollytelling' also names, in rank order: `skill:render-box-interactive-piece`, `method:build-a-pop-up-papercraft-scrollytelling-diorama`, `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`
 
 ## When to use
 

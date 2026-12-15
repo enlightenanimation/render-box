@@ -5,6 +5,7 @@ Method · `method:speak-each-named-character-line-from-one-voiced-model-call`
 Every line a named game character says comes from one model call made in that person's voice sheet, then gets edited; all player text is checked against a fixed humanizer prompt.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/docs/writing/character-lines.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: de-slop writing, dialogue voice, humanizer
 
 ## When to use

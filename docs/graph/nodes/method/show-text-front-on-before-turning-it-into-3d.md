@@ -5,6 +5,7 @@ Method · `method:show-text-front-on-before-turning-it-into-3d`
 In 3D explainers, every equation or important text first appears as a large camera-parallel card (60-80% of frame width, dark translucent panel) and is read straight-on for several seconds; only then may it anchor into the scene at an angle.
 
 - Source: https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/archive/codex-pipeline/prompts/nsf_scify/04_judge_geometry.txt
+- First published 2025-01-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/HarleyCoops/Math-To-Manim)
 - Also called: camera parallel equations, front facing card, readable 3d text
 
 ## When to use

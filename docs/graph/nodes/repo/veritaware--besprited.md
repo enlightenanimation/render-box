@@ -7,6 +7,7 @@ Besprited: LibreSprite fork pixel art and sprite animation editor
 - Source: https://github.com/veritaware/besprited
 - Pinned at: aa2458520984823d28cae8a2c32d1dcbe55011dd
 - Licence: GPL-2.0
+- First published 2026-01-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/veritaware/Besprited)
 - Also called: besprited
 
 ## Links

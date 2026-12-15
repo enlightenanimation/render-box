@@ -5,6 +5,7 @@ Method · `method:make-synthetic-voice-sound-recorded-in-the-room`
 For casual UGC video, make generated speech sound captured on location rather than studio clean.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: de-polish tts, room tone voice, ugc audio realism
 
 ## When to use

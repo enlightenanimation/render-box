@@ -5,6 +5,7 @@ Method · `method:detect-held-drawings-before-interpolating-animation`
 Before frame interpolation of animation shot on twos or threes, detect repeated drawings and interpolate only between real pose changes so holds are not smeared.
 
 - Source: https://github.com/MONZikWasTaken/Framegen/blob/237337e572b5d40084c2504a407be3d1cd0c7c76/README.md
+- First published 2026-07-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/MONZikWasTaken/Framegen)
 
 ## When to use
 

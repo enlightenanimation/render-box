@@ -7,6 +7,7 @@ ComfyUI custom nodes running BEN3 background removal on stills and frame sequenc
 - Source: https://github.com/yebisu0529-ship-it/comfyui-ben3
 - Pinned at: 177476a5074734bc8c6d46930b5df9d26617ceb8
 - Licence: unknown
+- First published 2026-12-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/yebisu0529-ship-it/ComfyUI-BEN3)
 - Also called: comfyui ben3
 
 ## Links

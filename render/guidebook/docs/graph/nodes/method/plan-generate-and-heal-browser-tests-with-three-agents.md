@@ -5,6 +5,7 @@ Method · `method:plan-generate-and-heal-browser-tests-with-three-agents`
 Split browser test writing into a planner that explores the app from a seed test and writes a plan, a generator that turns one plan item at a time into a test by driving the browser, and a healer that runs failing tests and fixes them.
 
 - Source: https://github.com/microsoft/playwright/blob/61be99fb36d639fb774436f3b1a95d86c9069261/docs/src/test-agents-js.md
+- First published 2019-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/playwright)
 - Also called: playwright agents, test generator agent, test healer agent, test planner agent
 
 ## When to use

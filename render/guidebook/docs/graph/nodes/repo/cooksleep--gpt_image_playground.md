@@ -7,6 +7,7 @@ Web and Windows client to annotate reference images with brushes, text and shape
 - Source: https://github.com/CookSleep/gpt_image_playground
 - Pinned at: a7eada80dfbc9381b725265a290396e19f682195
 - Licence: MIT
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/CookSleep/gpt_image_playground)
 
 ## Links
 

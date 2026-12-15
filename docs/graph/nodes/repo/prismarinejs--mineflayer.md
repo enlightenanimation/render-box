@@ -7,6 +7,7 @@ JavaScript/Python API for Minecraft bots: perception, movement, crafting, buildi
 - Source: https://github.com/PrismarineJS/mineflayer
 - Pinned at: 5a252e6d258882b042e60e21c37d552cdf3b3380
 - Licence: MIT
+- First published 2011-01-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrismarineJS/mineflayer)
 - Also called: minecraft bot
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:condition-anime-i2v-prompts-with-appended-aesthetic-and-motion
 End the caption with the aesthetic and motion score values the model saw during training (plus a style tag such as 2D anime render) so inference asks for a chosen quality and amount of motion.
 
 - Source: https://github.com/bilibili/index-anisora/blob/6cdce3a17548d7ff0f2e05978469f134da25e68e/README.md
+- First published 2024-12-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/bilibili/Index-anisora)
 - Also called: AniSora, aesthetic score, anime video generation, motion score
 - 'anisora' also names, in rank order: `repo:bilibili/index-anisora`
 - 'motion score' also names, in rank order: `method:compile-text-to-motion-through-a-schema-bound-motion-score`

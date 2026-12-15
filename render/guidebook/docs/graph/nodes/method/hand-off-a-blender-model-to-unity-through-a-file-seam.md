@@ -5,6 +5,7 @@ Method · `method:hand-off-a-blender-model-to-unity-through-a-file-seam`
 Move a model from Blender to Unity by exporting a file and importing it, choosing GLB when it has rig, animation, PBR, emission or transparency, baking procedural materials first and normalising size by measured bounds.
 
 - Source: https://github.com/coplaydev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/.claude/skills/blender-to-unity/SKILL.md
+- First published 2025-03-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/CoplayDev/unity-mcp)
 - Also called: Blender to Unity, FBX vs GLB
 
 ## When to use

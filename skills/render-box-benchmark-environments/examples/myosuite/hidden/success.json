@@ -1,0 +1,64 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "weighted mean of bounded terms (ours): the original's terms are kept as prose under native; the target angle is fixed at 1.0 rad (the original draws it each episode)",
+ "reward": [
+  {
+   "atom": "joint",
+   "joint": "r_elbow_flex",
+   "tolerance": {
+    "lo": 1.0,
+    "hi": 1.0,
+    "margin": 1.5708
+   }
+  }
+ ],
+ "success": {
+  "atom": "joint",
+  "joint": "r_elbow_flex",
+  "lo": 0.65,
+  "hi": 1.35
+ },
+ "terminate": {
+  "not": {
+   "atom": "joint",
+   "joint": "r_elbow_flex",
+   "lo": -0.5708,
+   "hi": 2.5708
+  }
+ },
+ "native": {
+  "reward": {
+   "sum": [
+    {
+     "term": "pose",
+     "weight": 1.0,
+     "read": "-|target - r_elbow_flex|"
+    },
+    {
+     "term": "bonus",
+     "weight": 4.0,
+     "read": "(error < 0.35) + (error < 0.525)"
+    },
+    {
+     "term": "act_reg",
+     "weight": 1.0,
+     "read": "-mean muscle activation"
+    },
+    {
+     "term": "penalty",
+     "weight": 50.0,
+     "read": "-(error > pi / 2)"
+    }
+   ]
+  },
+  "success": {
+   "atom": "joint",
+   "j": "r_elbow_flex",
+   "within": 0.35,
+   "of": "target",
+   "at": "last step"
+  },
+  "terminate": "error > pi / 2",
+  "metric": "success_rate"
+ }
+}

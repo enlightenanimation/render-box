@@ -5,6 +5,7 @@ Method · `method:chain-generated-clips-into-a-scroll-scrubbed-film`
 Write beats, make every keyframe first in one style, generate each leg between shared start/end frames, join into a seek-friendly sequence, and score every seam.
 
 - Source: https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/scroll-film/SKILL.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/open-3d-skills)
 - Also called: apple style scroll, scroll video, scrollytelling film
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:refine-short-video-prompts-into-structured-captions`
 Expand a user's short prompt into the dense caption style the video model was trained on (subject, action, scene, optional camera, light and mood) with a small LoRA-tuned language model before sampling.
 
 - Source: https://github.com/pku-yuangroup/open-sora-plan/blob/0491d5789c81105451710bbb2eae6ea63c4fe63c/docs/Prompt_Refiner.md
+- First published 2024-02-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/PKU-YuanGroup/Open-Sora-Plan)
 - Also called: caption upsampling, prompt expansion, prompt refiner
 - 'caption upsampling' also names, in rank order: `method:rewrite-short-prompts-with-an-llm-before-generation`
 - 'prompt expansion' also names, in rank order: `method:expand-a-terse-generation-prompt-into-a-five-component-prompt`, `model:lightx2v/minimax-h3-prompt-rewriter-qwen3.8-27b-ref2va`

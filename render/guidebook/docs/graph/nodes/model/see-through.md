@@ -5,6 +5,7 @@ Model · `model:see-through`
 Layer decomposition model splitting an anime character still into parts for a cut-out rig.
 
 - Source: https://github.com/shitagaki-lab/see-through
+- First published 2026-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/shitagaki-lab/see-through)
 
 ## Links
 

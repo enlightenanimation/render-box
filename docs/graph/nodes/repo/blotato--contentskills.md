@@ -7,6 +7,7 @@ Open agent skill set for video with 100+ visual themes and effects (text behind 
 - Source: https://github.com/blotato/contentskills
 - Pinned at: 8bb2ae2874d6b27854c94243cb92c7fdae352b39
 - Licence: MIT
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/blotato/contentskills)
 - Also called: content skills, video effects skill
 
 ## Links

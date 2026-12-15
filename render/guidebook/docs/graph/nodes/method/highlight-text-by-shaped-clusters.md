@@ -5,6 +5,7 @@ Method · `method:highlight-text-by-shaped-clusters`
 Keep text highlights attached to the characters they describe even when shaping combines them into a glyph group.
 
 - Source: docs/methods-typography-layout.md#highlight-text-by-shaped-clusters
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-typography-layout.md#highlight-text-by-shaped-clusters)
 
 ## Decide
 

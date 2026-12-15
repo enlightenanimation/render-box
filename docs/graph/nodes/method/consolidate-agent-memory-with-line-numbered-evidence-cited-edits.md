@@ -5,6 +5,7 @@ Method · `method:consolidate-agent-memory-with-line-numbered-evidence-cited-edi
 Raw activity events become per-surface Markdown memory and then a cross-surface summary through JSON edit ops (replace, delete, insert) on a numbered view; every added line cites source refs, an audit pass re-checks lines against full sources, dedup may only merge or delete.
 
 - Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/services/memory/consolidator/__init__.py
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: agent long-term memory, evidence cited memory, memory audit, memory consolidation, memory dedup
 - 'memory consolidation' also names, in rank order: `method:extract-and-consolidate-durable-agent-memories`
 

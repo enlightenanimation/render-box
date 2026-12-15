@@ -7,6 +7,7 @@ Open IFC library and geometry engine (C++ and Python) with IfcConvert to other f
 - Source: https://github.com/IfcOpenShell/IfcOpenShell
 - Pinned at: f74e3e3f4c9773b63f7e639b27dec938fce8d825
 - Licence: LGPL-3.0-or-later
+- First published 2015-08-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/IfcOpenShell/IfcOpenShell)
 - Also called: bim, ifc
 - 'bim' also names, in rank order: `format:ifc`, `repo:chopinregis/creabim`
 - 'ifc' also names, in rank order: `format:ifc`

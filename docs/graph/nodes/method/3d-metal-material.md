@@ -5,6 +5,7 @@ Method · `method:3d-metal-material`
 Treat metals as true conductors (metalness 1, measured F0 tint) with spatially varied roughness, anisotropic brushing, patina and worn edges, lit by a dark HDR environment of hard bright window cards prefiltered with PMREM.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-metal-material/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: PBR metal, PMREM, brushed metal, metal shader
 - 'pmrem' also names, in rank order: `method:fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-exposure`
 

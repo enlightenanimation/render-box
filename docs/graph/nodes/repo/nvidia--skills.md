@@ -7,6 +7,7 @@ NVIDIA catalogue of agent skills and plugins (vision training, synthetic data, D
 - Source: https://github.com/NVIDIA/skills
 - Pinned at: 27b6f9cdf524edaaabdd6a35a7eba42aecd76421
 - Licence: Apache-2.0
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: NVIDIA agent skills, NVIDIA verified plugins, SkillEvaluator, SkillSpector
 - 'skillevaluator' also names, in rank order: `verifier:skill-with-and-without-ablation`, `verifier:skill-lift`
 

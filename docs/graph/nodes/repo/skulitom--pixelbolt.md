@@ -7,6 +7,7 @@ JSON recipes rendered deterministically to sprite sheets, atlases, APNG and GIF,
 - Source: https://github.com/skulitom/pixelbolt
 - Pinned at: e66e33d4559d271990649ed874abb12ea9c3e476
 - Licence: MIT
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/skulitom/Pixelbolt)
 - Also called: pixelbolt
 - 'pixelbolt' also names, in rank order: `method:make-pixel-effects-and-sprites-as-json-recipes-baked-to-a-palette`
 

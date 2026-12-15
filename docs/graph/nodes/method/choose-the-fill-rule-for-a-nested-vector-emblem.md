@@ -5,6 +5,7 @@ Method · `method:choose-the-fill-rule-for-a-nested-vector-emblem`
 Two identical outlines can encode different interiors under parity and winding rules.
 
 - Source: docs/methods-typography-layout.md#choose-the-fill-rule-for-a-nested-vector-emblem
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-typography-layout.md#choose-the-fill-rule-for-a-nested-vector-emblem)
 
 ## Decide
 

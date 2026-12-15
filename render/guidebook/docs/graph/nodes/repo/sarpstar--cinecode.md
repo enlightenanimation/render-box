@@ -7,6 +7,7 @@ Claude Code/Cursor pipeline: film idea to script, code-built frames, sound and M
 - Source: https://github.com/sarpstar/cinecode
 - Pinned at: ebc6e7ed8d3a4697ee5ab16b81684ca5591eee8c
 - Licence: MIT
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/sarpstar/cinecode)
 - Also called: cinecode
 - 'cinecode' also names, in rank order: `method:gated-code-short-film-with-stills-before-render`
 

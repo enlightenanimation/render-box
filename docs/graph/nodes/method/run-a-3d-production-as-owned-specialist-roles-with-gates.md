@@ -5,6 +5,7 @@ Method · `method:run-a-3d-production-as-owned-specialist-roles-with-gates`
 Drive a Blender film with one pilot contract that names an owner per file and channel (staging, modeling, rig, body, hands, lookdev, finishing, independent critic), a gate per stage, and lessons kept as symptom-cause-diagnostic-criterion, never copied from past films.
 
 - Source: https://github.com/remi-kailli/blender-procedural-animation-skill/blob/c17e674fa5e35ed547504888948fd3b22797a6e3/README.md
+- First published 2026-12-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/remi-kailli/blender-procedural-animation-skill)
 - Also called: 3d production agents, procedural blender animation
 
 ## When to use

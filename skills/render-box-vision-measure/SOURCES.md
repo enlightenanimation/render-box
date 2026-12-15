@@ -24,3 +24,7 @@ states them; "unstated" means only facts were taken and nothing may be re-hosted
 
 The jitter, limb-length, foot-slide, hand, flow-against-plan and mouth-lag formulas and every starting threshold are
 this project's own working values from its research notes, not published figures: calibrate them before use.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.

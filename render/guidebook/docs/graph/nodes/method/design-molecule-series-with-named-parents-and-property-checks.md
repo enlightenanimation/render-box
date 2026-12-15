@@ -5,6 +5,7 @@ Method · `method:design-molecule-series-with-named-parents-and-property-checks`
 Build molecules from SMILES with RDKit, name each analogue's parent, compute properties (MW, cLogP, TPSA, Lipinski, Veber, QED, alerts), embed conformers and write SDF for a 3D viewer.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/rdkit/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: analogue series, conformers, rdkit, smiles
 - 'rdkit' also names, in rank order: `tool:rdkit`
 

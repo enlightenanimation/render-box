@@ -5,6 +5,7 @@ Method · `method:protect-a-proven-generation-lane-by-measured-success`
 Mark a lane protected when its recent success is proven (for example at least 20 jobs in 7 days at 85% or more) and pin its exact request with contract tests so other changes cannot alter it.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/106-forge-hardening-06-protected-lane-contract-tests.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: contract test for provider request, protected lane
 
 ## When to use

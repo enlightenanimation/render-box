@@ -5,6 +5,7 @@ Method · `method:keep-gameplay-state-apart-from-per-frame-scene-easing`
 Handlers commit targets to a logged, deterministic game state and never touch the scene; a per-frame script eases the scene toward the state, snaps after setup, and reconciles created or removed objects by id.
 
 - Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/frame-scripts.md
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/meshy-dev/ThreeRT)
 - Also called: director actor tick, frame script, state-driven scene
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:blue-cloudy-clean-modern`
 Design-system preset: luminous blue sky atmosphere, soft drifting cloud light, minimal white framing, serene premium typography
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/blue-cloudy-clean-modern/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: sky gradient ui
 
 ## When to use

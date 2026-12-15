@@ -5,6 +5,7 @@ Method · `method:serve-an-interactive-view-from-an-mcp-tool-as-a-ui-resource`
 Register an HTML UI resource and link it from a tool, so the chat host renders the view in a sandboxed iframe that receives the tool result and can call server tools back through a postMessage bridge.
 
 - Source: https://github.com/modelcontextprotocol/ext-apps/blob/87bcdc8cb626d214917f7485595169d1540db61d/AGENTS.md
+- First published 2025-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/modelcontextprotocol/ext-apps)
 - Also called: MCP App, MCP UI, interactive tool output, tool with UI
 - 'interactive tool output' also names, in rank order: `repo:modelcontextprotocol/ext-apps`
 - 'mcp app' also names, in rank order: `method:build-an-mcp-app-spec-first-and-verify-by-rendering-the-view`

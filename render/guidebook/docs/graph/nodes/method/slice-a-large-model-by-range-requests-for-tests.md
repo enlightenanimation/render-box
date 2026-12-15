@@ -5,6 +5,7 @@ Method · `method:slice-a-large-model-by-range-requests-for-tests`
 Make a tiny test copy of a huge hub model (few layers or experts) by downloading only the needed tensors with HTTP range requests, then test conversion and inference on it.
 
 - Source: https://github.com/ggml-org/llama.cpp/blob/0a59041a37667478c8dd35f5b37ed264455372ef/skills/slice-model/SKILL.md
+- First published 2023-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/ggml-org/llama.cpp)
 - Also called: model slice, tiny model for CI
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:ship-comfyui-workflows-as-templated-app-plugins`
 Package each image task (text-to-image, image-to-image, inpaint with crop-and-stitch plus differential diffusion, ESRGAN, redraw or SeedVR2 upscale, LoRA and slider training, comic pages) as a ComfyUI API workflow with placeholder slots that a desktop app fills and runs.
 
 - Source: https://github.com/7err4/fumika/blob/6e2af6398d110a951ea8a10557ef08809fe77597/src-tauri/resources/plugins/image-studio/workflows/inpaint.json
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/7err4/fumika)
 - Also called: comfyui templates, inpaint crop stitch, lora trainer workflow, upscale workflow
 
 ## When to use

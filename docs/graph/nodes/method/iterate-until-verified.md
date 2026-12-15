@@ -5,6 +5,7 @@ Method · `method:iterate-until-verified`
 Preserve the original request as a contract, translate words like perfect or production-ready into observable gates, fan out work, have independent verifiers find failures first without the implementer's rationale, compare candidates blind and loop until gates pass.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/iterate-until-verified/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: blind review, harsh critic, quality gates, verification loop
 - 'blind review' also names, in rank order: `method:review-a-pixel-sprite-as-a-flat-1x-silhouette-with-blind-dual-review`, `method:screen-records-with-two-blind-reviewers-and-a-mechanical-merge`, `verifier:blind-audiovisual-review-packet`
 - 'verification loop' also names, in rank order: `method:build-the-screenshot-loop-first-then-gate-module-waves-with-critics`

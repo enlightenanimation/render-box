@@ -5,6 +5,7 @@ Method · `method:coordinate-role-specialist-agents-through-one-owner-with-a-han
 A coordinator agent owns the human's request and delegates bounded tasks to researcher, writer and reviewer agents, each returning verifiable artifacts; specialists never loop on each other.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/docs/reference/templates/roles/coordinator/workspace/AGENTS.md
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: chief of staff agent, multi-agent team, researcher writer reviewer, subagent spawn
 
 ## When to use

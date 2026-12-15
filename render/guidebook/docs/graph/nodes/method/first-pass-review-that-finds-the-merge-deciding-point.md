@@ -5,6 +5,7 @@ Method · `method:first-pass-review-that-finds-the-merge-deciding-point`
 An AI first review reads trusted review rules and untrusted PR inputs, checks the description's claims against the diff, cannot run code so reviews test code instead of claiming results, and reports only important findings, nothing when nothing matters.
 
 - Source: https://github.com/docling-project/docling/blob/6967150595bb60d67bbca17c5bce398049c23f1f/.github/ai-triage/review-prompt.md
+- First published 2024-07-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/docling-project/docling)
 - Also called: ai code review, first review, pr review prompt
 
 ## When to use

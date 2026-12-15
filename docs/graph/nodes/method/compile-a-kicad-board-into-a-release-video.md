@@ -5,6 +5,7 @@ Method · `method:compile-a-kicad-board-into-a-release-video`
 Parse a PCB file into a board model, compile a choreographed timeline from it, draw frames with Canvas2D plus a bloom pass, and render to video formats.
 
 - Source: https://github.com/hridaya423/silkreel/blob/bf3bcecf127717257fabdc6de8034cda871eefea/AGENTS.md
+- First published 2026-10-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/hridaya423/silkreel)
 - Also called: KiCad animation, PCB video, hardware launch video
 
 ## When to use

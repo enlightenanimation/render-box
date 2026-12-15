@@ -1,0 +1,13 @@
+{
+ "objects": [
+  {
+   "name": "object",
+   "body": "object",
+   "category": "object",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.1,
+   "licence": "ours"
+  }
+ ]
+}

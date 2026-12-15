@@ -7,6 +7,7 @@ Viewer for .procreate files on desktop and web with layers, blend modes, masks a
 - Source: https://github.com/axaril/silicate
 - Pinned at: 0651d118810d0e25e256406178a5eb7585bf0c97
 - Licence: MIT
+- First published 2022-03-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/axaril/silicate)
 - Also called: procreate viewer
 
 ## Links

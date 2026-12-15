@@ -7,6 +7,7 @@ Rust/WASM WebGPU forest renderer: all LOD bands share one G-buffer and lighting 
 - Source: https://github.com/SamG-Coder/SmartImposter-WebGPU
 - Pinned at: a7097fd7947a1d15a3873a9575be92decb92c033
 - Licence: MIT
+- First published 2026-12-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/SamG-Coder/SmartImposter-WebGPU)
 - Also called: imposters, webgpu forest
 
 ## Links

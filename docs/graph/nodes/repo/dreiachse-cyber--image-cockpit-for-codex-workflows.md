@@ -7,6 +7,7 @@ Local Codex workflow for pixel art: prompt generation, region-comment edits and 
 - Source: https://github.com/dreiachse-cyber/image-cockpit-for-codex-workflows
 - Pinned at: d837e0d8a4a69ed372256b2a2065594312c9cf1e
 - Licence: MIT
+- First published 2026-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/dreiachse-cyber/image-cockpit-for-codex-workflows)
 - Also called: image cockpit
 
 ## Links

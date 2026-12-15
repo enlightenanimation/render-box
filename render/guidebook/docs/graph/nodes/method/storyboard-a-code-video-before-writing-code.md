@@ -5,6 +5,7 @@ Method · `method:storyboard-a-code-video-before-writing-code`
 Ask the agent to storyboard shots before coding a Remotion or HTML video, then revise single shots by one note at a time; draft with motion blur off and half resolution, and describe quality with reference videos and camera vocabulary rather than adjectives.
 
 - Source: https://github.com/joeseesun/opus-video-prompts/blob/7977c807781d4ba7c235247b8899a72575a30d00/prompts/12-remotion-app-promo-1.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/joeseesun/opus-video-prompts)
 - Also called: plan before code, remotion storyboard
 
 ## When to use

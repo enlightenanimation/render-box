@@ -5,6 +5,7 @@ Method · `method:negotiate-an-sdk-seam-with-an-adversarial-maintainer-agent`
 When one hand writes both sides of a contract, spawn a subagent playing the producer's maintainer, pretend the boundary is FFI or a wire protocol, and argue each change as a feature request until the contract is clean.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/.agents/skills/sdk-seam/SKILL.md
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: adversarial reviewer, api boundary review, sdk seam
 - 'adversarial reviewer' also names, in rank order: `method:critic-agent-that-judges-against-owner-standards-but-never-authorises`
 

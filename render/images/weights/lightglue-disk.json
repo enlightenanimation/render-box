@@ -1,0 +1,30 @@
+{
+ "name": "lightglue-disk",
+ "publisher": "ETH Zurich and Microsoft (cvg/LightGlue); EPFL CVLab (cvlab-epfl/disk)",
+ "licence": "Apache-2.0",
+ "licence_url": "https://github.com/cvg/LightGlue/blob/main/LICENSE",
+ "operations": [
+  "image.match"
+ ],
+ "total_bytes": 52007237,
+ "files": [
+  {
+   "path": "disk_lightglue.pth",
+   "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+   "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+   "bytes": 47631405
+  },
+  {
+   "path": "depth-save.pth",
+   "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/f19d8e5c311b0d31cf939a927ce86db184172c27/depth-save.pth",
+   "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+   "bytes": 4375832
+  }
+ ],
+ "published": {
+  "first_published": "2023-06-26",
+  "precision": "day",
+  "basis": "disk_lightglue.pth uploaded to release v0.1_arxiv (the DISK checkpoint beside it dates from commit f19d8e5c31, 2020-10-20)",
+  "source": "https://github.com/cvg/LightGlue/releases/tag/v0.1_arxiv"
+ }
+}

@@ -7,6 +7,7 @@ Source repository · `repo:jackdamnielzz/asset-forge`
 - Source: https://github.com/jackdamnielzz/asset-forge
 - Pinned at: 842e2166b1ccc04255d2cc628dcddfe6f00d9a2a
 - Licence: unknown
+- First published 2026-10-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/jackdamnielzz/asset-forge)
 - Also called: asset forge
 
 ## Links

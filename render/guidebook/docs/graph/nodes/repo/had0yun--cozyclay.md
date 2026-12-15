@@ -7,6 +7,7 @@ Lightweight clay-blockout tool usable without installing Blender, for steering A
 - Source: https://github.com/HaD0Yun/CozyClay
 - Pinned at: 8a2ba1bd5f19e394abd826341904911d893c2e3c
 - Licence: AGPL-3.0
+- First published 2026-07-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HaD0Yun/CozyClay)
 - Also called: clay blockout
 
 ## Links

@@ -1,0 +1,16 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: reaching the TV stand stands in for the reachability score",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:base_link",
+  "b": "body:tv_stand",
+  "lt": 1.2
+ },
+ "native": {},
+ "not_in_the_form": [
+  {
+   "atom": "object collision and reachability ratios of the generated layout"
+  }
+ ]
+}

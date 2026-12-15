@@ -6,7 +6,7 @@ description: Compile branching Ink stories, check narrative continuity and explo
 # Playing a page on Render Box
 
 Read `render-box` first for the call flow and `render-box-pages` for how a page is laid out and kept off the network.
-This skill is the map's `web.play`: it is `interactive.play` with `engine: "web"` and `"drive": "page"` in the input
+This skill is what the map calls web play. There is no operation of that name: it is `interactive.play` with `engine: "web"` and `"drive": "page"` in the input
 script, not a second op. The same engine plays a game that exposes `window.__game`; that drive is described in the
 op's guidance (`render_ops`).
 

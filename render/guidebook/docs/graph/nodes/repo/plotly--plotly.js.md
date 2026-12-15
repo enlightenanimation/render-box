@@ -7,6 +7,7 @@ JavaScript library drawing interactive figures from data and layout JSON: statis
 - Source: https://github.com/plotly/plotly.js
 - Pinned at: a85f2415d2a41c7f31973a0fca099fe9c346df85
 - Licence: MIT
+- First published 2015-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/plotly/plotly.js)
 - Also called: plotly
 - 'plotly' also names, in rank order: `tool:plotly`
 

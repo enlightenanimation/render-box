@@ -5,6 +5,7 @@ Method · `method:game-dev-combat-skill-polish`
 Film casts on a stopped, stepped clock into contact strips and close-ups, score with two anonymised judges on a named rubric (readability or art), keep the lower score, calibrate with an old version, then raise the weakest skills with proven levers.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/game-dev-combat-skill-polish/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: contact strip, judge rounds, score out of 10, skill polish
 - 'contact strip' also names, in rank order: `method:review-a-code-rendered-video-without-watching-it`
 - 'score out of 10' also names, in rank order: `method:3d-wood-lighting-scorecard`, `method:score-against-an-anchored-rubric-and-improve-to-a-target`

@@ -5,9 +5,10 @@ Method · `method:build-a-pop-up-papercraft-scrollytelling-diorama`
 Turn illustrated cutouts into layered cardstock pieces in three.js, open them with hinge mechanisms timed to scroll inside a calibrated camera frustum, add tilt-shift and paper foley, and fold everything flat without clipping.
 
 - Source: https://github.com/raymondbuilt/papercraft-scrollytelling/blob/4d11a6696e3075ab8da5bdf8f167d9431978ceb7/skills/papercraft-scrollytelling/SKILL.md
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Raymondbuilt/papercraft-scrollytelling)
 - Also called: pop-up book, scrollytelling, three.js diorama
-- 'pop up book' also names, in rank order: `method:papercraft-pop-up-diorama-style`, `repo:giabaojs/folio-popup-book`
-- 'scrollytelling' also names, in rank order: `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`, `method:draw-a-scroll-story-as-a-pure-function-of-scroll-position`
+- 'pop up book' also names, in rank order: `style:paper-collage-clay-and-stop-motion/pop-up-book`, `method:papercraft-pop-up-diorama-style`, `repo:giabaojs/folio-popup-book`
+- 'scrollytelling' also names, in rank order: `skill:render-box-interactive-piece`, `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`, `method:draw-a-scroll-story-as-a-pure-function-of-scroll-position`
 - 'three js diorama' also names, in rank order: `method:build-a-rotatable-threejs-diorama-behind-look-and-sourcing-gates`
 
 ## When to use

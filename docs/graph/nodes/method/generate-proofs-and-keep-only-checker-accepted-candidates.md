@@ -5,6 +5,7 @@ Method · `method:generate-proofs-and-keep-only-checker-accepted-candidates`
 For each unproved hole, ask several models or samples for candidate proofs, check every candidate with the proof assistant, and keep the first one the checker accepts; benchmark the pipeline on fixed theorem sets.
 
 - Source: https://github.com/jetbrains-research/coqpilot/blob/28d0cbad42db546b1250f0580838af469b622185/CHANGELOG.md
+- First published 2023-09-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/JetBrains-Research/coqpilot)
 - Also called: coqpilot, llm theorem proving, proof repair
 - 'coqpilot' also names, in rank order: `repo:jetbrains-research/coqpilot`
 

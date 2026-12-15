@@ -5,6 +5,7 @@ Method · `method:check-build-runtime-and-visuals-after-every-game-edit`
 After each agent code change to a browser game, run build, runtime, gameplay, architecture and screenshot checks, and feed failures back for automatic fixes.
 
 - Source: https://github.com/coplaydev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/.claude/skills/unity-mcp-skill/references/workflows.md
+- First published 2025-03-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/CoplayDev/unity-mcp)
 
 ## When to use
 

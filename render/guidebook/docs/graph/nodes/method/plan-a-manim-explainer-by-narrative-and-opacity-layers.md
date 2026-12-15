@@ -5,6 +5,7 @@ Method · `method:plan-a-manim-explainer-by-narrative-and-opacity-layers`
 Before code, state the misconception corrected and the key moment; show geometry before algebra; layer opacity by role (primary 1.0, context 0.4, structure 0.15); pause after reveals; share one palette and timing across scenes.
 
 - Source: https://github.com/browser-use/video-use/blob/43cfc566833548093455c9d4a46bd69913b7e552/SKILL.md
+- First published 2026-04-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/browser-use/video-use)
 - Also called: 3blue1brown style, manim pipeline, math animation
 - 'math animation' also names, in rank order: `method:render-manim-ce-api-scenes-fast-with-manimgx`
 

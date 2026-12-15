@@ -106,3 +106,16 @@ Spend: three 1K thumbnails, the 2K keeper and two fix regenerations, 3 × 0.034 
 - Do not crop or paint over a leaked mark by hand; regenerate and measure again.
 - Do not let a reviewer see the prompt; they judge the picture against the card.
 - Do not reuse a board across two shots to save a call; the diversity check and the edit will both catch it.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Continuity table on trunk** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: every shot's location, character states and prop states are written before any board · search: "continuity table", "storyboard"
+2. **Branch per shot** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` named `boards-<id>` (lower case) per shot · check: each branch owns `boards/<id>.*` only · search: "board per shot", "shot branch"
+3. **Three thumbnails as sub-branches** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` of the shot branch three times, one image call each · check: each thumbnail is made from the board prompt with its references named · search: "thumbnail", "board prompt"
+4. **Measure each candidate** · ops `image.detect`, `measure.visual` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the candidate's measures pass the gate's thresholds · search: "board measure", "detect boxes"
+5. **Pick and promote** · ops `measure.visual` · world `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` between the three, then `world_promote {world_id, branch, if_head}` into the shot branch · check: the ballot picks; the keeper is remade at 2K with itself as the composition · search: "board vote", "best of three"
+6. **Assemble by merge** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_merge {world_id, theirs, if_head}` per shot branch, in film order · check: after all merges the set check (diversity over the detect boxes) passes on the head · search: "merge boards", "set check"
+### Assemble by merge
+Each shot's board is built on `boards-<id>` and merged into trunk in film order; boards are images and never merge, so disjoint ownership is the rule that keeps every merge clean. Clash rule: two branches wrote one board path means `owners.json` was wrong: `escalate`, never take a side.
+### Branch to compare
+Three thumbnails per shot are sibling branches; `world_render_diff` beside the ballot; the gate's ballot picks; `world_promote` lands the keeper on the shot branch.

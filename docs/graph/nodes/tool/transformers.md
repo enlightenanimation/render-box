@@ -8,6 +8,7 @@ Hugging Face library that loads and runs pretrained language, vision and audio m
 - Pinned at: 5.22.2
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2016-08-17 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/transformers/#history)
 
 ## Links
 

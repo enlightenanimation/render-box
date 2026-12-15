@@ -6,6 +6,7 @@ Apache-2.0 set of 10+ style adapters (Ghibli, ink, chibi) on FLUX.1 Kontext, tra
 
 - Source: https://huggingface.co/Owen777/Kontext-Style-Loras
 - Licence: Apache-2.0
+- First published 2025-07-04 (day; first commit of the model repository) · [source](https://huggingface.co/Owen777/Kontext-Style-Loras/commits/main)
 - Also called: kontext style, style lora
 
 ## Links

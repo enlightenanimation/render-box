@@ -5,6 +5,7 @@ Method · `method:build-mac-app-with-threejs`
 SwiftUI owns window, state and devices; a WKWebView shows a plain-ES-module three.js engine served by a custom URL scheme; one written contract (data document, JS API, bridge messages, provider protocol) is all the two sides share.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/mac-development/build-mac-app-with-threejs/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: native app web engine bridge, swiftui 3d, wkwebview three.js
 
 ## When to use

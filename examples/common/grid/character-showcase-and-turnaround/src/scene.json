@@ -1,0 +1,320 @@
+{
+ "schema": "render.previs_scene.v1",
+ "fps": 24,
+ "resolution": [
+  720,
+  960
+ ],
+ "floor_z": 0.0,
+ "set": [
+  {
+   "id": "ground",
+   "kind": "plane",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    12,
+    12,
+    1
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "hero",
+   "height_m": 1.75,
+   "keys": [
+    {
+     "f": 0,
+     "location": [
+      0,
+      0,
+      0
+     ],
+     "facing_deg": 0
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "id": "key",
+   "kind": "area",
+   "location": [
+    -3,
+    -3,
+    3.5
+   ],
+   "aim": [
+    0,
+    0,
+    1
+   ],
+   "energy": 500,
+   "size_m": 2.5
+  },
+  {
+   "id": "fill",
+   "kind": "area",
+   "location": [
+    3,
+    -3,
+    2
+   ],
+   "aim": [
+    0,
+    0,
+    1
+   ],
+   "energy": 150,
+   "size_m": 3
+  }
+ ],
+ "world": {
+  "color": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "strength": 0.5
+ },
+ "shots": [
+  {
+   "id": "view0",
+   "frame_in": 0,
+   "frame_out": 0,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 0,
+      "location": [
+       0.0,
+       -4.0,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view45",
+   "frame_in": 1,
+   "frame_out": 1,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 1,
+      "location": [
+       2.828,
+       -2.828,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view90",
+   "frame_in": 2,
+   "frame_out": 2,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 2,
+      "location": [
+       4.0,
+       0.0,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view135",
+   "frame_in": 3,
+   "frame_out": 3,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 3,
+      "location": [
+       2.828,
+       2.828,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view180",
+   "frame_in": 4,
+   "frame_out": 4,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 4,
+      "location": [
+       0.0,
+       4.0,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view225",
+   "frame_in": 5,
+   "frame_out": 5,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 5,
+      "location": [
+       -2.828,
+       2.828,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view270",
+   "frame_in": 6,
+   "frame_out": 6,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 6,
+      "location": [
+       -4.0,
+       0.0,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "view315",
+   "frame_in": 7,
+   "frame_out": 7,
+   "size": "WS",
+   "subjects": [
+    "hero"
+   ],
+   "camera": {
+    "focal_mm": 85,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 7,
+      "location": [
+       -2.828,
+       -2.828,
+       0.95
+      ],
+      "look_at": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

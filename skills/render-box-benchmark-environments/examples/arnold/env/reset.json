@@ -1,0 +1,25 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:bottle/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.02,
+     -0.02
+    ],
+    "hi": [
+     0.02,
+     0.02
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 50,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

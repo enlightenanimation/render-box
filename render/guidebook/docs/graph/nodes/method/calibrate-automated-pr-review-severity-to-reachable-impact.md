@@ -5,6 +5,7 @@ Method · `method:calibrate-automated-pr-review-severity-to-reachable-impact`
 Rules for an automated code reviewer: top severity needs both a path reachable in normal operation and a material consequence; documentation inaccuracies stay low; style is not reported; already-explained trade-offs are not re-raised.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: ai reviewer, code review rules, pr review severity
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:cascade-a-rule-verifier-into-an-llm-judge-for-rule-failures`
 Score every sample with a cheap deterministic check first and send only the rule-rejected samples to an LLM judge, so the judge rescues form mismatches at a cost proportional to rule failures.
 
 - Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/docs/en/evaluation/cascade_evaluator.md
+- First published 2023-06-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/open-compass/opencompass)
 - Also called: CascadeEvaluator, rule then LLM judge, two-stage grading
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:plan-oversized-work-as-tracer-bullet-tickets-with-blocking-edg
 When work exceeds one agent session, turn the plan or spec into thin end-to-end tickets that declare what blocks them, and resolve open decisions one ticket at a time.
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/.agents/skills/to-tickets/SKILL.md
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: decision tickets, spec to tickets, to tickets, tracer bullet, wayfinder
 
 ## When to use

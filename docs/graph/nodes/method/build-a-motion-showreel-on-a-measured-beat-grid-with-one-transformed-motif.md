@@ -5,8 +5,10 @@ Method · `method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-trans
 Make a 10-30 s brand reel as six or seven labelled craft chapters that each turn one brand motif into the next, cut on a measured beat grid, under a persistent HUD, ending on the motif in the lockup.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/motion-showreel/SKILL.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: brand reel, motion reel, showreel, sizzle reel
-- 'showreel' also names, in rank order: `repo:revfactory/showreel`
+- 'motion reel' also names, in rank order: `skill:render-box-showreel-breakdown-and-tool-demo`
+- 'showreel' also names, in rank order: `skill:render-box-showreel-breakdown-and-tool-demo`, `repo:revfactory/showreel`
 
 ## When to use
 

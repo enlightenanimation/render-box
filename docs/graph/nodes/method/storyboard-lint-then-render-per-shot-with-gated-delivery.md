@@ -5,6 +5,7 @@ Method · `method:storyboard-lint-then-render-per-shot-with-gated-delivery`
 For a code-drawn explainer or art animation, lock one style and palette, write a shot table (time, object, action, camera move, on-screen text of at most 8 characters, technique), lint it, render each 2-6 s shot as its own clip from parametric specs or scene code, run per-shot QA, concat with ffmpeg and let a delivery script refuse red results.
 
 - Source: https://github.com/alchaincyf/huashu-art-motion/blob/a6fccc853406f7e5ba844010098817ec31164ffd/README.en.md
+- First published 2026-10-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/alchaincyf/huashu-art-motion)
 - Also called: code animation pipeline, explainer animation, huashu, shot table, storyboard lint
 - 'explainer animation' also names, in rank order: `method:build-browser-motion-graphics-that-move-like-video-not-slides`
 - 'shot table' also names, in rank order: `method:bound-a-storyboard-prompt-by-the-assets-you-can-build`

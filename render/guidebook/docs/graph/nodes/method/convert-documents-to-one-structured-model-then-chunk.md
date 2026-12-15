@@ -5,6 +5,7 @@ Method · `method:convert-documents-to-one-structured-model-then-chunk`
 Parse PDF, office, HTML, audio and images into a single typed document (text, tables, pictures, layout, reading order), then serialise to Markdown or JSON and chunk with structure-aware hybrid chunking sized to the embedding tokenizer.
 
 - Source: https://github.com/docling-project/docling/blob/6967150595bb60d67bbca17c5bce398049c23f1f/docling/.agents/skills/docling/SKILL.md
+- First published 2024-07-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/docling-project/docling)
 - Also called: docling, document parsing, hybrid chunking, pdf to markdown
 - 'docling' also names, in rank order: `repo:docling-project/docling`
 - 'document parsing' also names, in rank order: `model:ath-maas/ovisocr3`

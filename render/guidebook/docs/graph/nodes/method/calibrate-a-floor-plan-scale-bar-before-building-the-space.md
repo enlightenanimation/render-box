@@ -6,6 +6,7 @@ Measure the drawing's own scale bar in pixels and cross-check it with a known di
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: pixels per metre, plan scale calibration
 
 ## When to use

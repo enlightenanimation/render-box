@@ -5,6 +5,7 @@ Method · `method:review-a-diff-intent-blind-in-a-fresh-context`
 A reviewer agent that was not told the task gathers the diff itself, reads every touched file in full and their callers, infers what the change should do from the code, and reports defects by priority.
 
 - Source: https://github.com/chrxh/alien/blob/f4e705041d34b5ddfeaa30642237030b7e5f89ff/.claude/agents/reviewer.md
+- First published 2020-10-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/chrxh/alien)
 - Also called: code review agent, fresh context review, intent blind review, reviewer subagent
 - 'code review agent' also names, in rank order: `method:fan-out-bounded-reviewers-and-reconcile-structured-findings`
 - 'fresh context review' also names, in rank order: `method:draft-with-full-context-then-review-with-fresh-subagents`

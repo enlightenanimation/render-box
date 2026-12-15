@@ -5,6 +5,7 @@ Method · `method:search-player-input-routes-for-the-earliest-reproducible-stagi
 Give a search the player's gated actions and the staging checks that matter; it steps the native simulation one tick at a time and saves, per check, the earliest failing route as a replayable run file.
 
 - Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/docs/staging-route-search.md
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/siliconjungle/shapeshift-labs-ink-studio)
 - Also called: earliest failure, fuzz player inputs, playtest search, route search, staging search
 
 ## When to use

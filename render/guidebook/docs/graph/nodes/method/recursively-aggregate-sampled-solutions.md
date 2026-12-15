@@ -6,6 +6,7 @@ Test-time scaling: sample many full solutions, have the model merge random small
 
 - Source: https://arxiv.org/pdf/2509.26626#page=4
 - Status: proposed
+- First published 2025-09-30 (day; first version of the paper) · [source](https://arxiv.org/abs/2509.26626v1)
 - Also called: RSA, self-aggregation, test-time scaling
 
 ## When to use

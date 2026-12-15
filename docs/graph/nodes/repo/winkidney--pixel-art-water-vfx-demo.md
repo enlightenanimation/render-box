@@ -7,6 +7,7 @@ Godot 4 pixel-art water with seabed depth, refraction, caustics and shoreline fo
 - Source: https://github.com/winkidney/pixel-art-water-vfx-demo
 - Pinned at: ed07ad1e7790f2e3aa8f3b13c212928d58d64321
 - Licence: MIT
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/winkidney/pixel-art-water-vfx-demo)
 - Also called: pixel water shader
 
 ## Links

@@ -8,6 +8,7 @@ Prebuilt libvips binaries that the sharp image module loads for its processing.
 - Pinned at: 1.3.4
 - Licence: LGPL-3.0-or-later
 - Status: in the open image
+- First published 2011-01-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/libvips/libvips)
 
 ## Links
 

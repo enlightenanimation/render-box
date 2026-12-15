@@ -8,6 +8,7 @@ Reads and analyses molecular dynamics trajectories: selections, distances, RMSD 
 - Pinned at: 2.11.0
 - Licence: LGPL-3.0-or-later
 - Status: in the open image
+- First published 2012-07-04 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/mdanalysis/#history)
 
 ## Links
 

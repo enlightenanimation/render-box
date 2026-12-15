@@ -5,6 +5,7 @@ Method · `method:fit-texture-atlas-regions-to-per-part-uvs-and-mesh`
 Detect each region of a texture atlas, give every source part its own UV rectangle or projection, cover caps and sidewalls of closed shapes separately, and reshape mesh edges to the texture contour rather than stretching the texture.
 
 - Source: https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/atlas-uv-fitting/SKILL.md
+- First published 2026-04-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/RobLe3/cc-blender-skill)
 - Also called: atlas UV fitting, closed surface UV coverage, decal mapping
 
 ## When to use

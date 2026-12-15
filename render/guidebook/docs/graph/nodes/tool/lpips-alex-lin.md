@@ -8,6 +8,7 @@ LPIPS v0.1's learned linear heads for AlexNet features; with them measure.visual
 - Pinned at: v0.1
 - Licence: BSD-2-Clause
 - Status: in the open image
+- First published 2018-01-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/richzhang/PerceptualSimilarity)
 
 ## Links
 

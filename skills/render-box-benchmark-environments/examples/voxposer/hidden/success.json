@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "in",
+  "a": "body:rubbish",
+  "region": "bin_inside"
+ },
+ "native": {
+  "success": "RLBench DetectedCondition: the rubbish is inside the bin's sensor"
+ }
+}

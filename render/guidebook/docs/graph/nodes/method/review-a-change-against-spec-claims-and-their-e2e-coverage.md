@@ -5,6 +5,7 @@ Method · `method:review-a-change-against-spec-claims-and-their-e2e-coverage`
 Treat written feature specs as the reference: a review checks correctness, that every touched spec claim has an end-to-end test that would fail if the behaviour broke, and that each finding was verified before reporting.
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/.agents/skills/code-review/SKILL.md
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: e2e review, spec claim coverage, verified review findings
 
 ## When to use

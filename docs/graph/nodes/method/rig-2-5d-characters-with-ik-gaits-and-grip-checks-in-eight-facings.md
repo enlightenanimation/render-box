@@ -5,6 +5,7 @@ Method · `method:rig-2-5d-characters-with-ik-gaits-and-grip-checks-in-eight-fac
 Define the skeleton as data, drive gaits with planted feet and an exported ground speed, author actions with beats and events, hold items through palm grips, and export eight facings with an automatic motion and grip check.
 
 - Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/.agents/skills/diorama-rig/SKILL.md
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/leduardo99/diorama)
 - Also called: 8 direction sprite, character rig sprite, grip check, procedural gait, root motion
 - '8 direction sprite' also names, in rank order: `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`, `method:turn-one-sdf-model-into-consistent-multi-direction-pixel-sprites`, `method:complete-a-sprite-direction-by-masked-side-panel-inpainting`
 - 'root motion' also names, in rank order: `method:extract-root-motion-from-an-animation-clip`
