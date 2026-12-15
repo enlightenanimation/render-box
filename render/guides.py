@@ -1090,9 +1090,12 @@ class Guides:
         except (TypeError, ValueError):
             raise RenderRefusal("BAD_REQUEST", "budget is a number of tokens, 80 to 4000") from None
         if near:
-            if near not in self.search.rows:
+            target = near if near in self.search.rows else self.by_node_page.get(near)
+            if not target or target not in self.search.rows:
                 raise RenderRefusal("NOT_FOUND", f"{near} is not a page docs_list names", 404)
-            return knowledge_index.neighbours(near, self.search.links, self.search.rows, limit)
+            out = knowledge_index.neighbours(target, self.search.links, self.search.rows, limit)
+            out["path"] = near
+            return out
         listed = self.with_pipeline(self.listing(kind, words), words)
         out = knowledge_index.cards(listed, self.search.links, limit, self.skill_ops, self.search.rows)
         if listed.get("pipeline"):
@@ -2527,6 +2530,45 @@ class Search:
                     self.add(self.skills[name], op["name"], 3)
                     self.exact[op["name"].casefold()].add(self.skills[name])
                     self.taught[op["name"].casefold()].add(self.skills[name])
+        # Attach each skill's own taught ops in priority order (family-matched and narrower ops before
+        # cross-cutting alphabetical ops) before bridging remaining graph node links, so near and
+        # card.next on a skill lead with its primary operations.
+        by_skill: dict[str, list[str]] = defaultdict(list)
+        for op_name, skill_paths in self.taught.items():
+            for skill_path in skill_paths:
+                by_skill[skill_path].append(op_name)
+        for name, skill_path in self.skills.items():
+            slug = re.sub(r"^render-(?:box|studio|pipeline)-", "", name)
+            slug_tokens = {t for t in re.split(r"[-_]", slug) if t}
+            ordered = sorted(
+                by_skill.get(skill_path, ()),
+                key=lambda op: (0 if op.split(".", 1)[0] in slug_tokens else 1, len(self.taught[op]), op),
+            )
+            existing = set(self.links[skill_path])
+            for op_name in ordered:
+                op_page = pages.get("op:" + op_name)
+                if op_page and ("uses", op_page) not in existing:
+                    self.links[skill_path].append(("uses", op_page))
+                    existing.add(("uses", op_page))
+        # Bridge curated guide paths (SKILL.md, docs/styles/*.md, etc.) to their graph node's typed links
+        # so near and card.next on a guide path return real typed neighbours instead of [].
+        locators: dict[str, str] = {}
+        for node in guides.graph["nodes"]:
+            node_path = pages.get(node["id"])
+            loc = node.get("locator")
+            if node_path and loc and loc in self.rows and loc != node_path:
+                locators[node_path] = loc
+        for name, skill_path in self.skills.items():
+            node_path = pages.get("skill:" + name)
+            if node_path and skill_path in self.rows:
+                locators.setdefault(node_path, skill_path)
+        for node_path, guide_path in locators.items():
+            existing = set(self.links[guide_path])
+            for relation, dst in self.links.get(node_path, ()):
+                mapped_dst = locators.get(dst, dst)
+                if mapped_dst != guide_path and (relation, mapped_dst) not in existing:
+                    self.links[guide_path].append((relation, mapped_dst))
+                    existing.add((relation, mapped_dst))
 
         self.capabilities = _Capabilities(guides.graph["nodes"], self.taught)
         params = {op["name"]: op.get("params") or () for op in guides.index.get("ops", ())}

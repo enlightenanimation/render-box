@@ -665,23 +665,37 @@ def cell_card(card: Mapping[str, Any], budget: float) -> dict[str, Any]:
     return {**head, **out}
 
 
+def _fact_published(fact: Mapping[str, Any], rows: Mapping[str, Mapping[str, Any]] | None = None) -> str | None:
+    fid = str(fact.get("id") or "")
+    if fid.startswith("fact:"):
+        when = published(fid.removeprefix("fact:"))
+        if when:
+            return when
+    page = str(fact.get("page") or "")
+    if page and rows and page in rows and rows[page].get("node"):
+        when = published(str(rows[page]["node"]))
+        if when:
+            return when
+    if page.startswith("docs/graph/nodes/") and page.endswith(".md"):
+        parts = page.removeprefix("docs/graph/nodes/").removesuffix(".md").split("/", 1)
+        if len(parts) == 2:
+            return published(f"{parts[0]}:{parts[1]}")
+    return None
+
+
+def _enrich_fact(fact: Mapping[str, Any], rows: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
+    out = dict(fact)
+    if not out.get("published"):
+        when = _fact_published(out, rows)
+        if when:
+            out["published"] = when
+    return out
+
+
 def cards(answer: Mapping[str, Any], links: Mapping[str, Sequence[tuple[str, str]]], budget: int,
           skill_ops: Any = None, rows: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
     """The listing cut to ``budget`` tokens: a plan first (skill, style or system page, operations), then cards."""
     out: dict[str, Any] = {"schema": "render.docs_cards.v1"}
-    choice = answer.get("short_list")
-    if choice:  # the choice stands in for the plan and the cards, inside the same budget
-        items = list(choice["items"])  # the list itself within the budget, as the 720-character view holds it
-        while len(items) > 2 and tokens(json.dumps({**choice, "items": items}, ensure_ascii=False)) > budget:
-            items.pop()
-        if tokens(json.dumps({**choice, "items": items}, ensure_ascii=False)) <= budget:
-            if answer.get("facts"):  # the fact that answers the question comes with the choice too
-                out["facts"] = list(answer["facts"])[:1]
-            out["short_list"] = {**choice, "items": items}
-            out["more"] = max(0, len(answer.get("matches") or ()) - len(items))
-            out["tokens"] = tokens(json.dumps(out, ensure_ascii=False))
-            return out
-        # too small a budget for a choice of two: the plan and cards
     plan = {}
     for key, label in (("grid", "style"), ("sim_grid", "system")):
         cell = answer.get(key) or {}
@@ -693,7 +707,15 @@ def cards(answer: Mapping[str, Any], links: Mapping[str, Sequence[tuple[str, str
             plan["route"] = cell["card"]["route"]
             plan["card"] = cell_card(cell["card"], budget * CARD_SHARE)
     skills = answer.get("skills") or ()
-    if skills:
+    raw_facts = [_enrich_fact(f, rows) for f in (answer.get("facts") or ())]
+    model_fact_query = (
+        not answer.get("grid")
+        and not answer.get("sim_grid")
+        and not answer.get("pipeline")
+        and bool(raw_facts)
+        and raw_facts[0].get("kind") == "model"
+    )
+    if skills and not model_fact_query:
         plan.setdefault("skill", skills[0])
     ops = [m["title"] for m in answer.get("matches") or () if str(m.get("node", "")).startswith("op:")][:5]
     if not ops and plan.get("skill") and skill_ops:
@@ -703,24 +725,53 @@ def cards(answer: Mapping[str, Any], links: Mapping[str, Sequence[tuple[str, str
             ops = []
     if ops:
         plan["ops"] = ops
+    choice = answer.get("short_list")
+    if choice:  # the choice stands in for the cards, preserving the plan inside the same budget
+        slim_plan = {k: plan[k] for k in ("skill", "style", "system") if k in plan}
+        for chosen_plan in [p for p in (plan, slim_plan) if p]:
+            probe: dict[str, Any] = {"schema": "render.docs_cards.v1", "plan": chosen_plan}
+            if raw_facts:  # the fact that answers the question comes with the choice too
+                probe["facts"] = raw_facts[:1]
+            items = list(choice["items"])
+            while len(items) > 2 and tokens(json.dumps({**probe, "short_list": {**choice, "items": items},
+                                                        "more": 0, "tokens": budget}, ensure_ascii=False)) > budget:
+                items.pop()
+            full = {**probe, "short_list": {**choice, "items": items},
+                    "more": max(0, len(answer.get("matches") or ()) - len(items))}
+            cost = tokens(json.dumps({**full, "tokens": budget}, ensure_ascii=False))
+            if cost <= budget:
+                full["tokens"] = tokens(json.dumps({**full, "tokens": cost}, ensure_ascii=False))
+                return full
+        items = list(choice["items"])  # tight budget fallback: the short_list itself within budget
+        while len(items) > 2 and tokens(json.dumps({**choice, "items": items}, ensure_ascii=False)) > budget:
+            items.pop()
+        if tokens(json.dumps({**choice, "items": items}, ensure_ascii=False)) <= budget:
+            if raw_facts:
+                out["facts"] = raw_facts[:1]
+            out["short_list"] = {**choice, "items": items}
+            out["more"] = max(0, len(answer.get("matches") or ()) - len(items))
+            out["tokens"] = tokens(json.dumps(out, ensure_ascii=False))
+            return out
+        # too small a budget for a choice of two: the plan and cards
     if plan:
         out["plan"] = plan
     # The facts that answer the question, with their source and page: the first always, the rest within budget.
     facts = []
-    for fact in answer.get("facts") or ():
+    for fact in raw_facts:
         if facts and tokens(json.dumps([*facts, fact], ensure_ascii=False)) > budget // 3:
             break
         facts.append(fact)
     if facts:
         out["facts"] = facts
     used = tokens(json.dumps(out, ensure_ascii=False))
-    rows = list(answer["matches"] if "matches" in answer else answer.get("guides") or ())
+    matches = list(answer["matches"] if "matches" in answer else answer.get("guides") or ())
     shown = []
-    for match in rows:
+    for match in matches:
         if rows and match["path"] in rows:
             own = rows[match["path"]]
             match = {**match, "description": match.get("description") or own.get("description", ""),
-                     "choice": match.get("choice") or own.get("choice")}
+                     "choice": match.get("choice") or own.get("choice"),
+                     "node": match.get("node") or own.get("node")}
         c = card(match, links.get(match["path"], ()))
         cost = tokens(json.dumps(c, ensure_ascii=False))
         if shown and used + cost > budget:
@@ -728,7 +779,7 @@ def cards(answer: Mapping[str, Any], links: Mapping[str, Sequence[tuple[str, str
         shown.append(c)
         used += cost
     out["cards"] = shown
-    out["more"] = max(0, len(rows) - len(shown))
+    out["more"] = max(0, len(matches) - len(shown))
     out["tokens"] = used
     return out
 
@@ -756,7 +807,10 @@ def short_list(matches: Sequence[Mapping[str, Any]], rows: Mapping[str, Mapping[
         own = rows.get(match["path"]) or {}
         line = match.get("choice") or own.get("choice") or _line(
             match.get("description") or own.get("description") or node.get("summary") or node.get("trigger") or "", 95)
-        item = {"id": page, "line": line}
+        item: dict[str, Any] = {"id": page, "line": line}
+        when = published(str(page))
+        if when:
+            item["published"] = when
         cost = len(json.dumps(item, ensure_ascii=False)) + 2
         if out["items"] and used + cost > chars:
             break
@@ -765,12 +819,30 @@ def short_list(matches: Sequence[Mapping[str, Any]], rows: Mapping[str, Mapping[
     return out if len(out["items"]) > 1 else None
 
 
+_NEAR_RANK = {
+    "uses": 0,
+    "teaches": 1,
+    "style": 2,
+    "verifies": 3,
+    "implements": 4,
+    "follows": 5,
+}
+
+
+def _near_rank(edge: tuple[str, str]) -> tuple[int, int]:
+    relation = edge[0]
+    if relation.startswith("inverse:"):
+        base = relation.removeprefix("inverse:")
+        return (1, _NEAR_RANK.get(base, len(_NEAR_RANK)))
+    return (0, _NEAR_RANK.get(relation, len(_NEAR_RANK)))
+
+
 def neighbours(path: str, links: Mapping[str, Sequence[tuple[str, str]]], rows: Mapping[str, Mapping[str, Any]],
                budget: int) -> dict[str, Any]:
     """A page's typed neighbours as cards, nearest relations first, cut to ``budget`` tokens."""
     out: dict[str, Any] = {"schema": "render.docs_near.v1", "path": path, "near": []}
     used = tokens(json.dumps(out))
-    for relation, dst in links.get(path, ()):
+    for relation, dst in sorted(links.get(path, ()), key=_near_rank):
         row = rows.get(dst)
         if not row:
             continue

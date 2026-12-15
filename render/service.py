@@ -606,7 +606,7 @@ class Engine:
         """A new world from ``files``, or a fork of ``{world, version}``."""
         store = self._world_store()
         keys = set(body) - {"scope", "actor"} if isinstance(body, dict) else None
-        if keys in ({"files"}, {"files", "idempotency_key"}, {"files", "name"}):
+        if keys in ({"files"}, {"files", "idempotency_key"}, {"files", "name"}, {"files", "idempotency_key", "name"}):
             if "idempotency_key" in body and body["idempotency_key"] is None:
                 raise RenderRefusal("BAD_REQUEST", "idempotency_key must be a string")
             return await store.create(tenant.name, body.get("scope"), body["files"], self.images,
@@ -614,7 +614,7 @@ class Engine:
                                       name=body.get("name"))
         fork = body.get("fork") if keys == {"fork"} else None
         if not isinstance(fork, dict) or set(fork) != {"world", "version"} or not version_number(fork["version"]):
-            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, "
+            raise RenderRefusal("BAD_REQUEST", "the body is {scope?, actor?, name?, idempotency_key?, files: [{path, url, sha256, bytes}, "
                                 "{path, content_base64} or {path, content}]} or {scope?, actor?, fork: {world, version}}")
         return await store.fork(tenant.name, body.get("scope"), fork["world"], fork["version"], self.images,
                                 actor=body.get("actor"))

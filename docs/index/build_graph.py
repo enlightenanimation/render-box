@@ -441,6 +441,7 @@ OP_ALIASES = {
     "audio.measure": ["audio metering", "measure loudness", "响度测量"],
     "video.face_match": ["face matching", "identity alignment", "human identity alignment", "facial identity consistency", "character likeness", "same person across shots", "identity drift", "check the actor's face still matches", "人脸一致性", "身份对齐"],
     "face.readback": ["facial landmarks", "face motion check", "人脸关键点"],
+    "face.head_fit": ["face mesh", "head pose", "头部姿态拟合"],
     "blender.check": ["inspect blend file", "Blender validation", "场景文件检查"],
     "cad.build": ["parametric CAD", "solid modeling", "参数化建模"],
     "model.preview": ["turntable preview", "inspect 3D asset", "模型转台预览"],

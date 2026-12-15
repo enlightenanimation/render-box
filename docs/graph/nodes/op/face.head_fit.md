@@ -9,7 +9,7 @@ A 3D face mesh and the head's pose from one picture (image: png, jpg, webp) or a
 - State: world_source
 - Operation version 1
 - Eligible workers in preference order · cpu
-- Also called: face.head_fit
+- Also called: face mesh, face.head_fit, head pose, 头部姿态拟合
 
 ## Guidance
 
